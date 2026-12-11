@@ -43,18 +43,22 @@ class TakeOverJourney : SecretsJourney() {
         eventually("Take over never took a press", 20_000) { device.findObject(button)?.isEnabled == true }
         picture("take-over-offer")
 
+        val connected = readings().optInt("connections")
         tap(button)
         requireVisible(By.res("confirm-take-over"), "the question before taking over")
         picture("take-over-confirm")
         tap(By.res("confirm-take-over"))
         answerScreenLock()
-        // The computer that took over answers at the home's own key with number 2, which the phone follows.
-        if (!waitForGone(By.res("reach-line"), 60_000)) fail("The phone never followed the home that took over\n${dump()}")
+        if (exists(By.res("confirm-take-over"))) fail("The question stayed\n${dump()}")
+        // The computer that took over answers at the home's own key with number 2, which the phone follows. The phone must
+        // have heard number 2 before the old home comes back below, or it would rightly take number 1 as its home; the
+        // sheet hides the reach line, so the home's own count of the phone coming in reach says when.
+        eventually("The phone never came in reach at the home that took over", 60_000) { readings().optInt("connections") > connected }
         val after = home("standby-state", method = "GET")
         assertEquals("$after", 2, after.getInt("homeNumber"))
         assertTrue("$after", after.optString("takeOver").isNotEmpty() && !after.isNull("takeOver"))
-        if (exists(By.res("confirm-take-over"))) fail("The question stayed\n${dump()}")
         back()
+        if (!waitForGone(By.res("reach-line"), 20_000)) fail("The reach line stayed at the home that took over\n${dump()}")
         cardTitle("Your phone is reading your Mac")
         picture("took-over-live")
 

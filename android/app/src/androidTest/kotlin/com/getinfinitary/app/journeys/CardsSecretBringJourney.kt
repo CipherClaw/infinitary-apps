@@ -73,8 +73,9 @@ class CardsSecretBringJourney : SecretsJourney() {
         // own id with what the read found, beside it in the pager.
         val found = read.getString("found")
         eventually("The read's names never came back", 20_000) { runCatching { showCard(found); true }.getOrDefault(false) }
-        reveal("secret-bring-s1", "the found name's row")
-        assertTrue(dump(), device.findObject(By.res("secret-bring-s1")).isChecked)
+        // The read's card can arrive again just after it shows and take the stage back to its neighbour, so the row is
+        // read on the found card itself.
+        eventually("The found name never showed ticked on the read's card") { onCard(found, "secret-bring-s1", "the found name's row").isChecked }
         picture("2-secret-bring-read")
         reveal(By.text(read.getString("dontBringLabel")), "Don't bring").click()
         cardGone(found)
