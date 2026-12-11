@@ -209,7 +209,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
         m.settingsPolicyBrowserDownloadsOff(),
       );
       await expect(settingRow(page, "policy-browserBlockedUrls")).toContainText(
-        m.settingsPolicyListBlocked({ items: "example.com/admin, *:8080" }),
+        m.settingsPolicyListBlocked({ items: "*:8080, example.com/admin" }),
       );
       await expect(settingRow(page, "policy-browserAllowedUrls")).toContainText(
         m.settingsPolicyListAllowedOnly({ items: "example.com, google.com" }),
@@ -224,8 +224,7 @@ test("Administrator policy: read-only rows on a managed computer, the strictest 
       await expect(settingRow(page, "policy-unknown")).toHaveCount(0);
       await regionShot(section(page), test.info().outputPath("browser-rules-rows.png"));
       await heroShot(app.app, page, {
-        region: headers,
-        anchors: [settingRow(page, "policy-browserBlockedUrls")],
+        region: section(page),
         name: "browser-policy-rules",
         dir: test.info().outputPath("hero"),
       });
