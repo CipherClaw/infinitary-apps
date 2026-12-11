@@ -196,7 +196,7 @@ export function phoneTakeOverControls(home: PhoneTakeOverHome) {
           await restart();
           return { ok: true, takeOver };
         case "GET standby-state":
-          return { homeNumber, takeOver, asked, logged: standby?.logged ?? [], listens: standby?.entry.listens ?? [] };
+          return { homeNumber, takeOver, asked, logged: standby?.logged ?? [] };
         default:
           return undefined;
       }
