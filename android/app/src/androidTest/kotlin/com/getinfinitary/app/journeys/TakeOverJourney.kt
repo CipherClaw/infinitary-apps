@@ -41,6 +41,15 @@ class TakeOverJourney : SecretsJourney() {
         assertTrue(dump(), row.hasObject(By.textStartsWith("Its copy is from")))
         val button = By.res("take-over-$id")
         eventually("Take over never took a press", 20_000) { device.findObject(button)?.isEnabled == true }
+        // The sheet opens part way, with Take over below its fold; pulled up, the sheet shows the whole row and button.
+        eventually("Take over never came whole into view", 20_000) {
+            val shown = device.findObject(button)?.visibleBounds
+            val dp = instrumentation.targetContext.resources.displayMetrics.density
+            // A button is at least 36 dp tall, and the gesture bar takes about the bottom 48 dp of the screen.
+            (shown != null && shown.height() >= 36 * dp && shown.bottom < device.displayHeight - 48 * dp).also { whole ->
+                if (!whole) device.findObject(By.res("standby-$id"))?.visibleBounds?.let { device.drag(it.centerX(), it.top + 20, it.centerX(), it.top - 700, 30) }
+            }
+        }
         picture("take-over-offer")
 
         val connected = readings().optInt("connections")
