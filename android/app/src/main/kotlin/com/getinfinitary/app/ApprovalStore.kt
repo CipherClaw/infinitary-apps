@@ -89,8 +89,16 @@ class KeystoreApprovalKeys(
 
     private val store by lazy { KeyStore.getInstance(STORE).apply { load(null) } }
 
+    // Making a key, above all in StrongBox, and saving its record can take seconds, so the Keystore and the record are
+    // worked off the main thread; each step stays synchronized so one key is made or read at a time.
+    override suspend fun load(): ApprovalKey? = withContext(Dispatchers.IO) { loadKept() }
+
+    override suspend fun create(): ApprovalKey = withContext(Dispatchers.IO) { createKey() }
+
+    override suspend fun replace(damage: ApprovalKey.Damage): ApprovalKey = withContext(Dispatchers.IO) { replaceKey(damage) }
+
     @Synchronized
-    override fun load(): ApprovalKey? {
+    private fun loadKept(): ApprovalKey? {
         val record = record() ?: return null
         val public = runCatching { store.getCertificate(record.alias)?.publicKey }.getOrElse { throw PhoneError.Refused(ApprovalKey.notKept) }
             ?: throw PhoneError.UnusableApproval
@@ -98,13 +106,13 @@ class KeystoreApprovalKeys(
     }
 
     @Synchronized
-    override fun create(): ApprovalKey {
+    private fun createKey(): ApprovalKey {
         val kept = record()
         return make(kept?.device ?: UUID.randomUUID().toString(), kept?.alias)
     }
 
     @Synchronized
-    override fun replace(damage: ApprovalKey.Damage): ApprovalKey {
+    private fun replaceKey(damage: ApprovalKey.Damage): ApprovalKey {
         val raw = saved.getString(RECORD, null) ?: throw PhoneError.Refused(ApprovalKey.changed)
         if (ApprovalKey.Damage(raw.toByteArray(Charsets.UTF_8)) != damage) throw PhoneError.Refused(ApprovalKey.changed)
         return make(UUID.randomUUID().toString(), null)
@@ -189,13 +197,13 @@ class KeystoreApprovalKeys(
             }
             val confirmed = (prompt.ask(request) as? AuthenticationResult.Success)?.crypto?.signature
                 ?: throw PhoneError.Refused(ApprovalKey.notConfirmed)
-            return confirmed.run { update(message); sign() }
+            return withContext(Dispatchers.IO) { confirmed.run { update(message); sign() } }
         }
         // Android 10 cannot bind the screen lock's answer to one signature, so the answer opens the key's short window;
         // a weak face Keystore does not trust leaves the key locked, which reads as not confirmed.
         if (!prompt.confirm(title, reason)) throw PhoneError.Refused(ApprovalKey.notConfirmed)
         return try {
-            Signature.getInstance(SIGNATURE).run { initSign(private); update(message); sign() }
+            withContext(Dispatchers.IO) { Signature.getInstance(SIGNATURE).run { initSign(private); update(message); sign() } }
         } catch (_: KeyPermanentlyInvalidatedException) {
             throw PhoneError.UnusableApproval
         } catch (_: UserNotAuthenticatedException) {

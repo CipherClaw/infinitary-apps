@@ -319,14 +319,14 @@ class PhoneSecrets(
     }
 
     /** Reads the kept key; a damaged record is its own state, and any other failure is a problem to show, never an absence. */
-    private fun loadKept() {
+    private suspend fun loadKept() {
         try { _key.value = keys.load(); _damage.value = null; loaded = true; _problem.value = null }
         catch (damaged: PhoneError.DamagedApproval) { _key.value = null; _damage.value = damaged.damage; _problem.value = null }
         catch (error: Exception) { _problem.value = error.message }
     }
 
     /** The kept key, or null when it keeps none or only a key it refuses, which a new key replaces. */
-    private fun keptKey(): ApprovalKey? = try { keys.load() } catch (_: PhoneError.UnusableApproval) { null }
+    private suspend fun keptKey(): ApprovalKey? = try { keys.load() } catch (_: PhoneError.UnusableApproval) { null }
 
     /** The result of one decision, in the words the phone shows. */
     sealed interface Outcome {

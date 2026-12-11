@@ -65,13 +65,13 @@ class ApprovalKey(
  */
 interface ApprovalKeys {
     /** The kept key, or null only when this phone keeps no record; a record it cannot use throws `PhoneError.DamagedApproval`. */
-    fun load(): ApprovalKey?
+    suspend fun load(): ApprovalKey?
 
     /** A new key, replacing any key this phone kept, under the same device name; a damaged record is refused. */
-    fun create(): ApprovalKey
+    suspend fun create(): ApprovalKey
 
     /** Set up approvals again: a new key under a new device name in place of exactly this damaged record. */
-    fun replace(damage: ApprovalKey.Damage): ApprovalKey
+    suspend fun replace(damage: ApprovalKey.Damage): ApprovalKey
 
     /** What confirms each Allow on this phone, in the words its Settings use. */
     val confirmation: String

@@ -73,9 +73,9 @@ class PhoneSecretCardsTest {
     }
 
     /**
-     * The bug the emulator's approvals journey found: the phone sent an enrollment's Confirm as a card choice, which the
-     * computer took as the person's own confirmation there. Only the computer asks it; an ask's Don't save and a
-     * bring's Don't bring are the phone's to send.
+     * A confirmation only the computer asks, such as an enrollment's Confirm, is never sent from the phone, where the
+     * computer would take it as the person's own confirmation there; an ask's Don't save and a bring's Don't bring are
+     * the phone's to send.
      */
     @Test fun aConfirmationOnlyTheComputerAsksIsNeverSentFromThePhone() {
         val enrollment = card("card-secrets-enroll-pixel", "host", "secrets-decision", mapOf("confirm" to true))

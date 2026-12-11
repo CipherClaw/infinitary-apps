@@ -60,8 +60,8 @@ class PhoneSecretsTest {
         var confirms = true
         var asked = 0
         private var kept: ApprovalKey? = null
-        override fun load(): ApprovalKey? = kept
-        override fun create(): ApprovalKey {
+        override suspend fun load(): ApprovalKey? = kept
+        override suspend fun create(): ApprovalKey {
             val pair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
             return ApprovalKey("pixel-device", Base64.getEncoder().encodeToString(pair.public.encoded)) { message, _ ->
                 asked += 1
@@ -69,7 +69,7 @@ class PhoneSecretsTest {
                 Signature.getInstance("SHA256withECDSA").run { initSign(pair.private); update(message); sign() }
             }.also { kept = it }
         }
-        override fun replace(damage: ApprovalKey.Damage): ApprovalKey = create()
+        override suspend fun replace(damage: ApprovalKey.Damage): ApprovalKey = create()
         override val confirmation: String get() = "your fingerprint, face or screen lock"
     }
 
