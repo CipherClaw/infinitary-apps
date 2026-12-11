@@ -343,6 +343,11 @@ export class SettleService {
           throw new Error("The current local story cannot be checked.");
         storyHead = await this.host.validateLocalStory(taskId);
       }
+      const story = this.host.tasks.get(taskId)?.delivery?.presentation?.revisions.at(-1);
+      const authored =
+        story?.squash && story.head === storyHead
+          ? { ...story.squash, head: story.head }
+          : undefined;
       const { mode, into } = await this.host.workspace.landTaskWork(
         {
           taskId,
@@ -351,6 +356,7 @@ export class SettleService {
           repoDir,
         },
         beforeDispatch,
+        authored,
       );
       this.host.broadcastEvent({ type: "task_landed", taskId, title: record.title, mode });
       // A question still open on the task keeps it open past the merge (INF-2525).

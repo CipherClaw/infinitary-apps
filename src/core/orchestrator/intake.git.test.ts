@@ -1086,19 +1086,20 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
         repo_id: repo.id,
       });
 
-      const bad = "inf/branch names";
-      const refusal = branchNameRefusal(bad);
-      if (!refusal) throw new Error("git takes a branch name with a space");
-      const filed = await run("create_task", { ...ask("Plan the branch names"), branch: bad });
-      expect(filed.text).toBe(`Nothing was filed. ${refusal}`);
-      expect(h.tasks.list()).toEqual([]);
+      for (const bad of ["inf/branch names", " work/APP-42", "work/APP-42 "]) {
+        const refusal = branchNameRefusal(bad);
+        if (!refusal) throw new Error("git takes a branch name with a space");
+        const filed = await run("create_task", { ...ask("Plan the branch names"), branch: bad });
+        expect(filed.text).toBe(`Nothing was filed. ${refusal}`);
+        expect(h.tasks.list()).toEqual([]);
+      }
 
       await run("spawn_crewmate", {
         ...ask("Name branches from the naming runbook"),
         branch: "inf/branch-names-runbook",
       });
       const named = await started("Name branches from the naming runbook");
-      expect(named.branch).toBe(`inf/branch-names-runbook-${named.id.slice(0, 4)}`);
+      expect(named.branch).toBe("inf/branch-names-runbook");
       expect(gitIn(named.worktreeDir, "symbolic-ref", "--short", "HEAD")).toBe(named.branch);
 
       await run("spawn_crewmate", ask("Count every press of the meter"));

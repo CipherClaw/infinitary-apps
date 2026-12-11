@@ -347,11 +347,12 @@ Idle slots are bounded per repository, in total and by age, and boot finishes an
 ### A task's branch
 
 A task's branch is named once, when its working copy is first made, and its record keeps that name until its builder declares the work rebuilt on another branch, which takes the task's record, mark and remote (`src/core/workspace/taskBranches.ts`; `docs/forge.md`, "A rebuild on a new branch").
-The name starts with the words the first mate wrote as the task's `branch` when it filed or started it (`create_task`, `spawn_crewmate`, or `update_task` before the start), which the naming runbook's guide tells it how to write: the built-in says `inf/` and a few lowercase words saying what the work does, and a person's own turned-on copy of the runbook says what its words say (`docs/runbooks.md`, "Built-ins").
+The `branch` the first mate writes when filing or starting the task is final: the app neither slugs it nor appends a code.
+The first mate reads the destination's instructions through the plan or a crewmate, applies the relevant standing directions and uses its runbook's words for gaps (`docs/runbooks.md`, "Built-ins").
 A task with no written name starts with `inf/` and a slug of its title: Latin letters, accents dropped, and digits, lowercased and joined by hyphens, at most 48 characters cut at a hyphen, and the task's key when the title has none.
-The app adds a hyphen and a code from the task's id, its first four characters, and one more for as long as that name is taken: by a branch or a remote-tracking branch of the repository, or as the saved branch of another task of the same project, closed ones included.
+Only for an unnamed task the app adds a hyphen and a code from the task's id, its first four characters, and one more for as long as that name is taken: by a branch or a remote-tracking branch of the repository, or as the saved branch of another task of the same project, closed ones included.
 A branch the repository already marks as the task's, left by a start that did not finish or whose answer was lost, is the name chosen then, whatever name a later attempt sends.
-A written name git would refuse, or one under the app's batch branches (`infinitary-batch/`), is refused at the tool call in words and never rewritten to fit; a branch git cannot keep beside the new name, such as one named `inf`, fails the start in words naming it.
+A written name git would refuse, one already taken, or one reserved for batches (`infinitary-batch/`) or legacy tasks (`fm/task-`), is refused at the tool call in words and never rewritten to fit; a branch git cannot keep beside the new name, such as one named `inf`, fails the start in words naming it.
 A computer that runs work makes the branch the home names, or answers the copy it already made on the branch it marks as the task's, and one from before names were sent makes `fm/task-<id>`; the home saves the branch the computer answers as the task's branch (`docs/helper.md`, "Its working copies").
 A task started before names came from the task keeps its `fm/task-<id>` branch.
 

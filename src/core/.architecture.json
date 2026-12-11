@@ -1489,11 +1489,6 @@
       "why": "keeps projects and cost limits"
     },
     {
-      "from": "workspace",
-      "to": "runbook files",
-      "why": "reads the naming runbook"
-    },
-    {
       "from": "pi",
       "to": "runbook files",
       "why": "reads the care guides"

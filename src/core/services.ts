@@ -276,8 +276,7 @@ export async function createServices(
     resourcesPath: host.app.resourcesDir,
     appPath: host.app.appDir,
   });
-  const namingRule = () => runbooks.naming();
-  const workspace = homeCopyKeeper(paths, namingRule, knownHosts, (repoDir, taskId) =>
+  const workspace = homeCopyKeeper(paths, knownHosts, (repoDir, taskId) =>
     branchWorkGoesInto(
       taskId ? tasks.get(taskId) : undefined,
       repos.list().find((repo) => resolve(repo.path) === resolve(repoDir)),
@@ -302,7 +301,6 @@ export async function createServices(
     host,
     paths,
     repos,
-    namingRule,
     push: (view) => emit("inf:forges", view),
     beforeAct,
   });
@@ -680,7 +678,6 @@ export async function createServices(
     placed,
     paths,
     workspace,
-    namingRule,
     runbooks,
     ticker,
     inbox,
@@ -752,7 +749,6 @@ export async function createServices(
     db,
     store: personalStore,
     repos,
-    namingRule,
     knowledge,
     skillsSourceDir: selfSourceDir,
     enabled: personalPanelsEnabled,

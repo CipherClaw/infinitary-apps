@@ -20,7 +20,6 @@ import { type EffectivePolicy, PolicyLocked, type PolicyLocks } from "@shared/ma
 import { runbookName } from "@shared/runbookWords";
 import {
   crewSectionsOf,
-  type NamingRule,
   type RunbookFacts,
   type RunbookManifest,
   type RunbookOffer,
@@ -141,10 +140,10 @@ export class Runbooks {
   /**
    * The last scan of the added and personal folders, with the added folders
    * it read, which the reads the core asks on its own answer from: the
-   * offers, the naming rule, the wakes, a card section and `list` with
+   * offers, the wakes, a card section and `list` with
    * `kept`. A scan walks every file of every runbook synchronously, and
    * those are asked on the core's main thread for every project list, every
-   * child's git environment, every feed line, every pull request read and
+   * feed line, every pull request read and
    * every story drawn, where a busy disk once held each walk for seconds.
    * Every other read scans afresh and keeps its scan, so a person's edit
    * reaches Settings and the crew's served guidance at once; the kept scan
@@ -873,11 +872,6 @@ export class Runbooks {
     }
   }
 
-  naming(): NamingRule | null {
-    return (
-      this.active(undefined, true).find((entry) => entry.manifest.naming)?.manifest.naming ?? null
-    );
-  }
   private path(entry: Entry, file: string): string {
     return contained(entry.dir, file);
   }

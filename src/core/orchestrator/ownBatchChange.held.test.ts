@@ -661,7 +661,7 @@ describe("a repair's answer to its project's held batch", () => {
     ]);
     expect(at.open()?.hold).toBeUndefined();
     expect(at.forge.batchHead).not.toBe(before);
-    expect(at.forge.batch?.title).toBe("chore: merge 4 approved changes");
+    expect(at.forge.batch?.title).toBe("merge 4 approved changes");
   });
 
   // Intent: INF-6910's defect, a bug being fixed: the repair read the held batch's checks with

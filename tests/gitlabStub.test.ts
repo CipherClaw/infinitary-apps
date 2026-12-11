@@ -25,7 +25,6 @@ import {
   startGitLabStub,
 } from "./e2e/gitlabStub";
 import { expectBytesEqual } from "./helpers/expectBytes";
-import { BUNDLED_NAMING } from "./helpers/namingRunbook";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -66,7 +65,7 @@ async function forgeOver(host: string, heads: Record<string, string>) {
   // The app's forge reads its active naming runbook's rule; this is the bundled one, on by default.
   const forge = new GitLabForge(
     { kind: "gitlab", host, owner, name, dir: "/r" },
-    { token: async () => GITLAB_STUB_KEY, apiBaseUrl: stub.url, namingRule: () => BUNDLED_NAMING },
+    { token: async () => GITLAB_STUB_KEY, apiBaseUrl: stub.url },
   );
   return { gitlab: stub, forge };
 }
@@ -813,7 +812,7 @@ describe("a saved story through the real GitLab forge and the stand-in", () => {
           iid: 1,
           sha: HEAD,
           squash: true,
-          message: `feat: carry the evidence\n\n${presentationCommitMessage({ whatChanged: at.draft.whatChanged, projectText: "Closes #24" }, BUNDLED_NAMING)}`,
+          message: `feat: carry the evidence\n\n${presentationCommitMessage({ whatChanged: at.draft.whatChanged })}`,
         },
       ]);
     } finally {

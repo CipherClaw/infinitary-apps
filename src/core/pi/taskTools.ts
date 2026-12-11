@@ -359,7 +359,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.moment ? { side_effect_moment: params.moment } : {}),
         ...(params.moment_tag?.trim() ? { side_effect_tag: params.moment_tag.trim() } : {}),
         ...(params.unsafe_data_reader ? { unsafe_data_reader: true } : {}),
-        ...(params.branch?.trim() ? { branch: params.branch.trim() } : {}),
+        ...(params.branch === undefined ? {} : { branch: params.branch }),
         ...(into && "into" in into && into.into ? { into: into.into } : {}),
       };
       const intent = parseSpawnIntent({

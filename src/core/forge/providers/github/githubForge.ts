@@ -4,9 +4,7 @@ import { settingFrom } from "@shared/envSettings";
 import { branchComparePage, forgePlace, GITHUB_COM, isGitHubEnterpriseCloud } from "@shared/forge";
 import { notSignedInText } from "@shared/forges";
 import type { PullReviewer } from "@shared/pullReview";
-import type { NamingRule } from "../../../../shared/runbooks";
 import { requestAbort } from "../../../session/requestLimit";
-import { requireNamed } from "../../../workspace/naming";
 import {
   type ApiProject,
   type ForgeApi,
@@ -111,8 +109,6 @@ export function githubGraphqlUrl(apiBase: string): string {
 }
 
 export type GitHubForgeOptions = {
-  /** The active naming runbook's rule, read at each use; absent or null, no naming runbook is on. */
-  namingRule?: () => NamingRule | null;
   /** The person's GitHub sign-in, read at call time; undefined = not signed in. */
   token: () => Promise<string | undefined>;
   /**
@@ -635,11 +631,7 @@ export class GitHubForge implements Forge {
       ...(way === "rebase"
         ? {}
         : {
-            commit_title: requireNamed(
-              change.title ?? "",
-              "pull request title",
-              this.options.namingRule?.() ?? null,
-            ),
+            commit_title: change.squashSubject ?? change.title ?? "",
             commit_message: change.squashMessage ?? change.body ?? "",
           }),
     };
@@ -1123,11 +1115,7 @@ export class GitHubForge implements Forge {
         merge_method: "squash",
         merge_action: "direct_merge",
         bypass_rules: true,
-        commit_title: requireNamed(
-          change.title ?? "",
-          "pull request title",
-          this.options.namingRule?.() ?? null,
-        ),
+        commit_title: change.squashSubject ?? change.title ?? "",
         commit_message: change.squashMessage ?? change.body ?? "",
       },
     );

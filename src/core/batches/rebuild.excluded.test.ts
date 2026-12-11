@@ -139,7 +139,6 @@ async function excluded(
     approved: (task, head) => approvals.get(task) === head,
     live: () => true,
     repos,
-    naming: () => null,
     story: async () => undefined,
     sentBack: () => {},
     addressMoved: () => {},

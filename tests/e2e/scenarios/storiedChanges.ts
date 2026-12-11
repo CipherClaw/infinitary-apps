@@ -37,6 +37,31 @@ export function storiedChanges(
     ({ body, isFirstmate, wantsStream, latestUserTail }) => {
       if (isFirstmate || !wantsStream) return undefined;
       const { results } = sinceLastUser(body);
+      const reconciliation =
+        /presentation (\d+) and recovery\.squash \{reading: "([0-9a-f]{64})"/.exec(latestUserTail);
+      if (reconciliation) {
+        if (!results.length)
+          return {
+            calls: [
+              {
+                name: "open_change",
+                args: {
+                  branch: STORIED_BRANCH,
+                  title: STORIED_STORY_TITLE,
+                  presentation: Number(reconciliation[1]),
+                  recovery: {
+                    squash: {
+                      reading: reconciliation[2]!,
+                      subject: STORIED_STORY_TITLE,
+                      body: `${STORIED_STORY.whatChanged.join("\n\n")}\n\nBREAKING CHANGE: the old reading is gone.`,
+                    },
+                  },
+                },
+              },
+            ],
+          };
+        return { text: "The squash carries the late release footer, not the review note." };
+      }
       if (
         latestUserTail.includes("your merge card's merge of") &&
         latestUserTail.includes("Nothing was merged")

@@ -1062,8 +1062,7 @@ The home's own working copies and each computer's that runs work go by the same 
   A copy on another computer that is kept is tried again the next time that computer is back, and a save the link cut off is no failed save: nothing is said, and the next contact tries again.
   An answer task's work is saved first like any other task's, and a superseded attempt's is saved even when all of it merged, so its stronger-model retry's brief names a kept ref that exists.
 - **An empty folder** a task left, such as one a failed `worktree add` leaves, holds nothing and is removed on either computer.
-- **The copy keeper** (`WorkspaceService`) is built on each computer by one function (`copyKeeper`, `src/core/workspace/copyKeeper.ts`) whose naming rule, known hosts, pool of warm copies and fetch timeout are each required.
-  A computer that runs work states no naming rule: the naming runbook lives at the home, and a commit made there is a kept save the home reads, never a change it publishes.
+- **The copy keeper** (`WorkspaceService`) is built on each computer by one function (`copyKeeper`, `src/core/workspace/copyKeeper.ts`) whose known hosts, pool of warm copies and fetch timeout are each required.
 - **The clone** of a project is one routine (`cloneProject`, `src/core/workspace/clone.ts`): it takes the default branch `origin` declares, every remote step bound by a timeout with no terminal prompt.
   The home's clone is git's own `git clone`, holding every branch and tag with its default branch checked out and tracking `origin`, bound by an hour; a computer that runs work's is bare and holds the default branch alone, bound by two minutes.
   An `origin` with no branch at all answers empty: the home seeds its first commit, as for a new project, on the branch `origin` names and already tracking it, and a computer that runs work refuses in words, "The project's origin holds no commits yet."

@@ -5,7 +5,7 @@ import {
 } from "./workspaceService";
 
 /** The settings every computer's copy keeper states, so none is left at a default by omission. */
-type Stated = "namingRule" | "knownHosts" | "pool" | "fetchTimeoutMs";
+type Stated = "knownHosts" | "pool" | "fetchTimeoutMs";
 
 export type CopyKeeperOptions = Omit<WorkspaceServiceOptions, Stated> &
   Required<Pick<WorkspaceServiceOptions, Stated>>;

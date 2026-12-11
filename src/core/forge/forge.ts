@@ -65,8 +65,10 @@ export type ForgeChange = {
   title?: string;
   /** A prerequisite publication remains a draft until final proof is reviewed. */
   draft?: boolean;
-  /** Host body, retained for legacy delivery and breaking-change footers. */
+  /** Host body, retained for legacy delivery and reconciliation. */
   body?: string;
+  /** An explicit commit subject can differ from the request title. */
+  squashSubject?: string;
   /** Plain text from the verified saved story, never its rendered description. */
   squashMessage?: string;
   /** The branch the change targets, where the host names one (INF-1873). */

@@ -175,6 +175,8 @@ export type DispatchOptions = {
  * `CrewCore`.
  */
 export class CrewStarts {
+  /** Starts on different computers can overlap before either has recorded its branch. */
+  private readonly startingBranches = new Map<string, string>();
   /** Dispatches running now, by task, so a sweep never starts the same row twice at once. */
   private readonly dispatching = new Map<string, Promise<boolean | undefined>>();
   /**
@@ -363,12 +365,15 @@ export class CrewStarts {
     title: string,
   ): TaskBranchStem {
     return {
-      stem: taskBranchStem({
-        id: taskId,
-        key: record?.key || taskId,
-        title: record?.title ?? title,
-        written: record?.shape?.branch,
-      }),
+      ...(record?.shape?.branch
+        ? { name: record.shape.branch }
+        : {
+            stem: taskBranchStem({
+              id: taskId,
+              key: record?.key || taskId,
+              title: record?.title ?? title,
+            }),
+          }),
       savedByAnother: (branch) =>
         this.core.options.tasks.starts.branchSavedByAnother(record?.repoId ?? null, branch, taskId),
     };
@@ -467,7 +472,24 @@ export class CrewStarts {
     let step: StartStep = "checks";
     // Whether the working copy begins at its branch_from source (the brief says so).
     let fromSource = false;
+    const exact =
+      !record?.branch && !live && !inPlace && !readerFolder ? record?.shape?.branch : undefined;
+    const claim = exact && `${spec.repoId ?? ""}\0${exact}`;
     try {
+      if (claim && exact) {
+        if (this.startingBranches.has(claim))
+          throw new Error(
+            `Another task is starting on ${exact}. Give this task another branch name.`,
+          );
+        if (
+          record?.shape?.into === exact ||
+          (spec.repoId && this.core.options.repos.get(spec.repoId)?.workingBranch === exact)
+        )
+          throw new Error(
+            `${exact} is the branch work goes into. Give this task another branch name.`,
+          );
+        this.startingBranches.set(claim, taskId);
+      }
       if (record && deliverableOf(record) === "change") {
         const pending = await this.core.options.prepareContribution?.(taskId);
         if (pending) throw new Error(pending);
@@ -992,6 +1014,8 @@ export class CrewStarts {
       // A review held for its sign-in is queued: nobody waits on it to fail.
       if (forge && spec.fresh) return { taskId, crewmate: "queued" };
       throw new StartFailure(reason ?? message, { cause: caught });
+    } finally {
+      if (claim && this.startingBranches.get(claim) === taskId) this.startingBranches.delete(claim);
     }
     this.lostAt.delete(taskId);
     this.spent.started(taskId);
