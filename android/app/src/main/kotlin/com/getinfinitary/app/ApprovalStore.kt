@@ -145,7 +145,7 @@ class KeystoreApprovalKeys(
             generate(alias, strong)
         } catch (_: StrongBoxUnavailableException) {
             // A phone can name StrongBox and still refuse a key there; the phone's trusted environment holds it instead.
-            generate(alias, false)
+            try { generate(alias, false) } catch (_: Exception) { throw PhoneError.Refused(ApprovalKey.unsupported) }
         } catch (_: Exception) {
             throw PhoneError.Refused(ApprovalKey.unsupported)
         }
