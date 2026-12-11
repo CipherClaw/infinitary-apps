@@ -572,7 +572,13 @@ export type TaskDelivery = {
    * (`check_change` rebuild, docs/forge.md "A rebuild on a new branch").
    * The move deletes neither branch; this names where the old work stays.
    */
-  formerBranches?: { branch: string; head?: string; at: number }[];
+  formerBranches?: {
+    branch: string;
+    head?: string;
+    at: number;
+    /** The last commit brought to this repository can differ from what was pushed. */
+    homeCopy?: { repoId: string | null; sha: string };
+  }[];
   /** The PR head the last CI read saw, or the assigned commit on an independent review task. */
   headSha?: string;
   /**

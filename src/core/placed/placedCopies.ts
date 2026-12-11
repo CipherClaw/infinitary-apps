@@ -1427,11 +1427,19 @@ export class PlacedCopies {
           throw new Error("The arriving branch is not the task’s assigned branch.");
         const old = await commitOf(repoDir, to);
         const owner = await taskOfBranch(repoDir, own);
-        // Older transfers kept the exact commit on the task but did not mark the local ref.
-        if ((owner && owner !== taskId) || (old && !owner && old !== record.shape?.home_copy?.sha))
+        // A rebuild can return to a formerly owned branch. Its pushed tip is not
+        // evidence of what the home received; only the receipt for this repository is.
+        const former = record.delivery?.formerBranches?.findLast(
+          (entry) => entry.branch === own,
+        )?.homeCopy;
+        const received =
+          record.shape?.home_copy?.sha ??
+          (former?.repoId === record.repoId ? former.sha : undefined);
+        if ((owner && owner !== taskId) || (old && !owner && old !== received))
           throw new Error(`The branch ${own} is taken in this project; nothing was replaced.`);
         if (old !== sha) {
           const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);
+          // i18n-exempt: Git’s porcelain output uses the literal field name branch in every locale.
           if (copies.split("\n").includes(`branch ${to}`))
             throw new Error(`The branch ${own} is checked out; nothing was replaced.`);
           await git(repoDir, ["update-ref", to, sha, old ?? ""]);

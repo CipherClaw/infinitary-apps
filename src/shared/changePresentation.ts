@@ -144,6 +144,7 @@ const squashText = z.strictObject({
     .min(1)
     .refine(
       (text) => !text.includes("\n") && !text.includes("\r"),
+      // i18n-exempt: this schema refusal goes to the agent preparing or reconciling commit text.
       "A commit subject is one line.",
     ),
   body: z.string(),

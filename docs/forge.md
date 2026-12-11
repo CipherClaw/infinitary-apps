@@ -764,7 +764,8 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
   GitHub names a repository listing's next page by repository id (`/repositories/{id}/...`); that answer's `nextPath` reads it, so the crewmate pages on without adding `page=N` itself (FI3-1546).
   File-level work belongs in git, not the API: `git fetch origin '+refs/pull/<n>/head:refs/remotes/pr/<n>'` brings a pull request's head into the working copy through the app's own sign-in.
   `refs/pull/*/head` brings them all, into refs that every working copy of the clone shares.
-  `git merge-tree --write-tree --merge-base=<base> <head> <other>` then replays a conflict between two of them with no API call. A squash commit on the default branch may have a different subject from the request title.
+  `git merge-tree --write-tree --merge-base=<base> <head> <other>` then replays a conflict between two of them with no API call.
+  A squash commit on the default branch may have a different subject from the request title.
 - **Verification workflow requests reuse the gateway.**
   A crewmate calls `github_write` with `POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` and GitHub's normal JSON body, such as `{"ref":"<workflow-branch>","inputs":{"suite":"full","ref":"<exact-source-commit>","task":"<task-key>","reason":"<why the Linux sweep is needed>"}}` for `source-journeys.yml`.
   This Linux-only route retains all twelve full-suite groups without Mac tests, signing or packaging; `suite: alone` remains the separate fresh-state pass.
@@ -1061,7 +1062,8 @@ The crew chooses its wording from the destination project's instructions; fork m
 A merge card's click, for the task's own change or a reviewed pull request, reads the merges the project allows where it lives right before anything is sent (`wayToSend`, `src/core/forge/mergeWays.ts`), and picks one (`changeMergeWay`): a squash where allowed, otherwise a rebase merge, then a merge commit.
 A project that allows none of them holds the merge with nothing sent, and the click's answer names the project's settings to change.
 `putIn` has no way of its own to fall back on: every caller passes the way it read, and GitHub and GitLab refuse one that was not read.
-The verified story supplies the fork’s squash text without renaming the contributor’s request. An edit to the contributor’s title, their description or the review story comment needs a new squash reconciliation; it rewrites none of them.
+The verified story supplies the fork’s squash text without renaming the contributor’s request.
+An edit to the contributor’s title, their description or the review story comment needs a new squash reconciliation; it rewrites none of them.
 The captain's click merges the reviewed version as its own pull request, under the crew's title, except where it joins the next batch ("An outside pull request in a batch"): another pull request named by number joins no batch.
 Fork stories carry their pull request number beside their branch in the ledger, so a fork using the task's branch name cannot share its story.
 A merge and its attachment receipts read that request's ledger explicitly, even when another change is selected.
@@ -2345,7 +2347,9 @@ It follows the card rules' picture-first default: a figure or picture of each ch
 It refuses a part with a question, field or button, since the merge card's only answer is the app's merge action, and a part that loads a font.
 Each picture or recording the part names by its path is checked and kept as a card body's are, saved among the story's media and named in the part by the story's own copy; the merge card names the card's copies instead.
 The saved part counts toward the story's 60,000-character limit, and a changed part is a new story revision.
-The pull request keeps the `whatChanged` bullets because a description cannot run the part. They also supply the default squash body when the author gives none. The part’s pictures are never uploaded.
+The pull request keeps the `whatChanged` bullets because a description cannot run the part.
+They also supply the default squash body when the author gives none.
+The part’s pictures are never uploaded.
 A crewmate that wants a drawing in the pull request adds a picture of it as a view.
 
 ### A section
@@ -2506,7 +2510,8 @@ A fork review's story comment keeps its opening marker, since it is how the host
 Replacement normalizes CRLF to LF, preserves the surrounding words, and refuses edits inside the region.
 The refusal returns the edited region as data: the crewmate shows it beside the saved story on a card, then passes that exact region as `recovery.replaceRegion` only after a republish choice.
 A story the host can no longer find, because too little of it is left unchanged, it appears twice or the description is empty, makes the whole current description the review text.
-After that exact-text-bound choice, the host removes only an older story's marker comments, preserves all existing prose (including the old story) and appends one restored generated section. Restoring that section does not reconcile the squash message with edited prose.
+After that exact-text-bound choice, the host removes only an older story's marker comments, preserves all existing prose (including the old story) and appends one restored generated section.
+Restoring that section does not reconcile the squash message with edited prose.
 A newer edit refuses the earlier choice; no ordinary raw body write through either `pulls/{number}` or `issues/{number}` bypasses this boundary.
 Neither GitHub nor GitLab supplies an atomic conditional description write, so the adapter rereads before and after writing; a simultaneous human edit can still race those reads.
 The read after a write compares only the generated region, the one text the app owns, so words a person adds around it, or template lines the host removes, do not make a confirmed write uncertain.
@@ -2601,7 +2606,8 @@ The merge card reads its committed version and retained files; a hosted merge co
 A local-only merge checks its committed branch and retained story again, without a forge read.
 An accepted repair, one its crewmate declared to leave the approved work as it was, republishes the unchanged story automatically at the repaired version after checks pass, without another upload or merge card.
 Approval follows the code, never the story's words (INF-3623, the captain: all non-code changes to the pull request keep the approval).
-A story the crewmate revised at the approved version keeps the captain’s click and the newest story supplies the squash. A person’s edit on the host keeps that approval but holds delivery until the agent reconciles the squash message; their public words stay untouched.
+A story the crewmate revised at the approved version keeps the captain’s click and the newest story supplies the squash.
+A person’s edit on the host keeps that approval but holds delivery until the agent reconciles the squash message; their public words stay untouched.
 An app-owned merge waits for the newest story to be published at the merging version.
 A change in line or in a batch takes a revised story's title and commit words in its place ("Batches of your own").
 The steps for the captain and the follow-up tasks stay the clicked card's until a new merge card shows others.

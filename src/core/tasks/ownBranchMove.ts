@@ -34,7 +34,14 @@ export function moveOwnBranch(writer: TaskWriter, id: string, move: OwnBranchMov
     writer.writeDeliveryRecords(id, {
       formerBranches: [
         ...(record.delivery?.formerBranches ?? []),
-        { branch: from, ...(move.formerHead ? { head: move.formerHead } : {}), at },
+        {
+          branch: from,
+          ...(move.formerHead ? { head: move.formerHead } : {}),
+          ...(record.deviceId && record.shape?.home_copy
+            ? { homeCopy: { repoId: record.repoId, sha: record.shape.home_copy.sha } }
+            : {}),
+          at,
+        },
       ],
       presentation: undefined,
       presentations: ledgers.length > 0 ? ledgers : undefined,

@@ -93,6 +93,7 @@ export function branchNameRefusal(name: string): string | undefined {
   const refused = gitRefusal(name);
   if (refused) return `The branch name "${name}" ${refused}; git takes no such branch name.`;
   if (name.startsWith(TASK_BRANCH_PREFIX))
+    // i18n-exempt: the agent receives this refusal when filing a branch or declaring a rebuild.
     return `The branch name "${name}" starts with ${TASK_BRANCH_PREFIX}, which the app keeps for existing tasks.`;
   if (name === BATCH_BRANCH_PREFIX.slice(0, -1) || name.startsWith(BATCH_BRANCH_PREFIX))
     return `The branch name "${name}" starts with ${BATCH_BRANCH_PREFIX}, which the app keeps for its batches.`;
