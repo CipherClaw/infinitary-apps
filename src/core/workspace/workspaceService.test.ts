@@ -1475,10 +1475,10 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
 
     const result = await workspace.landTaskWork(task);
     expect(result.mode).toBe("merge");
-    const log = await git(task.repoDir, ["log", "--oneline", "-3"]);
-    expect(log).toContain("chore: integrate task work");
-    expect(log).toContain("feat: branch work");
-    expect(log).toContain("chore: mainline moved");
+    const subjects = (await git(task.repoDir, ["log", "--format=%s", "-3"])).split("\n");
+    expect(subjects[0]).toBe("integrate task work");
+    expect(subjects).toContain("feat: branch work");
+    expect(subjects).toContain("chore: mainline moved");
   });
 
   it("refuses a conflict and leaves the repo exactly as found", async () => {
@@ -1635,7 +1635,7 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
 
       expect(await workspace.landTaskWork(task)).toEqual({ mode: "merge", into: "main" });
       expect(await git(task.repoDir, ["log", "-1", "--format=%s", "main"])).toBe(
-        "chore: integrate task work",
+        "integrate task work",
       );
       expect(await git(task.repoDir, ["log", "-1", "--format=%P", "main"])).toBe(
         `${moved} ${head}`,

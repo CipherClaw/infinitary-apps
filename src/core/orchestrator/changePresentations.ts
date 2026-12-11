@@ -713,7 +713,11 @@ export class ChangePresentations {
           : {}),
       ...(story.version === 2 || !fresh ? { title } : {}),
       ...(fresh && (forge.storyInComment || story.version === 1)
-        ? { observedTitle: observed ? observed.observedTitle : changeTitle(forge.kind, fresh) }
+        ? {
+            observedTitle: observed
+              ? (observed.observedTitle ?? (forge.storyInComment ? undefined : observed.title))
+              : changeTitle(forge.kind, fresh),
+          }
         : {}),
       ...(fresh?.contributorDescriptionHash
         ? {
