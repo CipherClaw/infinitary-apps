@@ -668,8 +668,10 @@ public enum PhoneMessages {
     public static func `cardBrowserActualSize`() -> String { PhoneWords.format("cardBrowserActualSize", []) }
     public static func `cardBrowserAddress`() -> String { PhoneWords.format("cardBrowserAddress", []) }
     public static func `cardBrowserAddressFailed`() -> String { PhoneWords.format("cardBrowserAddressFailed", []) }
+    public static func `cardBrowserAddressHttpLocked`(`site`: String) -> String { PhoneWords.format("cardBrowserAddressHttpLocked", [`site`]) }
     public static func `cardBrowserAddressListener`(`site`: String) -> String { PhoneWords.format("cardBrowserAddressListener", [`site`]) }
     public static func `cardBrowserAddressNoHttps`(`site`: String) -> String { PhoneWords.format("cardBrowserAddressNoHttps", [`site`]) }
+    public static func `cardBrowserAddressPolicy`(`site`: String) -> String { PhoneWords.format("cardBrowserAddressPolicy", [`site`]) }
     public static func `cardBrowserAddressPrivate`(`site`: String) -> String { PhoneWords.format("cardBrowserAddressPrivate", [`site`]) }
     public static func `cardBrowserAddressUpdate`() -> String { PhoneWords.format("cardBrowserAddressUpdate", []) }
     public static func `cardBrowserAddressWords`() -> String { PhoneWords.format("cardBrowserAddressWords", []) }
@@ -679,6 +681,7 @@ public enum PhoneMessages {
     public static func `cardBrowserBlockedInsecureHeld`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedInsecureHeld", [`site`]) }
     public static func `cardBrowserBlockedLocal`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedLocal", [`site`]) }
     public static func `cardBrowserBlockedLocalHeld`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedLocalHeld", [`site`]) }
+    public static func `cardBrowserBlockedPolicy`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedPolicy", [`site`]) }
     public static func `cardBrowserBlockedPrivate`(`site`: String) -> String { PhoneWords.format("cardBrowserBlockedPrivate", [`site`]) }
     public static func `cardBrowserControlName`(`action`: String, `holder`: String) -> String { PhoneWords.format("cardBrowserControlName", [`action`, `holder`]) }
     public static func `cardBrowserCopyAddress`() -> String { PhoneWords.format("cardBrowserCopyAddress", []) }
@@ -5769,9 +5772,19 @@ public enum PhoneMessages {
     public static func `settingsPolicyAutoReviewOverLimit`() -> String { PhoneWords.format("settingsPolicyAutoReviewOverLimit", []) }
     public static func `settingsPolicyAutoReviewRules`(`allow`: String, `environment`: String, `hardDeny`: String, `softDeny`: String) -> String { PhoneWords.format("settingsPolicyAutoReviewRules", [`allow`, `environment`, `hardDeny`, `softDeny`]) }
     public static func `settingsPolicyBrowser`() -> String { PhoneWords.format("settingsPolicyBrowser", []) }
+    public static func `settingsPolicyBrowserAllowed`() -> String { PhoneWords.format("settingsPolicyBrowserAllowed", []) }
+    public static func `settingsPolicyBrowserBlocked`() -> String { PhoneWords.format("settingsPolicyBrowserBlocked", []) }
+    public static func `settingsPolicyBrowserDownloads`() -> String { PhoneWords.format("settingsPolicyBrowserDownloads", []) }
+    public static func `settingsPolicyBrowserDownloadsOff`() -> String { PhoneWords.format("settingsPolicyBrowserDownloadsOff", []) }
     public static func `settingsPolicyBrowserEngine`() -> String { PhoneWords.format("settingsPolicyBrowserEngine", []) }
     public static func `settingsPolicyBrowserEngineOff`() -> String { PhoneWords.format("settingsPolicyBrowserEngineOff", []) }
     public static func `settingsPolicyBrowserEngineOffBrowserOff`() -> String { PhoneWords.format("settingsPolicyBrowserEngineOffBrowserOff", []) }
+    public static func `settingsPolicyBrowserHeaders`() -> String { PhoneWords.format("settingsPolicyBrowserHeaders", []) }
+    public static func `settingsPolicyBrowserHeadersAdded`(`name`: String, `sites`: String) -> String { PhoneWords.format("settingsPolicyBrowserHeadersAdded", [`name`, `sites`]) }
+    public static func `settingsPolicyBrowserHeadersClash`(`name`: String, `sites`: String) -> String { PhoneWords.format("settingsPolicyBrowserHeadersClash", [`name`, `sites`]) }
+    public static func `settingsPolicyBrowserHeadersNone`() -> String { PhoneWords.format("settingsPolicyBrowserHeadersNone", []) }
+    public static func `settingsPolicyBrowserHttp`() -> String { PhoneWords.format("settingsPolicyBrowserHttp", []) }
+    public static func `settingsPolicyBrowserHttpOff`() -> String { PhoneWords.format("settingsPolicyBrowserHttpOff", []) }
     public static func `settingsPolicyBrowserOff`() -> String { PhoneWords.format("settingsPolicyBrowserOff", []) }
     public static func `settingsPolicyDiagnostics`() -> String { PhoneWords.format("settingsPolicyDiagnostics", []) }
     public static func `settingsPolicyDiagnosticsOff`() -> String { PhoneWords.format("settingsPolicyDiagnosticsOff", []) }
@@ -8191,8 +8204,10 @@ extension PhoneWords {
         "cardBrowserActualSize": [],
         "cardBrowserAddress": [],
         "cardBrowserAddressFailed": [],
+        "cardBrowserAddressHttpLocked": ["site"],
         "cardBrowserAddressListener": ["site"],
         "cardBrowserAddressNoHttps": ["site"],
+        "cardBrowserAddressPolicy": ["site"],
         "cardBrowserAddressPrivate": ["site"],
         "cardBrowserAddressUpdate": [],
         "cardBrowserAddressWords": [],
@@ -8202,6 +8217,7 @@ extension PhoneWords {
         "cardBrowserBlockedInsecureHeld": ["site"],
         "cardBrowserBlockedLocal": ["site"],
         "cardBrowserBlockedLocalHeld": ["site"],
+        "cardBrowserBlockedPolicy": ["site"],
         "cardBrowserBlockedPrivate": ["site"],
         "cardBrowserControlName": ["action", "holder"],
         "cardBrowserCopyAddress": [],
@@ -13292,9 +13308,19 @@ extension PhoneWords {
         "settingsPolicyAutoReviewOverLimit": [],
         "settingsPolicyAutoReviewRules": ["allow", "environment", "hardDeny", "softDeny"],
         "settingsPolicyBrowser": [],
+        "settingsPolicyBrowserAllowed": [],
+        "settingsPolicyBrowserBlocked": [],
+        "settingsPolicyBrowserDownloads": [],
+        "settingsPolicyBrowserDownloadsOff": [],
         "settingsPolicyBrowserEngine": [],
         "settingsPolicyBrowserEngineOff": [],
         "settingsPolicyBrowserEngineOffBrowserOff": [],
+        "settingsPolicyBrowserHeaders": [],
+        "settingsPolicyBrowserHeadersAdded": ["name", "sites"],
+        "settingsPolicyBrowserHeadersClash": ["name", "sites"],
+        "settingsPolicyBrowserHeadersNone": [],
+        "settingsPolicyBrowserHttp": [],
+        "settingsPolicyBrowserHttpOff": [],
         "settingsPolicyBrowserOff": [],
         "settingsPolicyDiagnostics": [],
         "settingsPolicyDiagnosticsOff": [],

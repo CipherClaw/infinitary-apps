@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { headerRuleItemSchema } from "./browserRules";
 import { HOOK_COMMAND_MAX } from "./hooks";
 import * as m from "./i18n/messages.generated";
 import { mcpServerItemSchema, mcpToolsItemSchema, policyEntryText } from "./mcpPolicy";
@@ -9,6 +10,7 @@ import {
   someRemoteAllowed,
 } from "./remoteAccess";
 import { runbookIdSchema } from "./runbooks";
+import { parseUrlFilter } from "./urlFilters";
 
 /**
  * An administrator's policy for Infinitary on one computer
@@ -27,6 +29,10 @@ import { runbookIdSchema } from "./runbooks";
  *   names the key has a pattern matching it; no limit while none names it,
  *   and an unreadable source adds a list that matches nothing;
  * - `block`: a list of what is blocked, holding what any source lists;
+ * - `records`: a list of rules that each add something, such as a header,
+ *   holding what any source lists, as a block list does; a source writes
+ *   each rule as an object or as its JSON text, and one this version cannot
+ *   read makes its source unreadable, since leaving it out would loosen it;
  * - `lists`: named lists of rules a reviewer reads, each holding what any
  *   source lists in it, as a block list does;
  * - `choice`: one of `choices`, strictest first, holding the strictest any
@@ -48,7 +54,7 @@ import { runbookIdSchema } from "./runbooks";
  */
 export type PolicyKeyRule =
   | { readonly kind: "switch" }
-  | { readonly kind: "allow" | "locks"; readonly item: z.ZodType<string> }
+  | { readonly kind: "allow" | "records" | "locks"; readonly item: z.ZodType<string> }
   | {
       readonly kind: "block" | "match";
       readonly item: z.ZodType<string>;
@@ -62,6 +68,11 @@ export type PolicyKeyRule =
   | { readonly kind: "choice"; readonly choices: readonly [string, ...string[]] }
   | { readonly kind: "hooks" };
 export type PolicyRules = Readonly<Record<string, PolicyKeyRule>>;
+
+/** An address filter this version reads (`urlFilters.ts`); another is listed and matches nothing. */
+const urlFilterItem: z.ZodType<string> = z
+  .string()
+  .refine((entry) => parseUrlFilter(entry) !== undefined);
 
 /**
  * Every key this version applies, with its kind beside it; any other key a
@@ -79,8 +90,13 @@ export const POLICY_KEY_RULES = {
   disableClaudePluginSkills: { kind: "switch" },
   disableRepositorySkills: { kind: "switch" },
   disableBuiltInBrowserEngine: { kind: "switch" },
+  disableBrowserDownloads: { kind: "switch" },
+  disableBrowserHttpOverride: { kind: "switch" },
   allowedApprovalModes: { kind: "allow", item: z.enum(["full", "auto", "ask"]) },
   allowRemoteAccess: { kind: "allow", item: remoteKindSchema },
+  browserAllowedUrls: { kind: "allow", item: urlFilterItem },
+  browserBlockedUrls: { kind: "block", item: urlFilterItem },
+  browserRequestHeaders: { kind: "records", item: headerRuleItemSchema },
   autoReview: {
     kind: "lists",
     lists: ["environment", "allow", "soft_deny", "hard_deny"],
@@ -581,7 +597,7 @@ function strictestValue(
     }
     return Object.fromEntries(Object.entries(locks).sort(([a], [b]) => (a < b ? -1 : 1)));
   }
-  if (rule.kind === "block")
+  if (rule.kind === "block" || rule.kind === "records")
     return settled(values.flatMap((value) => (isTextList(value) ? value : [])));
   if (values.includes(UNREADABLE)) return [];
   let allowed: string[] | null = null;
@@ -760,6 +776,16 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
       return m.settingsPolicyRepositorySkills();
     case "disableBuiltInBrowserEngine":
       return m.settingsPolicyBrowserEngine();
+    case "disableBrowserDownloads":
+      return m.settingsPolicyBrowserDownloads();
+    case "disableBrowserHttpOverride":
+      return m.settingsPolicyBrowserHttp();
+    case "browserBlockedUrls":
+      return m.settingsPolicyBrowserBlocked();
+    case "browserAllowedUrls":
+      return m.settingsPolicyBrowserAllowed();
+    case "browserRequestHeaders":
+      return m.settingsPolicyBrowserHeaders();
     case "allowedApprovalModes":
       return m.settingsCrewActions();
     case "allowRemoteAccess":

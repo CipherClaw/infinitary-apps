@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { AuditBody, AuditEvent } from "@shared/auditEvents";
+import { browserRulesOf, NO_BROWSER_RULES } from "@shared/browserRules";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import type { TaskBrowserCommandResult } from "@shared/taskBrowser";
 import { workRequests } from "@shared/work";
@@ -181,6 +182,12 @@ export class ComputerBrowsers {
       max: taskBrowserLimit(options.size ?? thisComputerSize()),
       disabled,
       installedOnly: (task) => this.installedOnly(task),
+      // The organization's browser rules follow the computer that runs work:
+      // its own effective policy, never its home's (docs/managed-policy.md).
+      rules: () => {
+        const policy = options.policy?.current().effective;
+        return policy ? browserRulesOf(policy) : NO_BROWSER_RULES;
+      },
       evidenceDir: options.evidenceDir,
       ...(options.workingCopy ? { workingCopy: options.workingCopy } : {}),
       ...(options.lookup ? { lookup: options.lookup } : {}),

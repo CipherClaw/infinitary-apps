@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { PROTOCOL_VERSION } from "@shared/ipc";
+import { NO_POLICY } from "@shared/managedPolicy";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { workRequests } from "@shared/work";
 import { afterEach, describe, expect, it } from "vitest";
@@ -451,5 +452,40 @@ describe("a work computer's browser under the home's policy key (docs/task-brows
   it("asks an older home nothing, since it has no such key", async () => {
     const there = await computerThere({ changes: [], key: true, answers: true });
     expect(await there.open()).toBeUndefined();
+  });
+});
+
+// The approved plan's part "browser-native rules": the organization's
+// browser rules follow the computer that runs work, so a browser there
+// reads that computer's own effective policy, never its home's.
+describe("a work computer's browser under its own browser rules", () => {
+  it("refuses what its own policy blocks", async () => {
+    const dir = scratchDir("infinitary-work-rules-");
+    const effective = { ...NO_POLICY, browserBlockedUrls: ["example.com/admin"] };
+    const computer = await ComputerBrowsers.open({
+      host: { open: async (input) => new FakePage(input) },
+      policy: {
+        current: () => ({ sources: [], effective }) as never,
+        subscribe: () => () => {},
+      },
+      spawner: {
+        spawn: () => {
+          throw new Error("No command runs on this computer here.");
+        },
+      },
+      binDir: join(dir, "bin"),
+      version: "9.9.9-test",
+      keysDir: join(dir, "task-channel"),
+      evidenceDir: (task) => join(dir, task, "evidence"),
+      tell: async () => ({ sites: [] }),
+      ask: async () => undefined,
+      log: () => undefined,
+    });
+    opened.push(computer);
+    const browser = computer.browsers.forTask("t1");
+    expect((await browser.navigate({ url: "https://example.com/admin" })).text).toContain(
+      "Your organization blocks example.com/admin",
+    );
+    expect((await browser.navigate({ url: "https://example.com/docs" })).text).toContain("Opened");
   });
 });

@@ -140,6 +140,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // The yes at a computer (docs/managed-policy.md, "A yes on this computer"):
   // its asks wait in its own process and its file, and its door reads one
   // small request at a time from this computer's own window and commands.
+  // Each address filter read once (docs/managed-policy.md, "The crew's browser").
+  "src/shared/urlFilters.ts": {
+    PARSED_MAX: physical(
+      "past 4,096 distinct entries the cache starts again empty and entries are read again as asked; nothing is refused",
+    ),
+  },
   "src/shared/localYes.ts": {
     LOCAL_YES_ASKS_MAX: physical(
       "an order past 32 waiting asks is refused as Not now, not asked; the person answers or ends what waits, and a task refused that way waits in the backlog for the captain's Start, as after Not now",

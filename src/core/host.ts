@@ -339,7 +339,14 @@ export type HostBrowserOpen = HostPageEvents & {
    * that its top-level move reached go through, and no other's
    * (docs/task-browser.md, "Where a page may go").
    */
-  allow: (request: { url: string; topLevel: boolean; page?: string }) => boolean;
+  allow: (request: { url: string; topLevel: boolean; frame?: boolean; page?: string }) => boolean;
+  /**
+   * The headers the organization adds to a request to `url` before it
+   * leaves (`browserRequestHeaders`, docs/task-browser.md, "An
+   * organization's rules"), each replacing a header of the same name the
+   * page set; none when absent.
+   */
+  headers?: (url: string) => readonly { name: string; value: string }[];
   proxy: HostBrowserProxy;
   onRefused: (refusal: HostBrowserRefusal) => void;
   /**

@@ -1,4 +1,5 @@
 import { allowedApprovalModes, autoReviewOverLimit } from "@shared/approvalMode";
+import { headerClashes, headerRuleOf } from "@shared/browserRules";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { EffectivePolicy } from "@shared/managedPolicy";
@@ -74,7 +75,9 @@ export type PolicyKeyWords<R extends PolicyKeyRule> = R extends { kind: "switch"
       ? { title: () => string; name: (choice: string) => string; means: (choice: string) => string }
       : R extends { kind: "locks" }
         ? { title: () => string; locks: (locks: PolicyLocks) => string }
-        : { title: () => string; describe?: (effective: Record<string, unknown>) => string };
+        : R extends { kind: "records" }
+          ? { title: () => string; describe: (effective: Record<string, unknown>) => string }
+          : { title: () => string; describe?: (effective: Record<string, unknown>) => string };
 
 /**
  * What the runbooks key keeps on and off, by each runbook's name, and the
@@ -148,6 +151,20 @@ export const keyWords = (
         ? m.settingsPolicyBrowserEngineOffBrowserOff()
         : m.settingsPolicyBrowserEngineOff(),
   },
+  disableBrowserDownloads: {
+    title: m.settingsPolicyBrowserDownloads,
+    off: m.settingsPolicyBrowserDownloadsOff,
+  },
+  disableBrowserHttpOverride: {
+    title: m.settingsPolicyBrowserHttp,
+    off: m.settingsPolicyBrowserHttpOff,
+  },
+  browserAllowedUrls: { title: m.settingsPolicyBrowserAllowed },
+  browserBlockedUrls: { title: m.settingsPolicyBrowserBlocked },
+  browserRequestHeaders: {
+    title: m.settingsPolicyBrowserHeaders,
+    describe: (effective) => headerWords((effective as EffectivePolicy).browserRequestHeaders),
+  },
   allowedApprovalModes: {
     title: m.settingsCrewActions,
     // What the crew may run under, an unreadable source and review rules past their caps counted.
@@ -213,6 +230,23 @@ function mcpServersWords(lists: readonly (readonly string[])[]): string {
   return lists.length === 1
     ? m.settingsPolicyListAllowedOnly({ items })
     : m.settingsPolicyMcpServersEvery({ items });
+}
+
+/**
+ * What the header rules add, each header by its name and the sites it goes
+ * to, then each header two rules give different values on one site, whose
+ * sites the browser refuses to open.
+ */
+function headerWords(items: readonly string[]): string {
+  const rules = items.flatMap((text) => headerRuleOf(text) ?? []);
+  if (rules.length === 0) return m.settingsPolicyBrowserHeadersNone();
+  const added = rules.map((rule) =>
+    m.settingsPolicyBrowserHeadersAdded({ name: rule.name, sites: rule.urls.join(", ") }),
+  );
+  const clashes = headerClashes(rules).map((clash) =>
+    m.settingsPolicyBrowserHeadersClash({ name: clash.name, sites: clash.urls.join(", ") }),
+  );
+  return [...added, ...clashes].join(" ");
 }
 
 /** What a list comes to, in words: what it allows only, that it allows nothing, or what it blocks. */
@@ -289,7 +323,10 @@ export function PolicyKeyRows<T extends PolicyRules>({
                 ? keyWords.means?.(typeof value === "string" ? value : "")
                 : rule.kind === "locks"
                   ? keyWords.locks?.(isLockMap(value) ? value : {})
-                  : rule.kind === "lists" || rule.kind === "hooks" || rule.kind === "match"
+                  : rule.kind === "lists" ||
+                      rule.kind === "hooks" ||
+                      rule.kind === "match" ||
+                      rule.kind === "records"
                     ? null
                     : listWords(rule.kind, Array.isArray(value) ? value : [])
         }

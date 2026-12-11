@@ -48,6 +48,13 @@ export type TaskBrowsersOptions = {
    * as on.
    */
   installedOnly?: (taskId: string) => boolean | Promise<boolean>;
+  /**
+   * The organization's rules for the crew's browser on this computer
+   * (docs/task-browser.md, "An organization's rules"): its own effective
+   * policy, read as each page, request, header and download is decided, so a
+   * change applies at once. None when absent.
+   */
+  rules?: () => import("@shared/browserRules").BrowserRules;
   /** Where a task's pictures go: its evidence folder, outside the working copy. */
   evidenceDir: (taskId: string) => string;
   /**
