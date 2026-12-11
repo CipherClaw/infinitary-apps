@@ -1150,11 +1150,10 @@ export class WorkspaceService {
    * and leaves the project exactly as found.
    */
   async landTaskWork(
-    workspace: TaskWorkspace,
+    workspace: TaskWorkspace & { authored?: { head: string; subject: string; body: string } },
     beforeDispatch?: (head?: string) => string | undefined,
-    authored?: { head: string; subject: string; body: string },
   ): Promise<{ mode: "fast-forward" | "merge"; into: string }> {
-    const { repoDir, branch } = workspace;
+    const { repoDir, branch, authored } = workspace;
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
       () => "",

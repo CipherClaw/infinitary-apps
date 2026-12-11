@@ -62,7 +62,6 @@ async function forgeOver(host: string, heads: Record<string, string>) {
     GITLAB_STUB_PROJECT.slice(0, GITLAB_STUB_PROJECT.lastIndexOf("/")),
     GITLAB_STUB_PROJECT.slice(GITLAB_STUB_PROJECT.lastIndexOf("/") + 1),
   ];
-  // The app's forge reads its active naming runbook's rule; this is the bundled one, on by default.
   const forge = new GitLabForge(
     { kind: "gitlab", host, owner, name, dir: "/r" },
     { token: async () => GITLAB_STUB_KEY, apiBaseUrl: stub.url },

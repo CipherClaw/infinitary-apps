@@ -561,7 +561,7 @@ export class GitLabForge implements Forge {
     return ready;
   }
 
-  async pull(number: number): Promise<ForgePull> {
+  async pull(number: number, options?: { description: true }): Promise<ForgePull> {
     const request = await this.mergeRequest(number);
     const merged = request.state === "merged";
     const mergedSha = request.merge_commit_sha ?? request.squash_commit_sha;
@@ -597,6 +597,7 @@ export class GitLabForge implements Forge {
       base: request.target_branch,
       ...(request.source_branch ? { branch: request.source_branch } : {}),
       ...(request.title ? { title: request.title } : {}),
+      ...(options?.description ? { description: request.description ?? "" } : {}),
       ...(request.source_project_id !== undefined && request.target_project_id !== undefined
         ? {
             headRepo: sameProject(request)

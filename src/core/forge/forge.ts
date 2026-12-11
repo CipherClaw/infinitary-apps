@@ -67,6 +67,8 @@ export type ForgeChange = {
   draft?: boolean;
   /** Host body, retained for legacy delivery and reconciliation. */
   body?: string;
+  /** A fork review publishes in a comment; the contributor’s own description is a separate reading. */
+  contributorDescriptionHash?: string;
   /** An explicit commit subject can differ from the request title. */
   squashSubject?: string;
   /** Plain text from the verified saved story, never its rendered description. */
@@ -197,6 +199,8 @@ export type ForgePull = {
   base: string;
   branch?: string;
   title?: string;
+  /** Only requested by the fork story reader; ordinary status reads carry no description. */
+  description?: string;
   /**
    * The source repository (`owner/name`, or GitLab's immutable project identity). Absent when
    * the host did not say, which a referenced merge treats as unproven.
@@ -602,7 +606,7 @@ export interface Forge {
    * now: the pinned read a kept merge approval runs on. Absent on a kind
    * with no pull requests.
    */
-  pull?(number: number): Promise<ForgePull>;
+  pull?(number: number, options?: { description: true }): Promise<ForgePull>;
   /**
    * The pull request's comments, line comments and reviews changed at or
    * after `since` (the host's own time), or every one without it (docs/forge.md,

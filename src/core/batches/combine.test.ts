@@ -33,7 +33,7 @@ vi.setConfig({ testTimeout: 10_000 });
 
 // Intent: the captain's approved plan for batches of their own, piece 1: the app combines
 // the whole line at home, in approval order, onto the freshly fetched default branch, one
-// commit per change with the change's checked title as its subject; a change that does
+// commit per change with the authored squash subject; a change that does
 // not combine is left out and the rest go on; each member's receipt names its own commit.
 
 const EXPORT = {

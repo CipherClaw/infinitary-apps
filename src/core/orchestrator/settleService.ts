@@ -354,9 +354,9 @@ export class SettleService {
           cwd: record.worktreeDir,
           branch: record.branch,
           repoDir,
+          ...(authored ? { authored } : {}),
         },
         beforeDispatch,
-        authored,
       );
       this.host.broadcastEvent({ type: "task_landed", taskId, title: record.title, mode });
       // A question still open on the task keeps it open past the merge (INF-2525).

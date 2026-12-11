@@ -393,6 +393,8 @@ export type PresentationPublication = {
   title?: string;
   /** A contributor or legacy request can keep a native title the app never wrote. */
   observedTitle?: string;
+  /** The fork description observed alongside the separately published review comment. */
+  contributorDescriptionHash?: string;
   /** A deliberate opening retry was requested after a read found no open PR. */
   retryOpening?: true;
   number?: number;

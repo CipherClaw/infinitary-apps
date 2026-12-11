@@ -1672,6 +1672,10 @@ describe("shared story delivery boundaries", () => {
       const publication = {
         ...own.published,
         number: 151,
+        observedTitle: "Fix typo",
+        contributorDescriptionHash: createHash("sha256")
+          .update("Correct the meter label.")
+          .digest("hex"),
         region,
         regionHash: createHash("sha256").update(region).digest("hex"),
         contentHash: presentationContentHash(story),
@@ -1682,6 +1686,7 @@ describe("shared story delivery boundaries", () => {
         headSha: original,
         base: "main",
         title: "Fix typo",
+        description: "Correct the meter label.",
         headRepo: "contributor/y",
         headRepoId: 99,
         state: "open",
@@ -1741,6 +1746,12 @@ describe("shared story delivery boundaries", () => {
       expect(at.tasks.get(task.id)?.delivery?.checkTarget?.id).toBe(review.id);
       const putIn = vi.spyOn(at.forge, "putIn");
       at.tasks.delivery.selectOwnChange(task.id, { number: 23, headSha: original, base: "main" });
+      fork.description = "BREAKING CHANGE: rename the meter field.";
+      const changed = await at.service.reviews.mergeReview(task.id, review.id);
+      expect(changed.ok).toBe(false);
+      expect(changed.text).toContain("Reconcile the squash");
+      expect(putIn).not.toHaveBeenCalled();
+      fork.description = "Correct the meter label.";
       const outcome = await at.service.reviews.mergeReview(task.id, review.id);
       expect(outcome.ok, outcome.text).toBe(true);
       expect(putIn).toHaveBeenCalledWith(

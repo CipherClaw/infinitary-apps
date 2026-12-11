@@ -1061,7 +1061,7 @@ The crew chooses its wording from the destination project's instructions; fork m
 A merge card's click, for the task's own change or a reviewed pull request, reads the merges the project allows where it lives right before anything is sent (`wayToSend`, `src/core/forge/mergeWays.ts`), and picks one (`changeMergeWay`): a squash where allowed, otherwise a rebase merge, then a merge commit.
 A project that allows none of them holds the merge with nothing sent, and the click's answer names the project's settings to change.
 `putIn` has no way of its own to fall back on: every caller passes the way it read, and GitHub and GitLab refuse one that was not read.
-The verified story supplies the fork's squash commit title, summary and breaking-change footer, without renaming the contributor's request.
+The verified story supplies the fork’s squash text without renaming the contributor’s request. An edit to the contributor’s title, their description or the review story comment needs a new squash reconciliation; it rewrites none of them.
 The captain's click merges the reviewed version as its own pull request, under the crew's title, except where it joins the next batch ("An outside pull request in a batch"): another pull request named by number joins no batch.
 Fork stories carry their pull request number beside their branch in the ledger, so a fork using the task's branch name cannot share its story.
 A merge and its attachment receipts read that request's ledger explicitly, even when another change is selected.

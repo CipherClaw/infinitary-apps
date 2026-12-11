@@ -7,7 +7,13 @@ import { type ForgeChange, presentationLines } from "../forge";
 export function squashReading(change: ForgeChange, title = change.title): string {
   return createHash("sha256")
     .update(
-      JSON.stringify([change.number, change.headSha, title, presentationLines(change.body ?? "")]),
+      JSON.stringify([
+        change.number,
+        change.headSha,
+        title,
+        presentationLines(change.body ?? ""),
+        ...(change.contributorDescriptionHash ? [change.contributorDescriptionHash] : []),
+      ]),
     )
     .digest("hex");
 }
@@ -31,6 +37,7 @@ export function publishedSquash(
     approved?.revision === story.revision && approved.reading === reading
       ? approved
       : (expectedTitle === undefined || publicTitle === expectedTitle) &&
+          record.published?.contributorDescriptionHash === change.contributorDescriptionHash &&
           presentationLines(change.body ?? "") === presentationLines(expected)
         ? story.squash
         : undefined;

@@ -847,7 +847,7 @@ export class GitHubForge implements Forge {
     return { ...changeOf(pull, change.branch), draft: false };
   }
 
-  async pull(number: number): Promise<ForgePull> {
+  async pull(number: number, options?: { description: true }): Promise<ForgePull> {
     const pull = (await this.request("GET", `${this.repoPath()}/pulls/${number}`)) as PullStateJson;
     const merged = pull.merged === true;
     const headRepo = pull.head.repo?.full_name;
@@ -878,6 +878,7 @@ export class GitHubForge implements Forge {
       base: pull.base.ref,
       ...(pull.head.ref ? { branch: pull.head.ref } : {}),
       ...(pull.title ? { title: pull.title } : {}),
+      ...(options?.description ? { description: pull.body ?? "" } : {}),
       ...(headRepo ? { headRepo } : {}),
       ...(pull.head.repo?.id !== undefined ? { headRepoId: pull.head.repo.id } : {}),
       readiness,

@@ -52,10 +52,9 @@ describe("instruction-only names (issue #755)", () => {
     await git(task.cwd, ["commit", "--allow-empty", "-m", "plain incoming subject"]);
     await git(dir, ["commit", "--allow-empty", "-m", "fix: other work"]);
     const head = await git(task.cwd, ["rev-parse", "HEAD"]);
-    await workspace.landTaskWork(task, undefined, {
-      head,
-      subject: "APP-42 Restore login",
-      body: "Refs: APP-42",
+    await workspace.landTaskWork({
+      ...task,
+      authored: { head, subject: "APP-42 Restore login", body: "Refs: APP-42" },
     });
     expect(await git(dir, ["log", "-1", "--format=%B"])).toBe(
       "APP-42 Restore login\n\nRefs: APP-42",

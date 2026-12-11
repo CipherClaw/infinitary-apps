@@ -697,6 +697,8 @@ export class ChangePresentations {
       ledger.published?.revision === revision
     )
       return fresh;
+    const observed =
+      inherited || ledger.published?.revision === revision ? ledger.published : undefined;
     const publication: PresentationPublication = {
       revision,
       head: story.head,
@@ -711,7 +713,14 @@ export class ChangePresentations {
           : {}),
       ...(story.version === 2 || !fresh ? { title } : {}),
       ...(fresh && (forge.storyInComment || story.version === 1)
-        ? { observedTitle: kept?.observedTitle ?? changeTitle(forge.kind, fresh) }
+        ? { observedTitle: observed ? observed.observedTitle : changeTitle(forge.kind, fresh) }
+        : {}),
+      ...(fresh?.contributorDescriptionHash
+        ? {
+            contributorDescriptionHash: observed
+              ? observed.contributorDescriptionHash
+              : fresh.contributorDescriptionHash,
+          }
         : {}),
       ...(fresh?.number ? { number: fresh.number } : {}),
     };
