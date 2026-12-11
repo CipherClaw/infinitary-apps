@@ -144,6 +144,7 @@ dependencies {
     implementation(libs.browser)
     implementation(libs.haze)
     implementation(libs.haze.blur)
+    implementation(libs.biometric)
     // Installs the Baseline Profile on phones whose store did not, so the scene and Home start compiled.
     implementation(libs.profileinstaller)
     implementation(platform(libs.firebase.bom))

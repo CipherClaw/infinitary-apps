@@ -33,6 +33,8 @@ bouncycastle = "1.87"
 sshd = "2.20.1"
 # Card alerts through FCM (docs/android.md, "Card alerts"): messaging alone, with no Analytics.
 firebase-bom = "35.3.0"
+# The system's own fingerprint, face or screen lock question before each Secrets approval is signed.
+biometric = "1.4.0"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
@@ -73,6 +75,7 @@ bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "boun
 sshd-core = { module = "org.apache.sshd:sshd-core", version.ref = "sshd" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 
 [plugins]
 android-test = { id = "com.android.test", version.ref = "agp" }

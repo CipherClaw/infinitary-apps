@@ -93,7 +93,12 @@ import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSentFile
 import com.getinfinitary.kit.PhoneSentLine
 import com.getinfinitary.kit.PhoneSentPictures
+import com.getinfinitary.kit.PhoneSecretAsk
+import com.getinfinitary.kit.PhoneSecretBring
+import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneStandby
+import com.getinfinitary.kit.secretsHome
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
@@ -321,6 +326,22 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
     val expands: (PhoneCardPlace) -> Unit = { if (front) expansion = it }
     val reply = words[card.id].orEmpty()
     val refusal by session.changesOff.collectAsState()
+    // Infinitary's own Secrets cards: a use this phone may allow, an ask's masked fields and a bring's tick rows.
+    val secrets = LocalSecrets.current
+    secrets?.approvals?.collectAsState()?.value
+    secrets?.key?.collectAsState()?.value
+    val computer = session.mac.collectAsState().value.name
+    val ask = remember(card) { if (card.isPast) null else PhoneSecretAsk.of(card) }
+    val bring = remember(card) { if (card.isPast) null else PhoneSecretBring.of(card) }
+    var secretValues by remember(card.id) { mutableStateOf(emptyMap<String, String>()) }
+    // The rows ticked now, kept with the pass they were ticked for: a card raised again carries new passes, so it
+    // starts from its own offer.
+    var bringTicked by remember(card.id) { mutableStateOf<Pair<String, Set<String>>?>(null) }
+    val ticks = bring?.let { b -> bringTicked?.takeIf { it.first == b.pass }?.second ?: b.ticked }.orEmpty()
+    // The reply to a crewmate's ask is typed only after Chat, never in a plain field beside the masked one.
+    var chatting by remember(card.id) { mutableStateOf(false) }
+    val chatFocus = remember { FocusRequester() }
+    var problem by remember(card.id) { mutableStateOf<String?>(null) }
 
     val inReach = session.reach.collectAsState().value == PhoneReach.InReach
     // Its sound clip stops when the card leaves the front, ends or goes.
@@ -344,8 +365,64 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         )
     }
 
+    /** Runs one press of a Secrets card; what the computer refused stays under the choices in its words. */
+    fun perform(block: suspend () -> String?) {
+        busy = true; problem = null
+        session.launch {
+            try {
+                problem = block()
+            } catch (error: kotlinx.coroutines.CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                problem = error.message ?: PhoneMessages.`phoneJoinUnavailable`()
+            } finally { busy = false }
+        }
+    }
+
+    /** Sends what was typed with the Save button's pass in its own request, never as a card choice. */
+    fun keepSecrets(ask: PhoneSecretAsk) {
+        CharacterReactions.pressed(card.id)
+        val values = secretValues
+        perform {
+            when (val outcome = ask.keep(values, session.secretsHome)) {
+                PhoneSecretAsk.Outcome.Kept -> { secretValues = emptyMap(); null }
+                is PhoneSecretAsk.Outcome.Refused -> outcome.words
+            }
+        }
+    }
+
+    /**
+     * Sends the pass and the ticked rows in their own request. A bring that gives kept keys to its program goes with this
+     * phone's confirmed Allow, read from the computer's answer now; a phone not set up says how and sends nothing.
+     */
+    fun bringSecrets(bring: PhoneSecretBring) {
+        val picked = ticks
+        if (picked.isEmpty()) return
+        CharacterReactions.pressed(card.id)
+        perform {
+            var decision: JsonObject? = null
+            if (secrets != null) {
+                secrets.read()
+                val keyed = secrets.keyBring(card.id)
+                if (keyed != null) {
+                    if (!secrets.allows(keyed)) {
+                        return@perform PhoneSecrets.Choice.SetUpFirst.notice(computer, secrets.approvals.value?.approvers)
+                            ?: PhoneMessages.`phoneCardsApprovalTurnOn`(`computer` = computer)
+                    }
+                    decision = secrets.bringDecision(keyed)
+                }
+            }
+            when (val outcome = bring.bring(picked, session.secretsHome, decision)) {
+                PhoneSecretBring.Outcome.Brought -> null
+                is PhoneSecretBring.Outcome.Refused -> outcome.words
+            }
+        }
+    }
+
     fun choose(action: JsonElement) {
         val id = action["id"].text ?: return
+        if (ask != null && PhoneSecretAsk.isKeep(action)) { keepSecrets(ask); return }
+        if (bring != null && PhoneSecretBring.isBring(action)) { bringSecrets(bring); return }
         if (action["default"].flag && card.waitsOnAnswers(reading)) {
             session.say(PhoneMessages.`phoneCardsAnswerRequiredFirst`(), card.id); return
         }
@@ -416,6 +493,28 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         }
     }
 
+    /** A press on one of a use card's own choices: decided here, sent as the card's choice, or said where to make it. */
+    fun decide(action: JsonElement, choice: PhoneSecrets.Choice) {
+        val secrets = secrets ?: return
+        val answers = reading?.get("answers").list
+        val use = secrets.use(card.id, answers) ?: return
+        when {
+            choice == PhoneSecrets.Choice.SetUpFirst || choice == PhoneSecrets.Choice.OnComputer ->
+                choice.notice(computer, secrets.approvals.value?.approvers)?.let { session.say(it, card.id) }
+            choice == PhoneSecrets.Choice.Deny && secrets.shares(card.id) -> choose(action)
+            else -> {
+                CharacterReactions.pressed(card.id)
+                perform {
+                    when (val outcome = secrets.decide(choice, use, card.id, action["id"].text, answers)) {
+                        PhoneSecrets.Outcome.Accepted -> null
+                        PhoneSecrets.Outcome.StillWaiting -> PhoneMessages.`phoneCardsApprovalStillWaiting`()
+                        is PhoneSecrets.Outcome.Refused -> outcome.words
+                    }
+                }
+            }
+        }
+    }
+
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
     Column(
@@ -482,8 +581,33 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
         // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
         PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
-        CardChoices(card, reading, enabled = !busy && refusal == null, onChoose = ::choose, onNoteDone = ::noteDone)
-        ReplyRow(reply, refusal, onType = { drafts.type(card.id, it) }, onSend = ::send)
+        val enabled = !busy && refusal == null
+        ask?.let { SecretAskFields(it, secretValues, enabled, onValue = { field, value -> secretValues = secretValues + (field to value) }, onKeep = { keepSecrets(it) }) }
+        bring?.let { b ->
+            BringRows(b, ticks, bringNote(secrets, card, computer), enabled) { row ->
+                bringTicked = b.pass to (if (row.id in ticks) ticks - row.id else ticks + row.id)
+            }
+        }
+        val use = if (card.isPast) null else secrets?.use(card.id, reading?.get("answers").list)
+        if (use != null && secrets != null) {
+            ApprovalFoot(card, use, secrets, computer, enabled, ::decide)
+        } else {
+            CardChoices(
+                card, reading, enabled = enabled, onChoose = ::choose, onNoteDone = ::noteDone,
+                waiting = if (bring != null && ticks.isEmpty()) card.actions.filter(PhoneSecretBring::isBring).mapNotNull { it["id"].text }.toSet() else emptySet(),
+                leading = if (ask != null && !chatting) {
+                    { PhoneButton(PhoneCardWords.chat, enabled = refusal == null, tag = "card-chat") { chatting = true } }
+                } else null,
+            )
+        }
+        problem?.let {
+            Text(it, style = PhoneFonts.callout, color = palette.warning,
+                modifier = Modifier.padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2).testTag("card-error"))
+        }
+        if (ask == null || chatting) {
+            ReplyRow(reply, refusal, onType = { drafts.type(card.id, it) }, onSend = ::send, focus = chatFocus.takeIf { ask != null })
+            if (ask != null) LaunchedEffect(Unit) { chatFocus.requestFocus() }
+        }
         threads[card.id]?.let { Thread(session, it) }
         Spacer(Modifier.height(PhoneTheme.space3))
     }
@@ -502,7 +626,17 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun CardChoices(card: PhoneCard, reading: JsonElement?, enabled: Boolean, onChoose: (JsonElement) -> Unit, onNoteDone: () -> Unit) {
+internal fun CardChoices(
+    card: PhoneCard,
+    reading: JsonElement?,
+    enabled: Boolean,
+    onChoose: (JsonElement) -> Unit,
+    onNoteDone: () -> Unit,
+    /** Choices that wait for something on the card first, such as Bring into Secrets for a tick. */
+    waiting: Set<String> = emptySet(),
+    /** A control at the row's leading end, such as an ask card's Chat. */
+    leading: (@Composable () -> Unit)? = null,
+) {
     val actions = card.actions
     val noteLabel = card.value["noteDone"]["label"].text.takeIf { actions.isEmpty() && !card.isPast }
     if (actions.isEmpty() && noteLabel == null) return
@@ -512,6 +646,7 @@ internal fun CardChoices(card: PhoneCard, reading: JsonElement?, enabled: Boolea
         Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2),
         horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End),
     ) {
+        leading?.invoke()
         noteLabel?.let { label -> PhoneButton(label, primary = true, enabled = enabled, tag = "note-done", onClick = onNoteDone) }
         // The iPhone's footer order (`PhoneSwipeDecision.footerOrder`): quiet choices such as the app's Decline lead, and
         // the default goes last, at the trailing edge.
@@ -520,7 +655,7 @@ internal fun CardChoices(card: PhoneCard, reading: JsonElement?, enabled: Boolea
             PhoneButton(
                 action["label"].text ?: PhoneMessages.`phoneCardsChooseFallback`(),
                 primary = default, danger = action["danger"].flag, muted = default && waits,
-                enabled = enabled, tag = "card-action-${action["id"].text}",
+                enabled = enabled && action["id"].text !in waiting, tag = "card-action-${action["id"].text}",
             ) { onChoose(action) }
         }
     }
@@ -528,13 +663,13 @@ internal fun CardChoices(card: PhoneCard, reading: JsonElement?, enabled: Boolea
 
 /** The reply row: one capsule with the send circle inside at its trailing edge, muted until it holds words. */
 @Composable
-private fun ReplyRow(words: String, refusal: String?, onType: (String) -> Unit, onSend: () -> Unit) {
+private fun ReplyRow(words: String, refusal: String?, onType: (String) -> Unit, onSend: () -> Unit, focus: FocusRequester? = null) {
     val palette = LocalPalette.current
     Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3)) {
         Box(Modifier.alpha(if (refusal == null) 1f else 0.5f)) {
             PhoneField(
                 words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = refusal == null, shape = RoundedCornerShape(22.dp),
-                modifier = Modifier.padding(end = 0.dp),
+                modifier = Modifier.padding(end = 0.dp).then(if (focus != null) Modifier.focusRequester(focus) else Modifier),
             )
             IconButton(
                 onClick = onSend, enabled = refusal == null && words.isNotBlank(),
@@ -641,6 +776,7 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
     val overTailscale by session.overTailscale.collectAsState()
     val kept by home.kept.collectAsState()
     val answering by home.answering.collectAsState()
+    val lost by session.homeLost.collectAsState()
     var asking by remember { mutableStateOf(false) }
     var refused by remember { mutableStateOf<String?>(null) }
     val inReach = reach == PhoneReach.InReach
@@ -700,6 +836,13 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
                 onClose(); home.addAnother()
             }
             TailscaleSection(home)
+            // While the home is out of reach, a computer that keeps a copy can take over. It stays through a reopen's
+            // Reaching, as the screen lock's question makes, so a takeover under way keeps its row.
+            val standbys = PhoneStandby.of(mac)
+            if (lost && standbys.isNotEmpty()) {
+                Spacer(Modifier.height(PhoneTheme.space3))
+                TakeOverSection(home, mac.name, standbys)
+            }
     }
     if (asking) {
         AlertDialog(

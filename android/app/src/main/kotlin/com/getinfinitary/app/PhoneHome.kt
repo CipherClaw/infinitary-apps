@@ -6,6 +6,7 @@ import android.provider.Settings
 import com.getinfinitary.app.scene.CharacterReactions
 import com.getinfinitary.kit.AddressJoinSteps
 import com.getinfinitary.kit.AddressSignIn
+import com.getinfinitary.kit.ApprovalKeys
 import com.getinfinitary.kit.JoinLink
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneAddresses
@@ -16,7 +17,11 @@ import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneOnScreen
 import com.getinfinitary.kit.PhonePushes
 import com.getinfinitary.kit.PhoneReach
+import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PinnedStandbyDialer
+import com.getinfinitary.kit.StandbyLink
+import com.getinfinitary.kit.secretsHome
 import com.getinfinitary.kit.PinnedDialer
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhonePrivateNetwork
@@ -65,6 +70,9 @@ class PhoneHome(
     /** The Tailscale device: the Go library, or a journey's stand-in (`PhoneTailscaleStandIn`). */
     tailscaleBackend: PhoneTailscaleBackend = LibraryTailscale(),
     private val alerts: CardAlerts? = null,
+    /** The system's question before a Secrets approval is signed or a computer that keeps a copy takes over. */
+    val prompt: ApprovalPrompt = ApprovalPrompt(),
+    private val approvals: ApprovalKeys = KeystoreApprovalKeys(context, prompt),
 ) {
     sealed interface Screen {
         /** The first screen; while a computer is kept it is the way to add another, and Cancel returns to that computer. */
@@ -121,6 +129,9 @@ class PhoneHome(
     /** Why the last join or link failed, in the words the joining screen shows. */
     val problem: StateFlow<String?> = _problem.asStateFlow()
     private val sessions = mutableMapOf<String, PhoneSession>()
+    private val secrets = mutableMapOf<PhoneSession, PhoneSecrets>()
+    /** One ask on a computer that keeps a copy of the record, pinned to that computer's own key. */
+    val standbyLink = StandbyLink(PinnedStandbyDialer(keys))
     /** The session a Leave is under way on, whose closing is the Leave's answer rather than a removal. */
     private var leaving: PhoneSession? = null
     private val onScreen = PhoneOnScreen { (_screen.value as? Screen.Joined)?.session }
@@ -258,8 +269,14 @@ class PhoneHome(
         }
         session.onRemoved = { if (leaving !== session) removed(session) }
         session.onReached = { reached(session) }
+        val phoneSecrets = PhoneSecrets(session.secretsHome, deviceName(), approvals, scope)
+        secrets[session] = phoneSecrets
+        session.onSecretsChanged = { phoneSecrets.changed() }
         return session
     }
+
+    /** The shown computer's Secrets approvals on this phone; none for the sample, which has no Secrets. */
+    fun secrets(session: PhoneSession): PhoneSecrets? = secrets[session]
 
     /**
      * Each welcome hands the computer this phone's alert registration, or null while alerts are off, then clears its
@@ -286,7 +303,7 @@ class PhoneHome(
     private fun removed(session: PhoneSession) {
         val mac = session.mac.value
         session.stop()
-        sessions.remove(mac.pin)
+        sessions.remove(mac.pin)?.let(secrets::remove)
         if (google?.first === session) closeGoogle()
         val next = _kept.value.forget(mac.pin)
         runCatching { store.write(next) }
@@ -480,7 +497,7 @@ class PhoneHome(
                 withContext(Dispatchers.IO) { store.write(next) }
                 _kept.value = next
                 // A computer joined again starts a new session on its new record.
-                sessions.remove(mac.pin)?.stop()
+                sessions.remove(mac.pin)?.let { it.stop(); secrets.remove(it) }
                 nearby.stop()
                 // The first character a person sees after joining greets them, as on the iPhone.
                 CharacterReactions.greetOnNextSight()
@@ -526,7 +543,7 @@ class PhoneHome(
         val next = _kept.value.forget(pin)
         runCatching { store.write(next) }
         _kept.value = next
-        sessions.remove(pin)?.stop()
+        sessions.remove(pin)?.let { it.stop(); secrets.remove(it) }
         if (google?.first?.mac?.value?.pin == pin) closeGoogle()
         val shown = (_screen.value as? Screen.Joined)?.session
         if (shown == null || shown.isSample || shown.mac.value.pin == pin) {
