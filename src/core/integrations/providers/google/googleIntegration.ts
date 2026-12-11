@@ -10,8 +10,10 @@ import {
   INTEGRATION_KIND_NAMES,
   type IntegrationClientView,
 } from "@shared/integrations";
+import { deniedTools, type McpPolicy, NO_MCP_POLICY, serverAllowed } from "@shared/mcpPolicy";
 import { httpSecretBroker } from "../../../secrets/httpBroker";
-import type { IntegrationAnswer, IntegrationBinding } from "../../binding";
+import type { IntegrationAnswer, IntegrationBinding, IntegrationCaller } from "../../binding";
+import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
 import {
   CALENDAR_ACTIONS,
@@ -41,7 +43,9 @@ import { GoogleKeptCalls } from "./keptCalls";
 import {
   GoogleAsksToConfirm,
   type GoogleHeard,
+  type GoogleRun,
   type GoogleService,
+  type GoogleTool,
   GoogleToolRefused,
   googleMcp,
   googleRun,
@@ -150,6 +154,12 @@ export type GoogleIntegrationOptions = {
   version?: string;
   /** Runs `run` after `ms` and answers how to cancel it: the follow-up checks' and the sign-in's wait, which tests move. */
   schedule?: (run: () => void, ms: number) => () => void;
+  /**
+   * The administrator's MCP limits for this caller, the home's own when none
+   * (docs/managed-policy.md, "MCP servers"): each service is an MCP server
+   * matched by its address. Absent, nothing is limited.
+   */
+  mcpPolicy?: (caller?: IntegrationCaller) => McpPolicy;
 };
 
 /** How long a sign-in waits for its first check before it answers, so the row's first reading is the checked one. */
@@ -512,18 +522,44 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   };
 
   const mcpOf = (service: GoogleService, url: string, label: string) =>
-    googleMcp({
-      service,
+    policed(
       url,
       label,
-      version: options.version ?? "0.0.0",
-      fetch: fetchImpl,
-      timeoutMs: GOOGLE_REQUEST_TIMEOUT_MS,
-      key: () => key(service, label),
-      renewed,
-      slowed: (header, body) => waits.slowed(service, label, header, body),
-      heard,
-    });
+      googleMcp({
+        service,
+        url,
+        label,
+        version: options.version ?? "0.0.0",
+        fetch: fetchImpl,
+        timeoutMs: GOOGLE_REQUEST_TIMEOUT_MS,
+        key: () => key(service, label),
+        renewed,
+        slowed: (header, body) => waits.slowed(service, label, header, body),
+        heard,
+      }),
+    );
+  /**
+   * A service held to the administrator's MCP limits: each request reads the
+   * policy as it is sent, so one an action makes after the policy changed
+   * follows the new one. A refused request never reaches Google, so the row's
+   * health says nothing about it.
+   */
+  const policed = (url: string, label: string, server: ReturnType<typeof googleMcp>) => ({
+    tools: (run?: GoogleRun, caller?: IntegrationCaller): GoogleTool => {
+      const inner = server.tools(run);
+      const tool = (async (name, args, change) => {
+        const policy = options.mcpPolicy?.(caller) ?? NO_MCP_POLICY;
+        if (!serverAllowed(policy.allowedMcpServers, { url }))
+          throw new GoogleToolRefused(serverBlockedWords(label));
+        if (deniedTools(policy.deniedMcpTools, { url }).has(name))
+          throw new GoogleToolRefused(toolDeniedWords(label, name));
+        return inner(name, args, change);
+      }) as GoogleTool;
+      tool.lists = inner.lists;
+      return tool;
+    },
+    close: server.close,
+  });
   // i18n-exempt: a product name
   const gmail = mcpOf("gmail", options.endpoints.gmailMcp, "Gmail");
   // i18n-exempt: a product name
@@ -1035,7 +1071,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       else void forgotten;
     },
     redact: (text) => (access ? text.split(access.token).join(REDACTED) : text),
-    call: async (_id, action, input, _caller, confirmed) => {
+    call: async (_id, action, input, caller, confirmed) => {
       const record = store.read();
       if (!record) throw new Error(SIGN_IN_AGAIN);
       // A kept ask the captain clicks can outlive the sign-in it was asked under.
@@ -1046,14 +1082,19 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
         // question takes the answers of the calls that finished before it, wherever they went.
         const run = googleRun(kept, confirmed);
         if (DOCS_ACTIONS.some((spec) => spec.name === action))
-          return runDocsAction(drive.tools(run), docs.tools(run), action, input);
+          return runDocsAction(drive.tools(run, caller), docs.tools(run, caller), action, input);
         if (SHEETS_ACTIONS.some((spec) => spec.name === action))
-          return runSheetsAction(drive.tools(run), sheets.tools(run), action, input);
+          return runSheetsAction(
+            drive.tools(run, caller),
+            sheets.tools(run, caller),
+            action,
+            input,
+          );
         if (DRIVE_ACTIONS.some((spec) => spec.name === action))
-          return runDriveAction(drive.tools(run), action, input);
+          return runDriveAction(drive.tools(run, caller), action, input);
         return CALENDAR_ACTIONS.some((spec) => spec.name === action)
-          ? runCalendarAction(calendar.tools(run), record.account, action, input)
-          : runGmailAction(gmail.tools(run), action, input, gmailFiles);
+          ? runCalendarAction(calendar.tools(run, caller), record.account, action, input)
+          : runGmailAction(gmail.tools(run, caller), action, input, gmailFiles);
       });
     },
     look: async (_id, event, cursor, filter) => {
