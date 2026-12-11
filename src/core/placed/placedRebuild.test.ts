@@ -266,6 +266,9 @@ describe("a placed task whose builder rebuilt its work on a new branch", () => {
     expect(await git(project.home, ["config", "--get", `branch.${REBUILT}.infinitaryTask`])).toBe(
       "t-rbb",
     );
+    await expect(
+      git(project.home, ["config", "--get", `branch.${old}.infinitaryTask`]),
+    ).rejects.toThrow();
     expect(await git(project.origin, ["rev-parse", `refs/heads/${old}`])).toBe(oldTip);
   });
 });

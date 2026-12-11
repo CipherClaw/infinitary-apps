@@ -1095,6 +1095,7 @@ describe("a task that runs on a computer that runs work", () => {
     await expect(home.placed.bringBranchHome("t-landing", true)).rejects.toThrow("is taken");
     expect(await git(project.home, ["rev-parse", `refs/heads/${branch}`])).toBe(project.main);
     expect(home.tasks.get("t-landing")?.shape?.home_copy).toEqual(brought);
+    expect(await home.placed.homeCopy("t-landing")).toBeUndefined();
   });
 
   it("removes the copy a task left on a computer out of reach once the task closes, its work saved here first", async () => {

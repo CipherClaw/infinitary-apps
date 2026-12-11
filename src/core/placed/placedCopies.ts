@@ -40,7 +40,12 @@ import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles"
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
-import { defaultTaskBranch, markTaskBranch, taskOfBranch } from "../workspace/taskBranches";
+import {
+  defaultTaskBranch,
+  markTaskBranch,
+  taskOfBranch,
+  unmarkTaskBranch,
+} from "../workspace/taskBranches";
 import {
   awayCopyRefFor,
   checkedOutRefFor,
@@ -643,6 +648,8 @@ export class PlacedCopies {
       const head = await commitOf(repoDir, `refs/heads/${record.branch}`);
       if (!head) return undefined;
       const known = record.shape?.home_copy;
+      const owner = await taskOfBranch(repoDir, record.branch);
+      if (owner ? owner !== taskId : known?.sha !== head) return undefined;
       return {
         head,
         ...(known?.sha === head ? { at: known.at } : {}),
@@ -692,6 +699,12 @@ export class PlacedCopies {
         ...(restore ? { restore } : {}),
       },
     ]);
+    // The home mirror's mark follows only a verified arrival on the new branch.
+    // Leaving it on the former branch would let a later move resume the wrong checkout.
+    const record = this.options.tasks.get(taskId);
+    const repoDir = record && (await this.options.homeRepo(record.repoId ?? null));
+    if (repoDir && existsSync(repoDir) && (await taskOfBranch(repoDir, from)) === taskId)
+      await unmarkTaskBranch(repoDir, from);
   }
 
   /**

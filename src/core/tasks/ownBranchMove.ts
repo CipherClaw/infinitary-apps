@@ -1,5 +1,5 @@
 import { storyLedgers } from "../storage/changeProjection";
-import type { TaskWriter } from "./taskWriter";
+import { type TaskWriter, withShapeKey } from "./taskWriter";
 
 /** Where the task's work moved, the old branch's tip, and the timeline's line. */
 export type OwnBranchMove = { to: string; formerHead?: string; text: string };
@@ -24,7 +24,13 @@ export function moveOwnBranch(writer: TaskWriter, id: string, move: OwnBranchMov
     const ledgers = storyLedgers(record.delivery).map((ledger) =>
       ledger.branch ? ledger : { ...ledger, branch: from },
     );
-    writer.patch(id, { branch: move.to, updatedAt: at });
+    writer.patch(id, {
+      branch: move.to,
+      updatedAt: at,
+      ...(record.shape?.home_copy
+        ? { shape: withShapeKey(record.shape, "home_copy", undefined) }
+        : {}),
+    });
     writer.writeDeliveryRecords(id, {
       formerBranches: [
         ...(record.delivery?.formerBranches ?? []),
