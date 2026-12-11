@@ -672,7 +672,8 @@ export class WorkspaceService {
     stem: TaskBranchStem,
   ): Promise<string> {
     const repo = repoDir ?? (await this.ensureDefaultRepo());
-    return nameTaskBranch({ taskId, repoDir: repo, ...stem });
+    // A placed task may start from its remote while this computer’s project folder is missing.
+    return nameTaskBranch({ taskId, repoDir: existsSync(repo) ? repo : undefined, ...stem });
   }
 
   /**

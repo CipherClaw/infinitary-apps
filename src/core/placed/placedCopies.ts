@@ -40,7 +40,7 @@ import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles"
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import { git } from "../workspace/git";
 import { landingBranch } from "../workspace/localLand";
-import { defaultTaskBranch } from "../workspace/taskBranches";
+import { defaultTaskBranch, markTaskBranch, taskOfBranch } from "../workspace/taskBranches";
 import {
   awayCopyRefFor,
   checkedOutRefFor,
@@ -962,7 +962,7 @@ export class PlacedCopies {
     // A task that waits to branch from this one starts now, not at the next tick.
     this.options.workHome?.(taskId);
     // This Mac's copy of the branch goes with it, as a local task's does.
-    if (repoDir && branch) await this.forgetBranch(repoDir, branch);
+    if (repoDir && branch) await this.forgetBranch(taskId, repoDir, branch);
     if (repoDir) await git(repoDir, ["update-ref", "-d", checkedOutRefFor(taskId)]).catch(() => {});
   }
 
@@ -1405,17 +1405,41 @@ export class PlacedCopies {
     ]);
     const { sha, bundle } = made;
     if (!sha) return null;
+    const own =
+      ref === "branch" && to.startsWith("refs/heads/") ? to.slice("refs/heads/".length) : undefined;
+    const finish = async () => {
+      if (own) {
+        const record = this.options.tasks.get(taskId);
+        if (record?.branch !== own)
+          throw new Error("The arriving branch is not the task’s assigned branch.");
+        const old = await commitOf(repoDir, to);
+        const owner = await taskOfBranch(repoDir, own);
+        // Older transfers kept the exact commit on the task but did not mark the local ref.
+        if ((owner && owner !== taskId) || (old && !owner && old !== record.shape?.home_copy?.sha))
+          throw new Error(`The branch ${own} is taken in this project; nothing was replaced.`);
+        if (old !== sha) {
+          const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);
+          if (copies.split("\n").includes(`branch ${to}`))
+            throw new Error(`The branch ${own} is checked out; nothing was replaced.`);
+          await git(repoDir, ["update-ref", to, sha, old ?? ""]);
+        }
+        await markTaskBranch(repoDir, own, taskId);
+      } else if (
+        !bundle &&
+        (await commitOf(repoDir, to)) !== sha &&
+        !(await this.checkedOut(repoDir, to))
+      ) {
+        await git(repoDir, ["update-ref", to, sha]);
+      }
+      await landed?.(sha);
+    };
     if (!bundle) {
-      // This Mac has the commit already: only the ref moves.
-      await this.landing(taskId, async () => {
-        if ((await commitOf(repoDir, to)) !== sha && !(await this.checkedOut(repoDir, to)))
-          await git(repoDir, ["update-ref", to, sha]);
-        await landed?.(sha);
-      });
+      await this.landing(taskId, finish);
       return sha;
     }
     const dir = crewmatePlacedDir(this.options.paths, taskId);
     const file = join(dir, `${ref}.bundle`);
+    const receive = own ? `refs/infinitary/received/${randomUUID()}` : to;
     try {
       await this.download(deviceId, taskId, ref, bundle.size, dir, file);
       const from =
@@ -1423,10 +1447,11 @@ export class PlacedCopies {
           ? await bundledName(repoDir, file, taskId, ref, to)
           : `refs/heads/${branch}`;
       await this.landing(taskId, async () => {
-        await takeBundle(repoDir, file, bundle, from, to, sha);
-        await landed?.(sha);
+        await takeBundle(repoDir, file, bundle, from, receive, sha);
+        await finish();
       });
     } finally {
+      if (own) await git(repoDir, ["update-ref", "-d", receive]).catch(() => {});
       await rm(file, { force: true });
     }
     return sha;
@@ -1489,10 +1514,17 @@ export class PlacedCopies {
   }
 
   /** This Mac's copy of a retired task's branch; the kept ref holds what never merged. */
-  private async forgetBranch(repoDir: string, branch: string): Promise<void> {
+  private async forgetBranch(taskId: string, repoDir: string, branch: string): Promise<void> {
     const ref = `refs/heads/${branch}`;
-    if (!(await commitOf(repoDir, ref)) || (await this.checkedOut(repoDir, ref))) return;
-    await git(repoDir, ["update-ref", "-d", ref]).catch(() => {});
+    const head = await commitOf(repoDir, ref);
+    if (!head || (await this.checkedOut(repoDir, ref))) return;
+    const owner = await taskOfBranch(repoDir, branch);
+    const record = this.options.tasks.get(taskId);
+    if (
+      owner ? owner !== taskId : record?.branch !== branch || record.shape?.home_copy?.sha !== head
+    )
+      return;
+    await git(repoDir, ["branch", "-D", "--", branch]).catch(() => {});
   }
 
   /**
