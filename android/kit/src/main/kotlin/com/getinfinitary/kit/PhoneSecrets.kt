@@ -427,6 +427,16 @@ class PhoneSecrets(
         /** A device name no phone keeps, for reading before this phone has a key. */
         const val UNENROLLED = "unenrolled"
 
+        /**
+         * Whether this button is a Secrets confirmation the computer asks of the person at it, such as Confirm on an
+         * approval key's enrollment: the phone says to do it there and sends nothing. An ask's Don't save and a bring's
+         * Don't bring or Read it hand nothing out, so the phone sends those as any other choice. The iPhone's
+         * `PhoneSwipeDecision.onMac` for Secrets.
+         */
+        fun onComputer(action: JsonElement, card: PhoneCard): Boolean =
+            action["effect"]["kind"].text == "host" && action["effect"]["op"].text == "secrets-decision" &&
+                !(PhoneSecretAsk.of(card) != null && action["declines"].flag) && !PhoneSecretBring.isDecision(action, card)
+
         /** How a press read one row's Allow box. */
         fun reading(answers: List<JsonElement>, use: PhoneApprovals.Use): Reading {
             val box = answers.firstOrNull { it["name"].text == PhoneDecision.rowField + use.request } ?: return Reading.Ticked

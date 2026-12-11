@@ -421,6 +421,7 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
 
     fun choose(action: JsonElement) {
         val id = action["id"].text ?: return
+        if (PhoneSecrets.onComputer(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
         if (ask != null && PhoneSecretAsk.isKeep(action)) { keepSecrets(ask); return }
         if (bring != null && PhoneSecretBring.isBring(action)) { bringSecrets(bring); return }
         if (action["default"].flag && card.waitsOnAnswers(reading)) {

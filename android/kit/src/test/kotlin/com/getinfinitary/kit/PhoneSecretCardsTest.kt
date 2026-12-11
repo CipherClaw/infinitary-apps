@@ -71,4 +71,20 @@ class PhoneSecretCardsTest {
         assertNull(PhoneSecretBring.of(card("card-secrets-bring-t2", "host", "secrets-bring", mapOf("rows" to listOf(
             mapOf("id" to "s1", "name" to "X", "ticked" to true, "cannot" to "binary"))))))
     }
+
+    /**
+     * The bug the emulator's approvals journey found: the phone sent an enrollment's Confirm as a card choice, which the
+     * computer took as the person's own confirmation there. Only the computer asks it; an ask's Don't save and a
+     * bring's Don't bring are the phone's to send.
+     */
+    @Test fun aConfirmationOnlyTheComputerAsksIsNeverSentFromThePhone() {
+        val enrollment = card("card-secrets-enroll-pixel", "host", "secrets-decision", mapOf("confirm" to true))
+        assertTrue(PhoneSecrets.onComputer(enrollment.actions[0], enrollment))
+        val asked = card("card-secrets-ask-1", "host", "secrets-keep", mapOf("fields" to listOf(mapOf("id" to "s1", "name" to "Stripe test key"))))
+        val dontSave = json(mapOf("id" to "dont", "declines" to true, "effect" to mapOf("kind" to "host", "op" to "secrets-decision", "arg" to "{}")))
+        assertFalse(PhoneSecrets.onComputer(dontSave, asked))
+        val offered = card("card-secrets-bring-t1-staging-keys", "host", "secrets-bring", mapOf("rows" to listOf(mapOf("id" to "s1", "name" to "Staging token", "ticked" to true))))
+        assertFalse(PhoneSecrets.onComputer(offered.actions[1], offered))
+        assertFalse(PhoneSecrets.onComputer(offered.actions[0], offered))
+    }
 }
