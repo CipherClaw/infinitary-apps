@@ -535,7 +535,7 @@ A GitLab project's direct-pr task delivers the way a GitHub one does: the crewma
 - **Its readiness** (`pull`) reads `detailed_merge_status`: `mergeable` is clean; `conflict` (or `has_conflicts`) is a conflict; `need_rebase` is behind; a draft is a draft; an approval, a discussion, a required pipeline or another rule is blocked; GitLab still checking, or a status the app does not know, is computing.
   A server older than `detailed_merge_status` answers `merge_status`.
 - **Its merge** (`putIn`) asks `PUT /merge_requests/<N>/merge` with `sha` (GitLab refuses 409 when the merge request moved on), `squash: true` and the squash commit message `<title>`, a blank line and the description.
-  A saved story ("Saved change stories" below) gives its author’s commit text in the description's place.
+  A saved story ("Saved change stories" below) supplies its author’s chosen subject and body instead of the request title and description.
   A 200 is not a merge on its own: an answer that does not read merged is read back once; a merge request GitLab has locked while it merges is a transient answer the merge path reads back again, and anything else but merged is refused with GitLab's `merge_error`.
   A locked merge request reads open and computing, never closed.
   GitLab's 405, 409 and 422 are `refused`; the kept approval reads the merge request's own readiness for the cause, and the feed recognises 422 "Branch cannot be merged" as a conflict.
@@ -764,7 +764,7 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
   GitHub names a repository listing's next page by repository id (`/repositories/{id}/...`); that answer's `nextPath` reads it, so the crewmate pages on without adding `page=N` itself (FI3-1546).
   File-level work belongs in git, not the API: `git fetch origin '+refs/pull/<n>/head:refs/remotes/pr/<n>'` brings a pull request's head into the working copy through the app's own sign-in.
   `refs/pull/*/head` brings them all, into refs that every working copy of the clone shares.
-  `git merge-tree --write-tree --merge-base=<base> <head> <other>` then replays a conflict between two of them with no API call, and a squash merge on the default branch carries its pull request's checked title as its subject.
+  `git merge-tree --write-tree --merge-base=<base> <head> <other>` then replays a conflict between two of them with no API call. A squash commit on the default branch may have a different subject from the request title.
 - **Verification workflow requests reuse the gateway.**
   A crewmate calls `github_write` with `POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches` and GitHub's normal JSON body, such as `{"ref":"<workflow-branch>","inputs":{"suite":"full","ref":"<exact-source-commit>","task":"<task-key>","reason":"<why the Linux sweep is needed>"}}` for `source-journeys.yml`.
   This Linux-only route retains all twelve full-suite groups without Mac tests, signing or packaging; `suite: alone` remains the separate fresh-state pass.
@@ -855,7 +855,7 @@ A reader that is the crew's own work from an automation's run, such as an outsid
 ### A change that answers an issue
 
 A task filed from a reader's offer row, and every task built on it, keeps no link to the outside issue it answers (`docs/agents-reach.md`, "A reader's offer rows").
-The app writes no closing words of its own for it: a published change, a batch's description and its squash message carry only the crewmate's words around the story, the story, and the changes' titles.
+The app adds no issue-closing words to a published change, a batch description or a squash message.
 An outside action that waits on work, such as closing a work item, is its own task waiting on that work (`docs/task-graph.md`, "A side-effect task"), and a filed offer row's notice names its issue's address for that task's words (`docs/agents-reach.md`, "A reader's offer rows").
 
 ### On GitLab
@@ -1553,7 +1553,7 @@ Where only a squash is allowed, a batch of one's squash words end with a `Co-aut
 A task's own merge card keeps squash first, so delivery outside batches is unchanged (`changeMergeWay`).
 
 After the merge the app reads each member's landed commit and compares its author and `Co-authored-by` lines with the credit it wrote, by address (`missingCredit`), fetching the default branch first when it does not hold the commit.
-Where no member's own commit is found and the commit the host says the merge wrote has a single parent and a subject that is no member's title, the host squashed the batch into that commit under words of its own, so every member is compared with it; a rebase merge's last commit keeps its change's title, so it is never read as a squash.
+Where no member's own commit is found and the commit the host says the merge wrote has a single parent and a subject that matches no member’s commit subject, the host squashed the batch into that commit under words of its own, so every member is compared with it; a rebase merge's last commit keeps its change’s commit subject, so it is never read as a squash.
 A person the landed commit no longer names, such as after a host's merge queue that squashes with words of its own, is kept on that change's receipt (`BatchReceipt.creditMissing`), and the Activity feed says it once, naming the change (`BATCH_WORDS.creditMissing`); no card asks anything, since a merged commit cannot be changed.
 A landed commit that cannot be read reports nothing missing, never guessed.
 
@@ -2345,7 +2345,7 @@ It follows the card rules' picture-first default: a figure or picture of each ch
 It refuses a part with a question, field or button, since the merge card's only answer is the app's merge action, and a part that loads a font.
 Each picture or recording the part names by its path is checked and kept as a card body's are, saved among the story's media and named in the part by the story's own copy; the merge card names the card's copies instead.
 The saved part counts toward the story's 60,000-character limit, and a changed part is a new story revision.
-The pull request and the squash message keep the `whatChanged` bullets, because a description cannot run the part and the commit needs words; the part's pictures are never uploaded.
+The pull request keeps the `whatChanged` bullets because a description cannot run the part. They also supply the default squash body when the author gives none. The part’s pictures are never uploaded.
 A crewmate that wants a drawing in the pull request adds a picture of it as a view.
 
 ### A section
@@ -2506,13 +2506,13 @@ A fork review's story comment keeps its opening marker, since it is how the host
 Replacement normalizes CRLF to LF, preserves the surrounding words, and refuses edits inside the region.
 The refusal returns the edited region as data: the crewmate shows it beside the saved story on a card, then passes that exact region as `recovery.replaceRegion` only after a republish choice.
 A story the host can no longer find, because too little of it is left unchanged, it appears twice or the description is empty, makes the whole current description the review text.
-After that exact-text-bound choice, the host removes only an older story's marker comments, preserves all existing prose (including the old story) and appends one restored generated section; a squash with no story it can find uses the story's `projectText` as the words around it.
+After that exact-text-bound choice, the host removes only an older story's marker comments, preserves all existing prose (including the old story) and appends one restored generated section. Restoring that section does not reconcile the squash message with edited prose.
 A newer edit refuses the earlier choice; no ordinary raw body write through either `pulls/{number}` or `issues/{number}` bypasses this boundary.
 Neither GitHub nor GitLab supplies an atomic conditional description write, so the adapter rereads before and after writing; a simultaneous human edit can still race those reads.
 The read after a write compares only the generated region, the one text the app owns, so words a person adds around it, or template lines the host removes, do not make a confirmed write uncertain.
 An ambiguous PR write is reconciled by branch, PR number when known, and exact generated region before any further write; a later push does not prevent confirming the earlier write.
 
-A replacement keeps a version-2 story's title as the change's title too, the one its squash merge uses (INF-717).
+A replacement keeps a version-2 story’s title as the change’s public title (INF-717); the squash subject is independent.
 When the change still carries the title the app last left there, the story's new title goes in the same conditional write as the description, and on GitLab a draft keeps its `Draft: ` marker before it; the answer names the new title.
 When a person renamed the change, nothing is sent, checked before any upload and again just before the write, and the answer quotes the change's title, the story's and the one the app last left.
 The crewmate then prepares the story with that title, or asks the captain on a card before setting the title alone with `github_write` and publishing again.
@@ -2583,7 +2583,7 @@ GitLab offers no lookup of an upload by digest either, so a lost upload receipt 
 Raw gateway writes cannot open the task's own merge request (`POST .../merge_requests`) or replace its saved description (`PUT .../merge_requests/<N>` with `description` in the body or the query string, which GitLab also reads), however the path is encoded; its other fields and other merge requests stay writable.
 GitLab runs a description line that starts with a quick action (`/merge`, `/close`) when it saves the text, so every line of the author's prose and captions escapes its leading slash (`\/` reads as `/` on both hosts).
 A project template's own quick actions in `projectText` are the project's choice and run; GitLab removes their lines, which the region-only read-back allows.
-The squash is `<title>`, a blank line and the story's plain summary with any breaking-change footer, never the rendered description ("GitLab merge requests" above).
+The squash uses the authored subject and body, including the agent’s choice of footers, never the rendered description ("GitLab merge requests" above).
 
 Evidence: `providers/gitlab/attachments.test.ts` (the multipart upload, media protection, identity, role and returned-reference rules), `providers/gitlab/gitlabForge.test.ts` ("saved-story writes"), `presentation.test.ts` ("the layout GitLab can actually display"), `providers/gitlab/gateway.test.ts` (the raw-write refusals), `tests/gitlabStub.test.ts` ("a saved story through the real GitLab forge and the stand-in": a refused private upload, uploads before the opening read back byte for byte, a lost upload answer, a restart with a person's words and the squash), and `tests/e2e/gitlab-delivery.spec.ts`, whose public and self-hosted journeys open the story and squash its summary.
 
@@ -2601,7 +2601,7 @@ The merge card reads its committed version and retained files; a hosted merge co
 A local-only merge checks its committed branch and retained story again, without a forge read.
 An accepted repair, one its crewmate declared to leave the approved work as it was, republishes the unchanged story automatically at the repaired version after checks pass, without another upload or merge card.
 Approval follows the code, never the story's words (INF-3623, the captain: all non-code changes to the pull request keep the approval).
-A story the crewmate revised at the approved version keeps the captain's click, a click on a card whose story was revised since merges with the newest story, and a person's edit inside the story on the host no longer holds the merge: their words stay, and the squash summary is the saved story's.
+A story the crewmate revised at the approved version keeps the captain’s click and the newest story supplies the squash. A person’s edit on the host keeps that approval but holds delivery until the agent reconciles the squash message; their public words stay untouched.
 An app-owned merge waits for the newest story to be published at the merging version.
 A change in line or in a batch takes a revised story's title and commit words in its place ("Batches of your own").
 The steps for the captain and the follow-up tasks stay the clicked card's until a new merge card shows others.
