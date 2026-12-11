@@ -463,7 +463,7 @@ export function updateTaskFields(
         changes.push(`needs_merge ${keys.length ? keys.join(", ") : "[]"}`);
       }
     }
-    const branch = patch.branch?.trim() || undefined;
+    const branch = patch.branch || undefined;
     if (patch.branch !== undefined && branch !== record.shape?.branch) {
       update.shape = withShapeKey(update.shape ?? record.shape, "branch", branch);
       changes.push(branch ? `branch ${branch}` : "branch name cleared");

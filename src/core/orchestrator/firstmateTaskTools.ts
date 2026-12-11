@@ -305,7 +305,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ...(input.resultSchema ? { result_schema: input.resultSchema } : {}),
                 ...(input.branchFrom?.trim() ? { branch_from: input.branchFrom } : {}),
                 ...(input.mergeFrom?.length ? { merge_from: input.mergeFrom } : {}),
-                ...(input.branch === undefined ? {} : { branch: input.branch }),
+                ...(input.branch ? { branch: input.branch } : {}),
               },
               record.repoId,
               record.id,

@@ -1038,13 +1038,11 @@ describe("typed results and branch_from (INF-799 piece 1)", () => {
   });
 });
 
-// INF-4195's plan, piece 2: the first mate names a task's branch by the naming
-// runbook's words; the app adds the task's code, and names one left unnamed
-// from its title.
+// Issue #755: only an omitted branch gets a generated name; exact project names survive the tool and worktree boundaries.
 describe("a task's branch name", { timeout: 60_000 }, () => {
   const REAL_GIT_WAIT = { timeout: 20_000, interval: 25 };
 
-  it("puts the first mate's name, with the task's code, on the started task's branch, names an unnamed one from its title, and refuses one git would not take", async () => {
+  it("keeps an exact supplied name, generates an omitted name and refuses invalid refs without rewriting them", async () => {
     const crewmate = fakeCrewmate();
     const h = setup(crewmate, { realWorkspace: true });
     const { repo } = await h.repos.setup({ kind: "adopt", path: gitRepo().dir, name: "meterlab" });
@@ -1093,6 +1091,16 @@ describe("a task's branch name", { timeout: 60_000 }, () => {
         expect(filed.text).toBe(`Nothing was filed. ${refusal}`);
         expect(h.tasks.list()).toEqual([]);
       }
+
+      await run("create_task", { ...ask("Review the meter"), branch: "work/APP-42" });
+      const planned = h.tasks.list().find((task) => task.title === "Review the meter");
+      if (!planned) throw new Error("The task was not filed");
+      expect(planned.shape?.branch).toBe("work/APP-42");
+      const badEdit = await run("update_task", { task: planned.id, branch: " work/APP-43" });
+      expect(badEdit.text).toContain("has a space");
+      expect(h.tasks.get(planned.id)?.shape?.branch).toBe("work/APP-42");
+      await run("update_task", { task: planned.id, branch: "" });
+      expect(h.tasks.get(planned.id)?.shape?.branch).toBeUndefined();
 
       await run("spawn_crewmate", {
         ...ask("Name branches from the naming runbook"),
