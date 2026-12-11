@@ -3039,14 +3039,18 @@ public enum PhoneMessages {
     public static func `phoneAppHideKeyboard`() -> String { PhoneWords.format("phoneAppHideKeyboard", []) }
     public static func `phoneAppYourComputer`() -> String { PhoneWords.format("phoneAppYourComputer", []) }
     public static func `phoneApprovalChanged`() -> String { PhoneWords.format("phoneApprovalChanged", []) }
+    public static func `phoneApprovalConfirmAndroid`() -> String { PhoneWords.format("phoneApprovalConfirmAndroid", []) }
     public static func `phoneApprovalConfirmFaceId`() -> String { PhoneWords.format("phoneApprovalConfirmFaceId", []) }
     public static func `phoneApprovalConfirmOpticId`() -> String { PhoneWords.format("phoneApprovalConfirmOpticId", []) }
     public static func `phoneApprovalConfirmPasscode`() -> String { PhoneWords.format("phoneApprovalConfirmPasscode", []) }
+    public static func `phoneApprovalConfirmScreenLock`() -> String { PhoneWords.format("phoneApprovalConfirmScreenLock", []) }
     public static func `phoneApprovalConfirmTouchId`() -> String { PhoneWords.format("phoneApprovalConfirmTouchId", []) }
     public static func `phoneApprovalDamaged`() -> String { PhoneWords.format("phoneApprovalDamaged", []) }
     public static func `phoneApprovalNotConfirmed`() -> String { PhoneWords.format("phoneApprovalNotConfirmed", []) }
     public static func `phoneApprovalNotKept`() -> String { PhoneWords.format("phoneApprovalNotKept", []) }
+    public static func `phoneApprovalPromptTitle`() -> String { PhoneWords.format("phoneApprovalPromptTitle", []) }
     public static func `phoneApprovalUnsupported`() -> String { PhoneWords.format("phoneApprovalUnsupported", []) }
+    public static func `phoneApprovalUnsupportedAndroid`() -> String { PhoneWords.format("phoneApprovalUnsupportedAndroid", []) }
     public static func `phoneApprovalUnusable`() -> String { PhoneWords.format("phoneApprovalUnusable", []) }
     public static func `phoneAskedAsked`() -> String { PhoneWords.format("phoneAskedAsked", []) }
     public static func `phoneAskedAutomation`() -> String { PhoneWords.format("phoneAskedAutomation", []) }
@@ -10442,14 +10446,18 @@ extension PhoneWords {
         "phoneAppHideKeyboard": [],
         "phoneAppYourComputer": [],
         "phoneApprovalChanged": [],
+        "phoneApprovalConfirmAndroid": [],
         "phoneApprovalConfirmFaceId": [],
         "phoneApprovalConfirmOpticId": [],
         "phoneApprovalConfirmPasscode": [],
+        "phoneApprovalConfirmScreenLock": [],
         "phoneApprovalConfirmTouchId": [],
         "phoneApprovalDamaged": [],
         "phoneApprovalNotConfirmed": [],
         "phoneApprovalNotKept": [],
+        "phoneApprovalPromptTitle": [],
         "phoneApprovalUnsupported": [],
+        "phoneApprovalUnsupportedAndroid": [],
         "phoneApprovalUnusable": [],
         "phoneAskedAsked": [],
         "phoneAskedAutomation": [],

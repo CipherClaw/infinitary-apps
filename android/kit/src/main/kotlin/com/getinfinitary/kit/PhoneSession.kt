@@ -104,6 +104,15 @@ class PhoneSession(
     var onMacChanged: ((JoinedMac) -> Unit)? = null
     /** Called once the computer removed this phone. */
     var onRemoved: (() -> Unit)? = null
+    /** Called when the computer says its Secrets changed (`inf:secrets:changed`) and each time it comes back in reach. */
+    var onSecretsChanged: (() -> Unit)? = null
+    private val _homeLost = MutableStateFlow(false)
+    /**
+     * A whole round failed to reach the home, and it has not answered since. A reopen says it is reaching again without
+     * the home answering, so what rests on the home being out of reach, Take over among it, stays until the home is in
+     * reach again. A deliberate stop lost nothing, so it never sets this.
+     */
+    val homeLost: StateFlow<Boolean> = _homeLost.asStateFlow()
 
     private val _overTailscale = MutableStateFlow(false)
     /** Whether the connection in use goes through the phone's own Tailscale device, which the reach words name. */
@@ -477,6 +486,7 @@ class PhoneSession(
             if (dialed != null && serve(dialed.address, dialed.socket, current)) { attempt = 0; continue }
             if (!alive(current)) return
             setContact(PhoneReach.Lost)
+            _homeLost.value = true
             finishLeave(PhoneError.Unavailable)
             attempt += 1
             waitBetweenRounds(wait(attempt, random()))
@@ -673,6 +683,7 @@ class PhoneSession(
     private fun setContact(value: PhoneReach) {
         val was = contact
         contact = value
+        if (value == PhoneReach.InReach || value == PhoneReach.Removed) _homeLost.value = false
         refreshChangesOff()
         settleReach()
         if (value != was) noteHomeContact(was)
@@ -790,7 +801,10 @@ class PhoneSession(
         val number = frame["homeNumber"].whole
         val known = _mac.value.homeNumber
         if (known != null && (number == null || number < known)) throw PhoneError.WrongMac
+        // A second first mate that says the same number after another takeover is refused too.
+        if (PhoneTakeOver.secondHome(frame, _mac.value)) throw PhoneError.WrongMac
         hear(); framed = now()
+        PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
         if (number != null && number != known) updateMac(_mac.value.copy(homeNumber = number))
         if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); unprime() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
@@ -923,6 +937,9 @@ class PhoneSession(
                 // A page opens only as it is asked; an ending still ends the wait after a reconnect.
                 channel == "inf:app:sign-in-page" && !replayed -> PhoneSignInPage.read(payload)?.let { onSignInPage?.invoke(it) }
                 channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
+                channel == "inf:secrets:changed" -> onSecretsChanged?.invoke()
+                // The computers that keep a copy, and the routes, as the home now lists them.
+                channel == PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, payload)?.let(::updateMac)
                 channel == "inf:computers:presence" && sceneObservations -> PhoneComputerPresence.list(payload)?.let { list ->
                     if (holding) held?.computers = list else _computers.value = list
                     if (!replayed && !holding) supersede(PhoneRequest.`computers`.raw)
@@ -1005,6 +1022,7 @@ class PhoneSession(
         if (reached) {
             reaches += 1
             _reachCount.value = reaches
+            onSecretsChanged?.invoke()
             wakeReachWaiters()
             readDrafts()
             handUsage()

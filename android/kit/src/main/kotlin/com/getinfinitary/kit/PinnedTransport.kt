@@ -202,10 +202,13 @@ class PinnedTransport(
         return JoinedMac(addresses = link.routes, pin = link.pin, deviceId = id, name = link.computer)
     }
 
-    /** Opens the computer's WebSocket at `address`; returns once the pinned TLS, the phone's key and the upgrade passed. */
-    suspend fun socket(address: String): PhoneSocket {
-        val socket = OkHttpPhoneSocket(PhoneContract.maxFrameBytes)
-        socket.attach(client.newWebSocket(Request.Builder().url(JoinLink.url(address, PhoneContract.connectionPath, websocket = true)).build(), socket.listener))
+    /**
+     * Opens the computer's WebSocket at `address`; returns once the pinned TLS, the phone's key and the upgrade passed. A
+     * computer that keeps a copy answers phones at its own `path` with its own frame limit (`PhoneStandbyContract`).
+     */
+    suspend fun socket(address: String, path: String = PhoneContract.connectionPath, maxFrameBytes: Int = PhoneContract.maxFrameBytes): PhoneSocket {
+        val socket = OkHttpPhoneSocket(maxFrameBytes)
+        socket.attach(client.newWebSocket(Request.Builder().url(JoinLink.url(address, path, websocket = true)).build(), socket.listener))
         socket.opened()
         return socket
     }

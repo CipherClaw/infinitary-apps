@@ -95,9 +95,9 @@ object PhoneFormats {
 
     /**
      * Items joined as one list (`formatList`, src/shared/i18n/format.ts): `a, b and c` in English, as the Mac has always
-     * written them, and the app language's own form otherwise, which the words' source owns.
+     * written them, and the app language's own form otherwise, which the words' source owns; `or` joins choices: `a, b or c`.
      */
-    fun list(items: List<String>): String = PhoneWords.list(items)
+    fun list(items: List<String>, or: Boolean = false): String = PhoneWords.list(items, or)
 
     /** The time of day: `3:12 PM`. */
     fun time(at: Double, zone: ZoneId = ZoneId.systemDefault()): String =
