@@ -1,0 +1,72 @@
+package com.getinfinitary.app.journeys
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
+import com.getinfinitary.kit.PhoneMessages
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * The `take-over` part (scripts/android-test-plan.ts), what the iPhone's `testTakeOverFromThePhone` checks: with the
+ * home out of reach, Your computer lists the computer that keeps a copy with what Take over rests on there, and Take
+ * over, confirmed with the screen lock, takes over there; the phone then follows the home at number 2 with no new code,
+ * and refuses number 1 coming back and a second home at number 2.
+ *
+ * Data: the test home's real record, copied to a computer that keeps a copy beside it (tests/helpers/phoneTakeOver.ts),
+ * whose link for phones, copy and takeover are the core's own; the runner forwards its port once it starts. Completion:
+ * the phone is in reach at number 2, then out of reach after two attempts at each home it refuses.
+ */
+@RunWith(AndroidJUnit4::class)
+class TakeOverJourney : SecretsJourney() {
+    @Test fun takeOverFromThePhone() {
+        setScreenLock()
+        launchFresh()
+        join()
+        cardTitle("Your phone is reading your Mac")
+        val standby = home("standby-start").getJSONObject("standby")
+        val id = standby.getString("deviceId")
+        // The welcome's list reaches a phone already joined through the home's routes.
+        home("standby-home-stops")
+        val lost = requireVisible(
+            By.res("reach-line").hasDescendant(By.textStartsWith(PhoneMessages.`phoneReachOutOfReach`())),
+            "the reach line saying out of reach", OUT_OF_REACH_MS,
+        )
+        lost.click()
+        val row = requireVisible(By.res("standby-$id"), "the computer that keeps a copy", 20_000)
+        // That computer's own words: when its copy is from, and that it lost the home too.
+        requireVisible(By.res("standby-$id").hasDescendant(By.text("It cannot reach Test Mac mini either.")), "the standby's word on the home", 20_000)
+        assertTrue(dump(), row.hasObject(By.textStartsWith("Its copy is from")))
+        val button = By.res("take-over-$id")
+        eventually("Take over never took a press", 20_000) { device.findObject(button)?.isEnabled == true }
+        picture("take-over-offer")
+
+        tap(button)
+        requireVisible(By.res("confirm-take-over"), "the question before taking over")
+        picture("take-over-confirm")
+        tap(By.res("confirm-take-over"))
+        answerScreenLock()
+        // The computer that took over answers at the home's own key with number 2, which the phone follows.
+        if (!waitForGone(By.res("reach-line"), 60_000)) fail("The phone never followed the home that took over\n${dump()}")
+        val after = home("standby-state", method = "GET")
+        assertEquals("$after", 2, after.getInt("homeNumber"))
+        assertTrue("$after", after.optString("takeOver").isNotEmpty() && !after.isNull("takeOver"))
+        if (exists(By.res("confirm-take-over"))) fail("The question stayed\n${dump()}")
+        back()
+        cardTitle("Your phone is reading your Mac")
+        picture("took-over-live")
+
+        // The home the takeover left behind comes back with number 1, then a second home with number 2: each is refused
+        // through two of the phone's own attempts, counted at the home, never by a clock. A refused home is never heard,
+        // so the phone goes out of reach.
+        for (command in listOf("standby-old-home", "standby-second-home")) {
+            val before = readings().optInt("homeAttempts")
+            home(command)
+            eventually("$command: the phone never tried twice", 60_000) { readings().optInt("homeAttempts") >= before + 2 }
+            requireVisible(By.res("reach-line"), "$command: the phone took a home it must refuse", 40_000)
+        }
+        picture("refused-homes")
+    }
+}

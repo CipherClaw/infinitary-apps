@@ -10,8 +10,9 @@
  * earlier join survives, run the class through Gradle with `joinLink` and `control` as instrumentation arguments, and
  * stop the home. A part that joins a second computer (`secondHome` in scripts/android-test-plan.ts) has the test home
  * start it first, so its link's and control's ports are forwarded too; the journey's own `second-home` then answers
- * with that same computer. The last lines name each class's milliseconds, the recorded times
- * `scripts/android-part-times.json` keeps.
+ * with that same computer. A part that starts a computer that keeps a copy (`standby`) learns its port only once the
+ * journey starts it, so while that class runs the runner reads `standby-state` each second and forwards each port it
+ * lists. The last lines name each class's milliseconds, the recorded times `scripts/android-part-times.json` keeps.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -79,14 +80,37 @@ function keepResults(testClass: string) {
     if (existsSync(join(build, folder))) cpSync(join(build, folder), join(kept, folder), { recursive: true });
 }
 
-function gradle(testClass: string, link: string, control: string): number {
+function gradle(testClass: string, link: string, control: string): Promise<number> {
   const prefix = "-Pandroid.testInstrumentationRunnerArguments";
-  const result = spawnSync(
+  const child = spawn(
     "./gradlew",
     ["--stacktrace", ":app:connectedDebugAndroidTest", `${prefix}.class=${testClass}`, `${prefix}.joinLink=${link}`, `${prefix}.control=${control}`],
     { cwd: join(REPO, "android"), stdio: "inherit" },
   );
-  return result.status ?? 1;
+  return new Promise((done) => {
+    child.once("error", () => done(1));
+    child.once("exit", (code) => done(code ?? 1));
+  });
+}
+
+/**
+ * Forwards each port the standby computer listens on as soon as `standby-state` names it, until `running` settles: the
+ * journey starts that computer mid-run, and the phone dials it at 127.0.0.1.
+ */
+async function forwardStandby(control: string, running: Promise<number>) {
+  let ended = false;
+  void running.then(() => (ended = true));
+  const forwarded = new Set<number>();
+  while (!ended) {
+    const answer = await fetch(`${control}/standby-state`).catch(() => null);
+    const listens = answer?.ok ? (((await answer.json()) as { listens?: string[] }).listens ?? []) : [];
+    for (const port of listens.map((address) => Number(address.split(":").at(-1)))) {
+      if (!Number.isInteger(port) || port <= 0 || forwarded.has(port)) continue;
+      adb("reverse", `tcp:${port}`, `tcp:${port}`);
+      forwarded.add(port);
+    }
+    await sleep(1_000);
+  }
 }
 
 async function main() {
@@ -117,7 +141,9 @@ async function main() {
       for (const port of new Set(ports)) adb("reverse", `tcp:${port}`, `tcp:${port}`);
       // An app still joined to an earlier home opens that home out of reach and never asks to join.
       spawnSync("adb", ["uninstall", PACKAGE], { encoding: "utf8" });
-      if (gradle(testClass, link, control) !== 0) failed.push(testClass);
+      const running = gradle(testClass, link, control);
+      if (row?.standby) await forwardStandby(control, running);
+      if ((await running) !== 0) failed.push(testClass);
       keepResults(testClass);
     } finally {
       await stopHome(child);
