@@ -54,6 +54,8 @@ class CardsSecretJourney : SecretsJourney() {
         val question = "Which Stripe account should this key come from?"
         device.findObject(By.res("card-reply")).text = question
         eventually("The thread's field never held the reply") { device.findObject(By.res("card-reply"))?.text == question }
+        // Send takes a press only once the card's draft holds the words, a recomposition after the field shows them.
+        waitUntilEnabled(By.res("card-send"), "Send")
         reveal("card-send", "Send").click()
         // The reply goes to the crewmate that asked, as a reply on this card, never into the masked field.
         eventually("The reply never reached the computer as this card's reply", 20_000) {
