@@ -213,7 +213,7 @@ The strip under the panel, or under its card on Home, shows Waiting for your com
 
 ### Settings
 
-Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, Notifications ("Card alerts"), Integrations once the computer in use answered its connections, and the app's version with that computer's own update under it.
+Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, Notifications ("Card alerts"), Integrations once the computer in use answered its connections, Devices while the computer offers Secrets approvals ("Secrets approvals"), and the app's version with that computer's own update under it.
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
 
@@ -257,6 +257,26 @@ The config's API key is restricted to the app's package with two signing certifi
 
 Settings' Notifications says whether alerts are on for the computer shown, offers Turn on or Android's own notification settings for the app, and names a computer whose hello lacks `phone-push-fcm` for an update.
 The `push` part (`PushJourney`) joins the test home, turns alerts on, reads the kept record back through a fresh `CardAlertStore`, hands the app the stand-in relay's FCM messages as FCM's service would, sees no alert while Home shows that computer, sees a withdrawal cancel only the seen card's alert, opens the other alert's card and relaunches with no second ask; every other journey leaves alerts out (`CardAlerts.isolated`), as the iPhone's isolated checks do, and the benchmarks' join answers Not now; `PhonePushesTest` checks opening, withdrawing, the registration, letters and the resync against the computer's own sealed fixtures.
+
+### Secrets approvals
+
+The phone approves secret uses as the iPhone does (`docs/secrets.md`, "Remote decisions"; `docs/ios.md`, "Settings").
+Its approval key is a P-256 key in Android Keystore, made for this one purpose, in StrongBox where the phone has it and its trusted environment otherwise, with a small record of the device's id and the key's alias in the app's private preferences, which no backup carries; one key serves every computer (`ApprovalStore.kt`).
+Each signature needs the person now: a Class 3 fingerprint or face, or the screen lock, through androidx.biometric's prompt, one prompt per decision.
+Android 10 cannot tie the screen lock to one signature, so there the key signs only within a few seconds of the screen lock's own question, asked for that decision.
+A phone with no screen lock keeps no key and says to set one; removing the screen lock makes Android drop the key, and turning approvals on again offers a new one.
+Settings → Devices, shown while the computer's Secrets are set up and open, holds the Approves secret uses switch, the eight-digit code to compare with the computer's card, or that this phone can allow uses; turning it off is the computer's, so the phone says where.
+The enrollment card's Confirm stays the computer's: the phone says to do it there and sends nothing (`PhoneSecrets.onComputer`).
+On a use's card the phone keeps Only this time, Not now and Allow for this task, signs every row its press did not read unticked in `infinitary-secrets-decision/2`, and a cancelled prompt leaves the use waiting with a line saying nothing was confirmed.
+An ask to keep a secret draws one masked field per secret on the card's face, and a bring card one tick row per secret, sending only the pass and the ticked ids; a bring that hands kept keys to its program is signed as an Only this time is (`PhoneSecretAsk.kt`, `PhoneSecretBring.kt`).
+The phone lists `secrets-ask` and `secrets-bring` in its hello, so the computer keeps Save and Bring into Secrets on its cards.
+The `cards-secret` part (`CardsSecretJourney`) keeps a secret from a stale and then a fresh ask with a reply in the thread, `cards-secret-bring` (`CardsSecretBringJourney`) ticks and brings one row and ends a `.env` read without bringing, and `secrets-approvals` (`SecretsApprovalsJourney`) turns approvals on, compares the code, allows one use with the emulator's screen lock PIN, refuses one, cancels the prompt and allows three rows with one press, all against the test home's real Secrets; the kit's `ApprovalTest` checks the Kotlin `PhoneDecision` bytes against the iPhone's signed fixtures.
+
+### Take over
+
+Out of reach, Your computer offers Take over with each computer that keeps a copy of the record, as the welcome lists them, read live over that computer's own `/phone` link pinned to its key (`inf:standby:offer`), as on the iPhone (`docs/devices.md`, "Taking over from a phone"; `TakeOverSection.kt`, `PhoneTakeOver.kt`).
+Take over asks once in place, then the fingerprint, face or screen lock, and sends `inf:standby:take-over`; the phone then finds the home on that computer with no new code.
+The `take-over` part (`TakeOverJourney`) starts a standby with `tests/helpers/phoneTakeOver.ts`, stops the home, takes over and checks the phone is live at the new home while the old one and a second new one are refused; the journey runner forwards each port the standby lists in `standby-state` while the class runs.
 
 ### Keyboard
 
@@ -432,8 +452,8 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `cards-place` | `testThreadKeepsItsPlace` | Phase 1, pending INF-11844 |
 | `cards-notes` | `testCardNotes` | Phase 1, pending INF-11845 |
 | `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
-| `cards-secret` | `testSecretAskKeptFromPhone` | Phase 2 |
-| `cards-secret-bring` | `testSecretBringFromPhone` | Phase 2 |
+| `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
+| `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |
 | `cards-drafts` | `testCardDrafts` | Phase 1, pending INF-11846, INF-11845 |
 | `cards-run` | `testRunCard` | `CardsRunJourney` |
 | `cards-reads` | `testCardLiveReads` | Phase 1, pending INF-11843 |
@@ -449,7 +469,7 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `panels-files` | `testPanelFiles` | `PanelFilesJourney` |
 | `panels` | `testPanelsTab` | `PanelsTabJourney` |
 | `fold` | `testLayoutFollowsTheFold` | Phase 3 |
-| `take-over` | `testTakeOverFromThePhone` | Phase 2 |
+| `take-over` | `testTakeOverFromThePhone` | `TakeOverJourney` |
 | `move-reach` | `testMoveReachFromThePhone` | Phase 2 |
 | `push` | `testCardPushes` | `PushJourney` |
 | `homes` | `testSeveralComputers` | `HomesJourney` |
