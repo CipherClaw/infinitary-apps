@@ -391,6 +391,14 @@ jobs:
       - name: Start MCP servers from Runs as written on Windows
         if: ${{ !steps.reuse.outputs.run }}
         run: pnpm exec vitest run src/core/integrations/providers/mcp/windowsRuns.integration.test.ts
+      # A Windows PC's own copy (docs/helper.md, "A Windows PC's own copy"):
+      # the update's PowerShell watcher in every order of the trial's actors,
+      # a copy unpacked by Windows' own tar.exe into an owner-only folder, and
+      # a script started outside the program that asked. It writes only
+      # throwaway folders under the runner account's temporary folder.
+      - name: Keep a Windows PC's own copy under the real Windows
+        if: ${{ !steps.reuse.outputs.run }}
+        run: pnpm exec vitest run src/core/helper/updateTrial.windows.integration.test.ts
       # A release packages the notes job's verified catalog and its hero
       # pictures, as its Mac build and Linux packages do, never the
       # development placeholder `pnpm build` leaves, which the installed app
@@ -561,15 +569,16 @@ jobs:
           mkdir -p "$built"
           for version in $(node scripts/windows-update-source.ts); do
             rm -rf dist
-            # The update check installs the NSIS installer only; the zip is the release's copy.
-            pnpm exec electron-builder --win nsis --config electron-builder.win.yml --publish never \
+            # The installer, which the update check installs, and the zip a
+            # Windows PC's work keeps as its own copy (tests/windows/windows-work-copy.spec.ts).
+            pnpm exec electron-builder --win nsis zip --config electron-builder.win.yml --publish never \
               -c.extraMetadata.version="$version" \
               -c.electronDownload.cache="$electron_config_cache" -c.electronDownload.isVerifyChecksum=false
-            cp dist/*-setup.exe "$built/"
+            cp dist/*-setup.exe dist/*.zip "$built/"
           done
           rm -rf windows-installer
           mv "$built" windows-installer
-          (cd windows-installer && sha256sum *.exe | tee SHA256SUMS)
+          (cd windows-installer && sha256sum *.exe *.zip | tee SHA256SUMS)
       - name: Keep electron-builder's tools
         if: ${{ !cancelled() && !steps.reuse.outputs.run }}
         uses: ./.release-tooling/.github/actions/electron-builder-tools
@@ -860,7 +869,7 @@ jobs:
         channel: [alpha, stable]
     # The check job's label, by the same queue.
     runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || 'shell-pc-win11' }}
-    timeout-minutes: 60
+    timeout-minutes: 100
     defaults:
       run:
         shell: powershell
@@ -969,6 +978,13 @@ jobs:
           INFINITARY_UPDATE_CHANNEL: ${{ matrix.channel }}
           INFINITARY_UPDATE_INSTALLERS: ${{ runner.temp }}/windows-installer
         run: pnpm exec playwright test --config playwright.windows.config.ts tests/windows/windows-update.spec.ts
+      # On the version the update left installed (docs/windows.md, "The update check").
+      - name: Keep a Windows PC's own copy for its work
+        env:
+          INFINITARY_INSTALLED_EVIDENCE: ${{ runner.temp }}/windows-evidence
+          INFINITARY_UPDATE_CHANNEL: ${{ matrix.channel }}
+          INFINITARY_UPDATE_INSTALLERS: ${{ runner.temp }}/windows-installer
+        run: pnpm exec playwright test --config playwright.windows.config.ts tests/windows/windows-work-copy.spec.ts
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:

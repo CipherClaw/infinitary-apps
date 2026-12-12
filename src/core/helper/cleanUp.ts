@@ -17,6 +17,7 @@ import {
 } from "./background";
 import { HomeRoute, ROUTE_FILE } from "./route";
 import { cancelTrialForRemoval, packageRoutePath, trialPathOf } from "./updateTrial";
+import { isWindowsCopy, removeCopyAfterExit, sweepWindowsCopies } from "./windowsCopy";
 import { WorkingCopies } from "./workingCopies";
 
 /**
@@ -213,7 +214,21 @@ export async function cleanUp(options: CleanUpOptions): Promise<CleanUpResult> {
   const installed = readInstalled(dataDir);
   if (installed.service && finished())
     for (const file of serviceFiles(installed.service)) remove(file);
-  if (installed.app && finished()) {
+  const background = options.background;
+  const windowsCopies = background && "schtasks" in background ? background.copies : undefined;
+  if (
+    installed.app &&
+    finished() &&
+    windowsCopies &&
+    background &&
+    isWindowsCopy(windowsCopies, background.flavor, dataDir, installed.app)
+  ) {
+    // A Windows PC's own copies (docs/helper.md, "A Windows PC's own copy"):
+    // every one this folder keeps goes; Windows keeps the files of the one a
+    // program runs from, which goes once that program ended.
+    sweepWindowsCopies(windowsCopies, background.flavor, dataDir, null);
+    if (existsSync(dirname(installed.app))) void removeCopyAfterExit(windowsCopies, installed.app);
+  } else if (installed.app && finished()) {
     remove(installed.app);
     // What a kept AppImage saved to go back to its package goes with it.
     remove(packageRoutePath(dataDir));

@@ -194,6 +194,19 @@ export type CreateUpdateCheckerOptions = {
    * as a Linux one reads its package's build.
    */
   windows?: WindowsInstallation;
+  /**
+   * How a Windows window follows its home's version by its installer
+   * (docs/view.md, "Following the home's version"): only while the work on
+   * this PC keeps a copy of its own (`keepsOwnCopy`, docs/helper.md, "A
+   * Windows PC's own copy"), which the installer never ends; one exact
+   * version's installer (`versionDownload`), and what runs it (`install`).
+   * Absent, a Windows copy cannot follow.
+   */
+  followWindows?: {
+    keepsOwnCopy: () => boolean;
+    versionDownload: (version: string) => Promise<BuildDownload | null>;
+    install: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
+  };
   /** Runs an offered Windows installer (`createWindowsInstaller`); absent, nothing installs. */
   installWindows?: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   /**
@@ -718,10 +731,15 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       followed = { version, download: null };
       return { ok: true };
     }
-    if (!options.versionDownload || !linux?.package) return cannotFollow("installation");
+    const windowsFollow = windows ? options.followWindows : undefined;
+    // The installer would end work that runs the installed app.
+    if (windowsFollow && !windowsFollow.keepsOwnCopy()) return cannotFollow("installation");
+    const versionDownload =
+      windowsFollow?.versionDownload ?? (linux?.package ? options.versionDownload : undefined);
+    if (!versionDownload) return cannotFollow("installation");
     let download: BuildDownload | null;
     try {
-      download = await options.versionDownload(version);
+      download = await versionDownload(version);
     } catch {
       return { ok: false, failed: UPDATE_PROBLEMS.checkFailed };
     }
@@ -769,6 +787,21 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
             ...(linux.appImage ? { appImage: linux.appImage } : {}),
           },
           beforeReplace,
+        );
+      } else if (wanted.download && windows && options.followWindows) {
+        const { followWindows } = options;
+        await followWindows.install(
+          {
+            version,
+            channel: channelNow(),
+            download: wanted.download,
+            page: releasesPageFor(channelNow(), TAP),
+          },
+          async () => {
+            await beforeReplace();
+            // The work may have let its copy go while the crew's work was saved.
+            if (!followWindows.keepsOwnCopy()) throw new UpdateInstallProblem(m.updateNotFollowed());
+          },
         );
       } else {
         return { ok: false, problem: m.updateNotFollowed() };
@@ -869,6 +902,13 @@ export type InstalledUpdateCheckerOptions = {
    * no Update and restart.
    */
   endForInstaller?: () => void;
+  /**
+   * A window that does not install its own updates follows its home's
+   * version on Windows by its installer, ending itself with `end`, only
+   * while `keepsOwnCopy` says the work here keeps a copy of its own
+   * (docs/view.md, "Following the home's version"); absent, it cannot.
+   */
+  followWindows?: { end: () => void; keepsOwnCopy: () => boolean };
   /** Read for the development stand-ins below; the process's own by default. */
   env?: NodeJS.ProcessEnv;
   /**
@@ -1040,10 +1080,11 @@ export function createInstalledUpdateChecker(
   // Which copies get one exact version by themselves (docs/view.md,
   // "Following the home's version"): a direct Mac copy (above), an AppImage,
   // which installs its own builds, and a Homebrew copy, by its cask's own
-  // upgrade while the cask offers exactly that version. A package manager installs
-  // Arch and NixOS copies, a deb or an rpm asks a password to install, a
-  // Windows PC's installer would end the work it runs, and a run from
-  // source is no installation.
+  // upgrade while the cask offers exactly that version, and a Windows window
+  // by its installer while the work there keeps its own copy. A package
+  // manager installs Arch and NixOS copies, a deb or an rpm asks a password
+  // to install, a Windows PC's installer would end work that runs the
+  // installed app, and a run from source is no installation.
   const appImage = linux?.package === "appimage" && options.relaunch ? linux : undefined;
   const brew = installation?.kind === "homebrew" && options.relaunch ? options.relaunch : undefined;
   const followReason: AppFollowReason =
@@ -1070,7 +1111,29 @@ export function createInstalledUpdateChecker(
             brew();
           },
         }
-      : { cannotFollow: followReason };
+      : windows && options.followWindows
+        ? {
+            followWindows: {
+              keepsOwnCopy: options.followWindows.keepsOwnCopy,
+              versionDownload: (version: string) =>
+                new PublishedBuilds({
+                  version,
+                  dir: app.userDataDir,
+                  fetchImpl,
+                  ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
+                }).downloadFor({ system: "windows", chip: "x64", kind: "exe" }),
+              install: createWindowsInstaller({
+                dataRoot: app.userDataDir,
+                fetchImpl,
+                env: () => hostEnv(),
+                end: options.followWindows.end,
+                currentVersion,
+                executable: process.execPath,
+                ...(openedOnSwitch(process.argv) ? { openedOn: app.userDataDir } : {}),
+              }),
+            },
+          }
+        : { cannotFollow: followReason };
   const checker = createUpdateChecker({
     currentVersion,
     // The installer's marker in this run's own data root: a dev or

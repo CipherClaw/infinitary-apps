@@ -34,6 +34,7 @@ import {
   wantedBy,
 } from "./serviceLifecycle";
 import { trialPathOf } from "./updateTrial";
+import type { WindowsCopies } from "./windowsCopy";
 import {
   createTask,
   requestRunStop,
@@ -75,7 +76,16 @@ import {
 export type ServiceManager =
   | { launchctl: Launchctl }
   | { systemctl: Systemctl; configHome: string; runtime?: () => SystemdRuntime }
-  | { schtasks: Schtasks; account: string };
+  | {
+      schtasks: Schtasks;
+      account: string;
+      /**
+       * Where the work keeps copies of its own, apart from the installed app
+       * (docs/helper.md, "A Windows PC's own copy"); none where they cannot be
+       * kept, and then the work goes on starting the installed app.
+       */
+      copies?: WindowsCopies;
+    };
 
 export type BackgroundContext = {
   flavor: BuildFlavor;
