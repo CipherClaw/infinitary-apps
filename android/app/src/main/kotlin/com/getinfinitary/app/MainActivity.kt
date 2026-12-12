@@ -114,11 +114,6 @@ class MainActivity : ComponentActivity() {
         if (requestCode == CardFileViewer.REQUEST) CardFileViewer.returned()
     }
 
-    override fun onDestroy() {
-        (application as PhoneApp).approvalPrompt.detach(approvals)
-        super.onDestroy()
-    }
-
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         read(intent)
@@ -148,6 +143,7 @@ class MainActivity : ComponentActivity() {
         // A window remade while Android's question shows hears no answer; the next start reads Android's setting again.
         allowing?.complete(false); allowing = null
         if (isFinishing) alerts.asker = null
+        (application as PhoneApp).approvalPrompt.detach(approvals)
         super.onDestroy()
     }
 
