@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -276,6 +276,8 @@ Um endereço com uma consulta, ou um endereço `file:`, aparece nos Ajustes como
 As listas julgam as páginas e os quadros que o navegador abre, como a lista do Chrome faz: uma imagem ou um script que uma página carrega de um endereço bloqueado continua carregando.
 Quando vários lugares definem uma lista de bloqueio, todo endereço que qualquer um deles lista fica bloqueado.
 Quando vários lugares definem uma lista de permitidos, só continuam permitidos os endereços que todos eles listam, então escreva as mesmas entradas em cada um.
+Uma lista de permitidos também impede o navegador de abrir as próprias páginas deste computador, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
+O Chrome costuma ser configurado com uma `URLBlocklist` de `*` e exceções em `URLAllowlist`; aqui um endereço que uma lista de bloqueio nomeia continua bloqueado, então coloque essas exceções só em `browserAllowedUrls` e deixe `*` fora de `browserBlockedUrls`.
 Um lugar que não pode ser lido desativa o navegador da tripulação.
 
 ### Manter os logins nas contas da sua organização {#keep-sign-ins-to-your-organizations-accounts}

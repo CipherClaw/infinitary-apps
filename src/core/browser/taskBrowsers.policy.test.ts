@@ -97,6 +97,43 @@ describe("the organization's rules in a task's browser", () => {
     expect(text).toContain("your organization turned off downloads in this browser");
   });
 
+  it("with downloads off, the organization's collector hears the download start and end unsaved", async () => {
+    // docs/audit-stream.md: each download is sent at its start and at its end.
+    const events: unknown[] = [];
+    const h = harness({
+      rules: () => ({ ...NO_BROWSER_RULES, downloadsOff: true }),
+      audit: (_task, body) => events.push(body),
+    });
+    await h.browsers.forTask("t1").navigate({ url: "https://example.com/" });
+    const offer = { url: "https://example.com/files/report.pdf", name: "report.pdf", bytes: 12 };
+    (h.pages[0] as FakePage).opened.onDownload(offer);
+    const downloads = events.filter(
+      (event) => (event as { name: string }).name === "browser.download",
+    );
+    expect(downloads).toEqual([
+      { name: "browser.download", phase: "start", url: offer.url, file: "report.pdf", bytes: 12 },
+      {
+        name: "browser.download",
+        phase: "end",
+        url: offer.url,
+        file: "report.pdf",
+        bytes: 0,
+        outcome: "not-saved",
+      },
+    ]);
+  });
+
+  it("holds the strictest rules when they cannot be read", async () => {
+    const h = harness({
+      rules: () => {
+        throw new Error("the policy reader failed");
+      },
+    });
+    const refused = await h.browsers.forTask("t1").navigate({ url: "https://example.com/" });
+    expect(refused.text).toContain("Your organization blocks");
+    expect(h.pages).toHaveLength(0);
+  });
+
   it("with Open over http removed, says so on the fact and refuses the captain's http address", async () => {
     const h = withRules({ httpLocked: true });
     await h.browsers.forTask("t1").navigate({ url: "https://example.com/" });

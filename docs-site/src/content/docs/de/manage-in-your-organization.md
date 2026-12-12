@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -276,6 +276,8 @@ Eine Adresse mit einer Abfrage oder eine `file:`-Adresse wird in den Einstellung
 Die Listen beurteilen die Seiten und Frames, die der Browser öffnet, wie Chromes Liste: Ein Bild oder Skript, das eine Seite von einer gesperrten Adresse lädt, wird trotzdem geladen.
 Setzen mehrere Orte eine Sperrliste, ist jede Adresse gesperrt, die einer von ihnen aufführt.
 Setzen mehrere Orte eine Liste erlaubter Adressen, bleiben nur die Adressen erlaubt, die jeder von ihnen aufführt, also schreib in jede dieselben Einträge.
+Eine Liste erlaubter Adressen hält den Browser auch von den eigenen Seiten dieses Computers fern, etwa einem Entwicklungsserver oder einer Vorschau, die eine Aufgabe bereitstellt; führ `localhost` und `127.0.0.1` auf, um sie zu behalten.
+Chrome wird oft mit einer `URLBlocklist` aus `*` und Ausnahmen in `URLAllowlist` eingerichtet; hier bleibt eine Adresse gesperrt, die eine Sperrliste nennt, also schreib diese Ausnahmen nur in `browserAllowedUrls` und lass `*` aus `browserBlockedUrls` weg.
 Ein Ort, der nicht gelesen werden kann, schaltet den Browser der Crew aus.
 
 ### Anmeldungen auf die Konten deiner Organisation beschränken {#keep-sign-ins-to-your-organizations-accounts}

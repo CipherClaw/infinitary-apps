@@ -473,14 +473,15 @@ export class TaskBrowsers {
 
   /**
    * The organization's rules for this computer's browsers, read as each
-   * asks (docs/task-browser.md, "An organization's rules"); a read that
-   * fails is none, since a policy that cannot be read turns the browser off.
+   * asks (docs/task-browser.md, "An organization's rules"). A read that
+   * throws holds the strictest rules, since this cannot tell what the
+   * organization set: every page refused, downloads off, no Open over http.
    */
   private rules(): BrowserRules {
     try {
       return this.options.rules?.() ?? NO_BROWSER_RULES;
     } catch {
-      return NO_BROWSER_RULES;
+      return { blocked: ["*"], allowed: [], headers: [], downloadsOff: true, httpLocked: true };
     }
   }
 
@@ -1229,7 +1230,12 @@ export class TaskBrowsers {
           // The organization turned downloads off: nothing is saved, and the
           // crewmate's next answer says why (docs/task-browser.md, "A download").
           if (this.rules().downloadsOff) {
-            if (browser.control !== "captain") notices.keep("refusals", downloadsOffWords(offer));
+            if (browser.control !== "captain") {
+              notices.keep("refusals", downloadsOffWords(offer));
+              // The organization's collector hears it start and end unsaved, as any download.
+              const audit = auditSender(this.options);
+              if (audit) auditDownload((body) => audit(taskId, body), offer, undefined);
+            }
             return undefined;
           }
           const saved = saveDownload(this.options.evidenceDir(taskId), offer, notices, {

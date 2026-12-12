@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -277,6 +277,8 @@ Chrome 用に管理している一覧をそのまま貼り付けられるよう�
 一覧は Chrome の一覧と同じく、ブラウザが開くページとフレームを判定します。ブロックされたアドレスからページが読み込む画像やスクリプトは、そのまま読み込まれます。
 複数の場所がブロック一覧を設定したときは、いずれかの場所が挙げたアドレスはすべてブロックされます。
 複数の場所が許可一覧を設定したときは、すべての場所が挙げているアドレスだけが許可されたままになるので、それぞれに同じ項目を書きます。
+許可一覧があると、開発サーバーやタスクが提供するプレビューなど、このコンピューター自身のページもブラウザで開けなくなります。それらを開けるようにするには、`localhost` と `127.0.0.1` を挙げます。
+Chrome は `*` の `URLBlocklist` と `URLAllowlist` の例外で設定されることがよくあります。ここではブロック一覧が挙げたアドレスはブロックされたままなので、その例外は `browserAllowedUrls` だけに書き、`browserBlockedUrls` には `*` を入れません。
 読み取れない場所があると、乗組員のブラウザはオフになります。
 
 ### サインインを組織のアカウントに限る {#keep-sign-ins-to-your-organizations-accounts}

@@ -1244,6 +1244,25 @@ describe("the crew's browser header rules", () => {
     });
   });
 
+  it("lists a rule's address this version does not read and sends the header only to the rest", async () => {
+    // docs/managed-policy.md: an address the lists do not read is listed in Settings and matches nothing.
+    expect(
+      await fileSource({
+        browserRequestHeaders: [
+          { ...SLACK, urls: ["*.slack.com", "slack.com"] },
+          { ...SLACK, name: "X-Slack-Allowed-Workspaces-Requester", urls: ["*.slack.com"] },
+        ],
+      }),
+    ).toMatchObject({
+      state: "read",
+      values: { browserRequestHeaders: [SLACK_TEXT] },
+      unknownValues: [
+        { key: "browserRequestHeaders", value: "*.slack.com" },
+        { key: "browserRequestHeaders", value: "*.slack.com" },
+      ],
+    });
+  });
+
   it.each([
     ["a header the browser owns", [{ ...SLACK, name: "Cookie" }]],
     ["a value with a line break", [{ ...SLACK, value: "a\r\nb" }]],

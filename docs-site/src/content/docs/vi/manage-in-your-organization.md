@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -276,6 +276,8 @@ Một địa chỉ có chuỗi truy vấn, hoặc một địa chỉ `file:`, đ
 Các danh sách xét các trang và khung mà trình duyệt mở, giống như danh sách của Chrome: một hình ảnh hay tập lệnh mà một trang tải từ một địa chỉ bị chặn vẫn được tải.
 Khi nhiều nơi đặt danh sách chặn, mọi địa chỉ mà bất kỳ nơi nào liệt kê đều bị chặn.
 Khi nhiều nơi đặt danh sách cho phép, chỉ những địa chỉ mà nơi nào cũng liệt kê mới vẫn được cho phép, nên hãy viết cùng các mục ở mỗi nơi.
+Danh sách cho phép cũng khiến trình duyệt không mở được các trang của chính máy tính này, chẳng hạn một máy chủ phát triển hay một bản xem trước mà một tác vụ phục vụ; hãy liệt kê `localhost` và `127.0.0.1` để giữ chúng.
+Chrome thường được đặt với một `URLBlocklist` là `*` cùng các ngoại lệ trong `URLAllowlist`; ở đây một địa chỉ mà danh sách chặn nêu tên vẫn bị chặn, nên hãy chỉ đặt các ngoại lệ đó trong `browserAllowedUrls` và đừng đưa `*` vào `browserBlockedUrls`.
 Một nơi không đọc được sẽ tắt trình duyệt của thủy thủ đoàn.
 
 ### Giữ việc đăng nhập trong các tài khoản của tổ chức bạn {#keep-sign-ins-to-your-organizations-accounts}
@@ -297,8 +299,8 @@ Mỗi quy tắc trong `browserRequestHeaders` là một đối tượng gồm c�
 
 | Dịch vụ | Tiêu đề và giá trị | Địa chỉ | Trang của nhà cung cấp |
 | --- | --- | --- | --- |
-| Hạn chế tenant v2 của Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` và các máy chủ đăng nhập khác mà Microsoft liệt kê | [Thiết lập hạn chế tenant v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
-| Hạn chế tenant v1 của Microsoft Entra | `Restrict-Access-To-Tenants`: các miền hoặc ID tenant của bạn, phân tách bằng dấu phẩy; và `Restrict-Access-Context`: ID thư mục của bạn | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Hạn chế quyền truy cập vào một tenant](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Hạn chế đối tượng thuê v2 của Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` và các máy chủ đăng nhập khác mà Microsoft liệt kê | [Thiết lập hạn chế đối tượng thuê v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Hạn chế đối tượng thuê v1 của Microsoft Entra | `Restrict-Access-To-Tenants`: các miền hoặc ID đối tượng thuê của bạn, phân tách bằng dấu phẩy; và `Restrict-Access-Context`: ID thư mục của bạn | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Hạn chế quyền truy cập vào một đối tượng thuê](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
 | Google Workspace | `X-GoogApps-Allowed-Domains`: các miền của bạn, phân tách bằng dấu phẩy | `google.com` | [Chặn quyền truy cập vào tài khoản cá nhân](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
 | Slack | `X-Slack-Allowed-Workspaces-Requester`: ID không gian làm việc hoặc tổ chức của bạn; và `X-Slack-Allowed-Workspaces`: ID các không gian làm việc hoặc tổ chức được phép, phân tách bằng dấu phẩy | `slack.com` | [Phê duyệt không gian làm việc Slack cho mạng của bạn](https://slack.com/help/articles/360024821873) |
 | Dropbox | Tiêu đề và giá trị mà Dropbox cấp cho nhóm của bạn để kiểm soát mạng | Các địa chỉ mà Dropbox nêu | [Kiểm soát mạng](https://help.dropbox.com/security/network-control) |

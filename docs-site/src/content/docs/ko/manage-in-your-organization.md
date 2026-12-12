@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -276,6 +276,8 @@ Chrome용으로 관리하는 목록을 그대로 붙여 넣을 수 있도록, �
 목록은 Chrome의 목록처럼 브라우저가 여는 페이지와 프레임을 판단해요. 페이지가 차단된 주소에서 불러오는 이미지나 스크립트는 그대로 불러와져요.
 여러 위치에서 차단 목록을 설정하면, 어느 위치든 나열한 주소는 모두 차단돼요.
 여러 위치에서 허용 목록을 설정하면, 모든 위치가 나열한 주소만 계속 허용되므로 각 위치에 같은 항목을 적으세요.
+허용 목록은 개발 서버나 작업이 제공하는 미리 보기처럼 이 컴퓨터 자체의 페이지도 브라우저가 열지 못하게 해요. 그런 페이지를 열려면 `localhost`와 `127.0.0.1`을 나열하세요.
+Chrome은 흔히 `*`로 된 `URLBlocklist`와 `URLAllowlist` 예외로 설정해요. 여기서는 차단 목록이 나열한 주소는 계속 차단되므로, 그 예외는 `browserAllowedUrls`에만 적고 `browserBlockedUrls`에는 `*`를 넣지 마세요.
 읽을 수 없는 위치가 있으면 선원들의 브라우저가 꺼져요.
 
 ### 로그인을 조직의 계정으로 제한하기 {#keep-sign-ins-to-your-organizations-accounts}

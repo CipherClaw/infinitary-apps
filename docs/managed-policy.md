@@ -244,6 +244,8 @@ A host matches itself and every name under it, a leading `.` only itself, an IP 
 `*.example.com`, a query, a `file:` or `data:` address and anything else Chrome would not match is listed in Settings as an item this version does not read, and matches nothing.
 
 - Blocked beats allowed: an address a blocked list names is refused even where an allowed list names it too.
+- An allowed list keeps the crew's browser from this computer's own pages too, such as a development server or a preview a task serves, unless it lists `localhost` and `127.0.0.1`.
+  Chrome's common pair of a `URLBlocklist` of `*` with `URLAllowlist` exceptions, pasted as is, refuses every address here, since blocked beats allowed: the exceptions go in `browserAllowedUrls` alone.
 - Blocked lists add up across sources, and an allowed list keeps only what every source that names it lists, item by item, so a second source's allowed list narrows, never widens, and two sources' lists that name the same site differently may leave nothing allowed.
 - The lists judge pages and frames only, as Chrome's `URLBlocklist` does: a picture, script or request a page makes from a blocked address still loads, and the connection guard does not read them.
 - A record is `{"urls": [...], "name": "...", "value": "..."}`: its header goes on every request to an address its `urls` names, replacing one of the same name the page set, in the built-in engine and in Chrome and Edge, the kept profile included.

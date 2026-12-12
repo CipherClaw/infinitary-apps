@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "a11604c833048e96"
+    "e6b37caaa06030bd"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -276,6 +276,8 @@ Une adresse avec une requête, ou une adresse `file:`, est listée dans les Rég
 Les listes jugent les pages et les cadres que le navigateur ouvre, comme le fait la liste de Chrome : une image ou un script qu’une page charge depuis une adresse bloquée se charge quand même.
 Quand plusieurs endroits fixent une liste bloquée, chaque adresse que l’un d’eux liste est bloquée.
 Quand plusieurs endroits fixent une liste autorisée, seules les adresses que chacun liste restent autorisées, donc écrivez les mêmes entrées dans chacun.
+Une liste autorisée tient aussi le navigateur à l’écart des pages propres à cet ordinateur, comme un serveur de développement ou un aperçu qu’une tâche sert ; listez `localhost` et `127.0.0.1` pour les garder.
+Chrome est souvent configuré avec une `URLBlocklist` de `*` et des exceptions dans `URLAllowlist` ; ici, une adresse qu’une liste bloquée nomme reste bloquée, donc mettez ces exceptions dans `browserAllowedUrls` seule et laissez `*` hors de `browserBlockedUrls`.
 Un endroit illisible désactive le navigateur de l’équipage.
 
 ### Limiter les connexions aux comptes de votre organisation {#keep-sign-ins-to-your-organizations-accounts}

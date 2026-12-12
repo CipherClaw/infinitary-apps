@@ -23,7 +23,8 @@ import { type EffectivePolicy, type PolicySource, strictestOf } from "./managedP
  *
  * A bounded check on the real merge and matcher: every list of up to two
  * sources, in either order, drawn from an unreadable source and every
- * combination of the values below, each tried at every address below. Each
+ * combination of the values below, and every ordered list of three drawn
+ * from every sixth of them, each tried at every address below. Each
  * source's own verdict is worked out here from its values alone, never from
  * the merge.
  */
@@ -133,16 +134,28 @@ function looser(merged: BrowserRules, alone: BrowserRules): string[] {
   return found;
 }
 
-function loosenings(merge: (sources: readonly PolicySource[]) => BrowserRules): string[] {
+/** Every ordered list of `length` sources drawn from `from`, repeats included. */
+function listsOf(from: readonly PolicySource[], length: number): PolicySource[][] {
+  if (length === 0) return [[]];
+  return listsOf(from, length - 1).flatMap((list) => from.map((source) => [...list, source]));
+}
+
+// Every sixth source, the unreadable one first among them: 33 sources, whose
+// 35,937 ordered triples each mix two or three different blocked, allowed,
+// header and switch values.
+const SOME = SOURCES.filter((_, index) => index % 6 === 0);
+
+function loosenings(
+  merge: (sources: readonly PolicySource[]) => BrowserRules,
+  lists: readonly PolicySource[][] = listsOf(SOURCES, 2),
+): string[] {
   const found: string[] = [];
-  for (const first of SOURCES)
-    for (const second of SOURCES) {
-      const list = [first, second];
-      const merged = merge(list);
-      for (const source of list)
-        for (const problem of looser(merged, aloneOf(source)))
-          found.push(`${JSON.stringify(list.map((each) => each.values))}: ${problem}`);
-    }
+  for (const list of lists) {
+    const merged = merge(list);
+    for (const source of list)
+      for (const problem of looser(merged, aloneOf(source)))
+        found.push(`${JSON.stringify(list.map((each) => each.values))}: ${problem}`);
+  }
   return found;
 }
 
@@ -155,6 +168,11 @@ describe("merged browser rules are never looser than any one source", () => {
     expect(SOURCES).toHaveLength(1 + 4 * 4 * 4 * 3);
     for (const source of SOURCES) expect(looser(realMerge([source]), aloneOf(source))).toEqual([]);
     expect(loosenings(realMerge)).toEqual([]);
+  });
+
+  it("for every list of three sources drawn from every sixth, in every order", () => {
+    expect(SOME).toHaveLength(33);
+    expect(loosenings(realMerge, listsOf(SOME, 3))).toEqual([]);
   });
 
   it("the check finds a merge where the last source wins", () => {

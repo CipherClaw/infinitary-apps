@@ -450,7 +450,11 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
       // holds the whole list as JSON text, as Chrome's own policies hold one.
       const items = listItems(recordTexts(value));
       if (!items?.every((item) => rule.item.safeParse(item).success)) return unreadable;
-      values[key] = items;
+      values[key] = items.flatMap((item) => {
+        const read = rule.unread?.(item) ?? { item, parts: [] };
+        for (const part of read.parts) unknown(key, part);
+        return read.item === undefined ? [] : [read.item];
+      });
       continue;
     }
     // A list of entries reads each object, or its JSON text, as one text first.

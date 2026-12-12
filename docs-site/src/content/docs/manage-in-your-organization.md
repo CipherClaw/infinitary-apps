@@ -211,6 +211,8 @@ An address with a query, or a `file:` address, is listed in Settings as one this
 The lists judge the pages and frames the browser opens, as Chrome's list does: a picture or script a page loads from a blocked address still loads.
 When several places set a blocked list, every address any of them lists is blocked.
 When several places set an allowed list, only the addresses every one of them lists stay allowed, so write the same entries in each.
+An allowed list also keeps the browser from this computer's own pages, such as a development server or a preview a task serves; list `localhost` and `127.0.0.1` to keep them.
+Chrome is often set with a `URLBlocklist` of `*` and `URLAllowlist` exceptions; here an address a blocked list names stays blocked, so put those exceptions in `browserAllowedUrls` alone and leave `*` out of `browserBlockedUrls`.
 A place that cannot be read turns the crew's browser off.
 
 ### Keep sign-ins to your organization's accounts

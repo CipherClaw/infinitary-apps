@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { entriesMeet, listMatches } from "./urlFilters";
+import { entriesMeet, listMatches, parseUrlFilter } from "./urlFilters";
 
 /**
  * The organization's rules for the crew's browser (docs/managed-policy.md,
@@ -94,6 +94,20 @@ export function headerRuleOf(text: string): HeaderRule | undefined {
 export const headerRuleItemSchema: z.ZodType<string> = z
   .string()
   .refine((text) => headerRuleOf(text) !== undefined);
+
+/**
+ * A header rule's addresses this version does not read, such as
+ * `*.slack.com`, which Settings lists as it lists such an entry of the
+ * blocked and allowed lists, and the rule without them; none left, no rule.
+ */
+export function headerRuleUnread(text: string): { item?: string; parts: string[] } {
+  const rule = headerRuleOf(text);
+  if (!rule) return { item: text, parts: [] };
+  const parts = rule.urls.filter((url) => parseUrlFilter(url) === undefined);
+  if (parts.length === 0) return { item: text, parts };
+  const urls = rule.urls.filter((url) => !parts.includes(url));
+  return { ...(urls.length > 0 ? { item: headerRuleText({ ...rule, urls }) } : {}), parts };
+}
 
 /** The rules an effective policy gives the crew's browser. */
 export function browserRulesOf(policy: {
