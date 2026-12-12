@@ -65,7 +65,7 @@ abstract class SecretsJourney : Journey() {
      * inside the card: UiAutomator sees only what is on the screen, and the card's foot sits below the fold once its
      * body, note and choices are drawn.
      */
-    private fun reveal(selector: BySelector, why: String, where: () -> Rect?, whole: (Rect) -> Boolean = { true }): UiObject2 {
+    private fun reveal(selector: BySelector, why: String, where: () -> Rect?, whole: (Rect) -> Boolean): UiObject2 {
         // A card redrawn as its body settles replaces the node just found, which then reads as stale.
         if (waitFor(selector, 2_000) != null) shown(selector)?.takeIf { whole(it.visibleBounds) }?.let { return it }
         // A node the card's foot clips reads with its clipped bounds, a few pixels inside the card, which the card's
@@ -84,11 +84,24 @@ abstract class SecretsJourney : Journey() {
      * A control with this tag, scrolled until all of it shows, as a person scrolls before pressing it: a press lands at the
      * middle of what shows, which on a control the card's foot clips to a sliver is its very edge.
      */
-    protected fun reveal(tag: String, why: String = tag): UiObject2 =
-        reveal(By.res(tag), why, { CardNodes.bounds(instrumentation, tag) }) { shown -> CardNodes.bounds(instrumentation, tag)?.let { shown.height() >= it.height() } ?: true }
+    protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why) { CardNodes.bounds(instrumentation, tag) }
 
-    /** A control found by `selector` alone, which says where it is only once some of it shows on the shown card. */
-    protected fun reveal(selector: BySelector, why: String): UiObject2 = reveal(selector, why, { shown(selector)?.visibleBounds })
+    /**
+     * A control found by `selector`, scrolled until all of it shows as [reveal] by tag does. It says where it is only once
+     * some of it shows on the shown card. Its tag, or for a button's words the button's tag, then gives its whole bounds;
+     * one with neither counts what shows.
+     */
+    protected fun reveal(selector: BySelector, why: String): UiObject2 = reveal(selector, why) {
+        shown(selector)?.let { node ->
+            val tag = runCatching { tagOf(node) ?: node.parent?.takeIf { it.isClickable }?.let(::tagOf) }.getOrNull()
+            tag?.let { CardNodes.bounds(instrumentation, it) } ?: node.visibleBounds
+        }
+    }
+
+    private fun tagOf(node: UiObject2): String? = node.resourceName?.takeIf { it.isNotEmpty() }
+
+    private fun reveal(selector: BySelector, why: String, where: () -> Rect?): UiObject2 =
+        reveal(selector, why, where) { shown -> where()?.let { shown.height() >= it.height() } ?: true }
 
     /**
      * The words on the shown card, waited for as they arrive and scrolled into view as [reveal] scrolls to a control. The
