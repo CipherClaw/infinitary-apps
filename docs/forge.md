@@ -2607,6 +2607,7 @@ A local-only merge checks its committed branch and retained story again, without
 An accepted repair, one its crewmate declared to leave the approved work as it was, republishes the unchanged story automatically at the repaired version after checks pass, without another upload or merge card.
 Approval follows the code, never the story's words (INF-3623, the captain: all non-code changes to the pull request keep the approval).
 A story the crewmate revised at the approved version keeps the captain’s click and the newest story supplies the squash.
+A request without a saved story supplies its own commit subject, normally its title; a missing or blank subject stops the merge rather than sending empty commit text.
 A person’s edit on the host keeps that approval but holds delivery until the agent reconciles the squash message; their public words stay untouched.
 An app-owned merge waits for the newest story to be published at the merging version.
 A change in line or in a batch takes a revised story's title and commit words in its place ("Batches of your own").

@@ -383,9 +383,8 @@ export class ChangeMerge {
       const record = this.options.tasks.get(taskId);
       const target = record?.delivery?.checkTarget;
       const fork = target && isForkReview(target) ? target : undefined;
-      // The task's own branch is checked where it was made, commit by
-      // commit. Any other change the task names was opened elsewhere or
-      // checked when the task opened it; its title is checked below.
+      // A selected request may live in another project; only the task's own
+      // branch can use its working copy to verify the range.
       const own = !fork && change.branch === record?.branch;
       if (own && record && !record.delivery?.presentation) await this.context.branchHome(record);
       // Another change is read in the project it is in (INF-2510).
@@ -984,8 +983,15 @@ export class ChangeMerge {
     );
     const published = ledger?.published ?? ledger?.publication;
     // A publication names the pull request it went to.
-    if (!ledger || (published?.number !== undefined && published.number !== change.number))
+    if (!ledger || (published?.number !== undefined && published.number !== change.number)) {
+      // Without a saved story the request itself supplies the commit subject.
+      const subject = change.squashSubject ?? change.title ?? "";
+      if (change.number !== undefined && !subject.trim())
+        throw new Error(
+          `The request supplied no commit subject: ${JSON.stringify(subject)}. Read its title before merging.`,
+        );
       return { change };
+    }
     const read = await forge.changeFor(change.branch);
     if (
       !read ||
