@@ -374,6 +374,8 @@
   "settingsDecisionUseInsideJobShared": "タスクに許可した作業の各行と理由、そしてそのタスクの新しいリクエストのメソッド、プロジェクト、パスが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。",
   "settingsDecisionUseKindName": "タスクの分類",
   "settingsDecisionUseKindReads": "新しいタスクはそれぞれ作業に合ったモデルで実行されるため、簡単なタスクではプランの利用枠の消費が少なくなります。タスクのタイトル、ゴール、あなたの言葉、そのプロジェクトと関連する作業を読み取ります。",
+  "settingsDecisionUseMergeName": "指示に従ってマージ",
+  "settingsDecisionUseMergeReads": "マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。",
   "settingsDecisionUseReplyChecksName": "方針を提案する",
   "settingsDecisionUseReplyChecksReads": "物事のやり方の好みを一等航海士に伝えると、それをプロジェクトの方針として保持することを提案するので、同じことを繰り返し言う必要がなくなります。あなたの新しい返信、その前後の会話、返信したカードを読み取ります。",
   "settingsDecisionUseReviewerName": "レビューのモデルを選ぶ",

@@ -70,6 +70,8 @@ export type TaskToolsDelegate = {
     task: string;
     correctRequiredAction?: boolean;
     policies?: TaskPolicyEdits;
+    /** Where the person gave an explicit autonomy instruction for this task. */
+    from?: string;
     /** The standing direction's id behind the model, runs_on and policy edits. */
     direction?: string;
     title?: string;
@@ -560,7 +562,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       direction: Type.Optional(
         Type.String({
-          description: "Record the standing direction id (d:...) behind this edit.",
+          description:
+            "Record the standing direction id (d:...) behind this edit. When the merge decision use is on, do not set autonomy from directions; the app applies them at the merge offer.",
         }),
       ),
       // What start_again and start_now do is said once, in the description above.
@@ -569,7 +572,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       from: Type.Optional(
         Type.String({
           description:
-            "With start_now on a task its crew stopped: where the captain's words to start it are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
+            "With autonomy or start_now on a task its crew stopped: where the captain's words for this edit or start are (as override's from); omit for this turn's, or pass reason naming how what the stop waited for cleared instead.",
         }),
       ),
       // The description says how to drop a task (drop true with reason), and the
@@ -881,6 +884,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       const edits = {
         task: params.task,
         ...(params.correct_required_action ? { correctRequiredAction: true } : {}),
+        ...(params.autonomy !== undefined && params.from?.trim()
+          ? { from: params.from.trim() }
+          : {}),
         ...(Object.keys(policies).length ? { policies } : {}),
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
         ...(params.basis !== undefined ? { basis: params.basis } : {}),

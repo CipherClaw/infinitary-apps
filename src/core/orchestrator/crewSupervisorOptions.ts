@@ -415,6 +415,7 @@ export type CrewSupervisorOptions = {
    * and that computer's policy (docs/managed-policy.md, "Approval modes").
    */
   crewApproval?: (machineId: string) => import("@shared/approvalMode").CrewApproval;
+  mergeDecision?: import("./mergeDirections").MergeDecisionInputs;
   /** The home's action gate, deciding one crewmate call on a computer (docs/action-gate.md). */
   actionGate?: (
     taskId: string,

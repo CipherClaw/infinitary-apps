@@ -455,7 +455,18 @@ function consentAt(
 ): ChangeConsent | null {
   const consent: ChangeConsent = {};
   const authorization = delivery.mergeAuthorization;
-  if (authorization?.approvedHead === head)
+  if (
+    authorization?.approvedHead === head &&
+    authorization.issuer === "direction" &&
+    authorization.direction
+  ) {
+    consent.direction = {
+      id: authorization.direction.id,
+      revision: authorization.direction.revision,
+      row: authorization.direction.row,
+      status: authorization.status,
+    };
+  } else if (authorization?.approvedHead === head && authorization.issuer !== "direction")
     consent.click = {
       authorization: authorization.id,
       generation: authorization.generation,
@@ -523,7 +534,7 @@ function receiptOf(
       ...(head ? { head } : {}),
       ...(sha ? { sha } : {}),
       // The app's own merge under autonomy is not the captain's (INF-2744).
-      ...((authorization?.receipt && authorization.issuer !== "autonomy") ||
+      ...((authorization?.receipt && authorization.issuer === "captain") ||
       reviewed?.by === "captain"
         ? { by: "captain" as const }
         : {}),

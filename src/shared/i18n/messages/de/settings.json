@@ -379,6 +379,8 @@
   "settingsDecisionUseInsideJobShared": "Die Zeilen und der Grund eines Auftrags, den du einer Aufgabe erlaubt hast, sowie Methode, Projekt und Pfad der neuen Anfrage dieser Aufgabe gehen an das Modell, das Entscheidungen beantwortet. Der eigene Grund der neuen Anfrage nicht.",
   "settingsDecisionUseKindName": "Aufgaben einordnen",
   "settingsDecisionUseKindReads": "Jede neue Aufgabe läuft auf einem Modell, das zur Arbeit passt, damit einfache Aufgaben weniger vom Kontingent deines Tarifs verbrauchen. Gelesen werden Titel und Ziel der Aufgabe, deine Worte, ihr Projekt und verwandte Arbeit.",
+  "settingsDecisionUseMergeName": "Nach deinen Anweisungen zusammenführen",
+  "settingsDecisionUseMergeReads": "Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.",
   "settingsDecisionUseReplyChecksName": "Dauerhafte Vorgaben vorschlagen",
   "settingsDecisionUseReplyChecksReads": "Wenn du deinem ersten Offizier sagst, wie du Dinge gern erledigt hast, bietet er an, das als dauerhafte Vorgabe für das Projekt zu behalten, damit du es nicht noch einmal sagen musst. Gelesen werden deine neuen Antworten, die Unterhaltung darum herum und die Karte, auf die du geantwortet hast.",
   "settingsDecisionUseReviewerName": "Ein Modell für Reviews wählen",

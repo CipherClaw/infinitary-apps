@@ -16,7 +16,7 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest } from "@shared/repos";
 import type { ForgePull } from "../forge";
 import { currentChange } from "../storage/changeProjection";
-import type { MergeWait, TaskRecord } from "../storage/taskRecords";
+import type { DirectionApproval, MergeWait, TaskRecord } from "../storage/taskRecords";
 import { CLOSE_EVENT_KIND } from "../tasks/taskCloses";
 import { captainMergeCard } from "../tasks/taskDeliveries";
 import { SETTLE_FOLD } from "../tasks/taskFeed";
@@ -141,7 +141,7 @@ export class SettleService {
     mode: "merge-pr" | "land",
     actor: MergeActor,
     asksFirst?: string,
-    scope?: { review?: string },
+    scope?: { review?: string; head?: string; decision?: number | null },
   ): SettleRefusal | undefined {
     return mergeGate(this.host, record, mode, actor, asksFirst, scope);
   }
@@ -157,6 +157,8 @@ export class SettleService {
     mode: "merge-pr" | "land",
     actor: MergeActor,
     proceedWithOpen: boolean,
+    direction?: DirectionApproval,
+    questionHead?: string,
   ) {
     const initial = this.host.tasks.get(taskId);
     const signature = initial ? JSON.stringify(this.host.tasks.policiesOf(initial)) : "";
@@ -187,7 +189,15 @@ export class SettleService {
         return "the requested destination does not match its current delivery policy";
       const gate = closeGateRefusal(this.host, taskId, mode, proceedWithOpen);
       if (gate) return gate.text;
-      const autonomy = this.mergeRefusal(record, mode, actor);
+      if (questionHead && head !== questionHead) return englishOf(said("mergeDirectionStale"));
+      if (direction && head !== direction.head) return englishOf(said("mergeDirectionStale"));
+      const autonomy = this.mergeRefusal(
+        record,
+        mode,
+        actor,
+        undefined,
+        direction ? { head, decision: direction.row } : undefined,
+      );
       if (autonomy) return autonomy.text;
       // The version a version-long override is read at: the one being sent.
       const at = head ?? record.delivery?.headSha;
@@ -297,6 +307,8 @@ export class SettleService {
         record.pendingSettle.proceedWithOpen,
         record.pendingSettle.continues ? "continue" : undefined,
         record.pendingSettle.actor === "app" ? "app" : "captain",
+        record.pendingSettle.direction,
+        record.pendingSettle.questionHead,
       );
     }
   }
@@ -306,6 +318,7 @@ export class SettleService {
     actor: MergeActor,
     beforeDispatch?: (head?: string) => string | undefined,
     after?: "close" | "continue",
+    direction?: DirectionApproval,
   ): Promise<SettleOutcome> {
     if (this.locks.working(taskId)) {
       return {
@@ -358,6 +371,11 @@ export class SettleService {
         },
         beforeDispatch,
       );
+      if (direction)
+        this.host.tasks.delivery.recordChangeEvidence(taskId, {
+          mergedByDirection: direction,
+          landedHead: direction.head,
+        });
       this.host.broadcastEvent({ type: "task_landed", taskId, title: record.title, mode });
       // A question still open on the task keeps it open past the merge (INF-2525).
       const stillOpen = await this.stillOpen(record, undefined, after);
@@ -399,6 +417,7 @@ export class SettleService {
     guard?: MergeGuard,
     beforeDispatch?: (head: string, mark?: boolean) => string | undefined,
     after?: "close" | "continue",
+    direction?: DirectionApproval,
   ): Promise<SettleOutcome> {
     if (this.locks.working(taskId)) {
       return {
@@ -456,6 +475,8 @@ export class SettleService {
         ...(refusal ? { refusal } : {}),
       };
     }
+    if (direction && !result.receipt?.already && result.receipt?.head === direction.head)
+      this.host.tasks.delivery.recordChangeEvidence(taskId, { mergedByDirection: direction });
     if (guard) this.approvals.consumeStanding(taskId, result.receipt);
     // Something else on the task is still open (INF-2525): the merge went
     // through and the task stays, for its crewmate to judge what is next.
@@ -1113,6 +1134,8 @@ export class SettleService {
     proceedWithOpen = false,
     guard?: MergeGuard,
     after?: "close" | "continue",
+    direction?: DirectionApproval,
+    questionHead?: string,
   ): Promise<SettleOutcome> {
     const pending = this.locks.holder(taskId);
     if (pending) {
@@ -1170,7 +1193,15 @@ export class SettleService {
     // One owner across cards, the shell, and conversational tools. Claim
     // before the first await, and retain it through worktree cleanup.
     const lease = this.locks.claim(taskId, mode);
-    const boundary = this.mergeBoundary(lease, taskId, mode, actor, proceedWithOpen);
+    const boundary = this.mergeBoundary(
+      lease,
+      taskId,
+      mode,
+      actor,
+      proceedWithOpen,
+      direction,
+      questionHead,
+    );
     try {
       if (mode === "merge-pr" || mode === "land") {
         const existing = this.host.tasks.get(taskId)?.pendingSettle;
@@ -1186,6 +1217,8 @@ export class SettleService {
             actor,
             requestedAt: this.host.now(),
             proceedWithOpen,
+            ...(direction ? { direction } : {}),
+            ...(questionHead ? { questionHead } : {}),
             ...(after === "continue" ? { continues: true as const } : {}),
             ...(story ? { story } : {}),
           },
@@ -1206,6 +1239,7 @@ export class SettleService {
         guard,
         boundary,
         after ?? this.declaredThen(taskId, actor),
+        direction,
       );
     } finally {
       if (mode === "merge-pr" || mode === "land") {
@@ -1225,6 +1259,7 @@ export class SettleService {
     guard?: MergeGuard,
     boundary?: (head?: string, mark?: boolean) => string | undefined,
     after?: "close" | "continue",
+    direction?: DirectionApproval,
   ): Promise<SettleOutcome> {
     const record = this.host.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
@@ -1266,7 +1301,13 @@ export class SettleService {
       if (pull) return this.closeMergedOutside(taskId, actor, pull);
     }
     if (mode === "merge-pr" || mode === "land") {
-      const held = this.mergeRefusal(record, mode, actor);
+      const held = this.mergeRefusal(
+        record,
+        mode,
+        actor,
+        undefined,
+        direction ? { head: direction.head, decision: direction.row } : undefined,
+      );
       if (held) return { ok: false, text: held.text, refusal: held };
       // The review's questions wait on the captain, whoever merges: his own
       // click too (INF-5396's audit, finding 2).
@@ -1274,10 +1315,10 @@ export class SettleService {
       if (asked) return asked;
     }
     if (mode === "merge-pr") {
-      return this.mergePrTaskOnce(taskId, actor, guard, boundary, after);
+      return this.mergePrTaskOnce(taskId, actor, guard, boundary, after, direction);
     }
     if (mode === "land") {
-      return this.landTaskOnce(taskId, actor, boundary, after);
+      return this.landTaskOnce(taskId, actor, boundary, after, direction);
     }
 
     throw new Error(`Task ${taskId}: ${mode} is not a merge or a land.`);
@@ -1410,6 +1451,8 @@ export class SettleService {
     proceedWithOpen?: boolean,
     after?: "close" | "continue",
     actor: "captain" | "app" = "captain",
+    direction?: DirectionApproval,
+    questionHead?: string,
   ): Promise<SettleOutcome> {
     const record = this.host.tasks.get(taskId);
     const title = record?.title ?? taskId;
@@ -1427,15 +1470,22 @@ export class SettleService {
       actor,
       proceedWithOpen,
       after,
+      direction,
+      questionHead,
     );
     // Only the captain's own click leaves them with no card to read (INF-2913).
-    const clicked = actor === "captain" && authorization?.issuer !== "autonomy";
+    const clicked = actor === "captain" && (!authorization || authorization.issuer === "captain");
     this.reportOutcome(
       taskId,
       title,
       mode,
       confirm,
-      { ...result, issuer: authorization?.issuer ?? (actor === "app" ? "autonomy" : "captain") },
+      {
+        ...result,
+        issuer:
+          authorization?.issuer ??
+          (direction ? "direction" : actor === "app" ? "autonomy" : "captain"),
+      },
       kept?.wait,
       clicked,
       actor,
@@ -1456,6 +1506,8 @@ export class SettleService {
     actor: MergeActor,
     proceedWithOpen?: boolean,
     after?: "close" | "continue",
+    direction?: DirectionApproval,
+    questionHead?: string,
   ) {
     // The click's own approval, minted with its card resolution (FI3-304):
     // this attempt merges only the head that approval covers.
@@ -1474,6 +1526,8 @@ export class SettleService {
         proceedWithOpen ?? authorization?.proceedWithOpen ?? false,
         authorization ? this.approvals.guardOf(taskId, authorization, false) : undefined,
         after ?? authorization?.after,
+        direction ?? authorization?.direction,
+        questionHead ?? authorization?.questionHead,
       );
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
@@ -1741,5 +1795,5 @@ function closeActor(actor: MergeActor): TaskClose["actor"] {
 function clickedByCaptain(record: TaskRecord, actor: MergeActor): boolean {
   if (actor !== "captain") return false;
   const approval = standingAuthorization(record.delivery);
-  return approval?.issuer !== "autonomy" && !approval?.fromWords;
+  return (!approval || approval.issuer === "captain") && !approval?.fromWords;
 }

@@ -638,7 +638,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
     rule: "the captain's Start applies his directions, then starts",
     home: { wake: "captain start" },
-    says: "Apply every standing direction that bears on it with update_task (merging, delivery, care, model, runs_on), passing direction with each direction's id, then update_task start_now. Never decline their Start",
+    says: "Apply every standing direction that bears on it with update_task (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then update_task start_now. Never decline their Start",
   },
   {
     rule: "a task the captain queued gets its directions and no start",

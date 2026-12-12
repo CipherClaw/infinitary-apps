@@ -2668,6 +2668,11 @@ mergeButtonPullRequest
 mergeButtonSendForReview		
 mergeButtonWhenChecksPass		
 mergeContinues		
+mergeDirectionAsk	id	
+mergeDirectionNone		
+mergeDirectionSource	id,words	
+mergeDirectionStale		
+mergeDirectionUnsure		
 mergeHeldCommitted		
 mergeHeldEarlier		
 mergeHeldOther		
@@ -4837,6 +4842,8 @@ settingsDecisionUseInsideJobReads
 settingsDecisionUseInsideJobShared		
 settingsDecisionUseKindName		
 settingsDecisionUseKindReads		
+settingsDecisionUseMergeName		
+settingsDecisionUseMergeReads		
 settingsDecisionUseReplyChecksName		
 settingsDecisionUseReplyChecksReads		
 settingsDecisionUseReviewerName		

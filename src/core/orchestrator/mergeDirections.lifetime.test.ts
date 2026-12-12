@@ -1,0 +1,138 @@
+import { execFileSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { DecisionState } from "@shared/decisions";
+import { expect, it, vi } from "vitest";
+import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
+import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
+import { deferred } from "../../../tests/helpers/deferred";
+import { homeCopiesOf } from "../computers/computers";
+import type { MergeDirection } from "../decisions/mergeQuestion";
+import { DecisionStore } from "../storage/decisionStore";
+import { seedTask } from "../tasks/seedTask";
+import { APP_GIT_IDENTITY } from "../workspace/git";
+import { MergeDirections } from "./mergeDirections";
+
+vi.mock("../utilityQos", async (original) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(original),
+);
+vi.setConfig({ testTimeout: 10_000 });
+
+// The approved merge-offer rule: only metadata reaches the question, and an offered yes cannot survive a new head, direction revision or disabled use.
+it("reads committed file counts, keeps the answer in the ledger and invalidates only its authority", async () => {
+  const h = setup(fakeCrewmate(), { realWorkspace: true });
+  const repo = gitRepo();
+  try {
+    const git = (...args: string[]) =>
+      execFileSync("git", ["-C", repo.dir, ...APP_GIT_IDENTITY, ...args], {
+        encoding: "utf8",
+      }).trim();
+    const branch = "fix/meter";
+    git("switch", "-c", branch);
+    const line = "export const initialMeterReading = 0;";
+    writeFileSync(join(repo.dir, "meter.ts"), `${line}\n`);
+    git("add", "meter.ts");
+    git("commit", "-m", "fix: show the initial meter reading");
+    const head = git("rev-parse", "HEAD");
+    git("switch", "main");
+    const project = (await h.repos.setup({ kind: "adopt", path: repo.dir, name: "meter" })).repo;
+    const task = seedTask(h.tasks, {
+      id: "meter-reading",
+      title: "Show the initial reading",
+      status: "running",
+      repoDir: repo.dir,
+      repoId: project.id,
+      branch,
+    });
+    h.tasks.delivery.recordChangeEvidence(task.id, { headSha: head });
+    const record = () => h.tasks.get(task.id)!;
+    const ledger = new DecisionStore(h.db);
+    const d: MergeDirection = {
+      id: "d-meter",
+      text: "Merge changes limited to meter.ts.",
+      revision: 1,
+      origin: "captain-turn",
+      heard: { from: "turn" },
+      scope: project.id,
+    };
+    let applicable = [d];
+    const states: DecisionState[] = [];
+    const called = deferred<void>();
+    const answer = deferred<void>();
+    let delayed = false;
+    const owner = new MergeDirections(
+      { ...h, copiesOf: () => homeCopiesOf(h.tasks, h.realWorkspace!) },
+      {
+        ledger,
+        words: () => "Show the initial reading.",
+        directions: () => applicable,
+        models: {
+          allowsUse: () => true,
+          switchMark: () => 0,
+          decide: async (_caller, state) => {
+            states.push(state);
+            if (delayed) {
+              called.resolve();
+              await answer.promise;
+            }
+            return { merge: { value: "merge:d:d-meter", outcome: "answered", version: "merge1" } };
+          },
+        },
+      },
+    );
+    const receipt = await owner.offer(record(), undefined, {
+      title: "Meter reading",
+      body: "<p>Shows the initial reading.</p>",
+    });
+    expect(states).toHaveLength(1);
+    expect(JSON.parse(String(states[0]!.facts.changed_files))).toEqual([
+      { path: "meter.ts", status: "A", added: 1, deleted: 0 },
+    ]);
+    expect(JSON.stringify(states[0])).not.toContain(line);
+    expect(receipt).toMatchObject({
+      head,
+      choice: "merge:d:d-meter",
+      direction: { id: d.id, revision: 1 },
+    });
+    expect(owner.current(record())?.row).toBe(receipt?.row);
+    applicable = [];
+    expect(owner.current(record())).toBeUndefined();
+    applicable = [d];
+    d.revision = 2;
+    expect(owner.current(record())).toBeUndefined();
+    const second = await owner.offer(record(), undefined, {
+      title: "Meter reading",
+      body: "<p>Shows the initial reading.</p>",
+    });
+    expect(second?.row).not.toBe(receipt?.row);
+    h.tasks.delivery.recordChangeEvidence(task.id, { headSha: git("rev-parse", "main") });
+    expect(owner.current(record())).toBeUndefined();
+    h.tasks.delivery.recordChangeEvidence(task.id, { headSha: head });
+    ledger.endMergeDecisions(Date.now());
+    expect(owner.current(record())).toBeUndefined();
+
+    const again = await owner.offer(record(), undefined, {
+      title: "Meter reading",
+      body: "<p>Shows the initial reading.</p>",
+    });
+    expect(again?.choice).toBe("merge:d:d-meter");
+    delayed = true;
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const pending = owner.offer(record(), undefined, {
+      title: "Meter reading",
+      body: "<p>Shows the initial reading.</p>",
+    });
+    await called.promise;
+    await vi.advanceTimersByTimeAsync(19_999);
+    expect(owner.current(record())).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1);
+    const expired = await pending;
+    expect(expired).toMatchObject({ choice: "unsure", head });
+    answer.resolve();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(owner.current(record())).toEqual(expired);
+  } finally {
+    vi.useRealTimers();
+    repo.dispose();
+  }
+});

@@ -1196,7 +1196,11 @@ It merges as its own pull request at the captain's click, whatever that project'
 Discarding the task closes only the task's own change; the change in the other project stays open.
 Evidence: `changePublication.test.ts` (INF-2510) opens, reads and merges a change in a second project through that project's host, and refuses a project the app does not manage.
 The merge card's `review` names that id.
-With autonomy off, only the captain's button authorizes the merge; with it on, the app authorizes it from the card itself once its checks pass, unless the crewmate declared `asksFirst`, a standing direction's reason for the captain to decide this one (`SettleService.mergeRefusal` is the one reader of autonomy).
+At a merge offer, the default-on `merge` decision use reads the card as untrusted evidence and compares it with changed-file metadata, not patch content (`docs/decision-models.md`).
+In an ask-first project a heard captain-origin direction may approve only the offered head; in a project that merges on its own, a direction to ask leaves the card for the person.
+The project setting decides when no direction answers within 20 seconds, and explicit per-task merging takes precedence without a model call.
+The app checks the offered version and any approving direction again before sending a merge; its own approval never counts as a click or passes a hold.
+A repair at a new commit needs a new offer even when the project setting decided the previous one.
 A task may have several merge cards up at once, one per pull request.
 A merge card names one change, and the host writes on it whether its click closes the task (`mergeClosesLine`, `src/shared/cards.ts`): "Merging closes this task" for `after: close`, "The task continues after this merge" for `after: continue`, and for `after: close` too while a question or another pull request on the task is open.
 A continuing merge, on the task's own branch or any other, keeps the task and its working copy and wakes the crewmate once.

@@ -572,9 +572,15 @@ export function coveredNextStep(
     return `Put up no merge card: declare the impact of the captain's newer words with ${appTool("check_change")} captainGuidance instead.`;
   // An outside pull request's author repairs what their code fails; the reply asking them goes
   // on the captain's click. One left out failed nothing of theirs.
+  // i18n-exempt: repair guidance served to the model
+  if (failure === "batch" && (kept.questionHead || kept.issuer === "direction"))
+    return "No approval passes a failing batch. A repair at a new commit needs a new merge offer and decision.";
   if (failure === "batch" && outside === "left-out") return coveredOutsideLeftOutStep();
   if (failure === "batch" && outside) return BATCH_SENT_BACK_WORDS.outside;
   if (failure === "batch") return coveredBatchStep();
+  // i18n-exempt: repair guidance served to the model
+  if (failure === "checks" && (kept.questionHead || kept.issuer === "direction"))
+    return `The merge decision does not pass failed checks. Diagnose them; a new commit needs a new merge offer and a new decision. If only the captain can pass a hold, offer that exact version for their click with asks_first.`;
   if (failure === "checks" && kept.issuer === "autonomy")
     // i18n-exempt: repair guidance served to the crewmate
     return `Put up no merge card. Read the failed checks and fix failures in your change; declare a new version with ${appTool("check_change")} conflictRepair, or record an evidenced rerun with ${appTool("check_change")} rerun. If the remaining failures are not yours to fix and only the captain can pass the hold, ${appTool("report")} with needs_firstmate naming the checks and diagnoses and asking the first mate to set this task to ask first.`;
@@ -591,14 +597,18 @@ export function coveredNextStep(
 export function keptApprovalLine(kept: MergeAuthorization): string {
   const mark = pendingGuidance(kept);
   const stranded = strandedGuidance(kept);
+  // i18n-exempt: repair guidance served to the model
   const repairAsk =
-    kept.waiting?.on === "conflict"
-      ? " Declare a repair that brings the change up to date with conflictRepair from that head."
-      : kept.waiting?.on === "repair"
-        ? " If the task's branch holds commits past that head that were never pushed, push them first. Declare the repair with conflictRepair from that head."
-        : "";
+    (kept.questionHead || kept.issuer === "direction") &&
+    (kept.waiting?.on === "conflict" || kept.waiting?.on === "repair")
+      ? " Offer the repaired version for a fresh decision."
+      : kept.waiting?.on === "conflict"
+        ? " Declare a repair that brings the change up to date with conflictRepair from that head."
+        : kept.waiting?.on === "repair"
+          ? " If the task's branch holds commits past that head that were never pushed, push them first. Declare the repair with conflictRepair from that head."
+          : "";
   // i18n-exempt: served to the crewmate, never shown to a person
-  return `${kept.issuer === "autonomy" ? `${AUTONOMY_APPROVAL} The approval` : "The captain's merge approval"} is kept and covers ${candidateHead(kept)}${kept.waiting ? ` (the merge waits: ${kept.waiting.on})` : ""}.${repairAsk}${mark === undefined ? "" : ` Their guidance through mark ${mark} holds the merge until you declare its impact with captainGuidance.`}${stranded === undefined ? "" : ` Their guidance at mark ${stranded} never reached you: it holds the merge until the first mate puts it back on your lane and you declare the new mark it then carries.`}`;
+  return `${kept.issuer === "direction" ? `The app’s approval under direction d:${kept.direction?.id}` : kept.issuer === "autonomy" ? `${AUTONOMY_APPROVAL} The approval` : "The captain's merge approval"} is kept and covers ${candidateHead(kept)}${kept.waiting ? ` (the merge waits: ${kept.waiting.on})` : ""}.${repairAsk}${mark === undefined ? "" : ` Their guidance through mark ${mark} holds the merge until you declare its impact with captainGuidance.`}${stranded === undefined ? "" : ` Their guidance at mark ${stranded} never reached you: it holds the merge until the first mate puts it back on your lane and you declare the new mark it then carries.`}`;
 }
 
 export function standingAuthorization(
@@ -954,7 +964,7 @@ function changedWorkNote(
   holds: boolean,
 ): { text: string; said: Said } {
   const approval = saidPart(
-    authorization.issuer === "autonomy" ? "keptEndedApprovalApp" : "keptEndedApprovalYours",
+    authorization.issuer !== "captain" ? "keptEndedApprovalApp" : "keptEndedApprovalYours",
   );
   const reason = saidPart(
     why === "declared"
@@ -991,6 +1001,15 @@ export function declareMergeRepair(
       text: `Repair declaration refused: no kept merge approval stands on this task${authorization?.reason ? ` (${authorization.reason})` : ""}. Drive the checks green and put up the merge card when the work is ready.`,
     };
   }
+  if (
+    (authorization.issuer === "direction" || authorization.questionHead) &&
+    input.toHead !== authorization.approvedHead
+  )
+    return {
+      read: false,
+      // i18n-exempt: repair guidance served to the model
+      text: "A repair cannot carry a merge decision to a new commit. Offer the new version when its checks pass for a new decision.",
+    };
   const impact = repairImpact(input.impact);
   if (
     !filled(input.fromHead) ||
@@ -1360,7 +1379,7 @@ export function decideMergeRepair(
     head: undecided.toHead,
     reason,
     holds,
-    app: authorization.issuer === "autonomy",
+    app: authorization.issuer !== "captain",
   };
 }
 
@@ -1453,6 +1472,8 @@ const AUTONOMY_APPROVAL =
 
 // i18n-exempt: kept-approval guidance served to the first mate
 export const KEPT_APPROVAL_WORDS = {
+  direction:
+    "The app approved the offered version under one heard standing direction. It merges only while that direction and version still stand, after every hold clears.",
   captain:
     "The captain's merge approval is KEPT: the host merges by itself once the gates pass, so do not ask the captain to merge again or to put up a new card.",
   autonomy: `${AUTONOMY_APPROVAL} The approval is kept: the host merges by itself once the gates pass.`,
@@ -1477,7 +1498,11 @@ export function keptNote(
   guidance: GuidanceHold = {},
 ): string {
   const kept = KEPT_APPROVAL_WORDS[issuer];
-  const declare = `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.`;
+  // i18n-exempt: repair guidance served to the model
+  const declare =
+    issuer === "direction"
+      ? "A direction approves only this version. A new commit requires a new merge offer and decision; no repair declaration carries this approval forward."
+      : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.`;
   switch (wait) {
     case "conflict":
       return `${kept} Steer the crewmate to bring the branch up to date with the branch work goes into, rerun its validation, push, declare the repair, read the current check facts. ${declare}`;
@@ -1523,7 +1548,7 @@ export function keptNote(
       if (guidance.pending === undefined && guidance.setAside !== undefined)
         return `${kept} ${setAside}`;
       // i18n-exempt: the first mate’s guidance-hold instruction
-      const sent = `${kept} The captain gave the crewmate new guidance after ${issuer === "autonomy" ? "autonomy approved the merge" : "their click"}, and the merge holds until it declares that guidance's impact with check_change captainGuidance: none keeps the approval; changed-work ends it and it puts up a new merge card.`;
+      const sent = `${kept} The captain gave the crewmate new guidance after ${issuer === "direction" ? "the app approved this version under a direction" : issuer === "autonomy" ? "autonomy approved the merge" : "their click"}, and the merge holds until it declares that guidance's impact with check_change captainGuidance: none keeps the approval; changed-work ends it and it puts up a new merge card.`;
       return guidance.setAside !== undefined
         ? `${sent} The message itself told the crewmate. ${setAside}`
         : `${sent} The message itself told the crewmate, so nothing is needed from you unless it ends its turn without declaring.`;

@@ -1852,6 +1852,7 @@ A part that merges a pair or a branch deletes its entry in the same change.
 
 A fact a rule reads goes into its area's shape, so it reaches every computer: the account and allowance shape (`ComputerSignIns`), a task's working copy shape (`CopyShape`) and the administrator's policy each computer reports, all read through the computer port.
 This is what gives the two principles in `docs/principles.md` of 2026-12-03 and 2026-12-07 a check.
+The merge question asks the task computer's copy port for committed file metadata, not a patch; a computer without `merge-file-stats` cannot answer.
 The ledger's `shapes` lists each such area's stores by name: the account vault's `views`, `customViews` and `availableModelsByAccount`, the allowance reading `quota.latest`, a task's `worktreeDir` or `worktreePath`, and the policy owner's `current`.
 A line outside the four adapter folders that reads one of them fails the check, except a read the ledger holds with a listed reason, such as Settings drawing the home's own rows, or with the part that merges it.
 Like the baseline readings, a file's reads may fall but never rise, so a new rule reads the shape through the port instead.
