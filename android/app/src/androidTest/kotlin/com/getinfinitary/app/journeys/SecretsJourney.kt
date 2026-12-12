@@ -61,8 +61,9 @@ abstract class SecretsJourney : Journey() {
     }
 
     /**
-     * The control with this tag on the shown card, scrolled into view the way a person scrolls: UiAutomator sees only
-     * what is on the screen, and the card's foot sits below the fold once its body, note and choices are drawn.
+     * The control `selector` finds on the shown card, scrolled into view the way a person scrolls until `where` places it
+     * inside the card: UiAutomator sees only what is on the screen, and the card's foot sits below the fold once its
+     * body, note and choices are drawn.
      */
     private fun reveal(selector: BySelector, why: String, where: () -> Rect?): UiObject2 {
         // A card redrawn as its body settles replaces the node just found, which then reads as stale.
