@@ -64,11 +64,12 @@ class CardsSecretBringJourney : SecretsJourney() {
         val read = home("secrets-bring-read")
         assertEquals("waiting", read.getString("state"))
         val readTitle = read.getString("title")
-        showCard(readTitle)
         val readIt = "card-action-${read.getString("go")}"
-        reveal(readIt, "Read it")
+        // The read's card can arrive again just after it shows and take the stage back to its neighbour, so Read it is
+        // found on the read's card itself.
+        onCard(readTitle, readIt, "Read it")
         assertFalse("A read names nothing before Read it\n${dump()}", exists(By.res("secret-bring-s1")))
-        reveal(readIt, "Read it").click()
+        onCard(readTitle, readIt, "Read it").click()
         // Read it leaves at the tap as every choice does, so the phone shows the next card; the bring comes back under its
         // own id with what the read found, beside it in the pager.
         val found = read.getString("found")
