@@ -87,10 +87,7 @@ export class MergeDirections {
     const batch = project?.batch;
     const run = this.host.tasks.capture.automationRun(record.id);
     return {
-      batchBases:
-        own && batch && mergesInOwnBatch(record, project)
-          ? offeredRebuildBases(batch, record.id)
-          : [],
+      batchDelivery: own && mergesInOwnBatch(record, project),
       projectMerges: policy.autonomy.value,
       captainWords: this.input.words(record),
       automation: run
@@ -172,13 +169,17 @@ export class MergeDirections {
         // A different repository or review base must not borrow the task checkout's files.
         if (t.repo !== record.repoId || (t.pull && !t.pull.base && t.pull.branch !== record.branch))
           return fallback;
+        const project = this.host.repos.get(t.repo);
         const branch =
-          t.pull?.base ??
-          record.delivery?.prBase ??
-          branchWorkGoesInto(record, this.host.repos.get(t.repo));
+          t.pull?.base ?? record.delivery?.prBase ?? branchWorkGoesInto(record, project);
+        // A new rebuild instruction names a possible base for a later commit, not a change to this head’s permission.
+        const batchBases =
+          facts.batchDelivery && project?.batch
+            ? offeredRebuildBases(project.batch, record.id)
+            : undefined;
         const files = await this.host
           .copiesOf?.(record.deviceId ?? null)
-          .fileStats(record.id, t.head, branch, facts.batchBases);
+          .fileStats(record.id, t.head, branch, batchBases);
         if (!files || controller.signal.aborted) return fallback;
         return readMergeQuestion(
           this.input.models,

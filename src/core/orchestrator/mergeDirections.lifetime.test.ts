@@ -9,6 +9,8 @@ import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { deferred } from "../../../tests/helpers/deferred";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { combine } from "../batches/combine";
+import { combined, toldRebuild } from "../batches/line";
 import { homeCopiesOf } from "../computers/computers";
 import type { MergeDirection } from "../decisions/mergeQuestion";
 import { DecisionStore } from "../storage/decisionStore";
@@ -152,6 +154,54 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     expect(activity(receipt?.row)?.text).toContain(head.slice(0, 12));
     expect(activity(receipt?.row)?.text).toContain("d:d-meter");
     expect(owner.current(record())?.row).toBe(receipt?.row);
+    // The batch can retry this exact approval after excluding it. A tell to rebuild is not a new head.
+    const competing = "fix/resumed-reading";
+    git("switch", "-c", competing, "main");
+    writeFileSync(join(repo.dir, "meter.ts"), "export const initialMeterReading = null;\n");
+    git("add", "meter.ts");
+    git("commit", "-m", "Wait for a resumed meter reading");
+    const first = {
+      taskId: "resumed-reading",
+      branch: competing,
+      head: git("rev-parse", "HEAD"),
+      title: "Wait for a resumed meter reading",
+      body: "",
+      at: 1,
+    };
+    git("switch", "main");
+    const candidate = {
+      taskId: task.id,
+      branch,
+      head,
+      title: card.title,
+      body: "",
+      at: 2,
+      approval: `offer-${receipt!.row}`,
+      onBatch: { head: practice, members: [{ taskId: "meter-units", head: practice }] },
+    };
+    const at = Date.now();
+    const result = await combine({
+      repoDir: repo.dir,
+      remote: repo.dir,
+      defaultBranch: "main",
+      changes: [first, candidate],
+      at,
+    });
+    const excluded = combined(h.repos.get(project.id)!.batch!, result, {
+      branch: "infinitary-batch/meter",
+      at,
+    });
+    const told = toldRebuild(excluded, candidate, at + 1);
+    h.repos.recordBatch(project.id, told.record);
+    expect(told.record.leftOut).toMatchObject([
+      {
+        taskId: task.id,
+        head,
+        candidate: { approval: candidate.approval },
+        rebuild: { head: result.head },
+      },
+    ]);
+    expect(owner.current(record(), undefined, head)?.row).toBe(receipt!.row);
     applicable = [];
     expect(owner.current(record())).toBeUndefined();
     const none = await owner.offer(record(), undefined, card);
