@@ -211,9 +211,13 @@ export async function arrange(options: { shape?: WorkShape } = {}) {
 }
 
 /** The agent reads the refusal's version token before it chooses the actual Git words. */
-export async function squashToken(at: Awaited<ReturnType<typeof arrange>>, change: ForgeChange) {
+export async function squashToken(
+  at: { service: ChangePresentations; forge: Forge },
+  change: ForgeChange,
+  taskId = TASK,
+) {
   try {
-    await at.service.assertPublished(TASK, change, at.forge);
+    await at.service.assertPublished(taskId, change, at.forge);
   } catch (error) {
     const token = /reading: "([0-9a-f]{64})"/.exec(String(error))?.[1];
     if (token) return token;

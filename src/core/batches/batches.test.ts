@@ -197,10 +197,8 @@ describe("forming a batch", () => {
     });
     await single.pass();
     expect(single.host.pulls.get(31)?.title).toBe("APP-42 Correct the parser");
-    const several = setup();
-    await several.approve(PARSER);
-    await several.approve(EXPORT);
-    await several.pass();
+    const several = await batchOfTwo();
+    expect(several.members()).toEqual([PARSER.taskId, EXPORT.taskId]);
     expect(several.host.pulls.get(31)?.title).toBe("merge 2 approved changes");
   });
 
