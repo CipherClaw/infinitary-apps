@@ -24,12 +24,11 @@ export function moveOwnBranch(writer: TaskWriter, id: string, move: OwnBranchMov
     const ledgers = storyLedgers(record.delivery).map((ledger) =>
       ledger.branch ? ledger : { ...ledger, branch: from },
     );
+    const received = record.shape?.home_copy;
     writer.patch(id, {
       branch: move.to,
       updatedAt: at,
-      ...(record.shape?.home_copy
-        ? { shape: withShapeKey(record.shape, "home_copy", undefined) }
-        : {}),
+      ...(received ? { shape: withShapeKey(record.shape, "home_copy", undefined) } : {}),
     });
     writer.writeDeliveryRecords(id, {
       formerBranches: [
@@ -37,9 +36,7 @@ export function moveOwnBranch(writer: TaskWriter, id: string, move: OwnBranchMov
         {
           branch: from,
           ...(move.formerHead ? { head: move.formerHead } : {}),
-          ...(record.deviceId && record.shape?.home_copy
-            ? { homeCopy: { repoId: record.repoId, sha: record.shape.home_copy.sha } }
-            : {}),
+          ...(received ? { homeCopy: { repoId: record.repoId, sha: received.sha } } : {}),
           at,
         },
       ],
