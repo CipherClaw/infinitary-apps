@@ -63,9 +63,10 @@ abstract class SecretsJourney : Journey() {
      */
     protected fun reveal(selector: BySelector, why: String, tag: String? = null): UiObject2 {
         // A card redrawn as its body settles replaces the node just found, which then reads as stale.
-        waitFor(selector, 2_000)?.let { shown -> if (runCatching { onScreen(shown) }.getOrDefault(false)) return shown }
+        if (waitFor(selector, 2_000) != null) shown(selector)?.let { return it }
         if (tag != null) CardNodes.reveal(device) { CardNodes.bounds(instrumentation, tag) }
-        return requireVisible(selector, why, 5_000)
+        requireVisible(selector, why, 5_000)
+        return shown(selector) ?: throw AssertionError("Only a neighbouring card showed $why\n${dump()}")
     }
 
     protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why, tag)
@@ -78,12 +79,29 @@ abstract class SecretsJourney : Journey() {
     protected fun onCard(title: String, tag: String, why: String = tag): UiObject2 {
         repeat(MOST_PAGINGS) {
             // A card scrolled past its title shows no title to page by, and its control on screen says it is the one shown.
-            if (!exists(By.res(tag)) && !exists(By.res("card-title").text(title))) showCard(title)
-            waitFor(By.res(tag), 3_000)?.let { return reveal(tag, why) }
+            if (!onStage(tag) && !exists(By.res("card-title").text(title))) showCard(title)
+            if (waitFor(By.res(tag), 3_000) != null && onStage(tag)) return reveal(tag, why)
             if (runCatching { card()?.text == title }.getOrDefault(false)) return reveal(tag, why)
         }
         return reveal(tag, why)
     }
+
+    /**
+     * Whether a control with this tag sits on the card the stage shows. The pager's neighbours peek in at the screen's
+     * edges, a few pixels wide, and their controls read as on the screen there too.
+     */
+    private fun onStage(tag: String): Boolean = runCatching { device.findObjects(By.res(tag)).any(::onStage) }.getOrDefault(false)
+
+    /** Whether the node sits outside every card page, or inside the one the stage shows. */
+    private fun onStage(node: UiObject2): Boolean {
+        var page: UiObject2? = node
+        while (page != null && page.resourceName?.startsWith("card-card-") != true) page = page.parent
+        return page == null || page.visibleBounds.width() > device.displayWidth / 2
+    }
+
+    /** The first match on screen on the shown card; a node a redraw replaced reads as stale and counts as none. */
+    private fun shown(selector: BySelector): UiObject2? =
+        runCatching { device.findObjects(selector).firstOrNull { onStage(it) && onScreen(it) } }.getOrNull()
 
     private fun onScreen(node: UiObject2): Boolean {
         val bounds = node.visibleBounds
