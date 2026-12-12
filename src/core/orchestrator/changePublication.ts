@@ -84,7 +84,7 @@ export const BATCH_OPEN_WORDS = {
   replacesPassedTrial: (head: string, cause: "words" | "version" = "words", version?: string) =>
     cause === "version"
       ? `Note: this restarts the passed early run at ${head} with the same files, because it confirms a new commit instead of ${version ?? "the earlier version"}. Keeping the earlier commit keeps that passed run.`
-      : `Note: this restarts the passed early run at ${head} with the same files, because the story's title or What changed moved. Keeping the earlier title and What changed keeps that passed run.`,
+      : `Note: this restarts the passed early run at ${head} with the same files, because the request title or squash message changed. Keeping the earlier title and squash message keeps that passed run.`,
   /** A branch renamed from the task's own, which would open a pull request that merges alone (INF-7081). */
   // i18n-exempt: served to the crewmate in open_change's and show_merge_card's answers, never shown to a person
   renamed: (own: string, renamed: string) =>
