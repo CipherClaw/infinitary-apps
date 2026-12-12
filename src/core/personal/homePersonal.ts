@@ -83,7 +83,8 @@ export async function startHomePersonal(options: {
   panelAsks: PanelAsks;
   /** The crew, built after the panels and read only once the captain asks again. */
   crew: () => Pick<CrewSupervisor, "cards" | "integrationAsks">;
-  pluginRecords: Pick<PluginRecords, "installed" | "get">;
+  /** Its `blocked` names added items the home's policy keeps from serving (`allowedInstallSources`). */
+  pluginRecords: Pick<PluginRecords, "installed" | "get" | "blocked">;
   /** The runbooks, whose panels show while each is on (docs/runbooks.md, "Panels"). */
   runbooks: Pick<Runbooks, "panels" | "subscribe">;
   /** The app's clock and tick period, which sets how long a panel's reads fail before they show. */
@@ -221,14 +222,26 @@ export async function startHomePersonal(options: {
     installed: {
       dir: paths.pluginsDir,
       cacheRoot: paths.installedCacheDir,
-      list: () =>
-        pluginRecords
+      list: () => {
+        const blocked = pluginRecords.blocked();
+        return pluginRecords
           .installed()
           .flatMap((record) =>
-            record.kind === "panel" && record.name && record.capabilities
+            record.kind === "panel" && record.name && record.capabilities && !blocked.has(record.id)
               ? [{ id: record.id, name: record.name, capabilities: record.capabilities }]
               : [],
-          ),
+          );
+      },
+      blocked: () => {
+        const blocked = pluginRecords.blocked();
+        return pluginRecords
+          .installed()
+          .flatMap((record) =>
+            record.kind === "panel" && blocked.has(record.id)
+              ? [{ id: record.id, name: record.name ?? record.id }]
+              : [],
+          );
+      },
       // The third root (docs/runbooks.md, "Panels"): a runbook in your
       // workspace is served what its panels ask, and an added one what you
       // agreed to on its add card.

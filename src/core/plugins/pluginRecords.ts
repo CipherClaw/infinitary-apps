@@ -1,5 +1,8 @@
+import { join } from "node:path";
+import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { PluginCapabilities } from "@shared/plugins/manifest";
 import type { AppDatabase } from "../storage/db";
+import { blockedIds } from "./installSources";
 
 /**
  * The installed-plugin record (one plugin vehicle, Phase A item 2;
@@ -31,6 +34,8 @@ export type StagedPlugin = {
   capabilities: PluginCapabilities;
   /** A runbook's panels and what each asks, by folder, as its add card names them. */
   panels?: Record<string, PluginCapabilities>;
+  /** The registry an npm pack named, under an administrator's install sources; absent where npm's own settings chose. */
+  registry?: string;
   stagedAt: number;
 };
 
@@ -49,6 +54,8 @@ export type PluginRecord = {
    * folder; null for a panel, or a runbook added before its card asked.
    */
   panels: Record<string, PluginCapabilities> | null;
+  /** The registry an npm item was packed from, when the app named one (`StagedPlugin.registry`). */
+  registry: string | null;
   installedAt: number | null;
   updatedAt: number;
   pending: StagedPlugin | null;
@@ -64,6 +71,7 @@ type Row = {
   version: string | null;
   capabilities_json: string | null;
   panels_json: string | null;
+  registry: string | null;
   installed_at: number | null;
   updated_at: number;
   pending_json: string | null;
@@ -73,7 +81,17 @@ export class PluginRecords {
   constructor(
     private readonly db: AppDatabase,
     private readonly now: () => number = Date.now,
+    /** The home's administrator policy, whose install sources adds and serving are judged by. */
+    readonly policy?: () => ManagedPolicy,
   ) {}
+
+  /**
+   * The ids of added items the home's policy keeps from serving, since it no
+   * longer allows where they came from (docs/managed-policy.md, "Install sources").
+   */
+  blocked(): ReadonlySet<string> {
+    return this.policy ? blockedIds(this.policy(), this.installed()) : new Set();
+  }
 
   get(id: string): PluginRecord | undefined {
     const row = this.db.prepare("SELECT * FROM plugins WHERE id = ?").get(id) as Row | undefined;
@@ -86,6 +104,13 @@ export class PluginRecords {
         .prepare("SELECT * FROM plugins WHERE installed_at IS NOT NULL ORDER BY id")
         .all() as Row[]
     ).map(fromRow);
+  }
+
+  /** The folder of each added item of `kind`, inside `pluginsDir`. */
+  installedDirs(kind: PluginRecord["kind"], pluginsDir: string): string[] {
+    return this.installed().flatMap((record) =>
+      record.kind === kind ? [join(pluginsDir, record.id)] : [],
+    );
   }
 
   pending(): PluginRecord[] {
@@ -116,12 +141,13 @@ export class PluginRecords {
     const at = this.now();
     this.db
       .prepare(
-        `INSERT INTO plugins (id, kind, source, spec, pinned, name, version, capabilities_json, panels_json, installed_at, updated_at, pending_json)
-         VALUES (@id, @kind, @source, @spec, @pinned, @name, @version, @capabilities, @panels, @at, @at, NULL)
+        `INSERT INTO plugins (id, kind, source, spec, pinned, name, version, capabilities_json, panels_json, registry, installed_at, updated_at, pending_json)
+         VALUES (@id, @kind, @source, @spec, @pinned, @name, @version, @capabilities, @panels, @registry, @at, @at, NULL)
          ON CONFLICT (id) DO UPDATE SET
            kind = excluded.kind, source = excluded.source, spec = excluded.spec, pinned = excluded.pinned,
            name = excluded.name, version = excluded.version,
            capabilities_json = excluded.capabilities_json, panels_json = excluded.panels_json,
+           registry = excluded.registry,
            installed_at = COALESCE(plugins.installed_at, excluded.installed_at),
            updated_at = excluded.updated_at, pending_json = NULL`,
       )
@@ -135,6 +161,7 @@ export class PluginRecords {
         version: staged.version,
         capabilities: JSON.stringify(staged.capabilities),
         panels: staged.panels ? JSON.stringify(staged.panels) : null,
+        registry: staged.registry ?? null,
         at,
       });
     return this.get(id) as PluginRecord;
@@ -170,6 +197,7 @@ function fromRow(row: Row): PluginRecord {
     panels: row.panels_json
       ? (JSON.parse(row.panels_json) as Record<string, PluginCapabilities>)
       : null,
+    registry: row.registry ?? null,
     installedAt: row.installed_at,
     updatedAt: row.updated_at,
     pending: row.pending_json ? (JSON.parse(row.pending_json) as StagedPlugin) : null,

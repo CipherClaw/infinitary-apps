@@ -448,6 +448,66 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(books.list().find((book) => book.id === "my-workflows")?.policyOff).toBeUndefined();
   });
 
+  // The approved plan INF-10462, part "policy-install-sources"
+  // (docs/managed-policy.md, "Install sources"): an added runbook whose saved
+  // source the policy no longer allows stops serving, its row says why with
+  // only Remove, and the built-in it replaced serves again.
+  it("serves no added runbook the policy blocks, says why, and serves the built-in it replaced", () => {
+    const { settings } = fixture();
+    const added = join(scratchDir("inf-policy-installed-"), "studio-workflows");
+    cpSync(join(root, "sequences"), added, { recursive: true });
+    writeFileSync(
+      join(added, "runbook.json"),
+      JSON.stringify({
+        ...JSON.parse(readFileSync(join(added, "runbook.json"), "utf8")),
+        id: "studio-workflows",
+        name: "Studio workflows",
+        author: "Studio",
+        version: "1.0.0",
+        replaces: "sequences",
+      }),
+    );
+    writeFileSync(
+      join(added, "guide.md"),
+      readFileSync(join(added, "guide.md"), "utf8").replace(
+        "# Common workflows",
+        "# Studio workflows",
+      ),
+    );
+    let blocked = new Set<string>();
+    const books = new Runbooks(
+      root,
+      settings,
+      () => [added],
+      undefined,
+      () => [],
+      () => true,
+      () => ({}),
+      () => blocked,
+    );
+    // What serves with no runbook added: the built-ins alone.
+    const builtIns = new Runbooks(root, fixture().settings, () => []).firstmate();
+    books.set("studio-workflows", true);
+    expect(runbookGuidesRead(books)).toContain("# Studio workflows");
+    expect(runbookGuidesRead(books)).not.toContain("# Common workflows");
+
+    blocked = new Set(["studio-workflows"]);
+    books.policyChanged();
+    expect(books.firstmate()).toEqual(builtIns);
+    const row = books.list().find((book) => book.id === "studio-workflows");
+    expect(row).toMatchObject({ source: "installed", enabled: false, policyBlocked: true });
+    expect(row?.error).toBeUndefined();
+    expect(books.list().find((book) => book.id === "sequences")?.enabled).toBe(true);
+    expect(() => books.set("studio-workflows", true)).toThrow(PolicyLocked);
+
+    blocked = new Set();
+    books.policyChanged();
+    expect(runbookGuidesRead(books)).toContain("# Studio workflows");
+    expect(
+      books.list().find((book) => book.id === "studio-workflows")?.policyBlocked,
+    ).toBeUndefined();
+  });
+
   // The runbooks key (docs/managed-policy.md, "The runbooks key"; the approved
   // enterprise plan's locked values): off wins, a runbook locked on or off
   // serves as locked whatever its switch says, and its switch - from

@@ -64,7 +64,8 @@ function Detail({ children, mono = false }: { children: ReactNode; mono?: boolea
  * `limits` marks a switch that narrows its part rather than turning it off,
  * so its row says Limited. A list may say what it comes to itself
  * (`describe`, given the whole effective policy), and a key of named lists
- * always does. A choice names the value it came to and says what that
+ * always does; `describe` also gets the policy, for a key whose sources are
+ * judged one by one. A choice names the value it came to and says what that
  * means; a set of locks says what it keeps on and off.
  */
 export type PolicyKeyWords<R extends PolicyKeyRule> = R extends { kind: "switch" }
@@ -77,7 +78,10 @@ export type PolicyKeyWords<R extends PolicyKeyRule> = R extends { kind: "switch"
         ? { title: () => string; locks: (locks: PolicyLocks) => string }
         : R extends { kind: "records" }
           ? { title: () => string; describe: (effective: Record<string, unknown>) => string }
-          : { title: () => string; describe?: (effective: Record<string, unknown>) => string };
+          : {
+              title: () => string;
+              describe?: (effective: Record<string, unknown>, policy: ManagedPolicy) => string;
+            };
 
 /**
  * What the runbooks key keeps on and off, by each runbook's name, and the
@@ -197,6 +201,20 @@ export const keyWords = (
         ? m.settingsPolicyUpdateChannelAlpha()
         : m.settingsPolicyUpdateChannelStable(),
   },
+  // Each source's list is judged on its own (docs/managed-policy.md, "Install
+  // sources"), so the row names every entry any source lists, not what the lists share.
+  allowedInstallSources: {
+    title: m.settingsPolicyInstallSources,
+    describe: (_effective, policy) => {
+      const sources = allSources(policy);
+      const entries = [
+        ...new Set(sources.flatMap((source) => source.values.allowedInstallSources ?? [])),
+      ];
+      return sources.some((source) => source.state === "unreadable") || entries.length === 0
+        ? m.settingsPolicyInstallSourcesNone()
+        : m.settingsPolicyInstallSourcesOnly({ items: entries.join(", ") });
+    },
+  },
   runbooks: {
     title: m.settingsPolicyRunbooks,
     locks: (locks) => runbookLockWords(locks, installed),
@@ -295,7 +313,7 @@ export function PolicyKeyRows<T extends PolicyRules>({
       title: () => string;
       off?: (effective: Record<string, unknown>) => string;
       limits?: boolean;
-      describe?: (effective: Record<string, unknown>) => string;
+      describe?: (effective: Record<string, unknown>, policy: ManagedPolicyOf<T>) => string;
       name?: (choice: string) => string;
       means?: (choice: string) => string;
       locks?: (locks: PolicyLocks) => string;
@@ -318,7 +336,7 @@ export function PolicyKeyRows<T extends PolicyRules>({
               ? keyWords.off?.(effective)
               : m.settingsPolicyAllowed()
             : keyWords.describe
-              ? keyWords.describe(effective)
+              ? keyWords.describe(effective, policy)
               : rule.kind === "choice"
                 ? keyWords.means?.(typeof value === "string" ? value : "")
                 : rule.kind === "locks"

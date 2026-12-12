@@ -133,6 +133,12 @@ export const runbookViewSchema = z.strictObject({
    */
   policyOff: z.literal(true).optional(),
   /**
+   * The organization's policy no longer allows the place this added runbook
+   * came from (`allowedInstallSources`, docs/managed-policy.md): it is not
+   * served, and its row says so with Remove in place of its switch.
+   */
+  policyBlocked: z.literal(true).optional(),
+  /**
    * The organization's policy locks this runbook on or off (`runbooks`,
    * docs/managed-policy.md): it shows its state and who set it, with no switch.
    */

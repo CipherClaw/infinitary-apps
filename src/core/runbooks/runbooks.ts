@@ -176,6 +176,13 @@ export class Runbooks {
      * its switch says, and its switch refuses a change.
      */
     private readonly locks: () => PolicyLocks = () => ({}),
+    /**
+     * The ids of added runbooks whose saved source the home's administrator
+     * policy no longer allows (`allowedInstallSources`, docs/managed-policy.md):
+     * each serves nowhere, as a personal runbook does under
+     * `disablePersonalResources`, and its row offers only Remove.
+     */
+    private readonly blocked: () => ReadonlySet<string> = () => new Set(),
   ) {
     this.bundled = readdirSync(root)
       .sort()
@@ -459,6 +466,7 @@ export class Runbooks {
     const { entries, unreadable } = this.scan(kept);
     const states = this.servedStates(entries);
     const blocked = !this.personalAllowed();
+    const sourceBlocked = this.blocked();
     const locks = this.locks();
     const replaced = this.replacedByLock(entries);
     return [
@@ -471,9 +479,11 @@ export class Runbooks {
         ...(source === "personal" ? { path: dir } : {}),
         ...(source === "personal" && blocked
           ? { policyOff: true as const }
-          : Object.hasOwn(locks, manifest.id)
-            ? { policyLocked: true as const }
-            : replacedBy(replaced, manifest.id)),
+          : source === "installed" && sourceBlocked.has(manifest.id)
+            ? { policyBlocked: true as const }
+            : Object.hasOwn(locks, manifest.id)
+              ? { policyLocked: true as const }
+              : replacedBy(replaced, manifest.id)),
         ...(manifest.panels?.length
           ? {
               panels: manifest.panels.map((folder) => ({
@@ -521,6 +531,8 @@ export class Runbooks {
       );
     if (enabled && entry.source === "personal" && !this.personalAllowed())
       throw new PolicyLocked("disablePersonalResources", m.settingsRunbooksPersonalPolicy());
+    if (enabled && entry.source === "installed" && this.blocked().has(id))
+      throw new PolicyLocked("allowedInstallSources", m.settingsRunbooksBlockedPolicy());
     const before = this.settings.getRunbookStates();
     const states = { ...before, [id]: enabled };
     if (enabled && entry.manifest.replaces) states[entry.manifest.replaces] = false;
@@ -575,6 +587,7 @@ export class Runbooks {
     entries: Entry[],
     personal = this.personalAllowed(),
     locks = this.locks(),
+    blocked = this.blocked(),
   ): Map<string, Entry> {
     const kept = new Map<string, Entry>();
     for (const entry of entries) {
@@ -582,6 +595,7 @@ export class Runbooks {
       if (locks[entry.manifest.id] !== true || !replaced || Object.hasOwn(locks, replaced))
         continue;
       if (entry.source === "personal" && !personal) continue;
+      if (entry.source === "installed" && blocked.has(entry.manifest.id)) continue;
       if (!kept.has(replaced)) kept.set(replaced, entry);
     }
     return kept;
@@ -598,13 +612,20 @@ export class Runbooks {
   private servedStates(entries: Entry[], serving: CrewServing = {}): Record<string, boolean> {
     const locks = this.servingLocks(serving);
     const allowed = serving.personal !== false && this.personalAllowed();
+    const blocked = this.blocked();
     const states = { ...this.settings.getRunbookStates(), ...locks };
-    const kept = this.replacedByLock(entries, allowed, locks);
+    const kept = this.replacedByLock(entries, allowed, locks, blocked);
     for (const replaced of kept.keys()) states[replaced] = false;
-    if (allowed) return states;
+    // A runbook kept from serving - a personal one while personal runbooks
+    // may not, an added one from a place the policy no longer allows - is
+    // off, and a built-in it turned off serves in its place.
+    const out = ({ manifest, source }: Entry) =>
+      (source === "personal" && !allowed) || (source === "installed" && blocked.has(manifest.id));
+    if (!entries.some(out)) return states;
     const served = { ...states };
-    for (const { manifest, source } of entries) {
-      if (source !== "personal") continue;
+    for (const entry of entries) {
+      const { manifest } = entry;
+      if (!out(entry)) continue;
       if (
         (states[manifest.id] ?? !manifest.startsOff) &&
         manifest.replaces &&
@@ -613,8 +634,7 @@ export class Runbooks {
       )
         served[manifest.replaces] = true;
     }
-    for (const { manifest, source } of entries)
-      if (source === "personal") served[manifest.id] = false;
+    for (const entry of entries) if (out(entry)) served[entry.manifest.id] = false;
     return served;
   }
   /**

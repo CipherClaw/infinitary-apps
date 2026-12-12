@@ -18,7 +18,7 @@ import type { FmEvent } from "@shared/events";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, said, wordSaidMarks } from "@shared/i18n/said";
-import type { PolicyLocks } from "@shared/managedPolicy";
+import { type ManagedPolicy, type PolicyLocks, policyOf, UNMANAGED } from "@shared/managedPolicy";
 import { PANEL_CHANGE_NAMES } from "@shared/panelChanges";
 import { retiredGrantWords } from "@shared/plugins/manifest";
 import { runbookPanelSlice } from "@shared/runbooks";
@@ -47,6 +47,7 @@ import type { WorkspaceService } from "../workspace/workspaceService";
 import { panelChangeLabel } from "./consentWords";
 import { consentCardId, PluginInstaller } from "./pluginInstaller";
 import { PluginRecords } from "./pluginRecords";
+import { fetchPluginSource } from "./pluginSource";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -62,7 +63,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * clicked through `inf:cards:act`, while the shared minus uses the real
  * aside path without granting or declining. Wired as services.ts wires them.
  */
-async function harness(options: { locks?: () => PolicyLocks } = {}) {
+async function harness(
+  options: {
+    locks?: () => PolicyLocks;
+    policy?: () => ManagedPolicy;
+    blocked?: () => ReadonlySet<string>;
+  } = {},
+) {
   const root = realpathSync(scratchDir("infinitary-plugin-install-"));
   const paths = appPathsFor(join(root, "user-data"));
   const db = freshDatabase();
@@ -109,8 +116,19 @@ async function harness(options: { locks?: () => PolicyLocks } = {}) {
         records
           .installed()
           .flatMap((record) =>
-            record.kind === "panel" && record.name && record.capabilities
+            record.kind === "panel" &&
+            record.name &&
+            record.capabilities &&
+            !options.blocked?.().has(record.id)
               ? [{ id: record.id, name: record.name, capabilities: record.capabilities }]
+              : [],
+          ),
+      blocked: () =>
+        records
+          .installed()
+          .flatMap((record) =>
+            record.kind === "panel" && options.blocked?.().has(record.id)
+              ? [{ id: record.id, name: record.name ?? record.id }]
               : [],
           ),
       runbooks: () =>
@@ -153,6 +171,7 @@ async function harness(options: { locks?: () => PolicyLocks } = {}) {
         .map((entry) => entry.name),
     ],
     panelsOn: () => personal.isEnabled,
+    ...(options.policy ? { policy: options.policy } : {}),
   });
   supervisor.hostOps.setPluginConsent({
     add: (id) => void installer.add(id),
@@ -991,6 +1010,164 @@ describe("PluginInstaller", () => {
       restoreEnv("npm_config_registry", saved.registry);
       restoreEnv("CI", saved.ci);
       await new Promise((resolve) => registry.close(resolve));
+    }
+  }, 10_000);
+});
+
+/** A policy of one file listing `entries` as the install sources it allows. */
+function installSources(entries: string[]): ManagedPolicy {
+  return policyOf([
+    {
+      kind: "file",
+      location: "/Library/Infinitary/policy.json",
+      state: "read",
+      values: { allowedInstallSources: entries },
+      unknownKeys: [],
+      unknownValues: [],
+    },
+  ]);
+}
+
+// The approved plan INF-10462, part "policy-install-sources" (docs/managed-policy.md,
+// "Install sources"). Which sources an entry matches is the bounded check's
+// (installSources.bounded.test.ts); these follow one add through the real installer.
+describe("adding under the organization's install sources", () => {
+  it("judges the add again at the click, and adds nothing once the policy no longer allows it", async () => {
+    let policy = UNMANAGED;
+    const h = await harness({ policy: () => policy });
+    const source = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
+    policy = installSources([`folder:${join(h.root, "sources")}`]);
+    try {
+      expect(await h.installer.install({ source: "path", spec: source })).toContain(
+        "The captain is asked on a card",
+      );
+      policy = installSources([`folder:${join(h.root, "approved")}`]);
+      h.supervisor.cardActions.act(consentCardId("token-watch"), "add");
+      await h.settled();
+      expect(existsSync(join(h.paths.pluginsDir, "token-watch"))).toBe(false);
+      expect(existsSync(join(h.paths.pluginsStagingDir, "token-watch"))).toBe(false);
+      expect(h.records.get("token-watch")).toBeUndefined();
+      expect(h.feed()).toEqual([]);
+      const notes = h.events.flatMap((event) =>
+        event.type === "firstmate_note" ? [event.text] : [],
+      );
+      expect(notes).toEqual([
+        `Could not add "Token watch": your organization's policy (allowedInstallSources) allows adding runbooks and panels only from folder:${join(h.root, "approved")}.`,
+      ]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+
+  it("serves no added panel the policy blocks, and lists it for Remove while panels are on", async () => {
+    let blocked = new Set<string>();
+    const h = await harness({ blocked: () => blocked });
+    const source = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
+    try {
+      await h.installer.install({ source: "path", spec: source });
+      h.supervisor.cardActions.act(consentCardId("token-watch"), "add");
+      await h.settled();
+      expect(h.installed().map((view) => view.id)).toEqual(["token-watch"]);
+      expect(await h.personal.offPanels()).toEqual([]);
+
+      blocked = new Set(["token-watch"]);
+      await h.personal.refresh();
+      expect(h.installed()).toEqual([]);
+      const listed = await h.personal.offPanels();
+      expect(listed).toMatchObject([
+        { id: "token-watch", source: "installed", title: "Token watch", blocked: true },
+      ]);
+      const preferences = new ShellPreferencesService(new SettingsStore(h.db), () => {});
+      const deps = panelRemovalDeps({
+        personal: h.personal,
+        pluginInstaller: h.installer,
+        preferences,
+        runbooks: h.books,
+        tasks: { get: () => undefined },
+        broadcastEvent: (event) => h.events.push(event),
+      });
+      expect(await removePanel(deps, "token-watch", listed[0])).toMatchObject({
+        removed: true,
+        title: "Token watch",
+      });
+      expect(existsSync(join(h.paths.pluginsDir, "token-watch"))).toBe(false);
+      expect(h.records.get("token-watch")).toBeUndefined();
+      expect(await h.personal.offPanels()).toEqual([]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+
+  it("judges a git address where the person's git settings send it too", async () => {
+    const h = await harness({ policy: () => installSources(["git:github.com/acme"]) });
+    const repo = h.plugin("git-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
+    const saved = {
+      count: process.env.GIT_CONFIG_COUNT,
+      key: process.env.GIT_CONFIG_KEY_0,
+      value: process.env.GIT_CONFIG_VALUE_0,
+    };
+    // url.<base>.insteadOf as a person's git settings would hold it, given through git's own environment.
+    process.env.GIT_CONFIG_COUNT = "1";
+    process.env.GIT_CONFIG_KEY_0 = `url.file://${h.root}/sources/.insteadOf`;
+    process.env.GIT_CONFIG_VALUE_0 = "https://github.com/acme/";
+    try {
+      const said = await h.installer.install({
+        source: "git",
+        spec: "https://github.com/acme/git-watch",
+      });
+      expect(said).toBe(
+        "Not added: your organization's policy (allowedInstallSources) allows adding runbooks and panels only from git:github.com/acme.",
+      );
+      expect(h.records.get("git-watch")).toBeUndefined();
+      expect(h.cards().some((card) => card.id === consentCardId("git-watch"))).toBe(false);
+      expect(existsSync(repo)).toBe(true);
+    } finally {
+      h.personal.dispose();
+      restoreEnv("GIT_CONFIG_COUNT", saved.count);
+      restoreEnv("GIT_CONFIG_KEY_0", saved.key);
+      restoreEnv("GIT_CONFIG_VALUE_0", saved.value);
+    }
+  });
+
+  // Integration budget (docs/test-cohorts.md): one npm boot, as the npm pack above.
+  it("packs from the registry the policy names, whatever the person's npm settings say", async () => {
+    const work = realpathSync(scratchDir("infinitary-npm-registry-"));
+    const asked = { policy: [] as string[], person: [] as string[] };
+    const serve = (log: string[]) =>
+      createServer((request, response) => {
+        log.push(`${request.method} ${request.url}`);
+        response.writeHead(404).end();
+      });
+    const named = serve(asked.policy);
+    const person = serve(asked.person);
+    for (const server of [named, person])
+      await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const at = (server: typeof named) =>
+      `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
+    const saved = {
+      registry: process.env.npm_config_registry,
+      scoped: process.env["npm_config_@acme:registry"],
+      ci: process.env.CI,
+    };
+    process.env.npm_config_registry = at(person);
+    process.env["npm_config_@acme:registry"] = at(person);
+    process.env.CI = "false";
+    try {
+      await expect(
+        fetchPluginSource({
+          source: "npm",
+          spec: "@acme/token-meter@2.0.0",
+          workDir: work,
+          registry: at(named),
+        }),
+      ).rejects.toThrow();
+      expect(asked.policy.length).toBeGreaterThan(0);
+      expect(asked.person).toEqual([]);
+    } finally {
+      restoreEnv("npm_config_registry", saved.registry);
+      restoreEnv("npm_config_@acme:registry", saved.scoped);
+      restoreEnv("CI", saved.ci);
+      for (const server of [named, person]) await new Promise((resolve) => server.close(resolve));
     }
   }, 10_000);
 });

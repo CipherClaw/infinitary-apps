@@ -63,6 +63,12 @@ An update cannot take a name from a different source or change a panel into a ru
 Ask the first mate to remove an added runbook by name; the installer's remove action uses its id and removes its files and record.
 Removal does not turn the replaced built-in back on or remove a separately installed panel.
 
+An organization may limit where runbooks are added from with the `allowedInstallSources` policy key (`docs/managed-policy.md`, "Install sources").
+An add from a place no entry allows is refused before anything is fetched, and again at the Add it click.
+An added runbook whose saved source the policy no longer allows serves nowhere, and a built-in it replaced serves in its place.
+Its row in Settings > Runbooks reads Blocked by your organization, with Remove in place of its switch; Remove asks once in the row and removes it as the first mate's remove does (`inf:settings:runbooks:remove`).
+Built-in runbooks and the person's own runbooks are never blocked by this key.
+
 An installed manifest uses the bundle's schema and additionally names `author` and `version`.
 The admission reader, `checkRunbookFiles`, accepts Markdown, text, JSON, HTML, CSS and pictures as plain files, not symlinks or executable source.
 Section paths stay inside the folder and name plain text; skills and parts name folders.

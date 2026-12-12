@@ -6834,6 +6834,7 @@
     <string name="settingsPolicyAutoReview">Правила режима «Автоматическое ревью»</string>
     <string name="settingsPolicyAutoReviewOverLimit">Правил больше, чем может унести экипаж, поэтому режим «Автоматическое ревью» не разрешён.</string>
     <string name="settingsPolicyAutoReviewRules">Правила для ревьюера Claude: окружение — %2$s, разрешить — %1$s, мягкий запрет — %4$s, жёсткий запрет — %3$s.</string>
+    <string name="settingsPolicyBlocked">Заблокировано вашей организацией</string>
     <string name="settingsPolicyBrowser">Браузеры задач</string>
     <string name="settingsPolicyBrowserAllowed">Сайты, которые могут открывать браузеры задач</string>
     <string name="settingsPolicyBrowserBlocked">Сайты, которые браузеры задач никогда не открывают</string>
@@ -6855,6 +6856,9 @@
     <string name="settingsPolicyHeading">Задано вашей организацией</string>
     <string name="settingsPolicyHooks">Хуки организации</string>
     <string name="settingsPolicyHooksRun">Они запускаются до или после каждого вызова члена экипажа, раньше ваших собственных хуков. Каждый указан в разделе «Настройки», «Общие». На Claude хук, который есть и в управляемых настройках самого Claude Code, запускается по правилам Claude Code.</string>
+    <string name="settingsPolicyInstallSources">Откуда берутся руководства и панели</string>
+    <string name="settingsPolicyInstallSourcesNone">Ни руководство, ни панель нельзя добавить ниоткуда.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Руководства и панели можно добавлять только из места, которое разрешает каждый источник: %1$s.</string>
     <string name="settingsPolicyIntro">Ваша организация управляет этими настройками на этом компьютере. Здесь их изменить нельзя.</string>
     <string name="settingsPolicyLimited">Ограничено</string>
     <string name="settingsPolicyListAllowedNone">Ничего не разрешено.</string>
@@ -7267,6 +7271,7 @@
     <string name="settingsRunbookTestingDescription">Рекомендации по тестированию, когда в проекте планируют или меняют код.</string>
     <string name="settingsRunbookTestingName">Правила тестирования</string>
     <string name="settingsRunbooksAsk">Попросите старпома своими словами. Например:</string>
+    <string name="settingsRunbooksBlockedPolicy">Не используется: ваша организация не разрешает место, откуда добавлено это руководство. Вместо него используется встроенное руководство, которое оно заменяло.</string>
     <string name="settingsRunbooksBuiltIn">Встроенные</string>
     <string name="settingsRunbooksExampleAdd">Добавь руководство по веб-адресу или из папки, которыми со мной поделились.</string>
     <string name="settingsRunbooksExampleCopy">Скопируй руководство «%1$s» и сделай так, чтобы копия всегда составляла план до начала разработки.</string>
@@ -7280,6 +7285,10 @@
     <string name="settingsRunbooksOpenFolder">Открыть папку</string>
     <string name="settingsRunbooksPanels">Пока руководство включено, оно показывает в ваших колонках: %1$s.</string>
     <string name="settingsRunbooksPersonalPolicy">Не используется: ваша организация отключила ваши собственные руководства, включая копии встроенных руководств. Вместо копии используется встроенное руководство, которое она заменяла.</string>
+    <string name="settingsRunbooksRemoveAsk">Удалить %1$s? Его файлы и сохранённые данные его панелей удалятся вместе с ним.</string>
+    <string name="settingsRunbooksRemoveConfirm">Удалить</string>
+    <string name="settingsRunbooksRemoveKeep">Оставить</string>
+    <string name="settingsRunbooksRemoveNamed">Удалить %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">Выключено: ваша организация держит включённым руководство «%1$s» вместо него. Здесь это изменить нельзя.</string>
     <string name="settingsRunbooksView">Просмотреть</string>
     <string name="settingsRunbooksViewLabel">Просмотреть руководство %1$s</string>

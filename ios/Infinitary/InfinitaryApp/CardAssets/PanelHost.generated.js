@@ -157573,6 +157573,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Rules for Claude's reviewer: ${environment} environment, ${allow} allow, ${softDeny} soft deny and ${hardDeny} hard deny.`;
   }
+  function settingsPolicyBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محظور من مؤسستك`;
+      case "de":
+        return `Von deiner Organisation blockiert`;
+      case "es":
+        return `Bloqueado por tu organización`;
+      case "fr":
+        return `Bloqué par votre organisation`;
+      case "ja":
+        return `組織によりブロックされています`;
+      case "ko":
+        return `조직이 차단함`;
+      case "pt-BR":
+        return `Bloqueado pela sua organização`;
+      case "ru":
+        return `Заблокировано вашей организацией`;
+      case "vi":
+        return `Bị tổ chức của bạn chặn`;
+      case "zh-Hans":
+        return `已被你的组织阻止`;
+      case "zh-Hant":
+        return `已被你的組織封鎖`;
+      case "en-XA":
+        return `[Ɓļöçķéð ƀý ýöûŕ öŕĝáñîžáţîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Blocked by your organization‬`;
+    }
+    return `Blocked by your organization`;
+  }
   function settingsPolicyBrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -158228,6 +158259,100 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.‬`;
     }
     return `They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.`;
+  }
+  function settingsPolicyInstallSources() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مصدر أدلة التشغيل واللوحات`;
+      case "de":
+        return `Herkunft von Leitfäden und Panels`;
+      case "es":
+        return `De dónde vienen los manuales y paneles`;
+      case "fr":
+        return `Provenance des procédures et des panneaux`;
+      case "ja":
+        return `ランブックとパネルの入手元`;
+      case "ko":
+        return `런북과 패널을 가져오는 곳`;
+      case "pt-BR":
+        return `De onde vêm manuais e painéis`;
+      case "ru":
+        return `Откуда берутся руководства и панели`;
+      case "vi":
+        return `Nơi lấy quy trình và bảng`;
+      case "zh-Hans":
+        return `操作手册和面板的来源`;
+      case "zh-Hant":
+        return `作業手冊和面板的來源`;
+      case "en-XA":
+        return `[Ŵĥéŕé ŕûñƀööķš áñð þáñéļš çöɱé ƒŕöɱ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where runbooks and panels come from‬`;
+    }
+    return `Where runbooks and panels come from`;
+  }
+  function settingsPolicyInstallSourcesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.`;
+      case "de":
+        return `Kein Leitfaden und kein Panel lässt sich von irgendwo hinzufügen.`;
+      case "es":
+        return `No se puede agregar ningún manual ni panel desde ningún lugar.`;
+      case "fr":
+        return `Aucune procédure ni aucun panneau ne peut être ajouté depuis où que ce soit.`;
+      case "ja":
+        return `ランブックもパネルも、どこからも追加できません。`;
+      case "ko":
+        return `어디에서도 런북이나 패널을 추가할 수 없어요.`;
+      case "pt-BR":
+        return `Nenhum manual ou painel pode ser adicionado de lugar nenhum.`;
+      case "ru":
+        return `Ни руководство, ни панель нельзя добавить ниоткуда.`;
+      case "vi":
+        return `Không thể thêm quy trình hay bảng nào từ bất kỳ đâu.`;
+      case "zh-Hans":
+        return `无法从任何位置添加操作手册或面板。`;
+      case "zh-Hant":
+        return `無法從任何位置新增作業手冊或面板。`;
+      case "en-XA":
+        return `[Ñö ŕûñƀööķ öŕ þáñéļ çáñ ƀé áððéð ƒŕöɱ áñýŵĥéŕé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No runbook or panel can be added from anywhere.‬`;
+    }
+    return `No runbook or panel can be added from anywhere.`;
+  }
+  function settingsPolicyInstallSourcesOnly(input2) {
+    const items = input2.items;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن إضافة أدلة التشغيل واللوحات إلا من مكان تسمح به كل المصادر: ${items}.`;
+      case "de":
+        return `Leitfäden und Panels lassen sich nur von einem Ort hinzufügen, den jede Quelle erlaubt: ${items}.`;
+      case "es":
+        return `Solo se pueden agregar manuales y paneles desde un lugar que permita cada origen: ${items}.`;
+      case "fr":
+        return `Les procédures et les panneaux ne peuvent être ajoutés que depuis un emplacement que chaque source autorise : ${items}.`;
+      case "ja":
+        return `ランブックとパネルは、すべてのソースが許可する場所からのみ追加できます：${items}。`;
+      case "ko":
+        return `런북과 패널은 모든 소스가 허용하는 곳에서만 추가할 수 있어요: ${items}.`;
+      case "pt-BR":
+        return `Manuais e painéis só podem ser adicionados de um lugar que todas as origens permitem: ${items}.`;
+      case "ru":
+        return `Руководства и панели можно добавлять только из места, которое разрешает каждый источник: ${items}.`;
+      case "vi":
+        return `Chỉ có thể thêm quy trình và bảng từ nơi mà mọi nguồn đều cho phép: ${items}.`;
+      case "zh-Hans":
+        return `只能从每个来源都允许的位置添加操作手册和面板：${items}。`;
+      case "zh-Hant":
+        return `只能從每個來源都允許的位置新增作業手冊和面板：${items}。`;
+      case "en-XA":
+        return `[Ŕûñƀööķš áñð þáñéļš çáñ ƀé áððéð öñļý ƒŕöɱ á þļáçé éṽéŕý šöûŕçé áļļöŵš: ${items}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runbooks and panels can be added only from a place every source allows: ‬${items}‮.‬`;
+    }
+    return `Runbooks and panels can be added only from a place every source allows: ${items}.`;
   }
   function settingsPolicyIntro() {
     switch (currentLanguage()) {
@@ -170102,6 +170227,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask the first mate, in your own words. For example:`;
   }
+  function settingsRunbooksBlockedPolicy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مستخدم: لا تسمح مؤسستك بالمكان الذي أُضيف منه دليل التشغيل هذا. يُستخدم دليل التشغيل المضمّن الذي استبدله مكانه.`;
+      case "de":
+        return `Nicht verwendet: Deine Organisation erlaubt den Ort nicht, von dem dieser Leitfaden hinzugefügt wurde. Ein mitgelieferter Leitfaden, den er ersetzt hat, wird stattdessen verwendet.`;
+      case "es":
+        return `Sin usar: tu organización no permite el lugar desde el que se agregó este manual. Se usa en su lugar el manual incluido que reemplazó.`;
+      case "fr":
+        return `Non utilisée : votre organisation n’autorise pas l’emplacement d’où cette procédure a été ajoutée. La procédure intégrée qu’elle remplaçait est utilisée à sa place.`;
+      case "ja":
+        return `使用されません。このランブックを追加した場所を組織が許可していません。これが置き換えていた組み込みランブックが代わりに使われます。`;
+      case "ko":
+        return `사용 안 함: 이 런북을 추가한 곳을 조직이 허용하지 않아요. 이 런북이 대신하던 기본 제공 런북이 대신 사용돼요.`;
+      case "pt-BR":
+        return `Não usado: sua organização não permite o lugar de onde este manual foi adicionado. O manual incluído que ele substituía é usado no lugar dele.`;
+      case "ru":
+        return `Не используется: ваша организация не разрешает место, откуда добавлено это руководство. Вместо него используется встроенное руководство, которое оно заменяло.`;
+      case "vi":
+        return `Không dùng: tổ chức của bạn không cho phép nơi đã thêm quy trình này. Quy trình có sẵn mà nó đã thay thế sẽ được dùng thay vào đó.`;
+      case "zh-Hans":
+        return `未使用：你的组织不允许添加此操作手册的位置。被它替换的内置操作手册会代替它使用。`;
+      case "zh-Hant":
+        return `未使用：你的組織不允許新增此作業手冊的位置。被它取代的內建作業手冊會代替它使用。`;
+      case "en-XA":
+        return `[Ñöţ ûšéð: ýöûŕ öŕĝáñîžáţîöñ ðöéš ñöţ áļļöŵ ţĥé þļáçé ţĥîš ŕûñƀööķ ŵáš áððéð ƒŕöɱ. Å ƀûîļţ-îñ ŕûñƀööķ îţ ŕéþļáçéð îš ûšéð îñ îţš þļáçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.‬`;
+    }
+    return `Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.`;
+  }
   function settingsRunbooksBuiltIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -170507,6 +170663,132 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.‬`;
     }
     return `Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.`;
+  }
+  function settingsRunbooksRemoveAsk(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${name}؟ تُزال معه ملفاته والبيانات المحفوظة للوحاته.`;
+      case "de":
+        return `${name} entfernen? Seine Dateien und die gespeicherten Daten seiner Panels werden mit entfernt.`;
+      case "es":
+        return `¿Quitar ${name}? Sus archivos y los datos guardados de sus paneles se quitan con él.`;
+      case "fr":
+        return `Retirer ${name} ? Ses fichiers et les données enregistrées de ses panneaux sont retirés avec elle.`;
+      case "ja":
+        return `${name} を削除しますか？ファイルとパネルの保存データも一緒に削除されます。`;
+      case "ko":
+        return `${name}을(를) 제거할까요? 파일과 패널에 저장된 데이터도 함께 제거돼요.`;
+      case "pt-BR":
+        return `Remover ${name}? Os arquivos dele e os dados salvos dos painéis dele vão junto.`;
+      case "ru":
+        return `Удалить ${name}? Его файлы и сохранённые данные его панелей удалятся вместе с ним.`;
+      case "vi":
+        return `Gỡ bỏ ${name}? Các tệp của nó và dữ liệu đã lưu của các bảng đi kèm sẽ bị gỡ cùng.`;
+      case "zh-Hans":
+        return `移除 ${name}？它的文件和其面板保存的数据会一并移除。`;
+      case "zh-Hant":
+        return `移除 ${name}？它的檔案和其面板儲存的資料會一併移除。`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name}? Îţš ƒîļéš áñð îţš þáñéļš' šáṽéð ðáţá ĝö ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}‮? Its files and its panels' saved data go with it.‬`;
+    }
+    return `Remove ${name}? Its files and its panels' saved data go with it.`;
+  }
+  function settingsRunbooksRemoveConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `제거`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Gỡ bỏ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function settingsRunbooksRemoveKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء`;
+      case "de":
+        return `Behalten`;
+      case "es":
+        return `Conservar`;
+      case "fr":
+        return `Garder`;
+      case "ja":
+        return `残す`;
+      case "ko":
+        return `유지`;
+      case "pt-BR":
+        return `Manter`;
+      case "ru":
+        return `Оставить`;
+      case "vi":
+        return `Giữ lại`;
+      case "zh-Hans":
+        return `保留`;
+      case "zh-Hant":
+        return `保留`;
+      case "en-XA":
+        return `[Ķééþ ~~]`;
+      case "ar-XB":
+        return `‮Keep‬`;
+    }
+    return `Keep`;
+  }
+  function settingsRunbooksRemoveNamed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة ${name}`;
+      case "de":
+        return `${name} entfernen`;
+      case "es":
+        return `Quitar ${name}`;
+      case "fr":
+        return `Retirer ${name}`;
+      case "ja":
+        return `${name} を削除`;
+      case "ko":
+        return `${name} 제거`;
+      case "pt-BR":
+        return `Remover ${name}`;
+      case "ru":
+        return `Удалить ${name}`;
+      case "vi":
+        return `Gỡ bỏ ${name}`;
+      case "zh-Hans":
+        return `移除 ${name}`;
+      case "zh-Hant":
+        return `移除 ${name}`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Remove ‬${name}`;
+    }
+    return `Remove ${name}`;
   }
   function settingsRunbooksReplacedByPolicy(input2) {
     const name = input2.name;
@@ -220692,6 +220974,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyAutoReview,
     settingsPolicyAutoReviewOverLimit,
     settingsPolicyAutoReviewRules,
+    settingsPolicyBlocked,
     settingsPolicyBrowser,
     settingsPolicyBrowserAllowed,
     settingsPolicyBrowserBlocked,
@@ -220713,6 +220996,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyHeading,
     settingsPolicyHooks,
     settingsPolicyHooksRun,
+    settingsPolicyInstallSources,
+    settingsPolicyInstallSourcesNone,
+    settingsPolicyInstallSourcesOnly,
     settingsPolicyIntro,
     settingsPolicyLimited,
     settingsPolicyListAllowedNone,
@@ -221060,6 +221346,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookTestingDescription,
     settingsRunbookTestingName,
     settingsRunbooksAsk,
+    settingsRunbooksBlockedPolicy,
     settingsRunbooksBuiltIn,
     settingsRunbooksExampleAdd,
     settingsRunbooksExampleCopy,
@@ -221073,6 +221360,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbooksOpenFolder,
     settingsRunbooksPanels,
     settingsRunbooksPersonalPolicy,
+    settingsRunbooksRemoveAsk,
+    settingsRunbooksRemoveConfirm,
+    settingsRunbooksRemoveKeep,
+    settingsRunbooksRemoveNamed,
     settingsRunbooksReplacedByPolicy,
     settingsRunbooksView,
     settingsRunbooksViewLabel,
@@ -226908,6 +227199,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyAutoReview": [],
     "settingsPolicyAutoReviewOverLimit": [],
     "settingsPolicyAutoReviewRules": ["allow", "environment", "hardDeny", "softDeny"],
+    "settingsPolicyBlocked": [],
     "settingsPolicyBrowser": [],
     "settingsPolicyBrowserAllowed": [],
     "settingsPolicyBrowserBlocked": [],
@@ -226929,6 +227221,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyHeading": [],
     "settingsPolicyHooks": [],
     "settingsPolicyHooksRun": [],
+    "settingsPolicyInstallSources": [],
+    "settingsPolicyInstallSourcesNone": [],
+    "settingsPolicyInstallSourcesOnly": ["items"],
     "settingsPolicyIntro": [],
     "settingsPolicyLimited": [],
     "settingsPolicyListAllowedNone": [],
@@ -227276,6 +227571,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookTestingDescription": [],
     "settingsRunbookTestingName": [],
     "settingsRunbooksAsk": [],
+    "settingsRunbooksBlockedPolicy": [],
     "settingsRunbooksBuiltIn": [],
     "settingsRunbooksExampleAdd": [],
     "settingsRunbooksExampleCopy": ["name"],
@@ -227289,6 +227585,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbooksOpenFolder": [],
     "settingsRunbooksPanels": ["panels"],
     "settingsRunbooksPersonalPolicy": [],
+    "settingsRunbooksRemoveAsk": ["name"],
+    "settingsRunbooksRemoveConfirm": [],
+    "settingsRunbooksRemoveKeep": [],
+    "settingsRunbooksRemoveNamed": ["name"],
     "settingsRunbooksReplacedByPolicy": ["name"],
     "settingsRunbooksView": [],
     "settingsRunbooksViewLabel": ["name"],

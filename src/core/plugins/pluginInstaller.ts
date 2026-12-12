@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
+import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { PersonalManifest } from "@shared/personal/contracts";
 import {
   manifestCapabilities,
@@ -34,6 +35,15 @@ import {
   panelConsentTitle,
   runbookConsentBody,
 } from "./consentWords";
+import {
+  gitSourceOf,
+  judgeSource,
+  limitsSources,
+  refusedAtClick,
+  type SourcePlace,
+  type SourceVerdict,
+  sourcePlaceOf,
+} from "./installSources";
 import { lintPanelSources } from "./pluginLint";
 import type {
   PluginInstallSource,
@@ -43,6 +53,7 @@ import type {
 } from "./pluginRecords";
 import {
   fetchPluginSource,
+  gitFetchAddress,
   type PluginFetcher,
   PluginSourceError,
   sourceIdentity,
@@ -110,6 +121,13 @@ export type PluginInstallerOptions = {
   /** Whether the one switch has the panels on (A3a); an add while off says so. */
   panelsOn: () => boolean;
   fetch?: PluginFetcher;
+  /**
+   * The home's administrator policy, whose `allowedInstallSources` says
+   * where an add may come from (docs/managed-policy.md, "Install sources").
+   */
+  policy?: () => ManagedPolicy;
+  /** The address git fetches once the person's git settings rewrite it (`gitFetchAddress`). */
+  gitAddress?: (address: string, cwd: string) => Promise<string>;
   log?: (message: string) => void;
 };
 
@@ -131,12 +149,14 @@ const OLD_INSTALL = /^\.old-(.+)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}
 
 export class PluginInstaller {
   private readonly fetch: PluginFetcher;
+  private readonly gitAddress: (address: string, cwd: string) => Promise<string>;
   private readonly log: (message: string) => void;
   /** One operation per plugin at a time: an add racing an uninstall would leave half of each. */
   private chain: Promise<unknown> = Promise.resolve();
 
   constructor(private readonly options: PluginInstallerOptions) {
     this.fetch = options.fetch ?? fetchPluginSource;
+    this.gitAddress = options.gitAddress ?? gitFetchAddress;
     this.log = options.log ?? (() => {});
   }
 
@@ -229,17 +249,22 @@ export class PluginInstaller {
         ? "The runbook was removed; the feed line is the answer."
         : "That runbook is not added.";
     }
+    // Before anything is fetched: a place the policy does not allow is never reached.
+    const judged = await this.judge(request.source, request.spec);
+    // i18n-exempt: a tool answer the first mate words for the person.
+    if (!judged.allowed) return `Not added: ${judged.refusal}`;
+    const registry = judged.registry;
     const workDir = join(this.options.stagingDir, `.fetch-${randomUUID()}`);
     try {
       let fetched: Awaited<ReturnType<PluginFetcher>>;
       try {
-        fetched = await this.fetch({ ...request, workDir });
+        fetched = await this.fetch({ ...request, workDir, ...(registry ? { registry } : {}) });
       } catch (error) {
         if (error instanceof PluginSourceError) return `Not added: ${error.message}`;
         return `Not added: could not fetch it (${errorText(error)}).`;
       }
       if (await isFile(join(fetched.dir, "runbook.json")))
-        return await this.stageRunbook(request, fetched);
+        return await this.stageRunbook(request, fetched, registry);
       const id = fetched.suggestedId.toLowerCase();
       if (!PERSONAL_ID_PATTERN.test(id) || id.length > PERSONAL_ID_MAX_LENGTH) {
         return `Not added: its name "${fetched.suggestedId}" cannot name a panel (lowercase letters, digits and single dashes, at most ${PERSONAL_ID_MAX_LENGTH} characters).`;
@@ -271,6 +296,7 @@ export class PluginInstaller {
         version: checked.manifest.version,
         title: checked.manifest.title ?? id,
         capabilities: checked.capabilities,
+        ...(registry ? { registry } : {}),
         stagedAt: Date.now(),
       };
       const stagedDir = join(this.options.stagingDir, id);
@@ -290,9 +316,38 @@ export class PluginInstaller {
     }
   }
 
+  /**
+   * What the home's policy says about an add from `spec`: the place it
+   * names, and for git also where the person's git settings send it, must
+   * each be allowed. `registry` is an npm item's, once packed: null when
+   * npm's own settings chose it.
+   */
+  private async judge(
+    source: PluginInstallSource,
+    spec: string,
+    registry?: string | null,
+  ): Promise<SourceVerdict> {
+    const policy = this.options.policy?.();
+    if (!policy || !limitsSources(policy)) return { allowed: true };
+    const places: SourcePlace[] = [sourcePlaceOf(source, spec)];
+    if (source === "git" && places[0]?.kind !== "none") {
+      const hash = spec.lastIndexOf("#");
+      const address = (hash > 0 ? spec.slice(0, hash) : spec).trim();
+      await mkdir(this.options.stagingDir, { recursive: true });
+      places.push(
+        await this.gitAddress(address, this.options.stagingDir).then(
+          (rewritten) => gitSourceOf(rewritten),
+          (): SourcePlace => ({ kind: "none" }),
+        ),
+      );
+    }
+    return judgeSource(policy, places, source === "npm" ? registry : undefined);
+  }
+
   private async stageRunbook(
     request: PluginInstallRequest,
     fetched: Awaited<ReturnType<PluginFetcher>>,
+    registry?: string,
   ): Promise<string> {
     const books = this.options.runbooks;
     if (!books) return "Not added: this app cannot add runbooks.";
@@ -346,6 +401,7 @@ export class PluginInstaller {
         title: manifest.name,
         capabilities: {},
         ...(panelGrants.length ? { panels } : {}),
+        ...(registry ? { registry } : {}),
         stagedAt: Date.now(),
       };
       const dir = join(this.options.stagingDir, id);
@@ -402,6 +458,16 @@ export class PluginInstaller {
       this.options.broadcast({
         type: "firstmate_note",
         text: `Could not add "${staged.title}": its files are gone - ask again to add it`,
+      });
+      return;
+    }
+    // The policy may have changed since it was fetched: the click is judged again.
+    const judged = await this.judge(staged.source, staged.spec, staged.registry ?? null);
+    if (!judged.allowed) {
+      await this.runDecline(id);
+      this.options.broadcast({
+        type: "firstmate_note",
+        text: refusedAtClick(staged.title, judged.refusal),
       });
       return;
     }
