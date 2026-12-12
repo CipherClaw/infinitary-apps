@@ -35,6 +35,9 @@ class TakeOverJourney : SecretsJourney() {
             "the reach line saying out of reach", OUT_OF_REACH_MS,
         )
         lost.click()
+        // A drag while the sheet still slides in ends its opening, and it settles closed; it drags once the sheet stands.
+        requireVisible(By.res("add-computer"), "the Your computer sheet", 20_000)
+        device.waitForIdle()
         // That computer's own word that it lost the home too. On a short screen the sheet opens part way with the
         // computers that keep a copy below its fold, and a drag up the sheet pulls it up, then scrolls it, as a person's.
         val word = By.res("standby-$id").hasDescendant(By.text("It cannot reach Test Mac mini either."))
@@ -90,10 +93,16 @@ class TakeOverJourney : SecretsJourney() {
         picture("refused-homes")
     }
 
-    /** One drag up the sheet's lower half, which raises a sheet opened part way and scrolls one already raised. */
+    /**
+     * One drag up from a row inside the sheet, which raises a sheet opened part way and scrolls one already raised. It
+     * starts on the sheet itself, since a drag that starts above it moves nothing, and above the gesture bar's bottom
+     * 48 dp, where a drag up opens the system's recent apps instead.
+     */
     private fun pullSheetUp() {
-        val x = device.displayWidth / 2
-        device.drag(x, device.displayHeight * 3 / 4, x, device.displayHeight / 4, 30)
+        val from = listOf("add-computer", "computer-row", "take-over").firstNotNullOfOrNull { device.findObject(By.res(it))?.visibleBounds } ?: return
+        val dp = instrumentation.targetContext.resources.displayMetrics.density
+        val y = minOf(from.centerY(), device.displayHeight - (96 * dp).toInt())
+        device.drag(from.centerX(), y, from.centerX(), (y - device.displayHeight / 2).coerceAtLeast(device.displayHeight / 8), 30)
         device.waitForIdle()
     }
 }

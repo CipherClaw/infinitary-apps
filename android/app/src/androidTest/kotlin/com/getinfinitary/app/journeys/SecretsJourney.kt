@@ -70,8 +70,12 @@ abstract class SecretsJourney : Journey() {
         if (waitFor(selector, 2_000) != null) shown(selector)?.let { return it }
         // A node the card's foot clips reads with its clipped bounds, a few pixels inside the card, which the card's
         // scroll takes as already in view; bounds that short count as unknown, so the card scrolls on.
-        CardNodes.reveal(device) { where()?.takeIf { it.height() >= MIN_SHOWN } }
-        if (shown(selector) == null) pageThrough(selector)
+        // A card's foot waits for its body to be drawn, so a pass that finds nothing tries again until the foot can be there.
+        val deadline = SystemClock.uptimeMillis() + WAIT_MS
+        do {
+            CardNodes.reveal(device) { where()?.takeIf { it.height() >= MIN_SHOWN } }
+            if (shown(selector) == null) pageThrough(selector)
+        } while (shown(selector) == null && SystemClock.uptimeMillis() < deadline)
         requireVisible(selector, why, 5_000)
         return shown(selector) ?: throw AssertionError("Only a neighbouring card showed $why\n${dump()}")
     }
