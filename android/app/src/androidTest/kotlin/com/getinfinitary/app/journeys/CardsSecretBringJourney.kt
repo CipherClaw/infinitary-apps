@@ -29,10 +29,9 @@ class CardsSecretBringJourney : SecretsJourney() {
         val asked = home("secrets-bring")
         assertEquals("waiting", asked.getString("state"))
         val title = asked.getString("title")
-        showCard(title)
         val token = By.res("secret-bring-s1")
         val kept = By.res("secret-bring-s2")
-        reveal("secret-bring-s2", "the kept name's row")
+        onCard(title, "secret-bring-s2", "the kept name's row")
         assertTrue("The new name arrives ticked\n${dump()}", device.findObject(token).isChecked)
         assertFalse("A name Secrets already keeps arrives unticked\n${dump()}", device.findObject(kept).isChecked)
         // The phone draws the rows, so the host leaves out the line sending the person to the computer.
