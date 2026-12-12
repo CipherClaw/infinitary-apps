@@ -1,12 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { EMPTY_BATCH_RECORD } from "@shared/batches";
 import type { DecisionState } from "@shared/decisions";
 import type { MergeReview } from "@shared/mergeReview";
 import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { deferred } from "../../../tests/helpers/deferred";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { homeCopiesOf } from "../computers/computers";
 import type { MergeDirection } from "../decisions/mergeQuestion";
 import { DecisionStore } from "../storage/decisionStore";
@@ -30,6 +32,10 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       }).trim();
     const branch = "fix/meter";
     git("switch", "-c", branch);
+    writeFileSync(join(repo.dir, "units.ts"), "export const unit = 'kWh';\n");
+    git("add", "units.ts");
+    git("commit", "-m", "Show the meter unit");
+    const practice = git("rev-parse", "HEAD");
     const line = "export const initialMeterReading = 0;";
     writeFileSync(join(repo.dir, "meter.ts"), `${line}\n`);
     git("add", "meter.ts");
@@ -37,6 +43,10 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     const head = git("rev-parse", "HEAD");
     git("switch", "main");
     const project = (await h.repos.setup({ kind: "adopt", path: repo.dir, name: "meter" })).repo;
+    h.repos.configure(project.id, {
+      delivery: "queue-pr",
+      origin: "https://github.com/sample/meter.git",
+    });
     const task = seedTask(h.tasks, {
       id: "meter-reading",
       title: "Show the initial reading",
@@ -97,23 +107,41 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       title: "Show the initial reading",
       at: 1,
     };
-    const outside = {
-      ...record(),
-      delivery: { ...record().delivery!, mergeReviews: [fork], checkTarget: fork },
-    };
+    const own = record().delivery!;
+    seedDelivery(h.tasks, task.id, { ...own, mergeReviews: [fork], checkTarget: fork });
     const card = { title: "Meter reading", body: "<p>Shows the initial reading.</p>" };
     for (const id of [undefined, fork.id])
-      expect(await owner.offer(outside, id, card)).toBeUndefined();
+      expect.soft(await owner.offer(record(), id, card)).toBeUndefined();
     expect(states).toHaveLength(0);
+    seedDelivery(h.tasks, task.id, { ...own, mergeReviews: [], checkTarget: undefined });
+    await owner.offer(record(), undefined, card);
+    expect(JSON.parse(String(states.at(-1)!.facts.changed_files))).toEqual([
+      { path: "meter.ts", status: "A", added: 1, deleted: 0 },
+      { path: "units.ts", status: "A", added: 1, deleted: 0 },
+    ]);
+    h.repos.recordBatch(project.id, {
+      ...EMPTY_BATCH_RECORD,
+      rebuilds: [
+        {
+          taskId: task.id,
+          head: git("rev-parse", "main"),
+          on: practice,
+          branch: "infinitary/practice/meter-units",
+          practice: true,
+          members: [{ taskId: "meter-units", head: practice }],
+          at: 1,
+        },
+      ],
+    });
     const receipt = await owner.offer(record(), undefined, {
       title: "Meter reading",
       body: "<p>Shows the initial reading.</p>",
     });
-    expect(states).toHaveLength(1);
-    expect(JSON.parse(String(states[0]!.facts.changed_files))).toEqual([
+    expect(states).toHaveLength(2);
+    expect(JSON.parse(String(states.at(-1)!.facts.changed_files))).toEqual([
       { path: "meter.ts", status: "A", added: 1, deleted: 0 },
     ]);
-    expect(JSON.stringify(states[0])).not.toContain(line);
+    expect(JSON.stringify(states.at(-1))).not.toContain(line);
     expect(receipt).toMatchObject({
       head,
       choice: "merge:d:d-meter",

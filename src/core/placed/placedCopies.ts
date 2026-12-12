@@ -771,13 +771,13 @@ export class PlacedCopies {
       };
     };
     return {
-      fileStats: async (taskId, head, base) => {
+      fileStats: async (taskId, head, base, batchBases) => {
         const reading = await this.revision(
           deviceId,
           taskId,
           head,
           undefined,
-          undefined,
+          batchBases,
           false,
           undefined,
           base ? { base } : true,

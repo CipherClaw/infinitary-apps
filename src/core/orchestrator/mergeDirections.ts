@@ -4,6 +4,7 @@ import { readyPresentation } from "@shared/changePresentation";
 import { englishOf, said, saidPart } from "@shared/i18n/said";
 import { isForkReview } from "@shared/mergeReview";
 import { branchWorkGoesInto } from "@shared/workingBranch";
+import { offeredRebuildBases } from "../batches/line";
 import { declarationsOf } from "../batches/repairSet";
 import type { EventScreenModels } from "../decisions/eventScreen";
 import {
@@ -16,6 +17,7 @@ import { currentChange } from "../storage/changeProjection";
 import type { DecisionStore, MergeReceipt } from "../storage/decisionStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
   models: EventScreenModels & { switchMark(): number };
@@ -78,12 +80,17 @@ export class MergeDirections {
     return this.input.models.allowsUse("merge");
   }
 
-  private facts(record: TaskRecord, head: string, repo: string) {
+  private facts(record: TaskRecord, head: string, repo: string, own: boolean) {
     const policy = this.host.tasks.policiesOf(record);
     if (!policy || policy.autonomy.source !== "project" || !this.enabled()) return undefined;
-    const batch = this.host.repos.get(repo)?.batch;
+    const project = this.host.repos.get(repo);
+    const batch = project?.batch;
     const run = this.host.tasks.capture.automationRun(record.id);
     return {
+      batchBases:
+        own && batch && mergesInOwnBatch(record, project)
+          ? offeredRebuildBases(batch, record.id)
+          : [],
       projectMerges: policy.autonomy.value,
       captainWords: this.input.words(record),
       automation: run
@@ -120,7 +127,7 @@ export class MergeDirections {
     if (!receipt || receipt.head !== t.head) return undefined;
     let facts: ReturnType<MergeDirections["facts"]>;
     try {
-      facts = this.facts(record, t.head, t.repo);
+      facts = this.facts(record, t.head, t.repo, !t.pull);
     } catch {
       return undefined;
     }
@@ -143,7 +150,7 @@ export class MergeDirections {
   ): Promise<MergeReceipt | undefined> {
     const t = target(record, review);
     if (!t) return undefined;
-    const facts = this.facts(record, t.head, t.repo);
+    const facts = this.facts(record, t.head, t.repo, !t.pull);
     if (!facts) return undefined;
     const contextSha = this.context(record, t.repo, facts);
     const mark = this.input.models.switchMark();
@@ -171,7 +178,7 @@ export class MergeDirections {
           branchWorkGoesInto(record, this.host.repos.get(t.repo));
         const files = await this.host
           .copiesOf?.(record.deviceId ?? null)
-          .fileStats(record.id, t.head, branch);
+          .fileStats(record.id, t.head, branch, facts.batchBases);
         if (!files || controller.signal.aborted) return fallback;
         return readMergeQuestion(
           this.input.models,
@@ -196,7 +203,7 @@ export class MergeDirections {
         throw new SupersededMergeOffer(
           "Another version or newer merge offer took the place of this card. Show the current offer instead.",
         );
-      const latest = this.facts(current, t.head, t.repo);
+      const latest = this.facts(current, t.head, t.repo, !t.pull);
       if (!latest) return undefined;
       if (
         this.input.models.switchMark() !== mark ||

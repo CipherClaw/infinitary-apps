@@ -501,7 +501,7 @@ export class WorkingCopies {
           )
         : undefined);
     if (fileStats) {
-      const files = await changeFileStats(workspace.repoDir, base, head);
+      const files = await changeFileStats(workspace.repoDir, base, head, batchBases);
       return { headSha: head, changedFiles: files.map((f) => f.path), fileStats: files };
     }
     const from = await this.workspace.builtOnAt(workspace.repoDir, builtOn, head, base);

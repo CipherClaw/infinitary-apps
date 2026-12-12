@@ -85,7 +85,12 @@ export async function copyShapeOf(taskId: string, facts: CopyFacts): Promise<Cop
 
 export type ComputerCopiesSide = {
   /** Committed file metadata relative to the destination, never the patch. An unreadable version supplies no facts. */
-  fileStats: (taskId: string, head: string, base?: string) => Promise<ChangeFileStat[] | undefined>;
+  fileStats: (
+    taskId: string,
+    head: string,
+    base?: string,
+    batchBases?: readonly string[],
+  ) => Promise<ChangeFileStat[] | undefined>;
   /** The tasks it holds a working copy, a folder or a leftover task branch for. */
   list: () => Promise<string[]>;
   status: (taskId: string) => Promise<CopyStatus>;

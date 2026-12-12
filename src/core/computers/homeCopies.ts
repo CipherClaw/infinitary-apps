@@ -75,12 +75,12 @@ export function homeCopies(
     };
   };
   return {
-    async fileStats(taskId, head, branch) {
+    async fileStats(taskId, head, branch, batchBases) {
       const found = await copy(taskId);
       const base =
         (await workspace.routedReviewBase(found.repoDir, found.branch, branch)) ??
         (branch ? await workspace.workingReviewBase(found.repoDir, branch, false) : undefined);
-      return changeFileStats(found.repoDir, base, head);
+      return changeFileStats(found.repoDir, base, head, batchBases);
     },
     list: async () => workspace.listWorktreeDirs(),
     status,

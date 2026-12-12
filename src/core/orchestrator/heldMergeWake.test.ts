@@ -261,6 +261,13 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   expect(f.supervisor.facts.taskAutonomy(taskId)).toBe(false);
   expect(heldFact(f, taskId)).toBeUndefined();
   expect(f.tasks.get(taskId)?.delivery?.ci).toBe("red");
+  const enable = await toolsOf(f.specs)
+    .get("update_task")
+    ?.execute("enable-without-captain-words", { task: taskId, autonomy: "on" });
+  expect(enable?.content[0]?.text).toContain(
+    "Enable autonomy only on the captain's explicit words",
+  );
+  expect(f.supervisor.facts.taskAutonomy(taskId)).toBe(false);
   const steer = `Revise your held story note ${card} as the usual Merge card. Keep its id.`;
   await toolsOf(f.specs)
     .get("steer_crewmate")

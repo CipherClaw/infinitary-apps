@@ -1441,18 +1441,32 @@ export function standingRebuild(
   };
 }
 
-function recordedRebuildVersions(
+function instructedVersions(
   record: BatchRecord,
   taskId: string,
   include: (entry: Pick<BatchRebuild, "members">) => boolean = () => true,
 ): string[] {
   const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
-  const open = record.open?.members.length && !record.open.hold ? record.open.head : undefined;
-  const versions = (told ? [told, ...(told.earlier ?? [])] : [])
-    .filter(include)
-    .map((entry) => entry.on);
-  if (open) versions.push(open);
+  return (told ? [told, ...(told.earlier ?? [])] : []).filter(include).map((entry) => entry.on);
+}
+
+function recordedRebuildVersions(
+  record: BatchRecord,
+  taskId: string,
+  include?: (entry: Pick<BatchRebuild, "members">) => boolean,
+): string[] {
+  const versions = instructedVersions(record, taskId, include);
+  if (record.open?.members.length && !record.open.hold) versions.push(record.open.head);
   return [...new Set(versions)];
+}
+
+/** Only an instructed rebuild carrying other tasks can exclude their unmerged files from this offer. */
+export function offeredRebuildBases(record: BatchRecord, taskId: string): string[] {
+  return instructedVersions(
+    record,
+    taskId,
+    ({ members }) => members.length > 0 && members.every((member) => member.taskId !== taskId),
+  );
 }
 
 /** A tell with no carried changes is an instruction to update from default, not a batch mark. */

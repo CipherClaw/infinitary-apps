@@ -1,5 +1,5 @@
 import { type ChangeFileStat, changeFileStatSchema } from "@shared/changeFileStat";
-import { reviewDiffBase } from "./changeReading";
+import { changeReadingBase } from "./changeReading";
 import { git } from "./git";
 
 /** Both reads name immutable commits. Never request a patch or interpret git's quoted path display. */
@@ -7,9 +7,10 @@ export async function changeFileStats(
   repo: string,
   destination: string | undefined,
   head: string,
+  batchBases?: readonly string[],
 ): Promise<ChangeFileStat[]> {
-  // A task may build on an unmerged parent. The destination, not the task’s starting commit, bounds what would merge.
-  const base = await git(repo, ["merge-base", await reviewDiffBase(repo, destination), head]);
+  // Only recorded batch boundaries may exclude unmerged work; an ordinary task parent may itself be part of what merges.
+  const base = await changeReadingBase(repo, head, { defaultBranch: destination, batchBases });
   const args = [
     "-z",
     "--no-renames",
