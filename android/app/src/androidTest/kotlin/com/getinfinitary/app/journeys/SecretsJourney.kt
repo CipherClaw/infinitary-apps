@@ -79,9 +79,9 @@ abstract class SecretsJourney : Journey() {
     protected fun onCard(title: String, tag: String, why: String = tag): UiObject2 {
         repeat(MOST_PAGINGS) {
             // A card scrolled past its title shows no title to page by, and its control on screen says it is the one shown.
-            if (!onStage(tag) && !exists(By.res("card-title").text(title))) showCard(title)
+            if (!onStage(tag) && stageTitle() != title) pageTo(title)
             if (waitFor(By.res(tag), 3_000) != null && onStage(tag)) return reveal(tag, why)
-            if (runCatching { card()?.text == title }.getOrDefault(false)) return reveal(tag, why)
+            if (stageTitle() == title) return reveal(tag, why)
         }
         return reveal(tag, why)
     }
@@ -91,6 +91,27 @@ abstract class SecretsJourney : Journey() {
      * edges, a few pixels wide, and their controls read as on the screen there too.
      */
     private fun onStage(tag: String): Boolean = runCatching { device.findObjects(By.res(tag)).any(::onStage) }.getOrDefault(false)
+
+    /** The title of the card the stage shows, never a neighbour's peeking in at the edge, or null. */
+    private fun stageTitle(): String? =
+        runCatching { device.findObjects(By.res("card-title")).firstOrNull(::onStage)?.text }.getOrNull()
+
+    /**
+     * Pages through the pager's chevrons toward the card titled `title`, forward until the stage stops moving and then
+     * back, since a card can arrive on either side of the one shown.
+     */
+    private fun pageTo(title: String) {
+        var forward = true
+        repeat(MOST_CARDS * 2) {
+            val before = stageTitle()
+            if (before == title) return
+            val chevrons = waitFor(By.res("card-pager"), 2_000)?.let { pager -> runCatching { pager.children.filter { it.isClickable } }.getOrNull() }
+            val chevron = (if (forward) chevrons?.lastOrNull() else chevrons?.firstOrNull()) ?: return@repeat
+            runCatching { chevron.click() }
+            device.waitForIdle()
+            if (stageTitle() == before) forward = !forward
+        }
+    }
 
     /** Whether the node sits outside every card page, or inside the one the stage shows. */
     private fun onStage(node: UiObject2): Boolean {
@@ -139,6 +160,7 @@ abstract class SecretsJourney : Journey() {
     companion object {
         const val PIN = "1234"
         private const val MOST_PAGINGS = 3
+        private const val MOST_CARDS = 12
         /** The system's own password field, in whatever package shows it on this Android version. */
         private val SYSTEM_FIELD: BySelector = By.clazz("android.widget.EditText").pkg(Pattern.compile("^(?!com\\.getinfinitary\\.app$).+"))
         private val ANY_WORDS: Pattern = Pattern.compile(".+")
