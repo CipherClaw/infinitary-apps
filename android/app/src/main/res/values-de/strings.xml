@@ -2982,6 +2982,7 @@
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
     <string name="mergeDirectionAsk">Deine Anweisung %1$s überlässt dir diese Zusammenführung.</string>
+    <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionNone">Keine dauerhafte Anweisung gilt für diese Zusammenführung.</string>
     <string name="mergeDirectionSource">Gemäß deiner Anweisung %1$s: „%2$s“</string>
     <string name="mergeDirectionStale">Für diesen Merge ist ein neues Angebot nötig, weil sich die Version oder ihre Freigabe geändert hat.</string>

@@ -83734,6 +83734,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your direction ${id2} leaves this merge to you.`;
   }
+  function mergeDirectionAtVersion(input2) {
+    const answer = input2.answer;
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار ${head2}: ${answer}`;
+      case "de":
+        return `Version ${head2}: ${answer}`;
+      case "es":
+        return `Versión ${head2}: ${answer}`;
+      case "fr":
+        return `Version ${head2} : ${answer}`;
+      case "ja":
+        return `バージョン ${head2}：${answer}`;
+      case "ko":
+        return `버전 ${head2}: ${answer}`;
+      case "pt-BR":
+        return `Versão ${head2}: ${answer}`;
+      case "ru":
+        return `Версия ${head2}: ${answer}`;
+      case "vi":
+        return `Phiên bản ${head2}: ${answer}`;
+      case "zh-Hans":
+        return `版本 ${head2}：${answer}`;
+      case "zh-Hant":
+        return `版本 ${head2}：${answer}`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ${head2}: ${answer} ~~~~]`;
+      case "ar-XB":
+        return `‮Version ‬${head2}‮: ‬${answer}`;
+    }
+    return `Version ${head2}: ${answer}`;
+  }
   function mergeDirectionNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -220329,6 +220362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeButtonWhenChecksPass,
     mergeContinues,
     mergeDirectionAsk,
+    mergeDirectionAtVersion,
     mergeDirectionNone,
     mergeDirectionSource,
     mergeDirectionStale,
@@ -226610,6 +226644,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeButtonWhenChecksPass": [],
     "mergeContinues": [],
     "mergeDirectionAsk": ["id"],
+    "mergeDirectionAtVersion": ["answer", "head"],
     "mergeDirectionNone": [],
     "mergeDirectionSource": ["id", "words"],
     "mergeDirectionStale": [],

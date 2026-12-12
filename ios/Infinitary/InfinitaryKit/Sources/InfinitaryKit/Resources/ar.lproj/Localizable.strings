@@ -2567,6 +2567,7 @@
 "mergeButtonWhenChecksPass" = "الدمج عند نجاح الفحوصات";
 "mergeContinues" = "تستمر المهمة بعد هذا الدمج.";
 "mergeDirectionAsk" = "يترك توجيهك %1$@ قرار هذا الدمج لك.";
+"mergeDirectionAtVersion" = "الإصدار %2$@: %1$@";
 "mergeDirectionNone" = "لا ينطبق أي توجيه دائم على هذا الدمج.";
 "mergeDirectionSource" = "وفق توجيهك %1$@: «%2$@»";
 "mergeDirectionStale" = "يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.";

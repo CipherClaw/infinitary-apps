@@ -2982,6 +2982,7 @@
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
     <string name="mergeDirectionAsk">Your direction %1$s leaves this merge to you.</string>
+    <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
     <string name="mergeDirectionNone">No standing direction covers this merge.</string>
     <string name="mergeDirectionSource">Under your direction %1$s: “%2$s”</string>
     <string name="mergeDirectionStale">This merge needs a new offer because the version or its approval changed.</string>

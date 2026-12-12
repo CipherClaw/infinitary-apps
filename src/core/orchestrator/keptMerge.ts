@@ -17,7 +17,7 @@ import {
   standingAuthorization,
   wakesFirstmate,
 } from "./mergeAuthorization";
-import { approvalOwner } from "./mergeIssuerWords";
+import { approvalOwner, offerHead } from "./mergeIssuerWords";
 import { pinnedRequestRepo } from "./publicationRepo";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
@@ -102,7 +102,7 @@ export class KeptMerge {
         const outcome = kept
           ? {
               ...result,
-              text: `${result.text}\n\n${keptNote(kept.issuer, kept.wait, kept.head, placeOf(this.host.repos, record), currentCheckStatus(this.host.tasks.get(taskId)?.delivery), this.approvals.batchWarning(taskId, kept.wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(this.host.tasks.get(taskId)?.delivery)))}`,
+              text: `${result.text}\n\n${keptNote(kept.issuer, kept.wait, kept.head, placeOf(this.host.repos, record), currentCheckStatus(this.host.tasks.get(taskId)?.delivery), this.approvals.batchWarning(taskId, kept.wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(this.host.tasks.get(taskId)?.delivery)), Boolean(approved?.questionHead))}`,
             }
           : result;
         if (kept?.changed && unattended)
@@ -324,10 +324,19 @@ export class KeptMerge {
     const place = placeOf(this.host.repos, record);
     // Only a new version clears these stops: the task itself hears it, once per stop and version,
     // and the first mate hears that it did (INF-10951 part 2).
+    const exactOffer = Boolean(offerHead(standingAuthorization(record?.delivery)));
     const sent = isRepairStop(wait) && this.host.keptStopped !== undefined;
     if (sent)
       this.host.keptStopped?.(taskId, {
-        facts: { kind: "kept-merge-stopped", issuer, wait, head, place, text: result.text },
+        facts: {
+          kind: "kept-merge-stopped",
+          issuer,
+          ...(exactOffer ? { exactOffer: true as const } : {}),
+          wait,
+          head,
+          place,
+          text: result.text,
+        },
         once: `kept-merge-stopped:${wait}:${head}`,
       });
     this.settle.settleLine(
@@ -346,7 +355,7 @@ export class KeptMerge {
       {
         ...result,
         issuer,
-        text: `${result.text}\n\n${sent ? keptStopSentNote(head, issuer) : keptNote(issuer, wait, head, place, currentCheckStatus(record?.delivery), this.approvals.batchWarning(taskId, wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(record?.delivery)))}`,
+        text: `${result.text}\n\n${sent ? keptStopSentNote(head, issuer) : keptNote(issuer, wait, head, place, currentCheckStatus(record?.delivery), this.approvals.batchWarning(taskId, wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(record?.delivery)), exactOffer)}`,
       },
       [],
       issuer === "captain",

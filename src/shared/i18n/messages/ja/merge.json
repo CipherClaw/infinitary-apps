@@ -8,6 +8,7 @@
   "mergeButtonWhenChecksPass": "チェックに合格したらマージ",
   "mergeContinues": "このマージの後もタスクは続きます。",
   "mergeDirectionAsk": "指示 {id} により、このマージはあなたが判断します。",
+  "mergeDirectionAtVersion": "バージョン {head}：{answer}",
   "mergeDirectionNone": "このマージに該当する常設の指示はありません。",
   "mergeDirectionSource": "あなたの指示 {id} に基づくマージ：「{words}」",
   "mergeDirectionStale": "バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。",

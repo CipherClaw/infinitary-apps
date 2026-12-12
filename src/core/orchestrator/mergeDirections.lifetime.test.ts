@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { DecisionState } from "@shared/decisions";
+import type { MergeReview } from "@shared/mergeReview";
 import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
@@ -59,6 +60,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     const states: DecisionState[] = [];
     const called = deferred<void>();
     const answer = deferred<void>();
+    let choice = "merge:d:d-meter";
     let delayed = false;
     const owner = new MergeDirections(
       { ...h, copiesOf: () => homeCopiesOf(h.tasks, h.realWorkspace!) },
@@ -75,11 +77,34 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
               called.resolve();
               await answer.promise;
             }
-            return { merge: { value: "merge:d:d-meter", outcome: "answered", version: "merge1" } };
+            return { merge: { value: choice, outcome: "answered", version: "merge1" } };
           },
         },
       },
     );
+    const fork: MergeReview = {
+      id: "outside-meter",
+      kind: "github",
+      host: "github.com",
+      owner: "sample",
+      name: "meter",
+      number: 57,
+      headSha: head,
+      headRepo: "contributor/meter",
+      branch,
+      base: "main",
+      method: "squash",
+      title: "Show the initial reading",
+      at: 1,
+    };
+    const outside = {
+      ...record(),
+      delivery: { ...record().delivery!, mergeReviews: [fork], checkTarget: fork },
+    };
+    const card = { title: "Meter reading", body: "<p>Shows the initial reading.</p>" };
+    for (const id of [undefined, fork.id])
+      expect(await owner.offer(outside, id, card)).toBeUndefined();
+    expect(states).toHaveLength(0);
     const receipt = await owner.offer(record(), undefined, {
       title: "Meter reading",
       body: "<p>Shows the initial reading.</p>",
@@ -94,10 +119,20 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       choice: "merge:d:d-meter",
       direction: { id: d.id, revision: 1 },
     });
+    const activity = (row: number | undefined) =>
+      h.tasks.timeline(task.id).find((e) => e.data?.mergeDecision === row && e.kind === "note");
+    expect(activity(receipt?.row)?.text).toContain(head.slice(0, 12));
+    expect(activity(receipt?.row)?.text).toContain("d:d-meter");
     expect(owner.current(record())?.row).toBe(receipt?.row);
     applicable = [];
     expect(owner.current(record())).toBeUndefined();
+    const none = await owner.offer(record(), undefined, card);
+    expect(activity(none?.row)?.text).toContain("No standing direction covers this merge");
     applicable = [d];
+    choice = "ask:d:d-meter";
+    const ask = await owner.offer(record(), undefined, card);
+    expect(activity(ask?.row)?.text).toContain("Your direction d:d-meter leaves this merge to you");
+    choice = "merge:d:d-meter";
     d.revision = 2;
     expect(owner.current(record())).toBeUndefined();
     const second = await owner.offer(record(), undefined, {
@@ -128,6 +163,8 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     await vi.advanceTimersByTimeAsync(1);
     const expired = await pending;
     expect(expired).toMatchObject({ choice: "unsure", head });
+    expect(activity(expired?.row)?.text).toContain("could not tell");
+    expect(activity(expired?.row)?.data?.head).toBe(head);
     answer.resolve();
     await vi.advanceTimersByTimeAsync(0);
     expect(owner.current(record())).toEqual(expired);

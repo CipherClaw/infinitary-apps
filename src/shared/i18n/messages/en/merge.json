@@ -8,6 +8,7 @@
   "mergeButtonWhenChecksPass": "Merge when checks pass",
   "mergeContinues": "The task continues after this merge.",
   "mergeDirectionAsk": "Your direction {id} leaves this merge to you.",
+  "mergeDirectionAtVersion": "Version {head}: {answer}",
   "mergeDirectionNone": "No standing direction covers this merge.",
   "mergeDirectionSource": "Under your direction {id}: “{words}”",
   "mergeDirectionStale": "This merge needs a new offer because the version or its approval changed.",

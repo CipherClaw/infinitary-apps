@@ -8,6 +8,7 @@
   "mergeButtonWhenChecksPass": "檢查通過後合併",
   "mergeContinues": "這次合併後，任務會繼續進行。",
   "mergeDirectionAsk": "根據你的指示 {id}，這次合併由你決定。",
+  "mergeDirectionAtVersion": "版本 {head}：{answer}",
   "mergeDirectionNone": "沒有適用於這次合併的長期指示。",
   "mergeDirectionSource": "依據你的指示 {id}：「{words}」",
   "mergeDirectionStale": "版本或核准狀態已變更，需要重新提議合併。",

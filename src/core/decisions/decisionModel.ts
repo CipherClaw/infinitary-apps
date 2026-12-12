@@ -156,8 +156,8 @@ export type ServedChoice = {
 
 /**
  * What a key-based native model serves for a question set, and the way each
- * of its calls fails: every question as a choice with the abstention withheld
- * (the model's own distribution is over the real options), each stamped with
+ * of its calls fails: every question as a choice, omitting abstention
+ * unless the question explicitly offers it, each stamped with
  * the version of the bytes served, and one failure builder for the whole set.
  */
 export function nativeServing(

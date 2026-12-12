@@ -2567,6 +2567,7 @@
 "mergeButtonWhenChecksPass" = "Zusammenführen, sobald die Überprüfungen erfolgreich sind";
 "mergeContinues" = "Die Aufgabe geht nach diesem Zusammenführen weiter.";
 "mergeDirectionAsk" = "Deine Anweisung %1$@ überlässt dir diese Zusammenführung.";
+"mergeDirectionAtVersion" = "Version %2$@: %1$@";
 "mergeDirectionNone" = "Keine dauerhafte Anweisung gilt für diese Zusammenführung.";
 "mergeDirectionSource" = "Gemäß deiner Anweisung %1$@: „%2$@“";
 "mergeDirectionStale" = "Für diesen Merge ist ein neues Angebot nötig, weil sich die Version oder ihre Freigabe geändert hat.";

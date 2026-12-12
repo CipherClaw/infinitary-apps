@@ -26,10 +26,10 @@ import {
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgePlace } from "@shared/forge";
 import { fixedHoldWords, overridePasses, softHoldWords } from "@shared/holds";
-import { englishOf, said, saidMark } from "@shared/i18n/said";
+import { saidMark } from "@shared/i18n/said";
 import { runWithCarried } from "@shared/liveValidation";
 import { mergeActionsOf } from "@shared/mergeHeld";
-import type { MergeReview } from "@shared/mergeReview";
+import { isForkReview, type MergeReview } from "@shared/mergeReview";
 import { hostedPresentation } from "@shared/presentationDestination";
 import { offersReviewDraft } from "@shared/pullReview";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
@@ -92,7 +92,7 @@ import {
   mergeHold,
 } from "./mergeAuthorization";
 import { type MergeCardWalk, mergeCardAnswer } from "./mergeCardSteps";
-import { SupersededMergeOffer } from "./mergeDirections";
+import { mergeAnswerWords, SupersededMergeOffer } from "./mergeDirections";
 import { keepPlanShown, withPlanCritique } from "./planCritiques";
 import { planCardBody } from "./planPartsStrip";
 import { checkPlanDeclaration, keepPlanSteps, type PlanEventCheck } from "./planStarts";
@@ -1001,14 +1001,8 @@ export class CrewmateCards {
           decision?.choice.startsWith("merge:") ? decision.row : undefined,
         );
       const reason =
-        !appMerges && decision
-          ? decision.choice.startsWith("ask:") && decision.direction
-            ? said("mergeDirectionAsk", { id: `d:${decision.direction.id}` })
-            : decision.choice === "none"
-              ? said("mergeDirectionNone")
-              : decision.choice === "unsure"
-                ? said("mergeDirectionUnsure")
-                : undefined
+        !appMerges && decision && !decision.choice.startsWith("merge:")
+          ? mergeAnswerWords(decision)
           : undefined;
       const withReason = reason
         ? { ...card, body: `<p>${saidMark(reason)}</p>${card.body}` }
@@ -1111,14 +1105,6 @@ export class CrewmateCards {
           this.mergeFromCard(task.id, id, declaredMerge, grant, decision?.head)
         ) {
           this.showMerging(task.id, shownCard, grant);
-          if (grant) {
-            const line = said("mergeDirectionSource", { id: `d:${grant.id}`, words: grant.words });
-            this.options.tasks.note(task.id, englishOf(line), {
-              news: true,
-              feed: true,
-              data: { mergeDecision: grant.row, said: line },
-            });
-          }
         }
       } else
         stepsWords = stepsAnswerWords(
@@ -1211,7 +1197,10 @@ export class CrewmateCards {
   private appMergesFromCard(taskId: string, merge: MergeEffect, decision?: number | null): boolean {
     const record = this.options.tasks.get(taskId);
     if (!record) return false;
-    if (merge.review && this.mergeReviewOf(taskId, merge.review)?.skips) return false;
+    const target = merge.review
+      ? this.mergeReviewOf(taskId, merge.review)
+      : record.delivery?.checkTarget;
+    if (target && (target.skips || isForkReview(target))) return false;
     const mode = merge.review ? "merge-pr" : this.host.mergeModeFor(taskId);
     return (
       this.host.settling.settle.mergeRefusal(record, mode, "app", merge.asksFirst, {

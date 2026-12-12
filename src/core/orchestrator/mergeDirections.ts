@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
+import { englishOf, said, saidPart } from "@shared/i18n/said";
+import { isForkReview } from "@shared/mergeReview";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { declarationsOf } from "../batches/repairSet";
 import type { EventScreenModels } from "../decisions/eventScreen";
@@ -28,6 +30,7 @@ function target(record: TaskRecord, review?: string) {
   const pull = review
     ? record.delivery?.mergeReviews?.find((item) => item.id === review)
     : record.delivery?.checkTarget;
+  if (pull && isForkReview(pull)) return undefined;
   const own = currentChange(record.delivery, record.branch);
   const story = readyPresentation(record.delivery?.presentation);
   const repo = pull?.repoId ?? record.repoId;
@@ -49,6 +52,17 @@ function target(record: TaskRecord, review?: string) {
         pull,
       }
     : undefined;
+}
+
+export function mergeAnswerWords(receipt: MergeReceipt) {
+  const d = receipt.direction;
+  if (d && receipt.choice === `merge:d:${d.id}`)
+    return saidPart("mergeDirectionSource", { id: `d:${d.id}`, words: d.words });
+  if (d && receipt.choice === `ask:d:${d.id}`)
+    return saidPart("mergeDirectionAsk", { id: `d:${d.id}` });
+  return receipt.choice === "none"
+    ? saidPart("mergeDirectionNone")
+    : saidPart("mergeDirectionUnsure");
 }
 
 export class SupersededMergeOffer extends Error {}
@@ -195,7 +209,7 @@ export class MergeDirections {
       const direction = facts.directions.find(
         (d) => result.choice === `merge:d:${d.id}` || result.choice === `ask:d:${d.id}`,
       );
-      return this.input.ledger.recordMerge(
+      const receipt = this.input.ledger.recordMerge(
         record.id,
         t.key,
         this.host.now?.() ?? Date.now(),
@@ -217,6 +231,15 @@ export class MergeDirections {
         },
         result.model,
       );
+      const line = said("mergeDirectionAtVersion", {
+        head: t.head.slice(0, 12),
+        answer: mergeAnswerWords(receipt),
+      });
+      this.host.tasks.note(record.id, englishOf(line), {
+        news: true,
+        data: { mergeDecision: receipt.row, head: t.head, said: line },
+      });
+      return receipt;
     } finally {
       clearTimeout(timer);
       controller.abort();

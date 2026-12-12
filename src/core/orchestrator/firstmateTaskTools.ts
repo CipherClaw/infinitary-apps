@@ -203,9 +203,14 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
             const cited = captainWordsIn(host.authority(), input.from, (from) =>
               supervisor.overrides.citedCaptainWords(record.id, from, { partOf: true }),
             );
-            if (input.direction || !cited.ok || cited.direction || cited.mergeClick)
+            if (
+              input.direction ||
+              (cited.ok
+                ? cited.direction || cited.mergeClick
+                : input.policies.autonomy !== false || input.from)
+            )
               throw new TaskGraphRefusal(
-                "Not updated: the merge decision model applies standing directions at the merge offer. Set autonomy only on the captain's explicit words for this task, from this turn or a cited task message.",
+                "Not updated: the merge decision model applies standing directions at the merge offer. Enable autonomy only on the captain's explicit words for this task, from this turn or a cited task message.",
               );
           }
           // A task that combines others also waits for each listed task still

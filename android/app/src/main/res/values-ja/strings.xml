@@ -2879,6 +2879,7 @@
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
     <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
+    <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
     <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>
     <string name="mergeDirectionStale">バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。</string>

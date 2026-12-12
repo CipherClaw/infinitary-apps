@@ -8,6 +8,7 @@
   "mergeButtonWhenChecksPass": "الدمج عند نجاح الفحوصات",
   "mergeContinues": "تستمر المهمة بعد هذا الدمج.",
   "mergeDirectionAsk": "يترك توجيهك {id} قرار هذا الدمج لك.",
+  "mergeDirectionAtVersion": "الإصدار {head}: {answer}",
   "mergeDirectionNone": "لا ينطبق أي توجيه دائم على هذا الدمج.",
   "mergeDirectionSource": "وفق توجيهك {id}: «{words}»",
   "mergeDirectionStale": "يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.",

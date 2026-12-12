@@ -3085,6 +3085,7 @@
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
     <string name="mergeContinues">La tâche se poursuit après cette fusion.</string>
     <string name="mergeDirectionAsk">Votre directive %1$s vous réserve cette fusion.</string>
+    <string name="mergeDirectionAtVersion">Version %2$s : %1$s</string>
     <string name="mergeDirectionNone">Aucune directive permanente ne couvre cette fusion.</string>
     <string name="mergeDirectionSource">Selon votre directive %1$s : « %2$s »</string>
     <string name="mergeDirectionStale">Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.</string>

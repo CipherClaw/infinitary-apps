@@ -2484,6 +2484,7 @@
   {"said":{"m":"mergeButtonWhenChecksPass"},"words":"Merge when checks pass"},
   {"said":{"m":"mergeContinues"},"words":"The task continues after this merge."},
   {"said":{"m":"mergeDirectionAsk","a":{"id":"‹id›"}},"words":"Your direction ‹id› leaves this merge to you."},
+  {"said":{"m":"mergeDirectionAtVersion","a":{"answer":"‹answer›","head":"‹head›"}},"words":"Version ‹head›: ‹answer›"},
   {"said":{"m":"mergeDirectionNone"},"words":"No standing direction covers this merge."},
   {"said":{"m":"mergeDirectionSource","a":{"id":"‹id›","words":"‹words›"}},"words":"Under your direction ‹id›: “‹words›”"},
   {"said":{"m":"mergeDirectionStale"},"words":"This merge needs a new offer because the version or its approval changed."},

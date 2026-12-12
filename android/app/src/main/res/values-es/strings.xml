@@ -3085,6 +3085,7 @@
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
     <string name="mergeContinues">La tarea continúa después de esta fusión.</string>
     <string name="mergeDirectionAsk">Tu directriz %1$s te reserva esta fusión.</string>
+    <string name="mergeDirectionAtVersion">Versión %2$s: %1$s</string>
     <string name="mergeDirectionNone">Ninguna directriz permanente cubre esta fusión.</string>
     <string name="mergeDirectionSource">Según tu directriz %1$s: «%2$s»</string>
     <string name="mergeDirectionStale">Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.</string>

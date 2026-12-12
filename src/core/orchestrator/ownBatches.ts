@@ -28,7 +28,7 @@ import {
   standingApprovals,
   standingAuthorization,
 } from "./mergeAuthorization";
-import { approvalOwner } from "./mergeIssuerWords";
+import { approvalOwner, NEW_MERGE_OFFER, offerHead } from "./mergeIssuerWords";
 import type { PullComments } from "./pullComments";
 import { approvedWhere, stackReplayFor } from "./stackApproval";
 import { TICK_PERIOD_MS, type Ticker } from "./ticker";
@@ -118,6 +118,14 @@ export function createOwnBatches(owners: {
       ...(entry.notRun ? { notRun: entry.notRun } : {}),
     };
   };
+  const covers = (record: TaskRecord | undefined, kept: MergeAuthorization, head: string) => {
+    const pinned = offerHead(kept);
+    return (
+      (!pinned || pinned === head) &&
+      (kept.issuer !== "direction" ||
+        (!!record && owners.directionStands?.(record, kept, head) === true))
+    );
+  };
   const batches = new Batches({
     repos: owners.repos,
     forgeFor,
@@ -125,12 +133,7 @@ export function createOwnBatches(owners: {
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
       const record = tasks.get(taskId);
-      if (
-        kept?.issuer === "direction" &&
-        (!record || !owners.directionStands?.(record, kept, head))
-      )
-        return false;
-      return kept ? approvedWhere(kept, repo) : false;
+      return kept && covers(record, kept, head) ? approvedWhere(kept, repo) : false;
     },
     // The captain's words hold the task's kept merge, which its standing approval keeps
     // whichever of its approvals covers this version (FI3-662).
@@ -169,8 +172,7 @@ export function createOwnBatches(owners: {
       );
       if (
         !exact ||
-        exact.questionHead ||
-        exact.issuer === "direction" ||
+        !covers(record, exact, change.head) ||
         exact.undecided ||
         (exact.guidance && exact.guidance.latest > exact.guidance.declared)
       )
@@ -243,6 +245,7 @@ export function createOwnBatches(owners: {
           kind: "batch-sent-back",
           ...named(repo, sent),
           ...(change.fork !== undefined ? { outside: true as const } : {}),
+          ...(offerHead(front ?? past) ? { exactOffer: true as const } : {}),
           earlier: earlier.map((entry) => named(repo, entry)),
           ...(front && change.fork === undefined
             ? {
@@ -250,7 +253,9 @@ export function createOwnBatches(owners: {
               }
             : past && change.fork === undefined
               ? {
-                  approval: BATCH_SENT_BACK_WORDS.past(candidateHead(past), past.issuer),
+                  approval: offerHead(past)
+                    ? NEW_MERGE_OFFER
+                    : BATCH_SENT_BACK_WORDS.past(candidateHead(past), past.issuer),
                   past: true as const,
                 }
               : {}),
@@ -293,12 +298,15 @@ export function createOwnBatches(owners: {
             task: tasks.get(member.taskId)?.key || member.taskId,
             title: carries.find((entry) => entry.taskId === member.taskId)?.title ?? "",
           })),
+          ...(offerHead(front) ? { exactOffer: true as const } : {}),
           ...(front ? {} : { unapproved: true as const }),
-          approval: front
-            ? // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-              `${approvalOwner(front.issuer, true)} merge approval is kept and covers ${candidateHead(front)}: impact none keeps it, with no new card.`
-            : // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-              "No merge approval of the captain's covers this version any more: once the new version's own checks pass, show a new merge card.",
+          approval: offerHead(front)
+            ? NEW_MERGE_OFFER
+            : front
+              ? // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+                `${approvalOwner(front.issuer, true)} merge approval is kept and covers ${candidateHead(front)}: impact none keeps it, with no new card.`
+              : // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
+                "No merge approval of the captain's covers this version any more: once the new version's own checks pass, show a new merge card.",
         },
       });
     },

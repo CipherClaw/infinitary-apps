@@ -37,7 +37,7 @@ import {
 } from "./carefulRepair";
 import type { PrOutcome } from "./changeMerge";
 import { BATCH_SENT_BACK_WORDS } from "./deliveryWakes";
-import { approvalOwner } from "./mergeIssuerWords";
+import { approvalOwner, NEW_MERGE_OFFER, offerHead } from "./mergeIssuerWords";
 import { publicationRepo } from "./publicationRepo";
 import { type GuidanceUnfit, unfitOf, type WakeBody } from "./wakes";
 
@@ -573,13 +573,13 @@ export function coveredNextStep(
   // An outside pull request's author repairs what their code fails; the reply asking them goes
   // on the captain's click. One left out failed nothing of theirs.
   // i18n-exempt: repair guidance served to the model
-  if (failure === "batch" && (kept.questionHead || kept.issuer === "direction"))
+  if (failure === "batch" && offerHead(kept))
     return "No approval passes a failing batch. A repair at a new commit needs a new merge offer and decision.";
   if (failure === "batch" && outside === "left-out") return coveredOutsideLeftOutStep();
   if (failure === "batch" && outside) return BATCH_SENT_BACK_WORDS.outside;
   if (failure === "batch") return coveredBatchStep();
   // i18n-exempt: repair guidance served to the model
-  if (failure === "checks" && (kept.questionHead || kept.issuer === "direction"))
+  if (failure === "checks" && offerHead(kept))
     return `The merge decision does not pass failed checks. Diagnose them; a new commit needs a new merge offer and a new decision. If only the captain can pass a hold, offer that exact version for their click with asks_first.`;
   if (failure === "checks" && kept.issuer === "autonomy")
     // i18n-exempt: repair guidance served to the crewmate
@@ -599,8 +599,7 @@ export function keptApprovalLine(kept: MergeAuthorization): string {
   const stranded = strandedGuidance(kept);
   // i18n-exempt: repair guidance served to the model
   const repairAsk =
-    (kept.questionHead || kept.issuer === "direction") &&
-    (kept.waiting?.on === "conflict" || kept.waiting?.on === "repair")
+    offerHead(kept) && (kept.waiting?.on === "conflict" || kept.waiting?.on === "repair")
       ? " Offer the repaired version for a fresh decision."
       : kept.waiting?.on === "conflict"
         ? " Declare a repair that brings the change up to date with conflictRepair from that head."
@@ -1001,10 +1000,7 @@ export function declareMergeRepair(
       text: `Repair declaration refused: no kept merge approval stands on this task${authorization?.reason ? ` (${authorization.reason})` : ""}. Drive the checks green and put up the merge card when the work is ready.`,
     };
   }
-  if (
-    (authorization.issuer === "direction" || authorization.questionHead) &&
-    input.toHead !== authorization.approvedHead
-  )
+  if (offerHead(authorization) && input.toHead !== authorization.approvedHead)
     return {
       read: false,
       // i18n-exempt: repair guidance served to the model
@@ -1496,13 +1492,20 @@ export function keptNote(
   batchNote?: string,
   skip?: PrOutcome["skip"],
   guidance: GuidanceHold = {},
+  exactOffer = false,
 ): string {
   const kept = KEPT_APPROVAL_WORDS[issuer];
   // i18n-exempt: repair guidance served to the model
-  const declare =
-    issuer === "direction"
-      ? "A direction approves only this version. A new commit requires a new merge offer and decision; no repair declaration carries this approval forward."
-      : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.`;
+  const pinned = issuer === "direction" || exactOffer;
+  const declare = pinned
+    ? NEW_MERGE_OFFER
+    : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.`;
+  // i18n-exempt: the first mate reads the repair instructions at this version
+  if (pinned && isRepairStop(wait))
+    return `${kept} The crewmate reads what stopped ${head} and fixes it if needed. ${NEW_MERGE_OFFER}`;
+  // i18n-exempt: the first mate reads the red-check recovery instruction
+  if (pinned && wait === "checks" && checks === "red")
+    return `${kept} The checks failed for ${head}. Diagnose them; when only the captain can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
   switch (wait) {
     case "conflict":
       return `${kept} Steer the crewmate to bring the branch up to date with the branch work goes into, rerun its validation, push, declare the repair, read the current check facts. ${declare}`;

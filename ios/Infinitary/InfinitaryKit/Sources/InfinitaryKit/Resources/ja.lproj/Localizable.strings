@@ -2567,6 +2567,7 @@
 "mergeButtonWhenChecksPass" = "チェックに合格したらマージ";
 "mergeContinues" = "このマージの後もタスクは続きます。";
 "mergeDirectionAsk" = "指示 %1$@ により、このマージはあなたが判断します。";
+"mergeDirectionAtVersion" = "バージョン %2$@：%1$@";
 "mergeDirectionNone" = "このマージに該当する常設の指示はありません。";
 "mergeDirectionSource" = "あなたの指示 %1$@ に基づくマージ：「%2$@」";
 "mergeDirectionStale" = "バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。";

@@ -8,6 +8,7 @@
   "mergeButtonWhenChecksPass": "Fusionner une fois les vérifications réussies",
   "mergeContinues": "La tâche se poursuit après cette fusion.",
   "mergeDirectionAsk": "Votre directive {id} vous réserve cette fusion.",
+  "mergeDirectionAtVersion": "Version {head} : {answer}",
   "mergeDirectionNone": "Aucune directive permanente ne couvre cette fusion.",
   "mergeDirectionSource": "Selon votre directive {id} : « {words} »",
   "mergeDirectionStale": "Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.",
