@@ -85,9 +85,8 @@ function gitRefusal(name: string): string | undefined {
 }
 
 /**
- * Why a branch name the first mate wrote is refused, in words, or
- * undefined when it is taken as written: a name git refuses, or one under
- * the app's own batch branches. The app never rewrites a name to fit.
+ * Filing checks Git syntax and reserves `fm/task-` names, `infinitary-batch`
+ * and its descendants. Ownership and collisions need the destination at start.
  */
 export function branchNameRefusal(name: string): string | undefined {
   const refused = gitRefusal(name);

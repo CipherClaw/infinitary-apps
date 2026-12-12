@@ -63,7 +63,7 @@ function teamRunbooks(): Runbooks {
 const subject = (dir: string, ref = "HEAD") => git(dir, ["log", "-1", "--format=%s", ref]);
 
 describe("a legacy naming manifest loads but only the written guide is used", () => {
-  it("turns the built-in off and serves its own rule and guidance", () => {
+  it("serves the replacement guide to both agents instead of the built-in guide", () => {
     const books = teamRunbooks();
     expect(books.list().find((book) => book.id === "naming")?.enabled).toBe(false);
     expect(books.list().find((book) => book.id === "team-naming")?.enabled).toBe(true);

@@ -36,8 +36,7 @@ vi.mock("node:fs", { spy: true });
 
 const root = join(__dirname, "../../../resources/runbooks");
 
-/** The real naming built-in, copied under another id as an added or a person's runbook whose rule says `words`. */
-function namingBookAt(dir: string, id: string, words: string): string {
+function offerBookAt(dir: string, id: string, words: string): string {
   cpSync(join(root, "naming"), dir, { recursive: true });
   const path = join(dir, "runbook.json");
   const manifest = JSON.parse(readFileSync(path, "utf8"));
@@ -55,7 +54,7 @@ function namingBookAt(dir: string, id: string, words: string): string {
   return dir;
 }
 
-/** Runbooks with the built-in naming rule off, so an added or personal one decides. */
+/** Disable the built-in offers so a changed reading can only come from the installed or personal copy. */
 function runbooksWith(installed: () => string[], personal: string, made = true): Runbooks {
   if (made) mkdirSync(personal, { recursive: true });
   const settings = new SettingsStore(openInMemoryDatabase());
@@ -99,7 +98,7 @@ afterEach(() => {
 describe("the kept runbook scan", () => {
   it("walks the runbook folders once for repeated offer reads", () => {
     const home = scratchDir("inf-runbook-reads-");
-    const added = namingBookAt(join(home, "plugins", "team-names"), "team-names", "Team names");
+    const added = offerBookAt(join(home, "plugins", "team-names"), "team-names", "Team names");
     const books = runbooksWith(() => [added], join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual(["cleanup-look"]);
     const walked = lstatsUnder(home);
@@ -115,10 +114,10 @@ describe("the kept runbook scan", () => {
     const installed: string[] = [];
     const books = runbooksWith(() => installed, join(home, "runbooks"));
     expect(Array.from(books.offers())).toEqual([]);
-    installed.push(namingBookAt(join(home, "plugins", "team-names"), "team-names", "Team names"));
+    installed.push(offerBookAt(join(home, "plugins", "team-names"), "team-names", "Team names"));
     expect(Array.from(books.offers())).toEqual(["cleanup-look"]);
     // An update replaces the files in the same folder; the installer asks for a reread.
-    namingBookAt(join(home, "plugins", "team-names"), "team-names", "Team names two");
+    offerBookAt(join(home, "plugins", "team-names"), "team-names", "Team names two");
     expect(Array.from(books.offers())).toEqual(["cleanup-look"]);
     books.reread();
     expect(Array.from(books.offers())).toEqual(["fseventsd-watch"]);
@@ -127,7 +126,7 @@ describe("the kept runbook scan", () => {
     const own = runbooksWith(() => [], ownRoot);
     expect(Array.from(own.offers())).toEqual([]);
     await listening(own, home, join(ownRoot, "probe.txt"));
-    namingBookAt(join(ownRoot, "my-names"), "my-names", "My names");
+    offerBookAt(join(ownRoot, "my-names"), "my-names", "My names");
     expect(Array.from(own.offers())).toEqual([]);
     // The watch hears the edit after the disk does, which a loaded computer delays past waitFor's default second.
     await vi.waitFor(() => expect(Array.from(own.offers())).toEqual(["cleanup-look"]), {
@@ -141,7 +140,7 @@ describe("the kept runbook scan", () => {
     const books = runbooksWith(() => [], personal, false);
     expect(Array.from(books.offers())).toEqual([]);
     await listening(books, home, join(home, "probe.txt"));
-    namingBookAt(join(personal, "my-names"), "my-names", "My names");
+    offerBookAt(join(personal, "my-names"), "my-names", "My names");
     expect(Array.from(books.offers())).toEqual([]);
     // The parent's watch hears the folder made, after the disk does, which a loaded computer delays past waitFor's default second.
     await vi.waitFor(() => expect(Array.from(books.offers())).toEqual(["cleanup-look"]), {
@@ -152,7 +151,7 @@ describe("the kept runbook scan", () => {
     // wait below polls a watch that already exists.
     books.offers();
     await listening(books, home, join(personal, "probe.txt"));
-    namingBookAt(join(personal, "my-names"), "my-names", "My names two");
+    offerBookAt(join(personal, "my-names"), "my-names", "My names two");
     await vi.waitFor(() => expect(Array.from(books.offers())).toEqual(["fseventsd-watch"]), {
       timeout: 4_000,
     });

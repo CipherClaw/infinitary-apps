@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { chmodSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { promisify } from "node:util";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -67,27 +67,18 @@ describe("instruction-only names (issue #755)", () => {
       pool: false,
     });
     const repo = await workspace.ensureDefaultRepo();
-    const task = await workspace.createTaskWorktree("ticket42", repo);
     const hook = join(repo, ".git", "hooks", "commit-msg");
     writeFileSync(
       hook,
       '#!/bin/sh\ncase "$(head -n 1 "$1")" in APP-42*) exit 0;; *) echo "Missing project ticket" >&2; exit 1;; esac\n',
     );
     chmodSync(hook, 0o755);
+    const task = await workspace.createTaskWorktree("ticket42", repo);
     // The author invokes Git in the working copy; app bookkeeping deliberately runs no hooks.
     const commit = (subject: string) =>
       promisify(execFile)(
         "git",
-        [
-          "-c",
-          `core.hooksPath=${dirname(hook)}`,
-          "-c",
-          "commit.gpgsign=false",
-          "commit",
-          "--allow-empty",
-          "-m",
-          subject,
-        ],
+        ["-c", "commit.gpgsign=false", "commit", "--allow-empty", "-m", subject],
         {
           cwd: task.cwd,
           env: hostEnv({ GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" }),
