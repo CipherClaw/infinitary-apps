@@ -725,7 +725,11 @@ private fun Thread(session: PhoneSession, thread: JsonElement) {
 @Composable
 internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Boolean, onClose: () -> Unit) {
     PhoneSheet(frosted, onClose, onEnter = if (session.isSample) home::leaveSample else null) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space5)) {
+        // Tailscale in this app and Take over can together run past a short phone's screen, so the sheet scrolls.
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = PhoneTheme.space4)
+                .padding(bottom = PhoneTheme.space5),
+        ) {
             Text(PhoneMessages.`phoneComputerTitle`(), style = PhoneFonts.headline, color = LocalPalette.current.text)
             Spacer(Modifier.height(PhoneTheme.space3))
             ComputerPanel(home, session, onClose)
