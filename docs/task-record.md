@@ -37,7 +37,7 @@ The former public `recordDelivery` field bag is private; fixture injection of ol
 
 `TaskStore` keeps each task record it built between reads, so a pass that reads the same tasks again builds only what changed (`src/core/storage/keptTaskRecords.ts`).
 The rule: a task record read at any moment equals a fresh build of that task's saved rows at that moment, delivery facts included.
-It keeps every live task's record and the 256 most recently read closed ones (`KEPT_CLOSED`).
+It keeps every live task's record and the most recently read closed ones, as many as there are kept live records and never fewer than 256 (`KEPT_CLOSED`): the idle pass reads each waiting task's closed blocker and its parts every minute, and a smaller bound would rebuild them all on each pass.
 The live lists (`listByStatus`, `listLive`, `listOpen`, `listActive`, `listChildren`, `listLiveChildren`) and `getMany` select ids in their usual order and build only the records the copy lacks, in one read of their rows; `getAmong` answers held records from it.
 A record's delivery facts are still composed on first read, and the composed value stays with the kept record until a write drops it.
 
