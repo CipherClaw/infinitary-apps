@@ -83,6 +83,7 @@ import com.getinfinitary.kit.PhoneNotice
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
+import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
@@ -225,12 +226,16 @@ fun PhoneWorkspace(
         tab = PhoneTab.Home
     }
     panels.onTask = { id -> tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = id }
-    // Android's Settings has its list, Appearance and Integrations among the desktop's sections; any other opens nothing.
+    // Android's Settings has its list, Appearance, Integrations and Devices among the desktop's sections; any other, or a
+    // page whose row is hidden, opens nothing.
+    val secrets = LocalSecrets.current
     panels.onSettings = { section ->
         when {
             section == "general" -> { settingsAt = null; sheet = PhoneSheet.Settings; true }
             section == "appearance" && appearance != null -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
             section == "integrations" && google?.state?.value?.read == true -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
+            section == "devices" && secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable ->
+                { settingsAt = section; sheet = PhoneSheet.Settings; true }
             else -> false
         }
     }

@@ -74,7 +74,10 @@ private enum class SettingsPage { List, Computer, Appearance, Integrations, Devi
 @Composable
 fun SettingsSheet(
     home: PhoneHome, session: PhoneSession, appearance: PhoneAppearance?, google: PhoneGoogle?, frosted: Boolean,
-    /** The desktop's section a panel opened Settings at: "appearance" and "integrations" open their pages; otherwise the list. */
+    /**
+     * The desktop's section a panel opened Settings at: "appearance", "integrations" or "devices" opens that page while
+     * its row shows; otherwise the list.
+     */
     opening: String? = null,
     onClose: () -> Unit,
 ) {
@@ -83,18 +86,19 @@ fun SettingsSheet(
     val reach by session.reach.collectAsState()
     val overTailscale by session.overTailscale.collectAsState()
     val googleState = google?.state?.collectAsState()?.value
+    val secrets = LocalSecrets.current
+    secrets?.approvals?.collectAsState()?.value
+    val approves = secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable
     var page by rememberSaveable {
         mutableStateOf(
             when {
                 opening == "appearance" && appearance != null -> SettingsPage.Appearance
                 opening == "integrations" && googleState?.read == true -> SettingsPage.Integrations
+                opening == "devices" && approves -> SettingsPage.Devices
                 else -> SettingsPage.List
             },
         )
     }
-    val secrets = LocalSecrets.current
-    secrets?.approvals?.collectAsState()?.value
-    val approves = secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable
     val back = { page = SettingsPage.List }
     // Integrations shows once the computer answered its connections; one that cannot hides it.
     LaunchedEffect(google, reach) { if (reach == PhoneReach.InReach) google?.refresh() }
