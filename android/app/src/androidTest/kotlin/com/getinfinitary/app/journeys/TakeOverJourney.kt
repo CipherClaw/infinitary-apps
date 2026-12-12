@@ -45,7 +45,9 @@ class TakeOverJourney : SecretsJourney() {
             exists(word).also { if (!it) pullSheetUp() }
         }
         val button = By.res("take-over-$id")
-        eventually("Take over never took a press", 20_000) { device.findObject(button)?.isEnabled == true }
+        eventually("Take over never took a press", 20_000) {
+            (device.findObject(button)?.isEnabled == true).also { if (!it) pullSheetUp() }
+        }
         // The sheet opens part way, with Take over below its fold; pulled up, the sheet shows the whole row and button.
         eventually("Take over never came whole into view", 20_000) {
             val shown = device.findObject(button)?.visibleBounds
@@ -99,7 +101,7 @@ class TakeOverJourney : SecretsJourney() {
      * 48 dp, where a drag up opens the system's recent apps instead.
      */
     private fun pullSheetUp() {
-        val from = listOf("add-computer", "computer-row", "take-over").firstNotNullOfOrNull { device.findObject(By.res(it))?.visibleBounds } ?: return
+        val from = listOf("take-over", "computer-row", "add-computer").firstNotNullOfOrNull { device.findObject(By.res(it))?.visibleBounds } ?: return
         val dp = instrumentation.targetContext.resources.displayMetrics.density
         val y = minOf(from.centerY(), device.displayHeight - (96 * dp).toInt())
         device.drag(from.centerX(), y, from.centerX(), (y - device.displayHeight / 2).coerceAtLeast(device.displayHeight / 8), 30)
