@@ -66,7 +66,10 @@ class TakeOverJourney : SecretsJourney() {
         val after = home("standby-state", method = "GET")
         assertEquals("$after", 2, after.getInt("homeNumber"))
         assertTrue("$after", after.optString("takeOver").isNotEmpty() && !after.isNull("takeOver"))
+        // Back lowers a sheet pulled all the way up to its half height first, and closes it from there.
         back()
+        if (!waitForGone(By.res("computer-row"), 5_000)) back()
+        if (!waitForGone(By.res("computer-row"), 5_000)) fail("The Your computer sheet stayed open\n${dump()}")
         if (!waitForGone(By.res("reach-line"), 20_000)) fail("The reach line stayed at the home that took over\n${dump()}")
         cardTitle("Your phone is reading your Mac")
         picture("took-over-live")
