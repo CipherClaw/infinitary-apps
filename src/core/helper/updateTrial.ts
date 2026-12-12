@@ -270,6 +270,7 @@ function resumeOnFailure(restore: TrialRestore, q: (word: string) => string): st
   const resume = restore.stop?.resume ?? [];
   if (!resume.length) return "";
   const commands = resume.map((command) => `${command.map(q).join(" ")} >/dev/null 2>&1`);
+  // i18n-exempt: shell words in a trap, never shown to a person
   return `; if [ -n "$paused" ]; then ${commands.join("; ")}; fi`;
 }
 
