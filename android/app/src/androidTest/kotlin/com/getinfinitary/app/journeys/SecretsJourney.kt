@@ -2,7 +2,14 @@ package com.getinfinitary.app.journeys
 
 import android.graphics.Rect
 import android.os.SystemClock
+import android.view.View
+import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Configurator
@@ -70,7 +77,7 @@ abstract class SecretsJourney : Journey() {
         if (waitFor(selector, 2_000) != null) shown(selector)?.takeIf { whole(it.visibleBounds) }?.let { return it }
         // A node the card's foot clips reads with its clipped bounds, a few pixels inside the card, which the card's
         // scroll takes as already in view; bounds that short count as unknown, so the card scrolls on.
-        // A card's foot waits for its body to be drawn, so a pass that finds nothing tries again until the foot can be there.
+        // A card redrawn while it scrolls can move the control again, so a pass that finds nothing tries again.
         val deadline = SystemClock.uptimeMillis() + WAIT_MS
         do {
             CardNodes.reveal(device) { where()?.takeIf { it.height() >= MIN_SHOWN } }
@@ -84,7 +91,7 @@ abstract class SecretsJourney : Journey() {
      * A control with this tag, scrolled until all of it shows, as a person scrolls before pressing it: a press lands at the
      * middle of what shows, which on a control the card's foot clips to a sliver is its very edge.
      */
-    protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why) { CardNodes.bounds(instrumentation, tag) }
+    protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why) { laidOut(tag) ?: CardNodes.bounds(instrumentation, tag) }
 
     /**
      * A control found by `selector`, scrolled until all of it shows as [reveal] by tag does. It says where it is only once
@@ -94,9 +101,43 @@ abstract class SecretsJourney : Journey() {
     protected fun reveal(selector: BySelector, why: String): UiObject2 = reveal(selector, why) {
         shown(selector)?.let { node ->
             val tag = runCatching { tagOf(node) ?: node.parent?.takeIf { it.isClickable }?.let(::tagOf) }.getOrNull()
-            tag?.let { CardNodes.bounds(instrumentation, it) } ?: node.visibleBounds
+            tag?.let { laidOut(it) ?: CardNodes.bounds(instrumentation, it) } ?: node.visibleBounds
         }
     }
+
+    /**
+     * Where the shown card lays out the node tagged `tag`, on screen or below the fold, read from the app's own layout. The
+     * accessibility tree holds only what shows, and a card body a new WebView renderer drew publishes no nodes, so a card
+     * showing only its body gives the scroll nothing to place it by; the layout says which way to scroll and how far.
+     */
+    private fun laidOut(tag: String): Rect? {
+        var found: Rect? = null
+        instrumentation.runOnMainSync {
+            val activity = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).firstOrNull() ?: return@runOnMainSync
+            val width = activity.window.decorView.width
+            composeRoots(activity.window.decorView).forEach { root ->
+                val origin = IntArray(2).also { root.view.getLocationOnScreen(it) }
+                semantics(root.semanticsOwner.unmergedRootSemanticsNode)
+                    .filter { it.config.getOrElseNullable(SemanticsProperties.TestTag) { null } == tag }
+                    .map { node ->
+                        val x = origin[0] + node.positionInRoot.x.toInt()
+                        val y = origin[1] + node.positionInRoot.y.toInt()
+                        Rect(x, y, x + node.size.width, y + node.size.height)
+                    }
+                    // The pager composes its neighbours beside the shown card, at its sides.
+                    .firstOrNull { it.centerX() in 0 until width && it.left >= 0 && it.right <= width }
+                    ?.let { found = it }
+            }
+        }
+        return found
+    }
+
+    private fun composeRoots(view: View): List<ViewRootForTest> = buildList {
+        if (view is ViewRootForTest) add(view)
+        if (view is ViewGroup) for (index in 0 until view.childCount) addAll(composeRoots(view.getChildAt(index)))
+    }
+
+    private fun semantics(node: SemanticsNode): List<SemanticsNode> = listOf(node) + node.children.flatMap(::semantics)
 
     private fun tagOf(node: UiObject2): String? = node.resourceName?.takeIf { it.isNotEmpty() }
 
