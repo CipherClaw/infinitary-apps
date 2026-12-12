@@ -24,7 +24,7 @@ import { type EffectivePolicy, type PolicySource, strictestOf } from "./managedP
  * A bounded check on the real merge and matcher: every list of up to two
  * sources, in either order, drawn from an unreadable source and every
  * combination of the values below, and every ordered list of three drawn
- * from every sixth of them, each tried at every address below. Each
+ * from every seventh of them, each tried at every address below. Each
  * source's own verdict is worked out here from its values alone, never from
  * the merge.
  */
@@ -140,10 +140,11 @@ function listsOf(from: readonly PolicySource[], length: number): PolicySource[][
   return listsOf(from, length - 1).flatMap((list) => from.map((source) => [...list, source]));
 }
 
-// Every sixth source, the unreadable one first among them: 33 sources, whose
-// 35,937 ordered triples each mix two or three different blocked, allowed,
-// header and switch values.
-const SOME = SOURCES.filter((_, index) => index % 6 === 0);
+// Every seventh source, the unreadable one first among them: 28 sources.
+// Seven shares no factor with the 3 switch values or the 4 values of each
+// other family, so the 27 readable ones hold every value of every family, and
+// their 21,952 ordered triples include header clashes and both switches.
+const SOME = SOURCES.filter((_, index) => index % 7 === 0);
 
 function loosenings(
   merge: (sources: readonly PolicySource[]) => BrowserRules,
@@ -170,8 +171,8 @@ describe("merged browser rules are never looser than any one source", () => {
     expect(loosenings(realMerge)).toEqual([]);
   });
 
-  it("for every list of three sources drawn from every sixth, in every order", () => {
-    expect(SOME).toHaveLength(33);
+  it("for every list of three sources drawn from every seventh, in every order", () => {
+    expect(SOME).toHaveLength(28);
     expect(loosenings(realMerge, listsOf(SOME, 3))).toEqual([]);
   });
 
