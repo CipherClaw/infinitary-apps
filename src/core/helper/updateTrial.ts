@@ -254,22 +254,17 @@ export type TrialRestore = {
    * Scheduler from starting the copy again, a stop is asked of the run on
    * the work folder (`runStop`, `requestRunStop`), and a program still
    * running from the copy's `folder` a while later is ended, so the folder
-   * can go. A watcher that fails after its pause runs `resume`, so the
-   * work's task is never left turned off with nothing to start it.
+   * can go. A watcher that fails after its pause still runs `commands`,
+   * which register the task anew from the file on disk and start it, so the
+   * work is never left turned off, nor on a task the failure left behind.
    */
-  stop?: {
-    runStop: string;
-    folder: string;
-    pause: readonly string[];
-    resume: readonly (readonly string[])[];
-  };
+  stop?: { runStop: string; folder: string; pause: readonly string[] };
 };
 
-/** The shell watcher's trap words that turn a paused task back on when it exits before going back. */
+/** The shell watcher's trap words that register and start a paused task when it exits before going back. */
 function resumeOnFailure(restore: TrialRestore, q: (word: string) => string): string {
-  const resume = restore.stop?.resume ?? [];
-  if (!resume.length) return "";
-  const commands = resume.map((command) => `${command.map(q).join(" ")} >/dev/null 2>&1`);
+  if (!restore.stop || !restore.commands.length) return "";
+  const commands = restore.commands.map((command) => `${command.map(q).join(" ")} >/dev/null 2>&1`);
   // i18n-exempt: shell words in a trap, never shown to a person
   return `; if [ -n "$paused" ]; then ${commands.join("; ")}; fi`;
 }
@@ -474,7 +469,7 @@ export function windowsWatcherScript(
     // A throw under 'Stop' ends the script once this block ran, so the task is turned back on here.
     "} finally {",
     `  if (-not $done) { Remove-Item -LiteralPath ${q(at.trial)}, ${q(going)} -Force -ErrorAction SilentlyContinue }`,
-    `  if (-not $done -and $paused) { ${(restore.stop?.resume ?? []).map((command) => `try { ${run(command)} } catch {}`).join("; ")} }`,
+    `  if (-not $done -and $paused) { ${restore.commands.map((command) => `try { ${run(command)} } catch {}`).join("; ")} }`,
     "}",
     "if (-not $done) { exit 1 }",
   );
@@ -513,7 +508,6 @@ export type TrialWatch = {
   windows?: {
     powerShell: string | null;
     pause: (label: string) => string[];
-    resume: (label: string) => string[][];
   };
 };
 
@@ -545,10 +539,6 @@ export function trialWatchOf(context: BackgroundContext, service: Service): Tria
       windows: {
         powerShell: context.copies.powerShell,
         pause: (label) => [program, "/Change", "/TN", label, "/DISABLE"],
-        resume: (label) => [
-          [program, "/Change", "/TN", label, "/ENABLE"],
-          [program, "/Run", "/TN", label],
-        ],
       },
     };
   }

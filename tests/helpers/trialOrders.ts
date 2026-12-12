@@ -105,7 +105,7 @@ function midUpdate(watcher: Watcher) {
       restore: pairs,
       remove: [copy],
       commands: [watcher.command(ran)],
-      stop: { runStop, folder: copy, pause: watcher.nothing, resume: [] },
+      stop: { runStop, folder: copy, pause: watcher.nothing },
     },
   );
   const lines = script.split(/\r?\n/);

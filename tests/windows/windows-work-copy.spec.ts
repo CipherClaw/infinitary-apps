@@ -1,6 +1,14 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer, type Server } from "node:https";
 import { dirname, join } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -53,7 +61,9 @@ import {
  *    home: the watcher puts the entry back on the first copy, starts it and
  *    takes the new folder away, and the next hello says the update failed;
  * 3. then the installed version's installer runs as the window's follow
- *    runs it, and the work's copy goes on running through it.
+ *    runs it, and the work's copy goes on running through it;
+ * 4. removing the PC takes the entry and every copy away, the running
+ *    copy's folder once its run ended.
  *
  * The home's orders are the test's own; it never connects to a real home.
  */
@@ -181,6 +191,7 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
   const copiesRoot = join(localAppData, "InfinitaryWork");
   const label = serviceLabel("release");
   const left: string[] = [];
+  let removed = false;
   let executable = "";
   let version = "";
   let thumbprint = "";
@@ -360,8 +371,24 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
         JSON.stringify({ runs: workRuns(), task: runTask(label) }, null, 2),
       );
     });
+
+    await test.step("removing the PC takes its work's entry and every copy away, the running one's once its run ends", async () => {
+      if (!home || !deviceId) throw new Error("no joined PC");
+      home.pairing.remove(deviceId);
+      removed = true;
+      await expect.poll(() => runTask(label), { timeout: 120_000 }).toBe(null);
+      await expect.poll(() => workRuns().length, { timeout: 180_000, intervals: [2_000] }).toBe(0);
+      // The running copy's folder goes from a script that waits for its run to end.
+      await expect
+        .poll(() => (existsSync(copiesRoot) ? readdirSync(copiesRoot) : []), {
+          timeout: 180_000,
+          intervals: [2_000],
+        })
+        .toEqual([]);
+      keep("work-copy-removed.json", JSON.stringify({ copiesRoot, left: existsSync(copiesRoot) }));
+    });
   } finally {
-    if (home && deviceId) {
+    if (home && deviceId && !removed) {
       home.pairing.remove(deviceId);
       try {
         await expect.poll(() => runTask(label), { timeout: 120_000 }).toBe(null);

@@ -61,9 +61,9 @@ describe.runIf(process.platform === "win32")("a Windows PC's own copy under Wind
       60_000,
     );
 
-  it("turns the work's task back on and starts it when putting a file back fails", () => {
-    // Review INF-12312's F1, under PowerShell's 'Stop': a throw after the
-    // watcher's pause must not leave the work's task turned off.
+  it("registers the work's task anew and starts it when putting a file back fails", () => {
+    // Review INF-12312's F1 and F15, under PowerShell's 'Stop': a throw after
+    // the watcher's pause must not leave the work's task turned off.
     const folder = scratchDir("watcher-fails-");
     const at = {
       trial: join(folder, "trial.json"),
@@ -93,12 +93,11 @@ describe.runIf(process.platform === "win32")("a Windows PC's own copy under Wind
         },
       ],
       remove: [],
-      commands: [asked("create")],
+      commands: [asked("create"), asked("run")],
       stop: {
         runStop: join(folder, "run-stop.json"),
         folder: join(folder, "copy"),
         pause: asked("pause"),
-        resume: [asked("enable"), asked("run")],
       },
     });
     const ran = spawnSync(
@@ -114,7 +113,7 @@ describe.runIf(process.platform === "win32")("a Windows PC's own copy under Wind
       { encoding: "utf8" },
     );
     expect(ran.status).not.toBe(0);
-    expect(readFileSync(log, "utf8").trim().split(/\r?\n/)).toEqual(["pause", "enable", "run"]);
+    expect(readFileSync(log, "utf8").trim().split(/\r?\n/)).toEqual(["pause", "create", "run"]);
     expect(existsSync(at.back)).toBe(false);
   }, 60_000);
 

@@ -247,10 +247,11 @@ The journey serves that version's zip, and a zip whose `Infinitary.exe` is Windo
 
 1. keeps the version's zip as the work's first copy under `%LOCALAPPDATA%\InfinitaryWork`, owner-only, with the entry registered again to start it and `installed.json` naming it, and once the copy reached the home its trial ends and what was set aside goes;
 2. keeps the copy that exits at start, which never reaches the home: after the trial's wait of three minutes the watcher puts the entry and `installed.json` back on the first copy, starts it and takes the new folder away, and the next hello says the update failed;
-3. leaves the work's copy running through the installed version's installer, run silently as the window's follow runs it.
+3. leaves the work's copy running through the installed version's installer, run silently as the window's follow runs it;
+4. removes the PC, which takes the entry away, ends the work's run and takes every copy away, the running copy's folder once its run ended.
 
 The window and its unsent words go on through the first two.
-When it ends the home removes the PC, which takes the entry away, and the journey takes away the copies, the certificate and the trust setting.
+When it ends the journey takes away anything a failed step left, the certificate and the trust setting.
 
 When it ends it takes back the certificate and puts `NODE_USE_SYSTEM_CA` back as it was, and a change it could not take back fails a journey that otherwise passed.
 Its pictures and readings go to the `windows-update-evidence-<channel>` artifact, with `-round-N` after it when the run has more than one round.

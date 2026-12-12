@@ -174,9 +174,11 @@ describe("the in-app Windows update", () => {
       string[],
       { env: NodeJS.ProcessEnv },
     ];
-    expect(
-      Buffer.from(spawned.env.INFINITARY_UPDATE_HAND_OVER as string, "base64").toString("utf16le"),
-    ).toBe(
+    const script = Buffer.from(
+      spawned.env.INFINITARY_UPDATE_HAND_OVER as string,
+      "base64",
+    ).toString("utf16le");
+    expect(script).toBe(
       windowsHandOverScript({
         pid: 4242,
         installer: join(updatesIn(f.dataRoot), f.name),
@@ -187,6 +189,14 @@ describe("the in-app Windows update", () => {
         page: PAGE,
         afterInstall: [SCHTASKS, "/Run", "/TN", "Infinitary work"],
       }),
+    );
+    // Review INF-12312's F16: the start runs right after the installer ends,
+    // whatever it answered, before the copy opens again or the script exits.
+    const lines = script.split("\n");
+    const installed = lines.findIndex((line) => line.includes("$installer.WaitForExit()"));
+    expect(installed).toBeGreaterThan(-1);
+    expect(lines[installed + 1]).toBe(
+      "try { & 'C:\\Windows\\System32\\schtasks.exe' '/Run' '/TN' 'Infinitary work' *> $null } catch {}",
     );
   });
 

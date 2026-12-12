@@ -83,11 +83,12 @@ describe("a Windows PC's copy still on trial when its run starts again", () => {
     ]);
   }, 30_000);
 
-  it("turns the work's task back on and starts it when putting the first copy back fails", async () => {
+  it("registers the work's task anew from the file put back, and starts it, when putting the rest back fails", async () => {
     const at = await onTrial();
-    // Review INF-12312's F1: a watcher that stops part way after its pause
-    // must not leave the PC's work turned off with nothing to start it.
-    const saved = join(at.previous, "0-work-task.xml");
+    // Review INF-12312's F1 and F15: a watcher that stops part way after its
+    // pause must not leave the PC's work turned off, nor on the task Task
+    // Scheduler still holds for the new copy once the first copy's file is back.
+    const saved = join(at.previous, "1-installed.json");
     chmodSync(saved, 0o000);
     try {
       await settleWindowsCopies(at.dataDir, at.background, { trialSeconds: 1 });
@@ -95,9 +96,10 @@ describe("a Windows PC's copy still on trial when its run starts again", () => {
         .poll(at.asked, { timeout: 15_000 })
         .toEqual([
           `/Change /TN ${LABEL} /DISABLE`,
-          `/Change /TN ${LABEL} /ENABLE`,
+          `/Create /TN ${LABEL} /XML ${at.service.file} /F`,
           `/Run /TN ${LABEL}`,
         ]);
+      expect(readFileSync(at.service.file, "utf8")).toBe(`<Command>${at.first}</Command>\n`);
       expect(readWentBack(at.dataDir)).toBe(false);
     } finally {
       chmodSync(saved, 0o644);
