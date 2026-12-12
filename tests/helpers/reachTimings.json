@@ -643,6 +643,7 @@
   "tests/pnpm-action.test.ts": 4.6,
   "tests/rebase-recheck.test.ts": 2.3,
   "tests/release-checkouts.test.ts": 1,
+  "tests/release-contract.linux.test.ts": 1.2,
   "tests/release-contract.test.ts": 2.7,
   "tests/release-windows-zip.test.ts": 1.8,
   "tests/release-workflows-alpha-cut.test.ts": 0.4,

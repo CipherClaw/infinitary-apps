@@ -754,6 +754,7 @@
         "!tests/mockClaudeClient.test.ts",
         "!tests/module-runner.test.ts",
         "!tests/release-contract.test.ts",
+        "!tests/release-contract.linux.test.ts",
         "!tests/release-workflows-alpha-cut.test.ts",
         "!tests/release-workflows-handoff.test.ts",
         "!tests/release-workflows-installers.test.ts",
