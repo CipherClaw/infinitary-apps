@@ -138,8 +138,9 @@ export async function unpackWindowsCopy(
 
 /**
  * Takes away every copy this work folder keeps but `keep`'s: those an update
- * replaced, once it is no longer on trial. A copy a program still runs from
- * stays, and goes at a later sweep.
+ * replaced, once it is no longer on trial. Windows refuses to delete a file
+ * a program still runs, so such a copy may be left partly removed, which
+ * harms nothing since no record names it, and a later sweep takes the rest.
  */
 export function sweepWindowsCopies(
   copies: WindowsCopies,
@@ -161,7 +162,7 @@ export function sweepWindowsCopies(
     try {
       rmSync(folder, { recursive: true, force: true });
     } catch {
-      // Still running from it: the next sweep takes it.
+      // A file still held: what is left goes at the next sweep.
     }
   }
 }

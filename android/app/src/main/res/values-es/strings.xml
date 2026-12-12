@@ -2184,7 +2184,7 @@
     <string name="devicesUpdateSaving">Guardando el trabajo en %1$s.</string>
     <string name="devicesUpdateSavingUntil">Si a las %1$s sigue habiendo trabajo en curso, se detiene entonces y continúa después de la actualización.</string>
     <string name="devicesUpdateWaitingFor">Esperando a que %1$s termine lo que está ejecutando.</string>
-    <string name="devicesWindowsInstallThere">Vuelve a intentarlo más tarde o instala Infinitary %2$s en %1$s, y seguirá con la nueva versión.</string>
+    <string name="devicesWindowsInstallThere">Vuelve a actualizar %1$s más tarde, cuando se pueda descargar Infinitary %2$s para Windows.</string>
     <string name="devicesWindowsNoZip">No hay ninguna copia de Windows publicada de Infinitary %1$s, así que allí no cambió nada.</string>
     <string name="devicesWindowsZipUnreachable">No se pudo acceder a las descargas de Infinitary %1$s, así que allí no cambió nada.</string>
     <string name="devicesWorkCopyGone">%1$s ya no tenía la copia de Infinitary desde la que empezaba su trabajo, así que ahora su trabajo empieza desde el Infinitary instalado allí.</string>

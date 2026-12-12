@@ -1806,7 +1806,7 @@
 "devicesUpdateSaving" = "Salvando o trabalho em %1$@.";
 "devicesUpdateSavingUntil" = "Se ainda houver trabalho rodando às %1$@, ele é interrompido e continua depois da atualização.";
 "devicesUpdateWaitingFor" = "Esperando %1$@ terminar o que está rodando.";
-"devicesWindowsInstallThere" = "Tente de novo mais tarde, ou instale o Infinitary %2$@ em %1$@, e ele continua com a nova versão.";
+"devicesWindowsInstallThere" = "Atualize %1$@ de novo mais tarde, quando o Infinitary %2$@ para Windows puder ser baixado.";
 "devicesWindowsNoZip" = "Nenhuma cópia do Infinitary %1$@ para Windows foi publicada, então nada mudou lá.";
 "devicesWindowsZipUnreachable" = "Não foi possível acessar os downloads do Infinitary %1$@, então nada mudou lá.";
 "devicesWorkCopyGone" = "%1$@ não tinha mais a cópia do Infinitary da qual o trabalho dele começava, então agora o trabalho começa pelo Infinitary instalado lá.";

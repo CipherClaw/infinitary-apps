@@ -1806,7 +1806,7 @@
 "devicesUpdateSaving" = "%1$@에서 작업을 저장하고 있어요.";
 "devicesUpdateSavingUntil" = "%1$@에도 작업이 실행 중이면 그때 멈추고 업데이트 후에 이어서 진행돼요.";
 "devicesUpdateWaitingFor" = "%1$@이 실행 중인 일을 마치기를 기다리고 있어요.";
-"devicesWindowsInstallThere" = "나중에 다시 시도하거나 %1$@에 Infinitary %2$@을(를) 설치하면 새 버전으로 계속합니다.";
+"devicesWindowsInstallThere" = "Windows용 Infinitary %2$@을(를) 다운로드할 수 있게 되면 나중에 %1$@을(를) 다시 업데이트하세요.";
 "devicesWindowsNoZip" = "Infinitary %1$@의 Windows용 사본이 게시되지 않아 그곳에서는 아무것도 바뀌지 않았습니다.";
 "devicesWindowsZipUnreachable" = "Infinitary %1$@의 다운로드에 연결할 수 없어 그곳에서는 아무것도 바뀌지 않았습니다.";
 "devicesWorkCopyGone" = "%1$@에 작업을 시작하던 Infinitary 사본이 더 이상 없어서, 이제 그곳에 설치된 Infinitary에서 작업을 시작해요.";

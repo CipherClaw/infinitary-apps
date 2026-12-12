@@ -371,7 +371,7 @@
   "devicesUpdateSaving": "Arbeit auf {device} wird gesichert.",
   "devicesUpdateSavingUntil": "Läuft um {time} noch Arbeit, wird sie dann gestoppt und nach dem Update fortgesetzt.",
   "devicesUpdateWaitingFor": "Warte darauf, dass {tasks} beendet, was gerade läuft.",
-  "devicesWindowsInstallThere": "Versuche es später erneut oder installiere Infinitary {version} auf {device}, dann arbeitet es mit der neuen Version weiter.",
+  "devicesWindowsInstallThere": "Aktualisiere {device} später erneut, sobald Infinitary {version} für Windows heruntergeladen werden kann.",
   "devicesWindowsNoZip": "Für Infinitary {version} ist keine Windows-Kopie veröffentlicht, daher hat sich dort nichts geändert.",
   "devicesWindowsZipUnreachable": "Die Downloads von Infinitary {version} waren nicht erreichbar, daher hat sich dort nichts geändert.",
   "devicesWorkCopyGone": "{device} hatte die Infinitary-Kopie, von der seine Arbeit startete, nicht mehr, daher startet seine Arbeit jetzt von dem dort installierten Infinitary.",

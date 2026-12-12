@@ -115,6 +115,13 @@ export function windowsHandOverScript(values: {
   waitSeconds?: number;
   /** How long a copy it opens has to show its window; two minutes but in its own check. */
   readySeconds?: number;
+  /**
+   * Run once the installer ends, whatever it answered: Task Scheduler's
+   * start of the work's entry on a PC whose work keeps its own copy, which an
+   * installer that could not ask PowerShell for each program's path stops by
+   * name with the window (docs/helper.md, "A Windows PC's own copy").
+   */
+  afterInstall?: readonly string[];
 }): string {
   const wait = values.waitSeconds ?? WINDOWS_SHUTDOWN_WAIT_SECONDS;
   const ready = values.readySeconds ?? WINDOWS_REOPEN_READY_SECONDS;
@@ -250,6 +257,9 @@ export function windowsHandOverScript(values: {
     `$info.Arguments = ${literal(values.dataDir ? "--updated /S" : "--updated /S --force-run")}`,
     "$info.UseShellExecute = $false",
     "try { $installer = [System.Diagnostics.Process]::Start($info); $installer.WaitForExit(); $code = $installer.ExitCode } catch { $code = -1 }",
+    ...(values.afterInstall
+      ? [`try { & ${values.afterInstall.map(literal).join(" ")} *> $null } catch {}`]
+      : []),
     // The installer's own --force-run opens the person's own folder; a
     // fresh window there shows it did, and none gets the recovery message.
     "if ($code -eq 0) { if ($dataDir) { Reopen } elseif (-not (OpenedAgain $beforeInstall)) { Recover }; exit }",
@@ -347,6 +357,8 @@ export type WindowsInstallerOptions = {
   executable: string;
   /** The data folder this copy was opened on (`--user-data-dir`), absent for the person's own. */
   openedOn?: string;
+  /** What the hand-over runs once the installer ends (`windowsHandOverScript`), read as it starts. */
+  afterInstall?: () => readonly string[] | null;
   spawnImpl?: typeof spawn;
 };
 
@@ -367,6 +379,7 @@ export function createWindowsInstaller(
   function handOver(file: string, plan: WindowsInstallPlan, earlier: string | null): Promise<void> {
     return new Promise((resolve, reject) => {
       const env = options.env();
+      const afterInstall = options.afterInstall?.() ?? null;
       let child: ReturnType<typeof spawn>;
       try {
         child = spawnImpl(
@@ -385,6 +398,7 @@ export function createWindowsInstaller(
                   result: { from: options.currentVersion, to: plan.version },
                   marker: { file: join(options.dataRoot, UPDATE_CHANNEL_MARKER), earlier },
                   page: plan.page,
+                  ...(afterInstall ? { afterInstall } : {}),
                 }),
                 "utf16le",
               ).toString("base64"),

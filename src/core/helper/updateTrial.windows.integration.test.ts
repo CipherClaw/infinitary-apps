@@ -61,6 +61,63 @@ describe.runIf(process.platform === "win32")("a Windows PC's own copy under Wind
       60_000,
     );
 
+  it("turns the work's task back on and starts it when putting a file back fails", () => {
+    // Review INF-12312's F1, under PowerShell's 'Stop': a throw after the
+    // watcher's pause must not leave the work's task turned off.
+    const folder = scratchDir("watcher-fails-");
+    const at = {
+      trial: join(folder, "trial.json"),
+      claim: join(folder, "trial.claim"),
+      previous: join(folder, "before-update"),
+      back: join(folder, "went-back.json"),
+      seconds: 0,
+    };
+    mkdirSync(at.previous);
+    writeFileSync(at.trial, "{}");
+    writeFileSync(at.claim, "");
+    writeFileSync(join(at.previous, "0-work-task.xml"), "<Task/>");
+    const log = join(folder, "asked.txt");
+    const asked = (word: string) => [
+      POWERSHELL,
+      "-NoProfile",
+      "-Command",
+      `Add-Content -LiteralPath '${log}' -Value ${word}`,
+    ];
+    const script = windowsWatcherScript(at, {
+      // Its place's folder does not exist, so staging the file there throws.
+      restore: [
+        {
+          from: join(at.previous, "0-work-task.xml"),
+          to: join(folder, "gone", "work-task.xml"),
+          copy: true,
+        },
+      ],
+      remove: [],
+      commands: [asked("create")],
+      stop: {
+        runStop: join(folder, "run-stop.json"),
+        folder: join(folder, "copy"),
+        pause: asked("pause"),
+        resume: [asked("enable"), asked("run")],
+      },
+    });
+    const ran = spawnSync(
+      POWERSHELL,
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        powerShellFile(script),
+      ],
+      { encoding: "utf8" },
+    );
+    expect(ran.status).not.toBe(0);
+    expect(readFileSync(log, "utf8").trim().split(/\r?\n/)).toEqual(["pause", "enable", "run"]);
+    expect(existsSync(at.back)).toBe(false);
+  }, 60_000);
+
   it("unpacks a zip with Windows' own tar.exe into an owner-only folder of its own", async () => {
     const localAppData = scratchDir("local-app-data-");
     const copies = windowsCopiesOf({ ...process.env, LOCALAPPDATA: localAppData });

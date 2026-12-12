@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -62,7 +62,7 @@ async function onTrial() {
     copies,
   };
   const asked = () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n") : []);
-  return { dataDir, first, second, service, background: { context, env: {} }, asked };
+  return { dataDir, first, second, service, previous, background: { context, env: {} }, asked };
 }
 
 describe("a Windows PC's copy still on trial when its run starts again", () => {
@@ -81,6 +81,27 @@ describe("a Windows PC's copy still on trial when its run starts again", () => {
       `/Create /TN ${LABEL} /XML ${at.service.file} /F`,
       `/Run /TN ${LABEL}`,
     ]);
+  }, 30_000);
+
+  it("turns the work's task back on and starts it when putting the first copy back fails", async () => {
+    const at = await onTrial();
+    // Review INF-12312's F1: a watcher that stops part way after its pause
+    // must not leave the PC's work turned off with nothing to start it.
+    const saved = join(at.previous, "0-work-task.xml");
+    chmodSync(saved, 0o000);
+    try {
+      await settleWindowsCopies(at.dataDir, at.background, { trialSeconds: 1 });
+      await expect
+        .poll(at.asked, { timeout: 15_000 })
+        .toEqual([
+          `/Change /TN ${LABEL} /DISABLE`,
+          `/Change /TN ${LABEL} /ENABLE`,
+          `/Run /TN ${LABEL}`,
+        ]);
+      expect(readWentBack(at.dataDir)).toBe(false);
+    } finally {
+      chmodSync(saved, 0o644);
+    }
   }, 30_000);
 
   it("starts nothing for a copy whose trial already ended, and lets the earlier copy go", async () => {

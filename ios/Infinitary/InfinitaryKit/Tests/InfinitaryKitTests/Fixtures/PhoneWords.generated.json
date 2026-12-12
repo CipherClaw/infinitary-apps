@@ -1893,7 +1893,7 @@
   {"said":{"m":"devicesUpdateSaving","a":{"device":"‹device›"}},"words":"Saving work on ‹device›."},
   {"said":{"m":"devicesUpdateSavingUntil","a":{"time":"‹time›"}},"words":"If work still runs at ‹time›, it is stopped then and carries on after the update."},
   {"said":{"m":"devicesUpdateWaitingFor","a":{"tasks":"‹tasks›"}},"words":"Waiting for ‹tasks› to finish what is running."},
-  {"said":{"m":"devicesWindowsInstallThere","a":{"device":"‹device›","version":"‹version›"}},"words":"Ask again later, or install Infinitary ‹version› on ‹device›, and it carries on with the new version."},
+  {"said":{"m":"devicesWindowsInstallThere","a":{"device":"‹device›","version":"‹version›"}},"words":"Update ‹device› again later, once Infinitary ‹version› for Windows can be downloaded."},
   {"said":{"m":"devicesWindowsNoZip","a":{"version":"‹version›"}},"words":"No Windows copy of Infinitary ‹version› is published, so nothing changed there."},
   {"said":{"m":"devicesWindowsZipUnreachable","a":{"version":"‹version›"}},"words":"The downloads of Infinitary ‹version› could not be reached, so nothing changed there."},
   {"said":{"m":"devicesWorkCopyGone","a":{"device":"‹device›"}},"words":"‹device› no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there."},

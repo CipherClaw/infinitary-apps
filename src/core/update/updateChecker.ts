@@ -909,7 +909,12 @@ export type InstalledUpdateCheckerOptions = {
    * while `keepsOwnCopy` says the work here keeps a copy of its own
    * (docs/view.md, "Following the home's version"); absent, it cannot.
    */
-  followWindows?: { end: () => void; keepsOwnCopy: () => boolean };
+  followWindows?: {
+    end: () => void;
+    keepsOwnCopy: () => boolean;
+    /** Task Scheduler's start of the work's entry, which an installer's hand-over runs once it ends. */
+    startWork?: () => readonly string[] | null;
+  };
   /** Read for the development stand-ins below; the process's own by default. */
   env?: NodeJS.ProcessEnv;
   /**
@@ -1131,6 +1136,9 @@ export function createInstalledUpdateChecker(
                 currentVersion,
                 executable: process.execPath,
                 ...(openedOnSwitch(process.argv) ? { openedOn: app.userDataDir } : {}),
+                ...(options.followWindows.startWork
+                  ? { afterInstall: options.followWindows.startWork }
+                  : {}),
               }),
             },
           }
@@ -1188,6 +1196,9 @@ export function createInstalledUpdateChecker(
             executable: process.execPath,
             // A copy opened on another data folder opens on it again.
             ...(openedOnSwitch(process.argv) ? { openedOn: app.userDataDir } : {}),
+            ...(options.followWindows?.startWork
+              ? { afterInstall: options.followWindows.startWork }
+              : {}),
           }),
         }
       : {}),

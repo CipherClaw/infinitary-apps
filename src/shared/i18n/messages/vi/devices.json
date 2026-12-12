@@ -365,7 +365,7 @@
   "devicesUpdateSaving": "Đang lưu công việc trên {device}.",
   "devicesUpdateSavingUntil": "Nếu công việc vẫn đang chạy vào lúc {time}, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.",
   "devicesUpdateWaitingFor": "Đang chờ {tasks} hoàn tất phần đang chạy.",
-  "devicesWindowsInstallThere": "Hãy thử lại sau, hoặc cài Infinitary {version} trên {device}, và nó sẽ tiếp tục với phiên bản mới.",
+  "devicesWindowsInstallThere": "Hãy cập nhật {device} lại sau, khi có thể tải Infinitary {version} cho Windows.",
   "devicesWindowsNoZip": "Chưa có bản sao Windows nào của Infinitary {version} được phát hành, nên ở đó không có gì thay đổi.",
   "devicesWindowsZipUnreachable": "Không thể truy cập các bản tải xuống của Infinitary {version}, nên ở đó không có gì thay đổi.",
   "devicesWorkCopyGone": "{device} không còn bản sao Infinitary mà công việc của máy bắt đầu từ đó, nên công việc hiện sẽ khởi chạy từ bản Infinitary đã cài đặt ở đó.",

@@ -820,6 +820,7 @@ async function keepWindows(
       runStop: join(dataDir, RUN_STOP_FILE),
       folder: dirname(copy),
       pause: watch.windows?.pause(service.label) ?? [],
+      resume: watch.windows?.resume(service.label) ?? [],
     },
   };
   return async () =>
@@ -867,6 +868,7 @@ export async function settleWindowsCopies(
         runStop: join(dataDir, RUN_STOP_FILE),
         folder: dirname(open.app),
         pause: watch.windows?.pause(service.label) ?? [],
+        resume: watch.windows?.resume(service.label) ?? [],
       },
     },
   });

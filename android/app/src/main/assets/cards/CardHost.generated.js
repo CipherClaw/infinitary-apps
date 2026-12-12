@@ -65185,33 +65185,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const version2 = input2.version;
     switch (currentLanguage()) {
       case "ar":
-        return `حاول مرة أخرى لاحقًا، أو ثبّت Infinitary ${version2} على ${device}، وسيتابع بالإصدار الجديد.`;
+        return `حدّث ${device} مرة أخرى لاحقًا، عندما يصبح تنزيل Infinitary ${version2} لنظام Windows ممكنًا.`;
       case "de":
-        return `Versuche es später erneut oder installiere Infinitary ${version2} auf ${device}, dann arbeitet es mit der neuen Version weiter.`;
+        return `Aktualisiere ${device} später erneut, sobald Infinitary ${version2} für Windows heruntergeladen werden kann.`;
       case "es":
-        return `Vuelve a intentarlo más tarde o instala Infinitary ${version2} en ${device}, y seguirá con la nueva versión.`;
+        return `Vuelve a actualizar ${device} más tarde, cuando se pueda descargar Infinitary ${version2} para Windows.`;
       case "fr":
-        return `Réessaie plus tard, ou installe Infinitary ${version2} sur ${device}, et il continue avec la nouvelle version.`;
+        return `Mets à jour ${device} plus tard, quand Infinitary ${version2} pour Windows pourra être téléchargé.`;
       case "ja":
-        return `後でもう一度試すか、${device} に Infinitary ${version2} をインストールすると、新しいバージョンで続行します。`;
+        return `Windows 用の Infinitary ${version2} をダウンロードできるようになったら、後でもう一度 ${device} を更新してください。`;
       case "ko":
-        return `나중에 다시 시도하거나 ${device}에 Infinitary ${version2}을(를) 설치하면 새 버전으로 계속합니다.`;
+        return `Windows용 Infinitary ${version2}을(를) 다운로드할 수 있게 되면 나중에 ${device}을(를) 다시 업데이트하세요.`;
       case "pt-BR":
-        return `Tente de novo mais tarde, ou instale o Infinitary ${version2} em ${device}, e ele continua com a nova versão.`;
+        return `Atualize ${device} de novo mais tarde, quando o Infinitary ${version2} para Windows puder ser baixado.`;
       case "ru":
-        return `Попробуйте позже или установите Infinitary ${version2} на ${device}, и он продолжит работу в новой версии.`;
+        return `Обновите ${device} позже, когда Infinitary ${version2} для Windows можно будет скачать.`;
       case "vi":
-        return `Hãy thử lại sau, hoặc cài Infinitary ${version2} trên ${device}, và nó sẽ tiếp tục với phiên bản mới.`;
+        return `Hãy cập nhật ${device} lại sau, khi có thể tải Infinitary ${version2} cho Windows.`;
       case "zh-Hans":
-        return `请稍后再试，或在 ${device} 上安装 Infinitary ${version2}，它会以新版本继续。`;
+        return `等到可以下载 Windows 版 Infinitary ${version2} 后，请稍后再更新 ${device}。`;
       case "zh-Hant":
-        return `請稍後再試，或在 ${device} 上安裝 Infinitary ${version2}，它會以新版本繼續。`;
+        return `等到可以下載 Windows 版 Infinitary ${version2} 後，請稍後再更新 ${device}。`;
       case "en-XA":
-        return `[Åšķ áĝáîñ ļáţéŕ, öŕ îñšţáļļ Îñƒîñîţáŕý ${version2} öñ ${device}, áñð îţ çáŕŕîéš öñ ŵîţĥ ţĥé ñéŵ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé ${device} áĝáîñ ļáţéŕ, öñçé Îñƒîñîţáŕý ${version2} ƒöŕ Ŵîñðöŵš çáñ ƀé ðöŵñļöáðéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Ask again later, or install Infinitary ‬${version2}‮ on ‬${device}‮, and it carries on with the new version.‬`;
+        return `‮Update ‬${device}‮ again later, once Infinitary ‬${version2}‮ for Windows can be downloaded.‬`;
     }
-    return `Ask again later, or install Infinitary ${version2} on ${device}, and it carries on with the new version.`;
+    return `Update ${device} again later, once Infinitary ${version2} for Windows can be downloaded.`;
   }
   function devicesWindowsNoZip(input2) {
     const version2 = input2.version;

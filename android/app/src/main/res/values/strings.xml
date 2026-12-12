@@ -2109,7 +2109,7 @@
     <string name="devicesUpdateSaving">Saving work on %1$s.</string>
     <string name="devicesUpdateSavingUntil">If work still runs at %1$s, it is stopped then and carries on after the update.</string>
     <string name="devicesUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
-    <string name="devicesWindowsInstallThere">Ask again later, or install Infinitary %2$s on %1$s, and it carries on with the new version.</string>
+    <string name="devicesWindowsInstallThere">Update %1$s again later, once Infinitary %2$s for Windows can be downloaded.</string>
     <string name="devicesWindowsNoZip">No Windows copy of Infinitary %1$s is published, so nothing changed there.</string>
     <string name="devicesWindowsZipUnreachable">The downloads of Infinitary %1$s could not be reached, so nothing changed there.</string>
     <string name="devicesWorkCopyGone">%1$s no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.</string>

@@ -2259,7 +2259,7 @@
     <string name="devicesUpdateSaving">Сохранение работы на компьютере %1$s.</string>
     <string name="devicesUpdateSavingUntil">Если в %1$s работа ещё будет идти, она будет остановлена и продолжится после обновления.</string>
     <string name="devicesUpdateWaitingFor">Ждём, пока задачи %1$s закончат то, что выполняется.</string>
-    <string name="devicesWindowsInstallThere">Попробуйте позже или установите Infinitary %2$s на %1$s, и он продолжит работу в новой версии.</string>
+    <string name="devicesWindowsInstallThere">Обновите %1$s позже, когда Infinitary %2$s для Windows можно будет скачать.</string>
     <string name="devicesWindowsNoZip">Копия Infinitary %1$s для Windows не опубликована, поэтому там ничего не изменилось.</string>
     <string name="devicesWindowsZipUnreachable">Не удалось получить доступ к загрузкам Infinitary %1$s, поэтому там ничего не изменилось.</string>
     <string name="devicesWorkCopyGone">На компьютере %1$s больше не было копии Infinitary, с которой начиналась его работа, поэтому теперь работа запускается с установленного там Infinitary.</string>

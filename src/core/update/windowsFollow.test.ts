@@ -67,7 +67,7 @@ describe("a Windows window that also runs a home's work follows the home's versi
     expect(f.asked).toEqual([]);
   });
 
-  it("gets that exact version's installer once the work keeps a copy of its own", async () => {
+  it("follows once the work keeps a copy of its own, reading that exact version's installer from the builds file", async () => {
     const f = windowsWindow(() => true);
     expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
     expect(f.asked).toContain(BUILDS);

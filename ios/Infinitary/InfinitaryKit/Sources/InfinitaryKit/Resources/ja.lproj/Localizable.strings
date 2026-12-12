@@ -1806,7 +1806,7 @@
 "devicesUpdateSaving" = "%1$@ で作業を保存しています。";
 "devicesUpdateSavingUntil" = "%1$@ になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。";
 "devicesUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
-"devicesWindowsInstallThere" = "後でもう一度試すか、%1$@ に Infinitary %2$@ をインストールすると、新しいバージョンで続行します。";
+"devicesWindowsInstallThere" = "Windows 用の Infinitary %2$@ をダウンロードできるようになったら、後でもう一度 %1$@ を更新してください。";
 "devicesWindowsNoZip" = "Infinitary %1$@ の Windows 用コピーは公開されていないため、そこでは何も変わっていません。";
 "devicesWindowsZipUnreachable" = "Infinitary %1$@ のダウンロードに接続できなかったため、そこでは何も変わっていません。";
 "devicesWorkCopyGone" = "%1$@ には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。";

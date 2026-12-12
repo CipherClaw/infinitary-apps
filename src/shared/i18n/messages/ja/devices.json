@@ -365,7 +365,7 @@
   "devicesUpdateSaving": "{device} で作業を保存しています。",
   "devicesUpdateSavingUntil": "{time} になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。",
   "devicesUpdateWaitingFor": "{tasks} が実行中の処理を終えるのを待っています。",
-  "devicesWindowsInstallThere": "後でもう一度試すか、{device} に Infinitary {version} をインストールすると、新しいバージョンで続行します。",
+  "devicesWindowsInstallThere": "Windows 用の Infinitary {version} をダウンロードできるようになったら、後でもう一度 {device} を更新してください。",
   "devicesWindowsNoZip": "Infinitary {version} の Windows 用コピーは公開されていないため、そこでは何も変わっていません。",
   "devicesWindowsZipUnreachable": "Infinitary {version} のダウンロードに接続できなかったため、そこでは何も変わっていません。",
   "devicesWorkCopyGone": "{device} には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。",

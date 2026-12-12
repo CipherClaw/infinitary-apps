@@ -168,6 +168,20 @@ export function workKeepsOwnCopy(context: WorkContext): boolean {
 }
 
 /**
+ * Task Scheduler's start of the work's entry while the work keeps its own
+ * copy: an installer that cannot ask PowerShell for each program's path
+ * stops every Infinitary.exe by name, the work's copy too, and its
+ * hand-over runs this once it ends (docs/helper.md, "A Windows PC's own copy").
+ */
+export function workEntryStart(context: WorkContext): string[] | null {
+  const manager = context.serviceManager;
+  if (!manager || !("schtasks" in manager) || !workKeepsOwnCopy(context)) return null;
+  const program = manager.schtasks.program;
+  const service = readInstalled(context.place.dataDir).service;
+  return program && service ? [program, "/Run", "/TN", service.label] : null;
+}
+
+/**
  * This computer's own service manager for background work: launchd on a
  * Mac, this user's own Task Scheduler on Windows, in its system folder, and
  * on Linux this user's systemd where the search path finds its systemctl.
