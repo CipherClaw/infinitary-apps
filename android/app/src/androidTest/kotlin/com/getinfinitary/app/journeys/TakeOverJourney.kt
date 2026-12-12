@@ -35,10 +35,12 @@ class TakeOverJourney : SecretsJourney() {
             "the reach line saying out of reach", OUT_OF_REACH_MS,
         )
         lost.click()
-        val row = requireVisible(By.res("standby-$id"), "the computer that keeps a copy", 20_000)
-        // That computer's own words: when its copy is from, and that it lost the home too.
-        requireVisible(By.res("standby-$id").hasDescendant(By.text("It cannot reach Test Mac mini either.")), "the standby's word on the home", 20_000)
-        assertTrue(dump(), row.hasObject(By.textStartsWith("Its copy is from")))
+        // That computer's own word that it lost the home too. On a short screen the sheet opens part way with the
+        // computers that keep a copy below its fold, and a drag up the sheet pulls it up, then scrolls it, as a person's.
+        val word = By.res("standby-$id").hasDescendant(By.text("It cannot reach Test Mac mini either."))
+        eventually("Never showed: the computer that keeps a copy, with its word on the home", 20_000) {
+            exists(word).also { if (!it) pullSheetUp() }
+        }
         val button = By.res("take-over-$id")
         eventually("Take over never took a press", 20_000) { device.findObject(button)?.isEnabled == true }
         // The sheet opens part way, with Take over below its fold; pulled up, the sheet shows the whole row and button.
@@ -47,9 +49,11 @@ class TakeOverJourney : SecretsJourney() {
             val dp = instrumentation.targetContext.resources.displayMetrics.density
             // A button is at least 36 dp tall, and the gesture bar takes about the bottom 48 dp of the screen.
             (shown != null && shown.height() >= 36 * dp && shown.bottom < device.displayHeight - 48 * dp).also { whole ->
-                if (!whole) device.findObject(By.res("standby-$id"))?.visibleBounds?.let { device.drag(it.centerX(), it.top + 20, it.centerX(), it.top - 700, 30) }
+                if (!whole) pullSheetUp()
             }
         }
+        // And when its copy is from, on the row Take over sits in.
+        assertTrue(dump(), device.findObject(By.res("standby-$id")).hasObject(By.textStartsWith("Its copy is from")))
         picture("take-over-offer")
 
         val connected = readings().optInt("connections")
@@ -84,5 +88,12 @@ class TakeOverJourney : SecretsJourney() {
             requireVisible(By.res("reach-line"), "$command: the phone took a home it must refuse", 40_000)
         }
         picture("refused-homes")
+    }
+
+    /** One drag up the sheet's lower half, which raises a sheet opened part way and scrolls one already raised. */
+    private fun pullSheetUp() {
+        val x = device.displayWidth / 2
+        device.drag(x, device.displayHeight * 3 / 4, x, device.displayHeight / 4, 30)
+        device.waitForIdle()
     }
 }

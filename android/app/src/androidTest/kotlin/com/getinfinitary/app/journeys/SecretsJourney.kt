@@ -1,8 +1,11 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.json.JSONArray
@@ -61,15 +64,33 @@ abstract class SecretsJourney : Journey() {
      * The control with this tag on the shown card, scrolled into view the way a person scrolls: UiAutomator sees only
      * what is on the screen, and the card's foot sits below the fold once its body, note and choices are drawn.
      */
-    protected fun reveal(selector: BySelector, why: String, tag: String? = null): UiObject2 {
+    private fun reveal(selector: BySelector, why: String, where: () -> Rect?): UiObject2 {
         // A card redrawn as its body settles replaces the node just found, which then reads as stale.
         if (waitFor(selector, 2_000) != null) shown(selector)?.let { return it }
-        if (tag != null) CardNodes.reveal(device) { CardNodes.bounds(instrumentation, tag) }
+        // A node the card's foot clips reads with its clipped bounds, a few pixels inside the card, which the card's
+        // scroll takes as already in view; bounds that short count as unknown, so the card scrolls on.
+        CardNodes.reveal(device) { where()?.takeIf { it.height() >= MIN_SHOWN } }
+        if (shown(selector) == null) pageThrough(selector)
         requireVisible(selector, why, 5_000)
         return shown(selector) ?: throw AssertionError("Only a neighbouring card showed $why\n${dump()}")
     }
 
-    protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why, tag)
+    protected fun reveal(tag: String, why: String = tag): UiObject2 = reveal(By.res(tag), why) { CardNodes.bounds(instrumentation, tag) }
+
+    /** A control found by `selector` alone, which says where it is only once some of it shows on the shown card. */
+    protected fun reveal(selector: BySelector, why: String): UiObject2 = reveal(selector, why) { shown(selector)?.visibleBounds }
+
+    /**
+     * The words on the shown card, waited for as they arrive and scrolled into view as [reveal] scrolls to a control. The
+     * app's views publish no node for what the card's scroll holds out of sight, so each try scrolls the card through.
+     */
+    protected fun revealText(words: String, why: String = "the words \"$words\"", timeout: Long = WAIT_MS): UiObject2 {
+        val selector = By.text(words)
+        eventually("Never showed: $why", timeout) {
+            shown(selector) != null || CardNodes.reveal(device) { shown(selector)?.visibleBounds } != null
+        }
+        return reveal(selector, why)
+    }
 
     /**
      * Brings the card titled `title` to the stage and reveals its control `tag`, which only that card carries. The row
@@ -113,6 +134,37 @@ abstract class SecretsJourney : Journey() {
         }
     }
 
+    /**
+     * Pages the shown card down to its end, then back up to its top, until `selector` shows. The drag [CardNodes.reveal]
+     * makes turns back once nothing it reads has moved, which is all it reads while the card's web body fills the card and
+     * publishes none of its words; the scroll action moves the card's own scroller with no touch on the body.
+     */
+    private fun pageThrough(selector: BySelector) {
+        for (action in listOf(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) {
+            repeat(MOST_PAGES) {
+                val page = stagePage() ?: return
+                if (!page.performAction(action)) return@repeat
+                device.waitForIdle()
+                if (shown(selector) != null) return
+            }
+        }
+    }
+
+    /** The node of the card page the stage shows, through the accessibility service, where a scroll action can reach it. */
+    private fun stagePage(): AccessibilityNodeInfo? {
+        // UiDevice's own flags: asking for the automation with others connects it again, and UiDevice then reads one window.
+        val root = instrumentation.getUiAutomation(Configurator.getInstance().uiAutomationFlags).rootInActiveWindow ?: return null
+        val pages = ArrayDeque(listOf(root))
+        val bounds = Rect()
+        while (pages.isNotEmpty()) {
+            val node = pages.removeFirst()
+            node.getBoundsInScreen(bounds)
+            if (node.viewIdResourceName?.startsWith("card-card-") == true && bounds.width() > device.displayWidth / 2) return node
+            for (index in 0 until node.childCount) node.getChild(index)?.let(pages::addLast)
+        }
+        return null
+    }
+
     /** Whether the node sits outside every card page, or inside the one the stage shows. */
     private fun onStage(node: UiObject2): Boolean {
         var page: UiObject2? = node
@@ -126,11 +178,12 @@ abstract class SecretsJourney : Journey() {
 
     private fun onScreen(node: UiObject2): Boolean {
         val bounds = node.visibleBounds
-        return bounds.height() >= 8 && bounds.bottom <= device.displayHeight
+        return bounds.height() >= MIN_SHOWN && bounds.bottom <= device.displayHeight
     }
 
     /** Waits until the control holding `node` takes a press; a card's choices wait for its body to be drawn. */
     protected fun waitUntilEnabled(selector: BySelector, why: String, timeout: Long = 20_000) {
+        reveal(selector, why)
         eventually("$why never took a press", timeout) { device.findObject(selector)?.isEnabled == true }
     }
 
@@ -161,6 +214,10 @@ abstract class SecretsJourney : Journey() {
         const val PIN = "1234"
         private const val MOST_PAGINGS = 3
         private const val MOST_CARDS = 12
+        /** The fewest pixels of a node's height that count as showing it, rather than a sliver the card's edge clips. */
+        private const val MIN_SHOWN = 8
+        /** More pages than the longest card the Secrets parts show takes on the check's 320 by 640 emulator. */
+        private const val MOST_PAGES = 12
         /** The system's own password field, in whatever package shows it on this Android version. */
         private val SYSTEM_FIELD: BySelector = By.clazz("android.widget.EditText").pkg(Pattern.compile("^(?!com\\.getinfinitary\\.app$).+"))
         private val ANY_WORDS: Pattern = Pattern.compile(".+")

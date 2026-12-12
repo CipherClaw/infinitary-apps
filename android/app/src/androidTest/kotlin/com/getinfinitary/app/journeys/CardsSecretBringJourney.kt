@@ -77,7 +77,7 @@ class CardsSecretBringJourney : SecretsJourney() {
         // read on the found card itself.
         eventually("The found name never showed ticked on the read's card") { onCard(found, "secret-bring-s1", "the found name's row").isChecked }
         picture("2-secret-bring-read")
-        reveal(By.text(read.getString("dontBringLabel")), "Don't bring").click()
+        revealText(read.getString("dontBringLabel"), "Don't bring").click()
         cardGone(found)
 
         val state = home("secrets-bring-state", method = "GET")

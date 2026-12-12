@@ -33,9 +33,9 @@ class CardsSecretJourney : SecretsJourney() {
         val replaceTitle = replace.getString("title")
         val stale = replace.getString("stale")
         type(replaceTitle, "secret-ask-s1", "ya29.invented_phone_replacement")
-        seeText(stale, 20_000)
-        cardTitle(replaceTitle)
+        revealText(stale, timeout = 20_000)
         picture("0-secret-ask-stale")
+        reveal(By.res("card-title").text(replaceTitle), "the card titled $replaceTitle, still up")
         type(replaceTitle, "secret-ask-s1", "ya29.invented_phone_replacement")
         cardGone(replaceTitle)
 
