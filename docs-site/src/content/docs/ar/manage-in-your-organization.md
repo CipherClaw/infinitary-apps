@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "6a6796ce3074e589"
+    "caa1d36103219eb9"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -228,6 +228,7 @@ description: للمسؤولين. أوقف متصفح الطاقم والوصول
 
 عندما تضبط عدة أماكن `allowedMcpServers`، لا يعمل الخادم إلا إذا ذكرته كل قائمة؛ والقائمة الفارغة لا تسمح بأي خادم، وكذلك المكان الذي تتعذر قراءته.
 الأداة التي يرفضها أي مكان تُرفض.
+يمكن أن يحوي اسم الأداة `*` أيضًا، فيرفض `delete_*` كل أداة يبدأ اسمها بـ `delete_`.
 تتصل Notion وLinear وAtlassian وSlack وخدمات Google عبر خوادم MCP أيضًا، وتُطابَق بعناوين مثل `https://mcp.slack.com/mcp` و`https://gmailmcp.googleapis.com/mcp/v1`.
 ما دام `allowedMcpServers` مضبوطًا، يُرفض الأمر الذي يضبط `PATH` أو متغيرًا يحمّل شيفرة أخرى، مثل `NODE_OPTIONS` أو `LD_PRELOAD` أو `DYLD_INSERT_LIBRARIES`، كي لا يشغّل الأمر المدرج إلا برنامجه نفسه.
 لا يمكن إضافة خادم تستبعده القائمة، والخادم الذي أُضيف سابقًا يتوقف ويظهر **حظرته مؤسستك**، مع بقاء مفاتيحه وتسجيل دخوله، حتى يزيله الشخص أو تسمح به أنت.

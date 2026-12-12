@@ -1,7 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { entryWords, type McpPolicy, NO_MCP_POLICY, policyEntryText } from "@shared/mcpPolicy";
+import { MCP_SIGN_IN_PICKS } from "@shared/integrations";
+import { type McpPolicy, NO_MCP_POLICY, policyEntryText } from "@shared/mcpPolicy";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { STAND_IN } from "../../../../../tests/helpers/mcpIntegrationHome";
@@ -47,6 +48,14 @@ const allowing = (...entries: object[]): McpPolicy["allowedMcpServers"] => [
 const denying = (...entries: object[]): string[] =>
   entries.map((entry) => policyEntryText(entry) as string);
 
+/**
+ * A command entry as the refusal names it: its words with spaces between, a
+ * word holding a space in double quotes. Typed here from the rule, apart from
+ * `entryWords`; the paths these tests use hold no quote or backslash.
+ */
+const commandWords = (words: readonly string[]): string =>
+  words.map((word) => (/\s/.test(word) ? `"${word}"` : word)).join(" ");
+
 async function policySetup() {
   const http = await serveNotesHttp("modern");
   const port = new URL(http.url).port;
@@ -56,6 +65,7 @@ async function policySetup() {
   const policy = (caller?: IntegrationCaller) =>
     caller?.kind === "task" && forTask ? forTask : home;
   let reached = 0;
+  const looked: string[] = [];
   const binding = mcpIntegration({
     root: scratchDir("mcp-server-policy"),
     env: () => hostEnv(),
@@ -64,6 +74,7 @@ async function policySetup() {
     version: "0.0.0-test",
     changed: () => service.changed(),
     resolve: async (hostname) => {
+      looked.push(hostname);
       if (hostname !== "notes.box.test") throw new Error(`no answer for ${hostname}`);
       reached += 1;
       return ["127.0.0.1"];
@@ -109,6 +120,8 @@ async function policySetup() {
       forTask = next;
     },
     reached: () => reached,
+    /** Every host name the binding looked up, the first step toward reaching it. */
+    looked: () => [...looked],
   };
 }
 
@@ -168,6 +181,38 @@ describe("an MCP server the administrator's allowlist leaves out", () => {
     expect(answer.refused).toBeUndefined();
     expect(answer.text).toContain(SAMPLE_NOTES[0]);
   });
+
+  it("is never signed in to again while blocked: no page opens and nothing is reached", async () => {
+    const setup = await policySetup();
+    const id = await setup.add({ name: "Notes", runs: setup.runs });
+    await setup.setHome({ ...NO_MCP_POLICY, allowedMcpServers: [[]] });
+    const sent = setup.reached();
+    const opened: unknown[] = [];
+    const signInAgain = setup.binding.signInAgain;
+    if (!signInAgain) throw new Error("the MCP binding signs in again from its row");
+    await expect(
+      signInAgain(id, {
+        signal: new AbortController().signal,
+        opened: (page) => opened.push(page),
+      }),
+    ).rejects.toThrow(m.integrationsMcpPolicyNone());
+    expect(opened).toEqual([]);
+    expect(setup.reached()).toBe(sent);
+  });
+
+  it("refuses each of the Notion, Linear and Atlassian picks before looking up its address", async () => {
+    const setup = await policySetup();
+    await setup.setHome({
+      ...NO_MCP_POLICY,
+      allowedMcpServers: allowing({ serverUrl: "https://mcp.example.com/*" }),
+    });
+    for (const pick of MCP_SIGN_IN_PICKS)
+      await expect(setup.add(pick), pick.name).rejects.toThrow(
+        m.integrationsMcpPolicyOnly({ servers: "https://mcp.example.com/*" }),
+      );
+    expect(setup.looked()).toEqual([]);
+    expect(setup.binding.connections()).toEqual([]);
+  });
 });
 
 describe("a program line under an allowlist", () => {
@@ -192,9 +237,7 @@ describe("a program line under an allowlist", () => {
         name: "Notes again",
         runs: `'${process.execPath}' '${STAND_IN}' stdio legacy '${file}'`,
       }),
-    ).rejects.toThrow(
-      m.integrationsMcpPolicyOnly({ servers: entryWords(policyEntryText(entry) as string) }),
-    );
+    ).rejects.toThrow(m.integrationsMcpPolicyOnly({ servers: commandWords(entry.serverCommand) }));
   });
 
   it("refuses a command changed to one it does not allow, keeping the saved one", async () => {
@@ -208,14 +251,12 @@ describe("a program line under an allowlist", () => {
       setup.editRuns(id, `'${process.execPath}' '${STAND_IN}' stdio legacy '${file}'`, (save) =>
         save(),
       ),
-    ).rejects.toThrow(
-      m.integrationsMcpPolicyOnly({ servers: entryWords(policyEntryText(entry) as string) }),
-    );
+    ).rejects.toThrow(m.integrationsMcpPolicyOnly({ servers: commandWords(entry.serverCommand) }));
     expect(setup.binding.connections()).toMatchObject([{ id, health: "ok" }]);
     expect(setup.binding.connections()[0]).not.toHaveProperty("blocked");
   });
 
-  it("may not set PATH or a variable that loads other code into the program", async () => {
+  it("may not set PATH or a variable that changes what the program loads", async () => {
     const setup = await policySetup();
     const file = notesFile();
     await setup.setHome({
@@ -224,7 +265,14 @@ describe("a program line under an allowlist", () => {
         serverCommand: [process.execPath, STAND_IN, "stdio", "modern", file],
       }),
     });
-    for (const setting of ["NODE_OPTIONS", "dyld_insert_libraries", "LD_PRELOAD", "PATH"])
+    for (const setting of [
+      "NODE_OPTIONS",
+      "dyld_insert_libraries",
+      "LD_PRELOAD",
+      "PATH",
+      "npm_config_registry",
+      "NODE_PATH",
+    ])
       await expect(
         setup.add({
           name: "Notes",
@@ -239,10 +287,11 @@ describe("a tool the administrator's policy denies", () => {
   it("is marked, and refused at the service and the binding while its other tools run", async () => {
     const setup = await policySetup();
     const id = await setup.add({ name: "Notes", runs: setup.runs });
-    // Matched by the server's own tool name, not the action's snake case.
+    // Matched by the server's own tool name, not the action's snake case,
+    // and as a pattern: `get*` names getNote and neither other tool.
     await setup.setHome({
       ...NO_MCP_POLICY,
-      deniedMcpTools: denying({ serverUrl: "http://notes.box.test:*", tools: ["getNote"] }),
+      deniedMcpTools: denying({ serverUrl: "http://notes.box.test:*", tools: ["get*"] }),
     });
     const actions = setup.service.view().integrations[0]?.actions ?? [];
     expect(actions.find((action) => action.name === "get_note")).toMatchObject({ blocked: true });

@@ -148,14 +148,24 @@ export function serverAllowed(
   );
 }
 
-/** The tools on this server that some entry denies. */
-export function deniedTools(denied: readonly string[], server: McpServerFacts): Set<string> {
-  const out = new Set<string>();
-  for (const text of denied) {
+/**
+ * Whether some entry naming this server denies `tool`: each of an entry's
+ * tools is a pattern like a `serverUrl`, so `delete_*` denies every tool
+ * whose name starts with `delete_`.
+ */
+export function toolDenied(
+  denied: readonly string[],
+  server: McpServerFacts,
+  tool: string,
+): boolean {
+  return denied.some((text) => {
     const entry = toolsEntryOf(text);
-    if (entry && entryNames(entry, server)) for (const tool of entry.tools) out.add(tool);
-  }
-  return out;
+    return (
+      entry !== null &&
+      entryNames(entry, server) &&
+      entry.tools.some((pattern) => addressMatches(pattern, tool))
+    );
+  });
 }
 
 /** An entry as a person reads it in Settings and in a refusal: its address pattern or its command. */
@@ -182,19 +192,28 @@ export function allowedWords(lists: readonly (readonly string[])[]): string[] {
 
 /**
  * The settings a program line may not make while any allowlist holds: those
- * that choose which program runs (PATH) or load other code into the program
- * it names, so a line that matches an entry runs only that program's own code.
+ * that choose which program runs (PATH), load other code into the program it
+ * names, or choose where its package manager fetches it from, so a line that
+ * matches an entry runs only that program's own code.
  */
 const LOADER_SETTINGS = new Set([
   "PATH",
   "NODE_OPTIONS",
+  "NODE_PATH",
   "PYTHONPATH",
+  "PYTHONHOME",
   "PYTHONSTARTUP",
   "RUBYOPT",
+  "RUBYLIB",
   "PERL5OPT",
+  "PERL5LIB",
+  "PERLLIB",
   "JAVA_TOOL_OPTIONS",
+  "_JAVA_OPTIONS",
+  "JDK_JAVA_OPTIONS",
+  "CLASSPATH",
 ]);
-const LOADER_PREFIXES = ["LD_", "DYLD_"];
+const LOADER_PREFIXES = ["LD_", "DYLD_", "NPM_CONFIG_", "PIP_", "UV_"];
 
 /** The names among a line's settings an allowlist refuses; Windows reads names in any case. */
 export function loaderSettings(names: Iterable<string>): string[] {

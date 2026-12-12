@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "6a6796ce3074e589"
+    "caa1d36103219eb9"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -228,6 +228,7 @@ Une entrée désigne un serveur par `serverUrl`, une adresse où `*` remplace n�
 
 Quand plusieurs emplacements définissent `allowedMcpServers`, un serveur ne tourne que si chaque liste le nomme ; une liste vide n’en autorise aucun, pas plus qu’un emplacement illisible.
 Un outil qu’un emplacement refuse est refusé.
+Un nom d’outil peut aussi contenir `*` : `delete_*` refuse tout outil dont le nom commence par `delete_`.
 Notion, Linear, Atlassian, Slack et les services de Google se connectent aussi par des serveurs MCP, reconnus par des adresses comme `https://mcp.slack.com/mcp` et `https://gmailmcp.googleapis.com/mcp/v1`.
 Tant que `allowedMcpServers` est défini, une commande qui définit `PATH` ou une variable qui charge un autre code, comme `NODE_OPTIONS`, `LD_PRELOAD` ou `DYLD_INSERT_LIBRARIES`, est refusée, pour qu’une commande listée n’exécute que son propre programme.
 Un serveur que la liste omet ne peut pas être ajouté, et un serveur ajouté plus tôt s’arrête et affiche **Bloqué par votre organisation**, en gardant ses clés et sa connexion, jusqu’à ce que la personne le retire ou que vous l’autorisiez.

@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "6a6796ce3074e589"
+    "caa1d36103219eb9"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -229,6 +229,7 @@ Claude では、Claude Code 自身の管理対象設定にもあるフックは 
 
 複数の場所が `allowedMcpServers` を設定したときは、すべての一覧に含まれるサーバーだけが実行されます。空の一覧はどのサーバーも許可せず、読み取れない場所も同じです。
 どこかの場所が拒否したツールは拒否されます。
+ツール名にも `*` を使えるので、`delete_*` は名前が `delete_` で始まるすべてのツールを拒否します。
 Notion、Linear、Atlassian、Slack、Google のサービスも MCP サーバーを通じて接続し、`https://mcp.slack.com/mcp` や `https://gmailmcp.googleapis.com/mcp/v1` のようなアドレスで照合されます。
 `allowedMcpServers` が設定されている間は、`PATH` や、ほかのコードを読み込む変数（`NODE_OPTIONS`、`LD_PRELOAD`、`DYLD_INSERT_LIBRARIES` など）を設定するコマンドは拒否されます。これにより、一覧にあるコマンドはそのプログラム自身だけを実行します。
 一覧にないサーバーは追加できず、以前に追加したサーバーは停止して **組織がブロック中** と表示されます。キーとサインインは、本人が削除するかあなたが許可するまで保持されます。

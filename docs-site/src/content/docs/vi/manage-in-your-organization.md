@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "6a6796ce3074e589"
+    "caa1d36103219eb9"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -228,6 +228,7 @@ Một mục nêu máy chủ bằng `serverUrl`, một địa chỉ trong đó `*
 
 Khi nhiều nơi cùng đặt `allowedMcpServers`, một máy chủ chỉ chạy khi mọi danh sách đều nêu nó; danh sách rỗng không cho phép máy chủ nào, và nơi không đọc được cũng vậy.
 Công cụ bị bất kỳ nơi nào từ chối thì bị từ chối.
+Tên công cụ cũng có thể chứa `*`, nên `delete_*` từ chối mọi công cụ có tên bắt đầu bằng `delete_`.
 Notion, Linear, Atlassian, Slack và các dịch vụ của Google cũng kết nối qua máy chủ MCP, được so khớp theo những địa chỉ như `https://mcp.slack.com/mcp` và `https://gmailmcp.googleapis.com/mcp/v1`.
 Khi `allowedMcpServers` đang được đặt, lệnh nào đặt `PATH` hoặc một biến nạp mã khác, chẳng hạn `NODE_OPTIONS`, `LD_PRELOAD` hoặc `DYLD_INSERT_LIBRARIES`, đều bị từ chối, để lệnh trong danh sách chỉ chạy chương trình của chính nó.
 Máy chủ không có trong danh sách thì không thêm được, và máy chủ đã thêm trước đó sẽ dừng và hiện **Bị tổ chức của bạn chặn**, vẫn giữ khóa và phiên đăng nhập, cho đến khi người dùng gỡ nó hoặc bạn cho phép nó.

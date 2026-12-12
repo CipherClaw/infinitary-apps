@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "6a6796ce3074e589"
+    "caa1d36103219eb9"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -228,6 +228,7 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 
 여러 곳에서 `allowedMcpServers`를 설정하면 모든 목록에 있는 서버만 실행됩니다. 빈 목록은 어떤 서버도 허용하지 않으며, 읽을 수 없는 곳도 마찬가지입니다.
 어느 한 곳이라도 거부한 도구는 거부됩니다.
+도구 이름에도 `*`를 쓸 수 있으므로, `delete_*`는 이름이 `delete_`로 시작하는 모든 도구를 거부합니다.
 Notion, Linear, Atlassian, Slack, Google 서비스도 MCP 서버로 연결되며, `https://mcp.slack.com/mcp`, `https://gmailmcp.googleapis.com/mcp/v1` 같은 주소로 대조됩니다.
 `allowedMcpServers`가 설정되어 있는 동안에는 `PATH`나 다른 코드를 불러오는 변수(예: `NODE_OPTIONS`, `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`)를 설정하는 명령이 거부되므로, 목록에 있는 명령은 자기 프로그램만 실행합니다.
 목록에 없는 서버는 추가할 수 없고, 이전에 추가한 서버는 멈추고 **조직이 차단함**으로 표시됩니다. 키와 로그인은 그 사람이 제거하거나 관리자가 허용할 때까지 유지됩니다.

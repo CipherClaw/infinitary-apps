@@ -10,7 +10,7 @@ import {
   INTEGRATION_KIND_NAMES,
   type IntegrationClientView,
 } from "@shared/integrations";
-import { deniedTools, type McpPolicy, NO_MCP_POLICY, serverAllowed } from "@shared/mcpPolicy";
+import { type McpPolicy, NO_MCP_POLICY, serverAllowed, toolDenied } from "@shared/mcpPolicy";
 import { httpSecretBroker } from "../../../secrets/httpBroker";
 import type { IntegrationAnswer, IntegrationBinding, IntegrationCaller } from "../../binding";
 import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
@@ -547,15 +547,22 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   const policed = (url: string, label: string, server: ReturnType<typeof googleMcp>) => ({
     tools: (run?: GoogleRun, caller?: IntegrationCaller): GoogleTool => {
       const inner = server.tools(run);
-      const tool = (async (name, args, change) => {
+      // Reading the tool list connects with the person's token too, so it is checked like a call.
+      const refuse = (name?: string) => {
         const policy = options.mcpPolicy?.(caller) ?? NO_MCP_POLICY;
         if (!serverAllowed(policy.allowedMcpServers, { url }))
           throw new GoogleToolRefused(serverBlockedWords(label));
-        if (deniedTools(policy.deniedMcpTools, { url }).has(name))
+        if (name !== undefined && toolDenied(policy.deniedMcpTools, { url }, name))
           throw new GoogleToolRefused(toolDeniedWords(label, name));
+      };
+      const tool = (async (name, args, change) => {
+        refuse(name);
         return inner(name, args, change);
       }) as GoogleTool;
-      tool.lists = inner.lists;
+      tool.lists = async (name) => {
+        refuse();
+        return inner.lists(name);
+      };
       return tool;
     },
     close: server.close,

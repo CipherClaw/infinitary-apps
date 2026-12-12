@@ -22,12 +22,12 @@ import {
 } from "@shared/integrations";
 import {
   allowedWords,
-  deniedTools,
   loaderSettings,
   type McpPolicy,
   type McpServerFacts,
   NO_MCP_POLICY,
   serverAllowed,
+  toolDenied,
 } from "@shared/mcpPolicy";
 import { isSlackAddress, SLACK_USER_SCOPES } from "@shared/slack";
 import { cutTextEnd } from "@shared/textCut";
@@ -1515,7 +1515,7 @@ export function mcpIntegration(
       const tool = server.tools.find((entry) => entry.action === action);
       if (!tool) return { text: `${server.name} has no action ${action}.`, refused: "invalid" };
       const facts = serverFacts(server.runs);
-      if (facts && deniedTools(policy.deniedMcpTools, facts).has(tool.tool))
+      if (facts && toolDenied(policy.deniedMcpTools, facts, tool.tool))
         return { text: toolDeniedWords(server.name, tool.tool), refused: "refused" };
       const slack = slackServer(server);
       const waiting = slack ? slackWaits.refusal(id, tool.tool) : undefined;

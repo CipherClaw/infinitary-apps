@@ -12,7 +12,8 @@ import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
 /**
  * Google's services are MCP servers to the administrator's
  * `allowedMcpServers` and `deniedMcpTools` (docs/managed-policy.md, "MCP
- * servers"): each request an action makes is held to them as it is sent,
+ * servers"): each request an action makes, its tool list read first
+ * included, is held to them as it is sent,
  * matched by the service's MCP address, and a refused one never reaches
  * Google. Google is the stand-in (`tests/helpers/googleStandIn.ts`).
  */
@@ -48,6 +49,23 @@ describe("Google's services under the administrator's MCP policy", () => {
     const gmail = world.setup.endpoints.gmailMcp;
     world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: gmail })]] };
     expect((await search(world)).refused).toBeUndefined();
+  });
+
+  it("refuses a send to a service the allowlist leaves out before reading its tool list", async () => {
+    const world = await signedIn();
+    const calendar = world.setup.endpoints.calendarMcp;
+    world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: calendar })]] };
+    const before = world.google.seen.filter((seen) => seen.service === "gmail").length;
+    // The binding's call, as it runs once the captain said yes to the send.
+    const id = world.integrations.view().integrations[0]?.id ?? "";
+    const sent = await world.binding.call(
+      id,
+      "send_message",
+      { to: ["lena@example.com"], subject: "Invoice", body: "Paid today." },
+      { kind: "task", taskId: "task-1" },
+    );
+    expect(sent).toMatchObject({ text: serverBlockedWords("Gmail"), refused: "refused" });
+    expect(world.google.seen.filter((seen) => seen.service === "gmail")).toHaveLength(before);
   });
 
   it("refuses a tool the policy denies on that service, by the tool's own name", async () => {

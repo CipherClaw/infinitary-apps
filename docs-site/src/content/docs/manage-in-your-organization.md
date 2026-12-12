@@ -167,6 +167,7 @@ An entry names a server by `serverUrl`, an address in which `*` stands for any r
 
 When several places set `allowedMcpServers`, a server runs only when every list names it; an empty list allows none, and so does a place that cannot be read.
 A tool any place denies is denied.
+A tool name may hold `*` too, so `delete_*` denies every tool whose name starts with `delete_`.
 Notion, Linear, Atlassian, Slack and Google's services connect through MCP servers too, matched by addresses such as `https://mcp.slack.com/mcp` and `https://gmailmcp.googleapis.com/mcp/v1`.
 While `allowedMcpServers` is set, a command that sets `PATH` or a variable that loads other code, such as `NODE_OPTIONS`, `LD_PRELOAD` or `DYLD_INSERT_LIBRARIES`, is refused, so a listed command runs only its own program.
 A server the list leaves out cannot be added, and one added earlier stops and shows **Blocked by your organization**, keeping its keys and sign-in, until the person removes it or you allow it.

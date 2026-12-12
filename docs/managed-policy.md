@@ -356,16 +356,17 @@ The Set by your organization row lists such a personal runbook as kept off while
 
 `allowedMcpServers` and `deniedMcpTools` take the entry shapes of Claude Code's managed settings (`src/shared/mcpPolicy.ts`).
 An entry names a server by `serverUrl`, a pattern matched against the whole address as it was saved, where `*` stands for any run of characters, or by `serverCommand`, the program and its arguments, matched exactly against the saved program line with the `NAME=value` settings before it left out.
+A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's whole name, so `delete_*` denies every tool whose name starts with `delete_`.
 Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
 Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Infinitary's.
 
 - A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.
-- While any list holds, a program line that sets `PATH` or a variable that loads other code into the program (`NODE_OPTIONS`, `PYTHONPATH`, `PYTHONSTARTUP`, `RUBYOPT`, `PERL5OPT`, `JAVA_TOOL_OPTIONS`, any `LD_` or `DYLD_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
+- While any list holds, a program line that sets `PATH` or a variable that changes what the program loads (`NODE_OPTIONS`, `NODE_PATH`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP`, `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `CLASSPATH`, any `LD_`, `DYLD_`, `NPM_CONFIG_`, `PIP_` or `UV_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
 - Adding a server, or changing its command, is refused before anything connects, in words naming the policy and the entries it allows (`McpConnectError`); no key is kept.
-- A saved server the lists do not allow keeps its keys and sign-in, never starts, and reads `held: "server-policy"`: Settings → Integrations shows it as Blocked by your organization with Remove, and the crew's list says why (`HELD_ROSTER_WORDS`).
+- A saved server the lists do not allow keeps its keys and sign-in, never starts, and reads `blocked: true`: Settings → Integrations shows it as Blocked by your organization with Remove, and the crew's list says why (`HELD_ROSTER_WORDS`).
   Every start, call, look and sign-in again checks the lists as it happens, and a policy change stops each running server they no longer allow (`policyChanged`).
 - A tool an entry denies stays among its server's actions, marked `blocked` in the action's view and `denied` in the crew's list and `show`, and a call to it is refused at the integrations service, when a kept ask is sent and again at the binding, so nothing reaches the server.
-- Google's binding checks each request its actions make (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
+- Google's binding checks each request its actions make, the tool list it reads first included (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
 
 ## In Settings
 

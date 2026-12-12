@@ -6,7 +6,7 @@ import {
   strictestOf,
   strictestPolicy,
 } from "./managedPolicy";
-import { deniedTools, type McpServerFacts, policyEntryText, serverAllowed } from "./mcpPolicy";
+import { type McpServerFacts, policyEntryText, serverAllowed, toolDenied } from "./mcpPolicy";
 
 /**
  * The rule (docs/managed-policy.md, "MCP servers", from the approved
@@ -14,7 +14,8 @@ import { deniedTools, type McpServerFacts, policyEntryText, serverAllowed } from
  * runs only when every source's `allowedMcpServers` has an entry that
  * matches it - with no source naming the key it runs, and an empty list or
  * an unreadable source allows none - and a tool is denied when any source's
- * `deniedMcpTools` entry naming its server lists it. A task's calls follow
+ * `deniedMcpTools` entry naming its server has a tool pattern matching it,
+ * `*` standing for any run of characters. A task's calls follow
  * the strictest of its home's and its computer's policies by the same rule,
  * so splitting the sources between two computers changes nothing.
  *
@@ -56,17 +57,22 @@ const ALLOWS: readonly (object[] | undefined)[] = [
   [NOTION, GOOGLE],
 ];
 
+/** The tools asked about on every server. */
+const TOOLS = ["delete_page", "delete_project", "forget", "list_notes"] as const;
+
 const DELETE_ON_NOTION = { ...NOTION, tools: ["delete_page"] };
+const ANY_DELETE_ON_NOTION = { ...NOTION, tools: ["delete_*"] };
 const FORGET_ON_MEMORY = { ...MEMORY, tools: ["forget", "delete_page"] };
 /** The tools each denied entry takes away, by server, typed from its words. */
 const DENIES = new Map<object, Record<string, readonly string[]>>([
   [DELETE_ON_NOTION, { notion: ["delete_page"] }],
-  [FORGET_ON_MEMORY, { memory: ["forget", "delete_page"] }],
+  [ANY_DELETE_ON_NOTION, { notion: ["delete_page", "delete_project"] }],
+  [FORGET_ON_MEMORY, { memory: ["delete_page", "forget"] }],
 ]);
 const DENIED: readonly (object[] | undefined)[] = [
   undefined,
   [DELETE_ON_NOTION],
-  [FORGET_ON_MEMORY, DELETE_ON_NOTION],
+  [FORGET_ON_MEMORY, ANY_DELETE_ON_NOTION],
 ];
 
 type Source = Pick<PolicySource, "state" | "values"> & {
@@ -125,7 +131,7 @@ function answers(effective: EffectivePolicy) {
   return SERVERS.map((server) => ({
     server: server.name,
     runs: serverAllowed(effective.allowedMcpServers, server.facts),
-    denied: [...deniedTools(effective.deniedMcpTools, server.facts)].sort(),
+    denied: TOOLS.filter((tool) => toolDenied(effective.deniedMcpTools, server.facts, tool)),
   }));
 }
 

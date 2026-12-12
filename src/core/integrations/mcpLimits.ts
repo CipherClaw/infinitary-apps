@@ -1,4 +1,4 @@
-import { deniedTools, type McpPolicy, serverAllowed } from "@shared/mcpPolicy";
+import { type McpPolicy, serverAllowed, toolDenied } from "@shared/mcpPolicy";
 import type { IntegrationActionSpec, IntegrationConnection } from "./binding";
 import { serverBlockedWords, toolDeniedWords } from "./heldWords";
 
@@ -16,7 +16,7 @@ export function mcpToolDenied(
 ): boolean {
   const server = connection.mcpServer;
   if (!server || spec.mcpTool === undefined) return false;
-  return deniedTools(policy.deniedMcpTools, server).has(spec.mcpTool);
+  return toolDenied(policy.deniedMcpTools, server, spec.mcpTool);
 }
 
 /**
