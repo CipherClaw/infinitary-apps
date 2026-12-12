@@ -268,7 +268,7 @@ A plan card's version is a digest of what its planner wrote on it (`planCardVers
 
 The press closes, approves and files nothing: `CardActions.act` starts the critique and returns, the card stays up, the planner hears no choice (`taskResultResponse` is false for it), and Decide automatically and a phone's swipe never press it, while it never stops them deciding the card's own choices.
 The app critiques no plan on its own: a critique starts only from the press, or from `review_of` naming the planning task (below).
-The critique is a review child of the planner, `kind_source: host:plan-critique` (`TaskIntake.commissionCritique`), working in a fresh copy of the default branch, never the planner's.
+The critique is a review child of the planner, `kind_source: host:plan-critique` (`IntakeReviews.commissionCritique`, `src/core/orchestrator/intakeReviews.ts`), working in a fresh copy of the default branch, never the planner's.
 Its brief carries the captain's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.
 `review_of` naming a planning task starts the same critique instead of refusing a task with no commits, and is refused when no ready plan card is up.
 Its model is the reviewer question's (`reviewerChoice.ts`), which reads how it started and the words sent with the press, then the usual review route, which prefers another provider than the planner's (R9); a premium model only when the captain names one.
