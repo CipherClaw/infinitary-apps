@@ -69,7 +69,7 @@ data class PhoneApprovals(
 
         /** The sentence the system's confirmation shows, naming exactly what this Allow gives and to whom. */
         val giving: String
-            get() = PhoneMessages.`phoneSecretsGiveOnce`(`recipient` = task ?: recipient, `secrets` = secrets.joinToString(", ") { named(it) })
+            get() = PhoneMessages.`phoneSecretsGiveOnce`(`recipient` = task ?: program(recipient), `secrets` = secrets.joinToString(", ") { named(it) })
     }
 
     /** One waiting bring that gives kept keys to its program: its Bring into Secrets signs as an Only this time does. */
@@ -85,11 +85,22 @@ data class PhoneApprovals(
         val secrets: List<String>,
     ) {
         val giving: String
-            get() = PhoneMessages.`phoneSecretsGiveOnce`(`recipient` = recipient, `secrets` = secrets.joinToString(", "))
+            get() = PhoneMessages.`phoneSecretsGiveOnce`(`recipient` = program(recipient), `secrets` = secrets.joinToString(", "))
     }
 
     companion object {
         fun read(value: JsonElement): PhoneApprovals = PhoneJson.format.decodeFromJsonElement(value)
+
+        /**
+         * A recipient as the system's confirmation names it: a program's path by its file name, anything else whole. On a
+         * phone 320 dp wide the confirmation leaves out its PIN field once its sentence runs long, and the card the person
+         * pressed on names the whole path; the iPhone's confirmation, which has room, names it whole.
+         */
+        fun program(recipient: String): String =
+            if (recipient.startsWith("/") || WINDOWS_PATH.containsMatchIn(recipient)) recipient.substringAfterLast('/').substringAfterLast('\\')
+            else recipient
+
+        private val WINDOWS_PATH = Regex("""^([A-Za-z]:\\|\\\\)""")
     }
 }
 

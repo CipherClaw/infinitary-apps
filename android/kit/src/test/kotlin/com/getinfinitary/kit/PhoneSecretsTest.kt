@@ -4,6 +4,8 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -59,12 +61,15 @@ class PhoneSecretsTest {
     private class Keys : ApprovalKeys {
         var confirms = true
         var asked = 0
+        /** The sentence each confirmation showed. */
+        val reasons = mutableListOf<String>()
         private var kept: ApprovalKey? = null
         override suspend fun load(): ApprovalKey? = kept
         override suspend fun create(): ApprovalKey {
             val pair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
-            return ApprovalKey("pixel-device", Base64.getEncoder().encodeToString(pair.public.encoded)) { message, _ ->
+            return ApprovalKey("pixel-device", Base64.getEncoder().encodeToString(pair.public.encoded)) { message, reason ->
                 asked += 1
+                reasons += reason
                 if (!confirms) throw PhoneError.Refused(ApprovalKey.notConfirmed)
                 Signature.getInstance("SHA256withECDSA").run { initSign(pair.private); update(message); sign() }
             }.also { kept = it }
@@ -168,6 +173,25 @@ class PhoneSecretsTest {
             PhoneSecrets.Choice.SetUpFirst.notice("Mac mini"))
         assertEquals("Mac mini cannot confirm it is you, so allow this once on Pixel or MacBook Air.",
             PhoneSecrets.Choice.SetUpFirst.notice("Mac mini", listOf("Pixel", "MacBook Air")))
+    }
+
+    /**
+     * The captain's choice for a phone 320 dp wide, where a long sentence leaves the system's confirmation without its PIN
+     * field: the confirmation names a program by its file name, and a recipient that is no path whole.
+     */
+    @Test fun theConfirmationNamesAProgramByItsFileName() = runTest {
+        val program = "/private/var/folders/5x/4nqprl/T/infinitary-phone-home-02n7re/bring-project/av"
+        val untasked = JsonObject(row("7f3a").jsonObject - "task" + ("recipient" to JsonPrimitive(program)))
+        val home = Home(listOf(untasked))
+        val keys = Keys()
+        val (secrets, _) = enrolled(home, keys)
+        secrets.decide(PhoneSecrets.Choice.Allow, secrets.use(card)!!, card, "allow-once:5b0e", emptyList())
+        assertEquals(listOf("Give Release signing key to av once"), keys.reasons)
+
+        val bring = PhoneApprovals.Bring("card-bring", "pass", "request", "digest", 1792900300000L, null, """C:\Tools\Vault\av.exe""", listOf("Vault login"))
+        assertEquals("Give Vault login to av.exe once", bring.giving)
+        assertEquals("https://www.googleapis.com", PhoneApprovals.program("https://www.googleapis.com"))
+        assertEquals("Planning calendar", PhoneApprovals.program("Planning calendar"))
     }
 
     @Test fun aCancelledConfirmationDecidesNothing() = runTest {
