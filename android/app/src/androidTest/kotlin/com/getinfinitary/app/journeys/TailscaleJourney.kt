@@ -57,7 +57,7 @@ class TailscaleJourney : Journey() {
         phoneOnTailscaleInApp()
 
         // Your computer: the device's own address while on, and the free account's link while off.
-        tap(By.res("settings-computer"))
+        tapStill(By.res("settings-computer"))
         says("tailscale-state", "100.64.0.42", "Tailscale in this app names the signed-in device's address")
         picture("tailscale-settings-on")
         tap(By.res("tailscale-toggle"))
@@ -79,7 +79,7 @@ class TailscaleJourney : Journey() {
 
         // An expired key asks for a new sign-in.
         tailscale.current = PhoneTailscaleState.KeyExpired(null)
-        tap(By.res("settings-computer"))
+        tapStill(By.res("settings-computer"))
         tap(By.res("tailscale-toggle"))
         tap(By.res("tailscale-toggle"))
         requireVisible(By.res("tailscale-sign-in-again"), "An expired key offers Sign in again")
@@ -122,6 +122,22 @@ class TailscaleJourney : Journey() {
             SystemClock.sleep(250)
         }
         fail("The computer's device list never said this phone runs Tailscale in this app: $devices")
+    }
+
+    /**
+     * Taps a row once it stops moving. Settings slides up as it opens, and a row found mid-slide is tapped where it was
+     * found, which by then is the row below it.
+     */
+    private fun tapStill(selector: androidx.test.uiautomator.BySelector) {
+        var last: android.graphics.Rect? = null
+        val deadline = SystemClock.uptimeMillis() + WAIT_MS
+        while (SystemClock.uptimeMillis() < deadline) {
+            val now = waitFor(selector)?.visibleBounds
+            if (now != null && now == last) { device.click(now.centerX(), now.centerY()); return }
+            last = now
+            SystemClock.sleep(150)
+        }
+        fail("Never stood still: $selector\n${dump()}")
     }
 
     /** Waits until a node tagged `tag`, or one under it, holds `words`. */
