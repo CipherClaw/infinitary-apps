@@ -387,8 +387,7 @@ export function windowsWatcherScript(
   restore: TrialRestore,
 ): string {
   const q = powerShellWord;
-  const run = (command: readonly string[]) =>
-    `& ${command.map(q).join(" ")} *> $null`;
+  const run = (command: readonly string[]) => `& ${command.map(q).join(" ")} *> $null`;
   const going = `${at.claim}.going`;
   // i18n-exempt: a PowerShell script Windows runs, never shown to a person
   const lines = [
@@ -459,6 +458,7 @@ export function windowsWatcherScript(
     "}",
     "if (-not $done) { exit 1 }",
   );
+  // i18n-exempt: a PowerShell script Windows runs, never shown to a person
   for (const command of restore.commands) lines.push(`try { ${run(command)} } catch {}`);
   return lines.join("\n");
 }

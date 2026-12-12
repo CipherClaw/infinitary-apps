@@ -11,7 +11,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { accessLists, windowsZip, zipTar } from "../../../tests/helpers/windowsZip";
 import { changesWithout } from "../connection/contractChanges";
 import { type BackgroundContext, readInstalled } from "../helper/background";
-import { isWindowsCopy } from "../helper/windowsCopy";
+import { isWindowsCopy, type WindowsCopies } from "../helper/windowsCopy";
 import type { Schtasks } from "../helper/windowsTask";
 
 /**
@@ -66,6 +66,12 @@ function windowsBackground(dataDir: string) {
     asked.push([...args]);
     return { ok: true, output: "" };
   };
+  const copies: WindowsCopies = {
+    localAppData: scratchDir("local-app-data-"),
+    tar: zipTar(),
+    powerShell: null,
+    access: accessLists(),
+  };
   const context: BackgroundContext = {
     flavor: "dev",
     dataDir,
@@ -73,21 +79,19 @@ function windowsBackground(dataDir: string) {
     uid: 1000,
     schtasks,
     account: "PC\\builder",
-    copies: {
-      localAppData: scratchDir("local-app-data-"),
-      tar: zipTar(),
-      powerShell: null,
-      access: accessLists(),
-    },
+    copies,
   };
-  return { context, asked };
+  return { context, copies, asked };
 }
 
 describe("a Windows PC whose work keeps its own copy", () => {
   it("downloads this computer's Windows zip itself, keeps it as a copy of its own and registers its entry anew", async () => {
     const zip = readFileSync(windowsZip(HOME_APP));
     const site = downloadSite(zip);
-    const at = await world({ fromAnotherMac: true, download: { url: site.url, sha256: sha256(zip) } });
+    const at = await world({
+      fromAnotherMac: true,
+      download: { url: site.url, sha256: sha256(zip) },
+    });
     const pc = windowsBackground(at.dataDir);
     const before = at.start({ appVersion: "0.1.20", system: WINDOWS }, pc.context);
     await expect
@@ -99,7 +103,7 @@ describe("a Windows PC whose work keeps its own copy", () => {
     expect(site.asked()).toBe(1);
     const { app, service } = readInstalled(at.dataDir);
     if (!app || !service) throw new Error("The update recorded no copy or entry.");
-    expect(isWindowsCopy(pc.context.copies!, "dev", at.dataDir, app)).toBe(true);
+    expect(isWindowsCopy(pc.copies, "dev", at.dataDir, app)).toBe(true);
     expect(readFileSync(app, "utf8")).toBe(`Infinitary ${HOME_APP}\n`);
     // The entry's file names the copy, and Task Scheduler took it anew.
     expect(readFileSync(service.file, "utf16le")).toContain(app);
@@ -129,7 +133,7 @@ describe("a Windows PC whose work keeps its own copy", () => {
     const updating = at.computers.update(at.deviceId);
     expect(await before.ended).toBe("updated");
     const { app } = readInstalled(at.dataDir);
-    expect(app && isWindowsCopy(pc.context.copies!, "dev", at.dataDir, app)).toBe(true);
+    expect(app && isWindowsCopy(pc.copies, "dev", at.dataDir, app)).toBe(true);
     expect(app && readFileSync(app, "utf8")).toBe(`Infinitary ${HOME_APP}\n`);
     at.start({ appVersion: HOME_APP, system: WINDOWS }, pc.context);
     await updating;
@@ -174,9 +178,7 @@ describe("a Windows PC whose work keeps its own copy", () => {
     });
     await expect.poll(() => at.view()?.otherVersion?.updateBy).toBe("connection");
     expect(at.view()?.otherVersion?.downloads).toBeUndefined();
-    await expect(at.computers.update(at.deviceId)).rejects.toThrow(
-      installItThereWords("Mac mini"),
-    );
+    await expect(at.computers.update(at.deviceId)).rejects.toThrow(installItThereWords("Mac mini"));
     expect(existsSync(join(at.dataDir, "app", "trial.json"))).toBe(false);
   });
 });

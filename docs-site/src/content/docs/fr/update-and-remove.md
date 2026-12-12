@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "1405c36a95fea1a7"
+    "cc8196342d759647"
   "#remove-infinitary":
     "6e29f8f528dc984c"
   "#what-deletes-your-saved-work":

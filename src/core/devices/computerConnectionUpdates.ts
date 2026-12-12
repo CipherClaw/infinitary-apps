@@ -229,7 +229,9 @@ export class ComputerConnectionUpdates {
       // sent it by the update order.
       const published =
         windowsZip ??
-        (downloadsThere(device, version) ? ((await this.options.download?.(device)) ?? null) : null);
+        (downloadsThere(device, version)
+          ? ((await this.options.download?.(device)) ?? null)
+          : null);
       if (this.runsThisVersion(device)) return this.ranThisVersion(device);
       let answer: WorkUpdateAnswer | undefined;
       if (published) {

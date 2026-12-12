@@ -2,12 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import {
-  accessLists,
-  WINDOWS_USER,
-  windowsZip,
-  zipTar,
-} from "../../../tests/helpers/windowsZip";
+import { accessLists, WINDOWS_USER, windowsZip, zipTar } from "../../../tests/helpers/windowsZip";
 import type { AccessRun } from "../storage/ownerOnly";
 import {
   isWindowsCopy,
@@ -70,9 +65,9 @@ describe("a Windows PC's own copy", () => {
   it("keeps nothing in a copies' folder others may still reach", async () => {
     const copies = copiesAt(accessLists(undefined, false));
     const work = join(scratchDir("work-"), "work");
-    await expect(
-      unpackWindowsCopy(copies, "release", work, windowsZip("0.1.29")),
-    ).rejects.toThrow("others may reach");
+    await expect(unpackWindowsCopy(copies, "release", work, windowsZip("0.1.29"))).rejects.toThrow(
+      "others may reach",
+    );
     const root = windowsCopiesRoot(copies, "release");
     expect(readdirSync(root).filter((name) => !name.startsWith("."))).toEqual([]);
   });

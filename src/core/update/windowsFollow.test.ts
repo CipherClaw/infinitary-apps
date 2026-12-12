@@ -1,0 +1,89 @@
+import { createHash } from "node:crypto";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
+import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
+import { createInstalledUpdateChecker } from "./updateChecker";
+
+// INF-12171's approved plan, part 2 item 8 ("Give the Windows work its own
+// copy, as on a Mac"): a Windows window follows the home's version by its
+// installer only while the work there keeps a copy of its own, which the
+// installer never ends (docs/view.md, "Following the home's version"). Its
+// installer running beside a copy is the Windows update check's
+// (tests/windows/windows-work-copy.spec.ts); this is the follow's own choice.
+
+const BUILDS = "https://builds.example.invalid/infinitary-builds.json";
+const HOME_VERSION = "0.8.19-alpha.3";
+const INSTALLER = "the home's version's Windows installer";
+const sha256Of = (text: string) => createHash("sha256").update(text).digest("hex");
+
+function windowsWindow(keepsOwnCopy: () => boolean) {
+  const userDataDir = join(scratchDir("inf-windows-follow-"), "data");
+  mkdirSync(userDataDir);
+  const name = `Infinitary-${HOME_VERSION}-windows-x64-setup.exe`;
+  const url = buildDownloadUrl(HOME_VERSION, name);
+  const release = buildUpdateTarget({
+    version: HOME_VERSION,
+    assetName: `Infinitary-${HOME_VERSION}-universal.zip`,
+    sha256: "a".repeat(64),
+    sourceCommit: "c".repeat(40),
+  });
+  const asked: string[] = [];
+  const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+    const href = String(input);
+    asked.push(href);
+    if (href === BUILDS)
+      return Response.json({
+        schemaVersion: 1,
+        channels: {
+          alpha: {
+            version: HOME_VERSION,
+            releaseUrl: release.releaseUrl,
+            sourceCommit: release.sourceCommit,
+            systems: { windows: { x64: { exe: { url, sha256: sha256Of(INSTALLER) } } } },
+          },
+        },
+      });
+    if (href === url) return new Response(INSTALLER);
+    return new Response("not here", { status: 404 });
+  }) as unknown as typeof fetch;
+  const end = vi.fn();
+  const updates = createInstalledUpdateChecker({
+    app: { version: "0.8.18", packaged: false, userDataDir, platform: "win32" },
+    openExternal: () => {},
+    env: { INFINITARY_UPDATE_WINDOWS_INSTALLER: "1", INFINITARY_UPDATE_BUILDS_URL: BUILDS },
+    fetchImpl,
+    followWindows: { end, keepsOwnCopy },
+  });
+  return { updates, asked, url, end };
+}
+
+describe("a Windows window that also runs a home's work follows the home's version", () => {
+  it("cannot while the work still starts from the installed app, which its installer would end", async () => {
+    const f = windowsWindow(() => false);
+    expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: false, reason: "installation" });
+    expect(f.asked).toEqual([]);
+  });
+
+  it("gets that exact version's installer once the work keeps a copy of its own", async () => {
+    const f = windowsWindow(() => true);
+    expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
+    expect(f.asked).toContain(BUILDS);
+  });
+
+  it("installs nothing when the work let its copy go while the crew's work was saved", async () => {
+    let keeps = true;
+    const f = windowsWindow(() => keeps);
+    expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
+    keeps = false;
+    expect(await f.updates.installFollowed?.(HOME_VERSION, () => true)).toEqual({
+      ok: false,
+      problem: m.updateNotFollowed(),
+    });
+    // The installer was downloaded and checked, then never handed over.
+    expect(f.asked).toContain(f.url);
+    expect(f.end).not.toHaveBeenCalled();
+  });
+});

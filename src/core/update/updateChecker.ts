@@ -800,7 +800,8 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
           async () => {
             await beforeReplace();
             // The work may have let its copy go while the crew's work was saved.
-            if (!followWindows.keepsOwnCopy()) throw new UpdateInstallProblem(m.updateNotFollowed());
+            if (!followWindows.keepsOwnCopy())
+              throw new UpdateInstallProblem(m.updateNotFollowed());
           },
         );
       } else {

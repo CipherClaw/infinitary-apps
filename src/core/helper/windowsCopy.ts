@@ -5,7 +5,12 @@ import { dirname, join, resolve } from "node:path";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import { powerShellWord } from "../devices/joinCommand";
 import { hostEnv } from "../hostEnv";
-import { type AccessRun, encodedCommand, keepOwnerOnly, windowsPowerShell } from "../storage/ownerOnly";
+import {
+  type AccessRun,
+  encodedCommand,
+  keepOwnerOnly,
+  windowsPowerShell,
+} from "../storage/ownerOnly";
 
 /**
  * A Windows PC's own copy (docs/helper.md, "A Windows PC's own copy"): the

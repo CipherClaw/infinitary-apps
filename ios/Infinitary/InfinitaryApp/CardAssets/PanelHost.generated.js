@@ -65416,6 +65416,103 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for ${tasks} to finish what is running.`;
   }
+  function devicesWindowsInstallThere(input2) {
+    const device = input2.device;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاول مرة أخرى لاحقًا، أو ثبّت Infinitary ${version2} على ${device}، وسيتابع بالإصدار الجديد.`;
+      case "de":
+        return `Versuche es später erneut oder installiere Infinitary ${version2} auf ${device}, dann arbeitet es mit der neuen Version weiter.`;
+      case "es":
+        return `Vuelve a intentarlo más tarde o instala Infinitary ${version2} en ${device}, y seguirá con la nueva versión.`;
+      case "fr":
+        return `Réessaie plus tard, ou installe Infinitary ${version2} sur ${device}, et il continue avec la nouvelle version.`;
+      case "ja":
+        return `後でもう一度試すか、${device} に Infinitary ${version2} をインストールすると、新しいバージョンで続行します。`;
+      case "ko":
+        return `나중에 다시 시도하거나 ${device}에 Infinitary ${version2}을(를) 설치하면 새 버전으로 계속합니다.`;
+      case "pt-BR":
+        return `Tente de novo mais tarde, ou instale o Infinitary ${version2} em ${device}, e ele continua com a nova versão.`;
+      case "ru":
+        return `Попробуйте позже или установите Infinitary ${version2} на ${device}, и он продолжит работу в новой версии.`;
+      case "vi":
+        return `Hãy thử lại sau, hoặc cài Infinitary ${version2} trên ${device}, và nó sẽ tiếp tục với phiên bản mới.`;
+      case "zh-Hans":
+        return `请稍后再试，或在 ${device} 上安装 Infinitary ${version2}，它会以新版本继续。`;
+      case "zh-Hant":
+        return `請稍後再試，或在 ${device} 上安裝 Infinitary ${version2}，它會以新版本繼續。`;
+      case "en-XA":
+        return `[Åšķ áĝáîñ ļáţéŕ, öŕ îñšţáļļ Îñƒîñîţáŕý ${version2} öñ ${device}, áñð îţ çáŕŕîéš öñ ŵîţĥ ţĥé ñéŵ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask again later, or install Infinitary ‬${version2}‮ on ‬${device}‮, and it carries on with the new version.‬`;
+    }
+    return `Ask again later, or install Infinitary ${version2} on ${device}, and it carries on with the new version.`;
+  }
+  function devicesWindowsNoZip(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُنشر نسخة Windows من Infinitary ${version2}، لذا لم يتغير شيء هناك.`;
+      case "de":
+        return `Für Infinitary ${version2} ist keine Windows-Kopie veröffentlicht, daher hat sich dort nichts geändert.`;
+      case "es":
+        return `No hay ninguna copia de Windows publicada de Infinitary ${version2}, así que allí no cambió nada.`;
+      case "fr":
+        return `Aucune copie Windows d’Infinitary ${version2} n’est publiée, donc rien n’a changé là-bas.`;
+      case "ja":
+        return `Infinitary ${version2} の Windows 用コピーは公開されていないため、そこでは何も変わっていません。`;
+      case "ko":
+        return `Infinitary ${version2}의 Windows용 사본이 게시되지 않아 그곳에서는 아무것도 바뀌지 않았습니다.`;
+      case "pt-BR":
+        return `Nenhuma cópia do Infinitary ${version2} para Windows foi publicada, então nada mudou lá.`;
+      case "ru":
+        return `Копия Infinitary ${version2} для Windows не опубликована, поэтому там ничего не изменилось.`;
+      case "vi":
+        return `Chưa có bản sao Windows nào của Infinitary ${version2} được phát hành, nên ở đó không có gì thay đổi.`;
+      case "zh-Hans":
+        return `Infinitary ${version2} 没有发布 Windows 副本，所以那里没有任何变化。`;
+      case "zh-Hant":
+        return `Infinitary ${version2} 沒有發佈 Windows 副本，所以那裡沒有任何變化。`;
+      case "en-XA":
+        return `[Ñö Ŵîñðöŵš çöþý öƒ Îñƒîñîţáŕý ${version2} îš þûƀļîšĥéð, šö ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No Windows copy of Infinitary ‬${version2}‮ is published, so nothing changed there.‬`;
+    }
+    return `No Windows copy of Infinitary ${version2} is published, so nothing changed there.`;
+  }
+  function devicesWindowsZipUnreachable(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى تنزيلات Infinitary ${version2}، لذا لم يتغير شيء هناك.`;
+      case "de":
+        return `Die Downloads von Infinitary ${version2} waren nicht erreichbar, daher hat sich dort nichts geändert.`;
+      case "es":
+        return `No se pudo acceder a las descargas de Infinitary ${version2}, así que allí no cambió nada.`;
+      case "fr":
+        return `Les téléchargements d’Infinitary ${version2} sont injoignables, donc rien n’a changé là-bas.`;
+      case "ja":
+        return `Infinitary ${version2} のダウンロードに接続できなかったため、そこでは何も変わっていません。`;
+      case "ko":
+        return `Infinitary ${version2}의 다운로드에 연결할 수 없어 그곳에서는 아무것도 바뀌지 않았습니다.`;
+      case "pt-BR":
+        return `Não foi possível acessar os downloads do Infinitary ${version2}, então nada mudou lá.`;
+      case "ru":
+        return `Не удалось получить доступ к загрузкам Infinitary ${version2}, поэтому там ничего не изменилось.`;
+      case "vi":
+        return `Không thể truy cập các bản tải xuống của Infinitary ${version2}, nên ở đó không có gì thay đổi.`;
+      case "zh-Hans":
+        return `无法访问 Infinitary ${version2} 的下载，所以那里没有任何变化。`;
+      case "zh-Hant":
+        return `無法連上 Infinitary ${version2} 的下載，所以那裡沒有任何變化。`;
+      case "en-XA":
+        return `[Ţĥé ðöŵñļöáðš öƒ Îñƒîñîţáŕý ${version2} çöûļð ñöţ ƀé ŕéáçĥéð, šö ñöţĥîñĝ çĥáñĝéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The downloads of Infinitary ‬${version2}‮ could not be reached, so nothing changed there.‬`;
+    }
+    return `The downloads of Infinitary ${version2} could not be reached, so nothing changed there.`;
+  }
   function devicesWorkCopyGone(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
@@ -219380,6 +219477,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesUpdateSaving,
     devicesUpdateSavingUntil,
     devicesUpdateWaitingFor,
+    devicesWindowsInstallThere,
+    devicesWindowsNoZip,
+    devicesWindowsZipUnreachable,
     devicesWorkCopyGone,
     devicesWorkJoinHeldMessage,
     devicesWorkJoinHeldNext,
@@ -225641,6 +225741,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesUpdateSaving": ["device"],
     "devicesUpdateSavingUntil": ["time"],
     "devicesUpdateWaitingFor": ["tasks"],
+    "devicesWindowsInstallThere": ["device", "version"],
+    "devicesWindowsNoZip": ["version"],
+    "devicesWindowsZipUnreachable": ["version"],
     "devicesWorkCopyGone": ["device"],
     "devicesWorkJoinHeldMessage": [],
     "devicesWorkJoinHeldNext": [],

@@ -7,11 +7,11 @@ import { expect, test } from "@playwright/test";
 import { WORK_DOWNLOAD_ORDER, type WorkDownloadAnswer } from "@shared/workUpdate";
 import { startConnection } from "../../src/core/connection/connection";
 import type { WorkDeviceVersion } from "../../src/core/connection/connectionTypes";
-import type { CoreDispatch } from "../../src/core/dispatcher";
 import { thisDeviceUser } from "../../src/core/devices/deviceUser";
 import { joinCommand } from "../../src/core/devices/joinCommand";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
+import type { CoreDispatch } from "../../src/core/dispatcher";
 import { CoreEventBus } from "../../src/core/events";
 import { serviceLabel } from "../../src/core/helper/background";
 import { trialPathOf } from "../../src/core/helper/updateTrial";
@@ -66,7 +66,10 @@ const keep = (name: string, text: string) => {
   writeFileSync(join(evidence, name), text);
 };
 
-test.skip(!process.env.INFINITARY_UPDATE_CHANNEL, "windows.yml's update check names the channel it checks");
+test.skip(
+  !process.env.INFINITARY_UPDATE_CHANNEL,
+  "windows.yml's update check names the channel it checks",
+);
 
 const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
@@ -237,7 +240,10 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       thumbprint = made.thumbprint;
       // Before the join: Task Scheduler gives the work this person's environment.
       restoreTrust = trustSystemStore();
-      files = await serveFiles(made.pfx, passphrase, { [zipName(version)]: zip, "broken.zip": brokenZip });
+      files = await serveFiles(made.pfx, passphrase, {
+        [zipName(version)]: zip,
+        "broken.zip": brokenZip,
+      });
     });
 
     await test.step("the window opens and holds words not yet sent", async () => {
@@ -303,9 +309,13 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       await expect
         .poll(() => workRuns().map((run) => run.path.toLowerCase()), { timeout: 180_000 })
         .toEqual([firstCopy.toLowerCase()]);
-      await expect.poll(() => home?.reached.length ?? 0, { timeout: 180_000 }).toBeGreaterThan(reachedBefore);
+      await expect
+        .poll(() => home?.reached.length ?? 0, { timeout: 180_000 })
+        .toBeGreaterThan(reachedBefore);
       await expect.poll(() => existsSync(trialPathOf(workDir)), { timeout: 120_000 }).toBe(false);
-      await expect.poll(() => existsSync(join(workDir, "app", "before-update")), { timeout: 120_000 }).toBe(false);
+      await expect
+        .poll(() => existsSync(join(workDir, "app", "before-update")), { timeout: 120_000 })
+        .toBe(false);
       await windowGoesOn();
       if (evidence) screenshot(join(evidence, "work-copy-first-window.png"));
     });
@@ -319,7 +329,9 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       expect(broken.toLowerCase().startsWith(`${copiesRoot.toLowerCase()}\\`)).toBe(true);
       expect(same(broken, firstCopy)).toBe(false);
       // The trial's wait, three minutes, then the watcher's own steps.
-      await expect.poll(() => runTask(label)?.execute ?? "", { timeout: 8 * 60_000, intervals: [5_000] }).toBe(firstCopy);
+      await expect
+        .poll(() => runTask(label)?.execute ?? "", { timeout: 8 * 60_000, intervals: [5_000] })
+        .toBe(firstCopy);
       keep("work-copy-task-back.json", JSON.stringify(runTask(label), null, 2));
       await expect.poll(() => existsSync(dirname(broken)), { timeout: 120_000 }).toBe(false);
       const installed = JSON.parse(readFileSync(join(workDir, "installed.json"), "utf8"));
@@ -343,7 +355,10 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       expect(stillRunning([run.pid])).toEqual([run.pid]);
       expect(same(runTask(label)?.execute, firstCopy)).toBe(true);
       expect(installedVersion()).toBe(version);
-      keep("work-copy-after-installer.json", JSON.stringify({ runs: workRuns(), task: runTask(label) }, null, 2));
+      keep(
+        "work-copy-after-installer.json",
+        JSON.stringify({ runs: workRuns(), task: runTask(label) }, null, 2),
+      );
     });
   } finally {
     if (home && deviceId) {

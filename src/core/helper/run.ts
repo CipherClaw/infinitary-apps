@@ -224,7 +224,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     settleWindowsCopies(dataDir, options.background ?? null, {
       log,
       ...(options.trialSeconds !== undefined ? { trialSeconds: options.trialSeconds } : {}),
-    }).catch((error) => log(`could not settle this PC's own copies: ${String(error)}`));
+    }).catch((error) =>
+      // i18n-exempt: a line in this computer's own log, read in English like its others
+      log(`could not settle this PC's own copies: ${String(error)}`),
+    );
   void settleCopies();
   let place = homePlace(joined.grant, options.interfaces);
   const updates = startHelperUpdates({

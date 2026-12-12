@@ -45,7 +45,11 @@ export type PublishedKind = "zip" | "appimage" | "deb";
  * the Windows installer a window following its home's version runs.
  */
 export type PublishedWant =
-  | { system: "macos" | "linux" | "windows"; chip: DeviceChip; kind: PublishedKind | SystemPackageKind }
+  | {
+      system: "macos" | "linux" | "windows";
+      chip: DeviceChip;
+      kind: PublishedKind | SystemPackageKind;
+    }
   | { system: "windows"; chip: DeviceChip; kind: "exe" };
 
 /** A published build kept here, its bytes checked against `sha256`. */
@@ -100,7 +104,8 @@ export function publishedAssetName(version: string, want: PublishedWant): string
   if (want.kind === "zip" && want.system === "macos") return `Infinitary-${version}-universal.zip`;
   if (want.kind === "zip" && want.system === "windows" && want.chip === "x64")
     return `Infinitary-${version}-windows-x64.zip`;
-  if (want.kind === "exe" && want.chip === "x64") return `Infinitary-${version}-windows-x64-setup.exe`;
+  if (want.kind === "exe" && want.chip === "x64")
+    return `Infinitary-${version}-windows-x64-setup.exe`;
   if (
     want.system === "linux" &&
     (want.chip === "x64" || want.chip === "arm64") &&

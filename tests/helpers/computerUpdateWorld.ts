@@ -172,7 +172,9 @@ export async function world(
                 return {
                   form: "zip" as const,
                   path: options.windowsZip,
-                  sha256: createHash("sha256").update(readFileSync(options.windowsZip)).digest("hex"),
+                  sha256: createHash("sha256")
+                    .update(readFileSync(options.windowsZip))
+                    .digest("hex"),
                 };
               if (system !== "linux" || chip !== "x64") return null;
               if (kind === "deb" && deb)

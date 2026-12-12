@@ -684,7 +684,10 @@ function windowsKeeps(
   const { context } = background;
   if (!("schtasks" in context) || !context.copies) return null;
   // A first copy replaces the installed app the entry starts; a later one, a copy kept before.
-  if (installed.app && !isWindowsCopy(context.copies, context.flavor, options.dataDir, installed.app))
+  if (
+    installed.app &&
+    !isWindowsCopy(context.copies, context.flavor, options.dataDir, installed.app)
+  )
     return null;
   return {
     dataDir: options.dataDir,
@@ -748,6 +751,7 @@ async function downloadWindows(
         },
       });
     } catch (error) {
+      // i18n-exempt: a line in this computer's own log, read in English like its others
       options.log?.(`could not download Infinitary here: ${String(error)}`);
       return {
         fallback: error instanceof UpdateChecksumProblem ? "mismatch" : "failed",
@@ -866,6 +870,7 @@ export async function settleWindowsCopies(
       },
     },
   });
+  // i18n-exempt: a line in this computer's own log, read in English like its others
   options.log?.("watching the update's trial again, as no watcher may be left from before");
 }
 
