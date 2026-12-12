@@ -3,12 +3,14 @@ import { prepared } from "./statements";
 import type { TaskRecord } from "./taskRecordTypes";
 
 /**
- * The fewest closed tasks the kept copy holds beside the live ones, the most
- * recently read last. It holds as many as there are live tasks when that is
- * more (`closedBound`): the idle pass reads each waiting task's closed
- * blocker and that blocker's parts every minute, and a bound smaller than
- * that walk evicts each record before the next pass reads it again, so every
- * pass would rebuild them all from SQLite (INF-8306, INF-12444). The live
+ * The floor of how many closed tasks the kept copy holds at most beside the
+ * live ones, the most recently read last: it holds at most the larger of
+ * this and the kept live count (`closedBound`), and fewer when fewer were
+ * read since the last drop. It grows with the live set because the idle
+ * pass reads each waiting task's closed blocker and that blocker's parts
+ * every minute, and a bound smaller than that walk evicts each record before
+ * the next pass reads it again, so every pass would rebuild them all from
+ * SQLite (INF-8306, INF-12444). The live
  * count is the kept live records', which a drop of everything empties until
  * the next live list reads them again.
  */
