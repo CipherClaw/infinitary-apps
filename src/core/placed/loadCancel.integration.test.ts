@@ -295,10 +295,12 @@ describe("a group left holding only exited processes (#1139)", () => {
    * program ends, however slowly a loaded computer lists its processes.
    */
   async function keeper(line: LoadLine, group: number, living: number, exited: number) {
-    const script = `$| = 1; my ($g, $l, $z) = @ARGV;
+    // A living child ends once the keeper does, so a check that fails before its cancel
+    // leaves nothing running.
+    const script = `$| = 1; my ($g, $l, $z) = @ARGV; my $k = $$;
 for my $i (1 .. $l + $z) {
   my $pid = fork() // die "fork: $!";
-  if ($pid == 0) { setpgrp(0, $g) or die "setpgrp: $!"; if ($i <= $l) { sleep 600 } exit 0 }
+  if ($pid == 0) { setpgrp(0, $g) or die "setpgrp: $!"; if ($i <= $l) { sleep 1 while getppid() == $k } exit 0 }
 }
 print "moved\n"; sleep 600;`;
     const kept = spawn("perl", ["-e", script, String(group), String(living), String(exited)], {
