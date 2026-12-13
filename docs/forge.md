@@ -318,7 +318,7 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
 - **Its health and card**: the health read asks GitHub CLI afresh, then the host.
   GitHub CLI holding no sign-in, or the host's 401, is `needs_reauth`; a program gone from its path is `unknown`; one that could not be asked is `unavailable`.
   Only the person signs GitHub CLI in again, so the row reads "Sign in to GitHub CLI again, then Check now." with a Check now button, and the host card names GitHub CLI and opens Integrations without starting a code (`forgeCliRefusedText`).
-- **Its row** reads "as octo · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
+- **Its row** reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
 - **The owner's earlier verdict**, "ignore any GitHub sign-in already on the Mac", stays the default: GitHub CLI is asked only for a host whose sign-in the person chose to make through it (`tests/e2e/forge-seam.spec.ts` keeps asserting that nothing else asks it).
 - **On a computer that runs work**: its own GitHub row offers the same line, and that computer asks its own GitHub CLI ("A computer's own sign-in" below).
 - **Not yet**: the row does not say which of the app's three scopes GitHub CLI's sign-in lacks; and the app cannot tell a blocked organization from a missing repository.

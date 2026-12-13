@@ -30,17 +30,17 @@ import { GitHubCliLine } from "./GitHubCliLine";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /**
- * Settings -> Integrations, for each computer that runs work (design skill
- * `components/devices/SignInOnAMac`, "GitHub on another device";
- * docs/forge.md, "A computer's own sign-in"): under this computer's own
- * connections, a row per computer and host - "GitHub · octo" over "Mac mini
- * · clones and pushes its own work", or the computer's name over "not signed
- * in to GitHub" with a Sign in. The host's device flow runs on that
- * computer: its code to read is drawn in the aside under the row, and that
- * computer finishes the sign-in itself.
+ * Settings -> Integrations, a group for each computer that runs work (design
+ * skill `components/devices/SignInOnAMac`, "GitHub on another device";
+ * docs/forge.md, "A computer's own sign-in"), under the first mate's
+ * computer's group in "Where your projects live": a row per host - "GitHub ·
+ * octo" over "clones and pushes", with a Commits as row under it, or
+ * "GitHub" over "not signed in to GitHub" with a Sign in. The host's device
+ * flow runs on that computer: its code to read is drawn in the aside under
+ * the row, and that computer finishes the sign-in itself.
  *
  * A computer that signs in to GitLab and GitHub Enterprise from here
- * (`servers`) has a chip for each kind after its rows, "GitLab on Mac mini":
+ * (`servers`) has a chip for each kind at its group's foot, "+ GitLab":
  * GitLab's browser code runs there like GitHub's, and a key typed here goes
  * there once and is kept only there. Each host it signs in to gets its row.
  *
@@ -90,8 +90,10 @@ export function deviceForgeRows(devices: DeviceSignIns[]): DeviceForgeRow[] {
 }
 
 /**
- * The row's dot and title, from its sign-in's health as this computer's own
- * row reads it (`forgeRowView`), and its mono line, from where it runs.
+ * The row's dot, from its sign-in's health as this computer's own row reads
+ * it (`forgeRowView`); its title, "GitHub · octo" or "GitHub" when not
+ * signed in; and its mono line, "clones and pushes · through GitHub CLI" or
+ * "not signed in to GitHub", with why the computer is away after either.
  */
 export function computerForgeRowView(row: DeviceForgeRow): {
   tone: StatusDotTone;
@@ -264,8 +266,8 @@ export function DeviceForgeRows() {
                 <span className="fm-forges-dot" aria-hidden="true">
                   <StatusDot tone="idle" label={line} />
                 </span>
-                <span className="fm-forges-name">{worded.label}</span>
-                <span className="fm-forges-who">
+                {/* The group's head already names the computer; the row says only why it waits. */}
+                <span className="fm-forges-who" style={{ gridColumn: "2 / -1" }}>
                   <span className="fm-forges-sub">{line}</span>
                 </span>
               </div>

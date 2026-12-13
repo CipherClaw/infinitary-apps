@@ -705,6 +705,15 @@ export function IntegrationsTab() {
             }
           />
         )}
+        {open === integration.id &&
+          integration.kind === "mcp" &&
+          integration.runs &&
+          editing?.id !== integration.id && (
+            // The whole command, which the row's line never draws: it can hold a key's name or a path.
+            <p className="fm-integrations-runs inf-mono" data-integration-runs={integration.id}>
+              {integration.runs}
+            </p>
+          )}
         {open === integration.id && integration.secrets && (
           <IntegrationKeys
             integration={integration}

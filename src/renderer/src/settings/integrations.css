@@ -30,6 +30,14 @@
   padding: 0;
 }
 
+.fm-integrations-runs {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3) calc(var(--space-4) + 20px);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+}
+
 .fm-integrations-actions {
   list-style: none;
   margin: 0;
