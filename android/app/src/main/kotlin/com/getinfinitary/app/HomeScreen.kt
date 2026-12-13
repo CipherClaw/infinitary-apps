@@ -452,9 +452,9 @@ private fun CardPage(
     // A card is read once its body drew while it was shown at rest in the app in front (INF-7399): a card a press or a
     // swipe passes before it draws was never read. A phone whose WebView cannot draw a body reads the card at rest.
     // Read out of reach, it is marked seen once the computer is back, if it is still shown.
-    val front = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val drew = !CardBody.supported || drewBody != null
-    val read = atRest && drew && front && !card.isPast
+    val read = atRest && drew && resumed && !card.isPast
     val reads by rememberUpdatedState(onRead)
     LaunchedEffect(read, card.currentUpdateId) { if (read) reads() }
     LaunchedEffect(read, inReach, card.currentUpdateId) { if (read && inReach) session.markSeen(card) }
