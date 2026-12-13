@@ -55,6 +55,7 @@ const FONTS_READY_SCRIPT =
  * picture. A hidden window on another system may never run an animation
  * frame, so only the offscreen copy waits for one.
  */
+// i18n-exempt: script source the capture copy runs, never read by a person.
 const PAINTED_SCRIPT = `Promise.all([
   document.fonts.ready,
   ...[...document.querySelectorAll("iframe")].map((frame) => frame.contentDocument?.fonts.ready),

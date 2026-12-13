@@ -8,6 +8,7 @@
 /** The steps of one picture that wait on Chromium, as the refusal names them. */
 export type CaptureStep = "read" | "load" | "fonts" | "draw";
 
+// i18n-exempt: served to the crewmate's capture_panel result, which model-served text keeps in English.
 const STEP_WORDS: Record<CaptureStep, string> = {
   read: "the window never answered a read of the panel",
   load: "the hidden copy of the panel never finished loading",
@@ -24,8 +25,8 @@ const STEP_WORDS: Record<CaptureStep, string> = {
  */
 export const CAPTURE_WAIT_MS = 20_000;
 
-// i18n-exempt: served to the crewmate's capture_panel result.
 export function captureStopped(step: CaptureStep, waitMs: number): string {
+  // i18n-exempt: served to the crewmate's capture_panel result, which model-served text keeps in English.
   return `the window stopped waiting after ${Math.round(waitMs / 1000)} seconds: ${STEP_WORDS[step]}`;
 }
 
