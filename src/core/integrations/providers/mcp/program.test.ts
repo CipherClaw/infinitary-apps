@@ -10,22 +10,25 @@ import { findProgram } from "./program";
  * by name, and a script with no #! line opened the app chooser).
  *
  * The files below stand in for a hosted Windows runner's disk: its Node
- * folder holds what that folder listed there, each file starting as the
- * one npm and Node ship does, and its PATHEXT is the one it reported.
+ * folder holds what that folder listed there, each file starting as it
+ * started there, and PATHEXT is the one its PowerShell read, which keeps
+ * Windows' own .JS ending.
  */
 
 const NODE = "C:\\hostedtoolcache\\windows\\node\\24.23.0\\x64";
 const NPM_CMD = ":: Created by npm, please don't edit manually.\r\n@ECHO OFF\r\n";
 const FILES = new Map(
   Object.entries({
-    [`${NODE}\\node.exe`]: "MZ\x90\x00",
+    [`${NODE}\\node.exe`]: "MZx\x00\x01\x00",
     [`${NODE}\\npx`]: "#!/usr/bin/env bash\n",
     [`${NODE}\\npx.cmd`]: NPM_CMD,
     [`${NODE}\\npx.ps1`]: "#!/usr/bin/env pwsh\n",
     [`${NODE}\\npm`]: "#!/usr/bin/env bash\n",
     [`${NODE}\\npm.cmd`]: NPM_CMD,
     [`${NODE}\\nodevars.bat`]: "@echo off\r\n",
-    "C:\\Windows\\System32\\cmd.exe": "MZ\x90\x00",
+    [`${NODE}\\corepack`]: "#!/bin/sh\r\n",
+    [`${NODE}\\corepack.cmd`]: "@SETLOCAL\r\n",
+    "C:\\Windows\\System32\\cmd.exe": "MZx\x00\x01\x00",
     "C:\\Users\\sam\\mcp\\notes\\server.js": 'import { Server } from "./server-core.js";\n',
     "C:\\Users\\sam\\mcp\\notes\\cli.js": "#!/usr/bin/env node\nimport './server.js';\n",
     "C:\\Users\\sam\\mcp\\notes\\server.cmd": '@"%~dp0node.exe" "%~dp0server.js" %*\r\n',
@@ -35,12 +38,12 @@ const FILES = new Map(
   }).map(([path, start]) => [path.toLowerCase(), start]),
 );
 
-const PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JSE;.WSF;.WSH;.MSC;.CPL";
+const PATHEXT = ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL";
 const look = (env: NodeJS.ProcessEnv = { PATH: `${NODE};C:\\Windows\\System32`, PATHEXT }) => ({
   cwd: "C:\\Users\\sam",
   env,
   platform: "win32",
-  // Off Windows, a test's own paths are joined as Windows joins them already.
+  // Windows reads a path in any case.
   head: (path: string) => FILES.get(win32.normalize(path).toLowerCase()),
 });
 
@@ -51,6 +54,7 @@ describe("an MCP server's program on Windows", () => {
     // npm's shell script beside it has the bare name, but cross-spawn runs npx.cmd.
     ["npx", `${NODE}\\npx.cmd`],
     ["npm", `${NODE}\\npm.cmd`],
+    ["corepack", `${NODE}\\corepack.cmd`],
     [`${NODE}\\node.exe`, `${NODE}\\node.exe`],
     [`${NODE.replaceAll("\\", "/")}/node.exe`, `${NODE}\\node.exe`],
     [`${NODE}\\node`, `${NODE}\\node.exe`],
@@ -80,8 +84,11 @@ describe("an MCP server's program on Windows", () => {
   });
 
   it("refuses a name whose only file in PATH Windows would open with an app", () => {
-    expect(findProgram("notes.py", look({ PATH: `${NODE};C:\\tools`, PATHEXT }))).toEqual({
-      opensWithApp: "C:\\tools\\notes.py",
+    const path = look({ PATH: `${NODE};C:\\tools;C:\\Users\\sam\\mcp\\notes`, PATHEXT });
+    expect(findProgram("notes.py", path)).toEqual({ opensWithApp: "C:\\tools\\notes.py" });
+    // PATHEXT names .JS, yet a .js file with no interpreter on its #! line opens with an app.
+    expect(findProgram("empty-line", path)).toEqual({
+      opensWithApp: "C:\\Users\\sam\\mcp\\notes\\empty-line.js",
     });
   });
 
