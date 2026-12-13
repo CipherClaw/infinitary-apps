@@ -2552,7 +2552,7 @@ The offer and final merge boundary bind the story's version, never its words (IN
 A branch or local attempt waiting for its turn keeps the binding on its existing pending-settle record, so a restart never takes a later commit as the approved one.
 A plain branch still fast-forwards the remote default branch without force; local-only still merges locally, without a remote push.
 Neither acquires a hosted request number or the kept-approval repair lineage that requires one.
-Evidence: `changePresentations.test.ts` and `tests/e2e/story-destinations.spec.ts` drive the four destinations through preparation, publication or local readiness, cards and their existing merge owners, and `changePublication.stories.test.ts` walks `show_merge_card` from a local merge card to the pull request's after the task's delivery moves.
+Evidence: `changePresentations.test.ts` and `tests/e2e/story-destinations.spec.ts` drive the four destinations through preparation, publication or local readiness, cards and their existing merge owners; `changePresentations.deliveryMove.test.ts` prepares and publishes a local story's next revision after the task's delivery moves, and `changePublication.deliveryMove.test.ts` walks `show_merge_card` from the local merge card to the pull request's.
 
 ### On gitlab.com
 

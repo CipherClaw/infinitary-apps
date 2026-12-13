@@ -1633,58 +1633,6 @@ describe("stories without native attachment publication", () => {
     expect(at.tasks.delivery.changePresentation(TASK)?.published).toBeUndefined();
   });
 });
-// INF-12624: a task whose story was kept for a local merge moved its delivery to a pull
-// request, and every later story was refused as another project's.
-describe("a local story once the task's delivery moves where the project lives", () => {
-  const restage = (at: Awaited<ReturnType<typeof arrange>>) =>
-    stageChangePresentation(at.draft, { taskId: TASK, worktree: at.worktree, dir: at.media });
-  /** The task's own project as local-only delivery names it: the fixture task has no project id. */
-  const ownLocal = (at: Awaited<ReturnType<typeof arrange>>) =>
-    ({ kind: "local", project: at.worktree }) as const;
-
-  it("prepares the next revision for the host and publishes it on a new pull request", async () => {
-    const at = await arrange();
-    expect(await at.service.prepare(TASK, at.staged, ownLocal(at))).toBe(1);
-    await expect(at.service.publish(TASK, 1, at.forge, BRANCH, at.draft.title)).rejects.toThrow(
-      "Prepare the story again with prepare_change",
-    );
-    expect(await at.service.prepare(TASK, await restage(at), at.forge)).toBe(2);
-    const ledger = at.tasks.delivery.changePresentation(TASK);
-    expect(ledger?.revisions.map((story) => story.destination)).toEqual([
-      await at.forge.attachments?.destination(),
-    ]);
-    // The local merge's binding ended with the local story.
-    expect(ledger?.completion).toBeUndefined();
-    const change = await at.publish(2);
-    expect(at.order).toEqual(["upload", "upload", "open"]);
-    expect(change.body).toContain(presentationMarkdownText(at.draft.why[0] ?? ""));
-    const card = await at.service.completion(TASK, 2, HEAD);
-    expect(card.pictures).toHaveLength(2);
-  });
-
-  it("keeps the host's project for every revision after the move", async () => {
-    const at = await arrange();
-    await at.service.prepare(TASK, at.staged, ownLocal(at));
-    await at.service.prepare(TASK, await restage(at), at.forge);
-    const elsewhere = await at.forge.attachments?.destination();
-    const forge: Forge = {
-      ...at.forge,
-      attachments: undefined,
-      storyDestination: async () => ({ ...elsewhere!, projectId: 1 }),
-    };
-    await expect(at.service.prepare(TASK, await restage(at), forge)).rejects.toThrow(
-      "Keep the story's original project",
-    );
-  });
-
-  it("keeps a local story of another project from reaching the host", async () => {
-    const at = await arrange();
-    await at.service.prepare(TASK, at.staged, { kind: "local", project: "another-project" });
-    await expect(at.service.prepare(TASK, await restage(at), at.forge)).rejects.toThrow(
-      "Keep the story's original project",
-    );
-  });
-});
 // Accepted live-validation view plan: saved stories bind proof before publication and completion.
 it("fills no-surface stories from the record and refuses a stale proof snapshot", async () => {
   const at = await arrange();

@@ -331,6 +331,7 @@ export class MergeCardSteps {
     if (!local && localPresentation(newest.destination))
       return stop(
         "story",
+        // i18n-exempt: a tool refusal served to the crewmate
         `Story revision ${newest.revision} was prepared for a local merge, before this task's delivery moved where the project lives. Pass story again at this version, keeping its base and title.`,
         "crewmate",
       );
