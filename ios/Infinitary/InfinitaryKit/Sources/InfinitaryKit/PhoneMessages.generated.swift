@@ -5199,11 +5199,15 @@ public enum PhoneMessages {
     public static func `settingsForgeCancel`() -> String { PhoneWords.format("settingsForgeCancel", []) }
     public static func `settingsForgeChecking`() -> String { PhoneWords.format("settingsForgeChecking", []) }
     public static func `settingsForgeCodeExpired`() -> String { PhoneWords.format("settingsForgeCodeExpired", []) }
+    public static func `settingsForgeCommitChange`() -> String { PhoneWords.format("settingsForgeCommitChange", []) }
+    public static func `settingsForgeCommitChangeLabel`(`host`: String, `where`: String) -> String { PhoneWords.format("settingsForgeCommitChangeLabel", [`host`, `where`]) }
     public static func `settingsForgeCommitDefault`() -> String { PhoneWords.format("settingsForgeCommitDefault", []) }
     public static func `settingsForgeCommitEmail`() -> String { PhoneWords.format("settingsForgeCommitEmail", []) }
-    public static func `settingsForgeCommitIdentitySummary`(`identity`: String) -> String { PhoneWords.format("settingsForgeCommitIdentitySummary", [`identity`]) }
+    public static func `settingsForgeCommitGit`(`where`: String) -> String { PhoneWords.format("settingsForgeCommitGit", [`where`]) }
+    public static func `settingsForgeCommitHint`(`where`: String) -> String { PhoneWords.format("settingsForgeCommitHint", [`where`]) }
     public static func `settingsForgeCommitSaveFailed`() -> String { PhoneWords.format("settingsForgeCommitSaveFailed", []) }
     public static func `settingsForgeCommitUnreadable`() -> String { PhoneWords.format("settingsForgeCommitUnreadable", []) }
+    public static func `settingsForgeCommitsAs`() -> String { PhoneWords.format("settingsForgeCommitsAs", []) }
     public static func `settingsForgeConnecting`() -> String { PhoneWords.format("settingsForgeConnecting", []) }
     public static func `settingsForgeDeviceRole`() -> String { PhoneWords.format("settingsForgeDeviceRole", []) }
     public static func `settingsForgeKeyDataCenterScopes`() -> String { PhoneWords.format("settingsForgeKeyDataCenterScopes", []) }
@@ -5376,8 +5380,12 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsCommandOff`() -> String { PhoneWords.format("settingsIntegrationsCommandOff", []) }
     public static func `settingsIntegrationsCommandOffKept`() -> String { PhoneWords.format("settingsIntegrationsCommandOffKept", []) }
     public static func `settingsIntegrationsCommandTitle`() -> String { PhoneWords.format("settingsIntegrationsCommandTitle", []) }
+    public static func `settingsIntegrationsConnectionsLead`() -> String { PhoneWords.format("settingsIntegrationsConnectionsLead", []) }
+    public static func `settingsIntegrationsConnectionsTitle`() -> String { PhoneWords.format("settingsIntegrationsConnectionsTitle", []) }
     public static func `settingsIntegrationsCopying`() -> String { PhoneWords.format("settingsIntegrationsCopying", []) }
     public static func `settingsIntegrationsData`() -> String { PhoneWords.format("settingsIntegrationsData", []) }
+    public static func `settingsIntegrationsHomeLine`(`count`: Int, `hosts`: String) -> String { PhoneWords.format("settingsIntegrationsHomeLine", [`count`, `hosts`]) }
+    public static func `settingsIntegrationsHomeLineNone`() -> String { PhoneWords.format("settingsIntegrationsHomeLineNone", []) }
     public static func `settingsIntegrationsIntro`() -> String { PhoneWords.format("settingsIntegrationsIntro", []) }
     public static func `settingsIntegrationsMcpAdd`() -> String { PhoneWords.format("settingsIntegrationsMcpAdd", []) }
     public static func `settingsIntegrationsPauseDetail`() -> String { PhoneWords.format("settingsIntegrationsPauseDetail", []) }
@@ -5389,6 +5397,8 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsPlaceKeptOff`(`asker`: String, `choice`: String, `date`: String) -> String { PhoneWords.format("settingsIntegrationsPlaceKeptOff", [`asker`, `choice`, `date`]) }
     public static func `settingsIntegrationsPlaceRemove`() -> String { PhoneWords.format("settingsIntegrationsPlaceRemove", []) }
     public static func `settingsIntegrationsPlaceRemoveLabel`(`place`: String) -> String { PhoneWords.format("settingsIntegrationsPlaceRemoveLabel", [`place`]) }
+    public static func `settingsIntegrationsPlacesLead`() -> String { PhoneWords.format("settingsIntegrationsPlacesLead", []) }
+    public static func `settingsIntegrationsPlacesTitle`() -> String { PhoneWords.format("settingsIntegrationsPlacesTitle", []) }
     public static func `settingsIntegrationsQuiet`() -> String { PhoneWords.format("settingsIntegrationsQuiet", []) }
     public static func `settingsIntegrationsRowCollapsed`(`name`: String) -> String { PhoneWords.format("settingsIntegrationsRowCollapsed", [`name`]) }
     public static func `settingsIntegrationsRowExpanded`(`name`: String) -> String { PhoneWords.format("settingsIntegrationsRowExpanded", [`name`]) }
@@ -5396,6 +5406,7 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsRuleNote`() -> String { PhoneWords.format("settingsIntegrationsRuleNote", []) }
     public static func `settingsIntegrationsRuleNoteAsker`(`asker`: String) -> String { PhoneWords.format("settingsIntegrationsRuleNoteAsker", [`asker`]) }
     public static func `settingsIntegrationsRuleOff`() -> String { PhoneWords.format("settingsIntegrationsRuleOff", []) }
+    public static func `settingsIntegrationsRunsAt`(`where`: String) -> String { PhoneWords.format("settingsIntegrationsRunsAt", [`where`]) }
     public static func `settingsIntegrationsSignInAgain`() -> String { PhoneWords.format("settingsIntegrationsSignInAgain", []) }
     public static func `settingsIntegrationsSignOutRemove`() -> String { PhoneWords.format("settingsIntegrationsSignOutRemove", []) }
     public static func `settingsIntegrationsSignedIn`() -> String { PhoneWords.format("settingsIntegrationsSignedIn", []) }
@@ -12606,11 +12617,15 @@ extension PhoneWords {
         "settingsForgeCancel": [],
         "settingsForgeChecking": [],
         "settingsForgeCodeExpired": [],
+        "settingsForgeCommitChange": [],
+        "settingsForgeCommitChangeLabel": ["host", "where"],
         "settingsForgeCommitDefault": [],
         "settingsForgeCommitEmail": [],
-        "settingsForgeCommitIdentitySummary": ["identity"],
+        "settingsForgeCommitGit": ["where"],
+        "settingsForgeCommitHint": ["where"],
         "settingsForgeCommitSaveFailed": [],
         "settingsForgeCommitUnreadable": [],
+        "settingsForgeCommitsAs": [],
         "settingsForgeConnecting": [],
         "settingsForgeDeviceRole": [],
         "settingsForgeKeyDataCenterScopes": [],
@@ -12783,8 +12798,12 @@ extension PhoneWords {
         "settingsIntegrationsCommandOff": [],
         "settingsIntegrationsCommandOffKept": [],
         "settingsIntegrationsCommandTitle": [],
+        "settingsIntegrationsConnectionsLead": [],
+        "settingsIntegrationsConnectionsTitle": [],
         "settingsIntegrationsCopying": [],
         "settingsIntegrationsData": [],
+        "settingsIntegrationsHomeLine": ["count", "hosts"],
+        "settingsIntegrationsHomeLineNone": [],
         "settingsIntegrationsIntro": [],
         "settingsIntegrationsMcpAdd": [],
         "settingsIntegrationsPauseDetail": [],
@@ -12796,6 +12815,8 @@ extension PhoneWords {
         "settingsIntegrationsPlaceKeptOff": ["asker", "choice", "date"],
         "settingsIntegrationsPlaceRemove": [],
         "settingsIntegrationsPlaceRemoveLabel": ["place"],
+        "settingsIntegrationsPlacesLead": [],
+        "settingsIntegrationsPlacesTitle": [],
         "settingsIntegrationsQuiet": [],
         "settingsIntegrationsRowCollapsed": ["name"],
         "settingsIntegrationsRowExpanded": ["name"],
@@ -12803,6 +12824,7 @@ extension PhoneWords {
         "settingsIntegrationsRuleNote": [],
         "settingsIntegrationsRuleNoteAsker": ["asker"],
         "settingsIntegrationsRuleOff": [],
+        "settingsIntegrationsRunsAt": ["where"],
         "settingsIntegrationsSignInAgain": [],
         "settingsIntegrationsSignOutRemove": [],
         "settingsIntegrationsSignedIn": [],
@@ -15024,6 +15046,7 @@ extension PhoneWords {
         "settingsGeneralResetOpenTasks": "count",
         "settingsGeneralTasksPurged": "count",
         "settingsIntegrationsActionCount": "count",
+        "settingsIntegrationsHomeLine": "count",
         "settingsPhonePauseAllAsk": "count",
         "settingsProjectsBatchGapHours": "count",
         "settingsProjectsBatchGapMinutes": "count",

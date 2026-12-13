@@ -379,6 +379,18 @@ export const integrationViewSchema = z
      */
     runs: z.string().max(2048).optional(),
     runsRevision: z.string().length(64).optional(),
+    /**
+     * Where an MCP server's row runs, as a typed fact its line names without
+     * reading the command: a program starts on the first mate's computer, and
+     * a server at an address is reached at its host. Absent on every other
+     * kind, and from a home older than the `integration-runs-at` change.
+     */
+    runsAt: z
+      .discriminatedUnion("kind", [
+        z.strictObject({ kind: z.literal("program") }),
+        z.strictObject({ kind: z.literal("address"), host: z.string().min(1).max(255) }),
+      ])
+      .optional(),
     /** An MCP server lists every tool it has, so a row may carry many. */
     actions: z.array(integrationActionViewSchema),
     /** What it can tell a listening rule; absent where it tells of nothing. */

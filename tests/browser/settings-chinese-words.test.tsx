@@ -1,7 +1,7 @@
 import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { integrationRowSub } from "../../src/renderer/src/settings/IntegrationsTab";
+import { integrationRowSub } from "../../src/renderer/src/settings/IntegrationRow";
 import { inLanguage } from "../../src/shared/i18n/current";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { IntegrationView } from "../../src/shared/integrations";
