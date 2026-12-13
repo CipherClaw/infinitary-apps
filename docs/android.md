@@ -155,6 +155,7 @@ One tapped while the computer is out of reach comes back with the session's chan
 A scroll still in progress takes the next press to stop itself, and a swipe that moves nothing leaves one behind for a frame or two: the card's fling at its edge, then the row's pager settling the leftover speed.
 The minus hears a press its card or the row took that way as its own tap once the finger lifts where it pressed (`tapThroughScroll`), so a tap on it right after a swipe still puts the card aside or shows the refusal.
 A change runs on the session's own scope, so a card that leaves at the tap still hears its outcome.
+A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's scroll under the card's id and opening, so a revision in place, a refusal bringing a card back and a turn of the phone keep its place.
 Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sends the choice with no intent (`PhoneSession.pressInPlace`), so the card stays on the row and the computer redraws it in place, and a refusal shows in the change notice.
 Replies keep their drafts per card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
 A card's field takes photos from the library through Android's Photo Picker, its Add photos button inside the field's leading end, within the pictures the computer takes; they wait as chips above the field, kept per card while the app runs.
