@@ -32,17 +32,6 @@ import kotlinx.serialization.json.JsonNull
 
 // A closed card the computer opened again (docs/android.md, "Home"), read-only as the iPhone's past card is.
 
-/** The past card's kind, in the iPhone's chip: Past, in mono on the window's background. */
-@Composable
-internal fun PastMark() {
-    val palette = LocalPalette.current
-    Text(
-        PhoneMessages.`cardPastMark`(), style = PhoneFonts.micro, color = palette.secondary,
-        modifier = Modifier.padding(bottom = 4.dp).background(palette.background, RoundedCornerShape(PhoneTheme.controlRadius))
-            .padding(horizontal = PhoneTheme.space2, vertical = 4.dp).testTag("card-kind"),
-    )
-}
-
 /** How the card ended and who ended it, then when. */
 @Composable
 internal fun PastEnding(card: PhoneCard) {
