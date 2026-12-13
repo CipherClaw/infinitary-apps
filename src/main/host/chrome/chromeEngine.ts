@@ -33,11 +33,29 @@ import { browserNames } from "./findChrome";
  */
 
 /**
- * The oldest Chrome the engine drives: the version whose page draws a
+ * The oldest Chrome or Edge the engine drives: the version whose page draws a
  * dropdown's list itself (`appearance: base-select`), which the captain's
  * view needs, since Chrome's own list is never in the page's pictures.
  */
 const MIN_CHROME_MAJOR = 135;
+/**
+ * The oldest Chrome or Edge the engine drives on a Mac: the first version that
+ * draws a window created minimized, as every task browser's window is. An
+ * older one runs the page but answers no screenshot and streams no frame, so
+ * the captain's view stays black and the crewmate sees nothing.
+ */
+const MIN_MAC_CHROME_MAJOR = 156;
+
+function minimumChromeMajor(platform: NodeJS.Platform): number {
+  return platform === "darwin" ? MIN_MAC_CHROME_MAJOR : MIN_CHROME_MAJOR;
+}
+
+/** Whether the engine refuses a Chrome or Edge of `product` on `platform`, as too old or unreadable. */
+export function chromeTooOld(product: string, platform: NodeJS.Platform): boolean {
+  const major = chromeMajor(product);
+  return major === undefined || major < minimumChromeMajor(platform);
+}
+
 /** How long Chrome has to start and answer before the built-in engine opens instead. */
 const START_MS = 20_000;
 /** How long Chrome has to close on its own before it is ended. */
@@ -423,11 +441,13 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
     } finally {
       clearTimeout(timer);
     }
-    const major = chromeMajor(product);
-    if (major === undefined || major < MIN_CHROME_MAJOR) {
+    if (chromeTooOld(product, options.platform)) {
       void pipe.send("Browser.close").catch(() => undefined);
       setTimeout(() => child.kill(), STOP_MS).unref();
-      throw new ChromeUnavailable("too-old", `${product} is older than ${MIN_CHROME_MAJOR}`);
+      throw new ChromeUnavailable(
+        "too-old",
+        `${product} is older than ${minimumChromeMajor(options.platform)}`,
+      );
     }
     const state: Running = {
       pipe,
