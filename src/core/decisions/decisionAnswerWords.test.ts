@@ -39,7 +39,7 @@ const computers: ComputerChoiceComputer[] = [
     continued: false,
   },
   {
-    computerId: "875ece86-3e09-4c54-a108-15fafad9b31b",
+    computerId: "0b6f3c2e-9d41-4a7e-8c15-2e7a90d4f6b3",
     name: "Mac mini",
     here: false,
     status: "busy",
