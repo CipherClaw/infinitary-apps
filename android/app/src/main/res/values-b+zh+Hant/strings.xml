@@ -1836,9 +1836,13 @@
     <string name="devicesMoveDestinationSsh">%1$s 目前使用 SSH。移動後，現有任務會在本機連線，不再使用這條 SSH 連線。</string>
     <string name="devicesMoveGiveAddress">輸入另一個位址</string>
     <string name="devicesMoveGivenAddressReached">%2$s 已在 %1$s 回應。移轉後，你的裝置會先嘗試此位址。</string>
+    <string name="devicesMoveListed">正在列出你的大副的紀錄中的檔案，以複製到 %1$s：目前已找到 %2$s 個。</string>
+    <string name="devicesMoveListing">正在列出你的大副的紀錄中的檔案，以複製到 %1$s。</string>
     <string name="devicesMoveLookOff">Computer cleanup 作業手冊關閉時，你的大副無法查找可騰出的空間。請先在 設定、作業手冊 中開啟它。</string>
     <string name="devicesMoveLookRoom">%1$s 現在有足夠空間進行移動。</string>
     <string name="devicesMoveLookStarted">你的大副正在 %1$s 上開始查看。它的卡片會列出可以刪除的內容。</string>
+    <string name="devicesMoveProject">正在打包你的專案並傳送到 %1$s。</string>
+    <string name="devicesMoveProjects">正在打包第 %3$s 個專案（共 %2$s 個）並傳送到 %1$s。</string>
     <string name="devicesMoveReachAt">%1$s：%2$s。</string>
     <string name="devicesMoveReachDeviceNone">%2$s 在它會提供給你裝置的所有位址上都沒能連線到 %1$s，所以搬移後可能無法在那裡連線到你的大副。立即搬移仍然可用。</string>
     <string name="devicesMoveReachDevices">%2$s 已連線到 %1$s，搬移後也能在那裡連線到你的大副。</string>
@@ -1856,6 +1860,8 @@
     <string name="devicesMoveSpace">%1$s 有 %2$s 可用空間，而這次移動大約需要 %3$s。請先在那裡騰出約 %4$s。</string>
     <string name="devicesMoveSpaceHere">%1$s 有 %2$s 可用空間，準備這次移動大約需要 %3$s。請先在 %1$s 上騰出約 %4$s。</string>
     <string name="devicesMoveStoppedAnswering">Infinitary 檢查 %1$s 時，它停止了回應。請稍後再試一次。</string>
+    <string name="devicesMoveTask">正在先把一項已開始的任務移到 %1$s。</string>
+    <string name="devicesMoveTasks">正在先把已開始的任務移到 %1$s：目前已移動 %3$s 項中的 %2$s 項。</string>
     <string name="devicesMoveWaitingInCopy">%1$s 無法連線，複製正在等候它。%1$s 恢復後，會從中斷的地方繼續。</string>
     <string name="devicesNearbyPort">連接埠</string>
     <string name="devicesNearbyPortPlaceholder">連接埠 22</string>

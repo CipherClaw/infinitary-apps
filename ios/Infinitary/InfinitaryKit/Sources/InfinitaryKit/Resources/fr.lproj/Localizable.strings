@@ -1618,9 +1618,13 @@
 "devicesMoveDestinationSsh" = "%1$@ utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.";
 "devicesMoveGiveAddress" = "Indiquer une autre adresse";
 "devicesMoveGivenAddressReached" = "%2$@ a répondu à l’adresse %1$@. Après le transfert, vos appareils essaieront cette adresse en premier.";
+"devicesMoveListed" = "Liste des fichiers de la fiche de votre second à copier sur %1$@ : %2$@ trouvés pour l’instant.";
+"devicesMoveListing" = "Liste des fichiers de la fiche de votre second à copier sur %1$@.";
 "devicesMoveLookOff" = "Votre second ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.";
 "devicesMoveLookRoom" = "%1$@ a maintenant la place pour le déplacement.";
 "devicesMoveLookStarted" = "Votre second commence un examen sur %1$@. Sa carte listera ce qui peut partir.";
+"devicesMoveProject" = "Préparation et envoi de votre projet vers %1$@.";
+"devicesMoveProjects" = "Préparation et envoi du projet %3$@ sur %2$@ vers %1$@.";
 "devicesMoveReachAt" = "À %1$@ : %2$@.";
 "devicesMoveReachDeviceNone" = "%2$@ n’a pu joindre %1$@ à aucune des adresses qu’il donnerait à vos appareils, et risque de ne pas joindre votre second là-bas après le déplacement. Déplacer maintenant reste possible.";
 "devicesMoveReachDevices" = "%2$@ ont joint %1$@, et pourront joindre votre second là-bas après le déplacement.";
@@ -1638,6 +1642,8 @@
 "devicesMoveSpace" = "%1$@ a %2$@ d’espace libre et le déplacement demande environ %3$@. Libérez d’abord environ %4$@ sur cet ordinateur.";
 "devicesMoveSpaceHere" = "%1$@ a %2$@ d’espace libre et a besoin d’environ %3$@ pour préparer le déplacement. Libérez d’abord environ %4$@ sur %1$@.";
 "devicesMoveStoppedAnswering" = "%1$@ a cessé de répondre pendant qu’Infinitary le vérifiait. Réessayez dans un instant.";
+"devicesMoveTask" = "Une tâche démarrée passe d’abord sur %1$@.";
+"devicesMoveTasks" = "Les tâches démarrées passent d’abord sur %1$@ : %2$@ sur %3$@ déplacées pour l’instant.";
 "devicesMoveWaitingInCopy" = "%1$@ est hors de portée, la copie l’attend donc. Elle reprend là où elle s’est arrêtée dès que %1$@ est de retour.";
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";

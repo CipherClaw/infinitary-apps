@@ -56,12 +56,11 @@ export function useHomeMove(devices: readonly DeviceView[]): {
   };
 }
 
+/** How much of the record crossed, in either pass: only the copy counts, in bytes, so it reads as a share. */
 function countOf(progress: HomeMoveProgress): string | null {
   if (progress.total === undefined || progress.done === undefined || progress.total === 0)
     return null;
-  if (progress.stage === "copying")
-    return `${Math.min(100, Math.floor((progress.done / progress.total) * 100))}%`;
-  return `${progress.done}/${progress.total}`;
+  return `${Math.min(100, Math.floor((progress.done / progress.total) * 100))}%`;
 }
 
 /**

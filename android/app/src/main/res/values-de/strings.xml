@@ -1908,9 +1908,13 @@
     <string name="devicesMoveDestinationSsh">%1$s verwendet jetzt SSH. Nach dem Umzug verbinden sich die vorhandenen Aufgaben lokal, ohne diese SSH-Verbindung.</string>
     <string name="devicesMoveGiveAddress">Andere Adresse eingeben</string>
     <string name="devicesMoveGivenAddressReached">%2$s hat unter %1$s geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.</string>
+    <string name="devicesMoveListed">Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$s zu kopieren: bisher %2$s gefunden.</string>
+    <string name="devicesMoveListing">Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$s zu kopieren.</string>
     <string name="devicesMoveLookOff">Dein erster Offizier kann nicht nach Platz suchen, solange der Leitfaden Computer cleanup aus ist. Schalte ihn zuerst unter Einstellungen, Leitfäden ein.</string>
     <string name="devicesMoveLookRoom">%1$s hat jetzt Platz für den Umzug.</string>
     <string name="devicesMoveLookStarted">Dein erster Offizier beginnt eine Durchsicht auf %1$s. Seine Karte listet, was weg kann.</string>
+    <string name="devicesMoveProject">Dein Projekt wird gepackt und an %1$s gesendet.</string>
+    <string name="devicesMoveProjects">Projekt %3$s von %2$s wird gepackt und an %1$s gesendet.</string>
     <string name="devicesMoveReachAt">Unter %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">%2$s hat %1$s unter keiner der Adressen erreicht, die er deinen Geräten geben würde, und erreicht deinen ersten Offizier dort nach dem Umzug vielleicht nicht. Jetzt umziehen geht trotzdem.</string>
     <string name="devicesMoveReachDevices">%2$s haben %1$s erreicht und erreichen deinen ersten Offizier dort nach dem Umzug.</string>
@@ -1928,6 +1932,8 @@
     <string name="devicesMoveSpace">%1$s hat %2$s frei, und der Umzug braucht etwa %3$s. Gib dort zuerst etwa %4$s frei.</string>
     <string name="devicesMoveSpaceHere">%1$s hat %2$s frei und braucht etwa %3$s, um den Umzug vorzubereiten. Gib auf %1$s zuerst etwa %4$s frei.</string>
     <string name="devicesMoveStoppedAnswering">%1$s hat nicht mehr geantwortet, während Infinitary ihn geprüft hat. Versuch es gleich noch einmal.</string>
+    <string name="devicesMoveTask">Eine gestartete Aufgabe wird zuerst auf %1$s verschoben.</string>
+    <string name="devicesMoveTasks">Gestartete Aufgaben werden zuerst auf %1$s verschoben: bisher %2$s von %3$s verschoben.</string>
     <string name="devicesMoveWaitingInCopy">%1$s ist nicht erreichbar, also wartet die Kopie darauf. Sie macht dort weiter, wo sie aufgehört hat, sobald %1$s wieder da ist.</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>

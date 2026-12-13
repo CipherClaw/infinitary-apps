@@ -2052,9 +2052,13 @@
     <string name="devicesMoveDestinationSsh">Сейчас %1$s использует SSH. После переноса существующие задачи будут подключаться локально, без этого SSH-соединения.</string>
     <string name="devicesMoveGiveAddress">Указать другой адрес</string>
     <string name="devicesMoveGivenAddressReached">Компьютер %2$s ответил по адресу %1$s. После переноса ваши устройства сначала попробуют этот адрес.</string>
+    <string name="devicesMoveListed">Составляется список файлов журнала вашего старпома для копирования на компьютер %1$s: пока найдено %2$s.</string>
+    <string name="devicesMoveListing">Составляется список файлов журнала вашего старпома для копирования на компьютер %1$s.</string>
     <string name="devicesMoveLookOff">Старпом не может искать место, пока руководство «Очистка компьютера» выключено. Сначала включите его в разделе Настройки → Руководства.</string>
     <string name="devicesMoveLookRoom">На компьютере %1$s теперь хватает места для переноса.</string>
     <string name="devicesMoveLookStarted">Старпом начинает проверку на компьютере %1$s. В его карточке будет список того, что можно удалить.</string>
+    <string name="devicesMoveProject">Ваш проект упаковывается и отправляется на компьютер %1$s.</string>
+    <string name="devicesMoveProjects">Проект %3$s из %2$s упаковывается и отправляется на компьютер %1$s.</string>
     <string name="devicesMoveReachAt">По адресу %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">Устройство %2$s не смогло связаться с компьютером %1$s ни по одному из адресов, которые он дал бы вашим устройствам, поэтому после переноса оно может не связаться там со старпомом. «Перенести сейчас» всё равно работает.</string>
     <string name="devicesMoveReachDevices">Связались с компьютером %1$s: %2$s. После переноса они смогут связаться там со старпомом.</string>
@@ -2072,6 +2076,8 @@
     <string name="devicesMoveSpace">На компьютере %1$s свободно %2$s, а для переноса нужно около %3$s. Сначала освободите там около %4$s.</string>
     <string name="devicesMoveSpaceHere">На компьютере %1$s свободно %2$s, а для подготовки переноса нужно около %3$s. Сначала освободите около %4$s на компьютере %1$s.</string>
     <string name="devicesMoveStoppedAnswering">Компьютер %1$s перестал отвечать, пока Infinitary его проверял. Попробуйте ещё раз чуть позже.</string>
+    <string name="devicesMoveTask">Сначала одна запущенная задача переносится на компьютер %1$s.</string>
+    <string name="devicesMoveTasks">Сначала запущенные задачи переносятся на компьютер %1$s: пока перенесено %2$s из %3$s.</string>
     <string name="devicesMoveWaitingInCopy">Компьютер %1$s вне досягаемости, поэтому копирование ждёт его. Оно продолжится с того места, где остановилось, когда компьютер %1$s вернётся.</string>
     <string name="devicesNearbyPort">Порт</string>
     <string name="devicesNearbyPortPlaceholder">Порт 22</string>

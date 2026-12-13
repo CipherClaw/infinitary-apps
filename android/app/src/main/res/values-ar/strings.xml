@@ -2196,9 +2196,13 @@
     <string name="devicesMoveDestinationSsh">يستخدم %1$s اتصال SSH الآن. بعد النقل، ستتصل مهامه الحالية محليًا من دون اتصال SSH هذا.</string>
     <string name="devicesMoveGiveAddress">إدخال عنوان آخر</string>
     <string name="devicesMoveGivenAddressReached">استجاب %2$s على العنوان %1$s. ستجرّب أجهزتك هذا العنوان أولًا بعد النقل.</string>
+    <string name="devicesMoveListed">يجري سرد ملفات سجل نائب القبطان لنسخها إلى %1$s: عُثر على %2$s حتى الآن.</string>
+    <string name="devicesMoveListing">يجري سرد ملفات سجل نائب القبطان لنسخها إلى %1$s.</string>
     <string name="devicesMoveLookOff">لا يستطيع نائب القبطان البحث عن مساحة ما دام دليل التشغيل Computer cleanup متوقفًا. شغّله أولًا من الإعدادات، أدلة التشغيل.</string>
     <string name="devicesMoveLookRoom">في %1$s الآن مساحة تكفي للنقل.</string>
     <string name="devicesMoveLookStarted">يبدأ نائب القبطان فحصًا على %1$s. ستعرض بطاقته ما يمكن حذفه.</string>
+    <string name="devicesMoveProject">يجري تجميع مشروعك وإرساله إلى %1$s.</string>
+    <string name="devicesMoveProjects">يجري تجميع المشروع %3$s من %2$s وإرساله إلى %1$s.</string>
     <string name="devicesMoveReachAt">على %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">لم يصل %2$s إلى %1$s على أي من العناوين التي سيعطيها لأجهزتك، لذا قد لا يصل إلى نائب القبطان هناك بعد النقل. يبقى «النقل الآن» متاحًا.</string>
     <string name="devicesMoveReachDevices">وصل %2$s إلى %1$s، لذا يمكنها الوصول إلى نائب القبطان هناك بعد النقل.</string>
@@ -2216,6 +2220,8 @@
     <string name="devicesMoveSpace">في %1$s مساحة حرة قدرها %2$s، ويحتاج النقل إلى نحو %3$s. وفّر نحو %4$s هناك أولًا.</string>
     <string name="devicesMoveSpaceHere">في %1$s مساحة حرة قدرها %2$s، ويحتاج إلى نحو %3$s لتجهيز النقل. وفّر نحو %4$s على %1$s أولًا.</string>
     <string name="devicesMoveStoppedAnswering">توقّف %1$s عن الاستجابة بينما كان Infinitary يفحصه. حاول مرة أخرى بعد قليل.</string>
+    <string name="devicesMoveTask">يجري أولًا نقل مهمة بدأت إلى %1$s.</string>
+    <string name="devicesMoveTasks">يجري أولًا نقل المهام التي بدأت إلى %1$s: نُقل %2$s من %3$s حتى الآن.</string>
     <string name="devicesMoveWaitingInCopy">%1$s خارج النطاق، لذا ينتظره النسخ. يتابع من حيث توقّف بمجرد أن يعود %1$s.</string>
     <string name="devicesNearbyPort">المنفذ</string>
     <string name="devicesNearbyPortPlaceholder">المنفذ 22</string>

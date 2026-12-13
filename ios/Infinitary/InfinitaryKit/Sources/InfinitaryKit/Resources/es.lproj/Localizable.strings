@@ -1618,9 +1618,13 @@
 "devicesMoveDestinationSsh" = "%1$@ usa SSH ahora. Después de la mudanza, sus tareas existentes se conectarán localmente sin esa conexión SSH.";
 "devicesMoveGiveAddress" = "Indicar otra dirección";
 "devicesMoveGivenAddressReached" = "%2$@ respondió en %1$@. Tus dispositivos probarán primero esta dirección después del traslado.";
+"devicesMoveListed" = "Listando los archivos del registro de tu primer oficial para copiarlos a %1$@: %2$@ encontrados hasta ahora.";
+"devicesMoveListing" = "Listando los archivos del registro de tu primer oficial para copiarlos a %1$@.";
 "devicesMoveLookOff" = "Tu primer oficial no puede buscar espacio mientras el manual Computer cleanup esté desactivado. Actívalo primero en Configuración, Manuales.";
 "devicesMoveLookRoom" = "%1$@ ya tiene espacio para la mudanza.";
 "devicesMoveLookStarted" = "Tu primer oficial está empezando una revisión en %1$@. Su tarjeta listará lo que se puede quitar.";
+"devicesMoveProject" = "Empaquetando y enviando tu proyecto a %1$@.";
+"devicesMoveProjects" = "Empaquetando y enviando el proyecto %3$@ de %2$@ a %1$@.";
 "devicesMoveReachAt" = "En %1$@: %2$@.";
 "devicesMoveReachDeviceNone" = "%2$@ no pudo llegar a %1$@ en ninguna de las direcciones que daría a tus dispositivos, así que quizá no llegue a tu primer oficial allí después de la mudanza. Mudar ahora sigue disponible.";
 "devicesMoveReachDevices" = "%2$@ llegaron a %1$@, así que podrán llegar a tu primer oficial allí después de la mudanza.";
@@ -1638,6 +1642,8 @@
 "devicesMoveSpace" = "%1$@ tiene %2$@ libres y la mudanza necesita unos %3$@. Libera primero unos %4$@ allí.";
 "devicesMoveSpaceHere" = "%1$@ tiene %2$@ libres y necesita unos %3$@ para preparar la mudanza. Libera primero unos %4$@ en %1$@.";
 "devicesMoveStoppedAnswering" = "%1$@ dejó de responder mientras Infinitary lo comprobaba. Vuelve a intentarlo en un momento.";
+"devicesMoveTask" = "Moviendo primero una tarea iniciada a %1$@.";
+"devicesMoveTasks" = "Moviendo primero las tareas iniciadas a %1$@: %2$@ de %3$@ movidas hasta ahora.";
 "devicesMoveWaitingInCopy" = "%1$@ está fuera de alcance, así que la copia lo espera. Sigue donde se quedó en cuanto %1$@ vuelva.";
 "devicesNearbyPort" = "Puerto";
 "devicesNearbyPortPlaceholder" = "Puerto 22";

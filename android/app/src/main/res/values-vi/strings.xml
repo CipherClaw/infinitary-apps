@@ -1836,9 +1836,13 @@
     <string name="devicesMoveDestinationSsh">Hiện %1$s dùng SSH. Sau khi chuyển, các tác vụ hiện có sẽ kết nối ngay trên máy mà không cần kết nối SSH này.</string>
     <string name="devicesMoveGiveAddress">Nhập địa chỉ khác</string>
     <string name="devicesMoveGivenAddressReached">%2$s đã phản hồi tại %1$s. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.</string>
+    <string name="devicesMoveListed">Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$s: đến giờ đã tìm thấy %2$s.</string>
+    <string name="devicesMoveListing">Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$s.</string>
     <string name="devicesMoveLookOff">Thuyền phó của bạn không thể tìm dung lượng trống khi quy trình Dọn dẹp máy tính đang tắt. Hãy bật nó trong Cài đặt, Quy trình trước.</string>
     <string name="devicesMoveLookRoom">%1$s hiện đã đủ chỗ cho việc chuyển sang.</string>
     <string name="devicesMoveLookStarted">Thuyền phó của bạn đang bắt đầu kiểm tra trên %1$s. Thẻ của thuyền phó sẽ liệt kê những gì có thể dọn bớt.</string>
+    <string name="devicesMoveProject">Đang đóng gói và gửi dự án của bạn sang %1$s.</string>
+    <string name="devicesMoveProjects">Đang đóng gói và gửi dự án thứ %3$s trong số %2$s sang %1$s.</string>
     <string name="devicesMoveReachAt">Tại %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">%2$s không kết nối được tới %1$s ở địa chỉ nào nó sẽ đưa cho thiết bị của bạn, nên sau khi chuyển có thể không kết nối được tới thuyền phó ở đó. Chuyển ngay vẫn dùng được.</string>
     <string name="devicesMoveReachDevices">%2$s đã kết nối được tới %1$s, nên sau khi chuyển vẫn kết nối được tới thuyền phó ở đó.</string>
@@ -1856,6 +1860,8 @@
     <string name="devicesMoveSpace">%1$s còn trống %2$s trong khi việc chuyển cần khoảng %3$s. Hãy giải phóng thêm khoảng %4$s ở đó trước.</string>
     <string name="devicesMoveSpaceHere">%1$s còn trống %2$s và cần khoảng %3$s để chuẩn bị chuyển. Hãy giải phóng thêm khoảng %4$s trên %1$s trước.</string>
     <string name="devicesMoveStoppedAnswering">%1$s đã ngừng phản hồi khi Infinitary kiểm tra. Hãy thử lại sau giây lát.</string>
+    <string name="devicesMoveTask">Đang chuyển trước một tác vụ đã khởi chạy sang %1$s.</string>
+    <string name="devicesMoveTasks">Đang chuyển trước các tác vụ đã khởi chạy sang %1$s: đến giờ đã chuyển %2$s trong số %3$s.</string>
     <string name="devicesMoveWaitingInCopy">%1$s nằm ngoài tầm với, nên bản sao đang chờ nó. Bản sao tiếp tục từ chỗ đã dừng ngay khi %1$s quay lại.</string>
     <string name="devicesNearbyPort">Cổng</string>
     <string name="devicesNearbyPortPlaceholder">Cổng 22</string>
