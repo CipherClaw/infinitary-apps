@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { DeviceMake } from "./deviceArrival";
+import type { Said, SaidPart } from "./i18n/said";
 import type { CoreInvokeChannel } from "./ipc";
 
 /**
