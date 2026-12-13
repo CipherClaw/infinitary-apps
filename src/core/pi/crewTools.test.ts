@@ -964,6 +964,7 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
       "after_task",
       "when_quota_resets",
       "at_time",
+      "reason",
     ]);
     // Since v4.13 every field's rule rides its group's own description, the
     // level a Claude seat's client serves, and no field keeps one of its own.

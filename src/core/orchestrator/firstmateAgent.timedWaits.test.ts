@@ -73,11 +73,11 @@ describe("a time the first mate set reads in the captain's zone with its reason 
     );
     expect(row?.hold).toBe(words);
     const byKey = readTaskQueryText(text(await tools.get("tasks")?.execute("read", { key })));
-    expect(byKey[0]?.waiting).toBe(words);
+    expect(byKey[0]?.hold).toBe(words);
     const listed = readTaskQueryText(
       text(await tools.get("tasks")?.execute("list", { status: "active" })),
     );
-    expect(listed.find((entry) => entry.key === key)?.waiting).toBe(words);
+    expect(listed.find((entry) => entry.key === key)?.hold).toBe(words);
     f.session.emitTurnEnd("Held.");
     f.session.resolveNextPrompt();
     await tick();
@@ -115,7 +115,7 @@ describe("a time the first mate set reads in the captain's zone with its reason 
     const byKey = readTaskQueryText(
       text(await tools.get("tasks")?.execute("read", { key: queued?.key })),
     );
-    expect(byKey[0]?.waiting).toBe(`Waiting for its start time · since Dec 11, 8:00 PM; ${words}`);
+    expect(byKey[0]?.hold).toBe(words);
     f.session.emitTurnEnd("Queued.");
     f.session.resolveNextPrompt();
     await tick();
