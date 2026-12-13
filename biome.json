@@ -645,6 +645,7 @@
         "!src/core/workspace/workingBranchDispatch.test.ts",
         "!src/core/workspace/workingBranchSetting.test.ts",
         "!src/core/orchestrator/workingBranchRange.test.ts",
+        "!src/core/orchestrator/openRequestBase.test.ts",
         "!src/core/orchestrator/taskInto.test.ts",
         "!src/core/orchestrator/taskOwnBranch.test.ts",
         "!src/core/orchestrator/taskOwnBranch.resolver.test.ts",
