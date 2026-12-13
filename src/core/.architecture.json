@@ -2086,7 +2086,7 @@
     {
       "from": "storage",
       "to": "recordReads",
-      "why": "hands it Settings → Usage's reads"
+      "why": "hands it Settings → Usage's reads and the cost limit row's count"
     },
     {
       "from": "storage",

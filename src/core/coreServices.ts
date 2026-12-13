@@ -214,8 +214,8 @@ export type CoreServices = {
   };
   /** Settings → Intelligence's cost limit row: the app's own limit and what it would have asked about (docs/usage.md). */
   costLimit: {
-    view: () => AppCostLimitView;
-    set: (limit: CostLimit) => AppCostLimitView;
+    view: () => Promise<AppCostLimitView>;
+    set: (limit: CostLimit) => Promise<AppCostLimitView>;
   };
   /** The mediated fetch seam for plugin frames; serves no grant yet (D6). */
   pluginFetch: MediatedFetch;
