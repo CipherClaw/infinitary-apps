@@ -158,6 +158,18 @@ function timeOf(at: number): string {
   return formatTime(at, { hour: "2-digit", minute: "2-digit" });
 }
 
+/**
+ * A line's time trails its words inside their span, so it wraps with them; it takes no
+ * selection, so words copied from the line never end glued to its time (#494).
+ */
+const TIME_STYLE = {
+  fontFamily: "var(--font-mono)",
+  fontSize: "var(--text-xs)",
+  marginInlineStart: 6,
+  whiteSpace: "nowrap",
+  userSelect: "none",
+} as const;
+
 /** Chat's speech bubble (Lucide's message-square). */
 const chatIcon = (
   <svg
@@ -870,16 +882,7 @@ function EndedLine({ card }: { card: Pick<Card, "id" | "ended" | "lifecycleId" |
       >
         <span style={{ alignSelf: "stretch", overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
           {card.ended.line}
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--text-xs)",
-              marginInlineStart: 6,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {timeOf(card.ended.at)}
-          </span>
+          <span style={TIME_STYLE}>{timeOf(card.ended.at)}</span>
         </span>
         <Button
           size="sm"
@@ -1290,17 +1293,7 @@ function Message({ message }: { message: CardMessage }) {
         {/* Line breaks kept: a multi-line reply reads the way it was typed. */}
         <span style={{ alignSelf: "stretch", overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
           <LinkedText text={shownText(message)} />
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-              marginInlineStart: 6,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {timeOf(message.at)}
-          </span>
+          <span style={{ ...TIME_STYLE, color: "var(--fg-3)" }}>{timeOf(message.at)}</span>
         </span>
         {message.contributor || message.clarification ? (
           <span
