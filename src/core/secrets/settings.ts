@@ -12,6 +12,7 @@ import {
   SECRET_COPY_WORDS,
   SECRET_QUESTION_WORDS,
   SECRET_ROWS_WORDS,
+  SECRET_USE_CARD,
   SECRETS_CREW_OFF_WORDS,
   SECRETS_WORDS,
   type SecretAction,
@@ -190,7 +191,8 @@ export { newReference } from "./references";
  * Trusted Settings/controller facade. It shares the protected owner and coordinator with
  * brokered consumers; no plaintext getter, approval proof or broker result crosses its view.
  * Agent commands receive only commandFor's metadata/receipt methods, never this controller.
- * Offers are process-local and single-use: a persisted host card after restart grants nothing.
+ * Offers are process-local and single-use: a persisted host card after restart grants nothing,
+ * and the use and code cards an earlier run left come down as Secrets starts (`endEarlierCards`).
  * Asks to keep a secret, their cards and their Keep are `SecretAsks`' (`askToKeep.ts`);
  * app services' brokers and hidden entries are `SecretAppServices`' (`appServices.ts`),
  * uses on a computer that runs work are `SecretUsesElsewhere`' (`elsewhere.ts`),
@@ -477,6 +479,22 @@ export class SecretsSettings {
     const owner = await this.ready().catch(() => undefined);
     if (owner && owner.protected.availability !== "available" && this.owner === owner)
       this.owner = undefined;
+  }
+
+  /**
+   * Takes down the use cards and code cards an earlier run of Infinitary
+   * left on the stack (docs/secrets.md, "Saved decisions" and "Signed
+   * removals"): their answers were passes only that run held, so a press
+   * would close the card as chosen while nothing ran or saved. A waiting
+   * ask's card comes back with a new pass instead (`resumeAsks`), and a
+   * bring's card ends with its bring (`SecretBrings.resume`).
+   */
+  endEarlierCards(cards: Iterable<string>): void {
+    for (const card of cards) {
+      this.enrollments.endEarlier(card);
+      if (card.startsWith(SECRET_USE_CARD) && !this.offering(cardGroupOf(card)))
+        this.options.withdraw(card, NO_LONGER_WAITING);
+    }
   }
 
   /**
