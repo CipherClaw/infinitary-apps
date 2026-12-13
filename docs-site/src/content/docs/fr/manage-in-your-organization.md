@@ -57,7 +57,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "b094e23cbe728d2f"
+    "906c4068edf75cdb"
 title: Gérer Infinitary dans votre organisation
 description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
 ---
@@ -573,6 +573,7 @@ Un modèle sur l’un d’eux répond à deux stratégies, celle de cette page e
 
 - **Claude Code** lit ses réglages gérés dans chaque session : ses règles `deny` et `ask`, ses hooks, son bac à sable, ses listes de serveurs MCP, les règles `autoMode` de son mode auto et les modes de permission qu’il accepte.
   Infinitary ne lui demande qu’un mode que ces réglages autorisent : le contournement des permissions quand il est autorisé, sinon le mode auto, sinon le mode qui demande d’abord, où chaque action autre qu’une lecture ou une modification dans la copie du projet propre à l’équipier attend le oui de la personne sur une carte.
+  Les réglages gérés par serveur peuvent n’atteindre Claude Code qu’après son démarrage : quand ils désactivent le contournement des permissions, le Claude Code d’un équipier passe au mode qu’ils autorisent et l’équipier continue de travailler.
   Une action que Claude Code retient pour une personne ne s’exécute qu’après le oui de la personne sur une carte.
   Quand votre stratégie Claude Code impose le mode auto, le propre relecteur de Claude décide de chaque action, avec vos règles `autoReview` qui lui sont passées comme son réglage `autoMode`, et le relecteur d’Infinitary n’est pas sollicité en plus, si bien que deux revues ne s’empilent jamais.
   Réglages → **Général** nomme une stratégie Claude Code qui désactive le contournement des permissions, et indique dans quel mode travaillent les équipiers Claude.
