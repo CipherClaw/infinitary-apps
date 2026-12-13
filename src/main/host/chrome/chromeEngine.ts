@@ -33,16 +33,21 @@ import { browserNames } from "./findChrome";
  */
 
 /**
- * The oldest Chrome or Edge the engine drives on each platform. Everywhere
- * it is the version whose page draws a dropdown's list itself (`appearance:
- * base-select`), which the captain's view needs, since Chrome's own list is
- * never in the page's pictures. On a Mac it is the first version that draws
- * a window created minimized, as every task browser's window is: an older one
- * runs the page but answers no screenshot and streams no frame, so the
- * captain's view stays black and the crewmate sees nothing.
+ * The oldest Chrome or Edge the engine drives: the version whose page draws a
+ * dropdown's list itself (`appearance: base-select`), which the captain's
+ * view needs, since Chrome's own list is never in the page's pictures.
  */
+const MIN_CHROME_MAJOR = 135;
+/**
+ * The oldest Chrome or Edge the engine drives on a Mac: the first version that
+ * draws a window created minimized, as every task browser's window is. An
+ * older one runs the page but answers no screenshot and streams no frame, so
+ * the captain's view stays black and the crewmate sees nothing.
+ */
+const MIN_MAC_CHROME_MAJOR = 156;
+
 function minimumChromeMajor(platform: NodeJS.Platform): number {
-  return platform === "darwin" ? 156 : 135;
+  return platform === "darwin" ? MIN_MAC_CHROME_MAJOR : MIN_CHROME_MAJOR;
 }
 
 /** Whether the engine refuses a Chrome or Edge of `product` on `platform`, as too old or unreadable. */
