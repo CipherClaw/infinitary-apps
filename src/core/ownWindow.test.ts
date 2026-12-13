@@ -117,10 +117,17 @@ describe("this computer's window, as a first mate a command started asks it", ()
         const { own, sent } = firstMate();
         own.here(connection(["window-panel-capture"]).viewer);
         const asked = own.capturePanel(panel);
+        let settled = false;
+        asked.then(
+          () => (settled = true),
+          () => (settled = true),
+        );
         const ended = expect(asked).rejects.toThrow(
           "Infinitary's window on this computer gave no answer within 30 seconds",
         );
-        await vi.advanceTimersByTimeAsync(PANEL_CAPTURE_ANSWER_MS);
+        await vi.advanceTimersByTimeAsync(PANEL_CAPTURE_ANSWER_MS - 1);
+        expect(settled).toBe(false);
+        await vi.advanceTimersByTimeAsync(1);
         await ended;
         // Its answer arriving after that changes nothing.
         own.answer(sent[0]?.id ?? "", { kind: "capture-panel", picture: "no-panel" });
