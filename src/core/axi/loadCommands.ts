@@ -126,6 +126,7 @@ export function loadAxi(
       const read = answered(
         await connection.call("load", "load.read", {}),
       ) as Partial<LoadSnapshot>;
+      // i18n-exempt: command help served to a model in English
       return `${encode(read)}\n${encode({ help: [...(read.runs ?? []).flatMap(programEnded), `Use ${LOAD_COMMAND} run --processors <number> --memory-mib <number> -- <program> [arguments]`, "The caller declares the whole run's needs, including processes it starts outside its tree.", `Use ${LOAD_COMMAND} cancel <id> to stop one of this task's runs, waiting or running, or one of its background jobs whose start named this command, by that id; never stop a run by its command text or a process number.`] })}\n`;
     },
     commands: {
