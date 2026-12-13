@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { handOverWork } from "../../src/core/homeMove/handOver";
+import { handOverWork, madeSinceOf } from "../../src/core/homeMove/handOver";
 import { HandOverJournal, type HandOverStep } from "../../src/core/homeMove/handOverJournal";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -89,6 +89,20 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   mkdirSync(join(taskFolder, "evidence"), { recursive: true });
   writeFileSync(join(taskFolder, "evidence", "after.png"), "png bytes");
   writeJson(join(taskFolder, "state.json"), { account: "svc-claude" });
+  // Its outbox: the old home kept events 1 and 2 for good, and a write left event 3 twice.
+  const event = (seq: number, value: object) =>
+    `${JSON.stringify({ seq, at: 1_000 + seq, event: value })}\n`;
+  writeFileSync(
+    join(taskFolder, "outbox.jsonl"),
+    [
+      event(1, { type: "request_started" }),
+      event(2, { type: "turn_closed", text: "Pushed the fix." }),
+      event(3, { type: "request_started" }),
+      event(3, { type: "request_started" }),
+      event(4, { type: "turn_closed", text: "Stopped for the hand-over." }),
+    ].join(""),
+  );
+  writeJson(join(homeData, "crewmates", "t1", "placed", "state.json"), { kept: 2, ended: 2 });
 
   // The same Claude login on both sides, and a Codex account only the service holds.
   writeJson(join(workDir, "accounts", "registry.json"), {
@@ -138,7 +152,7 @@ export async function handOver(
   beforeStep?: (index: number, step: HandOverStep) => void,
   save: (steps: readonly HandOverStep[]) => void = () => {},
 ) {
-  const journal = new HandOverJournal([], save, beforeStep);
+  const journal = new HandOverJournal([], save, madeSinceOf(at.homeData, MOVE), beforeStep);
   const lines: string[] = [];
   const result = await handOverWork({
     workDir: at.workDir,

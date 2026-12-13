@@ -9,7 +9,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { dirname } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { z } from "zod";
 
 /**
@@ -48,6 +48,8 @@ export class HandOverJournal {
   constructor(
     readonly steps: HandOverStep[],
     private readonly save: (steps: readonly HandOverStep[]) => void,
+    /** Where an undo keeps what was made again at a path it puts back (`undoHandOver`). */
+    private readonly aside: string,
     private readonly beforeStep?: (index: number, step: HandOverStep) => void,
   ) {}
 
@@ -64,7 +66,7 @@ export class HandOverJournal {
 
   /** Takes back every step since `mark`, as one piece of the hand-over falling back, and forgets them. */
   undoSince(mark: number, log: (line: string) => void): void {
-    undoHandOver(this.steps.slice(mark), log);
+    undoHandOver(this.steps.slice(mark), this.aside, log, mark);
     this.steps.splice(mark);
     this.save(this.steps);
   }
@@ -121,15 +123,27 @@ export class HandOverJournal {
 }
 
 /**
- * Takes back every step, newest first. A rename whose `to` is gone or whose
- * `from` is taken again is left as it is: the first means it never happened,
- * and the second is never written over.
+ * Takes back every step, newest first. A rename whose `to` is gone never
+ * happened. One whose `from` was made again since goes back all the same:
+ * what was made there moves into `aside` first, under the step's number, so
+ * nothing is written over or left where the undo removes the placed record.
+ * `first` is the number of the first of `steps` in its journal.
  */
-export function undoHandOver(steps: readonly HandOverStep[], log: (line: string) => void): void {
-  for (const step of [...steps].reverse()) {
+export function undoHandOver(
+  steps: readonly HandOverStep[],
+  aside: string,
+  log: (line: string) => void,
+  first = 0,
+): void {
+  for (const [index, step] of [...steps.entries()].reverse()) {
     try {
       if (step.kind === "rename") {
-        if (!existsSync(step.to) || existsSync(step.from)) continue;
+        if (!existsSync(step.to)) continue;
+        if (existsSync(step.from)) {
+          const made = join(aside, `${first + index}-${basename(step.from)}`);
+          mkdirSync(aside, { recursive: true, mode: 0o700 });
+          renameSync(step.from, made);
+        }
         mkdirSync(dirname(step.from), { recursive: true, mode: 0o700 });
         renameSync(step.to, step.from);
       } else if (step.kind === "write") {

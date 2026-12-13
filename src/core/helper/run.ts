@@ -115,6 +115,7 @@ import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
 import type { Conversations } from "./conversations";
 import { configureComputerGit, holdsForgeSignIn } from "./forges";
+import { HandOverEnd } from "./handOverEnd";
 import { homePlace, workKindsOf } from "./homePlace";
 import { homeDialAddress } from "./join";
 import { FolderBusyError, folderHolder, lockFolder } from "./lock";
@@ -151,11 +152,6 @@ const MANAGED_POLICY = contractChange("managed-policy");
  * (docs/devices.md, "The work already there").
  */
 const HAND_OVER_SAVE_MS = 2 * 60 * 1000;
-/**
- * How long a run that handed its work over stays to answer the old home
- * again, should its answer to the arrive be lost, before it ends anyway.
- */
-const HAND_OVER_LINGER_MS = 10 * 60 * 1000;
 // i18n-exempt: refused to the old home, which logs it
 const HANDED_OVER_WORDS = "This computer's work went to the first mate that runs on it now.";
 /**
@@ -417,8 +413,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // Its work was handed to the first mate arriving here (docs/devices.md,
   // "The work already there"): nothing it handed over loads again here.
   let handedOver = false;
-  // ...and the first mate started on it: this run ends once the old home lets go.
-  let handOverEnding = false;
+  // ...and once the first mate started on it, when this run ends.
+  const handOverEnd = new HandOverEnd({
+    workDir: dataDir,
+    inReach: () => link.state().contact === "in-reach",
+    end: () => void end("stopped"),
+  });
   const signingIn = (): Promise<HeldSignIns> => {
     // A stop closes only what loaded before it; loaded after, the sign-ins
     // would write their folders back after the stop let go, even after a
@@ -755,20 +755,14 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       );
   }
   /**
-   * The first mate started on the work this run handed over: it ends once
-   * the old home, which heard the arrive, lets go of it, or at the latest
-   * after `HAND_OVER_LINGER_MS`, removing nothing; with its grant set aside,
-   * its background start does not start it again.
+   * The first mate started on the work this run handed over: it ends as
+   * `HandOverEnd` says, removing nothing; with its grant set aside, its
+   * background start does not start it again.
    */
   function endHandedOver(): void {
     handedOver = true;
-    handOverEnding = true;
     say(helperWords.handedOver);
-    if (link.state().contact !== "in-reach") {
-      void end("stopped");
-      return;
-    }
-    setTimeout(() => void end("stopped"), HAND_OVER_LINGER_MS).unref?.();
+    handOverEnd.finished();
   }
   const automaticStartup = readAutomaticStartup(dataDir);
   const findHome = options.findHome;
@@ -980,7 +974,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       // A run that handed its work over is no device of any home: the old
       // home dropping it, or the new one not knowing it, removes nothing here.
       if (handedOver) {
-        if (handOverEnding && (state.removed || state.contact !== "in-reach")) void end("stopped");
+        if (state.removed || state.contact !== "in-reach") handOverEnd.letGo();
         return;
       }
       if (state.removed) {
@@ -1046,7 +1040,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         say(helperWords.noNewWork(place, name));
     },
   });
-  loadOwnWork();
+  // A hand-over a restart cut short is taken back before anything loads, or
+  // holds this run's own work while the first mate may run on it.
+  if (homeMove.holdsHandOver()) handedOver = true;
+  else loadOwnWork();
   // The captain's Take over, asked by this computer's window once confirmed
   // (docs/devices.md, "Taking over"): only while the home is out of reach.
   takeOver = new TakeOverHere({
@@ -1061,7 +1058,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     homeNumber: () => joinedHome.homeNumber(),
     inReach: () => link.state().contact === "in-reach",
     firstMateHere: () => homeMove.firstMateRunning(),
-    arrive: (order) => homeMove.takeOver(order),
+    arrive: (order) => handOverEnd.takeOver(() => homeMove.takeOver(order)),
     filesOf: (move) => homeMove.filesOf(move),
     recover: (move, signal) => homeMove.recover(move, signal),
     copies: {
@@ -1069,8 +1066,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       ask: (deviceId, channel, args) => peers.ask(deviceId, channel, args),
     },
     started: (addresses, homeNumber) => {
-      // Its work went to the first mate, so nothing here dials it.
-      if (handedOver) return;
+      // Its work went to the first mate, so nothing here dials it, and the
+      // run ends once the takeover's answer, written next, is on disk.
+      if (handedOver) {
+        handOverEnd.takeOverStarted();
+        return;
+      }
       // This computer's own work dials the first mate here from now on, in
       // this run and the next.
       const [first] = addresses;

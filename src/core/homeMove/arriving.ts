@@ -52,7 +52,7 @@ import type { SecretCustody } from "../secrets/custody";
 import { keepHalf, readStandbyLock } from "../standby/lock";
 import { makeLock } from "../standby/sealedSecrets";
 import { git } from "../workspace/git";
-import { finishHandOver, HANDED_OVER_FILE, handOverWork } from "./handOver";
+import { finishHandOver, HANDED_OVER_FILE, handOverWork, madeSinceOf } from "./handOver";
 import { HandOverJournal, type HandOverStep, undoHandOver } from "./handOverJournal";
 import {
   type ManifestReader,
@@ -487,7 +487,12 @@ export class IncomingHomeMove {
     state.handOver = { steps: [] };
     keep();
     await host.stop();
-    const journal = new HandOverJournal(state.handOver.steps, keep, host.beforeStep);
+    const journal = new HandOverJournal(
+      state.handOver.steps,
+      keep,
+      madeSinceOf(this.options.homeData, move),
+      host.beforeStep,
+    );
     const handed = await handOverWork({
       workDir: host.workDir,
       homeData: this.options.homeData,
@@ -520,6 +525,50 @@ export class IncomingHomeMove {
       this.options.log(`could not finish handing this computer's work over: ${String(caught)}`);
     }
     host.finished();
+  }
+
+  /**
+   * At the service's start, before it loads any work of its own: a
+   * hand-over a restart cut short is taken back, unless the first mate may
+   * already run on it (`starting`), which holds the service's own work until
+   * the move settles (`settleStarting`, then `arrived` or `undo`). Answers
+   * whether it holds.
+   */
+  holdsHandOver(): boolean {
+    let names: string[];
+    try {
+      names = readdirSync(this.options.arrivingDir);
+    } catch {
+      return false;
+    }
+    let holds = false;
+    for (const move of names) {
+      const dir = this.dirOf(move);
+      const arrivingFile = join(dir, ARRIVING_FILE);
+      if (existsSync(join(dir, ARRIVED_FILE)) || !existsSync(arrivingFile)) continue;
+      let state: Arriving;
+      try {
+        state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
+      } catch {
+        continue;
+      }
+      if (!state.handOver) continue;
+      if (state.starting) {
+        holds = true;
+        continue;
+      }
+      // The rest of the arrive waits for the old home's next ask, which undoes it.
+      undoHandOver(
+        state.handOver.steps,
+        madeSinceOf(this.options.homeData, move),
+        this.options.log,
+      );
+      delete state.handOver;
+      writePrivate(arrivingFile, `${JSON.stringify(state)}\n`);
+      // i18n-exempt: a line of the work log, never shown
+      this.options.log(`took back a hand-over a restart cut short: ${move}`);
+    }
+    return holds;
   }
 
   /** Whether a move here handed this computer's work over, finishing what a restart cut short; the service then ends. */
@@ -692,7 +741,7 @@ export class IncomingHomeMove {
     // The hand-over moved files into the placed record's folders: they go
     // back before what was placed is removed.
     if (state.handOver) {
-      undoHandOver(state.handOver.steps, this.options.log);
+      undoHandOver(state.handOver.steps, madeSinceOf(homeData, move), this.options.log);
       this.options.handOver?.resume();
     }
     if (state.aside) {

@@ -1621,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ konnte Infinitary nicht starten: FUSE hat dort seine Grenze an Mounts erreicht (mount_max).";
 "devicesMountLimitNext" = "Starte %1$@ neu, damit seine alten Mounts verschwinden, und füg ihn dann noch einmal hinzu.";
 "devicesMoveCheckAddress" = "Prüfen";
-"devicesMoveDestinationSsh" = "%1$@ verwendet jetzt SSH. Nach dem Umzug verbinden sich die vorhandenen Aufgaben lokal, ohne diese SSH-Verbindung.";
+"devicesMoveDestinationSsh" = "%1$@ verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.";
 "devicesMoveGiveAddress" = "Andere Adresse eingeben";
 "devicesMoveGivenAddressReached" = "%2$@ hat unter %1$@ geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.";
 "devicesMoveListed" = "Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$@ zu kopieren: bisher %2$@ gefunden.";

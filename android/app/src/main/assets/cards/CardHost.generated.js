@@ -58960,33 +58960,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `يستخدم ${computer} اتصال SSH الآن. بعد النقل، ستتصل مهامه الحالية محليًا من دون اتصال SSH هذا.`;
+        return `يستخدم ${computer} اتصال SSH الآن. بعد النقل، يتولى نائب القبطان هناك عمله ولا يحتاج إلى اتصال SSH به.`;
       case "de":
-        return `${computer} verwendet jetzt SSH. Nach dem Umzug verbinden sich die vorhandenen Aufgaben lokal, ohne diese SSH-Verbindung.`;
+        return `${computer} verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.`;
       case "es":
-        return `${computer} usa SSH ahora. Después de la mudanza, sus tareas existentes se conectarán localmente sin esa conexión SSH.`;
+        return `${computer} usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.`;
       case "fr":
-        return `${computer} utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.`;
+        return `${computer} utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.`;
       case "ja":
-        return `現在、${computer} は SSH を使用しています。移動後、既存のタスクはこの SSH 接続を使わず、ローカルで接続します。`;
+        return `現在、${computer} は SSH を使用しています。移動後は、そこで動く一等航海士がその作業を引き継ぎ、SSH 接続は不要になります。`;
       case "ko":
-        return `지금은 ${computer}에서 SSH를 사용해요. 이동 후에는 기존 작업이 이 SSH 연결 없이 로컬에서 연결돼요.`;
+        return `지금은 ${computer}에서 SSH를 사용해요. 이동 후에는 그곳의 일등항해사가 작업을 이어받아 SSH 연결이 필요 없어요.`;
       case "pt-BR":
-        return `${computer} usa SSH agora. Depois da mudança, as tarefas existentes se conectarão localmente, sem essa conexão SSH.`;
+        return `${computer} usa SSH agora. Depois da mudança, o imediato de lá assume o trabalho dele e não precisa mais de uma conexão SSH com ele.`;
       case "ru":
-        return `Сейчас ${computer} использует SSH. После переноса существующие задачи будут подключаться локально, без этого SSH-соединения.`;
+        return `Сейчас ${computer} использует SSH. После переноса старпом там берёт его работу на себя, и SSH-соединение с ним больше не нужно.`;
       case "vi":
-        return `Hiện ${computer} dùng SSH. Sau khi chuyển, các tác vụ hiện có sẽ kết nối ngay trên máy mà không cần kết nối SSH này.`;
+        return `Hiện ${computer} dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.`;
       case "zh-Hans":
-        return `${computer} 目前使用 SSH。迁移后，已有任务会在本机连接，不再使用这条 SSH 连接。`;
+        return `${computer} 目前使用 SSH。迁移后，那里的大副会接管它的工作，不再需要到它的 SSH 连接。`;
       case "zh-Hant":
-        return `${computer} 目前使用 SSH。移動後，現有任務會在本機連線，不再使用這條 SSH 連線。`;
+        return `${computer} 目前使用 SSH。移動後，那裡的大副會接手它的工作，不再需要連到它的 SSH 連線。`;
       case "en-XA":
-        return `[${computer} ûšéš ŠŠĤ ñöŵ. Åƒţéŕ ţĥé ɱöṽé, îţš éẋîšţîñĝ ţášķš çöññéçţ ļöçáļļý ŵîţĥöûţ ţĥáţ ŠŠĤ çöññéçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${computer} ûšéš ŠŠĤ ñöŵ. Åƒţéŕ ţĥé ɱöṽé, ţĥé ƒîŕšţ ɱáţé ţĥéŕé ţáķéš öṽéŕ îţš ŵöŕķ áñð ñééðš ñö ŠŠĤ çöññéçţîöñ ţö îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${computer}‮ uses SSH now. After the move, its existing tasks connect locally without that SSH connection.‬`;
+        return `${computer}‮ uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.‬`;
     }
-    return `${computer} uses SSH now. After the move, its existing tasks connect locally without that SSH connection.`;
+    return `${computer} uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.`;
   }
   function devicesMoveGiveAddress() {
     switch (currentLanguage()) {

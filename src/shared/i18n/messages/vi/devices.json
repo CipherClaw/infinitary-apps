@@ -173,7 +173,7 @@
   "devicesMountLimit": "{device} không thể khởi chạy Infinitary: FUSE trên máy đó đã chạm giới hạn số điểm gắn kết (mount_max).",
   "devicesMountLimitNext": "Hãy khởi động lại {device} để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.",
   "devicesMoveCheckAddress": "Kiểm tra",
-  "devicesMoveDestinationSsh": "Hiện {computer} dùng SSH. Sau khi chuyển, các tác vụ hiện có sẽ kết nối ngay trên máy mà không cần kết nối SSH này.",
+  "devicesMoveDestinationSsh": "Hiện {computer} dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.",
   "devicesMoveGiveAddress": "Nhập địa chỉ khác",
   "devicesMoveGivenAddressReached": "{name} đã phản hồi tại {address}. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.",
   "devicesMoveListed": "Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang {computer}: đến giờ đã tìm thấy {count}.",

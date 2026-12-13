@@ -8,7 +8,11 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HomeMoveOrderChannel, HomeMoveProgress } from "@shared/homeMove";
 import { vi } from "vitest";
-import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../../src/core/homeMove/arriving";
+import {
+  type HandOverHost,
+  HOME_ARRIVING_DIR,
+  IncomingHomeMove,
+} from "../../src/core/homeMove/arriving";
 import {
   type HomeHandOver,
   OutgoingHomeMove,
@@ -83,6 +87,8 @@ export function destination(
   startHome?: (signal?: AbortSignal) => Promise<boolean>,
   free: () => number = () => ROOMY,
   remoteAccessSignal?: () => AbortSignal,
+  /** The work service whose work the arrive hands over, given the destination's data folder. */
+  handOver?: (homeData: string) => HandOverHost,
 ) {
   const root = scratchDir("infinitary-home-move-new-");
   const homeData = join(root, "data");
@@ -107,6 +113,7 @@ export function destination(
           started.push(homeData);
           return true;
         }),
+      ...(handOver ? { handOver: handOver(homeData) } : {}),
       log: () => {},
     });
   return { root, homeData, homeDir, incoming: incomingAt(), incomingAt, started } as {

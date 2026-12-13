@@ -176,7 +176,7 @@
   "devicesMountLimit": "{device} could not start Infinitary: FUSE there reached its limit on mounts (mount_max).",
   "devicesMountLimitNext": "Restart {device} to clear its old mounts, then add it again.",
   "devicesMoveCheckAddress": "Check",
-  "devicesMoveDestinationSsh": "{computer} uses SSH now. After the move, its existing tasks connect locally without that SSH connection.",
+  "devicesMoveDestinationSsh": "{computer} uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.",
   "devicesMoveGiveAddress": "Give another address",
   "devicesMoveGivenAddressReached": "{name} answered at {address}. Your devices will try this address first after the move.",
   "devicesMoveListed": "Listing the files of your first mate's record to copy to {computer}: {count} found so far.",

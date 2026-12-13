@@ -1215,6 +1215,22 @@ export class TaskMoves {
   }
 
   /**
+   * A task whose conversation the work service on this computer ran
+   * reopened here from its own file (docs/devices.md, "The work already
+   * there"): its crewmate is told once that its task folders moved, and,
+   * when a turn was under way, that it stopped there and to carry on.
+   */
+  private tellHandedOver(taskId: string, running: boolean): void {
+    const record = this.options.tasks.get(taskId);
+    const move = record?.shape?.computer_move;
+    if (!record) return;
+    this.options.inbox.enqueueSteerOnce(record.id, {
+      facts: { kind: "work-handed-over", running },
+      once: `work-handed-over:${move?.at ?? record.id}`,
+    });
+  }
+
+  /**
    * Whether a waiting move off a computer in reach that answers nothing - it
    * refuses its roster read, or has caught up for no answer past
    * `ANSWER_BOUND` - stops here rather than packing there. That computer is
@@ -1515,11 +1531,12 @@ export class TaskMoves {
       if (this.computerMoving.has(taskId) || this.host.disposed()) return;
       this.computerMoving.add(taskId);
     }
+    const before = this.options.tasks.get(taskId);
+    // A copy a work service handed over is the one its dependencies were installed in.
+    const joined = before?.shape?.computer_move?.joined === true;
     try {
       const resumed = this.host.runtime(taskId) ?? (await this.host.resumeTask(taskId));
       const machine = this.host.machineOf(taskId);
-      // A copy a work service handed over is the one its dependencies were installed in.
-      const joined = this.options.tasks.get(taskId)?.shape?.computer_move?.joined === true;
       const installing = joined
         ? undefined
         : machine !== LOCAL_MACHINE_ID
@@ -1544,12 +1561,24 @@ export class TaskMoves {
         const { preparing: _done, ...rest } = prepared;
         this.options.tasks.placement.setComputerMove(taskId, rest);
       }
+      if (joined && before?.shape?.computer_move?.restartFrom === undefined)
+        this.tellHandedOver(taskId, before.activity === "running");
     } catch (caught) {
       // Its record names the destination: the next tick reopens it there,
       // and a wait for a model, or for that computer's update, already said
       // why once.
       if (caught instanceof ModelWaitError) return;
       if (computerBehind(caught) && this.host.waitsForUpdate(taskId)) return;
+      // A handed-over conversation that cannot reopen here opens a new one
+      // on the next tick, told what changed (`restartFrom`).
+      const handed = this.options.tasks.get(taskId)?.shape?.computer_move;
+      if (handed?.joined && handed.restartFrom === undefined && before?.sessionFile) {
+        this.options.tasks.placement.setComputerMove(taskId, {
+          ...handed,
+          restartFrom: basename(before.sessionFile).replace(/\.jsonl$/, ""),
+        });
+        return;
+      }
       const problem = `it moved, but could not reopen yet: ${errorText(caught)}`;
       const move = this.options.tasks.get(taskId)?.shape?.computer_move;
       if (move && move.problem !== problem) {

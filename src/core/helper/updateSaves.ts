@@ -140,9 +140,11 @@ export class UpdateSaves<H extends SavedConversation> {
    * (docs/devices.md, "The work already there"): each conversation working
    * here stops where nothing is lost, as `saveForUpdate` stops it, and no
    * turn starts here again. Nothing waits for the home to take each end:
-   * the home that would is stopped for its move, and the record the arrive
-   * placed already holds what it had. A stop not over in `limitMs` is left
-   * to `close`, which cuts its turn.
+   * the home that would is stopped for its move. What the old home never
+   * kept for good, these ends included, stays in each task's outbox, which
+   * the hand-over carries into the task's record (`carryOutbox`), and the
+   * conversation reopens from its own file. A stop not over in `limitMs` is
+   * left to `close`, which cuts its turn.
    */
   async saveForHandOver(limitMs: number): Promise<void> {
     if (this.updateSave) clearTimeout(this.updateSave.timer);

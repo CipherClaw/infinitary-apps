@@ -7,6 +7,7 @@ import { claimLink } from "../../src/core/devices/dial";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { CoreEventBus } from "../../src/core/events";
+import { ForgeSignInStore } from "../../src/core/forge/signIns";
 import { HomeRoute } from "../../src/core/helper/route";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -20,6 +21,7 @@ import { forwardSocket } from "../helpers/socketForward";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { endCommands } from "./commandRun";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import { STUB_LOGIN, seedGitHubSignIn } from "./githubStub";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { appVersion, MACBOOK } from "./homeMoveFixtures";
@@ -93,6 +95,7 @@ test("existing work at the SSH destination of a home move", async () => {
     seedAccountRoot(dataDir);
     seedAccountStore(dataDir, CODEX_PROVIDER_ID, CODEX_ACCOUNT);
     seedAccountRegistry(dataDir, [codex]);
+    seedGitHubSignIn(dataDir);
     seedAccountRoot(oldDir);
     seedAccountStore(oldDir, CODEX_PROVIDER_ID, "acct-codex-old-home");
     seedAccountRegistry(oldDir, [{ ...codex, id: "acct-codex-old-home" }]);
@@ -141,6 +144,8 @@ test("existing work at the SSH destination of a home move", async () => {
             env: {
               INFINITARY_DEVICE_NAME: name,
               INFINITARY_CONNECTION_LOOPBACK_PORT: String(newPort),
+              // The handed-over GitHub sign-in is a stand-in key, so no read of it leaves this computer.
+              INFINITARY_GITHUB_API_URL: "http://127.0.0.1:9",
             },
           });
           return true;
@@ -209,6 +214,10 @@ test("existing work at the SSH destination of a home move", async () => {
         (account) => account.id,
       ),
     ).toContain(CODEX_ACCOUNT);
+    // So is its GitHub sign-in, and the service keeps none of its own.
+    const forge = new ForgeSignInStore(join(newDir, "forges")).read("github.com");
+    expect(forge === "unreadable" ? forge : forge?.login).toBe(STUB_LOGIN);
+    expect(new ForgeSignInStore(join(dataDir, "forges")).hosts()).toEqual([]);
     await openDevices(home.page);
     const map = home.page.locator("[data-device-topology]");
     await expect(map.locator('[data-device-select="this-mac"]')).toBeVisible();

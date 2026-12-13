@@ -179,7 +179,7 @@
   "devicesMountLimit": "{device} n’a pas pu lancer Infinitary : FUSE y a atteint sa limite de montages (mount_max).",
   "devicesMountLimitNext": "Redémarrez {device} pour retirer ses anciens montages, puis ajoutez-le de nouveau.",
   "devicesMoveCheckAddress": "Vérifier",
-  "devicesMoveDestinationSsh": "{computer} utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.",
+  "devicesMoveDestinationSsh": "{computer} utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.",
   "devicesMoveGiveAddress": "Indiquer une autre adresse",
   "devicesMoveGivenAddressReached": "{name} a répondu à l’adresse {address}. Après le transfert, vos appareils essaieront cette adresse en premier.",
   "devicesMoveListed": "Liste des fichiers de la fiche de votre second à copier sur {computer} : {count} trouvés pour l’instant.",

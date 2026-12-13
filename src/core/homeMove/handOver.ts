@@ -10,10 +10,13 @@ import { basename, dirname, join, relative, sep } from "node:path";
 import { said } from "@shared/i18n/said";
 import type { ComputerMove } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { placedEventRecordSchema } from "@shared/work";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
 import { readInstalled, writeInstalled } from "../helper/background";
+import { STANDBY_DIR } from "../standby/keeper";
 import { STANDBYS_FILE, standbysSchema } from "../standby/named";
+import { HOME_REACH, TAKE_OVER_ANSWER, TAKE_OVER_ASK } from "../standby/takeOver";
 import { openDatabase } from "../storage/db";
 import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
@@ -55,6 +58,11 @@ const KEPT_IN_WORK = new Set([
   // Its grant, which keeps its background start running, goes once the first mate started (`finishHandOver`).
   "home.json",
   "joined",
+  // A takeover's ask, its answer the window reads, and the copy it started from.
+  TAKE_OVER_ASK,
+  TAKE_OVER_ANSWER,
+  HOME_REACH,
+  STANDBY_DIR,
 ]);
 
 export type HandedOver = {
@@ -81,6 +89,11 @@ export type HandOverInput = {
 /** The move's folder of what the hand-over set aside, under `moved-away/<move>/`. */
 export function handedOverDir(homeData: string, move: string): string {
   return join(homeData, MOVED_AWAY_DIR, move, HANDED_OVER_DIR);
+}
+
+/** Where an undo of the hand-over keeps what was made again at a path it puts back (`undoHandOver`). */
+export function madeSinceOf(homeData: string, move: string): string {
+  return join(handedOverDir(homeData, move), "made-since");
 }
 
 function readJson(path: string): unknown {
@@ -145,6 +158,7 @@ export async function handOverWork(
       const own = join(homeData, "crewmates", id);
       const account = accountOf(folder);
       bringTaskFolders(folder, own, join(aside, "crewmates", id), journal);
+      carryOutbox(folder, join(own, "placed"), journal);
       // A conversation that keeps no git worktree works in its task folder's own `work`.
       let copy = join(workDir, "worktrees", id);
       const inFolder = join(folder, "work");
@@ -179,7 +193,9 @@ export async function handOverWork(
             by: "captain",
             at: (input.now ?? Date.now)(),
             phase: "retiring",
-            restartFrom: basename(sessionFile ?? record.sessionFile ?? "").replace(/\.jsonl$/, ""),
+            // Its conversation reopens here from its carried file
+            // (`TaskMoves.reopenMovedTask`), which holds the lane meanwhile.
+            preparing: true,
             joined: true,
           }
         : undefined;
@@ -207,6 +223,42 @@ export async function handOverWork(
   forgetDevice(homeData, deviceId);
   setWorkAside(workDir, homeData, move, clones, journal);
   return { accounts, forges, web, tasks, clones: [...clones] };
+}
+
+/** The events a task's conversation here made that its home never kept for good, carried into its record (`carryOutbox`). */
+export const HANDED_OVER_OUTBOX = "handed-over-outbox.jsonl";
+
+/**
+ * The events in the service's outbox for a task after the newest one the
+ * old home kept for good (`PlacedLedger.place`), such as those made after
+ * the old home stopped for its move, which no home will ask for again:
+ * kept beside the task's placed ledger in the record, each once and in
+ * order, while the conversation that made them reopens from its own file.
+ */
+function carryOutbox(folder: string, ledger: string, journal: HandOverJournal): void {
+  const file = join(folder, "outbox.jsonl");
+  if (!existsSync(file)) return;
+  const place = readJson(join(ledger, "state.json"));
+  const kept =
+    typeof place === "object" && place !== null && "kept" in place && typeof place.kept === "number"
+      ? place.kept
+      : 0;
+  let newest = 0;
+  const lines: string[] = [];
+  for (const line of readFileSync(file, "utf8").split("\n")) {
+    let value: unknown;
+    try {
+      value = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const record = placedEventRecordSchema.safeParse(value);
+    // A line a write left twice is read once, as `PlacedTasks.outbox` reads it.
+    if (!record.success || record.data.seq <= newest) continue;
+    newest = record.data.seq;
+    if (record.data.seq > kept) lines.push(line);
+  }
+  if (lines.length) journal.write(join(ledger, HANDED_OVER_OUTBOX), `${lines.join("\n")}\n`);
 }
 
 /** The clone in the work folder a worktree belongs to, by its path there, or null. */

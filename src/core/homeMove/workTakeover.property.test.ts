@@ -14,19 +14,21 @@ import { join, relative, sep } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CLAUDE, CODEX, handOver, world } from "../../../tests/helpers/workTakeoverWorld";
+import { CLAUDE, CODEX, handOver, MOVE, world } from "../../../tests/helpers/workTakeoverWorld";
+import { madeSinceOf } from "./handOver";
 import { HandOverJournal, handOverStepSchema, undoHandOver } from "./handOverJournal";
 import { handOverAccounts, handOverForges, REGISTRY_FILE } from "./handOverSignIns";
-import { RECORD_ROOTS } from "./record";
+import { MOVED_AWAY_DIR, RECORD_ROOTS, removePlaced, restoreAside, setAsideRecord } from "./record";
 
 /**
  * INF-13042 (INF-13035's approved plan, part 1). Two rules checked across
  * cases, with a fixed seed so every run tries the same ones:
  *
  * 1. Undo: a hand-over cut short at any step, or finished and then refused
- *    because the first mate did not start, is taken back from its journal
- *    alone, as a restart reads it from `arriving.json`, leaving every file of
- *    the work service and the first mate's stores as it was.
+ *    because the first mate did not start, is taken back by the arrive's own
+ *    undo from its journal alone, as a restart reads it from `arriving.json`,
+ *    leaving every file of the work service and the first mate's data folder
+ *    as it was before the arrive.
  * 2. No sign-in lost or doubled: after a hand-over each login appears once
  *    in the first mate's accounts, every account either side held keeps its
  *    folder somewhere, every id the service used names a row that is there,
@@ -60,23 +62,18 @@ const pick = <T>(next: () => number, items: readonly T[]): T =>
 
 /**
  * Every file, link and folder under `root`, with what each holds and its
- * mode. Two kinds of path are left out, each restored by something else:
- * git's object stores, where a hand-over only ever adds unreachable objects
- * that git's own cleanup removes, and the placed record's roots, which the
- * arrive's undo removes after the journal is taken back (`removePlaced`).
+ * mode, leaving out git's object stores, where a hand-over only ever adds
+ * unreachable objects that git's own cleanup removes, and an empty
+ * `moved-away` folder, which the arrive's set-aside makes and its undo
+ * leaves, hand-over or not.
  */
-function listing(root: string, homeData: string): string[] {
-  const record = new Set(
-    RECORD_ROOTS.flatMap((each) => {
-      const path = join(homeData, ...each.split("/"));
-      return [path, `${path}-wal`, `${path}-shm`, `${path}-journal`];
-    }),
-  );
+function listing(root: string): string[] {
   const lines: string[] = [];
   const walk = (dir: string) => {
     for (const name of readdirSync(dir).sort()) {
       const path = join(dir, name);
-      if (record.has(path) || path.endsWith(`${sep}.git${sep}objects`)) continue;
+      if (path.endsWith(`${sep}.git${sep}objects`)) continue;
+      if (name === MOVED_AWAY_DIR && readdirSync(path).length === 0) continue;
       const info = lstatSync(path);
       const at = relative(root, path);
       const mode = (info.mode & 0o777).toString(8);
@@ -94,22 +91,20 @@ function listing(root: string, homeData: string): string[] {
   return lines;
 }
 
-/** The placed record's roots, kept aside so each cut starts from the same record. */
-function keepRecord(homeData: string, kept: string): () => void {
-  const roots = RECORD_ROOTS.flatMap((each) => {
+/**
+ * The arrive as the hand-over finds it: the first mate's own record set
+ * aside under the move (`setAsideRecord`) and the arriving one placed, here
+ * a copy of the one set aside.
+ */
+function placeRecord(homeData: string): void {
+  const aside = setAsideRecord(homeData, MOVE);
+  for (const each of RECORD_ROOTS) {
     const path = join(homeData, ...each.split("/"));
-    return [path, `${path}-wal`, `${path}-shm`].filter((at) => existsSync(at));
-  });
-  for (const path of roots) cpSync(path, join(kept, relative(homeData, path)), { recursive: true });
-  return () => {
-    for (const each of RECORD_ROOTS) {
-      const path = join(homeData, ...each.split("/"));
-      for (const at of [path, `${path}-wal`, `${path}-shm`])
-        rmSync(at, { recursive: true, force: true });
+    for (const at of [path, `${path}-wal`, `${path}-shm`]) {
+      const kept = join(aside, relative(homeData, at));
+      if (existsSync(kept)) cpSync(kept, at, { recursive: true });
     }
-    for (const path of roots)
-      cpSync(join(kept, relative(homeData, path)), path, { recursive: true });
-  };
+  }
 }
 
 /** Each way a working copy is handed over: re-linked, packed and unpacked anew, or left on its clone. */
@@ -124,31 +119,33 @@ describe("a hand-over taken back", () => {
     "leaves every file as it was, cut short at any step or refused once done, with a copy $copy",
     async (way) => {
       const at = await world(way.world);
-      const before = listing(at.root, at.homeData);
-      const restoreRecord = keepRecord(at.homeData, scratchDir("infinitary-work-takeover-record-"));
+      const before = listing(at.root);
       const journalFile = join(scratchDir("infinitary-work-takeover-journal-"), "arriving.json");
       const save = (steps: readonly unknown[]) => writeFileSync(journalFile, JSON.stringify(steps));
-      /** Takes the hand-over back from what a restart reads, as `IncomingHomeMove.undo` does. */
+      /** The arrive's undo from what a restart reads, in `IncomingHomeMove.undo`'s order. */
       const undoFromFile = () => {
         const steps = z
           .array(handOverStepSchema)
           .parse(existsSync(journalFile) ? JSON.parse(readFileSync(journalFile, "utf8")) : []);
-        undoHandOver(steps, (line) => {
+        undoHandOver(steps, madeSinceOf(at.homeData, MOVE), (line) => {
           throw new Error(line);
         });
-        restoreRecord();
+        removePlaced(at.homeData);
+        restoreAside(at.homeData, MOVE);
         rmSync(journalFile, { force: true });
       };
 
       // Finished, then refused: the first mate did not start.
+      placeRecord(at.homeData);
       const done = await handOver(at, undefined, save);
       expect(done.result.tasks).toEqual([{ id: "t1", copy: way.copy }]);
       const total = done.journal.steps.length;
       undoFromFile();
-      expect(listing(at.root, at.homeData)).toEqual(before);
+      expect(listing(at.root)).toEqual(before);
 
       const cut = new Error("cut here");
       for (let step = 0; step < total; step++) {
+        placeRecord(at.homeData);
         await handOver(
           at,
           (index) => {
@@ -159,9 +156,10 @@ describe("a hand-over taken back", () => {
           if (caught !== cut) throw caught;
         });
         undoFromFile();
-        expect([step, listing(at.root, at.homeData)]).toEqual([step, before]);
+        expect([step, listing(at.root)]).toEqual([step, before]);
       }
       // Taken back each time, the hand-over still runs whole.
+      placeRecord(at.homeData);
       expect((await handOver(at)).result.tasks).toEqual([{ id: "t1", copy: way.copy }]);
     },
     TIMEOUT_MS,
@@ -265,7 +263,7 @@ describe("sign-ins handed over", () => {
             writeFileSync(join(dir, host, "sign-in.json"), dir);
           }
 
-        const journal = new HandOverJournal([], () => {});
+        const journal = new HandOverJournal([], () => {}, join(root, "made-since"));
         const ids = handOverAccounts(work, own, journal);
         handOverForges(join(root, "work", "forges"), join(root, "forges"), journal);
         const merged = existsSync(join(own, REGISTRY_FILE))

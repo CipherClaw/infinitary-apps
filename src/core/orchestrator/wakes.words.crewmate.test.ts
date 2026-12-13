@@ -298,6 +298,21 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         "Mac mini, which your task moved off while it was out of reach, is back. Its conversation there is closed, so it no longer runs your task. The working copy your task left there, if any, stays there. It held nothing that never merged beyond what your working copy started from. Keep working without restarting; this notice changes nothing else.",
     },
   ],
+  // INF-13042: the first mate arriving on the computer whose work service ran the task.
+  "work-handed-over": [
+    {
+      name: "reopened while idle",
+      wake: { facts: { kind: "work-handed-over", running: false } },
+      words:
+        "Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. Keep working without restarting; this notice changes nothing else.",
+    },
+    {
+      name: "reopened after its turn was stopped for the hand-over",
+      wake: { facts: { kind: "work-handed-over", running: true } },
+      words:
+        "Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped.",
+    },
+  ],
   "task-policies-changed": [
     {
       name: "with the guidance the new facts select",
