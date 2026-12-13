@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  arrange,
-  BRANCH,
-  HEAD,
-  TASK,
-} from "../../../tests/helpers/changePresentationsHarness";
+import { arrange, BRANCH, HEAD, TASK } from "../../../tests/helpers/changePresentationsHarness";
 import type { Forge } from "../forge";
 import { presentationMarkdownText } from "../forge/presentation";
 import { stageChangePresentation } from "../pi/changePresentation";
@@ -42,11 +37,12 @@ describe("a local story once the task's delivery moves where the project lives",
     const at = await arrange();
     await at.service.prepare(TASK, at.staged, ownLocal(at));
     await at.service.prepare(TASK, await restage(at), at.forge);
-    const elsewhere = await at.forge.attachments?.destination();
+    const host = await at.forge.attachments?.destination();
+    if (!host) throw new Error("The fixture's forge names its project.");
     const forge: Forge = {
       ...at.forge,
       attachments: undefined,
-      storyDestination: async () => ({ ...elsewhere!, projectId: 1 }),
+      storyDestination: async () => ({ ...host, projectId: 1 }),
     };
     await expect(at.service.prepare(TASK, await restage(at), forge)).rejects.toThrow(
       "Keep the story's original project",

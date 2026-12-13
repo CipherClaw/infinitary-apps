@@ -56,25 +56,26 @@ describe("a story kept for a local merge, after the task's delivery moves to a p
       },
     });
     // The saved story's own words, as a crewmate passes them again.
-    const {
-      taskId: _task,
-      revision: _revision,
-      destination: _where,
-      version: _version,
-      assets: _assets,
-      pictures: _pictures,
-      ...words
-    } = storyFixture();
+    const story = storyFixture();
     const stage = () =>
       stageChangePresentation(
         {
-          ...words,
-          views: [],
           title: "fix: keep the meter's reading",
           base,
           head,
           publishable: true,
+          why: story.why,
+          whatChanged: story.whatChanged,
+          before: story.before,
+          after: story.after,
+          ...(story.noPicture ? { noPicture: story.noPicture } : {}),
           checked: [{ check: "Meter", result: "It keeps its reading after a restart." }],
+          verification: story.verification,
+          risk: story.risk,
+          requiredActions: [],
+          unfinished: [],
+          views: [],
+          projectText: "",
         },
         { taskId: "ab12cd34", worktree: repo.path, dir: at.paths },
       );
