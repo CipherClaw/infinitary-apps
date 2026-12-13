@@ -425,6 +425,39 @@ describe("local direct unit reach", () => {
     }
   });
 
+  // docs/testing.md, "What a task branch requests": the owners split out of TaskDeliveries
+  // keep the tests their code selected while it lived there.
+  it("keeps the delivery records' readers selected for the owners split out of them", () => {
+    const read = [
+      "src/core/core.capture.test.ts",
+      "src/core/forge/providers/bitbucket/workflows.test.ts",
+      "src/core/forge/providers/github/runChecks.test.ts",
+      "src/core/forge/providers/github/runDiagnosis.test.ts",
+      "src/core/orchestrator/changeCutover.test.ts",
+      "src/core/orchestrator/changePresentations.files.test.ts",
+      "src/core/orchestrator/changePresentations.part.test.ts",
+      "src/core/orchestrator/changePresentations.sections.test.ts",
+      "src/core/orchestrator/changePresentations.test.ts",
+      "src/core/orchestrator/firstmateAgent.turns.test.ts",
+      "src/core/orchestrator/hostOps.test.ts",
+      "src/core/orchestrator/reviewHandoff.test.ts",
+      "src/core/orchestrator/runWatch.test.ts",
+      "src/core/orchestrator/settleCardFacts.test.ts",
+      "src/core/orchestrator/settleFeed.test.ts",
+      "src/core/orchestrator/taskMoves.test.ts",
+      "src/core/session/refusalSites.test.ts",
+      "tests/githubStub.test.ts",
+      "tests/gitlabStub.test.ts",
+      "tests/replay-captain-session.test.ts",
+    ];
+    for (const owner of ["src/core/tasks/afterMergeSteps.ts", "src/core/tasks/mergeClick.ts"]) {
+      expect(directUnitReach([owner], read, root)).toEqual(read);
+      const linux = selectLinuxReach([owner], root);
+      expect([...linux.run, ...linux.elsewhere]).toEqual(expect.arrayContaining(read));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], read, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the answers at /pair and /firstmate, split
   // out of the connection, select the tests that post to them through startConnection.
   it("keeps the connection's readers selected for the answers behind its listener", () => {
