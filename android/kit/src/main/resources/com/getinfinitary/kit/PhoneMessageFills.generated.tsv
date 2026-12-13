@@ -2597,10 +2597,12 @@ mergeButtonPullRequest
 mergeButtonSendForReview		
 mergeButtonWhenChecksPass		
 mergeContinues		
+mergeHeldCommitted		
 mergeHeldEarlier		
 mergeHeldOther		
 mergeHeldPushed		
 mergeHeldUnpushed		
+mergeRefusedCommitted		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
 mergeRepairValidationEarlier	result	
