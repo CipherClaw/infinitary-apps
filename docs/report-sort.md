@@ -505,7 +505,7 @@ Begun work is always in one of three states, and a part in none of them stands s
    A card of the task's, or of a parent above it, that the captain put off with a Not until choice counts too (`putOffsOnTasks`, `PutOffs.onTasks`): the host raises the same card again at its moment, so no wake or card about the work comes before then.
    A put-off is not a stop: work put off is still a reason other work is begun, and the task a close put-off waits for is read as begun through it, as a `blocks` link's is.
 3. Stopped by the captain (`TaskStarts.stoppedByCaptain`): the newest line that stopped or started it is the captain's own move to the backlog or to on-request, or the first mate's record that the captain asked for the wait (`captain_stop` on `update_task`, or on `create_task` when the captain chose to file the work for later, `TaskStarts.declareCaptainStop`); a started task's line counts only from its current stay in the backlog, and a later line that sets its start policy, whoever wrote it, ends the stop.
-   The stop and its time both seek the newest qualifying line in the stop-line index, not the full timeline.
+   The stop and its time both seek the newest qualifying line in the stop-line index, not the full timeline, and timeline compaction never folds such a line (`docs/task-retention.md`).
    A part under a parent the captain stopped is stopped too.
    A part they stopped that is left as its parent's last open part asks them once whether to start it ("The last part the captain stopped", below).
 
@@ -513,7 +513,7 @@ A standing part's stay begins at the newest typed fact that left it standing, re
 Once it has stood for `STALL_WAKE_MS` and no news about it waits on the first mate's lane, the first mate gets one typed `next-move` wake (`rule:next-move-wake`), once per stay (`docs/inbox.md`, "Once per fact"), naming why it is begun, telling it to read the task's history for a pause the captain asked for and record that stop, and otherwise the ways to give it a next move: a start, a card to the captain naming it in `task_id` or `related`, or a drop.
 A part its crew stopped (`docs/task-board.md`, "A stop the crew declared") is not stopped by the captain, so it stands still too: its wake and card name who stopped it, why and until, the wake tells the first mate to start it only on the captain's words or once what it waits for has cleared, and the card says nothing returns to review until it starts.
 When the first mate has finished a turn on that news and the part still stands, the host raises one card, `card-next-move-<task>` (`rule:next-move-card`): Start it starts the task (host op `start-task`), Leave it only closes the card, and a reply goes to the first mate.
-The card's raised line on the task's timeline keeps it to one per stay, so Leave it does not bring it back until a new stay begins.
+The card's raised line on the task's timeline keeps it to one per stay, so Leave it does not bring it back until a new stay begins; timeline compaction never folds that line, however long the timeline grows (`docs/task-retention.md`).
 A state answers it, never a turn ending: the card comes down at the next pass once the part moves, the captain holds it, the captain stopped it or it closes, unless a reply under it still waits on the first mate.
 
 ### A crew filing nobody judged
