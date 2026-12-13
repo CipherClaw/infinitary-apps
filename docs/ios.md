@@ -1188,6 +1188,14 @@ TestFlight installation, camera scanning and the real Local Network prompt are t
 Someone working on the phone app can still run it on their own iPhone or iPad from `ios/Infinitary/Infinitary.xcodeproj` with the Infinitary scheme and their own development sign-in.
 Release signing runs only in the separately dispatched TestFlight workflow below.
 
+## Libraries the bundle carries
+
+Built for iOS 18, the app and its extensions can require a Swift library that only newer iOS versions hold, such as `libswiftCompatibilitySpan.dylib`, which the Span types in swift-nio and swift-collections link and which iOS keeps in `/usr/lib/swift` only from iOS 26.
+Xcode copies such a library into `Infinitary.app/Frameworks` and links it as `@rpath/<name>`, so each binary must search that folder: the app's `LD_RUNPATH_SEARCH_PATHS` adds `@executable_path/Frameworks`, and the widget's and notification part's add `@executable_path/../../Frameworks` as well, after the Swift driver's own `/usr/lib/swift`, so iOS 26 and later keep the system's copy.
+Without it, iOS 18 to 25 end the app at launch with dyld's "Library missing" (outside issue #1308).
+No phone check launches on an iOS before 26, so `scripts/phone-bundle-loads.ts` reads the built bundle instead: every required, not weak, `@rpath/` load of the app and of each extension must resolve through that binary's own runpaths to a file in the bundle, and a runpath outside it does not count.
+Every phone check's build (`scripts/phone-build.ts`, `scripts/test-phone.ts`) and the TestFlight archive (`scripts/release-phone.sh`, before export) run it and fail naming each load that reaches nothing.
+
 ## TestFlight releases
 
 `.github/workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.
