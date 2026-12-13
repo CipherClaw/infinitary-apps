@@ -36,6 +36,10 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 fakeCrewTimersEachTest();
 
+// The first case chains a start, real git, a move and a local merge: 1.6 s at its fastest
+// (docs/test-cohorts.md).
+vi.setConfig({ testTimeout: 10_000 });
+
 const NEW = "inf/meter-on-newer-main";
 const TITLE = "The meter reads true";
 const evidence = "Rebuilt the meter fix on the newer main instead of rebasing the old branch.";
