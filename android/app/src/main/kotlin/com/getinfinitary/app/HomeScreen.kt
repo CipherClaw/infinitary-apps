@@ -777,24 +777,23 @@ private fun CardPage(
 
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
-    val keyboardUp = WindowInsets.isImeVisible
-    val up by rememberUpdatedState(keyboardUp)
+    val keyboardNow = rememberKeyboardUp()
     val keyboardDown = rememberKeyboardDown()
     // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up". Only a finger's drag starts
     // this; the scroller following the caret never does.
-    LaunchedEffect(scroll, keyboardDown) {
-        scroll.interactionSource.interactions.collect { if (it is DragInteraction.Start && up) keyboardDown() }
+    LaunchedEffect(scroll, keyboardNow, keyboardDown) {
+        scroll.interactionSource.interactions.collect { if (it is DragInteraction.Start && keyboardNow()) keyboardDown() }
     }
     Column(
         Modifier.fillMaxSize().padding(vertical = if (snug) 0.dp else PhoneTheme.space2)
             .shadow(shadow?.blur?.div(2) ?: 8.dp, shape, ambientColor = shadow?.color ?: palette.background, spotColor = shadow?.color ?: palette.background)
             .clip(shape).background(palette.raised).border(1.dp, palette.line, shape)
-            .dragPutsKeyboardDown({ up }, keyboardDown)
+            .dragPutsKeyboardDown(keyboardNow, keyboardDown)
             .verticalScroll(scroll).testTag("card-${card.id}").onPlaced { content[0] = it },
     ) {
         Box(Modifier.fillMaxWidth().height(PhoneTheme.cardEdgeHeight(dark)).background(PhoneTheme.cardEdge(dark)))
         Row(
-            Modifier.fillMaxWidth().then(if (keyboardUp) Modifier.tapPutsKeyboardDown(keyboardDown) else Modifier)
+            Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)
                 .padding(start = PhoneTheme.space4, end = PhoneTheme.space2, top = PhoneTheme.space3),
             verticalAlignment = Alignment.Top,
         ) {
