@@ -212,6 +212,10 @@ fun PhoneWorkspace(
     // list does under its record: leaving the layout would otherwise drop what it remembers.
     val panes = rememberSaveableStateHolder()
     val focus = rememberProjectFocus(session)
+    // The message area's rounds are read for the project focus, as the iPhone's `conversationFocus`: a computer that
+    // keeps no board names no project to read for, so the read takes every project's rounds.
+    val conversationFocus = if (focus.board == null) null else focus.focus
+    LaunchedEffect(session, conversationFocus) { session.focusConversation(conversationFocus) }
     val mac by session.mac.collectAsState()
     val worksOwnThemes by session.homeWorksOwnThemes.collectAsState()
     // The person's own themes, worked out on the computer, are read each time it comes into reach, as the iPhone does.
