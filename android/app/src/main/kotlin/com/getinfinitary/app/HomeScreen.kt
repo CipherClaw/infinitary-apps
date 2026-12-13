@@ -719,7 +719,7 @@ private fun CardPage(
         // A card past the cap holds its body's last height with no page, so the row keeps its place without a WebView.
         val bodyKey = listOf(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation)
         if (!keepsBody) Box(Modifier.fillMaxWidth().height(bodyHeight).testTag("card-body-held"))
-        else if (CardBody.supported) key(*bodyKey.toTypedArray()) { AndroidView(
+        else if (CardBody.supported) key(bodyKey) { AndroidView(
             modifier = Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }
                 .fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body"),
             factory = { viewContext ->
