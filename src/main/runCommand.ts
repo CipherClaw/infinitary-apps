@@ -414,21 +414,32 @@ export function answerLaunch(
   once();
 }
 
-/** A window a second launch brings forward (`bringWindowForward`). */
-export type ForwardWindow = { isMinimized(): boolean; restore(): void; focus(): void };
+/** A window a second launch or the top bar's icon brings forward (`bringWindowForward`). */
+export type ForwardWindow = {
+  isMinimized(): boolean;
+  restore(): void;
+  show(): void;
+  focus(): void;
+};
 
 /**
  * Brings forward the first of the windows a person uses, restoring it where
- * it was minimized, a refusal shown in the main window's place included; with
- * none, opens one again where the app keeps working closed (`reopen`).
+ * it was minimized and showing it where it was hidden, a refusal shown in the
+ * main window's place included; with none, opens one again where the app
+ * keeps working closed (`reopen`). Focus alone leaves a hidden window hidden,
+ * and a window made while the app worked closed can still be hidden when the
+ * person launches the app again, as under Wayland (#1168). A window
+ * `keptHidden`, as an e2e run's, takes focus but stays hidden.
  */
 export function bringWindowForward(
   windows: readonly ForwardWindow[],
   reopen: (() => void) | null,
+  keptHidden = false,
 ): void {
   const win = windows[0];
   if (win) {
     if (win.isMinimized()) win.restore();
+    if (!keptHidden) win.show();
     win.focus();
   } else reopen?.();
 }
