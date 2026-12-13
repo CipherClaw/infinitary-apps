@@ -426,9 +426,10 @@ describe("local direct unit reach", () => {
   });
 
   // docs/testing.md, "What a task branch requests": the owners split out of TaskDeliveries
-  // keep the tests their code selected while it lived there.
+  // keep the tests their code selected while it lived there, and select its after-merge tests.
   it("keeps the delivery records' readers selected for the owners split out of them", () => {
     const read = [
+      "src/core/batches/line.test.ts",
       "src/core/core.capture.test.ts",
       "src/core/forge/providers/bitbucket/workflows.test.ts",
       "src/core/forge/providers/github/runChecks.test.ts",
@@ -438,14 +439,19 @@ describe("local direct unit reach", () => {
       "src/core/orchestrator/changePresentations.part.test.ts",
       "src/core/orchestrator/changePresentations.sections.test.ts",
       "src/core/orchestrator/changePresentations.test.ts",
+      "src/core/orchestrator/changePublication.test.ts",
       "src/core/orchestrator/firstmateAgent.turns.test.ts",
       "src/core/orchestrator/hostOps.test.ts",
+      "src/core/orchestrator/ownBatchAfterMerge.test.ts",
       "src/core/orchestrator/reviewHandoff.test.ts",
       "src/core/orchestrator/runWatch.test.ts",
       "src/core/orchestrator/settleCardFacts.test.ts",
       "src/core/orchestrator/settleFeed.test.ts",
+      "src/core/orchestrator/starts.classify.test.ts",
       "src/core/orchestrator/taskMoves.test.ts",
+      "src/core/orchestrator/taskTitles.test.ts",
       "src/core/session/refusalSites.test.ts",
+      "src/core/tasks/afterMergeSteps.test.ts",
       "tests/githubStub.test.ts",
       "tests/gitlabStub.test.ts",
       "tests/replay-captain-session.test.ts",

@@ -1268,12 +1268,13 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     readers: ["src/core/secrets/settings.test.ts"],
   },
   // The owners split out of `TaskDeliveries`, a hub over `TWO_HOP_IMPORTER_CAP`:
-  // the tests an edit to its after-merge steps and merge clicks selected while
-  // both lived there.
+  // the tests an edit to it selects, and the after-merge tests that reach these
+  // owners through it from three hops away.
   {
     owns: (path) =>
       path === "src/core/tasks/afterMergeSteps.ts" || path === "src/core/tasks/mergeClick.ts",
     readers: [
+      "src/core/batches/line.test.ts",
       "src/core/core.capture.test.ts",
       "src/core/forge/providers/bitbucket/workflows.test.ts",
       "src/core/forge/providers/github/runChecks.test.ts",
@@ -1283,14 +1284,19 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/orchestrator/changePresentations.part.test.ts",
       "src/core/orchestrator/changePresentations.sections.test.ts",
       "src/core/orchestrator/changePresentations.test.ts",
+      "src/core/orchestrator/changePublication.test.ts",
       "src/core/orchestrator/firstmateAgent.turns.test.ts",
       "src/core/orchestrator/hostOps.test.ts",
+      "src/core/orchestrator/ownBatchAfterMerge.test.ts",
       "src/core/orchestrator/reviewHandoff.test.ts",
       "src/core/orchestrator/runWatch.test.ts",
       "src/core/orchestrator/settleCardFacts.test.ts",
       "src/core/orchestrator/settleFeed.test.ts",
+      "src/core/orchestrator/starts.classify.test.ts",
       "src/core/orchestrator/taskMoves.test.ts",
+      "src/core/orchestrator/taskTitles.test.ts",
       "src/core/session/refusalSites.test.ts",
+      "src/core/tasks/afterMergeSteps.test.ts",
       "tests/githubStub.test.ts",
       "tests/gitlabStub.test.ts",
       "tests/replay-captain-session.test.ts",
