@@ -367,6 +367,7 @@ export async function world(
       | "changes"
       | "system"
       | "trialSeconds"
+      | "packageProgram"
       | "sourceRun"
       | "build"
     > & {

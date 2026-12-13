@@ -279,6 +279,12 @@ export type StartHelperOptions = {
   /** How long a copy an update kept has to reach the home before it goes back; the update's wait unless a test says. */
   trialSeconds?: number;
   /**
+   * The installed package's program a kept AppImage goes back to when it
+   * loses its sandbox (`giveWayBackToPackage`); the Linux packages' own
+   * unless a test says.
+   */
+  packageProgram?: string;
+  /**
    * How the one-time move runs here when the home sends an app that keeps
    * its work in another folder (`updateHere`); this computer's own unless a
    * test stands in its own.

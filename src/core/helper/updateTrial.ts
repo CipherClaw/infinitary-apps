@@ -44,6 +44,8 @@ const TRIAL_FILE = "trial.json";
 const WENT_BACK_FILE = "went-back.json";
 const PREVIOUS = ".previous";
 const SET_ASIDE = "before-update";
+const PACKAGE_ROUTE = "package-route";
+const KEPT_COPY_REFUSED = "kept-copy-refused";
 
 const trialSchema = z.strictObject({
   version: z.literal(1),
@@ -194,6 +196,7 @@ export function recoverPackageTrial(
           trial.previous,
         );
         rmSync(trial.app, { force: true });
+        rmSync(packageRoutePath(dataDir), { recursive: true, force: true });
       },
       true,
       abandonedRollback,
@@ -481,6 +484,25 @@ export async function watchTrial(
  */
 export function setAsidePath(dataDir: string): string {
   return join(dataDir, "app", SET_ASIDE);
+}
+
+/**
+ * Where a Linux package computer that keeps its own AppImage keeps its
+ * package's own unit (`unit`) and record (`installed.json`) for as long as it
+ * keeps the copy, so the copy's launcher can put them back when it cannot
+ * start Chromium's sandbox (docs/helper.md, "A kept copy that loses its
+ * sandbox").
+ */
+export function packageRoutePath(dataDir: string): string {
+  return join(dataDir, "app", PACKAGE_ROUTE);
+}
+
+/**
+ * Written by that launcher as it puts the package back: this computer's kept
+ * copy could not start its sandbox, so its package keeps no copy again.
+ */
+export function keptCopyRefusedPath(dataDir: string): string {
+  return join(dataDir, "app", KEPT_COPY_REFUSED);
 }
 
 /**

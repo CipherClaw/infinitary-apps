@@ -119,6 +119,7 @@ import { homePlace, workKindsOf } from "./homePlace";
 import { homeDialAddress } from "./join";
 import { FolderBusyError, folderHolder, lockFolder } from "./lock";
 import { workHomeMoves } from "./movedHomeWork";
+import { giveWayBackToPackage } from "./packageCopy";
 import { PlacedTasks } from "./placedTasks";
 import { homeDialOptions } from "./route";
 import {
@@ -930,6 +931,17 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         } catch (error) {
           log(`could not end the update's trial: ${String(error)}`);
         }
+        // A copy kept before its launcher could go back to its package gets that way now.
+        if (!packageKind() && options.background)
+          void giveWayBackToPackage(options.background, options.packageProgram).then(
+            (given) => {
+              if (!given) return;
+              // i18n-exempt: a log line, never shown
+              log("this kept copy can now go back to its package if it loses its sandbox");
+            },
+            // i18n-exempt: a log line, never shown
+            (error) => log(`could not give the kept copy its way back: ${String(error)}`),
+          );
       }
       if (state.contact === "in-reach") homeSlept = false;
       if (state.contact !== before?.contact) {
