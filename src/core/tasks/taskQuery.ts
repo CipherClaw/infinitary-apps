@@ -17,6 +17,7 @@ import type { TaskSelection, TaskSelectionInput } from "../storage/taskSelection
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
+import { servedHoldWords } from "./servedHold";
 import type { ReportEntry } from "./reportEntry";
 import { TaskService } from "./taskService";
 import type { TaskTimeline } from "./taskTimeline";
@@ -634,8 +635,10 @@ function toRow(
   const openFollowUps = followUps.filter((followUp) => !TaskService.isClosed(followUp));
   const repo = record.repoId ? repoName(record.repoId) : undefined;
   const change = record.delivery ? taskChangeOf(record.delivery) : null;
-  const waiting =
-    (record.status === "open" && record.kind === "work" && !tasks.starts.startAttemptOf(record.id)
+  // A time the first mate set reads beside the queue line, which names only when the wait began.
+  const hold = servedHoldWords(record);
+  const queued =
+    record.status === "open" && record.kind === "work" && !tasks.starts.startAttemptOf(record.id)
       ? inLanguage(SOURCE_LANGUAGE, () =>
           queueWaitOf(
             record,
@@ -649,13 +652,15 @@ function toRow(
             ),
           ),
         )?.line
-      : undefined) ??
+      : undefined;
+  const waiting =
+    (queued && hold ? `${queued}; ${hold}` : queued) ??
     (record.gate
       ? record.gate.kind === "captain"
         ? (record.gate.reason ?? "waiting on you")
         : record.gate.kind === "quota-reset"
           ? `quota (${record.gate.ref ?? "unknown scope"})`
-          : "a set time"
+          : (hold ?? "a set time")
       : flags.blocked && blockedBy.length > 0
         ? `blocked by ${blockedBy.join(", ")}${flags.deadBlocker ? " (dropped - cannot clear)" : ""}`
         : undefined);
