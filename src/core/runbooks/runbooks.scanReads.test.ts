@@ -4,7 +4,8 @@
  * every child's git environment walked each runbook folder synchronously,
  * and a busy disk held a walk for 1.5 s on the core's main thread).
  * Repeated reads walk nothing; an added runbook, a replaced one and an
- * edit to a person's own are each read again.
+ * edit to a person's own are each read again. Issue #1145 asked the same of
+ * listing runbooks and finding a story's sections (INF-12719 reproduced it).
  */
 import * as fs from "node:fs";
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,11 +17,15 @@ import {
   SHORT_VALIDATION_FILES,
   SHORT_VALIDATION_MANIFEST,
   SHORT_VALIDATION_SECTION,
+  writeShortValidationRunbook,
 } from "../../../tests/helpers/cardSectionRunbook";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { programsWithheld } from "../orchestrator/crewmatePrograms";
 import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
 import { SettleFacts } from "../orchestrator/settleCardFacts";
+import { appPanelGates } from "../personal/appPanelsServed";
+import { plainSettingsChannels } from "../settingsChannels";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { seedTask } from "../tasks/seedTask";
@@ -242,5 +247,64 @@ describe("the kept runbook scan", () => {
       for (const [id] of open) expect(facts.strip(id)).toContain('data-section="live-validation"');
     }
     expect(walks()).toBe(walked);
+  });
+
+  // #1145: the app panels' gates are read again on every feed line and
+  // project event, the Programs switch in every crew brief, the comment wake
+  // on every pull request read and a story's sections each time it is drawn,
+  // and each read walked every added and personal runbook again.
+  it("answers the panel gates, the Programs switch, the comment wake and a story's sections from the last walk", () => {
+    const home = scratchDir("inf-runbook-reads-");
+    const personal = join(home, "runbooks");
+    const own = join(personal, SHORT_VALIDATION_MANIFEST.id);
+    mkdirSync(personal, { recursive: true });
+    cpSync(writeShortValidationRunbook(), own, { recursive: true });
+    const books = runbooksWith(() => [], personal);
+    const withheld = { repos: { get: () => undefined }, runbooks: books } as unknown as Pick<
+      CrewSupervisorOptions,
+      "repos" | "runbooks"
+    >;
+    const sources = {
+      scheduler: { rules: () => [] },
+      keptJobs: { list: () => [] },
+      runbooks: books,
+    };
+    const read = () => {
+      // Batched pull requests start off, so their panel's gate is shut.
+      expect(appPanelGates(sources)).toEqual({
+        knowledge: false,
+        automation: false,
+        "runbook-batches": false,
+      });
+      expect(programsWithheld(withheld, { repoId: null })).toBeUndefined();
+      expect(books.wakes()).toEqual(new Set());
+      expect(books.cardSection("live-validation")?.declaration.title).toBe("Scenarios run live");
+    };
+    const walks = () =>
+      vi
+        .mocked(fs.readFileSync)
+        .mock.calls.filter(([path]) => String(path) === join(own, "runbook.json")).length;
+    read();
+    const walked = walks();
+    expect(walked).toBeGreaterThan(0);
+    for (let again = 0; again < 5; again += 1) read();
+    expect(walks()).toBe(walked);
+  });
+
+  // #1145's fix keeps a fresh read where a person looks right after editing:
+  // Settings, Runbooks lists a folder made by hand before the watch hears it.
+  it("lists a runbook a person just made in Settings at once, and keeps that walk", () => {
+    const home = scratchDir("inf-runbook-reads-");
+    const personal = join(home, "runbooks");
+    const books = runbooksWith(() => [], personal);
+    const settings = plainSettingsChannels({ runbooks: books } as unknown as Parameters<
+      typeof plainSettingsChannels
+    >[0]);
+    const listed = (views: { id: string }[]) => views.some((view) => view.id === "my-names");
+    expect(listed(books.list({ kept: true }))).toBe(false);
+    namingBookAt(join(personal, "my-names"), "my-names", "My names");
+    expect(listed(books.list({ kept: true }))).toBe(false);
+    expect(listed(settings["inf:settings:runbooks:get"]())).toBe(true);
+    expect(listed(books.list({ kept: true }))).toBe(true);
   });
 });

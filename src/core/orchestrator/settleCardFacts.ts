@@ -691,14 +691,12 @@ export class SettleFacts {
     // strip words it in its own language and a reader that does not shows
     // the English. A section the host draws from its record, such as a
     // runbook's Live validation, counts the record as its card draws it.
-    // Every open card's strip is drawn again on each refresh, so the lookup
-    // reads the kept runbook walk (`Runbooks.cardSection`).
     const story = this.options.tasks.delivery
       .changePresentation(taskId, scoped?.branch, scoped?.prNumber)
       ?.revisions.at(-1);
     if (story && (offered === undefined || story.head === offered)) {
       const records = recordSections(story, (id) =>
-        this.options.runbooks?.cardSection(id, record.repoId ?? undefined, { kept: true }),
+        this.options.runbooks?.cardSection(id, record.repoId ?? undefined),
       );
       for (const section of [...records, ...(story.cardSections ?? [])]) {
         if (!section.foot) continue;
