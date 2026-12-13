@@ -57,7 +57,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "b094e23cbe728d2f"
+    "906c4068edf75cdb"
 title: 在你的組織中管理 Infinitary
 description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取、診斷，以及個人自己的用量回報，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
 ---
@@ -573,6 +573,7 @@ Infinitary 用來執行模型的程式中，有兩個是完整的程式，帶有
 
 - **Claude Code** 在每個對話中都會讀取它的受管理設定：它的 `deny` 和 `ask` 規則、Hook、沙盒、MCP 伺服器清單、自動模式的 `autoMode` 規則，以及它接受的權限模式。
   Infinitary 只會向它要求這些設定允許的模式：允許時使用略過權限，否則使用自動模式，再不然就使用先詢問模式；在先詢問模式下，除了在船員自己副本中的讀取或編輯，每項操作都要等這個人在卡片上同意。
+  伺服器管理的設定可能在 Claude Code 啟動後才送達：當它們關閉略過權限時，船員的 Claude Code 會切換到它們允許的模式，船員繼續工作。
   Claude Code 留給人決定的操作，只有在這個人在卡片上同意後才會執行。
   當你的 Claude Code 原則強制使用自動模式時，由 Claude 自己的審查者決定每項操作，你的 `autoReview` 規則會當作它的 `autoMode` 設定傳給它，Infinitary 的審查者不會再被詢問，所以兩次審查永遠不會疊加。
   設定 → **一般** 會指出關閉了略過權限的 Claude Code 原則，並說明 Claude 船員以哪種模式工作。
