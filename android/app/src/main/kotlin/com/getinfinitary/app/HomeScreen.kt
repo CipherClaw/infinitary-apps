@@ -71,6 +71,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -365,10 +366,12 @@ private fun NewCards(count: Int, onPress: () -> Unit) {
     val palette = LocalPalette.current
     val words = PhoneMessages.`uiCardStackNew`(`count` = count)
     Box(
-        // The tag goes before the press so both land on the one node a test finds, with the words it reads.
         Modifier.testTag("card-new").heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
             .clickable(role = Role.Button, onClick = onPress)
-            .semantics { contentDescription = words }
+            // A pressable node with a description and children of its own hands the description to a stand-in child,
+            // away from its tag. Clearing the label's own words keeps the tag, the press and the words on one node,
+            // which a test finds and a screen reader reads once. It sits inside the press, which it would clear.
+            .clearAndSetSemantics { contentDescription = words }
             .padding(horizontal = PhoneTheme.space2),
         contentAlignment = Alignment.Center,
     ) {
