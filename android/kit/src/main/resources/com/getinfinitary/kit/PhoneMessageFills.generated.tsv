@@ -1700,6 +1700,7 @@ devicesMoveLookRoom	computer
 devicesMoveLookStarted	computer	
 devicesMovePanelBarLabel	computer	
 devicesMovePanelBarText	percent,step	
+devicesMovePanelBarTextLeft	left,percent,step	
 devicesMovePanelFoot		
 devicesMovePanelFootMoved		
 devicesMovePanelFootStopped		
@@ -1708,6 +1709,7 @@ devicesMovePanelLeftLater
 devicesMovePanelPausedAt	paused,time	
 devicesMovePanelPausedFor	duration	
 devicesMovePanelPausedSoFar	duration	
+devicesMovePanelSecretsStay	computer	
 devicesMovePanelStarted	time	
 devicesMovePanelStopped	computer	
 devicesMovePanelTitle	computer	

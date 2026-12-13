@@ -18699,6 +18699,10 @@
                   "rate": {
                     "type": "number",
                     "minimum": 0
+                  },
+                  "secretsStay": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -173931,6 +173935,10 @@
               "rate": {
                 "type": "number",
                 "minimum": 0
+              },
+              "secretsStay": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
