@@ -140,14 +140,17 @@ export class Runbooks {
   private readonly listeners = new Set<() => void>();
   /**
    * The last scan of the added and personal folders, with the added folders
-   * it read, which `offers` and `naming` answer from. A scan walks every
-   * file of every runbook synchronously, and those two are asked on the
-   * core's main thread for every project list and every child's git
-   * environment, where a busy disk once held each walk for seconds. Every
-   * other read scans afresh and keeps its scan, so a person's edit reaches
-   * them at once; the kept scan is dropped when the added folders differ,
-   * after `reread`, and when the personal folder's watch hears a change
-   * (docs/runbooks.md, "Making a built-in yours").
+   * it read, which the reads the core asks on its own answer from: the
+   * offers, the naming rule, the wakes, a card section and `list` with
+   * `kept`. A scan walks every file of every runbook synchronously, and
+   * those are asked on the core's main thread for every project list, every
+   * child's git environment, every feed line, every pull request read and
+   * every story drawn, where a busy disk once held each walk for seconds.
+   * Every other read scans afresh and keeps its scan, so a person's edit
+   * reaches Settings and the crew's served guidance at once; the kept scan
+   * is dropped when the added folders differ, after `reread`, and when the
+   * personal folder's watch hears a change (docs/runbooks.md, "Making a
+   * built-in yours").
    */
   private scanned: { installed: string; scan: Scan } | undefined;
   /** Watches the personal folder, or its parent until the folder exists. */
@@ -280,7 +283,7 @@ export class Runbooks {
       this.scanned = undefined;
     };
     // A watch starts listening a moment after it returns; an edit in that moment
-    // is missed until the next fresh read, which every read but offers and naming is.
+    // is missed until the next fresh read, such as Settings' list or a crew session's sections.
     try {
       const watcher = watch(root, { recursive: true }, () => {
         this.scanned = undefined;
@@ -445,8 +448,16 @@ export class Runbooks {
     this.changed();
     return this.list();
   }
-  list(): RunbookView[] {
-    const { entries, unreadable } = this.scan();
+  /**
+   * Every runbook with its switch as it serves, and each unreadable folder
+   * with its reason. Settings walks the folders afresh, since a person
+   * looks there right after editing one by hand. `kept` answers from the
+   * last walk, for the reads the core asks on its own: the app panels'
+   * gates on every feed line and project event, and the Programs switch in
+   * each crew brief.
+   */
+  list({ kept = false }: { kept?: boolean } = {}): RunbookView[] {
+    const { entries, unreadable } = this.scan(kept);
     const states = this.servedStates(entries);
     const blocked = !this.personalAllowed();
     const locks = this.locks();
@@ -779,28 +790,28 @@ export class Runbooks {
   /**
    * Every host wake an enabled runbook asks for (docs/runbooks.md,
    * "Built-ins"): the host reads only what one asks, and never which one.
+   * Answered from the last walk, since it is asked on every pull request read.
    */
   wakes(): Set<string> {
-    return new Set(this.active().flatMap((entry) => entry.manifest.wakes ?? []));
+    return new Set(this.active(undefined, true).flatMap((entry) => entry.manifest.wakes ?? []));
   }
   /**
    * The card section a runbook that is on declares under this id for the
-   * project (docs/runbooks.md, "Card sections"), read now, so an edited
-   * runbook fills the next story; undefined when none does or its files
-   * cannot be read.
+   * project (docs/runbooks.md, "Card sections"); undefined when none does or
+   * its files cannot be read.
    *
-   * `kept` finds the runbooks in the last walk, as the offers and the naming
-   * rule do: the merge card's fact strip asks for each open card's host-drawn
-   * sections on every refresh, and a fresh walk of every added and personal
-   * runbook for each ask was nearly all of that refresh's main-thread time
-   * (INF-12193). The section's own files are still read now.
+   * The runbook is found in the last walk: the merge card's fact strip asks
+   * for each open card's host-drawn sections on every refresh, and a story
+   * asks for each of its sections each time it is drawn, so a fresh walk of
+   * every added and personal runbook for each ask held the main thread
+   * (INF-12193). The section's own files are read now, so an edited template
+   * fills the next story; an edited manifest does once the watch hears it.
    */
   cardSection(
     id: string,
     project?: string,
-    { kept = false }: { kept?: boolean } = {},
   ): (CardSectionDefinition & { rank: number }) | undefined {
-    for (const [rank, entry] of this.active(project, kept).entries()) {
+    for (const [rank, entry] of this.active(project, true).entries()) {
       if (!entry.manifest.cardSections?.some((section) => section.id === id)) continue;
       try {
         const found = readCardSections(entry.dir, entry.manifest).find(
