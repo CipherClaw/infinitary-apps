@@ -77,6 +77,8 @@
   "devicesFirstMatesSwitch": "Сменить старпома",
   "devicesFirstMatesSwitchNamed": "Сменить старпома, сейчас показан {name}",
   "devicesFirstMatesThisComputer": "На этом компьютере",
+  "devicesHandOverRunsOn": "Где выполняется: этот компьютер, на котором теперь работают ваш старпом и его задачи",
+  "devicesHandOverTask": "Теперь выполняется здесь: ваш старпом перешёл на компьютер, где она выполнялась, и принял её работу — с той же рабочей копией и теми же файлами",
   "devicesHomeAccountAsk": "Создать там для старпома аккаунт с именем infinitary?",
   "devicesHomeAccountMake": "Создать",
   "devicesHomeAddressHead": "Настройте меня на другом компьютере",

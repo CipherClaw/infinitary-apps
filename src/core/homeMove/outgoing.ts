@@ -180,6 +180,15 @@ export type OutgoingHost = {
   /** This home's subscriptions, by provider, and the hosts where projects live it is signed in to. */
   providers: () => { id: string; name: string }[];
   forges: () => { host: string; name: string }[];
+  /**
+   * The subscriptions, by provider, and the hosts where projects live that
+   * `deviceId` holds itself, which its work service hands to the first mate
+   * on arrival (docs/devices.md, "The work already there"); null when it
+   * could not say.
+   */
+  signInsThere?: (
+    deviceId: string,
+  ) => Promise<{ providers: readonly string[]; forges: readonly string[] } | null>;
   /** The computers that reach this home only through its own SSH connection. */
   sshComputers: () => { id: string; name: string }[];
   secretsKept: () => boolean;
@@ -519,10 +528,17 @@ export class OutgoingHomeMove {
       gaps.push({ id: "tasks", level: "notes", text: words.tasksMoveFirst(moving.length, name) });
     if (facts.ownRecord)
       gaps.push({ id: "own-record", level: "notes", text: words.ownRecord(name) });
-    // Nothing signed in here is copied: the new home asks for each sign-in.
+    // Nothing signed in here is copied: the new home asks for each sign-in it does not hold itself.
+    const there = (await this.host.signInsThere?.(deviceId).catch(() => null)) ?? null;
     const signIns = [
-      ...this.host.providers().map((provider) => provider.name),
-      ...this.host.forges().map((forge) => forge.name),
+      ...this.host
+        .providers()
+        .filter((provider) => !there?.providers.includes(provider.id))
+        .map((provider) => provider.name),
+      ...this.host
+        .forges()
+        .filter((forge) => !there?.forges.includes(forge.host))
+        .map((forge) => forge.name),
     ];
     if (signIns.length)
       gaps.push({ id: "sign-ins", level: "notes", text: words.signInAgain(name, signIns) });

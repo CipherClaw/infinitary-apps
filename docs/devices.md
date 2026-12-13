@@ -1034,8 +1034,8 @@ Only the Ready list Settings -> Devices reads (`inf:home-move:ready`) asks them:
 A computer that stops answering while each started task is read against it, out of reach or its facts unanswered, is one line of its own saying it stopped answering while Infinitary checked it and to try again in a moment (`devicesMoveStoppedAnswering`), and never a reason a task cannot move: a task's refusal carries that fact beside its words (`MoveRefusal`, `src/core/placed/automaticPlacement.ts`; `readMoveOptions`, `src/core/orchestrator/taskMoves.ts`).
 A computer that answers on a version too old to say what it runs keeps its task's own line.
 The map shows the destination’s own paired work service as part of Home, not as another computer.
-Its device ID, keys, started tasks and task folders do not change.
-A note says what will differ after the move: started tasks here move there first, that computer's own first mate's record is set aside there, the captain signs in again there to each subscription and host where projects live this computer is signed in to, the destination’s existing work switches from the old SSH connection to a pinned connection on loopback, while any other SSH-only computer is out of reach until it is added again from there, whether the Secrets go along or stay here (below, "Secrets in a move"), integrations are signed in here only, except one whose sign-in Secrets keep, such as Google's or a server's added in Integrations, while the Secrets go along, except one that is a host's own sign-in, such as GitHub's, which the note on sign-ins already names (`forgeSignInHost`, `src/shared/integrations.ts`), a project has uncommitted changes, and dictation stays off in this computer's window once it is a window of another computer.
+After the move it is part of Home: the first mate arriving there takes its work over (below, "The work already there").
+A note says what will differ after the move: started tasks here move there first, that computer's own first mate's record is set aside there, the captain signs in again there to each subscription and host where projects live this computer is signed in to and that computer does not hold itself, while any other SSH-only computer is out of reach until it is added again from there, whether the Secrets go along or stay here (below, "Secrets in a move"), integrations are signed in here only, except one whose sign-in Secrets keep, such as Google's or a server's added in Integrations, while the Secrets go along, except one that is a host's own sign-in, such as GitHub's, which the note on sign-ins already names (`forgeSignInHost`, `src/shared/integrations.ts`), a project has uncommitted changes, and dictation stays off in this computer's window once it is a window of another computer.
 A move keeps each local server's command as written, so the old home asks that computer, by the order `inf:home:programs` (contract change `home-move-programs`), whether it has each program those commands start, found as the first mate there would start it: a path read from its home folder when relative, or a name on the search path the command sets or its own (`findProgram`, `src/core/integrations/providers/mcp/program.ts`).
 A note shown in `--warn` names each server whose program it does not have, with the program in full, and says to install it there or change the server's command in Settings, Integrations, after the move (`devicesMoveProgramMissing`); it does not block the move, and a computer without the change is not asked.
 The room counts what the move writes (`spaceShort`, `src/core/homeMove/space.ts`), the record's sizes summed with no list kept and no file opened, by a walk that gives the turn back after every 8 ms of work (`walkRecordInTurns`, `WALK_SLICE_MS`), so the sheet never holds up the core or the pings that keep a computer that runs work connected.
@@ -1131,6 +1131,7 @@ It answers the addresses the new home answers at; asked again while it runs or a
 While it runs, `inf:home:arrive-steps` answers which of its four steps it is in, checking the files, putting them in place, cloning the projects or starting the first mate, with the files or the project it reached of all, and null once it answered or was undone.
 Before it changes anything of the destination's own it writes `arriving.json` in the move's folder, saying how far it went; anything that fails from there, the first mate not starting included, is undone before the refusal answers: what it placed goes, and what it set aside comes back.
 What was made again at a path set aside goes aside in turn, in `moved-away/<move>/made-since/`, so the undo deletes nothing.
+When that computer already runs work for the same person, the arrive takes that work over after the record is placed and before the first mate starts (below, "The work already there"), and the undo takes that back too.
 An arrive a restart cut short is undone the same way when the old home asks again, unless it had begun to start the first mate: a first mate already answering there is left as it is, one not answering is started again, and a first mate running there is the move arrived.
 An abandon asked again while one runs answers with it, and an arrive asked meanwhile waits for it, so the arrive is settled once.
 A move that fails before the stop leaves the first mate as it was, and what arrived for the next move (above, "What an earlier move left").
@@ -1173,11 +1174,33 @@ The old home sets its own record aside in `moved-away/<move>/`, deleting nothing
 Run by a command with no window, the old home's run ends for good and forgets its background (`docs/run.md`).
 On the destination, its window starts again as the home itself, never as a window of the first mate it now keeps (`windowFromWork`, `src/core/helper/fromWindow.ts`).
 
+### The work already there
+
+The computer the first mate moves to is a paired computer that runs work, so its work service already holds sign-ins, tasks and working copies of its own.
+The arrive takes that work over (`handOverWork`, `src/core/homeMove/handOver.ts`), so the computer is one device with one set of sign-ins and one pool of tasks, as if the first mate had always run there.
+It runs inside the arrive, after the record is placed and before the first mate starts, in these steps:
+
+1. The service stops each conversation it holds where nothing is lost, as before an update (`saveForHandOver`, `src/core/helper/updateSaves.ts`), and from then on loads none and answers only the move's orders.
+2. Its sign-ins move into the first mate's stores (`src/core/homeMove/handOverSignIns.ts`): each subscription keeps its account id and folder, so its Claude folder and saved password item still match; where both stores hold the same provider and login, the first mate's account stays, and the service's id is answered as it.
+   A host where projects live both hold keeps the first mate's sign-in; the service's goes aside with the rest of its folder.
+   Its kept browser profiles move where the first mate lacks one, and with them the records of the sites signed in there.
+   No sign-in's contents are read: only the account list's rows, which hold none.
+3. Each task the record places on the service's device ID becomes this computer's own: the record names no device, keeps the working copy at its path, takes the account the conversation was last bound to, and its task folders come into `crewmates/<task>/`, where a file both hold keeps the service's and sets the first mate's aside.
+4. Each working copy is re-linked from the service's clone in `work/repos/` to the project folder at the same path the first mate's other tasks use (`src/core/homeMove/handOverCopies.ts`): its branch, the objects its index names and the branch's settings are brought into the project, the worktree's own folder is copied there, and the copy must then read the same commit, branch, index tree and working tree.
+   A copy that cannot be re-linked, such as one with submodules or in the middle of a merge, is packed and unpacked anew as a task move does, with the same check; one neither way carries stays a worktree of the service's clone, which stays with it, so nothing it holds is lost.
+5. Each started task opens again on the first mate, its conversation told that the first mate moved to the computer it already ran on (`computer_move` with `joined`).
+6. Runs on choices naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
+7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, and what the running service still uses until it ends.
+
+Every change on disk is noted in `arriving.json` before it is made (`HandOverJournal`, `src/core/homeMove/handOverJournal.ts`), so a failure before the first mate starts takes all of it back, even after a restart, and the service loads its own work again.
+Once the first mate started, the service's grant and background start go aside too (`finishHandOver`), so its run ends once the old home lets go, or after ten minutes, and nothing starts it again.
+
 ### What stays
 
 The Secrets go along, sealed to the new home's own lock, after one confirmation on the old home at Move now (below, "Secrets in a move").
 They stay on the old home, sealed by its own keychain, only where that computer's version or keychain cannot keep a lock, or the old home's Secrets are not open; the Ready list says so, and the captain adds them again on the new one.
-The new home uses that computer's own sign-ins: subscriptions, hosts where projects live and integrations are never copied.
+The new home uses that computer's own sign-ins, the ones its work service held among them (above, "The work already there"): subscriptions, hosts where projects live and integrations are never copied.
+The Ready list names only the subscriptions and hosts where projects live that computer does not hold itself, as it last said of its sign-ins (`signInsThere`).
 The move's list of files names each subscription and host where projects live the old home was signed in to, and the new home keeps them in `sign-in-again.json` (`src/core/homeMove/signInAgain.ts`).
 It raises a card for each one not signed in there, once, and takes it down when the captain signs in; the file goes once none is left.
 

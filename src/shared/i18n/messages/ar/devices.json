@@ -79,6 +79,8 @@
   "devicesFirstMatesSwitch": "تبديل نائب القبطان",
   "devicesFirstMatesSwitchNamed": "تبديل نائب القبطان، المعروض الآن {name}",
   "devicesFirstMatesThisComputer": "على هذا الكمبيوتر",
+  "devicesHandOverRunsOn": "يعمل على: هذا الحاسوب، الذي يشغّل الآن نائب القبطان وعمله",
+  "devicesHandOverTask": "يعمل هنا الآن: وصل نائب القبطان إلى الحاسوب الذي كان يشغّلها وتولّى عملها، بنسخة العمل نفسها والملفات نفسها",
   "devicesHomeAccountAsk": "أأنشئ هناك حسابًا باسم infinitary لنائب القبطان؟",
   "devicesHomeAccountMake": "أنشئه",
   "devicesHomeAddressHead": "أعدّني على حاسوب آخر",

@@ -76,6 +76,8 @@
   "devicesFirstMatesSwitch": "Trocar de imediato",
   "devicesFirstMatesSwitchNamed": "Trocar de imediato; exibindo {name}",
   "devicesFirstMatesThisComputer": "Neste computador",
+  "devicesHandOverRunsOn": "Roda em: este computador, que agora roda o seu imediato e o trabalho dele",
+  "devicesHandOverTask": "Roda aqui agora: o seu imediato chegou ao computador que a rodava e assumiu o trabalho dela, com a mesma cópia de trabalho e os mesmos arquivos",
   "devicesHomeAccountAsk": "Criar lá uma conta chamada infinitary para o seu imediato?",
   "devicesHomeAccountMake": "Criar",
   "devicesHomeAddressHead": "Me configure em outro computador",

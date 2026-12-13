@@ -56111,6 +56111,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `On this computer`;
   }
+  function devicesHandOverRunsOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل على: هذا الحاسوب، الذي يشغّل الآن نائب القبطان وعمله`;
+      case "de":
+        return `Läuft auf: diesem Computer, der jetzt deinen ersten Offizier und seine Arbeit ausführt`;
+      case "es":
+        return `Se ejecuta en: este ordenador, que ahora ejecuta tu primer oficial y su trabajo`;
+      case "fr":
+        return `S’exécute sur : cet ordinateur, qui exécute désormais votre second et son travail`;
+      case "ja":
+        return `実行場所: このコンピュータ。一等航海士とその作業をここで実行しています`;
+      case "ko":
+        return `실행 위치: 이 컴퓨터. 이제 일등항해사와 그 작업을 여기서 실행합니다`;
+      case "pt-BR":
+        return `Roda em: este computador, que agora roda o seu imediato e o trabalho dele`;
+      case "ru":
+        return `Где выполняется: этот компьютер, на котором теперь работают ваш старпом и его задачи`;
+      case "vi":
+        return `Chạy trên: máy tính này, nơi giờ chạy thuyền phó của bạn và công việc của nó`;
+      case "zh-Hans":
+        return `运行位置：这台电脑，现在由它运行你的大副及其工作`;
+      case "zh-Hant":
+        return `執行位置：這台電腦，現在由它執行你的大副及其工作`;
+      case "en-XA":
+        return `[Ŕûñš öñ: ţĥîš çöɱþûţéŕ, ŵĥîçĥ ñöŵ ŕûñš ýöûŕ ƒîŕšţ ɱáţé áñð îţš ŵöŕķ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs on: this computer, which now runs your first mate and its work‬`;
+    }
+    return `Runs on: this computer, which now runs your first mate and its work`;
+  }
+  function devicesHandOverTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل هنا الآن: وصل نائب القبطان إلى الحاسوب الذي كان يشغّلها وتولّى عملها، بنسخة العمل نفسها والملفات نفسها`;
+      case "de":
+        return `Läuft jetzt hier: Dein erster Offizier ist auf dem Computer angekommen, der sie ausgeführt hat, und hat ihre Arbeit übernommen, mit derselben Arbeitskopie und denselben Dateien`;
+      case "es":
+        return `Se ejecuta aquí ahora: tu primer oficial llegó al ordenador que la ejecutaba y se hizo cargo de su trabajo, con la misma copia de trabajo y los mismos archivos`;
+      case "fr":
+        return `S’exécute ici désormais : votre second est arrivé sur l’ordinateur qui l’exécutait et a repris son travail, avec la même copie de travail et les mêmes fichiers`;
+      case "ja":
+        return `ここで実行中: 一等航海士がこのタスクを実行していたコンピュータに移り、同じ作業コピーとファイルのまま作業を引き継ぎました`;
+      case "ko":
+        return `이제 여기서 실행됨: 일등항해사가 이 작업을 실행하던 컴퓨터로 옮겨 와 같은 작업 사본과 파일로 작업을 넘겨받았습니다`;
+      case "pt-BR":
+        return `Roda aqui agora: o seu imediato chegou ao computador que a rodava e assumiu o trabalho dela, com a mesma cópia de trabalho e os mesmos arquivos`;
+      case "ru":
+        return `Теперь выполняется здесь: ваш старпом перешёл на компьютер, где она выполнялась, и принял её работу — с той же рабочей копией и теми же файлами`;
+      case "vi":
+        return `Giờ chạy ở đây: thuyền phó của bạn đã chuyển đến máy tính đang chạy nó và tiếp quản công việc, vẫn bản làm việc và các tệp cũ`;
+      case "zh-Hans":
+        return `现在在这里运行：你的大副来到了原本运行它的电脑，并接管了它的工作，工作副本和文件保持不变`;
+      case "zh-Hant":
+        return `現在在這裡執行：你的大副來到了原本執行它的電腦，並接手了它的工作，工作副本和檔案維持不變`;
+      case "en-XA":
+        return `[Ŕûñš ĥéŕé ñöŵ: ýöûŕ ƒîŕšţ ɱáţé áŕŕîṽéð öñ ţĥé çöɱþûţéŕ ţĥáţ ŕáñ îţ áñð ţööķ îţš ŵöŕķ öṽéŕ, ŵîţĥ ţĥé šáɱé ŵöŕķîñĝ çöþý áñð ƒîļéš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files‬`;
+    }
+    return `Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files`;
+  }
   function devicesHomeAccountAsk() {
     switch (currentLanguage()) {
       case "ar":
@@ -216993,6 +217055,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesFirstMatesSwitch,
     devicesFirstMatesSwitchNamed,
     devicesFirstMatesThisComputer,
+    devicesHandOverRunsOn,
+    devicesHandOverTask,
     devicesHomeAccountAsk,
     devicesHomeAccountMake,
     devicesHomeAddressHead,
@@ -223187,6 +223251,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesFirstMatesSwitch": [],
     "devicesFirstMatesSwitchNamed": ["name"],
     "devicesFirstMatesThisComputer": [],
+    "devicesHandOverRunsOn": [],
+    "devicesHandOverTask": [],
     "devicesHomeAccountAsk": [],
     "devicesHomeAccountMake": [],
     "devicesHomeAddressHead": [],
@@ -241610,7 +241676,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     problem: string().optional(),
     unconfirmed: literal(true).optional(),
     listed: literal(true).optional(),
-    card: string().min(1).optional()
+    card: string().min(1).optional(),
+    joined: literal(true).optional()
   });
   const moveCancelSchema = object({
     from: string().min(1),

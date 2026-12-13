@@ -68,3 +68,24 @@ export function workHomeMoves(
     },
   };
 }
+
+/**
+ * A run whose work went to the first mate arriving on its computer
+ * (docs/devices.md, "The work already there") follows no home anywhere: a
+ * move or takeover it hears changes nothing it keeps.
+ */
+export function handedOverMoves(
+  moves: ReturnType<typeof workHomeMoves>,
+  handedOver: () => boolean,
+): ReturnType<typeof workHomeMoves> {
+  return {
+    ...moves,
+    movedHere: (moved) => (handedOver() ? null : (moves.movedHere?.(moved) ?? null)),
+    onHomeNumber: (homeNumber) => {
+      if (!handedOver()) moves.onHomeNumber?.(homeNumber);
+    },
+    onTakeOver: (heard) => {
+      if (!handedOver()) moves.onTakeOver?.(heard);
+    },
+  };
+}

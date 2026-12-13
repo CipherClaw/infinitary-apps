@@ -74,6 +74,8 @@
   "devicesFirstMatesSwitch": "切换大副",
   "devicesFirstMatesSwitchNamed": "切换大副，正在显示 {name}",
   "devicesFirstMatesThisComputer": "在这台电脑上",
+  "devicesHandOverRunsOn": "运行位置：这台电脑，现在由它运行你的大副及其工作",
+  "devicesHandOverTask": "现在在这里运行：你的大副来到了原本运行它的电脑，并接管了它的工作，工作副本和文件保持不变",
   "devicesHomeAccountAsk": "要在那里为你的大副建一个名为 infinitary 的账户吗？",
   "devicesHomeAccountMake": "建立",
   "devicesHomeAddressHead": "把我设置在另一台电脑上",

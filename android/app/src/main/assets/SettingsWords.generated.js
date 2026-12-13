@@ -23700,7 +23700,8 @@ ${events}` : prompt;
     problem: string().optional(),
     unconfirmed: literal(true).optional(),
     listed: literal(true).optional(),
-    card: string().min(1).optional()
+    card: string().min(1).optional(),
+    joined: literal(true).optional()
   });
   object({
     from: string().min(1),

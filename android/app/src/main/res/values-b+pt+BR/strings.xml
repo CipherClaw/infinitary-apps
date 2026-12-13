@@ -1883,6 +1883,8 @@
     <string name="devicesFirstMatesSwitch">Trocar de imediato</string>
     <string name="devicesFirstMatesSwitchNamed">Trocar de imediato; exibindo %1$s</string>
     <string name="devicesFirstMatesThisComputer">Neste computador</string>
+    <string name="devicesHandOverRunsOn">Roda em: este computador, que agora roda o seu imediato e o trabalho dele</string>
+    <string name="devicesHandOverTask">Roda aqui agora: o seu imediato chegou ao computador que a rodava e assumiu o trabalho dela, com a mesma cópia de trabalho e os mesmos arquivos</string>
     <string name="devicesHomeAccountAsk">Criar lá uma conta chamada infinitary para o seu imediato?</string>
     <string name="devicesHomeAccountMake">Criar</string>
     <string name="devicesHomeAddressHead">Me configure em outro computador</string>

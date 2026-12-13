@@ -1597,6 +1597,8 @@
   {"said":{"m":"devicesFirstMatesSwitch"},"words":"Switch first mate"},
   {"said":{"m":"devicesFirstMatesSwitchNamed","a":{"name":"‹name›"}},"words":"Switch first mate, showing ‹name›"},
   {"said":{"m":"devicesFirstMatesThisComputer"},"words":"On this computer"},
+  {"said":{"m":"devicesHandOverRunsOn"},"words":"Runs on: this computer, which now runs your first mate and its work"},
+  {"said":{"m":"devicesHandOverTask"},"words":"Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files"},
   {"said":{"m":"devicesHomeAccountAsk"},"words":"Make an account named infinitary there for your first mate?"},
   {"said":{"m":"devicesHomeAccountMake"},"words":"Make it"},
   {"said":{"m":"devicesHomeAddressHead"},"words":"Set me up on another computer"},

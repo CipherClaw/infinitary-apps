@@ -1599,6 +1599,8 @@ devicesFirstMatesShownNow
 devicesFirstMatesSwitch		
 devicesFirstMatesSwitchNamed	name	
 devicesFirstMatesThisComputer		
+devicesHandOverRunsOn		
+devicesHandOverTask		
 devicesHomeAccountAsk		
 devicesHomeAccountMake		
 devicesHomeAddressHead		

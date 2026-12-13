@@ -1813,6 +1813,8 @@
     <string name="devicesFirstMatesSwitch">Ersten Offizier wechseln</string>
     <string name="devicesFirstMatesSwitchNamed">Ersten Offizier wechseln, gezeigt wird %1$s</string>
     <string name="devicesFirstMatesThisComputer">Auf diesem Computer</string>
+    <string name="devicesHandOverRunsOn">Läuft auf: diesem Computer, der jetzt deinen ersten Offizier und seine Arbeit ausführt</string>
+    <string name="devicesHandOverTask">Läuft jetzt hier: Dein erster Offizier ist auf dem Computer angekommen, der sie ausgeführt hat, und hat ihre Arbeit übernommen, mit derselben Arbeitskopie und denselben Dateien</string>
     <string name="devicesHomeAccountAsk">Dort ein Konto namens infinitary für deinen ersten Offizier anlegen?</string>
     <string name="devicesHomeAccountMake">Anlegen</string>
     <string name="devicesHomeAddressHead">Richte mich auf einem anderen Computer ein</string>

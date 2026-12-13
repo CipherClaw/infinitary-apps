@@ -74,6 +74,8 @@
   "devicesFirstMatesSwitch": "Chuyển thuyền phó",
   "devicesFirstMatesSwitchNamed": "Chuyển thuyền phó, đang hiện {name}",
   "devicesFirstMatesThisComputer": "Trên máy tính này",
+  "devicesHandOverRunsOn": "Chạy trên: máy tính này, nơi giờ chạy thuyền phó của bạn và công việc của nó",
+  "devicesHandOverTask": "Giờ chạy ở đây: thuyền phó của bạn đã chuyển đến máy tính đang chạy nó và tiếp quản công việc, vẫn bản làm việc và các tệp cũ",
   "devicesHomeAccountAsk": "Tạo một tài khoản tên infinitary ở đó cho thuyền phó của bạn?",
   "devicesHomeAccountMake": "Tạo tài khoản",
   "devicesHomeAddressHead": "Thiết lập tôi trên một máy tính khác",

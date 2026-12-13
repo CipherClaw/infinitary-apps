@@ -74,6 +74,8 @@
   "devicesFirstMatesSwitch": "一等航海士を切り替える",
   "devicesFirstMatesSwitchNamed": "一等航海士を切り替える（表示中：{name}）",
   "devicesFirstMatesThisComputer": "このコンピュータ上",
+  "devicesHandOverRunsOn": "実行場所: このコンピュータ。一等航海士とその作業をここで実行しています",
+  "devicesHandOverTask": "ここで実行中: 一等航海士がこのタスクを実行していたコンピュータに移り、同じ作業コピーとファイルのまま作業を引き継ぎました",
   "devicesHomeAccountAsk": "一等航海士用に、そちらに infinitary という名前のアカウントを作りますか？",
   "devicesHomeAccountMake": "作成する",
   "devicesHomeAddressHead": "別のコンピューターに私を準備する",

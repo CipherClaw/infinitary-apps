@@ -1883,6 +1883,8 @@
     <string name="devicesFirstMatesSwitch">Cambiar de primer oficial</string>
     <string name="devicesFirstMatesSwitchNamed">Cambiar de primer oficial; se muestra %1$s</string>
     <string name="devicesFirstMatesThisComputer">En este ordenador</string>
+    <string name="devicesHandOverRunsOn">Se ejecuta en: este ordenador, que ahora ejecuta tu primer oficial y su trabajo</string>
+    <string name="devicesHandOverTask">Se ejecuta aquí ahora: tu primer oficial llegó al ordenador que la ejecutaba y se hizo cargo de su trabajo, con la misma copia de trabajo y los mismos archivos</string>
     <string name="devicesHomeAccountAsk">¿Crear allí una cuenta llamada infinitary para tu primer oficial?</string>
     <string name="devicesHomeAccountMake">Crearla</string>
     <string name="devicesHomeAddressHead">Configúrame en otra computadora</string>

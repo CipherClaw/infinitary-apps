@@ -2093,6 +2093,8 @@
     <string name="devicesFirstMatesSwitch">تبديل نائب القبطان</string>
     <string name="devicesFirstMatesSwitchNamed">تبديل نائب القبطان، المعروض الآن %1$s</string>
     <string name="devicesFirstMatesThisComputer">على هذا الكمبيوتر</string>
+    <string name="devicesHandOverRunsOn">يعمل على: هذا الحاسوب، الذي يشغّل الآن نائب القبطان وعمله</string>
+    <string name="devicesHandOverTask">يعمل هنا الآن: وصل نائب القبطان إلى الحاسوب الذي كان يشغّلها وتولّى عملها، بنسخة العمل نفسها والملفات نفسها</string>
     <string name="devicesHomeAccountAsk">أأنشئ هناك حسابًا باسم infinitary لنائب القبطان؟</string>
     <string name="devicesHomeAccountMake">أنشئه</string>
     <string name="devicesHomeAddressHead">أعدّني على حاسوب آخر</string>

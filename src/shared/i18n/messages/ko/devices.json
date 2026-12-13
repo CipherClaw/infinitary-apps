@@ -74,6 +74,8 @@
   "devicesFirstMatesSwitch": "일등항해사 전환",
   "devicesFirstMatesSwitchNamed": "일등항해사 전환, 지금 {name} 표시 중",
   "devicesFirstMatesThisComputer": "이 컴퓨터에 있어요",
+  "devicesHandOverRunsOn": "실행 위치: 이 컴퓨터. 이제 일등항해사와 그 작업을 여기서 실행합니다",
+  "devicesHandOverTask": "이제 여기서 실행됨: 일등항해사가 이 작업을 실행하던 컴퓨터로 옮겨 와 같은 작업 사본과 파일로 작업을 넘겨받았습니다",
   "devicesHomeAccountAsk": "일등항해사를 위해 그곳에 infinitary라는 계정을 만들까요?",
   "devicesHomeAccountMake": "만들기",
   "devicesHomeAddressHead": "다른 컴퓨터에 나를 설정하기",

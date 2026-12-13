@@ -567,6 +567,8 @@
         "!src/core/homeMove/space.test.ts",
         "!src/core/homeMove/secrets.test.ts",
         "!src/core/homeMove/resume.test.ts",
+        "!src/core/homeMove/workTakeover.test.ts",
+        "!src/core/homeMove/workTakeover.property.test.ts",
         "!src/core/standby/standby.test.ts",
         "!src/core/standby/sealedSecrets.integration.test.ts",
         "!src/core/tasks/taskTemp.integration.test.ts",

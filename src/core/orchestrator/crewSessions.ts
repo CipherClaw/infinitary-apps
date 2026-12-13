@@ -702,6 +702,7 @@ export class CrewSessions {
             from: movedFrom,
             changed: "computer",
             to: this.core.moves.computerName(this.core.moves.computerOf(record)),
+            ...(moved?.joined ? { joined: true as const } : {}),
             ...(moved?.away
               ? {
                   leftBehind: {

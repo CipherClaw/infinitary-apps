@@ -1518,8 +1518,11 @@ export class TaskMoves {
     try {
       const resumed = this.host.runtime(taskId) ?? (await this.host.resumeTask(taskId));
       const machine = this.host.machineOf(taskId);
-      const installing =
-        machine !== LOCAL_MACHINE_ID
+      // A copy a work service handed over is the one its dependencies were installed in.
+      const joined = this.options.tasks.get(taskId)?.shape?.computer_move?.joined === true;
+      const installing = joined
+        ? undefined
+        : machine !== LOCAL_MACHINE_ID
           ? this.options.machines?.install(machine, taskId)
           : resumed.workspace?.cwd
             ? this.options.workspace.installDependencies(resumed.workspace.cwd)
@@ -1644,7 +1647,9 @@ export class TaskMoves {
     if (move.restartFrom !== undefined || move.preparing) return;
     // A copy left on a computer out of reach stays there; its return keeps
     // it by the leftover rule (`away_copies`, `PlacedCopies.retireLeftover`).
-    if (move.away) {
+    // A work service that handed its work over left no copy: its copy is
+    // the one the task runs in now.
+    if (move.away || move.joined) {
       if (this.sameMove(taskId, move)) this.options.tasks.placement.setComputerMove(taskId, null);
       return;
     }

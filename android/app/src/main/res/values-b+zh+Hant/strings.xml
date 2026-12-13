@@ -1743,6 +1743,8 @@
     <string name="devicesFirstMatesSwitch">切換大副</string>
     <string name="devicesFirstMatesSwitchNamed">切換大副，正在顯示 %1$s</string>
     <string name="devicesFirstMatesThisComputer">在這台電腦上</string>
+    <string name="devicesHandOverRunsOn">執行位置：這台電腦，現在由它執行你的大副及其工作</string>
+    <string name="devicesHandOverTask">現在在這裡執行：你的大副來到了原本執行它的電腦，並接手了它的工作，工作副本和檔案維持不變</string>
     <string name="devicesHomeAccountAsk">要在那裡為你的大副建立一個名為 infinitary 的帳號嗎？</string>
     <string name="devicesHomeAccountMake">建立</string>
     <string name="devicesHomeAddressHead">把我設定在另一台電腦上</string>
