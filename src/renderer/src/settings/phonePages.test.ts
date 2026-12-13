@@ -185,6 +185,42 @@ describe("the phone's Intelligence page with a computer that runs work", () => {
     expect(away?.rows[0]?.meters).toMatchObject([{ label: "weekly", text: "38%" }]);
   });
 
+  // INF-13018, fix 1: after the captain moved the first mate onto the Mac mini, the Mac's own work
+  // service was listed as a second "Mac mini" group. The phone draws it inside the home's group.
+  it("draws the home's own work service under the home's rows, with no label of its own", () => {
+    const studio = (deviceId: string, homeWork: boolean) =>
+      deviceSignInsSchema.parse({
+        ...mini("in-reach"),
+        deviceId,
+        name: "Studio",
+        onThisMac: true,
+        ...(homeWork ? { homeWork: true } : {}),
+      });
+    const { groups } = intelligencePage({
+      accounts: [account("acct_h1", "Personal")],
+      snapshot: null,
+      providers,
+      devices: [mini("in-reach"), studio("studio-work", true)],
+      firstmateAccount: "acct_h1",
+      home: "Studio",
+      now: NOW,
+    });
+    expect(groups.map((group) => [group.id, group.label, group.line])).toEqual([
+      [
+        "home",
+        "Studio",
+        "The first mate's own sign-ins. The first mate and the tasks it runs itself use these.",
+      ],
+      [
+        "studio-work",
+        undefined,
+        "Sign-ins Studio had before the first mate moved to it. A task it runs apart from the first mate uses only these.",
+      ],
+      ["mini", "Mac mini", "Its own sign-ins. A task that runs on Mac mini uses only these."],
+    ]);
+    expect(groups[1]?.rows.map((row) => row.id)).toEqual(["acct_m1", "acct_m2"]);
+  });
+
   it("says where a waiting account signs in in the phone's language", () => {
     const { groups } = inLanguage("de", () => page("in-reach"));
     expect(groups[1]?.rows[1]?.signIn).toBe("Anmelden auf Mac mini.");

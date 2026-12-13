@@ -1,7 +1,12 @@
 import { awayWord } from "@shared/devices";
 import { kindByName } from "@shared/forge";
 import { keyFormStartHost } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, type ForgeServerView, forgeCliProblemText } from "@shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  type ForgeServerView,
+  type ForgeSignInView,
+  forgeCliProblemText,
+} from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import type { ComputerForges, DeviceSignInFlow, DeviceSignIns } from "@shared/signIns";
 import {
@@ -24,6 +29,7 @@ import { DEVICE_FORGE_WORDS } from "./deviceForgeWords";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { GitHubCliLine } from "./GitHubCliLine";
+import { homeWorkFirst, withoutHomeWorkTwins } from "./homeWorkParts";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /**
@@ -63,6 +69,8 @@ export type DeviceForgeRow = {
   githubCli: boolean;
   /** A host signed in to by its address, with its kind; absent for a host that signs in with a code. */
   server?: ForgeServerView;
+  /** The home's own work service (`DeviceSignIns.homeWork`): its line says which work uses it. */
+  homeWork?: true;
 };
 
 export function deviceForgeRows(devices: DeviceSignIns[]): DeviceForgeRow[] {
@@ -82,6 +90,7 @@ export function deviceForgeRows(devices: DeviceSignIns[]): DeviceForgeRow[] {
       githubCli:
         forges.githubCli === true && (host.server?.kind ?? kindByName(host.host)) === "github",
       ...(host.server ? { server: host.server } : {}),
+      ...(device.homeWork ? { homeWork: true as const } : {}),
     }));
   });
 }
@@ -106,12 +115,13 @@ export function computerForgeRowView(row: DeviceForgeRow): {
       tone: "idle",
       label: m.settingsForgeNotSignedIn({ host: row.hostName }),
       title: wordedPlace(row.place).label,
-      line: `${m.settingsForgeNotSignedIn({ host: row.hostName })}${away}`,
+      line: `${m.settingsForgeNotSignedIn({ host: row.hostName })}${row.homeWork ? ` · ${DEVICE_FORGE_WORDS.homeWorkRole}` : ""}${away}`,
       reauth: false,
     };
   const title = row.signIn.login ? `${row.hostName} · ${row.signIn.login}` : row.hostName;
   const through = row.signIn.way === "cli" ? ` · ${FORGE_CLI_WORDS.through}` : "";
-  const line = `${wordedPlace(row.place).label}${through} · ${DEVICE_FORGE_WORDS.deviceRole}${away}`;
+  const role = row.homeWork ? DEVICE_FORGE_WORDS.homeWorkRole : DEVICE_FORGE_WORDS.deviceRole;
+  const line = `${wordedPlace(row.place).label}${through} · ${role}${away}`;
   return { ...forgeRowView({ state: row.signIn.state, name: row.hostName }), title, line };
 }
 
@@ -124,17 +134,28 @@ export function deviceForgeServers(device: DeviceSignIns): ForgeServerView[] {
 type DeviceKeyForm = KeyForm & { deviceId: string };
 
 /**
- * The computers' rows, below this computer's own connections. `onAny` says
- * whether any draws, so the box is not called empty.
+ * The computers' rows, below this computer's own connections, the home's own
+ * work service's first. `onAny` says whether any draws, so the box is not
+ * called empty; `homeSignIns` are the home's own, which a row of its work
+ * service signed in as the same account folds into (`withoutHomeWorkTwins`).
  */
-export function DeviceForgeRows({ onAny }: { onAny?: (any: boolean) => void } = {}) {
-  const devices = useDeviceSignIns();
+export function DeviceForgeRows({
+  onAny,
+  homeSignIns = [],
+}: {
+  onAny?: (any: boolean) => void;
+  homeSignIns?: readonly Pick<ForgeSignInView, "host" | "login" | "state">[];
+} = {}) {
+  const devices = homeWorkFirst(useDeviceSignIns());
   const home = useFirstMatePlace();
-  const rows = deviceForgeRows(devices);
+  const every = deviceForgeRows(devices);
+  const rows = withoutHomeWorkTwins(every, homeSignIns);
   const [form, setForm] = useState<DeviceKeyForm | null>(null);
   const any =
     rows.length > 0 ||
-    devices.some((device) => !device.signIns || deviceForgeServers(device).length > 0);
+    devices.some(
+      (device) => !device.signIns || (!device.homeWork && deviceForgeServers(device).length > 0),
+    );
   useEffect(() => {
     onAny?.(any);
   }, [any, onAny]);
@@ -166,7 +187,8 @@ export function DeviceForgeRows({ onAny }: { onAny?: (any: boolean) => void } = 
       return;
     }
     if (!device?.flows) return;
-    const row = rows.find(
+    // A folded row still signs in again when a card asks for it there.
+    const row = every.find(
       (entry) => entry.deviceId === pending.deviceId && entry.host === pending.host,
     );
     if (row) {
@@ -194,7 +216,7 @@ export function DeviceForgeRows({ onAny }: { onAny?: (any: boolean) => void } = 
           open([...view.hosts, ...view.signIns].find((entry) => entry.host === host)?.server?.kind),
         )
         .catch(() => open(undefined));
-  }, [pending, rows, devices, signIn]);
+  }, [pending, every, devices, signIn]);
 
   const stop = (flow: DeviceSignInFlow) => {
     void window.infinitary.auth.cancel(flow.signInId).catch(() => {});
@@ -274,6 +296,12 @@ export function DeviceForgeRows({ onAny }: { onAny?: (any: boolean) => void } = 
         );
         const formHere = form?.deviceId === device.deviceId ? form : null;
         const formUnderRow = formHere && listed.has(formHere.host) ? formHere : null;
+        // The home's own work service offers no server chips of its own beside the home's: one
+        // opens there only when a card asks for that sign-in, and its form or code draws here.
+        const chips = device.homeWork ? [] : servers;
+        const footed =
+          flows &&
+          (chips.length > 0 || Boolean(loose?.length) || Boolean(formHere && !formUnderRow));
         return (
           <div key={device.deviceId} style={{ display: "contents" }}>
             {own.map((row) => {
@@ -336,32 +364,34 @@ export function DeviceForgeRows({ onAny }: { onAny?: (any: boolean) => void } = 
                 </div>
               );
             })}
-            {servers.length > 0 && flows && (
+            {(device.homeWork ? footed : servers.length > 0 && flows) && (
               <div className="fm-forges-add" data-device-forge-servers={device.deviceId}>
-                <div className="fm-connect-chips">
-                  {servers.map((server) => (
-                    <HostChip
-                      key={server.kind}
-                      host={{
-                        host: `${server.kind}@${device.deviceId}`,
-                        name: m.settingsForgeServerOn({
-                          name: server.name,
-                          where: wordedPlace(place).where,
-                        }),
-                      }}
-                      busy={false}
-                      onConnect={() =>
-                        // GitLab opens on gitlab.com, whose address the person
-                        // changes for their own server; GitHub Enterprise opens empty.
-                        setForm({
-                          deviceId: device.deviceId,
-                          host: keyFormStartHost(server.kind),
-                          server,
-                        })
-                      }
-                    />
-                  ))}
-                </div>
+                {chips.length > 0 && (
+                  <div className="fm-connect-chips">
+                    {chips.map((server) => (
+                      <HostChip
+                        key={server.kind}
+                        host={{
+                          host: `${server.kind}@${device.deviceId}`,
+                          name: m.settingsForgeServerOn({
+                            name: server.name,
+                            where: wordedPlace(place).where,
+                          }),
+                        }}
+                        busy={false}
+                        onConnect={() =>
+                          // GitLab opens on gitlab.com, whose address the person
+                          // changes for their own server; GitHub Enterprise opens empty.
+                          setForm({
+                            deviceId: device.deviceId,
+                            host: keyFormStartHost(server.kind),
+                            server,
+                          })
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
                 {loose?.map((flow) => {
                   const step = computerFlow(flow, now);
                   return step ? (

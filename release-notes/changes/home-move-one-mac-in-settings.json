@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "home-move-one-mac-in-settings",
+      "kind": "fix",
+      "area": "devices",
+      "title": "After a move, the new home shows once in Intelligence and Integrations",
+      "body": "When you move your first mate onto a computer that already ran its work, Intelligence lists that computer's earlier sign-ins inside its own section and says which work uses them. Integrations shows one GitHub row for it when both are signed in as the same account.",
+      "picture": {
+        "dark": "home-move-one-mac-in-settings-dark.webp",
+        "light": "home-move-one-mac-in-settings-light.webp",
+        "alt": "Intelligence shows the first mate's own sign-ins and the sign-ins the Mac had before the move in one section."
+      },
+      "noDocsSite": "The docs site's Move your first mate section says only that you sign in again there, which still holds; it never described how Intelligence or Integrations list that computer.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

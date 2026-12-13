@@ -35,6 +35,33 @@ function view(inReach: boolean, ssh: DeviceSsh | undefined) {
 }
 
 describe("a computer's sign-ins view", () => {
+  // INF-13018, fix 1: the work service beside the home on its own Mac is marked, as the device list
+  // marks it, so Subscriptions and Integrations draw it inside the home's section.
+  it("marks only the home's own work service", () => {
+    const signIns = new DeviceSignIns({
+      devices: () => [MINI, { ...MINI, id: "studio-work", name: "Studio", onThisMac: true }],
+      homeWorkId: "studio-work",
+      work: {
+        ask: async () => {
+          throw new Error("not asked");
+        },
+        onWorkDevice: () => () => {},
+        inReach: () => true,
+        version: () => undefined,
+      },
+      emit: () => {},
+      broadcastEvent: () => {},
+    });
+    try {
+      expect(signIns.view().map((device) => [device.deviceId, device.homeWork])).toEqual([
+        ["mini", undefined],
+        ["studio-work", true],
+      ]);
+    } finally {
+      signIns.dispose();
+    }
+  });
+
   // The captain's choice B on the updating plan: the first minute after start
   // reads connecting, and once it ends Runs on and the sign-ins say out of
   // reach though the list itself did not move.

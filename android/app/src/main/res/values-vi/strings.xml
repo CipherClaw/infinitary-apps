@@ -5445,6 +5445,7 @@
     <string name="settingsDevicesSignInsEnterCode">Mở liên kết trong trình duyệt ở đây và nhập mã này. %1$s sẽ tự hoàn tất việc đăng nhập.</string>
     <string name="settingsDevicesSignInsFailed">%2$s không thể đăng nhập vào %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">Thông tin chỉ được gửi đến %2$s một lần. %1$s không giữ bản sao nào.</string>
+    <string name="settingsDevicesSignInsHomeWork">Các đăng nhập %1$s đã có trước khi thuyền phó chuyển sang. Tác vụ chạy riêng với thuyền phó chỉ dùng những đăng nhập này.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Hãy cập nhật Infinitary ở đó trước</string>
     <string name="settingsDevicesSignInsKeyFor">Khóa cho %1$s</string>
     <string name="settingsDevicesSignInsNone">Chưa có đăng nhập nào.</string>
@@ -5605,6 +5606,7 @@
     <string name="settingsForgeCommitUnreadable">Không thể đọc danh tính đã lưu</string>
     <string name="settingsForgeConnecting">Đang kết nối…</string>
     <string name="settingsForgeDeviceRole">tự sao chép kho (clone) và đẩy công việc của mình lên</string>
+    <string name="settingsForgeHomeWorkRole">cho công việc chạy riêng với thuyền phó</string>
     <string name="settingsForgeKeyDataCenterScopes">Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.</string>
     <string name="settingsForgeMakeKey">Tạo khóa trên %1$s</string>
@@ -6742,6 +6744,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">thuyền phó</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Thuyền phó của bạn chạy trên tài khoản này</string>
     <string name="settingsSubscriptionsHeading">Gói đăng ký AI</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Các đăng nhập riêng của thuyền phó. Thuyền phó và các tác vụ nó tự chạy dùng những đăng nhập này.</string>
     <string name="settingsSubscriptionsKindSubscription">gói đăng ký</string>
     <string name="settingsSubscriptionsMenuCheckModels">Kiểm tra mô hình mới</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Không tốn hạn mức</string>

@@ -30,7 +30,7 @@ import { Button, Switch } from "../design";
 import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
 import { openReaderSheet, useReaderSheet } from "./AllowanceReaderSheet";
 import { HOME_GROUP } from "./accountArrival";
-import { clockOf, rowView } from "./accountRows";
+import { clockOf, DEVICE_SIGN_INS_WORDS, rowView } from "./accountRows";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
@@ -291,6 +291,7 @@ export function SubscriptionsTab() {
   // A computer that runs work signs in on its own; once one is listed,
   // this Mac's accounts sit under their own label.
   const [grouped, setGrouped] = useState(false);
+  const [homeWork, setHomeWork] = useState(false);
 
   const refresh = useCallback(() => {
     void window.infinitary.auth
@@ -761,6 +762,14 @@ export function SubscriptionsTab() {
             {place.This}
           </div>
         )}
+        {homeWork && (
+          <div
+            style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", marginBottom: ROW_GAP }}
+            data-sign-ins-home-own=""
+          >
+            {DEVICE_SIGN_INS_WORDS.homeOwn}
+          </div>
+        )}
         <AccountGroup
           group={HOME_GROUP}
           accounts={accounts}
@@ -790,7 +799,7 @@ export function SubscriptionsTab() {
           foot={{ providers }}
           inviteRename={inviteRename}
         />
-        <ComputerAccountGroups onGroups={setGrouped} />
+        <ComputerAccountGroups onGroups={setGrouped} onHomeWork={setHomeWork} />
         <CustomApiAccountsSection />
         <IntelligenceBoard
           firstmateModel={

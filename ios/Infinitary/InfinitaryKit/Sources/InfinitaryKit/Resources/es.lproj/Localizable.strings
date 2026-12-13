@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Abre el enlace en tu navegador aquí y escribe este código. %1$@ termina el inicio de sesión por su cuenta.";
 "settingsDevicesSignInsFailed" = "%2$@ no pudo iniciar sesión en %1$@.";
 "settingsDevicesSignInsGoesOnce" = "Va a %2$@ una sola vez. %1$@ no guarda ninguna copia.";
+"settingsDevicesSignInsHomeWork" = "Inicios de sesión que %1$@ tenía antes de que tu primer oficial se mudara allí. Una tarea que ejecuta aparte del primer oficial solo usa estos.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Primero actualiza Infinitary allí";
 "settingsDevicesSignInsKeyFor" = "La clave para %1$@";
 "settingsDevicesSignInsNone" = "Todavía sin inicios de sesión.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "No se puede leer la identidad guardada";
 "settingsForgeConnecting" = "Conectando...";
 "settingsForgeDeviceRole" = "clona e inserta su propio trabajo";
+"settingsForgeHomeWorkRole" = "para el trabajo que ejecuta aparte del primer oficial";
 "settingsForgeKeyDataCenterScopes" = "Dale al token los permisos Project read y Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ no respondió como Bitbucket Data Center 8.19 o posterior. Revisa la dirección.";
 "settingsForgeMakeKey" = "Crear una clave en %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "primer oficial";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Tu primer oficial funciona con esta cuenta";
 "settingsSubscriptionsHeading" = "Suscripciones de IA";
+"settingsSubscriptionsHomeOwnPart" = "Los inicios de sesión propios de tu primer oficial. Él y las tareas que ejecuta él mismo usan estos.";
 "settingsSubscriptionsKindSubscription" = "suscripción";
 "settingsSubscriptionsMenuCheckModels" = "Buscar modelos nuevos";
 "settingsSubscriptionsMenuCheckModelsDetail" = "No usa asignación";

@@ -168,6 +168,12 @@ Once a computer that runs work is on the list (`docs/helper.md`, "Its own sign-i
 A group is labeled by the computer's own name, or `Running as Builder` for another macOS user on this Mac, says "Its own sign-ins.
 A task that runs on Mac mini uses only these.", and holds the same account rows, with the allowance that computer read, or "No sign-ins yet."
 Its "Add account" foot starts the sign-in on that computer, and ends with a Custom API chip while that computer is in reach.
+
+The home's own work service, kept on the Mac a first mate moved onto (`DeviceSignIns.homeWork`; `docs/devices.md`, "Moving the first mate"), takes no label of its own: its group sits first, right under this Mac's own accounts, inside the same section.
+This Mac's accounts then read "The first mate's own sign-ins.
+The first mate and the tasks it runs itself use these.", and the work service's group reads "Sign-ins Mac mini had before the first mate moved to it.
+A task it runs apart from the first mate uses only these."
+Each group still acts where its accounts are saved, and the phone's Intelligence page draws the same order and lines (`intelligencePage`, `settings/phonePages.ts`).
 The chip opens the same Custom API form, titled for that computer, and every "this computer" in the form names it; a localhost address reads "On Mac mini".
 That computer reads the address, fetches the model list, checks each model and saves.
 The key and headers go there once, and this Mac keeps no copy.

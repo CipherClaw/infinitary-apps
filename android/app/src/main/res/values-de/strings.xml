@@ -5642,6 +5642,7 @@
     <string name="settingsDevicesSignInsEnterCode">Öffne den Link hier in deinem Browser und gib diesen Code ein. %1$s schließt die Anmeldung selbst ab.</string>
     <string name="settingsDevicesSignInsFailed">%2$s konnte sich nicht bei %1$s anmelden.</string>
     <string name="settingsDevicesSignInsGoesOnce">Er geht einmal an %2$s. %1$s behält keine Kopie.</string>
+    <string name="settingsDevicesSignInsHomeWork">Anmeldungen, die %1$s schon hatte, bevor dein erster Offizier dorthin umzog. Eine Aufgabe, die er getrennt vom ersten Offizier ausführt, nutzt nur diese.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Dort zuerst Infinitary aktualisieren</string>
     <string name="settingsDevicesSignInsKeyFor">Der Schlüssel für %1$s</string>
     <string name="settingsDevicesSignInsNone">Noch keine Anmeldungen.</string>
@@ -5806,6 +5807,7 @@
     <string name="settingsForgeCommitUnreadable">Gespeicherte Identität nicht lesbar</string>
     <string name="settingsForgeConnecting">Wird verbunden ...</string>
     <string name="settingsForgeDeviceRole">klont und pusht seine eigene Arbeit</string>
+    <string name="settingsForgeHomeWorkRole">für die Arbeit, die er getrennt vom ersten Offizier ausführt</string>
     <string name="settingsForgeKeyDataCenterScopes">Gib dem Token die Berechtigungen Project read und Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s hat nicht wie Bitbucket Data Center 8.19 oder neuer geantwortet. Prüf die Adresse.</string>
     <string name="settingsForgeMakeKey">Einen Schlüssel auf %1$s erstellen</string>
@@ -6967,6 +6969,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">Offizier</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Dein erster Offizier läuft mit diesem Konto</string>
     <string name="settingsSubscriptionsHeading">KI-Abos</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Die eigenen Anmeldungen deines ersten Offiziers. Er selbst und die Aufgaben, die er selbst ausführt, nutzen diese.</string>
     <string name="settingsSubscriptionsKindSubscription">Abo</string>
     <string name="settingsSubscriptionsMenuCheckModels">Nach neuen Modellen suchen</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Verbraucht kein Kontingent</string>

@@ -6036,6 +6036,7 @@
     <string name="settingsDevicesSignInsEnterCode">Откройте ссылку в браузере на этом компьютере и введите этот код. Вход завершится на стороне %1$s сам.</string>
     <string name="settingsDevicesSignInsFailed">%2$s: не удалось войти в %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">Он один раз уйдёт на %2$s. %1$s не хранит копию.</string>
+    <string name="settingsDevicesSignInsHomeWork">Входы, которые были у компьютера %1$s до переезда старпома на него. Задача, которую он выполняет отдельно от старпома, использует только их.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Сначала обновите там Infinitary</string>
     <string name="settingsDevicesSignInsKeyFor">Ключ для %1$s</string>
     <string name="settingsDevicesSignInsNone">Входов пока нет.</string>
@@ -6208,6 +6209,7 @@
     <string name="settingsForgeCommitUnreadable">Не удаётся прочитать сохранённого автора</string>
     <string name="settingsForgeConnecting">Подключение…</string>
     <string name="settingsForgeDeviceRole">клонирует и отправляет свою работу</string>
+    <string name="settingsForgeHomeWorkRole">для работы, которую он выполняет отдельно от старпома</string>
     <string name="settingsForgeKeyDataCenterScopes">Дайте токену права «Project read» и «Repository write».</string>
     <string name="settingsForgeKeyNotDataCenter">Сервер %1$s ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.</string>
     <string name="settingsForgeMakeKey">Создать ключ на %1$s</string>
@@ -7417,6 +7419,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">старпом</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Ваш старпом работает на этом аккаунте</string>
     <string name="settingsSubscriptionsHeading">Подписки на ИИ</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Собственные входы старпома. Их используют старпом и задачи, которые он выполняет сам.</string>
     <string name="settingsSubscriptionsKindSubscription">подписка</string>
     <string name="settingsSubscriptionsMenuCheckModels">Проверить новые модели</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Не расходует лимит</string>

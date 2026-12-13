@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Откройте ссылку в браузере на этом компьютере и введите этот код. Вход завершится на стороне %1$@ сам.";
 "settingsDevicesSignInsFailed" = "%2$@: не удалось войти в %1$@.";
 "settingsDevicesSignInsGoesOnce" = "Он один раз уйдёт на %2$@. %1$@ не хранит копию.";
+"settingsDevicesSignInsHomeWork" = "Входы, которые были у компьютера %1$@ до переезда старпома на него. Задача, которую он выполняет отдельно от старпома, использует только их.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Сначала обновите там Infinitary";
 "settingsDevicesSignInsKeyFor" = "Ключ для %1$@";
 "settingsDevicesSignInsNone" = "Входов пока нет.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Не удаётся прочитать сохранённого автора";
 "settingsForgeConnecting" = "Подключение…";
 "settingsForgeDeviceRole" = "клонирует и отправляет свою работу";
+"settingsForgeHomeWorkRole" = "для работы, которую он выполняет отдельно от старпома";
 "settingsForgeKeyDataCenterScopes" = "Дайте токену права «Project read» и «Repository write».";
 "settingsForgeKeyNotDataCenter" = "Сервер %1$@ ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.";
 "settingsForgeMakeKey" = "Создать ключ на %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "старпом";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Ваш старпом работает на этом аккаунте";
 "settingsSubscriptionsHeading" = "Подписки на ИИ";
+"settingsSubscriptionsHomeOwnPart" = "Собственные входы старпома. Их используют старпом и задачи, которые он выполняет сам.";
 "settingsSubscriptionsKindSubscription" = "подписка";
 "settingsSubscriptionsMenuCheckModels" = "Проверить новые модели";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Не расходует лимит";

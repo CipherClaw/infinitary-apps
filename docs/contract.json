@@ -26676,6 +26676,10 @@
             "onThisMac": {
               "type": "boolean"
             },
+            "homeWork": {
+              "type": "boolean",
+              "const": true
+            },
             "reach": {
               "type": "string",
               "enum": [
@@ -173536,6 +173540,10 @@
             },
             "onThisMac": {
               "type": "boolean"
+            },
+            "homeWork": {
+              "type": "boolean",
+              "const": true
             },
             "reach": {
               "type": "string",

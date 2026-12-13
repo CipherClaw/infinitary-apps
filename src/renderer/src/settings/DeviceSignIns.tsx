@@ -25,6 +25,7 @@ import { type AccountActions, AccountGroup, ArrivalWait, LABEL_STYLE } from "./A
 import type { ArrivalReach } from "./accountArrival";
 import { awayNote, DEVICE_SIGN_INS_WORDS } from "./accountRows";
 import { DeviceSignInWait, deviceSignInWaitLine } from "./DeviceSignInWait";
+import { homeWorkFirst } from "./homeWorkParts";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP } from "./settingRows";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
@@ -124,15 +125,23 @@ function computerActions(
   };
 }
 
-/** The computer groups, below this computer's own list; nothing while there are none. */
+/**
+ * The computer groups, below this computer's own list; nothing while there
+ * are none. The home's own work service (`DeviceSignIns.homeWork`) comes
+ * first and takes no label of its own: it is part of the home's section, its
+ * line saying which work uses its sign-ins.
+ */
 export function ComputerAccountGroups({
   onGroups,
+  onHomeWork,
 }: {
   /** Whether any group draws, so this computer's list takes its own label. */
   onGroups?: (any: boolean) => void;
+  /** Whether the home's own work service draws, so the home's rows say whose they are. */
+  onHomeWork?: (drawn: boolean) => void;
 }) {
   const home = useFirstMatePlace();
-  const groups = useDeviceSignIns();
+  const groups = homeWorkFirst(useDeviceSignIns());
   const useOnProjects = useUseOnProjects();
   // The home's own connections, read only while a computer has a connection approved from one of them.
   const homeDefinitions = useHomeCustomDefinitions(
@@ -143,6 +152,10 @@ export function ComputerAccountGroups({
   useEffect(() => {
     onGroups?.(groups.length > 0);
   }, [groups.length, onGroups]);
+  const homeWork = groups.some((device) => device.homeWork);
+  useEffect(() => {
+    onHomeWork?.(homeWork);
+  }, [homeWork, onHomeWork]);
 
   // A card's Use a saved reset lands here with that computer's account (`accountId@deviceId`).
   const pendingUse = useShellStore((s) => s.pendingUseSavedReset);
@@ -208,11 +221,19 @@ export function ComputerAccountGroups({
           <section
             key={device.deviceId}
             data-device-sign-ins={device.deviceId}
-            style={{ marginTop: SECTION_GAP }}
+            {...(device.homeWork ? { "data-home-work": "" } : {})}
+            style={{ marginTop: device.homeWork ? ROW_GAP : SECTION_GAP }}
           >
-            <div style={LABEL_STYLE}>{place.label}</div>
-            <div style={{ ...LINE_STYLE, margin: `${LABEL_GAP} 0 ${ROW_GAP}` }}>
-              {DEVICE_SIGN_INS_WORDS.own(place.where)}
+            {!device.homeWork && <div style={LABEL_STYLE}>{place.label}</div>}
+            <div
+              style={{
+                ...LINE_STYLE,
+                margin: `${device.homeWork ? 0 : LABEL_GAP} 0 ${ROW_GAP}`,
+              }}
+            >
+              {device.homeWork
+                ? DEVICE_SIGN_INS_WORDS.homeWork(place.who)
+                : DEVICE_SIGN_INS_WORDS.own(place.where)}
             </div>
             {device.signIns ? (
               <OutOfReachNote device={device} />

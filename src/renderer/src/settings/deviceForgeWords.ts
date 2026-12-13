@@ -10,4 +10,8 @@ export const DEVICE_FORGE_WORDS = {
   get deviceRole() {
     return m.settingsForgeDeviceRole();
   },
+  /** What the home's own work service's row says it does, beside the home on its Mac. */
+  get homeWorkRole() {
+    return m.settingsForgeHomeWorkRole();
+  },
 } as const;

@@ -5839,6 +5839,7 @@
     <string name="settingsDevicesSignInsEnterCode">Abra o link no seu navegador aqui e digite este código. %1$s conclui o login sozinho.</string>
     <string name="settingsDevicesSignInsFailed">%2$s não conseguiu fazer login no %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">Vai para %2$s uma única vez. %1$s não guarda cópia.</string>
+    <string name="settingsDevicesSignInsHomeWork">Logins que %1$s já tinha antes de o seu imediato se mudar para lá. Uma tarefa que ele roda à parte do imediato usa só estes.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Atualize o Infinitary lá primeiro</string>
     <string name="settingsDevicesSignInsKeyFor">A chave para %1$s</string>
     <string name="settingsDevicesSignInsNone">Nenhum login ainda.</string>
@@ -6007,6 +6008,7 @@
     <string name="settingsForgeCommitUnreadable">Não foi possível ler a identidade salva</string>
     <string name="settingsForgeConnecting">Conectando...</string>
     <string name="settingsForgeDeviceRole">clona e faz push do próprio trabalho</string>
+    <string name="settingsForgeHomeWorkRole">para o trabalho que ele roda à parte do imediato</string>
     <string name="settingsForgeKeyDataCenterScopes">Dê ao token as permissões Project read e Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s não respondeu como o Bitbucket Data Center 8.19 ou mais recente. Confira o endereço.</string>
     <string name="settingsForgeMakeKey">Criar uma chave no %1$s</string>
@@ -7192,6 +7194,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">imediato</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Seu imediato roda nesta conta</string>
     <string name="settingsSubscriptionsHeading">Assinaturas de IA</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Os logins próprios do seu imediato. O imediato e as tarefas que ele mesmo roda usam estes.</string>
     <string name="settingsSubscriptionsKindSubscription">assinatura</string>
     <string name="settingsSubscriptionsMenuCheckModels">Verificar novos modelos</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Não usa a franquia</string>

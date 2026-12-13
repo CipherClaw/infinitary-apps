@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Mở liên kết trong trình duyệt ở đây và nhập mã này. %1$@ sẽ tự hoàn tất việc đăng nhập.";
 "settingsDevicesSignInsFailed" = "%2$@ không thể đăng nhập vào %1$@.";
 "settingsDevicesSignInsGoesOnce" = "Thông tin chỉ được gửi đến %2$@ một lần. %1$@ không giữ bản sao nào.";
+"settingsDevicesSignInsHomeWork" = "Các đăng nhập %1$@ đã có trước khi thuyền phó chuyển sang. Tác vụ chạy riêng với thuyền phó chỉ dùng những đăng nhập này.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Hãy cập nhật Infinitary ở đó trước";
 "settingsDevicesSignInsKeyFor" = "Khóa cho %1$@";
 "settingsDevicesSignInsNone" = "Chưa có đăng nhập nào.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Không thể đọc danh tính đã lưu";
 "settingsForgeConnecting" = "Đang kết nối…";
 "settingsForgeDeviceRole" = "tự sao chép kho (clone) và đẩy công việc của mình lên";
+"settingsForgeHomeWorkRole" = "cho công việc chạy riêng với thuyền phó";
 "settingsForgeKeyDataCenterScopes" = "Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.";
 "settingsForgeKeyNotDataCenter" = "%1$@ không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.";
 "settingsForgeMakeKey" = "Tạo khóa trên %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "thuyền phó";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Thuyền phó của bạn chạy trên tài khoản này";
 "settingsSubscriptionsHeading" = "Gói đăng ký AI";
+"settingsSubscriptionsHomeOwnPart" = "Các đăng nhập riêng của thuyền phó. Thuyền phó và các tác vụ nó tự chạy dùng những đăng nhập này.";
 "settingsSubscriptionsKindSubscription" = "gói đăng ký";
 "settingsSubscriptionsMenuCheckModels" = "Kiểm tra mô hình mới";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Không tốn hạn mức";

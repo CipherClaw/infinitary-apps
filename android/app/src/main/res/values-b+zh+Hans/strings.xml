@@ -5445,6 +5445,7 @@
     <string name="settingsDevicesSignInsEnterCode">在这里的浏览器中打开链接并输入此代码。%1$s 会自行完成登录。</string>
     <string name="settingsDevicesSignInsFailed">%2$s 无法登录 %1$s。</string>
     <string name="settingsDevicesSignInsGoesOnce">它只会发送给 %2$s 一次。%1$s 不保留副本。</string>
+    <string name="settingsDevicesSignInsHomeWork">大副迁来之前 %1$s 已有的登录。它在大副之外运行的任务只使用这些登录。</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">请先在那里更新 Infinitary</string>
     <string name="settingsDevicesSignInsKeyFor">%1$s 的密钥</string>
     <string name="settingsDevicesSignInsNone">尚无登录。</string>
@@ -5605,6 +5606,7 @@
     <string name="settingsForgeCommitUnreadable">无法读取已保存的身份</string>
     <string name="settingsForgeConnecting">正在连接...</string>
     <string name="settingsForgeDeviceRole">克隆并推送自己的工作</string>
+    <string name="settingsForgeHomeWorkRole">用于它在大副之外运行的工作</string>
     <string name="settingsForgeKeyDataCenterScopes">为令牌授予 Project read 和 Repository write 权限。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s 没有像 Bitbucket Data Center 8.19 或更新版本那样响应。请检查地址。</string>
     <string name="settingsForgeMakeKey">在 %1$s 上生成密钥</string>
@@ -6742,6 +6744,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">大副</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">你的大副在这个账户上运行</string>
     <string name="settingsSubscriptionsHeading">AI 订阅</string>
+    <string name="settingsSubscriptionsHomeOwnPart">大副自己的登录。大副和它自己运行的任务使用这些登录。</string>
     <string name="settingsSubscriptionsKindSubscription">订阅</string>
     <string name="settingsSubscriptionsMenuCheckModels">检查新模型</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">不占用额度</string>

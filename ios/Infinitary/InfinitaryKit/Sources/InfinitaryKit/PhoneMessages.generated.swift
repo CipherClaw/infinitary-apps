@@ -5054,6 +5054,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesSignInsEnterCode`(`who`: String) -> String { PhoneWords.format("settingsDevicesSignInsEnterCode", [`who`]) }
     public static func `settingsDevicesSignInsFailed`(`provider`: String, `who`: String) -> String { PhoneWords.format("settingsDevicesSignInsFailed", [`provider`, `who`]) }
     public static func `settingsDevicesSignInsGoesOnce`(`home`: String, `who`: String) -> String { PhoneWords.format("settingsDevicesSignInsGoesOnce", [`home`, `who`]) }
+    public static func `settingsDevicesSignInsHomeWork`(`who`: String) -> String { PhoneWords.format("settingsDevicesSignInsHomeWork", [`who`]) }
     public static func `settingsDevicesSignInsKeepGoingUpdate`() -> String { PhoneWords.format("settingsDevicesSignInsKeepGoingUpdate", []) }
     public static func `settingsDevicesSignInsKeyFor`(`who`: String) -> String { PhoneWords.format("settingsDevicesSignInsKeyFor", [`who`]) }
     public static func `settingsDevicesSignInsNone`() -> String { PhoneWords.format("settingsDevicesSignInsNone", []) }
@@ -5206,6 +5207,7 @@ public enum PhoneMessages {
     public static func `settingsForgeCommitUnreadable`() -> String { PhoneWords.format("settingsForgeCommitUnreadable", []) }
     public static func `settingsForgeConnecting`() -> String { PhoneWords.format("settingsForgeConnecting", []) }
     public static func `settingsForgeDeviceRole`() -> String { PhoneWords.format("settingsForgeDeviceRole", []) }
+    public static func `settingsForgeHomeWorkRole`() -> String { PhoneWords.format("settingsForgeHomeWorkRole", []) }
     public static func `settingsForgeKeyDataCenterScopes`() -> String { PhoneWords.format("settingsForgeKeyDataCenterScopes", []) }
     public static func `settingsForgeKeyNotDataCenter`(`host`: String) -> String { PhoneWords.format("settingsForgeKeyNotDataCenter", [`host`]) }
     public static func `settingsForgeMakeKey`(`host`: String) -> String { PhoneWords.format("settingsForgeMakeKey", [`host`]) }
@@ -6295,6 +6297,7 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsFirstmateAccountTag`() -> String { PhoneWords.format("settingsSubscriptionsFirstmateAccountTag", []) }
     public static func `settingsSubscriptionsFirstmateAccountTagTitle`() -> String { PhoneWords.format("settingsSubscriptionsFirstmateAccountTagTitle", []) }
     public static func `settingsSubscriptionsHeading`() -> String { PhoneWords.format("settingsSubscriptionsHeading", []) }
+    public static func `settingsSubscriptionsHomeOwnPart`() -> String { PhoneWords.format("settingsSubscriptionsHomeOwnPart", []) }
     public static func `settingsSubscriptionsKindSubscription`() -> String { PhoneWords.format("settingsSubscriptionsKindSubscription", []) }
     public static func `settingsSubscriptionsMenuCheckModels`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModels", []) }
     public static func `settingsSubscriptionsMenuCheckModelsDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModelsDetail", []) }
@@ -12461,6 +12464,7 @@ extension PhoneWords {
         "settingsDevicesSignInsEnterCode": ["who"],
         "settingsDevicesSignInsFailed": ["provider", "who"],
         "settingsDevicesSignInsGoesOnce": ["home", "who"],
+        "settingsDevicesSignInsHomeWork": ["who"],
         "settingsDevicesSignInsKeepGoingUpdate": [],
         "settingsDevicesSignInsKeyFor": ["who"],
         "settingsDevicesSignInsNone": [],
@@ -12613,6 +12617,7 @@ extension PhoneWords {
         "settingsForgeCommitUnreadable": [],
         "settingsForgeConnecting": [],
         "settingsForgeDeviceRole": [],
+        "settingsForgeHomeWorkRole": [],
         "settingsForgeKeyDataCenterScopes": [],
         "settingsForgeKeyNotDataCenter": ["host"],
         "settingsForgeMakeKey": ["host"],
@@ -13702,6 +13707,7 @@ extension PhoneWords {
         "settingsSubscriptionsFirstmateAccountTag": [],
         "settingsSubscriptionsFirstmateAccountTagTitle": [],
         "settingsSubscriptionsHeading": [],
+        "settingsSubscriptionsHomeOwnPart": [],
         "settingsSubscriptionsKindSubscription": [],
         "settingsSubscriptionsMenuCheckModels": [],
         "settingsSubscriptionsMenuCheckModelsDetail": [],

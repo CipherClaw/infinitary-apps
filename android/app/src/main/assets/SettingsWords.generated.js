@@ -10210,6 +10210,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `as of ${time2}`;
   }
+  function settingsDevicesSignInsHomeWork(input) {
+    const who = input.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيلات الدخول التي كانت لدى ${who} قبل انتقال نائب القبطان إليه. المهمة التي يشغّلها بمعزل عن نائب القبطان تستخدم هذه فقط.`;
+      case "de":
+        return `Anmeldungen, die ${who} schon hatte, bevor dein erster Offizier dorthin umzog. Eine Aufgabe, die er getrennt vom ersten Offizier ausführt, nutzt nur diese.`;
+      case "es":
+        return `Inicios de sesión que ${who} tenía antes de que tu primer oficial se mudara allí. Una tarea que ejecuta aparte del primer oficial solo usa estos.`;
+      case "fr":
+        return `Les connexions que ${who} avait avant que votre second s’y installe. Une tâche qu’il exécute à part du second n’utilise que celles-ci.`;
+      case "ja":
+        return `一等航海士が移る前から ${who} にあったサインインです。一等航海士とは別に実行するタスクは、これだけを使います。`;
+      case "ko":
+        return `일등항해사가 옮겨 오기 전부터 ${who}에 있던 로그인이에요. 일등항해사와 따로 실행하는 작업은 이 로그인만 써요.`;
+      case "pt-BR":
+        return `Logins que ${who} já tinha antes de o seu imediato se mudar para lá. Uma tarefa que ele roda à parte do imediato usa só estes.`;
+      case "ru":
+        return `Входы, которые были у компьютера ${who} до переезда старпома на него. Задача, которую он выполняет отдельно от старпома, использует только их.`;
+      case "vi":
+        return `Các đăng nhập ${who} đã có trước khi thuyền phó chuyển sang. Tác vụ chạy riêng với thuyền phó chỉ dùng những đăng nhập này.`;
+      case "zh-Hans":
+        return `大副迁来之前 ${who} 已有的登录。它在大副之外运行的任务只使用这些登录。`;
+      case "zh-Hant":
+        return `大副遷來之前 ${who} 已有的登入。它在大副之外執行的任務只會使用這些登入。`;
+      case "en-XA":
+        return `[Šîĝñ-îñš ${who} ĥáð ƀéƒöŕé ţĥé ƒîŕšţ ɱáţé ɱöṽéð ţö îţ. Å ţášķ îţ ŕûñš áþáŕţ ƒŕöɱ ţĥé ƒîŕšţ ɱáţé ûšéš öñļý ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign-ins ‬${who}‮ had before the first mate moved to it. A task it runs apart from the first mate uses only these.‬`;
+    }
+    return `Sign-ins ${who} had before the first mate moved to it. A task it runs apart from the first mate uses only these.`;
+  }
   function settingsDevicesSignInsNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -15999,6 +16031,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate runs on this account‬`;
     }
     return `Your first mate runs on this account`;
+  }
+  function settingsSubscriptionsHomeOwnPart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تسجيلات الدخول الخاصة بنائب القبطان. يستخدمها نائب القبطان والمهام التي يشغّلها بنفسه.`;
+      case "de":
+        return `Die eigenen Anmeldungen deines ersten Offiziers. Er selbst und die Aufgaben, die er selbst ausführt, nutzen diese.`;
+      case "es":
+        return `Los inicios de sesión propios de tu primer oficial. Él y las tareas que ejecuta él mismo usan estos.`;
+      case "fr":
+        return `Les propres connexions de votre second. Le second et les tâches qu’il exécute lui-même utilisent celles-ci.`;
+      case "ja":
+        return `一等航海士自身のサインインです。一等航海士と、一等航海士が自分で実行するタスクがこれを使います。`;
+      case "ko":
+        return `일등항해사 자신의 로그인이에요. 일등항해사와 일등항해사가 직접 실행하는 작업이 이 로그인을 써요.`;
+      case "pt-BR":
+        return `Os logins próprios do seu imediato. O imediato e as tarefas que ele mesmo roda usam estes.`;
+      case "ru":
+        return `Собственные входы старпома. Их используют старпом и задачи, которые он выполняет сам.`;
+      case "vi":
+        return `Các đăng nhập riêng của thuyền phó. Thuyền phó và các tác vụ nó tự chạy dùng những đăng nhập này.`;
+      case "zh-Hans":
+        return `大副自己的登录。大副和它自己运行的任务使用这些登录。`;
+      case "zh-Hant":
+        return `大副自己的登入。大副和它自己執行的任務會使用這些登入。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé'š öŵñ šîĝñ-îñš. Ţĥé ƒîŕšţ ɱáţé áñð ţĥé ţášķš îţ ŕûñš îţšéļƒ ûšé ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate's own sign-ins. The first mate and the tasks it runs itself use these.‬`;
+    }
+    return `The first mate's own sign-ins. The first mate and the tasks it runs itself use these.`;
   }
   function settingsSubscriptionsKindSubscription() {
     switch (currentLanguage()) {
@@ -23408,6 +23471,12 @@ ${events}` : prompt;
     /** The macOS user it runs as, for one that runs as another user on this Mac. */
     user: string().optional(),
     onThisMac: boolean(),
+    /**
+     * The home's own work service on the home's Mac (`DeviceView.homeWork`,
+     * the contract change `sign-ins-home-work`): Settings draws its sign-ins
+     * inside the home's section. Absent for every other computer.
+     */
+    homeWork: literal(true).optional(),
     reach: computerReachSchema,
     /** It is being updated (`DeviceView.updating`): its words say updating rather than out of reach. */
     updating: literal(true).optional(),
@@ -25944,6 +26013,12 @@ ${events}` : prompt;
   }
   const DEVICE_SIGN_INS_WORDS = {
     own: (where) => settingsDevicesSignInsOwn({ where }),
+    /** The home's own work service, inside the home's section; `who` is its name as a place names it. */
+    homeWork: (who) => settingsDevicesSignInsHomeWork({ who }),
+    /** The home's own rows, once its work service draws beside them. */
+    get homeOwn() {
+      return settingsSubscriptionsHomeOwnPart();
+    },
     /** It was asked and did not answer; `home` is the first mate's computer as the reader names it. */
     unanswered: (who, home) => settingsDevicesSignInsUnanswered({ who, home }),
     get none() {
@@ -26133,6 +26208,12 @@ ${events}` : prompt;
   }
   function reviewCanTurnOn(spec, dates) {
     return spec.kind === "event" || dates.length > 0;
+  }
+  function homeWorkFirst(devices) {
+    return [
+      ...devices.filter((device) => device.homeWork),
+      ...devices.filter((device) => !device.homeWork)
+    ];
   }
   function oneActiveSeats(accounts) {
     const byProvider = /* @__PURE__ */ new Map();
@@ -26676,14 +26757,16 @@ ${events}` : prompt;
         homeSeats.get(account.id)
       )
     );
+    const homeWork = devices.some((device) => device.homeWork);
     const groups = [
       {
         id: "home",
         ...devices.length > 0 ? { label: home } : {},
+        ...homeWork ? { line: DEVICE_SIGN_INS_WORDS.homeOwn } : {},
         ...homeRows.length === 0 ? { empty: PHONE_SETTINGS_WORDS.noAccounts } : {},
         rows: homeRows
       },
-      ...devices.map((device) => {
+      ...homeWorkFirst(devices).map((device) => {
         const place = wordedPlace(signInPlace(device));
         const note = awayNote(device);
         const listed = orderedAccounts(
@@ -26705,8 +26788,8 @@ ${events}` : prompt;
         );
         return {
           id: device.deviceId,
-          label: place.label,
-          line: DEVICE_SIGN_INS_WORDS.own(place.where),
+          ...device.homeWork ? {} : { label: place.label },
+          line: device.homeWork ? DEVICE_SIGN_INS_WORDS.homeWork(place.who) : DEVICE_SIGN_INS_WORDS.own(place.where),
           ...note ? { note } : {},
           ...rows.length === 0 ? {
             empty: device.unanswered ? DEVICE_SIGN_INS_WORDS.unanswered(place.who, home) : DEVICE_SIGN_INS_WORDS.none

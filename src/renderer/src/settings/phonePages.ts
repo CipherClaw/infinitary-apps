@@ -65,6 +65,7 @@ import {
   runStateWords,
   runWords,
 } from "./automationWords";
+import { homeWorkFirst } from "./homeWorkParts";
 import {
   type OneActiveSeat,
   oneActiveCaption,
@@ -335,14 +336,17 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
       homeSeats.get(account.id),
     ),
   );
+  // The home's own work service sits right under the home's rows, as the desktop draws it.
+  const homeWork = devices.some((device) => device.homeWork);
   const groups: PhoneAccountGroup[] = [
     {
       id: "home",
       ...(devices.length > 0 ? { label: home } : {}),
+      ...(homeWork ? { line: DEVICE_SIGN_INS_WORDS.homeOwn } : {}),
       ...(homeRows.length === 0 ? { empty: PHONE_SETTINGS_WORDS.noAccounts } : {}),
       rows: homeRows,
     },
-    ...devices.map((device): PhoneAccountGroup => {
+    ...homeWorkFirst(devices).map((device): PhoneAccountGroup => {
       const place = wordedPlace(signInPlace(device));
       const note = awayNote(device);
       const listed = orderedAccounts(
@@ -364,8 +368,10 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
       );
       return {
         id: device.deviceId,
-        label: place.label,
-        line: DEVICE_SIGN_INS_WORDS.own(place.where),
+        ...(device.homeWork ? {} : { label: place.label }),
+        line: device.homeWork
+          ? DEVICE_SIGN_INS_WORDS.homeWork(place.who)
+          : DEVICE_SIGN_INS_WORDS.own(place.where),
         ...(note ? { note } : {}),
         ...(rows.length === 0
           ? {

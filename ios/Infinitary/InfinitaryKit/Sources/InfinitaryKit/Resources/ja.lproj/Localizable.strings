@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "ここのブラウザでリンクを開き、このコードを入力してください。サインインは %1$@ が自分で完了します。";
 "settingsDevicesSignInsFailed" = "%2$@ は %1$@ にサインインできませんでした。";
 "settingsDevicesSignInsGoesOnce" = "%2$@ に一度だけ送られます。%1$@ にはコピーが残りません。";
+"settingsDevicesSignInsHomeWork" = "一等航海士が移る前から %1$@ にあったサインインです。一等航海士とは別に実行するタスクは、これだけを使います。";
 "settingsDevicesSignInsKeepGoingUpdate" = "先にそちらの Infinitary をアップデートしてください";
 "settingsDevicesSignInsKeyFor" = "%1$@ のキー";
 "settingsDevicesSignInsNone" = "サインインはまだありません。";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "保存済みの作成者情報を読み取れません";
 "settingsForgeConnecting" = "接続中...";
 "settingsForgeDeviceRole" = "自分の作業をクローンしてプッシュ";
+"settingsForgeHomeWorkRole" = "一等航海士とは別に実行する作業用";
 "settingsForgeKeyDataCenterScopes" = "トークンに Project read と Repository write の権限を付与します。";
 "settingsForgeKeyNotDataCenter" = "%1$@ は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。";
 "settingsForgeMakeKey" = "%1$@ でキーを作成";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "航海士";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "一等航海士はこのアカウントで動いています";
 "settingsSubscriptionsHeading" = "AI サブスクリプション";
+"settingsSubscriptionsHomeOwnPart" = "一等航海士自身のサインインです。一等航海士と、一等航海士が自分で実行するタスクがこれを使います。";
 "settingsSubscriptionsKindSubscription" = "サブスクリプション";
 "settingsSubscriptionsMenuCheckModels" = "新しいモデルを確認";
 "settingsSubscriptionsMenuCheckModelsDetail" = "利用枠を使いません";

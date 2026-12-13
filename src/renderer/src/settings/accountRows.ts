@@ -461,6 +461,12 @@ export function clockOf(at: number): string {
 
 export const DEVICE_SIGN_INS_WORDS = {
   own: (where: string) => m.settingsDevicesSignInsOwn({ where }),
+  /** The home's own work service, inside the home's section; `who` is its name as a place names it. */
+  homeWork: (who: string) => m.settingsDevicesSignInsHomeWork({ who }),
+  /** The home's own rows, once its work service draws beside them. */
+  get homeOwn() {
+    return m.settingsSubscriptionsHomeOwnPart();
+  },
   /** It was asked and did not answer; `home` is the first mate's computer as the reader names it. */
   unanswered: (who: string, home: string) => m.settingsDevicesSignInsUnanswered({ who, home }),
   get none() {

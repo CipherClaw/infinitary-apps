@@ -762,8 +762,11 @@ export async function startHomeDevices(options: {
   privacyWatch?.start();
   // Each computer that runs work signing in to its own subscriptions: what
   // Settings -> Intelligence draws, and what a task there is routed among.
+  // The home's own work service, read once as Computers reads it, so Settings draws it with the home.
+  const ownWorkId = homeWorkId(paths.userData, (id) => devices.keyPinOf(id));
   const deviceSignIns = new DeviceSignIns({
     devices: () => devices.list(),
+    ...(ownWorkId ? { homeWorkId: ownWorkId } : {}),
     work: workDevices,
     emit,
     broadcastEvent,
@@ -812,7 +815,7 @@ export async function startHomeDevices(options: {
       // Your devices, and Remove for a computer that runs work (docs/devices.md).
       const list = new Computers({
         pairing: devices,
-        homeWorkId: homeWorkId(paths.userData, (id) => devices.keyPinOf(id)),
+        homeWorkId: ownWorkId,
         work: workDevices,
         tasks,
         repos,

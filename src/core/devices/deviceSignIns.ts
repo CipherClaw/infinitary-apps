@@ -103,6 +103,8 @@ type Said = { signIns: ComputerSignIns | null; asOf?: number; unanswered?: boole
 export type DeviceSignInsOptions = {
   /** The paired devices, as pairing lists them. */
   devices: () => DeviceView[];
+  /** The work service beside this home on its own Mac (`DeviceView.homeWork`), which Settings draws with the home. */
+  homeWorkId?: string;
   work: Pick<WorkDevices, "ask" | "onWorkDevice" | "inReach" | "version">;
   emit: CoreEventSink;
   broadcastEvent: (event: FmEvent) => void;
@@ -195,6 +197,7 @@ export class DeviceSignIns {
         name: device.name,
         ...(device.user ? { user: device.user } : {}),
         onThisMac: device.onThisMac === true,
+        ...(device.id === this.options.homeWorkId ? { homeWork: true as const } : {}),
         reach: this.options.reachOf?.(device.id) ?? (inReach ? "in-reach" : "out-of-reach"),
         ...(this.options.updatingOf?.(device.id) ? { updating: true as const } : {}),
         ...(this.options.restartingOf?.(device.id) ? { restarting: true as const } : {}),

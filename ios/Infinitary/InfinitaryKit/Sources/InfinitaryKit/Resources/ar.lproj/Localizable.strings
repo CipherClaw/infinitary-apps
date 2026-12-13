@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "افتح الرابط في متصفحك هنا وأدخل هذا الرمز. يُكمل %1$@ تسجيل الدخول بنفسه.";
 "settingsDevicesSignInsFailed" = "تعذّر على %2$@ تسجيل الدخول إلى %1$@.";
 "settingsDevicesSignInsGoesOnce" = "يُرسل إلى %2$@ مرة واحدة. لا يحتفظ %1$@ بنسخة منه.";
+"settingsDevicesSignInsHomeWork" = "تسجيلات الدخول التي كانت لدى %1$@ قبل انتقال نائب القبطان إليه. المهمة التي يشغّلها بمعزل عن نائب القبطان تستخدم هذه فقط.";
 "settingsDevicesSignInsKeepGoingUpdate" = "حدّث Infinitary هناك أولًا";
 "settingsDevicesSignInsKeyFor" = "المفتاح لـ%1$@";
 "settingsDevicesSignInsNone" = "لا تسجيلات دخول بعد.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "تعذرت قراءة الهوية المحفوظة";
 "settingsForgeConnecting" = "جارٍ الاتصال...";
 "settingsForgeDeviceRole" = "يستنسخ عمله ويدفعه بنفسه";
+"settingsForgeHomeWorkRole" = "للعمل الذي يشغّله بمعزل عن نائب القبطان";
 "settingsForgeKeyDataCenterScopes" = "امنح الرمز صلاحيتي Project read وRepository write.";
 "settingsForgeKeyNotDataCenter" = "لم يستجب %1$@ كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.";
 "settingsForgeMakeKey" = "إنشاء مفتاح على %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "النائب";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "يعمل نائب القبطان على هذا الحساب";
 "settingsSubscriptionsHeading" = "اشتراكات الذكاء الاصطناعي";
+"settingsSubscriptionsHomeOwnPart" = "تسجيلات الدخول الخاصة بنائب القبطان. يستخدمها نائب القبطان والمهام التي يشغّلها بنفسه.";
 "settingsSubscriptionsKindSubscription" = "اشتراك";
 "settingsSubscriptionsMenuCheckModels" = "التحقق من نماذج جديدة";
 "settingsSubscriptionsMenuCheckModelsDetail" = "لا يستهلك من الرصيد";

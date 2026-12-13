@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Open the link in your browser here and enter this code. %1$@ finishes the sign-in itself.";
 "settingsDevicesSignInsFailed" = "%2$@ could not sign in to %1$@.";
 "settingsDevicesSignInsGoesOnce" = "It goes to %2$@ once. %1$@ keeps no copy.";
+"settingsDevicesSignInsHomeWork" = "Sign-ins %1$@ had before the first mate moved to it. A task it runs apart from the first mate uses only these.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Update Infinitary there first";
 "settingsDevicesSignInsKeyFor" = "The key for %1$@";
 "settingsDevicesSignInsNone" = "No sign-ins yet.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Cannot read saved identity";
 "settingsForgeConnecting" = "Connecting...";
 "settingsForgeDeviceRole" = "clones and pushes its own work";
+"settingsForgeHomeWorkRole" = "for the work it runs apart from the first mate";
 "settingsForgeKeyDataCenterScopes" = "Give the token Project read and Repository write permissions.";
 "settingsForgeKeyNotDataCenter" = "%1$@ did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.";
 "settingsForgeMakeKey" = "Make a key on %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "firstmate";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Your first mate runs on this account";
 "settingsSubscriptionsHeading" = "AI subscriptions";
+"settingsSubscriptionsHomeOwnPart" = "The first mate's own sign-ins. The first mate and the tasks it runs itself use these.";
 "settingsSubscriptionsKindSubscription" = "subscription";
 "settingsSubscriptionsMenuCheckModels" = "Check for new models";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Uses no allowance";

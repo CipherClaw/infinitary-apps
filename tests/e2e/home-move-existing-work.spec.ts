@@ -12,6 +12,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
 import { placedTaskFolders } from "../../src/shared/work";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -23,7 +24,7 @@ import { type HelperRun, startHelper } from "./helperRun";
 import { appVersion, MACBOOK } from "./homeMoveFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { regionShot } from "./pictures";
+import { regionShot, windowShot } from "./pictures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { pressKey } from "./windowKeys";
 
@@ -196,6 +197,28 @@ test("existing work at the SSH destination of a home move", async () => {
     await expect(map.locator(`[data-device-select="${grant.deviceId}"]`)).toHaveCount(0);
     await expect(map.getByText(MACBOOK.INFINITARY_DEVICE_NAME, { exact: true })).toBeVisible();
     await regionShot(map, test.info().outputPath("map.png"));
+    // Subscriptions and Integrations draw the same work inside this Mac's own section, not as
+    // a second Mac mini (INF-13018, fix 1).
+    await home.page.getByRole("tab", { name: "Intelligence", exact: true }).click();
+    const subscriptions = home.page.locator("[data-subscriptions]");
+    const own = subscriptions.locator(`[data-device-sign-ins="${grant.deviceId}"]`);
+    await expect(own.locator("[data-device-no-sign-ins]")).toBeVisible({ timeout: 30_000 });
+    await expect(subscriptions.locator("[data-sign-ins-home-own]")).toHaveText(
+      m.settingsSubscriptionsHomeOwnPart(),
+    );
+    await expect(own).toContainText(m.settingsDevicesSignInsHomeWork({ who: name }));
+    await expect(own.getByText(name, { exact: true })).toHaveCount(0);
+    await expect(subscriptions.locator("[data-device-sign-ins]").first()).toHaveAttribute(
+      "data-device-sign-ins",
+      grant.deviceId,
+    );
+    await windowShot(home.page, test.info().outputPath("subscriptions.png"));
+    await home.page.getByRole("tab", { name: INTEGRATIONS_WORDS.title }).click();
+    const list = home.page.locator("[data-integrations-list]");
+    const row = list.locator(`[data-device-forge-row="${grant.deviceId}"]`);
+    await expect(row).toContainText(m.settingsForgeHomeWorkRole());
+    await expect(list.locator(`[data-device-forge-servers="${grant.deviceId}"]`)).toHaveCount(0);
+    await regionShot(list, test.info().outputPath("integrations.png"));
   } finally {
     await runner?.stop();
     await (await newer)?.close().catch(() => {});

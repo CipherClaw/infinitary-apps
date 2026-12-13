@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Öffne den Link hier in deinem Browser und gib diesen Code ein. %1$@ schließt die Anmeldung selbst ab.";
 "settingsDevicesSignInsFailed" = "%2$@ konnte sich nicht bei %1$@ anmelden.";
 "settingsDevicesSignInsGoesOnce" = "Er geht einmal an %2$@. %1$@ behält keine Kopie.";
+"settingsDevicesSignInsHomeWork" = "Anmeldungen, die %1$@ schon hatte, bevor dein erster Offizier dorthin umzog. Eine Aufgabe, die er getrennt vom ersten Offizier ausführt, nutzt nur diese.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Dort zuerst Infinitary aktualisieren";
 "settingsDevicesSignInsKeyFor" = "Der Schlüssel für %1$@";
 "settingsDevicesSignInsNone" = "Noch keine Anmeldungen.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Gespeicherte Identität nicht lesbar";
 "settingsForgeConnecting" = "Wird verbunden ...";
 "settingsForgeDeviceRole" = "klont und pusht seine eigene Arbeit";
+"settingsForgeHomeWorkRole" = "für die Arbeit, die er getrennt vom ersten Offizier ausführt";
 "settingsForgeKeyDataCenterScopes" = "Gib dem Token die Berechtigungen Project read und Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ hat nicht wie Bitbucket Data Center 8.19 oder neuer geantwortet. Prüf die Adresse.";
 "settingsForgeMakeKey" = "Einen Schlüssel auf %1$@ erstellen";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "Offizier";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Dein erster Offizier läuft mit diesem Konto";
 "settingsSubscriptionsHeading" = "KI-Abos";
+"settingsSubscriptionsHomeOwnPart" = "Die eigenen Anmeldungen deines ersten Offiziers. Er selbst und die Aufgaben, die er selbst ausführt, nutzen diese.";
 "settingsSubscriptionsKindSubscription" = "Abo";
 "settingsSubscriptionsMenuCheckModels" = "Nach neuen Modellen suchen";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Verbraucht kein Kontingent";

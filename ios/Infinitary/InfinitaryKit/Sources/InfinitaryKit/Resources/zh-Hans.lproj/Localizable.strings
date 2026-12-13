@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "在这里的浏览器中打开链接并输入此代码。%1$@ 会自行完成登录。";
 "settingsDevicesSignInsFailed" = "%2$@ 无法登录 %1$@。";
 "settingsDevicesSignInsGoesOnce" = "它只会发送给 %2$@ 一次。%1$@ 不保留副本。";
+"settingsDevicesSignInsHomeWork" = "大副迁来之前 %1$@ 已有的登录。它在大副之外运行的任务只使用这些登录。";
 "settingsDevicesSignInsKeepGoingUpdate" = "请先在那里更新 Infinitary";
 "settingsDevicesSignInsKeyFor" = "%1$@ 的密钥";
 "settingsDevicesSignInsNone" = "尚无登录。";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "无法读取已保存的身份";
 "settingsForgeConnecting" = "正在连接...";
 "settingsForgeDeviceRole" = "克隆并推送自己的工作";
+"settingsForgeHomeWorkRole" = "用于它在大副之外运行的工作";
 "settingsForgeKeyDataCenterScopes" = "为令牌授予 Project read 和 Repository write 权限。";
 "settingsForgeKeyNotDataCenter" = "%1$@ 没有像 Bitbucket Data Center 8.19 或更新版本那样响应。请检查地址。";
 "settingsForgeMakeKey" = "在 %1$@ 上生成密钥";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "大副";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "你的大副在这个账户上运行";
 "settingsSubscriptionsHeading" = "AI 订阅";
+"settingsSubscriptionsHomeOwnPart" = "大副自己的登录。大副和它自己运行的任务使用这些登录。";
 "settingsSubscriptionsKindSubscription" = "订阅";
 "settingsSubscriptionsMenuCheckModels" = "检查新模型";
 "settingsSubscriptionsMenuCheckModelsDetail" = "不占用额度";

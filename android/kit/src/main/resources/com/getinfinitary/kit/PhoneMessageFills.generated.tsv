@@ -5048,6 +5048,7 @@ settingsDevicesSignInsCustomApi	where
 settingsDevicesSignInsEnterCode	who	
 settingsDevicesSignInsFailed	provider,who	
 settingsDevicesSignInsGoesOnce	home,who	
+settingsDevicesSignInsHomeWork	who	
 settingsDevicesSignInsKeepGoingUpdate		
 settingsDevicesSignInsKeyFor	who	
 settingsDevicesSignInsNone		
@@ -5200,6 +5201,7 @@ settingsForgeCommitSaveFailed
 settingsForgeCommitUnreadable		
 settingsForgeConnecting		
 settingsForgeDeviceRole		
+settingsForgeHomeWorkRole		
 settingsForgeKeyDataCenterScopes		
 settingsForgeKeyNotDataCenter	host	
 settingsForgeMakeKey	host	
@@ -6289,6 +6291,7 @@ settingsSubscriptionsFirstmateAccountLabel
 settingsSubscriptionsFirstmateAccountTag		
 settingsSubscriptionsFirstmateAccountTagTitle		
 settingsSubscriptionsHeading		
+settingsSubscriptionsHomeOwnPart		
 settingsSubscriptionsKindSubscription		
 settingsSubscriptionsMenuCheckModels		
 settingsSubscriptionsMenuCheckModelsDetail		

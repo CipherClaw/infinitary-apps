@@ -5445,6 +5445,7 @@
     <string name="settingsDevicesSignInsEnterCode">ここのブラウザでリンクを開き、このコードを入力してください。サインインは %1$s が自分で完了します。</string>
     <string name="settingsDevicesSignInsFailed">%2$s は %1$s にサインインできませんでした。</string>
     <string name="settingsDevicesSignInsGoesOnce">%2$s に一度だけ送られます。%1$s にはコピーが残りません。</string>
+    <string name="settingsDevicesSignInsHomeWork">一等航海士が移る前から %1$s にあったサインインです。一等航海士とは別に実行するタスクは、これだけを使います。</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">先にそちらの Infinitary をアップデートしてください</string>
     <string name="settingsDevicesSignInsKeyFor">%1$s のキー</string>
     <string name="settingsDevicesSignInsNone">サインインはまだありません。</string>
@@ -5605,6 +5606,7 @@
     <string name="settingsForgeCommitUnreadable">保存済みの作成者情報を読み取れません</string>
     <string name="settingsForgeConnecting">接続中...</string>
     <string name="settingsForgeDeviceRole">自分の作業をクローンしてプッシュ</string>
+    <string name="settingsForgeHomeWorkRole">一等航海士とは別に実行する作業用</string>
     <string name="settingsForgeKeyDataCenterScopes">トークンに Project read と Repository write の権限を付与します。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。</string>
     <string name="settingsForgeMakeKey">%1$s でキーを作成</string>
@@ -6742,6 +6744,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">航海士</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">一等航海士はこのアカウントで動いています</string>
     <string name="settingsSubscriptionsHeading">AI サブスクリプション</string>
+    <string name="settingsSubscriptionsHomeOwnPart">一等航海士自身のサインインです。一等航海士と、一等航海士が自分で実行するタスクがこれを使います。</string>
     <string name="settingsSubscriptionsKindSubscription">サブスクリプション</string>
     <string name="settingsSubscriptionsMenuCheckModels">新しいモデルを確認</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">利用枠を使いません</string>

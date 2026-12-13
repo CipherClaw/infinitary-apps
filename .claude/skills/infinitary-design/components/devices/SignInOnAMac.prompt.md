@@ -8,6 +8,10 @@ Once a device runs work, the account rows group under micro labels: `THIS COMPUT
 Each added group carries one `--text-sm --fg-2` line: "Its own sign-ins.
 A task that runs on Mac mini uses only these."
 ("as Builder" for a user).
+The home's own work service, kept on the Mac a first mate moved onto, takes no micro label: its group sits first, right under the home's own list box, inside the home's section.
+The home's list box then takes its own `--text-sm --fg-2` line, "The first mate's own sign-ins.
+The first mate and the tasks it runs itself use these.", and the work service's group reads "Sign-ins Mac mini had before the first mate moved to it.
+A task it runs apart from the first mate uses only these."
 Each group is the same list box and the same account rows (`SubscriptionCard`'s row: dot, "Codex · Personal", the mono allowance "5h · 88% left", its meter, its menu); the allowance is read on that device and shown here.
 A Claude row whose allowance that device cannot read without macOS asking says why in its mono state line, "Infinitary can't read this allowance there: macOS asks before it may read your sign-in, and nobody may be at that screen to answer.", with no Retry: nothing on that device ever asks on a screen nobody may be at.
 A row's state line that says this computer names that device instead, wherever the tab is open: a Claude row with no login yet reads "Sign in with Claude on Mac mini."

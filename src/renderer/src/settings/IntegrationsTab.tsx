@@ -760,7 +760,7 @@ export function IntegrationsTab() {
           );
         })}
         {/* Each other computer's own GitHub, GitHub Enterprise and GitLab sign-ins, for its clones and pushes (docs/forge.md, "A computer's own sign-in"). */}
-        <DeviceForgeRows onAny={setComputerRows} />
+        <DeviceForgeRows onAny={setComputerRows} homeSignIns={forges.signIns} />
         {view.addable.length > 0 && (
           <div className="fm-forges-add">
             <div className="fm-connect-chips" data-connect-chips="foot">

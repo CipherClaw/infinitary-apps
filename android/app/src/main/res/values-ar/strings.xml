@@ -6430,6 +6430,7 @@
     <string name="settingsDevicesSignInsEnterCode">افتح الرابط في متصفحك هنا وأدخل هذا الرمز. يُكمل %1$s تسجيل الدخول بنفسه.</string>
     <string name="settingsDevicesSignInsFailed">تعذّر على %2$s تسجيل الدخول إلى %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">يُرسل إلى %2$s مرة واحدة. لا يحتفظ %1$s بنسخة منه.</string>
+    <string name="settingsDevicesSignInsHomeWork">تسجيلات الدخول التي كانت لدى %1$s قبل انتقال نائب القبطان إليه. المهمة التي يشغّلها بمعزل عن نائب القبطان تستخدم هذه فقط.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">حدّث Infinitary هناك أولًا</string>
     <string name="settingsDevicesSignInsKeyFor">المفتاح لـ%1$s</string>
     <string name="settingsDevicesSignInsNone">لا تسجيلات دخول بعد.</string>
@@ -6610,6 +6611,7 @@
     <string name="settingsForgeCommitUnreadable">تعذرت قراءة الهوية المحفوظة</string>
     <string name="settingsForgeConnecting">جارٍ الاتصال...</string>
     <string name="settingsForgeDeviceRole">يستنسخ عمله ويدفعه بنفسه</string>
+    <string name="settingsForgeHomeWorkRole">للعمل الذي يشغّله بمعزل عن نائب القبطان</string>
     <string name="settingsForgeKeyDataCenterScopes">امنح الرمز صلاحيتي Project read وRepository write.</string>
     <string name="settingsForgeKeyNotDataCenter">لم يستجب %1$s كما يستجيب Bitbucket Data Center 8.19 أو أحدث. تحقّق من العنوان.</string>
     <string name="settingsForgeMakeKey">إنشاء مفتاح على %1$s</string>
@@ -7867,6 +7869,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">النائب</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">يعمل نائب القبطان على هذا الحساب</string>
     <string name="settingsSubscriptionsHeading">اشتراكات الذكاء الاصطناعي</string>
+    <string name="settingsSubscriptionsHomeOwnPart">تسجيلات الدخول الخاصة بنائب القبطان. يستخدمها نائب القبطان والمهام التي يشغّلها بنفسه.</string>
     <string name="settingsSubscriptionsKindSubscription">اشتراك</string>
     <string name="settingsSubscriptionsMenuCheckModels">التحقق من نماذج جديدة</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">لا يستهلك من الرصيد</string>

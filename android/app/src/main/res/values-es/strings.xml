@@ -5839,6 +5839,7 @@
     <string name="settingsDevicesSignInsEnterCode">Abre el enlace en tu navegador aquí y escribe este código. %1$s termina el inicio de sesión por su cuenta.</string>
     <string name="settingsDevicesSignInsFailed">%2$s no pudo iniciar sesión en %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">Va a %2$s una sola vez. %1$s no guarda ninguna copia.</string>
+    <string name="settingsDevicesSignInsHomeWork">Inicios de sesión que %1$s tenía antes de que tu primer oficial se mudara allí. Una tarea que ejecuta aparte del primer oficial solo usa estos.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Primero actualiza Infinitary allí</string>
     <string name="settingsDevicesSignInsKeyFor">La clave para %1$s</string>
     <string name="settingsDevicesSignInsNone">Todavía sin inicios de sesión.</string>
@@ -6007,6 +6008,7 @@
     <string name="settingsForgeCommitUnreadable">No se puede leer la identidad guardada</string>
     <string name="settingsForgeConnecting">Conectando...</string>
     <string name="settingsForgeDeviceRole">clona e inserta su propio trabajo</string>
+    <string name="settingsForgeHomeWorkRole">para el trabajo que ejecuta aparte del primer oficial</string>
     <string name="settingsForgeKeyDataCenterScopes">Dale al token los permisos Project read y Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s no respondió como Bitbucket Data Center 8.19 o posterior. Revisa la dirección.</string>
     <string name="settingsForgeMakeKey">Crear una clave en %1$s</string>
@@ -7192,6 +7194,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">primer oficial</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Tu primer oficial funciona con esta cuenta</string>
     <string name="settingsSubscriptionsHeading">Suscripciones de IA</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Los inicios de sesión propios de tu primer oficial. Él y las tareas que ejecuta él mismo usan estos.</string>
     <string name="settingsSubscriptionsKindSubscription">suscripción</string>
     <string name="settingsSubscriptionsMenuCheckModels">Buscar modelos nuevos</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">No usa asignación</string>

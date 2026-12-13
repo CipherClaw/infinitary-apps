@@ -5839,6 +5839,7 @@
     <string name="settingsDevicesSignInsEnterCode">Ouvrez le lien dans votre navigateur ici et saisissez ce code. %1$s termine la connexion lui-même.</string>
     <string name="settingsDevicesSignInsFailed">%2$s n’a pas pu se connecter à %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">Envoyé une seule fois à %2$s. %1$s n’en garde aucune copie.</string>
+    <string name="settingsDevicesSignInsHomeWork">Les connexions que %1$s avait avant que votre second s’y installe. Une tâche qu’il exécute à part du second n’utilise que celles-ci.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Mettez d’abord Infinitary à jour là-bas</string>
     <string name="settingsDevicesSignInsKeyFor">La clé pour %1$s</string>
     <string name="settingsDevicesSignInsNone">Aucune connexion pour l’instant.</string>
@@ -6007,6 +6008,7 @@
     <string name="settingsForgeCommitUnreadable">Identité enregistrée illisible</string>
     <string name="settingsForgeConnecting">Connexion...</string>
     <string name="settingsForgeDeviceRole">clone et pousse son propre travail</string>
+    <string name="settingsForgeHomeWorkRole">pour le travail qu’il exécute à part du second</string>
     <string name="settingsForgeKeyDataCenterScopes">Donnez au jeton les autorisations Project read et Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s n’a pas répondu comme Bitbucket Data Center 8.19 ou plus récent. Vérifiez l’adresse.</string>
     <string name="settingsForgeMakeKey">Créer une clé sur %1$s</string>
@@ -7192,6 +7194,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">second</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Votre second fonctionne avec ce compte</string>
     <string name="settingsSubscriptionsHeading">Abonnements d’IA</string>
+    <string name="settingsSubscriptionsHomeOwnPart">Les propres connexions de votre second. Le second et les tâches qu’il exécute lui-même utilisent celles-ci.</string>
     <string name="settingsSubscriptionsKindSubscription">abonnement</string>
     <string name="settingsSubscriptionsMenuCheckModels">Rechercher de nouveaux modèles</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">N’utilise pas l’allocation</string>

@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Abra o link no seu navegador aqui e digite este código. %1$@ conclui o login sozinho.";
 "settingsDevicesSignInsFailed" = "%2$@ não conseguiu fazer login no %1$@.";
 "settingsDevicesSignInsGoesOnce" = "Vai para %2$@ uma única vez. %1$@ não guarda cópia.";
+"settingsDevicesSignInsHomeWork" = "Logins que %1$@ já tinha antes de o seu imediato se mudar para lá. Uma tarefa que ele roda à parte do imediato usa só estes.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Atualize o Infinitary lá primeiro";
 "settingsDevicesSignInsKeyFor" = "A chave para %1$@";
 "settingsDevicesSignInsNone" = "Nenhum login ainda.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Não foi possível ler a identidade salva";
 "settingsForgeConnecting" = "Conectando...";
 "settingsForgeDeviceRole" = "clona e faz push do próprio trabalho";
+"settingsForgeHomeWorkRole" = "para o trabalho que ele roda à parte do imediato";
 "settingsForgeKeyDataCenterScopes" = "Dê ao token as permissões Project read e Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ não respondeu como o Bitbucket Data Center 8.19 ou mais recente. Confira o endereço.";
 "settingsForgeMakeKey" = "Criar uma chave no %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "imediato";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Seu imediato roda nesta conta";
 "settingsSubscriptionsHeading" = "Assinaturas de IA";
+"settingsSubscriptionsHomeOwnPart" = "Os logins próprios do seu imediato. O imediato e as tarefas que ele mesmo roda usam estes.";
 "settingsSubscriptionsKindSubscription" = "assinatura";
 "settingsSubscriptionsMenuCheckModels" = "Verificar novos modelos";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Não usa a franquia";

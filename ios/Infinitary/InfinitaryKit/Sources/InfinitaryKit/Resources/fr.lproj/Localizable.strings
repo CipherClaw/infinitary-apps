@@ -4852,6 +4852,7 @@
 "settingsDevicesSignInsEnterCode" = "Ouvrez le lien dans votre navigateur ici et saisissez ce code. %1$@ termine la connexion lui-même.";
 "settingsDevicesSignInsFailed" = "%2$@ n’a pas pu se connecter à %1$@.";
 "settingsDevicesSignInsGoesOnce" = "Envoyé une seule fois à %2$@. %1$@ n’en garde aucune copie.";
+"settingsDevicesSignInsHomeWork" = "Les connexions que %1$@ avait avant que votre second s’y installe. Une tâche qu’il exécute à part du second n’utilise que celles-ci.";
 "settingsDevicesSignInsKeepGoingUpdate" = "Mettez d’abord Infinitary à jour là-bas";
 "settingsDevicesSignInsKeyFor" = "La clé pour %1$@";
 "settingsDevicesSignInsNone" = "Aucune connexion pour l’instant.";
@@ -5000,6 +5001,7 @@
 "settingsForgeCommitUnreadable" = "Identité enregistrée illisible";
 "settingsForgeConnecting" = "Connexion...";
 "settingsForgeDeviceRole" = "clone et pousse son propre travail";
+"settingsForgeHomeWorkRole" = "pour le travail qu’il exécute à part du second";
 "settingsForgeKeyDataCenterScopes" = "Donnez au jeton les autorisations Project read et Repository write.";
 "settingsForgeKeyNotDataCenter" = "%1$@ n’a pas répondu comme Bitbucket Data Center 8.19 ou plus récent. Vérifiez l’adresse.";
 "settingsForgeMakeKey" = "Créer une clé sur %1$@";
@@ -6065,6 +6067,7 @@
 "settingsSubscriptionsFirstmateAccountTag" = "second";
 "settingsSubscriptionsFirstmateAccountTagTitle" = "Votre second fonctionne avec ce compte";
 "settingsSubscriptionsHeading" = "Abonnements d’IA";
+"settingsSubscriptionsHomeOwnPart" = "Les propres connexions de votre second. Le second et les tâches qu’il exécute lui-même utilisent celles-ci.";
 "settingsSubscriptionsKindSubscription" = "abonnement";
 "settingsSubscriptionsMenuCheckModels" = "Rechercher de nouveaux modèles";
 "settingsSubscriptionsMenuCheckModelsDetail" = "N’utilise pas l’allocation";

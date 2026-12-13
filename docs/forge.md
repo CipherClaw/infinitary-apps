@@ -577,6 +577,8 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
 - **Where it shows.**
   Settings -> Integrations lists a row per computer and host under this computer's own connections, in the same box (`settings/DeviceForgeRows.tsx`): "GitHub · octo" over "Mac mini · clones and pushes its own work", or the computer's name over "not signed in to GitHub" with a secondary Sign in, whose code to read shows in the aside under the row, and a signed-in row's menu holds Sign out.
   This computer's own GitHub connection above it is the sign-in that opens, checks and merges pull requests.
+  The home's own work service on the Mac a first mate moved onto (`DeviceSignIns.homeWork`) draws first, its line ending "for the work it runs apart from the first mate", and with no server chips of its own; a card's sign-in for it still opens its form there.
+  Its row is left out while it and this computer are both signed in to that host as the same account, so that Mac shows one row (`withoutHomeWorkTwins`, `settings/homeWorkParts.ts`).
   Settings -> Projects holds no sign-in, this computer's or another's.
   A computer older than `FORGE_SIGN_INS_SINCE` says no hosts, so it gets no row.
 - **The card, and the typed refusal** (the captain's picks on FI3-1350).

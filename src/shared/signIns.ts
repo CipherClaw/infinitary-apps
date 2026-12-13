@@ -719,6 +719,12 @@ export const deviceSignInsSchema = z.object({
   /** The macOS user it runs as, for one that runs as another user on this Mac. */
   user: z.string().optional(),
   onThisMac: z.boolean(),
+  /**
+   * The home's own work service on the home's Mac (`DeviceView.homeWork`,
+   * the contract change `sign-ins-home-work`): Settings draws its sign-ins
+   * inside the home's section. Absent for every other computer.
+   */
+  homeWork: z.literal(true).optional(),
   reach: computerReachSchema,
   /** It is being updated (`DeviceView.updating`): its words say updating rather than out of reach. */
   updating: z.literal(true).optional(),

@@ -5642,6 +5642,7 @@
     <string name="settingsDevicesSignInsEnterCode">Open the link in your browser here and enter this code. %1$s finishes the sign-in itself.</string>
     <string name="settingsDevicesSignInsFailed">%2$s could not sign in to %1$s.</string>
     <string name="settingsDevicesSignInsGoesOnce">It goes to %2$s once. %1$s keeps no copy.</string>
+    <string name="settingsDevicesSignInsHomeWork">Sign-ins %1$s had before the first mate moved to it. A task it runs apart from the first mate uses only these.</string>
     <string name="settingsDevicesSignInsKeepGoingUpdate">Update Infinitary there first</string>
     <string name="settingsDevicesSignInsKeyFor">The key for %1$s</string>
     <string name="settingsDevicesSignInsNone">No sign-ins yet.</string>
@@ -5806,6 +5807,7 @@
     <string name="settingsForgeCommitUnreadable">Cannot read saved identity</string>
     <string name="settingsForgeConnecting">Connecting...</string>
     <string name="settingsForgeDeviceRole">clones and pushes its own work</string>
+    <string name="settingsForgeHomeWorkRole">for the work it runs apart from the first mate</string>
     <string name="settingsForgeKeyDataCenterScopes">Give the token Project read and Repository write permissions.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.</string>
     <string name="settingsForgeMakeKey">Make a key on %1$s</string>
@@ -6967,6 +6969,7 @@
     <string name="settingsSubscriptionsFirstmateAccountTag">firstmate</string>
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Your first mate runs on this account</string>
     <string name="settingsSubscriptionsHeading">AI subscriptions</string>
+    <string name="settingsSubscriptionsHomeOwnPart">The first mate\'s own sign-ins. The first mate and the tasks it runs itself use these.</string>
     <string name="settingsSubscriptionsKindSubscription">subscription</string>
     <string name="settingsSubscriptionsMenuCheckModels">Check for new models</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Uses no allowance</string>
