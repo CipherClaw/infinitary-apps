@@ -43,6 +43,25 @@ const captureWindows = new Set<BrowserWindow>();
  */
 const DRAW_OFFSCREEN = hostPlatformProfile().system === "linux";
 
+/** Ready once the capture copy's own fonts are loaded. */
+const FONTS_READY_SCRIPT =
+  "document.fonts.ready.then(() => document.body.getBoundingClientRect().width)";
+
+/**
+ * Offscreen, a picture taken once the page's own fonts were ready could
+ * still miss a framed panel's content (outside issue #1111, on Linux under
+ * X11 and Wayland). The copy waits for each frame's fonts too and then two
+ * animation frames, so a frame holding all of it is drawn before the
+ * picture. A hidden window on another system may never run an animation
+ * frame, so only the offscreen copy waits for one.
+ */
+const PAINTED_SCRIPT = `Promise.all([
+  document.fonts.ready,
+  ...[...document.querySelectorAll("iframe")].map((frame) => frame.contentDocument?.fonts.ready),
+])
+  .then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted))))
+  .then(() => document.body.getBoundingClientRect().width)`;
+
 type Box = { width: number; height: number; pending?: boolean };
 /**
  * A framed panel's iframe, by the start of its address and its drawn size;
@@ -361,7 +380,7 @@ async function renderSnapshot(
     await deadline.step(
       "fonts",
       shot.webContents.executeJavaScript(
-        "document.fonts.ready.then(() => document.body.getBoundingClientRect().width)",
+        DRAW_OFFSCREEN ? PAINTED_SCRIPT : FONTS_READY_SCRIPT,
         true,
       ),
     );
