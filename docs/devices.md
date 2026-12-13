@@ -2136,8 +2136,8 @@ Told about another computer to use, such as a server, without being told where t
 Asked to add a computer without being told which way, the first mate never picks one for the captain: the `device-invite` line tells it to ask the captain first on one decision card of its own, with every way as an option - the computer's address over SSH, a link, a command, or another user on this computer - and the address recommended, because this computer then keeps the other one updated and reaches it by itself.
 It says a link suits a computer the captain sits at or a Windows PC, and a command one where they can type in Terminal but SSH is off.
 Given an address with no account name, it asks for the account name before it offers the card, since SSH would otherwise sign in with the captain's user name on this computer.
-On a Windows home its line leaves the address out and recommends a link instead (`ActionLine.lineOn`, `src/shared/actions.ts`; `src/core/orchestrator/firstmateAgent.addressWay.test.ts` holds both recommendations).
-Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and the host files one card for the captain from typed facts, never the first mate's words (`HandoverOffer`, `src/shared/actions.ts`):
+On a Windows home its line leaves the address out and recommends a link instead (`ActionLine.lineOn`, `src/shared/actionLine.ts`; `src/core/orchestrator/firstmateAgent.addressWay.test.ts` holds both recommendations).
+Asked to connect a Mac, or to remove one, the first mate calls `app_change`, and the host files one card for the captain from typed facts, never the first mate's words (`HandoverOffer`, `src/shared/actionLine.ts`):
 
 | Asked | The card | Its button |
 | --- | --- | --- |
