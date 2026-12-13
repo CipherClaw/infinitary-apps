@@ -302,7 +302,7 @@ Saved rows then offer Open and name the folder, while the counting row offers Op
 A revision passes its files again, and its list replaces the card's; a revision with none draws none.
 Files ride only the crewmate's own task's card, never a contribution to someone else's.
 A saved-story merge card takes its files only from its story's `files`, never from emit_card's, and each of its rows also says whether the file is in the change, made from this version or made from an earlier one (`docs/forge.md`, "Files on a merge card").
-The first mate's cards carry none.
+The first mate's cards carry none, except a required step's card, which the host builds with the files of the card that declared the step (`docs/required-actions.md`, "The step's own card").
 A past card draws the same rows from the card's latest version, matching what `inf:cards:file` serves, and bytes still move only on the click (INF-9315 part 1).
 The task record's Files tab gathers every card's files, pictures, recordings and sound clips in one list, each once, with the same rows and a Save all across cards that saves into one folder named for the task (`docs/task-card-tabs.md`, "The Files tab").
 A desktop older than major 16 whose hello does not list `card-files` gets the card without them (`legacyCardSnapshot`, `src/core/connection/cardCompatibility.ts`), and a computer that runs work sends a card's files to every home it takes work from.

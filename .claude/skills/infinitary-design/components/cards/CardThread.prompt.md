@@ -74,6 +74,7 @@ The status line never gives back height it reached while the same card version s
 A past card's thread keeps no status line.
 
 A message is a two-column grid: a mono `--fg-3` who in a column as wide as the longest of the language's four whos and never under `34px`, then the text at `--text-sm` / `--leading-body` in `--fg-1`, its line breaks kept (`pre-wrap`), with the time trailing in mono `--fg-3` on one line.
+The time takes no selection (`user-select: none`), so words copied from a line, by a drag or a triple-click, never end glued to its time.
 The who column is the same width on every row, so the words start at one edge, and a long who such as Spanish `tripulante` never runs into them; the width comes from the words themselves, never a count of characters, so it holds in any font and script.
 The captain's who takes `--captain`, the author's `--accent`.
 A host line - "Changed “Checked”; the question and its choices are unchanged", what the author changed instead of answering - is the whole row in `--fg-3` at one step down, with no accent: it is the app speaking, not a party to the conversation.
