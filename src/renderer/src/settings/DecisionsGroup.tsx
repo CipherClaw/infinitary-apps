@@ -694,7 +694,9 @@ function DecisionAnswerer({
         data-col="value"
         ref={lineFit.ref}
         style={{
-          flex: 1,
+          // With a last answer beside it, that answer fills the row and keeps
+          // the menu at the end; without one, the line does.
+          flex: lastLine ? "0 1 auto" : 1,
           minWidth: 0,
           fontFamily: "var(--font-mono)",
           fontSize: "var(--text-sm)",
@@ -707,17 +709,18 @@ function DecisionAnswerer({
         {line}
       </span>
       {lastLine && (
-        // It names the use and its answers, so it may outgrow a narrow
-        // window: it takes at most 60% of the row and is cut, whole in its
-        // tooltip, rather than pushing the answerer line out.
+        // It names the use and its answers, so it is the row's longest
+        // part: it takes the room the answerer line leaves, gives way first
+        // (shrink 4 to the line's 1) when the window is narrow, and is cut,
+        // whole in its tooltip.
         <span
           ref={lastFit.ref}
           data-decision-last-answer
           title={lastFit.title}
           style={{
-            flex: "0 1 auto",
+            flex: "1 4 auto",
             minWidth: 0,
-            maxWidth: "60%",
+            textAlign: "end",
             fontFamily: "var(--font-mono)",
             fontSize: "var(--text-xs)",
             color: "var(--fg-3)",
