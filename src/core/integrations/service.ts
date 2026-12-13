@@ -1637,8 +1637,8 @@ Do not repeat this call; read ${name} to check what happened first.`
         })),
       );
     this.names.repairNames(rows, settings);
-    reconcileRows(this.options.store, rows);
-    this.yeses.prune(rows.map(yesRow));
+    const away = reconcileRows(this.options.store, rows);
+    this.yeses.prune(rows.map(yesRow), away);
     this.keeps.prune(rows.map((row) => row.ref));
     return rows;
   }
