@@ -57,7 +57,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "b094e23cbe728d2f"
+    "906c4068edf75cdb"
 title: Infinitary in deiner Organisation verwalten
 description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
 ---
@@ -573,6 +573,7 @@ Ein Modell in einem der beiden unterliegt zwei Richtlinien, der dieser Seite und
 
 - **Claude Code** liest seine verwalteten Einstellungen in jeder Sitzung: seine `deny`- und `ask`-Regeln, seine Hooks, seine Sandbox, seine Listen von MCP-Servern, die `autoMode`-Regeln seines Auto-Modus und die Berechtigungsmodi, die es akzeptiert.
   Infinitary verlangt von ihm nur einen Modus, den diese Einstellungen erlauben: das Umgehen von Berechtigungen, wenn es erlaubt ist, sonst den Auto-Modus, sonst den Modus, der vorher fragt, in dem jede Aktion außer einem Lesen oder einer Bearbeitung innerhalb der eigenen Projektkopie des Crewmitglieds auf das Ja der Person auf einer Karte wartet.
+  Vom Server verwaltete Einstellungen können Claude Code erst nach dem Start erreichen: Schalten sie das Umgehen von Berechtigungen aus, wechselt das Claude Code eines Crewmitglieds in den Modus, den sie erlauben, und das Crewmitglied arbeitet weiter.
   Eine Aktion, die Claude Code für eine Person zurückhält, wird erst nach dem Ja der Person auf einer Karte ausgeführt.
   Erzwingt deine Claude-Code-Richtlinie den Auto-Modus, entscheidet Claudes eigener Reviewer über jede Aktion, wobei ihm deine `autoReview`-Regeln als seine Einstellung `autoMode` übergeben werden, und der Reviewer von Infinitary wird nicht zusätzlich gefragt, sodass sich nie zwei Reviews stapeln.
   Einstellungen → **Allgemein** nennt eine Claude-Code-Richtlinie, die das Umgehen von Berechtigungen ausschaltet, und sagt, in welchem Modus Claude-Crewmitglieder arbeiten.

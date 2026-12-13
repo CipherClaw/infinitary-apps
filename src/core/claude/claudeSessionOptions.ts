@@ -248,7 +248,7 @@ export const CLAUDE_TOOL_SERVER_RULE = `mcp__${CLAUDE_SEAT_TOOL_SERVER}`;
  * The review rules as the client's `autoMode` setting: each list the policy
  * set, and none it left empty, so the client's own defaults stay for those.
  */
-function autoModeSettings(rules: AutoReviewRules): { autoMode: Partial<AutoReviewRules> } {
+export function autoModeSettings(rules: AutoReviewRules): { autoMode: Partial<AutoReviewRules> } {
   return {
     autoMode: Object.fromEntries(Object.entries(rules).filter(([, list]) => list.length > 0)),
   };

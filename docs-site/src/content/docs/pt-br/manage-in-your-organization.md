@@ -57,7 +57,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "b094e23cbe728d2f"
+    "906c4068edf75cdb"
 title: Gerenciar o Infinitary na sua organização
 description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
 ---
@@ -573,6 +573,7 @@ Um modelo em qualquer um deles responde a duas políticas, a desta página e a d
 
 - O **Claude Code** lê os ajustes gerenciados dele em toda sessão: as regras `deny` e `ask`, os hooks, o sandbox, as listas de servidores MCP, as regras `autoMode` do modo automático e os modos de permissão que ele aceita.
   O Infinitary pede a ele só um modo que esses ajustes permitam: ignorar permissões quando permitido, senão o modo automático, senão o modo de perguntar antes, em que toda ação, exceto uma leitura ou uma edição dentro da própria cópia do tripulante, espera pelo sim da pessoa em um cartão.
+  Os ajustes gerenciados pelo servidor podem chegar ao Claude Code só depois que ele inicia: quando desativam a opção de ignorar permissões, o Claude Code de um tripulante passa para o modo que eles permitem e o tripulante continua trabalhando.
   Uma ação que o Claude Code retém para uma pessoa só roda depois do sim da pessoa em um cartão.
   Quando sua política do Claude Code força o modo automático, o próprio revisor do Claude decide cada ação, com suas regras `autoReview` passadas a ele como a configuração `autoMode` dele, e o revisor do Infinitary não é consultado também, então duas revisões nunca se somam.
   Ajustes → **Geral** mostra uma política do Claude Code que desativa a opção de ignorar permissões, e diz em qual modo os tripulantes do Claude trabalham.
