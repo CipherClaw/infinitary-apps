@@ -1453,10 +1453,10 @@ export class StandbyStream {
   }
 
   /**
-   * One full copy: in one turn, every log read to its end and each database
-   * taken whole as of that change; then every file of the record. Only what
-   * the copy lacks crosses, in packs (`CopySender`); it is put in place at
-   * once, as of that change.
+   * One full copy: in one turn, every log read to its end and each database's
+   * read pinned as of that change, each copied from that read in the turns
+   * after; then every file of the record. Only what the copy lacks crosses,
+   * in packs (`CopySender`); it is put in place at once, as of that change.
    */
   private async fullCopy(follower: Follower): Promise<void> {
     this.setPhase(follower, "copying");
@@ -1469,25 +1469,26 @@ export class StandbyStream {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     try {
-      // One turn: nothing writes between the logs' end and each database taken whole.
+      // One turn: nothing writes between the logs' end and each database's read pinned.
       this.flush();
       const seq = this.seq;
       const stream = this.stream;
       const at = this.now();
       const taken: { path: string; abs: string }[] = [];
-      for (const db of this.host.pagesDatabases()) {
-        const abs = this.abs(db.path);
-        if (!existsSync(abs)) continue;
-        const reader = new Database(abs, { readonly: true, fileMustExist: true });
-        let whole: Buffer;
-        try {
-          whole = reader.serialize();
-        } finally {
-          reader.close();
+      const pinned: { path: string; reader: Database.Database }[] = [];
+      try {
+        for (const db of this.host.pagesDatabases()) {
+          const abs = this.abs(db.path);
+          if (!existsSync(abs)) continue;
+          pinned.push({ path: db.path, reader: pinRead(abs) });
         }
-        const to = join(dir, `${taken.length}.db`);
-        writeFileSync(to, whole, { mode: 0o600 });
-        taken.push({ path: db.path, abs: to });
+        for (const each of pinned) {
+          const to = join(dir, `${taken.length}.db`);
+          await copyPinned(each.reader, to);
+          taken.push({ path: each.path, abs: to });
+        }
+      } finally {
+        for (const each of pinned) each.reader.close();
       }
       const listed = (
         await listRecordInTurns(this.host.userData, this.host.claudeDir, this.walkOptions())
@@ -1662,6 +1663,46 @@ export class StandbyStream {
 function looksLikeDatabase(abs: string): boolean {
   if (/\.(db|sqlite|sqlite3)$/.test(abs)) return true;
   return DATABASE_SIDECARS.some((suffix) => existsSync(`${abs}${suffix}`));
+}
+
+/**
+ * How much of a database a full copy copies in one turn: about 6 ms of the
+ * home's turn on a Mac at SQLite's usual 4 KiB page.
+ */
+const COPY_BYTES_PER_TURN = 4 * 1024 * 1024;
+
+/**
+ * A reader of a database whose read starts now and holds until it closes:
+ * whatever is written after, it reads the database as of this turn. SQLite
+ * starts a read at its first statement, not at BEGIN.
+ */
+function pinRead(abs: string): Database.Database {
+  const reader = new Database(abs, { readonly: true, fileMustExist: true });
+  try {
+    reader.exec("BEGIN");
+    // i18n-exempt: SQL, never shown
+    reader.prepare("SELECT count(*) FROM sqlite_master").pluck().get();
+    return reader;
+  } catch (error) {
+    reader.close();
+    throw error;
+  }
+}
+
+/**
+ * A pinned reader's database copied page by page to `to`, a few megabytes
+ * a turn, never whole in memory: `serialize` asks SQLite for the whole
+ * database in one allocation, which it refuses past SQLITE_MAX_ALLOCATION_SIZE,
+ * just under 2 GiB, as "Out of memory". The backup reads through the pinned
+ * read, so the home's writes meanwhile, through its own connections, neither
+ * reach the copy nor start the backup over.
+ */
+async function copyPinned(reader: Database.Database, to: string): Promise<void> {
+  const pageSize = Number(reader.pragma("page_size", { simple: true })) || 4096;
+  const pages = Math.max(1, Math.floor(COPY_BYTES_PER_TURN / pageSize));
+  // SQLite keeps an existing file's mode, and gives its journal the same.
+  writeFileSync(to, "", { mode: 0o600 });
+  await reader.backup(to, { progress: () => pages });
 }
 
 function unpackToWire(packed: Buffer, pageSize: number): { pgno: number; data: string }[] {
