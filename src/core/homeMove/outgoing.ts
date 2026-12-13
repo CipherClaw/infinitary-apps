@@ -902,9 +902,8 @@ export class OutgoingHomeMove {
     let list: MoveList | null = null;
     try {
       // The move's first step, said before `start` answers, since nothing
-      // here awaits before it: started tasks, the projects' bundles and the
-      // record's first file can take minutes to cross before a later step
-      // says where the move stands, and with no step the Ready list would
+      // here awaits before it: asking each started task to move can take a
+      // while before the tasks step, and with no step the Ready list would
       // offer Move now again meanwhile.
       this.say(running, "copying", startedWords(running, this.shownOf(running.to, running.name)));
       await this.moveTasks(running);
