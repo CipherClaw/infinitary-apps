@@ -431,7 +431,7 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `task-updates-open-done` | `testTaskListOpensDoneAtBottom` | `TaskListOpensDoneAtBottomJourney` |
 | `task-updates-short` | `testTaskListShortListKeepsPosition` | `TaskListShortListKeepsPositionJourney` |
 | `task-updates-finish-short` | `testTaskListFamilyFinishesToFit` | `TaskListFamilyFinishesToFitJourney` |
-| `talk-drafts` | `testDraftsAcrossHomes` | Phase 1, pending INF-11900 |
+| `talk-drafts` | `testDraftsAcrossHomes` | `TalkDraftsJourney` |
 | `cards-merge` | `testMergeCard` | Phase 1, pending INF-11812 |
 | `cards-files` | `testCardFiles` | `CardsFilesJourney` |
 | `task-files` | `testTaskFiles` | `TaskFilesJourney` |
