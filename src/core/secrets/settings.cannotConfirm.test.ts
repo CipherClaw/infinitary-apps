@@ -4,9 +4,9 @@ import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import {
   SECRET_DEVICE_WORDS,
+  SECRETS_WORDS,
   type SecretsDesktop,
   type SecretsInstall,
-  SECRETS_WORDS,
 } from "@shared/secrets";
 import { placedSecretUseAnswerSchema } from "@shared/workSecrets";
 import { describe, expect, it } from "vitest";

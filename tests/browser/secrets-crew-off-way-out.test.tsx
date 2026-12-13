@@ -1,7 +1,7 @@
-import type { SecretsDesktop, SecretsView } from "../../src/shared/secrets";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import * as m from "../../src/shared/i18n/messages.generated";
+import type { SecretsDesktop, SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";
