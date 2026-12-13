@@ -1695,9 +1695,13 @@ public enum PhoneMessages {
     public static func `devicesMoveDestinationSsh`(`computer`: String) -> String { PhoneWords.format("devicesMoveDestinationSsh", [`computer`]) }
     public static func `devicesMoveGiveAddress`() -> String { PhoneWords.format("devicesMoveGiveAddress", []) }
     public static func `devicesMoveGivenAddressReached`(`address`: String, `name`: String) -> String { PhoneWords.format("devicesMoveGivenAddressReached", [`address`, `name`]) }
+    public static func `devicesMoveListed`(`computer`: String, `count`: String) -> String { PhoneWords.format("devicesMoveListed", [`computer`, `count`]) }
+    public static func `devicesMoveListing`(`computer`: String) -> String { PhoneWords.format("devicesMoveListing", [`computer`]) }
     public static func `devicesMoveLookOff`() -> String { PhoneWords.format("devicesMoveLookOff", []) }
     public static func `devicesMoveLookRoom`(`computer`: String) -> String { PhoneWords.format("devicesMoveLookRoom", [`computer`]) }
     public static func `devicesMoveLookStarted`(`computer`: String) -> String { PhoneWords.format("devicesMoveLookStarted", [`computer`]) }
+    public static func `devicesMoveProject`(`computer`: String) -> String { PhoneWords.format("devicesMoveProject", [`computer`]) }
+    public static func `devicesMoveProjects`(`computer`: String, `count`: String, `index`: String) -> String { PhoneWords.format("devicesMoveProjects", [`computer`, `count`, `index`]) }
     public static func `devicesMoveReachAt`(`address`: String, `why`: String) -> String { PhoneWords.format("devicesMoveReachAt", [`address`, `why`]) }
     public static func `devicesMoveReachDeviceNone`(`computer`: String, `device`: String) -> String { PhoneWords.format("devicesMoveReachDeviceNone", [`computer`, `device`]) }
     public static func `devicesMoveReachDevices`(`computer`: String, `devices`: String) -> String { PhoneWords.format("devicesMoveReachDevices", [`computer`, `devices`]) }
@@ -1715,6 +1719,8 @@ public enum PhoneMessages {
     public static func `devicesMoveSpace`(`computer`: String, `free`: String, `needs`: String, `short`: String) -> String { PhoneWords.format("devicesMoveSpace", [`computer`, `free`, `needs`, `short`]) }
     public static func `devicesMoveSpaceHere`(`computer`: String, `free`: String, `needs`: String, `short`: String) -> String { PhoneWords.format("devicesMoveSpaceHere", [`computer`, `free`, `needs`, `short`]) }
     public static func `devicesMoveStoppedAnswering`(`computer`: String) -> String { PhoneWords.format("devicesMoveStoppedAnswering", [`computer`]) }
+    public static func `devicesMoveTask`(`computer`: String) -> String { PhoneWords.format("devicesMoveTask", [`computer`]) }
+    public static func `devicesMoveTasks`(`computer`: String, `done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveTasks", [`computer`, `done`, `total`]) }
     public static func `devicesMoveWaitingInCopy`(`computer`: String) -> String { PhoneWords.format("devicesMoveWaitingInCopy", [`computer`]) }
     public static func `devicesNearbyPort`() -> String { PhoneWords.format("devicesNearbyPort", []) }
     public static func `devicesNearbyPortPlaceholder`() -> String { PhoneWords.format("devicesNearbyPortPlaceholder", []) }
@@ -9104,9 +9110,13 @@ extension PhoneWords {
         "devicesMoveDestinationSsh": ["computer"],
         "devicesMoveGiveAddress": [],
         "devicesMoveGivenAddressReached": ["address", "name"],
+        "devicesMoveListed": ["computer", "count"],
+        "devicesMoveListing": ["computer"],
         "devicesMoveLookOff": [],
         "devicesMoveLookRoom": ["computer"],
         "devicesMoveLookStarted": ["computer"],
+        "devicesMoveProject": ["computer"],
+        "devicesMoveProjects": ["computer", "count", "index"],
         "devicesMoveReachAt": ["address", "why"],
         "devicesMoveReachDeviceNone": ["computer", "device"],
         "devicesMoveReachDevices": ["computer", "devices"],
@@ -9124,6 +9134,8 @@ extension PhoneWords {
         "devicesMoveSpace": ["computer", "free", "needs", "short"],
         "devicesMoveSpaceHere": ["computer", "free", "needs", "short"],
         "devicesMoveStoppedAnswering": ["computer"],
+        "devicesMoveTask": ["computer"],
+        "devicesMoveTasks": ["computer", "done", "total"],
         "devicesMoveWaitingInCopy": ["computer"],
         "devicesNearbyPort": [],
         "devicesNearbyPortPlaceholder": [],

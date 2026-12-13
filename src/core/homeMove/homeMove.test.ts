@@ -12,6 +12,7 @@ import {
   HOME_PACK_ORDER,
   HOME_REACH_ORDER,
   type HomeMoveOrderChannel,
+  type HomeMoveProgress,
   type RecordFile,
 } from "@shared/homeMove";
 import { REMOTE_ACCESS_DISABLED } from "@shared/managedPolicy";
@@ -981,6 +982,112 @@ describe("moving the first mate to a computer that runs work", () => {
       },
     ]);
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
+  });
+
+  // INF-12996: the window kept "Moving one started task to Mac mini first. 2/3"
+  // through minutes of bundling projects and listing the record, and read as stuck.
+  it("says what the move does at each step: the started tasks moved so far, each project, the record's listing with its count, then the copy before its first order", async () => {
+    const old = oldHome();
+    const second = join(old.homeDir, "code", "notes");
+    mkdirSync(second, { recursive: true });
+    sh(second, "init", "-q", "-b", "main");
+    sh(
+      second,
+      "-c",
+      "user.email=test@example.com",
+      "-c",
+      "user.name=Test",
+      "commit",
+      "-q",
+      "--allow-empty",
+      "-m",
+      "first",
+    );
+    const to = destination();
+    // Three started tasks move first; two of them are there by the next look, the last by the one after.
+    const tasks = ["task-a", "task-b", "task-c"];
+    const asked = new Set<string>();
+    let looks = 0;
+    // A clock a second on at each read, so the record's walk says its count at every file it lists.
+    let clock = 0;
+    const lastBefore: Record<string, HomeMoveProgress | undefined> = {};
+    const { outgoing, progress } = move(old, to, {
+      localTasks: async () => {
+        if (asked.size < tasks.length)
+          return tasks.map((id) => ({ id, handle: id, movable: true }));
+        looks += 1;
+        return (looks === 1 ? tasks.slice(2) : []).map((id) => ({
+          id,
+          handle: id,
+          movable: false,
+          moving: { to: "mini" },
+        }));
+      },
+      moveTask: async (id) => {
+        asked.add(id);
+        return { ok: true, text: "" };
+      },
+      projects: () => [
+        { id: "r1", path: old.project },
+        { id: "r2", path: second },
+      ],
+      now: () => (clock += 1_000),
+      ask: async (_id, channel, args) => {
+        if (channel === HOME_PACK_ORDER) {
+          const [order] = args as [{ files?: RecordFile[]; piece?: { path: string } }];
+          const what = order.piece?.path.startsWith("projects/") ? order.piece.path : "record";
+          if (!(what in lastBefore)) lastBefore[what] = progress.at(-1);
+        }
+        const answer = await to.incoming.answer(
+          channel as HomeMoveOrderChannel,
+          JSON.parse(JSON.stringify(args)),
+        );
+        return JSON.parse(JSON.stringify(answer));
+      },
+    });
+    await outgoing.start("mini");
+    expect(await finished(progress)).toMatchObject({ stage: "moved" });
+
+    // Before the stop, each line once, in the order the move does it.
+    const beforeStop = progress.slice(
+      0,
+      progress.findIndex((step) => step.stage === "stopping"),
+    );
+    const lines = beforeStop.map((step) => step.text).filter((text, n, all) => text !== all[n - 1]);
+    const listed = lines.filter((text) => text.startsWith("Listing"));
+    expect(lines.slice(0, 5)).toEqual([
+      HOME_MOVE_WORDS.started("Mac mini"),
+      HOME_MOVE_WORDS.tasks(0, 3, "Mac mini"),
+      HOME_MOVE_WORDS.tasks(2, 3, "Mac mini"),
+      HOME_MOVE_WORDS.projects(1, 2, "Mac mini"),
+      HOME_MOVE_WORDS.projects(2, 2, "Mac mini"),
+    ]);
+    expect(lines.slice(5, 5 + listed.length)).toEqual(listed);
+    expect(listed[0]).toBe(HOME_MOVE_WORDS.listing("Mac mini"));
+    expect(listed.length).toBeGreaterThan(2);
+    expect(listed.at(-1)).toBe(HOME_MOVE_WORDS.listing("Mac mini", listed.length - 1));
+    expect(lines.slice(5 + listed.length)).toEqual([HOME_MOVE_WORDS.copying("Mac mini")]);
+    expect(lines[2]).toBe("Moving started tasks to Mac mini first: 2 of 3 moved so far.");
+    // The tasks' count is in their words: only the copy carries a count the window draws beside it.
+    for (const step of beforeStop)
+      if (step.done !== undefined) expect(step.text).toBe(HOME_MOVE_WORDS.copying("Mac mini"));
+
+    // Each project's line stands while its bundle crosses, and the copy's line before the record's first order.
+    expect(lastBefore["projects/0.bundle"]?.text).toBe(HOME_MOVE_WORDS.projects(1, 2, "Mac mini"));
+    expect(lastBefore["projects/1.bundle"]?.text).toBe(HOME_MOVE_WORDS.projects(2, 2, "Mac mini"));
+    expect(lastBefore.record).toMatchObject({
+      stage: "copying",
+      text: HOME_MOVE_WORDS.copying("Mac mini"),
+      done: 0,
+    });
+
+    // The last copy at the stop lists and counts the same way, past Cancel.
+    const atStop = progress.slice(progress.findIndex((step) => step.stage === "stopping"));
+    expect(atStop.map((step) => step.text)).toContain(HOME_MOVE_WORDS.listing("Mac mini"));
+    expect(atStop.find((step) => step.text === HOME_MOVE_WORDS.copying("Mac mini"))).toMatchObject({
+      stage: "stopping",
+      done: 0,
+    });
   });
 
   it("refuses a second click while the first one's Ready list is still read", async () => {

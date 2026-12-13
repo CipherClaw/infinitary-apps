@@ -1618,9 +1618,13 @@
 "devicesMoveDestinationSsh" = "現在、%1$@ は SSH を使用しています。移動後、既存のタスクはこの SSH 接続を使わず、ローカルで接続します。";
 "devicesMoveGiveAddress" = "別のアドレスを入力";
 "devicesMoveGivenAddressReached" = "%2$@ が %1$@ で応答しました。移動後、デバイスはこのアドレスを最初に試します。";
+"devicesMoveListed" = "%1$@ へコピーするため、一等航海士の記録のファイルを一覧にしています。これまでに %2$@ 件見つかりました。";
+"devicesMoveListing" = "%1$@ へコピーするため、一等航海士の記録のファイルを一覧にしています。";
 "devicesMoveLookOff" = "Computer cleanup ランブックがオフの間は、一等航海士は空き容量を探せません。先に 設定、ランブック でオンにしてください。";
 "devicesMoveLookRoom" = "%1$@ に移動するための空きができました。";
 "devicesMoveLookStarted" = "一等航海士が %1$@ で調査を始めています。そのカードに削除できるものが並びます。";
+"devicesMoveProject" = "プロジェクトをまとめて %1$@ へ送っています。";
+"devicesMoveProjects" = "プロジェクト %2$@ 件中 %3$@ 件目をまとめて %1$@ へ送っています。";
 "devicesMoveReachAt" = "%1$@：%2$@。";
 "devicesMoveReachDeviceNone" = "%2$@ は、デバイスに渡すどのアドレスでも %1$@ に接続できませんでした。そのため、移動後にそこで一等航海士に接続できないかもしれません。今すぐ移すはそのまま使えます。";
 "devicesMoveReachDevices" = "%2$@ は %1$@ に接続できました。移動後もそこで一等航海士に接続できます。";
@@ -1638,6 +1642,8 @@
 "devicesMoveSpace" = "%1$@ の空きは %2$@ で、移動には約 %3$@ が必要です。先にそちらで約 %4$@ を空けてください。";
 "devicesMoveSpaceHere" = "%1$@ の空きは %2$@ で、移動の準備に約 %3$@ が必要です。先に %1$@ で約 %4$@ を空けてください。";
 "devicesMoveStoppedAnswering" = "Infinitary が確認している間に %1$@ が応答しなくなりました。少ししてからもう一度試してください。";
+"devicesMoveTask" = "開始済みのタスク 1 件を先に %1$@ へ移しています。";
+"devicesMoveTasks" = "開始済みのタスクを先に %1$@ へ移しています。%3$@ 件中 %2$@ 件が移動済みです。";
 "devicesMoveWaitingInCopy" = "%1$@ に接続できないため、コピーは待機しています。%1$@ が戻ると、止まったところから続けます。";
 "devicesNearbyPort" = "ポート";
 "devicesNearbyPortPlaceholder" = "ポート 22";

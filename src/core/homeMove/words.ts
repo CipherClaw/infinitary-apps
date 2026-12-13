@@ -205,8 +205,32 @@ export const HOME_MOVE_WORDS = {
   cancelled: "The move was cancelled. Your first mate stays here.",
   tooLate: (name: string) =>
     `Your first mate has already stopped to move to ${name}, so the move can no longer be cancelled.`,
-  tasks: (count: number, name: string) =>
-    `Moving ${count === 1 ? "one started task" : `${count} started tasks`} to ${name} first.`,
+  /**
+   * Started tasks moving first: how many of those asked have moved, said in
+   * words so it never reads as the move's own step number.
+   */
+  tasks: (done: number, total: number, name: string) =>
+    total === 1
+      ? m.devicesMoveTask({ computer: name })
+      : m.devicesMoveTasks({
+          computer: name,
+          done: formatNumber(done),
+          total: formatNumber(total),
+        }),
+  /** `index` counts from 1: the project being bundled and sent now. */
+  projects: (index: number, count: number, name: string) =>
+    count === 1
+      ? m.devicesMoveProject({ computer: name })
+      : m.devicesMoveProjects({
+          computer: name,
+          index: formatNumber(index),
+          count: formatNumber(count),
+        }),
+  /** The record's walk into the move's list, with the files found so far once it has a count to say. */
+  listing: (name: string, found?: number) =>
+    found === undefined
+      ? m.devicesMoveListing({ computer: name })
+      : m.devicesMoveListed({ computer: name, count: formatNumber(found) }),
   copying: (name: string) => `Copying your first mate's record to ${name}.`,
   stopping: "Your first mate stopped for the last copy.",
   holding: (name: string) => `Your first mate is moving to ${name}. Try again once it has.`,

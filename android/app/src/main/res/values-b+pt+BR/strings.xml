@@ -1980,9 +1980,13 @@
     <string name="devicesMoveDestinationSsh">%1$s usa SSH agora. Depois da mudança, as tarefas existentes se conectarão localmente, sem essa conexão SSH.</string>
     <string name="devicesMoveGiveAddress">Informar outro endereço</string>
     <string name="devicesMoveGivenAddressReached">%2$s respondeu em %1$s. Após a transferência, seus dispositivos tentarão este endereço primeiro.</string>
+    <string name="devicesMoveListed">Listando os arquivos do registro do seu imediato para copiar para %1$s: %2$s encontrados até agora.</string>
+    <string name="devicesMoveListing">Listando os arquivos do registro do seu imediato para copiar para %1$s.</string>
     <string name="devicesMoveLookOff">Seu imediato não pode procurar espaço enquanto o manual Computer cleanup estiver desligado. Ligue-o primeiro em Ajustes, Manuais.</string>
     <string name="devicesMoveLookRoom">%1$s agora tem espaço para a mudança.</string>
     <string name="devicesMoveLookStarted">Seu imediato está começando uma verificação em %1$s. O cartão dele vai listar o que pode sair.</string>
+    <string name="devicesMoveProject">Empacotando e enviando seu projeto para %1$s.</string>
+    <string name="devicesMoveProjects">Empacotando e enviando o projeto %3$s de %2$s para %1$s.</string>
     <string name="devicesMoveReachAt">Em %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">%2$s não alcançou %1$s em nenhum dos endereços que daria aos seus dispositivos, então talvez não alcance seu imediato lá depois da mudança. Mudar agora continua disponível.</string>
     <string name="devicesMoveReachDevices">%2$s alcançaram %1$s, então alcançarão seu imediato lá depois da mudança.</string>
@@ -2000,6 +2004,8 @@
     <string name="devicesMoveSpace">%1$s tem %2$s livres e a mudança precisa de cerca de %3$s. Libere primeiro cerca de %4$s lá.</string>
     <string name="devicesMoveSpaceHere">%1$s tem %2$s livres e precisa de cerca de %3$s para preparar a mudança. Libere primeiro cerca de %4$s em %1$s.</string>
     <string name="devicesMoveStoppedAnswering">%1$s parou de responder enquanto o Infinitary o verificava. Tente de novo daqui a pouco.</string>
+    <string name="devicesMoveTask">Movendo primeiro uma tarefa iniciada para %1$s.</string>
+    <string name="devicesMoveTasks">Movendo primeiro as tarefas iniciadas para %1$s: %2$s de %3$s movidas até agora.</string>
     <string name="devicesMoveWaitingInCopy">%1$s está fora de alcance, então a cópia espera por ele. Ela continua de onde parou assim que %1$s voltar.</string>
     <string name="devicesNearbyPort">Porta</string>
     <string name="devicesNearbyPortPlaceholder">Porta 22</string>

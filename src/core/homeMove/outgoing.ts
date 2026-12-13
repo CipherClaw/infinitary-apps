@@ -333,8 +333,8 @@ type Running = {
   givenAddress?: string;
   /** The destination went out of reach before the stop: the copy waits for it to be back. */
   away?: Promise<void>;
-  /** Where the copy stood at its last step, which the step that waits for the destination repeats. */
-  counted?: { done: number; total: number };
+  /** The last step said: a wait for the destination counts from it and says it again once back. */
+  step?: Pick<HomeMoveProgress, "stage" | "text" | "done" | "total">;
   /**
    * Secrets kept here: `stay` when they do not go along, which the first and
    * last steps say, since the Ready list the captain read may have said they
@@ -358,6 +358,9 @@ const READ_AHEAD = 32;
 
 /** The old home's list of the record for a move, in the move's own folder (`MoveList`). */
 const LIST_FILE = "list.db";
+
+/** How often the walk says its count at most: millions of files take minutes, and a still line reads as stuck. */
+const LISTING_SAY_MS = 1_000;
 
 function checkedAddress(
   reach: ReachResult,
@@ -874,8 +877,12 @@ export class OutgoingHomeMove {
     total?: number,
     startHere?: true,
   ) {
-    if (stage === "copying" && done !== undefined && total !== undefined)
-      running.counted = { done, total };
+    running.step = {
+      stage,
+      text,
+      ...(done !== undefined ? { done } : {}),
+      ...(total !== undefined ? { total } : {}),
+    };
     this.host.emit({
       deviceId: running.to,
       name: running.name,
@@ -895,9 +902,8 @@ export class OutgoingHomeMove {
     let list: MoveList | null = null;
     try {
       // The move's first step, said before `start` answers, since nothing
-      // here awaits before it: started tasks, the projects' bundles and the
-      // record's first file can take minutes to cross before a later step
-      // says where the move stands, and with no step the Ready list would
+      // here awaits before it: asking each started task to move can take a
+      // while before the tasks step, and with no step the Ready list would
       // offer Move now again meanwhile.
       this.say(running, "copying", startedWords(running, this.shownOf(running.to, running.name)));
       await this.moveTasks(running);
@@ -1219,13 +1225,7 @@ export class OutgoingHomeMove {
         const done = await this.host.moveTask(task.id, running.to);
         if (!done.ok) throw new Error(done.text);
       }
-      this.say(
-        running,
-        "tasks",
-        words.tasks(left.length, running.name),
-        asked.size - left.length,
-        asked.size,
-      );
+      this.say(running, "tasks", words.tasks(asked.size - left.length, asked.size, running.name));
       await wait(1_000, undefined, { signal: running.remoteSignal });
     }
   }
@@ -1265,8 +1265,10 @@ export class OutgoingHomeMove {
     const projects: MovedProject[] = [];
     const dir = join(this.host.stagingDir, running.move, "projects");
     mkdirSync(dir, { recursive: true, mode: 0o700 });
-    for (const [index, project] of this.host.projects().entries()) {
+    const all = this.host.projects();
+    for (const [index, project] of all.entries()) {
       if (running.cancelled) throw new Cancelled();
+      this.say(running, "copying", HOME_MOVE_WORDS.projects(index + 1, all.length, running.name));
       const remotes = await readRemotes(project.path);
       if (remotes === null) {
         projects.push({ id: project.id, path: project.path, remotes: [] });
@@ -1303,23 +1305,35 @@ export class OutgoingHomeMove {
    * never the walk's size of a file that grew since.
    */
   private async sendRecord(running: Running, list: MoveList, final: boolean): Promise<void> {
+    const stage = final ? "stopping" : "copying";
+    const clock = () => this.host.now?.() ?? Date.now();
     list.startPass();
+    this.say(running, stage, HOME_MOVE_WORDS.listing(running.name));
+    let found = 0;
+    let listedAt = clock();
     await walkRecordInTurns(
       this.host.userData,
       this.host.claudeDir,
       (entry) => {
-        if (!COPY_ONLY_ROOTS.includes(entry.path)) list.add(entry);
+        if (COPY_ONLY_ROOTS.includes(entry.path)) return;
+        list.add(entry);
+        found += 1;
+        if (clock() - listedAt < LISTING_SAY_MS) return;
+        listedAt = clock();
+        this.say(running, stage, HOME_MOVE_WORDS.listing(running.name, found));
       },
       this.walkOptions(),
     );
     const total = list.total();
-    const stage = final ? "stopping" : "copying";
     let done = 0;
     let said = -1;
     const say = () => {
       said = done;
       this.say(running, stage, HOME_MOVE_WORDS.copying(running.name), Math.min(done, total), total);
     };
+    // Said before the first order crosses, which can take a while on a
+    // large record, so the listing's last count never stands in for the copy.
+    say();
     const orders = new Inflight(HOME_MOVE_ORDERS_IN_FLIGHT);
     // Before the stop, a file that fails to cross, such as one removed since
     // the walk or one the destination refused, crosses at the stop instead;
@@ -1602,22 +1616,21 @@ export class OutgoingHomeMove {
    */
   private untilBack(running: Running): Promise<void> {
     running.away ??= (async () => {
-      const counted = running.counted;
-      const words = HOME_MOVE_WORDS;
+      const step = running.step;
       this.say(
         running,
         "copying",
-        words.waitingInCopy(this.shownOf(running.to, running.name)),
-        counted?.done,
-        counted?.total,
+        HOME_MOVE_WORDS.waitingInCopy(this.shownOf(running.to, running.name)),
+        step?.done,
+        step?.total,
       );
       // One wait at least: a cut connection fails its asks at once while it
       // still reads in reach until its socket closes, which only a turn of
       // the event loop lets happen.
       do await wait(ASK_AGAIN_MS, undefined, { signal: running.remoteSignal });
       while (!running.cancelled && !this.host.inReach(running.to));
-      if (!running.cancelled)
-        this.say(running, "copying", words.copying(running.name), counted?.done, counted?.total);
+      if (!running.cancelled && step)
+        this.say(running, step.stage, step.text, step.done, step.total);
     })().finally(() => {
       running.away = undefined;
     });

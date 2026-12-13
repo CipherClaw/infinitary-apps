@@ -1618,9 +1618,13 @@
 "devicesMoveDestinationSsh" = "%1$@ usa SSH agora. Depois da mudança, as tarefas existentes se conectarão localmente, sem essa conexão SSH.";
 "devicesMoveGiveAddress" = "Informar outro endereço";
 "devicesMoveGivenAddressReached" = "%2$@ respondeu em %1$@. Após a transferência, seus dispositivos tentarão este endereço primeiro.";
+"devicesMoveListed" = "Listando os arquivos do registro do seu imediato para copiar para %1$@: %2$@ encontrados até agora.";
+"devicesMoveListing" = "Listando os arquivos do registro do seu imediato para copiar para %1$@.";
 "devicesMoveLookOff" = "Seu imediato não pode procurar espaço enquanto o manual Computer cleanup estiver desligado. Ligue-o primeiro em Ajustes, Manuais.";
 "devicesMoveLookRoom" = "%1$@ agora tem espaço para a mudança.";
 "devicesMoveLookStarted" = "Seu imediato está começando uma verificação em %1$@. O cartão dele vai listar o que pode sair.";
+"devicesMoveProject" = "Empacotando e enviando seu projeto para %1$@.";
+"devicesMoveProjects" = "Empacotando e enviando o projeto %3$@ de %2$@ para %1$@.";
 "devicesMoveReachAt" = "Em %1$@: %2$@.";
 "devicesMoveReachDeviceNone" = "%2$@ não alcançou %1$@ em nenhum dos endereços que daria aos seus dispositivos, então talvez não alcance seu imediato lá depois da mudança. Mudar agora continua disponível.";
 "devicesMoveReachDevices" = "%2$@ alcançaram %1$@, então alcançarão seu imediato lá depois da mudança.";
@@ -1638,6 +1642,8 @@
 "devicesMoveSpace" = "%1$@ tem %2$@ livres e a mudança precisa de cerca de %3$@. Libere primeiro cerca de %4$@ lá.";
 "devicesMoveSpaceHere" = "%1$@ tem %2$@ livres e precisa de cerca de %3$@ para preparar a mudança. Libere primeiro cerca de %4$@ em %1$@.";
 "devicesMoveStoppedAnswering" = "%1$@ parou de responder enquanto o Infinitary o verificava. Tente de novo daqui a pouco.";
+"devicesMoveTask" = "Movendo primeiro uma tarefa iniciada para %1$@.";
+"devicesMoveTasks" = "Movendo primeiro as tarefas iniciadas para %1$@: %2$@ de %3$@ movidas até agora.";
 "devicesMoveWaitingInCopy" = "%1$@ está fora de alcance, então a cópia espera por ele. Ela continua de onde parou assim que %1$@ voltar.";
 "devicesNearbyPort" = "Porta";
 "devicesNearbyPortPlaceholder" = "Porta 22";
