@@ -1,8 +1,8 @@
 import type { Card } from "@shared/cards";
 import type { DeviceView } from "@shared/devices";
+import { said, saidMark } from "@shared/i18n/said";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
-import { said, saidMark } from "@shared/i18n/said";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { CoreDispatch } from "../dispatcher";
