@@ -168,10 +168,11 @@ fun SettingsSheet(
                         Text(
                             PhoneMessages.`phoneSettingsVersion`(`version` = appVersion(LocalContext.current)),
                             style = PhoneFonts.callout, color = palette.secondary,
-                            modifier = Modifier.padding(PhoneTheme.space3).testTag("settings-version"),
+                            modifier = Modifier.padding(start = PhoneTheme.space3, top = PhoneTheme.space3, end = PhoneTheme.space3)
+                                .testTag("settings-version"),
                         )
                         if (!session.isSample && session.homeUpdates) {
-                            Box(Modifier.padding(horizontal = PhoneTheme.space3).padding(bottom = PhoneTheme.space3)) {
+                            Box(Modifier.padding(horizontal = PhoneTheme.space3).padding(top = PhoneTheme.space3)) {
                                 HomeUpdateControls(session, row = true)
                             }
                         }
@@ -363,7 +364,8 @@ private fun PrivacyPolicyLink() {
         PhoneMessages.`phoneSettingsPrivacy`(), style = PhoneFonts.callout, color = palette.accent,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .clickable(role = Role.Button) { runCatching { links.openUri(PhoneContract.privacyPolicyPage) } }
-            .padding(horizontal = PhoneTheme.space3).wrapContentHeight(Alignment.CenterVertically).testTag("privacy-policy"),
+            .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2).wrapContentHeight(Alignment.CenterVertically)
+            .testTag("privacy-policy"),
     )
 }
 
