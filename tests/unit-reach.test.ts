@@ -386,6 +386,22 @@ describe("local direct unit reach", () => {
     expect(directUnitReach([owner, ...broke], broke, root)).toEqual([]);
   });
 
+  // The workspace split keeps revision reads in reach through the service, home and helper.
+  it("selects workspace review revision readers without selecting unrelated tests", () => {
+    const readers = [
+      "src/core/helper/workingCopies.test.ts",
+      "src/core/orchestrator/reviews.version.test.ts",
+      "src/core/workspace/workspaceService.test.ts",
+    ];
+    expect(
+      directUnitReach(
+        ["src/core/workspace/reviewRevision.ts"],
+        [...readers, "src/core/workspace/worktreePool.test.ts"],
+        root,
+      ),
+    ).toEqual(readers);
+  });
+
   // The card actions split keeps the automatic decisions that the crew harness drives in reach.
   it("selects the automatic decision tests for changes to their owner", () => {
     const readers = ["src/core/orchestrator/cardActions.automatic.test.ts"];
