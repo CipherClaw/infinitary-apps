@@ -553,6 +553,24 @@ Workflows outside that reach, such as a branch's own check (`ci.yml`), the swept
 `tests/workflow-hygiene.test.ts` holds every checkout of those workflows to the three steps, and `tests/checkout-patience.test.ts` runs the wait against a stand-in for GitHub's git address that refuses first.
 A test that reads a job's steps in order reads them through `firstTry` (`tests/helpers/releaseWorkflows.ts`), the steps that run when every checkout passes the first time.
 
+## GitHub not answering an artifact fetch
+
+Every build in a release that packages the release notes catalog fetches it with patience: the Mac signing job (`release.yml`), both Linux package builds (`linux-packages.yml`) and the Windows installer build (`windows.yml`).
+An alpha once lost its ARM64 Linux build at the catalog fetch: its GitHub-hosted runner could not reach GitHub for about four minutes, while the same run's other builds fetched the same catalog.
+`actions/download-artifact` failed with "Failed to ListArtifacts: Unable to make request: ETIMEDOUT", since its client tries a server error again but sends a request once when the connection itself fails.
+So each catalog fetch carries its patience in three steps, as a checkout does ("GitHub refusing a job's token"):
+
+1. The fetch, with an `id` and `continue-on-error: true`.
+2. "Wait until GitHub's artifact service answers", which runs only after the fetch failed.
+   It is an `actions/github-script` step, since only an action's environment names the address the fetch reads first, the job's own results service (`ACTIONS_RESULTS_URL`).
+   It asks that address every 15 seconds for up to 10 minutes, naming each lost connection or server error in the log, and ends at the first answer below 500.
+   Once its patience is spent it leaves a warning and lets the fetch try anyway.
+3. The same fetch again, under the same condition and with the same inputs (a YAML alias of the first's `with`), without `continue-on-error`, so a second failure still fails the job.
+
+Ten minutes is over twice the one outage seen, and fits inside every job's time limit.
+The wait's script is the same text in every file.
+`tests/workflow-hygiene.test.ts` holds every catalog fetch of `main.yml`, `release.yml` and the workflows they call to the three steps, and `tests/artifact-fetch-patience.test.ts` runs the wait against a stand-in for the results service that drops the connection first.
+
 ## Tests that need a Mac
 
 The captain's principle of 2026-10-28 (`docs/principles.md`): a test runs on the Mac only when it needs a Mac, and Linux runs every test it can.
