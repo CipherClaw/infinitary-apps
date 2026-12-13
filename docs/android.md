@@ -178,6 +178,13 @@ Turning the phone makes the window again, and a reply that held the keyboard as 
 While a card's reply or the message box holds the software keyboard, a keyboard-down button sits inside the field just before send, on send's center line, as the iPhone's does (`PhoneHideKeyboard.swift`, INF-3106).
 That button, a flick or pull down anywhere on the card, a tap on the card's head and Back each put the keyboard down and keep the typed words; only a finger's drag counts, never the card following the caret, and a press held for text selection or a sideways swipe to the next card is no pull (`KeyboardDown.kt`).
 The focus then returns to the workspace, so its keys keep working.
+A card that takes replies, from a computer that takes notes (`card-annotations`), takes notes on its body as the iPhone does (`CardNotes.kt`): Point at sits before the card's field, stepping aside while the field types, and words selected in the body offer Annotate right after Copy in their menu.
+Point at's next tap on a part, or Annotate, opens the note editor inside the card under that part, as wide as the field, with what it names, a comment that may stay empty, Cancel and Queue, and Point at turns off once it has picked.
+The editor opens without the keyboard, as the iPhone's does.
+A tap brings the keyboard, and the pager and the message box step aside for the comment as for the reply; once the keyboard settles, the comment with its Cancel and Queue comes back into view above it, Return queues, Ctrl- or Meta-Return queues and sends, and Escape closes an editor whose comment is empty; on a phone on its side the editor sets a short excerpt, the comment and its buttons on one row.
+Queued notes wait above the card's field in the card's draft, under a count of notes not sent, each with Edit, which shows its part and opens its editor again, and Remove; as each note joins, the field with Point at comes into view under them, then the count, which wins when both cannot show.
+The field sends them with its reply, and the sent line in the thread names each note, whose press lights its part in the body and brings it into view, or says the card no longer has it.
+The phone lists `card-annotations` in its hello, so a sent line's notes come as notes, not folded into its words.
 The shown card reads its thread once the computer is in reach, again each time it comes back.
 A card is read once its body drew while it was shown at rest with the app in front, or once it rests on a phone whose WebView cannot draw a body; a card a press or a swipe passes before it draws was never read.
 A body kept while another tab showed hands back what it drew as its page takes it, so it counts as drawn again at once.

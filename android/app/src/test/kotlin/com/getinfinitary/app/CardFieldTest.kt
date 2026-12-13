@@ -34,6 +34,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.app.scene.CrewSceneHost
@@ -221,6 +222,25 @@ class CardFieldTest {
         compose.onNodeWithTag("reply-photo-chip").performClick()
         compose.onAllNodesWithTag("carried-hold").assertCountEquals(0)
         compose.onNodeWithTag("card-action-hold").assertIsEnabled()
+    }
+
+    /**
+     * Words typed in the field go with the choice pressed after them, as the footer's `anything_else` answer the Mac sends.
+     * Typing leaves the choice row as it was drawn, so this fails if a press reads the words from an earlier drawing.
+     */
+    @Test fun aChoicePressedAfterTypingCarriesTheTypedWords() {
+        val computer = StandInComputer()
+        stage(computer, CardFieldPhotos(), listOf(PhoneContract.choiceAttachments))
+        val typed = "Print it once the buoy is checked."
+        compose.onNodeWithTag("card-reply").performTextInput(typed)
+        val before = computer.invokes.size
+        compose.onNodeWithTag("card-action-hold").performScrollTo().performClick()
+        until { lastValue(computer, PhoneCardRequest.`act`, before) != null }
+        val written = PhoneJson.obj(
+            "name" to JsonPrimitive("anything_else"), "values" to JsonArray(emptyList()),
+            "changed" to JsonPrimitive(true), "written" to JsonPrimitive(typed),
+        )
+        assertEquals(JsonArray(listOf(written)), lastValue(computer, PhoneCardRequest.`act`, before)!!["answers"])
     }
 
     // ---- The foot, in the Before picture's frame

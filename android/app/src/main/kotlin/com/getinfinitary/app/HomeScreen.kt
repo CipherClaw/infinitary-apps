@@ -41,6 +41,8 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -97,6 +99,8 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -485,6 +489,12 @@ private fun CardPage(
     var expansion by rememberSaveable(stateSaver = CardPlaceSaver) { mutableStateOf<PhoneCardPlace?>(null) }
     val drawnBody = remember { AtomicReference<CardBody?>() }
     val density = LocalDensity.current.density
+    // INF-3296's phone piece: Point at, Annotate and the note editor, with the notes the card's draft queues for the reply.
+    val queuedNotes = queued[card.id].orEmpty()
+    val notes = remember(card.id) { CardNotes(card.id, drafts) { drawnBody.get() } }
+    val noteInView = remember { BringIntoViewRequester() }
+    val fieldInView = remember { BringIntoViewRequester() }
+    var bodyWidth by remember { mutableStateOf(0f) }
     // The body's height reaches Home's frost in the same change that grows the WebView, so no frame draws a body
     // taller than the GPU's largest texture under the frost.
     // The body view that drew, while the card still holds it: a body built again, or put down and built later, draws again
@@ -535,13 +545,16 @@ private fun CardPage(
     val refusal by session.changesOff.collectAsState()
     // What waits in the card's field besides its words: photos from the library and the notes queued on its body. A
     // press can run a `choose` kept from an earlier composition, since a skipped `CardChoices` keeps its old callback,
-    // so a press calls `fieldNow` to read the field's state when pressed, never a value captured when it was drawn.
-    fun fieldNow(): CardHeld = if (card.isPast) CardHeld.empty else CardHeld(fieldPhotos[card.id], queued[card.id].orEmpty())
+    // so a press calls `fieldNow` and `replyNow` to read the field and its words when pressed, never values captured when
+    // it was drawn. They read the drafts themselves: the states collected from them catch up only after the press that
+    // changed them, such as a note's Ctrl+Return, which queues the note and sends it in one press.
+    fun fieldNow(): CardHeld = if (card.isPast) CardHeld.empty else CardHeld(fieldPhotos[card.id], drafts.notes.value[card.id].orEmpty())
+    fun replyNow(): String = drafts.words.value[card.id].orEmpty()
     // The iPhone's carry: whatever button is pressed takes them, or, on a computer without `choice-attachments`, every
     // button waits for them to go as a reply first. A past card's field holds neither.
     fun carryOf(field: CardHeld): PhoneChoiceCarry =
         if (card.isPast) PhoneChoiceCarry.None else PhoneChoiceCarry.reading(field.photos.size, field.notes.size, takesAttachments)
-    val field = fieldNow()
+    val field = if (card.isPast) CardHeld.empty else CardHeld(fieldPhotos[card.id], queuedNotes)
     val photos = field.photos
     val carry = carryOf(field)
     var addingPhotos by remember(card.id) { mutableStateOf(false) }
@@ -635,7 +648,8 @@ private fun CardPage(
     // the window's focus.
     var bodyBox by remember { mutableStateOf<RectF?>(null) }
     val bodyFocused: (RectF?) -> Unit = { bodyBox = it }
-    val typingHere = shown && (replyFocused || bodyBox != null)
+    // INF-3746: the note editor's comment counts too, so the pager and the message box step aside for it.
+    val typingHere = shown && (replyFocused || bodyBox != null || (notes.pick != null && notes.typing))
     if (typing != null) DisposableEffect(typingHere) {
         if (typingHere) typing.card = card.id
         onDispose { if (typing.card == card.id) typing.card = null }
@@ -687,6 +701,21 @@ private fun CardPage(
     // A reply holding the keyboard grows no taller than the card shows, scrolling its own lines past that, so it stays
     // wholly in view however many lines it holds.
     val replyRoom = with(LocalDensity.current) { if (replyFocused && typed != null && scroll.viewportSize > 0) scroll.viewportSize.toDp() else Dp.Infinity }
+    // The card's reply takes notes on its body, by the home's own say.
+    val takesNotes = !card.isPast && session.cardNotes && CardBody.supported
+    SideEffect { notes.takes = takesNotes; notes.shown = shown; notes.changing = busy }
+    LaunchedEffect(takesNotes, shown) {
+        if (!takesNotes) notes.pick = null
+        if (!takesNotes || !shown) notes.pointAt = false
+    }
+    // INF-4353: a body kept loaded beside the shown card hears how the notes stand once it shows, and on every change since.
+    LaunchedEffect(takesNotes, shown, notes.pointAt, notes.pick?.note, queuedNotes) { notes.sync() }
+    LaunchedEffect(notes.revealed) {
+        val shownNote = notes.revealed ?: return@LaunchedEffect
+        noteInView.bringIntoView(Rect(0f, shownNote.top * density, 1f, (shownNote.top + maxOf(1f, shownNote.height)) * density))
+    }
+    val configuration = LocalConfiguration.current
+    val onItsSide = configuration.screenHeightDp < PhoneLayout.REGULAR_HEIGHT && configuration.screenWidthDp > configuration.screenHeightDp
 
     val inReach = session.reach.collectAsState().value == PhoneReach.InReach
     // Its sound clip stops when the card leaves the front, ends or goes.
@@ -738,9 +767,10 @@ private fun CardPage(
     fun answers(): List<JsonElement> {
         val read = reading?.get("answers").list.filter { it["name"].text != PhoneCardWords.anythingElse }
             .map { if (session.homeReadsSkips || it !is JsonObject) it else JsonObject(it - "skipped") }
-        return if (reply.isEmpty()) read else read + PhoneJson.obj(
+        val written = replyNow()
+        return if (written.isEmpty()) read else read + PhoneJson.obj(
             "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
-            "changed" to JsonPrimitive(true), "written" to JsonPrimitive(reply),
+            "changed" to JsonPrimitive(true), "written" to JsonPrimitive(written),
         )
     }
 
@@ -809,7 +839,7 @@ private fun CardPage(
         }
         val held = held() ?: return
         busy = true
-        val words = reply
+        val words = replyNow()
         CharacterReactions.pressed(card.id)
         // The field's photos and queued notes go in the same press, beside its answers (`choice-attachments`).
         val args = listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("chrome"), held.value(answers()), submission())
@@ -831,7 +861,7 @@ private fun CardPage(
     fun noteDone() {
         val held = held() ?: return
         busy = true
-        val words = reply
+        val words = replyNow()
         val args = mutableListOf<JsonElement>(JsonPrimitive(card.id), submission())
         if (words.isNotEmpty() || !held.isEmpty) args += held.value(if (words.isEmpty()) emptyList() else listOf(PhoneJson.obj(
             "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
@@ -851,7 +881,7 @@ private fun CardPage(
 
     /** Sends the field as one reply: its words, its photos and every queued note, which leave the field at the tap. */
     fun send() {
-        val text = reply.trim()
+        val text = replyNow().trim()
         // A reply takes photos and notes on every computer that takes replies, so it is the way out of a held choice.
         val held = fieldNow()
         if (!PhoneCard.canSendReply(text, !held.isEmpty) || addingPhotos || unread()) return
@@ -956,9 +986,12 @@ private fun CardPage(
         }
     }
 
-    /** The field, on either side: its words, photos and send; only the face's rests the card while it types. */
+    /**
+     * The field, on either side: its words, photos, queued notes and send; only the face's rests the card while it types,
+     * and only the face's offers Point at, since the body it points at turns away with the face.
+     */
     @Composable
-    fun Field(focus: FocusRequester, onFocus: (Boolean) -> Unit, onPlaced: (LayoutCoordinates) -> Unit, room: Dp) = CardField(
+    fun Field(face: Boolean, focus: FocusRequester, onFocus: (Boolean) -> Unit, onPlaced: (LayoutCoordinates) -> Unit, room: Dp) = CardField(
         reply, refusal, photos,
         canSend = PhoneCard.canSendReply(reply.trim(), !field.isEmpty) && !addingPhotos,
         onType = { drafts.type(card.id, it) }, onSend = ::send,
@@ -968,6 +1001,21 @@ private fun CardPage(
         line = if (addingPhotos) PhoneMessages.`phoneComposerAddingPhotos`() else photoProblem,
         lineWarns = !addingPhotos && photoProblem != null,
         focus = focus, onFocus = onFocus, onPlaced = onPlaced, room = room,
+        above = if (queuedNotes.isEmpty()) null else {
+            {
+                QueuedNotes(queuedNotes, if (face) notes.joined else 0, fieldInView.takeIf { face }, enabled = refusal == null && !busy,
+                    failures = notes.failures, onEdit = { note -> scope.launch { notes.edit(note, bodyWidth) } }, onRemove = notes::remove,
+                    onFollowed = notes::followed)
+            }
+        },
+        leading = if (!face || !takesNotes) null else {
+            {
+                PointAtButton(on = notes.pointAt, enabled = refusal == null && !busy && height > 0) {
+                    notes.pointAt = !notes.pointAt
+                    if (notes.pointAt) softKeyboard?.hide()
+                }
+            }
+        },
     )
 
     Box(Modifier.fillMaxSize()) {
@@ -1020,9 +1068,9 @@ private fun CardPage(
             val bodyKey = listOf(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation)
             if (!keepsBody) Box(Modifier.fillMaxWidth().height(bodyHeight).testTag("card-body-held"))
             else if (stopped) CardStopped(saved = reading["of"].numeric != null, enabled = !busy) { reading = null; retries += 1 }
-            else if (CardBody.supported) key(bodyKey) { AndroidView(
-                modifier = Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }
-                    .fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body")
+            else if (CardBody.supported) Box(Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }.fillMaxWidth().bringIntoViewRequester(noteInView)) { key(bodyKey) { AndroidView(
+                modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4)
+                    .onSizeChanged { bodyWidth = it.width / density }.testTag("card-body")
                     .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } }
                     .focusLeavesPageOnPress(inputMode),
                 factory = { viewContext ->
@@ -1054,6 +1102,10 @@ private fun CardPage(
                             )
                         }
                         override fun stopped() { stoppedVersion = version }
+                        override fun ready() { notes.sync() }
+                        override fun annotate(note: JsonElement, box: CardBody.NoteBox) { notes.annotated(note, box) }
+                        override fun annotationIdle() { notes.sync() }
+                        override fun pointExit() { notes.pointAt = false }
                     }
                     // A body parked while another tab showed comes back as it was; its draft stayed attached while it waited.
                     // Its rebind hands over what it drew at once, so `made` names it first and the card counts it as drawn.
@@ -1080,6 +1132,18 @@ private fun CardPage(
                     bodyFocused(null)
                 },
             ) }
+                // The note editor sits inside the card under the part it notes, as wide as the card's field (INF-3746).
+                notes.pick?.let { pick ->
+                    NoteEditor(
+                        pick, compact = onItsSide, enabled = refusal == null && !busy,
+                        onComment = { words -> notes.pick?.let { notes.pick = it.copy(comment = words) } },
+                        onCancel = { notes.pick = null },
+                        onQueue = { andSend -> notes.queue(); if (andSend) send() },
+                        modifier = Modifier.padding(start = PhoneTheme.space3, end = PhoneTheme.space3, top = pick.box.bottom.dp + PhoneTheme.space2),
+                        onFocus = { notes.typing = it },
+                    )
+                }
+            }
             if (!faceAway) {
                 if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
                 // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
@@ -1099,7 +1163,9 @@ private fun CardPage(
                 }
                 // On an ask to keep a secret no plain field sits beside the masked ones: its reply is on the back.
                 if (!card.isPast && ask == null) {
-                    Field(focus = faceReply, onFocus = { focused.face.field = it; replyFocused = it }, onPlaced = { placed -> placedIn(placed)?.let { replyAt = it } }, room = replyRoom)
+                    Box(Modifier.fillMaxWidth().bringIntoViewRequester(fieldInView)) {
+                        Field(face = true, focus = faceReply, onFocus = { focused.face.field = it; replyFocused = it }, onPlaced = { placed -> placedIn(placed)?.let { replyAt = it } }, room = replyRoom)
+                    }
                     if (focusTo == false) LaunchedEffect(Unit) { faceReply.requestFocus(); focusTo = null }
                 }
             }
@@ -1119,7 +1185,7 @@ private fun CardPage(
                     modifier = Modifier.padding(horizontal = PhoneTheme.space4).testTag("card-error"))
             }
             if (!card.isPast) {
-                Field(focus = backReply, onFocus = { focused.back.field = it }, onPlaced = {}, room = Dp.Infinity)
+                Field(face = false, focus = backReply, onFocus = { focused.back.field = it }, onPlaced = {}, room = Dp.Infinity)
                 if (focusTo == true) LaunchedEffect(Unit) { backReply.requestFocus(); focusTo = null }
             }
             // The back leaves whole once the face has turned in, its own focus listener with it.
