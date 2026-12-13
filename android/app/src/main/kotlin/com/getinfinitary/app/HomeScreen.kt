@@ -366,10 +366,11 @@ private fun NewCards(count: Int, onPress: () -> Unit) {
     val palette = LocalPalette.current
     val words = PhoneMessages.`uiCardStackNew`(`count` = count)
     Box(
-        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
+        // The tag goes before the press so both land on the one node a test finds, with the words it reads.
+        Modifier.testTag("card-new").heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
             .clickable(role = Role.Button, onClick = onPress)
             .semantics { contentDescription = words }
-            .padding(horizontal = PhoneTheme.space2).testTag("card-new"),
+            .padding(horizontal = PhoneTheme.space2),
         contentAlignment = Alignment.Center,
     ) {
         Text(
