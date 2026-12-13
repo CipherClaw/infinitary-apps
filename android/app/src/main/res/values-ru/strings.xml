@@ -4614,6 +4614,8 @@
         <item quantity="many">%1$s работают</item>
         <item quantity="other">%1$s работают</item>
     </plurals>
+    <string name="projectsAddressDiffers">Приложение нашло в папке этого проекта адрес, отличный от сохранённого.</string>
+    <string name="projectsAddressKept">Пока вы не примените изменение, у проекта остаётся сохранённый адрес.</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="one">%1$s задача в проекте %2$s теперь собирается локально, без пул-реквеста.</item>
         <item quantity="few">%1$s задачи в проекте %2$s теперь собираются локально, без пул-реквеста.</item>

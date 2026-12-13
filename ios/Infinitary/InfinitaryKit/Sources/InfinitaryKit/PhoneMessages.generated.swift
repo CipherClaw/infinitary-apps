@@ -3887,6 +3887,8 @@ public enum PhoneMessages {
     public static func `projectSummaryRepositories`() -> String { PhoneWords.format("projectSummaryRepositories", []) }
     public static func `projectSummaryWaiting`(`count`: Int) -> String { PhoneWords.format("projectSummaryWaiting", [`count`]) }
     public static func `projectSummaryWorking`(`count`: Int) -> String { PhoneWords.format("projectSummaryWorking", [`count`]) }
+    public static func `projectsAddressDiffers`() -> String { PhoneWords.format("projectsAddressDiffers", []) }
+    public static func `projectsAddressKept`() -> String { PhoneWords.format("projectsAddressKept", []) }
     public static func `projectsContributionBuildLocally`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsContributionBuildLocally", [`count`, `project`]) }
     public static func `projectsHost`() -> String { PhoneWords.format("projectsHost", []) }
     public static func `projectsMoveAfterNew`(`key`: String) -> String { PhoneWords.format("projectsMoveAfterNew", [`key`]) }
@@ -11294,6 +11296,8 @@ extension PhoneWords {
         "projectSummaryRepositories": [],
         "projectSummaryWaiting": ["count"],
         "projectSummaryWorking": ["count"],
+        "projectsAddressDiffers": [],
+        "projectsAddressKept": [],
         "projectsContributionBuildLocally": ["count", "project"],
         "projectsHost": [],
         "projectsMoveAfterNew": ["key"],

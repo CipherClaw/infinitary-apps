@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "应用在此项目的文件夹中发现了与已保存地址不同的地址。",
+  "projectsAddressKept": "在你应用此更改之前，项目保留已保存的地址。",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "other": "{project} 中的 {count} 个任务现在改为在本地构建，不创建拉取请求。"

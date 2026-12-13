@@ -3736,6 +3736,8 @@
 "projectFilesUpdateApp" = "此自动化来自项目的文件，此版本的应用无法显示。请更新应用后再更改它。";
 "projectSummaryQuiet" = "没有在等你或正在工作的任务";
 "projectSummaryRepositories" = "仓库";
+"projectsAddressDiffers" = "应用在此项目的文件夹中发现了与已保存地址不同的地址。";
+"projectsAddressKept" = "在你应用此更改之前，项目保留已保存的地址。";
 "projectsHost" = "项目的托管平台";
 "projectsMoveAfterNew" = "单独的项目（%1$@）";
 "projectsMoveAfterRevive" = "重新成为单独的项目（%1$@）";

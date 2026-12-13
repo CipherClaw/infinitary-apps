@@ -4906,6 +4906,8 @@
         <item quantity="many">%1$s قيد العمل</item>
         <item quantity="other">%1$s قيد العمل</item>
     </plurals>
+    <string name="projectsAddressDiffers">وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.</string>
+    <string name="projectsAddressKept">حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="zero">لا مهام في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
         <item quantity="one">مهمة واحدة في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>

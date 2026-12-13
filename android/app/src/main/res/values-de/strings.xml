@@ -4322,6 +4322,8 @@
         <item quantity="one">%1$s arbeitet</item>
         <item quantity="other">%1$s arbeiten</item>
     </plurals>
+    <string name="projectsAddressDiffers">Die App hat im Ordner dieses Projekts eine andere Adresse gefunden als die gespeicherte.</string>
+    <string name="projectsAddressKept">Bis du die Änderung übernimmst, behält das Projekt seine gespeicherte Adresse.</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="one">%1$s Aufgabe in %2$s wird jetzt lokal erledigt, ohne Pull Request.</item>
         <item quantity="other">%1$s Aufgaben in %2$s werden jetzt lokal erledigt, ohne Pull Request.</item>

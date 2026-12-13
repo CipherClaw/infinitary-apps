@@ -4176,6 +4176,8 @@
     <plurals name="projectSummaryWorking">
         <item quantity="other">作業中%1$s件</item>
     </plurals>
+    <string name="projectsAddressDiffers">このプロジェクトのフォルダに、保存済みとは異なるアドレスが見つかりました。</string>
+    <string name="projectsAddressKept">変更を適用するまで、プロジェクトは保存済みのアドレスのままです。</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s のタスク%1$s件は、プルリクエストを作らずにローカルで作業するようになりました。</item>
     </plurals>

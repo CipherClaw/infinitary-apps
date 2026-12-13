@@ -2778,6 +2778,8 @@
   {"said":{"m":"projectSummaryWorking","a":{"count":1}},"words":"1 working"},
   {"said":{"m":"projectSummaryWorking","a":{"count":2}},"words":"2 working"},
   {"said":{"m":"projectSummaryWorking","a":{"count":1234}},"words":"1,234 working"},
+  {"said":{"m":"projectsAddressDiffers"},"words":"The app found a different address in this project's folder than the one it saved."},
+  {"said":{"m":"projectsAddressKept"},"words":"Until you apply the change, the project keeps its saved address."},
   {"said":{"m":"projectsContributionBuildLocally","a":{"count":0,"project":"‹project›"}},"words":"0 tasks in ‹project› now build locally, without a pull request."},
   {"said":{"m":"projectsContributionBuildLocally","a":{"count":1,"project":"‹project›"}},"words":"1 task in ‹project› now builds locally, without a pull request."},
   {"said":{"m":"projectsContributionBuildLocally","a":{"count":2,"project":"‹project›"}},"words":"2 tasks in ‹project› now build locally, without a pull request."},

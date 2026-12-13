@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.",
+  "projectsAddressKept": "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "zero": "لا مهام في {project} تُنفَّذ الآن محليًا، دون طلب سحب.",

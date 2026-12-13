@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "このプロジェクトのフォルダに、保存済みとは異なるアドレスが見つかりました。",
+  "projectsAddressKept": "変更を適用するまで、プロジェクトは保存済みのアドレスのままです。",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "other": "{project} のタスク{count}件は、プルリクエストを作らずにローカルで作業するようになりました。"

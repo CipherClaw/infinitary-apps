@@ -3887,6 +3887,8 @@ object PhoneMessages {
     fun `projectSummaryRepositories`(): String = PhoneWords.format("projectSummaryRepositories", listOf())
     fun `projectSummaryWaiting`(`count`: Int): String = PhoneWords.format("projectSummaryWaiting", listOf(`count`), count = `count`)
     fun `projectSummaryWorking`(`count`: Int): String = PhoneWords.format("projectSummaryWorking", listOf(`count`), count = `count`)
+    fun `projectsAddressDiffers`(): String = PhoneWords.format("projectsAddressDiffers", listOf())
+    fun `projectsAddressKept`(): String = PhoneWords.format("projectsAddressKept", listOf())
     fun `projectsContributionBuildLocally`(`count`: Int, `project`: String): String = PhoneWords.format("projectsContributionBuildLocally", listOf(`count`, `project`), count = `count`)
     fun `projectsHost`(): String = PhoneWords.format("projectsHost", listOf())
     fun `projectsMoveAfterNew`(`key`: String): String = PhoneWords.format("projectsMoveAfterNew", listOf(`key`))
