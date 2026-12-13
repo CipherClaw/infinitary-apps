@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { isHostAssessment } from "@shared/planCritique";
 import type { CrewMachines } from "../placed/crewMachines";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -35,9 +34,10 @@ export async function reviewOwnWork(
   machines: Pick<CrewMachines, "unpushed"> | undefined,
 ): Promise<UnmergedWork> {
   const assigned = readsBuilder(record) ? record.delivery?.headSha : undefined;
-  if (!assigned || work.unlandedCommits === 0) return work;
-  if (!record.deviceId && !(record.worktreeDir && existsSync(record.worktreeDir))) return work;
-  const past = await unpushedCommits(record, assigned, machines);
+  // While its checks follow a change it selected, `headSha` is that change's
+  // version, not the builder's.
+  if (!assigned || record.delivery?.checkTarget || work.unlandedCommits === 0) return work;
+  const past = await unpushedCommits(record, assigned, machines, null);
   if (past === null) return work;
   // Commits it took in from the main branch also lie past its version, and
   // the reading as read leaves those out, so the smaller count stands.
