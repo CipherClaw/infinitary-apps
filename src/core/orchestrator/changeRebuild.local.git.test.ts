@@ -13,7 +13,6 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import type { Forge } from "../forge";
 import { stageChangePresentation } from "../pi/changePresentation";
 import { type ChangeDelivery, createChangeDelivery } from "./changeDelivery";
 import { ChangePresentations } from "./changePresentations";
@@ -21,7 +20,7 @@ import { LOCAL_BRANCH_WORDS } from "./changePublication";
 import { REBUILD_WORDS } from "./changeRebuild";
 import type { CrewmateSpec } from "./crewSession";
 
-// Intent: outside report #1119, reproduced by INF-12577 and fixed by INF-12599's goal: "Let
+// Intent: outside report #1119, reproduced by INF-12577 and fixed by INF-12904's goal: "Let
 // check_change rebuild move a local-only task's branch, and make prepare_change and the local
 // merge card name a mismatch between the checked-out branch and the task's branch." The
 // reporter's crewmate moved a local-only task's work onto a newer release on a new branch:
