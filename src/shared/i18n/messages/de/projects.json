@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "Die App hat im Ordner dieses Projekts eine andere Adresse gefunden als die gespeicherte.",
+  "projectsAddressKept": "Bis du die Änderung übernimmst, behält das Projekt seine gespeicherte Adresse.",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "one": "{count} Aufgabe in {project} wird jetzt lokal erledigt, ohne Pull Request.",

@@ -3736,6 +3736,8 @@
 "projectFilesUpdateApp" = "تأتي هذه الأتمتة من ملفات مشروع لا يستطيع هذا الإصدار من التطبيق عرضها. حدّث التطبيق لتغييرها.";
 "projectSummaryQuiet" = "لا شيء ينتظرك أو قيد العمل";
 "projectSummaryRepositories" = "المستودعات";
+"projectsAddressDiffers" = "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.";
+"projectsAddressKept" = "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.";
 "projectsHost" = "مستضيف المشروع";
 "projectsMoveAfterNew" = "مشروع مستقل (%1$@)";
 "projectsMoveAfterRevive" = "مشروعه المستقل مجددًا (%1$@)";

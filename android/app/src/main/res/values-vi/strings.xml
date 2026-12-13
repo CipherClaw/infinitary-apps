@@ -4176,6 +4176,8 @@
     <plurals name="projectSummaryWorking">
         <item quantity="other">%1$s đang làm</item>
     </plurals>
+    <string name="projectsAddressDiffers">Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.</string>
+    <string name="projectsAddressKept">Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%1$s tác vụ trong %2$s hiện xây dựng cục bộ, không tạo pull request.</item>
     </plurals>

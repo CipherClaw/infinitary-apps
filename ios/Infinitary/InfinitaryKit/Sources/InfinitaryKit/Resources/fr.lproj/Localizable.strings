@@ -3736,6 +3736,8 @@
 "projectFilesUpdateApp" = "Cette automatisation vient des fichiers d'un projet, que cette version de l'app ne peut pas afficher. Mettez l'app à jour pour la modifier.";
 "projectSummaryQuiet" = "Rien ne vous attend et rien n'est en cours";
 "projectSummaryRepositories" = "Dépôts";
+"projectsAddressDiffers" = "L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.";
+"projectsAddressKept" = "Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.";
 "projectsHost" = "l’hébergeur du projet";
 "projectsMoveAfterNew" = "Un projet à part (%1$@)";
 "projectsMoveAfterRevive" = "De nouveau son propre projet (%1$@)";

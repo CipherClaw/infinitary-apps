@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.",
+  "projectsAddressKept": "Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "other": "{count} tác vụ trong {project} hiện xây dựng cục bộ, không tạo pull request."

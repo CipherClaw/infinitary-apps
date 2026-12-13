@@ -4468,6 +4468,8 @@
         <item quantity="many">%1$s en cours</item>
         <item quantity="other">%1$s en cours</item>
     </plurals>
+    <string name="projectsAddressDiffers">L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.</string>
+    <string name="projectsAddressKept">Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="one">%1$s tâche de %2$s se fait désormais en local, sans demande de tirage.</item>
         <item quantity="many">%1$s tâches de %2$s se font désormais en local, sans demande de tirage.</item>
