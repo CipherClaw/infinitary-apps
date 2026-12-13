@@ -41,6 +41,18 @@ Prerequisites use existing blocks links; dropped prerequisites never clear a wai
 A card may leave `prerequisites` out of a step that has none, as a plan's step before any of its tasks exist; the app reads it as an empty list (`declaredRequiredActionsSchema`).
 The blocked action stays visible in its record, but its card appears only when prerequisites finish successfully.
 
+## The step's own card
+
+A step goes up on a card of its own, the first mate's, built from the step's own fields (`requiredActionCard`): its consequence, why only the captain can do it, its target, instructions, terminal command and criterion.
+Nothing else of the card that declared it reaches the step's card, and neither does an earlier card, which may be closed by then (outside issues #494 and #1076).
+So emit_card's served `required_actions` wording, which prepare_change's step line follows, tells the author that the instructions carry every value, command and file name verbatim, a terminal command in `terminal`, and never point at this or another card.
+No check reads the words: whether they stand on their own is the author's judgment, and a correction goes through "Correcting the words" below.
+
+The host carries one thing over: the declaring card's files.
+The step's card carries every file on the version of the card that the step's offer recorded, the one the captain merged or approved, read from that offer's observation (`CardStore.observationById`); a shared step carries each of its requirements' files once, in the order first named (`stepFiles`).
+A file's id names the task that kept its copy, so Save, View and the phone's Open read it from the step's card as they would from the declaring card (`CardFileReads`), and the step's task lists it in its Files tab.
+An offer whose card carried no files, or one recorded before offers were kept, gives none.
+
 ## A plan's steps
 
 A plan can hold a step only the captain can do, such as a purchase or a request in their name (INF-7250, finding 3).
