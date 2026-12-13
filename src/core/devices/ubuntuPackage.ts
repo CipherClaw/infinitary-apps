@@ -34,6 +34,7 @@ export type SudoRight = "free" | "password" | "no";
  * before it asks anything ("I'm sorry … I'm afraid I can't do that"), while
  * classic sudo asks that account too and refuses it after the password.
  */
+// i18n-exempt: sudo's own words, matched in its output, never shown to a person
 const SUDO_ASKS_PASSWORD = [
   "a password is required",
   "interactive authentication is required",
