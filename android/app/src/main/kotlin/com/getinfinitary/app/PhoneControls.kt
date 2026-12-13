@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -108,6 +109,8 @@ fun PhoneField(
     actions: KeyboardActions = KeyboardActions.Default,
     /** What a screen reader names the field by, where its placeholder alone does not say it. */
     label: String? = null,
+    /** The room at the field's start that a control drawn over it takes, such as a card field's Add photos. */
+    leading: Dp = 0.dp,
     /** The room at the field's end that controls drawn over it take, such as a reply's send, so the words stop before them. */
     trailing: Dp = 0.dp,
 ) {
@@ -123,7 +126,7 @@ fun PhoneField(
         decorationBox = { inner ->
             Box(
                 Modifier.fillMaxWidth().background(palette.panel, shape).border(1.dp, palette.line, shape)
-                    .padding(start = PhoneTheme.space3, end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
+                    .padding(start = maxOf(PhoneTheme.space3, leading), end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (value.isEmpty()) Text(placeholder, style = PhoneFonts.callout, color = palette.muted)
