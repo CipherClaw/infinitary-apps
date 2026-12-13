@@ -333,11 +333,7 @@ type Running = {
   givenAddress?: string;
   /** The destination went out of reach before the stop: the copy waits for it to be back. */
   away?: Promise<void>;
-  /**
-   * The last step said, which the step that waits for the destination
-   * counts from and says again once it is back, so the line names what the
-   * move goes on doing, a project's bundle as much as the record's copy.
-   */
+  /** The last step said: a wait for the destination counts from it and says it again once back. */
   step?: Pick<HomeMoveProgress, "stage" | "text" | "done" | "total">;
   /**
    * Secrets kept here: `stay` when they do not go along, which the first and
@@ -363,11 +359,7 @@ const READ_AHEAD = 32;
 /** The old home's list of the record for a move, in the move's own folder (`MoveList`). */
 const LIST_FILE = "list.db";
 
-/**
- * How often the record's walk says how many files it found, at most: a
- * record of millions of files takes minutes to list, and a step line that
- * never changes reads as a move that stopped.
- */
+/** How often the walk says its count at most: millions of files take minutes, and a still line reads as stuck. */
 const LISTING_SAY_MS = 1_000;
 
 function checkedAddress(
@@ -1277,11 +1269,7 @@ export class OutgoingHomeMove {
     const all = this.host.projects();
     for (const [index, project] of all.entries()) {
       if (running.cancelled) throw new Cancelled();
-      this.say(
-        running,
-        "copying",
-        HOME_MOVE_WORDS.projects(index + 1, all.length, running.name),
-      );
+      this.say(running, "copying", HOME_MOVE_WORDS.projects(index + 1, all.length, running.name));
       const remotes = await readRemotes(project.path);
       if (remotes === null) {
         projects.push({ id: project.id, path: project.path, remotes: [] });

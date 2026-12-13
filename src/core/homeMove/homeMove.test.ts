@@ -991,7 +991,18 @@ describe("moving the first mate to a computer that runs work", () => {
     const second = join(old.homeDir, "code", "notes");
     mkdirSync(second, { recursive: true });
     sh(second, "init", "-q", "-b", "main");
-    sh(second, "-c", "user.email=test@example.com", "-c", "user.name=Test", "commit", "-q", "--allow-empty", "-m", "first");
+    sh(
+      second,
+      "-c",
+      "user.email=test@example.com",
+      "-c",
+      "user.name=Test",
+      "commit",
+      "-q",
+      "--allow-empty",
+      "-m",
+      "first",
+    );
     const to = destination();
     // Three started tasks move first; two of them are there by the next look, the last by the one after.
     const tasks = ["task-a", "task-b", "task-c"];
@@ -1038,7 +1049,10 @@ describe("moving the first mate to a computer that runs work", () => {
     expect(await finished(progress)).toMatchObject({ stage: "moved" });
 
     // Before the stop, each line once, in the order the move does it.
-    const beforeStop = progress.slice(0, progress.findIndex((step) => step.stage === "stopping"));
+    const beforeStop = progress.slice(
+      0,
+      progress.findIndex((step) => step.stage === "stopping"),
+    );
     const lines = beforeStop.map((step) => step.text).filter((text, n, all) => text !== all[n - 1]);
     const listed = lines.filter((text) => text.startsWith("Listing"));
     expect(lines.slice(0, 5)).toEqual([
