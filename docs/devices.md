@@ -1681,6 +1681,7 @@ The worker starts the AppImage from its work folder; if it never reaches this Ma
 Once the copy runs, the Devices row says it runs a copy of Infinitary of its own, and later updates replace that copy.
 The installed package and its `infinitary` command stay on their installed version, and removing the computer takes the kept copy and service away, not the package.
 If the probe fails, the computer keeps the existing package route below.
+A kept copy that later cannot start its sandbox, such as once Ubuntu restricts user namespaces again, goes back to the package by itself, and the computer keeps no copy of its own again (`docs/helper.md`, "A kept copy that loses its sandbox").
 
 ### Updating a package over the connection
 

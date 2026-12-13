@@ -587,6 +587,21 @@ A copy under the other name whose work moves into the other spelling's data fold
 A route whose background starts only at the next login, or not at all, keeps no trial either: the new copy could not reach the home within the wait, so the trial and what was set aside go and the new copy stays.
 A Windows PC keeps no trial, since a newer Infinitary reaches it only by an install there.
 
+### A kept copy that loses its sandbox
+
+A Linux package worker's kept AppImage starts only with Chromium's sandbox, and can lose it after its trial ended, such as when Ubuntu's restriction on user namespaces is turned on again (`src/core/helper/packageCopy.ts`; `docs/devices.md`, "Keeping a copy on a Linux package computer").
+Keeping that copy also saves the package's own unit and `installed.json` in `app/package-route/`, which the unit's launcher puts back.
+
+1. At every start the launcher tests the sandbox as Chromium makes it (`unshare -Ur true`); where it starts, it starts the copy.
+2. Where it does not and a trial is open, the launcher exits and leaves the copy to the trial's watcher (above, "A copy that does not start").
+3. Otherwise it puts the package's record back, then its unit, each through a staged file renamed into place, writes `app/kept-copy-refused`, takes the copy and `app/package-route/` away, and has systemd read the unit anew and restart it, so the package's program runs.
+   A launcher stopped before the unit is back finds the route still saved at its next start and puts both back again.
+4. That run's hello no longer says `canKeepCopy` while `app/kept-copy-refused` is there, so the home does not send the AppImage again; the note stays when the computer is removed, since it says what the computer allows.
+
+A copy kept by an earlier version has a launcher that only exits where the sandbox cannot start.
+Each time such a copy reaches the home with no trial open, it saves the route its package's program would write, `/opt/infinitary/infinitary`, and writes its unit anew with this launcher (`giveWayBackToPackage`); a computer without that program keeps the unit it has.
+Ending a trial that goes back, and removing the computer, take `app/package-route/` away with the copy.
+
 ### Building the home's source
 
 A home run from source at a commit asks a Mac that runs work for it to run the same commit with the source order, `inf:source:build` (`sourceOrders`, `src/shared/workUpdate.ts`; `buildSourceHere`, `src/core/helper/sourceBuild.ts`; `docs/devices.md`, "Matching the home's build").
