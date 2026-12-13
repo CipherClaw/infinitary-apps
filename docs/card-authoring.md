@@ -1367,6 +1367,8 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
   A change to presence or to the window's front starts the reading again from that moment, so a card drawn while locked is reported after the unlock, and one drawn on an untouched computer at the next touch, if it is still drawn in front.
   A computer that cannot tell (`watched` false: Linux, or an isolated run unless `INFINITARY_PRESENCE=system`) reports as soon as the body draws in front.
   The window coming back to the front with the focus inside a card's frame gives the page no focus of its own, so the report also reads the window again when a frame's bridge says its window gained or lost the focus (`focused`, `docs/ui-plugins.md` "Focus and the frames").
+  A sighting the home did not take goes again while the same update stays drawn in front with someone there (`docs/renderer.md`); a view that reads only sends none, as the home refuses them.
+  When the shown card is the only new one, a press on its "1 new" sends its sighting at once with none of the conditions above, the press itself saying someone is there (design skill `CardStack`).
   `CardService.seenUpdate` deduplicates the exact identifier, rejects stale reports and broadcasts the shared current-update mark without moving or hiding a card.
   The same sighting retains its offer for revision comparisons; an older home uses the unchanged two-argument `inf:cards:seen` path and local unread fallback (`docs/card-evidence.md`).
 - **Compared with what.**

@@ -200,7 +200,8 @@ async function sendSighting(
  * Report only the exact released update that actually drew in a foreground
  * view while someone is there, again while the owner does not take it.
  * Returns a press that sends the card's sighting at once, the press itself
- * being someone there, or undefined with no card to report.
+ * being someone there, or undefined with no card to report or a view that
+ * reads only.
  */
 export function useSeenReport(card: Card | undefined, drawn: boolean): (() => void) | undefined {
   const [present, setPresent] = useState(windowPresent);
@@ -209,7 +210,10 @@ export function useSeenReport(card: Card | undefined, drawn: boolean): (() => vo
   const watched = usePresence((s) => s.watched);
   const loaded = useShellStore((s) => s.cardsSnapshotLoaded);
   const mac = useShellStore((s) => s.thisMac);
-  const reachable = mac?.role !== "view" || mac.contact === "in-reach";
+  // A view too far apart from its home reads only, and the home refuses every
+  // sighting there (`changesOff`), so it neither sends nor offers the press.
+  const canReport = mac?.role !== "view" || mac.readOnly === null;
+  const reachable = canReport && (mac?.role !== "view" || mac.contact === "in-reach");
   // A view knows from its home's welcome (docs/view.md, "What the cards there read"), so a
   // sighting there is one request; the first mate's own computer asks its own first mate.
   const viewReads = mac?.role === "view" ? mac.seenUpdates === true : null;
@@ -272,7 +276,7 @@ export function useSeenReport(card: Card | undefined, drawn: boolean): (() => vo
     lifecycleId,
     updateId,
   ]);
-  if (!id || !offerId) return undefined;
+  if (!id || !offerId || !canReport) return undefined;
   return () =>
     void sendSighting(
       { id, offerId, lifecycleId, currentUpdateId: updateId },
