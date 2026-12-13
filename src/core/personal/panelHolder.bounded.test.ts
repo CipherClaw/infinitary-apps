@@ -25,7 +25,11 @@ const GONE = "x";
 const TASKS = [...LIVE, GONE];
 
 function subsets<T>(items: readonly T[]): T[][] {
-  return items.reduce<T[][]>((all, item) => [...all, ...all.map((set) => [...set, item])], [[]]);
+  const all: T[][] = [[]];
+  for (const item of items) {
+    for (const set of all.slice()) all.push([...set, item]);
+  }
+  return all;
 }
 
 /** Every order of every subset: who wrote the folder, oldest write first. */
