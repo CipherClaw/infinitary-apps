@@ -239,6 +239,11 @@ A journey launched with `launchSecrets` reads and writes the saved data through 
 That holds because the app keeps no statement open across turns: every `iterate()` over the saved data ends within the call that started it.
 A probe that touches only Electron's own objects, such as a window's size, needs no turn.
 
+The inspector answers a probe only when the turn it interrupted ends, and the inspector of Electron 43's V8 (15.0) holds the probe's result only weakly until then: a full garbage collection later in that turn freed it, and the probe, which had run, failed with "Resulting promise was garbage collected" (INF-12509; V8 15.2 holds it strongly).
+So `patches/playwright-core@1.62.1.patch` wraps every call into Electron's main process, `evaluate`, `evaluateHandle` and a handle's own calls alike, so the main process keeps the result until the inspector's reaction to it has run, and lets it go right after; calls into a page are left as Playwright makes them.
+`tests/e2e/main-process-answers.spec.ts` ends each main-process turn with a full collection and expects every one of forty reads answered.
+The upgrade to an Electron whose V8 is 15.2 or later removes that hunk.
+
 ## Words come from their owner
 
 Words a person reads are the product's to change, and a spec that re-types them breaks the day they move: the lowercase start sentence, the on-hold wording, a stand-in contract version and a close warning the app no longer showed each failed an alpha's Mac check after a change whose own pull request ran green.
