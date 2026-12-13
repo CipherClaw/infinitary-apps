@@ -81,6 +81,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneMessageHint
+import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneNotice
 import com.getinfinitary.kit.PhoneOwnThemes
@@ -235,6 +236,15 @@ fun PhoneWorkspace(
         val ask = shownCard ?: return@LaunchedEffect
         if (ask.id != turnedFor) { turnedFor = ask.id; tab = PhoneTab.Home; sceneRecord = null }
     }
+    // A closed card the computer opened again stands alone on Home, read-only, until it is hidden, another card is shown or
+    // the stage holds it again (the iPhone's `past`). The session reads it before it shows it.
+    var past by remember(session) { mutableStateOf<PhoneCard?>(null) }
+    LaunchedEffect(shownCard) {
+        val id = shownCard?.card ?: return@LaunchedEffect
+        past = if (id in stageIds) null else session.pastCards.value.firstOrNull { it.id == id }
+    }
+    LaunchedEffect(stageIds) { past?.let { if (it.id in stageIds) past = null } }
+    val homeStage = past?.let(::listOf) ?: stage
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->
         draft.text.value = if (draft.text.value.isEmpty()) words else "$words ${draft.text.value}"
@@ -323,7 +333,7 @@ fun PhoneWorkspace(
         val recordShown = record != null && (wide || tab != PhoneTab.Home) || overScene != null
         // An empty stage on a shown Home draws the crew scene under the whole window, as on the iPhone; a card on stage,
         // or another tab on a compact window, takes its place. A wide window's sidebar keeps its own panel over it.
-        val sceneShown = stage.isEmpty() && shown == PhoneTab.Home && overScene == null
+        val sceneShown = homeStage.isEmpty() && shown == PhoneTab.Home && overScene == null
         fun over(key: String, radius: androidx.compose.ui.unit.Dp) = if (sceneShown) OverScene(scene, key, radius) else null
         if (sceneShown) SceneSurface(scene.renderer, Modifier.fillMaxSize())
         else Box(Modifier.fillMaxSize().background(palette.background))
@@ -381,10 +391,10 @@ fun PhoneWorkspace(
                         }
                         side(rail, Modifier.weight(1f).fillMaxWidth())
                     }
-                    HomeColumn(session, panels, draft, stage, bodies, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
+                    HomeColumn(session, panels, draft, homeStage, past?.id, { past = null }, bodies, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
                 }
             } else when (shown) {
-                PhoneTab.Home -> HomeColumn(session, panels, draft, stage, bodies, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
+                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { past = null }, bodies, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
                 else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
         }
@@ -506,7 +516,10 @@ private fun HomeColumn(
     session: PhoneSession,
     panels: PanelsModel,
     draft: MessageDraft,
-    stage: List<com.getinfinitary.kit.PhoneCard>,
+    stage: List<PhoneCard>,
+    /** The past card standing alone on the stage, which a message sent beside it names. */
+    past: String?,
+    onHidePast: () -> Unit,
     bodies: MutableMap<String, Int>,
     scene: CrewSceneHost,
     focus: String?,
@@ -521,8 +534,8 @@ private fun HomeColumn(
 ) {
     var inView by remember { mutableStateOf<com.getinfinitary.kit.PhoneCard?>(null) }
     Column(modifier.fillMaxHeight().imePadding()) {
-        HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f), panels, pagerKeys, frosted, openTask) { inView = it }
-        MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation)
+        HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f), panels, pagerKeys, frosted, openTask, onHidePast) { inView = it }
+        MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past)
     }
 }
 
