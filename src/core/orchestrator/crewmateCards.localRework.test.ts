@@ -292,9 +292,8 @@ describe("a local-only merge card under a rework reply (#483)", () => {
     expect(merges(behind)).toEqual([]);
     expect(text(behind?.body)).toContain(m.mergeHeldCommitted());
     expect(text(behind?.body)).not.toContain(m.mergeHeldPushed());
-    // The crewmate shows its revised card at B, answering the captain.
-    await endTurn(at.crewmate, at.taskId);
-    await at.settled();
+    // In the turn the app's word that its card fell behind started, the
+    // crewmate shows its revised card at B, answering the captain.
     at.save(2, B);
     await at.show(2, B, askedOn(at.h.supervisor, at.cardId));
     await endTurn(at.crewmate, at.taskId);
