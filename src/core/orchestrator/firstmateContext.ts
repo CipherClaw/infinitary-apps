@@ -1156,6 +1156,7 @@ export class FirstmateContext {
             ...(record.model ? { model: record.model } : {}),
             ...(graph ? { graph } : {}),
             ...(entry?.gate ? { gate: entry.gate } : {}),
+            ...(entry?.hold ? { hold: entry.hold } : {}),
             ...(entry?.rigor ? { rigor: entry.rigor } : {}),
             ...(entry?.autonomy === undefined ? {} : { autonomy: entry.autonomy }),
             ...(entry?.review ? { review: entry.review } : {}),

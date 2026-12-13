@@ -29,6 +29,7 @@ import { INBOX_ATTEMPT_MAX, INBOX_PENDING_LIMIT, type InboxRow } from "../storag
 import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed } from "../tasks/alreadyAllowed";
 import { crewFilingStateOf, hasStartQueueWait, queueWaitOf } from "../tasks/queueWait";
+import { servedHoldWords } from "../tasks/servedHold";
 import { TaskService } from "../tasks/taskService";
 import { crewTally } from "../tasks/workPresentation";
 import { unstartedReviewWords } from "./carefulReview";
@@ -887,6 +888,7 @@ export class CrewFacts {
               : (this.waitingOnBlockers(record) ??
                 (record.startPolicy === "on-request" ? "starts on request" : undefined))
             : undefined));
+      const hold = starting ? undefined : servedHoldWords(record);
       const computer = this.taskComputer(record);
       const away = record.status === "active" ? this.core.moves.awayFact(record) : undefined;
       const rigor = this.core.options.tasks.policiesOf(record)?.rigor.value;
@@ -934,6 +936,7 @@ export class CrewFacts {
         repoName: repo?.name ?? "default workspace",
         branch: record.branch,
         ...(gate ? { gate } : {}),
+        ...(hold ? { hold } : {}),
         ...(computer ? { computer } : {}),
         ...(away ? { away } : {}),
         ...(lastReport ? { lastReport } : {}),

@@ -526,6 +526,9 @@ Closed blockers do not hold an active task's close.
 
 Index rows carry the graph in a few words: `[under SCR-1; blocked by SCR-3]`, `[found on SCR-1; on request]`, `[cannot merge until SCR-4 closes]` for active work, `blocked by X (dropped)`, `blocked by Y (not started)`.
 `crew_status` says `starts on request` for a planned row.
+A time the first mate set reads in this computer's zone with its reason, so the first mate can check it against the time it meant (#1162; `servedHoldWords`, `src/core/tasks/servedHold.ts`): `crew_status`'s `hold` and a started task's context row say `starts <time>: <reason>` for an unstarted task's `start_after` `at_time` and `held until <time>: <reason>` for a started task's hold, and a `tasks` row's `hold` says the same, beside a `waiting` that stays the screens' queue line, or "a set time" for a hold.
+A crewmate's check-back is not one; `crew_status` names it as `checkBack`.
+`start_after` takes that `reason` beside `at_time` only, and `spawn_crewmate`'s answer names the start time in the same zone.
 
 Task refs in tool text are keys; ids stay the join column.
 

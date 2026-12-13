@@ -245,8 +245,8 @@ export class TaskIntake {
      * and computes the tier; the Firstmate judges no class.
      */
     shape?: WorkShapeAsk;
-    /** R1: queue behind a gate instead of starting now. */
-    startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number };
+    /** R1: queue behind a gate instead of starting now; a time's gate keeps its reason. */
+    startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number; reason?: string };
     /** The graph (P2): a parent, blockers (queues the work), a priority. */
     parent?: string;
     blockedBy?: string[];
@@ -953,6 +953,7 @@ export class TaskIntake {
       afterTask?: string;
       whenQuotaResets?: string;
       at?: number;
+      reason?: string;
     },
     blockedBy: string[] = [],
   ): { gate?: TaskGate; blockedBy?: string[] } {
@@ -980,7 +981,11 @@ export class TaskIntake {
     }
     if (startAfter.at !== undefined) {
       return {
-        gate: { kind: "at-time", until: startAfter.at },
+        gate: {
+          kind: "at-time",
+          until: startAfter.at,
+          ...(startAfter.reason ? { reason: startAfter.reason } : {}),
+        },
         ...(blockers.length > 0 ? { blockedBy: blockers } : {}),
       };
     }
