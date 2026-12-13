@@ -31,6 +31,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 fakeCrewTimersEachTest();
 
+// Integration budget (docs/test-cohorts.md): real git for a builder and its
+// review through the crew harness; five times the slower case's fastest of
+// three runs on a busy Mac mini, 3.1 s.
+vi.setConfig({ testTimeout: 20_000 });
+
 const git = (dir: string, ...args: string[]) =>
   execFileSync(
     "git",

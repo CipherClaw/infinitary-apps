@@ -30,9 +30,11 @@ import { reviewOwnWork } from "./reviewCopy";
 
 // Integration budget (docs/test-cohorts.md): real git on every case, about
 // forty gits a case, 48 cases at the home and 72 on a computer that runs
-// work, in four lanes at once; each side's sweep is one test, so its budget
-// is the whole sweep's.
-vi.setConfig({ testTimeout: 90_000 });
+// work, in four lanes at once. Each side's sweep is one test, so its budget is
+// five times that sweep's fastest of three runs on a busy Mac mini: 22 s at
+// the home and 36 s on the computer.
+const HOME_BUDGET = 110_000;
+const THERE_BUDGET = 185_000;
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -208,7 +210,9 @@ async function inLanes(
 const LANES = 4;
 
 describe("a review's close and discard hold only on the work it made past the builder's version it was assigned", () => {
-  it.concurrent("holds at the home, for every combination of kind, builder commits, move forward, own commits, edit and merge", async () => {
+  it.concurrent("holds at the home, for every combination of kind, builder commits, move forward, own commits, edit and merge", {
+    timeout: HOME_BUDGET,
+  }, async () => {
     await inLanes(cases("home"), async (lane, index) => {
       const { home } = await project();
       const workspace = new WorkspaceService(
@@ -236,7 +240,9 @@ describe("a review's close and discard hold only on the work it made past the bu
     });
   });
 
-  it.concurrent("holds on a computer that runs work, for every combination of kind, builder commits, move forward, own commits, edit, merge and contract", async () => {
+  it.concurrent("holds on a computer that runs work, for every combination of kind, builder commits, move forward, own commits, edit, merge and contract", {
+    timeout: THERE_BUDGET,
+  }, async () => {
     await inLanes(cases("there"), async (lane, index) => {
       const { origin } = await project();
       const dataDir = scratchDir("infinitary-review-copy-rule-there-");
