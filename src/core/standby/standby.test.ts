@@ -31,6 +31,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { createKeyIdentity } from "../devices/identity";
 import { PACK_BYTES, packBytes, sha256Of } from "../homeMove/packs";
+import { listRecord } from "../homeMove/record";
 import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -63,11 +64,18 @@ import { TAKE_OVER_WORDS } from "./words";
  */
 const watching = vi.hoisted(() => ({ silent: null as string | null }));
 
+/** While `seen` is set, it hears each path the walk over the record measures. */
+const measuring = vi.hoisted(() => ({ seen: null as ((path: string) => void) | null }));
+
 vi.mock("node:fs", async (load) => {
   const actual = await load<typeof import("node:fs")>();
   const watch = ((path: PathLike, ...rest: unknown[]) =>
     Reflect.apply(actual.watch, actual, [watching.silent ?? path, ...rest])) as typeof actual.watch;
-  return { ...actual, watch };
+  const lstatSync = ((path: PathLike, ...rest: unknown[]) => {
+    measuring.seen?.(String(path));
+    return Reflect.apply(actual.lstatSync, actual, [path, ...rest]);
+  }) as typeof actual.lstatSync;
+  return { ...actual, watch, lstatSync };
 });
 
 /** Until the test ends, every watch the stream starts names nothing, so a change reaches it only through `rescan` or `flush`. */
@@ -86,6 +94,7 @@ const opened: { close: () => void }[] = [];
 afterEach(() => {
   for (const each of opened.splice(0).reverse()) each.close();
   watching.silent = null;
+  measuring.seen = null;
 });
 
 function home(): Home {
@@ -144,7 +153,7 @@ function stream(
   computers: Computer[],
   takeOver?: Pick<
     StandbyStreamHost,
-    "speaksTakeOver" | "homeFacts" | "nameOf" | "addressesChanged"
+    "speaksTakeOver" | "homeFacts" | "nameOf" | "addressesChanged" | "walkSliceMs"
   >,
 ) {
   const listeners = new Set<(deviceId: string) => void>();
@@ -522,7 +531,7 @@ describe("keeping a copy on other computers", () => {
     reach(one, false);
     await until(() => state("one")?.state === "away", "away");
     // More changed pages than the whole record holds.
-    const record = s.fullCopyBytes();
+    const record = await s.fullCopyBytes();
     let written = 0;
     while (written < record * 2 + 8 * 1024 * 1024) {
       at.knowledge.transaction(() => {
@@ -643,6 +652,104 @@ function ordersOf(there: Computer, channel: string): Record<string, unknown>[] {
     .filter((order) => order.channel === channel)
     .map((order) => (order.args as Record<string, unknown>[])[0] as Record<string, unknown>);
 }
+
+/**
+ * INF-7300: starting to keep a copy, at every start of a home that names
+ * one, and a full copy's size before one was measured, listed the whole
+ * record in one turn. The same walk held a home for 32 s on a large record,
+ * and a computer that runs work drops a home that misses a 10 s ping
+ * (docs/devices.md, "One numbered stream").
+ */
+describe("listing the record without holding the home", () => {
+  const FILES = 200;
+
+  /** `FILES` small files of one task, and their folder: at a slice of 0 ms a walk takes a turn for each. */
+  function manyFiles(at: Home): string {
+    const dir = join(at.userData, "crewmates", "t1", "many");
+    mkdirSync(dir, { recursive: true });
+    for (let index = 0; index < FILES; index++)
+      writeFileSync(join(dir, `${index}.jsonl`), '{"line":1}\n');
+    return dir;
+  }
+
+  /** How many of the files in `dir` the walk measured before the process's next turn. */
+  function measuredBeforeNextTurn(dir: string): () => number | undefined {
+    let measured = 0;
+    measuring.seen = (path) => {
+      if (path.startsWith(dir)) measured += 1;
+    };
+    let before: number | undefined;
+    setImmediate(() => {
+      before = measured;
+    });
+    return () => before;
+  }
+
+  it("starting to keep a copy gives the turn back while it lists the record", async () => {
+    const at = home();
+    const dir = manyFiles(at);
+    const one = computer("one");
+    const { s, state } = stream(at, [one], { walkSliceMs: 0 });
+    s.start();
+    const measured = measuredBeforeNextTurn(dir);
+    s.name("one", true);
+    await until(() => state("one")?.state === "in-sync", "in sync");
+    expect(measured()).toBeLessThan(FILES);
+    expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
+  });
+
+  it("a home that starts with a copy named gives the turn back while it lists the record", async () => {
+    const at = home();
+    const dir = manyFiles(at);
+    const one = computer("one");
+    const first = stream(at, [one]);
+    first.s.start();
+    first.s.name("one", true);
+    await until(() => first.state("one")?.state === "in-sync", "in sync");
+    await first.stop();
+    const again = stream(at, [one], { walkSliceMs: 0 });
+    const measured = measuredBeforeNextTurn(dir);
+    again.s.start();
+    await until(() => again.state("one")?.state === "in-sync", "in sync again");
+    expect(measured()).toBeLessThan(FILES);
+  });
+
+  it("a full copy's size, before one was measured, is read without holding the home", async () => {
+    const at = home();
+    const dir = manyFiles(at);
+    const { s } = stream(at, [], { walkSliceMs: 0 });
+    const measured = measuredBeforeNextTurn(dir);
+    const bytes = await s.fullCopyBytes();
+    expect(measured()).toBeLessThan(FILES);
+    measuring.seen = null;
+    expect(bytes).toBe(
+      listRecord(at.userData, null, { kinds: false }).reduce((sum, entry) => sum + entry.size, 0),
+    );
+  });
+
+  it("a look asked for while the record is still being listed sends nothing that did not change", async () => {
+    const at = home();
+    manyFiles(at);
+    const one = computer("one");
+    unwatched();
+    const { s, state } = stream(at, [one], { walkSliceMs: 0 });
+    s.start();
+    s.name("one", true);
+    await s.rescan();
+    s.flush();
+    await until(() => state("one")?.state === "in-sync", "in sync");
+    await s.rescan();
+    s.flush();
+    await until(() => state("one")?.state === "in-sync", "in sync after the look");
+    expect(one.asks.filter((ask) => ask === STANDBY_APPLY_ORDER)).toEqual([]);
+    writeFileSync(join(at.userData, "crewmates", "t1", "many", "0.jsonl"), '{"line":2}\n');
+    await s.rescan();
+    s.flush();
+    await until(() => state("one")?.state === "in-sync", "in sync after the change");
+    expect(one.asks.filter((ask) => ask === STANDBY_APPLY_ORDER)).toHaveLength(1);
+    expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
+  });
+});
 
 describe("a full copy's files in packs", () => {
   // docs/devices.md, "A full copy": the files a copy lacks cross many to an
