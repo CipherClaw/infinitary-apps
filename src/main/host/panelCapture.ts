@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { hostPlatformProfile } from "@core/platform";
 import { COLOR_THEME_ATTRIBUTE, COLOR_THEME_SHEET } from "@shared/colorThemes";
-import { app, BrowserWindow, type WebContents } from "electron";
+import { app, BrowserWindow, screen, type WebContents } from "electron";
 import { frontWindows } from "../windows";
 import { pngSize } from "./pageProtocol";
 import {
@@ -11,6 +12,7 @@ import {
   type CaptureFrame,
   type CaptureTheme,
 } from "./panelCaptureDocument";
+import { CaptureDeadline } from "./panelCaptureWait";
 
 /**
  * Photographs one docked side panel in one token theme.
@@ -20,7 +22,9 @@ import {
  * window's theme attribute is never written: that write used to flash the
  * whole UI into the light theme (and back) on every `capture_panel`, because
  * the token files key `--bg-0` off `body`. The capture window is never shown:
- * it draws for the picture as a hidden capturer (`drawnPicture`).
+ * it draws for the picture as a hidden capturer (`drawnPicture`), or on Linux
+ * offscreen (`DRAW_OFFSCREEN`). Every wait shares one bound
+ * (`CaptureDeadline`), whose refusal names the step that never answered.
  */
 
 /** A rail animates its width open; the box is read until two reads agree, bounded. */
@@ -28,6 +32,16 @@ const CAPTURE_STABLE_POLL_MS = 80;
 const CAPTURE_STABLE_MAX_POLLS = 30;
 
 const captureWindows = new Set<BrowserWindow>();
+
+/**
+ * Linux draws the hidden copy offscreen, into memory, with no window on the
+ * desktop at all. Under a Wayland compositor a window that is never shown is
+ * never given a frame, so the screenshot command on it never answers
+ * (outside issue #1111); X11 takes the same path, so the Linux journeys,
+ * which run on X11, check the one Linux path. Its scale is the display's
+ * under the app's window, as a hidden window there draws at.
+ */
+const DRAW_OFFSCREEN = hostPlatformProfile().system === "linux";
 
 type Box = { width: number; height: number; pending?: boolean };
 /**
@@ -188,14 +202,19 @@ ${CSS_COLLECTOR}
 async function readFrames(
   win: BrowserWindow,
   places: FramePlace[],
+  deadline: CaptureDeadline,
 ): Promise<{ frames: CaptureFrame[]; grow: number }> {
   const subtree = win.webContents.mainFrame.framesInSubtree;
   const frames: CaptureFrame[] = [];
   let grow = 0;
   for (const place of places) {
     const frame = subtree.find((candidate) => candidate.url.startsWith(place.prefix));
+    // A frame whose read fails is drawn empty; one that never answers ends the picture.
     const read = frame
-      ? ((await frame.executeJavaScript(FRAME_READ_SCRIPT, true).catch(() => null)) as {
+      ? ((await deadline.step(
+          "read",
+          frame.executeJavaScript(FRAME_READ_SCRIPT, true).catch(() => null),
+        )) as {
           css: string;
           bodyHtml: string;
           height: number;
@@ -213,14 +232,22 @@ async function readFrames(
   return { frames, grow };
 }
 
-async function stablePanelBox(win: BrowserWindow, panelId: string): Promise<Box | null> {
-  const measure = panelMeasureScript(panelId);
-  let box = (await win.webContents.executeJavaScript(measure, true)) as Box | null;
+async function stablePanelBox(
+  win: BrowserWindow,
+  panelId: string,
+  deadline: CaptureDeadline,
+): Promise<Box | null> {
+  const measure = (): Promise<Box | null> =>
+    deadline.step(
+      "read",
+      win.webContents.executeJavaScript(panelMeasureScript(panelId), true) as Promise<Box | null>,
+    );
+  let box = await measure();
   if (!box || box.width < 1 || box.height < 1) return null;
   // A framed panel still opening draws nothing yet; a capture waits for it, bounded.
   for (let poll = 0; poll < CAPTURE_STABLE_MAX_POLLS; poll += 1) {
     await new Promise((resolve) => setTimeout(resolve, CAPTURE_STABLE_POLL_MS));
-    const next = (await win.webContents.executeJavaScript(measure, true)) as Box | null;
+    const next = await measure();
     if (!next || next.width < 1 || next.height < 1) return null;
     const same =
       !next.pending &&
@@ -263,12 +290,13 @@ function captureDocumentDir(): Promise<string> {
  * makes the page draw a new frame and copies that frame once it is drawn. It
  * counts itself as a hidden capturer, so the window draws without appearing.
  */
-async function drawnPicture(contents: WebContents): Promise<Buffer> {
+async function drawnPicture(contents: WebContents, deadline: CaptureDeadline): Promise<Buffer> {
   contents.debugger.attach("1.3");
   try {
-    const shot = (await contents.debugger.sendCommand("Page.captureScreenshot", {
-      format: "png",
-    })) as { data: string };
+    const shot = (await deadline.step(
+      "draw",
+      contents.debugger.sendCommand("Page.captureScreenshot", { format: "png" }),
+    )) as { data: string };
     return Buffer.from(shot.data, "base64");
   } finally {
     if (contents.debugger.isAttached()) contents.debugger.detach();
@@ -280,6 +308,7 @@ async function renderSnapshot(
   snapshot: Snapshot,
   frames: CaptureFrame[],
   theme: CaptureTheme,
+  deadline: CaptureDeadline,
 ): Promise<{ png: Buffer; width: number; height: number }> {
   const width = Math.max(1, Math.round(snapshot.width));
   const height = Math.max(1, Math.round(snapshot.height));
@@ -303,6 +332,13 @@ async function renderSnapshot(
       webSecurity: true,
       webviewTag: false,
       backgroundThrottling: false,
+      ...(DRAW_OFFSCREEN
+        ? {
+            offscreen: {
+              deviceScaleFactor: screen.getDisplayMatching(anchor.getBounds()).scaleFactor,
+            },
+          }
+        : {}),
     },
   });
   captureWindows.add(shot);
@@ -321,12 +357,15 @@ async function renderSnapshot(
       }),
       "utf8",
     );
-    await shot.loadFile(file);
-    await shot.webContents.executeJavaScript(
-      "document.fonts.ready.then(() => document.body.getBoundingClientRect().width)",
-      true,
+    await deadline.step("load", shot.loadFile(file));
+    await deadline.step(
+      "fonts",
+      shot.webContents.executeJavaScript(
+        "document.fonts.ready.then(() => document.body.getBoundingClientRect().width)",
+        true,
+      ),
     );
-    const png = await drawnPicture(shot.webContents);
+    const png = await drawnPicture(shot.webContents, deadline);
     return { png, ...pngSize(png) };
   } finally {
     captureWindows.delete(shot);
@@ -341,18 +380,20 @@ export async function captureDockedPanel(input: {
 }): Promise<{ png: Buffer; width: number; height: number } | null | "no-window"> {
   const win = appWindow();
   if (!win || win.isDestroyed()) return "no-window";
-  const box = await stablePanelBox(win, input.panelId);
+  const deadline = new CaptureDeadline();
+  const box = await stablePanelBox(win, input.panelId, deadline);
   if (!box) return null;
-  const snapshot = (await win.webContents.executeJavaScript(
-    panelSnapshotScript(input.panelId),
-    true,
+  const snapshot = (await deadline.step(
+    "read",
+    win.webContents.executeJavaScript(panelSnapshotScript(input.panelId), true),
   )) as Snapshot | null;
   if (!snapshot || snapshot.width < 1 || snapshot.height < 1) return null;
-  const { frames, grow } = await readFrames(win, snapshot.frames ?? []);
+  const { frames, grow } = await readFrames(win, snapshot.frames ?? [], deadline);
   return renderSnapshot(
     win,
     { ...snapshot, height: Math.max(1, snapshot.height + grow) },
     frames,
     input.theme,
+    deadline,
   );
 }
