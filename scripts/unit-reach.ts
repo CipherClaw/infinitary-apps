@@ -62,6 +62,14 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/orchestrator/taskMoves.computer.test.ts",
     ],
   },
+  {
+    owns: (path) => path === "src/core/workspace/reviewRevision.ts",
+    readers: [
+      "src/core/helper/workingCopies.test.ts",
+      "src/core/orchestrator/reviews.version.test.ts",
+      "src/core/workspace/workspaceService.test.ts",
+    ],
+  },
   // The tests that route a task again off a model that left every level reach
   // its owner three hops away, through crewHarness or placedHome and CrewSupervisor.
   {
