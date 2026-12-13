@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,6 +49,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -55,6 +57,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneLook as LookChoice
 import com.getinfinitary.kit.PhoneGoogle
 import com.getinfinitary.kit.PhoneMessages
@@ -68,8 +71,8 @@ private enum class SettingsPage { List, Computer, Appearance, Integrations, Devi
 /**
  * Settings, the iPhone's `PhoneSettingsSheet` with what this phone does: Your computer (Leave and Forget), Appearance
  * (theme, text size, language), Integrations (Google's sign-in on the computer), Devices while the computer offers
- * Secrets approvals, Notifications, and the version with the computer's own update. A page opens over the list and back,
- * Escape or its Back returns to it.
+ * Secrets approvals, Notifications, and General: the version, the computer's own update and the privacy policy. A page
+ * opens over the list and back, Escape or its Back returns to it.
  */
 @Composable
 fun SettingsSheet(
@@ -172,6 +175,7 @@ fun SettingsSheet(
                                 HomeUpdateControls(session, row = true)
                             }
                         }
+                        PrivacyPolicyLink()
                     }
                 }
                 SettingsPage.Computer -> {
@@ -344,6 +348,23 @@ private fun Window(palette: PhonePalette, shape: RoundedCornerShape, half: Boole
             } else Box(Modifier.size(8.dp).background(palette.accent, CircleShape))
         }
     }
+}
+
+/**
+ * General's last row, the published privacy policy in the phone's browser, as the iPhone's General ends; Google Play asks
+ * for the policy inside the app as well as on its listing.
+ */
+@Composable
+private fun PrivacyPolicyLink() {
+    val palette = LocalPalette.current
+    // A phone with no app for https links makes openUri throw; the press then does nothing.
+    val links = LocalUriHandler.current
+    Text(
+        PhoneMessages.`phoneSettingsPrivacy`(), style = PhoneFonts.callout, color = palette.accent,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .clickable(role = Role.Button) { runCatching { links.openUri(PhoneContract.privacyPolicyPage) } }
+            .padding(horizontal = PhoneTheme.space3).wrapContentHeight(Alignment.CenterVertically).testTag("privacy-policy"),
+    )
 }
 
 @Composable
