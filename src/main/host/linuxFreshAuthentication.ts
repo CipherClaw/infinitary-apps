@@ -216,6 +216,7 @@ export function linuxDesktop(busctl?: string): () => Promise<SecretsDesktop | un
       program,
       "/org/freedesktop/login1/session/auto",
       "org.freedesktop.login1.Session",
+      // i18n-exempt: logind's property name, never shown
       "Remote",
     );
     return remote ? "remote" : undefined;
