@@ -131,8 +131,78 @@ export async function reportDrawnUpdate(
   }
 }
 
-/** Report only the exact released update that actually drew in a foreground view while someone is there. */
-export function useSeenReport(card: Card | undefined, drawn: boolean): void {
+/**
+ * How long a sighting the owner did not take waits before it goes again: each
+ * wait in turn, then the last one for as long as the update stays drawn in
+ * front (INF-13019: a failed sighting left the shown card new for good).
+ */
+export const SEEN_RETRY_MS = [2_000, 5_000, 15_000, 30_000] as const;
+
+/**
+ * Runs `attempt` until it resolves, waiting `SEEN_RETRY_MS` after each
+ * rejection, until the returned stop runs.
+ */
+export function sendUntilTaken(attempt: () => Promise<void>): () => void {
+  let stopped = false;
+  let tries = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const send = () => {
+    if (stopped) return;
+    attempt().catch(() => {
+      if (stopped) return;
+      const wait = SEEN_RETRY_MS[Math.min(tries, SEEN_RETRY_MS.length - 1)];
+      tries += 1;
+      timer = setTimeout(send, wait);
+    });
+  };
+  send();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+}
+
+type Sighted = { id: string; offerId: string; lifecycleId?: string; currentUpdateId?: string };
+
+/**
+ * Sends one sighting of `card`, unless `still` turns false while the request
+ * the owner reads is chosen; a refused one rejects.
+ */
+async function sendSighting(
+  card: Sighted,
+  viewReads: boolean | null,
+  still: () => boolean,
+): Promise<void> {
+  // The healthcheck reaches the owner, not this window's build. Older homes omit changes.
+  const reads: boolean =
+    viewReads === null
+      ? await window.infinitary.app
+          .healthcheck()
+          .then((home) => readsSeenUpdate(home.protocolVersion, home.changes))
+      : viewReads;
+  if (!still()) return;
+  const { id, lifecycleId, currentUpdateId } = card;
+  // INF-4541: the sighting reads at once (the intent table's `seen`), so "N new" walks on
+  // before the owner's mark comes back; one the owner did not take leaves the card new.
+  const intent =
+    reads && lifecycleId && currentUpdateId
+      ? useShellStore.getState().seeUpdate({ id, lifecycleId, currentUpdateId })
+      : undefined;
+  try {
+    await reportDrawnUpdate(card, reads, window.infinitary.cards);
+  } catch (error) {
+    if (intent) useShellStore.getState().unseeUpdate(intent);
+    throw error;
+  }
+}
+
+/**
+ * Report only the exact released update that actually drew in a foreground
+ * view while someone is there, again while the owner does not take it.
+ * Returns a press that sends the card's sighting at once, the press itself
+ * being someone there, or undefined with no card to report.
+ */
+export function useSeenReport(card: Card | undefined, drawn: boolean): (() => void) | undefined {
   const [present, setPresent] = useState(windowPresent);
   const presenceRead = usePresence((s) => s.read);
   const away = usePresence((s) => s.away);
@@ -172,39 +242,21 @@ export function useSeenReport(card: Card | undefined, drawn: boolean): void {
   useEffect(() => {
     if (!present || !drawn || !loaded || !reachable || !presenceRead || !id || !offerId) return;
     let cancelled = false;
-    // The healthcheck reaches the owner, not this window's build. Older homes omit changes.
-    const readsUpdate = async () =>
-      viewReads ??
-      window.infinitary.app
-        .healthcheck()
-        .then((home) => readsSeenUpdate(home.protocolVersion, home.changes));
-    const report = () =>
-      void readsUpdate()
-        .then(async (reads) => {
-          if (cancelled || !windowPresent()) return;
-          // INF-4541: the sighting reads at once (the intent table's `seen`), so "N new" walks on
-          // before the owner's mark comes back; one the owner did not take leaves the card new.
-          const intent =
-            reads && lifecycleId && updateId
-              ? useShellStore.getState().seeUpdate({ id, lifecycleId, currentUpdateId: updateId })
-              : undefined;
-          try {
-            await reportDrawnUpdate(
-              { id, offerId, lifecycleId, currentUpdateId: updateId },
-              reads,
-              window.infinitary.cards,
-            );
-          } catch (error) {
-            if (intent) useShellStore.getState().unseeUpdate(intent);
-            throw error;
-          }
-        })
-        .catch(() => {});
+    let stopSending = () => {};
+    const sighted: Sighted = { id, offerId, lifecycleId, currentUpdateId: updateId };
+    // Sent again while this same update stays drawn in front with someone
+    // there: any change to those runs this effect again, which stops it.
+    const report = () => {
+      stopSending = sendUntilTaken(() =>
+        sendSighting(sighted, viewReads, () => !cancelled && windowPresent()),
+      );
+    };
     // Each change to presence or the window's front draws the update anew, from now.
     const stop = reportWhileHere({ away, watched }, Date.now(), report, windowTouches);
     return () => {
       cancelled = true;
       stop();
+      stopSending();
     };
   }, [
     present,
@@ -220,4 +272,11 @@ export function useSeenReport(card: Card | undefined, drawn: boolean): void {
     lifecycleId,
     updateId,
   ]);
+  if (!id || !offerId) return undefined;
+  return () =>
+    void sendSighting(
+      { id, offerId, lifecycleId, currentUpdateId: updateId },
+      viewReads,
+      () => true,
+    ).catch(() => {});
 }

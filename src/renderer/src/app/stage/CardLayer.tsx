@@ -700,7 +700,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     shownKey !== undefined &&
     drawn.current.get(shownKey) === drawKey(card, view);
   // Under the resting list the lit row's card is drawn but unseen: it stays new.
-  useSeenReport(isHeldEntry(card) ? undefined : card, shownReady && stage.revealed && !listing);
+  const seeShown = useSeenReport(
+    isHeldEntry(card) ? undefined : card,
+    shownReady && stage.revealed && !listing,
+  );
   // The same drawn reading tells "N new" this card was read (`newCardIndex`).
   const drawnAtRest = shownReady && stage.revealed && !listing ? card : undefined;
   useEffect(() => {
@@ -1510,6 +1513,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           onPrev={() => page(-1)}
           onNext={() => page(1)}
           onNew={showNew}
+          // The count the pager draws is the shown card's own only while no page is held.
+          onSeeShown={unreadEntry?.id === card?.id ? seeShown : undefined}
           turn={turned.current && turned.current.to === cardId ? turned.current.dir : undefined}
           prevKeys={prevKeys}
           nextKeys={nextKeys}

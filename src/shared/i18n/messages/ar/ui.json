@@ -40,6 +40,7 @@
   "uiCardPutEveryCardAside": "وضع كل البطاقات جانبًا",
   "uiCardPutEveryCardAsideRest": "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر",
   "uiCardRestore": "استعادة البطاقة",
+  "uiCardStackMarkShownRead": "وضع علامة مقروءة على هذه البطاقة",
   "uiCardStackNew": {
     "plural": "count",
     "zero": "{count} جديدة",
