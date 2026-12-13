@@ -23,6 +23,7 @@ import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneCardAssets
 import com.getinfinitary.kit.PhoneCardPlace
 import com.getinfinitary.kit.PhoneCardReads
+import com.getinfinitary.kit.PhoneCardWatchdog
 import com.getinfinitary.kit.PhoneDraftSync
 import com.getinfinitary.kit.PhoneJson
 import com.getinfinitary.kit.PhoneMessages
@@ -110,6 +111,8 @@ class CardBody(
          * its CSS pixels, which are the card's dp: the card's scroller brings it into view.
          */
         fun questioned(top: Double, height: Double) {}
+        /** The body stopped answering while shown; the card removes it and offers Retry. */
+        fun stopped() {}
     }
 
     private val main = Handler(Looper.getMainLooper())
@@ -128,6 +131,14 @@ class CardBody(
     private var lastReading: JsonElement? = null
     /** The focused text box the page last told of, whether or not the view holds the window's focus. */
     private var pageBox: RectF? = null
+    private var loaded = false
+    private val watch = PhoneCardWatchdog()
+
+    /**
+     * The card is the one at the front of Home's row, set by the card around the body. Only a body at the front, loaded and
+     * in a window on the screen is counted, so a card paged away from or an app in the background is never stopped.
+     */
+    var front = false
 
     init {
         settings.javaScriptEnabled = true
@@ -159,6 +170,24 @@ class CardBody(
             WebViewCompat.addDocumentStartJavaScript(this, FOCUS, setOf("*"))
         }
         loadDataWithBaseURL("$ORIGIN/card/", PAGE, "text/html", "utf-8", null)
+        main.postDelayed(::look, LOOK_MS)
+    }
+
+    /**
+     * INF-804's watchdog, as the iPhone's (docs/android.md, "Home"). WebView runs the body's frame on its page's renderer
+     * thread, so a body whose script loops stops its page answering too, and the ping's callback never comes.
+     */
+    private fun look() {
+        if (closed) return
+        val shown = front && loaded && isShown && windowVisibility == VISIBLE
+        when (val look = watch.look(shown)) {
+            // A body pressed last holds focus, and Android hands a removed view's focus to the window's first field,
+            // which raised the keyboard over the stopped card; cleared in touch mode, focus goes nowhere.
+            PhoneCardWatchdog.Look.Stalled -> { clearFocus(); events.stopped(); return }
+            is PhoneCardWatchdog.Look.Ping -> evaluateJavascript("window.phoneCard?.ping(${look.seq})") { if (!closed) watch.pageAnswered(look.seq) }
+            PhoneCardWatchdog.Look.Wait -> {}
+        }
+        main.postDelayed(::look, LOOK_MS)
     }
 
     override fun onFocusChanged(gainFocus: Boolean, direction: Int, previouslyFocusedRect: Rect?) {
@@ -379,7 +408,7 @@ class CardBody(
                 }
             }
             "mac-only" -> { events.notice(PhoneMessages.`phoneCardsDoThisOn`(`computer` = PhoneMessages.`phoneJoinYourComputer`())); answer(null) }
-            "ready" -> { ready = true; answer(null) }
+            "ready" -> { ready = true; watch.bodyReady(); answer(null) }
             "claims" -> {
                 // Rectangles alone, which the body's own scripts could post too; that gives a body nothing a canvas over
                 // its whole page does not.
@@ -437,7 +466,9 @@ class CardBody(
                 events.focus(pageBox?.takeIf { isFocused })
                 answer(null)
             }
-            "pong", "mounted", "annotation-idle", "point-exit" -> answer(null)
+            "pong" -> { payload["seq"].numeric?.let { watch.bodyAnswered(it.toInt()) }; answer(null) }
+            "mounted" -> { watch.pageMounted(); answer(null) }
+            "annotation-idle", "point-exit" -> answer(null)
             else -> answer(null, PhoneMessages.`phoneCardWebCannotDo`())
         }
     }
@@ -458,7 +489,11 @@ class CardBody(
 
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
-        override fun onPageFinished(view: WebView, url: String) { if (!closed) mount() }
+        override fun onPageFinished(view: WebView, url: String) {
+            if (closed) return
+            loaded = true
+            mount()
+        }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             main.post { WebRenderer.gone() }
@@ -481,6 +516,8 @@ class CardBody(
 
     companion object {
         const val ORIGIN = "https://appassets.androidplatform.net"
+        /** The iPhone's interval between looks, so a body that stops answering is removed six to eight seconds later. */
+        private const val LOOK_MS = 2_000L
         private val SOUND = Regex("^app-frame://media/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\\.(m4a|mp3|wav)$")
         /** The most of its own controls a body claims, which bounds each message the trusted page forwards. */
         private const val MAX_CLAIMS = 256
