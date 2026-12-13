@@ -7,5 +7,6 @@
  * with 127 before its app could say anything.
  */
 export function fuseMountLimit(stderr: string): boolean {
+  // i18n-exempt: fusermount's own words, matched, never shown to a person.
   return stderr.includes("too many FUSE filesystems mounted");
 }
