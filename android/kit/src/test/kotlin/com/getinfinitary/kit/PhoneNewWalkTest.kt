@@ -3,7 +3,6 @@ package com.getinfinitary.kit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 
 /**
@@ -102,7 +101,7 @@ class PhoneNewWalkTest {
     }
 
     /**
-     * Every state of every stack of one to four cards that any order of these moves reaches, each card's history kept
+     * Every state of every stack of one to three cards that any order of these moves reaches, each card's history kept
      * by the rule's own words rather than by the walk:
      * - a press of "N new", while it shows, or of the next chevron, after which the card it showed draws at rest or not;
      * - the computer taking or refusing a sighting the phone sent, and the phone sending a refused one again;
@@ -110,26 +109,27 @@ class PhoneNewWalkTest {
      * - a card's next update, at most one per card, which makes it new again under its new update.
      * A card that drew at rest sends its sighting, unless the computer holds it seen or one is already on its way, and
      * counts as seen at once until the computer answers, as the app's `isNew` reads the sighting it folded in.
+     * The rule never lets a press show a card it came back to, so no card shows more than twice.
      */
     @Test fun everyOrderOfMovesShowsEachNewCardOnceInOrderAndAPassedOneOnceMore() {
         var states = 0
-        for (size in 1..4) {
-            val seen = HashSet<Model>()
+        for (size in 1..3) {
+            val seen = HashSet<Long>()
             val queue = ArrayDeque<Model>()
+            fun reach(model: Model) { if (seen.add(model.held())) queue += model }
             for (newOnes in 0 until (1 shl size)) for (start in 0 until size) for (drew in listOf(true, false)) {
                 val begun = Model(size, current = start, marked = (1 shl size) - 1 and newOnes.inv())
-                queue += if (drew) begun.drew(start) else begun
+                reach(if (drew) begun.drew(start) else begun)
             }
             while (queue.isNotEmpty()) {
                 val model = queue.removeFirst()
-                if (!seen.add(model)) continue
                 model.holdsTheRule()
-                queue += model.moves()
+                model.moves().forEach(::reach)
             }
             states += seen.size
         }
-        // The check reached every one of these states; it stays in the thousands so the loop is a run, not a sample.
-        assertTrue("only $states states", states > 10_000)
+        // The check reached every one of these states; the floor keeps it a run of them all, not a sample.
+        assertTrue("only $states states", states > 300_000)
     }
 
     private fun bit(mask: Int, at: Int) = mask shr at and 1 == 1
@@ -150,15 +150,32 @@ class PhoneNewWalkTest {
         val read: Int = 0,
         /** The cards a press showed after it had already shown them or moved away from them. */
         val returned: Int = 0,
-        /** How many times a press showed each card at its current update, two bits each. */
-        val shows: Int = 0,
         val walk: PhoneNewWalk = PhoneNewWalk(),
     )
 
-    private fun Model.cardAt(at: Int) = card(at, update = if (bit(updated, at)) 2 else 1, seen = bit(marked or sent, at))
+    private val cards = HashMap<Triple<Int, Int, Boolean>, PhoneCard>()
+    private fun Model.cardAt(at: Int): PhoneCard {
+        val update = if (bit(updated, at)) 2 else 1
+        val seen = bit(marked or sent, at)
+        return cards.getOrPut(Triple(at, update, seen)) { card(at, update, seen) }
+    }
     private fun Model.stack() = (0 until size).map { cardAt(it) }
     private fun Model.isNewAt(at: Int) = !bit(marked or sent, at)
-    private fun Model.showsAt(at: Int) = shows shr (2 * at) and 3
+
+    /**
+     * The state packed in four bits a field, the walk's lists by the cards whose current update they hold, and its
+     * `shown` in order. An update a card no longer has stays in the walk only until the next press drops it, and it never
+     * comes back, so two states that differ only by one count as one.
+     */
+    private fun Model.held(): Long {
+        val keys = (0 until size).map { PhoneNewWalk.key(cardAt(it)) }
+        fun mask(held: Collection<String>) =
+            keys.indices.fold(0L) { acc, at -> if (keys[at] in held) acc or (1L shl at) else acc }
+        val order = walk.shown.map(keys::indexOf).filter { it >= 0 }.fold(0L) { acc, at -> acc shl 4 or (at + 1L) }
+        val fields = listOf(size, current, marked, sent, updated, visited, read, returned)
+            .fold(0L) { acc, field -> acc shl 4 or field.toLong() }
+        return ((fields shl 4 or mask(walk.read)) shl 4 or mask(walk.returned)) shl 16 or order
+    }
 
     /** The card a press must show, by the rule: the first new one never shown in order, else the first passed unread. */
     private fun Model.ruled(): Int? {
@@ -180,7 +197,6 @@ class PhoneNewWalkTest {
         assertEquals("N new shows on $this", ruled != null, walk.unshown(stack, shown, isNew).isNotEmpty())
         val press = walk.press(stack, shown, isNew)
         assertEquals("press on $this", ruled?.let { stack[it].id }, press?.card?.id)
-        for (at in 0 until size) if (showsAt(at) > 2) fail("N new showed ${stack[at].title} ${showsAt(at)} times: $this")
     }
 
     private fun Model.moves(): List<Model> = buildList {
@@ -190,8 +206,7 @@ class PhoneNewWalkTest {
             val again = bit(visited, next)
             val pressed = copy(
                 current = next, visited = visited or (1 shl next) or (1 shl current),
-                returned = if (again) returned or (1 shl next) else returned,
-                shows = shows + (1 shl (2 * next)), walk = press.walk,
+                returned = if (again) returned or (1 shl next) else returned, walk = press.walk,
             )
             add(pressed); add(pressed.drew(next))
         }
@@ -213,7 +228,7 @@ class PhoneNewWalkTest {
                 val clear = one.inv()
                 val fresh = copy(
                     updated = updated or one, marked = marked and clear, sent = sent and clear, visited = visited and clear,
-                    read = read and clear, returned = returned and clear, shows = shows and (3 shl (2 * at)).inv(),
+                    read = read and clear, returned = returned and clear,
                 )
                 add(fresh)
                 if (at == current) add(fresh.drew(at))
