@@ -7597,6 +7597,7 @@
     <string name="uiCardPutEveryCardAside">Gác tất cả thẻ sang một bên</string>
     <string name="uiCardPutEveryCardAsideRest">Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi</string>
     <string name="uiCardRestore">Khôi phục kích thước thẻ</string>
+    <string name="uiCardStackMarkShownRead">Đánh dấu thẻ này là đã đọc</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s mới</item>
     </plurals>

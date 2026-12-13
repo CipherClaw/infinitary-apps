@@ -8802,6 +8802,7 @@
     <string name="uiCardPutEveryCardAside">وضع كل البطاقات جانبًا</string>
     <string name="uiCardPutEveryCardAsideRest">وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر</string>
     <string name="uiCardRestore">استعادة البطاقة</string>
+    <string name="uiCardStackMarkShownRead">وضع علامة مقروءة على هذه البطاقة</string>
     <plurals name="uiCardStackNew">
         <item quantity="zero">%1$s جديدة</item>
         <item quantity="one">%1$s جديدة</item>

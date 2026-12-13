@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "把所有卡片放到一边",
   "uiCardPutEveryCardAsideRest": "把所有卡片放到一边 · 每张都在任务中等候，有变化时再回来",
   "uiCardRestore": "还原卡片",
+  "uiCardStackMarkShownRead": "将此卡片标为已读",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count} 张新卡片"

@@ -34,6 +34,7 @@
   "uiCardPutEveryCardAside": "Apartar todas las tarjetas",
   "uiCardPutEveryCardAsideRest": "Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie",
   "uiCardRestore": "Restaurar la tarjeta",
+  "uiCardStackMarkShownRead": "Marcar esta tarjeta como leída",
   "uiCardStackNew": {
     "plural": "count",
     "one": "{count} nueva",

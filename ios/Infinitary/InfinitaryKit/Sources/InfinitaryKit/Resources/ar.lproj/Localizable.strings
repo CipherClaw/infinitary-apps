@@ -6872,6 +6872,7 @@
 "uiCardPutEveryCardAside" = "وضع كل البطاقات جانبًا";
 "uiCardPutEveryCardAsideRest" = "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر";
 "uiCardRestore" = "استعادة البطاقة";
+"uiCardStackMarkShownRead" = "وضع علامة مقروءة على هذه البطاقة";
 "uiCardStackNext" = "البطاقة التالية";
 "uiCardStackPrevious" = "البطاقة السابقة";
 "uiCardStackShowNew" = "عرض البطاقة الجديدة التالية";

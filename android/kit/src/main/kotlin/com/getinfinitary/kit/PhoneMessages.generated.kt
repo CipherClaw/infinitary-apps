@@ -7118,6 +7118,7 @@ object PhoneMessages {
     fun `uiCardPutEveryCardAside`(): String = PhoneWords.format("uiCardPutEveryCardAside", listOf())
     fun `uiCardPutEveryCardAsideRest`(): String = PhoneWords.format("uiCardPutEveryCardAsideRest", listOf())
     fun `uiCardRestore`(): String = PhoneWords.format("uiCardRestore", listOf())
+    fun `uiCardStackMarkShownRead`(): String = PhoneWords.format("uiCardStackMarkShownRead", listOf())
     fun `uiCardStackNew`(`count`: Int): String = PhoneWords.format("uiCardStackNew", listOf(`count`), count = `count`)
     fun `uiCardStackNext`(): String = PhoneWords.format("uiCardStackNext", listOf())
     fun `uiCardStackPrevious`(): String = PhoneWords.format("uiCardStackPrevious", listOf())

@@ -201702,6 +201702,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Restore card`;
   }
+  function uiCardStackMarkShownRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضع علامة مقروءة على هذه البطاقة`;
+      case "de":
+        return `Diese Karte als gelesen markieren`;
+      case "es":
+        return `Marcar esta tarjeta como leída`;
+      case "fr":
+        return `Marquer cette carte comme lue`;
+      case "ja":
+        return `このカードを既読にする`;
+      case "ko":
+        return `이 카드를 읽음으로 표시`;
+      case "pt-BR":
+        return `Marcar este cartão como lido`;
+      case "ru":
+        return `Отметить эту карточку как прочитанную`;
+      case "vi":
+        return `Đánh dấu thẻ này là đã đọc`;
+      case "zh-Hans":
+        return `将此卡片标为已读`;
+      case "zh-Hant":
+        return `將此卡片標為已讀`;
+      case "en-XA":
+        return `[Ṁáŕķ ţĥîš çáŕð áš ŕéáð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mark this card as read‬`;
+    }
+    return `Mark this card as read`;
+  }
   function uiCardStackNew(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -217512,6 +217543,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardPutEveryCardAside,
     uiCardPutEveryCardAsideRest,
     uiCardRestore,
+    uiCardStackMarkShownRead,
     uiCardStackNew,
     uiCardStackNext,
     uiCardStackPrevious,
@@ -223607,6 +223639,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardPutEveryCardAside": [],
     "uiCardPutEveryCardAsideRest": [],
     "uiCardRestore": [],
+    "uiCardStackMarkShownRead": [],
     "uiCardStackNew": ["count"],
     "uiCardStackNext": [],
     "uiCardStackPrevious": [],

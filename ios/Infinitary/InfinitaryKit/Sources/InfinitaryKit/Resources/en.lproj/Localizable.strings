@@ -6872,6 +6872,7 @@
 "uiCardPutEveryCardAside" = "Put every card aside";
 "uiCardPutEveryCardAsideRest" = "Put every card aside · each waits in Tasks, back when it changes";
 "uiCardRestore" = "Restore card";
+"uiCardStackMarkShownRead" = "Mark this card as read";
 "uiCardStackNext" = "Next card";
 "uiCardStackPrevious" = "Previous card";
 "uiCardStackShowNew" = "Show the next new card";

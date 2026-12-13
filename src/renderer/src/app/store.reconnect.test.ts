@@ -350,6 +350,46 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     expect(resynced).toBe(1);
   });
 
+  // INF-13019: a re-read that failed after a Mac woke left the stack unloaded,
+  // so the window reported no sighting until the next reload catch-up.
+  it("reads the cards again when the link comes back after a failed read, within grace too", async () => {
+    infinitary.cards.list.mockImplementationOnce(async () => {
+      throw new Error("the link dropped");
+    });
+    state().applyThisMac(view("in-reach", 3));
+    await settle();
+    expect(state()).toMatchObject({ cardsSnapshotLoaded: false, cardsReadFailed: true });
+
+    // A return within the link's grace: contact never left in-reach.
+    state().applyThisMac({ ...view("in-reach", 3), linkBack: 1 });
+    await settle();
+
+    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(state().cards.map((c) => c.id)).toEqual(["card-b"]);
+    expect(state()).toMatchObject({ cardsSnapshotLoaded: true, cardsReadFailed: false });
+    // Read, it asks nothing more on the next return.
+    state().applyThisMac({ ...view("in-reach", 3), linkBack: 2 });
+    await settle();
+    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads the cards again once the other computer is back in reach after a failed read", async () => {
+    vi.stubGlobal("window", { infinitary: { ...onceReads(), ...infinitary } });
+    infinitary.cards.list.mockImplementationOnce(async () => {
+      throw new Error("out of reach");
+    });
+    state().applyThisMac(view("in-reach", 3));
+    await settle();
+    state().applyThisMac(view("lost", 3));
+    expect(infinitary.cards.list).toHaveBeenCalledTimes(1);
+
+    state().applyThisMac(view("in-reach", 3));
+    await settle();
+
+    expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+    expect(state().cardsSnapshotLoaded).toBe(true);
+  });
+
   it("reads nothing again when the other computer has not caught up since", () => {
     state().applyThisMac({ ...view("in-reach", 2), heardAt: 2_500 });
 

@@ -6872,6 +6872,7 @@
 "uiCardPutEveryCardAside" = "Alle Karten beiseitelegen";
 "uiCardPutEveryCardAsideRest" = "Alle Karten beiseitelegen · jede wartet in Aufgaben, kommt zurück, sobald sich etwas ändert";
 "uiCardRestore" = "Karte wiederherstellen";
+"uiCardStackMarkShownRead" = "Diese Karte als gelesen markieren";
 "uiCardStackNext" = "Nächste Karte";
 "uiCardStackPrevious" = "Vorherige Karte";
 "uiCardStackShowNew" = "Nächste neue Karte anzeigen";

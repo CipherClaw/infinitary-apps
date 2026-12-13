@@ -7112,6 +7112,7 @@ uiCardPreviousQuestion
 uiCardPutEveryCardAside		
 uiCardPutEveryCardAsideRest		
 uiCardRestore		
+uiCardStackMarkShownRead		
 uiCardStackNew	count	count
 uiCardStackNext		
 uiCardStackPrevious		

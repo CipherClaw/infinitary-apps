@@ -7597,6 +7597,7 @@
     <string name="uiCardPutEveryCardAside">すべてのカードを脇に置く</string>
     <string name="uiCardPutEveryCardAsideRest">すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります</string>
     <string name="uiCardRestore">カードを元に戻す</string>
+    <string name="uiCardStackMarkShownRead">このカードを既読にする</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s件の新着</item>
     </plurals>

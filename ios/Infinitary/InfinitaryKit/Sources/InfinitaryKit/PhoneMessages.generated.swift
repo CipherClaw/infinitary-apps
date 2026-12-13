@@ -7118,6 +7118,7 @@ public enum PhoneMessages {
     public static func `uiCardPutEveryCardAside`() -> String { PhoneWords.format("uiCardPutEveryCardAside", []) }
     public static func `uiCardPutEveryCardAsideRest`() -> String { PhoneWords.format("uiCardPutEveryCardAsideRest", []) }
     public static func `uiCardRestore`() -> String { PhoneWords.format("uiCardRestore", []) }
+    public static func `uiCardStackMarkShownRead`() -> String { PhoneWords.format("uiCardStackMarkShownRead", []) }
     public static func `uiCardStackNew`(`count`: Int) -> String { PhoneWords.format("uiCardStackNew", [`count`]) }
     public static func `uiCardStackNext`() -> String { PhoneWords.format("uiCardStackNext", []) }
     public static func `uiCardStackPrevious`() -> String { PhoneWords.format("uiCardStackPrevious", []) }
@@ -14533,6 +14534,7 @@ extension PhoneWords {
         "uiCardPutEveryCardAside": [],
         "uiCardPutEveryCardAsideRest": [],
         "uiCardRestore": [],
+        "uiCardStackMarkShownRead": [],
         "uiCardStackNew": ["count"],
         "uiCardStackNext": [],
         "uiCardStackPrevious": [],

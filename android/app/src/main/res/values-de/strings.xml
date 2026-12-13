@@ -7838,6 +7838,7 @@
     <string name="uiCardPutEveryCardAside">Alle Karten beiseitelegen</string>
     <string name="uiCardPutEveryCardAsideRest">Alle Karten beiseitelegen · jede wartet in Aufgaben, kommt zurück, sobald sich etwas ändert</string>
     <string name="uiCardRestore">Karte wiederherstellen</string>
+    <string name="uiCardStackMarkShownRead">Diese Karte als gelesen markieren</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s neu</item>
         <item quantity="other">%1$s neu</item>

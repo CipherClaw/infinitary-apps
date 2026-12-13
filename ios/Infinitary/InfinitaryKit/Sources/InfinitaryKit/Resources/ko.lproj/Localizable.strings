@@ -6874,6 +6874,7 @@
 "uiCardPutEveryCardAside" = "모든 카드 치워 두기";
 "uiCardPutEveryCardAsideRest" = "모든 카드 치워 두기 · 각 카드는 작업에서 기다리다가 바뀌면 다시 나와요";
 "uiCardRestore" = "카드 복원";
+"uiCardStackMarkShownRead" = "이 카드를 읽음으로 표시";
 "uiCardStackNext" = "다음 카드";
 "uiCardStackPrevious" = "이전 카드";
 "uiCardStackShowNew" = "다음 새 카드 보기";

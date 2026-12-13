@@ -8079,6 +8079,7 @@
     <string name="uiCardPutEveryCardAside">Mettre toutes les cartes de côté</string>
     <string name="uiCardPutEveryCardAsideRest">Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change</string>
     <string name="uiCardRestore">Restaurer la carte</string>
+    <string name="uiCardStackMarkShownRead">Marquer cette carte comme lue</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s nouvelle</item>
         <item quantity="many">%1$s nouvelles</item>

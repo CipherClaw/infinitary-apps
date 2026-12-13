@@ -8320,6 +8320,7 @@
     <string name="uiCardPutEveryCardAside">Убрать все карточки в сторону</string>
     <string name="uiCardPutEveryCardAsideRest">Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится</string>
     <string name="uiCardRestore">Восстановить размер карточки</string>
+    <string name="uiCardStackMarkShownRead">Отметить эту карточку как прочитанную</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s новая</item>
         <item quantity="few">%1$s новые</item>

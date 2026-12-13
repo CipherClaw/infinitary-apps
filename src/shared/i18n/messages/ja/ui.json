@@ -30,6 +30,7 @@
   "uiCardPutEveryCardAside": "すべてのカードを脇に置く",
   "uiCardPutEveryCardAsideRest": "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります",
   "uiCardRestore": "カードを元に戻す",
+  "uiCardStackMarkShownRead": "このカードを既読にする",
   "uiCardStackNew": {
     "plural": "count",
     "other": "{count}件の新着"

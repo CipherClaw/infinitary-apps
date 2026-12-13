@@ -7838,6 +7838,7 @@
     <string name="uiCardPutEveryCardAside">Put every card aside</string>
     <string name="uiCardPutEveryCardAsideRest">Put every card aside · each waits in Tasks, back when it changes</string>
     <string name="uiCardRestore">Restore card</string>
+    <string name="uiCardStackMarkShownRead">Mark this card as read</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s new</item>
         <item quantity="other">%1$s new</item>

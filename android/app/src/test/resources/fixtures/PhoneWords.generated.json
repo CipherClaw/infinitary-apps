@@ -6294,6 +6294,7 @@
   {"said":{"m":"uiCardPutEveryCardAside"},"words":"Put every card aside"},
   {"said":{"m":"uiCardPutEveryCardAsideRest"},"words":"Put every card aside · each waits in Tasks, back when it changes"},
   {"said":{"m":"uiCardRestore"},"words":"Restore card"},
+  {"said":{"m":"uiCardStackMarkShownRead"},"words":"Mark this card as read"},
   {"said":{"m":"uiCardStackNew","a":{"count":0}},"words":"0 new"},
   {"said":{"m":"uiCardStackNew","a":{"count":1}},"words":"1 new"},
   {"said":{"m":"uiCardStackNew","a":{"count":2}},"words":"2 new"},

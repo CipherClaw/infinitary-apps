@@ -32,6 +32,7 @@
   "uiCardPutEveryCardAside": "Put every card aside",
   "uiCardPutEveryCardAsideRest": "Put every card aside · each waits in Tasks, back when it changes",
   "uiCardRestore": "Restore card",
+  "uiCardStackMarkShownRead": "Mark this card as read",
   "uiCardStackNew": {
     "plural": "count",
     "one": "{count} new",

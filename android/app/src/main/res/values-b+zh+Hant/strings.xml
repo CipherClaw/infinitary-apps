@@ -7597,6 +7597,7 @@
     <string name="uiCardPutEveryCardAside">把所有卡片放到一旁</string>
     <string name="uiCardPutEveryCardAsideRest">把所有卡片放到一旁 · 每張都留在任務中，有變動時再回來</string>
     <string name="uiCardRestore">還原卡片</string>
+    <string name="uiCardStackMarkShownRead">將此卡片標為已讀</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s 張新的</item>
     </plurals>

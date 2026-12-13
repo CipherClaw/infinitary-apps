@@ -6872,6 +6872,7 @@
 "uiCardPutEveryCardAside" = "Gác tất cả thẻ sang một bên";
 "uiCardPutEveryCardAsideRest" = "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi";
 "uiCardRestore" = "Khôi phục kích thước thẻ";
+"uiCardStackMarkShownRead" = "Đánh dấu thẻ này là đã đọc";
 "uiCardStackNext" = "Thẻ tiếp theo";
 "uiCardStackPrevious" = "Thẻ trước";
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
