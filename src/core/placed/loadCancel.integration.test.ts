@@ -290,9 +290,11 @@ describe("a group left holding only exited processes (#1139)", () => {
 
   /**
    * A keeper outside the group that moves `living` sleeping and `exited` ending children into
-   * it and never collects them; resolves once the real table lists them all there.
+   * it and never collects them; resolves once the real table lists them all there. The line
+   * reads each table this wait reads, so one has measured the running group before its
+   * program ends, however slowly a loaded computer lists its processes.
    */
-  async function keeper(group: number, living: number, exited: number) {
+  async function keeper(line: LoadLine, group: number, living: number, exited: number) {
     const script = `$| = 1; my ($g, $l, $z) = @ARGV;
 for my $i (1 .. $l + $z) {
   my $pid = fork() // die "fork: $!";
@@ -312,6 +314,7 @@ print "moved\n"; sleep 600;`;
       .poll(
         async () => {
           const rows = (await readProcesses()) ?? [];
+          if (rows.length) line.observe(busy, rows);
           const members = rows.filter((row) => row.group === group && row.parent === kept.pid);
           return [
             members.filter((row) => !row.exited).length,
@@ -338,7 +341,7 @@ print "moved\n"; sleep 600;`;
   it("leaves the line when its program ends and only zombies are left in its group", async () => {
     const f = await setup();
     const { program, group } = await started(f);
-    await keeper(group, 0, 1);
+    await keeper(f.line, group, 0, 1);
     program.child.stdin.end();
     expect(await program.ended).toBe(0);
     expect(program.errors()).toMatch(/peak memory \d+ MiB measured of 4096 MiB declared \(/);
@@ -350,7 +353,7 @@ print "moved\n"; sleep 600;`;
   it("names a program's end while a process it left runs, and its cancel ends the run", async () => {
     const f = await setup();
     const { program, id, group } = await started(f);
-    await keeper(group, 1, 1);
+    await keeper(f.line, group, 1, 1);
     program.child.stdin.end();
     expect(await program.ended).toBe(0);
     expect(program.errors()).toContain(
