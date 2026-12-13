@@ -1267,6 +1267,35 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path === "src/core/secrets/vault.ts",
     readers: ["src/core/secrets/settings.test.ts"],
   },
+  // The owners split out of `TaskDeliveries`, a hub over `TWO_HOP_IMPORTER_CAP`:
+  // the tests an edit to its after-merge steps and merge clicks selected while
+  // both lived there.
+  {
+    owns: (path) =>
+      path === "src/core/tasks/afterMergeSteps.ts" || path === "src/core/tasks/mergeClick.ts",
+    readers: [
+      "src/core/core.capture.test.ts",
+      "src/core/forge/providers/bitbucket/workflows.test.ts",
+      "src/core/forge/providers/github/runChecks.test.ts",
+      "src/core/forge/providers/github/runDiagnosis.test.ts",
+      "src/core/orchestrator/changeCutover.test.ts",
+      "src/core/orchestrator/changePresentations.files.test.ts",
+      "src/core/orchestrator/changePresentations.part.test.ts",
+      "src/core/orchestrator/changePresentations.sections.test.ts",
+      "src/core/orchestrator/changePresentations.test.ts",
+      "src/core/orchestrator/firstmateAgent.turns.test.ts",
+      "src/core/orchestrator/hostOps.test.ts",
+      "src/core/orchestrator/reviewHandoff.test.ts",
+      "src/core/orchestrator/runWatch.test.ts",
+      "src/core/orchestrator/settleCardFacts.test.ts",
+      "src/core/orchestrator/settleFeed.test.ts",
+      "src/core/orchestrator/taskMoves.test.ts",
+      "src/core/session/refusalSites.test.ts",
+      "tests/githubStub.test.ts",
+      "tests/gitlabStub.test.ts",
+      "tests/replay-captain-session.test.ts",
+    ],
+  },
 ];
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";

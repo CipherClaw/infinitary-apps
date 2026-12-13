@@ -415,7 +415,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/doneClose.ts": "`elsewhere` is whether a change merged or was carried in another task, not a computer",
     "src/core/orchestrator/holdRules.ts": "`placed` is whether a hold rule was put in place",
     "src/core/orchestrator/settleCardFacts.ts": "`elsewhere` is the name of another project's repository, not a computer",
-    "src/core/tasks/taskDeliveries.ts": "`elsewhere` lists delivery fields kept in another record and `placed` is a step's repository, not a computer",
+    "src/core/tasks/taskDeliveries.ts": "`elsewhere` lists delivery fields kept in another record, not another computer",
     "src/panels/now/rows.ts": "`placed` is the set of rows already drawn",
     "src/renderer/src/character/crew/CrewOrbit.tsx": "`data-placed` marks a drawn layer",
     "src/renderer/src/settings/DeviceTopology.tsx": "`placed` is where a tile is drawn on the topology canvas",
