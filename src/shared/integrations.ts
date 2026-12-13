@@ -672,8 +672,9 @@ export const INTEGRATIONS_MCP_WORDS = {
   namePlaceholder: "Example",
   runs: "Runs",
   runsPlaceholder: "npx -y @example/mcp-server, or https://example.com/mcp",
-  runsHint:
-    "A program and its arguments, started on this computer when someone uses it, or the server's https address.",
+  get runsHint() {
+    return m.integrationsMcpRunsHint();
+  },
   connect: "Connect",
   connecting: "Connecting…",
   cancel: "Cancel",

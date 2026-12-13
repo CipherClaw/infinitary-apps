@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { resolve as resolvePath } from "node:path";
 import {
   type AuthProvider,
   type CallToolResult,
@@ -24,7 +23,6 @@ import { cutTextEnd } from "@shared/textCut";
 import { type HttpCredential, httpSecretBroker } from "../../../secrets/httpBroker";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
 import type { UseState } from "../../../secrets/requests";
-import { findOnPath, isExecutable } from "../../../userBin";
 import {
   type IntegrationBinding,
   type IntegrationConnection,
@@ -57,6 +55,7 @@ import {
 } from "./mcpActions";
 import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 import { addClient, exchangeForm, ownAppOf } from "./ownApp";
+import { findProgram } from "./program";
 import { type McpRuns, McpRunsError, parseRuns, runsWithKeys, STAYS_ON_LINE } from "./runs";
 import {
   expiryOf,
@@ -265,12 +264,14 @@ export function mcpIntegration(
    * wrapper that lowers its priority, and the words would name the wrapper.
    */
   const programOf = (runs: Extract<McpRuns, { kind: "program" }>, env: NodeJS.ProcessEnv) => {
-    const program = runs.command.includes("/")
-      ? resolvePath(options.cwd(), runs.command)
-      : findOnPath(runs.command, env);
-    if (!program || !isExecutable(program))
+    const program = findProgram(runs.command, { cwd: options.cwd(), env });
+    if ("opensWithApp" in program)
+      throw new McpConnectError(
+        m.integrationsMcpWindowsOpensWithApp({ file: program.opensWithApp }),
+      );
+    if ("missing" in program)
       throw new McpConnectError(`${runs.command} could not be found on this computer.`);
-    return program;
+    return program.found;
   };
 
   const stdioOf = (
