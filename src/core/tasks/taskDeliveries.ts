@@ -1244,14 +1244,21 @@ export class TaskDeliveries {
   }
 
   /**
-   * A Run in Terminal was heard or lost: only `opened` goes. The step keeps its state, so a
-   * step a wait marked blocked during the run is still shown once the wait clears.
+   * A Run in Terminal was heard or lost: `opened` goes. The run's start put the step's card
+   * away as deferred, and its result offers the card again; an open step a wait holds now
+   * cannot show, so it waits as blocked and the sweep shows it once its waits clear. That
+   * holds whichever wait arrived during the run: work linked to it marks nothing blocked
+   * while its card is away (`holdRequiredAction`), unlike a tag or event wait.
    */
   dropTerminalRun(id: string): void {
-    const action = this.tasks.get(id)?.delivery?.captainAction;
+    const record = this.tasks.get(id);
+    const action = record?.delivery?.captainAction;
     if (!action?.opened) return;
     const { opened: _heard, ...kept } = action;
-    this.writer.writeDeliveryRecords(id, { captainAction: kept });
+    const held = record?.status === "open" && !this.captainActionReady(id);
+    this.writer.writeDeliveryRecords(id, {
+      captainAction: held ? { ...kept, state: "blocked" } : kept,
+    });
   }
 
   /** Only the captain's button, a fresh typed observation or their terminal's exit 0 finish this. */
