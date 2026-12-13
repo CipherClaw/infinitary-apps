@@ -13,10 +13,12 @@ import type { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
 import { followPresence } from "./presence";
 import { followRendererRecovery } from "./rendererRecovery";
+import { bringWindowForward } from "./runCommand";
 import { assertSecurityBaseline, REQUIRED_WEB_PREFERENCES } from "./security/baseline";
 import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
+import { showWhenReady } from "./showWhenReady";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
@@ -123,15 +125,11 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     (id) => keyReminders?.pressed(id, shell.keymap.bindings()),
     () => keyReminders?.letterCommandRan(),
   );
-  win.once("ready-to-show", () => {
-    // Its first frame: Electron says a hidden window is ready to show once its page first painted.
-    launchMarks.mark("firstFrame");
-    // E2E runs (isolated userData) stay hidden: the tests only need the
-    // page, DOM, and IPC, and a flashing window disrupts the desktop.
-    if (!hideWindow) {
-      win.show();
-    }
-  });
+  // Its first frame: Electron says a hidden window is ready to show once its page first painted.
+  win.once("ready-to-show", () => launchMarks.mark("firstFrame"));
+  // E2E runs (isolated userData) stay hidden: the tests only need the
+  // page, DOM, and IPC, and a flashing window disrupts the desktop.
+  if (!hideWindow) showWhenReady(win, app.commandLine.getSwitchValue("ozone-platform"));
 
   win.webContents.once("did-finish-load", () => {
     void assertSecurityBaseline(win, isDev);
@@ -247,15 +245,7 @@ export function openMainWindow(start: MainWindowStart): {
   // closing it kept Firstmate working (design skill readme, "Linux
   // desktop conventions"). A development run quits instead, unless
   // `pnpm dev`'s starter started it as the daily app.
-  const reopen = () => {
-    const shown = openMainWindows()[0];
-    if (shown) {
-      if (shown.isMinimized()) shown.restore();
-      shown.show();
-      shown.focus();
-      return;
-    }
-    followFront(createMainWindow(start));
-  };
+  const reopen = () =>
+    bringWindowForward(openMainWindows(), () => followFront(createMainWindow(start)));
   return { reopen, followReleaseNotes };
 }

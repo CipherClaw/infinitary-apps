@@ -676,6 +676,7 @@ export async function startApp(
     followSecondLaunches({
       windowless,
       isDev,
+      hideWindow,
       asked,
       answers,
       keepsWorkingClosed,
