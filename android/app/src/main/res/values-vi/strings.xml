@@ -2403,10 +2403,12 @@
     <string name="integrationsMcpRevokeOperation">Báo %1$s quên đăng nhập bạn đã gỡ bỏ</string>
     <string name="integrationsMcpRevokeReason">Infinitary báo %1$s quên đăng nhập bạn đã gỡ bỏ.</string>
     <string name="integrationsMcpRevokeResult">Không giữ lại gì: đăng nhập kết thúc tại đó</string>
+    <string name="integrationsMcpRunsHint">Một chương trình và các đối số của nó, được khởi động trên máy tính này khi có người dùng, hoặc địa chỉ https của máy chủ. Hãy đặt đường dẫn có dấu cách trong dấu ngoặc kép.</string>
     <string name="integrationsMcpRunsTooLong">Nội dung lệnh chạy có thể dài tối đa %1$s ký tự.</string>
     <string name="integrationsMcpSignInOperation">Hoàn tất đăng nhập %1$s bằng mã bí mật của ứng dụng bạn</string>
     <string name="integrationsMcpSignInReason">Infinitary hoàn tất đăng nhập %1$s của bạn bằng mã bí mật của ứng dụng bạn.</string>
     <string name="integrationsMcpSignInResult">Một đăng nhập %1$s, khóa lâu dài giữ trong Bí mật</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows không tự khởi động %1$s: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.</string>
     <string name="integrationsPlaceChanges">Mọi thao tác thêm hoặc thay đổi trong %1$s</string>
     <string name="integrationsPlaceRemovals">Mọi thao tác xóa trong %1$s</string>
     <string name="integrationsSignInAgain">Mở lại trang</string>

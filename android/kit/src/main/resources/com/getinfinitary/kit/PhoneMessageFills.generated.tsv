@@ -2234,10 +2234,12 @@ integrationsMcpRenewResult	name
 integrationsMcpRevokeOperation	name	
 integrationsMcpRevokeReason	name	
 integrationsMcpRevokeResult		
+integrationsMcpRunsHint		
 integrationsMcpRunsTooLong	max	
 integrationsMcpSignInOperation	name	
 integrationsMcpSignInReason	name	
 integrationsMcpSignInResult	name	
+integrationsMcpWindowsOpensWithApp	file	
 integrationsPlaceChanges	project	
 integrationsPlaceRemovals	project	
 integrationsSignInAgain		

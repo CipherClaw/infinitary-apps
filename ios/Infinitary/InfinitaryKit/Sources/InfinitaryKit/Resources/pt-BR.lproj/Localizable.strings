@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "Pedir ao %1$@ que esqueça o login que você removeu";
 "integrationsMcpRevokeReason" = "O Infinitary pede ao %1$@ que esqueça o login que você removeu.";
 "integrationsMcpRevokeResult" = "Nada é guardado: o login termina lá";
+"integrationsMcpRunsHint" = "Um programa e seus argumentos, iniciado neste computador quando alguém o usa, ou o endereço https do servidor. Coloque entre aspas um caminho com espaços.";
 "integrationsMcpRunsTooLong" = "O que ele executa pode ter no máximo %1$@ caracteres.";
 "integrationsMcpSignInOperation" = "Concluir o login no %1$@ com o segredo do seu app";
 "integrationsMcpSignInReason" = "O Infinitary conclui seu login no %1$@ com o segredo do seu app.";
 "integrationsMcpSignInResult" = "Um login no %1$@, com a chave duradoura guardada em Segredos";
+"integrationsMcpWindowsOpensWithApp" = "O Windows não inicia %1$@ sozinho: coloque antes dele o programa que o executa, como node.exe para um arquivo JavaScript ou python.exe para um arquivo Python.";
 "integrationsPlaceChanges" = "Qualquer adição ou alteração em %1$@";
 "integrationsPlaceRemovals" = "Qualquer remoção em %1$@";
 "integrationsSignInAgain" = "Abrir a página de novo";

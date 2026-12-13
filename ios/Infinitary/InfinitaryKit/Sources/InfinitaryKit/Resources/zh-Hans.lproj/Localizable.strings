@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "让 %1$@ 忘记你移除的登录";
 "integrationsMcpRevokeReason" = "Infinitary 会让 %1$@ 忘记你移除的登录。";
 "integrationsMcpRevokeResult" = "不保存任何内容：登录在那里结束";
+"integrationsMcpRunsHint" = "一个程序及其参数（有人使用时在这台电脑上启动），或服务器的 https 地址。含空格的路径请放在引号中。";
 "integrationsMcpRunsTooLong" = "运行内容最多 %1$@ 个字符。";
 "integrationsMcpSignInOperation" = "用你的应用密钥完成 %1$@ 登录";
 "integrationsMcpSignInReason" = "Infinitary 用你的应用密钥完成你的 %1$@ 登录。";
 "integrationsMcpSignInResult" = "一个 %1$@ 登录，其长期密钥保存在机密中";
+"integrationsMcpWindowsOpensWithApp" = "Windows 不会直接启动 %1$@：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。";
 "integrationsPlaceChanges" = "%1$@ 中的任何添加或更改";
 "integrationsPlaceRemovals" = "%1$@ 中的任何删除";
 "integrationsSignInAgain" = "重新打开页面";

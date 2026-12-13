@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "Demander à %1$@ d’oublier la connexion que vous avez retirée";
 "integrationsMcpRevokeReason" = "Infinitary demande à %1$@ d’oublier la connexion que vous avez retirée.";
 "integrationsMcpRevokeResult" = "Rien n’est gardé : la connexion y prend fin";
+"integrationsMcpRunsHint" = "Un programme et ses arguments, lancé sur cet ordinateur quand quelqu’un l’utilise, ou l’adresse https du serveur. Mettez entre guillemets un chemin qui contient des espaces.";
 "integrationsMcpRunsTooLong" = "Ce qu’il exécute peut contenir au plus %1$@ caractères.";
 "integrationsMcpSignInOperation" = "Terminer la connexion à %1$@ avec le secret de votre app";
 "integrationsMcpSignInReason" = "Infinitary termine votre connexion à %1$@ avec le secret de votre app.";
 "integrationsMcpSignInResult" = "Une connexion à %1$@, sa clé durable gardée dans Secrets";
+"integrationsMcpWindowsOpensWithApp" = "Windows ne lance pas %1$@ tout seul : placez devant le programme qui l’exécute, par exemple node.exe pour un fichier JavaScript ou python.exe pour un fichier Python.";
 "integrationsPlaceChanges" = "Tout ajout ou toute modification dans %1$@";
 "integrationsPlaceRemovals" = "Toute suppression dans %1$@";
 "integrationsSignInAgain" = "Rouvrir la page";

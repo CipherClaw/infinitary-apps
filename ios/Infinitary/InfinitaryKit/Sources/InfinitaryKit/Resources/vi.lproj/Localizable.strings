@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "Báo %1$@ quên đăng nhập bạn đã gỡ bỏ";
 "integrationsMcpRevokeReason" = "Infinitary báo %1$@ quên đăng nhập bạn đã gỡ bỏ.";
 "integrationsMcpRevokeResult" = "Không giữ lại gì: đăng nhập kết thúc tại đó";
+"integrationsMcpRunsHint" = "Một chương trình và các đối số của nó, được khởi động trên máy tính này khi có người dùng, hoặc địa chỉ https của máy chủ. Hãy đặt đường dẫn có dấu cách trong dấu ngoặc kép.";
 "integrationsMcpRunsTooLong" = "Nội dung lệnh chạy có thể dài tối đa %1$@ ký tự.";
 "integrationsMcpSignInOperation" = "Hoàn tất đăng nhập %1$@ bằng mã bí mật của ứng dụng bạn";
 "integrationsMcpSignInReason" = "Infinitary hoàn tất đăng nhập %1$@ của bạn bằng mã bí mật của ứng dụng bạn.";
 "integrationsMcpSignInResult" = "Một đăng nhập %1$@, khóa lâu dài giữ trong Bí mật";
+"integrationsMcpWindowsOpensWithApp" = "Windows không tự khởi động %1$@: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.";
 "integrationsPlaceChanges" = "Mọi thao tác thêm hoặc thay đổi trong %1$@";
 "integrationsPlaceRemovals" = "Mọi thao tác xóa trong %1$@";
 "integrationsSignInAgain" = "Mở lại trang";

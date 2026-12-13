@@ -382,6 +382,15 @@ jobs:
       - name: Run a hook whose program is missing under cmd.exe
         if: ${{ !steps.reuse.outputs.run }}
         run: pnpm exec vitest run src/core/hooks/hookRunner.integration.test.ts
+      # An MCP server's Runs as a person on Windows writes it
+      # (docs/integrations.md, "MCP servers"): Windows paths with or without
+      # quotes, node by name and a batch file through PATHEXT start a
+      # stand-in server, and a script with no #! line is refused before
+      # Windows would ask which app opens it. It writes only throwaway files
+      # under the runner account's temporary folder.
+      - name: Start MCP servers from Runs as written on Windows
+        if: ${{ !steps.reuse.outputs.run }}
+        run: pnpm exec vitest run src/core/integrations/providers/mcp/windowsRuns.integration.test.ts
       # A release packages the notes job's verified catalog and its hero
       # pictures, as its Mac build and Linux packages do, never the
       # development placeholder `pnpm build` leaves, which the installed app

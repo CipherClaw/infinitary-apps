@@ -2403,10 +2403,12 @@
     <string name="integrationsMcpRevokeOperation">삭제한 로그인을 잊도록 %1$s에 알리기</string>
     <string name="integrationsMcpRevokeReason">Infinitary가 삭제한 로그인을 잊도록 %1$s에 알려요.</string>
     <string name="integrationsMcpRevokeResult">아무것도 보관하지 않음: 로그인은 그곳에서 끝나요</string>
+    <string name="integrationsMcpRunsHint">프로그램과 인수(누군가 사용할 때 이 컴퓨터에서 시작해요) 또는 서버의 https 주소예요. 공백이 있는 경로는 따옴표로 묶으세요.</string>
     <string name="integrationsMcpRunsTooLong">실행할 내용은 최대 %1$s자까지 입력할 수 있습니다.</string>
     <string name="integrationsMcpSignInOperation">내 앱의 비밀 값으로 %1$s 로그인 완료</string>
     <string name="integrationsMcpSignInReason">Infinitary가 내 앱의 비밀 값으로 %1$s 로그인을 완료해요.</string>
     <string name="integrationsMcpSignInResult">%1$s 로그인, 오래 쓰는 키는 비밀 정보에 보관</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows는 %1$s을(를) 단독으로 시작하지 않아요. JavaScript 파일이면 node.exe, Python 파일이면 python.exe처럼 이 파일을 실행하는 프로그램을 앞에 적으세요.</string>
     <string name="integrationsPlaceChanges">%1$s의 모든 추가 또는 변경</string>
     <string name="integrationsPlaceRemovals">%1$s의 모든 삭제</string>
     <string name="integrationsSignInAgain">페이지 다시 열기</string>

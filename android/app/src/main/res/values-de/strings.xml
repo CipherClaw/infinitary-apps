@@ -2486,10 +2486,12 @@
     <string name="integrationsMcpRevokeOperation">%1$s mitteilen, die entfernte Anmeldung zu vergessen</string>
     <string name="integrationsMcpRevokeReason">Infinitary teilt %1$s mit, die entfernte Anmeldung zu vergessen.</string>
     <string name="integrationsMcpRevokeResult">Nichts wird behalten: Die Anmeldung endet dort</string>
+    <string name="integrationsMcpRunsHint">Ein Programm mit seinen Argumenten, das auf diesem Computer startet, wenn jemand es verwendet, oder die https-Adresse des Servers. Setze einen Pfad mit Leerzeichen in Anführungszeichen.</string>
     <string name="integrationsMcpRunsTooLong">Was er ausführt, darf höchstens %1$s Zeichen lang sein.</string>
     <string name="integrationsMcpSignInOperation">Die Anmeldung bei %1$s mit dem Geheimnis deiner App abschließen</string>
     <string name="integrationsMcpSignInReason">Infinitary schließt deine Anmeldung bei %1$s mit dem Geheimnis deiner App ab.</string>
     <string name="integrationsMcpSignInResult">Eine Anmeldung bei %1$s, ihr dauerhafter Schlüssel in Geheimnisse</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows startet %1$s nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.</string>
     <string name="integrationsPlaceChanges">Jedes Hinzufügen oder Ändern in %1$s</string>
     <string name="integrationsPlaceRemovals">Jedes Entfernen in %1$s</string>
     <string name="integrationsSignInAgain">Seite erneut öffnen</string>

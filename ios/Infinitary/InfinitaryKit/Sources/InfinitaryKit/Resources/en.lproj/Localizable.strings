@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "Tell %1$@ to forget the sign-in you removed";
 "integrationsMcpRevokeReason" = "Infinitary tells %1$@ to forget the sign-in you removed.";
 "integrationsMcpRevokeResult" = "Nothing kept: the sign-in ends there";
+"integrationsMcpRunsHint" = "A program and its arguments, started on this computer when someone uses it, or the server's https address. Put a path with spaces in quotes.";
 "integrationsMcpRunsTooLong" = "What it runs can be at most %1$@ characters long.";
 "integrationsMcpSignInOperation" = "Finish the %1$@ sign-in with your app's secret";
 "integrationsMcpSignInReason" = "Infinitary finishes your %1$@ sign-in with your app's secret.";
 "integrationsMcpSignInResult" = "A %1$@ sign-in, its lasting key kept in Secrets";
+"integrationsMcpWindowsOpensWithApp" = "Windows does not start %1$@ by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.";
 "integrationsPlaceChanges" = "Any add or change in %1$@";
 "integrationsPlaceRemovals" = "Any removal in %1$@";
 "integrationsSignInAgain" = "Open the page again";

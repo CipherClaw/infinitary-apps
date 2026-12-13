@@ -2569,10 +2569,12 @@
     <string name="integrationsMcpRevokeOperation">Demander à %1$s d’oublier la connexion que vous avez retirée</string>
     <string name="integrationsMcpRevokeReason">Infinitary demande à %1$s d’oublier la connexion que vous avez retirée.</string>
     <string name="integrationsMcpRevokeResult">Rien n’est gardé : la connexion y prend fin</string>
+    <string name="integrationsMcpRunsHint">Un programme et ses arguments, lancé sur cet ordinateur quand quelqu’un l’utilise, ou l’adresse https du serveur. Mettez entre guillemets un chemin qui contient des espaces.</string>
     <string name="integrationsMcpRunsTooLong">Ce qu’il exécute peut contenir au plus %1$s caractères.</string>
     <string name="integrationsMcpSignInOperation">Terminer la connexion à %1$s avec le secret de votre app</string>
     <string name="integrationsMcpSignInReason">Infinitary termine votre connexion à %1$s avec le secret de votre app.</string>
     <string name="integrationsMcpSignInResult">Une connexion à %1$s, sa clé durable gardée dans Secrets</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows ne lance pas %1$s tout seul : placez devant le programme qui l’exécute, par exemple node.exe pour un fichier JavaScript ou python.exe pour un fichier Python.</string>
     <string name="integrationsPlaceChanges">Tout ajout ou toute modification dans %1$s</string>
     <string name="integrationsPlaceRemovals">Toute suppression dans %1$s</string>
     <string name="integrationsSignInAgain">Rouvrir la page</string>

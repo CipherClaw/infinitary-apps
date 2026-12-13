@@ -2486,10 +2486,12 @@
     <string name="integrationsMcpRevokeOperation">Tell %1$s to forget the sign-in you removed</string>
     <string name="integrationsMcpRevokeReason">Infinitary tells %1$s to forget the sign-in you removed.</string>
     <string name="integrationsMcpRevokeResult">Nothing kept: the sign-in ends there</string>
+    <string name="integrationsMcpRunsHint">A program and its arguments, started on this computer when someone uses it, or the server\'s https address. Put a path with spaces in quotes.</string>
     <string name="integrationsMcpRunsTooLong">What it runs can be at most %1$s characters long.</string>
     <string name="integrationsMcpSignInOperation">Finish the %1$s sign-in with your app\'s secret</string>
     <string name="integrationsMcpSignInReason">Infinitary finishes your %1$s sign-in with your app\'s secret.</string>
     <string name="integrationsMcpSignInResult">A %1$s sign-in, its lasting key kept in Secrets</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows does not start %1$s by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.</string>
     <string name="integrationsPlaceChanges">Any add or change in %1$s</string>
     <string name="integrationsPlaceRemovals">Any removal in %1$s</string>
     <string name="integrationsSignInAgain">Open the page again</string>

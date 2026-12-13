@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "%1$@ mitteilen, die entfernte Anmeldung zu vergessen";
 "integrationsMcpRevokeReason" = "Infinitary teilt %1$@ mit, die entfernte Anmeldung zu vergessen.";
 "integrationsMcpRevokeResult" = "Nichts wird behalten: Die Anmeldung endet dort";
+"integrationsMcpRunsHint" = "Ein Programm mit seinen Argumenten, das auf diesem Computer startet, wenn jemand es verwendet, oder die https-Adresse des Servers. Setze einen Pfad mit Leerzeichen in Anführungszeichen.";
 "integrationsMcpRunsTooLong" = "Was er ausführt, darf höchstens %1$@ Zeichen lang sein.";
 "integrationsMcpSignInOperation" = "Die Anmeldung bei %1$@ mit dem Geheimnis deiner App abschließen";
 "integrationsMcpSignInReason" = "Infinitary schließt deine Anmeldung bei %1$@ mit dem Geheimnis deiner App ab.";
 "integrationsMcpSignInResult" = "Eine Anmeldung bei %1$@, ihr dauerhafter Schlüssel in Geheimnisse";
+"integrationsMcpWindowsOpensWithApp" = "Windows startet %1$@ nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.";
 "integrationsPlaceChanges" = "Jedes Hinzufügen oder Ändern in %1$@";
 "integrationsPlaceRemovals" = "Jedes Entfernen in %1$@";
 "integrationsSignInAgain" = "Seite erneut öffnen";

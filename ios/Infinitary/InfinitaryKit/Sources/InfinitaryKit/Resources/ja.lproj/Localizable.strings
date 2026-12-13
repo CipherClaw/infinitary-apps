@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "削除したサインインを忘れるよう %1$@ に伝える";
 "integrationsMcpRevokeReason" = "削除したサインインを忘れるよう、Infinitary が %1$@ に伝えます。";
 "integrationsMcpRevokeResult" = "何も保持しません。サインインはそこで終わります";
+"integrationsMcpRunsHint" = "プログラムとその引数（誰かが使うときにこのコンピューターで起動します）、またはサーバーの https アドレス。スペースを含むパスは引用符で囲んでください。";
 "integrationsMcpRunsTooLong" = "実行する内容は %1$@ 文字以内にしてください。";
 "integrationsMcpSignInOperation" = "アプリのシークレットで %1$@ のサインインを完了する";
 "integrationsMcpSignInReason" = "Infinitary がアプリのシークレットで %1$@ のサインインを完了します。";
 "integrationsMcpSignInResult" = "%1$@ のサインイン。長期キーはシークレットに保管します";
+"integrationsMcpWindowsOpensWithApp" = "Windows は %1$@ を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。";
 "integrationsPlaceChanges" = "%1$@ 内の追加や変更すべて";
 "integrationsPlaceRemovals" = "%1$@ 内の削除すべて";
 "integrationsSignInAgain" = "ページをもう一度開く";

@@ -2652,10 +2652,12 @@
     <string name="integrationsMcpRevokeOperation">Попросить сервер %1$s забыть удалённый вами вход</string>
     <string name="integrationsMcpRevokeReason">Infinitary просит сервер %1$s забыть удалённый вами вход.</string>
     <string name="integrationsMcpRevokeResult">Ничего не сохраняется: вход там завершается</string>
+    <string name="integrationsMcpRunsHint">Программа и её аргументы — она запускается на этом компьютере, когда кто-то её использует, — или https-адрес сервера. Путь с пробелами заключите в кавычки.</string>
     <string name="integrationsMcpRunsTooLong">Запускаемая команда может содержать не более %1$s символов.</string>
     <string name="integrationsMcpSignInOperation">Завершить вход в %1$s с секретом вашего приложения</string>
     <string name="integrationsMcpSignInReason">Infinitary завершает ваш вход в %1$s с секретом вашего приложения.</string>
     <string name="integrationsMcpSignInResult">Вход в %1$s; его постоянный ключ хранится в Секретах</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows не запускает %1$s сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.</string>
     <string name="integrationsPlaceChanges">Любое добавление или изменение в проекте %1$s</string>
     <string name="integrationsPlaceRemovals">Любое удаление в проекте %1$s</string>
     <string name="integrationsSignInAgain">Открыть страницу снова</string>

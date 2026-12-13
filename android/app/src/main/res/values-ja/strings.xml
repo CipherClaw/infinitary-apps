@@ -2403,10 +2403,12 @@
     <string name="integrationsMcpRevokeOperation">削除したサインインを忘れるよう %1$s に伝える</string>
     <string name="integrationsMcpRevokeReason">削除したサインインを忘れるよう、Infinitary が %1$s に伝えます。</string>
     <string name="integrationsMcpRevokeResult">何も保持しません。サインインはそこで終わります</string>
+    <string name="integrationsMcpRunsHint">プログラムとその引数（誰かが使うときにこのコンピューターで起動します）、またはサーバーの https アドレス。スペースを含むパスは引用符で囲んでください。</string>
     <string name="integrationsMcpRunsTooLong">実行する内容は %1$s 文字以内にしてください。</string>
     <string name="integrationsMcpSignInOperation">アプリのシークレットで %1$s のサインインを完了する</string>
     <string name="integrationsMcpSignInReason">Infinitary がアプリのシークレットで %1$s のサインインを完了します。</string>
     <string name="integrationsMcpSignInResult">%1$s のサインイン。長期キーはシークレットに保管します</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows は %1$s を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。</string>
     <string name="integrationsPlaceChanges">%1$s 内の追加や変更すべて</string>
     <string name="integrationsPlaceRemovals">%1$s 内の削除すべて</string>
     <string name="integrationsSignInAgain">ページをもう一度開く</string>

@@ -2403,10 +2403,12 @@
     <string name="integrationsMcpRevokeOperation">让 %1$s 忘记你移除的登录</string>
     <string name="integrationsMcpRevokeReason">Infinitary 会让 %1$s 忘记你移除的登录。</string>
     <string name="integrationsMcpRevokeResult">不保存任何内容：登录在那里结束</string>
+    <string name="integrationsMcpRunsHint">一个程序及其参数（有人使用时在这台电脑上启动），或服务器的 https 地址。含空格的路径请放在引号中。</string>
     <string name="integrationsMcpRunsTooLong">运行内容最多 %1$s 个字符。</string>
     <string name="integrationsMcpSignInOperation">用你的应用密钥完成 %1$s 登录</string>
     <string name="integrationsMcpSignInReason">Infinitary 用你的应用密钥完成你的 %1$s 登录。</string>
     <string name="integrationsMcpSignInResult">一个 %1$s 登录，其长期密钥保存在机密中</string>
+    <string name="integrationsMcpWindowsOpensWithApp">Windows 不会直接启动 %1$s：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。</string>
     <string name="integrationsPlaceChanges">%1$s 中的任何添加或更改</string>
     <string name="integrationsPlaceRemovals">%1$s 中的任何删除</string>
     <string name="integrationsSignInAgain">重新打开页面</string>

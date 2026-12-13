@@ -77312,6 +77312,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing kept: the sign-in ends there`;
   }
+  function integrationsMcpRunsHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `برنامج ووسائطه، يبدأ على هذا الحاسوب عندما يستخدمه أحد، أو عنوان https الخاص بالخادم. ضع المسار الذي فيه مسافات بين علامتي اقتباس.`;
+      case "de":
+        return `Ein Programm mit seinen Argumenten, das auf diesem Computer startet, wenn jemand es verwendet, oder die https-Adresse des Servers. Setze einen Pfad mit Leerzeichen in Anführungszeichen.`;
+      case "es":
+        return `Un programa y sus argumentos, que se inicia en esta computadora cuando alguien lo usa, o la dirección https del servidor. Pon entre comillas una ruta con espacios.`;
+      case "fr":
+        return `Un programme et ses arguments, lancé sur cet ordinateur quand quelqu’un l’utilise, ou l’adresse https du serveur. Mettez entre guillemets un chemin qui contient des espaces.`;
+      case "ja":
+        return `プログラムとその引数（誰かが使うときにこのコンピューターで起動します）、またはサーバーの https アドレス。スペースを含むパスは引用符で囲んでください。`;
+      case "ko":
+        return `프로그램과 인수(누군가 사용할 때 이 컴퓨터에서 시작해요) 또는 서버의 https 주소예요. 공백이 있는 경로는 따옴표로 묶으세요.`;
+      case "pt-BR":
+        return `Um programa e seus argumentos, iniciado neste computador quando alguém o usa, ou o endereço https do servidor. Coloque entre aspas um caminho com espaços.`;
+      case "ru":
+        return `Программа и её аргументы — она запускается на этом компьютере, когда кто-то её использует, — или https-адрес сервера. Путь с пробелами заключите в кавычки.`;
+      case "vi":
+        return `Một chương trình và các đối số của nó, được khởi động trên máy tính này khi có người dùng, hoặc địa chỉ https của máy chủ. Hãy đặt đường dẫn có dấu cách trong dấu ngoặc kép.`;
+      case "zh-Hans":
+        return `一个程序及其参数（有人使用时在这台电脑上启动），或服务器的 https 地址。含空格的路径请放在引号中。`;
+      case "zh-Hant":
+        return `一個程式及其參數（有人使用時在這台電腦上啟動），或伺服器的 https 位址。含空格的路徑請放在引號中。`;
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ áñð îţš áŕĝûɱéñţš, šţáŕţéð öñ ţĥîš çöɱþûţéŕ ŵĥéñ šöɱéöñé ûšéš îţ, öŕ ţĥé šéŕṽéŕ'š ĥţţþš áððŕéšš. Þûţ á þáţĥ ŵîţĥ šþáçéš îñ ǫûöţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program and its arguments, started on this computer when someone uses it, or the server's https address. Put a path with spaces in quotes.‬`;
+    }
+    return `A program and its arguments, started on this computer when someone uses it, or the server's https address. Put a path with spaces in quotes.`;
+  }
   function integrationsMcpRunsTooLong(input2) {
     const max = input2.max;
     switch (currentLanguage()) {
@@ -77439,6 +77470,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A ‬${name}‮ sign-in, its lasting key kept in Secrets‬`;
     }
     return `A ${name} sign-in, its lasting key kept in Secrets`;
+  }
+  function integrationsMcpWindowsOpensWithApp(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يشغّل Windows الملف ${file} بمفرده: ضع قبله البرنامج الذي يشغّله، مثل node.exe لملف JavaScript أو python.exe لملف Python.`;
+      case "de":
+        return `Windows startet ${file} nicht von selbst: Setze das Programm, das die Datei ausführt, davor, etwa node.exe für eine JavaScript-Datei oder python.exe für eine Python-Datei.`;
+      case "es":
+        return `Windows no inicia ${file} por sí solo: pon delante el programa que lo ejecuta, como node.exe para un archivo JavaScript o python.exe para un archivo Python.`;
+      case "fr":
+        return `Windows ne lance pas ${file} tout seul : placez devant le programme qui l’exécute, par exemple node.exe pour un fichier JavaScript ou python.exe pour un fichier Python.`;
+      case "ja":
+        return `Windows は ${file} を単独では起動しません。JavaScript ファイルなら node.exe、Python ファイルなら python.exe のように、それを実行するプログラムを前に書いてください。`;
+      case "ko":
+        return `Windows는 ${file}을(를) 단독으로 시작하지 않아요. JavaScript 파일이면 node.exe, Python 파일이면 python.exe처럼 이 파일을 실행하는 프로그램을 앞에 적으세요.`;
+      case "pt-BR":
+        return `O Windows não inicia ${file} sozinho: coloque antes dele o programa que o executa, como node.exe para um arquivo JavaScript ou python.exe para um arquivo Python.`;
+      case "ru":
+        return `Windows не запускает ${file} сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.`;
+      case "vi":
+        return `Windows không tự khởi động ${file}: hãy viết chương trình chạy tệp đó ở phía trước, chẳng hạn node.exe cho tệp JavaScript hoặc python.exe cho tệp Python.`;
+      case "zh-Hans":
+        return `Windows 不会直接启动 ${file}：请在它前面写上运行它的程序，例如 JavaScript 文件用 node.exe，Python 文件用 python.exe。`;
+      case "zh-Hant":
+        return `Windows 不會直接啟動 ${file}：請在它前面寫上執行它的程式，例如 JavaScript 檔案用 node.exe，Python 檔案用 python.exe。`;
+      case "en-XA":
+        return `[Ŵîñðöŵš ðöéš ñöţ šţáŕţ ${file} ƀý îţšéļƒ: þûţ ţĥé þŕöĝŕáɱ ţĥáţ ŕûñš îţ îñ ƒŕöñţ öƒ îţ, šûçĥ áš ñöðé.éẋé ƒöŕ á ĴáṽáŠçŕîþţ ƒîļé öŕ þýţĥöñ.éẋé ƒöŕ á Þýţĥöñ ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Windows does not start ‬${file}‮ by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.‬`;
+    }
+    return `Windows does not start ${file} by itself: put the program that runs it in front of it, such as node.exe for a JavaScript file or python.exe for a Python file.`;
   }
   function integrationsPlaceChanges(input2) {
     const project = input2.project;
@@ -214061,10 +214124,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpRevokeOperation,
     integrationsMcpRevokeReason,
     integrationsMcpRevokeResult,
+    integrationsMcpRunsHint,
     integrationsMcpRunsTooLong,
     integrationsMcpSignInOperation,
     integrationsMcpSignInReason,
     integrationsMcpSignInResult,
+    integrationsMcpWindowsOpensWithApp,
     integrationsPlaceChanges,
     integrationsPlaceRemovals,
     integrationsSignInAgain,
@@ -220157,10 +220222,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpRevokeOperation": ["name"],
     "integrationsMcpRevokeReason": ["name"],
     "integrationsMcpRevokeResult": [],
+    "integrationsMcpRunsHint": [],
     "integrationsMcpRunsTooLong": ["max"],
     "integrationsMcpSignInOperation": ["name"],
     "integrationsMcpSignInReason": ["name"],
     "integrationsMcpSignInResult": ["name"],
+    "integrationsMcpWindowsOpensWithApp": ["file"],
     "integrationsPlaceChanges": ["project"],
     "integrationsPlaceRemovals": ["project"],
     "integrationsSignInAgain": [],

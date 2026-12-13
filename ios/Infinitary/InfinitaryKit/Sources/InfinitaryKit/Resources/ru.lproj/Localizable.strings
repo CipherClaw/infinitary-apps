@@ -2152,10 +2152,12 @@
 "integrationsMcpRevokeOperation" = "Попросить сервер %1$@ забыть удалённый вами вход";
 "integrationsMcpRevokeReason" = "Infinitary просит сервер %1$@ забыть удалённый вами вход.";
 "integrationsMcpRevokeResult" = "Ничего не сохраняется: вход там завершается";
+"integrationsMcpRunsHint" = "Программа и её аргументы — она запускается на этом компьютере, когда кто-то её использует, — или https-адрес сервера. Путь с пробелами заключите в кавычки.";
 "integrationsMcpRunsTooLong" = "Запускаемая команда может содержать не более %1$@ символов.";
 "integrationsMcpSignInOperation" = "Завершить вход в %1$@ с секретом вашего приложения";
 "integrationsMcpSignInReason" = "Infinitary завершает ваш вход в %1$@ с секретом вашего приложения.";
 "integrationsMcpSignInResult" = "Вход в %1$@; его постоянный ключ хранится в Секретах";
+"integrationsMcpWindowsOpensWithApp" = "Windows не запускает %1$@ сам по себе: укажите перед ним программу, которая его выполняет, например node.exe для файла JavaScript или python.exe для файла Python.";
 "integrationsPlaceChanges" = "Любое добавление или изменение в проекте %1$@";
 "integrationsPlaceRemovals" = "Любое удаление в проекте %1$@";
 "integrationsSignInAgain" = "Открыть страницу снова";
