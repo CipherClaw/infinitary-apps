@@ -93143,6 +93143,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} working`;
     }
   }
+  function projectsAddressDiffers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.`;
+      case "de":
+        return `Die App hat im Ordner dieses Projekts eine andere Adresse gefunden als die gespeicherte.`;
+      case "es":
+        return `La app encontró en la carpeta de este proyecto una dirección distinta de la que guardó.`;
+      case "fr":
+        return `L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.`;
+      case "ja":
+        return `このプロジェクトのフォルダに、保存済みとは異なるアドレスが見つかりました。`;
+      case "ko":
+        return `이 프로젝트 폴더에서 저장된 주소와 다른 주소를 찾았어요.`;
+      case "pt-BR":
+        return `O app encontrou na pasta deste projeto um endereço diferente do que tinha salvo.`;
+      case "ru":
+        return `Приложение нашло в папке этого проекта адрес, отличный от сохранённого.`;
+      case "vi":
+        return `Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.`;
+      case "zh-Hans":
+        return `应用在此项目的文件夹中发现了与已保存地址不同的地址。`;
+      case "zh-Hant":
+        return `應用程式在此專案的資料夾中發現了與已儲存位址不同的位址。`;
+      case "en-XA":
+        return `[Ţĥé áþþ ƒöûñð á ðîƒƒéŕéñţ áððŕéšš îñ ţĥîš þŕöĵéçţ'š ƒöļðéŕ ţĥáñ ţĥé öñé îţ šáṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app found a different address in this project's folder than the one it saved.‬`;
+    }
+    return `The app found a different address in this project's folder than the one it saved.`;
+  }
+  function projectsAddressKept() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.`;
+      case "de":
+        return `Bis du die Änderung übernimmst, behält das Projekt seine gespeicherte Adresse.`;
+      case "es":
+        return `Hasta que apliques el cambio, el proyecto conserva su dirección guardada.`;
+      case "fr":
+        return `Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.`;
+      case "ja":
+        return `変更を適用するまで、プロジェクトは保存済みのアドレスのままです。`;
+      case "ko":
+        return `변경을 적용하기 전까지 프로젝트는 저장된 주소를 그대로 유지해요.`;
+      case "pt-BR":
+        return `Até você aplicar a mudança, o projeto mantém o endereço salvo.`;
+      case "ru":
+        return `Пока вы не примените изменение, у проекта остаётся сохранённый адрес.`;
+      case "vi":
+        return `Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.`;
+      case "zh-Hans":
+        return `在你应用此更改之前，项目保留已保存的地址。`;
+      case "zh-Hant":
+        return `在你套用此變更之前，專案會保留已儲存的位址。`;
+      case "en-XA":
+        return `[Ûñţîļ ýöû áþþļý ţĥé çĥáñĝé, ţĥé þŕöĵéçţ ķééþš îţš šáṽéð áððŕéšš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Until you apply the change, the project keeps its saved address.‬`;
+    }
+    return `Until you apply the change, the project keeps its saved address.`;
+  }
   function projectsContributionBuildLocally(input2) {
     const count = formatNumber(input2.count);
     const project = input2.project;
@@ -214257,6 +214319,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectSummaryRepositories,
     projectSummaryWaiting,
     projectSummaryWorking,
+    projectsAddressDiffers,
+    projectsAddressKept,
     projectsContributionBuildLocally,
     projectsHost,
     projectsMoveAfterNew,
@@ -220344,6 +220408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectSummaryRepositories": [],
     "projectSummaryWaiting": ["count"],
     "projectSummaryWorking": ["count"],
+    "projectsAddressDiffers": [],
+    "projectsAddressKept": [],
     "projectsContributionBuildLocally": ["count", "project"],
     "projectsHost": [],
     "projectsMoveAfterNew": ["key"],

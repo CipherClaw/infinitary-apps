@@ -3881,6 +3881,8 @@ projectSummaryQuiet
 projectSummaryRepositories		
 projectSummaryWaiting	count	count
 projectSummaryWorking	count	count
+projectsAddressDiffers		
+projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
 projectsHost		
 projectsMoveAfterNew	key	

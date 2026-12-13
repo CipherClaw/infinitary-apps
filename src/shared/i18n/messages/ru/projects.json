@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "Приложение нашло в папке этого проекта адрес, отличный от сохранённого.",
+  "projectsAddressKept": "Пока вы не примените изменение, у проекта остаётся сохранённый адрес.",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "one": "{count} задача в проекте {project} теперь собирается локально, без пул-реквеста.",

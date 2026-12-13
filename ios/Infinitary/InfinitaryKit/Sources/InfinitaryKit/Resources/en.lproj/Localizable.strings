@@ -3736,6 +3736,8 @@
 "projectFilesUpdateApp" = "This automation comes from a project's files, which this version of the app cannot show. Update the app to change it.";
 "projectSummaryQuiet" = "Nothing waiting on you or working";
 "projectSummaryRepositories" = "Repositories";
+"projectsAddressDiffers" = "The app found a different address in this project's folder than the one it saved.";
+"projectsAddressKept" = "Until you apply the change, the project keeps its saved address.";
 "projectsHost" = "the project's host";
 "projectsMoveAfterNew" = "A project of its own (%1$@)";
 "projectsMoveAfterRevive" = "Its own project again (%1$@)";

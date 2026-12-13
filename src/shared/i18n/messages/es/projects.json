@@ -1,4 +1,6 @@
 {
+  "projectsAddressDiffers": "La app encontró en la carpeta de este proyecto una dirección distinta de la que guardó.",
+  "projectsAddressKept": "Hasta que apliques el cambio, el proyecto conserva su dirección guardada.",
   "projectsContributionBuildLocally": {
     "plural": "count",
     "one": "{count} tarea de {project} ahora se hace en local, sin solicitud de incorporación de cambios.",

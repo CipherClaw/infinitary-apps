@@ -4176,6 +4176,8 @@
     <plurals name="projectSummaryWorking">
         <item quantity="other">%1$s 个正在工作</item>
     </plurals>
+    <string name="projectsAddressDiffers">应用在此项目的文件夹中发现了与已保存地址不同的地址。</string>
+    <string name="projectsAddressKept">在你应用此更改之前，项目保留已保存的地址。</string>
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 个任务现在改为在本地构建，不创建拉取请求。</item>
     </plurals>
