@@ -1037,6 +1037,10 @@ export const SECRET_DEVICE_WORDS = {
     `${label} stays paired. The system will ask you to confirm.`,
   ],
   cancelled: "The switch was turned off before this device was confirmed.",
+  /** Why a code card an earlier run of Infinitary raised comes down as Secrets starts. */
+  restarted:
+    // i18n-exempt: the card's withdrawal record, which the first mate reads and no window shows
+    "Infinitary restarted before this device was confirmed. Turn on Approves secret uses on its row in Settings, Devices to ask it again.",
 } as const;
 
 /** What a Mac that approves Secrets uses for another computer says in its own window. */
@@ -1273,6 +1277,8 @@ export function secretsNamedWords(names: readonly string[]): string {
 export const SECRET_ROW_FIELD = "inf-secret-allow-";
 /** The id every use card starts with (`UseCards` in src/core/secrets/useCards.ts). */
 export const SECRET_USE_CARD = "card-secrets-use-";
+/** The id every code card for setting up an approving device starts with, then its device (`SecretEnrollments`). */
+export const SECRET_ENROLL_CARD = "card-secrets-enroll-";
 export const SECRET_ROW_VALUE = "allow";
 export function secretRowField(request: string): string {
   return `${SECRET_ROW_FIELD}${request}`;
