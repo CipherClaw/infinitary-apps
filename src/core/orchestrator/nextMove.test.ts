@@ -22,6 +22,7 @@ import {
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
+import { TIMELINE_CAP } from "../tasks/timelineCompaction";
 import { STALL_WAKE_MS } from "./idleLadder";
 import { nextMoveCardId, nextMoveCardTitle } from "./nextMove";
 
@@ -160,6 +161,51 @@ describe("the next-move check (INF-3846 piece 2)", () => {
     for (const later of [30, 120, 600]) await h.at(minutes(later));
     expect(h.card(part.id)).toBeUndefined();
     expect(h.told(part.id)).toHaveLength(1);
+  });
+
+  /**
+   * #1110: a long task's reports, which timeline compaction never folds,
+   * past the cap, so every other line is folded in the write that adds it.
+   */
+  function longTask(h: ReturnType<typeof harness>, id: string, title: string) {
+    seedTask(h.tasks, { id, title, status: "idle", createdAt: h.start });
+    for (let index = 0; index <= TIMELINE_CAP; index += 1)
+      h.tasks.turns.recordReport(id, {
+        text: `Still watching the nightly run: pass ${index + 1} is green.`,
+      });
+  }
+
+  // #1110: the card came back every minute after Leave it once the task's
+  // timeline passed the cap, because compaction folded its raised line.
+  it("does not bring the card back after Leave it on started work whose timeline is past the compaction cap", async () => {
+    const h = harness();
+    longTask(h, "long", "Watch the nightly build");
+    h.supervisor.hostOps.moveToBacklog("long", { actor: "firstmate", via: "tool", decision: null });
+    await settle();
+    await h.at(STALL_WAKE_MS);
+    await h.at(STALL_WAKE_MS + minutes(1));
+    expect(h.card("long")).toBeDefined();
+    h.supervisor.cardActions.act(nextMoveCardId("long"), "leave");
+    await settle();
+    for (let minute = 2; minute <= 30; minute += 1) await h.at(STALL_WAKE_MS + minutes(minute));
+    expect(h.card("long")).toBeUndefined();
+    expect(h.sorts.filter((row) => row.taskId === "long").map((row) => row.rule)).toEqual([
+      "next-move-wake",
+      "next-move-card",
+    ]);
+  });
+
+  // #1110: past the cap, compaction folded the captain's own move to the
+  // backlog, so their stop read as none and the wake and card came.
+  it("keeps the captain's own move to the backlog as their stop on started work whose timeline is past the compaction cap", async () => {
+    const h = harness();
+    longTask(h, "parked", "Watch the nightly build");
+    h.supervisor.hostOps.moveToBacklog("parked", { actor: "captain", via: "tool", decision: null });
+    await settle();
+    for (const later of [10, 11, 30, 120]) await h.at(minutes(later));
+    expect(h.tasks.starts.stoppedByCaptain(h.tasks.get("parked") as TaskRecord)).toBe(true);
+    expect(h.told("parked")).toEqual([]);
+    expect(h.card("parked")).toBeUndefined();
   });
 
   it("counts a part as begun when started work waits on it", async () => {

@@ -13,8 +13,9 @@ export { hasQueryIndex, indexedBy };
 
 import { UNFILED_CHAIN, UNRESOLVED_SEND } from "./taskDeliveryStore";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
-import { ORIGIN_EVENT, STOP_LINE } from "./taskEventStore";
+import { ORIGIN_EVENT } from "./taskEventStore";
 import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
+import { STOP_LINE } from "./taskStopLine";
 
 /**
  * The tables optional query indexes span, paired with the column whose pages
