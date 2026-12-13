@@ -557,7 +557,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `cards-edges` | `testCardRowEdges` | `CardsEdgesJourney` |
 | `cards-swipe` | `testCardsSwipeToDecide` | Phase 3 |
 | `cards-place` | `testThreadKeepsItsPlace` | `CardsPlaceJourney` |
-| `cards-notes` | `testCardNotes` | Phase 1, pending INF-11845 |
+| `cards-notes` | `testCardNotes` | `CardsNotesJourney` |
 | `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
 | `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
 | `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |
