@@ -124,7 +124,24 @@ export function fmEventsFromPiEvent(event: unknown, taskId: string, provider?: s
     }
     case "auto_retry_start": {
       const attempt = Number(typed.attempt);
+      // Pi numbers a run of retries from 1 and sends one auto_retry_end for
+      // the whole run, naming its last attempt. A later attempt starting is
+      // the earlier one's failure, so it ends that attempt's call here, or the
+      // call would stay open for the rest of the turn.
+      const earlier: FmEvent[] =
+        attempt > 1
+          ? [
+              {
+                type: "tool_end",
+                taskId,
+                callId: `${taskId}:retry:${attempt - 1}`,
+                toolName: RETRY_TOOL,
+                isError: true,
+              },
+            ]
+          : [];
       return [
+        ...earlier,
         { type: "tool_start", taskId, callId: `${taskId}:retry:${attempt}`, toolName: RETRY_TOOL },
       ];
     }
