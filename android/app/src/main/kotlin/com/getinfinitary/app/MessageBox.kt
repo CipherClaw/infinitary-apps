@@ -114,7 +114,9 @@ private const val READING_MS = 15_000L
  * Conversation").
  *
  * `short` is a phone on its side with the keyboard up, which leaves about two lines of room: the box drops its last rounds
- * and the update controls and grows to two lines at most.
+ * and the update controls and grows to two lines at most. `aside` is the box stepped aside for a card's field, still
+ * composed so its sending state stays; it then answers to `message-box-aside`, as the iPhone's composer answers to
+ * `phone-composer-aside`, so a reading of the message box never finds it undrawn.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -123,6 +125,7 @@ fun MessageBox(
     openConversation: () -> Unit,
     pastCard: String? = null,
     short: Boolean = false,
+    aside: Boolean = false,
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -304,7 +307,7 @@ fun MessageBox(
         }
         Column(
             Modifier.fillMaxWidth().floating(haze, RoundedCornerShape(24.dp), palette, frosted, over).padding(PhoneTheme.space2)
-                .testTag("message-box"),
+                .testTag(if (aside) "message-box-aside" else "message-box"),
         ) {
             if (photos.isNotEmpty()) {
                 PhotoChips(photos, "photo-chip") { photos.remove(it) }
