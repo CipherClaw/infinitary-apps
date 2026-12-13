@@ -8,8 +8,8 @@ import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
- * What a part reading a card's body needs (`cards-reads`): the shown card's body, read as the iPhone reads its
- * `card-body` web view.
+ * What the parts reading a card's body share (`cards-reads` and the keyboard parts): the shown card's body, read as the
+ * iPhone reads its `card-body` web view.
  *
  * The body's tag stays inside Compose: the WebView it wraps reports itself to UiAutomator by its class alone, under the
  * card's page, with the page's own elements beside it. So the shown body is the WebView inside the shown card's page.

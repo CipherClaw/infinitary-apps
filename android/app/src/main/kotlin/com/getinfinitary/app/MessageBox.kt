@@ -112,6 +112,9 @@ private const val READING_MS = 15_000L
  * minute after the computer names the newest message, a revert icon beside it takes it back, and a long press on it
  * (or the context-menu key) offers Revert and Edit, whose send replaces it (docs/android.md, "The message box and the
  * Conversation").
+ *
+ * `short` is a phone on its side with the keyboard up, which leaves about two lines of room: the box drops its last rounds
+ * and the update controls and grows to two lines at most.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -119,6 +122,7 @@ fun MessageBox(
     session: PhoneSession, draft: MessageDraft, focus: String?, hint: () -> Map<String, String>, haze: HazeState, frosted: Boolean, over: OverScene?,
     openConversation: () -> Unit,
     pastCard: String? = null,
+    short: Boolean = false,
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -282,7 +286,7 @@ fun MessageBox(
         Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space2),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        LastRounds(turn, sending, busy, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
+        if (!short) LastRounds(turn, sending, busy, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
         // The Mac's mark on a recalled draft: an Edit put the newest message's words back, and the next send replaces it;
         // the cross drops the mark and keeps the words, so the next send goes as a new message.
         if (replaces != null) {
@@ -321,7 +325,7 @@ fun MessageBox(
                     BasicTextField(
                         state = field,
                         textStyle = PhoneFonts.body.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-                        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 6),
+                        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = if (short) 2 else 6),
                         // A computer that lets the phone only read takes words alone, so there a copied picture offers no Paste.
                         modifier = (if (canChange) Modifier.contentReceiver { takePictures(it) } else Modifier)
                             .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").onPreviewKeyEvent { event ->
@@ -346,7 +350,7 @@ fun MessageBox(
         }
         line?.let { Text(it, style = PhoneFonts.caption, color = if (problem != null) palette.warning else palette.secondary, modifier = Modifier.testTag("message-line")) }
         // The computer's own update, while the versions differ or it moves on (docs/android.md, "Updating the computer").
-        if (!session.isSample) HomeUpdateControls(session)
+        if (!session.isSample && !short) HomeUpdateControls(session)
     }
 }
 
