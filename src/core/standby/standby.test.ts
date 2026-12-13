@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   appendFileSync,
   chmodSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   type PathLike,
@@ -860,6 +861,119 @@ describe("a full copy's files in packs", () => {
     const restarted = new StandbyKeeper({ workDir: there.workDir, log: () => {} });
     expect(await restarted.answer(STANDBY_LACKS_ORDER, [{ files }])).toEqual({ lacks: [0] });
     expect(existsSync(blob)).toBe(false);
+  });
+});
+
+describe("a full copy of a database larger than one read holds", () => {
+  // INF-13021: a home's firstmate.db of 3.4 GB failed every full copy with
+  // "Out of memory": SQLite holds no database over 2 GiB in one allocation,
+  // and Node reads no file over 2 GiB whole (docs/devices.md, "A full copy").
+  afterEach(() => vi.restoreAllMocks());
+
+  it("a database SQLite refuses to hold whole in memory still reaches the copy, in one full copy", async () => {
+    // SQLite refuses only past 2 GiB, more than a test writes on every change,
+    // so here it refuses every database, with the error it gave the home.
+    vi.spyOn(Database.prototype, "serialize").mockImplementation(() => {
+      throw new Error("Out of memory");
+    });
+    const at = home();
+    at.knowledge
+      .prepare("INSERT INTO notes (text) VALUES (?)")
+      .run("the captain keeps a copy on the Mac mini");
+    seedTask(at.tasks, { id: "task-1", title: "Task 1", status: "queued" });
+    const one = computer("one");
+    const { s, state } = stream(at, [one]);
+    s.start();
+    s.name("one", true);
+    await until(() => state("one")?.state === "in-sync", "in sync");
+    expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
+    expect(one.asks.filter((ask) => ask === STANDBY_FULL_ORDER)).toHaveLength(1);
+  });
+
+  it("a database copied over many turns reaches the copy as of the change its full copy names, though the home saves meanwhile", async () => {
+    const at = home();
+    const note = at.knowledge.prepare("INSERT INTO notes (text) VALUES (?)");
+    // About 16 MB, so its copy takes several of the home's turns.
+    at.knowledge.transaction(() => {
+      for (let index = 0; index < 4_000; index++)
+        note.run(
+          `Note ${index}: ${"what the captain told the first mate about the project. ".repeat(70)}`,
+        );
+    })();
+    const pages = Number(at.knowledge.pragma("page_count", { simple: true }));
+    const pageSize = Number(at.knowledge.pragma("page_size", { simple: true }));
+    expect(pages * pageSize).toBeGreaterThan(3 * 4 * 1024 * 1024);
+    const meanwhile = "saved while the full copy was taken";
+    let saving = false;
+    let saved = 0;
+    const save = () => {
+      if (!saving) return;
+      note.run(meanwhile);
+      saved += 1;
+      setImmediate(save);
+    };
+    // From the turn the full copy starts copying a database until the copy is asked what it lacks.
+    const backup = Database.prototype.backup;
+    vi.spyOn(Database.prototype, "backup").mockImplementation(function (
+      this: Database.Database,
+      ...args: Parameters<Database.Database["backup"]>
+    ) {
+      if (!saving && saved === 0) {
+        saving = true;
+        setImmediate(save);
+      }
+      return backup.apply(this, args);
+    });
+    const one = computer("one");
+    let asFullCopy: { integrity: unknown; notes: number; meanwhile: number } | null = null;
+    one.onOrder = (channel) => {
+      if (channel === STANDBY_LACKS_ORDER) saving = false;
+      if (channel !== STANDBY_APPLY_ORDER || asFullCopy) return;
+      // The copy as its full copy left it, before the first change after it.
+      const read = join(scratchDir("infinitary-standby-full-read-"), "knowledge.db");
+      copyFileSync(join(copyOf(one), "knowledge", "knowledge.db"), read);
+      const db = new Database(read, { readonly: true });
+      try {
+        const count = (where: string, value: string) =>
+          db.prepare(`SELECT count(*) FROM notes WHERE ${where}`).pluck().get(value) as number;
+        asFullCopy = {
+          integrity: db.pragma("integrity_check", { simple: true }),
+          notes: count("text LIKE ?", "Note %"),
+          meanwhile: count("text = ?", meanwhile),
+        };
+      } finally {
+        db.close();
+      }
+    };
+    const { s, state } = stream(at, [one]);
+    s.start();
+    s.name("one", true);
+    await until(() => asFullCopy !== null && state("one")?.state === "in-sync", "in sync");
+    expect(saved).toBeGreaterThan(1);
+    expect(asFullCopy).toEqual({ integrity: "ok", notes: 4_000, meanwhile: 0 });
+    expect(one.asks.filter((ask) => ask === STANDBY_FULL_ORDER)).toHaveLength(1);
+    expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
+  });
+
+  it("a blob larger than Node reads whole is kept once its last piece arrives", async () => {
+    const there = computer("one");
+    // 2 GiB and one page; the pieces between the first and the last are
+    // zeros the file never stores, so the test writes almost nothing to disk.
+    const size = 2 ** 31 + 4096;
+    const first = Buffer.from("SQLite format 3\0");
+    const last = Buffer.alloc(4096, 7);
+    const hash = createHash("sha256").update(first);
+    const zeros = Buffer.alloc(64 * 1024 * 1024);
+    for (let at = first.length; at < size - last.length; at += zeros.length)
+      hash.update(zeros.subarray(0, Math.min(zeros.length, size - last.length - at)));
+    const sha256 = hash.update(last).digest("hex");
+    const piece = async (offset: number, data: Buffer) =>
+      there.keeper.answer(STANDBY_PACK_ORDER, [
+        { piece: { sha256, size, offset }, ...(await packBytes(data)) },
+      ]);
+    expect(await piece(0, first)).toEqual({ kept: 0 });
+    expect(await piece(size - last.length, last)).toEqual({ kept: 1 });
+    expect(statSync(join(there.workDir, STANDBY_DIR, "blobs", sha256)).size).toBe(size);
   });
 });
 

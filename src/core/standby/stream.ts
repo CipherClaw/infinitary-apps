@@ -52,6 +52,7 @@ import { type CopyFile, CopySender } from "./copyPacks";
 import { packPages } from "./keeper";
 import { Endings, type Known, knownFile } from "./known";
 import { STANDBYS_FILE, type Standbys, standbysSchema } from "./named";
+import { copyPinned, pinRead } from "./pinnedCopy";
 import { readWal, type WalPlace } from "./wal";
 
 /** A database of the record whose changes cross as pages: its place in the record and its writer here. */
@@ -1453,10 +1454,10 @@ export class StandbyStream {
   }
 
   /**
-   * One full copy: in one turn, every log read to its end and each database
-   * taken whole as of that change; then every file of the record. Only what
-   * the copy lacks crosses, in packs (`CopySender`); it is put in place at
-   * once, as of that change.
+   * One full copy: in one turn, every log read to its end and each database's
+   * read pinned as of that change, each copied from that read in the turns
+   * after; then every file of the record. Only what the copy lacks crosses,
+   * in packs (`CopySender`); it is put in place at once, as of that change.
    */
   private async fullCopy(follower: Follower): Promise<void> {
     this.setPhase(follower, "copying");
@@ -1469,25 +1470,26 @@ export class StandbyStream {
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     try {
-      // One turn: nothing writes between the logs' end and each database taken whole.
+      // One turn: nothing writes between the logs' end and each database's read pinned.
       this.flush();
       const seq = this.seq;
       const stream = this.stream;
       const at = this.now();
       const taken: { path: string; abs: string }[] = [];
-      for (const db of this.host.pagesDatabases()) {
-        const abs = this.abs(db.path);
-        if (!existsSync(abs)) continue;
-        const reader = new Database(abs, { readonly: true, fileMustExist: true });
-        let whole: Buffer;
-        try {
-          whole = reader.serialize();
-        } finally {
-          reader.close();
+      const pinned: { path: string; reader: Database.Database }[] = [];
+      try {
+        for (const db of this.host.pagesDatabases()) {
+          const abs = this.abs(db.path);
+          if (!existsSync(abs)) continue;
+          pinned.push({ path: db.path, reader: pinRead(abs) });
         }
-        const to = join(dir, `${taken.length}.db`);
-        writeFileSync(to, whole, { mode: 0o600 });
-        taken.push({ path: db.path, abs: to });
+        for (const each of pinned) {
+          const to = join(dir, `${taken.length}.db`);
+          await copyPinned(each.reader, to);
+          taken.push({ path: each.path, abs: to });
+        }
+      } finally {
+        for (const each of pinned) each.reader.close();
       }
       const listed = (
         await listRecordInTurns(this.host.userData, this.host.claudeDir, this.walkOptions())
