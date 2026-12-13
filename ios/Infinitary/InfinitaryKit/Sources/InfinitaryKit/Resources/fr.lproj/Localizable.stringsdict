@@ -3459,6 +3459,24 @@
       <string>Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les %1$ld minutes.</string>
     </dict>
   </dict>
+  <key>settingsDecisionsAnswerTagsFit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld étiquette correspond</string>
+      <key>many</key>
+      <string>%1$ld étiquettes correspondent</string>
+      <key>other</key>
+      <string>%1$ld étiquettes correspondent</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -10,6 +10,7 @@ import { z } from "zod";
 import {
   DECISION_CHECKS,
   DECISION_GEMINI,
+  DECISION_LAST_USE,
   DECISION_PROVIDERS,
   decisionsFor,
 } from "./cardCompatibility";
@@ -158,4 +159,60 @@ it("answers a view from before gemini-decision-model with the Gemini pick as aut
   expect(
     decisionsFor("inf:settings:decisions", jevOnly, [DECISION_PROVIDERS, DECISION_CHECKS]),
   ).toBe(jevOnly);
+});
+
+// Intent: #683 - a last answer now names its use and every answer, and a view
+// from before `decision-last-use` reads the last answer strictly, so it gets
+// the fields it knows, and a current view gets the whole answer.
+it("answers a view from before decision-last-use with the last answer it reads", () => {
+  const last = {
+    value: "fails",
+    tokens: 612,
+    at: Date.parse("2026-12-12T16:09:00.000Z"),
+    use: "card-reader",
+    answers: [
+      { question: "clear-sentences", value: "fails" },
+      { question: "effect-stated", value: "passes" },
+    ],
+  };
+  const answered: DecisionsView = {
+    ...go,
+    providers: go.providers?.map((row) => ({ ...row, last })),
+    natives: [
+      {
+        id: "jev",
+        name: "Jev",
+        vendor: "TypeSafe",
+        keysUrl: "https://console.typesafe.ai/keys",
+        state: "ready",
+        keyStored: true,
+        consented: true,
+        last,
+      },
+    ],
+  };
+  /** The last answer as a view before `decision-last-use` read it, strictly. */
+  const lastBefore = z
+    .strictObject({ value: z.string(), tokens: z.number().int(), at: z.number() })
+    .nullable();
+  const beforeLastUse = decisionsViewSchema.extend({
+    providers: z.array(decisionProviderViewSchema.extend({ last: lastBefore })).optional(),
+    natives: z.array(decisionsViewSchema.shape.natives.element.extend({ last: lastBefore })),
+  });
+  const older = decisionsFor("inf:settings:decisions", answered, [
+    DECISION_PROVIDERS,
+    DECISION_CHECKS,
+    DECISION_GEMINI,
+  ]) as DecisionsView;
+  expect(beforeLastUse.safeParse(older).success).toBe(true);
+  expect(older.natives[0]?.last).toEqual({ value: "fails", tokens: 612, at: last.at });
+  expect(older.providers?.[0]?.last).toEqual({ value: "fails", tokens: 612, at: last.at });
+  expect(
+    decisionsFor("inf:settings:decisions", answered, [
+      DECISION_PROVIDERS,
+      DECISION_CHECKS,
+      DECISION_GEMINI,
+      DECISION_LAST_USE,
+    ]),
+  ).toBe(answered);
 });

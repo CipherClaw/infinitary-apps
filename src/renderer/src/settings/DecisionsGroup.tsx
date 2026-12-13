@@ -1,3 +1,4 @@
+import { decisionLastAnswerLine } from "@shared/decisionAnswerWords";
 import type {
   DecisionConsentText,
   DecisionModelId,
@@ -267,6 +268,15 @@ export function DecisionsGroup({
         ? "ok"
         : "ring";
   const last = providerReady ? pickRow?.last : activeNative?.native?.last;
+  const lastUse = last?.use;
+  const lastLine = last
+    ? decisionLastAnswerLine(
+        last,
+        lastUse
+          ? (wordsOf(lastUse)?.name() ?? decisions.uses?.find((use) => use.id === lastUse)?.name)
+          : undefined,
+      )
+    : null;
 
   const switchUse = (use: DecisionUseView, on: boolean) => {
     if (use.kind === "always-on") return;
@@ -405,7 +415,7 @@ export function DecisionsGroup({
         line={line}
         tone={tone}
         danger={Boolean(rejected)}
-        last={last}
+        lastLine={lastLine}
         items={menu}
       />
       {picking && (
@@ -647,16 +657,17 @@ function DecisionAnswerer({
   line,
   tone,
   danger,
-  last,
+  lastLine,
   items,
 }: {
   line: string;
   tone: StatusDotTone;
   danger: boolean;
-  last: { value: string; tokens: number } | null | undefined;
+  lastLine: string | null;
   items: RowMenuItem[];
 }) {
   const lineFit = useOverflowTitle(line);
+  const lastFit = useOverflowTitle(lastLine ?? undefined);
   return (
     <div
       data-decision-row="answerer"
@@ -695,16 +706,27 @@ function DecisionAnswerer({
       >
         {line}
       </span>
-      {last && (
+      {lastLine && (
+        // It names the use and its answers, so it may outgrow a narrow
+        // window: it takes at most 60% of the row and is cut, whole in its
+        // tooltip, rather than pushing the answerer line out.
         <span
+          ref={lastFit.ref}
+          data-decision-last-answer
+          title={lastFit.title}
           style={{
-            flexShrink: 0,
+            flex: "0 1 auto",
+            minWidth: 0,
+            maxWidth: "60%",
             fontFamily: "var(--font-mono)",
             fontSize: "var(--text-xs)",
             color: "var(--fg-3)",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
           }}
         >
-          {m.settingsDecisionsLastAnswer({ value: last.value, tokens: String(last.tokens) })}
+          {lastLine}
         </span>
       )}
       <RowMenu label={m.settingsDecisionsActions()} items={items} size={24} />
