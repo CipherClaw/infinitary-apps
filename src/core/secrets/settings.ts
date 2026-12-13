@@ -25,6 +25,7 @@ import {
   type SecretKeepInput,
   type SecretRehearsal,
   type SecretRehearsalInput,
+  type SecretsDesktop,
   type SecretsInstall,
   type SecretsView,
   type SecretUseAnswer,
@@ -112,6 +113,8 @@ export type SecretsSettingsOptions = {
   keyringPassword?: KeyringPassword;
   /** Whether the store's prompt has a screen to show on now (`HostCapabilities["secrets"].screen`). */
   screen?: () => Promise<boolean>;
+  /** Why this computer's own desktop cannot confirm the person (`HostCapabilities["secrets"].desktop`). */
+  desktop?: () => Promise<SecretsDesktop | undefined>;
   recovery?: HostSecretsRecovery;
   /** The host's private clipboard writer; absent, no row offers Copy value. */
   clipboard?: SecretClipboard;
@@ -535,6 +538,11 @@ export class SecretsSettings {
     // What the store lacks before Secrets can keep anything (`ProtectedSecrets.setup`).
     const setup = await owner.protected.setup(availability);
     const allows = await secretAllowsWhere(owner.protected);
+    // Only the crew-off notice on a package install names its way out by it.
+    const desktop =
+      this.options.install === "package" && secretsCrewOff({ availability, allows })
+        ? await this.options.desktop?.().catch(() => undefined)
+        : undefined;
     const removalMac =
       allows === "elsewhere" && (!fromAnotherWindow() || askingViewLists(SIGNED_SECRET_REMOVALS))
         ? this.authorityChanges.removalMac(authority?.devices)?.label
@@ -609,6 +617,7 @@ export class SecretsSettings {
       allows,
       ...(removalMac ? { removalMac } : {}),
       ...(this.options.install ? { install: this.options.install } : {}),
+      ...(desktop ? { desktop } : {}),
       ...(setup ? { setup } : {}),
       ...((await keyringPasswordHere(this.options.keyringPassword, availability, setup))
         ? { keyringPassword: true }
