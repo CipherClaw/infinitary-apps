@@ -10,8 +10,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// Integration budget (docs/test-cohorts.md): real git, the slowest case under a second.
-vi.setConfig({ testTimeout: 5_000 });
+// Integration budget (docs/test-cohorts.md): real git, the merge card walk's case 1.4 s on a Mac.
+vi.setConfig({ testTimeout: 10_000 });
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync("git", ["-C", cwd, ...args], { stdio: "pipe" })
