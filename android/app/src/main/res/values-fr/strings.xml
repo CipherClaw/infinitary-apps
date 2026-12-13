@@ -1980,9 +1980,13 @@
     <string name="devicesMoveDestinationSsh">%1$s utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.</string>
     <string name="devicesMoveGiveAddress">Indiquer une autre adresse</string>
     <string name="devicesMoveGivenAddressReached">%2$s a répondu à l’adresse %1$s. Après le transfert, vos appareils essaieront cette adresse en premier.</string>
+    <string name="devicesMoveListed">Liste des fichiers de la fiche de votre second à copier sur %1$s : %2$s trouvés pour l’instant.</string>
+    <string name="devicesMoveListing">Liste des fichiers de la fiche de votre second à copier sur %1$s.</string>
     <string name="devicesMoveLookOff">Votre second ne peut pas chercher d’espace tant que la procédure Computer cleanup est désactivée. Activez-la d’abord dans Réglages, Procédures.</string>
     <string name="devicesMoveLookRoom">%1$s a maintenant la place pour le déplacement.</string>
     <string name="devicesMoveLookStarted">Votre second commence un examen sur %1$s. Sa carte listera ce qui peut partir.</string>
+    <string name="devicesMoveProject">Préparation et envoi de votre projet vers %1$s.</string>
+    <string name="devicesMoveProjects">Préparation et envoi du projet %3$s sur %2$s vers %1$s.</string>
     <string name="devicesMoveReachAt">À %1$s : %2$s.</string>
     <string name="devicesMoveReachDeviceNone">%2$s n’a pu joindre %1$s à aucune des adresses qu’il donnerait à vos appareils, et risque de ne pas joindre votre second là-bas après le déplacement. Déplacer maintenant reste possible.</string>
     <string name="devicesMoveReachDevices">%2$s ont joint %1$s, et pourront joindre votre second là-bas après le déplacement.</string>
@@ -2000,6 +2004,8 @@
     <string name="devicesMoveSpace">%1$s a %2$s d’espace libre et le déplacement demande environ %3$s. Libérez d’abord environ %4$s sur cet ordinateur.</string>
     <string name="devicesMoveSpaceHere">%1$s a %2$s d’espace libre et a besoin d’environ %3$s pour préparer le déplacement. Libérez d’abord environ %4$s sur %1$s.</string>
     <string name="devicesMoveStoppedAnswering">%1$s a cessé de répondre pendant qu’Infinitary le vérifiait. Réessayez dans un instant.</string>
+    <string name="devicesMoveTask">Une tâche démarrée passe d’abord sur %1$s.</string>
+    <string name="devicesMoveTasks">Les tâches démarrées passent d’abord sur %1$s : %2$s sur %3$s déplacées pour l’instant.</string>
     <string name="devicesMoveWaitingInCopy">%1$s est hors de portée, la copie l’attend donc. Elle reprend là où elle s’est arrêtée dès que %1$s est de retour.</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>

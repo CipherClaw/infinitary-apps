@@ -522,7 +522,7 @@ export const homeMoveProgressSchema = z.object({
   deviceId: z.string().min(1).max(64),
   name: z.string().min(1).max(160),
   stage: z.enum(["tasks", "copying", "stopping", "arriving", "moved", "failed", "cancelled"]),
-  /** Bytes or tasks done of the stage's total, when it counts any. */
+  /** Bytes of the record's copy crossed of its total, on a step of the copy; any other count is in `text`. */
   done: z.number().int().nonnegative().optional(),
   total: z.number().int().nonnegative().optional(),
   text: z.string().min(1).max(HOME_MOVE_TEXT_MAX),

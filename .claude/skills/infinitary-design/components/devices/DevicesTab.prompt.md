@@ -367,7 +367,8 @@ Where they cannot, the note says why they stay (an older Infinitary there, no ke
 A refused confirmation starts no move: the aside stays as it was and says "You did not confirm on this computer, so your first mate stays here.
 Press Move now to try again." in `--warn` above the actions.
 Once moving, the aside says each step as one `role="status"` line and offers a ghost "Cancel the move" until the first mate stops for the last copy.
-The first line, "Moving your first mate to Mac mini.", stands from the moment the move is accepted, so Move now never shows again while nothing has crossed yet; later lines say each step ("Copying your first mate's record to Mac mini.", with a mono count when it counts).
+The first line, "Moving your first mate to Mac mini.", stands from the moment the move is accepted, so Move now never shows again while nothing has crossed yet; later lines say what the move does now, never a step already done: "Moving started tasks to Mac mini first: 2 of 3 moved so far.", "Packing and sending project 3 of 22 to Mac mini.", "Listing the files of your first mate's record to copy to Mac mini: 1,204,311 found so far." and "Copying your first mate's record to Mac mini." with a mono percentage beside it.
+A count that is not the copy's stays in the line's words, so it never reads as a step number.
 When Mac mini goes out of reach before the first mate stopped, the move waits rather than failing: the step line says "Mac mini is out of reach, so the copy waits for it.
 It carries on where it stopped once Mac mini is back.", keeping the count where the copy stood, and Cancel the move stays.
 A move that fails or is cancelled says why in the same line, with "Not now" to close the aside.

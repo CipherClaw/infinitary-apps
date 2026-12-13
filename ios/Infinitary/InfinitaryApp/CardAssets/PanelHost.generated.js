@@ -59099,6 +59099,71 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} answered at ${address}. Your devices will try this address first after the move.`;
   }
+  function devicesMoveListed(input2) {
+    const computer = input2.computer;
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري سرد ملفات سجل نائب القبطان لنسخها إلى ${computer}: عُثر على ${count} حتى الآن.`;
+      case "de":
+        return `Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf ${computer} zu kopieren: bisher ${count} gefunden.`;
+      case "es":
+        return `Listando los archivos del registro de tu primer oficial para copiarlos a ${computer}: ${count} encontrados hasta ahora.`;
+      case "fr":
+        return `Liste des fichiers de la fiche de votre second à copier sur ${computer} : ${count} trouvés pour l’instant.`;
+      case "ja":
+        return `${computer} へコピーするため、一等航海士の記録のファイルを一覧にしています。これまでに ${count} 件見つかりました。`;
+      case "ko":
+        return `${computer}에 복사할 일등항해사의 기록 파일 목록을 만드는 중이에요. 지금까지 ${count}개를 찾았어요.`;
+      case "pt-BR":
+        return `Listando os arquivos do registro do seu imediato para copiar para ${computer}: ${count} encontrados até agora.`;
+      case "ru":
+        return `Составляется список файлов журнала вашего старпома для копирования на компьютер ${computer}: пока найдено ${count}.`;
+      case "vi":
+        return `Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang ${computer}: đến giờ đã tìm thấy ${count}.`;
+      case "zh-Hans":
+        return `正在列出你的大副的记录中的文件，以复制到 ${computer}：目前已找到 ${count} 个。`;
+      case "zh-Hant":
+        return `正在列出你的大副的紀錄中的檔案，以複製到 ${computer}：目前已找到 ${count} 個。`;
+      case "en-XA":
+        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƒîŕšţ ɱáţé'š ŕéçöŕð ţö çöþý ţö ${computer}: ${count} ƒöûñð šö ƒáŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listing the files of your first mate's record to copy to ‬${computer}‮: ‬${count}‮ found so far.‬`;
+    }
+    return `Listing the files of your first mate's record to copy to ${computer}: ${count} found so far.`;
+  }
+  function devicesMoveListing(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري سرد ملفات سجل نائب القبطان لنسخها إلى ${computer}.`;
+      case "de":
+        return `Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf ${computer} zu kopieren.`;
+      case "es":
+        return `Listando los archivos del registro de tu primer oficial para copiarlos a ${computer}.`;
+      case "fr":
+        return `Liste des fichiers de la fiche de votre second à copier sur ${computer}.`;
+      case "ja":
+        return `${computer} へコピーするため、一等航海士の記録のファイルを一覧にしています。`;
+      case "ko":
+        return `${computer}에 복사할 일등항해사의 기록 파일 목록을 만드는 중이에요.`;
+      case "pt-BR":
+        return `Listando os arquivos do registro do seu imediato para copiar para ${computer}.`;
+      case "ru":
+        return `Составляется список файлов журнала вашего старпома для копирования на компьютер ${computer}.`;
+      case "vi":
+        return `Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang ${computer}.`;
+      case "zh-Hans":
+        return `正在列出你的大副的记录中的文件，以复制到 ${computer}。`;
+      case "zh-Hant":
+        return `正在列出你的大副的紀錄中的檔案，以複製到 ${computer}。`;
+      case "en-XA":
+        return `[Ļîšţîñĝ ţĥé ƒîļéš öƒ ýöûŕ ƒîŕšţ ɱáţé'š ŕéçöŕð ţö çöþý ţö ${computer}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Listing the files of your first mate's record to copy to ‬${computer}‮.‬`;
+    }
+    return `Listing the files of your first mate's record to copy to ${computer}.`;
+  }
   function devicesMoveLookOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -59193,6 +59258,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate is starting a look on ‬${computer}‮. Its card will list what can go.‬`;
     }
     return `Your first mate is starting a look on ${computer}. Its card will list what can go.`;
+  }
+  function devicesMoveProject(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري تجميع مشروعك وإرساله إلى ${computer}.`;
+      case "de":
+        return `Dein Projekt wird gepackt und an ${computer} gesendet.`;
+      case "es":
+        return `Empaquetando y enviando tu proyecto a ${computer}.`;
+      case "fr":
+        return `Préparation et envoi de votre projet vers ${computer}.`;
+      case "ja":
+        return `プロジェクトをまとめて ${computer} へ送っています。`;
+      case "ko":
+        return `프로젝트를 묶어 ${computer}에 보내는 중이에요.`;
+      case "pt-BR":
+        return `Empacotando e enviando seu projeto para ${computer}.`;
+      case "ru":
+        return `Ваш проект упаковывается и отправляется на компьютер ${computer}.`;
+      case "vi":
+        return `Đang đóng gói và gửi dự án của bạn sang ${computer}.`;
+      case "zh-Hans":
+        return `正在打包你的项目并发送到 ${computer}。`;
+      case "zh-Hant":
+        return `正在打包你的專案並傳送到 ${computer}。`;
+      case "en-XA":
+        return `[Þáçķîñĝ áñð šéñðîñĝ ýöûŕ þŕöĵéçţ ţö ${computer}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Packing and sending your project to ‬${computer}‮.‬`;
+    }
+    return `Packing and sending your project to ${computer}.`;
+  }
+  function devicesMoveProjects(input2) {
+    const computer = input2.computer;
+    const count = input2.count;
+    const index = input2.index;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري تجميع المشروع ${index} من ${count} وإرساله إلى ${computer}.`;
+      case "de":
+        return `Projekt ${index} von ${count} wird gepackt und an ${computer} gesendet.`;
+      case "es":
+        return `Empaquetando y enviando el proyecto ${index} de ${count} a ${computer}.`;
+      case "fr":
+        return `Préparation et envoi du projet ${index} sur ${count} vers ${computer}.`;
+      case "ja":
+        return `プロジェクト ${count} 件中 ${index} 件目をまとめて ${computer} へ送っています。`;
+      case "ko":
+        return `프로젝트 ${count}개 중 ${index}번째를 묶어 ${computer}에 보내는 중이에요.`;
+      case "pt-BR":
+        return `Empacotando e enviando o projeto ${index} de ${count} para ${computer}.`;
+      case "ru":
+        return `Проект ${index} из ${count} упаковывается и отправляется на компьютер ${computer}.`;
+      case "vi":
+        return `Đang đóng gói và gửi dự án thứ ${index} trong số ${count} sang ${computer}.`;
+      case "zh-Hans":
+        return `正在打包第 ${index} 个项目（共 ${count} 个）并发送到 ${computer}。`;
+      case "zh-Hant":
+        return `正在打包第 ${index} 個專案（共 ${count} 個）並傳送到 ${computer}。`;
+      case "en-XA":
+        return `[Þáçķîñĝ áñð šéñðîñĝ þŕöĵéçţ ${index} öƒ ${count} ţö ${computer}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Packing and sending project ‬${index}‮ of ‬${count}‮ to ‬${computer}‮.‬`;
+    }
+    return `Packing and sending project ${index} of ${count} to ${computer}.`;
   }
   function devicesMoveReachAt(input2) {
     const address = input2.address;
@@ -59746,6 +59877,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${computer}‮ stopped answering while Infinitary checked it. Try again in a moment.‬`;
     }
     return `${computer} stopped answering while Infinitary checked it. Try again in a moment.`;
+  }
+  function devicesMoveTask(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري أولًا نقل مهمة بدأت إلى ${computer}.`;
+      case "de":
+        return `Eine gestartete Aufgabe wird zuerst auf ${computer} verschoben.`;
+      case "es":
+        return `Moviendo primero una tarea iniciada a ${computer}.`;
+      case "fr":
+        return `Une tâche démarrée passe d’abord sur ${computer}.`;
+      case "ja":
+        return `開始済みのタスク 1 件を先に ${computer} へ移しています。`;
+      case "ko":
+        return `시작된 작업 1개를 먼저 ${computer}(으)로 옮기는 중이에요.`;
+      case "pt-BR":
+        return `Movendo primeiro uma tarefa iniciada para ${computer}.`;
+      case "ru":
+        return `Сначала одна запущенная задача переносится на компьютер ${computer}.`;
+      case "vi":
+        return `Đang chuyển trước một tác vụ đã khởi chạy sang ${computer}.`;
+      case "zh-Hans":
+        return `正在先把一个已开始的任务移到 ${computer}。`;
+      case "zh-Hant":
+        return `正在先把一項已開始的任務移到 ${computer}。`;
+      case "en-XA":
+        return `[Ṁöṽîñĝ öñé šţáŕţéð ţášķ ţö ${computer} ƒîŕšţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moving one started task to ‬${computer}‮ first.‬`;
+    }
+    return `Moving one started task to ${computer} first.`;
+  }
+  function devicesMoveTasks(input2) {
+    const computer = input2.computer;
+    const done = input2.done;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري أولًا نقل المهام التي بدأت إلى ${computer}: نُقل ${done} من ${total} حتى الآن.`;
+      case "de":
+        return `Gestartete Aufgaben werden zuerst auf ${computer} verschoben: bisher ${done} von ${total} verschoben.`;
+      case "es":
+        return `Moviendo primero las tareas iniciadas a ${computer}: ${done} de ${total} movidas hasta ahora.`;
+      case "fr":
+        return `Les tâches démarrées passent d’abord sur ${computer} : ${done} sur ${total} déplacées pour l’instant.`;
+      case "ja":
+        return `開始済みのタスクを先に ${computer} へ移しています。${total} 件中 ${done} 件が移動済みです。`;
+      case "ko":
+        return `시작된 작업을 먼저 ${computer}(으)로 옮기는 중이에요. 지금까지 ${total}개 중 ${done}개를 옮겼어요.`;
+      case "pt-BR":
+        return `Movendo primeiro as tarefas iniciadas para ${computer}: ${done} de ${total} movidas até agora.`;
+      case "ru":
+        return `Сначала запущенные задачи переносятся на компьютер ${computer}: пока перенесено ${done} из ${total}.`;
+      case "vi":
+        return `Đang chuyển trước các tác vụ đã khởi chạy sang ${computer}: đến giờ đã chuyển ${done} trong số ${total}.`;
+      case "zh-Hans":
+        return `正在先把已开始的任务移到 ${computer}：目前已移动 ${total} 个中的 ${done} 个。`;
+      case "zh-Hant":
+        return `正在先把已開始的任務移到 ${computer}：目前已移動 ${total} 項中的 ${done} 項。`;
+      case "en-XA":
+        return `[Ṁöṽîñĝ šţáŕţéð ţášķš ţö ${computer} ƒîŕšţ: ${done} öƒ ${total} ɱöṽéð šö ƒáŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moving started tasks to ‬${computer}‮ first: ‬${done}‮ of ‬${total}‮ moved so far.‬`;
+    }
+    return `Moving started tasks to ${computer} first: ${done} of ${total} moved so far.`;
   }
   function devicesMoveWaitingInCopy(input2) {
     const computer = input2.computer;
@@ -213288,9 +213485,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMoveDestinationSsh,
     devicesMoveGiveAddress,
     devicesMoveGivenAddressReached,
+    devicesMoveListed,
+    devicesMoveListing,
     devicesMoveLookOff,
     devicesMoveLookRoom,
     devicesMoveLookStarted,
+    devicesMoveProject,
+    devicesMoveProjects,
     devicesMoveReachAt,
     devicesMoveReachDeviceNone,
     devicesMoveReachDevices,
@@ -213308,6 +213509,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMoveSpace,
     devicesMoveSpaceHere,
     devicesMoveStoppedAnswering,
+    devicesMoveTask,
+    devicesMoveTasks,
     devicesMoveWaitingInCopy,
     devicesNearbyPort,
     devicesNearbyPortPlaceholder,
@@ -219377,9 +219580,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMoveDestinationSsh": ["computer"],
     "devicesMoveGiveAddress": [],
     "devicesMoveGivenAddressReached": ["address", "name"],
+    "devicesMoveListed": ["computer", "count"],
+    "devicesMoveListing": ["computer"],
     "devicesMoveLookOff": [],
     "devicesMoveLookRoom": ["computer"],
     "devicesMoveLookStarted": ["computer"],
+    "devicesMoveProject": ["computer"],
+    "devicesMoveProjects": ["computer", "count", "index"],
     "devicesMoveReachAt": ["address", "why"],
     "devicesMoveReachDeviceNone": ["computer", "device"],
     "devicesMoveReachDevices": ["computer", "devices"],
@@ -219397,6 +219604,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMoveSpace": ["computer", "free", "needs", "short"],
     "devicesMoveSpaceHere": ["computer", "free", "needs", "short"],
     "devicesMoveStoppedAnswering": ["computer"],
+    "devicesMoveTask": ["computer"],
+    "devicesMoveTasks": ["computer", "done", "total"],
     "devicesMoveWaitingInCopy": ["computer"],
     "devicesNearbyPort": [],
     "devicesNearbyPortPlaceholder": [],

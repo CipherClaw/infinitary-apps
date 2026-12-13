@@ -1908,9 +1908,13 @@
     <string name="devicesMoveDestinationSsh">%1$s uses SSH now. After the move, its existing tasks connect locally without that SSH connection.</string>
     <string name="devicesMoveGiveAddress">Give another address</string>
     <string name="devicesMoveGivenAddressReached">%2$s answered at %1$s. Your devices will try this address first after the move.</string>
+    <string name="devicesMoveListed">Listing the files of your first mate\'s record to copy to %1$s: %2$s found so far.</string>
+    <string name="devicesMoveListing">Listing the files of your first mate\'s record to copy to %1$s.</string>
     <string name="devicesMoveLookOff">Your first mate cannot look for space while the Computer cleanup runbook is off. Turn it on in Settings, Runbooks, first.</string>
     <string name="devicesMoveLookRoom">%1$s has room for the move now.</string>
     <string name="devicesMoveLookStarted">Your first mate is starting a look on %1$s. Its card will list what can go.</string>
+    <string name="devicesMoveProject">Packing and sending your project to %1$s.</string>
+    <string name="devicesMoveProjects">Packing and sending project %3$s of %2$s to %1$s.</string>
     <string name="devicesMoveReachAt">At %1$s: %2$s.</string>
     <string name="devicesMoveReachDeviceNone">%2$s could not reach %1$s at any address it would give your devices, so it may not reach your first mate there after the move. Move now still goes.</string>
     <string name="devicesMoveReachDevices">%2$s reached %1$s, so they can reach your first mate there after the move.</string>
@@ -1928,6 +1932,8 @@
     <string name="devicesMoveSpace">%1$s has %2$s free and the move needs about %3$s. Free about %4$s there first.</string>
     <string name="devicesMoveSpaceHere">%1$s has %2$s free and needs about %3$s to prepare the move. Free about %4$s on %1$s first.</string>
     <string name="devicesMoveStoppedAnswering">%1$s stopped answering while Infinitary checked it. Try again in a moment.</string>
+    <string name="devicesMoveTask">Moving one started task to %1$s first.</string>
+    <string name="devicesMoveTasks">Moving started tasks to %1$s first: %2$s of %3$s moved so far.</string>
     <string name="devicesMoveWaitingInCopy">%1$s is out of reach, so the copy waits for it. It carries on where it stopped once %1$s is back.</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
