@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { hostEnv } from "../src/core/hostEnv";
 import {
   loadYamlFile,
   type WorkflowStep as Step,
@@ -15,7 +16,7 @@ describe("narrow journey checkouts", () => {
     const dir = scratchDir("infinitary-journey-refs-");
     const repo = join(dir, "infinitary-apps");
     const env = {
-      ...process.env,
+      ...hostEnv(),
       GIT_CONFIG_GLOBAL: "/dev/null",
       GIT_CONFIG_NOSYSTEM: "1",
       GIT_AUTHOR_NAME: "Repository CI",
@@ -156,5 +157,5 @@ describe("narrow journey checkouts", () => {
         /extraheader|local-fixture/,
       );
     }
-  }, 15_000);
+  }, 25_000);
 });

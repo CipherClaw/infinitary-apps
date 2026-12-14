@@ -440,7 +440,10 @@ export function ciJobs(
 }
 
 export function isCheckout(step: { uses?: string; run?: string }): boolean {
-  return Boolean(step.uses?.startsWith("actions/checkout@")) || /\bgit init (-q|--quiet) \.\n/.test(step.run ?? "");
+  return (
+    Boolean(step.uses?.startsWith("actions/checkout@")) ||
+    /\bgit init (-q|--quiet) \.\n/.test(step.run ?? "")
+  );
 }
 
 /**
@@ -450,8 +453,12 @@ export function isCheckout(step: { uses?: string; run?: string }): boolean {
  * tests/workflow-hygiene.test.ts holds every checkout of main's check and a
  * release to them).
  */
-export function firstTry<S extends { id?: string; if?: string; uses?: string; run?: string }>(steps: S[]): S[] {
-  const checkouts = new Set(steps.flatMap((step) => step.id && isCheckout(step) ? [step.id] : []));
+export function firstTry<S extends { id?: string; if?: string; uses?: string; run?: string }>(
+  steps: S[],
+): S[] {
+  const checkouts = new Set(
+    steps.flatMap((step) => (step.id && isCheckout(step) ? [step.id] : [])),
+  );
   return steps.filter((step) => {
     const after = /^\$\{\{ !cancelled\(\) && steps\.([\w-]+)\.outcome == 'failure' \}\}$/.exec(
       step.if ?? "",
