@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Batches, type BatchHeld } from "../../src/core/batches/batches";
+import { Batches, type BatchesOptions, type BatchHeld } from "../../src/core/batches/batches";
 import {
   type Combined,
   type CombineInput,
@@ -24,13 +24,14 @@ import { openInMemoryDatabase } from "../../src/core/storage/db";
 import type { MergeWait } from "../../src/core/storage/taskRecordTypes";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { seedProject } from "../../src/core/workspace/seedProject";
-import type {
-  BatchChange,
-  BatchCredit,
-  BatchMember,
-  CreditPerson,
-  MergeWay,
-  MergeWays,
+import {
+  BATCH_BRANCH_PREFIX,
+  type BatchChange,
+  type BatchCredit,
+  type BatchMember,
+  type CreditPerson,
+  type MergeWay,
+  type MergeWays,
 } from "../../src/shared/batches";
 import type { Said } from "../../src/shared/i18n/said";
 
@@ -103,6 +104,24 @@ function told(region: string, length?: number): string {
   for (let check = 1; lines.join("\n").length < length; check++)
     lines.push(`- Check ${check} ran on the change's version and passed.`);
   return lines.join("\n").slice(0, length);
+}
+
+/**
+ * `target` as an app that may close reaches it: once `closed` answers true, each of its
+ * functions refuses instead of running. The refusal is a host that no longer answers, the
+ * failure a pass ends on without a warning.
+ */
+function untilClosed<T extends object>(target: T, closed: () => boolean): T {
+  return new Proxy(target, {
+    get(object, key) {
+      const value = Reflect.get(object, key, object);
+      if (typeof value !== "function") return value;
+      return (...args: unknown[]) => {
+        if (closed()) throw new ForgeError("transient", "The app closed.");
+        return Reflect.apply(value, object, args);
+      };
+    },
+  });
 }
 
 /** A project where it lives: what GitHub holds and answers for one repository. */
@@ -435,8 +454,6 @@ export function setup(
   /** Whether a crewmate is told to rebuild a change that clashes with the open batch, as the app does. */
   opts: {
     rebuilding?: boolean;
-    /** Batch branch names after the first two, for a test whose batches open more than twice. */
-    moreBranchNames?: readonly string[];
     /** The project lives on a host that runs no checks, as a plain Git host. */
     hostWithoutChecks?: boolean;
     /** An interruption here tests delivery persistence after receipt lookup but before completion. */
@@ -541,11 +558,17 @@ export function setup(
     /** Each change tried against the open batch's version. */
     tried: [] as { head: string; batch: string }[],
   };
-  const names = [
-    "infinitary-batch/3fa9c1d2",
-    "infinitary-batch/8be04a67",
-    ...(opts.moreBranchNames ?? []),
-  ];
+  const names = ["infinitary-batch/3fa9c1d2", "infinitary-batch/8be04a67"];
+  let named = 0;
+  /**
+   * A new branch name for each batch the app forms, as its random ones are: the first two as
+   * the tests name them, then more of the same form. A supply that ran out would name a later
+   * batch's branch undefined, and a second opening would pass unseen.
+   */
+  const branchName = () => {
+    named += 1;
+    return names[named - 1] ?? `${BATCH_BRANCH_PREFIX}${id(`batch ${named}`).slice(0, 8)}`;
+  };
   let clock = 10_000;
   /** Something that happens while the app combines a batch at home. */
   let duringCombine: (() => void) | undefined;
@@ -559,11 +582,17 @@ export function setup(
       projectText: `Part of the ${member.taskId} work.`,
     };
   };
-  /** The app as it starts: a new owner over the same saved record and the same host. */
-  const start = () =>
-    new Batches({
-      repos,
-      forgeFor: () => forge,
+  /**
+   * The app as it starts: a new owner over the same saved record and the same host. Closing it
+   * ends whatever it still had running, as the app's process ends: from then on it neither
+   * reads nor writes the record, reaches the host or tells anyone anything.
+   */
+  const start = () => {
+    let closed = false;
+    const isClosed = () => closed;
+    const options: BatchesOptions = {
+      repos: untilClosed(repos, isClosed),
+      forgeFor: () => untilClosed(forge, isClosed),
       now: () => (clock += 1),
       approved: (taskId, head, repo) =>
         approvals.get(taskId) !== head
@@ -766,9 +795,16 @@ export function setup(
           }),
         );
       },
-      branchName: () => names.shift() as string,
-    });
-  let batches = start();
+      branchName,
+    };
+    return {
+      batches: new Batches(untilClosed(options, isClosed)),
+      close: () => {
+        closed = true;
+      },
+    };
+  };
+  let app = start();
   return {
     host,
     forge,
@@ -797,35 +833,36 @@ export function setup(
       pushesStop = stop;
     },
     get batches() {
-      return batches;
+      return app.batches;
     },
     /** The captain approves a change at its version: it goes in line, in turn with any pass at work. */
     approve(change: BatchChange): Promise<void> {
       approvals.set(change.taskId, change.head);
       approvedOrigins.set(change.taskId, repos.get(REPO)?.origin ?? null);
-      return batches.enqueue(REPO, change);
+      return app.batches.enqueue(REPO, change);
     },
     /** What the captain does while the next batch is being combined. */
     whileCombining(run: () => void) {
       duringCombine = run;
     },
     /** One more pass, after every pass already asked for. */
-    pass: () => batches.pass(REPO),
+    pass: () => app.batches.pass(REPO),
     advance(ms: number) {
       clock += ms;
     },
     /** The app closes and opens again: nothing but the saved record and the host carries over. */
     async restart() {
-      batches = start();
-      await batches.sweep();
+      app.close();
+      app = start();
+      await app.batches.sweep();
     },
-    record: () => batches.record(REPO),
+    record: () => app.batches.record(REPO),
     open: () => {
-      const open = batches.record(REPO).open;
+      const open = app.batches.record(REPO).open;
       if (!open) throw new Error("no batch is open");
       return open;
     },
-    members: () => (batches.record(REPO).open?.members ?? []).map((member) => member.taskId),
-    place: (change: BatchChange) => batches.standing(REPO, change.taskId, change.head),
+    members: () => (app.batches.record(REPO).open?.members ?? []).map((member) => member.taskId),
+    place: (change: BatchChange) => app.batches.standing(REPO, change.taskId, change.head),
   };
 }
