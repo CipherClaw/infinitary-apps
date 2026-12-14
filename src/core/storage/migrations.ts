@@ -1708,4 +1708,9 @@ export const MIGRATIONS: readonly Migration[] = [
   addTaskTimeTotals,
   // CardStore alone writes attribution; drop the three nullable columns to reverse.
   addCardWriterColumns,
+  // A task's short title (docs/task-record.md, "A task's short title"): null
+  // on every existing task, which reads its title's first three words.
+  // `TaskService` is the only writer; no published view reads it. Dropping
+  // the column reverses it.
+  (db) => addColumn(db, "tasks", "short_title", "TEXT"),
 ];

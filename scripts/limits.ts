@@ -1270,6 +1270,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/taskTitle.ts": {
     TASK_TITLE_MAX: physical("an author is refused naming 64 and its length; a host title ends on a whole word"),
+    // The captain asked for "a short max-3-word desc of the task" and approved
+    // INF-13224's plan, which sets the room at three words and 24 characters.
+    SHORT_TITLE_MAX: {
+      rests: "consent",
+      way: "an author is refused naming the room and its length and says it shorter; a task with none reads its title's first three words",
+    },
   },
   "src/shared/usage.ts": {
     USAGE_TASKS_MAX: physical("none yet: Show more stops at 5,000; older tasks are not listed"),

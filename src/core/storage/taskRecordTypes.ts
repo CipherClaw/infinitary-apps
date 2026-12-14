@@ -1016,6 +1016,12 @@ export type TaskRecord = {
    * while it is not pinned, and on rows written before the column.
    */
   pinnedAt?: number | null;
+  /**
+   * The task's name in at most three words, as its title's author wrote it
+   * (`SHORT_TITLE_MAX`). Null when none was written, and on rows written
+   * before the column; a reader then uses `taskShortTitle`.
+   */
+  shortTitle?: string | null;
 };
 
 /**

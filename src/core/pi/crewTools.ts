@@ -214,6 +214,7 @@ export function reviewAssignedWords(review: ReviewAssigned): string {
 export type CrewDelegate = {
   commission(input: {
     title: string;
+    shortTitle?: string;
     /** The structured intent (spawn v2); the host renders the brief. */
     intent: SpawnIntent;
     repoId?: string;
@@ -671,6 +672,7 @@ export function createCrewTools(delegate: CrewDelegate) {
     ].join(" "),
     parameters: Type.Object({
       title: Type.String({ description: "As create_task's title." }),
+      short_title: Type.Optional(Type.String({ description: "As create_task's short_title." })),
       goal: Type.String({
         description:
           "One plain sentence: only the asked-for change. Preserve via constraints: “leave ... as it is”, not how it works now.",
@@ -828,6 +830,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       if (contradicts) return { text: `${NOTHING_SPAWNED} ${contradicts}` };
       const { taskId, crewmate, review, key, title } = await delegate.commission({
         title: params.title,
+        ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),

@@ -351,6 +351,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           const rest = {
             // A title past its room is refused by updateFields, never cut here.
             ...(input.title !== undefined ? { title: input.title.trim() } : {}),
+            ...(input.shortTitle !== undefined ? { shortTitle: input.shortTitle } : {}),
             ...(input.programBound !== undefined ? { programBound: input.programBound } : {}),
             ...(input.basis !== undefined ? { basis: input.basis } : {}),
             ...handOff,

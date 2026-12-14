@@ -241,6 +241,11 @@ export type PanelTaskRow = {
   firstmate?: "assigned" | "handed";
   kind: "work" | "question" | "decision" | "operation";
   title: string;
+  /**
+   * Its name in at most three words, as its title's author wrote it. Absent when none was written,
+   * and on an older home: the title's first three words stand in for it.
+   */
+  shortTitle?: string;
   goal: string | null;
   /** 0 urgent .. 3 low. */
   priority: number;
