@@ -41,6 +41,8 @@ try {
   const model = values.model ?? Object.entries(STARTER_SLOTS[CLAUDE_PROVIDER_ID] ?? {}).find(([, slots]) => slots.includes("low"))?.[0];
   if (!model) throw new Error("Name a Claude model with --model.");
   ownClaudeClientScratch();
+  const claude = createClaudeSessionFactory({ configDir: defaultClaudeConfigDir() });
+  let sample: { reply?: string } = {};
   const decisions = new DecisionModels({
     settings: { getDecisions: () => DEFAULT_DECISIONS, setDecisions: () => {}, getDecisionUses: () => ({}), setDecisionUses: () => {} },
     adapted: new AdaptedDecisionModel({
@@ -50,7 +52,20 @@ try {
       selectAccount: () => "claude",
       flagshipAccountId: () => null,
       runtimeFor: async () => { throw new Error("No Pi runtime on a Claude binding"); },
-      sessions: { claude: createClaudeSessionFactory({ configDir: defaultClaudeConfigDir() }) },
+      sessions: {
+        claude: {
+          ...claude,
+          async open(spec) {
+            // A timed-out session can close after the scorer starts the next case.
+            const own = sample;
+            const session = await claude.open(spec);
+            session.subscribe((event) => {
+              if (event.type === "turn_closed" && event.text !== undefined) own.reply = event.text;
+            });
+            return session;
+          },
+        },
+      },
     }),
   });
   const merges = (choice: MergeChoice, project: boolean) => choice.startsWith("merge:") || (project && !choice.startsWith("ask:"));
@@ -58,12 +73,15 @@ try {
   for (const row of cases) {
     const question = mergeQuestion(row.input.directions);
     if (!Object.hasOwn(question.criteria, row.expected)) throw new Error(`Invalid label for ${row.id}`);
+    sample = {};
     const { merge } = await decisions.decide({ purpose: "merge-score", use: "merge" }, mergeState(row.input), { merge: question }, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
     const choice = mergeChoice(merge, row.input.directions);
     const failed = !merge || merge.outcome === "failed";
+    const correct = !failed && choice === row.expected;
     rows.push({
       id: row.id, expected: row.expected, choice, failed, reason: merge?.reason, version: merge?.version, source: merge?.source,
-      correct: !failed && choice === row.expected,
+      ...(!correct && sample.reply !== undefined ? { reply: sample.reply } : {}),
+      correct,
       shouldMerge: merges(row.expected, row.input.projectMerges), wouldMerge: merges(choice, row.input.projectMerges),
     });
   }

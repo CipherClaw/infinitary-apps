@@ -231,7 +231,7 @@ The listed uses are:
   No patch text goes to the model, and no change category has special standing.
   Only one current, heard direction from the person can permit the whole change; a contrary requirement to ask keeps the decision on the card.
   The project setting stands when no direction decides, including after a timeout, failure or turning the use off.
-  `pnpm score:merge` asks the real low-tier Claude adapter about held-out public changes; `--split development` selects the separate tuning cases, and `--out` writes each outcome.
+  `pnpm score:merge` asks the real low-tier Claude adapter about held-out public changes; `--split development` selects the separate tuning cases, and `--out` writes each outcome, including the model’s reply on a miss when one arrived.
   Precision and recall count correctly attributed merges against all predicted and expected merges respectively; F1 combines them, and accuracy requires the exact option and direction.
   Disposition accuracy counts how often the resulting merge or wait matches the expected disposition, regardless of the option's spelling.
   Failed calls count as misses for exact-option accuracy.
