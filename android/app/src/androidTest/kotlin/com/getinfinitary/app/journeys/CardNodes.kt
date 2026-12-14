@@ -153,9 +153,18 @@ object CardNodes {
             "${node.layer} | ${node.id} | ${node.text} | ${node.description} | ${node.className} | $state | ${if (node.visible) "" else "hidden"} | ${node.bounds.toShortString()}"
         }
 
-    /** The bounds of the node with this tag, read wherever it sits, or null while it has none on the screen. */
-    fun bounds(instrumentation: Instrumentation, id: String): Rect? =
-        read(instrumentation).firstOrNull { it.id == id }?.bounds?.takeUnless { it.isEmpty }
+    /**
+     * The bounds of the shown card's node with this tag, read wherever it sits, or null while it has none on the screen.
+     * A neighbour card peeking in at the screen's edge holds the same tags, and its own reply or choices can stand inside
+     * the shown card's height, so only a node across the widest card page, the shown one, answers.
+     */
+    fun bounds(instrumentation: Instrumentation, id: String): Rect? {
+        val nodes = read(instrumentation)
+        val matches = nodes.filter { it.id == id && !it.bounds.isEmpty }
+        val shown = nodes.filter { CARD_PAGE.matcher(it.id).matches() }.maxByOrNull { it.bounds.width() }?.bounds
+            ?: return matches.firstOrNull()?.bounds
+        return matches.firstOrNull { it.bounds.centerX() in shown.left until shown.right }?.bounds
+    }
 
     /**
      * Scrolls the shown card, the row's card page most of the screen shows, until `where` names bounds inside its scroller,
