@@ -313,7 +313,7 @@ export type NextMoveBegun =
 function crewStopWake(facts: { key: string; task: WakeTask; standingMs: number }, stop: CrewStop) {
   // i18n-exempt: served to the first mate's model, never shown to a person
   const who = stop.by === "review" ? `its review ${stop.review ?? ""}` : "its crewmate";
-  return `[fm-op] task ${facts.key} "${facts.task.title}" was stopped by ${who} ${formatDurationShort(facts.standingMs)} ago and waits in the backlog: ${stop.why}. ${crewStopRule(stop)}; otherwise put the stop to the captain on a card naming it in task_id, or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.`;
+  return `[fm-op] task ${facts.key} "${facts.task.title}" was stopped by ${who} ${formatDurationShort(facts.standingMs)} ago and waits in the backlog: ${stop.why}. ${crewStopRule(stop)}; otherwise put the stop to the captain on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.`;
 }
 
 /** What a crew stop holds and the only starts it takes, for each wake that meets one. */
