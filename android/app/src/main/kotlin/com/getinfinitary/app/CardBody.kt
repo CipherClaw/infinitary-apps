@@ -6,8 +6,10 @@ import android.graphics.RectF
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import android.view.accessibility.AccessibilityManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -102,6 +104,14 @@ class CardBody(
     private val reads = CoroutineScope(loading + Dispatchers.Main)
     private var mounted = false
     private var ready = false
+    /** The last height the page said it drew at, so the log names each new height once. */
+    private var drawnAt = -1
+
+    /**
+     * One moment of the body's birth in the log: the page loaded, the body mounted, its frame ready, its height drawn. A
+     * body that stays blank is read from which of them came, as a person cannot see why a card shows only its title.
+     */
+    private fun moment(what: String) { Log.i(TAG, "${card.id}${if (covering != null) " (cover)" else ""}: $what") }
 
     init {
         settings.javaScriptEnabled = true
@@ -129,6 +139,12 @@ class CardBody(
         // code through the trusted page; a WebView without document-start scripts claims none, and the row takes every
         // sideways drag as before.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) WebViewCompat.addDocumentStartJavaScript(this, CLAIMS, setOf("*"))
+        // Chromium's Android accessibility (System WebView 133 among others) remembers which nodes it shows as leaves by
+        // their memory address, and forgets only when a node's children change in a WebView whose accessibility has
+        // started. Started lazily, on the first question about a body that has already loaded, the body's nodes can take
+        // the addresses of a closed body's nodes and their "a leaf, no children" answers: the words are drawn, but TalkBack
+        // and the journeys read only the title. Started before the page loads, the load's own changes clear those answers.
+        if (context.getSystemService(AccessibilityManager::class.java)?.isEnabled == true) getAccessibilityNodeProvider()
         loadDataWithBaseURL("$ORIGIN/card/", PAGE, "text/html", "utf-8", null)
     }
 
@@ -214,6 +230,7 @@ class CardBody(
         } else fields["expanded"] = covering.json
         evaluateJavascript("window.phoneCard.mount(${PhoneJson.write(JsonObject(fields))})", null)
         mounted = true
+        moment("mounted")
     }
 
     /**
@@ -267,6 +284,7 @@ class CardBody(
             "answers" -> { payload["reading"]?.let(events::answers); answer(null) }
             "drawn" -> {
                 val height = (payload["height"].numeric ?: 48.0).coerceIn(48.0, 100_000.0)
+                if (height.toInt() != drawnAt) { drawnAt = height.toInt(); moment("drawn at $drawnAt") }
                 events.drawn(height.toInt())
                 answer(null)
             }
@@ -293,7 +311,7 @@ class CardBody(
                 }
             }
             "mac-only" -> { events.notice(PhoneMessages.`phoneCardsDoThisOn`(`computer` = PhoneMessages.`phoneJoinYourComputer`())); answer(null) }
-            "ready" -> { ready = true; answer(null) }
+            "ready" -> { ready = true; moment("ready"); answer(null) }
             "claims" -> {
                 // Rectangles alone, which the body's own scripts could post too; that gives a body nothing a canvas over
                 // its whole page does not.
@@ -354,7 +372,11 @@ class CardBody(
 
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
-        override fun onPageFinished(view: WebView, url: String) { if (!closed) mount() }
+        override fun onPageFinished(view: WebView, url: String) {
+            if (closed) return
+            moment("page finished")
+            mount()
+        }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             main.post { WebRenderer.gone() }
@@ -364,6 +386,7 @@ class CardBody(
 
     companion object {
         const val ORIGIN = "https://appassets.androidplatform.net"
+        private const val TAG = "CardBody"
         private val SOUND = Regex("^app-frame://media/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\\.(m4a|mp3|wav)$")
         /** The most of its own controls a body claims, which bounds each message the trusted page forwards. */
         private const val MAX_CLAIMS = 256
