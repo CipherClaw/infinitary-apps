@@ -2408,6 +2408,9 @@ With no window manager the window under the pointer takes the keyboard, so the l
 `scripts/park-pointer.ts` moves the pointer and reads it back through the X library Electron itself loads, called through koffi, so the virtual screen needs no tool beyond Xvfb ("The runner's automatic updates").
 It starts Xvfb with `-noreset`: Xvfb otherwise resets as its last client leaves, which is the park itself before any app opens, and puts the pointer back at the screen's centre.
 Every app window opens centred, so a pointer at the centre sits in each one, and the windows of parallel journeys, opening and closing over one another, hand it to the window under test, whose page then hears it leave what its journey rests on.
+The parallel lanes' apps share that one screen, and an X server keeps one clipboard for all its clients, so a copy in one journey's app replaces what another journey's app had just copied.
+A parallel journey that reads the system clipboard back launches with `ownScreen` (`startOwnScreen` in `tests/e2e/ownScreen.ts`): its app opens on an Xvfb of its own, of the size `SCREEN` names, with `-noreset` and the pointer parked on its last pixel, and that screen stops once the app has closed.
+The desktop lane's clipboard journeys run alone on their machine and need no screen of their own.
 Linux text is antialiased in grey, as macOS draws it (`--disable-lcd-text`): Chromium draws subpixel text only on an opaque layer of its own, so a component would otherwise draw different pixels in a panel and out of one.
 Linux journeys draw in software from the start (`--disable-gpu`), as a virtual Mac's do ("Drawing in software").
 A Linux runner has no graphics card, so the window composites in software either way, but without the switch Chromium's drawing process first starts Mesa's software GL (llvmpipe): its driver and compiler, a GPU watchdog and a shader cache in each launch's fresh home, only to report GL unusable.
