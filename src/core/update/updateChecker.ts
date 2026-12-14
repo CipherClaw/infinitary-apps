@@ -139,6 +139,12 @@ export type UpdateChecker = {
   installFollowed?: (version: string, stillWanted: () => boolean) => Promise<UpdateInstallResult>;
   /** Stops following a version, so the channel's own newest is the offer again. */
   unfollow?: () => void;
+  /**
+   * For a copy whose `follow` answers `installation` only until something
+   * here changes - a Windows window whose work does not keep its own copy
+   * yet - calls `ready` once, when it may follow; answers its stop.
+   */
+  whenFollowable?: (ready: () => void) => () => void;
 };
 
 /**
@@ -204,6 +210,8 @@ export type CreateUpdateCheckerOptions = {
    */
   followWindows?: {
     keepsOwnCopy: () => boolean;
+    /** How often `whenFollowable` looks at `keepsOwnCopy`; `WINDOWS_COPY_LOOK_MS` by default. */
+    lookEveryMs?: number;
     versionDownload: (version: string) => Promise<BuildDownload | null>;
     install: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   };
@@ -323,6 +331,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
 
   const linux = options.linux;
   const windows = linux ? undefined : options.windows;
+  const windowsFollow = windows ? options.followWindows : undefined;
   // Both read the builds file of this build's own tap, never a cask's.
   const readsBuilds = !!(linux || windows);
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
@@ -731,8 +740,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       followed = { version, download: null };
       return { ok: true };
     }
-    const windowsFollow = windows ? options.followWindows : undefined;
-    // The installer would end work that runs the installed app.
+    // The installer would end work that runs the installed app; `whenFollowable` looks again.
     if (windowsFollow && !windowsFollow.keepsOwnCopy()) return cannotFollow("installation");
     const versionDownload =
       windowsFollow?.versionDownload ?? (linux?.package ? options.versionDownload : undefined);
@@ -880,7 +888,30 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
       followed = undefined;
     },
     ...(rootUpdater ? { passwordFreeOff } : {}),
+    ...(windowsFollow
+      ? { whenFollowable: (ready: () => void) => whenKept(windowsFollow, ready) }
+      : {}),
   };
+}
+
+/**
+ * How often a Windows window that could not follow looks again whether its
+ * work keeps a copy of its own now: the work writes that to `installed.json`
+ * from its own process, which tells the window nothing.
+ */
+export const WINDOWS_COPY_LOOK_MS = 15_000;
+
+/** Calls `ready` once `keepsOwnCopy` says yes, looking every `lookEveryMs`; answers its stop. */
+function whenKept(
+  follow: { keepsOwnCopy: () => boolean; lookEveryMs?: number },
+  ready: () => void,
+): () => void {
+  const timer = setInterval(() => {
+    if (!follow.keepsOwnCopy()) return;
+    clearInterval(timer);
+    ready();
+  }, follow.lookEveryMs ?? WINDOWS_COPY_LOOK_MS);
+  return () => clearInterval(timer);
 }
 
 export type InstalledUpdateCheckerOptions = {

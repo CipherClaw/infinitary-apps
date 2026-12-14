@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
-import { createInstalledUpdateChecker } from "./updateChecker";
+import { createInstalledUpdateChecker, WINDOWS_COPY_LOOK_MS } from "./updateChecker";
 
 // INF-12171's approved plan, part 2 item 8 ("Give the Windows work its own
 // copy, as on a Mac"): a Windows window follows the home's version by its
@@ -85,5 +85,42 @@ describe("a Windows window that also runs a home's work follows the home's versi
     // The installer was downloaded and checked, then never handed over.
     expect(f.asked).toContain(f.url);
     expect(f.end).not.toHaveBeenCalled();
+  });
+  // INF-12178's review, finding F3: the captain chose "Check again once the work keeps its
+  // copy, then follow when idle"; the work writes its copy from its own process.
+  it("looks again until the work keeps a copy of its own, then says so once", () => {
+    vi.useFakeTimers();
+    try {
+      let keeps = false;
+      const f = windowsWindow(() => keeps);
+      const ready = vi.fn();
+      const stop = f.updates.whenFollowable?.(ready);
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS * 3);
+      expect(ready).not.toHaveBeenCalled();
+      keeps = true;
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS);
+      expect(ready).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS * 3);
+      expect(ready).toHaveBeenCalledTimes(1);
+      stop?.();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops looking when asked, before the copy is kept", () => {
+    vi.useFakeTimers();
+    try {
+      let keeps = false;
+      const f = windowsWindow(() => keeps);
+      const ready = vi.fn();
+      const stop = f.updates.whenFollowable?.(ready);
+      stop?.();
+      keeps = true;
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS * 3);
+      expect(ready).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
