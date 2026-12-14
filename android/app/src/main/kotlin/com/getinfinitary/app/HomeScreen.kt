@@ -80,6 +80,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -503,6 +504,7 @@ private fun CardPage(
         onDispose { bodies.remove(card.id) }
     }
     val bodyRead: (JsonElement) -> Unit = { reading = it }
+    val inputMode = LocalInputModeManager.current
     val scroll = rememberScrollState()
     // Where the body starts in the scroller's content, in pixels, as last placed.
     val bodyTop = remember { floatArrayOf(0f) }
@@ -911,7 +913,8 @@ private fun CardPage(
         else if (CardBody.supported) key(bodyKey) { AndroidView(
             modifier = Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }
                 .fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body")
-                .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } },
+                .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } }
+                .focusLeavesPageOnPress(inputMode),
             factory = { viewContext ->
                 // A past card's body shows the answers its closing choice sent.
                 val fill = if (card.isPast) card.value["answers"] ?: JsonArray(emptyList()) else drafts.fill(card.id)
