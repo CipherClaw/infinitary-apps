@@ -1223,15 +1223,17 @@ Every change on disk is noted first in the work folder's `taking-sign-ins.json` 
 A first mate that moved onto a computer before moves took that computer's work over runs beside the work service still there, which keeps its own device entry, sign-ins and tasks: the computer is two devices with two sets of sign-ins.
 At its first start on a version that takes work over, before the record opens, the first mate joins that work into itself (`joinWorkHere`, `src/core/homeMove/joinHere.ts`), only where the work folder's grant names this first mate and its key, the service the device list holds beside it (`homeWorkId`, `src/core/helper/movedHomeWork.ts`):
 
-1. The service is stopped where nothing is lost, as before an update: its background start is paused, its run saves each conversation as it ends, and the first mate waits up to a minute for it to let the work folder go.
+1. The service is stopped as a hand-over stops it: with the join noted, its background start is paused, and its run, reading the note beside its folder (`joinNotedBeside`), stops each conversation where nothing is lost (`saveForHandOver`) within 15 seconds (`JOIN_SAVE_MS`), inside the time launchd leaves a stop.
+   A turn still running then, and every turn of a service on a version from before this one, ends as a quit ends it: its conversation reopens from its own file, and its ends the first mate never kept are carried from the task's outbox.
+   The first mate waits up to a minute for the run to let the work folder go.
 2. The first mate keeps a copy of its record database and its device files, and each is put back whole by the undo, since the hand-over writes to both.
 3. The hand-over above runs as an arrive's does, steps 2 to 7, with the conversations reopening on the first mate as it starts.
-4. The service's grant and background start go aside (`finishHandOver`), and Activity says once that this computer's work joined the first mate (`work-joined.json`).
+4. The service's grant and background start go aside (`finishHandOver`), the record's kept copies go, and Activity says once that this computer's work joined the first mate (`work-joined.json`).
 
 Every step is noted in `work-joining.json` before it is made, in the same journal a move's hand-over keeps.
 A step that fails takes every noted step back, starts the service again, and keeps the version that failed in `work-join-failed.json`: Settings → Devices marks the service's row with a line saying its work could not join and keeps running as before (`DeviceView.joinFailed`), and the next start tries again only on a later version.
-A start cut short part way takes the noted steps back at the next start, before anything else, and then holds until a later version as a failure does; a join cut short after its hand-over finished only sets the service's start aside.
-A step the undo cannot take back yet stays noted, and the record does not open over it: the next start tries that step again.
+A start cut short part way takes the noted steps back at the next start, before anything else, and then holds until a later version as a failure does; a join cut short after its hand-over finished only stops a service its background started again meanwhile, sets the service's start aside and lets the kept copies go.
+A step the undo cannot take back yet stays noted, and the record does not open over it: the app says the first mate could not start, and the next start tries that step again; the failure is kept only once every step is back.
 
 ### What stays
 

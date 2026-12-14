@@ -1407,7 +1407,8 @@ export function DevicesTabView(
   const moveTo = (deviceId: string, leave: MoveLeave) =>
     ask((id: string | null) => homeMove.ask(id, leave))(deviceId);
   const firstMateOf = (device: DeviceView): FirstMateSwitches | undefined => {
-    if (fromAView) return undefined;
+    // A work service whose work could not join the first mate beside it is on that same computer.
+    if (fromAView || device.joinFailed) return undefined;
     const standby = standbys.get(device.id);
     const fixed = standby ? undefined : runFixedFor(device);
     return {

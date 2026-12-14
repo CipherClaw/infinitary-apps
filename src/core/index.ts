@@ -7,7 +7,12 @@ import { ownComputerName } from "./devices/computerName";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
-import { type JoinWorkOptions, joinedToTell, joinWorkHere } from "./homeMove/joinHere";
+import {
+  JoinHeldError,
+  type JoinWorkOptions,
+  joinedToTell,
+  joinWorkHere,
+} from "./homeMove/joinHere";
 import type { HomeHandOver } from "./homeMove/outgoing";
 import { movePending } from "./homeMove/pendingMove";
 import { askSignInsAgainAt, homeMoveStaging, outgoingHomeMove } from "./homeMove/wiring";
@@ -78,7 +83,7 @@ export type CoreOptions = {
   accepted?: () => void;
   /**
    * This computer's own work service a move put beside the first mate
-   * (docs/devices.md, "Joining the work already beside it"): stopped and
+   * (docs/devices.md, "Work a move left beside the first mate"): stopped and
    * taken over before the record opens. Absent, nothing is looked for.
    */
   joinWork?: Pick<JoinWorkOptions, "version" | "service" | "log">;
@@ -142,8 +147,12 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     options.onHomeMoved !== undefined && movePending(homeMoveStaging(host.app.userDataDir));
   // Before the record opens, so nothing reads it while the work joins it; a
   // home stopped for its own move joins nothing until it starts here again.
-  if (options.joinWork && !paused)
-    await joinWorkHere({ ...options.joinWork, homeData: host.app.userDataDir });
+  if (
+    options.joinWork &&
+    !paused &&
+    (await joinWorkHere({ ...options.joinWork, homeData: host.app.userDataDir })) === "held"
+  )
+    throw new JoinHeldError();
   const services = await createServices(host, events.emit, {
     ...(options.policy ? { policy: options.policy } : {}),
     ...(options.computerLanguage ? { computerLanguage: options.computerLanguage } : {}),

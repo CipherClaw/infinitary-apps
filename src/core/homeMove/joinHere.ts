@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
@@ -13,13 +13,14 @@ import {
   handOverStepSchema,
   undoHandOver,
 } from "./handOverJournal";
+import type { DataRefusal } from "../storage/dataFolderRefusal";
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
  * A first mate that a move put beside its own computer's work service
- * before a move took that work over (docs/devices.md, "Joining the work
- * already beside it"): at its start, before its record opens, it stops that
- * service as an update's pause does and takes its work over with the move's
+ * before a move took that work over (docs/devices.md, "Work a move left
+ * beside the first mate"): at its start, before its record opens, it stops
+ * that service as a hand-over does and takes its work over with the move's
  * own hand-over (`handOverWork`), so the computer is one device with one set
  * of sign-ins and one pool of tasks. Every change is noted first in
  * `work-joining.json`, the record's database and device files included,
@@ -44,6 +45,24 @@ const DEVICE_FILES = "devices";
  * update it was finishing.
  */
 export const SERVICE_STOP_WAIT_MS = 60_000;
+
+/**
+ * How long the service's run gives its conversations to stop where nothing
+ * is lost once a join stops it (`joinNotedBeside`): inside the 20 seconds
+ * launchd waits after asking a stop before it kills the run, and inside the
+ * run's own let-go limit (`HELPER_LET_GO_MS`), so what it saves is written
+ * before either cuts it.
+ */
+export const JOIN_SAVE_MS = 15_000;
+
+/**
+ * Whether the run on `workDir` stops for a join (`JOINING_FILE` in the first
+ * mate's folder it sits in): it then stops each conversation as a hand-over
+ * does (`saveForHandOver`) before letting go.
+ */
+export function joinNotedBeside(workDir: string): boolean {
+  return basename(workDir) === "work" && existsSync(join(dirname(workDir), JOINING_FILE));
+}
 
 const joiningSchema = z.object({
   /** The join's own name, under `moved-away/`, as a move's would be. */
@@ -103,6 +122,24 @@ export type JoinWorkOptions = {
 
 /** Thrown by a test's `beforeStep` where the app would end part way: nothing is taken back until the next start. */
 export class JoinCutShort extends Error {}
+
+/**
+ * The record is not opened over a join a step of which could not be taken
+ * back yet (`held`): the app says so in a refusal window, and its next
+ * start tries that step again.
+ */
+export class JoinHeldError extends Error {
+  readonly refusal: DataRefusal = {
+    title: "Infinitary could not open your saved work yet",
+    message:
+      "Infinitary started joining the work service on this computer into your first mate, and could not put everything back after it stopped part way. Infinitary tries again each time it opens.",
+    next: "Close any other program using files in Infinitary's folder, then open Infinitary again.",
+  };
+  constructor() {
+    super("A step of joining this computer's work could not be taken back yet.");
+    this.name = "JoinHeldError";
+  }
+}
 
 /**
  * `none`: no service of this first mate's own runs beside it. `joined`: its
@@ -205,10 +242,7 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
     });
     joining.finished = true;
     save();
-    finishHandOver(workDir, homeData, joining.id);
-    keep(join(homeData, JOINED_FILE), { deviceId, at: now(), told: false });
-    rmSync(failedFile, { force: true });
-    rmSync(joiningFile, { force: true });
+    finishJoin(options, joining);
     log(
       // i18n-exempt: a line of the log, never shown
       `joined this computer's work service to the first mate: ${Object.keys(handed.accounts).length} account(s), ${handed.tasks.length} task(s)`,
@@ -231,6 +265,33 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
   }
 }
 
+/**
+ * The join's last step once its hand-over is done: the service's grant and
+ * start go aside (`finishHandOver`), Activity is to say it joined, and the
+ * record's copies, kept only for an undo, go. A last step that fails keeps
+ * the journal, so the next start takes it again.
+ */
+function finishJoin(options: JoinWorkOptions, joining: Joining): void {
+  const { homeData } = options;
+  try {
+    finishHandOver(join(homeData, "work"), homeData, joining.id);
+  } catch (caught) {
+    // i18n-exempt: a line of the log, never shown
+    options.log(`could not finish joining this computer's work: ${String(caught)}`);
+    return;
+  }
+  // A start that finishes a join cut short says it joined once, as the start that began it would have.
+  if (readWith(joinedSchema, join(homeData, JOINED_FILE))?.deviceId !== joining.deviceId)
+    keep(join(homeData, JOINED_FILE), {
+      deviceId: joining.deviceId,
+      at: (options.now ?? Date.now)(),
+      told: false,
+    });
+  removeKept(homeData, joining.id);
+  rmSync(join(homeData, JOIN_FAILED_FILE), { force: true });
+  rmSync(join(homeData, JOINING_FILE), { force: true });
+}
+
 /** Takes the join's steps back, starts the service again and keeps the failure for this version. */
 async function takeBack(
   options: JoinWorkOptions,
@@ -242,18 +303,19 @@ async function takeBack(
   const { homeData, log } = options;
   const joiningFile = join(homeData, JOINING_FILE);
   const left = undoHandOver(joining.steps, madeSinceOf(homeData, joining.id), log);
-  keep(failedFile, {
-    version: options.version,
-    deviceId: joining.deviceId,
-    at: (options.now ?? Date.now)(),
-  });
   if (left.length) {
     keep(joiningFile, { ...joining, steps: left });
     // i18n-exempt: a line of the log, never shown
     log(`could not take back ${left.length} step(s) of joining this computer's work`);
     return "held";
   }
-  // The record's copies served only this undo; what was made again meanwhile stays aside.
+  // Only a join wholly taken back is a failure the service's row names and a later version tries again.
+  keep(failedFile, {
+    version: options.version,
+    deviceId: joining.deviceId,
+    at: (options.now ?? Date.now)(),
+  });
+  // What was made again meanwhile stays aside.
   removeKept(homeData, joining.id);
   rmSync(joiningFile, { force: true });
   release();
@@ -265,7 +327,7 @@ async function takeBack(
   return "failed";
 }
 
-/** Removes the record's copies a taken-back join kept, and the folders above them it leaves empty. */
+/** Removes the record's copies a join kept for its undo, and the folders above them it leaves empty. */
 function removeKept(homeData: string, id: string): void {
   rmSync(join(handedOverDir(homeData, id), "record-before"), { recursive: true, force: true });
   for (const dir of [handedOverDir(homeData, id), join(homeData, MOVED_AWAY_DIR, id)])
@@ -293,14 +355,20 @@ async function settleCutShort(options: JoinWorkOptions): Promise<JoinOutcome | "
   }
   const workDir = join(homeData, "work");
   if (joining.finished) {
-    finishHandOver(workDir, homeData, joining.id);
-    if (!existsSync(join(homeData, JOINED_FILE)))
-      keep(join(homeData, JOINED_FILE), {
-        deviceId: joining.deviceId,
-        at: (options.now ?? Date.now)(),
-        told: false,
-      });
-    rmSync(joiningFile, { force: true });
+    // A login may have started the service again since: its grant is still there until the join finishes.
+    if (options.service && readInstalled(workDir).service)
+      await options.service.pause().catch(() => undefined);
+    const release = await takeFolderWithin(workDir, options.stopWaitMs ?? SERVICE_STOP_WAIT_MS);
+    if (!release) {
+      // i18n-exempt: a line of the log, never shown
+      options.log("could not finish joining this computer's work: its service did not stop");
+      return "joined";
+    }
+    try {
+      finishJoin(options, joining);
+    } finally {
+      release();
+    }
     return "joined";
   }
   if (joining.paused && options.service) await options.service.pause().catch(() => undefined);

@@ -178,6 +178,9 @@ test("a service whose work could not join says so on its row", async () => {
     const row = await selectDevice(app.page, deviceId);
     const notice = row.locator('[data-notice="join-failed"]');
     await expect(notice).toHaveText(m.settingsDevicesWorkJoinFailed());
+    // The first mate already runs on that computer: its row offers no switch to run it there.
+    await expect(row.locator('[data-ability="work"]')).toBeVisible();
+    await expect(row.locator('[data-ability="run"], [data-ability="runs"]')).toHaveCount(0);
     await regionShot(row, test.info().outputPath("join-failed.png"));
   } finally {
     await app?.close().catch(() => {});

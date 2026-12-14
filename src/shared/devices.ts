@@ -703,7 +703,7 @@ export const deviceViewSchema = z.strictObject({
   /**
    * Retired: an older home's mark on its own computer's work service, which
    * a home that lists `work-joins-home` takes over at its start instead
-   * (docs/devices.md, "Joining the work already beside it") and never sends.
+   * (docs/devices.md, "Work a move left beside the first mate") and never sends.
    */
   homeWork: z.literal(true).optional(),
   /**

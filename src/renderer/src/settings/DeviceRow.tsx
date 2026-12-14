@@ -517,8 +517,8 @@ function computerNotices({
   );
   const notices: Notice[] = [];
   // This computer's own work service, put back after its work could not
-  // join the first mate (docs/devices.md, "Joining the work already beside
-  // it"): nothing for the captain to do, since the next update tries again.
+  // join the first mate (docs/devices.md, "Work a move left beside the first
+  // mate"): nothing for the captain to do, since the next update tries again.
   if (device.joinFailed)
     notices.push({
       id: "join-failed",

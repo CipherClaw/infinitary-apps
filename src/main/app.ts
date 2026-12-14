@@ -16,6 +16,7 @@ import {
   startInBackground,
 } from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
+import { JoinHeldError } from "@core/homeMove/joinHere";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import { type Core, startCore } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
@@ -1006,7 +1007,7 @@ export async function startApp(
       const { serviceManager } = work;
       // This user's own work service, as an update pauses and resumes it
       // (`pauseInBackground`), for a first mate that joins its work at its
-      // start (docs/devices.md, "Joining the work already beside it"). None
+      // start (docs/devices.md, "Work a move left beside the first mate"). None
       // where its folder is not the first mate's own `work` folder, which is
       // where a move put it beside the first mate.
       const ownWorkService = () => {
@@ -1302,6 +1303,11 @@ export async function startApp(
         resets.started();
       } catch (error) {
         if (windowless && life.stopping) return;
+        if (error instanceof JoinHeldError) {
+          if (windowless) endRun(1, RUN_WORDS.refusal(error.refusal));
+          else await showDataRefusal(hideWindow, error.refusal);
+          return;
+        }
         if (!(error instanceof UnsupportedSavedDataError)) throw error;
         if (windowless) {
           endRun(

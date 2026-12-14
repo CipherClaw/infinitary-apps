@@ -6,6 +6,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -43,6 +44,21 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
+/** The hand-over's last step, which a test makes fail as a full disk would. */
+const lastStep = vi.hoisted(() => ({ fails: null as Error | null }));
+vi.mock("./handOver", async (importOriginal) => {
+  const real = await importOriginal<typeof import("./handOver")>();
+  return {
+    ...real,
+    finishHandOver: (...args: Parameters<typeof real.finishHandOver>) => {
+      if (lastStep.fails) throw lastStep.fails;
+      real.finishHandOver(...args);
+    },
+  };
+});
+
+/** Where a join keeps the record's database and device files for its undo. */
+const KEPT_COPIES = "record-before";
 const TIMEOUT_MS = 10_000;
 const BOUNDED_TIMEOUT_MS = 60_000;
 const VERSION = "0.9.0";
@@ -129,6 +145,80 @@ describe("a first mate joining the work service beside it at its start", () => {
       });
       expect(existsSync(join(at.homeData, JOINING_FILE))).toBe(false);
       expect(existsSync(join(at.workDir, "running.lock"))).toBe(false);
+      // The record's copies served only an undo: none is left once it joined.
+      expect(listing(at.root).filter((line) => line.includes(KEPT_COPIES))).toEqual([]);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "finishes a join whose last step failed at a later start, stopping the service a login started again first",
+    async () => {
+      const at = await world();
+      const plist = withBackground(at.workDir);
+      lastStep.fails = new Error("the disk is full");
+      onTestFinished(() => {
+        lastStep.fails = null;
+      });
+      expect(await join_(at, { service: serviceManager() })).toBe("joined");
+      expect(existsSync(join(at.workDir, "home.json"))).toBe(true);
+
+      // Failing again at the next start, it still opens the record and keeps the step for the start after.
+      const again = serviceManager();
+      expect(await join_(at, { service: again })).toBe("joined");
+      expect(again.asked).toEqual(["pause"]);
+      expect(existsSync(join(at.homeData, JOINING_FILE))).toBe(true);
+
+      lastStep.fails = null;
+      const service = serviceManager();
+      expect(await join_(at, { service })).toBe("joined");
+      expect(service.asked).toEqual(["pause"]);
+      expect(existsSync(join(at.workDir, "home.json"))).toBe(false);
+      expect(existsSync(plist)).toBe(false);
+      expect(existsSync(join(at.homeData, JOINING_FILE))).toBe(false);
+      expect(listing(at.root).filter((line) => line.includes(KEPT_COPIES))).toEqual([]);
+      expect(joinedToTell(at.homeData)).not.toBeNull();
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "keeps no failure and leaves the service stopped while a step cannot be taken back, and takes it back at the next start",
+    async () => {
+      const at = await world();
+      withBackground(at.workDir);
+      const before = filesOf(at.root);
+      const held = serviceManager();
+      let databaseCopy: string | null = null;
+      let mode = 0;
+      const readable = () => {
+        if (databaseCopy && existsSync(databaseCopy)) chmodSync(databaseCopy, mode);
+      };
+      onTestFinished(readable);
+      const outcome = await join_(at, {
+        service: held,
+        beforeStep: (_index, step) => {
+          if (databaseCopy) {
+            // The copy the undo puts the record's database back from cannot be read, as after a lost permission.
+            mode = statSync(databaseCopy).mode & 0o777;
+            chmodSync(databaseCopy, 0o000);
+            throw new Error("cut here");
+          }
+          if (step.kind === "kept" && step.path.endsWith("firstmate.db")) databaseCopy = step.copy;
+        },
+      });
+
+      expect(outcome).toBe("held");
+      expect(held.asked).toEqual(["pause"]);
+      expect(existsSync(join(at.homeData, JOINING_FILE))).toBe(true);
+      expect(existsSync(join(at.homeData, JOIN_FAILED_FILE))).toBe(false);
+
+      readable();
+      const service = serviceManager();
+      expect(await join_(at, { service })).toBe("failed");
+      expect(service.asked.at(-1)).toBe("resume");
+      expect(filesOf(at.root)).toEqual(before);
+      expect(existsSync(join(at.homeData, JOIN_FAILED_FILE))).toBe(true);
     },
     TIMEOUT_MS,
   );

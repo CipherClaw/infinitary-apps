@@ -1025,12 +1025,20 @@ describe("Settings -> Devices", () => {
 
   // INF-13043: a work service whose join into the first mate beside it was taken back keeps running,
   // and its row says so; a row of a service that joined, or never tried, says nothing.
-  it("says on a computer's row when its work could not join the first mate beside it", () => {
-    const html = render({ devices: [{ ...BUILDER, joinFailed: true }] });
+  it("says on a computer's row when its work could not join the first mate beside it, offering no switch to run it there", () => {
+    const abilities = { control: { on: false }, work: { on: true } };
+    const html = render({ devices: [{ ...BUILDER, abilities, joinFailed: true }] });
     expect(html).toMatch(
       /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your first mate on the same computer, so it keeps running as before\. Your first mate tries again after its next update\.<\/span>/,
     );
-    expect(render({ devices: [BUILDER] })).not.toContain('data-notice="join-failed"');
+    // The first mate already runs on that computer: Can run and Runs your first mate are not its row's.
+    const row = (markup: string) => markup.slice(markup.indexOf('data-device-row="builder"'));
+    expect(row(html)).toMatch(/data-ability="work"/);
+    expect(row(html)).not.toMatch(/data-ability="runs?"/);
+    const other = render({ devices: [{ ...BUILDER, abilities }] });
+    expect(other).not.toContain('data-notice="join-failed"');
+    expect(row(other)).toMatch(/data-ability="run"/);
+    expect(row(other)).toMatch(/data-ability="runs"/);
   });
 
   it("says when a computer in reach has another version of Firstmate, and offers Update", () => {
