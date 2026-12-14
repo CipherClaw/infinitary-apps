@@ -383,6 +383,11 @@ export class CrewTurns {
       // turn: its words go back unspent, as for a turn an update stopped first.
       if (caught instanceof NotOpenThere && !task.turn.pause && !task.turn.closing)
         task.turn.hold({ unstarted: true, notOpen: true });
+      // Its computer holds for an update no pause of this Mac's follows: its words go back
+      // unspent, and go again once that save is let go (docs/helper.md, "Saving its work before
+      // an update"), never a failure that closes the task and removes its working copy.
+      if (caught instanceof StoppedBeforeStartError && !task.turn.pause && !task.turn.closing)
+        this.core.updates.letGoHeld(task);
       // Use on leaves its project out, as read here or there: no model took its words.
       if (caught instanceof UseOnRefusal && !task.turn.pause && !task.turn.closing)
         endTurnLeftOut(this.core, task);
