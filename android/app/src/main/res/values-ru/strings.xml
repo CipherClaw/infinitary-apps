@@ -1123,6 +1123,7 @@
     <string name="cardLeaveHideRest">Скрыть · задача продолжается</string>
     <string name="cardLinkRefused">Infinitary не открыл этот адрес</string>
     <string name="cardLinkRefusedDismiss">Закрыть</string>
+    <string name="cardModelAndEffort">%2$s · Рассуждение: %1$s</string>
     <string name="cardModelCreditsMove">Перевести вашего старпома на модель %1$s до тех пор?</string>
     <string name="cardModelCreditsOthers">У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.</string>
     <string name="cardModelCreditsSpent">Модели %2$s нужно дополнительное использование, а аккаунт %1$s его исчерпал</string>

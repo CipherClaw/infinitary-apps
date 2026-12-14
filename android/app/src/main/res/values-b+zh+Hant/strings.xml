@@ -973,6 +973,7 @@
     <string name="cardLeaveHideRest">隱藏 · 任務繼續進行</string>
     <string name="cardLinkRefused">Infinitary 沒有開啟此位址</string>
     <string name="cardLinkRefusedDismiss">關閉</string>
+    <string name="cardModelAndEffort">%2$s · 推理：%1$s</string>
     <string name="cardModelCreditsMove">在那之前把你的大副改用 %1$s 嗎？</string>
     <string name="cardModelCreditsOthers">它的其他模型仍有額度，你的訊息也已儲存。</string>
     <string name="cardModelCreditsSpent">%2$s 需要額外用量，而 %1$s 的額外用量已用完</string>

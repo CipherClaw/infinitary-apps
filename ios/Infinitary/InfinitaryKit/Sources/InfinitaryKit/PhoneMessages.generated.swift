@@ -875,6 +875,7 @@ public enum PhoneMessages {
     public static func `cardLeaveHideRest`() -> String { PhoneWords.format("cardLeaveHideRest", []) }
     public static func `cardLinkRefused`() -> String { PhoneWords.format("cardLinkRefused", []) }
     public static func `cardLinkRefusedDismiss`() -> String { PhoneWords.format("cardLinkRefusedDismiss", []) }
+    public static func `cardModelAndEffort`(`level`: String, `model`: String) -> String { PhoneWords.format("cardModelAndEffort", [`level`, `model`]) }
     public static func `cardModelCreditsMove`(`model`: String) -> String { PhoneWords.format("cardModelCreditsMove", [`model`]) }
     public static func `cardModelCreditsOthers`() -> String { PhoneWords.format("cardModelCreditsOthers", []) }
     public static func `cardModelCreditsSpent`(`account`: String, `model`: String) -> String { PhoneWords.format("cardModelCreditsSpent", [`account`, `model`]) }
@@ -8397,6 +8398,7 @@ extension PhoneWords {
         "cardLeaveHideRest": [],
         "cardLinkRefused": [],
         "cardLinkRefusedDismiss": [],
+        "cardModelAndEffort": ["level", "model"],
         "cardModelCreditsMove": ["model"],
         "cardModelCreditsOthers": [],
         "cardModelCreditsSpent": ["account", "model"],

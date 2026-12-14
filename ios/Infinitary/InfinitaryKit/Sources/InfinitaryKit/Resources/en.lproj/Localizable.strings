@@ -820,6 +820,7 @@
 "cardLeaveHideRest" = "Hide · the task goes on";
 "cardLinkRefused" = "Infinitary did not open this address";
 "cardLinkRefusedDismiss" = "Dismiss";
+"cardModelAndEffort" = "%2$@ · Reasoning: %1$@";
 "cardModelCreditsMove" = "Move your first mate to %1$@ until then?";
 "cardModelCreditsOthers" = "Its other models still have allowance, and your messages are kept.";
 "cardModelCreditsSpent" = "%2$@ needs extra usage, and %1$@ has used it up";

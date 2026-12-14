@@ -820,6 +820,7 @@
 "cardLeaveHideRest" = "隐藏 · 任务继续进行";
 "cardLinkRefused" = "Infinitary 没有打开此地址";
 "cardLinkRefusedDismiss" = "关闭";
+"cardModelAndEffort" = "%2$@ · 推理：%1$@";
 "cardModelCreditsMove" = "在那之前把你的大副改用 %1$@ 吗？";
 "cardModelCreditsOthers" = "它的其他模型仍有额度，你的消息也已保存。";
 "cardModelCreditsSpent" = "%2$@ 需要额外用量，而 %1$@ 的额外用量已用完";

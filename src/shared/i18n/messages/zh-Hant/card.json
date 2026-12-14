@@ -334,6 +334,7 @@
   "cardLeaveHideRest": "隱藏 · 任務繼續進行",
   "cardLinkRefused": "Infinitary 沒有開啟此位址",
   "cardLinkRefusedDismiss": "關閉",
+  "cardModelAndEffort": "{model} · 推理：{level}",
   "cardModelCreditsMove": "在那之前把你的大副改用 {model} 嗎？",
   "cardModelCreditsOthers": "它的其他模型仍有額度，你的訊息也已儲存。",
   "cardModelCreditsSpent": "{model} 需要額外用量，而 {account} 的額外用量已用完",

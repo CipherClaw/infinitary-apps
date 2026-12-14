@@ -869,6 +869,7 @@ cardLeaveHidePanelRest
 cardLeaveHideRest		
 cardLinkRefused		
 cardLinkRefusedDismiss		
+cardModelAndEffort	level,model	
 cardModelCreditsMove	model	
 cardModelCreditsOthers		
 cardModelCreditsSpent	account,model	

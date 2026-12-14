@@ -31436,6 +31436,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dismiss`;
   }
+  function cardModelAndEffort(input2) {
+    const level = input2.level;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${model} · الاستدلال: ${level}`;
+      case "de":
+        return `${model} · Denkaufwand: ${level}`;
+      case "es":
+        return `${model} · Razonamiento: ${level}`;
+      case "fr":
+        return `${model} · Raisonnement : ${level}`;
+      case "ja":
+        return `${model} · 推論：${level}`;
+      case "ko":
+        return `${model} · 추론: ${level}`;
+      case "pt-BR":
+        return `${model} · Raciocínio: ${level}`;
+      case "ru":
+        return `${model} · Рассуждение: ${level}`;
+      case "vi":
+        return `${model} · Suy luận: ${level}`;
+      case "zh-Hans":
+        return `${model} · 推理：${level}`;
+      case "zh-Hant":
+        return `${model} · 推理：${level}`;
+      case "en-XA":
+        return `[${model} · Ŕéášöñîñĝ: ${level} ~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ · Reasoning: ‬${level}`;
+    }
+    return `${model} · Reasoning: ${level}`;
+  }
   function cardModelCreditsMove(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -216279,6 +216312,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHideRest,
     cardLinkRefused,
     cardLinkRefusedDismiss,
+    cardModelAndEffort,
     cardModelCreditsMove,
     cardModelCreditsOthers,
     cardModelCreditsSpent,
@@ -222481,6 +222515,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHideRest": [],
     "cardLinkRefused": [],
     "cardLinkRefusedDismiss": [],
+    "cardModelAndEffort": ["level", "model"],
     "cardModelCreditsMove": ["model"],
     "cardModelCreditsOthers": [],
     "cardModelCreditsSpent": ["account", "model"],
@@ -228801,6 +228836,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     moved: number().int().nonnegative().optional()
   });
+  const reasoningSchema = object({
+    level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
+    lower: _enum(["quick", "capped"]).optional()
+  });
   const planEventSchema = object({
     integration: string().trim().min(1).max(100),
     event: string().trim().min(1).max(100),
@@ -229154,11 +229193,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: string(),
     meta: string(),
     /**
-     * The model its author ran on, as a label (a crewmate's card). The chrome
+     * The model its author ran on, as a label. The chrome
      * paints it as a chip beside the meta line, never inside it. Absent on a
      * card with no model to name and on every card written before it.
      */
     model: string().optional(),
+    modelEffort: reasoningSchema.shape.level.optional(),
     /**
      * Where its task runs, for a crewmate's card from a task on a computer
      * that runs work, as the words after a verb ("on Mac mini", "as Builder";
@@ -229451,6 +229491,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: string(),
     meta: string(),
     model: string().optional(),
+    modelEffort: reasoningSchema.shape.level.optional(),
     body: string(),
     actions: array(cardActionSchema.omit({ effect: true })),
     width: cardWidthSchema.optional(),
@@ -229589,6 +229630,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     title: string(),
     meta: string(),
     model: string().optional(),
+    modelEffort: reasoningSchema.shape.level.optional(),
     place: string().optional(),
     body: string(),
     requiredActions: requiredActionsSchema.optional(),
@@ -243331,10 +243373,6 @@ ${startersHtml()}`;
     /** Only a provider reply can confirm service. */
     confirmed: string().optional(),
     reason: string().optional()
-  });
-  const reasoningSchema = object({
-    level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
-    lower: _enum(["quick", "capped"]).optional()
   });
   const slotSchema = _enum(["premium", "high", "medium", "low"]);
   const slotMembershipSchema = union([slotSchema, array(slotSchema)]).transform((value) => Array.isArray(value) ? value : [value]);

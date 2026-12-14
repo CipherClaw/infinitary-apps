@@ -334,6 +334,7 @@
   "cardLeaveHideRest": "隠す · タスクは続行します",
   "cardLinkRefused": "Infinitary はこのアドレスを開きませんでした",
   "cardLinkRefusedDismiss": "閉じる",
+  "cardModelAndEffort": "{model} · 推論：{level}",
   "cardModelCreditsMove": "それまで一等航海士を {model} に移動しますか？",
   "cardModelCreditsOthers": "ほかのモデルにはまだ利用枠があり、メッセージは保存されています。",
   "cardModelCreditsSpent": "{model} には追加使用量が必要ですが、{account} はそれを使い切りました",

@@ -457,7 +457,9 @@ export type SessionEvent =
       fallback?: { from: { provider: string; id: string }; category?: string };
     };
 
-/** A live session. Every member is required, so an owner never asks what a session can do. */
+export type WritingModel = { model: string; modelEffort?: Reasoning["level"] };
+
+/** A live session. */
 export type ModelSession = {
   readonly sessionId: string;
   readonly controlProfile: ControlProfile;
@@ -469,6 +471,8 @@ export type ModelSession = {
   recordPath(options: { refresh?: boolean }): string | undefined | Promise<string | undefined>;
   modelRef(): { provider: string; id: string } | undefined;
   modelLabel(): string | undefined;
+  /** The request executing a tool on this attachment, where the backend can identify it. */
+  writingModel?(): WritingModel | undefined;
   isStreaming(): boolean;
   subscribe(listener: (event: SessionEvent) => void): () => void;
   /**

@@ -885,6 +885,11 @@ private fun CardPage(
             Column(Modifier.weight(1f).padding(top = 6.dp)) {
                 if (card.isPast) PastMark()
                 card.value["taskKey"].text?.let { Text(it, style = PhoneFonts.micro, color = palette.secondary) }
+                card.firstmateModelChip?.let { label ->
+                    Text(label, style = PhoneFonts.micro, color = palette.secondary, modifier = Modifier
+                        .padding(bottom = PhoneTheme.space2).border(1.dp, palette.line, RoundedCornerShape(50))
+                        .padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-model"))
+                }
                 Text(card.title, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.testTag("card-title"))
                 // A crewmate's card from an unsafe data reader: a link or request on it may be a stranger's.
                 if (card.value["unsafeData"].flag) {

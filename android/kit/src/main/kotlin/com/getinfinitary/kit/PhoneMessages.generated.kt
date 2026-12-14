@@ -875,6 +875,7 @@ object PhoneMessages {
     fun `cardLeaveHideRest`(): String = PhoneWords.format("cardLeaveHideRest", listOf())
     fun `cardLinkRefused`(): String = PhoneWords.format("cardLinkRefused", listOf())
     fun `cardLinkRefusedDismiss`(): String = PhoneWords.format("cardLinkRefusedDismiss", listOf())
+    fun `cardModelAndEffort`(`level`: String, `model`: String): String = PhoneWords.format("cardModelAndEffort", listOf(`level`, `model`))
     fun `cardModelCreditsMove`(`model`: String): String = PhoneWords.format("cardModelCreditsMove", listOf(`model`))
     fun `cardModelCreditsOthers`(): String = PhoneWords.format("cardModelCreditsOthers", listOf())
     fun `cardModelCreditsSpent`(`account`: String, `model`: String): String = PhoneWords.format("cardModelCreditsSpent", listOf(`account`, `model`))

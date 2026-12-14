@@ -1073,6 +1073,7 @@
     <string name="cardLeaveHideRest">Masquer · la tâche continue</string>
     <string name="cardLinkRefused">Infinitary n’a pas ouvert cette adresse</string>
     <string name="cardLinkRefusedDismiss">Ignorer</string>
+    <string name="cardModelAndEffort">%2$s · Raisonnement : %1$s</string>
     <string name="cardModelCreditsMove">Passer votre second à %1$s d’ici là ?</string>
     <string name="cardModelCreditsOthers">Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.</string>
     <string name="cardModelCreditsSpent">%2$s a besoin d’utilisation supplémentaire, et %1$s l’a épuisée</string>

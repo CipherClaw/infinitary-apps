@@ -7,6 +7,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardWriterColumns,
   clearInterimAnswers,
   migrateCardEffects,
   migrateOneMergeEffect,
@@ -1705,4 +1706,6 @@ export const MIGRATIONS: readonly Migration[] = [
   addQuietLookFacts,
   // A finished task's time, kept; its own comment says what and how to undo it.
   addTaskTimeTotals,
+  // CardStore alone writes attribution; drop the three nullable columns to reverse.
+  addCardWriterColumns,
 ];

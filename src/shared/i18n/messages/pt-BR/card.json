@@ -378,6 +378,7 @@
   "cardLeaveHideRest": "Ocultar · a tarefa continua",
   "cardLinkRefused": "O Infinitary não abriu este endereço",
   "cardLinkRefusedDismiss": "Dispensar",
+  "cardModelAndEffort": "{model} · Raciocínio: {level}",
   "cardModelCreditsMove": "Mudar seu imediato para {model} até lá?",
   "cardModelCreditsOthers": "Os outros modelos ainda têm franquia, e suas mensagens ficam guardadas.",
   "cardModelCreditsSpent": "{model} precisa de uso extra, e {account} o esgotou",

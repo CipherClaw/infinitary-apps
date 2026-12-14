@@ -1481,9 +1481,9 @@ struct PhoneCardPane: View {
     /// revised line and the asked lines.
     var headRest: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            if card.value["model"].text != nil || card.value["risk"]["declared"] != .null {
-                PhoneFlowRow(spacing: PhoneTheme.space2) {
-                    if let model = card.value["model"].text {
+            if card.modelChip != nil || card.value["risk"]["declared"] != .null {
+                PhoneFlowRow(spacing: PhoneTheme.space2, wrapOversize: card.author == "firstmate" && card.modelChip != nil) {
+                    if let model = card.modelChip {
                         Text(model).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary)
                             .padding(.horizontal, 6).padding(.vertical, 2)
                             .overlay { Capsule().strokeBorder(PhoneTheme.line) }

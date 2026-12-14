@@ -1483,6 +1483,14 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
 
 Tests: `taskService.capture.test.ts` "finds the captain's message a task's cards are about through the task graph", `taskOrigin.test.ts` (one chain per real card INF-2299 replayed, INF-3650's first-mate-started change, INF-9444's crewmate follow-up with every chain of up to three hops across one, and replies typed under a card), `turnOrigins.test.ts`, `firstmateAgent.capture.test.ts` "saves the automation run or report a filing answered as the work's origin" and "keeps the captain's words a report passed on as the origin of work filed from it", `captainOverrides.test.ts` "reads the words a report passes on with when they were typed, and refuses where there are none", `crewTurns.whoseTurn.test.ts` "keeps the captain's approval words a relay names, with when he typed them", `cardService.test.ts` "puts the captain's message on each card about it", `cardTool.test.ts` "carries the answering mark", `src/renderer/src/cards/askedWords.test.ts`, the browser test `tests/browser/card-asked-line.test.tsx` (a short message whole, a long one in two lines that opens from the keyboard with its paragraphs and folds again, then an automation, a click opening a closed source card, a reply naming and opening a live source card by keyboard, and a task), the phone's `CardValuesTests` and `PhoneJourney`'s asked line.
 
+## The model in a first mate card header
+
+A card the first mate writes through `emit_card` names the model behind that version, with its applied reasoning level when the session knows it.
+A revision with new content gets the writing request's facts; a thread reply, a preference change or a refresh does not change them.
+The live card and its saved offer keep the same facts when a window reconnects or the app restarts.
+A reopened past card shows the last-seen offer’s writer above the title, outside the past strip.
+Older cards, host-generated notices and a card the first mate merely relays get no new label.
+
 ## The Quick answer mark
 
 INF-4344, the captain's direction C on INF-4341's plan for more useful quick answers: a quick answer's card says it is quick, and its own closing line says what Look deeper adds.

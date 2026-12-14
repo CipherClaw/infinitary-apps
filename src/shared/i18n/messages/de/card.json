@@ -356,6 +356,7 @@
   "cardLeaveHideRest": "Ausblenden · die Aufgabe geht weiter",
   "cardLinkRefused": "Infinitary hat diese Adresse nicht geöffnet",
   "cardLinkRefusedDismiss": "Ausblenden",
+  "cardModelAndEffort": "{model} · Denkaufwand: {level}",
   "cardModelCreditsMove": "Deinen ersten Offizier bis dahin zu {model} wechseln?",
   "cardModelCreditsOthers": "Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.",
   "cardModelCreditsSpent": "{model} braucht zusätzliche Nutzung, und {account} hat sie aufgebraucht",

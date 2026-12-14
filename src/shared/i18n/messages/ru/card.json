@@ -400,6 +400,7 @@
   "cardLeaveHideRest": "Скрыть · задача продолжается",
   "cardLinkRefused": "Infinitary не открыл этот адрес",
   "cardLinkRefusedDismiss": "Закрыть",
+  "cardModelAndEffort": "{model} · Рассуждение: {level}",
   "cardModelCreditsMove": "Перевести вашего старпома на модель {model} до тех пор?",
   "cardModelCreditsOthers": "У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.",
   "cardModelCreditsSpent": "Модели {model} нужно дополнительное использование, а аккаунт {account} его исчерпал",

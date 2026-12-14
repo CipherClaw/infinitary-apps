@@ -38,6 +38,10 @@ type OptionalMember<T> = {
  */
 // i18n-exempt: reasons for the build and its readers, never shown to a person
 export const PLACED_SESSION_MEMBERS = {
+  writingModel: {
+    stays: "one-record",
+    why: "only the home holds the first mate’s writing session; its saved card carries the writer to every view",
+  },
   answersPrompts: "serves",
   promptOverflow: "serves",
   hasUnreadPrompt: "serves",

@@ -1073,6 +1073,7 @@
     <string name="cardLeaveHideRest">Ocultar · la tarea sigue</string>
     <string name="cardLinkRefused">Infinitary no abrió esta dirección</string>
     <string name="cardLinkRefusedDismiss">Descartar</string>
+    <string name="cardModelAndEffort">%2$s · Razonamiento: %1$s</string>
     <string name="cardModelCreditsMove">¿Pasar a tu primer oficial a %1$s hasta entonces?</string>
     <string name="cardModelCreditsOthers">Sus otros modelos aún tienen asignación, y tus mensajes se guardan.</string>
     <string name="cardModelCreditsSpent">%2$s necesita uso adicional, y %1$s lo ha agotado</string>

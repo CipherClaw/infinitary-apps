@@ -378,6 +378,7 @@
   "cardLeaveHideRest": "Masquer · la tâche continue",
   "cardLinkRefused": "Infinitary n’a pas ouvert cette adresse",
   "cardLinkRefusedDismiss": "Ignorer",
+  "cardModelAndEffort": "{model} · Raisonnement : {level}",
   "cardModelCreditsMove": "Passer votre second à {model} d’ici là ?",
   "cardModelCreditsOthers": "Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.",
   "cardModelCreditsSpent": "{model} a besoin d’utilisation supplémentaire, et {account} l’a épuisée",
