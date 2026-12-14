@@ -914,16 +914,26 @@ describe("the task protocol (task-system P3)", () => {
   });
 
   // INF-13436's plan, the captain's answer "the mark reads the same work as the bar": a plan part
-  // closed as answered passes up the open work filed under it.
+  // closed as answered passes up the open work filed under it, through a finished part of its own.
   it("reads a backlog parent's status through a finished part, on its row and its record", () => {
     const f = taskProtocolFixture();
     const unstarted = { status: "queued", startPolicy: "on-request" } as const;
     seedTask(f.tasks, { id: "axi", title: "Agent tools to commands", ...unstarted });
     seedTask(f.tasks, { id: "plan", title: "Plan the fixes", parentId: "axi", ...unstarted });
-    seedTask(f.tasks, { id: "flag", title: "Show the flag", parentId: "plan", ...unstarted });
+    seedTask(f.tasks, {
+      id: "round",
+      title: "Plan the second round",
+      parentId: "plan",
+      ...unstarted,
+    });
+    seedTask(f.tasks, { id: "flag", title: "Show the flag", parentId: "round", ...unstarted });
+    seedTask(f.tasks, { id: "packet", title: "Evaluation packet", parentId: "plan", ...unstarted });
+    f.tasks.close("packet", { status: "done", reason: "answered", actor: "host" });
+    f.tasks.close("round", { status: "done", reason: "answered", actor: "host" });
     f.tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
     const row = (id: string) => f.protocol.board().tasks.find((task) => task.id === id);
     expect(row("axi")?.partsStatus).toBe("backlog");
+    expect(f.protocol.detail("axi").partsStatus).toBe("backlog");
     f.cards.push({
       id: "card-flag",
       taskId: "flag",
