@@ -101,7 +101,7 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
       );
     }
     expect(spec.instructions.base).toContain(
-      "Read `infinitary-task-axi --help` once before first use: it lists every verb's flags and fields.",
+      "Read `infinitary-task-axi --help` once before first use: it lists every verb's usage and how to read a verb's flags.",
     );
     expect(mentions(spec.instructions.base)).toEqual([]);
     expect(mentions(brief)).toEqual([]);

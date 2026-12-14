@@ -77,10 +77,10 @@ export function splitAppCommands<T extends { name: string }>(
 /**
  * The prompt's lines for a session served commands: one per command whose
  * verbs it holds, with only those verbs, each saying to read the command's
- * help once before the first use. That help carries every verb's tool
- * description and every field's, word for word, with each field's type and
- * allowed values, so the prompt carries none of it and one read serves every
- * verb.
+ * help once before the first use. That help lists each verb's usage, and a
+ * verb's own help carries every flag with its type and allowed values and
+ * the first sentence of each description (`--full` every word), so the
+ * prompt carries none of it.
  */
 export function appCommandLines(held: readonly { name: string }[]): string[] {
   const names = new Set(held.map((tool) => tool.name));
@@ -89,7 +89,7 @@ export function appCommandLines(held: readonly { name: string }[]): string[] {
     if (verbs.length === 0) return [];
     // i18n-exempt: served to the crew in English
     return [
-      `- \`${def.command}\`: ${appCommandDescription(def, verbs)} Verbs: ${verbs.join(", ")}. Read \`${def.command} --help\` once before first use: it lists every verb's flags and fields.`,
+      `- \`${def.command}\`: ${appCommandDescription(def, verbs)} Verbs: ${verbs.join(", ")}. Read \`${def.command} --help\` once before first use: it lists every verb's usage and how to read a verb's flags.`,
     ];
   });
 }

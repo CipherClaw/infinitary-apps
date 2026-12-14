@@ -235,7 +235,7 @@ It runs at the Careful level on the strongest model, so a second crewmate review
   It reports each reading's measured size and how much of it every task needs, and asks the captain about the budget on a card.
 - **The list and its marks.**
   `node scripts/served-sentences.ts` lists every served sentence a change removed or altered, before and after, for both instruction sets, from the text the budget tests count (`SERVED_TEXT_OUT` in `tests/helpers/promptBudget.ts`), including bridged task-command help (`commandHelp`).
-  `tests/crewmate-fixed-context.test.ts` also counts the bridged command lines and each command's help, and `tests/app-tool-command-help.test.ts` checks per command that its help carries every sentence of its tools' descriptions and field descriptions.
+  `tests/crewmate-fixed-context.test.ts` also counts the bridged command lines and each command's help, and `tests/app-tool-command-help.test.ts` checks per command that each verb's `--help --full` carries every sentence of its tools' descriptions and field descriptions.
   It compares the working copy with where it left `origin/main`, or any two versions with `--base` and `--head`.
   The script only lists.
   The trimmer marks each listed sentence kept, with its meaning unchanged; moved, quoting its new place; or dropped.
