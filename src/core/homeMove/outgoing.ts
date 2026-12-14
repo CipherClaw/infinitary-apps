@@ -180,15 +180,8 @@ export type OutgoingHost = {
   /** This home's subscriptions, by provider, and the hosts where projects live it is signed in to. */
   providers: () => { id: string; name: string }[];
   forges: () => { host: string; name: string }[];
-  /**
-   * The subscriptions, by provider, and the hosts where projects live that
-   * `deviceId` holds itself, which its work service hands to the first mate
-   * on arrival (docs/devices.md, "The work already there"); null when it
-   * could not say.
-   */
-  signInsThere?: (
-    deviceId: string,
-  ) => Promise<{ providers: readonly string[]; forges: readonly string[] } | null>;
+  /** The providers and forge hosts `deviceId` holds itself and hands over on arrival; null when unknown. */
+  signInsThere?: (deviceId: string) => Promise<Record<"providers" | "forges", string[]> | null>;
   /** The computers that reach this home only through its own SSH connection. */
   sshComputers: () => { id: string; name: string }[];
   secretsKept: () => boolean;
