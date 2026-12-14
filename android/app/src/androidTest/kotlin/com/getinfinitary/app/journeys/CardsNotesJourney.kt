@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Point
 import android.graphics.Rect
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -129,7 +130,7 @@ class CardsNotesJourney : Journey() {
         if (!unsentGone) fail("The sent notes still show as not sent\n${dump()}")
         // On the card's back the sent line names each note. The back draws the thread the computer pushed, so once both
         // show the computer's own line is read once: the part with its comment, the words with their range.
-        if (!CardNodes.waitUntil(REACH_MS) { sentNotes() != null }) fail("The sent line never named both notes\n${dump()}")
+        if (!CardNodes.waitUntil(REACH_MS) { sentNotes(part) != null }) fail("The sent line never named both notes\n${dump()}")
         picture("4-notes-in-the-thread")
         val lines = home("note-thread", method = "GET").getJSONArray("messages")
         val line = (0 until lines.length()).map { lines.getJSONObject(it) }.lastOrNull { it.optString("who") == "captain" }
@@ -145,7 +146,7 @@ class CardsNotesJourney : Journey() {
         val excerptWords = ranged?.optString("excerpt").orEmpty()
         assertFalse("The text note names no words", excerptWords.isEmpty())
         assertTrue("The text note's words $excerptWords are not in the paragraph", words.contains(excerptWords))
-        CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "thread-note") }
+        // The upper row is the paragraph's note, queued first.
         tap(By.res("thread-note"))
         // A note the body could not show says so on the back, which has turned away by then, so the paragraph in view is
         // what says the body showed it.
@@ -167,16 +168,46 @@ class CardsNotesJourney : Journey() {
     }
 
     /**
-     * Scrolls the shown card until both sent notes' rows show whole, and answers where they stand, or null. The back's
-     * thread opens at its foot, where the sent line comes. The screen's tree holds only what the card shows, a row cut at
-     * its edge with its cut bounds, so a row counts once its whole press target is on the screen.
+     * Brings both sent notes' rows whole into the back's thread, and answers where they stand, or null while they do not
+     * show whole yet. The thread follows its foot, where the sent line comes, and on a small phone the computer's answer
+     * under it pushes the line's first note above the thread's top, so each call moves the thread's lines once, by what
+     * the row cut at an edge, or the one missing, needs: the paragraph's note, naming [part], comes first. The screen's
+     * tree holds only what the thread shows, a row cut at its edge with its cut bounds, so a row counts once its whole
+     * press target is on the screen.
      */
-    private fun sentNotes(): Rect? {
-        val whole = (NOTE_ROW_DP * instrumentation.targetContext.resources.displayMetrics.density).toInt()
-        return CardNodes.reveal(device) {
-            val rows = device.findObjects(By.res("thread-note")).map { it.visibleBounds }.filter { it.height() >= whole }
-            if (rows.size == 2) Rect(rows[0]).apply { union(rows[1]) } else null
+    private fun sentNotes(part: String): Rect? {
+        val density = instrumentation.targetContext.resources.displayMetrics.density
+        val whole = (NOTE_ROW_DP * density).toInt()
+        val pad = (ROW_PAD_DP * density).toInt()
+        val frame = device.findObject(By.res("card-thread"))?.visibleBounds ?: return null
+        val rows = device.findObjects(By.res("thread-note")).map { it.visibleBounds }.filter { !it.isEmpty }.sortedBy { it.top }
+        if (rows.isEmpty()) return null
+        if (rows.size == 2 && rows.all { it.height() >= whole }) return Rect(rows[0]).apply { union(rows[1]) }
+        val upper = rows.first()
+        val lower = rows.last()
+        val by = when {
+            rows.size == 1 && upper.height() >= whole -> {
+                val first = device.findObject(By.res("thread-note").hasDescendant(By.textContains(part)))?.visibleBounds == upper
+                if (first) -(whole + pad) else whole + pad
+            }
+            upper.height() < whole && upper.top <= frame.top + 1 -> whole - upper.height() + pad
+            else -> -(whole - lower.height() + pad)
         }
+        dragThread(frame, by, density)
+        return null
+    }
+
+    /**
+     * Drags the back's thread `by` pixels, its lines down for a positive step, with the finger in the thread's own margin
+     * beside its lines. It rests before the lift, so the thread stops where the finger left it instead of flinging on.
+     */
+    private fun dragThread(frame: Rect, by: Int, density: Float) {
+        val x = frame.left + (THREAD_MARGIN_DP * density).toInt()
+        val edge = (DRAG_EDGE_DP * density).toInt()
+        val travel = kotlin.math.abs(by) + (SLOP_DP * density).toInt()
+        val (from, to) = if (by > 0) frame.top + edge to frame.top + edge + travel else frame.bottom - edge to frame.bottom - edge - travel
+        device.swipe(arrayOf(Point(x, from), Point(x, to), Point(x, to)), DRAG_STEPS)
+        device.waitForIdle()
     }
 
     /** Presses the body's words once the card shows them, and answers where they stood. */
@@ -208,6 +239,16 @@ class CardsNotesJourney : Journey() {
         const val MORE_MENUS = 4
         /** A sent note's press target is at least 48 dp tall (`ThreadNotes`). */
         const val NOTE_ROW_DP = 48
+        /** How far past the thread's edge a row brought in comes to rest. */
+        const val ROW_PAD_DP = 8
+        /** The finger's place inside the thread's left edge, in its padding beside the lines. */
+        const val THREAD_MARGIN_DP = 6
+        /** How far inside the thread's top or foot a drag starts. */
+        const val DRAG_EDGE_DP = 4
+        /** The distance a finger moves before the thread scrolls, which a drag adds to its travel. */
+        const val SLOP_DP = 8
+        /** About five milliseconds a step for the move, then as long again resting before the lift. */
+        const val DRAG_STEPS = 40
         /** Room above the field that holds a queued note's row, which is right above the field while one waits. */
         const val QUEUE_ROOM_DP = 72
     }
