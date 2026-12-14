@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Ersetze den Befehl des Beispiels durch den Pfad des Programms, das du installier
 `allowedMcpServers` listet die MCP-Server, die laufen dürfen, und `deniedMcpTools` listet Werkzeuge, die die Crew auf ihnen nicht aufrufen darf, in den Eintragsformen der verwalteten Einstellungen von Claude Code.
 Ein Eintrag nennt einen Server über `serverUrl`, eine Adresse, in der `*` für eine beliebige Zeichenfolge steht, oder über `serverCommand`, das Programm und seine Argumente genau so, wie sie laufen.
 Ein `serverUrl` wird nach Schema, Host, Port und Pfad getrennt abgeglichen, sodass ein `*` im Host nie in den Pfad reicht und weder die Groß- und Kleinschreibung des Hosts noch ein ausgeschriebener Standardport wie `:443` etwas ändert.
+Ein Muster ohne Pfad deckt jeden Pfad auf seinem Server ab, und eines ohne Port nur den Standardport des Schemas, also schreibe `:*` für jeden Port; ein Muster ohne `://`, etwa `*`, wird mit der ganzen Adresse abgeglichen, sodass sein `*` bis in den Pfad reicht.
 
 ```json
 {

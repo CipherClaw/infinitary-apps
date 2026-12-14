@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Reemplaza el comando del ejemplo por la ruta del programa que instalaste, ya que
 `allowedMcpServers` enumera los servidores MCP que pueden ejecutarse, y `deniedMcpTools` enumera las herramientas que la tripulación no puede llamar en ellos, con las formas de entrada de la configuración administrada de Claude Code.
 Una entrada nombra un servidor por `serverUrl`, una dirección en la que `*` representa cualquier serie de caracteres, o por `serverCommand`, el programa y sus argumentos exactamente como se ejecutan.
 Un `serverUrl` se compara por esquema, host, puerto y ruta por separado, así que un `*` en el host nunca llega a la ruta, y ni las mayúsculas del host ni un puerto predeterminado escrito como `:443` cambian nada.
+Un patrón sin ruta cubre todas las rutas de su servidor, y uno sin puerto solo el puerto predeterminado del esquema, así que escribe `:*` para cualquier puerto; un patrón sin `://`, como `*`, se compara con la dirección entera, así que su `*` llega a la ruta.
 
 ```json
 {

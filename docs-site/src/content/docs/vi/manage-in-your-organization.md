@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Thay lệnh của mẫu bằng đường dẫn của chương trình bạn đã 
 `allowedMcpServers` liệt kê các máy chủ MCP được phép chạy, còn `deniedMcpTools` liệt kê các công cụ thủy thủ đoàn không được gọi trên chúng, theo dạng mục trong cài đặt được quản lý của Claude Code.
 Một mục nêu máy chủ bằng `serverUrl`, một địa chỉ trong đó `*` thay cho chuỗi ký tự bất kỳ, hoặc bằng `serverCommand`, chương trình và các đối số của nó đúng như khi chạy.
 `serverUrl` được so khớp riêng theo scheme, máy chủ, cổng và đường dẫn, nên `*` trong tên máy chủ không bao giờ lấn sang đường dẫn, và chữ hoa thường của tên máy chủ hay cổng mặc định được viết ra như `:443` đều không thay đổi gì.
+Mẫu không có đường dẫn bao gồm mọi đường dẫn trên máy chủ của nó, và mẫu không có cổng chỉ bao gồm cổng mặc định của scheme, nên hãy viết `:*` cho cổng bất kỳ; mẫu không có `://`, như `*`, được so với toàn bộ địa chỉ, nên `*` của nó lấn sang đường dẫn.
 
 ```json
 {

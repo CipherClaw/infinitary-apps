@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Remplacez la commande de l’exemple par le chemin du programme que vous avez in
 `allowedMcpServers` liste les serveurs MCP qui peuvent tourner, et `deniedMcpTools` liste les outils que l’équipage ne peut pas y appeler, dans les formes d’entrée des réglages gérés de Claude Code.
 Une entrée désigne un serveur par `serverUrl`, une adresse où `*` remplace n’importe quelle suite de caractères, ou par `serverCommand`, le programme et ses arguments exactement tels qu’ils s’exécutent.
 Un `serverUrl` est comparé par schéma, hôte, port et chemin séparément : un `*` dans l’hôte n’atteint jamais le chemin, et ni la casse de l’hôte ni un port par défaut écrit comme `:443` ne changent rien.
+Un motif sans chemin couvre tous les chemins de son serveur, et un motif sans port seulement le port par défaut du schéma, écrivez donc `:*` pour n’importe quel port ; un motif sans `://`, comme `*`, est comparé à l’adresse entière, donc son `*` atteint le chemin.
 
 ```json
 {

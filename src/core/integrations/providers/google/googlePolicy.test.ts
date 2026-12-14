@@ -9,6 +9,7 @@ import {
 } from "../../../../../tests/helpers/googleWorld";
 import { allowIntegrationReads } from "../../../../../tests/helpers/integrationApprovals";
 import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
+import { DRIVE_SCOPE, GOOGLE_SCOPES } from "./client";
 
 /**
  * Google's services are MCP servers to the administrator's
@@ -29,8 +30,9 @@ afterEach(async () => {
   for (const run of cleanup.splice(0).reverse()) await run();
 });
 
-async function signedIn(): Promise<GoogleWorld> {
+async function signedIn(grant: readonly string[] = GOOGLE_SCOPES): Promise<GoogleWorld> {
   const world = await googleWorld(cleanup);
+  world.google.knobs.consent.grant = [...grant];
   await world.integrations.signIn("google", NOTICE_ACCEPTED);
   allowIntegrationReads(world.integrations);
   await probeArrived(world);
@@ -118,5 +120,12 @@ describe("Google's services under the administrator's MCP policy", () => {
     world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: calendar })]] };
     expect(world.integrations.view().integrations[0]?.blocked).toBeUndefined();
     expect(world.integrations.show("Google")).not.toHaveProperty("held");
+  });
+
+  it("counts only Gmail and Calendar for a sign-in without Drive", async () => {
+    const world = await signedIn(GOOGLE_SCOPES.filter((scope) => scope !== DRIVE_SCOPE));
+    const drive = world.setup.endpoints.driveMcp;
+    world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: drive })]] };
+    expect(world.integrations.view().integrations[0]?.blocked).toBe(true);
   });
 });

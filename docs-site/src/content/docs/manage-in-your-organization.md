@@ -152,6 +152,7 @@ Replace the sample's command with the path of the program you installed, since u
 `allowedMcpServers` lists the MCP servers that may run, and `deniedMcpTools` lists tools the crew may not call on them, in the entry shapes of Claude Code's managed settings.
 An entry names a server by `serverUrl`, an address in which `*` stands for any run of characters, or by `serverCommand`, the program and its arguments exactly as they run.
 A `serverUrl` matches its scheme, host, port and path apart, so a `*` in the host never reaches into the path, and a host's case or a written default port such as `:443` changes nothing.
+A pattern with no path covers every path on its server, and one with no port covers only the scheme's default port, so write `:*` for any port; a pattern with no `://`, such as `*`, is matched against the whole address, so its `*` reaches into the path.
 
 ```json
 {

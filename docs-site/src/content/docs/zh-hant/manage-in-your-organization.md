@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Infinitary 不讀取 Claude Code 的 `if` 篩選條件，所以帶有這種條�
 `allowedMcpServers` 列出可以執行的 MCP 伺服器，`deniedMcpTools` 列出船員不能在這些伺服器上呼叫的工具，項目形式與 Claude Code 的受管設定相同。
 項目用 `serverUrl` 指定伺服器，即一個位址，其中 `*` 代表任意一串字元；或用 `serverCommand` 指定，即與執行時完全一致的程式及其引數。
 `serverUrl` 會分別比對協定、主機、連接埠和路徑，所以主機中的 `*` 不會延伸到路徑，主機的大小寫或寫出來的預設連接埠（如 `:443`）也不影響結果。
+沒有路徑的模式涵蓋其伺服器上的所有路徑，沒有連接埠的模式只涵蓋該協定的預設連接埠，所以要比對任意連接埠請寫 `:*`；沒有 `://` 的模式（如 `*`）會與整個位址比對，所以其中的 `*` 會延伸到路徑。
 
 ```json
 {

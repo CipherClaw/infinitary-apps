@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -214,6 +214,7 @@ Claude では、Claude Code 自身の管理対象設定にもあるフックは 
 `allowedMcpServers` は実行してよい MCP サーバーを、`deniedMcpTools` はそのサーバーで乗組員が呼び出せないツールを、Claude Code の管理設定と同じエントリーの形で並べます。
 エントリーはサーバーを `serverUrl`（`*` が任意の文字列を表すアドレス）か、`serverCommand`（実行されるとおりのプログラムと引数）で指定します。
 `serverUrl` はスキーム、ホスト、ポート、パスを別々に照合するため、ホストの `*` がパスにまで及ぶことはなく、ホストの大文字小文字や `:443` のように書いた既定のポートは結果を変えません。
+パスのないパターンはそのサーバー上のすべてのパスに、ポートのないパターンはスキームの既定のポートだけに当てはまるため、任意のポートには `:*` と書きます。`*` のように `://` のないパターンはアドレス全体と照合され、その `*` はパスにまで及びます。
 
 ```json
 {

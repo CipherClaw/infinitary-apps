@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1263fd20d0b08733"
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -213,6 +213,7 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 `allowedMcpServers`는 실행해도 되는 MCP 서버를, `deniedMcpTools`는 그 서버에서 선원들이 호출할 수 없는 도구를 Claude Code 관리 설정과 같은 항목 형태로 나열합니다.
 항목은 서버를 `serverUrl`(`*`가 임의의 문자열을 뜻하는 주소)이나 `serverCommand`(실행되는 그대로의 프로그램과 인수)로 지정합니다.
 `serverUrl`은 스킴, 호스트, 포트, 경로를 따로 맞춰 보므로 호스트의 `*`가 경로까지 닿지 않고, 호스트의 대소문자나 `:443`처럼 적은 기본 포트는 결과를 바꾸지 않습니다.
+경로가 없는 패턴은 그 서버의 모든 경로에, 포트가 없는 패턴은 스킴의 기본 포트에만 해당하므로 아무 포트에나 맞추려면 `:*`를 적으세요. `*`처럼 `://`가 없는 패턴은 주소 전체와 맞춰 보므로 그 `*`가 경로까지 닿습니다.
 
 ```json
 {
