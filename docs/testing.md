@@ -559,7 +559,7 @@ A job's first checkout cannot use a local action, since nothing of the project i
    A failure the token did not cause, such as a missing commit, gets an answer at once, so the checkout is tried again at once.
    Once its patience is spent it leaves a warning and lets the checkout try anyway.
    In a job whose default working directory is its checkout, it runs from the runner's temporary folder.
-3. The same checkout again, under the same condition and with the same inputs (a YAML alias of the first's `with`), without `continue-on-error`, so a second refusal still fails the job.
+3. The same checkout again, under the same condition and with the same inputs (YAML aliases of the first's `with`, or its `env` and `run` for a plain Git checkout), without `continue-on-error`, so a second refusal still fails the job.
 
 Ten minutes is over three times the one refusal seen, and fits inside every job's time limit.
 The wait's script is a YAML anchor in each workflow file (`&wait-for-token`), the same text in every file.
@@ -580,7 +580,7 @@ So each catalog fetch carries its patience in three steps, as a checkout does ("
    It is an `actions/github-script` step, since only an action's environment names the address the fetch reads first, the job's own results service (`ACTIONS_RESULTS_URL`).
    It asks that address every 15 seconds for up to 10 minutes, naming each lost connection or server error in the log, and ends at the first answer below 500.
    Once its patience is spent it leaves a warning and lets the fetch try anyway.
-3. The same fetch again, under the same condition and with the same inputs (a YAML alias of the first's `with`), without `continue-on-error`, so a second failure still fails the job.
+3. The same fetch again, under the same condition and with the same inputs (YAML aliases of the first's `with`, or its `env` and `run` for a plain Git checkout), without `continue-on-error`, so a second failure still fails the job.
 
 Ten minutes is over twice the one outage seen, and fits inside every job's time limit.
 The wait's script is the same text in every file.
@@ -1375,6 +1375,9 @@ A branch that adds more than 30 commits over the version, or whose runs cannot b
 The skip trusts nothing else: a branch no batch or practice version is under starts where it left `main` and runs every step, and so does one whose runs cannot be read in time, with a `Batch versions unread` warning.
 A pushed branch's checkout fetches `main`'s whole history, every batch branch, every release tag (`v*`, stable and alpha, which the release notes check reads) and the pushed commit to find it, and leaves out the repository's other branches, which no step reads.
 It is a plain `git fetch` of those refs, the same step in each job, since `actions/checkout` fetches either every branch or a shallow history.
+The journey chooser and Mac selected journeys, every Linux source journey part, and the Android chooser use the same narrow ref set with the requested version in place of the pushed commit.
+They also fetch a named comparison base if that first fetch does not hold it, leaving an unreadable base to the selector's own refusal or fallback.
+The Linux source jobs still check that a branch holds a manually requested version before checking it out, and wait and retry if GitHub refuses the token.
 A pull request fetches two commits, never asks for earlier batch versions or practice versions, since a fork's commits could carry one, and so always starts at its merge commit's base parent.
 Each push of a task's branch starts `ci.yml`: one named `inf/...`, as the built-in naming runbook names a task's branch, or `fm/task-*`, as every task branch was named before (`docs/architecture.md`, "A task's branch").
 So a task's change is checked with no pull request of its own, which is how a change reaches a batch (INF-3759's plan, piece 3; "The swept batch").

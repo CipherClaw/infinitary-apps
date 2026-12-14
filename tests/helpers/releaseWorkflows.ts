@@ -439,6 +439,13 @@ export function ciJobs(
   });
 }
 
+export function isCheckout(step: { uses?: string; run?: string }): boolean {
+  return (
+    Boolean(step.uses?.startsWith("actions/checkout@")) ||
+    /\bgit init (-q|--quiet) \.\n/.test(step.run ?? "")
+  );
+}
+
 /**
  * A job's steps when GitHub takes its token at every checkout: a checkout's
  * wait and its second try run only once it failed, so they are left out
@@ -446,11 +453,11 @@ export function ciJobs(
  * tests/workflow-hygiene.test.ts holds every checkout of main's check and a
  * release to them).
  */
-export function firstTry<S extends { id?: string; if?: string; uses?: string }>(steps: S[]): S[] {
+export function firstTry<S extends { id?: string; if?: string; uses?: string; run?: string }>(
+  steps: S[],
+): S[] {
   const checkouts = new Set(
-    steps.flatMap((step) =>
-      step.uses?.startsWith("actions/checkout@") && step.id ? [step.id] : [],
-    ),
+    steps.flatMap((step) => (step.id && isCheckout(step) ? [step.id] : [])),
   );
   return steps.filter((step) => {
     const after = /^\$\{\{ !cancelled\(\) && steps\.([\w-]+)\.outcome == 'failure' \}\}$/.exec(

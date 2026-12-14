@@ -747,6 +747,7 @@
         "!tests/mac-app-launcher.test.ts",
         "!tests/local-codesign.test.ts",
         "!tests/mac-check-lock.test.ts",
+        "!tests/journey-checkouts.test.ts",
         "!tests/journey-timing-workflow.test.ts",
         "!tests/heavy-run-place.test.ts",
         "!tests/heavy-run-place-phone.test.ts",
