@@ -25,7 +25,12 @@
 
 <h3 align="center">Your own AI studio.</h3>
 
-[![Watch the Infinitary demo on YouTube](https://i.ytimg.com/vi/qAfbI1Y8hzk/maxresdefault.jpg)](https://youtu.be/qAfbI1Y8hzk)
+<p>
+  <a href="https://youtu.be/qAfbI1Y8hzk">
+    Watch two hours of real coding with Infinitary (YouTube)<br />
+    <img src="https://i.ytimg.com/vi/qAfbI1Y8hzk/maxresdefault.jpg" alt="" width="240" />
+  </a>
+</p>
 
 Run agents at extreme velocity. The endgame harness for the most ambitious minds.
 
