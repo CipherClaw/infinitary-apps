@@ -24,7 +24,17 @@
 
 import type { CrewSpeed } from "@shared/crewSpeed";
 
-export type ServedModel = { id: string; name?: string; speeds?: CrewSpeed[] };
+export type ServedModel = {
+  id: string;
+  name?: string;
+  speeds?: CrewSpeed[];
+  /**
+   * The provider's own picker leaves it out (a Codex row whose `visibility`
+   * is not `list`, such as an internal review model). It is still served and
+   * still filters, but a check never names it as a model the account offers.
+   */
+  hidden?: true;
+};
 
 /** Metadata older than the daily catalog pass is not speed entitlement. */
 const SPEED_FRESH_MS = 24 * 60 * 60 * 1000;
@@ -302,6 +312,7 @@ function dedupe(models: readonly ServedModel[]): ServedModel[] {
       id,
       ...(model.name?.trim() ? { name: cleanName(model.name) } : {}),
       ...(model.speeds ? { speeds: model.speeds } : {}),
+      ...(model.hidden ? { hidden: true as const } : {}),
     });
   }
   return out;

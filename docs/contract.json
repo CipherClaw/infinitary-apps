@@ -64888,6 +64888,38 @@
               "failed",
               "none"
             ]
+          },
+          "list": {
+            "type": "object",
+            "properties": {
+              "clientVersion": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "catalogAt": {
+                "type": "number"
+              },
+              "cannotRun": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
           }
         },
         "required": [

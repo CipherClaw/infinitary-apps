@@ -1,7 +1,7 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
-import { checksModelsFree, type ModelCheckOutcome } from "@shared/modelCheck";
-import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { checksModelsFree, type ModelCheck, type ModelCheckList } from "@shared/modelCheck";
+import { backendForProvider, CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID } from "@shared/providers";
 import {
   type AntigravityOffers,
   antigravityAvailableModels,
@@ -13,7 +13,7 @@ import { PI_CATALOG_WINDOW_MS } from "../pi/modelRuntime";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import type { QuotaHttp } from "../quota/http";
 import { claudeListReader } from "./clientLists";
-import { codexListReader, grokListReader, railVerdict } from "./piAccountLists";
+import { codexClientVersion, codexListReader, grokListReader, railVerdict } from "./piAccountLists";
 import {
   type CatalogAccount,
   type CatalogReadSettled,
@@ -110,9 +110,10 @@ export type AccountStore = {
    * `readAccount` starts, except that a Pi account's catalog is asked of
    * pi.dev even inside Pi's window, and failing it fails the check. Bedrock
    * and custom connections, and an account that is gone or paused, have
-   * nothing to check. Never rejects.
+   * nothing to check. A Pi account's answer also says what the read found
+   * about a missing model (`ModelCheck.list`). Never rejects.
    */
-  checkAccount: (accountId: string) => Promise<ModelCheckOutcome>;
+  checkAccount: (accountId: string) => Promise<ModelCheck>;
   /**
    * The read Settings opening starts (docs/model-lists.md): each enabled
    * account whose last try started `gapMs` or more ago, or never.
@@ -185,7 +186,7 @@ export function createAccountStore(
         ...claudeList,
       }),
       ...(antigravityOffers ? { [ANTIGRAVITY_PROVIDER_ID]: antigravityOffers.reader() } : {}),
-      "openai-codex": codexListReader({
+      [CODEX_PROVIDER_ID]: codexListReader({
         resolveAuth,
         http,
         offline,
@@ -268,20 +269,46 @@ export function createAccountStore(
     if (force && !landed) return "failed";
     return ownLists.reads(account.providerId) ? ownLists.refresh(accountId) : "ok";
   };
-  const checkAccount = async (accountId: string): Promise<ModelCheckOutcome> => {
+  // What a checked Pi account's read found about a missing model: the
+  // version Codex's list was asked as, when the catalog was published, and
+  // each model the account's own list offers that the catalog lacks.
+  const checkedList = async (accountId: string, providerId: string): Promise<ModelCheckList> => {
+    const catalogAt = await vault.piCatalogDate(accountId).catch(() => undefined);
+    const read = ownLists.reads(providerId) ? ownLists.read(accountId) : undefined;
+    const catalog = read ? new Set(vault.piCatalogIds(accountId) ?? []) : undefined;
+    const cannotRun =
+      read && catalog && catalog.size > 0
+        ? read.models
+            .filter((model) => !model.hidden && !catalog.has(model.id))
+            .map((model) => ({ id: model.id, ...(model.name ? { name: model.name } : {}) }))
+        : undefined;
+    return {
+      ...(providerId === CODEX_PROVIDER_ID ? { clientVersion: codexClientVersion() } : {}),
+      ...(catalogAt !== undefined ? { catalogAt } : {}),
+      ...(cannotRun ? { cannotRun } : {}),
+    };
+  };
+  const checkAccount = async (accountId: string): Promise<ModelCheck> => {
     const account = vault.list().find((entry) => entry.id === accountId && entry.enabled);
-    if (!account || !checksModelsFree(account.providerId)) return "none";
+    if (!account || !checksModelsFree(account.providerId)) return { outcome: "none" };
     const settled = await readAccount(accountId, true).catch(() => "failed" as const);
-    if (settled === "deferred") return "busy";
-    if (settled !== "failed") return "checked";
+    if (settled === "deferred") return { outcome: "busy" };
+    if (settled !== "failed") {
+      return isPi(account.providerId)
+        ? { outcome: "checked", list: await checkedList(accountId, account.providerId) }
+        : { outcome: "checked" };
+    }
     const why = ownLists.lastFailure(accountId);
-    return why === "signed_out"
-      ? "signed-out"
-      : why === "timeout"
-        ? "timed-out"
-        : why === "no_client"
-          ? "missing"
-          : "failed";
+    return {
+      outcome:
+        why === "signed_out"
+          ? "signed-out"
+          : why === "timeout"
+            ? "timed-out"
+            : why === "no_client"
+              ? "missing"
+              : "failed",
+    };
   };
   const readStale = async (gapMs: number): Promise<void> => {
     const at = now();

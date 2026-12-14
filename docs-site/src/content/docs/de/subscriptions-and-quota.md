@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "6a1e6a723f6a7bfc"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +223,8 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+Bei einem Codex-Konto nennt die Zeile die Codex-Version, als die Infinitary gefragt hat.
+Bei einem Codex- oder Grok-Konto nennt sie außerdem das Datum von Infinitarys Liste der Modelle, die es ausführen kann, und jedes Modell, das dein Konto anbietet und Infinitary noch nicht ausführen kann.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

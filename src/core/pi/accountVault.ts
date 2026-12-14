@@ -1159,6 +1159,19 @@ export class AccountVault {
   }
 
   /**
+   * When the catalog a Pi account's runtime serves of its provider was
+   * published (`PiAccountBackend.catalogDate`); undefined for any other
+   * account, or when no date is known.
+   */
+  piCatalogDate(accountId: string): Promise<number | undefined> {
+    const account = this.get(accountId);
+    if (!account || backendForProvider(account.providerId) !== "pi") {
+      return Promise.resolve(undefined);
+    }
+    return this.pi.catalogDate(this.refFor(account));
+  }
+
+  /**
    * The settled runtimes of enabled Pi accounts. The live pi.dev catalog
    * overlay lands per account (Pi only fetches it for a provider it holds a
    * credential for), so the provider-wide catalog is assembled from these

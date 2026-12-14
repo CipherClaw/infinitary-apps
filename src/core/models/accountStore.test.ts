@@ -290,7 +290,7 @@ describe("Check for new models on one account", () => {
     await store.served.refresh(store.accountId);
     store.client.rows = [SONNET_5_6, ...CLIENT_ROWS];
 
-    expect(await store.checkAccount(store.accountId)).toBe("checked");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("checked");
     expect(store.client.reads).toHaveLength(2);
     expect(store.servedIds()).toContain("claude-sonnet-5-6");
   });
@@ -298,7 +298,7 @@ describe("Check for new models on one account", () => {
   it("answers busy while a session holds the account's store, and reads nothing", async () => {
     const store = await countedClaudeStore();
     const release = await acquireSessionLease(store.configDir);
-    expect(await store.checkAccount(store.accountId)).toBe("busy");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("busy");
     expect(store.client.reads).toHaveLength(0);
     release();
   });
@@ -306,16 +306,16 @@ describe("Check for new models on one account", () => {
   it("names a missing client, and any other failure as failed", async () => {
     const store = await countedClaudeStore();
     store.client.fails = CLAUDE_CLIENT_MISSING_TEXT;
-    expect(await store.checkAccount(store.accountId)).toBe("missing");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("missing");
     store.client.fails = "the client exited with code 1";
-    expect(await store.checkAccount(store.accountId)).toBe("failed");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("failed");
   });
 
   it("has nothing to check for a paused account or one that is gone", async () => {
     const store = await countedClaudeStore();
-    expect(await store.checkAccount("acct_gone")).toBe("none");
+    expect((await store.checkAccount("acct_gone")).outcome).toBe("none");
     await store.vault.setEnabled(store.accountId, false);
-    expect(await store.checkAccount(store.accountId)).toBe("none");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("none");
     expect(store.client.reads).toHaveLength(0);
   });
 });
@@ -343,6 +343,8 @@ describe("Check for new models on a Pi account", () => {
       served: [{ id: "grok-9.9", name: "Grok 9.9", api: "openai-responses" }],
       failing: false,
       asked: 0,
+      /** The catalog's Last-Modified; a minute from now unless a test names one. */
+      lastModified: undefined as string | undefined,
     };
     const server = createServer((_request, response) => {
       catalog.asked += 1;
@@ -353,7 +355,7 @@ describe("Check for new models on a Pi account", () => {
       }
       response.writeHead(200, {
         "content-type": "application/json",
-        "last-modified": new Date(Date.now() + 60_000).toUTCString(),
+        "last-modified": catalog.lastModified ?? new Date(Date.now() + 60_000).toUTCString(),
       });
       response.end(JSON.stringify(catalog.served));
     });
@@ -375,12 +377,17 @@ describe("Check for new models on a Pi account", () => {
     const dir = scratchDir("infinitary-account-store-");
     const pi = new PiAccountBackend();
     const listReads: string[] = [];
+    // Models the account's own list offers beyond Pi's catalog.
+    const onlyListed: string[] = [];
     // Shaped like xAI's own models answer, which Grok's list reads.
     const http: QuotaHttp = async (url) => {
       listReads.push(url);
       return {
         status: 200,
-        json: { object: "list", data: catalog.served.map(({ id }) => ({ id })) },
+        json: {
+          object: "list",
+          data: [...catalog.served.map(({ id }) => id), ...onlyListed].map((id) => ({ id })),
+        },
       };
     };
     const store = createAccountStore(
@@ -403,7 +410,7 @@ describe("Check for new models on a Pi account", () => {
     // The sign-in's own refresh asks pi.dev once, which opens Pi's window.
     await grokIds();
     await catalogRefreshesSettled();
-    return { ...store, catalog, listReads, grokIds, accountId: account.id };
+    return { ...store, catalog, listReads, onlyListed, grokIds, accountId: account.id };
   }
 
   it("asks pi.dev on a press inside Pi's window, and never on the schedule's reads", async () => {
@@ -421,17 +428,36 @@ describe("Check for new models on a Pi account", () => {
     expect(await store.grokIds()).not.toContain("grok-9.10");
 
     const listReadsBefore = store.listReads.length;
-    expect(await store.checkAccount(store.accountId)).toBe("checked");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("checked");
     expect(store.catalog.asked).toBe(opened + 1);
     expect(await store.grokIds()).toContain("grok-9.10");
     expect(store.listReads.length).toBe(listReadsBefore + 1);
+  });
+
+  // Intent: INF-12506's finding 1, which the captain chose to build: "a
+  // models check answers ... the catalog's date and any offered model this
+  // version cannot run".
+  it("answers when the catalog was published and each offered model it cannot run", async () => {
+    const store = await grokStore();
+    store.catalog.lastModified = "Wed, 01 Jan 2031 00:00:00 GMT";
+    store.onlyListed.push("grok-99-preview");
+
+    const answer = await store.checkAccount(store.accountId);
+
+    expect(answer).toEqual({
+      outcome: "checked",
+      list: {
+        catalogAt: Date.parse("2031-01-01T00:00:00Z"),
+        cannotRun: [{ id: "grok-99-preview" }],
+      },
+    });
   });
 
   it("answers failed when pi.dev fails a press, without reading the account's own list", async () => {
     const store = await grokStore();
     store.catalog.failing = true;
     const listReadsBefore = store.listReads.length;
-    expect(await store.checkAccount(store.accountId)).toBe("failed");
+    expect((await store.checkAccount(store.accountId)).outcome).toBe("failed");
     expect(store.listReads.length).toBe(listReadsBefore);
   });
 });

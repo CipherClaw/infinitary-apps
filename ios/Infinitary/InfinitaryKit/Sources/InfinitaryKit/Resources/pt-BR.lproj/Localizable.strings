@@ -6190,7 +6190,10 @@
 "settingsSubscriptionsMenuUseResets" = "Usar redefinições salvas por conta própria";
 "settingsSubscriptionsMenuUseResetsDetail" = "Só quando há trabalho esperando e nenhuma conta tem franquia";
 "settingsSubscriptionsModelCheckBusy" = "Não verificado: esta conta está ocupada. A verificação será repetida sozinha mais tarde.";
+"settingsSubscriptionsModelCheckCannotRun" = "Esta conta também oferece modelos que o Infinitary ainda não pode usar: %1$@.";
+"settingsSubscriptionsModelCheckCatalog" = "A lista de modelos que o Infinitary pode usar é de %1$@.";
 "settingsSubscriptionsModelCheckDone" = "Verificado agora mesmo";
+"settingsSubscriptionsModelCheckDoneAsked" = "Verificado agora mesmo como Codex %1$@";
 "settingsSubscriptionsModelCheckFailed" = "A verificação falhou. Ela será repetida sozinha mais tarde.";
 "settingsSubscriptionsModelCheckMissing" = "Não verificado: %1$@ não está instalado neste computador.";
 "settingsSubscriptionsModelCheckNone" = "Nada a verificar nesta conta.";

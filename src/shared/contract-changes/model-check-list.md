@@ -1,0 +1,2 @@
+`inf:models:check` may answer `list` beside `outcome` for a checked account Infinitary runs through its own model catalog: the Codex client version Codex's list was asked as, when that catalog was published, and the models the account's own list offers that the catalog cannot run.
+An older window ignores `list` and shows the outcome alone, and a newer window reading an older home's answer has no `list` to show.

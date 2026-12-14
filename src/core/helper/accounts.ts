@@ -16,6 +16,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
+import { createServedStarters, servedStartersFile } from "../models/servedStarters";
 import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
@@ -25,6 +26,7 @@ import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
 import { PushedQuotaStore, pushedProviderViews } from "../quota/pushedQuota";
 import { mergeStaleProviders } from "../quota/quotaService";
+import { readStandIns } from "../standIns";
 
 /**
  * A computer that runs work's own sign-ins (docs/helper.md, "Its own
@@ -331,11 +333,24 @@ export async function startComputerAccounts(
   };
   let timers: NodeJS.Timeout[] = [];
   if (options.clock !== false) {
+    // The Codex client version the served starter list names reaches this
+    // computer's own Codex list reads, as the home's (docs/model-lists.md,
+    // "The served starter list"); the starting levels stay the home's.
+    const startersUrl = readStandIns(options.packaged ?? false, process.env).startersUrl;
+    const servedStarters = createServedStarters({
+      settings: servedStartersFile(join(options.dataDir, "served-starters.json")),
+      ...(startersUrl ? { url: startersUrl } : {}),
+      now,
+      starters: false,
+    });
+    void servedStarters.refresh();
     timers = [
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
+      // Hourly, as the home's ticker asks: the reader itself asks the feed once a day.
+      setInterval(() => void servedStarters.refresh(), 60 * 60 * 1000),
     ];
     for (const timer of timers) timer.unref();
   }

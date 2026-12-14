@@ -269,26 +269,34 @@ export const HELD_BACK: Readonly<Record<string, Readonly<Record<string, string>>
 /** A starter map's shape: provider, then model id, then its starting slots. */
 export type StarterMap = Readonly<Record<string, Readonly<Record<string, readonly Slot[]>>>>;
 
+/** A Codex client version as Codex's model list takes it: three dotted numbers. */
+export const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
+
 /**
  * The starter list served beside the update feed (docs/model-lists.md,
  * "The served starter list"): per provider, the rows that replace
  * `STARTER_SLOTS` for that provider. A provider it leaves out keeps the
- * shipped rows.
+ * shipped rows. `codexClientVersion` is the Codex client version to ask
+ * Codex's model list as; a value that is not a version is dropped rather
+ * than failing the whole file, so a typo there never stops the starters.
  */
 export const servedStartersSchema = z.object({
   schema: z.literal(1),
   starters: z.record(z.string(), z.record(z.string(), z.array(slotSchema))),
+  codexClientVersion: z.string().regex(CODEX_CLIENT_VERSION_PATTERN).optional().catch(undefined),
 });
 export type ServedStarters = z.infer<typeof servedStartersSchema>;
 
 /**
  * The served list as this install last read it, kept so a start with no
  * network keeps it. `starters` is null when the feed answered that it has
- * no list; `checkedAt` is when that answer came.
+ * no list; `checkedAt` is when that answer came; `codexClientVersion` is
+ * the version that answer named, if any.
  */
 export const savedServedStartersSchema = z.object({
   starters: servedStartersSchema.shape.starters.nullable(),
   checkedAt: z.number(),
+  codexClientVersion: z.string().regex(CODEX_CLIENT_VERSION_PATTERN).optional(),
 });
 export type SavedServedStarters = z.infer<typeof savedServedStartersSchema>;
 

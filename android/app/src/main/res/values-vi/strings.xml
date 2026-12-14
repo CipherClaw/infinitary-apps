@@ -6883,7 +6883,10 @@
     <string name="settingsSubscriptionsMenuUseResets">Tự động dùng lượt đặt lại đã lưu</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">Chỉ khi có việc đang chờ và không còn tài khoản nào còn chỗ</string>
     <string name="settingsSubscriptionsModelCheckBusy">Chưa kiểm tra: tài khoản này đang bận. Ứng dụng sẽ tự kiểm tra lại sau.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">Tài khoản này còn cung cấp các mô hình Infinitary chưa chạy được: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Danh sách mô hình Infinitary có thể chạy được cập nhật ngày %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Vừa kiểm tra xong</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">Vừa kiểm tra xong với tư cách Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Kiểm tra không thành công. Ứng dụng sẽ tự thử lại sau.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Chưa kiểm tra: %1$s chưa được cài trên máy tính này.</string>
     <string name="settingsSubscriptionsModelCheckNone">Không có gì để kiểm tra cho tài khoản này.</string>

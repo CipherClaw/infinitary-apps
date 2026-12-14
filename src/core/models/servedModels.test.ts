@@ -186,4 +186,21 @@ describe("ServedModels - a failed read falls back to the shipped catalog", () =>
       { id: "grok-4.7-high", name: "Grok 4.7 High" },
     ]);
   });
+
+  // A row Codex's own picker hides (visibility "hide") stays marked, so the
+  // models check never names it as a model the account offers.
+  it("keeps a row's hidden mark", async () => {
+    const { served } = build(async () => ({
+      status: "ok",
+      models: [
+        { id: "gpt-6.3-astra", name: "GPT-6.3 Astra" },
+        { id: "codex-auto-review", name: "Codex Auto Review", hidden: true },
+      ],
+    }));
+    await served.refresh("acct-claude");
+    expect(served.read("acct-claude")?.models).toEqual([
+      { id: "gpt-6.3-astra", name: "GPT-6.3 Astra" },
+      { id: "codex-auto-review", name: "Codex Auto Review", hidden: true },
+    ]);
+  });
 });

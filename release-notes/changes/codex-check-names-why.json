@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "codex-check-names-why",
+      "kind": "improvement",
+      "area": "subscriptions",
+      "title": "New Codex models arrive without an update, and Check for new models says what holds one back",
+      "body": "When Codex offers a model that needs a newer Codex, Infinitary can now ask for it without waiting for an Infinitary update. Check for new models on a Codex account names the Codex version Infinitary asked as, and on a Codex or Grok account it gives the date of Infinitary's list of models it can run and names any model your account offers that Infinitary can't run yet. Your first mate can tell you the same when you ask why a model is missing.",
+      "picture": {
+        "dark": "codex-check-names-why-dark.webp",
+        "light": "codex-check-names-why-light.webp",
+        "alt": "A Codex account row in Settings after Check for new models, saying it checked as a Codex version, the date of the list of models Infinitary can run, and a model the account offers that Infinitary can't run yet."
+      },
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

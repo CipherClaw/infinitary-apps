@@ -507,14 +507,16 @@ describe("Check for new models on an Antigravity account", () => {
     const read: string[] = [];
     const modelListRead = async (accountId: string) => {
       read.push(accountId);
-      return "checked" as const;
+      return { outcome: "checked" as const };
     };
 
-    expect(await app.home.checkModels(ACCOUNT_ID, modelListRead)).toBe("checked");
+    expect(await app.home.checkModels(ACCOUNT_ID, modelListRead)).toEqual({ outcome: "checked" });
     expect(app.listed()).toEqual([A.id, B.id]);
     expect(read).toEqual([]);
 
-    expect(await app.home.checkModels("a-claude-account", modelListRead)).toBe("checked");
+    expect(await app.home.checkModels("a-claude-account", modelListRead)).toEqual({
+      outcome: "checked",
+    });
     expect(read).toEqual(["a-claude-account"]);
     expect(starts(app.agy.log())).toHaveLength(2);
   });

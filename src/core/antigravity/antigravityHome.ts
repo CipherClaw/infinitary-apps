@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
-import type { ModelCheckOutcome } from "@shared/modelCheck";
+import type { ModelCheck, ModelCheckOutcome } from "@shared/modelCheck";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved } from "@shared/signIns";
 import type { ServedModels } from "../models/servedModels";
@@ -275,12 +275,12 @@ export class AntigravityHome {
    * is what its program offers, so its check is the offer check above; every
    * other account goes to `otherwise`, the account store's model-list read.
    */
-  checkModels(
+  async checkModels(
     accountId: string,
-    otherwise: (accountId: string) => Promise<ModelCheckOutcome>,
-  ): Promise<ModelCheckOutcome> {
+    otherwise: (accountId: string) => Promise<ModelCheck>,
+  ): Promise<ModelCheck> {
     return this.vault?.get(accountId)?.providerId === ANTIGRAVITY_PROVIDER_ID
-      ? this.checkAccount(accountId)
+      ? { outcome: await this.checkAccount(accountId) }
       : otherwise(accountId);
   }
 

@@ -6883,7 +6883,10 @@
     <string name="settingsSubscriptionsMenuUseResets">저장된 재설정 자동 사용</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">작업이 기다리고 남은 사용 한도가 있는 계정이 없을 때만</string>
     <string name="settingsSubscriptionsModelCheckBusy">확인하지 못함: 이 계정이 사용 중입니다. 나중에 자동으로 다시 확인합니다.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">이 계정은 Infinitary가 아직 실행할 수 없는 모델도 제공합니다: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Infinitary가 실행할 수 있는 모델 목록은 %1$s 기준입니다.</string>
     <string name="settingsSubscriptionsModelCheckDone">방금 확인함</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">방금 Codex %1$s(으)로 확인함</string>
     <string name="settingsSubscriptionsModelCheckFailed">확인에 실패했습니다. 나중에 자동으로 다시 확인합니다.</string>
     <string name="settingsSubscriptionsModelCheckMissing">확인하지 못함: 이 컴퓨터에 %1$s이(가) 설치되어 있지 않습니다.</string>
     <string name="settingsSubscriptionsModelCheckNone">이 계정에는 확인할 것이 없습니다.</string>

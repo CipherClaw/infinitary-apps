@@ -116,7 +116,7 @@ export const settingsActs = {
     current: "inf:accounts:list",
     value: z.strictObject({ accountId: idSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check).",
+    line: "Check one account for new models now, as its row's Check for new models does, when asked: reads that account's model list with no model turn and answers how it ended (checked, busy, signed-out, timed-out, missing, failed, or none when the account offers no check). A checked answer may also carry the Codex client version Codex's list was asked as (Codex leaves out models a newer client needs), when the model catalog Infinitary runs from was published (catalogAt), and cannotRun: models the account offers that this catalog cannot run yet. When a model is missing, name the one of these that holds it back; if none does, say the account's list does not offer it.",
     toRequest: (v) => [v.accountId],
     readValue: (current) => ({
       accounts: (current as AccountView[]).map((a) => ({
@@ -132,7 +132,17 @@ export const settingsActs = {
       const account = (before as AccountView[] | undefined)?.find((a) => a.id === args[0]);
       return { account: account?.label ?? args[0], outcome };
     },
-    answers: (result) => ({ outcome: (result as ModelCheck).outcome }),
+    answers: (result) => {
+      const { outcome, list } = result as ModelCheck;
+      return {
+        outcome,
+        ...(list?.clientVersion ? { clientVersion: list.clientVersion } : {}),
+        ...(list?.catalogAt !== undefined
+          ? { catalogAt: new Date(list.catalogAt).toISOString() }
+          : {}),
+        ...(list?.cannotRun ? { cannotRun: list.cannotRun.map((model) => model.id) } : {}),
+      };
+    },
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done
     done: (v) => `checked ${v.account} for new models: ${v.outcome}`,
   },

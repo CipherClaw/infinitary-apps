@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "6a1e6a723f6a7bfc"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +223,8 @@ Infinitary 會在啟動時、大約每四小時、你的方案變更後不久，
 Amazon Bedrock 與自訂 API 連線不會這樣檢查。
 要立即檢查某個帳號，打開它的 **⋯** 選單並選擇 **檢查新模型**。
 這不佔用額度，之後該列會顯示 **剛剛已檢查**，或說明無法檢查的原因。
+對於 Codex 帳號，該列會顯示 Infinitary 詢問時使用的 Codex 版本。
+對於 Codex 或 Grok 帳號，它還會顯示 Infinitary 可執行的模型列表的日期，並列出你的帳號提供但 Infinitary 暫時無法執行的模型。
 
 ## 額度用完時 {#when-an-allowance-runs-out}
 

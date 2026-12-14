@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "6a1e6a723f6a7bfc"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +223,8 @@ Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút h�
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
+Với tài khoản Codex, hàng cho biết phiên bản Codex mà Infinitary đã dùng để hỏi.
+Với tài khoản Codex hoặc Grok, hàng còn cho biết ngày của danh sách mô hình Infinitary có thể chạy, và nêu mọi mô hình tài khoản của bạn cung cấp mà Infinitary chưa chạy được.
 
 ## Khi một hạn mức hết {#when-an-allowance-runs-out}
 

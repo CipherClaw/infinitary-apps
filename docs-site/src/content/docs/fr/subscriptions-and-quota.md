@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "6a1e6a723f6a7bfc"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +223,8 @@ Une vérification n’envoie aucun prompt, elle ne consomme donc rien de votre a
 Les connexions Amazon Bedrock et d’API personnalisée ne sont pas vérifiées ainsi.
 Pour vérifier un compte tout de suite, ouvrez son menu **⋯** et choisissez **Rechercher de nouveaux modèles**.
 Cela n’utilise pas l’allocation, et la ligne indique ensuite **Vérifié à l’instant** ou pourquoi la vérification n’a pas pu se faire.
+Pour un compte Codex, la ligne indique la version de Codex sous laquelle Infinitary a demandé.
+Pour un compte Codex ou Grok, elle donne aussi la date de la liste des modèles qu’Infinitary peut utiliser et nomme tout modèle proposé par votre compte qu’Infinitary ne peut pas encore utiliser.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

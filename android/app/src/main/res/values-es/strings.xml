@@ -7343,7 +7343,10 @@
     <string name="settingsSubscriptionsMenuUseResets">Usar restablecimientos guardados por sí solo</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">Solo cuando hay trabajo en espera y ninguna cuenta tiene asignación</string>
     <string name="settingsSubscriptionsModelCheckBusy">No comprobado: esta cuenta está ocupada. La comprobación se repetirá sola más tarde.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">Esta cuenta también ofrece modelos que Infinitary aún no puede usar: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">La lista de modelos que Infinitary puede usar es del %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Comprobado ahora mismo</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">Comprobado ahora mismo como Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">La comprobación falló. Se repetirá sola más tarde.</string>
     <string name="settingsSubscriptionsModelCheckMissing">No comprobado: %1$s no está instalado en este ordenador.</string>
     <string name="settingsSubscriptionsModelCheckNone">No hay nada que comprobar en esta cuenta.</string>

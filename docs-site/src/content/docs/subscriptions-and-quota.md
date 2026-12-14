@@ -174,6 +174,8 @@ A check sends no prompt, so it uses none of your allowance.
 Amazon Bedrock and custom API connections are not checked this way.
 To check one account right away, open its **⋯** menu and choose **Check for new models**.
 It uses no allowance, and the row then says **Checked just now** or why the check could not run.
+For a Codex account, it names the Codex version Infinitary asked as.
+For a Codex or Grok account, it also gives the date of Infinitary's list of models it can run, and names any model your account offers that Infinitary can't run yet.
 
 ## When an allowance runs out
 

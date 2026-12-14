@@ -6883,7 +6883,10 @@
     <string name="settingsSubscriptionsMenuUseResets">自動使用已儲存的重設</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">僅在有工作等待且沒有帳號還有額度時</string>
     <string name="settingsSubscriptionsModelCheckBusy">未檢查：此帳號正忙。稍後會自動重新檢查。</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">此帳號還提供 Infinitary 暫時無法執行的模型：%1$s。</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Infinitary 可執行的模型列表日期為 %1$s。</string>
     <string name="settingsSubscriptionsModelCheckDone">剛剛已檢查</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">剛剛以 Codex %1$s 檢查</string>
     <string name="settingsSubscriptionsModelCheckFailed">檢查失敗。稍後會自動重試。</string>
     <string name="settingsSubscriptionsModelCheckMissing">未檢查：這台電腦上未安裝 %1$s。</string>
     <string name="settingsSubscriptionsModelCheckNone">此帳號沒有可檢查的內容。</string>

@@ -6190,7 +6190,10 @@
 "settingsSubscriptionsMenuUseResets" = "Usar restablecimientos guardados por sí solo";
 "settingsSubscriptionsMenuUseResetsDetail" = "Solo cuando hay trabajo en espera y ninguna cuenta tiene asignación";
 "settingsSubscriptionsModelCheckBusy" = "No comprobado: esta cuenta está ocupada. La comprobación se repetirá sola más tarde.";
+"settingsSubscriptionsModelCheckCannotRun" = "Esta cuenta también ofrece modelos que Infinitary aún no puede usar: %1$@.";
+"settingsSubscriptionsModelCheckCatalog" = "La lista de modelos que Infinitary puede usar es del %1$@.";
 "settingsSubscriptionsModelCheckDone" = "Comprobado ahora mismo";
+"settingsSubscriptionsModelCheckDoneAsked" = "Comprobado ahora mismo como Codex %1$@";
 "settingsSubscriptionsModelCheckFailed" = "La comprobación falló. Se repetirá sola más tarde.";
 "settingsSubscriptionsModelCheckMissing" = "No comprobado: %1$@ no está instalado en este ordenador.";
 "settingsSubscriptionsModelCheckNone" = "No hay nada que comprobar en esta cuenta.";

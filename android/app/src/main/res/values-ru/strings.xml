@@ -7573,7 +7573,10 @@
     <string name="settingsSubscriptionsMenuUseResets">Использовать сохранённые сбросы автоматически</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">Только когда работа ждёт, а лимит исчерпан во всех аккаунтах</string>
     <string name="settingsSubscriptionsModelCheckBusy">Не проверено: этот аккаунт занят. Позже он проверит снова сам.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">Этот аккаунт также предлагает модели, которые Infinitary пока не может запускать: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Список моделей, которые Infinitary может запускать, от %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Проверено только что</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">Проверено только что как Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Проверка не удалась. Позже она повторится сама.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Не проверено: провайдер %1$s не установлен на этом компьютере.</string>
     <string name="settingsSubscriptionsModelCheckNone">Для этого аккаунта нечего проверять.</string>

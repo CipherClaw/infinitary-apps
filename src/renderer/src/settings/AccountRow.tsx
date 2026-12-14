@@ -681,9 +681,18 @@ export function AccountRow({
           data-outcome={modelCheck.state === "running" ? "running" : modelCheck.outcome}
           role="status"
         >
-          {modelCheck.state === "running"
-            ? m.settingsSubscriptionsModelCheckRunning()
-            : modelCheck.text}
+          {modelCheck.state === "running" ? (
+            m.settingsSubscriptionsModelCheckRunning()
+          ) : (
+            <>
+              {modelCheck.text}
+              {modelCheck.details?.map((detail) => (
+                <div key={detail} className="fm-subs-model-check-detail">
+                  {detail}
+                </div>
+              ))}
+            </>
+          )}
         </div>
       )}
       {(useOnOpen || onAnswerUseOn) && useOn && (

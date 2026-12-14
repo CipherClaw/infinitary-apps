@@ -6883,7 +6883,10 @@
     <string name="settingsSubscriptionsMenuUseResets">保存済みのリセットを自動で使う</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">作業が待っていて、どのアカウントにも利用枠がないときだけ</string>
     <string name="settingsSubscriptionsModelCheckBusy">確認できませんでした: このアカウントは使用中です。後で自動的にもう一度確認します。</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">このアカウントは、Infinitary がまだ実行できないモデルも提供しています: %1$s。</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Infinitary が実行できるモデルの一覧は %1$s 時点のものです。</string>
     <string name="settingsSubscriptionsModelCheckDone">たった今確認しました</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">たった今 Codex %1$s として確認しました</string>
     <string name="settingsSubscriptionsModelCheckFailed">確認に失敗しました。後で自動的にもう一度確認します。</string>
     <string name="settingsSubscriptionsModelCheckMissing">確認できませんでした: このコンピュータに %1$s がインストールされていません。</string>
     <string name="settingsSubscriptionsModelCheckNone">このアカウントには確認するものがありません。</string>

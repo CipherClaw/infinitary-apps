@@ -1,6 +1,7 @@
 import type { AccountView } from "@shared/accounts";
+import { formatDate, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { checksModelsFree, type ModelCheckOutcome } from "@shared/modelCheck";
+import { checksModelsFree, type ModelCheckList, type ModelCheckOutcome } from "@shared/modelCheck";
 import { catalogEntry } from "@shared/providers";
 import { create } from "zustand";
 
@@ -11,10 +12,18 @@ import { create } from "zustand";
  * from anywhere, tell the same row.
  */
 
-/** A row's line: its check running, or how it ended in the row's words. */
+/**
+ * A row's line: its check running, or how it ended in the row's words, with
+ * what the read found about a missing model on lines of their own.
+ */
 export type ModelCheckLine =
   | { state: "running" }
-  | { state: "done"; outcome: ModelCheckOutcome | "refused"; text: string };
+  | {
+      state: "done";
+      outcome: ModelCheckOutcome | "refused";
+      text: string;
+      details?: readonly string[];
+    };
 
 /**
  * How long "Checked just now" and a failure's line stay under the row: past
@@ -54,6 +63,38 @@ export function checkLineText(outcome: ModelCheckOutcome, providerName: string):
 }
 
 /**
+ * What a checked read found about why a model may be missing, one line
+ * each: the Codex version the list was asked as rides the main line, and
+ * the catalog's date and any model the account offers that Infinitary
+ * cannot run yet follow it.
+ */
+export function checkedLines(list: ModelCheckList | undefined): {
+  text: string;
+  details?: string[];
+} {
+  const text = list?.clientVersion
+    ? m.settingsSubscriptionsModelCheckDoneAsked({ version: list.clientVersion })
+    : m.settingsSubscriptionsModelCheckDone();
+  const details = [
+    ...(list?.catalogAt !== undefined
+      ? [
+          m.settingsSubscriptionsModelCheckCatalog({
+            date: formatDate(list.catalogAt, { year: "numeric", month: "short", day: "numeric" }),
+          }),
+        ]
+      : []),
+    ...(list?.cannotRun?.length
+      ? [
+          m.settingsSubscriptionsModelCheckCannotRun({
+            models: formatList(list.cannotRun.map((model) => model.name ?? model.id)),
+          }),
+        ]
+      : []),
+  ];
+  return details.length > 0 ? { text, details } : { text };
+}
+
+/**
  * Whether a row offers Check for new models: one of this Mac's own accounts,
  * switched on, whose provider has a read that sends nothing the person must
  * approve. A computer that runs work's rows share `AccountRow`'s menu but
@@ -75,8 +116,11 @@ export async function checkModels(account: Pick<AccountView, "id" | "providerId"
   setLine(accountId, { state: "running" });
   let done: ModelCheckLine;
   try {
-    const { outcome } = await window.infinitary.models.check(accountId);
-    done = { state: "done", outcome, text: checkLineText(outcome, providerName) };
+    const { outcome, list } = await window.infinitary.models.check(accountId);
+    done =
+      outcome === "checked"
+        ? { state: "done", outcome, ...checkedLines(list) }
+        : { state: "done", outcome, text: checkLineText(outcome, providerName) };
   } catch (error) {
     done = {
       state: "done",

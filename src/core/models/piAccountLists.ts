@@ -1,6 +1,7 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
+import { CODEX_CLIENT_VERSION_PATTERN } from "@shared/modelSlots";
 import {
   backendForProvider,
   isComingSoonProvider,
@@ -35,17 +36,51 @@ import type { CatalogReader, CatalogReadResult, ServedModel } from "./servedMode
  */
 
 /**
- * The Codex client version the list is requested as. Codex's list endpoint
- * requires one, and its answer is the catalog a Codex client of that version
- * is offered; this is the version whose answer Infinitary was built against
- * (Codex CLI 0.177.0). The answer leaves out every model whose
- * `minimal_client_version` is newer than the version asked as, so an old pin
- * hides a new model even once Pi can run it: GPT-6.3 Astra needs 0.177.0.
- * It is pinned like the Pi SDK version in package.json - review
- * the two together, because Pi decides which listed ids Infinitary can
- * actually run.
+ * The Codex client version a release ships to request the list as. Codex's
+ * list endpoint requires one, and its answer is the catalog a Codex client
+ * of that version is offered: it leaves out every model whose
+ * `minimal_client_version` is newer than the version asked as, so an old
+ * version hides a new model even once Pi can run it (GPT-6.3 Astra needs
+ * 0.177.0). The served starter list can raise it with no release
+ * (`codexClientVersion`); this value is the floor, the version this build
+ * was checked against. Review it beside the Pi SDK version in package.json,
+ * because Pi decides which listed ids Infinitary can actually run.
  */
 export const CODEX_MODELS_CLIENT_VERSION = "0.177.3";
+
+/** The version the served starter list names, as last read here; none until one is. */
+let servedCodexClientVersion: string | undefined;
+
+/**
+ * Puts the served starter list's Codex client version in force for this
+ * process, or takes it away. Only the served starter list's reader calls it.
+ */
+export function putServedCodexClientVersion(version: string | undefined): void {
+  servedCodexClientVersion =
+    version && CODEX_CLIENT_VERSION_PATTERN.test(version) ? version : undefined;
+}
+
+/**
+ * The version the Codex list is asked as now: the served one when it is
+ * newer than the shipped one, else the shipped one. A served version is
+ * never allowed to go lower, since an older version only hides models.
+ */
+export function codexClientVersion(): string {
+  const served = servedCodexClientVersion;
+  return served && compareVersions(served, CODEX_MODELS_CLIENT_VERSION) > 0
+    ? served
+    : CODEX_MODELS_CLIENT_VERSION;
+}
+
+function compareVersions(a: string, b: string): number {
+  const left = a.split(".").map(Number);
+  const right = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    const delta = (left[i] ?? 0) - (right[i] ?? 0);
+    if (delta !== 0) return delta;
+  }
+  return 0;
+}
 
 export const CODEX_MODELS_URL = "https://chatgpt.com/backend-api/codex/models";
 export const GROK_MODELS_URL = "https://api.x.ai/v1/models";
@@ -232,7 +267,7 @@ export function narrowServedThere(
   };
 }
 
-/** Codex: `{ models: [{ slug }] }`, hidden rows included - they are still served. */
+/** Codex: `{ models: [{ slug }] }`, hidden rows included and marked - they are still served. */
 export function parseCodexModelList(body: unknown): ServedModel[] | undefined {
   const models = asRecord(body)?.models;
   if (!Array.isArray(models)) return undefined;
@@ -259,6 +294,9 @@ export function parseCodexModelList(body: unknown): ServedModel[] | undefined {
       id,
       ...(typeof row?.display_name === "string" ? { name: row.display_name } : {}),
       ...(speeds ? { speeds } : {}),
+      ...(typeof row?.visibility === "string" && row.visibility !== "list"
+        ? { hidden: true as const }
+        : {}),
     });
   }
   return out;
@@ -281,7 +319,7 @@ export function codexListReader(options: PiListReaderOptions): CatalogReader {
   return (account) =>
     readList(options, account.accountId, (auth) => {
       const url = new URL(options.url ?? CODEX_MODELS_URL);
-      url.searchParams.set("client_version", CODEX_MODELS_CLIENT_VERSION);
+      url.searchParams.set("client_version", codexClientVersion());
       const accountId = auth.apiKey ? chatgptAccountId(auth.apiKey) : undefined;
       return {
         url: url.toString(),

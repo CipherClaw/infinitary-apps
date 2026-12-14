@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "6a1e6a723f6a7bfc"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +223,8 @@ Uma verificação não envia nenhum prompt, então não gasta nada da sua franqu
 Conexões do Amazon Bedrock e de API personalizada não são verificadas assim.
 Para verificar uma conta na hora, abra o menu **⋯** dela e escolha **Verificar novos modelos**.
 Isso não usa a franquia, e a linha mostra **Verificado agora mesmo** ou por que a verificação não pôde ser feita.
+Em uma conta do Codex, a linha diz a versão do Codex com que o Infinitary perguntou.
+Em uma conta do Codex ou do Grok, ela também dá a data da lista de modelos que o Infinitary pode usar e nomeia qualquer modelo que sua conta oferece e que o Infinitary ainda não pode usar.
 
 ## Quando uma franquia acaba {#when-an-allowance-runs-out}
 

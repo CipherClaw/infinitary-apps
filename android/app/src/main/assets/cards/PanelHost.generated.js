@@ -179361,6 +179361,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not checked: this account is busy. It checks again on its own later.`;
   }
+  function settingsSubscriptionsModelCheckCannotRun(input2) {
+    const models = input2.models;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقدّم هذا الحساب أيضًا نماذج لا يستطيع Infinitary تشغيلها بعد: ${models}.`;
+      case "de":
+        return `Dieses Konto bietet auch Modelle an, die Infinitary noch nicht ausführen kann: ${models}.`;
+      case "es":
+        return `Esta cuenta también ofrece modelos que Infinitary aún no puede usar: ${models}.`;
+      case "fr":
+        return `Ce compte propose aussi des modèles qu’Infinitary ne peut pas encore utiliser : ${models}.`;
+      case "ja":
+        return `このアカウントは、Infinitary がまだ実行できないモデルも提供しています: ${models}。`;
+      case "ko":
+        return `이 계정은 Infinitary가 아직 실행할 수 없는 모델도 제공합니다: ${models}.`;
+      case "pt-BR":
+        return `Esta conta também oferece modelos que o Infinitary ainda não pode usar: ${models}.`;
+      case "ru":
+        return `Этот аккаунт также предлагает модели, которые Infinitary пока не может запускать: ${models}.`;
+      case "vi":
+        return `Tài khoản này còn cung cấp các mô hình Infinitary chưa chạy được: ${models}.`;
+      case "zh-Hans":
+        return `此账户还提供 Infinitary 暂时无法运行的模型：${models}。`;
+      case "zh-Hant":
+        return `此帳號還提供 Infinitary 暫時無法執行的模型：${models}。`;
+      case "en-XA":
+        return `[Ţĥîš áççöûñţ áļšö öƒƒéŕš ɱöðéļš Îñƒîñîţáŕý çáñ'ţ ŕûñ ýéţ: ${models}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This account also offers models Infinitary can't run yet: ‬${models}‮.‬`;
+    }
+    return `This account also offers models Infinitary can't run yet: ${models}.`;
+  }
+  function settingsSubscriptionsModelCheckCatalog(input2) {
+    const date2 = input2.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قائمة النماذج التي يستطيع Infinitary تشغيلها مؤرخة في ${date2}.`;
+      case "de":
+        return `Infinitarys Liste der Modelle, die es ausführen kann, stammt vom ${date2}.`;
+      case "es":
+        return `La lista de modelos que Infinitary puede usar es del ${date2}.`;
+      case "fr":
+        return `La liste des modèles qu’Infinitary peut utiliser date du ${date2}.`;
+      case "ja":
+        return `Infinitary が実行できるモデルの一覧は ${date2} 時点のものです。`;
+      case "ko":
+        return `Infinitary가 실행할 수 있는 모델 목록은 ${date2} 기준입니다.`;
+      case "pt-BR":
+        return `A lista de modelos que o Infinitary pode usar é de ${date2}.`;
+      case "ru":
+        return `Список моделей, которые Infinitary может запускать, от ${date2}.`;
+      case "vi":
+        return `Danh sách mô hình Infinitary có thể chạy được cập nhật ngày ${date2}.`;
+      case "zh-Hans":
+        return `Infinitary 可运行的模型列表日期为 ${date2}。`;
+      case "zh-Hant":
+        return `Infinitary 可執行的模型列表日期為 ${date2}。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý'š ļîšţ öƒ ɱöðéļš îţ çáñ ŕûñ ðáţéš ƒŕöɱ ${date2}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary's list of models it can run dates from ‬${date2}‮.‬`;
+    }
+    return `Infinitary's list of models it can run dates from ${date2}.`;
+  }
   function settingsSubscriptionsModelCheckDone() {
     switch (currentLanguage()) {
       case "ar":
@@ -179391,6 +179455,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Checked just now‬`;
     }
     return `Checked just now`;
+  }
+  function settingsSubscriptionsModelCheckDoneAsked(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التحقق الآن بصفته Codex ${version2}`;
+      case "de":
+        return `Gerade als Codex ${version2} geprüft`;
+      case "es":
+        return `Comprobado ahora mismo como Codex ${version2}`;
+      case "fr":
+        return `Vérifié à l’instant en tant que Codex ${version2}`;
+      case "ja":
+        return `たった今 Codex ${version2} として確認しました`;
+      case "ko":
+        return `방금 Codex ${version2}(으)로 확인함`;
+      case "pt-BR":
+        return `Verificado agora mesmo como Codex ${version2}`;
+      case "ru":
+        return `Проверено только что как Codex ${version2}`;
+      case "vi":
+        return `Vừa kiểm tra xong với tư cách Codex ${version2}`;
+      case "zh-Hans":
+        return `刚刚以 Codex ${version2} 检查`;
+      case "zh-Hant":
+        return `剛剛以 Codex ${version2} 檢查`;
+      case "en-XA":
+        return `[Çĥéçķéð ĵûšţ ñöŵ áš Çöðéẋ ${version2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checked just now as Codex ‬${version2}`;
+    }
+    return `Checked just now as Codex ${version2}`;
   }
   function settingsSubscriptionsModelCheckFailed() {
     switch (currentLanguage()) {
@@ -220590,7 +220686,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsMenuUseResets,
     settingsSubscriptionsMenuUseResetsDetail,
     settingsSubscriptionsModelCheckBusy,
+    settingsSubscriptionsModelCheckCannotRun,
+    settingsSubscriptionsModelCheckCatalog,
     settingsSubscriptionsModelCheckDone,
+    settingsSubscriptionsModelCheckDoneAsked,
     settingsSubscriptionsModelCheckFailed,
     settingsSubscriptionsModelCheckMissing,
     settingsSubscriptionsModelCheckNone,
@@ -226782,7 +226881,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsMenuUseResets": [],
     "settingsSubscriptionsMenuUseResetsDetail": [],
     "settingsSubscriptionsModelCheckBusy": [],
+    "settingsSubscriptionsModelCheckCannotRun": ["models"],
+    "settingsSubscriptionsModelCheckCatalog": ["date"],
     "settingsSubscriptionsModelCheckDone": [],
+    "settingsSubscriptionsModelCheckDoneAsked": ["version"],
     "settingsSubscriptionsModelCheckFailed": [],
     "settingsSubscriptionsModelCheckMissing": ["provider"],
     "settingsSubscriptionsModelCheckNone": [],
@@ -238513,13 +238615,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     arrived: record(string(), number()).optional()
   });
   record(string(), array(string()));
+  const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
   const servedStartersSchema = object({
     schema: literal(1),
-    starters: record(string(), record(string(), array(slotSchema)))
+    starters: record(string(), record(string(), array(slotSchema))),
+    codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional().catch(void 0)
   });
   object({
     starters: servedStartersSchema.shape.starters.nullable(),
-    checkedAt: number()
+    checkedAt: number(),
+    codexClientVersion: string().regex(CODEX_CLIENT_VERSION_PATTERN).optional()
   });
   const slotModelViewSchema = object({
     /** Pi provider id serving this model (never the quota id). */

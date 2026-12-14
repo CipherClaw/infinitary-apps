@@ -6190,7 +6190,10 @@
 "settingsSubscriptionsMenuUseResets" = "Использовать сохранённые сбросы автоматически";
 "settingsSubscriptionsMenuUseResetsDetail" = "Только когда работа ждёт, а лимит исчерпан во всех аккаунтах";
 "settingsSubscriptionsModelCheckBusy" = "Не проверено: этот аккаунт занят. Позже он проверит снова сам.";
+"settingsSubscriptionsModelCheckCannotRun" = "Этот аккаунт также предлагает модели, которые Infinitary пока не может запускать: %1$@.";
+"settingsSubscriptionsModelCheckCatalog" = "Список моделей, которые Infinitary может запускать, от %1$@.";
 "settingsSubscriptionsModelCheckDone" = "Проверено только что";
+"settingsSubscriptionsModelCheckDoneAsked" = "Проверено только что как Codex %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Проверка не удалась. Позже она повторится сама.";
 "settingsSubscriptionsModelCheckMissing" = "Не проверено: провайдер %1$@ не установлен на этом компьютере.";
 "settingsSubscriptionsModelCheckNone" = "Для этого аккаунта нечего проверять.";

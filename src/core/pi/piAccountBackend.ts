@@ -1,5 +1,7 @@
 import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import { isCustomApiProvider } from "@shared/customApi";
 import { BEDROCK_PROVIDER_ID } from "@shared/providers";
@@ -479,6 +481,33 @@ export class PiAccountBackend implements AccountBackend {
   }
 
   /**
+   * When the model catalog this account's runtime serves of its provider was
+   * published (docs/model-lists.md, "Checking one account now"): the
+   * pi.dev overlay's Last-Modified where it is newer than the data Pi ships,
+   * else the date of the data Pi ships. Pi keeps the overlay in the
+   * account's catalog store, `{ [provider]: { lastModified } }`, its
+   * `FileModelsStore` shape (milliseconds since 1970), which Pi does not
+   * export a reader for: review it on a Pi upgrade. Undefined when neither
+   * date is known.
+   */
+  async catalogDate(account: Pick<AccountRef, "providerId" | "dir">): Promise<number | undefined> {
+    const shipped = getBuiltinModelDataGeneratedAt();
+    let overlay: number | undefined;
+    try {
+      const stored = JSON.parse(await readFile(catalogStorePathIn(account.dir), "utf8")) as Record<
+        string,
+        { lastModified?: unknown } | undefined
+      >;
+      const value = stored[account.providerId]?.lastModified;
+      if (typeof value === "number" && value > 0) overlay = value;
+    } catch {
+      // No overlay landed yet, or the store does not parse: the shipped data's date stands.
+    }
+    const dates = [shipped, overlay].filter((at): at is number => typeof at === "number" && at > 0);
+    return dates.length > 0 ? Math.max(...dates) : undefined;
+  }
+
+  /**
    * A runtime that has finished creating. Selection reads availability
    * synchronously; a runtime still in flight simply contributes nothing.
    */
@@ -510,7 +539,7 @@ async function createRuntime(
     ...(bedrockAccount && bedrock.claudeSetup ? { bedrockClaudeSetup: bedrock.claudeSetup } : {}),
     modelsPath: appModelsPath ?? modelsPathIn(dir),
     // The overlay cache stays per account whichever models.json is read.
-    ...(appModelsPath ? { modelsStorePath: join(dir, "models-store.json") } : {}),
+    modelsStorePath: catalogStorePathIn(dir),
     ...(onCatalogRefreshed ? { onCatalogRefreshed } : {}),
   });
   enforceAuthFileMode(dir);
@@ -531,6 +560,11 @@ export function authPathIn(dir: string): string {
 
 export function modelsPathIn(dir: string): string {
   return join(dir, "models.json");
+}
+
+/** Where Pi keeps an account's pi.dev catalog overlay (`catalogDate` reads it). */
+export function catalogStorePathIn(dir: string): string {
+  return join(dir, "models-store.json");
 }
 
 /** Credentials are secrets: never group/world readable. */

@@ -47,13 +47,18 @@ So the listed rows are the head of each family group, a newcomer lands at the to
 
 The starting levels can move for every install without an app release (captain, INF-1904: "a starter list served by us so defaults move for every install without a release").
 The file is `infinitary-starters.json` in the public tap `infinitary-labs/homebrew-tap`, beside the update targets file, read from its default branch (`STARTERS_URL` in `src/core/update/updateChannels.ts`).
-Its shape is `servedStartersSchema` in `src/shared/modelSlots.ts`: `{ "schema": 1, "starters": { "<provider>": { "<model id>": ["medium"] } } }`.
+Its shape is `servedStartersSchema` in `src/shared/modelSlots.ts`: `{ "schema": 1, "starters": { "<provider>": { "<model id>": ["medium"] } }, "codexClientVersion": "0.178.0" }`, where `codexClientVersion` is optional.
 Each provider it names replaces that provider's `STARTER_SLOTS` rows whole; a provider it leaves out keeps the shipped rows.
 `createServedStarters` (`src/core/models/servedStarters.ts`) is its one reader: it asks at start and then once a day, keeps the last answer in the `served-starters` settings row, and puts it in force (`starterMap()`) for seeding, reset, the fallback, listing and the account-list rail.
 A 404 withdraws the list, so the shipped map alone applies; a failed request or a file that does not parse keeps the last answer.
 A served row changes where a model starts, never a level an install already saved: a model this install has seen keeps its levels until the person moves it or resets the provider's levels.
 The catalog checks read the shipped map, since that is what a release puts in the bundle.
 Changing the starting levels is a commit to that file in the tap; a development run names its own file with `INFINITARY_STARTERS_URL`, and every journey points it at an unused port.
+
+The same file moves the Codex client version Codex's own model list is asked as (below, "Where "served" comes from"), so a new Codex model reaches every install with no release (INF-12506's finding 1).
+`codexClientVersion` is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`; a lower one is ignored, since an older version only hides models, and a value that is not three dotted numbers is dropped without failing the rest of the file.
+The reader keeps it with the last answer and puts it in force at start (`codexClientVersion()` in `src/core/models/piAccountLists.ts`).
+Each computer that runs work reads the same file on its own clock, puts only the version in force, since it keeps no starting levels, and keeps its last answer in `served-starters.json` in its data folder, so its own Codex list reads ask as the home's do.
 
 ## Where "served" comes from
 
@@ -90,9 +95,10 @@ It sits behind a **safety rail** (captain's decision A, 2026-09-23; `railVerdict
 An answer that omits any starter or kept id Pi can serve is treated as unrecognised: no filter, and a silent fallback.
 Neither endpoint can be verified from here without the credentials Infinitary never reads, and a filter that could remove a default would break the rule that a read never says a model is gone.
 **The accepted cost:** in-app dead-default detection comes only from the Claude read; the CI check still covers Pi defaults.
-`CODEX_MODELS_CLIENT_VERSION` is pinned beside the Pi SDK version - review the two together.
+`CODEX_MODELS_CLIENT_VERSION` is shipped beside the Pi SDK version - review the two together.
 Codex answers the list as a client of the version asked would see it, leaving out every model whose `minimal_client_version` is newer.
-So the paired list request is Codex client version 0.177.0, at or above every served model's floor: GPT-6.3 Astra needs 0.177.0 and GPT-6.2 Sol and Astra need 0.166.0, and an older version hides them even once Pi can run them.
+So the shipped list request is Codex client version 0.177.3, at or above every served model's floor: GPT-6.3 Astra needs 0.177.0 and GPT-6.2 Sol and Astra need 0.166.0, and an older version hides them even once Pi can run them.
+The served starter list may raise it with no release, never lower it ("The served starter list").
 The account-list safety rail still applies if a particular account does not serve a starter.
 Pi bundles GPT-6.1 Terra in its Codex catalog, so Terra starts in medium in place of GPT-6.1 Sol, which keeps high (captain, 2026-11-02: "it should replace 6.1 sol in the default medium bucket").
 Pi's Codex catalog leaves out GPT-5.5 and GPT-5.3 Codex Spark, which Pi reports always fail for ChatGPT accounts.
@@ -142,6 +148,12 @@ Each of this Mac's account rows in Settings → Intelligence offers "Check for n
 It reads that one account's list now through `inf:models:check` (`AccountStore.checkAccount`), the same read the schedule above starts, except that a Pi account's press asks pi.dev at once even inside Pi's own 4-hour window (Pi's `force`, one catalog request with no key and no tokens) and answers failed when that catalog did not land; then its own list, a Claude account's client list, and for Antigravity the offer check (`AntigravityHome.checkAccount`, `docs/antigravity-client.md`, "The model list").
 No read sends a model turn, and a newly offered model lands as any read's does ("The news").
 The answer is one of a closed set (`ModelCheckOutcome`, `src/shared/modelCheck.ts`), and the row says it for a minute under its name (`modelChecks.ts`): "Checked just now", or why not - busy (a session holds the Claude store, or Antigravity's sign-in runs), signed out, too slow, the provider's program missing, or any other failure.
+A checked Pi account's answer also says what can hold a model back (`ModelCheck.list`, INF-12506's finding 1), and the row says each on a line of its own:
+- the Codex client version Codex's list was asked as, on the main line: "Checked just now as Codex 0.178.0";
+- when the catalog Infinitary runs from was published: the pi.dev overlay's Last-Modified where it is newer than the data Pi ships, else that data's date (`PiAccountBackend.catalogDate`, which reads Pi's catalog store for the account);
+- for an account with its own list (Codex, Grok), each model the list offers that the catalog does not define, by its name; a Codex row whose `visibility` is not `list`, such as an internal review model, is never named (`ServedModel.hidden`).
+
+The first mate's `models-check` answer carries the same three facts, and its served line asks it to name the one that holds a missing model back.
 Neither a busy nor a failed check needs a second press, and the row says it runs again on its own: a busy read is deferred and starts again at the next allowance reading (`ServedModels.retryDeferred`), and a failed or too slow one waits for the schedule above, the next catalog pass or an opening of Settings → Intelligence once its gap has passed.
 A development run's `INFINITARY_PI_CATALOG_URL` (`src/core/standIns.ts`) points every Pi runtime's catalog at a stand-in pi.dev, so a press's catalog request can be checked live without reaching pi.dev; `accountStore.test.ts` checks the press through the real Pi backend against such a stand-in.
 Bedrock, custom connections and a paused account offer no item (`checksModelsFree`): Bedrock's check sends a request per model that AWS may bill, and a custom connection's listing sends the person's key to their server, so both stay on their own Sign in again and Fetch from server.

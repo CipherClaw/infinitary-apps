@@ -7113,7 +7113,10 @@
     <string name="settingsSubscriptionsMenuUseResets">Use saved resets on their own</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">Only when work waits and no account has room</string>
     <string name="settingsSubscriptionsModelCheckBusy">Not checked: this account is busy. It checks again on its own later.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">This account also offers models Infinitary can\'t run yet: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Infinitary\'s list of models it can run dates from %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Checked just now</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">Checked just now as Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">The check failed. It tries again on its own later.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Not checked: %1$s isn\'t installed on this computer.</string>
     <string name="settingsSubscriptionsModelCheckNone">Nothing to check for this account.</string>
