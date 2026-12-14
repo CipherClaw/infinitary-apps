@@ -316,6 +316,48 @@ class PhoneSessionTest {
     }
 
     /**
+     * INF-11813, as the iPhone's `owedSightings`: a sighting the computer refused is sent again once a reconnect brings it
+     * back in reach, so a card the person read does not stay new; one for a card the computer has marked since is let go.
+     */
+    @Test fun aRefusedSightingIsSentAgainOnceTheComputerIsBackInReach() = runTest {
+        val h = harness()
+        val first = h.computer()
+        h.session.start()
+        runCurrent()
+        h.welcome(first, 0, "reload")
+        h.answer(first)
+        fun sightings(computer: Computer) = computer.invokes.filter { it["channel"].text == PhoneCardRequest.`seenUpdate`.raw }
+        fun refuse(computer: Computer) {
+            computer.frame("t" to "result", "id" to sightings(computer).last()["id"].whole, "ok" to false, "error" to mapOf("message" to "This home does not take the sighting"))
+            runCurrent()
+        }
+        h.session.markSeen(h.session.cards.value.first { it.id == "c-chart" })
+        runCurrent()
+        refuse(first)
+        h.session.markSeen(h.session.cards.value.first { it.id == "c-buoys" })
+        runCurrent()
+        refuse(first)
+        assertFalse("A refused card stays new", h.session.cards.value.first { it.id == "c-chart" }.currentUpdateSeen)
+        assertEquals(2, sightings(first).size)
+
+        // The computer marked the buoys card seen while the phone was away, as when the person read it there.
+        val buoysMarked = JsonArray(home.list.map { card ->
+            if (card["id"].text == "c-buoys") JsonObject(card as JsonObject + ("currentUpdateSeen" to JsonPrimitive(true))) else card
+        })
+        val second = h.computer()
+        first.cancel(1001)
+        advanceTimeBy(PhoneSession.PATIENCE_MS + 1)
+        runCurrent()
+        h.welcome(second, 0, "reload")
+        assertTrue("Nothing goes before the computer is back in reach", sightings(second).isEmpty())
+        h.answer(second, buoysMarked)
+        assertEquals(PhoneReach.InReach, h.session.reach.value)
+        assertEquals("Only the chart's sighting is owed",
+            listOf(JsonArray(listOf(JsonPrimitive("c-chart"), JsonPrimitive("life-chart-1"), JsonPrimitive("update-chart-1")))),
+            sightings(second).map { it["args"] })
+    }
+
+    /**
      * INF-11856, the iPhone's new-card notice (`docs/ios.md`, "Notifications"): the cards of the first read are learned,
      * not announced; a card that arrives later is named by the notice once the computer's Notifications switch reads on,
      * and reading that card takes the notice down.

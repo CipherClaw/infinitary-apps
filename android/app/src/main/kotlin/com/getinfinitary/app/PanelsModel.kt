@@ -94,6 +94,8 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
     val cards = session.panelCards
     /** Counts the changes to [cards], which hold no state Compose reads. */
     private var cardsChanged by mutableIntStateOf(0)
+    /** Counts the cards [seen] took off the new ones, apart from [cardsChanged] so Home's row is not built again. */
+    private var cardsSeen by mutableIntStateOf(0)
     /** The page of the card Home shows. Only the shown card runs a page, as on the desktop. */
     val cardPages = mutableStateMapOf<String, PanelPage>()
     /** The entry Home shows, when it is one of the panels' cards. */
@@ -253,7 +255,14 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
     }
 
     /** The card showed on Home: it is no longer new. */
-    fun seen(entryId: String) = cards.seen(entryId)
+    fun seen(entryId: String) {
+        if (entryId !in cards.unread) return
+        cards.seen(entryId)
+        cardsSeen += 1
+    }
+
+    /** Whether one of the panels' cards was put up behind the card being read and has not shown on Home since. */
+    fun isNew(entryId: String): Boolean = cardsChanged.let { cardsSeen.let { entryId in cards.unread } }
 
     /** Hide on a panel's card: it leaves Home and its page closes. */
     fun hide(entryId: String) {
