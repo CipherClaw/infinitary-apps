@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { startConnection } from "../../src/core/connection/connection";
@@ -33,9 +33,11 @@ import { pressKey } from "./windowKeys";
 
 // A reported move left the destination listed twice and its started work on the old tunnel; the
 // captain's ruling (INF-13035) is that the destination is then one computer, running the first mate
-// and its crewmates with one set of sign-ins (docs/devices.md, "The work already there").
+// and its crewmates with one set of sign-ins (docs/devices.md, "The work already there"), and the
+// computer it left runs work with the sign-ins it already had (docs/devices.md, "The computer it leaves").
 // The socket forward stands in for SSH; pairing and the move use the real connections.
 const CODEX_ACCOUNT = "acct-codex-service";
+const OLD_HOME_CODEX = "acct-codex-old-home";
 const CLOSED_GITHUB_API = "http://127.0.0.1:9";
 test("existing work at the SSH destination of a home move", async () => {
   test.setTimeout(300_000);
@@ -61,7 +63,8 @@ test("existing work at the SSH destination of a home move", async () => {
   });
   let old: LaunchedApp | undefined,
     newer: Promise<LaunchedApp> | undefined,
-    runner: HelperRun | undefined;
+    runner: HelperRun | undefined,
+    leftRunner: HelperRun | undefined;
   // The seeded GitHub sign-in is a stand-in key: the work service, which runs in this
   // process, and the new home read GitHub at a closed port, so no read leaves this computer.
   const githubApi = process.env.INFINITARY_GITHUB_API_URL;
@@ -102,8 +105,10 @@ test("existing work at the SSH destination of a home move", async () => {
     seedAccountRegistry(dataDir, [codex]);
     seedGitHubSignIn(dataDir);
     seedAccountRoot(oldDir);
-    seedAccountStore(oldDir, CODEX_PROVIDER_ID, "acct-codex-old-home");
-    seedAccountRegistry(oldDir, [{ ...codex, id: "acct-codex-old-home" }]);
+    seedAccountStore(oldDir, CODEX_PROVIDER_ID, OLD_HOME_CODEX);
+    seedAccountRegistry(oldDir, [{ ...codex, id: OLD_HOME_CODEX }]);
+    // The old home is signed in to GitHub too, which its computer keeps once the first mate left (INF-13044).
+    seedGitHubSignIn(oldDir);
     const db = openDatabase(oldDir);
     try {
       seedTask(new TaskService({ db }), {
@@ -123,6 +128,7 @@ test("existing work at the SSH destination of a home move", async () => {
         ...MACBOOK,
         INFINITARY_SSH: "/usr/bin/false",
         INFINITARY_CONNECTION_LOOPBACK_PORT: String(oldPort),
+        INFINITARY_GITHUB_API_URL: CLOSED_GITHUB_API,
       },
     });
     const route = new HomeRoute(dataDir);
@@ -222,6 +228,43 @@ test("existing work at the SSH destination of a home move", async () => {
     const forge = new ForgeSignInStore(join(newDir, "forges")).read("github.com");
     expect(forge === "unreadable" ? forge : forge?.login).toBe(STUB_LOGIN);
     expect(new ForgeSignInStore(join(dataDir, "forges")).hosts()).toEqual([]);
+    // The computer the first mate left keeps its sign-ins (INF-13035's part 3): its work run,
+    // started as its background would start it, holds the old home's Codex account under the same
+    // id and its GitHub sign-in, which the new home reads from it over the link.
+    const leftDir = join(oldDir, "work");
+    const leftGrant = new JoinedHome(leftDir).read()?.grant;
+    if (!leftGrant) throw Error("The old home kept no grant for its own work");
+    const left = startHelper({
+      dataDir: leftDir,
+      appVersion: appVersion(),
+      say: () => {},
+      log: () => {},
+      retryMs: [100],
+      homeFolder: join(oldDir, "home"),
+    });
+    if (!left.ok) throw Error(left.reason);
+    leftRunner = left.run;
+    await expect
+      .poll(() => leftRunner?.state().contact, { timeout: FIRST_CONTACT_TIMEOUT_MS })
+      .toBe("in-reach");
+    const signInsThere = () =>
+      home.app.evaluate(
+        async (_, id) =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+            const there = await services.deviceSignIns.signInsOf(id).catch(() => null);
+            return {
+              accounts: (there?.accounts ?? []).map((account) => account.id),
+              forges: (there?.forges?.signIns ?? []).map((signIn) => signIn.host),
+            };
+          }),
+        leftGrant.deviceId,
+      );
+    await expect
+      .poll(signInsThere, { timeout: FIRST_CONTACT_TIMEOUT_MS })
+      .toEqual({ accounts: [OLD_HOME_CODEX], forges: ["github.com"] });
+    // The old home's own folder keeps no sign-in store; they went to its work half, deleted nowhere.
+    expect(existsSync(join(oldDir, "accounts"))).toBe(false);
+    expect(existsSync(join(oldDir, "forges"))).toBe(false);
     await openDevices(home.page);
     const map = home.page.locator("[data-device-topology]");
     await expect(map.locator('[data-device-select="this-mac"]')).toBeVisible();
@@ -229,6 +272,7 @@ test("existing work at the SSH destination of a home move", async () => {
     await expect(map.getByText(MACBOOK.INFINITARY_DEVICE_NAME, { exact: true })).toBeVisible();
     await regionShot(map, test.info().outputPath("map.png"));
   } finally {
+    await leftRunner?.stop();
     await runner?.stop();
     await (await newer)?.close().catch(() => {});
     await old?.close().catch(() => {});

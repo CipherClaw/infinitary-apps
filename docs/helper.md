@@ -173,6 +173,12 @@ A hand-over that fails is taken back, and the work mode loads its own work again
 Once the first mate started, the work mode says "Your first mate runs on this computer now and took its work over, so this work run ends here.", its grant and background start go aside, and its run ends once the old home lets go of it, or after ten minutes, so the computer runs only the first mate and its crew.
 A computer that cannot start the first mate in the background takes no move.
 
+### When the first mate moves away from here
+
+A computer the first mate leaves runs its work from then on (`docs/devices.md`, "Every device follows").
+At each start, before any sign-in loads, the work mode takes the sign-ins that first mate left in the app's own data folder - its subscriptions with their account ids, its sign-ins to hosts where projects live, its kept browser profiles and signed-in sites - into its own folder, keeping its own where it already holds one, and sets the rest aside (`docs/devices.md`, "The computer it leaves").
+So the computer runs work with the sign-ins it already had, for a move made now or one an earlier version made.
+
 ## Leaving a home that is gone
 
 A home can be gone for good: Infinitary there was installed again, or its data was reset, so it holds a new key and no longer knows this computer.
@@ -1578,6 +1584,7 @@ From `computer-sign-in-another`, `inf:sign-ins:start` carries `another`, so the 
 A computer that runs work signs in to its own subscriptions, and a task it runs uses only those (design skill `components/devices/SignInOnAMac`).
 A computer also signs in to GitHub for its own clones and pushes, with a code or through its own GitHub CLI's sign-in, to GitHub Enterprise and GitLab with a key or GitLab's browser code, and to Bitbucket Cloud with an API token and Bitbucket Data Center with an HTTP access token (`docs/forge.md`, "A computer's own sign-in").
 Nothing of the home's sign-ins is sent here, and nothing of these goes to the home but the account rows, the allowance read here, and who GitHub says it is.
+The sign-ins a first mate kept on this same computer before it moved away become these when the work mode starts (above, "When the first mate moves away from here"); they never leave the computer.
 
 - **The stores.**
   `startComputerAccounts` (`src/core/helper/accounts.ts`) keeps an `AccountVault` over `work/accounts/`, with Pi's accounts and each Claude account in a folder of its own, and `startComputerForges` (`src/core/helper/forges.ts`) a `ForgeSignIns` over `work/forges/`.

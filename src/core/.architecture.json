@@ -1991,7 +1991,7 @@
     {
       "from": "helper",
       "to": "homeMove",
-      "why": "answers the move's orders and starts the first mate"
+      "why": "answers the move's orders, starts the first mate, and takes the sign-ins a first mate that moved away left"
     },
     {
       "from": "main",
