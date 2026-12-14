@@ -49,6 +49,7 @@ import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.input.key.Key
 import com.getinfinitary.kit.PhoneKeptMacs
 import com.getinfinitary.kit.PhoneContract
+import com.getinfinitary.kit.PhoneConversation
 import com.getinfinitary.kit.PhoneRequest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
@@ -1401,6 +1402,49 @@ class PhoneScreensTest {
         until { computer.answer(); compose.onAllNodesWithTag(round).fetchSemanticsNodes().isNotEmpty() }
         picture("conversation-picture-only")
         compose.onNode(hasTestTag("conversation-you") and hasAnyAncestor(hasTestTag(round))).assertTextEquals("A picture")
+    }
+
+    /**
+     * INF-13078: a card the captain answers while the Conversation is open shows there, as on the iPhone, whose sheet
+     * reads again each time the message area takes a newest page unlike the one it showed. The computer answers each
+     * read with the recording's own readings on each side of the captain's Got it on a note: the strip's two rounds for
+     * the message area's read, the page of 30 for the sheet's.
+     */
+    @Test fun aCardAnsweredWhileTheConversationIsOpenShowsThere() {
+        val before = conversation["notePressed"]["before"]!!
+        val after = conversation["notePressed"]["after"]!!
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`lastTurn`.raw to before["lastTurn"]!!, PhoneRequest.`conversation`.raw to before["strip"]!!,
+        ))
+        val session = inReach(computer, cards = before["cards"]!!)
+        val shownBefore = before["strip"]["rounds"].list.map { it["id"].text }
+        until { computer.answer(before["cards"]!!); session.stripRounds.value.map { it.id } == shownBefore }
+        // From here each conversation read is answered by hand, as the computer on its side of the press answers it.
+        val handled = computer.invokes.size
+        var answered = 0
+        fun answerReads(side: JsonElement) {
+            val reads = computer.invokes.drop(handled).filter { it["channel"].text == PhoneRequest.`conversation`.raw }
+            for (read in reads.drop(answered)) {
+                val reading = if (read["args"].list[0]["limit"].whole == PhoneConversation.roundsAtRest) side["strip"] else side["page"]
+                computer.frame("t" to "result", "id" to read["id"].whole, "ok" to true, "value" to reading)
+            }
+            answered = reads.size
+        }
+
+        compose.onNodeWithTag("last-turn").performClick()
+        val oldest = before["page"]["rounds"].list.last()["id"].text
+        until { answerReads(before); compose.onAllNodesWithTag("conversation-round-$oldest").fetchSemanticsNodes().isNotEmpty() }
+        // The press is the newest round once it is made.
+        val press = after["page"]["rounds"].list.first()["id"].text
+        compose.onNodeWithTag("conversation-round-$press").assertDoesNotExist()
+
+        // The captain presses Got it on the computer: the note leaves the cards, and the message area reads its page.
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to after["cards"])
+        until { answerReads(after); compose.onAllNodesWithTag("conversation-round-$press").fetchSemanticsNodes().isNotEmpty() }
+        val inRound = hasAnyAncestor(hasTestTag("conversation-round-$press"))
+        compose.onNode(hasText("Usage this week") and inRound).assertIsDisplayed()
+        compose.onNode(hasText(PhoneMessages.`shellConversationChose`("Got it")) and inRound).assertIsDisplayed()
+        picture("conversation-card-answered")
     }
 
     @Test fun settingsOffersTheComputerAppearanceAndVersion() {
