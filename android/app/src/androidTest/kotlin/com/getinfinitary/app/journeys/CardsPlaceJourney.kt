@@ -73,8 +73,10 @@ class CardsPlaceJourney : Journey() {
 
         // At its foot the thread follows: after an exchange the captain's reply and the answer are in view, and no jump
         // down shows. The answer reaches the thread and the message box's last turn in either order; the home holds the
-        // box's read, so the answer is drawn at the foot first and the box grows after it, shortening the thread from below.
-        home("hold-card-action", body = """{"channel":"inf:conversation:last-turn"}""")
+        // box's reads, so the answer is drawn at the foot first and the box grows after it, shortening the thread from below.
+        // The box can draw the answer from the last turn or from the conversation's newest page (`PhoneConversation.strip`),
+        // so both reads are held: either one held alone lets the other draw it beside the thread's.
+        home("hold-card-action", body = """{"channel":["inf:conversation:last-turn","inf:conversation:thread"]}""")
         val words = "Exchange 1: go ahead with Thursday."
         facts.check("At the thread's foot a reply and its answer stay in view with no jump down") {
             requireAbsent(By.res("thread-jump"), "The thread left its foot before the exchange")
