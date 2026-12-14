@@ -1,6 +1,12 @@
 package com.getinfinitary.app
 
 import android.app.Application
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ContentValues
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -15,6 +21,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -36,6 +43,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.input.key.Key
@@ -1127,6 +1135,36 @@ class PhoneScreensTest {
         compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
         compose.onNodeWithTag("card-c-chart").assertDoesNotExist()
         assertEquals(null, send()["args"].list[0]["pastCardId"])
+    }
+
+    /**
+     * INF-11895, as the iPhone's talk-compose part takes a paste: a picture copied to the clipboard pastes into the
+     * message box as one more photo, the words already typed stay as they are, and the message carries both.
+     */
+    @Test fun aCopiedPicturePastesIntoTheMessageBoxAsAPhoto() {
+        val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!))
+        inReach(computer)
+        // A screenshot of this screen in the phone's photos, copied as a gallery copies one: by its address in the library.
+        val resolver = context.contentResolver
+        val screenshot = requireNotNull(resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "Screenshot_20261213_101800.png")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Screenshots")
+        }))
+        resolver.openOutputStream(screenshot)!!.use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newUri(resolver, "Screenshot", screenshot))
+
+        compose.onNodeWithTag("message-input").performTextInput("What does this say?")
+        compose.onNodeWithTag("message-input").performSemanticsAction(SemanticsActions.PasteText)
+        until { compose.onAllNodesWithTag("photo-chip").fetchSemanticsNodes().size == 1 }
+        compose.onNodeWithTag("message-input").assertTextEquals("What does this say?")
+
+        val before = computer.invokes.size
+        compose.onNodeWithTag("send-button").performClick()
+        until { computer.invokes.drop(before).any { it["channel"].text == PhoneRequest.`converse`.raw } }
+        val sent = computer.invokes.drop(before).last { it["channel"].text == PhoneRequest.`converse`.raw }["args"].list[0]
+        assertEquals("What does this say?", sent["text"].text)
+        assertEquals(1, sent["images"].list.size)
     }
 
     @Test fun theConversationSheetReadsThePagesOldestFirst() {
