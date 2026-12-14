@@ -323,6 +323,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "summarizes passing steps by state and always lists every non-success step; full steps remain on the direct read_workflow tool",
     ),
   },
+  "src/core/axi/cli.ts": {
+    // axi.md's truncation principle, in the plan the captain approved and docs/axi-commands.md records.
+    REFUSAL_QUOTE_MAX_CHARACTERS: record(
+      "only shortens what a refusal echoes back; the caller already holds its whole argument, and the refusal names its length",
+    ),
+  },
   "src/core/axi/commandDoor.ts": {
     WATCH_WAIT_CEILING_MS: physical(
       "watch answers what it has with its cursor; the next watch --after reads on",
