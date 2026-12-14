@@ -70,16 +70,17 @@ describe("a moved first mate's sign-in cards", () => {
     home.start(cards);
     const gitlab = cards.get(GITLAB);
     expect(gitlab?.title).toBe("Sign in to GitLab on this computer");
-    expect(gitlab?.actions.map(({ id, label, declines, effect }) => ({ id, label, declines, effect })))
-      .toEqual([
-        {
-          id: "sign-in",
-          label: "Sign in to GitLab",
-          declines: undefined,
-          effect: { kind: "open", target: "projects", signIn: "gitlab.com" },
-        },
-        { id: "not-now", label: "Not now", declines: true, effect: undefined },
-      ]);
+    expect(
+      gitlab?.actions.map(({ id, label, declines, effect }) => ({ id, label, declines, effect })),
+    ).toEqual([
+      {
+        id: "sign-in",
+        label: "Sign in to GitLab",
+        declines: undefined,
+        effect: { kind: "open", target: "projects", signIn: "gitlab.com" },
+      },
+      { id: "not-now", label: "Not now", declines: true, effect: undefined },
+    ]);
 
     cards.resolve(gitlab as NonNullable<typeof gitlab>, "not-now", "not-now");
     expect(cards.get(GITLAB)).toBeUndefined();
