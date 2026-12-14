@@ -537,14 +537,17 @@ describe("local direct unit reach", () => {
       "src/core/devices/pairingSshRecords.ts": [
         "src/core/devices/computerRestart.test.ts",
         "src/core/devices/pairing.test.ts",
+        "src/core/devices/pairingRecords.test.ts",
         "src/core/placed/placedUpdateSave.test.ts",
       ],
       "src/core/devices/pairingSystems.ts": [
         "src/core/devices/pairing.test.ts",
         "src/core/devices/pairingAndroid.test.ts",
+        "src/core/devices/pairingRecords.test.ts",
       ],
       "src/core/devices/pairingFarewells.ts": [
         "src/core/devices/pairing.test.ts",
+        "src/core/devices/pairingRecords.test.ts",
         "src/core/helper/helper.test.ts",
       ],
       "src/core/devices/pairingWayBack.ts": [

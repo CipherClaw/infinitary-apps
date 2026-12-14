@@ -292,6 +292,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/devices/dialTarget.test.ts",
       "src/core/devices/packageWorkerUpdate.test.ts",
       "src/core/devices/pairing.test.ts",
+      "src/core/devices/pairingRecords.test.ts",
       "src/core/devices/remoteLogin.test.ts",
       "src/core/devices/remoteLoginDownload.test.ts",
       "src/core/devices/remoteLoginForward.test.ts",
@@ -327,6 +328,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/devices/packageWorkerUpdate.test.ts",
       "src/core/devices/pairing.test.ts",
       "src/core/devices/pairingAndroid.test.ts",
+      "src/core/devices/pairingRecords.test.ts",
       "src/core/devices/remoteLogin.test.ts",
       "src/core/devices/remoteLoginUbuntu.test.ts",
       "src/core/devices/resetFarewells.test.ts",
@@ -377,6 +379,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     readers: [
       "src/core/devices/computers.test.ts",
       "src/core/devices/pairing.test.ts",
+      "src/core/devices/pairingRecords.test.ts",
       "src/core/devices/remoteLoginFound.test.ts",
       "src/core/helper/helper.test.ts",
       "src/core/placed/placedComputers.test.ts",
