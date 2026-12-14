@@ -23724,7 +23724,9 @@ ${events}` : prompt;
     words: string(),
     /**
      * The words as a fact, worded where they are shown; `words` is its English
-     * (docs/i18n.md, "Saved facts"). Only the premium-model, Use on and source-home waits carry one yet.
+     * (docs/i18n.md, "Saved facts"). Every wait carries one but the wait that
+     * names each compared computer's own reasons, and a wait saved before its
+     * fact was.
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */

@@ -1321,7 +1321,7 @@ export class CrewStarts {
           waiting?.wait ??
           this.core.options.tasks.get(taskId)?.shape?.placement_wait ??
           UNCOMPARED_WAIT;
-        this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait.words);
+        this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait);
         this.core.placement.sayAutomaticWait(record, wait);
         // No computer runs a system it requires, which no room or reading
         // changes: the first mate hears it at once, once (INF-720).
@@ -1398,11 +1398,11 @@ export class CrewStarts {
       const named = shape.override_model_id?.trim();
       if (routed && named && !this.core.placement.servesNamed(named, target, routed)) {
         if (heldForUseOn(this.core, record, routed, ignoreAsk)) return;
-        const wait = { kind: "model", words: placementNamedModelWait(named) } as const;
-        this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait.words);
+        const wait = placementNamedModelWait(named);
+        this.core.options.tasks.placement.waitForPlacement(taskId, ignoreAsk, wait);
         // This attempt cleared Automatic's saved wait; the earlier record says if it was said.
         if (record.shape?.placement_wait?.words === wait.words)
-          this.core.options.tasks.placement.setPlacementWait(taskId, record.shape.placement_wait);
+          this.core.options.tasks.placement.setPlacementWait(taskId, wait);
         else this.core.placement.sayAutomaticWait(record, wait);
         this.core
           .hooks()

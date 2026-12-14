@@ -3857,16 +3857,29 @@ public enum PhoneMessages {
     public static func `phoneWorkspaceShow`() -> String { PhoneWords.format("phoneWorkspaceShow", []) }
     public static func `phoneWorkspaceTabs`() -> String { PhoneWords.format("phoneWorkspaceTabs", []) }
     public static func `placeAs`(`user`: String) -> String { PhoneWords.format("placeAs", [`user`]) }
+    public static func `placeHeldRoomWait`() -> String { PhoneWords.format("placeHeldRoomWait", []) }
     public static func `placeHere`() -> String { PhoneWords.format("placeHere", []) }
+    public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
+    public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
     public static func `placeOnOther`() -> String { PhoneWords.format("placeOnOther", []) }
     public static func `placeOther`() -> String { PhoneWords.format("placeOther", []) }
+    public static func `placePickedAwayWait`(`computer`: String) -> String { PhoneWords.format("placePickedAwayWait", [`computer`]) }
+    public static func `placePickedRoomWait`(`computer`: String) -> String { PhoneWords.format("placePickedRoomWait", [`computer`]) }
     public static func `placePremiumModelWait`(`model`: String) -> String { PhoneWords.format("placePremiumModelWait", [`model`]) }
     public static func `placeRunningAs`(`user`: String) -> String { PhoneWords.format("placeRunningAs", [`user`]) }
     public static func `placeSignInWait`(`provider`: String) -> String { PhoneWords.format("placeSignInWait", [`provider`]) }
     public static func `placeSourceHomeWait`(`computer`: String, `task`: String) -> String { PhoneWords.format("placeSourceHomeWait", [`computer`, `task`]) }
+    public static func `placeSpareCpuHeldWait`() -> String { PhoneWords.format("placeSpareCpuHeldWait", []) }
+    public static func `placeSpareCpuMemoryHeldWait`() -> String { PhoneWords.format("placeSpareCpuMemoryHeldWait", []) }
+    public static func `placeSpareCpuMemoryWait`() -> String { PhoneWords.format("placeSpareCpuMemoryWait", []) }
+    public static func `placeSpareCpuWait`() -> String { PhoneWords.format("placeSpareCpuWait", []) }
+    public static func `placeSpareMemoryHeldWait`() -> String { PhoneWords.format("placeSpareMemoryHeldWait", []) }
+    public static func `placeSpareMemoryWait`() -> String { PhoneWords.format("placeSpareMemoryWait", []) }
+    public static func `placeTaskChosenComputerWait`(`title`: String) -> String { PhoneWords.format("placeTaskChosenComputerWait", [`title`]) }
     public static func `placeTaskWait`(`title`: String, `wait`: String) -> String { PhoneWords.format("placeTaskWait", [`title`, `wait`]) }
     public static func `placeThisComputer`() -> String { PhoneWords.format("placeThisComputer", []) }
+    public static func `placeUncomparedWait`() -> String { PhoneWords.format("placeUncomparedWait", []) }
     public static func `placeUseOnNoneHere`() -> String { PhoneWords.format("placeUseOnNoneHere", []) }
     public static func `placeUseOnWait`(`project`: String) -> String { PhoneWords.format("placeUseOnWait", [`project`]) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
@@ -11417,16 +11430,29 @@ extension PhoneWords {
         "phoneWorkspaceShow": [],
         "phoneWorkspaceTabs": [],
         "placeAs": ["user"],
+        "placeHeldRoomWait": [],
         "placeHere": [],
+        "placeModelWait": [],
+        "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],
         "placeOnOther": [],
         "placeOther": [],
+        "placePickedAwayWait": ["computer"],
+        "placePickedRoomWait": ["computer"],
         "placePremiumModelWait": ["model"],
         "placeRunningAs": ["user"],
         "placeSignInWait": ["provider"],
         "placeSourceHomeWait": ["computer", "task"],
+        "placeSpareCpuHeldWait": [],
+        "placeSpareCpuMemoryHeldWait": [],
+        "placeSpareCpuMemoryWait": [],
+        "placeSpareCpuWait": [],
+        "placeSpareMemoryHeldWait": [],
+        "placeSpareMemoryWait": [],
+        "placeTaskChosenComputerWait": ["title"],
         "placeTaskWait": ["title", "wait"],
         "placeThisComputer": [],
+        "placeUncomparedWait": [],
         "placeUseOnNoneHere": [],
         "placeUseOnWait": ["project"],
         "planNeedEvent": ["event"],

@@ -3851,16 +3851,29 @@ phoneWorkStateWorking
 phoneWorkspaceShow		
 phoneWorkspaceTabs		
 placeAs	user	
+placeHeldRoomWait		
 placeHere		
+placeModelWait		
+placeNamedModelWait	model	
 placeOn	computer	
 placeOnOther		
 placeOther		
+placePickedAwayWait	computer	
+placePickedRoomWait	computer	
 placePremiumModelWait	model	
 placeRunningAs	user	
 placeSignInWait	provider	
 placeSourceHomeWait	computer,task	
+placeSpareCpuHeldWait		
+placeSpareCpuMemoryHeldWait		
+placeSpareCpuMemoryWait		
+placeSpareCpuWait		
+placeSpareMemoryHeldWait		
+placeSpareMemoryWait		
+placeTaskChosenComputerWait	title	
 placeTaskWait	title,wait	
 placeThisComputer		
+placeUncomparedWait		
 placeUseOnNoneHere		
 placeUseOnWait	project	
 planNeedEvent	event	

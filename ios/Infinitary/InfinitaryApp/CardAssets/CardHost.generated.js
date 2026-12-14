@@ -91968,6 +91968,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `as ${user}`;
   }
+  function placeHeldRoomWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando espacio reservado para otras tareas que están empezando. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작 중인 다른 작업을 위해 확보된 여유를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание места, отложенного для других запускающихся задач. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待为其他正在开始的任务预留的空间。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待為其他正在開始的任務預留的空間。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ŕööɱ šéţ ášîðé ƒöŕ öţĥéŕ ţášķš ţĥáţ áŕé šţáŕţîñĝ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for room set aside for other tasks that are starting. Existing work stays where it started.‬`;
+    }
+    return `Waiting for room set aside for other tasks that are starting. Existing work stays where it started.`;
+  }
   function placeHere() {
     switch (currentLanguage()) {
       case "ar":
@@ -91998,6 +92029,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮here‬`;
     }
     return `here`;
+  }
+  function placeModelWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب فيه نموذج يستطيع تولّي هذه المهمة. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `このタスクを引き受けられるモデルがあるコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `이 작업을 맡을 수 있는 모델이 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador com um modelo que possa assumir esta tarefa. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание компьютера с моделью, которая может взять эту задачу. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有模型能接手此任务的电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有模型能接手此任務的電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþûţéŕ ŵîţĥ á ɱöðéļ ţĥáţ çáñ ţáķé ţĥîš ţášķ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a computer with a model that can take this task. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a computer with a model that can take this task. Existing work stays where it started.`;
+  }
+  function placeNamedModelWait(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه ${model}، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen Computer, dessen Anmeldungen ${model} anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora cuyos inicios de sesión ofrezcan ${model}, el modelo que pediste. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur dont les connexions donnent accès à ${model}, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `頼んだモデル ${model} をサインインで使えるコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `요청한 모델 ${model}을(를) 로그인으로 쓸 수 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador cujos logins ofereçam ${model}, o modelo que você pediu. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание компьютера, где входы дают доступ к модели ${model}, которую вы запросили. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính có đăng nhập dùng được ${model}, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台登录可提供 ${model}（你要求的模型）的电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台登入可提供 ${model}（你要求的模型）的電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþûţéŕ ŵĥöšé šîĝñ-îñš šéŕṽé ${model}, ţĥé ɱöðéļ ýöû ášķéð ƒöŕ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a computer whose sign-ins serve ‬${model}‮, the model you asked for. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a computer whose sign-ins serve ${model}, the model you asked for. Existing work stays where it started.`;
   }
   function placeOn(input2) {
     const computer = input2.computer;
@@ -92092,6 +92186,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The other computer‬`;
     }
     return `The other computer`;
+  }
+  function placePickedAwayWait(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار عودة ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet, bis ${computer} wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que ${computer} vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente du retour de ${computer} : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `${computer} が戻るのを待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}에 다시 연결되기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando ${computer} voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание, пока компьютер ${computer} снова станет доступен: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ ${computer} quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 恢复连接：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 恢復連線：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ${computer} ţö çöɱé ƀáçķ: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for ‬${computer}‮ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.‬`;
+    }
+    return `Waiting for ${computer} to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.`;
+  }
+  function placePickedRoomWait(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار سعة على ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf Platz auf ${computer}: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando espacio en ${computer}: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente de place sur ${computer} : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `${computer} の余裕を待っています。判断用モデルがあなたの方針を読んで選びました。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `${computer}에 여유가 생기기를 기다리는 중이에요. 결정 모델이 지침을 읽고 이 컴퓨터를 골랐어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando espaço em ${computer}: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание места на компьютере ${computer}: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ chỗ trên ${computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待 ${computer} 上的空间：决策模型根据你的长期指引选择了它。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待 ${computer} 上的空間：決策模型依照你的長期指引選擇了它。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ŕööɱ öñ ${computer}: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for room on ‬${computer}‮: the decision model picked it, reading your standing directions. Existing work stays where it started.‬`;
+    }
+    return `Waiting for room on ${computer}: the decision model picked it, reading your standing directions. Existing work stays where it started.`;
   }
   function placePremiumModelWait(input2) {
     const model = input2.model;
@@ -92222,6 +92380,224 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for ${task}'s work to come back from ${computer}. It starts by itself once that work is saved.`;
   }
+  function placeSpareCpuHeldWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه قدرة معالجة متاحة للبدء. وتحجز مهام أخرى تبدأ الآن جزءًا من سعته أيضًا. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freier Rechenleistung zum Starten. Andere startende Aufgaben belegen ebenfalls einen Teil seines Platzes. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con capacidad de procesamiento libre para empezar. Otras tareas que están empezando también ocupan parte de su espacio. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la puissance de calcul libre pour démarrer. D’autres tâches qui démarrent occupent aussi une partie de sa place. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空き処理能力のある、条件に合うコンピューターを待っています。開始中のほかのタスクも、その余裕の一部を確保しています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 처리 능력 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 시작 중인 다른 작업도 그 여유의 일부를 잡고 있어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com capacidade de processamento livre para começar. Outras tarefas que estão começando também ocupam parte do espaço dele. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной вычислительной мощностью для запуска. Другие запускающиеся задачи тоже занимают часть его места. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống năng lực xử lý để bắt đầu. Các tác vụ khác đang bắt đầu cũng giữ một phần chỗ của máy. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲处理能力可以开始的兼容电脑。其他正在开始的任务也占用了它的部分空间。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置處理能力可以開始的相容電腦。其他正在開始的任務也佔用了它的部分空間。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé þŕöçéššîñĝ çáþáçîţý ţö šţáŕţ. Öţĥéŕ ţášķš ţĥáţ áŕé šţáŕţîñĝ áļšö ĥöļð šöɱé öƒ îţš ŕööɱ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare processing capacity to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare processing capacity to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.`;
+  }
+  function placeSpareCpuMemoryHeldWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه قدرة معالجة وذاكرة متاحتان للبدء. وتحجز مهام أخرى تبدأ الآن جزءًا من سعته أيضًا. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freier Rechenleistung und freiem Arbeitsspeicher zum Starten. Andere startende Aufgaben belegen ebenfalls einen Teil seines Platzes. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con capacidad de procesamiento y memoria libres para empezar. Otras tareas que están empezando también ocupan parte de su espacio. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la puissance de calcul et de la mémoire libres pour démarrer. D’autres tâches qui démarrent occupent aussi une partie de sa place. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空き処理能力とメモリのある、条件に合うコンピューターを待っています。開始中のほかのタスクも、その余裕の一部を確保しています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 처리 능력과 메모리 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 시작 중인 다른 작업도 그 여유의 일부를 잡고 있어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com capacidade de processamento e memória livres para começar. Outras tarefas que estão começando também ocupam parte do espaço dele. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной вычислительной мощностью и памятью для запуска. Другие запускающиеся задачи тоже занимают часть его места. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống năng lực xử lý và bộ nhớ để bắt đầu. Các tác vụ khác đang bắt đầu cũng giữ một phần chỗ của máy. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲处理能力和内存可以开始的兼容电脑。其他正在开始的任务也占用了它的部分空间。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置處理能力和記憶體可以開始的相容電腦。其他正在開始的任務也佔用了它的部分空間。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé þŕöçéššîñĝ çáþáçîţý áñð ɱéɱöŕý ţö šţáŕţ. Öţĥéŕ ţášķš ţĥáţ áŕé šţáŕţîñĝ áļšö ĥöļð šöɱé öƒ îţš ŕööɱ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare processing capacity and memory to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare processing capacity and memory to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.`;
+  }
+  function placeSpareCpuMemoryWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه قدرة معالجة وذاكرة متاحتان للبدء. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freier Rechenleistung und freiem Arbeitsspeicher zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con capacidad de procesamiento y memoria libres para empezar. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la puissance de calcul et de la mémoire libres pour démarrer. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空き処理能力とメモリのある、条件に合うコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 처리 능력과 메모리 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com capacidade de processamento e memória livres para começar. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной вычислительной мощностью и памятью для запуска. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống năng lực xử lý và bộ nhớ để bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲处理能力和内存可以开始的兼容电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置處理能力和記憶體可以開始的相容電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé þŕöçéššîñĝ çáþáçîţý áñð ɱéɱöŕý ţö šţáŕţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare processing capacity and memory to start. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare processing capacity and memory to start. Existing work stays where it started.`;
+  }
+  function placeSpareCpuWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه قدرة معالجة متاحة للبدء. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freier Rechenleistung zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con capacidad de procesamiento libre para empezar. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la puissance de calcul libre pour démarrer. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空き処理能力のある、条件に合うコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 처리 능력 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com capacidade de processamento livre para começar. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной вычислительной мощностью для запуска. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống năng lực xử lý để bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲处理能力可以开始的兼容电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置處理能力可以開始的相容電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé þŕöçéššîñĝ çáþáçîţý ţö šţáŕţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare processing capacity to start. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare processing capacity to start. Existing work stays where it started.`;
+  }
+  function placeSpareMemoryHeldWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه ذاكرة متاحة للبدء. وتحجز مهام أخرى تبدأ الآن جزءًا من سعته أيضًا. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freiem Arbeitsspeicher zum Starten. Andere startende Aufgaben belegen ebenfalls einen Teil seines Platzes. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con memoria libre para empezar. Otras tareas que están empezando también ocupan parte de su espacio. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la mémoire libre pour démarrer. D’autres tâches qui démarrent occupent aussi une partie de sa place. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空きメモリのある、条件に合うコンピューターを待っています。開始中のほかのタスクも、その余裕の一部を確保しています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 메모리 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 시작 중인 다른 작업도 그 여유의 일부를 잡고 있어요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com memória livre para começar. Outras tarefas que estão começando também ocupam parte do espaço dele. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной памятью для запуска. Другие запускающиеся задачи тоже занимают часть его места. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống bộ nhớ để bắt đầu. Các tác vụ khác đang bắt đầu cũng giữ một phần chỗ của máy. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲内存可以开始的兼容电脑。其他正在开始的任务也占用了它的部分空间。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置記憶體可以開始的相容電腦。其他正在開始的任務也佔用了它的部分空間。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé ɱéɱöŕý ţö šţáŕţ. Öţĥéŕ ţášķš ţĥáţ áŕé šţáŕţîñĝ áļšö ĥöļð šöɱé öƒ îţš ŕööɱ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare memory to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare memory to start. Other tasks that are starting also hold some of its room. Existing work stays where it started.`;
+  }
+  function placeSpareMemoryWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه ذاكرة متاحة للبدء. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit freiem Arbeitsspeicher zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con memoria libre para empezar. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la mémoire libre pour démarrer. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる空きメモリのある、条件に合うコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 메모리 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com memória livre para começar. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера со свободной памятью для запуска. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn trống bộ nhớ để bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空闲内存可以开始的兼容电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有閒置記憶體可以開始的相容電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ šþáŕé ɱéɱöŕý ţö šţáŕţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with spare memory to start. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with spare memory to start. Existing work stays where it started.`;
+  }
+  function placeTaskChosenComputerWait(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}» تنتظر أن يؤكد الحاسوب المختار التحضير. لن تبدأ في مكان آخر.`;
+      case "de":
+        return `„${title}“ wartet, bis der gewählte Computer die Vorbereitung bestätigt. Sie startet nirgendwo anders.`;
+      case "es":
+        return `«${title}» espera a que la computadora elegida confirme la preparación. No empezará en otro lugar.`;
+      case "fr":
+        return `« ${title} » attend que l’ordinateur choisi confirme la préparation. Elle ne démarrera pas ailleurs.`;
+      case "ja":
+        return `「${title}」は、選ばれたコンピューターが準備を確認するのを待っています。ほかの場所では開始しません。`;
+      case "ko":
+        return `"${title}" 작업은 선택된 컴퓨터가 준비를 확인하기를 기다리고 있어요. 다른 곳에서는 시작하지 않아요.`;
+      case "pt-BR":
+        return `“${title}” aguarda o computador escolhido confirmar a preparação. Ela não vai começar em outro lugar.`;
+      case "ru":
+        return `«${title}» ждёт, пока выбранный компьютер подтвердит подготовку. Задача не запустится в другом месте.`;
+      case "vi":
+        return `“${title}” đang chờ máy tính đã chọn xác nhận phần chuẩn bị. Tác vụ sẽ không bắt đầu ở nơi khác.`;
+      case "zh-Hans":
+        return `“${title}”正在等待所选电脑确认准备。它不会在其他地方开始。`;
+      case "zh-Hant":
+        return `「${title}」正在等待所選電腦確認準備。它不會在其他地方開始。`;
+      case "en-XA":
+        return `["${title}" ŵáîţš ƒöŕ îţš çĥöšéñ çöɱþûţéŕ ţö çöñƒîŕɱ þŕéþáŕáţîöñ. Îţ ŵîļļ ñöţ šţáŕţ éļšéŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮" waits for its chosen computer to confirm preparation. It will not start elsewhere.‬`;
+    }
+    return `"${title}" waits for its chosen computer to confirm preparation. It will not start elsewhere.`;
+  }
   function placeTaskWait(input2) {
     const title = input2.title;
     const wait = input2.wait;
@@ -92285,6 +92661,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮this computer‬`;
     }
     return `this computer`;
+  }
+  function placeUncomparedWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار حاسوب متوافق فيه سعة للبدء. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf einen passenden Computer mit Platz zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando una computadora compatible con espacio para empezar. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente d’un ordinateur compatible avec de la place pour démarrer. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `開始できる余裕のある、条件に合うコンピューターを待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `시작할 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pt-BR":
+        return `Aguardando um computador compatível com espaço para começar. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание подходящего компьютера, где есть место для запуска. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ một máy tính tương thích còn chỗ để bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待一台有空间可以开始的兼容电脑。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待一台有空間可以開始的相容電腦。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ á çöɱþáţîƀļé çöɱþûţéŕ ŵîţĥ ŕööɱ ţö šţáŕţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for a compatible computer with room to start. Existing work stays where it started.‬`;
+    }
+    return `Waiting for a compatible computer with room to start. Existing work stays where it started.`;
   }
   function placeUseOnNoneHere() {
     switch (currentLanguage()) {
@@ -219297,16 +219704,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileRemove,
     pastedFileRemoveNamed,
     placeAs,
+    placeHeldRoomWait,
     placeHere,
+    placeModelWait,
+    placeNamedModelWait,
     placeOn,
     placeOnOther,
     placeOther,
+    placePickedAwayWait,
+    placePickedRoomWait,
     placePremiumModelWait,
     placeRunningAs,
     placeSignInWait,
     placeSourceHomeWait,
+    placeSpareCpuHeldWait,
+    placeSpareCpuMemoryHeldWait,
+    placeSpareCpuMemoryWait,
+    placeSpareCpuWait,
+    placeSpareMemoryHeldWait,
+    placeSpareMemoryWait,
+    placeTaskChosenComputerWait,
     placeTaskWait,
     placeThisComputer,
+    placeUncomparedWait,
     placeUseOnNoneHere,
     placeUseOnWait,
     planNeedEvent,
@@ -225537,16 +225957,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileRemove": ["lines"],
     "pastedFileRemoveNamed": ["name"],
     "placeAs": ["user"],
+    "placeHeldRoomWait": [],
     "placeHere": [],
+    "placeModelWait": [],
+    "placeNamedModelWait": ["model"],
     "placeOn": ["computer"],
     "placeOnOther": [],
     "placeOther": [],
+    "placePickedAwayWait": ["computer"],
+    "placePickedRoomWait": ["computer"],
     "placePremiumModelWait": ["model"],
     "placeRunningAs": ["user"],
     "placeSignInWait": ["provider"],
     "placeSourceHomeWait": ["computer", "task"],
+    "placeSpareCpuHeldWait": [],
+    "placeSpareCpuMemoryHeldWait": [],
+    "placeSpareCpuMemoryWait": [],
+    "placeSpareCpuWait": [],
+    "placeSpareMemoryHeldWait": [],
+    "placeSpareMemoryWait": [],
+    "placeTaskChosenComputerWait": ["title"],
     "placeTaskWait": ["title", "wait"],
     "placeThisComputer": [],
+    "placeUncomparedWait": [],
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
     "planNeedEvent": ["event"],
@@ -247705,7 +248138,9 @@ ${startersHtml()}`;
     words: string(),
     /**
      * The words as a fact, worded where they are shown; `words` is its English
-     * (docs/i18n.md, "Saved facts"). Only the premium-model, Use on and source-home waits carry one yet.
+     * (docs/i18n.md, "Saved facts"). Every wait carries one but the wait that
+     * names each compared computer's own reasons, and a wait saved before its
+     * fact was.
      */
     said: saidPartSchema.optional(),
     /** When this kind of placement wait began; unchanged by fresh resource readings. */
