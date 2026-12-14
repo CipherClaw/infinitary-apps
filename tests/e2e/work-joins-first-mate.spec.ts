@@ -175,6 +175,10 @@ test("a service whose work could not join says so on its row", async () => {
     });
     await resizeWindow(app.app, app.page, { width: 1200, height: 800 });
     await openDevices(app.page);
+    await regionShot(
+      app.page.locator("[data-device-topology]"),
+      test.info().outputPath("join-failed-map.png"),
+    );
     const row = await selectDevice(app.page, deviceId);
     const notice = row.locator('[data-notice="join-failed"]');
     await expect(notice).toHaveText(m.settingsDevicesWorkJoinFailed());
