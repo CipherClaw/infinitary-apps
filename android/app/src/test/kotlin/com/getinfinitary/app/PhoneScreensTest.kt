@@ -1321,6 +1321,27 @@ class PhoneScreensTest {
     @Test @Config(qualifiers = "+ar") fun settingsInArabic() = pictureSettings("arabic")
     @Test @Config(fontScale = 2.0f) fun settingsAtTwiceTheTextSize() = pictureSettings("text-200")
     @Test @Config(qualifiers = WIDE) fun settingsOnAWideTablet() = pictureSettings("wide")
+
+    /**
+     * INF-11905: Appearance's Language row names the language the app speaks in that language's own name, as the
+     * iPhone's Language row does, beside its way to Android's language page.
+     */
+    private fun languageRowNames(name: String, look: String) {
+        inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-appearance").performClick()
+        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
+        picture("settings-language-$look")
+        compose.onNodeWithTag("settings-language").assertTextContains(name)
+        compose.onNodeWithTag("settings-language").assertTextContains(PhoneMessages.`phoneSettingsLanguageOpen`())
+    }
+
+    @Test fun languageRowInEnglish() = languageRowNames("English", "english")
+    @Test @Config(qualifiers = "+ar") fun languageRowInArabic() = languageRowNames("العربية", "arabic")
+    @Test @Config(qualifiers = "+ja") fun languageRowInJapanese() = languageRowNames("日本語", "japanese")
+
+    /** A phone language the catalog lacks, such as Swahili, leaves the app speaking English, and the row says so. */
+    @Test @Config(qualifiers = "+sw") fun languageRowForALanguageTheCatalogLacks() = languageRowNames("English", "swahili")
 }
 
 // A tablet held sideways, as the pictures' own Wide look (pictures/PictureVariant.kt) draws it.
