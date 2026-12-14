@@ -2445,6 +2445,8 @@
     <string name="integrationsGoogleAgentOn">Google now takes your client.</string>
     <string name="integrationsGoogleAgentRefused">Mark your client for agents</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google\'s Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.</string>
+    <string name="integrationsGoogleBlocked">Your organization\'s policy allows none of Google\'s MCP servers, so Google cannot be signed in to.</string>
+    <string name="integrationsGoogleBlockedDetail">Your organization\'s policy allows none of Google\'s MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.</string>
     <string name="integrationsGoogleChecking">Checking…</string>
     <string name="integrationsGoogleClientFileIncomplete">That client file has no client ID or secret. Download it again from Google\'s page.</string>
     <string name="integrationsGoogleClientFileNotJson">That isn\'t a Google client file. On Google\'s page, download your client\'s file with Download JSON, then drop it here.</string>

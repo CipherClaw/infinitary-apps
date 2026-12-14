@@ -2609,6 +2609,8 @@
     <string name="integrationsGoogleAgentOn">Теперь Google принимает ваш клиент.</string>
     <string name="integrationsGoogleAgentRefused">Отметьте клиент для агентов</string>
     <string name="integrationsGoogleAgentRefusedDetail">Серверы Gmail, Календаря и Диска от Google принимают только клиент, отмеченный для агента на базе ИИ. Откройте свой клиент в Google Cloud, поставьте флажок «Use this client for an AI-powered agent» и сохраните. Infinitary проверит снова, когда вы вернётесь.</string>
+    <string name="integrationsGoogleBlocked">Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому войти в Google нельзя.</string>
+    <string name="integrationsGoogleBlockedDetail">Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому к Gmail, Календарю, Диску, Документам и Таблицам нет обращений. Ваш вход сохранён. Удалите его или попросите организацию их разрешить.</string>
     <string name="integrationsGoogleChecking">Проверка…</string>
     <string name="integrationsGoogleClientFileIncomplete">В этом файле клиента нет идентификатора клиента или секрета. Скачайте его заново на странице Google.</string>
     <string name="integrationsGoogleClientFileNotJson">Это не файл клиента Google. На странице Google скачайте файл своего клиента кнопкой «Скачать JSON», затем перетащите его сюда.</string>

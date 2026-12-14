@@ -2527,6 +2527,8 @@
     <string name="integrationsGoogleAgentOn">Google accepte désormais votre client.</string>
     <string name="integrationsGoogleAgentRefused">Marquez votre client pour les agents</string>
     <string name="integrationsGoogleAgentRefusedDetail">Les serveurs Gmail, Agenda et Drive de Google n’acceptent qu’un client marqué pour un agent IA. Ouvrez votre client dans Google Cloud, cochez « Use this client for an AI-powered agent » et enregistrez. Infinitary vérifie de nouveau à votre retour.</string>
+    <string name="integrationsGoogleBlocked">La politique de votre organisation n’autorise aucun des serveurs MCP de Google, vous ne pouvez donc pas vous connecter à Google.</string>
+    <string name="integrationsGoogleBlockedDetail">La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs et Sheets ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.</string>
     <string name="integrationsGoogleChecking">Vérification…</string>
     <string name="integrationsGoogleClientFileIncomplete">Ce fichier de client n’a pas d’identifiant ou de secret de client. Téléchargez-le de nouveau depuis la page de Google.</string>
     <string name="integrationsGoogleClientFileNotJson">Ce n’est pas un fichier de client Google. Sur la page de Google, téléchargez le fichier de votre client avec Download JSON, puis déposez-le ici.</string>

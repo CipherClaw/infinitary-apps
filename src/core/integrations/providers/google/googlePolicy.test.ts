@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { NOTICE_ACCEPTED } from "@shared/integrations";
 import { NO_MCP_POLICY, policyEntryText } from "@shared/mcpPolicy";
 import { afterEach, describe, expect, it } from "vitest";
@@ -16,6 +17,11 @@ import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
  * included, is held to them as it is sent,
  * matched by the service's MCP address, and a refused one never reaches
  * Google. Google is the stand-in (`tests/helpers/googleStandIn.ts`).
+ *
+ * A policy that allows none of Google's services blocks Google's row as it
+ * blocks an MCP server it leaves out, and a sign-in is refused before the
+ * browser opens; one that allows some leaves the row as it is (the
+ * captain's answer "block" on this change's review, "google-row").
  */
 
 const cleanup: (() => void | Promise<void>)[] = [];
@@ -82,5 +88,35 @@ describe("Google's services under the administrator's MCP policy", () => {
       refused: "refused",
     });
     expect(world.google.calls()).toHaveLength(before);
+  });
+
+  it("blocks the row, and refuses a new sign-in before the browser opens, when no service is allowed", async () => {
+    const world = await signedIn();
+    const notion = entry({ serverUrl: "https://mcp.notion.com/*" });
+    world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[notion]] };
+    expect(world.integrations.view().integrations[0]).toMatchObject({
+      kind: "google",
+      blocked: true,
+    });
+    expect(world.integrations.show("Google")).toMatchObject({ held: "server-policy" });
+    expect(world.integrations.rosterLine()).toContain(
+      "blocked by the administrator's policy, which does not allow this MCP server",
+    );
+
+    const opened = world.opened.length;
+    await expect(world.integrations.signIn("google", NOTICE_ACCEPTED)).rejects.toThrow(
+      m.integrationsGoogleBlocked(),
+    );
+    expect(world.opened).toHaveLength(opened);
+    // The sign-in made earlier is kept.
+    expect(world.integrations.view().integrations[0]?.account).toBeTruthy();
+  });
+
+  it("leaves the row as it is while any service the sign-in reaches is allowed", async () => {
+    const world = await signedIn();
+    const calendar = world.setup.endpoints.calendarMcp;
+    world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: calendar })]] };
+    expect(world.integrations.view().integrations[0]?.blocked).toBeUndefined();
+    expect(world.integrations.show("Google")).not.toHaveProperty("held");
   });
 });

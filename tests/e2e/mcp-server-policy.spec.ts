@@ -2,10 +2,18 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
+import { INTEGRATION_NOTICES, INTEGRATIONS_MCP_WORDS } from "../../src/shared/integrations";
+import {
+  type GoogleStandIn,
+  STAND_IN_ACCOUNT,
+  STAND_IN_CLIENT_ID,
+  STAND_IN_CLIENT_SECRET,
+  startGoogleStandIn,
+} from "../helpers/googleStandIn";
 import { NOTES_ADD_TOOL, serveNotesHttp } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
+import { launchSecrets } from "./secretsHarness";
 import { settingRow, settingsSection } from "./settings";
 import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from "./windowKeys";
 
@@ -19,10 +27,13 @@ import { pressKey, pressWindowKey, runFromSearch, typeInto, untilFocused } from 
  */
 
 let launched: LaunchedApp | undefined;
+let google: GoogleStandIn | undefined;
 
 test.afterEach(async () => {
   await launched?.close();
   launched = undefined;
+  await google?.close();
+  google = undefined;
 });
 
 /** Add a server from Settings -> Integrations by keys, and answer its form. */
@@ -140,4 +151,80 @@ test("an MCP allowlist blocks a saved server it leaves out, refuses one as it is
   } finally {
     await notes.close();
   }
+});
+
+/**
+ * Google's row under an allowlist (the captain's answer "block" on this
+ * change's review, "google-row"): a policy allowing none of Google's
+ * services shows the signed-in row Blocked by your organization, its sign-in
+ * kept, and one allowing a service brings it back. The stand-in Google
+ * (`tests/helpers/googleStandIn.ts`) is reached in Google's place.
+ */
+test("an MCP allowlist that leaves out every Google service blocks the Google row, keeping its sign-in", async () => {
+  const policyDir = scratchDir("infinitary-mcp-google-policy-");
+  const policyFile = join(policyDir, "managed-policy.json");
+  google = await startGoogleStandIn();
+  const stand = google;
+  // The sign-in's lasting key is kept in Secrets, here on disposable custody.
+  launched = await launchSecrets({
+    userDataDir: scratchDir("infinitary-mcp-google-"),
+    env: {
+      INFINITARY_MANAGED_POLICY_DIR: policyDir,
+      INFINITARY_GOOGLE_CLIENT_ID: STAND_IN_CLIENT_ID,
+      INFINITARY_GOOGLE_CLIENT_SECRET: STAND_IN_CLIENT_SECRET,
+      INFINITARY_GOOGLE_URL: stand.base,
+    },
+  });
+  const { app, page } = launched;
+  // The system browser, replaced by a recorder: the test follows the page itself.
+  await app.evaluate(({ shell }) => {
+    const opened: string[] = [];
+    (globalThis as { __fmOpened?: string[] }).__fmOpened = opened;
+    shell.openExternal = async (url: string) => {
+      opened.push(url);
+    };
+  });
+  const opened = () =>
+    app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+  await runFromSearch(app, page, "settings.integrations");
+  const tab = settingsSection(page, "integrations");
+  const id = "google";
+  const row = tab.locator(`[data-integration-row="${id}"]`);
+
+  await test.step("without the keys, Google signs in as before", async () => {
+    await pressKey(tab.locator('[data-integration-add="google"] button'), "Enter");
+    const notice = tab.locator('[data-integration-notice="google"]');
+    await pressKey(
+      notice.getByRole("button", { name: INTEGRATION_NOTICES.google?.accept ?? "", exact: true }),
+      "Enter",
+    );
+    await expect.poll(async () => (await opened()).length).toBe(1);
+    const [consent = ""] = await opened();
+    // The person's browser: Google's page sends it back to the app on this computer.
+    expect(await (await fetch(consent)).text()).toContain("Signed in to Google");
+    await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`, { timeout: 30_000 });
+  });
+
+  await test.step("an allowlist naming none of Google's services blocks the row, its sign-in kept", async () => {
+    writeFileSync(
+      policyFile,
+      JSON.stringify({ allowedMcpServers: [{ serverUrl: "https://mcp.example.com/*" }] }),
+    );
+    await expect(row).toContainText(m.integrationsMcpBlocked(), { timeout: 30_000 });
+    await expect(tab.locator(`[data-integration-held="${id}"]`)).toHaveText(
+      m.integrationsGoogleBlockedDetail(),
+    );
+    await expect(row).toContainText(`as ${STAND_IN_ACCOUNT}`);
+    const view = await page.evaluate(() => window.infinitary.integrations.list());
+    expect(view.integrations.find((entry) => entry.kind === "google")?.blocked).toBe(true);
+  });
+
+  await test.step("an allowlist naming Google's services brings the row back", async () => {
+    writeFileSync(
+      policyFile,
+      JSON.stringify({ allowedMcpServers: [{ serverUrl: `${stand.base}/*` }] }),
+    );
+    await expect(row).not.toContainText(m.integrationsMcpBlocked(), { timeout: 30_000 });
+    await expect(tab.locator(`[data-integration-held="${id}"]`)).toHaveCount(0);
+  });
 });

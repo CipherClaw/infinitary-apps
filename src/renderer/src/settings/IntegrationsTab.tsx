@@ -633,7 +633,11 @@ export function IntegrationsTab() {
         />
         {(integration.held || integration.blocked) && (
           <p className="fm-integrations-renamed" data-integration-held={integration.id}>
-            {integration.blocked ? m.integrationsMcpBlockedDetail() : m.integrationsMcpHeldDetail()}
+            {!integration.blocked
+              ? m.integrationsMcpHeldDetail()
+              : integration.kind === "google"
+                ? m.integrationsGoogleBlockedDetail()
+                : m.integrationsMcpBlockedDetail()}
           </p>
         )}
         {integration.renamed && (

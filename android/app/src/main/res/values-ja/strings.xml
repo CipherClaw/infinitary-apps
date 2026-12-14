@@ -2363,6 +2363,8 @@
     <string name="integrationsGoogleAgentOn">Google がクライアントを受け付けるようになりました。</string>
     <string name="integrationsGoogleAgentRefused">クライアントをエージェント用に設定してください</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google の Gmail、カレンダー、ドライブのサーバーは、AI エージェント用に設定されたクライアントしか受け付けません。Google Cloud でクライアントを開き、「Use this client for an AI-powered agent」にチェックを入れて保存してください。戻ってくると Infinitary がもう一度確認します。</string>
+    <string name="integrationsGoogleBlocked">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。</string>
+    <string name="integrationsGoogleBlockedDetail">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
     <string name="integrationsGoogleChecking">確認中…</string>
     <string name="integrationsGoogleClientFileIncomplete">このクライアント ファイルにはクライアント ID かシークレットがありません。Google のページからもう一度ダウンロードしてください。</string>
     <string name="integrationsGoogleClientFileNotJson">これは Google のクライアント ファイルではありません。Google のページで Download JSON からクライアントのファイルをダウンロードし、ここにドロップしてください。</string>

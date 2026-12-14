@@ -2114,6 +2114,8 @@
 "integrationsGoogleAgentOn" = "Google がクライアントを受け付けるようになりました。";
 "integrationsGoogleAgentRefused" = "クライアントをエージェント用に設定してください";
 "integrationsGoogleAgentRefusedDetail" = "Google の Gmail、カレンダー、ドライブのサーバーは、AI エージェント用に設定されたクライアントしか受け付けません。Google Cloud でクライアントを開き、「Use this client for an AI-powered agent」にチェックを入れて保存してください。戻ってくると Infinitary がもう一度確認します。";
+"integrationsGoogleBlocked" = "組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。";
+"integrationsGoogleBlockedDetail" = "組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。";
 "integrationsGoogleChecking" = "確認中…";
 "integrationsGoogleClientFileIncomplete" = "このクライアント ファイルにはクライアント ID かシークレットがありません。Google のページからもう一度ダウンロードしてください。";
 "integrationsGoogleClientFileNotJson" = "これは Google のクライアント ファイルではありません。Google のページで Download JSON からクライアントのファイルをダウンロードし、ここにドロップしてください。";

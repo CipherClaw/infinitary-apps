@@ -2773,6 +2773,8 @@
     <string name="integrationsGoogleAgentOn">صارت Google تقبل عميلك.</string>
     <string name="integrationsGoogleAgentRefused">ميّز عميلك للوكلاء</string>
     <string name="integrationsGoogleAgentRefusedDetail">لا تقبل خوادم Gmail والتقويم وDrive من Google إلا عميلًا محددًا لوكيل مدعوم بالذكاء الاصطناعي. افتح عميلك في Google Cloud، وحدّد «Use this client for an AI-powered agent» واحفظ. يتحقق Infinitary مجددًا عند عودتك.</string>
+    <string name="integrationsGoogleBlocked">لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يمكن تسجيل الدخول إلى Google.</string>
+    <string name="integrationsGoogleBlockedDetail">لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يُوصَل إلى Gmail وCalendar وDrive وDocs وSheets. يبقى تسجيل دخولك محفوظًا. أزِله، أو اطلب من مؤسستك السماح بها.</string>
     <string name="integrationsGoogleChecking">جارٍ التحقق…</string>
     <string name="integrationsGoogleClientFileIncomplete">ملف العميل هذا لا يحتوي على معرّف العميل أو سرّه. نزّله من صفحة Google مجددًا.</string>
     <string name="integrationsGoogleClientFileNotJson">هذا ليس ملف عميل Google. نزّل ملف العميل من صفحة Google بزر Download JSON، ثم أفلته هنا.</string>

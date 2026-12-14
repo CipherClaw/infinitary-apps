@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "caa1d36103219eb9"
+    "1263fd20d0b08733"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -212,6 +212,7 @@ Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条�
 
 `allowedMcpServers` 列出可以运行的 MCP 服务器，`deniedMcpTools` 列出船员不能在这些服务器上调用的工具，条目形式与 Claude Code 的托管设置相同。
 条目用 `serverUrl` 指定服务器，即一个地址，其中 `*` 代表任意一串字符；或用 `serverCommand` 指定，即与运行时完全一致的程序及其参数。
+`serverUrl` 会分别比对协议、主机、端口和路径，所以主机中的 `*` 不会延伸到路径，主机的大小写或写出来的默认端口（如 `:443`）也不影响结果。
 
 ```json
 {
@@ -232,6 +233,7 @@ Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条�
 Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器连接，按 `https://mcp.slack.com/mcp`、`https://gmailmcp.googleapis.com/mcp/v1` 这样的地址匹配。
 设置了 `allowedMcpServers` 时，会拒绝设置 `PATH` 或加载其他代码的变量（例如 `NODE_OPTIONS`、`LD_PRELOAD` 或 `DYLD_INSERT_LIBRARIES`）的命令，这样列表中的命令只运行它自己的程序。
 列表之外的服务器无法添加，之前添加的服务器会停止并显示 **已被你的组织阻止**，它的密钥和登录会保留，直到那个人移除它或你允许它。
+列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
 在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
 Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
 

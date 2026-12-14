@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "caa1d36103219eb9"
+    "1263fd20d0b08733"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -212,6 +212,7 @@ description: للمسؤولين. أوقف متصفح الطاقم والوصول
 
 يسرد `allowedMcpServers` خوادم MCP المسموح بتشغيلها، ويسرد `deniedMcpTools` الأدوات التي لا يستطيع الطاقم استدعاءها عليها، بأشكال الإدخالات نفسها في إعدادات Claude Code المُدارة.
 يسمّي الإدخال الخادم عبر `serverUrl`، وهو عنوان يمثّل فيه `*` أي سلسلة من الأحرف، أو عبر `serverCommand`، وهو البرنامج ووسيطاته تمامًا كما تُشغَّل.
+يُطابَق `serverUrl` بمخططه ومضيفه ومنفذه ومساره كلٌّ على حدة، فلا يمتد `*` في المضيف إلى المسار، ولا يغيّر شيئًا حالُ أحرف المضيف ولا كتابة المنفذ الافتراضي مثل `:443`.
 
 ```json
 {
@@ -232,6 +233,7 @@ description: للمسؤولين. أوقف متصفح الطاقم والوصول
 تتصل Notion وLinear وAtlassian وSlack وخدمات Google عبر خوادم MCP أيضًا، وتُطابَق بعناوين مثل `https://mcp.slack.com/mcp` و`https://gmailmcp.googleapis.com/mcp/v1`.
 ما دام `allowedMcpServers` مضبوطًا، يُرفض الأمر الذي يضبط `PATH` أو متغيرًا يحمّل شيفرة أخرى، مثل `NODE_OPTIONS` أو `LD_PRELOAD` أو `DYLD_INSERT_LIBRARIES`، كي لا يشغّل الأمر المدرج إلا برنامجه نفسه.
 لا يمكن إضافة خادم تستبعده القائمة، والخادم الذي أُضيف سابقًا يتوقف ويظهر **حظرته مؤسستك**، مع بقاء مفاتيحه وتسجيل دخوله، حتى يزيله الشخص أو تسمح به أنت.
+يظهر صف Google **حظرته مؤسستك** حين لا تسمح القائمة بأي من خدمات Google، ويبقى تسجيل دخوله محفوظًا؛ وما دامت القائمة تسمح ببعضها، تُرفض إجراءات الطاقم على الباقي.
 على Windows، اكتب كل إدخال بنص JSON الخاص به في سطر مستقل، مثل `{"serverUrl":"https://mcp.notion.com/*"}`.
 لا يقرأ Infinitary إلا هذه المفاتيح: `allowedMcpServers` و`deniedMcpServers` في إعدادات Claude Code المُدارة تقيّد Claude Code، لا Infinitary.
 

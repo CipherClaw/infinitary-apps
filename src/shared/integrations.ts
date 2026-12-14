@@ -417,7 +417,8 @@ export const integrationViewSchema = z
     held: z.enum(["loopback-policy"]).optional(),
     /**
      * Listed but never started: an MCP server the administrator's
-     * `allowedMcpServers` does not allow (docs/managed-policy.md, "MCP
+     * `allowedMcpServers` does not allow, or Google while it allows none of
+     * the services its sign-in reaches (docs/managed-policy.md, "MCP
      * servers"). Its own field, since `held` is a closed set an older view
      * reads strictly; such a view shows the row by its health alone.
      */

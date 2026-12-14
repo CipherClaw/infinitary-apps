@@ -56,6 +56,8 @@
   "integrationsGoogleAgentOn": "O Google agora aceita seu cliente.",
   "integrationsGoogleAgentRefused": "Marque seu cliente para agentes",
   "integrationsGoogleAgentRefusedDetail": "Os servidores do Gmail, da Agenda e do Drive do Google só aceitam um cliente marcado para um agente com IA. Abra seu cliente no Google Cloud, marque “Use this client for an AI-powered agent” e salve. O Infinitary verifica de novo quando você voltar.",
+  "integrationsGoogleBlocked": "A política da sua organização não permite nenhum dos servidores MCP do Google, então não é possível entrar no Google.",
+  "integrationsGoogleBlockedDetail": "A política da sua organização não permite nenhum dos servidores MCP do Google, então Gmail, Agenda, Drive, Docs e Planilhas não são acessados. Seu login é mantido. Remova-o ou peça à sua organização que os permita.",
   "integrationsGoogleChecking": "Verificando…",
   "integrationsGoogleClientFileIncomplete": "Falta o ID ou a chave secreta do cliente nesse arquivo. Baixe-o de novo na página do Google.",
   "integrationsGoogleClientFileNotJson": "Esse não é um arquivo de cliente do Google. Na página do Google, baixe o arquivo do seu cliente com Download JSON e solte-o aqui.",

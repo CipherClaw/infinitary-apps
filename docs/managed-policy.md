@@ -355,7 +355,8 @@ The Set by your organization row lists such a personal runbook as kept off while
 ## MCP servers
 
 `allowedMcpServers` and `deniedMcpTools` take the entry shapes of Claude Code's managed settings (`src/shared/mcpPolicy.ts`).
-An entry names a server by `serverUrl`, a pattern matched against the whole address as it was saved, where `*` stands for any run of characters, or by `serverCommand`, the program and its arguments, matched exactly against the saved program line with the `NAME=value` settings before it left out.
+An entry names a server by `serverUrl`, a pattern whose scheme, host, port and path are each matched against the saved address's own, where `*` stands for any run of characters within that part, or by `serverCommand`, the program and its arguments, matched exactly against the saved program line with the `NAME=value` settings before it left out.
+A `serverUrl` is matched apart so a host wildcard such as `https://*.googleapis.com/*` never reaches into the path, and one server's spellings match alike: scheme and host in any case, a host's trailing dot and its scheme's default port (`:443`, `:80`) left out, and a user part ignored, while the path keeps its case; a pattern with no path, such as `https://mcp.acme.com`, names every path on that server, and a pattern with no `://`, such as `*`, is matched against the whole address in that one spelling.
 A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's whole name, so `delete_*` denies every tool whose name starts with `delete_`.
 Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
 Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Infinitary's.
@@ -366,6 +367,7 @@ Only these keys apply: Claude Code's own managed `allowedMcpServers` and `denied
 - A saved server the lists do not allow keeps its keys and sign-in, never starts, and reads `blocked: true`: Settings → Integrations shows it as Blocked by your organization with Remove, and the crew's list says why (`HELD_ROSTER_WORDS`).
   Every start, call, look and sign-in again checks the lists as it happens, and a policy change stops each running server they no longer allow (`policyChanged`).
 - A tool an entry denies stays among its server's actions, marked `blocked` in the action's view and `denied` in the crew's list and `show`, and a call to it is refused at the integrations service, when a kept ask is sent and again at the binding, so nothing reaches the server.
+- Google's row reads `blocked: true` while the home's lists allow none of the services its sign-in reaches - all five, or Gmail and Calendar for a sign-in without Drive - and a new Google sign-in is refused before the browser opens; the sign-in already made is kept, and a list allowing any of them leaves the row as it is.
 - Google's binding checks each request its actions make, the tool list it reads first included (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
 
 ## In Settings

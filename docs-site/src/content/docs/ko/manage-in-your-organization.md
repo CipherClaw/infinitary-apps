@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "caa1d36103219eb9"
+    "1263fd20d0b08733"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -212,6 +212,7 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 
 `allowedMcpServers`는 실행해도 되는 MCP 서버를, `deniedMcpTools`는 그 서버에서 선원들이 호출할 수 없는 도구를 Claude Code 관리 설정과 같은 항목 형태로 나열합니다.
 항목은 서버를 `serverUrl`(`*`가 임의의 문자열을 뜻하는 주소)이나 `serverCommand`(실행되는 그대로의 프로그램과 인수)로 지정합니다.
+`serverUrl`은 스킴, 호스트, 포트, 경로를 따로 맞춰 보므로 호스트의 `*`가 경로까지 닿지 않고, 호스트의 대소문자나 `:443`처럼 적은 기본 포트는 결과를 바꾸지 않습니다.
 
 ```json
 {
@@ -232,6 +233,7 @@ Claude에서는 Claude Code 자체의 관리형 설정에도 있는 훅을 Claud
 Notion, Linear, Atlassian, Slack, Google 서비스도 MCP 서버로 연결되며, `https://mcp.slack.com/mcp`, `https://gmailmcp.googleapis.com/mcp/v1` 같은 주소로 대조됩니다.
 `allowedMcpServers`가 설정되어 있는 동안에는 `PATH`나 다른 코드를 불러오는 변수(예: `NODE_OPTIONS`, `LD_PRELOAD`, `DYLD_INSERT_LIBRARIES`)를 설정하는 명령이 거부되므로, 목록에 있는 명령은 자기 프로그램만 실행합니다.
 목록에 없는 서버는 추가할 수 없고, 이전에 추가한 서버는 멈추고 **조직이 차단함**으로 표시됩니다. 키와 로그인은 그 사람이 제거하거나 관리자가 허용할 때까지 유지됩니다.
+목록이 Google의 서비스를 하나도 허용하지 않으면 Google 행은 **조직이 차단함**으로 표시되고 로그인은 유지됩니다. 목록이 일부를 허용하는 동안에는 나머지 서비스에 대한 크루의 작업이 거부됩니다.
 Windows에서는 각 항목을 JSON 텍스트로 한 줄에 하나씩 씁니다(예: `{"serverUrl":"https://mcp.notion.com/*"}`).
 Infinitary는 이 키만 읽습니다. Claude Code 관리 설정의 `allowedMcpServers`와 `deniedMcpServers`는 Claude Code를 제한할 뿐 Infinitary는 제한하지 않습니다.
 

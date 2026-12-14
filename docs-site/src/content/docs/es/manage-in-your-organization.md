@@ -15,7 +15,7 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "caa1d36103219eb9"
+    "1263fd20d0b08733"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -212,6 +212,7 @@ Reemplaza el comando del ejemplo por la ruta del programa que instalaste, ya que
 
 `allowedMcpServers` enumera los servidores MCP que pueden ejecutarse, y `deniedMcpTools` enumera las herramientas que la tripulación no puede llamar en ellos, con las formas de entrada de la configuración administrada de Claude Code.
 Una entrada nombra un servidor por `serverUrl`, una dirección en la que `*` representa cualquier serie de caracteres, o por `serverCommand`, el programa y sus argumentos exactamente como se ejecutan.
+Un `serverUrl` se compara por esquema, host, puerto y ruta por separado, así que un `*` en el host nunca llega a la ruta, y ni las mayúsculas del host ni un puerto predeterminado escrito como `:443` cambian nada.
 
 ```json
 {
@@ -232,6 +233,7 @@ El nombre de una herramienta también puede llevar `*`, así que `delete_*` deni
 Notion, Linear, Atlassian, Slack y los servicios de Google también se conectan mediante servidores MCP, y se reconocen por direcciones como `https://mcp.slack.com/mcp` y `https://gmailmcp.googleapis.com/mcp/v1`.
 Mientras `allowedMcpServers` esté definido, se rechaza un comando que define `PATH` o una variable que carga otro código, como `NODE_OPTIONS`, `LD_PRELOAD` o `DYLD_INSERT_LIBRARIES`, para que un comando de la lista ejecute solo su propio programa.
 Un servidor que la lista deja fuera no se puede agregar, y uno agregado antes se detiene y muestra **Bloqueado por tu organización**, conservando sus claves y su inicio de sesión, hasta que la persona lo quite o tú lo permitas.
+La fila de Google muestra **Bloqueado por tu organización** cuando la lista no permite ninguno de los servicios de Google, y se conserva su inicio de sesión; mientras la lista permita algunos, se rechazan las acciones de la tripulación en los demás.
 En Windows, escribe cada entrada como su texto JSON en una línea propia, como `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary lee solo estas claves: `allowedMcpServers` y `deniedMcpServers` en la configuración administrada de Claude Code limitan a Claude Code, no a Infinitary.
 

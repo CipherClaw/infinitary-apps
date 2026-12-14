@@ -2201,6 +2201,8 @@ object PhoneMessages {
     fun `integrationsGoogleAgentOn`(): String = PhoneWords.format("integrationsGoogleAgentOn", listOf())
     fun `integrationsGoogleAgentRefused`(): String = PhoneWords.format("integrationsGoogleAgentRefused", listOf())
     fun `integrationsGoogleAgentRefusedDetail`(): String = PhoneWords.format("integrationsGoogleAgentRefusedDetail", listOf())
+    fun `integrationsGoogleBlocked`(): String = PhoneWords.format("integrationsGoogleBlocked", listOf())
+    fun `integrationsGoogleBlockedDetail`(): String = PhoneWords.format("integrationsGoogleBlockedDetail", listOf())
     fun `integrationsGoogleChecking`(): String = PhoneWords.format("integrationsGoogleChecking", listOf())
     fun `integrationsGoogleClientFileIncomplete`(): String = PhoneWords.format("integrationsGoogleClientFileIncomplete", listOf())
     fun `integrationsGoogleClientFileNotJson`(): String = PhoneWords.format("integrationsGoogleClientFileNotJson", listOf())

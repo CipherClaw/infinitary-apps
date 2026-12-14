@@ -151,6 +151,7 @@ Replace the sample's command with the path of the program you installed, since u
 
 `allowedMcpServers` lists the MCP servers that may run, and `deniedMcpTools` lists tools the crew may not call on them, in the entry shapes of Claude Code's managed settings.
 An entry names a server by `serverUrl`, an address in which `*` stands for any run of characters, or by `serverCommand`, the program and its arguments exactly as they run.
+A `serverUrl` matches its scheme, host, port and path apart, so a `*` in the host never reaches into the path, and a host's case or a written default port such as `:443` changes nothing.
 
 ```json
 {
@@ -171,6 +172,7 @@ A tool name may hold `*` too, so `delete_*` denies every tool whose name starts 
 Notion, Linear, Atlassian, Slack and Google's services connect through MCP servers too, matched by addresses such as `https://mcp.slack.com/mcp` and `https://gmailmcp.googleapis.com/mcp/v1`.
 While `allowedMcpServers` is set, a command that sets `PATH` or a variable that loads other code, such as `NODE_OPTIONS`, `LD_PRELOAD` or `DYLD_INSERT_LIBRARIES`, is refused, so a listed command runs only its own program.
 A server the list leaves out cannot be added, and one added earlier stops and shows **Blocked by your organization**, keeping its keys and sign-in, until the person removes it or you allow it.
+Google's row shows **Blocked by your organization** when the list allows none of Google's services, and its sign-in is kept; while the list allows some of them, the crew's actions on the others are refused.
 On Windows, write each entry as its JSON text on a line of its own, such as `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary reads only these keys: `allowedMcpServers` and `deniedMcpServers` in Claude Code's managed settings limit Claude Code, not Infinitary.
 

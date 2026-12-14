@@ -2114,6 +2114,8 @@
 "integrationsGoogleAgentOn" = "Google nimmt deinen Client jetzt an.";
 "integrationsGoogleAgentRefused" = "Client für Agenten kennzeichnen";
 "integrationsGoogleAgentRefusedDetail" = "Die Gmail-, Kalender- und Drive-Server von Google nehmen nur einen Client an, der für einen KI-gestützten Agenten gekennzeichnet ist. Öffne deinen Client in Google Cloud, setz das Häkchen bei „Use this client for an AI-powered agent“ und speichere. Infinitary prüft erneut, wenn du zurückkommst.";
+"integrationsGoogleBlocked" = "Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb ist keine Anmeldung bei Google möglich.";
+"integrationsGoogleBlockedDetail" = "Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs und Sheets nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.";
 "integrationsGoogleChecking" = "Wird geprüft …";
 "integrationsGoogleClientFileIncomplete" = "In dieser Client-Datei fehlen Client-ID oder Geheimnis. Lade sie auf Googles Seite erneut herunter.";
 "integrationsGoogleClientFileNotJson" = "Das ist keine Google-Client-Datei. Lade auf Googles Seite die Datei deines Clients mit Download JSON herunter und lege sie dann hier ab.";

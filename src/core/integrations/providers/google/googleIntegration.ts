@@ -580,6 +580,23 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   /** Whether the sign-in granted Drive's permission (the captain's answer 2a on INF-6447). */
   const hasDrive = (record: { scopes: readonly string[] } | undefined) =>
     record?.scopes.includes(DRIVE_SCOPE) === true;
+  /**
+   * Whether the home's policy allows none of the services a sign-in reaches
+   * (all five before one is made, Gmail and Calendar for one without Drive):
+   * then Google is not signed in to and its row reads blocked, as an MCP
+   * server the policy leaves out does. A policy allowing some of them leaves
+   * the row as it is and refuses the rest at each request (`policed`).
+   */
+  const everyServiceBlocked = (record?: { scopes: readonly string[] }): boolean => {
+    const lists = options.mcpPolicy?.().allowedMcpServers ?? null;
+    if (lists === null) return false;
+    const { gmailMcp, calendarMcp, driveMcp, docsMcp, sheetsMcp } = options.endpoints;
+    const reached =
+      record && !hasDrive(record)
+        ? [gmailMcp, calendarMcp]
+        : [gmailMcp, calendarMcp, driveMcp, docsMcp, sheetsMcp];
+    return reached.every((url) => !serverAllowed(lists, { url }));
+  };
 
   /**
    * One attached file from Gmail's own API, the one place that hands its
@@ -919,6 +936,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
           account: record.account,
           // A sign-in made with Infinitary's retired client has nothing to renew it.
           health: !record.client && !runClient ? "needs_reauth" : record.health,
+          ...(everyServiceBlocked(record) ? { blocked: true as const } : {}),
           actions: [
             ...GMAIL_ACTIONS,
             ...CALENDAR_ACTIONS,
@@ -951,6 +969,8 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     signIn: async (signal, settle, over) => {
       const own = clients.read();
       const signAs = own ? { id: own.id } : options.client;
+      // Before the browser opens: a sign-in the policy would leave nothing to reach is not made.
+      if (everyServiceBlocked()) throw new Error(m.integrationsGoogleBlocked());
       if (!signAs) throw new Error(m.integrationsGoogleSetUpFirst());
       const issued = await signInOnLoopback({
         client: signAs,
