@@ -479,6 +479,8 @@
         "!src/core/orchestrator/starts.lost.test.ts",
         "!src/core/orchestrator/starts.placedAccount.test.ts",
         "!src/core/orchestrator/taskMoves.computer.test.ts",
+        "!src/core/orchestrator/taskMoves.computerRecovery.test.ts",
+        "!src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
         "!src/core/orchestrator/tagWaits.test.ts",
         "!src/core/program/programRunner.crew.test.ts",
         "!src/core/orchestrator/reviews.test.ts",
