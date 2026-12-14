@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -138,8 +139,10 @@ internal fun CarriedLine(carry: PhoneChoiceCarry) {
  * takes no photos. `onFocus` hears whether the field holds the focus and `onPlaced` where the capsule lies, which the card
  * rests while it types; `room` caps the field's height, past which it scrolls its own lines. While the field holds the
  * software keyboard, the keyboard-down button sits just before send, the two on one center line however many lines the
- * reply grows to. `above` draws over the field, as the queued notes do, and `leading` before the capsule, as Point at
- * does; it steps aside while the field holds the focus, so the words keep the row's whole width.
+ * reply grows to. `above` draws over the field, as the queued notes do, and `leading` inside the capsule's leading end
+ * before Add photos, in a 44 dp room, as the iPhone's Point at sits; it steps aside while the field holds the focus, so
+ * the words keep the capsule's whole width. The hint keeps one line, so the empty field keeps one height however much
+ * of the capsule's width the controls at its ends take.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -174,34 +177,36 @@ internal fun CardField(
             PhotoChips(photos, "reply-photo-chip", onRemovePhoto)
             Spacer(Modifier.size(PhoneTheme.space2))
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (!focused) leading?.invoke()
-            Box(Modifier.weight(1f).alpha(if (open) 1f else 0.5f).onGloballyPositioned(onPlaced)) {
-                // The words keep clear of the controls inside the capsule's ends.
-                PhoneField(
-                    words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
-                    leading = if (onAddPhotos != null) 44.dp else 0.dp, trailing = if (hides) 92.dp else 48.dp,
-                    modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)
-                        .onFocusChanged { focused = it.isFocused; onFocus(it.hasFocus) },
-                )
+        val pointsAt = leading != null && !focused
+        Box(Modifier.alpha(if (open) 1f else 0.5f).onGloballyPositioned(onPlaced)) {
+            // The words keep clear of the controls inside the capsule's ends.
+            PhoneField(
+                words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
+                leading = (if (pointsAt) 44.dp else 0.dp) + (if (onAddPhotos != null) 44.dp else 0.dp), trailing = if (hides) 92.dp else 48.dp,
+                hintOnOneLine = true,
+                modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)
+                    .onFocusChanged { focused = it.isFocused; onFocus(it.hasFocus) },
+            )
+            Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
+                if (pointsAt) Box(Modifier.width(44.dp), contentAlignment = Alignment.Center) { leading?.invoke() }
                 if (onAddPhotos != null) IconButton(
                     onClick = onAddPhotos, enabled = open && addsPhotos,
-                    modifier = Modifier.align(Alignment.CenterStart).size(44.dp).testTag("reply-photos")
+                    modifier = Modifier.size(44.dp).testTag("reply-photos")
                         .semantics { contentDescription = PhoneMessages.`phoneCardsAddPhotos`() },
                 ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp)) }
-                val lit = open && canSend
-                Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
-                    if (hides) HideKeyboardButton(circle = 32.dp, width = 44.dp, height = 48.dp)
-                    IconButton(
-                        onClick = onSend, enabled = lit,
-                        modifier = Modifier.size(48.dp).testTag("card-send")
-                            .semantics { contentDescription = PhoneMessages.`phoneCardsSendReply`() },
-                    ) {
-                        Box(
-                            Modifier.size(32.dp).background(if (lit) palette.accent else palette.line, CircleShape),
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(PhoneIcons.send, contentDescription = null, tint = if (lit) palette.onAccent else palette.muted, modifier = Modifier.size(16.dp)) }
-                    }
+            }
+            val lit = open && canSend
+            Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                if (hides) HideKeyboardButton(circle = 32.dp, width = 44.dp, height = 48.dp)
+                IconButton(
+                    onClick = onSend, enabled = lit,
+                    modifier = Modifier.size(48.dp).testTag("card-send")
+                        .semantics { contentDescription = PhoneMessages.`phoneCardsSendReply`() },
+                ) {
+                    Box(
+                        Modifier.size(32.dp).background(if (lit) palette.accent else palette.line, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(PhoneIcons.send, contentDescription = null, tint = if (lit) palette.onAccent else palette.muted, modifier = Modifier.size(16.dp)) }
                 }
             }
         }

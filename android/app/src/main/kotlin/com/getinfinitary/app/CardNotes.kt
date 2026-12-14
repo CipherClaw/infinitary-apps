@@ -170,13 +170,13 @@ internal class CardNotes(private val cardId: String, private val drafts: PhoneCa
 
 /**
  * Point at, at the reply field's leading edge as on the Mac: while it is on, a tap on a part of the body opens its note.
- * The Mac's outline pointer, lit in a 32 dp circle, in a 48 dp touch area.
+ * The Mac's outline pointer, lit in a 32 dp circle inside the field's rounded end, in a 44 dp touch area as Add photos'.
  */
 @Composable
 internal fun PointAtButton(on: Boolean, enabled: Boolean, onToggle: () -> Unit) {
     val palette = LocalPalette.current
     Box(
-        Modifier.size(48.dp).clickable(enabled = enabled, role = Role.Button, onClick = onToggle)
+        Modifier.size(44.dp).clickable(enabled = enabled, role = Role.Button, onClick = onToggle)
             .semantics { contentDescription = PhoneCardWords.pointAt; selected = on }.testTag("point-at"),
         contentAlignment = Alignment.Center,
     ) {

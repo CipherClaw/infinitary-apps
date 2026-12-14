@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.app.scene.sceneFrost
@@ -112,6 +113,8 @@ fun PhoneField(
     leading: Dp = 0.dp,
     /** The room at the field's end that controls drawn over it take, such as a reply's send, so the words stop before them. */
     trailing: Dp = 0.dp,
+    /** The placeholder keeps one line, cut with an ellipsis where the field is narrower, as the message box's does. */
+    hintOnOneLine: Boolean = false,
 ) {
     val palette = LocalPalette.current
     BasicTextField(
@@ -128,7 +131,10 @@ fun PhoneField(
                     .padding(start = maxOf(PhoneTheme.space3, leading), end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
-                if (value.isEmpty()) Text(placeholder, style = PhoneFonts.callout, color = palette.muted)
+                if (value.isEmpty()) Text(
+                    placeholder, style = PhoneFonts.callout, color = palette.muted,
+                    maxLines = if (hintOnOneLine) 1 else Int.MAX_VALUE, overflow = if (hintOnOneLine) TextOverflow.Ellipsis else TextOverflow.Clip,
+                )
                 inner()
             }
         },
