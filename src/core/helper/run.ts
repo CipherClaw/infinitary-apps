@@ -67,8 +67,8 @@ import { HomeLink, type HomeLinkState } from "../devices/homeLink";
 import { JoinedHome } from "../devices/joinedHome";
 import { FileReach, protectedPlaces } from "../files/fileReach";
 import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../homeMove/arriving";
-import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
 import { JOIN_SAVE_MS, joinNotedBeside } from "../homeMove/joinHere";
+import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
 import {
   answerDial,
   pinnedReach,
