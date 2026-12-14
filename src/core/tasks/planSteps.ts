@@ -18,8 +18,8 @@ import type { TaskService } from "./taskService";
  * rows that hold it are returned so the caller shows their cards. Filing it
  * leaves the kept declaration as it stands, since only a later card's
  * declaration - a merge card's, or this plan's own below - may replace it.
- * The plan keeps the rest, and a part or step that needs a step filed now
- * waits on that step's task instead, so start_plan reads the need it drew.
+ * The plan keeps the rest, and a part that needs a step filed now waits on
+ * that step's task instead, so start_plan reads the need it drew.
  */
 export function keepPlanSteps(
   tasks: Pick<TaskService, "get" | "delivery" | "listWithRequirementFrom">,
@@ -51,9 +51,7 @@ export function keepPlanSteps(
     ),
   );
   const onTask = (ref: string) => taskOf.get(ref) ?? ref;
-  const later = actions
-    ?.filter((step) => !now.has(step.id))
-    .map((step) => ({ ...step, prerequisites: step.prerequisites.map(onTask) }));
+  const later = actions?.filter((step) => !now.has(step.id));
   const keptParts = parts?.map((part) => ({
     ...part,
     needs: part.needs.map((need) => ({ ...need, on: onTask(need.on) })),
