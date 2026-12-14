@@ -214,39 +214,12 @@ class CardBody(
         if (!closed) events.focus(pageBox?.takeIf { gainFocus })
     }
 
-    /**
-     * Where the body's own sideways controls sit, in this view's pixels, as its frame last reported them: sliders,
-     * canvases, draggable elements, elements whose `touch-action` keeps sideways panning or whose cursor grabs, and
-     * sideways scrollers, as the iPhone's `CardClaims` reads them (INF-3110).
-     */
-    private var claimed: List<RectF> = emptyList()
-    /** Where a touch that landed on one of them went down, until its drag shows which way it goes. */
-    private var claimedDown: Pair<Float, Float>? = null
-    private val slop = ViewConfiguration.get(context).scaledTouchSlop
+    /** The body's own sideways controls, as its frame last reported them, and the touch on them (`CardBodyTouches`). */
+    private val touches = CardBodyTouches(ViewConfiguration.get(context).scaledTouchSlop)
 
-    /**
-     * A drag that starts on one of the body's own sideways controls and goes sideways stays the body's, so the control
-     * moves and Home's row never pages; one that goes up or down is left to the card's scroller. Compose hands a move
-     * no one has claimed to this view before the row and the card's scroller read it, and each of them takes the drag
-     * once it travels the touch slop along its own axis. So the direction is read a pixel short of that slop, and a
-     * sideways one asks the parent not to intercept, which Compose holds until the finger lifts.
-     */
     @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> claimedDown = (event.x to event.y).takeIf { claimed.any { box -> box.contains(event.x, event.y) } }
-            MotionEvent.ACTION_MOVE -> claimedDown?.let { (x, y) ->
-                val across = abs(event.x - x)
-                val along = abs(event.y - y)
-                if (maxOf(across, along) >= slop - 1) {
-                    if (across >= along) parent?.requestDisallowInterceptTouchEvent(true)
-                    claimedDown = null
-                }
-            }
-            else -> claimedDown = null
-        }
-        return super.onTouchEvent(event)
-    }
+    override fun onTouchEvent(event: MotionEvent): Boolean =
+        touches.route(event, keep = { parent?.requestDisallowInterceptTouchEvent(true) }) { super.onTouchEvent(it) }
 
     fun close() {
         closed = true
@@ -437,11 +410,12 @@ class CardBody(
             "mac-only" -> { events.notice(PhoneMessages.`phoneCardsDoThisOn`(`computer` = PhoneMessages.`phoneJoinYourComputer`())); answer(null) }
             "ready" -> { ready = true; watch.bodyReady(); moment("ready"); answer(null) }
             "claims" -> {
-                // Rectangles alone, which the body's own scripts could post too; that gives a body nothing a canvas over
-                // its whole page does not.
-                claimed = payload["boxes"].list.take(MAX_CLAIMS).mapNotNull { box ->
-                    val (x, y, width, height) = box.list.mapNotNull { it.numeric }.takeIf { it.size == 4 } ?: return@mapNotNull null
-                    RectF(x.toFloat(), y.toFloat(), (x + width).toFloat(), (y + height).toFloat())
+                // Rectangles and a slider mark alone, which the body's own scripts could post too; that gives a body
+                // nothing a canvas over its whole page does not, and a false slider only keeps its own touches from it.
+                touches.claims = payload["boxes"].list.take(MAX_CLAIMS).mapNotNull { box ->
+                    val values = box.list.mapNotNull { it.numeric }.takeIf { it.size == 5 } ?: return@mapNotNull null
+                    val (x, y, width, height) = values
+                    CardBodyClaim(RectF(x.toFloat(), y.toFloat(), (x + width).toFloat(), (y + height).toFloat()), slider = values[4] == 1.0)
                 }
                 answer(null)
             }
@@ -553,7 +527,8 @@ class CardBody(
 
         /**
          * Measures the body's own sideways controls in its frame, the iPhone's `CardClaims` (PhoneCardRow.swift) with the
-         * same rules, and posts their rectangles, in the frame's CSS pixels, to the trusted page whenever they change.
+         * same rules, and posts their rectangles, in the frame's CSS pixels, each with 1 after it for a range input and 0
+         * for any other, to the trusted page whenever they change.
          * Android has no content world of its own for it, so it runs beside the body's scripts, which can change only
          * what it reports. A frame nested inside the body reports nothing, since its rectangles are not the page's.
          */
@@ -570,11 +545,12 @@ class CardBody(
                 for (const element of document.querySelectorAll("body *")) {
                   const style = getComputedStyle(element);
                   const scrolls = (style.overflowX === "auto" || style.overflowX === "scroll") && element.scrollWidth > element.clientWidth + 1;
-                  const own = element.localName === "canvas" || (element.localName === "input" && element.type === "range")
+                  const slider = element.localName === "input" && element.type === "range";
+                  const own = slider || element.localName === "canvas"
                     || element.getAttribute("draggable") === "true" || pans(style.touchAction) || grabs.has(style.cursor) || scrolls;
                   if (!own) continue;
                   const box = element.getBoundingClientRect();
-                  if (box.width > 0 && box.height > 0) claims.push([box.left, box.top, box.width, box.height].map(Math.round));
+                  if (box.width > 0 && box.height > 0) claims.push([box.left, box.top, box.width, box.height].map(Math.round).concat(slider ? 1 : 0));
                 }
                 const said = JSON.stringify(claims);
                 if (said === last) return;
@@ -641,7 +617,7 @@ class CardBody(
          * The trusted page: the same parent the iPhone loads, with the bridge's shim before the runtime. The runtime asks
          * `window.webkit.messageHandlers.cardHost` as on the iPhone, and the shim carries each ask to this host and back.
          * It also carries the claims the card's own frame posts (`CLAIMS`), moved from the frame's CSS pixels to this
-         * view's pixels by where the frame sits on the page.
+         * view's pixels by where the frame sits on the page, each with its slider mark.
          */
         private val PAGE = """
             <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -655,7 +631,7 @@ class CardBody(
             addEventListener("message",function(event){var boxes=event.data&&event.data.cardClaims;if(!Array.isArray(boxes)||boxes.length>$MAX_CLAIMS)return;
             var frames=document.getElementsByTagName("iframe"),at=null;for(var i=0;i<frames.length;i++)if(frames[i].contentWindow===event.source)at=frames[i].getBoundingClientRect();
             if(!at)return;var ratio=window.devicePixelRatio||1,out=[];for(var j=0;j<boxes.length;j++){var box=boxes[j];
-            if(!Array.isArray(box)||box.length!==4||!box.every(Number.isFinite))return;out.push([(at.left+box[0])*ratio,(at.top+box[1])*ratio,box[2]*ratio,box[3]*ratio]);}
+            if(!Array.isArray(box)||box.length!==5||!box.every(Number.isFinite))return;out.push([(at.left+box[0])*ratio,(at.top+box[1])*ratio,box[2]*ratio,box[3]*ratio,box[4]===1?1:0]);}
             window.webkit.messageHandlers.cardHost.postMessage({type:"claims",boxes:out}).catch(function(){});});
             window.addEventListener("message",function(event){var frame=document.querySelector("iframe");if(!frame||event.source!==frame.contentWindow)return;
             var box=event.data&&event.data.cardFocus;if(!Array.isArray(box))return;if(box.length===4){var at=frame.getBoundingClientRect();box=[box[0]+at.left,box[1]+at.top,box[2],box[3]];}
