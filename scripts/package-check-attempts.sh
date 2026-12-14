@@ -35,6 +35,36 @@ elif [[ "$1" == pacman && ( "$status" == 124 || "$status" == 137 ) ]]; then
   # database" at once. timeout signalled the attempt's whole process group,
   # its download child included, so nothing of it still holds the lock.
   rm -f "$root/var/lib/pacman/db.lck"
+  # A slow mirror is what runs a pacman call past the limit, and pacman moves
+  # to the next mirror only when one fails. Arch Linux ARM's
+  # mirror.archlinuxarm.org sends most requests from GitHub's hosted runners
+  # to one mirror, which has served a few hundred kB/s while the others it
+  # lists served 10 MB/s. So the retry, and every later pacman call in the
+  # container, reads first from the listed mirror that downloads the extra
+  # database fastest now; until a call runs past the limit, pacman reads the
+  # mirrors the image ships, as a person's would. Redirects are not followed,
+  # so a server that only forwards elsewhere, as mirror.archlinuxarm.org
+  # does, is never picked.
+  mirrorlist="$root/etc/pacman.d/mirrorlist"
+  if [[ -f "$mirrorlist" ]]; then
+    arch="$(uname -m)"
+    fastest="" fastest_speed=0
+    while read -r server; do
+      url="${server//\$repo/extra}"
+      url="${url//\$arch/$arch}"
+      reading="$(curl -s -o /dev/null --max-time 4 -w '%{http_code} %{speed_download}' "$url/extra.db" || true)"
+      speed="${reading#200 }"
+      speed="${speed%%.*}"
+      if [[ "$reading" == "200 "* && "$speed" =~ ^[0-9]+$ ]] && ((speed > fastest_speed)); then
+        fastest="$server" fastest_speed="$speed"
+      fi
+    done < <(sed -n 's/^[[:space:]]*Server[[:space:]]*=[[:space:]]*//p' "$mirrorlist")
+    if [[ -n "$fastest" ]]; then
+      { echo "Server = $fastest"; cat "$mirrorlist"; } > "$mirrorlist.fastest"
+      mv "$mirrorlist.fastest" "$mirrorlist"
+      from=" from $fastest ($((fastest_speed / 1024)) KiB/s)"
+    fi
+  fi
 fi
 printf 'package check: %s exited with status %s; retrying once%s (limit %s)\n' "$1" "$status" "$from" "$limit" >&2
 exec timeout --kill-after=5s "$limit" "$@"
