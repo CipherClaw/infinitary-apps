@@ -574,15 +574,17 @@ describe("one thread per message", () => {
 
   // Outside issue #745, from the reproduction: Got it on an answer note while
   // a reply waits accepts the note for every other message it can answer, and
-  // leaves that reply open. A choice while a reply waits still accepts nothing.
+  // leaves that reply open. A choice, a sign-off or a settled line while a
+  // reply waits still accepts nothing.
   // Bounded check: every other message up to 3, the waiting reply, an older
-  // line under the same note, a message the note was not shown for, close and
-  // choice, and a pending line the host can and cannot read.
+  // line under the same note, a message the note was not shown for, close,
+  // choice, sign-off and settled line, and a pending line the host can and
+  // cannot read.
   it("accepts Got it for every message except the reply waiting under the note", () => {
     const CARD = "card-note";
     const PENDING = 9;
     const OLDER = 4;
-    const responses = ["close", "choice"] as const;
+    const responses = ["close", "choice", "signed-off", "settled"] as const;
     const knownLines = [true, false] as const;
     for (const response of responses) {
       for (const known of knownLines) {
@@ -622,14 +624,14 @@ describe("one thread per message", () => {
           f.tasks.capture.closeAsk("after", "closed");
           f.finish("note");
           f.ending.captainResponded(note, response);
-          // Worked out from the rule, not from AskEnding: a choice while a
-          // reply waits accepts nothing; Got it accepts every message the
+          // Worked out from the rule, not from AskEnding: anything but Got it
+          // while a reply waits accepts nothing; Got it accepts every message the
           // note can answer except the waiting reply, and except every
           // message typed under the note when that reply's line cannot be
           // read; a message the note was not shown for is never accepted.
           const accepted = (id: string): boolean => {
             if (id === "after") return false;
-            if (response === "choice" && awaiting) return false;
+            if (response !== "close" && awaiting) return false;
             if (response === "close" && awaiting && id === "waiting") return false;
             if (response === "close" && awaiting && !known && id === "m1") return false;
             return true;
