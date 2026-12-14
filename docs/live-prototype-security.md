@@ -323,7 +323,8 @@ The file draws in a frame of its own, never in a card's or a panel's, and every 
   PDF.js 4.10.38 is one of them, run with `isEvalSupported: false` and XFA off, with no scripting or annotation layer, so a PDF runs no code of its own and a link in it never navigates.
   Its parser runs in the frame's own thread: its worker module is imported, never started as a Worker, whose source the policy refuses.
 - What the host serves: the view's document at its root, and its file at `file`, a byte range at a time, typed by what the bytes said and never sniffed, to `GET` alone; any other path, a query, a closed or unminted view, or a PDF's `file` is a 404.
-  Each piece is read through `inf:cards:file`, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
+  Each range is answered to its own end, an open-ended one to the file's end: Chromium's player reads no `Content-Range` outside `http` and `https`, so on this scheme it takes an answer's length as the rest of the file, and an answer cut short ends the recording there.
+  The answer streams, and each piece is read through `inf:cards:file` only as the player takes its bytes, as Save reads it, from the home or the computer that keeps the copy, and checked against the size and SHA-256 the view opened with, so a copy replaced under an open view serves nothing more.
 - A PDF has no address at all: the window reads its pieces (`inf:cards:view-piece`) and hands them to the frame over `postMessage`, one at a time.
 - Bridge: the window accepts messages only from that frame's own `contentWindow` and parses each against `fileViewFromFrameSchema` (ready, pages, media state, a picture's size, failed, a key from a closed list); the frame accepts messages only from its parent and only in the shapes of `src/shared/fileViewerBridge.ts`.
 - Playback: a recording or a sound plays only on the captain's own press of Play or Space, one pass, never looping; it pauses when the window hides, stops a card's playing clip, and the ambient music steps aside while it sounds.
@@ -334,7 +335,7 @@ The panel's frame asks with the `files.show` action, which the window runs only 
 The panel's frame never loads the file, and `panelFrameCsp` is unchanged.
 
 **Checked.**
-`fileViews.property.test.ts` checks the rule "the viewer frame reaches only the one file it opened" across generated runs of opening, closing, replacing kept copies and asking near-miss addresses; `fileViews.test.ts` pins the refusals, the document, ranges across pieces and the cap; `containment.test.ts` the policy's shape for each kind; `tests/e2e/card-file-viewer.spec.ts` asks the real frame for the lib, its own file, a network address and the model scheme by `fetch`, and each is refused.
+`fileViews.property.test.ts` checks the rules "the viewer frame reaches only the one file it opened" and "an answer carries every byte of the range asked, to its end" across generated runs of opening, closing, replacing kept copies and asking near-miss addresses and ranges; `fileViews.test.ts` pins the refusals, the document, ranges across pieces and the cap; `containment.test.ts` the policy's shape for each kind; `tests/e2e/card-file-viewer.spec.ts` plays a recording whose pictures lie past the first piece to its end, and asks the real frame for the lib, its own file, a network address and the model scheme by `fetch`, and each is refused.
 
 **Residual.**
 PDF.js parses a document the captain did not write, inside the frame; a parser bug is contained by the frame's own process, its opaque origin and its policy, which leave it no network, no storage and nothing of the window.
