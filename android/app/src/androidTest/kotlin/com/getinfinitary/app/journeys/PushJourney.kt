@@ -1,6 +1,9 @@
 package com.getinfinitary.app.journeys
 
+import android.Manifest
 import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -59,8 +62,7 @@ class PushJourney : CardLayoutJourney() {
         assertTrue(dump(), ask.findObject(By.textContains("cannot read it")) != null)
         picture("push-ask")
         tap(By.res("push-turn-on"))
-        // Android 13 and later asks its own question once the person says Turn on.
-        waitFor(By.res(ALLOW), WAIT_MS)?.click()
+        allowNotifications()
 
         // The phone asked the stand-in relay for a grant; FCM's service hands the app the grant the relay sent.
         deliver("grant")
@@ -130,6 +132,28 @@ class PushJourney : CardLayoutJourney() {
     }
 
     /**
+     * Says Allow to the question Android 13 and later asks once the person says Turn on, again while the question stays
+     * up without the app holding the permission. The question's window can show before the system routes touches to
+     * it, and the system then drops a tap ("Not sending touch gesture to ... GrantPermissionsActivity because it has
+     * config NO_INPUT_CHANNEL") and leaves the question up. The permission is read before each tap, since the system
+     * grants it before the question's window goes, so a tap that landed is never followed by one on Home underneath.
+     */
+    private fun allowNotifications() {
+        var allow = waitFor(By.res(ALLOW), WAIT_MS)
+        val deadline = SystemClock.uptimeMillis() + WAIT_MS
+        while (allow != null && !notificationsAllowed() && SystemClock.uptimeMillis() < deadline) {
+            allow.click()
+            waitForGone(By.res(ALLOW), RETAP_MS)
+            allow = device.findObject(By.res(ALLOW))
+        }
+        assertTrue("Allow on Android's notification question never granted the app the permission\n${dump()}", notificationsAllowed())
+    }
+
+    /** What the app's own ask reads: Android before 13 has no notification permission to grant. */
+    private fun notificationsAllowed(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    /**
      * The card ids of the alerts showing on the Cards channel, from the extra the app puts on each; the alert's own title
      * is the push's ask line, such as Decision, not the card's title.
      */
@@ -192,6 +216,8 @@ class PushJourney : CardLayoutJourney() {
         /** An FCM registration token in the shape the relay takes. */
         val TOKEN = "fcm:" + "c3RhbmQtaW4tdG9rZW4tZm9yLXRoZS1hbmRyb2lkLXB1c2gtam91cm5leQ".repeat(2)
         const val ALLOW = "com.android.permissioncontroller:id/permission_allow_button"
+        /** How long a tap on Allow has to close the question before the journey taps again. */
+        const val RETAP_MS = 2_000L
         /** The computer sends an Android phone's withdrawals 10 seconds apart, each within a minute of its card being seen. */
         const val WITHDRAW_MS = 70_000L
     }
