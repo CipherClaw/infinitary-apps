@@ -103,7 +103,9 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
       for (const verb of held)
         expect(spec.instructions.base).toContain(`  - \`${def.command} ${verb}`);
     }
-    expect(spec.instructions.base).toContain('  - `infinitary-task-axi report --text "<text>"`');
+    expect(spec.instructions.base).toContain(
+      '  - `infinitary-task-axi report --text "<text>" --summary "<summary>"`',
+    );
     expect(spec.instructions.base).not.toContain("before first use");
     expect(mentions(spec.instructions.base)).toEqual([]);
     expect(mentions(brief)).toEqual([]);
