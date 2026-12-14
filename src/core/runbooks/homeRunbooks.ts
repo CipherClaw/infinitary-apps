@@ -59,13 +59,11 @@ export async function startHomeRunbooks({
   );
   policy.subscribe(() => runbooks.policyChanged());
   startTimings.mark("settings-runbooks");
-  const namingRule = () => runbooks.naming();
   const repos = new RepoRegistry(db, paths.fleetDir, {
     settings,
     appDataDir: paths.userData,
     knownHosts,
     readSshHosts: readSshHostNames,
-    namingRule,
     batchesOffered: () => runbooks.offers().has(BATCHED_PULL_REQUESTS_OFFER),
   });
   // Before the forges below stamp the projects already here.
@@ -85,7 +83,6 @@ export async function startHomeRunbooks({
     settings,
     pluginRecords,
     runbooks,
-    namingRule,
     repos,
     fseventsdWatched: () => fseventsdWatched,
   };

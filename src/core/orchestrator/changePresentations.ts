@@ -36,7 +36,6 @@ import {
   widenedAudience,
 } from "@shared/presentationDestination";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
-import type { NamingRule } from "../../shared/runbooks";
 import { appTool } from "../axi/appToolWords";
 import {
   AttachmentUploadError,
@@ -50,7 +49,6 @@ import {
   presentationAround,
   presentationBodyLimit,
   presentationCardBody,
-  presentationCommitMessage,
   presentationContentHash,
   presentationLines,
   presentationMarkdown,
@@ -71,11 +69,11 @@ import { noteStep } from "../session/requestLimit";
 import { storyLedgers } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
-import { requireNamed } from "../workspace/naming";
 import { releaseClosedStoryPull } from "./closedStoryPull";
 import type { PublicationOpening } from "./publicationOpening";
 import { sameStoryWords, shownRevision } from "./storyRevisions";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
+import { batchSquash, observedSquashSource, publishedSquash, squashReading } from "./storySquash";
 import { StoryValidation, withKeptEvidence } from "./storyValidation";
 
 export type PresentationLedger = Pick<TaskService, "get"> & {
@@ -158,8 +156,6 @@ export class ChangePresentations {
 
   constructor(
     private readonly options: {
-      /** The active naming runbook's rule, read at each use; absent or null, no naming runbook is on. */
-      namingRule?: () => NamingRule | null;
       tasks: PresentationLedger;
       mediaDir: (taskId: string) => string;
       /** Read actual committed code, including after asynchronous uploads. */
@@ -292,8 +288,7 @@ export class ChangePresentations {
               );
           }
           const revision = (prior?.revision ?? 0) + 1;
-          if (staged.version === 2)
-            requireNamed(staged.title, "story title", this.options.namingRule?.() ?? null);
+
           // The home names the computer holding each kept file: the one this
           // task runs on, never what the staged story claimed.
           const deviceId = this.options.tasks.get(taskId)?.deviceId;
@@ -514,6 +509,8 @@ export class ChangePresentations {
     };
     let ledger = this.ledger(taskId, branch);
     if (ledger.publication && ledger.publication.state !== "confirmed") {
+      if (recovery?.squash)
+        throw new Error("Resolve the uncertain publication before reconciling its squash message.");
       // Recover a prior write by reading, even if a later push moved the code.
       // Its original head stays on the receipt; completion still needs a current story.
       if (!samePresentationDestination(destination, await storyDestination(forge)))
@@ -525,6 +522,27 @@ export class ChangePresentations {
     }
     const existing = await forge.changeFor(branch);
     requireSelected(existing);
+    if (recovery?.squash) {
+      if (
+        !existing ||
+        Object.keys(recovery).length !== 1 ||
+        around ||
+        opening?.record ||
+        ledger.publication?.state !== "confirmed" ||
+        ledger.published?.revision !== revision ||
+        ledger.published?.number !== existing.number ||
+        story.head !== existing.headSha ||
+        !samePresentationDestination(destination, await storyDestination(forge)) ||
+        recovery.squash.reading !== squashReading(existing, changeTitle(forge.kind, existing))
+      )
+        throw new Error(
+          "The request or story changed. Read its current description and reconcile the squash again, without a publication or recovery write.",
+        );
+      const reconciledSquash = { revision, ...recovery.squash };
+      await this.save(taskId, branch, (record) => ({ ...this.required(record), reconciledSquash }));
+      return existing;
+    }
+
     if (existing && !ledger.published && ledger.publication?.retryOpening) {
       const reconciled = await this.reconcile(
         story,
@@ -593,11 +611,7 @@ export class ChangePresentations {
         ? `${rendered}\n\n${pipelineAttestationSection(story.head, story.liveValidation)}`
         : rendered;
       if (!forge.storyInComment) return region;
-      // A request's native title belongs to its contributor. Keep the crew's
-      // conventional squash title in its own story comment instead. The
-      // disclosure sits inside the region so the squash summary, built from
-      // the words around it, never carries it. The comment's first hidden
-      // line is how the app finds its own comment among the others.
+      // The native title belongs to the contributor. Only the hidden markers identify the review comment as ours.
       const { start, end } = presentationRegionMarkers(taskId);
       const title = `# ${presentationMarkdownText(story.title)}`;
       return [start, forge.storyDisclosure, title, region, end].filter(Boolean).join("\n\n");
@@ -682,6 +696,8 @@ export class ChangePresentations {
       ledger.published?.revision === revision
     )
       return fresh;
+    const observed =
+      inherited || ledger.published?.revision === revision ? ledger.published : undefined;
     const publication: PresentationPublication = {
       revision,
       head: story.head,
@@ -695,6 +711,7 @@ export class ChangePresentations {
           ? { refreshOf: kept.refreshOf }
           : {}),
       ...(story.version === 2 || !fresh ? { title } : {}),
+      ...observedSquashSource(forge, story, fresh, observed),
       ...(fresh?.number ? { number: fresh.number } : {}),
     };
     this.options.tasks.delivery.updateChangePresentation(
@@ -1058,17 +1075,8 @@ export class ChangePresentations {
     });
   }
 
-  /**
-   * What a change's one commit in a batch says: its story's title as the
-   * subject, and under it the words a squash of its own pull request
-   * would carry. Refused in words when this version has no ready story.
-   */
-  batchCommit(taskId: string, branch: string, head: string): { title: string; body: string } {
-    const story = this.publishedStory(taskId, branch, head);
-    return {
-      title: story.title,
-      body: presentationCommitMessage(story, this.options.namingRule?.() ?? null),
-    };
+  batchCommit(taskId: string, branch: string, head: string) {
+    return batchSquash(this.publishedStory(taskId, branch, head));
   }
 
   /**
@@ -1122,6 +1130,10 @@ export class ChangePresentations {
     const story = this.publishedStory(taskId, undefined, head);
     if (!samePresentationDestination(story.destination, destination))
       throw new Error("The story's local project changed.");
+    if (!story.squash)
+      throw new Error(
+        "Prepare this older local story again with its intended commit subject and body before delivery.",
+      );
     await this.checkRetained(story);
     return head;
   }
@@ -1146,11 +1158,14 @@ export class ChangePresentations {
     if (this.proof.repairGate(taskId, story.head)) this.proof.currentValidation(taskId, story);
     if (!hostedPresentation(story.destination)) return change;
     // A story awaiting its batch carries no description of its own to read back.
-    if (!record.published && !record.publication)
+    if (!record.published && !record.publication) {
+      const commit = this.batchCommit(taskId, branch, change.headSha);
       return {
         ...change,
-        squashMessage: presentationCommitMessage(story, this.options.namingRule?.() ?? null),
+        ...(commit.squashSubject ? { squashSubject: commit.squashSubject } : {}),
+        squashMessage: commit.body,
       };
+    }
     if (!record.published) throw new Error("The current story has not been published.");
     for (const asset of this.nativeAssets(story)) {
       const receipt = this.receipt(story, branch, asset, change.number);
@@ -1159,29 +1174,14 @@ export class ChangePresentations {
     }
     if (record.published.regionHash !== hash(record.published.region))
       throw new Error("The saved publication record changed.");
-    // A person's edit inside the story no longer holds the merge (INF-3623):
-    // their words stay on the host, and the squash carries the saved story
-    // with the words around it.
-    const written = [record.published.region];
-    const around = presentationAround(change.body ?? "", taskId, written);
-    // Where no story is found, the squash carries the words it was first sent with.
-    const projectText =
-      readPresentationRegion(change.body ?? "", taskId, written) ===
-      presentationLines(record.published.region)
-        ? replacePresentationRegion(change.body ?? "", record.published.region, "", taskId, written)
-        : around
-          ? around.above + around.below
-          : (story.projectText ?? "");
-    return {
-      ...change,
-      ...(forge.storyInComment
-        ? { title: requireNamed(story.title, "story title", this.options.namingRule?.() ?? null) }
-        : {}),
-      squashMessage: presentationCommitMessage(
-        { ...story, projectText },
-        this.options.namingRule?.() ?? null,
-      ),
-    };
+    return publishedSquash(
+      story,
+      record,
+      record.published.region,
+      change,
+      forge.storyInComment === true,
+      changeTitle(forge.kind, change),
+    );
   }
 
   private async reconcile(

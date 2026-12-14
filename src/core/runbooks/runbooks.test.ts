@@ -35,7 +35,6 @@ import { computerCleanupStaysOn } from "../storage/computerCleanupMigration";
 import { openDatabase, openInMemoryDatabase } from "../storage/db";
 import { MIGRATIONS } from "../storage/migrations";
 import { SettingsStore } from "../storage/settingsStore";
-import { requireNamed } from "../workspace/naming";
 import { BUILTIN_RUNBOOK_ORDER, Runbooks, stageRunbookSkills } from "./runbooks";
 
 const root = join(__dirname, "../../../resources/runbooks");
@@ -951,16 +950,11 @@ describe("runbooks over existing prompt and skill doors", () => {
       expect(runbookMatches({ [key]: [] }, code)).toBe(false);
     expect(runbookMatches(undefined, code)).toBe(true);
   });
-  it("serves naming to agents and the host from the same enabled manifest", () => {
+  it("serves the active naming guide to both agents and removes it when switched off", () => {
     const { books } = fixture();
-    expect(requireNamed("feat(runbooks): add guidance", "title", books.naming())).toContain(
-      "guidance",
-    );
-    expect(() => requireNamed("a plain title", "title", books.naming())).toThrow(
-      "does not follow the naming runbook",
-    );
+    expect(books.crew(code).text).toContain("Name every commit subject");
+    expect(runbookGuidesRead(books)).toContain("Name every commit subject");
     books.set("naming", false);
-    expect(requireNamed("a plain title", "title", books.naming())).toBe("a plain title");
     expect(books.crew(code).text).not.toContain("Name every commit subject");
     expect(runbookGuidesRead(books)).not.toContain("Name every commit subject");
   });

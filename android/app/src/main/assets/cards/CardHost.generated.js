@@ -244089,9 +244089,11 @@ ${startersHtml()}`;
     head: string(),
     /** The kept approval that put this version in line, not a later approval at the same head. */
     approval: string().optional(),
-    /** The change's checked title: its commit's subject in a batch. */
+    /** The change's presentation title. */
     title: string(),
-    /** The commit's body: the story's What changed and any breaking footer. */
+    /** Absent for a change whose commit carries its presentation title. */
+    squashSubject: string().optional(),
+    /** The commit body, distinct from the pull request description. */
     body: string(),
     /** When it was approved (epoch ms): the line's order. */
     at: number(),
@@ -249206,11 +249208,8 @@ ${startersHtml()}`;
      */
     built_on: object({ task: string(), branch: string(), head: string() }).optional(),
     /**
-     * The name the first mate wrote for this task's branch from the naming
-     * runbook's words, before its code (docs/architecture.md, "A task's
-     * branch"). The host checks git would take it when it is written, and
-     * appends a short code from the task's id when the working copy is
-     * first made; with none, the branch is named from the title.
+     * The final name chosen before the working copy exists. Only an unnamed
+     * task gets a title slug with a code (docs/architecture.md, "A task's branch").
      */
     branch: string().optional(),
     /**
