@@ -451,6 +451,8 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     env: { INFINITARY_PRESENCE: "system" },
   });
   try {
+    // A lock already on this computer's own screen, read at start, would keep the run away.
+    await lockScreen(app, false);
     await settings(page).click();
     await appearance(page).click();
     await settingRow(page, "ambient-music").getByRole("switch").click();
