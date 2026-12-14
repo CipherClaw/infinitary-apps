@@ -973,7 +973,10 @@ export class IncomingHomeMove {
       const settled = await this.settleStarting(order.move, signal);
       if (settled) return settled;
       signal?.throwIfAborted();
-      this.undo(order.move);
+      if (!this.undo(order.move))
+        throw new Error(
+          "This computer is still putting back the work it took over, and tries again when asked.",
+        );
       throw new Error("The move was cut short here and is undone. Move your first mate again.");
     }
     const files = join(dir, "files");

@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { HOME_MOVE_MANIFEST } from "@shared/homeMove";
+import { HOME_ARRIVE_ORDER, HOME_MOVE_MANIFEST } from "@shared/homeMove";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import {
   destination,
@@ -313,6 +313,15 @@ describe("the hand-over inside the arrive", () => {
       ]);
       expect(existsSync(join(to.homeData, "forges", "gitlab.com", "sign-in.json"))).toBe(true);
       expect(existsSync(join(to.homeData, "firstmate.db"))).toBe(true);
+      // Asked to arrive again meanwhile, it says the move is not undone yet.
+      await expect(
+        to.incoming.answer(HOME_ARRIVE_ORDER, [
+          { move: moveId, homeNumber: 2, manifestSha256: "0".repeat(64) },
+        ]),
+      ).rejects.toThrow(
+        "This computer is still putting back the work it took over, and tries again when asked.",
+      );
+      expect(existsSync(arrivingFile)).toBe(true);
 
       chmodSync(forges, 0o700);
       expect(await finished(progress)).toMatchObject({ stage: "failed" });
