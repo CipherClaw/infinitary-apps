@@ -38,7 +38,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { readStandbyState, STANDBY_COPY, STANDBY_DIR, StandbyKeeper } from "./keeper";
 import { StandbyPeers } from "./peers";
-import { RESCAN_MS, StandbyStream, type StandbyStreamHost } from "./stream";
+import { StandbyStream, type StandbyStreamHost } from "./stream";
 import {
   askTakeOver,
   phoneOffer,
@@ -757,6 +757,7 @@ describe("listing the record without holding the home", () => {
 // than the minute between looks, so looks ran back to back.
 describe("the minute between looks over the record", () => {
   it("starts the next look a minute after the last one ended, never while one runs", async () => {
+    const MINUTE = 60_000;
     const at = home();
     const one = computer("one");
     // Away, so nothing asks it: only the stream's timer runs.
@@ -776,15 +777,15 @@ describe("the minute between looks over the record", () => {
       });
       s.start();
       s.name("one", true);
-      await vi.advanceTimersByTimeAsync(RESCAN_MS - 1);
+      await vi.advanceTimersByTimeAsync(MINUTE - 1);
       expect(looks).toBe(0);
       await vi.advanceTimersByTimeAsync(1);
       expect(looks).toBe(1);
       // A look that runs three minutes holds the next one back.
-      await vi.advanceTimersByTimeAsync(3 * RESCAN_MS);
+      await vi.advanceTimersByTimeAsync(3 * MINUTE);
       expect(looks).toBe(1);
       endLook();
-      await vi.advanceTimersByTimeAsync(RESCAN_MS - 1);
+      await vi.advanceTimersByTimeAsync(MINUTE - 1);
       expect(looks).toBe(1);
       await vi.advanceTimersByTimeAsync(1);
       expect(looks).toBe(2);
