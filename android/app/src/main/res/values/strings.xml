@@ -8190,7 +8190,7 @@
     <string name="viewSignInAnotherUpdateThere">Update Infinitary on %1$s to switch another computer\'s Google account from here.</string>
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
-    <string name="viewWorkFolded">Work: see why</string>
+    <string name="viewWorkFolded">No new work here</string>
     <string name="viewWorkLocalNetwork">The work this computer runs for %1$s in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy &amp; Security › Local Network, then try again.</string>
     <string name="viewWorkNewerWork">This computer cannot run work for %1$s: a newer Infinitary saved its work here. Install that newer Infinitary to carry on.</string>
     <string name="viewWorkNoBackground">This computer cannot run work for %1$s: it has no way to run Infinitary in the background.</string>

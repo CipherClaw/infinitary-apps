@@ -8445,7 +8445,7 @@
     <string name="viewSignInAnotherUpdateThere">Mettez Infinitary à jour sur %1$s pour changer d’ici le compte Google d’un autre ordinateur.</string>
     <string name="viewWorkAppPlace">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.</string>
     <string name="viewWorkBackgroundOff">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.</string>
-    <string name="viewWorkFolded">Travail : voir pourquoi</string>
+    <string name="viewWorkFolded">Pas de nouveau travail ici</string>
     <string name="viewWorkLocalNetwork">Le travail que cet ordinateur fait tourner en arrière-plan pour %1$s ne l’a pas joint : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.</string>
     <string name="viewWorkNewerWork">Cet ordinateur ne peut pas faire de travail pour %1$s : une version plus récente d’Infinitary a enregistré son travail ici. Installez cette version plus récente d’Infinitary pour continuer.</string>
     <string name="viewWorkNoBackground">Cet ordinateur ne peut pas faire de travail pour %1$s : il n’a aucun moyen de faire fonctionner Infinitary en arrière-plan.</string>

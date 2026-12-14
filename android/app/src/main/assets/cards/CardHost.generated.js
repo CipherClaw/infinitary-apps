@@ -212545,33 +212545,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function viewWorkFolded() {
     switch (currentLanguage()) {
       case "ar":
-        return `العمل: اعرف السبب`;
+        return `لا عمل جديد هنا`;
       case "de":
-        return `Arbeit: Grund ansehen`;
+        return `Hier keine neue Arbeit`;
       case "es":
-        return `Trabajo: ver por qué`;
+        return `Sin trabajo nuevo aquí`;
       case "fr":
-        return `Travail : voir pourquoi`;
+        return `Pas de nouveau travail ici`;
       case "ja":
-        return `作業: 理由を見る`;
+        return `ここでは新しい作業を受けません`;
       case "ko":
-        return `작업: 이유 보기`;
+        return `여기서는 새 작업을 받지 않음`;
       case "pt-BR":
-        return `Trabalho: ver por quê`;
+        return `Sem trabalho novo aqui`;
       case "ru":
-        return `Работа: узнать почему`;
+        return `Новая работа здесь не принимается`;
       case "vi":
-        return `Công việc: xem lý do`;
+        return `Không nhận việc mới ở đây`;
       case "zh-Hans":
-        return `工作：查看原因`;
+        return `这里不接新工作`;
       case "zh-Hant":
-        return `工作：查看原因`;
+        return `這裡不接新工作`;
       case "en-XA":
-        return `[Ŵöŕķ: šéé ŵĥý ~~~~~]`;
+        return `[Ñö ñéŵ ŵöŕķ ĥéŕé ~~~~~~]`;
       case "ar-XB":
-        return `‮Work: see why‬`;
+        return `‮No new work here‬`;
     }
-    return `Work: see why`;
+    return `No new work here`;
   }
   function viewWorkLocalNetwork(input2) {
     const home = input2.home;

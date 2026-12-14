@@ -8190,7 +8190,7 @@
     <string name="viewSignInAnotherUpdateThere">Aktualisiere Infinitary auf %1$s, um von hier aus das Google-Konto eines anderen Computers zu wechseln.</string>
     <string name="viewWorkAppPlace">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.</string>
     <string name="viewWorkBackgroundOff">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.</string>
-    <string name="viewWorkFolded">Arbeit: Grund ansehen</string>
+    <string name="viewWorkFolded">Hier keine neue Arbeit</string>
     <string name="viewWorkLocalNetwork">Die Arbeit, die dieser Computer für %1$s im Hintergrund ausführt, kommt dort nicht an: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk und versuche es dann erneut.</string>
     <string name="viewWorkNewerWork">Dieser Computer kann keine Arbeit für %1$s ausführen: Eine neuere Infinitary-Version hat die Arbeit hier gespeichert. Installiere diese neuere Infinitary-Version, um weiterzumachen.</string>
     <string name="viewWorkNoBackground">Dieser Computer kann keine Arbeit für %1$s ausführen: Er kann Infinitary nicht im Hintergrund ausführen.</string>

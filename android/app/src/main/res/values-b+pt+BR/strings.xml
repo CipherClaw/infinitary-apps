@@ -8445,7 +8445,7 @@
     <string name="viewSignInAnotherUpdateThere">Atualize o Infinitary em %1$s para trocar daqui a conta do Google de outro computador.</string>
     <string name="viewWorkAppPlace">Este computador não pode fazer trabalho para %1$s: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.</string>
     <string name="viewWorkBackgroundOff">Este computador não pode fazer trabalho para %1$s: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.</string>
-    <string name="viewWorkFolded">Trabalho: ver por quê</string>
+    <string name="viewWorkFolded">Sem trabalho novo aqui</string>
     <string name="viewWorkLocalNetwork">O trabalho que este computador roda em segundo plano para %1$s não o alcançou: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.</string>
     <string name="viewWorkNewerWork">Este computador não pode fazer trabalho para %1$s: uma versão mais nova do Infinitary salvou o trabalho aqui. Instale essa versão mais nova do Infinitary para continuar.</string>
     <string name="viewWorkNoBackground">Este computador não pode fazer trabalho para %1$s: ele não tem como rodar o Infinitary em segundo plano.</string>
