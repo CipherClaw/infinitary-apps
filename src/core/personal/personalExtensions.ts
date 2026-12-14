@@ -50,7 +50,6 @@ import {
 } from "../panels/panelRuntimes";
 import type { PanelStop } from "../panels/panelStops";
 import { APP_GIT_IDENTITY, git, isGitRepo } from "../workspace/git";
-import { composedName } from "../workspace/naming";
 import {
   type CompiledModule,
   compilePersonalModule,
@@ -358,7 +357,6 @@ export class PersonalExtensions {
           ...(this.options.skillsSourceDir !== undefined
             ? { skillsSourceDir: this.options.skillsSourceDir }
             : {}),
-          ...(this.options.namingRule ? { namingRule: this.options.namingRule } : {}),
           log: this.log,
           commitLater: (commit) => void this.serialWrite(commit),
         }),
@@ -827,7 +825,7 @@ export class PersonalExtensions {
         "commit",
         "-q",
         "-m",
-        composedName(`remove ${id} on the captain's word`, this.options.namingRule?.() ?? null),
+        `remove ${id} on the captain's word`,
         "--only",
         "--",
         id,

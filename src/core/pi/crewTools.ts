@@ -544,12 +544,11 @@ export function groupSpawnArgs(args: Record<string, unknown>): Record<string, un
 export const RESULT_SCHEMA_PARAM = Type.Unsafe<Record<string, unknown>>({ type: "object" });
 
 /**
- * The task's branch name the first mate writes from the naming runbook's
- * words (docs/architecture.md, "A task's branch"); the app adds the code.
+ * A branch is chosen before the builder has a working copy in which to read project instructions.
  */
 export const BRANCH_PARAM = Type.String({
   description:
-    "The task's branch, as the naming runbook says; the app adds a short code. Omit to name it from the title.",
+    "The final branch name. Use the destination base's naming instructions and applicable standing directions; runbook words fill gaps. Use the plan or a crewmate's read of that base if needed. Omit for a title slug and task code.",
 });
 
 /**
@@ -1220,7 +1219,7 @@ function shapeAskFrom(params: {
     ...(params.result_schema ? { result_schema: params.result_schema } : {}),
     ...(params.branch_from?.trim() ? { branch_from: params.branch_from.trim() } : {}),
     ...(params.merge_from?.length ? { merge_from: params.merge_from } : {}),
-    ...(params.branch?.trim() ? { branch: params.branch.trim() } : {}),
+    ...(params.branch === undefined ? {} : { branch: params.branch }),
     ...(params.into?.trim() ? { into: params.into.trim() } : {}),
   };
   return Object.keys(ask).length > 0 ? ask : undefined;

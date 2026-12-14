@@ -8,7 +8,6 @@ import { TaskStore } from "../../src/core/storage/taskRecords";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
-import { BUNDLED_NAMING } from "../helpers/namingRunbook";
 import { scratchDir } from "../helpers/scratchDirs";
 import { API_WRITE_GUARD_MARKER, mergeWriteCases } from "./apiWriteCases";
 import {
@@ -440,7 +439,7 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
       sha: sentUp,
       method: "squash",
       title: MOCK_GITHUB_CHANGE.title,
-      message: presentationCommitMessage(MOCK_GITHUB_STORY, BUNDLED_NAMING),
+      message: presentationCommitMessage(MOCK_GITHUB_STORY),
     },
   ]);
   await expect
@@ -646,7 +645,7 @@ test("the first change goes in and its continuation starts from the landed proje
       sha: landedHead,
       method: "squash",
       title: MOCK_CONTINUE_CHANGE.title,
-      message: presentationCommitMessage(MOCK_CONTINUE_STORY, BUNDLED_NAMING),
+      message: presentationCommitMessage(MOCK_CONTINUE_STORY),
     },
   ]);
 });

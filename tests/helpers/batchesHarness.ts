@@ -33,8 +33,6 @@ import type {
   MergeWays,
 } from "../../src/shared/batches";
 import type { Said } from "../../src/shared/i18n/said";
-import type { NamingRule } from "../../src/shared/runbooks";
-import { BUNDLED_NAMING } from "./namingRunbook";
 
 /**
  * The project and host the tests of `Batches` run on (`src/core/batches/`).
@@ -551,8 +549,6 @@ export function setup(
   let clock = 10_000;
   /** Something that happens while the app combines a batch at home. */
   let duringCombine: (() => void) | undefined;
-  /** The active naming runbook's rule: the built-in one, unless a test names another or none. */
-  let naming: NamingRule | null = BUNDLED_NAMING;
   /** A change's story as the app reads it for the batch's description. */
   const storyOf = (member: Pick<BatchChange, "taskId" | "title">) => {
     if (unwritable.has(member.taskId))
@@ -569,7 +565,6 @@ export function setup(
       repos,
       forgeFor: () => forge,
       now: () => (clock += 1),
-      naming: () => naming,
       approved: (taskId, head, repo) =>
         approvals.get(taskId) !== head
           ? false
@@ -809,10 +804,6 @@ export function setup(
       approvals.set(change.taskId, change.head);
       approvedOrigins.set(change.taskId, repos.get(REPO)?.origin ?? null);
       return batches.enqueue(REPO, change);
-    },
-    /** The captain turns on a naming runbook of their own, or turns naming off. */
-    nameBy(rule: NamingRule | null) {
-      naming = rule;
     },
     /** What the captain does while the next batch is being combined. */
     whileCombining(run: () => void) {
