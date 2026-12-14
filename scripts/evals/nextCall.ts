@@ -478,11 +478,10 @@ export function commandAnswer(
   const owner = appCommandForTool(tool);
   if (!owner) throw new Error(`${tool} has no command`);
   const text = result ? resultText(result) : "";
-  const help = [`Run \`${owner.command} ${owner.verb} --help\` for flags and rules`];
   try {
     if (result?.is_error) throw new AxiError(text || "Refused.", "REFUSED");
     return {
-      text: renderAppToolReply(owner.command, owner.verb, { kind: "answer", answer: { text } }, help, {
+      text: renderAppToolReply(owner.command, owner.verb, { kind: "answer", answer: { text } }, [], {
         toolName: tool,
         params,
       }),
