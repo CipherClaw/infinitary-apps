@@ -34,7 +34,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `deniedMcpTools` | block list of `{serverUrl or serverCommand, tools}` entries | Tools no first mate or crewmate may call on the servers each entry names ("MCP servers", below). |
 
 Each key declares its kind beside its schema in one table, `POLICY_KEY_RULES`, and a key is added there only with the part it limits.
-A key is one of eight kinds:
+A key is one of nine kinds:
 
 - A switch is a boolean; a source that leaves it out, or sets it to `false`, turns nothing off.
 - An allow list names the only things that stay allowed; while no source names it, nothing is limited.
