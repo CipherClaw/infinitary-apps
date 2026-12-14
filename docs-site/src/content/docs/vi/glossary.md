@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/#the-computer-w
 ### Đang điều khiển {#controlling}
 
 Việc một máy tính khác bạn đã thêm làm khi Infinitary đang mở ở đó: nó hiển thị thuyền phó của bạn từ máy tính nơi thuyền phó hoạt động.
-Phía trên cửa sổ của máy đó ghi “Đang điều khiển thuyền phó của bạn trên” kèm tên máy tính kia.
+Phía trên cửa sổ của máy đó hiện tên máy tính kia sau một chấm; đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để đọc “Đang điều khiển” kèm tên đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Bản sao của thuyền phó {#copy-of-your-first-mate}

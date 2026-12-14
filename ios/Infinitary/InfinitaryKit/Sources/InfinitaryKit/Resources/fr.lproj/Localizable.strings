@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Répond maintenant";
 "devicesFirstMatesCannotControl" = "Ne peut pas le contrôler";
 "devicesFirstMatesChecking" = "Vérification…";
-"devicesFirstMatesLineOwn" = "Votre second sur";
 "devicesFirstMatesLineOwnNamed" = "Votre second sur %1$@";
 "devicesFirstMatesManage" = "Gérer les seconds";
 "devicesFirstMatesMenu" = "Vos seconds";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ est de retour";
 "devicesRemoteChangesOff" = "Les modifications sont désactivées";
 "devicesRemoteControlling" = "Contrôle de %1$@";
-"devicesRemoteLineCatchingUp" = "· rattrapage de ce qui a été manqué";
-"devicesRemoteLineControlling" = "Contrôle de votre second sur";
-"devicesRemoteLineLive" = "· en direct";
+"devicesRemoteLineCatchingUp" = "· rattrapage";
 "devicesRemoteLineOutOfReach" = "est hors de portée";
 "devicesRemoteLineOutOfReachSince" = "est hors de portée · depuis";
 "devicesRemoteLineReadOnly" = "· lecture seule";
-"devicesRemoteLineReadingAgain" = "· rattrapage, tout est relu";
 "devicesRemoteOutOfReach" = "%1$@ est hors de portée";
 "devicesRestart" = "Redémarrer Infinitary";
 "devicesRestartBusy" = "%1$@ est en cours de mise à jour, de déplacement ou de retrait.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour changer d’ici le compte Google d’un autre ordinateur.";
 "viewWorkAppPlace" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.";
 "viewWorkBackgroundOff" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.";
-"viewWorkFolded" = "Travail de cet ordinateur : voir pourquoi";
+"viewWorkFolded" = "Pas de nouveau travail ici";
 "viewWorkLocalNetwork" = "Le travail que cet ordinateur fait tourner en arrière-plan pour %1$@ ne l’a pas joint : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.";
 "viewWorkNewerWork" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : une version plus récente d’Infinitary a enregistré son travail ici. Installez cette version plus récente d’Infinitary pour continuer.";
 "viewWorkNoBackground" = "Cet ordinateur ne peut pas faire de travail pour %1$@ : il n’a aucun moyen de faire fonctionner Infinitary en arrière-plan.";

@@ -1872,7 +1872,6 @@
     <string name="devicesFirstMatesAnswers">Répond maintenant</string>
     <string name="devicesFirstMatesCannotControl">Ne peut pas le contrôler</string>
     <string name="devicesFirstMatesChecking">Vérification…</string>
-    <string name="devicesFirstMatesLineOwn">Votre second sur</string>
     <string name="devicesFirstMatesLineOwnNamed">Votre second sur %1$s</string>
     <string name="devicesFirstMatesManage">Gérer les seconds</string>
     <string name="devicesFirstMatesMenu">Vos seconds</string>
@@ -2112,13 +2111,10 @@
     <string name="devicesRemoteBack">%1$s est de retour</string>
     <string name="devicesRemoteChangesOff">Les modifications sont désactivées</string>
     <string name="devicesRemoteControlling">Contrôle de %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· rattrapage de ce qui a été manqué</string>
-    <string name="devicesRemoteLineControlling">Contrôle de votre second sur</string>
-    <string name="devicesRemoteLineLive">· en direct</string>
+    <string name="devicesRemoteLineCatchingUp">· rattrapage</string>
     <string name="devicesRemoteLineOutOfReach">est hors de portée</string>
     <string name="devicesRemoteLineOutOfReachSince">est hors de portée · depuis</string>
     <string name="devicesRemoteLineReadOnly">· lecture seule</string>
-    <string name="devicesRemoteLineReadingAgain">· rattrapage, tout est relu</string>
     <string name="devicesRemoteOutOfReach">%1$s est hors de portée</string>
     <string name="devicesRestart">Redémarrer Infinitary</string>
     <string name="devicesRestartBusy">%1$s est en cours de mise à jour, de déplacement ou de retrait.</string>
@@ -8449,7 +8445,7 @@
     <string name="viewSignInAnotherUpdateThere">Mettez Infinitary à jour sur %1$s pour changer d’ici le compte Google d’un autre ordinateur.</string>
     <string name="viewWorkAppPlace">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.</string>
     <string name="viewWorkBackgroundOff">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.</string>
-    <string name="viewWorkFolded">Travail de cet ordinateur : voir pourquoi</string>
+    <string name="viewWorkFolded">Pas de nouveau travail ici</string>
     <string name="viewWorkLocalNetwork">Le travail que cet ordinateur fait tourner en arrière-plan pour %1$s ne l’a pas joint : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.</string>
     <string name="viewWorkNewerWork">Cet ordinateur ne peut pas faire de travail pour %1$s : une version plus récente d’Infinitary a enregistré son travail ici. Installez cette version plus récente d’Infinitary pour continuer.</string>
     <string name="viewWorkNoBackground">Cet ordinateur ne peut pas faire de travail pour %1$s : il n’a aucun moyen de faire fonctionner Infinitary en arrière-plan.</string>

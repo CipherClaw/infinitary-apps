@@ -1802,7 +1802,6 @@
     <string name="devicesFirstMatesAnswers">Answers now</string>
     <string name="devicesFirstMatesCannotControl">Cannot control it</string>
     <string name="devicesFirstMatesChecking">Checking…</string>
-    <string name="devicesFirstMatesLineOwn">Your first mate on</string>
     <string name="devicesFirstMatesLineOwnNamed">Your first mate on %1$s</string>
     <string name="devicesFirstMatesManage">Manage first mates</string>
     <string name="devicesFirstMatesMenu">Your first mates</string>
@@ -2037,13 +2036,10 @@
     <string name="devicesRemoteBack">%1$s is back</string>
     <string name="devicesRemoteChangesOff">Changes are off</string>
     <string name="devicesRemoteControlling">Controlling %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· catching up on what was missed</string>
-    <string name="devicesRemoteLineControlling">Controlling your first mate on</string>
-    <string name="devicesRemoteLineLive">· live</string>
+    <string name="devicesRemoteLineCatchingUp">· catching up</string>
     <string name="devicesRemoteLineOutOfReach">is out of reach</string>
     <string name="devicesRemoteLineOutOfReachSince">is out of reach · since</string>
     <string name="devicesRemoteLineReadOnly">· read only</string>
-    <string name="devicesRemoteLineReadingAgain">· catching up, reading everything again</string>
     <string name="devicesRemoteOutOfReach">%1$s is out of reach</string>
     <string name="devicesRestart">Restart Infinitary</string>
     <string name="devicesRestartBusy">%1$s is being updated, moved or removed now.</string>
@@ -8194,7 +8190,7 @@
     <string name="viewSignInAnotherUpdateThere">Update Infinitary on %1$s to switch another computer\'s Google account from here.</string>
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
-    <string name="viewWorkFolded">This computer\'s work: see why</string>
+    <string name="viewWorkFolded">No new work here</string>
     <string name="viewWorkLocalNetwork">The work this computer runs for %1$s in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy &amp; Security › Local Network, then try again.</string>
     <string name="viewWorkNewerWork">This computer cannot run work for %1$s: a newer Infinitary saved its work here. Install that newer Infinitary to carry on.</string>
     <string name="viewWorkNoBackground">This computer cannot run work for %1$s: it has no way to run Infinitary in the background.</string>

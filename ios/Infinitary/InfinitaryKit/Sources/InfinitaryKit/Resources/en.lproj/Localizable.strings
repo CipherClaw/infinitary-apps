@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Answers now";
 "devicesFirstMatesCannotControl" = "Cannot control it";
 "devicesFirstMatesChecking" = "Checking…";
-"devicesFirstMatesLineOwn" = "Your first mate on";
 "devicesFirstMatesLineOwnNamed" = "Your first mate on %1$@";
 "devicesFirstMatesManage" = "Manage first mates";
 "devicesFirstMatesMenu" = "Your first mates";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ is back";
 "devicesRemoteChangesOff" = "Changes are off";
 "devicesRemoteControlling" = "Controlling %1$@";
-"devicesRemoteLineCatchingUp" = "· catching up on what was missed";
-"devicesRemoteLineControlling" = "Controlling your first mate on";
-"devicesRemoteLineLive" = "· live";
+"devicesRemoteLineCatchingUp" = "· catching up";
 "devicesRemoteLineOutOfReach" = "is out of reach";
 "devicesRemoteLineOutOfReachSince" = "is out of reach · since";
 "devicesRemoteLineReadOnly" = "· read only";
-"devicesRemoteLineReadingAgain" = "· catching up, reading everything again";
 "devicesRemoteOutOfReach" = "%1$@ is out of reach";
 "devicesRestart" = "Restart Infinitary";
 "devicesRestartBusy" = "%1$@ is being updated, moved or removed now.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Update Infinitary on %1$@ to switch another computer's Google account from here.";
 "viewWorkAppPlace" = "This computer cannot run work for %1$@: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.";
 "viewWorkBackgroundOff" = "This computer cannot run work for %1$@: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.";
-"viewWorkFolded" = "This computer's work: see why";
+"viewWorkFolded" = "No new work here";
 "viewWorkLocalNetwork" = "The work this computer runs for %1$@ in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.";
 "viewWorkNewerWork" = "This computer cannot run work for %1$@: a newer Infinitary saved its work here. Install that newer Infinitary to carry on.";
 "viewWorkNoBackground" = "This computer cannot run work for %1$@: it has no way to run Infinitary in the background.";

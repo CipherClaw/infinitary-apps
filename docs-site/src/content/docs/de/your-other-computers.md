@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Du kannst auch vom anderen Computer aus beitreten: Wähl beim ersten Start **Üb
 ## Deinen ersten Offizier von einem anderen Computer steuern {#control-your-first-mate-from-another-computer}
 
 Sobald ein Computer beigetreten ist, zeigt Infinitary dort deinen ersten Offizier.
-Oben im Fenster steht „Du steuerst deinen ersten Offizier auf“ und der Name dieses Computers.
+Oben im Fenster steht der Name dieses Computers hinter einem Punkt; bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um zu lesen, dass dieser Computer gesteuert wird.
 Deine Karten, Aufgaben und Unterhaltung bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 
 Jeder Computer behält sein eigenes Erscheinungsbild, seine eigene Tastatur und seine eigenen Panels.

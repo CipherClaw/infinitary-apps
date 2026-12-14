@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ También puedes unirte desde la otra computadora: en su primer inicio, elige **U
 ## Controlar a tu primer oficial desde otra computadora {#control-your-first-mate-from-another-computer}
 
 Cuando una computadora se ha unido, abrir Infinitary ahí muestra a tu primer oficial.
-La parte superior de la ventana dice «Controlando tu primer oficial en» y el nombre de esa computadora.
+La parte superior de la ventana muestra el nombre de esa computadora después de un punto; deja el puntero sobre el punto, o llega a él con Tab, para leer «Controlando» y ese nombre.
 Tus tarjetas, tareas y conversación se quedan en la computadora donde vive tu primer oficial.
 
 Cada computadora conserva su propia Apariencia, Teclado y Paneles.

@@ -205,7 +205,7 @@ The joining window says the same from its side, in the quiet strip under the inp
 On a Mac, turn it on in System Settings › General › Login Items, then try again.", a small ghost "Not now", and one small secondary "Try again", which reads "Trying again" while the check runs.
 It shows only while its work cannot start or has not reached that computer, never while it is starting or that computer updates it, and goes once its work is in reach; the window checks again by itself as it comes back to the front, so a trip to System Settings clears it.
 A run that has not reached that computer reads "This window reaches MacBook Pro, but the work this computer runs for it in the background has not reached it.", so the line never reads as if the window itself had not.
-Not now folds it into a quiet ghost line at the top bar's left, after the line that names the other computer: a 6px `--warn` dot and "This computer's work: see why" in `--text-sm`, whose press opens the notice again.
+Not now folds it into a quiet ghost line at the top bar's left, after the line that names the other computer: a 6px `--warn` dot and the state it leaves this computer in, "No new work here", in `--text-sm`, whose press opens the notice again.
 It stays folded while the window runs and the reason stays the same; a new reason, or a stop after the work ran, shows it whole again.
 
 **Reached over your SSH.**

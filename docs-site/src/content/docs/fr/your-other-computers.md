@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Vous pouvez aussi rejoindre depuis l’autre ordinateur : à son premier lancem
 ## Piloter votre second depuis un autre ordinateur {#control-your-first-mate-from-another-computer}
 
 Une fois qu’un ordinateur a rejoint, ouvrir Infinitary dessus affiche votre second.
-Le haut de la fenêtre indique « Contrôle de votre second sur » suivi du nom de cet ordinateur.
+Le haut de la fenêtre affiche le nom de cet ordinateur après un point ; laissez le pointeur sur le point, ou atteignez-le avec Tab, pour lire « Contrôle de » suivi de ce nom.
 Vos cartes, vos tâches et votre conversation restent sur l’ordinateur où vit votre second.
 
 Chaque ordinateur garde ses propres Apparence, Clavier et Panneaux.

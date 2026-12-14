@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/#the-computer-where-y
 ### Controlando {#controlling}
 
 Lo que hace otra computadora que agregaste mientras Infinitary está abierto ahí: muestra a tu primer oficial desde la computadora donde vive.
-La parte superior de su ventana dice «Controlando tu primer oficial en» y el nombre de esa computadora.
+La parte superior de su ventana muestra el nombre de esa computadora después de un punto; deja el puntero sobre el punto, o llega a él con Tab, para leer «Controlando» y ese nombre.
 Consulta [Tus otras computadoras](/es/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Copia de tu primer oficial {#copy-of-your-first-mate}

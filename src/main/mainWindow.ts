@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
@@ -86,11 +87,11 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     // (docs/translucent-window.md); every other window is the opaque void.
     ...material,
     show: false,
-    // A Mac's window buttons sit inset in the top bar's left; on any other
-    // desktop the window has no system frame or menu bar, and the top bar
-    // draws its own buttons at its right (./windowControls.ts).
+    // A Mac's window buttons sit inset in the top bar's left, on its line;
+    // on any other desktop the window has no system frame or menu bar, and
+    // the top bar draws its own buttons at its right (./windowControls.ts).
     ...(desktop.windowControls === "system"
-      ? { titleBarStyle: "hiddenInset" as const }
+      ? { titleBarStyle: "hiddenInset" as const, trafficLightPosition: MAC_WINDOW_BUTTONS }
       : { frame: false }),
     webPreferences: {
       preload: join(mainDir, "../preload/index.cjs"),

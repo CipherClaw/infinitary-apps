@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Você também pode entrar a partir do outro computador: na primeira abertura del
 ## Controlar seu imediato de outro computador {#control-your-first-mate-from-another-computer}
 
 Depois que um computador entra, abrir o Infinitary nele mostra seu imediato.
-O topo da janela diz “Controlando seu imediato em” e o nome daquele computador.
+O topo da janela mostra o nome daquele computador depois de um ponto; deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ler “Controlando” e esse nome.
 Seus cartões, tarefas e conversa ficam no computador onde seu imediato mora.
 
 Cada computador mantém sua própria Aparência, seu Teclado e seus Painéis.

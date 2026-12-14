@@ -1594,7 +1594,6 @@ public enum PhoneMessages {
     public static func `devicesFirstMatesAnswers`() -> String { PhoneWords.format("devicesFirstMatesAnswers", []) }
     public static func `devicesFirstMatesCannotControl`() -> String { PhoneWords.format("devicesFirstMatesCannotControl", []) }
     public static func `devicesFirstMatesChecking`() -> String { PhoneWords.format("devicesFirstMatesChecking", []) }
-    public static func `devicesFirstMatesLineOwn`() -> String { PhoneWords.format("devicesFirstMatesLineOwn", []) }
     public static func `devicesFirstMatesLineOwnNamed`(`name`: String) -> String { PhoneWords.format("devicesFirstMatesLineOwnNamed", [`name`]) }
     public static func `devicesFirstMatesManage`() -> String { PhoneWords.format("devicesFirstMatesManage", []) }
     public static func `devicesFirstMatesMenu`() -> String { PhoneWords.format("devicesFirstMatesMenu", []) }
@@ -1815,12 +1814,9 @@ public enum PhoneMessages {
     public static func `devicesRemoteChangesOff`() -> String { PhoneWords.format("devicesRemoteChangesOff", []) }
     public static func `devicesRemoteControlling`(`name`: String) -> String { PhoneWords.format("devicesRemoteControlling", [`name`]) }
     public static func `devicesRemoteLineCatchingUp`() -> String { PhoneWords.format("devicesRemoteLineCatchingUp", []) }
-    public static func `devicesRemoteLineControlling`() -> String { PhoneWords.format("devicesRemoteLineControlling", []) }
-    public static func `devicesRemoteLineLive`() -> String { PhoneWords.format("devicesRemoteLineLive", []) }
     public static func `devicesRemoteLineOutOfReach`() -> String { PhoneWords.format("devicesRemoteLineOutOfReach", []) }
     public static func `devicesRemoteLineOutOfReachSince`() -> String { PhoneWords.format("devicesRemoteLineOutOfReachSince", []) }
     public static func `devicesRemoteLineReadOnly`() -> String { PhoneWords.format("devicesRemoteLineReadOnly", []) }
-    public static func `devicesRemoteLineReadingAgain`() -> String { PhoneWords.format("devicesRemoteLineReadingAgain", []) }
     public static func `devicesRemoteOutOfReach`(`name`: String) -> String { PhoneWords.format("devicesRemoteOutOfReach", [`name`]) }
     public static func `devicesRestart`() -> String { PhoneWords.format("devicesRestart", []) }
     public static func `devicesRestartBusy`(`device`: String) -> String { PhoneWords.format("devicesRestartBusy", [`device`]) }
@@ -9110,7 +9106,6 @@ extension PhoneWords {
         "devicesFirstMatesAnswers": [],
         "devicesFirstMatesCannotControl": [],
         "devicesFirstMatesChecking": [],
-        "devicesFirstMatesLineOwn": [],
         "devicesFirstMatesLineOwnNamed": ["name"],
         "devicesFirstMatesManage": [],
         "devicesFirstMatesMenu": [],
@@ -9331,12 +9326,9 @@ extension PhoneWords {
         "devicesRemoteChangesOff": [],
         "devicesRemoteControlling": ["name"],
         "devicesRemoteLineCatchingUp": [],
-        "devicesRemoteLineControlling": [],
-        "devicesRemoteLineLive": [],
         "devicesRemoteLineOutOfReach": [],
         "devicesRemoteLineOutOfReachSince": [],
         "devicesRemoteLineReadOnly": [],
-        "devicesRemoteLineReadingAgain": [],
         "devicesRemoteOutOfReach": ["name"],
         "devicesRestart": [],
         "devicesRestartBusy": ["device"],

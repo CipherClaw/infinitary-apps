@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Mac에서는 ⌘K, Linux와 Windows에서는 Ctrl+K를 누르세요.
 ### 제어 중 {#controlling}
 
 추가한 다른 컴퓨터에서 Infinitary가 열려 있는 동안 하는 일로, 일등항해사가 있는 컴퓨터의 일등항해사를 보여 줘요.
-그 창 맨 위에 "일등항해사 제어 중:"과 그 컴퓨터의 이름이 보여요.
+그 창 맨 위에 점 뒤로 그 컴퓨터의 이름이 보여요. 점 위에 포인터를 올려 두거나 Tab으로 점에 가면 그 이름과 "제어 중"이 보여요.
 [다른 컴퓨터](/ko/your-other-computers/#control-your-first-mate-from-another-computer)를 보세요.
 
 ### 일등항해사의 사본 {#copy-of-your-first-mate}

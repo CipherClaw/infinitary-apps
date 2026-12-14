@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Responde agora";
 "devicesFirstMatesCannotControl" = "Não pode controlá-lo";
 "devicesFirstMatesChecking" = "Verificando…";
-"devicesFirstMatesLineOwn" = "Seu imediato em";
 "devicesFirstMatesLineOwnNamed" = "Seu imediato em %1$@";
 "devicesFirstMatesManage" = "Gerenciar imediatos";
 "devicesFirstMatesMenu" = "Seus imediatos";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ voltou";
 "devicesRemoteChangesOff" = "As alterações estão desativadas";
 "devicesRemoteControlling" = "Controlando %1$@";
-"devicesRemoteLineCatchingUp" = "· recuperando o que perdeu";
-"devicesRemoteLineControlling" = "Controlando seu imediato em";
-"devicesRemoteLineLive" = "· ao vivo";
+"devicesRemoteLineCatchingUp" = "· atualizando";
 "devicesRemoteLineOutOfReach" = "está fora de alcance";
 "devicesRemoteLineOutOfReachSince" = "está fora de alcance · desde";
 "devicesRemoteLineReadOnly" = "· somente leitura";
-"devicesRemoteLineReadingAgain" = "· atualizando, lendo tudo de novo";
 "devicesRemoteOutOfReach" = "%1$@ está fora de alcance";
 "devicesRestart" = "Reiniciar o Infinitary";
 "devicesRestartBusy" = "%1$@ está sendo atualizado, movido ou removido agora.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Atualize o Infinitary em %1$@ para trocar daqui a conta do Google de outro computador.";
 "viewWorkAppPlace" = "Este computador não pode fazer trabalho para %1$@: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.";
 "viewWorkBackgroundOff" = "Este computador não pode fazer trabalho para %1$@: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.";
-"viewWorkFolded" = "Trabalho deste computador: ver por quê";
+"viewWorkFolded" = "Sem trabalho novo aqui";
 "viewWorkLocalNetwork" = "O trabalho que este computador roda em segundo plano para %1$@ não o alcançou: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.";
 "viewWorkNewerWork" = "Este computador não pode fazer trabalho para %1$@: uma versão mais nova do Infinitary salvou o trabalho aqui. Instale essa versão mais nova do Infinitary para continuar.";
 "viewWorkNoBackground" = "Este computador não pode fazer trabalho para %1$@: ele não tem como rodar o Infinitary em segundo plano.";

@@ -1732,7 +1732,6 @@
     <string name="devicesFirstMatesAnswers">現在有回應</string>
     <string name="devicesFirstMatesCannotControl">無法控制它</string>
     <string name="devicesFirstMatesChecking">正在檢查…</string>
-    <string name="devicesFirstMatesLineOwn">大副：</string>
     <string name="devicesFirstMatesLineOwnNamed">%1$s 上的大副</string>
     <string name="devicesFirstMatesManage">管理大副</string>
     <string name="devicesFirstMatesMenu">你的大副</string>
@@ -1962,13 +1961,10 @@
     <string name="devicesRemoteBack">%1$s 已恢復連絡</string>
     <string name="devicesRemoteChangesOff">暫時無法變更</string>
     <string name="devicesRemoteControlling">正在控制 %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· 正在補上錯過的變更</string>
-    <string name="devicesRemoteLineControlling">控制大副：</string>
-    <string name="devicesRemoteLineLive">· 即時</string>
+    <string name="devicesRemoteLineCatchingUp">· 正在追上</string>
     <string name="devicesRemoteLineOutOfReach">連絡不上</string>
     <string name="devicesRemoteLineOutOfReachSince">連絡不上 · 自</string>
     <string name="devicesRemoteLineReadOnly">· 唯讀</string>
-    <string name="devicesRemoteLineReadingAgain">· 正在追上，重新讀取全部內容</string>
     <string name="devicesRemoteOutOfReach">%1$s 連絡不上</string>
     <string name="devicesRestart">重新啟動 Infinitary</string>
     <string name="devicesRestartBusy">%1$s 正在更新、搬移或移除。</string>
@@ -7939,7 +7935,7 @@
     <string name="viewSignInAnotherUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。</string>
     <string name="viewWorkAppPlace">這台電腦無法為 %1$s 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。</string>
     <string name="viewWorkBackgroundOff">這台電腦無法為 %1$s 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。</string>
-    <string name="viewWorkFolded">這台電腦的工作：查看原因</string>
+    <string name="viewWorkFolded">這裡不接新工作</string>
     <string name="viewWorkLocalNetwork">這台電腦在背景為 %1$s 執行的工作還沒有連上它：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。</string>
     <string name="viewWorkNewerWork">這台電腦無法為 %1$s 執行工作：這裡的工作由較新版本的 Infinitary 儲存。請安裝那個較新的 Infinitary 以繼續。</string>
     <string name="viewWorkNoBackground">這台電腦無法為 %1$s 執行工作：它沒有辦法在背景執行 Infinitary。</string>

@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "応答しています";
 "devicesFirstMatesCannotControl" = "操作できません";
 "devicesFirstMatesChecking" = "確認中…";
-"devicesFirstMatesLineOwn" = "一等航海士：";
 "devicesFirstMatesLineOwnNamed" = "%1$@ の一等航海士";
 "devicesFirstMatesManage" = "一等航海士を管理";
 "devicesFirstMatesMenu" = "一等航海士の一覧";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ と連絡がつきました";
 "devicesRemoteChangesOff" = "変更できません";
 "devicesRemoteControlling" = "%1$@ を操作中";
-"devicesRemoteLineCatchingUp" = "· 見逃した変更を取り込み中";
-"devicesRemoteLineControlling" = "一等航海士を操作中：";
-"devicesRemoteLineLive" = "· 最新";
+"devicesRemoteLineCatchingUp" = "· 追いつき中";
 "devicesRemoteLineOutOfReach" = "と連絡がつきません";
 "devicesRemoteLineOutOfReachSince" = "と連絡がつきません · 最終";
 "devicesRemoteLineReadOnly" = "· 閲覧のみ";
-"devicesRemoteLineReadingAgain" = "· 追いつき中、すべてを読み直しています";
 "devicesRemoteOutOfReach" = "%1$@ と連絡がつきません";
 "devicesRestart" = "Infinitary を再起動";
 "devicesRestartBusy" = "%1$@ は今、アップデート、移動、または削除の途中です。";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "ここから別のコンピューターの Google アカウントを切り替えるには、%1$@ の Infinitary をアップデートしてください。";
 "viewWorkAppPlace" = "このコンピューターは %1$@ の作業を実行できません。Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。アプリケーションフォルダーに移動し、そこから開いてから再試行してください。";
 "viewWorkBackgroundOff" = "このコンピューターは %1$@ の作業を実行できません。Infinitary はバックグラウンドでの実行を許可されていません。Mac では システム設定 › 一般 › ログイン項目 でオンにしてから再試行してください。";
-"viewWorkFolded" = "このコンピューターの作業: 理由を見る";
+"viewWorkFolded" = "ここでは新しい作業を受けません";
 "viewWorkLocalNetwork" = "このコンピューターが %1$@ のためにバックグラウンドで実行している作業が届いていません。macOS が Infinitary にローカルネットワークの使用を許可していません。システム設定 › プライバシーとセキュリティ › ローカルネットワーク で許可してから再試行してください。";
 "viewWorkNewerWork" = "このコンピューターは %1$@ の作業を実行できません。ここの作業は新しいバージョンの Infinitary が保存しました。続けるには、その新しい Infinitary をインストールしてください。";
 "viewWorkNoBackground" = "このコンピューターは %1$@ の作業を実行できません。Infinitary をバックグラウンドで実行する方法がありません。";

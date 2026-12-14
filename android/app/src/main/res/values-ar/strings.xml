@@ -2082,7 +2082,6 @@
     <string name="devicesFirstMatesAnswers">يستجيب الآن</string>
     <string name="devicesFirstMatesCannotControl">لا يمكنه التحكم فيه</string>
     <string name="devicesFirstMatesChecking">جارٍ التحقق…</string>
-    <string name="devicesFirstMatesLineOwn">نائب القبطان على</string>
     <string name="devicesFirstMatesLineOwnNamed">نائب القبطان على %1$s</string>
     <string name="devicesFirstMatesManage">إدارة نواب القبطان</string>
     <string name="devicesFirstMatesMenu">نواب القبطان لديك</string>
@@ -2337,13 +2336,10 @@
     <string name="devicesRemoteBack">عاد %1$s</string>
     <string name="devicesRemoteChangesOff">التغييرات متوقفة</string>
     <string name="devicesRemoteControlling">التحكم في %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· يلحق بما فاته</string>
-    <string name="devicesRemoteLineControlling">التحكم في نائب القبطان على</string>
-    <string name="devicesRemoteLineLive">· مباشر</string>
+    <string name="devicesRemoteLineCatchingUp">· يلحق</string>
     <string name="devicesRemoteLineOutOfReach">خارج المتناول</string>
     <string name="devicesRemoteLineOutOfReachSince">خارج المتناول · منذ</string>
     <string name="devicesRemoteLineReadOnly">· للقراءة فقط</string>
-    <string name="devicesRemoteLineReadingAgain">· يلحق، ويقرأ كل شيء من جديد</string>
     <string name="devicesRemoteOutOfReach">%1$s خارج المتناول</string>
     <string name="devicesRestart">إعادة تشغيل Infinitary</string>
     <string name="devicesRestartBusy">يجري الآن تحديث %1$s أو نقله أو إزالته.</string>
@@ -9214,7 +9210,7 @@
     <string name="viewSignInAnotherUpdateThere">حدّث Infinitary على %1$s لتبديل حساب Google على حاسوب آخر من هنا.</string>
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
-    <string name="viewWorkFolded">عمل هذا الحاسوب: اعرف السبب</string>
+    <string name="viewWorkFolded">لا عمل جديد هنا</string>
     <string name="viewWorkLocalNetwork">العمل الذي يشغّله هذا الحاسوب لـ%1$s في الخلفية لم يصل إليه: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.</string>
     <string name="viewWorkNewerWork">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: حفظ إصدار أحدث من Infinitary العمل هنا. ثبّت ذلك الإصدار الأحدث من Infinitary للمتابعة.</string>
     <string name="viewWorkNoBackground">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: لا توجد لديه طريقة لتشغيل Infinitary في الخلفية.</string>

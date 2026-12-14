@@ -1942,7 +1942,6 @@
     <string name="devicesFirstMatesAnswers">Сейчас отвечает</string>
     <string name="devicesFirstMatesCannotControl">Не может управлять</string>
     <string name="devicesFirstMatesChecking">Проверка…</string>
-    <string name="devicesFirstMatesLineOwn">Ваш старпом на компьютере</string>
     <string name="devicesFirstMatesLineOwnNamed">Ваш старпом на компьютере %1$s</string>
     <string name="devicesFirstMatesManage">Управлять старпомами</string>
     <string name="devicesFirstMatesMenu">Ваши старпомы</string>
@@ -2187,13 +2186,10 @@
     <string name="devicesRemoteBack">Компьютер %1$s снова на связи</string>
     <string name="devicesRemoteChangesOff">Изменения отключены</string>
     <string name="devicesRemoteControlling">Управление компьютером %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· загружает пропущенное</string>
-    <string name="devicesRemoteLineControlling">Управление старпомом на компьютере</string>
-    <string name="devicesRemoteLineLive">· на связи</string>
+    <string name="devicesRemoteLineCatchingUp">· загружает изменения</string>
     <string name="devicesRemoteLineOutOfReach">вне досягаемости</string>
     <string name="devicesRemoteLineOutOfReachSince">вне досягаемости · с</string>
     <string name="devicesRemoteLineReadOnly">· только чтение</string>
-    <string name="devicesRemoteLineReadingAgain">· загружает всё заново</string>
     <string name="devicesRemoteOutOfReach">Компьютер %1$s вне досягаемости</string>
     <string name="devicesRestart">Перезапустить Infinitary</string>
     <string name="devicesRestartBusy">Компьютер %1$s сейчас обновляется, переносится или удаляется.</string>
@@ -8704,7 +8700,7 @@
     <string name="viewSignInAnotherUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы отсюда менять аккаунт Google другого компьютера.</string>
     <string name="viewWorkAppPlace">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.</string>
     <string name="viewWorkBackgroundOff">Этот компьютер не может выполнять работу для компьютера %1$s: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.</string>
-    <string name="viewWorkFolded">Работа этого компьютера: узнать почему</string>
+    <string name="viewWorkFolded">Новая работа здесь не принимается</string>
     <string name="viewWorkLocalNetwork">Работа, которую этот компьютер выполняет в фоновом режиме для компьютера %1$s, не связалась с ним: macOS не разрешила Infinitary использовать вашу локальную сеть. Разрешите это в Системных настройках › Конфиденциальность и безопасность › Локальная сеть, затем попробуйте снова.</string>
     <string name="viewWorkNewerWork">Этот компьютер не может выполнять работу для компьютера %1$s: более новая версия Infinitary сохранила здесь свою работу. Установите эту более новую версию Infinitary, чтобы продолжить.</string>
     <string name="viewWorkNoBackground">Этот компьютер не может выполнять работу для компьютера %1$s: на нём нельзя запустить Infinitary в фоновом режиме.</string>

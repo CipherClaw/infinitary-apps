@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Antwortet gerade";
 "devicesFirstMatesCannotControl" = "Kann ihn nicht steuern";
 "devicesFirstMatesChecking" = "Wird geprüft…";
-"devicesFirstMatesLineOwn" = "Dein erster Offizier auf";
 "devicesFirstMatesLineOwnNamed" = "Dein erster Offizier auf %1$@";
 "devicesFirstMatesManage" = "Erste Offiziere verwalten";
 "devicesFirstMatesMenu" = "Deine ersten Offiziere";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ ist wieder da";
 "devicesRemoteChangesOff" = "Änderungen sind aus";
 "devicesRemoteControlling" = "%1$@ wird gesteuert";
-"devicesRemoteLineCatchingUp" = "· holt Verpasstes nach";
-"devicesRemoteLineControlling" = "Du steuerst deinen ersten Offizier auf";
-"devicesRemoteLineLive" = "· live";
+"devicesRemoteLineCatchingUp" = "· holt auf";
 "devicesRemoteLineOutOfReach" = "ist außer Reichweite";
 "devicesRemoteLineOutOfReachSince" = "ist außer Reichweite · seit";
 "devicesRemoteLineReadOnly" = "· nur lesen";
-"devicesRemoteLineReadingAgain" = "· holt auf, liest alles neu";
 "devicesRemoteOutOfReach" = "%1$@ ist außer Reichweite";
 "devicesRestart" = "Infinitary neu starten";
 "devicesRestartBusy" = "%1$@ wird gerade aktualisiert, verschoben oder entfernt.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Aktualisiere Infinitary auf %1$@, um von hier aus das Google-Konto eines anderen Computers zu wechseln.";
 "viewWorkAppPlace" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.";
 "viewWorkBackgroundOff" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.";
-"viewWorkFolded" = "Arbeit dieses Computers: Grund ansehen";
+"viewWorkFolded" = "Hier keine neue Arbeit";
 "viewWorkLocalNetwork" = "Die Arbeit, die dieser Computer für %1$@ im Hintergrund ausführt, kommt dort nicht an: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk und versuche es dann erneut.";
 "viewWorkNewerWork" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Eine neuere Infinitary-Version hat die Arbeit hier gespeichert. Installiere diese neuere Infinitary-Version, um weiterzumachen.";
 "viewWorkNoBackground" = "Dieser Computer kann keine Arbeit für %1$@ ausführen: Er kann Infinitary nicht im Hintergrund ausführen.";

@@ -48,7 +48,7 @@
   "viewSignInAnotherUpdateThere": "請先更新 {mac} 上的 Infinitary，才能從這裡切換其他電腦的 Google 帳號。",
   "viewWorkAppPlace": "這台電腦無法為 {home} 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。",
   "viewWorkBackgroundOff": "這台電腦無法為 {home} 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。",
-  "viewWorkFolded": "這台電腦的工作：查看原因",
+  "viewWorkFolded": "這裡不接新工作",
   "viewWorkLocalNetwork": "這台電腦在背景為 {home} 執行的工作還沒有連上它：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。",
   "viewWorkNewerWork": "這台電腦無法為 {home} 執行工作：這裡的工作由較新版本的 Infinitary 儲存。請安裝那個較新的 Infinitary 以繼續。",
   "viewWorkNoBackground": "這台電腦無法為 {home} 執行工作：它沒有辦法在背景執行 Infinitary。",

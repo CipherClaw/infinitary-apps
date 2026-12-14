@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Infinitary が、そこから一等航海士を操作するかどうかを 1 回
 ## 別のコンピューターから一等航海士を操作する {#control-your-first-mate-from-another-computer}
 
 コンピューターが参加すると、そこで Infinitary を開けば一等航海士が表示されます。
-ウインドウの上部には「一等航海士を操作中：」と、そのコンピューターの名前が表示されます。
+ウインドウの上部には、点の後にそのコンピューターの名前が表示されます。点にポインタを置くか、Tab で点に移動すると、そのコンピューターを操作中であることが表示されます。
 カード、タスク、会話は、一等航海士がいるコンピューターに残ります。
 
 外観、キーボード、パネルの設定は、コンピューターごとに別々に保たれます。

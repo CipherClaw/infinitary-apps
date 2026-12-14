@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/#the-computer-where-your-
 ### Contrôle {#controlling}
 
 Ce que fait un autre ordinateur que vous avez ajouté quand Infinitary y est ouvert : il affiche votre second depuis l’ordinateur où il vit.
-Le haut de sa fenêtre indique « Contrôle de votre second sur » suivi du nom de cet ordinateur.
+Le haut de sa fenêtre affiche le nom de cet ordinateur après un point ; laissez le pointeur sur le point, ou atteignez-le avec Tab, pour lire « Contrôle de » suivi de ce nom.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Copie de votre second {#copy-of-your-first-mate}

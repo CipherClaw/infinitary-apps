@@ -249,11 +249,12 @@ export function sinceWhen(at: number, now: number): string {
 }
 
 /**
- * The top line's parts: the dot, the words before the name, the name, what
- * follows it - "· live", "· catching up on what was missed", "· catching
- * up, reading everything again", "· read only" while the Firstmates are too
+ * The top line's parts: the dot, the name, what follows it while this
+ * window is not simply live - "· catching up" while missed changes arrive
+ * or it reads everything again, "· read only" while the Firstmates are too
  * far apart, or "is out of reach · since" - and the time, in mono, that
- * names the day when it was not today.
+ * names the day when it was not today. Live says nothing more than its `ok`
+ * dot, whose words say this window controls that computer.
  */
 export function topLine(
   mac: ViewMac,
@@ -261,7 +262,6 @@ export function topLine(
   now: number = Date.now(),
 ): {
   tone: "ok" | "warn" | "ring";
-  lead: string;
   name: string;
   tail: string | null;
   when: string | null;
@@ -271,7 +271,6 @@ export function topLine(
   if (freshness === "out-of-reach" && mac.controlOff)
     return {
       tone: "warn",
-      lead: "",
       name: mac.name,
       tail: m.viewLineControlOff(),
       when: null,
@@ -280,7 +279,6 @@ export function topLine(
   if (freshness === "out-of-reach")
     return {
       tone: "warn",
-      lead: "",
       name: mac.name,
       tail:
         mac.heardAt === null
@@ -291,17 +289,12 @@ export function topLine(
     };
   const tail =
     freshness === "catching-up"
-      ? catchUp === "reload"
-        ? m.devicesRemoteLineReadingAgain()
-        : m.devicesRemoteLineCatchingUp()
+      ? m.devicesRemoteLineCatchingUp()
       : mac.readOnly
         ? m.devicesRemoteLineReadOnly()
-        : freshness === "live"
-          ? m.devicesRemoteLineLive()
-          : null;
+        : null;
   return {
     tone: freshness === "live" ? (mac.readOnly ? "warn" : "ok") : "ring",
-    lead: m.devicesRemoteLineControlling(),
     name: mac.name,
     tail,
     when: null,

@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "يستجيب الآن";
 "devicesFirstMatesCannotControl" = "لا يمكنه التحكم فيه";
 "devicesFirstMatesChecking" = "جارٍ التحقق…";
-"devicesFirstMatesLineOwn" = "نائب القبطان على";
 "devicesFirstMatesLineOwnNamed" = "نائب القبطان على %1$@";
 "devicesFirstMatesManage" = "إدارة نواب القبطان";
 "devicesFirstMatesMenu" = "نواب القبطان لديك";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "عاد %1$@";
 "devicesRemoteChangesOff" = "التغييرات متوقفة";
 "devicesRemoteControlling" = "التحكم في %1$@";
-"devicesRemoteLineCatchingUp" = "· يلحق بما فاته";
-"devicesRemoteLineControlling" = "التحكم في نائب القبطان على";
-"devicesRemoteLineLive" = "· مباشر";
+"devicesRemoteLineCatchingUp" = "· يلحق";
 "devicesRemoteLineOutOfReach" = "خارج المتناول";
 "devicesRemoteLineOutOfReachSince" = "خارج المتناول · منذ";
 "devicesRemoteLineReadOnly" = "· للقراءة فقط";
-"devicesRemoteLineReadingAgain" = "· يلحق، ويقرأ كل شيء من جديد";
 "devicesRemoteOutOfReach" = "%1$@ خارج المتناول";
 "devicesRestart" = "إعادة تشغيل Infinitary";
 "devicesRestartBusy" = "يجري الآن تحديث %1$@ أو نقله أو إزالته.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "حدّث Infinitary على %1$@ لتبديل حساب Google على حاسوب آخر من هنا.";
 "viewWorkAppPlace" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.";
 "viewWorkBackgroundOff" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.";
-"viewWorkFolded" = "عمل هذا الحاسوب: اعرف السبب";
+"viewWorkFolded" = "لا عمل جديد هنا";
 "viewWorkLocalNetwork" = "العمل الذي يشغّله هذا الحاسوب لـ%1$@ في الخلفية لم يصل إليه: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.";
 "viewWorkNewerWork" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: حفظ إصدار أحدث من Infinitary العمل هنا. ثبّت ذلك الإصدار الأحدث من Infinitary للمتابعة.";
 "viewWorkNoBackground" = "لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$@: لا توجد لديه طريقة لتشغيل Infinitary في الخلفية.";

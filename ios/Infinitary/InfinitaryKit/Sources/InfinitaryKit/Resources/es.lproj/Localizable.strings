@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Responde ahora";
 "devicesFirstMatesCannotControl" = "No puede controlarlo";
 "devicesFirstMatesChecking" = "Comprobando…";
-"devicesFirstMatesLineOwn" = "Tu primer oficial en";
 "devicesFirstMatesLineOwnNamed" = "Tu primer oficial en %1$@";
 "devicesFirstMatesManage" = "Gestionar primeros oficiales";
 "devicesFirstMatesMenu" = "Tus primeros oficiales";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ volvió";
 "devicesRemoteChangesOff" = "Los cambios están desactivados";
 "devicesRemoteControlling" = "Controlando %1$@";
-"devicesRemoteLineCatchingUp" = "· poniéndose al día con lo que se perdió";
-"devicesRemoteLineControlling" = "Controlando tu primer oficial en";
-"devicesRemoteLineLive" = "· en vivo";
+"devicesRemoteLineCatchingUp" = "· poniéndose al día";
 "devicesRemoteLineOutOfReach" = "está fuera de alcance";
 "devicesRemoteLineOutOfReachSince" = "está fuera de alcance · desde";
 "devicesRemoteLineReadOnly" = "· solo lectura";
-"devicesRemoteLineReadingAgain" = "· poniéndose al día, leyendo todo de nuevo";
 "devicesRemoteOutOfReach" = "%1$@ está fuera de alcance";
 "devicesRestart" = "Reiniciar Infinitary";
 "devicesRestartBusy" = "%1$@ se está actualizando, moviendo o quitando ahora.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Actualiza Infinitary en %1$@ para cambiar desde aquí la cuenta de Google de otra computadora.";
 "viewWorkAppPlace" = "Esta computadora no puede hacer trabajo para %1$@: Infinitary se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo a Aplicaciones, ábrelo desde allí y vuelve a intentarlo.";
 "viewWorkBackgroundOff" = "Esta computadora no puede hacer trabajo para %1$@: Infinitary no tiene permiso para funcionar en segundo plano. En una Mac, actívalo en Configuración del Sistema › General › Ítems de inicio y vuelve a intentarlo.";
-"viewWorkFolded" = "Trabajo de esta computadora: ver por qué";
+"viewWorkFolded" = "Sin trabajo nuevo aquí";
 "viewWorkLocalNetwork" = "El trabajo que esta computadora ejecuta en segundo plano para %1$@ no ha llegado: macOS no ha dejado que Infinitary use tu red local. Permítelo en Configuración del Sistema › Privacidad y seguridad › Red local y vuelve a intentarlo.";
 "viewWorkNewerWork" = "Esta computadora no puede hacer trabajo para %1$@: una versión más nueva de Infinitary guardó su trabajo aquí. Instala esa versión más nueva de Infinitary para continuar.";
 "viewWorkNoBackground" = "Esta computadora no puede hacer trabajo para %1$@: no tiene forma de ejecutar Infinitary en segundo plano.";

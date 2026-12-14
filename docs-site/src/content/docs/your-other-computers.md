@@ -63,7 +63,7 @@ You can also join from the other computer: on its first launch, choose **Join by
 ## Control your first mate from another computer
 
 Once a computer has joined, opening Infinitary there shows your first mate.
-The top of the window reads "Controlling your first mate on" and that computer's name.
+The top of the window shows that computer's name after a dot; rest on the dot, or reach it with Tab, to read "Controlling" and that name.
 Your cards, tasks and conversation stay on the computer where your first mate lives.
 
 Each computer keeps its own Appearance, Keyboard and Panels.

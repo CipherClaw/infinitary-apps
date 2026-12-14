@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Сейчас отвечает";
 "devicesFirstMatesCannotControl" = "Не может управлять";
 "devicesFirstMatesChecking" = "Проверка…";
-"devicesFirstMatesLineOwn" = "Ваш старпом на компьютере";
 "devicesFirstMatesLineOwnNamed" = "Ваш старпом на компьютере %1$@";
 "devicesFirstMatesManage" = "Управлять старпомами";
 "devicesFirstMatesMenu" = "Ваши старпомы";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "Компьютер %1$@ снова на связи";
 "devicesRemoteChangesOff" = "Изменения отключены";
 "devicesRemoteControlling" = "Управление компьютером %1$@";
-"devicesRemoteLineCatchingUp" = "· загружает пропущенное";
-"devicesRemoteLineControlling" = "Управление старпомом на компьютере";
-"devicesRemoteLineLive" = "· на связи";
+"devicesRemoteLineCatchingUp" = "· загружает изменения";
 "devicesRemoteLineOutOfReach" = "вне досягаемости";
 "devicesRemoteLineOutOfReachSince" = "вне досягаемости · с";
 "devicesRemoteLineReadOnly" = "· только чтение";
-"devicesRemoteLineReadingAgain" = "· загружает всё заново";
 "devicesRemoteOutOfReach" = "Компьютер %1$@ вне досягаемости";
 "devicesRestart" = "Перезапустить Infinitary";
 "devicesRestartBusy" = "Компьютер %1$@ сейчас обновляется, переносится или удаляется.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы отсюда менять аккаунт Google другого компьютера.";
 "viewWorkAppPlace" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary открывается из образа диска или из папки загрузки. Переместите приложение в «Программы», откройте его оттуда и попробуйте снова.";
 "viewWorkBackgroundOff" = "Этот компьютер не может выполнять работу для компьютера %1$@: Infinitary не разрешено работать в фоновом режиме. На Mac включите это в Системных настройках › Основные › Объекты входа, затем попробуйте снова.";
-"viewWorkFolded" = "Работа этого компьютера: узнать почему";
+"viewWorkFolded" = "Новая работа здесь не принимается";
 "viewWorkLocalNetwork" = "Работа, которую этот компьютер выполняет в фоновом режиме для компьютера %1$@, не связалась с ним: macOS не разрешила Infinitary использовать вашу локальную сеть. Разрешите это в Системных настройках › Конфиденциальность и безопасность › Локальная сеть, затем попробуйте снова.";
 "viewWorkNewerWork" = "Этот компьютер не может выполнять работу для компьютера %1$@: более новая версия Infinitary сохранила здесь свою работу. Установите эту более новую версию Infinitary, чтобы продолжить.";
 "viewWorkNoBackground" = "Этот компьютер не может выполнять работу для компьютера %1$@: на нём нельзя запустить Infinitary в фоновом режиме.";

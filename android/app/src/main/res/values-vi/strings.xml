@@ -1732,7 +1732,6 @@
     <string name="devicesFirstMatesAnswers">Đang phản hồi</string>
     <string name="devicesFirstMatesCannotControl">Không thể điều khiển</string>
     <string name="devicesFirstMatesChecking">Đang kiểm tra…</string>
-    <string name="devicesFirstMatesLineOwn">Thuyền phó của bạn trên</string>
     <string name="devicesFirstMatesLineOwnNamed">Thuyền phó của bạn trên %1$s</string>
     <string name="devicesFirstMatesManage">Quản lý thuyền phó</string>
     <string name="devicesFirstMatesMenu">Các thuyền phó của bạn</string>
@@ -1962,13 +1961,10 @@
     <string name="devicesRemoteBack">%1$s đã trở lại</string>
     <string name="devicesRemoteChangesOff">Đã tắt thay đổi</string>
     <string name="devicesRemoteControlling">Đang điều khiển %1$s</string>
-    <string name="devicesRemoteLineCatchingUp">· đang cập nhật phần đã lỡ</string>
-    <string name="devicesRemoteLineControlling">Đang điều khiển thuyền phó của bạn trên</string>
-    <string name="devicesRemoteLineLive">· trực tiếp</string>
+    <string name="devicesRemoteLineCatchingUp">· đang cập nhật</string>
     <string name="devicesRemoteLineOutOfReach">đang ngoài tầm với</string>
     <string name="devicesRemoteLineOutOfReachSince">đang ngoài tầm với · từ</string>
     <string name="devicesRemoteLineReadOnly">· chỉ đọc</string>
-    <string name="devicesRemoteLineReadingAgain">· đang cập nhật, đọc lại toàn bộ</string>
     <string name="devicesRemoteOutOfReach">%1$s đang ngoài tầm với</string>
     <string name="devicesRestart">Khởi động lại Infinitary</string>
     <string name="devicesRestartBusy">%1$s hiện đang được cập nhật, di chuyển hoặc gỡ bỏ.</string>
@@ -7939,7 +7935,7 @@
     <string name="viewSignInAnotherUpdateThere">Cập nhật Infinitary trên %1$s để đổi tài khoản Google của máy tính khác từ đây.</string>
     <string name="viewWorkAppPlace">Máy tính này không thể chạy công việc cho %1$s: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.</string>
     <string name="viewWorkBackgroundOff">Máy tính này không thể chạy công việc cho %1$s: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.</string>
-    <string name="viewWorkFolded">Công việc của máy tính này: xem lý do</string>
+    <string name="viewWorkFolded">Không nhận việc mới ở đây</string>
     <string name="viewWorkLocalNetwork">Công việc mà máy tính này chạy ở chế độ nền cho %1$s chưa liên lạc được với máy đó: macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật › Mạng cục bộ, rồi thử lại.</string>
     <string name="viewWorkNewerWork">Máy tính này không thể chạy công việc cho %1$s: một bản Infinitary mới hơn đã lưu công việc ở đây. Hãy cài bản Infinitary mới hơn đó để tiếp tục.</string>
     <string name="viewWorkNoBackground">Máy tính này không thể chạy công việc cho %1$s: máy không có cách để chạy Infinitary ở chế độ nền.</string>

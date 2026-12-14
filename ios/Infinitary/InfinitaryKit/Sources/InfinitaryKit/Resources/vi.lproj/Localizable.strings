@@ -1519,7 +1519,6 @@
 "devicesFirstMatesAnswers" = "Đang phản hồi";
 "devicesFirstMatesCannotControl" = "Không thể điều khiển";
 "devicesFirstMatesChecking" = "Đang kiểm tra…";
-"devicesFirstMatesLineOwn" = "Thuyền phó của bạn trên";
 "devicesFirstMatesLineOwnNamed" = "Thuyền phó của bạn trên %1$@";
 "devicesFirstMatesManage" = "Quản lý thuyền phó";
 "devicesFirstMatesMenu" = "Các thuyền phó của bạn";
@@ -1734,13 +1733,10 @@
 "devicesRemoteBack" = "%1$@ đã trở lại";
 "devicesRemoteChangesOff" = "Đã tắt thay đổi";
 "devicesRemoteControlling" = "Đang điều khiển %1$@";
-"devicesRemoteLineCatchingUp" = "· đang cập nhật phần đã lỡ";
-"devicesRemoteLineControlling" = "Đang điều khiển thuyền phó của bạn trên";
-"devicesRemoteLineLive" = "· trực tiếp";
+"devicesRemoteLineCatchingUp" = "· đang cập nhật";
 "devicesRemoteLineOutOfReach" = "đang ngoài tầm với";
 "devicesRemoteLineOutOfReachSince" = "đang ngoài tầm với · từ";
 "devicesRemoteLineReadOnly" = "· chỉ đọc";
-"devicesRemoteLineReadingAgain" = "· đang cập nhật, đọc lại toàn bộ";
 "devicesRemoteOutOfReach" = "%1$@ đang ngoài tầm với";
 "devicesRestart" = "Khởi động lại Infinitary";
 "devicesRestartBusy" = "%1$@ hiện đang được cập nhật, di chuyển hoặc gỡ bỏ.";
@@ -7171,7 +7167,7 @@
 "viewSignInAnotherUpdateThere" = "Cập nhật Infinitary trên %1$@ để đổi tài khoản Google của máy tính khác từ đây.";
 "viewWorkAppPlace" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary đang mở từ tệp ảnh đĩa hoặc thư mục tải về. Hãy chuyển ứng dụng vào Ứng dụng (Applications), mở từ đó rồi thử lại.";
 "viewWorkBackgroundOff" = "Máy tính này không thể chạy công việc cho %1$@: Infinitary chưa được phép chạy nền. Trên máy Mac, hãy bật trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập, rồi thử lại.";
-"viewWorkFolded" = "Công việc của máy tính này: xem lý do";
+"viewWorkFolded" = "Không nhận việc mới ở đây";
 "viewWorkLocalNetwork" = "Công việc mà máy tính này chạy ở chế độ nền cho %1$@ chưa liên lạc được với máy đó: macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, rồi thử lại.";
 "viewWorkNewerWork" = "Máy tính này không thể chạy công việc cho %1$@: một bản Infinitary mới hơn đã lưu công việc ở đây. Hãy cài bản Infinitary mới hơn đó để tiếp tục.";
 "viewWorkNoBackground" = "Máy tính này không thể chạy công việc cho %1$@: máy không có cách để chạy Infinitary ở chế độ nền.";
