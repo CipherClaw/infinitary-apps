@@ -1,5 +1,7 @@
 import {
+  HOME_ARRIVE_PHASES,
   HOME_MOVE_STEPS,
+  type HomeArriveStep,
   type HomeMoveStep,
   type HomeMoveStepId,
   type HomeMoveSteps,
@@ -56,8 +58,8 @@ function ratio(done: number | undefined, total: number | undefined): number {
  * never goes down, even when a step's own total grows, such as a started
  * task that turns up while the tasks move, or when a wait says a step again
  * with the count it had before orders still on their way answered. The
- * start fills only once the first mate runs there, so the share reaches
- * the whole only then.
+ * start fills by the destination's arrive short of full, and whole only
+ * once the first mate runs there, so the share reaches the whole only then.
  */
 export class MoveSteps {
   private readonly steps: HomeMoveStep[];
@@ -192,6 +194,32 @@ export class MoveSteps {
       (this.samples[1] as { at: number }).at <= now - RATE_WINDOW_MS
     )
       this.samples.shift();
+  }
+
+  /**
+   * Where the destination's arrive stands, as it answered
+   * (`home-move-arrive-steps`): each of its steps fills a quarter of the
+   * start by its own count, short of full, since the start ends only once
+   * the first mate runs there. An answer after the start ended, or after the
+   * move failed, says nothing.
+   */
+  arriving(answer: HomeArriveStep): void {
+    const start = this.step("start");
+    if (this.at !== HOME_MOVE_STEPS.indexOf("start")) return;
+    if (start.state === "done" || start.state === "failed") return;
+    start.phase = answer.phase;
+    if (answer.done !== undefined) start.done = answer.done;
+    else delete start.done;
+    if (answer.total !== undefined) start.total = answer.total;
+    else delete start.total;
+    // A clone's count names the project being cloned, so the ones before it are the ones done.
+    const done =
+      answer.phase === "clone" && answer.done !== undefined
+        ? Math.max(0, answer.done - 1)
+        : answer.done;
+    const part = answer.phase === "starting" ? 0 : ratio(done, answer.total);
+    const index = HOME_ARRIVE_PHASES.indexOf(answer.phase);
+    this.fill("start", Math.min(SHORT_OF_FULL, (index + part) / HOME_ARRIVE_PHASES.length));
   }
 
   /** The running step waits for the destination, or carries on once it is back. */

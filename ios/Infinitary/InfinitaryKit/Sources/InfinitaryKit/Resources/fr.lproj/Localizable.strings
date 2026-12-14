@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ h %2$@ min";
 "devicesMoveSpanMinutes" = "%1$@ min";
 "devicesMoveSpanSeconds" = "%1$@ s";
+"devicesMoveStepChecked" = "%1$@ sur %2$@ fichiers vérifiés";
+"devicesMoveStepCloning" = "clonage du projet %1$@ sur %2$@";
 "devicesMoveStepCopied" = "%1$@ sur %2$@";
 "devicesMoveStepCopy" = "Copier la fiche";
 "devicesMoveStepLast" = "Dernière copie";
 "devicesMoveStepLastNext" = "votre second se met en pause à partir d’ici";
+"devicesMoveStepLaunching" = "démarrage de votre second là-bas";
 "devicesMoveStepList" = "Lister les fichiers de la fiche";
 "devicesMoveStepListed" = "%1$@ sur environ %2$@ fichiers";
 "devicesMoveStepMoved" = "%1$@ sur %2$@ déplacées";
+"devicesMoveStepPlaced" = "%1$@ sur %2$@ fichiers en place";
 "devicesMoveStepProjects" = "Préparer et envoyer les projets";
 "devicesMoveStepRate" = "%1$@ par minute";
 "devicesMoveStepRunning" = "en marche";

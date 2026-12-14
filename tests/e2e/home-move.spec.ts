@@ -48,7 +48,11 @@ import { pressKey } from "./windowKeys";
  *
  * Promised result: the move ends with the new home at number 2 holding the
  * old record, the old home's process ended and its window controlling the
- * new home, and the work computer in reach of the new home.
+ * new home, and the work computer in reach of the new home. While the work
+ * mode starts the first mate, the move panel's start row says so from its
+ * answer (INF-13037's approved plan, part move-start-steps: the start counts
+ * "files checked, the record put in place, project i of n cloned, then the
+ * first mate starting").
  * Data: a scratch home with one project repository with a second branch.
  * Completion signal: the window's Remote control reads in reach, and the
  * work mode reads in reach, both of the new home.
@@ -92,6 +96,14 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   });
   if (!joined.ok) throw new Error(joined.reason);
   let mini: Promise<LaunchedApp> | null = null;
+  let starting = () => {};
+  const startAsked = new Promise<void>((resolve) => {
+    starting = resolve;
+  });
+  let releaseStart = () => {};
+  const startHeld = new Promise<void>((resolve) => {
+    releaseStart = resolve;
+  });
   const started = startHelper({
     dataDir,
     say: () => {},
@@ -102,8 +114,11 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     homeFolder: join(miniRoot, "home"),
     // The destination reads a disk with a terabyte free, so its room never depends on the runner's own disk.
     homeMoveFree: () => 1024 ** 4,
-    // The first mate starts there as the app on that folder, at the address the work mode gave.
+    // The first mate starts there as the app on that folder, at the address the work mode gave,
+    // once the journey has read the move panel's start row while it starts.
     startHome: async () => {
+      starting();
+      await startHeld;
       mini = launchApp({
         userDataDir: dirname(dataDir),
         env: {
@@ -140,7 +155,26 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   const exited = new Promise<void>((resolve) => pro.app.process().once("exit", () => resolve()));
   await test.step("Move now: the old home stops and its process ends", async () => {
     await pressKey(ready.getByRole("button", { name: m.settingsDevicesMoveNow() }), "Enter");
-    await expect(ready.locator("[data-home-move-panel]")).toBeVisible();
+    const panel = ready.locator("[data-home-move-panel]");
+    await expect(panel).toBeVisible();
+    await startAsked;
+    // While Mac mini starts the first mate, the start's row says so from its own answer.
+    const start = panel.locator('li[data-step="start"]');
+    await expect(start).toHaveAttribute("data-state", "now");
+    await expect(start).toHaveAttribute("data-phase", "starting", { timeout: 30_000 });
+    await expect(start).toContainText(m.devicesMoveStepLaunching());
+    // Its segment shows what the destination counted: three of its four steps, no stripe.
+    const segment = panel.locator('[role="progressbar"] [data-step="start"]');
+    await expect(segment).not.toHaveAttribute("data-busy");
+    // The fill the panel set from the step's count, read as the page keeps it: 75% to 99.x%.
+    await expect(segment.locator("i")).toHaveAttribute("style", /width: (7[5-9]|[89]\d)(\.\d+)?%/);
+    expect(Number(await panel.getByRole("progressbar").getAttribute("aria-valuenow"))).toBeLessThan(
+      100,
+    );
+    await regionShot(panel, test.info().outputPath("home-move-starting.png"));
+    // The release note's hero picture pair (docs/release-notes.md, "Hero pictures").
+    await heroShot(pro.app, pro.page, { region: panel, name: "move-start-steps" });
+    releaseStart();
     await exited;
     expect(readHomeNumber(join(miniRoot, "devices"))).toBe(2);
     // The old home kept a window's grant to the new home, at its next number.

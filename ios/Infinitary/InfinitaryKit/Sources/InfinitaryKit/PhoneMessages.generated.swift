@@ -1746,14 +1746,18 @@ public enum PhoneMessages {
     public static func `devicesMoveSpanMinutes`(`minutes`: String) -> String { PhoneWords.format("devicesMoveSpanMinutes", [`minutes`]) }
     public static func `devicesMoveSpanSeconds`(`seconds`: String) -> String { PhoneWords.format("devicesMoveSpanSeconds", [`seconds`]) }
     public static func `devicesMoveStepAboutFiles`(`count`: Int) -> String { PhoneWords.format("devicesMoveStepAboutFiles", [`count`]) }
+    public static func `devicesMoveStepChecked`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepChecked", [`done`, `total`]) }
+    public static func `devicesMoveStepCloning`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepCloning", [`done`, `total`]) }
     public static func `devicesMoveStepCopied`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepCopied", [`done`, `total`]) }
     public static func `devicesMoveStepCopy`() -> String { PhoneWords.format("devicesMoveStepCopy", []) }
     public static func `devicesMoveStepFiles`(`count`: Int) -> String { PhoneWords.format("devicesMoveStepFiles", [`count`]) }
     public static func `devicesMoveStepLast`() -> String { PhoneWords.format("devicesMoveStepLast", []) }
     public static func `devicesMoveStepLastNext`() -> String { PhoneWords.format("devicesMoveStepLastNext", []) }
+    public static func `devicesMoveStepLaunching`() -> String { PhoneWords.format("devicesMoveStepLaunching", []) }
     public static func `devicesMoveStepList`() -> String { PhoneWords.format("devicesMoveStepList", []) }
     public static func `devicesMoveStepListed`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepListed", [`done`, `total`]) }
     public static func `devicesMoveStepMoved`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepMoved", [`done`, `total`]) }
+    public static func `devicesMoveStepPlaced`(`done`: String, `total`: String) -> String { PhoneWords.format("devicesMoveStepPlaced", [`done`, `total`]) }
     public static func `devicesMoveStepProjectCount`(`count`: Int) -> String { PhoneWords.format("devicesMoveStepProjectCount", [`count`]) }
     public static func `devicesMoveStepProjects`() -> String { PhoneWords.format("devicesMoveStepProjects", []) }
     public static func `devicesMoveStepRate`(`size`: String) -> String { PhoneWords.format("devicesMoveStepRate", [`size`]) }
@@ -9256,14 +9260,18 @@ extension PhoneWords {
         "devicesMoveSpanMinutes": ["minutes"],
         "devicesMoveSpanSeconds": ["seconds"],
         "devicesMoveStepAboutFiles": ["count"],
+        "devicesMoveStepChecked": ["done", "total"],
+        "devicesMoveStepCloning": ["done", "total"],
         "devicesMoveStepCopied": ["done", "total"],
         "devicesMoveStepCopy": [],
         "devicesMoveStepFiles": ["count"],
         "devicesMoveStepLast": [],
         "devicesMoveStepLastNext": [],
+        "devicesMoveStepLaunching": [],
         "devicesMoveStepList": [],
         "devicesMoveStepListed": ["done", "total"],
         "devicesMoveStepMoved": ["done", "total"],
+        "devicesMoveStepPlaced": ["done", "total"],
         "devicesMoveStepProjectCount": ["count"],
         "devicesMoveStepProjects": [],
         "devicesMoveStepRate": ["size"],

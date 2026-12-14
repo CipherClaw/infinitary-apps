@@ -121,3 +121,41 @@ describe("a move's steps", () => {
     expect(moveShare(steps.snapshot().steps)).toBe(1);
   });
 });
+
+// INF-13037's approved plan, part move-start-steps: the start's segment and
+// row count "files checked, the record put in place, project i of n cloned,
+// then the first mate starting".
+describe("a move's start on the destination", () => {
+  it("fills a quarter of the start for each step of the arrive by its own count, with that step's count on the row", () => {
+    const steps = new MoveSteps(() => 1_000, { projects: 3 });
+    steps.copied(GB, GB, true);
+    steps.begin("start");
+    const start = () => steps.snapshot().steps.at(-1);
+    steps.arriving({ phase: "check", done: 300_000, total: 1_200_000 });
+    expect(start()).toMatchObject({
+      phase: "check",
+      done: 300_000,
+      total: 1_200_000,
+      fill: 0.0625,
+    });
+    steps.arriving({ phase: "clone", done: 2, total: 3 });
+    // Two steps done, and project 2 of 3 being cloned, so 1 of 3 cloned: (2 + 1/3) / 4.
+    expect(start()?.fill).toBeCloseTo(7 / 12, 10);
+    expect(start()).toMatchObject({ phase: "clone", done: 2, total: 3 });
+    steps.arriving({ phase: "starting" });
+    // Three steps done: 3 / 4.
+    expect(start()).toMatchObject({ phase: "starting", fill: 0.75 });
+    expect(start()).not.toHaveProperty("done");
+    expect(start()).not.toHaveProperty("total");
+  });
+
+  it("says nothing of an answer before the start or once the move failed", () => {
+    const steps = new MoveSteps(() => 1_000, { projects: 1 });
+    steps.arriving({ phase: "starting" });
+    expect(steps.snapshot().steps.at(-1)).toMatchObject({ state: "next", fill: 0 });
+    steps.begin("start");
+    steps.failed();
+    steps.arriving({ phase: "starting" });
+    expect(steps.snapshot().steps.at(-1)).not.toHaveProperty("phase");
+  });
+});

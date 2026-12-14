@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ 時間 %2$@ 分";
 "devicesMoveSpanMinutes" = "%1$@ 分";
 "devicesMoveSpanSeconds" = "%1$@ 秒";
+"devicesMoveStepChecked" = "%2$@ 件中 %1$@ 件のファイルを確認済み";
+"devicesMoveStepCloning" = "プロジェクト %2$@ 件中 %1$@ 件目をクローンしています";
 "devicesMoveStepCopied" = "%2$@ 中 %1$@";
 "devicesMoveStepCopy" = "記録をコピーする";
 "devicesMoveStepLast" = "最後のコピー";
 "devicesMoveStepLastNext" = "ここから一等航海士は一時停止します";
+"devicesMoveStepLaunching" = "一等航海士を向こうで起動しています";
 "devicesMoveStepList" = "記録のファイルを一覧にする";
 "devicesMoveStepListed" = "約 %2$@ 件中 %1$@ 件のファイル";
 "devicesMoveStepMoved" = "%2$@ 件中 %1$@ 件移動済み";
+"devicesMoveStepPlaced" = "%2$@ 件中 %1$@ 件のファイルを配置済み";
 "devicesMoveStepProjects" = "プロジェクトをまとめて送る";
 "devicesMoveStepRate" = "毎分 %1$@";
 "devicesMoveStepRunning" = "動作中";

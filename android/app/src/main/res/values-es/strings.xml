@@ -2036,6 +2036,8 @@
         <item quantity="many">unos %1$s de archivos</item>
         <item quantity="other">unos %1$s archivos</item>
     </plurals>
+    <string name="devicesMoveStepChecked">%1$s de %2$s archivos comprobados</string>
+    <string name="devicesMoveStepCloning">clonando el proyecto %1$s de %2$s</string>
     <string name="devicesMoveStepCopied">%1$s de %2$s</string>
     <string name="devicesMoveStepCopy">Copiar el registro</string>
     <plurals name="devicesMoveStepFiles">
@@ -2045,9 +2047,11 @@
     </plurals>
     <string name="devicesMoveStepLast">Última copia</string>
     <string name="devicesMoveStepLastNext">tu primer oficial se pausa desde aquí</string>
+    <string name="devicesMoveStepLaunching">iniciando a tu primer oficial allí</string>
     <string name="devicesMoveStepList">Listar los archivos del registro</string>
     <string name="devicesMoveStepListed">%1$s de unos %2$s archivos</string>
     <string name="devicesMoveStepMoved">%1$s de %2$s movidas</string>
+    <string name="devicesMoveStepPlaced">%1$s de %2$s archivos en su sitio</string>
     <plurals name="devicesMoveStepProjectCount">
         <item quantity="one">%1$s proyecto</item>
         <item quantity="many">%1$s de proyectos</item>

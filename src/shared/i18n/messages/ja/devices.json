@@ -224,6 +224,8 @@
     "plural": "count",
     "other": "約 {count} 件のファイル"
   },
+  "devicesMoveStepChecked": "{total} 件中 {done} 件のファイルを確認済み",
+  "devicesMoveStepCloning": "プロジェクト {total} 件中 {done} 件目をクローンしています",
   "devicesMoveStepCopied": "{total} 中 {done}",
   "devicesMoveStepCopy": "記録をコピーする",
   "devicesMoveStepFiles": {
@@ -232,9 +234,11 @@
   },
   "devicesMoveStepLast": "最後のコピー",
   "devicesMoveStepLastNext": "ここから一等航海士は一時停止します",
+  "devicesMoveStepLaunching": "一等航海士を向こうで起動しています",
   "devicesMoveStepList": "記録のファイルを一覧にする",
   "devicesMoveStepListed": "約 {total} 件中 {done} 件のファイル",
   "devicesMoveStepMoved": "{total} 件中 {done} 件移動済み",
+  "devicesMoveStepPlaced": "{total} 件中 {done} 件のファイルを配置済み",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "other": "{count} 件のプロジェクト"

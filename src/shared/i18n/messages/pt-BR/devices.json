@@ -232,6 +232,8 @@
     "many": "cerca de {count} de arquivos",
     "other": "cerca de {count} arquivos"
   },
+  "devicesMoveStepChecked": "{done} de {total} arquivos verificados",
+  "devicesMoveStepCloning": "clonando o projeto {done} de {total}",
   "devicesMoveStepCopied": "{done} de {total}",
   "devicesMoveStepCopy": "Copiar o registro",
   "devicesMoveStepFiles": {
@@ -242,9 +244,11 @@
   },
   "devicesMoveStepLast": "Última cópia",
   "devicesMoveStepLastNext": "seu imediato pausa a partir daqui",
+  "devicesMoveStepLaunching": "iniciando seu imediato lá",
   "devicesMoveStepList": "Listar os arquivos do registro",
   "devicesMoveStepListed": "{done} de cerca de {total} arquivos",
   "devicesMoveStepMoved": "{done} de {total} movidas",
+  "devicesMoveStepPlaced": "{done} de {total} arquivos no lugar",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "one": "{count} projeto",

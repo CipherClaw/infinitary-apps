@@ -244,6 +244,8 @@
     "many": "نحو {count} ملفًا",
     "other": "نحو {count} ملف"
   },
+  "devicesMoveStepChecked": "فُحص {done} من {total} ملف",
+  "devicesMoveStepCloning": "يجري استنساخ المشروع {done} من {total}",
   "devicesMoveStepCopied": "{done} من {total}",
   "devicesMoveStepCopy": "نسخ السجل",
   "devicesMoveStepFiles": {
@@ -257,9 +259,11 @@
   },
   "devicesMoveStepLast": "النسخة الأخيرة",
   "devicesMoveStepLastNext": "من هنا يتوقف نائب القبطان مؤقتًا",
+  "devicesMoveStepLaunching": "يجري تشغيل نائب القبطان هناك",
   "devicesMoveStepList": "سرد ملفات السجل",
   "devicesMoveStepListed": "{done} من نحو {total} ملف",
   "devicesMoveStepMoved": "نُقل {done} من {total}",
+  "devicesMoveStepPlaced": "وُضع {done} من {total} ملف في مكانه",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "zero": "لا مشاريع",

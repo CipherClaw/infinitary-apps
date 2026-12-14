@@ -100,7 +100,24 @@ function stepDetail(step: HomeMoveStep, rate: number | undefined): string {
       return m.devicesMoveStepListed({ done: n(step.done), total: n(step.total) });
     case "start":
       if (step.state === "done") return m.devicesMoveStepRunning();
-      return running ? `${m.devicesMoveStepStarting()}${waiting}` : "";
+      return running ? `${startDetail(step)}${waiting}` : "";
+  }
+}
+
+/** The start's count, as the destination's arrive last said where it stands. */
+function startDetail(step: HomeMoveStep): string {
+  const counted = { done: n(step.done), total: n(step.total) };
+  switch (step.phase) {
+    case "check":
+      return m.devicesMoveStepChecked(counted);
+    case "place":
+      return m.devicesMoveStepPlaced(counted);
+    case "clone":
+      return m.devicesMoveStepCloning(counted);
+    case "starting":
+      return m.devicesMoveStepLaunching();
+    case undefined:
+      return m.devicesMoveStepStarting();
   }
 }
 
@@ -238,7 +255,11 @@ export function MovePanel({
         }
       >
         {move.steps.map((step) => {
-          const busy = step.id === "start" && (step.state === "now" || step.state === "waiting");
+          // A start the destination says nothing of counts nothing: it shows a moving stripe.
+          const busy =
+            step.id === "start" &&
+            step.phase === undefined &&
+            (step.state === "now" || step.state === "waiting");
           return (
             <span
               key={step.id}
@@ -265,7 +286,13 @@ export function MovePanel({
         {move.steps.map((step) => {
           const { state, tone } = mark(step);
           return (
-            <li key={step.id} data-step={step.id} data-state={step.state} data-tone={tone}>
+            <li
+              key={step.id}
+              data-step={step.id}
+              data-state={step.state}
+              data-phase={step.phase}
+              data-tone={tone}
+            >
               <PlanMark state={state} {...(tone ? { tone } : {})} />
               <span className="fm-move-panel-step-name">{stepName(step.id, computer)}</span>
               <span className="fm-move-panel-step-detail">{stepDetail(step, move.rate)}</span>

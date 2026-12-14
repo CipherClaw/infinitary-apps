@@ -1890,6 +1890,8 @@
     <plurals name="devicesMoveStepAboutFiles">
         <item quantity="other">约 %1$s 个文件</item>
     </plurals>
+    <string name="devicesMoveStepChecked">已检查 %1$s/%2$s 个文件</string>
+    <string name="devicesMoveStepCloning">正在克隆第 %1$s/%2$s 个项目</string>
     <string name="devicesMoveStepCopied">%1$s/%2$s</string>
     <string name="devicesMoveStepCopy">复制记录</string>
     <plurals name="devicesMoveStepFiles">
@@ -1897,9 +1899,11 @@
     </plurals>
     <string name="devicesMoveStepLast">最后一次复制</string>
     <string name="devicesMoveStepLastNext">你的大副从这里开始暂停</string>
+    <string name="devicesMoveStepLaunching">正在那边启动你的大副</string>
     <string name="devicesMoveStepList">列出记录中的文件</string>
     <string name="devicesMoveStepListed">约 %2$s 个文件中的 %1$s 个</string>
     <string name="devicesMoveStepMoved">已移动 %1$s/%2$s</string>
+    <string name="devicesMoveStepPlaced">已放置 %1$s/%2$s 个文件</string>
     <plurals name="devicesMoveStepProjectCount">
         <item quantity="other">%1$s 个项目</item>
     </plurals>

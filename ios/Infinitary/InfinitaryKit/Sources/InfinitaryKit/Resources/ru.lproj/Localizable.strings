@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ ч %2$@ мин";
 "devicesMoveSpanMinutes" = "%1$@ мин";
 "devicesMoveSpanSeconds" = "%1$@ с";
+"devicesMoveStepChecked" = "проверено %1$@ из %2$@ файлов";
+"devicesMoveStepCloning" = "клонируется проект %1$@ из %2$@";
 "devicesMoveStepCopied" = "%1$@ из %2$@";
 "devicesMoveStepCopy" = "Скопировать журнал";
 "devicesMoveStepLast" = "Последняя копия";
 "devicesMoveStepLastNext" = "отсюда старпом приостанавливается";
+"devicesMoveStepLaunching" = "старпом запускается там";
 "devicesMoveStepList" = "Составить список файлов журнала";
 "devicesMoveStepListed" = "%1$@ из примерно %2$@ файлов";
 "devicesMoveStepMoved" = "перенесено %1$@ из %2$@";
+"devicesMoveStepPlaced" = "на месте %1$@ из %2$@ файлов";
 "devicesMoveStepProjects" = "Упаковать и отправить проекты";
 "devicesMoveStepRate" = "%1$@ в минуту";
 "devicesMoveStepRunning" = "работает";

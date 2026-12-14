@@ -1963,6 +1963,8 @@
         <item quantity="one">etwa %1$s Datei</item>
         <item quantity="other">etwa %1$s Dateien</item>
     </plurals>
+    <string name="devicesMoveStepChecked">%1$s von %2$s Dateien geprüft</string>
+    <string name="devicesMoveStepCloning">Projekt %1$s von %2$s wird geklont</string>
     <string name="devicesMoveStepCopied">%1$s von %2$s</string>
     <string name="devicesMoveStepCopy">Protokoll kopieren</string>
     <plurals name="devicesMoveStepFiles">
@@ -1971,9 +1973,11 @@
     </plurals>
     <string name="devicesMoveStepLast">Letzte Kopie</string>
     <string name="devicesMoveStepLastNext">ab hier pausiert dein erster Offizier</string>
+    <string name="devicesMoveStepLaunching">dein erster Offizier wird dort gestartet</string>
     <string name="devicesMoveStepList">Dateien des Protokolls auflisten</string>
     <string name="devicesMoveStepListed">%1$s von etwa %2$s Dateien</string>
     <string name="devicesMoveStepMoved">%1$s von %2$s verschoben</string>
+    <string name="devicesMoveStepPlaced">%1$s von %2$s Dateien an ihrem Platz</string>
     <plurals name="devicesMoveStepProjectCount">
         <item quantity="one">%1$s Projekt</item>
         <item quantity="other">%1$s Projekte</item>
