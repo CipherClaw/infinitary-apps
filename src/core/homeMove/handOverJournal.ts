@@ -84,17 +84,22 @@ export class HandOverJournal {
     return this.steps.length;
   }
 
-  /** Takes back every step since `mark`, as one piece of the hand-over falling back, and forgets those it took back. */
+  /**
+   * Takes back every step since `mark`, as one piece of the hand-over
+   * falling back, and forgets each as it is back, before the next: a stop
+   * part way leaves noted only what is not back yet, since taking a step back
+   * twice could remove a working copy the first undo put back.
+   */
   undoSince(mark: number, log: (line: string) => void): void {
     const save = this.save;
-    if (typeof save === "function") {
-      const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark);
-      this.steps.splice(mark, this.steps.length - mark, ...left);
-      save(this.steps);
-      return;
-    }
     const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark, {
-      undone: (step) => save.undone(step),
+      undone:
+        typeof save === "function"
+          ? (step) => {
+              this.steps.splice(this.steps.lastIndexOf(step), 1);
+              save(this.steps);
+            }
+          : (step) => save.undone(step),
     });
     this.steps.splice(mark, this.steps.length - mark, ...left);
   }
@@ -209,6 +214,18 @@ export function undoHandOver(
   return left;
 }
 
+/**
+ * `path`, or the first of `path-2`, `path-3` and on that is not there: an
+ * undo run again numbers the steps left by their place among those, so its
+ * name for what it keeps aside can be one an earlier run used, and a rename
+ * onto a file there would remove it.
+ */
+function unused(path: string): string {
+  let at = path;
+  for (let n = 2; existsSync(at); n++) at = `${path}-${n}`;
+  return at;
+}
+
 function stepPath(step: HandOverStep): string {
   return step.kind === "rename" ? step.from : step.path;
 }
@@ -219,7 +236,7 @@ function takeBackStep(step: HandOverStep, made: string, aside: string): void {
     if (!existsSync(step.to)) return;
     if (existsSync(step.from)) {
       mkdirSync(aside, { recursive: true, mode: 0o700 });
-      renameSync(step.from, made);
+      renameSync(step.from, unused(made));
     }
     mkdirSync(dirname(step.from), { recursive: true, mode: 0o700 });
     renameSync(step.to, step.from);
@@ -264,6 +281,19 @@ export class HandOverStepLog {
   append(step: HandOverStep): void {
     this.line(step);
     this.places.set(step, this.count++);
+  }
+
+  /**
+   * Starts the log with steps kept elsewhere, such as a move's in its
+   * `arriving.json`, before an undo marks them: written whole beside it and
+   * moved into place, so a log there always holds every one of them.
+   */
+  start(steps: readonly HandOverStep[]): void {
+    const partial = `${this.path}.partial`;
+    writeFileSync(partial, steps.map((step) => `${JSON.stringify(step)}\n`).join(""), {
+      mode: 0o600,
+    });
+    renameSync(partial, this.path);
   }
 
   undone(step: HandOverStep): void {

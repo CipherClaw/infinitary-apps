@@ -1,4 +1,11 @@
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -86,6 +93,44 @@ describe("the hand-over's undo", () => {
     chmodSync(join(root, "b"), 0o700);
     expect(undoHandOver(journal.steps, join(root, "made-since"), () => {})).toEqual([]);
     expect(readFileSync(join(root, "a", "one.txt"), "utf8")).toBe("first\n");
+  });
+
+  // INF-13332: an undo run again deletes nothing, though it numbers the steps left anew.
+  it("keeps aside whatever an earlier undo kept, when the next undo of a step it held names what it keeps the same", () => {
+    const root = scratchDir("infinitary-hand-over-journal-");
+    const aside = join(root, "made-since");
+    const journal = new HandOverJournal([], () => {}, aside);
+    for (const host of ["github.com", "gitlab.com"]) {
+      mkdirSync(join(root, "work", host), { recursive: true });
+      mkdirSync(join(root, "userData", host), { recursive: true });
+      writeFileSync(join(root, "work", host, "sign-in.json"), `service ${host}\n`);
+      journal.rename(
+        join(root, "work", host, "sign-in.json"),
+        join(root, "userData", host, "sign-in.json"),
+      );
+      // A service started again signs in there anew.
+      writeFileSync(join(root, "work", host, "sign-in.json"), `made again ${host}\n`);
+    }
+    // gitlab.com's folder lets nothing out, as Windows refuses a rename while a file is open.
+    chmodSync(join(root, "userData", "gitlab.com"), 0o500);
+    onTestFinished(() => chmodSync(join(root, "userData", "gitlab.com"), 0o700));
+    expect(journal.steps.map((step) => step.kind)).toEqual(["rename", "rename"]);
+    const left = undoHandOver(journal.steps, aside, () => {});
+    expect(left).toEqual([journal.steps[1]]);
+    writeFileSync(join(root, "work", "gitlab.com", "sign-in.json"), "made again twice\n");
+    chmodSync(join(root, "userData", "gitlab.com"), 0o700);
+
+    // The step held is the only one left, so it takes the number github.com's step had.
+    expect(undoHandOver(left, aside, () => {})).toEqual([]);
+    for (const host of ["github.com", "gitlab.com"])
+      expect(readFileSync(join(root, "work", host, "sign-in.json"), "utf8")).toBe(
+        `service ${host}\n`,
+      );
+    expect(
+      readdirSync(aside)
+        .map((name) => readFileSync(join(aside, name), "utf8"))
+        .sort(),
+    ).toEqual(["made again github.com\n", "made again gitlab.com\n", "made again twice\n"]);
   });
 });
 
