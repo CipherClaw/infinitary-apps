@@ -492,7 +492,6 @@ private fun CardPage(
     // INF-3296's phone piece: Point at, Annotate and the note editor, with the notes the card's draft queues for the reply.
     val queuedNotes = queued[card.id].orEmpty()
     val notes = remember(card.id) { CardNotes(card.id, drafts) { drawnBody.get() } }
-    val noteInView = remember { BringIntoViewRequester() }
     val fieldInView = remember { BringIntoViewRequester() }
     var bodyWidth by remember { mutableStateOf(0f) }
     // The body's height reaches Home's frost in the same change that grows the WebView, so no frame draws a body
@@ -523,9 +522,10 @@ private fun CardPage(
     val scroll = rememberScrollState()
     // Where the body starts in the scroller's content, in pixels, as last placed.
     val bodyTop = remember { floatArrayOf(0f) }
-    // The question a step went to, brought to the middle of the scroller's room, or to its top when taller than the room,
-    // as the iPhone's `CardBodyView.reveal` does.
-    val showQuestion: (Double, Double) -> Unit = remember(scroll) {
+    // A place in the body, in its dp from the body's top: the question a step went to or a note revealed from the thread,
+    // brought to the middle of the scroller's room, or to its top when taller than the room, as the iPhone's
+    // `CardBodyView.reveal` and its note reveal do.
+    val showInBody: (Double, Double) -> Unit = remember(scroll) {
         { top, tall ->
             val room = scroll.viewportSize
             if (room > 0) {
@@ -712,7 +712,7 @@ private fun CardPage(
     LaunchedEffect(takesNotes, shown, notes.pointAt, notes.pick?.note, queuedNotes) { notes.sync() }
     LaunchedEffect(notes.revealed) {
         val shownNote = notes.revealed ?: return@LaunchedEffect
-        noteInView.bringIntoView(Rect(0f, shownNote.top * density, 1f, (shownNote.top + maxOf(1f, shownNote.height)) * density))
+        showInBody(shownNote.top.toDouble(), maxOf(1f, shownNote.height).toDouble())
     }
     val configuration = LocalConfiguration.current
     val onItsSide = configuration.screenHeightDp < PhoneLayout.REGULAR_HEIGHT && configuration.screenWidthDp > configuration.screenHeightDp
@@ -1072,7 +1072,7 @@ private fun CardPage(
             // The key wraps the Box holding the body and the note editor, so a body drawn again replaces the whole Box in the
             // column. A Box that stayed while its keyed body left it crashed Compose's next placement ("LayoutNode should be
             // attached to an owner") as a card drew its body again.
-            else if (CardBody.supported) key(bodyKey) { Box(Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }.fillMaxWidth().bringIntoViewRequester(noteInView)) { AndroidView(
+            else if (CardBody.supported) key(bodyKey) { Box(Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }.fillMaxWidth()) { AndroidView(
                 modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4)
                     .onSizeChanged { bodyWidth = it.width / density }.testTag("card-body")
                     .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } }
@@ -1096,7 +1096,7 @@ private fun CardPage(
                             if (front && !card.isPast) CardSound.play(context, card.id, clip, CardBody.assets(context, session))
                         }
                         override fun expand(place: PhoneCardPlace) { expands(place) }
-                        override fun questioned(top: Double, height: Double) { showQuestion(top, height) }
+                        override fun questioned(top: Double, height: Double) { showInBody(top, height) }
                         override fun focus(box: RectF?) { bodyFocused(box) }
                         override suspend fun action(id: String, value: JsonElement): JsonElement {
                             CharacterReactions.pressed(card.id)
