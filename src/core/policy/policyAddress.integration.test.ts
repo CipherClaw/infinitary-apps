@@ -123,6 +123,12 @@ const ALL_ON = {
   // An unreadable source counts as an empty MCP allowlist, kept as one list every server must match.
   allowedMcpServers: [[]],
   deniedMcpTools: [],
+  // An unreadable address lets the crew's browser open no site (docs/managed-policy.md).
+  browserAllowedUrls: [],
+  browserBlockedUrls: [],
+  browserRequestHeaders: [],
+  disableBrowserDownloads: true,
+  disableBrowserHttpOverride: true,
 };
 
 /** The one address source of a policy. */
