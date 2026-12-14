@@ -154,7 +154,7 @@ function stream(
   computers: Computer[],
   takeOver?: Pick<
     StandbyStreamHost,
-    "speaksTakeOver" | "homeFacts" | "nameOf" | "addressesChanged" | "walkSliceMs"
+    "speaksTakeOver" | "homeFacts" | "nameOf" | "addressesChanged" | "walkSliceMs" | "step"
   >,
 ) {
   const listeners = new Set<(deviceId: string) => void>();
@@ -749,6 +749,49 @@ describe("listing the record without holding the home", () => {
     await until(() => state("one")?.state === "in-sync", "in sync after the change");
     expect(one.asks.filter((ask) => ask === STANDBY_APPLY_ORDER)).toHaveLength(1);
     expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
+  });
+});
+
+// INF-13481's approved plan: "Keep the 60 s rhythm, starting the next look
+// only after the last one ends". A look over a large record took longer
+// than the minute between looks, so looks ran back to back.
+describe("the minute between looks over the record", () => {
+  it("starts the next look a minute after the last one ended, never while one runs", async () => {
+    const MINUTE = 60_000;
+    const at = home();
+    const one = computer("one");
+    // Away, so nothing asks it: only the stream's timer runs.
+    one.reach = false;
+    let looks = 0;
+    let endLook = () => {};
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const { s } = stream(at, [one], {
+        step: <T>(name: string, run: () => T): T => {
+          if (name !== "standby-rescan") return run();
+          looks += 1;
+          return new Promise<void>((resolve) => {
+            endLook = resolve;
+          }) as T;
+        },
+      });
+      s.start();
+      s.name("one", true);
+      await vi.advanceTimersByTimeAsync(MINUTE - 1);
+      expect(looks).toBe(0);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(looks).toBe(1);
+      // A look that runs three minutes holds the next one back.
+      await vi.advanceTimersByTimeAsync(3 * MINUTE);
+      expect(looks).toBe(1);
+      endLook();
+      await vi.advanceTimersByTimeAsync(MINUTE - 1);
+      expect(looks).toBe(1);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(looks).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

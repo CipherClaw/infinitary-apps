@@ -149,7 +149,7 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`).
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).
 - `load-reading`, `load-line` and `resource-feed`, tallied: keeping each reading of a work computer's declared runs (`ComputerLoads`), this computer's heavy-run line's watch, and the resource feed's rounds and pushes.
-- `standby-rescan`, `standby-look-over` and `standby-snapshot`: the standby stream's rescan, and, tallied, each turn of its look over the record and what it does with what it found, and each turn of its first list of the record as the stream starts.
+- `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, what the main thread does with each part of what a look over the record found; the walk itself runs on the record's own thread (`docs/devices.md`, "Keeping a copy on another computer").
 - `quota-reading` and `quota-snapshot`: keeping an allowance reading as it lands, and each snapshot's push to the rest of the app.
 - `catalog-refresh` and `account-liveness`: the model lists' refresh and the daily sign-in sweep.
 
