@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -277,6 +278,9 @@ class GoogleJourney : Journey() {
             if (page != null) {
                 for (forward in listOf(true, false)) {
                     repeat(MOST_SCROLLS) {
+                        // A scroll can outlast the wait after it and bring `selector` in only once that wait gave up. A
+                        // scroll then, backward once the page's end is reached, would carry it straight back out.
+                        device.findObject(selector)?.let { return it }
                         if (!scrollPage(page, forward)) return@repeat
                         device.waitForIdle()
                         waitFor(selector, 500)?.let { found -> return found }
@@ -290,8 +294,26 @@ class GoogleJourney : Journey() {
         }
     }
 
-    private fun press(selector: BySelector, timeout: Long = WAIT_MS): UiObject2 =
-        reveal(selector, "something to press: $selector", timeout).also { it.click() }
+    /**
+     * Presses `selector` once two readings in a row of where it stands agree, as the iPhone's `waitForSteadyTarget`
+     * waits. The page `reveal` scrolls keeps moving for a moment after each scroll action, and a press on a moving page
+     * only stops it, so a button pressed as soon as a scroll brings it into view takes no press. Each reading reveals the
+     * button again, so one the settling page carried back out of view is scrolled to once more.
+     */
+    private fun press(selector: BySelector, timeout: Long = WAIT_MS): UiObject2 {
+        val why = "something to press: $selector"
+        var target = reveal(selector, why, timeout)
+        var last: Rect? = null
+        val deadline = SystemClock.uptimeMillis() + WAIT_MS
+        while (true) {
+            val now = runCatching { target.visibleBounds }.getOrNull()
+            if (now != null && now == last) return target.also { it.click() }
+            if (SystemClock.uptimeMillis() > deadline) fail("Never held still to be pressed: $selector\n${dump()}")
+            last = now
+            SystemClock.sleep(READING_MS)
+            target = reveal(selector, why)
+        }
+    }
 
     private fun pageNode(tag: String): AccessibilityNodeInfo? {
         fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
@@ -413,5 +435,7 @@ class GoogleJourney : Journey() {
         /** The pages a Google step can sit in, innermost first: the setup, the notice, then Settings itself. */
         val PAGES = listOf("google-setup", "google-notice", "settings-sheet")
         const val MOST_SCROLLS = 12
+        /** How far apart `press` reads a button's place: two readings this far apart that agree mean the page has stopped. */
+        const val READING_MS = 200L
     }
 }
