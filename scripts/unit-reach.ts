@@ -1248,6 +1248,13 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path, root) => axiProcessBundle(root).has(path),
     readers: ["src/core/axi/secretTaskFolder.test.ts", "src/core/axi/secretAskStatus.test.ts"],
   },
+  // The resume tests reach the transfer through move wiring and OutgoingHomeMove,
+  // beyond two hops. They exercise shared cancellation, reuse and interrupted copies.
+  {
+    owns: (path) =>
+      path === "src/core/homeMove/outgoingRecord.ts" || path === "src/core/homeMove/outgoingRun.ts",
+    readers: ["src/core/homeMove/resume.test.ts"],
+  },
   // The protected Secrets owner keeps its brokered uses and the archives it
   // seals for a backup, a copy or a move in owners behind its own methods, a
   // hub over TWO_HOP_IMPORTER_CAP, so the tests that drive them, through it or
