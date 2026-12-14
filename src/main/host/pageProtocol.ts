@@ -1342,7 +1342,6 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       // input never hides what the page did after this one.
       let since = { wrote: copying.wrote, began: copying.began, copied: copying.copied };
       let ran: Promise<unknown> = Promise.resolve();
-      let synced: Promise<unknown> = Promise.resolve();
       // Inputs reach the page in the order they came, so a release never
       // overtakes the press that waits for its site's grant; each is issued
       // without waiting for the one before it to run.
@@ -1368,14 +1367,17 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
         }
         if (carry && watched && !putBack) copying.beforeWrite.add(beforeWrite);
         ran = dispatchInput(input);
-        // What the guard told while the input ran arrives ahead of this answer.
-        if (watched) synced = send("Runtime.evaluate", { expression: "0" }).catch(() => undefined);
       });
       state.inputs = turn.catch(() => undefined);
       try {
         await turn;
         await ran;
-        await synced;
+        // What the guard told while the input ran, such as a right click it
+        // left to the browser, comes on the page's own channel, which the
+        // input's answer does not wait for, and the page may run a command
+        // sent beside the input before the input itself. A round trip on that
+        // channel begun once the input's answer is in comes back behind it.
+        if (watched) await send("Runtime.evaluate", { expression: "0" }).catch(() => undefined);
         const answer: HostBrowserInputAnswer = {};
         if (input.kind === "pointer" && input.button === "right" && input.type === "up") {
           if (copying.menu) answer.menu = true;
@@ -1417,7 +1419,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
 
   /**
    * Issues the input's commands at once and answers when the engine has run
-   * them: the engine runs one session's commands in the order they were sent.
+   * them: the engine runs one session's input commands in the order they were sent.
    */
   function dispatchInput(input: HostBrowserInput): Promise<unknown> {
     switch (input.kind) {
