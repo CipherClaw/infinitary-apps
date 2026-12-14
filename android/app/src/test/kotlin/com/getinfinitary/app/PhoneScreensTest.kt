@@ -630,6 +630,38 @@ class PhoneScreensTest {
     }
 
     /**
+     * One press of a Back key closes the record on its release and leaves the app open, delivered as Android 16 delivers
+     * it to this app: the press starts the record's back handler and reaches Compose, then the release invokes that
+     * handler and reaches Compose cancelled.
+     */
+    @Test fun aBackPressLeavesTheRecordForItsRelease() {
+        val board = reading("several projects")["board"]!!
+        val task = board["tasks"].list.first { it["activity"].text == "running" && it["waitingCardId"].text == null }
+        inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task)))
+        compose.onNodeWithTag("tab-tasks").performClick()
+        compose.onNodeWithTag("task-${task["id"].text}").performClick()
+        compose.onNodeWithTag("task-record").assertIsDisplayed()
+        val activity = (compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity
+        val window = activity.window.decorView
+        val handlers = activity.onBackPressedDispatcher
+        compose.runOnUiThread {
+            handlers.dispatchOnBackStarted(androidx.activity.BackEventCompat(0f, 0f, 0f, androidx.activity.BackEventCompat.EDGE_LEFT))
+            window.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_BACK))
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("task-record").assertIsDisplayed()
+        compose.runOnUiThread {
+            handlers.onBackPressed()
+            val release = android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_BACK)
+            window.dispatchKeyEvent(android.view.KeyEvent.changeFlags(release, android.view.KeyEvent.FLAG_CANCELED))
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("task-record").assertDoesNotExist()
+        compose.onNodeWithTag("task-${task["id"].text}").assertIsDisplayed()
+        assertTrue("Back leaves the app open", !activity.isFinishing)
+    }
+
+    /**
      * Review finding: on a compact phone a record opened under Tasks stays set while Home shows, so Escape on Home must
      * leave it for Tasks, and Back on Home must reach the system rather than close a record nobody can see.
      */
