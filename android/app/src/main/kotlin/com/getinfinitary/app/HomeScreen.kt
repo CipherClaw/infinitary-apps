@@ -83,6 +83,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
@@ -1062,8 +1063,13 @@ private fun CardPage(
 
     // INF-6136, as on the iPhone: on an upright phone only the bar stays, and the rest of the face scrolls under it in one
     // scroller; on a phone on its side, a window short of the regular height, the bar scrolls too, so the little room
-    // left keeps the card's words.
-    val barStays = LocalConfiguration.current.screenHeightDp >= PhoneLayout.REGULAR_HEIGHT
+    // left keeps the card's words. The keyboard can leave an upright card less than the bar's own height, and a bar in
+    // place then leaves the scroller none, so the reply and its Send never show: the bar stays only while the card holds
+    // it and as much again, and comes back as the keyboard closes. The card's height never depends on where the bar sits,
+    // so the two cannot trade places.
+    var cardHeight by remember { mutableIntStateOf(0) }
+    val barStays = LocalConfiguration.current.screenHeightDp >= PhoneLayout.REGULAR_HEIGHT &&
+        (cardHeight == 0 || cardHeight >= (CARD_BAR * 2).value * density)
     // A tap on the bar, as on the card's head before, puts the keyboard down; the minus keeps its own tap.
     val bar: @Composable () -> Unit = {
         Box(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)) {
@@ -1080,7 +1086,8 @@ private fun CardPage(
                 .then(surface)
                 .dragPutsKeyboardDown(keyboardNow, keyboardDown)
                 .onFocusChanged { focused.face.any = it.hasFocus }
-                .cardEdge(PhoneTheme.cardEdgeHeight(dark), PhoneTheme.cardEdge(dark)).testTag("card-${card.id}"),
+                .cardEdge(PhoneTheme.cardEdgeHeight(dark), PhoneTheme.cardEdge(dark)).onSizeChanged { cardHeight = it.height }
+                .testTag("card-${card.id}"),
         ) {
             if (barStays) bar()
             Column(Modifier.weight(1f).fillMaxWidth().underBar(scroll, barStays, palette.line).verticalScroll(scroll).testTag("card-scroll")
