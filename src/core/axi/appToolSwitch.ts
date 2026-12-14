@@ -1,7 +1,12 @@
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
 import { type JsonSchema, verbCallTemplate } from "./appToolCommands";
-import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "./appToolRegistry";
+import {
+  APP_TOOL_COMMANDS,
+  type AppToolVerbDef,
+  appCommandDescription,
+  isBridgedAppTool,
+} from "./appToolRegistry";
 import type { AppToolWordsMode } from "./appToolWords";
 
 /**
@@ -76,7 +81,11 @@ export function splitAppCommands<T extends { name: string }>(
 }
 
 /** A bridged tool the session holds, with the schema its call template is read from. */
-export type HeldAppTool = { readonly name: string; readonly parameters: unknown };
+export type HeldAppTool = {
+  readonly name: string;
+  readonly description: string;
+  readonly parameters: unknown;
+};
 
 /**
  * How a session served commands writes a call, said once under the command
@@ -90,24 +99,29 @@ export const APP_COMMANDS_HELP_LINE =
 /**
  * The prompt's lines for a session served commands: one per command whose
  * verbs it holds, saying what those verbs do, with one call template per
- * held verb (`verbCallTemplate`): its required flags and their placeholders.
- * A verb's help carries the rest, so the prompt carries none of it.
+ * held verb (`verbCallTemplate`): its required flags and the optional ones
+ * its entry shows, with their placeholders. A verb whose entry is
+ * `describedWhole` has its tool's description whole on the line under its
+ * template, as a tools session reads it; every other verb's help carries the
+ * rest, so the prompt carries none of it.
  */
 export function appCommandLines(held: readonly HeldAppTool[]): string[] {
   const byName = new Map(held.map((tool) => [tool.name, tool]));
   return APP_TOOL_COMMANDS.flatMap((def) => {
-    const verbs = def.verbs.flatMap((entry) => {
+    const entries: readonly AppToolVerbDef[] = def.verbs;
+    const verbs = entries.flatMap((entry) => {
       const tool = byName.get(entry.tool);
-      return tool ? [{ verb: entry.verb, parameters: tool.parameters as JsonSchema }] : [];
+      return tool ? [{ entry, tool }] : [];
     });
     if (verbs.length === 0) return [];
     const description = appCommandDescription(
       def,
-      verbs.map((entry) => entry.verb),
+      verbs.map(({ entry }) => entry.verb),
     );
-    const templates = verbs.map(
-      (entry) => `  - \`${verbCallTemplate(def.command, entry.verb, entry.parameters)}\``,
-    );
+    const templates = verbs.map(({ entry, tool }) => {
+      const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows)}\``;
+      return entry.describedWhole ? `${template}\n    ${tool.description}` : template;
+    });
     // i18n-exempt: served to the crew in English
     return [[`- \`${def.command}\`: ${description}`, ...templates].join("\n")];
   });

@@ -787,18 +787,31 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[]): string 
 
 /**
  * A verb's call template for the prompt: the command, the verb and each
- * required flag with a placeholder, the form a first call is written in
- * without a help read. A text placeholder sits in double quotes, as the shell
- * needs for words with spaces; a field with allowed values names them.
+ * required flag with a placeholder, then each optional field the verb's entry
+ * `shows`, the form a first call is written in without a help read. A text
+ * placeholder sits in double quotes, as the shell needs for words with spaces;
+ * a field with allowed values names them. A shown JSON field gives its JSON
+ * flag and its shape as help writes it, since a session that copies the
+ * template has no help read to learn the shape from.
  */
 export function verbCallTemplate(
   commandName: string,
   verb: string,
   parameters: JsonSchema,
+  shows: readonly string[] = [],
 ): string {
   const parts = [commandName, verb];
-  for (const field of buildFieldDescriptors(parameters)) {
-    if (!field.required) continue;
+  const fields = buildFieldDescriptors(parameters);
+  const unknown = shows.filter((name) => !fields.some((field) => field.name === name));
+  if (unknown.length > 0)
+    throw new Error(`${commandName} ${verb} shows fields its tool lacks: ${unknown.join(", ")}`);
+  for (const field of fields) {
+    const shown = !field.required && shows.includes(field.name);
+    if (!field.required && !shown) continue;
+    if (shown && field.kind === "json") {
+      parts.push(`${field.jsonFlag ?? field.flag} <${shapeText(field.schema)}>`);
+      continue;
+    }
     const values = field.kind !== "json" ? field.values?.join("|") : undefined;
     const placeholder =
       field.kind === "boolean"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { CREWMATE_TOOLS, NOTE_PROGRESS_TOOL_DESCRIPTION } from "../pi/crewmateTaskTools";
 import {
   APP_TOOL_COMMANDS_SWITCH,
   type AppToolSwitch,
@@ -76,6 +76,11 @@ describe("appToolCommandsOn", () => {
 // INF-13056's approved plan, part `call-templates`: the lines carry one call template per held
 // verb, its required flags with placeholders, and no longer order a help read before first use.
 // The schemas are the crewmate's own tools, so each template below is worked out from them.
+// INF-13348's approved plan, part `progress-plan-first-call`: in all 18 progress-cadence commands
+// trials of INF-13089 progress was the first call, with no help read and no plan, and no trial
+// called it between steps; so progress's template shows the plan with its shape, and
+// note_progress's description, which says when to call it and to send the plan, sits whole under
+// it. Every other verb keeps its required flags only and no description.
 describe("appCommandLines", () => {
   const holding = (...names: string[]) =>
     CREWMATE_TOOLS.filter((tool) => names.includes(tool.name));
@@ -87,7 +92,8 @@ describe("appCommandLines", () => {
       [
         "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
         '  - `infinitary-task-axi report --text "<text>"`',
-        '  - `infinitary-task-axi progress --text "<text>"`',
+        "  - `infinitary-task-axi progress --text \"<text>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
+        `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `infinitary-task-axi program`",
         "  - `infinitary-task-axi tasks`",
       ].join("\n"),

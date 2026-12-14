@@ -236,7 +236,7 @@ export function forkBefore(
   // The command lines' call templates read the session's own version of each bridged tool.
   const heldSchemas = recordedTools
     .filter((tool) => isBridgedAppTool(tool.name))
-    .map((tool) => ({ name: tool.name, parameters: tool.inputSchema ?? {} }));
+    .map((tool) => ({ name: tool.name, description: tool.description, parameters: tool.inputSchema ?? {} }));
   const earlier = calls.filter((call) => call.row < at);
   const rewritten = new Map(
     arm === "commands" ? earlier.map((call) => [call.callId, rewriteCall(call)] as const) : [],
