@@ -1,6 +1,6 @@
 ---
 title: Manage Infinitary in your organization
-description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
+description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, limit the MCP servers it reaches, the skills it reads and where its runbooks and panels come from, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
 ---
 
 This page is for the administrator of computers that run Infinitary.
@@ -176,6 +176,51 @@ A server the list leaves out cannot be added, and one added earlier stops and sh
 Google's row shows **Blocked by your organization** when the list allows none of Google's services, and its sign-in is kept; while the list allows some of them, the crew's actions on the others are refused.
 On Windows, write each entry as its JSON text on a line of its own, such as `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary reads only these keys: `allowedMcpServers` and `deniedMcpServers` in Claude Code's managed settings limit Claude Code, not Infinitary.
+Each sample carries both lists: in the Mac profile, delete the two lines of the comment around them, where each entry is a `<dict>` in an `<array>`; on Windows, enable **Allow only some MCP servers** and **Block some MCP tools**; with files, add `mcp-servers.json` to `managed-policy.d`.
+Replace the sample's entries with your own, since until you do the list allows only the servers it names.
+
+### The addresses of Infinitary's own MCP connections
+
+Slack, Google's services and the Notion, Linear and Atlassian picks in Settings connect at these addresses, so a list allows each one only when an entry matches its address:
+
+| Connection | Address |
+| --- | --- |
+| Slack | `https://mcp.slack.com/mcp` |
+| Gmail | `https://gmailmcp.googleapis.com/mcp/v1` |
+| Google Calendar | `https://calendarmcp.googleapis.com/mcp/v1` |
+| Google Drive | `https://drivemcp.googleapis.com/mcp/v1` |
+| Google Docs | `https://docsmcp.googleapis.com/mcp/v1` |
+| Google Sheets | `https://sheetsmcp.googleapis.com/mcp/v1` |
+| Notion | `https://mcp.notion.com/mcp` |
+| Linear | `https://mcp.linear.app/mcp` |
+| Atlassian | `https://mcp.atlassian.com/v2/mcp` |
+
+`https://*mcp.googleapis.com/*` covers all five of Google's services and no other Google address.
+A Google sign-in without Drive reaches only Gmail and Calendar, and its row stays usable while the list allows either of them.
+
+### MCP servers on this computer
+
+`restrictLoopbackMcp` set to `true` limits an MCP server on this computer to an address written with `localhost` or `127.0.0.1` and a port from 1024 to 65535, such as `http://localhost:3000/mcp`.
+Every other way to write an address on this computer is refused before anything connects: `[::1]`, another `127.` address, `0.0.0.0`, another name for this computer, an address with no port, and a port below 1024.
+A server added earlier at such an address stays listed with **Remove** but does not start, and one already running stops, until the person removes it or the key goes.
+A sign-in page on this computer that a server names is held to the same rule.
+A server Infinitary starts as a program is not reached at an address, so this key leaves it alone; `allowedMcpServers` limits it.
+Infinitary's own listeners on this computer, such as the one a sign-in comes back to, are not MCP servers and stay as they are.
+
+## Turn off skills and the person's own resources
+
+Three more switches decide what a crewmate reads besides its task and its project's code.
+
+| Key | What `true` turns off |
+| --- | --- |
+| `disablePersonalResources` | The person's own global instructions and skills, and their own runbooks, copies of built-in runbooks included. A built-in runbook that a copy replaced serves again in its place, and copying a built-in is refused. |
+| `disableClaudePluginSkills` | Skills from the Claude Code plugins the person turned on. |
+| `disableRepositorySkills` | Skills from a project's own folders, on every model. The project's `AGENTS.md`, or its `CLAUDE.md` where it has none, still loads, and so do the runbooks Infinitary serves. |
+
+A crew conversation reads these keys when it opens, so a change applies from a task's next start, and a conversation already open keeps what it read.
+A task follows them on every computer it runs on, and a computer that runs work under `disablePersonalResources` reads none of the person's resources, neither the copy sent from the first mate's computer nor its own.
+Antigravity loads a project's own skills by itself, so under `disableRepositorySkills` no crewmate starts on an Antigravity model; Claude models and the other providers' models still run.
+A computer that runs work with a version too old to leave project skills out takes no turn under `disableRepositorySkills`, and its task waits until that computer updates; one too old to leave plugin skills out gets none of the person's resources.
 
 ## Limit what the crew's browser opens
 
@@ -271,16 +316,18 @@ When several places set the list, a source must match an entry in every one.
 Infinitary checks the source before it fetches anything, and again when the person presses **Add it**.
 A runbook or panel added earlier from a place the list leaves out stops working, and Settings shows it as **Blocked by your organization** with **Remove**.
 Built-in runbooks keep working, and so do the runbooks and panels the person makes.
+Each sample carries the list: in the Mac profile, delete the two lines of the comment around it; on Windows, enable **Allow runbooks and panels only from some places** and put one entry on each line; with files, add `install-sources.json` to `managed-policy.d`.
 
 ## Download the samples
 
-Each sample sets all five switches to `true`, allows only **Automatic review** and **Ask first**, and gives one example rule in each review list.
+Each sample sets nine switches to `true`: the four in [What you can turn off](#what-you-can-turn-off), `requireLocalApproval`, `restrictLoopbackMcp` and the three in [Turn off skills and the person's own resources](#turn-off-skills-and-the-persons-own-resources).
+It allows only **Automatic review** and **Ask first**, and gives one example rule in each review list.
 Delete a key, or set a switch to `false`, to leave that part on, and replace the example rules with your own.
-Each also carries an example of your organization's hooks, set apart from the rest until you install the program it runs ([Run your organization's hooks](#run-your-organizations-hooks)).
+Each also carries examples of your organization's hooks, an MCP server list and a list of places to add runbooks and panels from, set apart from the rest until you write your own ([Run your organization's hooks](#run-your-organizations-hooks), [Allow only some MCP servers](#allow-only-some-mcp-servers), [Allow runbooks and panels only from places you choose](#allow-runbooks-and-panels-only-from-places-you-choose)).
 
 - [Mac configuration profile](/policy/infinitary.mobileconfig) (`infinitary.mobileconfig`)
 - [Windows administrative template](/policy/Infinitary.admx) (`Infinitary.admx`) and [its English language file](/policy/en-US/Infinitary.adml) (`en-US/Infinitary.adml`)
-- [Policy file](/policy/managed-policy.json) (`managed-policy.json`), and for its `managed-policy.d` folder a [hooks file](/policy/managed-policy.d/hooks.json), a [policy address file](/policy/managed-policy.d/policy-address.json) and a [remote access list file](/policy/managed-policy.d/remote-access.json) that allows phones and work on other computers
+- [Policy file](/policy/managed-policy.json) (`managed-policy.json`), and for its `managed-policy.d` folder a [hooks file](/policy/managed-policy.d/hooks.json), a [policy address file](/policy/managed-policy.d/policy-address.json), a [remote access list file](/policy/managed-policy.d/remote-access.json) that allows phones and work on other computers, an [MCP server list file](/policy/managed-policy.d/mcp-servers.json) and an [install sources file](/policy/managed-policy.d/install-sources.json)
 
 ## Where the policy lives
 
@@ -405,16 +452,23 @@ A place that cannot be read, and keys or values this version does not know, each
 - With hooks set, **Hooks** in Settings → **General** lists your organization's hooks under **Set by your organization**, read-only, each with its command, time limit, the place it comes from and whether it runs.
   With only your organization's hooks allowed, **Hooks** reads **Off** with the place that sets it, and the person's own hooks cannot be turned on or changed.
 - With added runbooks and panels limited, the **Where runbooks and panels come from** row lists your entries, and each blocked one reads **Blocked by your organization**, in Settings → **Runbooks** or under **Your panels** in Settings → **General**.
+- With MCP servers limited, a server the list leaves out shows **Blocked by your organization** in Settings → **Integrations**, and a blocked tool is marked the same way among its server's actions.
+  With `restrictLoopbackMcp` set, **MCP servers on this computer** reads **Limited**, and the MCP form says why it refuses an address.
+- With skills or the person's own resources off, **Global instructions and skills**, **Claude Code plugin skills** or **Project skills** reads **Off** under **Set by your organization**, and the person's own runbooks in Settings → **Runbooks** say your organization turned them off.
 
 See [Settings](/settings/#general) for the rest of General, and [What leaves your computer](/what-leaves-your-computer/) for what each part sends.
 
-## What the switches leave out
+## What the keys leave out
 
 - A crewmate's shell can still run a command that opens the person's default browser, such as `open` on a Mac or `xdg-open` on Linux.
 - Claude's own web fetch and web search tools, and any network command a crewmate's shell runs, keep working with the crew's browser off.
 - Links and sign-ins the person opens keep opening in their default browser.
 - The iPhone and iPad app reads no policy of its own: it shows a computer whose remote access is off as out of reach, without naming the policy.
 - With remote access off, the computer still reaches the AI providers you use and the hosts where projects live, and still checks for updates.
+- With `disableRepositorySkills` on, a project's `AGENTS.md` or `CLAUDE.md` still reaches every crewmate whole, and a crewmate's shell can still read any file in the project, a skill's file included.
+- `allowedMcpServers` and `deniedMcpTools` limit MCP connections only: GitHub, GitLab, GitHub Enterprise, Bitbucket and the Infinitary command are not MCP connections and stay as they are.
+- A crewmate's shell can run any program its approval mode lets it, an MCP client or a server's own program included, and no MCP key sees it; `allowedApprovalModes`, `autoReview` and `hooks` limit what the shell runs.
+- Claude crewmates never load a project's `.mcp.json`, the person's claude.ai connectors or their Claude Code plugins' MCP servers, whatever the policy says.
 
 ## Send usage, errors and an audit log to your collector
 

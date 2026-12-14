@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "4fedbfcecd3cbbc3"
+    "996347c04e756ac3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -15,15 +15,21 @@ source:
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
-    "1559cf764ae221be"
+    "43eda37d3572713d"
+  "#the-addresses-of-infinitarys-own-mcp-connections":
+    "4c5abda72eb12768"
+  "#mcp-servers-on-this-computer":
+    "b192c7f15c4bcc97"
+  "#turn-off-skills-and-the-persons-own-resources":
+    "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
-    "00e57da3694cf551"
+    "b9786bafc9b58378"
   "#download-the-samples":
-    "056a924464d3f6ae"
+    "08f91a2323145966"
   "#where-the-policy-lives":
     "02e77818291fbab3"
   "#on-a-mac":
@@ -41,9 +47,9 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "bfc71f02d5578f6c"
-  "#what-the-switches-leave-out":
-    "526cad75fc76f61d"
+    "d2f56843eb094f5c"
+  "#what-the-keys-leave-out":
+    "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
     "f8a79c67f5187092"
   "#the-managed-settings-file":
@@ -67,7 +73,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 在你的组织中管理 Infinitary
-description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，并把用量、错误和审计日志发送到你自己的收集器。
+description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，限制船员连接的 MCP 服务器、读取的技能以及操作手册和面板的来源，并把用量、错误和审计日志发送到你自己的收集器。
 ---
 
 本页面向运行 Infinitary 的电脑的管理员。
@@ -243,6 +249,51 @@ Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器�
 列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
 在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
 Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
+每个示例都带有这两个列表：在 Mac 描述文件中，删除它们前后那两行注释，其中每个条目是 `<array>` 中的一个 `<dict>`；在 Windows 上，启用“**Allow only some MCP servers**”和“**Block some MCP tools**”；使用文件时，把 `mcp-servers.json` 添加到 `managed-policy.d`。
+请把示例的条目换成你自己的，因为在你换掉之前，这个列表只允许它列出的服务器。
+
+### Infinitary 自己的 MCP 连接的地址 {#the-addresses-of-infinitarys-own-mcp-connections}
+
+Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassian 都连接到下面这些地址，所以只有当某个条目与其地址匹配时，列表才会允许它：
+
+| 连接 | 地址 |
+| --- | --- |
+| Slack | `https://mcp.slack.com/mcp` |
+| Gmail | `https://gmailmcp.googleapis.com/mcp/v1` |
+| Google Calendar | `https://calendarmcp.googleapis.com/mcp/v1` |
+| Google Drive | `https://drivemcp.googleapis.com/mcp/v1` |
+| Google Docs | `https://docsmcp.googleapis.com/mcp/v1` |
+| Google Sheets | `https://sheetsmcp.googleapis.com/mcp/v1` |
+| Notion | `https://mcp.notion.com/mcp` |
+| Linear | `https://mcp.linear.app/mcp` |
+| Atlassian | `https://mcp.atlassian.com/v2/mcp` |
+
+`https://*mcp.googleapis.com/*` 涵盖 Google 的全部五项服务，不涵盖任何其他 Google 地址。
+不含 Drive 的 Google 登录只连接 Gmail 和 Calendar，只要列表允许其中任意一个，它的那一行就仍然可用。
+
+### 这台电脑上的 MCP 服务器 {#mcp-servers-on-this-computer}
+
+把 `restrictLoopbackMcp` 设为 `true`，会把这台电脑上的 MCP 服务器限制为用 `localhost` 或 `127.0.0.1` 加上 1024 到 65535 之间的端口写成的地址，例如 `http://localhost:3000/mcp`。
+这台电脑上地址的其他任何写法都会在连接之前被拒绝：`[::1]`、其他 `127.` 地址、`0.0.0.0`、这台电脑的其他名称、没有端口的地址，以及低于 1024 的端口。
+之前在这类地址上添加的服务器仍会带着“**移除**”留在列表中，但不会启动，已经在运行的会停止，直到这个人移除它或这个键被删除。
+服务器指定的这台电脑上的登录页面也遵守同样的规则。
+Infinitary 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
+Infinitary 自己在这台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
+
+## 关闭技能和这个人自己的资源 {#turn-off-skills-and-the-persons-own-resources}
+
+另外三个开关决定船员在任务和项目代码之外还读取什么。
+
+| 键 | `true` 关闭的内容 |
+| --- | --- |
+| `disablePersonalResources` | 这个人自己的全局说明和技能，以及他们自己的操作手册，包括内置操作手册的副本。被副本替换的内置操作手册会重新在原处提供，复制内置操作手册也会被拒绝。 |
+| `disableClaudePluginSkills` | 这个人打开的 Claude Code 插件中的技能。 |
+| `disableRepositorySkills` | 项目自己文件夹中的技能，适用于所有模型。项目的 `AGENTS.md`，或在没有它时的 `CLAUDE.md`，仍会加载，Infinitary 提供的操作手册也是如此。 |
+
+船员的对话在打开时读取这些键，所以更改从任务下一次启动时生效，已经打开的对话保留它读到的内容。
+任务在它运行的每台电脑上都遵守这些键，在 `disablePersonalResources` 下运行工作的电脑不读取这个人的任何资源，无论是从大副所在电脑发来的副本，还是它自己的。
+Antigravity 会自行加载项目自己的技能，所以在 `disableRepositorySkills` 下，没有船员会在 Antigravity 模型上启动；Claude 模型和其他服务商的模型仍会运行。
+运行工作的电脑如果版本太旧，无法排除项目技能，就不会在 `disableRepositorySkills` 下处理任何一轮，它的任务会等到这台电脑更新；版本太旧、无法排除插件技能的电脑，不会得到这个人的任何资源。
 
 ## 限制船员的浏览器打开的内容 {#limit-what-the-crews-browser-opens}
 
@@ -338,16 +389,18 @@ Dropbox 的网络控制属于其商业版套餐，而且 Dropbox 会把请求头
 Infinitary 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
 以前从列表之外的地方添加的操作手册或面板会停止工作，设置中会显示“**已被你的组织阻止**”和“**移除**”。
 内置操作手册照常工作，这个人自己做的操作手册和面板也是。
+每个示例都带有这个列表：在 Mac 描述文件中，删除列表前后那两行注释；在 Windows 上，启用“**Allow runbooks and panels only from some places**”，每行填写一个条目；使用文件时，把 `install-sources.json` 添加到 `managed-policy.d`。
 
 ## 下载示例 {#download-the-samples}
 
-每个示例都把五个开关设为 `true`，只允许“**自动审查**”和“**先询问**”，并在每个审查列表中给出一条示例规则。
+每个示例都把九个开关设为 `true`：[你可以关闭什么](#what-you-can-turn-off)中的四个、`requireLocalApproval`、`restrictLoopbackMcp`，以及[关闭技能和这个人自己的资源](#turn-off-skills-and-the-persons-own-resources)中的三个。
+它只允许“**自动审查**”和“**先询问**”，并在每个审查列表中给出一条示例规则。
 删除某个键，或把某个开关设为 `false`，就会让对应的部分保持开启；请把示例规则换成你自己的规则。
-每个示例还带有一个你的组织的钩子示例，在你安装它运行的程序之前，它与其余部分分开（[运行你的组织的钩子](#run-your-organizations-hooks)）。
+每个示例还带有你的组织的钩子示例、MCP 服务器列表示例，以及可添加操作手册和面板的地方列表示例，在你写好自己的之前，它们与其余部分分开（[运行你的组织的钩子](#run-your-organizations-hooks)、[只允许部分 MCP 服务器](#allow-only-some-mcp-servers)、[只允许从你选定的地方添加操作手册和面板](#allow-runbooks-and-panels-only-from-places-you-choose)）。
 
 - [Mac 配置描述文件](/policy/infinitary.mobileconfig)（`infinitary.mobileconfig`）
 - [Windows 管理模板](/policy/Infinitary.admx)（`Infinitary.admx`）及[其英文语言文件](/policy/en-US/Infinitary.adml)（`en-US/Infinitary.adml`）
-- [策略文件](/policy/managed-policy.json)（`managed-policy.json`），以及放在其 `managed-policy.d` 文件夹中的[钩子文件](/policy/managed-policy.d/hooks.json)、[策略地址文件](/policy/managed-policy.d/policy-address.json)和允许手机及其他电脑上工作的[远程访问列表文件](/policy/managed-policy.d/remote-access.json)
+- [策略文件](/policy/managed-policy.json)（`managed-policy.json`），以及放在其 `managed-policy.d` 文件夹中的[钩子文件](/policy/managed-policy.d/hooks.json)、[策略地址文件](/policy/managed-policy.d/policy-address.json)、允许手机及其他电脑上工作的[远程访问列表文件](/policy/managed-policy.d/remote-access.json)、[MCP 服务器列表文件](/policy/managed-policy.d/mcp-servers.json)，以及[安装来源文件](/policy/managed-policy.d/install-sources.json)
 
 ## 策略存放的位置 {#where-the-policy-lives}
 
@@ -472,16 +525,23 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
 - 设置了钩子后，设置 → “**通用**”中的“**钩子**”会在“**由你的组织设置**”下以只读方式列出你的组织的钩子，每个都附有它的命令、时间限制、来自哪个位置以及是否运行。
   只允许你的组织的钩子时，“**钩子**”显示“**关闭**”以及设置它的位置，这个人自己的钩子既不能打开也不能更改。
 - 限制了添加的操作手册和面板时，“**操作手册和面板的来源**”这一行会列出你的条目，每个被阻止的会在设置 → “**操作手册**”中，或在设置 → “**通用**”的“**你的面板**”下显示“**已被你的组织阻止**”。
+- 限制 MCP 服务器时，列表之外的服务器会在设置 → “**集成**”中显示“**已被你的组织阻止**”，被阻止的工具也会在其服务器的操作中以同样方式标出。
+  设置了 `restrictLoopbackMcp` 时，“**这台电脑上的 MCP 服务器**”显示“**受限**”，MCP 表单会说明它拒绝某个地址的原因。
+- 关闭技能或这个人自己的资源时，“**由你的组织设置**”下的“**全局说明和技能**”、“**Claude Code 插件技能**”或“**项目技能**”显示“**关闭**”，设置 → “**操作手册**”中这个人自己的操作手册会说明你的组织已关闭它们。
 
 “通用”的其余内容请参阅[设置](/zh-hans/settings/#general)，每个部分发送什么请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/)。
 
-## 这些开关不涵盖的内容 {#what-the-switches-leave-out}
+## 这些键不涵盖的内容 {#what-the-keys-leave-out}
 
 - 船员的 shell 仍然可以运行打开这个人默认浏览器的命令，例如 Mac 上的 `open` 或 Linux 上的 `xdg-open`。
 - 船员的浏览器关闭后，Claude 自己的网页获取和网页搜索工具，以及船员的 shell 运行的任何网络命令，都会继续工作。
 - 这个人打开的链接和登录仍会在其默认浏览器中打开。
 - iPhone 和 iPad 应用不读取自己的策略：它会把远程访问已关闭的电脑显示为无法联系，但不会提到策略。
 - 远程访问关闭后，这台电脑仍会连接你使用的 AI 提供商和项目托管处，也仍会检查更新。
+- 打开 `disableRepositorySkills` 后，项目的 `AGENTS.md` 或 `CLAUDE.md` 仍会完整地送到每个船员，船员的 shell 仍然可以读取项目中的任何文件，包括技能的文件。
+- `allowedMcpServers` 和 `deniedMcpTools` 只限制 MCP 连接：GitHub、GitLab、GitHub Enterprise、Bitbucket 和 Infinitary 命令都不是 MCP 连接，保持不变。
+- 船员的 shell 可以运行其审批模式允许的任何程序，包括 MCP 客户端或服务器自己的程序，任何 MCP 键都看不到它；限制 shell 运行内容的是 `allowedApprovalModes`、`autoReview` 和 `hooks`。
+- 无论策略怎么写，Claude 船员都不会加载项目的 `.mcp.json`、这个人的 claude.ai 连接器，或其 Claude Code 插件的 MCP 服务器。
 
 ## 把用量、错误和审计日志发送到你的收集器 {#send-usage-errors-and-an-audit-log-to-your-collector}
 
