@@ -1,5 +1,6 @@
 import type { CutOffClass } from "@shared/authFailure";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
+import type { BrowserRuleValues } from "@shared/managedPolicy";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
@@ -625,6 +626,8 @@ export type PlacedBrowserSink = {
   privateSiteList?: (taskId: string) => string[];
   /** Whether this Mac's own managed policy turned off the built-in engine, read as a browser there opens. */
   installedOnly?: () => boolean;
+  /** This Mac's own managed policy's browser keys, which a browser there also follows. */
+  browserRules?: () => BrowserRuleValues;
   automaticSignIn?: (
     task: string,
     site: string,

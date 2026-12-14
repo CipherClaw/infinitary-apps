@@ -136,6 +136,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the effective policy still counts every address; Settings lists the first 16, and an administrator who names more serves them from one",
     ),
   },
+  // Each address filter read once (docs/managed-policy.md, "The crew's browser").
+  "src/shared/urlFilters.ts": {
+    PARSED_MAX: physical(
+      "past 4,096 distinct entries the cache starts again empty and entries are read again as asked; nothing is refused",
+    ),
+  },
   // A policy is a few kilobytes; the cap keeps a wrong address from filling the core's memory.
   // The yes at a computer (docs/managed-policy.md, "A yes on this computer"):
   // its asks wait in its own process and its file, and its door reads one

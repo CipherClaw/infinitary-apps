@@ -19,6 +19,11 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `disableClaudePluginSkills` | switch | `true` turns off skills from the person's turned-on Claude Code plugins (`docs/personal-resources.md`, "Claude Code plugins"). |
 | `disableRepositorySkills` | switch | `true` turns off skills from a working copy's own folders; its `AGENTS.md` or `CLAUDE.md` still loads (`docs/claude-client.md`, `docs/antigravity-client.md`). |
 | `disableBuiltInBrowserEngine` | switch | `true` turns off the crew's browser's built-in engine: it opens only in an installed Chrome or Edge, each browser in a fresh profile, under that browser's own managed policy (`docs/task-browser.md`, "Installed browser engines"). `disableBrowser` wins when both are set. |
+| `disableBrowserDownloads` | switch | `true` keeps the crew's browser from saving any file a page offers ("The crew's browser", below). |
+| `disableBrowserHttpOverride` | switch | `true` removes Open over http, so the crew's browser never opens a public website over plain http ("The crew's browser", below). |
+| `browserBlockedUrls` | block list of address filters | Addresses no page or frame of the crew's browser opens at ("The crew's browser", below). |
+| `browserAllowedUrls` | allow list of address filters | The only addresses a page or frame of the crew's browser opens at; a blocked one is still refused ("The crew's browser", below). |
+| `browserRequestHeaders` | records of `{urls, name, value}` | Headers the crew's browser adds to every request to the addresses each record names, such as a sign-in provider's tenant restriction ("The crew's browser", below). |
 | `allowedApprovalModes` | allow list of `full`, `auto` and `ask` | The crew's approval modes a person may pick in Settings > General, Crew actions ("Approval modes", below). |
 | `autoReview` | named lists `environment`, `allow`, `soft_deny` and `hard_deny` | The rules the reviewer decides each crew action by under Automatic review, in Claude Code's `autoMode` shape: each list holds rules in prose ("Approval modes", below; `docs/action-gate.md`, "The reviewer"). |
 | `updateChannel` | choice of `stable` or `alpha` | Locks the update channel of the computer that updates ("The update channel" below, `docs/alpha.md`). |
@@ -29,7 +34,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `deniedMcpTools` | block list of `{serverUrl or serverCommand, tools}` entries | Tools no first mate or crewmate may call on the servers each entry names ("MCP servers", below). |
 
 Each key declares its kind beside its schema in one table, `POLICY_KEY_RULES`, and a key is added there only with the part it limits.
-A key is one of eight kinds:
+A key is one of nine kinds:
 
 - A switch is a boolean; a source that leaves it out, or sets it to `false`, turns nothing off.
 - An allow list names the only things that stay allowed; while no source names it, nothing is limited.
@@ -39,6 +44,7 @@ A key is one of eight kinds:
 - A choice is one of the values its key lists, strictest first; while no source names it, the person chooses.
 - Locks map each item to `true`, kept on, or `false`, kept off; an item no source names stays the person's to switch.
 - Hooks map each event to a list of matcher groups, each `{ "matcher": "...", "hooks": [{ "type": "command", "command": "...", "timeout": 30 }] }`, as Claude Code's settings write them; while no source names the key, the organization sets no hook.
+- Records are a list of rules that each add something, such as a header; while no source names it, nothing is added.
 
 A list's item is one of the values its key knows, such as a mode; a list item the key does not know is listed in Settings with its source and allows or blocks nothing.
 A named list's item is any text that is not blank; a list name the key does not know is listed the same way and adds nothing.
@@ -70,11 +76,11 @@ A source on the computer may also name a policy address, which is read and merge
 
 ## How each source holds a value
 
-| Source | A switch | A list | Named lists | A choice | Locks | Hooks |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mac profile | `<true/>` or `<false/>` | An `<array>` of `<string>` items | A `<dict>` whose keys are the list names, each an `<array>` of `<string>` items | A `<string>` | A `<dict>` of `<true/>` or `<false/>` by item | A `<dict>` by event, each an `<array>` of matcher-group `<dict>`s |
-| Windows key | A `REG_DWORD` of 0 or 1 | A `REG_MULTI_SZ`, or a subkey named for the key holding `REG_SZ` or `REG_EXPAND_SZ` values named `1`, `2`, `3`... in their number order, as Chrome's policies write one | A subkey named for the key holding one `REG_MULTI_SZ` value per list, named for the list | A `REG_SZ` or `REG_EXPAND_SZ` | A subkey named for the key holding a `REG_DWORD` of 0 or 1 named for each item | A `REG_SZ` holding the hooks' JSON text, as Chrome's policies hold a dictionary |
-| JSON file or drop-in | `true` or `false` | An array of strings | An object whose keys are the list names, each an array of strings | A string | An object of `true` or `false` by item; an empty array is no locks | An object by event, as in Claude Code's settings |
+| Source | A switch | A list | Named lists | A choice | Locks | Hooks | Records |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mac profile | `<true/>` or `<false/>` | An `<array>` of `<string>` items | A `<dict>` whose keys are the list names, each an `<array>` of `<string>` items | A `<string>` | A `<dict>` of `<true/>` or `<false/>` by item | A `<dict>` by event, each an `<array>` of matcher-group `<dict>`s | An `<array>` of `<dict>` items |
+| Windows key | A `REG_DWORD` of 0 or 1 | A `REG_MULTI_SZ`, or a subkey named for the key holding `REG_SZ` or `REG_EXPAND_SZ` values named `1`, `2`, `3`... in their number order, as Chrome's policies write one | A subkey named for the key holding one `REG_MULTI_SZ` value per list, named for the list | A `REG_SZ` or `REG_EXPAND_SZ` | A subkey named for the key holding a `REG_DWORD` of 0 or 1 named for each item | A `REG_SZ` holding the hooks' JSON text, as Chrome's policies hold a dictionary | A list, as for a list, whose items are each record's JSON text, or one `REG_SZ` holding a JSON array of records |
+| JSON file or drop-in | `true` or `false` | An array of strings | An object whose keys are the list names, each an array of strings | A string | An object of `true` or `false` by item; an empty array is no locks | An object by event, as in Claude Code's settings | An array of objects |
 
 A list, and a key's locks, hold at most 256 items of at most 2,048 characters each, as does a choice; a longer list is not cut, since a shorter block list would loosen it, so the source is unreadable.
 A source's hooks hold at most 256 hooks in all, 256 events and 256 matcher groups per event, an event name of at most 64 characters, a matcher of at most 1,024 and a command of at most 8,192; past them, or a hook that is not an object with a string `type`, makes the source unreadable rather than dropping a hook.
@@ -111,6 +117,7 @@ Each key comes to the strictest value of every source, by its kind (`strictestOf
 - A match list keeps each source's list apart, since a pattern from one and a pattern from another can both match a thing neither names alike; an unreadable source adds an empty list, which matches nothing.
 - A block list holds what any source lists; an unreadable source adds nothing to it.
 - Named lists hold, list by list, every rule any source names; an unreadable source adds nothing to them.
+- Records hold every record any source names; an unreadable source adds nothing to them.
 - A choice comes to the strictest value any source sets, the first its key lists, and to that first value when any source is unreadable; `stable` wins over `alpha`.
 - An item of a key's locks is off when any source sets it `false`, and on when every source that names it sets it `true`; an unreadable source locks nothing.
 - Hooks join: every hook any source names runs, each once however many sources name it, in one order whatever order the sources came in; an unreadable source adds none (`joinedHooks`).
@@ -226,6 +233,31 @@ When the policy changes while the app runs, each connection of a kind no longer 
 A computer that runs work reads its own kind from its grant (`workKindsOf`, `src/core/helper/homePlace.ts`), so its run waits while that kind is closed, and before it joins reads the kind from the link's own address (`linkWorkKinds`), refusing a link whose kind is closed before it dials.
 Refusals on the command line name the kinds the organization allows, as Settings → Devices does (`remotePolicyLine`, `src/shared/remoteAccessWords.ts`).
 `src/shared/remoteAccess.bounded.test.ts` checks, on the real merge and admission, every list of up to two sources, each in any of nineteen states, and every list of three whose third is unreadable, off, an empty list or every kind, against every kind of connection.
+
+## The crew's browser
+
+Five keys limit what the crew's browser does, on whichever engine it runs (`docs/task-browser.md`, "An organization's rules").
+A computer that runs work holds its browsers to the strictest of its own effective policy and its home's for these keys, as a task's policy is for every other key (`rules`, `src/core/browser/taskBrowserOptions.ts`; `strictestBrowserRules`, `src/shared/managedPolicy.ts`), and an unreadable source there turns `disableBrowser` on before any of them is read.
+It reads the home's five keys in the home's answer to `inf:work:browser-policy`, asked as each browser opens, before each address the crewmate or the captain opens by name, and again when the home's policy order comes, which the home sends each time its `disableBrowser` or any of the five keys changes (`watchHomeBrowserPolicy`, `src/core/browser/homeBrowsers.ts`), and saves that answer, which stands while the home is out of reach and across a restart (`homeRules`, `src/core/helper/browsers.ts`).
+While a home that has the keys never answered for this grant, every address is refused, downloads are off and Open over http is removed; a home without the `home-browser-rules` change has no such keys, so the computer's own policy alone holds (`home-browser-rules.md`).
+
+An address filter in `browserBlockedUrls`, `browserAllowedUrls` and a record's `urls` is written as Chrome's `URLBlocklist` writes one, so a list kept for Chrome is pasted as it is (`src/shared/urlFilters.ts`): `[scheme://][.]host[:port][/path]`.
+A host matches itself and every name under it, a leading `.` only itself, an IP address only itself, and `*` every host; `https://*` is every https address; a port must be the address's, its scheme's default counting; a path is a prefix, compared as written.
+`*.example.com`, a query, a `file:` or `data:` address and anything else Chrome would not match is listed in Settings as an item this version does not read, and matches nothing.
+
+- Blocked beats allowed: an address a blocked list names is refused even where an allowed list names it too.
+- An allowed list keeps the crew's browser from this computer's own pages too, such as a development server or a preview a task serves, unless it lists `localhost` and `127.0.0.1`.
+  Chrome's common pair of a `URLBlocklist` of `*` with `URLAllowlist` exceptions, pasted as is, refuses every address here, since blocked beats allowed: the exceptions go in `browserAllowedUrls` alone.
+- Blocked lists add up across sources, and an allowed list keeps only what every source that names it lists, item by item, so a second source's allowed list narrows, never widens, and two sources' lists that name the same site differently may leave nothing allowed.
+- The lists judge pages and frames only, as Chrome's `URLBlocklist` does: a picture, script or request a page makes from a blocked address still loads, and the connection guard does not read them.
+- A record is `{"urls": [...], "name": "...", "value": "..."}`: its header goes on every request to an address its `urls` names, replacing one of the same name the page set, in the built-in engine and in Chrome and Edge, the kept profile included.
+  A name the browser owns (`Host`, `Cookie`, `Content-Length`, `Connection` and their kin), a name that is not a header token, or a value with a line break makes the source unreadable.
+  Records from every source add up; where two give one header different values for the same address, the browser opens nothing there and Settings names the header and its sites.
+  A Mac profile writes a record as a dictionary, a JSON file as an object, and a Windows policy value as the record's JSON text, as Chrome's own list-of-objects policies are written.
+- `disableBrowserDownloads` refuses each file a page offers before it is saved, and the crewmate's next answer says the organization turned downloads off.
+- `disableBrowserHttpOverride` removes Open over http from the view and refuses the captain's typed http address for a public website; a page on this computer and a private site the captain allowed still open over http, as they do without the key.
+
+Certificate errors are refused whatever the policy says: no key opens a website whose certificate does not verify.
 
 ## Read before anything starts, then kept current
 
@@ -372,7 +404,7 @@ Only these keys apply: Claude Code's own managed `allowedMcpServers` and `denied
 
 ## In Settings
 
-Settings > General shows a Set by your organization section only on a computer some source manages, with one read-only row per key a source names: what a switch turns off or limits, what a list allows only or blocks, or how many review rules each named list holds, and the sources behind it.
+Settings > General shows a Set by your organization section only on a computer some source manages, with one read-only row per key a source names: what a switch turns off or limits, what a list allows only or blocks, how many review rules each named list holds, or each header the records add and the sites it goes to, with any header two records give different values on one site, and the sources behind it.
 While `disableBrowser` is on too, the Built-in browser engine row says the crew opens no browser at all, since that key wins, so it never offers an installed Chrome or Edge beside a Task browsers row that reads Off.
 The A yes on this computer row says a yes is required, and while a yes stands, a Yeses given on this computer row lists each with when it ends, beside End every yes.
 An unreadable source, a source with unknown keys, a source with unknown list items and a source with unknown choices each get a row naming the source.

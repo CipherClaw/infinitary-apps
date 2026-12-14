@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: إدارة Infinitary في مؤسستك
-description: للمسؤولين. أوقف متصفح الطاقم والوصول عن بُعد والتشخيص وتقارير الاستخدام الخاصة بالشخص، واطلب موافقة قبل أن يتحكم جهاز آخر في حاسوب، وحدّد مقدار ما يفعله الطاقم من تلقاء نفسه، وشغّل خطافاتك الخاصة قبل كل إجراء للطاقم، على الحواسيب التي تديرها، بملف تعريف Mac أو نهج مجموعة Windows أو ملف سياسة، وأرسل الاستخدام والأخطاء وسجل التدقيق إلى مُجمِّعك الخاص.
+description: للمسؤولين. أوقف متصفح الطاقم والوصول عن بُعد والتشخيص وتقارير الاستخدام الخاصة بالشخص، وقيّد المواقع التي يفتحها متصفح الطاقم والحسابات التي يسجّل الدخول إليها، واطلب موافقة قبل أن يتحكم جهاز آخر في حاسوب، وحدّد مقدار ما يفعله الطاقم من تلقاء نفسه، وشغّل خطافاتك الخاصة قبل كل إجراء للطاقم، على الحواسيب التي تديرها، بملف تعريف Mac أو نهج مجموعة Windows أو ملف سياسة، وأرسل الاستخدام والأخطاء وسجل التدقيق إلى مُجمِّعك الخاص.
 ---
 
 هذه الصفحة لمسؤول الحواسيب التي تشغّل Infinitary.
@@ -237,6 +241,79 @@ description: للمسؤولين. أوقف متصفح الطاقم والوصول
 يظهر صف Google **حظرته مؤسستك** حين لا تسمح القائمة بأي من خدمات Google، ويبقى تسجيل دخوله محفوظًا؛ وما دامت القائمة تسمح ببعضها، تُرفض إجراءات الطاقم على الباقي.
 على Windows، اكتب كل إدخال بنص JSON الخاص به في سطر مستقل، مثل `{"serverUrl":"https://mcp.notion.com/*"}`.
 لا يقرأ Infinitary إلا هذه المفاتيح: `allowedMcpServers` و`deniedMcpServers` في إعدادات Claude Code المُدارة تقيّد Claude Code، لا Infinitary.
+
+## تقييد ما يفتحه متصفح الطاقم {#limit-what-the-crews-browser-opens}
+
+خمسة مفاتيح أخرى تقيّد متصفح الطاقم على الحاسوب الذي يعمل عليه، دون إيقافه.
+المهمة على حاسوب آخر من حواسيب الشخص تتبع في هذه المفاتيح أيضًا الأشد بين سياسة ذلك الحاسوب والسياسة حيث يعيش نائب القبطان، كما في كل مفتاح آخر.
+
+| المفتاح | ما يفعله |
+| --- | --- |
+| `browserBlockedUrls` | قائمة بالعناوين التي لا تفتحها أي صفحة أو إطار في متصفح الطاقم. |
+| `browserAllowedUrls` | قائمة بالعناوين الوحيدة التي تفتحها الصفحة أو الإطار. العنوان الذي تذكره القائمتان كلتاهما يبقى محظورًا. |
+| `browserRequestHeaders` | ترويسات يضيفها المتصفح إلى كل طلب إلى العناوين التي تذكرها كل قاعدة. |
+| `disableBrowserDownloads` | `true` يمنع المتصفح من حفظ أي ملف يعرضه موقع ويب. |
+| `disableBrowserHttpOverride` | `true` يزيل **افتح عبر http**، فلا يفتح المتصفح أبدًا موقع ويب عامًا عبر http العادي. |
+
+اكتب كل عنوان كما تكتبه سياسة `URLBlocklist` في Chrome، حتى يمكن لصق قائمة تحتفظ بها لـ Chrome كما هي:
+
+- `example.com` يشمل ذلك الموقع وكل اسم تحته، بأي مخطط ومسار؛
+- `.example.com`، بنقطة في أوله، يشمل `example.com` نفسه فقط؛
+- `https://*` يشمل كل عنوان https، و`*` كل عنوان؛
+- `example.com:8443` يشمل ذلك المنفذ فقط، و`example.com/admin` ذلك المسار وكل مسار تحته.
+
+`*.example.com` لا يطابق شيئًا، كما في Chrome؛ اكتب `example.com` بدلًا منه.
+العنوان الذي فيه استعلام، أو عنوان `file:`، يُسرد في الإعدادات على أنه عنوان لا يقرؤه هذا الإصدار، ولا يطابق شيئًا.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+تحكم القائمتان على الصفحات والإطارات التي يفتحها المتصفح، كما تفعل قائمة Chrome: الصورة أو البرنامج النصي الذي تحمّله صفحة من عنوان محظور يُحمَّل مع ذلك.
+عندما تضبط عدة أماكن قائمة محظورة، يُحظر كل عنوان يسرده أيٌّ منها.
+عندما تضبط عدة أماكن قائمة مسموحًا بها، لا يبقى مسموحًا به إلا العناوين التي تسردها كل الأماكن، لذا اكتب الإدخالات نفسها في كل منها.
+تمنع القائمة المسموح بها المتصفح أيضًا من صفحات هذا الحاسوب نفسه، مثل خادم تطوير أو معاينة تعرضها مهمة؛ اسرد `localhost` و`127.0.0.1` لإبقائها متاحة.
+كثيرًا ما يُضبط Chrome بقائمة `URLBlocklist` فيها `*` واستثناءات في `URLAllowlist`؛ أما هنا فالعنوان الذي تذكره قائمة محظورة يبقى محظورًا، لذا ضع تلك الاستثناءات في `browserAllowedUrls` وحدها واترك `*` خارج `browserBlockedUrls`.
+المكان الذي تتعذّر قراءته يوقف متصفح الطاقم.
+
+### قصر تسجيل الدخول على حسابات مؤسستك {#keep-sign-ins-to-your-organizations-accounts}
+
+تُبقي عدة خدمات لتسجيل الدخول المتصفحَ على حسابات مؤسستك الخاصة عندما يحمل كل طلب إليها ترويسة تذكر تلك الحسابات.
+كل قاعدة في `browserRequestHeaders` كائن فيه العناوين التي تذهب إليها (`urls`، مكتوبة كما سبق)، و`name` الترويسة، و`value` الخاصة بها:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| الخدمة | الترويسة وقيمتها | العناوين | صفحة المورّد |
+| --- | --- | --- | --- |
+| قيود المستأجر v2 في Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com` و`.login.microsoft.com` و`.login.windows.net` و`.login.live.com` ومضيفو تسجيل الدخول الآخرون الذين تسردهم Microsoft | [إعداد قيود المستأجر v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| قيود المستأجر v1 في Microsoft Entra | `Restrict-Access-To-Tenants`: نطاقات المستأجرين لديك أو معرّفاتهم، مفصولة بفواصل؛ و`Restrict-Access-Context`: معرّف دليلك | `.login.microsoftonline.com` و`.login.microsoft.com` و`.login.windows.net` | [تقييد الوصول إلى مستأجر](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: نطاقاتك، مفصولة بفواصل | `google.com` | [حظر الوصول إلى الحسابات الشخصية](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: معرّف مساحة العمل أو المؤسسة لديك؛ و`X-Slack-Allowed-Workspaces`: معرّفات مساحات العمل أو المؤسسات المسموح بها، مفصولة بفواصل | `slack.com` | [الموافقة على مساحات عمل Slack لشبكتك](https://slack.com/help/articles/360024821873) |
+| Dropbox | الترويسة والقيمة اللتان يعطيهما Dropbox لفريقك للتحكم في الشبكة | العناوين التي يذكرها Dropbox | [التحكم في الشبكة](https://help.dropbox.com/security/network-control) |
+
+التحكم في الشبكة من Dropbox جزء من خططه للأعمال، ويعطي Dropbox الترويسة لكل فريق بدل أن يذكرها في صفحته، لذا اطلب الاثنتين من Dropbox قبل أن تكتب القاعدة.
+الخدمة التي تحتاج إلى ترويستين تأخذ قاعدتين بالعناوين نفسها.
+
+تُجمع القواعد من كل الأماكن.
+عندما تعطي قاعدتان ترويسةً واحدة قيمتين مختلفتين للعنوان نفسه، لا يفتح المتصفح شيئًا عند ذلك العنوان، لأن إرسال أيٍّ من القيمتين سيُرخي الأخرى، وتذكر الإعدادات الترويسة وعناوينها.
+يضبط المتصفح نفسه بعض الترويسات، مثل `Host` و`Cookie`، والقاعدة التي تذكر إحداها تجعل مكانها غير قابل للقراءة.
+
+على Mac، اكتب كل قاعدة بوصفها `<dict>` داخل `<array>`؛ وفي ملف، بوصفها الكائنات أعلاه؛ وعلى Windows، بوصفها نص JSON لقاعدة واحدة في كل قيمة مرقّمة من مفتاح فرعي `browserRequestHeaders`، كما تُكتب سياسات القوائم في Chrome، أو بوصفها `REG_SZ` واحدًا يحمل مصفوفة JSON كاملة.
+تُكتب القائمتان المحظورة والمسموح بها كأي قائمة أخرى: `<array>` من عناصر `<string>` على Mac، و`REG_MULTI_SZ` أو مفتاح فرعي من قيم مرقّمة على Windows.
 
 ## تنزيل الأمثلة {#download-the-samples}
 

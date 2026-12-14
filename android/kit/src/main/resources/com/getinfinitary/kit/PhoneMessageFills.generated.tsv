@@ -662,8 +662,10 @@ cardBodyStopped
 cardBrowserActualSize		
 cardBrowserAddress		
 cardBrowserAddressFailed		
+cardBrowserAddressHttpLocked	site	
 cardBrowserAddressListener	site	
 cardBrowserAddressNoHttps	site	
+cardBrowserAddressPolicy	site	
 cardBrowserAddressPrivate	site	
 cardBrowserAddressUpdate		
 cardBrowserAddressWords		
@@ -673,6 +675,7 @@ cardBrowserBlockedInsecure	site
 cardBrowserBlockedInsecureHeld	site	
 cardBrowserBlockedLocal	site	
 cardBrowserBlockedLocalHeld	site	
+cardBrowserBlockedPolicy	site	
 cardBrowserBlockedPrivate	site	
 cardBrowserControlName	action,holder	
 cardBrowserCopyAddress		
@@ -5763,9 +5766,19 @@ settingsPolicyAutoReview
 settingsPolicyAutoReviewOverLimit		
 settingsPolicyAutoReviewRules	allow,environment,hardDeny,softDeny	
 settingsPolicyBrowser		
+settingsPolicyBrowserAllowed		
+settingsPolicyBrowserBlocked		
+settingsPolicyBrowserDownloads		
+settingsPolicyBrowserDownloadsOff		
 settingsPolicyBrowserEngine		
 settingsPolicyBrowserEngineOff		
 settingsPolicyBrowserEngineOffBrowserOff		
+settingsPolicyBrowserHeaders		
+settingsPolicyBrowserHeadersAdded	name,sites	
+settingsPolicyBrowserHeadersClash	name,sites	
+settingsPolicyBrowserHeadersNone		
+settingsPolicyBrowserHttp		
+settingsPolicyBrowserHttpOff		
 settingsPolicyBrowserOff		
 settingsPolicyDiagnostics		
 settingsPolicyDiagnosticsOff		

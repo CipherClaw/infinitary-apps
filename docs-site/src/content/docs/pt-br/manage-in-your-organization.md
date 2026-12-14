@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Gerenciar o Infinitary na sua organização
-description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
+description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, limite os sites que o navegador da tripulação abre e as contas em que ele faz login, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
 ---
 
 Esta página é para o administrador de computadores que executam o Infinitary.
@@ -237,6 +241,79 @@ Um servidor que a lista deixa de fora não pode ser adicionado, e um adicionado 
 A linha do Google mostra **Bloqueado pela sua organização** quando a lista não permite nenhum dos serviços do Google, e o login é mantido; enquanto a lista permitir alguns, as ações da tripulação nos demais são recusadas.
 No Windows, escreva cada entrada como o texto JSON dela em uma linha própria, como `{"serverUrl":"https://mcp.notion.com/*"}`.
 O Infinitary lê somente estas chaves: `allowedMcpServers` e `deniedMcpServers` nos ajustes gerenciados do Claude Code limitam o Claude Code, não o Infinitary.
+
+## Limitar o que o navegador da tripulação abre {#limit-what-the-crews-browser-opens}
+
+Mais cinco chaves limitam o navegador da tripulação no computador onde ele roda, sem desativá-lo.
+Uma tarefa em outro dos computadores da pessoa segue também para essas chaves a mais rígida entre a política daquele computador e a política onde vive o imediato, como em qualquer outra chave.
+
+| Chave | O que ela faz |
+| --- | --- |
+| `browserBlockedUrls` | Uma lista de endereços que nenhuma página ou quadro do navegador da tripulação abre. |
+| `browserAllowedUrls` | Uma lista dos únicos endereços que uma página ou um quadro abre. Um endereço que as duas listas citam continua bloqueado. |
+| `browserRequestHeaders` | Cabeçalhos que o navegador adiciona a cada requisição aos endereços que cada regra cita. |
+| `disableBrowserDownloads` | `true` impede o navegador de salvar qualquer arquivo que um site ofereça. |
+| `disableBrowserHttpOverride` | `true` remove **Abrir por http**, então o navegador nunca abre um site público por http simples. |
+
+Escreva cada endereço como a política `URLBlocklist` do Chrome faz, assim uma lista que você mantém para o Chrome pode ser colada como está:
+
+- `example.com` abrange esse site e todo nome abaixo dele, com qualquer esquema e caminho;
+- `.example.com`, com um ponto no início, abrange só o próprio `example.com`;
+- `https://*` abrange todo endereço https, e `*` todo endereço;
+- `example.com:8443` abrange só essa porta, e `example.com/admin` esse caminho e todo caminho abaixo dele.
+
+`*.example.com` não corresponde a nada, como no Chrome; escreva `example.com` no lugar.
+Um endereço com uma consulta, ou um endereço `file:`, aparece nos Ajustes como um que esta versão não lê, e não corresponde a nada.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+As listas julgam as páginas e os quadros que o navegador abre, como a lista do Chrome faz: uma imagem ou um script que uma página carrega de um endereço bloqueado continua carregando.
+Quando vários lugares definem uma lista de bloqueio, todo endereço que qualquer um deles lista fica bloqueado.
+Quando vários lugares definem uma lista de permitidos, só continuam permitidos os endereços que todos eles listam, então escreva as mesmas entradas em cada um.
+Uma lista de permitidos também impede o navegador de abrir as próprias páginas deste computador, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
+O Chrome costuma ser configurado com uma `URLBlocklist` de `*` e exceções em `URLAllowlist`; aqui um endereço que uma lista de bloqueio nomeia continua bloqueado, então coloque essas exceções só em `browserAllowedUrls` e deixe `*` fora de `browserBlockedUrls`.
+Um lugar que não pode ser lido desativa o navegador da tripulação.
+
+### Manter os logins nas contas da sua organização {#keep-sign-ins-to-your-organizations-accounts}
+
+Vários serviços de login mantêm um navegador nas contas da própria organização quando cada requisição a eles leva um cabeçalho que cita essas contas.
+Cada regra em `browserRequestHeaders` é um objeto com os endereços aos quais ela vai (`urls`, escritos como acima), o `name` do cabeçalho e o seu `value`:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Serviço | Cabeçalho e valor | Endereços | Página do fornecedor |
+| --- | --- | --- | --- |
+| Restrições de locatário v2 do Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` e os outros hosts de login que a Microsoft lista | [Configurar restrições de locatário v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Restrições de locatário v1 do Microsoft Entra | `Restrict-Access-To-Tenants`: os domínios ou IDs dos seus locatários, separados por vírgulas; e `Restrict-Access-Context`: o ID do seu diretório | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Restringir o acesso a um locatário](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: seus domínios, separados por vírgulas | `google.com` | [Bloquear o acesso a contas pessoais](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: o ID do seu workspace ou organização; e `X-Slack-Allowed-Workspaces`: os IDs dos workspaces ou organizações permitidos, separados por vírgulas | `slack.com` | [Aprovar workspaces do Slack para a sua rede](https://slack.com/help/articles/360024821873) |
+| Dropbox | O cabeçalho e o valor que o Dropbox dá à sua equipe para o controle de rede | Os endereços que o Dropbox cita | [Controle de rede](https://help.dropbox.com/security/network-control) |
+
+O controle de rede do Dropbox faz parte dos planos empresariais dele, e o Dropbox dá o cabeçalho a cada equipe em vez de citá-lo na página, então peça os dois ao Dropbox antes de escrever a regra.
+Um serviço que precisa de dois cabeçalhos leva duas regras com os mesmos endereços.
+
+As regras de todos os lugares se somam.
+Quando duas regras dão a um cabeçalho valores diferentes para o mesmo endereço, o navegador não abre nada nesse endereço, já que enviar qualquer um dos valores afrouxaria o outro, e os Ajustes citam o cabeçalho e os endereços dele.
+O próprio navegador define alguns cabeçalhos, como `Host` e `Cookie`, e uma regra que cita um deles torna o seu lugar ilegível.
+
+No Mac, escreva cada regra como um `<dict>` dentro de um `<array>`; em um arquivo, como os objetos acima; no Windows, como o texto JSON de uma regra em cada valor numerado de uma subchave `browserRequestHeaders`, como as políticas de lista do Chrome são escritas, ou como um único `REG_SZ` com o array JSON inteiro.
+As listas de bloqueio e de permitidos são escritas como qualquer outra lista: um `<array>` de itens `<string>` no Mac, e um `REG_MULTI_SZ` ou uma subchave de valores numerados no Windows.
 
 ## Baixe os exemplos {#download-the-samples}
 

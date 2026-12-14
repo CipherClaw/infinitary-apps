@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 組織で Infinitary を管理する
-description: 管理者向け。管理するコンピューターで、乗組員のブラウザ、リモートアクセス、診断、各自の使用量レポートを、Mac のプロファイル、Windows のグループ ポリシー、またはポリシーファイルでオフにし、ほかのデバイスがコンピューターを操作する前に許可を求め、乗組員が自分だけで行える範囲を制限し、乗組員の各操作の前に自分のフックを実行し、使用量、エラー、監査ログを自分のコレクターに送ります。
+description: 管理者向け。管理するコンピューターで、乗組員のブラウザ、リモートアクセス、診断、各自の使用量レポートを、Mac のプロファイル、Windows のグループ ポリシー、またはポリシーファイルでオフにし、乗組員のブラウザが開くサイトとサインインするアカウントを制限し、ほかのデバイスがコンピューターを操作する前に許可を求め、乗組員が自分だけで行える範囲を制限し、乗組員の各操作の前に自分のフックを実行し、使用量、エラー、監査ログを自分のコレクターに送ります。
 ---
 
 このページは、Infinitary が動くコンピューターの管理者向けです。
@@ -238,6 +242,79 @@ Notion、Linear、Atlassian、Slack、Google のサービスも MCP サーバー
 一覧が Google のサービスをどれも許可しないとき、Google の行は **組織がブロック中** と表示され、サインインは保持されます。一部を許可している間は、それ以外のサービスへのクルーの操作が拒否されます。
 Windows では、各エントリーを JSON テキストとして 1 行ずつ書きます（例: `{"serverUrl":"https://mcp.notion.com/*"}`）。
 Infinitary が読むのはこれらのキーだけです。Claude Code の管理設定にある `allowedMcpServers` と `deniedMcpServers` は Claude Code を制限するもので、Infinitary は制限しません。
+
+## 乗組員のブラウザが開くものを制限する {#limit-what-the-crews-browser-opens}
+
+さらに 5 つのキーで、乗組員のブラウザをオフにせずに、それが動くコンピューターで制限できます。
+その人の別のコンピューターで動くタスクは、ほかのキーと同じく、これらのキーについても、そのコンピューターのポリシーと一等航海士がいるコンピューターのポリシーのうち厳しい方に従います。
+
+| キー | 働き |
+| --- | --- |
+| `browserBlockedUrls` | 乗組員のブラウザのどのページもフレームも開かないアドレスの一覧。 |
+| `browserAllowedUrls` | ページやフレームが開けるアドレスだけを挙げた一覧。両方の一覧に挙がっているアドレスはブロックされたままです。 |
+| `browserRequestHeaders` | 各ルールが挙げるアドレスへのすべてのリクエストに、ブラウザが追加するヘッダー。 |
+| `disableBrowserDownloads` | `true` にすると、Web サイトが提供するファイルをブラウザは一切保存しません。 |
+| `disableBrowserHttpOverride` | `true` にすると **http で開く** がなくなり、ブラウザは公開の Web サイトを素の http で開くことがありません。 |
+
+Chrome 用に管理している一覧をそのまま貼り付けられるよう、各アドレスは Chrome の `URLBlocklist` ポリシーと同じように書きます。
+
+- `example.com` は、そのサイトとその下のすべての名前を、どのスキームとパスでも対象にします。
+- `.example.com` のように先頭にドットを付けると、`example.com` そのものだけが対象です。
+- `https://*` はすべての https アドレスを、`*` はすべてのアドレスを対象にします。
+- `example.com:8443` はそのポートだけを、`example.com/admin` はそのパスとその下のすべてのパスを対象にします。
+
+`*.example.com` は Chrome と同じく何にも一致しないので、代わりに `example.com` と書きます。
+クエリ付きのアドレスや `file:` アドレスは、このバージョンが読み取らないものとして設定に一覧表示され、何にも一致しません。
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+一覧は Chrome の一覧と同じく、ブラウザが開くページとフレームを判定します。ブロックされたアドレスからページが読み込む画像やスクリプトは、そのまま読み込まれます。
+複数の場所がブロック一覧を設定したときは、いずれかの場所が挙げたアドレスはすべてブロックされます。
+複数の場所が許可一覧を設定したときは、すべての場所が挙げているアドレスだけが許可されたままになるので、それぞれに同じ項目を書きます。
+許可一覧があると、開発サーバーやタスクが提供するプレビューなど、このコンピューター自身のページもブラウザで開けなくなります。それらを開けるようにするには、`localhost` と `127.0.0.1` を挙げます。
+Chrome は `*` の `URLBlocklist` と `URLAllowlist` の例外で設定されることがよくあります。ここではブロック一覧が挙げたアドレスはブロックされたままなので、その例外は `browserAllowedUrls` だけに書き、`browserBlockedUrls` には `*` を入れません。
+読み取れない場所があると、乗組員のブラウザはオフになります。
+
+### サインインを組織のアカウントに限る {#keep-sign-ins-to-your-organizations-accounts}
+
+いくつかのサインインサービスは、そこへのすべてのリクエストに組織のアカウントを指定するヘッダーが付いていると、ブラウザをその組織自身のアカウントに限定します。
+`browserRequestHeaders` の各ルールは、送り先のアドレス（`urls`、書き方は上と同じ）、ヘッダーの `name`、その `value` を持つオブジェクトです。
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| サービス | ヘッダーと値 | アドレス | ベンダーのページ |
+| --- | --- | --- | --- |
+| Microsoft Entra テナント制限 v2 | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net`、`.login.live.com`、および Microsoft が挙げるそのほかのサインインホスト | [テナント制限 v2 を設定する](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra テナント制限 v1 | `Restrict-Access-To-Tenants`: テナントのドメインまたは ID をコンマ区切りで、および `Restrict-Access-Context`: ディレクトリ ID | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net` | [テナントへのアクセスを制限する](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: ドメインをコンマ区切りで | `google.com` | [個人アカウントへのアクセスをブロックする](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: ワークスペースまたは組織の ID、および `X-Slack-Allowed-Workspaces`: 許可するワークスペースまたは組織の ID をコンマ区切りで | `slack.com` | [ネットワークで使う Slack ワークスペースを承認する](https://slack.com/help/articles/360024821873) |
+| Dropbox | Dropbox がネットワーク制御のためにチームに渡すヘッダーと値 | Dropbox が指定するアドレス | [ネットワーク制御](https://help.dropbox.com/security/network-control) |
+
+Dropbox のネットワーク制御はビジネス向けプランの機能で、Dropbox はヘッダーをページに載せずにチームごとに渡すので、ルールを書く前に両方を Dropbox に問い合わせてください。
+ヘッダーが 2 つ必要なサービスには、同じアドレスでルールを 2 つ書きます。
+
+すべての場所のルールが合算されます。
+2 つのルールが同じアドレスで 1 つのヘッダーに異なる値を与えると、どちらの値を送ってももう一方を緩めることになるので、ブラウザはそのアドレスで何も開かず、設定にそのヘッダーとアドレスが表示されます。
+`Host` や `Cookie` など一部のヘッダーはブラウザ自身が設定するので、そのどれかを指定したルールがあると、その場所は読み取れなくなります。
+
+Mac では各ルールを `<array>` の中の `<dict>` として、ファイルでは上のオブジェクトとして、Windows では Chrome のリストポリシーと同じく `browserRequestHeaders` サブキーの番号付きの値それぞれに 1 つのルールの JSON テキストとして、または JSON 配列全体を収めた 1 つの `REG_SZ` として書きます。
+ブロック一覧と許可一覧はほかの一覧と同じく、Mac では `<string>` 項目の `<array>` として、Windows では `REG_MULTI_SZ` か番号付きの値を持つサブキーとして書きます。
 
 ## サンプルをダウンロードする {#download-the-samples}
 

@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Infinitary in deiner Organisation verwalten
-description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
+description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, beschränke die Websites, die der Browser der Crew öffnet, und die Konten, bei denen er sich anmeldet, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
 ---
 
 Diese Seite ist für den Administrator von Computern, auf denen Infinitary läuft.
@@ -237,6 +241,79 @@ Ein Server, den die Liste auslässt, kann nicht hinzugefügt werden, und einer, 
 Die Zeile von Google zeigt **Von deiner Organisation blockiert**, wenn die Liste keinen der Dienste von Google erlaubt, und die Anmeldung bleibt erhalten; solange die Liste einige davon erlaubt, werden die Aktionen der Crew bei den übrigen abgelehnt.
 Unter Windows schreibst du jeden Eintrag als seinen JSON-Text in eine eigene Zeile, etwa `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary liest nur diese Schlüssel: `allowedMcpServers` und `deniedMcpServers` in den verwalteten Einstellungen von Claude Code beschränken Claude Code, nicht Infinitary.
+
+## Einschränken, was der Browser der Crew öffnet {#limit-what-the-crews-browser-opens}
+
+Fünf weitere Schlüssel schränken den Browser der Crew auf dem Computer ein, auf dem er läuft, ohne ihn auszuschalten.
+Eine Aufgabe auf einem anderen Computer der Person folgt auch bei diesen Schlüsseln der strengeren aus der Richtlinie dieses Computers und der Richtlinie dort, wo der erste Offizier lebt, wie bei jedem anderen Schlüssel.
+
+| Schlüssel | Was er bewirkt |
+| --- | --- |
+| `browserBlockedUrls` | Eine Liste von Adressen, die keine Seite und kein Frame des Browsers der Crew öffnet. |
+| `browserAllowedUrls` | Eine Liste der einzigen Adressen, die eine Seite oder ein Frame öffnet. Eine Adresse, die beide Listen nennen, bleibt gesperrt. |
+| `browserRequestHeaders` | Header, die der Browser jeder Anfrage an die Adressen hinzufügt, die jede Regel nennt. |
+| `disableBrowserDownloads` | `true` hindert den Browser daran, eine Datei zu speichern, die eine Website anbietet. |
+| `disableBrowserHttpOverride` | `true` entfernt **Über http öffnen**, sodass der Browser eine öffentliche Website nie über einfaches http öffnet. |
+
+Schreib jede Adresse so, wie es Chromes Richtlinie `URLBlocklist` tut, sodass sich eine Liste, die du für Chrome pflegst, unverändert einfügen lässt:
+
+- `example.com` umfasst diese Website und jeden Namen darunter, mit jedem Schema und Pfad;
+- `.example.com`, mit einem Punkt am Anfang, umfasst nur `example.com` selbst;
+- `https://*` umfasst jede https-Adresse und `*` jede Adresse;
+- `example.com:8443` umfasst nur diesen Port und `example.com/admin` diesen Pfad und jeden Pfad darunter.
+
+`*.example.com` passt auf nichts, wie in Chrome; schreib stattdessen `example.com`.
+Eine Adresse mit einer Abfrage oder eine `file:`-Adresse wird in den Einstellungen als eine aufgeführt, die diese Version nicht liest, und passt auf nichts.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+Die Listen beurteilen die Seiten und Frames, die der Browser öffnet, wie Chromes Liste: Ein Bild oder Skript, das eine Seite von einer gesperrten Adresse lädt, wird trotzdem geladen.
+Setzen mehrere Orte eine Sperrliste, ist jede Adresse gesperrt, die einer von ihnen aufführt.
+Setzen mehrere Orte eine Liste erlaubter Adressen, bleiben nur die Adressen erlaubt, die jeder von ihnen aufführt, also schreib in jede dieselben Einträge.
+Eine Liste erlaubter Adressen hält den Browser auch von den eigenen Seiten dieses Computers fern, etwa einem Entwicklungsserver oder einer Vorschau, die eine Aufgabe bereitstellt; führ `localhost` und `127.0.0.1` auf, um sie zu behalten.
+Chrome wird oft mit einer `URLBlocklist` aus `*` und Ausnahmen in `URLAllowlist` eingerichtet; hier bleibt eine Adresse gesperrt, die eine Sperrliste nennt, also schreib diese Ausnahmen nur in `browserAllowedUrls` und lass `*` aus `browserBlockedUrls` weg.
+Ein Ort, der nicht gelesen werden kann, schaltet den Browser der Crew aus.
+
+### Anmeldungen auf die Konten deiner Organisation beschränken {#keep-sign-ins-to-your-organizations-accounts}
+
+Mehrere Anmeldedienste beschränken einen Browser auf die eigenen Konten deiner Organisation, wenn jede Anfrage an sie einen Header trägt, der diese Konten nennt.
+Jede Regel in `browserRequestHeaders` ist ein Objekt mit den Adressen, an die sie geht (`urls`, geschrieben wie oben), dem `name` des Headers und seinem `value`:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Dienst | Header und Wert | Adressen | Seite des Anbieters |
+| --- | --- | --- | --- |
+| Microsoft Entra Mandanteneinschränkungen v2 | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` und die anderen Anmeldehosts, die Microsoft aufführt | [Mandanteneinschränkungen v2 einrichten](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra Mandanteneinschränkungen v1 | `Restrict-Access-To-Tenants`: deine Mandantendomänen oder -IDs, durch Kommas getrennt; und `Restrict-Access-Context`: deine Verzeichnis-ID | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Zugriff auf einen Mandanten einschränken](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: deine Domains, durch Kommas getrennt | `google.com` | [Zugriff auf private Konten blockieren](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: die ID deines Workspace oder deiner Organisation; und `X-Slack-Allowed-Workspaces`: die erlaubten Workspace- oder Organisations-IDs, durch Kommas getrennt | `slack.com` | [Slack-Workspaces für dein Netzwerk genehmigen](https://slack.com/help/articles/360024821873) |
+| Dropbox | Der Header und Wert, den Dropbox deinem Team für die Netzwerkkontrolle gibt | Die Adressen, die Dropbox nennt | [Netzwerkkontrolle](https://help.dropbox.com/security/network-control) |
+
+Die Netzwerkkontrolle von Dropbox gehört zu den Business-Tarifen, und Dropbox gibt den Header jedem Team einzeln, statt ihn auf seiner Seite zu nennen, also frag Dropbox nach beidem, bevor du die Regel schreibst.
+Ein Dienst, der zwei Header braucht, bekommt zwei Regeln mit denselben Adressen.
+
+Regeln von allen Orten addieren sich.
+Geben zwei Regeln einem Header für dieselbe Adresse verschiedene Werte, öffnet der Browser an dieser Adresse nichts, da das Senden eines der beiden Werte den anderen lockern würde, und die Einstellungen nennen den Header und seine Adressen.
+Einige Header setzt der Browser selbst, etwa `Host` und `Cookie`, und eine Regel, die einen davon nennt, macht ihren Ort unlesbar.
+
+Auf einem Mac schreibst du jede Regel als `<dict>` in einem `<array>`; in einer Datei als die Objekte oben; unter Windows als den JSON-Text einer Regel in jedem nummerierten Wert eines Unterschlüssels `browserRequestHeaders`, so wie Chromes Listenrichtlinien geschrieben werden, oder als ein `REG_SZ`, der das ganze JSON-Array enthält.
+Die Sperrliste und die Liste erlaubter Adressen schreibst du wie jede andere Liste: als `<array>` aus `<string>`-Einträgen auf einem Mac und als `REG_MULTI_SZ` oder Unterschlüssel mit nummerierten Werten unter Windows.
 
 ## Die Beispiele herunterladen {#download-the-samples}
 

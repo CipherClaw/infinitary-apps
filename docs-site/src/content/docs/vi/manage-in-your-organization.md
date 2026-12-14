@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Quản lý Infinitary trong tổ chức của bạn
-description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
+description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
 ---
 
 Trang này dành cho quản trị viên của các máy tính chạy Infinitary.
@@ -237,6 +241,79 @@ Máy chủ không có trong danh sách thì không thêm được, và máy ch�
 Hàng của Google hiện **Bị tổ chức của bạn chặn** khi danh sách không cho phép dịch vụ nào của Google, và phiên đăng nhập vẫn được giữ; khi danh sách cho phép một số dịch vụ, các thao tác của đội trên những dịch vụ còn lại bị từ chối.
 Trên Windows, hãy viết mỗi mục dưới dạng văn bản JSON trên một dòng riêng, chẳng hạn `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary chỉ đọc các khóa này: `allowedMcpServers` và `deniedMcpServers` trong cài đặt được quản lý của Claude Code giới hạn Claude Code, không phải Infinitary.
+
+## Giới hạn những gì trình duyệt của thủy thủ đoàn mở {#limit-what-the-crews-browser-opens}
+
+Năm khóa nữa giới hạn trình duyệt của thủy thủ đoàn trên máy tính nơi nó chạy, mà không tắt nó.
+Một tác vụ trên một máy tính khác của cùng người đó cũng tuân theo chính sách nghiêm ngặt hơn giữa chính sách của máy tính đó và chính sách nơi thuyền phó sống cho các khóa này, như với mọi khóa khác.
+
+| Khóa | Những gì nó làm |
+| --- | --- |
+| `browserBlockedUrls` | Danh sách các địa chỉ mà không trang hay khung nào của trình duyệt của thủy thủ đoàn mở. |
+| `browserAllowedUrls` | Danh sách những địa chỉ duy nhất mà một trang hay khung được mở. Địa chỉ có trong cả hai danh sách vẫn bị chặn. |
+| `browserRequestHeaders` | Các tiêu đề (header) mà trình duyệt thêm vào mọi yêu cầu tới các địa chỉ mà mỗi quy tắc nêu. |
+| `disableBrowserDownloads` | `true` ngăn trình duyệt lưu bất kỳ tệp nào mà một trang web đưa ra. |
+| `disableBrowserHttpOverride` | `true` bỏ **Mở qua http**, nên trình duyệt không bao giờ mở một trang web công khai qua http thường. |
+
+Viết mỗi địa chỉ theo cách chính sách `URLBlocklist` của Chrome viết, để một danh sách bạn giữ cho Chrome có thể dán vào nguyên như vậy:
+
+- `example.com` bao gồm trang đó và mọi tên bên dưới nó, với bất kỳ lược đồ và đường dẫn nào;
+- `.example.com`, có dấu chấm ở đầu, chỉ bao gồm chính `example.com`;
+- `https://*` bao gồm mọi địa chỉ https, và `*` bao gồm mọi địa chỉ;
+- `example.com:8443` chỉ bao gồm cổng đó, và `example.com/admin` bao gồm đường dẫn đó cùng mọi đường dẫn bên dưới nó.
+
+`*.example.com` không khớp với gì cả, giống như trong Chrome; hãy viết `example.com` thay vào đó.
+Một địa chỉ có chuỗi truy vấn, hoặc một địa chỉ `file:`, được liệt kê trong Cài đặt là địa chỉ mà phiên bản này không đọc, và không khớp với gì cả.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+Các danh sách xét các trang và khung mà trình duyệt mở, giống như danh sách của Chrome: một hình ảnh hay tập lệnh mà một trang tải từ một địa chỉ bị chặn vẫn được tải.
+Khi nhiều nơi đặt danh sách chặn, mọi địa chỉ mà bất kỳ nơi nào liệt kê đều bị chặn.
+Khi nhiều nơi đặt danh sách cho phép, chỉ những địa chỉ mà nơi nào cũng liệt kê mới vẫn được cho phép, nên hãy viết cùng các mục ở mỗi nơi.
+Danh sách cho phép cũng khiến trình duyệt không mở được các trang của chính máy tính này, chẳng hạn một máy chủ phát triển hay một bản xem trước mà một tác vụ phục vụ; hãy liệt kê `localhost` và `127.0.0.1` để giữ chúng.
+Chrome thường được đặt với một `URLBlocklist` là `*` cùng các ngoại lệ trong `URLAllowlist`; ở đây một địa chỉ mà danh sách chặn nêu tên vẫn bị chặn, nên hãy chỉ đặt các ngoại lệ đó trong `browserAllowedUrls` và đừng đưa `*` vào `browserBlockedUrls`.
+Một nơi không đọc được sẽ tắt trình duyệt của thủy thủ đoàn.
+
+### Giữ việc đăng nhập trong các tài khoản của tổ chức bạn {#keep-sign-ins-to-your-organizations-accounts}
+
+Một số dịch vụ đăng nhập giữ trình duyệt trong các tài khoản riêng của tổ chức bạn khi mọi yêu cầu tới chúng mang một tiêu đề nêu tên các tài khoản đó.
+Mỗi quy tắc trong `browserRequestHeaders` là một đối tượng gồm các địa chỉ nó được gửi tới (`urls`, viết như trên), `name` của tiêu đề và `value` của nó:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Dịch vụ | Tiêu đề và giá trị | Địa chỉ | Trang của nhà cung cấp |
+| --- | --- | --- | --- |
+| Hạn chế đối tượng thuê v2 của Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` và các máy chủ đăng nhập khác mà Microsoft liệt kê | [Thiết lập hạn chế đối tượng thuê v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Hạn chế đối tượng thuê v1 của Microsoft Entra | `Restrict-Access-To-Tenants`: các miền hoặc ID đối tượng thuê của bạn, phân tách bằng dấu phẩy; và `Restrict-Access-Context`: ID thư mục của bạn | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Hạn chế quyền truy cập vào một đối tượng thuê](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: các miền của bạn, phân tách bằng dấu phẩy | `google.com` | [Chặn quyền truy cập vào tài khoản cá nhân](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: ID không gian làm việc hoặc tổ chức của bạn; và `X-Slack-Allowed-Workspaces`: ID các không gian làm việc hoặc tổ chức được phép, phân tách bằng dấu phẩy | `slack.com` | [Phê duyệt không gian làm việc Slack cho mạng của bạn](https://slack.com/help/articles/360024821873) |
+| Dropbox | Tiêu đề và giá trị mà Dropbox cấp cho nhóm của bạn để kiểm soát mạng | Các địa chỉ mà Dropbox nêu | [Kiểm soát mạng](https://help.dropbox.com/security/network-control) |
+
+Tính năng kiểm soát mạng của Dropbox thuộc các gói doanh nghiệp, và Dropbox cấp tiêu đề cho từng nhóm thay vì nêu nó trên trang của mình, nên hãy hỏi Dropbox cả hai trước khi bạn viết quy tắc.
+Một dịch vụ cần hai tiêu đề thì dùng hai quy tắc với cùng các địa chỉ.
+
+Quy tắc từ mọi nơi được cộng dồn.
+Khi hai quy tắc cho một tiêu đề những giá trị khác nhau ở cùng một địa chỉ, trình duyệt không mở gì ở địa chỉ đó, vì gửi giá trị nào cũng sẽ nới lỏng giá trị kia, và Cài đặt nêu tên tiêu đề đó cùng các địa chỉ của nó.
+Chính trình duyệt đặt một số tiêu đề, như `Host` và `Cookie`, và một quy tắc nêu một trong số đó sẽ khiến nơi chứa nó không đọc được.
+
+Trên Mac, viết mỗi quy tắc dưới dạng một `<dict>` trong một `<array>`; trong tệp, dưới dạng các đối tượng ở trên; trên Windows, dưới dạng văn bản JSON của một quy tắc trong mỗi giá trị được đánh số của một khóa con `browserRequestHeaders`, như cách viết các chính sách danh sách của Chrome, hoặc dưới dạng một `REG_SZ` chứa toàn bộ mảng JSON.
+Danh sách chặn và danh sách cho phép được viết như mọi danh sách khác: một `<array>` gồm các mục `<string>` trên Mac, và một `REG_MULTI_SZ` hoặc một khóa con gồm các giá trị được đánh số trên Windows.
 
 ## Tải các mẫu {#download-the-samples}
 

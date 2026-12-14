@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { headerRuleItemSchema, headerRuleUnread } from "./browserRules";
 import { HOOK_COMMAND_MAX } from "./hooks";
 import * as m from "./i18n/messages.generated";
 import { mcpServerItemSchema, mcpToolsItemSchema, policyEntryText } from "./mcpPolicy";
@@ -9,6 +10,7 @@ import {
   someRemoteAllowed,
 } from "./remoteAccess";
 import { runbookIdSchema } from "./runbooks";
+import { parseUrlFilter } from "./urlFilters";
 
 /**
  * An administrator's policy for Infinitary on one computer
@@ -27,6 +29,10 @@ import { runbookIdSchema } from "./runbooks";
  *   names the key has a pattern matching it; no limit while none names it,
  *   and an unreadable source adds a list that matches nothing;
  * - `block`: a list of what is blocked, holding what any source lists;
+ * - `records`: a list of rules that each add something, such as a header,
+ *   holding what any source lists, as a block list does; a source writes
+ *   each rule as an object or as its JSON text, and one this version cannot
+ *   read makes its source unreadable, since leaving it out would loosen it;
  * - `lists`: named lists of rules a reviewer reads, each holding what any
  *   source lists in it, as a block list does;
  * - `choice`: one of `choices`, strictest first, holding the strictest any
@@ -55,6 +61,15 @@ export type PolicyKeyRule =
       readonly entry?: (item: unknown) => string | null;
     }
   | {
+      readonly kind: "records";
+      readonly item: z.ZodType<string>;
+      /**
+       * A record's parts this version does not read, each listed, and the
+       * record without them, or undefined when nothing it names is left.
+       */
+      readonly unread?: (item: string) => { readonly item?: string; readonly parts: string[] };
+    }
+  | {
       readonly kind: "lists";
       readonly lists: readonly string[];
       readonly item: z.ZodType<string>;
@@ -62,6 +77,11 @@ export type PolicyKeyRule =
   | { readonly kind: "choice"; readonly choices: readonly [string, ...string[]] }
   | { readonly kind: "hooks" };
 export type PolicyRules = Readonly<Record<string, PolicyKeyRule>>;
+
+/** An address filter this version reads (`urlFilters.ts`); another is listed and matches nothing. */
+const urlFilterItem: z.ZodType<string> = z
+  .string()
+  .refine((entry) => parseUrlFilter(entry) !== undefined);
 
 /**
  * Every key this version applies, with its kind beside it; any other key a
@@ -79,8 +99,13 @@ export const POLICY_KEY_RULES = {
   disableClaudePluginSkills: { kind: "switch" },
   disableRepositorySkills: { kind: "switch" },
   disableBuiltInBrowserEngine: { kind: "switch" },
+  disableBrowserDownloads: { kind: "switch" },
+  disableBrowserHttpOverride: { kind: "switch" },
   allowedApprovalModes: { kind: "allow", item: z.enum(["full", "auto", "ask"]) },
   allowRemoteAccess: { kind: "allow", item: remoteKindSchema },
+  browserAllowedUrls: { kind: "allow", item: urlFilterItem },
+  browserBlockedUrls: { kind: "block", item: urlFilterItem },
+  browserRequestHeaders: { kind: "records", item: headerRuleItemSchema, unread: headerRuleUnread },
   autoReview: {
     kind: "lists",
     lists: ["environment", "allow", "soft_deny", "hard_deny"],
@@ -581,7 +606,7 @@ function strictestValue(
     }
     return Object.fromEntries(Object.entries(locks).sort(([a], [b]) => (a < b ? -1 : 1)));
   }
-  if (rule.kind === "block")
+  if (rule.kind === "block" || rule.kind === "records")
     return settled(values.flatMap((value) => (isTextList(value) ? value : [])));
   if (values.includes(UNREADABLE)) return [];
   let allowed: string[] | null = null;
@@ -661,6 +686,69 @@ export function allSources<T extends PolicyRules>(
 }
 
 export const UNMANAGED: ManagedPolicy = { sources: [], effective: NO_POLICY };
+
+/**
+ * The keys that limit the crew's browser, which a home answers a computer
+ * that runs its work (`inf:work:browser-policy`, `home-browser-rules.md`),
+ * each by its own rule.
+ */
+const BROWSER_RULE_KEYS = {
+  browserBlockedUrls: POLICY_KEY_RULES.browserBlockedUrls,
+  browserAllowedUrls: POLICY_KEY_RULES.browserAllowedUrls,
+  browserRequestHeaders: POLICY_KEY_RULES.browserRequestHeaders,
+  disableBrowserDownloads: POLICY_KEY_RULES.disableBrowserDownloads,
+  disableBrowserHttpOverride: POLICY_KEY_RULES.disableBrowserHttpOverride,
+} as const satisfies PolicyRules;
+export type BrowserRuleValues = EffectiveOf<typeof BROWSER_RULE_KEYS>;
+export const browserRuleValuesSchema = policySchemasFor(BROWSER_RULE_KEYS).effective;
+
+/**
+ * The home's answer to `inf:work:browser-policy`: its own
+ * disableBuiltInBrowserEngine, and from a home that lists
+ * `home-browser-rules` its five browser keys, which the computer that runs
+ * work joins with its own, the strictest winning (docs/managed-policy.md,
+ * "The crew's browser").
+ */
+export const browserPolicyAnswerSchema = z.object({
+  installedOnly: z.boolean(),
+  rules: browserRuleValuesSchema.optional(),
+});
+
+/** A policy's five browser keys, as a home answers them. */
+export function browserRuleValues(policy: EffectivePolicy): BrowserRuleValues {
+  return {
+    browserBlockedUrls: policy.browserBlockedUrls,
+    browserAllowedUrls: policy.browserAllowedUrls,
+    browserRequestHeaders: policy.browserRequestHeaders,
+    disableBrowserDownloads: policy.disableBrowserDownloads,
+    disableBrowserHttpOverride: policy.disableBrowserHttpOverride,
+  };
+}
+
+/**
+ * The browser keys of a home whose answer is not known yet: every address
+ * refused, downloads off and Open over http locked, as an unreadable source
+ * reads, so work there never runs looser than the home's policy.
+ */
+export const UNKNOWN_HOME_BROWSER_RULES: BrowserRuleValues = {
+  browserBlockedUrls: ["*"],
+  browserAllowedUrls: [],
+  browserRequestHeaders: [],
+  disableBrowserDownloads: true,
+  disableBrowserHttpOverride: true,
+};
+
+/**
+ * The browser keys a task on a computer that runs work follows: the
+ * strictest of that computer's own and its home's, key by key by the same
+ * rules as every other key (`taskPolicy`); null is a home with none.
+ */
+export function strictestBrowserRules(
+  own: BrowserRuleValues,
+  home: BrowserRuleValues | null,
+): BrowserRuleValues {
+  return strictestPolicy([own, home], BROWSER_RULE_KEYS);
+}
 
 /**
  * The sources behind what a key comes to: every unreadable one, since it
@@ -760,6 +848,16 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
       return m.settingsPolicyRepositorySkills();
     case "disableBuiltInBrowserEngine":
       return m.settingsPolicyBrowserEngine();
+    case "disableBrowserDownloads":
+      return m.settingsPolicyBrowserDownloads();
+    case "disableBrowserHttpOverride":
+      return m.settingsPolicyBrowserHttp();
+    case "browserBlockedUrls":
+      return m.settingsPolicyBrowserBlocked();
+    case "browserAllowedUrls":
+      return m.settingsPolicyBrowserAllowed();
+    case "browserRequestHeaders":
+      return m.settingsPolicyBrowserHeaders();
     case "allowedApprovalModes":
       return m.settingsCrewActions();
     case "allowRemoteAccess":

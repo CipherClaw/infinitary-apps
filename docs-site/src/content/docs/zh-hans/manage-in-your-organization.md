@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 在你的组织中管理 Infinitary
-description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，并把用量、错误和审计日志发送到你自己的收集器。
+description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略或策略文件，在你管理的电脑上关闭船员的浏览器、远程访问、诊断以及个人自己的用量报告，限制船员的浏览器打开的网站和登录的账户，在其他设备操作某台电脑之前先征得许可，限制船员自行处理的范围，在船员的每项操作之前运行你自己的钩子，并把用量、错误和审计日志发送到你自己的收集器。
 ---
 
 本页面向运行 Infinitary 的电脑的管理员。
@@ -237,6 +241,79 @@ Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器�
 列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
 在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
 Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
+
+## 限制船员的浏览器打开的内容 {#limit-what-the-crews-browser-opens}
+
+另有五个键可以在船员的浏览器运行的电脑上限制它，而不必关闭它。
+在这个人的另一台电脑上运行的任务，在这些键上也和其他键一样，遵循那台电脑的策略与大副所在电脑的策略中更严格的一方。
+
+| 键 | 作用 |
+| --- | --- |
+| `browserBlockedUrls` | 一个地址列表，船员的浏览器中的任何页面或框架都不会打开其中的地址。 |
+| `browserAllowedUrls` | 页面或框架唯一可以打开的地址列表。两个列表都列出的地址仍会被阻止。 |
+| `browserRequestHeaders` | 浏览器向每条规则列出的地址发出的每个请求都会加上的请求头。 |
+| `disableBrowserDownloads` | `true` 会让浏览器不保存网站提供的任何文件。 |
+| `disableBrowserHttpOverride` | `true` 会移除“**通过 http 打开**”，所以浏览器绝不会通过普通 http 打开公共网站。 |
+
+按 Chrome 的 `URLBlocklist` 策略的写法写每个地址，这样你为 Chrome 维护的列表就能原样粘贴进来：
+
+- `example.com` 涵盖该网站及其下的每个名称，不限协议和路径；
+- 带前导点的 `.example.com` 只涵盖 `example.com` 本身；
+- `https://*` 涵盖每个 https 地址，`*` 涵盖每个地址；
+- `example.com:8443` 只涵盖该端口，`example.com/admin` 涵盖该路径及其下的每个路径。
+
+与 Chrome 一样，`*.example.com` 不匹配任何地址；请改写为 `example.com`。
+带查询参数的地址或 `file:` 地址会在设置中列为这个版本不读取的地址，并且不匹配任何地址。
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+与 Chrome 的列表一样，列表判断的是浏览器打开的页面和框架：页面从被阻止的地址加载的图片或脚本仍会加载。
+多个位置都设置了阻止列表时，其中任何一个列出的每个地址都会被阻止。
+多个位置都设置了允许列表时，只有每个位置都列出的地址仍然允许，所以请在每个位置写相同的条目。
+允许列表也会让浏览器打不开这台电脑自己的页面，例如开发服务器或任务提供的预览；列出 `localhost` 和 `127.0.0.1` 即可保留它们。
+Chrome 常被设置为 `URLBlocklist` 为 `*`、例外写在 `URLAllowlist` 中；而这里阻止列表列出的地址始终被阻止，所以请只把这些例外写在 `browserAllowedUrls` 中，不要把 `*` 写进 `browserBlockedUrls`。
+无法读取的位置会关闭船员的浏览器。
+
+### 让登录只限于你组织的账户 {#keep-sign-ins-to-your-organizations-accounts}
+
+当发往某些登录服务的每个请求都带有指明你组织账户的请求头时，这些服务会让浏览器只能使用你组织自己的账户。
+`browserRequestHeaders` 中的每条规则都是一个对象，包含它发往的地址（`urls`，写法同上）、请求头的 `name` 和它的 `value`：
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| 服务 | 请求头和值 | 地址 | 供应商页面 |
+| --- | --- | --- | --- |
+| Microsoft Entra 租户限制 v2 | `sec-Restrict-Tenant-Access-Policy`：`<tenant ID>:<policy ID>` | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net`、`.login.live.com` 以及 Microsoft 列出的其他登录主机 | [设置租户限制 v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra 租户限制 v1 | `Restrict-Access-To-Tenants`：你的租户域名或 ID，用逗号分隔；以及 `Restrict-Access-Context`：你的目录 ID | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net` | [限制对租户的访问](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`：你的域名，用逗号分隔 | `google.com` | [阻止访问个人账户](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`：你的工作区或组织 ID；以及 `X-Slack-Allowed-Workspaces`：允许的工作区或组织 ID，用逗号分隔 | `slack.com` | [为你的网络批准 Slack 工作区](https://slack.com/help/articles/360024821873) |
+| Dropbox | Dropbox 为网络控制提供给你团队的请求头和值 | Dropbox 指定的地址 | [网络控制](https://help.dropbox.com/security/network-control) |
+
+Dropbox 的网络控制属于其商业版套餐，而且 Dropbox 会把请求头单独提供给每个团队，而不是写在它的页面上，所以在写规则之前，请向 Dropbox 索取这两者。
+需要两个请求头的服务要写两条地址相同的规则。
+
+来自所有位置的规则会叠加。
+当两条规则为同一地址的同一个请求头给出不同的值时，浏览器在该地址什么都不打开，因为发送任何一个值都会放宽另一个，并且设置中会写明该请求头及其地址。
+浏览器自己会设置某些请求头，例如 `Host` 和 `Cookie`，写了其中任何一个的规则会让它所在的位置无法读取。
+
+在 Mac 上，把每条规则写成 `<array>` 中的一个 `<dict>`；在文件中，写成上面那样的对象；在 Windows 上，按 Chrome 列表策略的写法，在 `browserRequestHeaders` 子项的每个编号值中写一条规则的 JSON 文本，或写成一个包含整个 JSON 数组的 `REG_SZ`。
+阻止列表和允许列表的写法与其他列表相同：在 Mac 上是由 `<string>` 项组成的 `<array>`，在 Windows 上是 `REG_MULTI_SZ` 或由编号值组成的子项。
 
 ## 下载示例 {#download-the-samples}
 

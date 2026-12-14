@@ -1,6 +1,6 @@
 ---
 title: Manage Infinitary in your organization
-description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
+description: For administrators. Turn off the crew's browser, remote access, Diagnostics and a person's own usage reporting, limit the sites the crew's browser opens and the accounts it signs in to, ask for a yes before another device drives a computer, limit how much the crew does on its own and run your own hooks before each crew action, on the computers you manage, with a Mac profile, Windows Group Policy or a policy file, and send usage, errors and an audit log to your own collector.
 ---
 
 This page is for the administrator of computers that run Infinitary.
@@ -176,6 +176,79 @@ A server the list leaves out cannot be added, and one added earlier stops and sh
 Google's row shows **Blocked by your organization** when the list allows none of Google's services, and its sign-in is kept; while the list allows some of them, the crew's actions on the others are refused.
 On Windows, write each entry as its JSON text on a line of its own, such as `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary reads only these keys: `allowedMcpServers` and `deniedMcpServers` in Claude Code's managed settings limit Claude Code, not Infinitary.
+
+## Limit what the crew's browser opens
+
+Five more keys limit the crew's browser on the computer it runs on, without turning it off.
+A task on another of the person's computers follows the strictest of that computer's policy and the policy where the first mate lives for these keys too, as for every other key.
+
+| Key | What it does |
+| --- | --- |
+| `browserBlockedUrls` | A list of addresses no page or frame of the crew's browser opens. |
+| `browserAllowedUrls` | A list of the only addresses a page or frame opens. An address both lists name stays blocked. |
+| `browserRequestHeaders` | Headers the browser adds to every request to the addresses each rule names. |
+| `disableBrowserDownloads` | `true` keeps the browser from saving any file a website offers. |
+| `disableBrowserHttpOverride` | `true` removes **Open over http**, so the browser never opens a public website over plain http. |
+
+Write each address as Chrome's `URLBlocklist` policy does, so a list you keep for Chrome can be pasted as it is:
+
+- `example.com` covers that site and every name under it, over any scheme and path;
+- `.example.com`, with a leading dot, covers only `example.com` itself;
+- `https://*` covers every https address, and `*` every address;
+- `example.com:8443` covers that port only, and `example.com/admin` that path and every path under it.
+
+`*.example.com` matches nothing, as in Chrome; write `example.com` instead.
+An address with a query, or a `file:` address, is listed in Settings as one this version does not read, and matches nothing.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+The lists judge the pages and frames the browser opens, as Chrome's list does: a picture or script a page loads from a blocked address still loads.
+When several places set a blocked list, every address any of them lists is blocked.
+When several places set an allowed list, only the addresses every one of them lists stay allowed, so write the same entries in each.
+An allowed list also keeps the browser from this computer's own pages, such as a development server or a preview a task serves; list `localhost` and `127.0.0.1` to keep them.
+Chrome is often set with a `URLBlocklist` of `*` and `URLAllowlist` exceptions; here an address a blocked list names stays blocked, so put those exceptions in `browserAllowedUrls` alone and leave `*` out of `browserBlockedUrls`.
+A place that cannot be read turns the crew's browser off.
+
+### Keep sign-ins to your organization's accounts
+
+Several sign-in services keep a browser to your organization's own accounts when every request to them carries a header naming those accounts.
+Each rule in `browserRequestHeaders` is an object with the addresses it goes to (`urls`, written as above), the header's `name` and its `value`:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Service | Header and value | Addresses | Vendor page |
+| --- | --- | --- | --- |
+| Microsoft Entra tenant restrictions v2 | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` and the other sign-in hosts Microsoft lists | [Set up tenant restrictions v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra tenant restrictions v1 | `Restrict-Access-To-Tenants`: your tenant domains or IDs, separated by commas; and `Restrict-Access-Context`: your directory ID | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Restrict access to a tenant](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: your domains, separated by commas | `google.com` | [Block access to consumer accounts](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: your workspace or organization ID; and `X-Slack-Allowed-Workspaces`: the allowed workspace or organization IDs, separated by commas | `slack.com` | [Approve Slack workspaces for your network](https://slack.com/help/articles/360024821873) |
+| Dropbox | The header and value Dropbox gives your team for network control | The addresses Dropbox names | [Network control](https://help.dropbox.com/security/network-control) |
+
+Dropbox's network control is part of its business plans, and Dropbox gives the header to each team rather than naming it on its page, so ask Dropbox for both before you write the rule.
+A service that needs two headers takes two rules with the same addresses.
+
+Rules from every place add up.
+When two rules give one header different values for the same address, the browser opens nothing at that address, since sending either value would loosen the other, and Settings names the header and its addresses.
+The browser itself sets some headers, such as `Host` and `Cookie`, and a rule that names one makes its place unreadable.
+
+On a Mac, write each rule as a `<dict>` in an `<array>`; in a file, as the objects above; on Windows, as the JSON text of one rule in each numbered value of a `browserRequestHeaders` subkey, as Chrome's list policies are written, or as one `REG_SZ` holding the whole JSON array.
+The blocked and allowed lists are written as any other list: an `<array>` of `<string>` items on a Mac, and a `REG_MULTI_SZ` or a subkey of numbered values on Windows.
 
 ## Download the samples
 
