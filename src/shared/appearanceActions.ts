@@ -90,6 +90,7 @@ export const appearanceLines = {
   // it never undoes a key or short title someone chose.
   "crew-model-names": {
     fields: ["crewLabels", "showCrewModelNames"],
+    saidBy: "crew-labels",
     area: "appearance",
     tier: "asked",
     change: "inf:settings:appearance:set",
