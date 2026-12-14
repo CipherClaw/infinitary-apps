@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -670,7 +671,10 @@ private fun CrewStatus(state: PhoneRecord.CrewState, live: PhoneCrewLive?, now: 
     }
 }
 
-/** The Crewmate tab's box: words, and photos from the system Photo Picker, sent beside them as the Mac's box sends them. */
+/**
+ * The Crewmate tab's box: words, and photos from the system Photo Picker, sent beside them as the Mac's box sends them.
+ * Both stay across the activity being made again for a turn on its side, a new appearance or a new language.
+ */
 @Composable
 private fun SteerBox(
     session: PhoneSession,
@@ -688,7 +692,9 @@ private fun SteerBox(
     val scope = rememberCoroutineScope()
     val sets by session.homeTakesPictureSets.collectAsState()
     var draft by rememberSaveable(task.id) { mutableStateOf("") }
-    val photos = remember(task.id) { mutableStateListOf<PhonePhoto>() }
+    // A photo can pass the size Android lets an activity's saved state hold, so the photos are retained in memory, not
+    // saved beside the words, and go with the process.
+    val photos = retain(task.id) { mutableStateListOf<PhonePhoto>() }
     var loading by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
     val picker = rememberLauncherForActivityResult(
