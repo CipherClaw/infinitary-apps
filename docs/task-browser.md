@@ -160,7 +160,7 @@ While the captain holds a page that rests on a website over plain http, the line
 
 ## An organization's rules
 
-An administrator's policy on the computer the browser runs on can block addresses, keep pages to an allowed list, add headers, turn downloads off and remove Open over http (`docs/managed-policy.md`, "The crew's browser").
+An administrator's policy on the computer the browser runs on, or on its home, can block addresses, keep pages to an allowed list, add headers, turn downloads off and remove Open over http (`docs/managed-policy.md`, "The crew's browser").
 The core reads those rules before each decision (`rules`, `src/core/browser/taskBrowserOptions.ts`; `browserRulesOf`, `src/shared/browserRules.ts`), so a change to the policy takes effect at the next request, and every engine keeps them the same way:
 
 - `checkOpenable` refuses a crewmate's open of an address the lists refuse, and `captainAddress` and `captainHttp` the captain's typed one, naming the organization and the key, before anything opens; the crewmate is told not to reach it another way and to name it in its report if the task needs it.
@@ -1020,6 +1020,7 @@ Windows and Linux send a link to the copy of the person's own profile, never to 
 When the policy key `disableBuiltInBrowserEngine` is on in the task's effective policy, its home's or the computer the browser runs on (`docs/managed-policy.md`), the built-in engine never opens a task browser: `openInEngine` (`src/main/host/engineChoice.ts`) tries the installed Chrome and Edge in their order and, when neither opens, throws `HostEngineRefused` with the last one's reason instead of falling back.
 The core reads the key before each open, and a read that fails counts as on (`installedOnly`, `src/core/browser/taskBrowserOptions.ts`).
 A computer that runs work reads its own policy and asks its home for the home's key (`inf:work:browser-policy`) before each open, true winning; a home without the `managed-browser-engine` change has no such key.
+The same answer carries the home's browser rules, which that computer joins with its own (`docs/managed-policy.md`, "The crew's browser").
 That computer keeps the home's last answer, off for an older home, in `home-browser-engine.json` in its data folder for the grant it joined with, its one writer `ComputerBrowsers`; while the home does not answer, and after a restart before the home is heard again, that saved answer stands, and only a home never heard counts as on.
 An older computer that runs work never asks, so its browsers keep the built-in engine until it updates.
 `disableBrowser` wins when both keys are set, since it refuses before any engine is asked.

@@ -153461,6 +153461,57 @@
         "properties": {
           "installedOnly": {
             "type": "boolean"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "browserBlockedUrls": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "browserAllowedUrls": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "browserRequestHeaders": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              },
+              "disableBrowserDownloads": {
+                "default": false,
+                "type": "boolean"
+              },
+              "disableBrowserHttpOverride": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "browserBlockedUrls",
+              "browserAllowedUrls",
+              "browserRequestHeaders",
+              "disableBrowserDownloads",
+              "disableBrowserHttpOverride"
+            ]
           }
         },
         "required": [

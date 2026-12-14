@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "e6b37caaa06030bd"
+    "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -245,7 +245,7 @@ Infinitary liest nur diese Schlüssel: `allowedMcpServers` und `deniedMcpServers
 ## Einschränken, was der Browser der Crew öffnet {#limit-what-the-crews-browser-opens}
 
 Fünf weitere Schlüssel schränken den Browser der Crew auf dem Computer ein, auf dem er läuft, ohne ihn auszuschalten.
-Eine Aufgabe auf einem anderen Computer der Person folgt bei diesen Schlüsseln der eigenen Richtlinie dieses Computers.
+Eine Aufgabe auf einem anderen Computer der Person folgt auch bei diesen Schlüsseln der strengeren aus der Richtlinie dieses Computers und der Richtlinie dort, wo der erste Offizier lebt, wie bei jedem anderen Schlüssel.
 
 | Schlüssel | Was er bewirkt |
 | --- | --- |

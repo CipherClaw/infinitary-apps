@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "e6b37caaa06030bd"
+    "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -245,7 +245,7 @@ Infinitary chỉ đọc các khóa này: `allowedMcpServers` và `deniedMcpServe
 ## Giới hạn những gì trình duyệt của thủy thủ đoàn mở {#limit-what-the-crews-browser-opens}
 
 Năm khóa nữa giới hạn trình duyệt của thủy thủ đoàn trên máy tính nơi nó chạy, mà không tắt nó.
-Một tác vụ trên một máy tính khác của cùng người đó tuân theo chính sách riêng của máy tính đó cho các khóa này.
+Một tác vụ trên một máy tính khác của cùng người đó cũng tuân theo chính sách nghiêm ngặt hơn giữa chính sách của máy tính đó và chính sách nơi thuyền phó sống cho các khóa này, như với mọi khóa khác.
 
 | Khóa | Những gì nó làm |
 | --- | --- |

@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "e6b37caaa06030bd"
+    "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -245,7 +245,7 @@ Infinitary는 이 키만 읽습니다. Claude Code 관리 설정의 `allowedMcpS
 ## 선원들의 브라우저가 여는 것 제한하기 {#limit-what-the-crews-browser-opens}
 
 키 다섯 개를 더 쓰면 선원들의 브라우저를 끄지 않고, 브라우저가 실행되는 컴퓨터에서 제한할 수 있어요.
-그 사람의 다른 컴퓨터에서 실행되는 작업은 이 키들에 대해 그 컴퓨터 자체의 정책을 따라요.
+그 사람의 다른 컴퓨터에서 실행되는 작업은 다른 모든 키처럼 이 키들에 대해서도 그 컴퓨터의 정책과 일등항해사가 있는 컴퓨터의 정책 중 더 엄격한 쪽을 따라요.
 
 | 키 | 하는 일 |
 | --- | --- |

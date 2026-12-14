@@ -17,7 +17,7 @@ source:
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
   "#limit-what-the-crews-browser-opens":
-    "e6b37caaa06030bd"
+    "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#download-the-samples":
@@ -245,7 +245,7 @@ O Infinitary lê somente estas chaves: `allowedMcpServers` e `deniedMcpServers` 
 ## Limitar o que o navegador da tripulação abre {#limit-what-the-crews-browser-opens}
 
 Mais cinco chaves limitam o navegador da tripulação no computador onde ele roda, sem desativá-lo.
-Uma tarefa em outro dos computadores da pessoa segue a própria política daquele computador para essas chaves.
+Uma tarefa em outro dos computadores da pessoa segue também para essas chaves a mais rígida entre a política daquele computador e a política onde vive o imediato, como em qualquer outra chave.
 
 | Chave | O que ela faz |
 | --- | --- |

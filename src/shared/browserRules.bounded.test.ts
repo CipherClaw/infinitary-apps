@@ -8,7 +8,13 @@ import {
   headersFor,
   pageRefusal,
 } from "./browserRules";
-import { type EffectivePolicy, type PolicySource, strictestOf } from "./managedPolicy";
+import {
+  browserRuleValues,
+  type EffectivePolicy,
+  type PolicySource,
+  strictestBrowserRules,
+  strictestOf,
+} from "./managedPolicy";
 
 /**
  * The rule (the approved plan's part "browser-native rules";
@@ -196,5 +202,42 @@ describe("merged browser rules are never looser than any one source", () => {
       return rules;
     };
     expect(loosenings(lastWins)).not.toEqual([]);
+  });
+});
+
+/**
+ * The rule (the captain's answer to this change's review, "also apply the
+ * home's rules on computers that run its work"; docs/managed-policy.md,
+ * "The crew's browser"): a task's browser rules on a computer that runs
+ * work are never looser than that computer's policy alone or its home's
+ * alone. A bounded check on the real join, `strictestBrowserRules`: every
+ * pair of computers whose policy is one of the sources above, the
+ * unreadable one included, each as its own effective policy, at every
+ * address, in either order.
+ */
+describe("a task's browser rules on a computer that runs work are never looser than its own or its home's", () => {
+  const effectiveOf = (source: PolicySource) => strictestOf([source]) as EffectivePolicy;
+  const loosenedBy = (join: (own: EffectivePolicy, home: EffectivePolicy) => BrowserRules) => {
+    const found: string[] = [];
+    for (const own of SOURCES)
+      for (const home of SOURCES) {
+        const joined = join(effectiveOf(own), effectiveOf(home));
+        for (const computer of [own, home])
+          for (const problem of looser(joined, aloneOf(computer)))
+            found.push(`${JSON.stringify([own.values, home.values])}: ${problem}`);
+      }
+    return found;
+  };
+
+  it("for every pair of computers' policies, at every address", () => {
+    expect(
+      loosenedBy((own, home) =>
+        browserRulesOf(strictestBrowserRules(browserRuleValues(own), browserRuleValues(home))),
+      ),
+    ).toEqual([]);
+  });
+
+  it("the check finds a join where the computer's own policy alone holds", () => {
+    expect(loosenedBy((own) => browserRulesOf(own))).not.toEqual([]);
   });
 });

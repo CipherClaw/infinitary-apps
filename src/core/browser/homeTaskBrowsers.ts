@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { browserRulesOf } from "@shared/browserRules";
 import type { FmEvent } from "@shared/events";
-import type { ManagedPolicy } from "@shared/managedPolicy";
+import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
@@ -144,6 +144,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
         .map((device) => device.id),
     privateSites,
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,
+    browserRules: () => browserRuleValues(options.policy()),
     note: (taskId, text) => tasks.note(taskId, text, { news: true }),
     onChange: (taskId) => broadcastEvent({ type: "task_browser", taskId }),
     onReturned: (taskId, returned) => cardStack()?.cardActions.browserReturned(taskId, returned),

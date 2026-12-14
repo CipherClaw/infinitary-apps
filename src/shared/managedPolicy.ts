@@ -688,6 +688,69 @@ export function allSources<T extends PolicyRules>(
 export const UNMANAGED: ManagedPolicy = { sources: [], effective: NO_POLICY };
 
 /**
+ * The keys that limit the crew's browser, which a home answers a computer
+ * that runs its work (`inf:work:browser-policy`, `home-browser-rules.md`),
+ * each by its own rule.
+ */
+const BROWSER_RULE_KEYS = {
+  browserBlockedUrls: POLICY_KEY_RULES.browserBlockedUrls,
+  browserAllowedUrls: POLICY_KEY_RULES.browserAllowedUrls,
+  browserRequestHeaders: POLICY_KEY_RULES.browserRequestHeaders,
+  disableBrowserDownloads: POLICY_KEY_RULES.disableBrowserDownloads,
+  disableBrowserHttpOverride: POLICY_KEY_RULES.disableBrowserHttpOverride,
+} as const satisfies PolicyRules;
+export type BrowserRuleValues = EffectiveOf<typeof BROWSER_RULE_KEYS>;
+export const browserRuleValuesSchema = policySchemasFor(BROWSER_RULE_KEYS).effective;
+
+/**
+ * The home's answer to `inf:work:browser-policy`: its own
+ * disableBuiltInBrowserEngine, and from a home that lists
+ * `home-browser-rules` its five browser keys, which the computer that runs
+ * work joins with its own, the strictest winning (docs/managed-policy.md,
+ * "The crew's browser").
+ */
+export const browserPolicyAnswerSchema = z.object({
+  installedOnly: z.boolean(),
+  rules: browserRuleValuesSchema.optional(),
+});
+
+/** A policy's five browser keys, as a home answers them. */
+export function browserRuleValues(policy: EffectivePolicy): BrowserRuleValues {
+  return {
+    browserBlockedUrls: policy.browserBlockedUrls,
+    browserAllowedUrls: policy.browserAllowedUrls,
+    browserRequestHeaders: policy.browserRequestHeaders,
+    disableBrowserDownloads: policy.disableBrowserDownloads,
+    disableBrowserHttpOverride: policy.disableBrowserHttpOverride,
+  };
+}
+
+/**
+ * The browser keys of a home whose answer is not known yet: every address
+ * refused, downloads off and Open over http locked, as an unreadable source
+ * reads, so work there never runs looser than the home's policy.
+ */
+export const UNKNOWN_HOME_BROWSER_RULES: BrowserRuleValues = {
+  browserBlockedUrls: ["*"],
+  browserAllowedUrls: [],
+  browserRequestHeaders: [],
+  disableBrowserDownloads: true,
+  disableBrowserHttpOverride: true,
+};
+
+/**
+ * The browser keys a task on a computer that runs work follows: the
+ * strictest of that computer's own and its home's, key by key by the same
+ * rules as every other key (`taskPolicy`); null is a home with none.
+ */
+export function strictestBrowserRules(
+  own: BrowserRuleValues,
+  home: BrowserRuleValues | null,
+): BrowserRuleValues {
+  return strictestPolicy([own, home], BROWSER_RULE_KEYS);
+}
+
+/**
  * The sources behind what a key comes to: every unreadable one, since it
  * turns a switch on, empties an allow list and makes the strictest choice,
  * and each that sets the key - a switch only where it sets it on, a choice

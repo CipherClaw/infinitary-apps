@@ -237,7 +237,9 @@ Refusals on the command line name the kinds the organization allows, as Settings
 ## The crew's browser
 
 Five keys limit what the crew's browser does, on whichever engine it runs (`docs/task-browser.md`, "An organization's rules").
-They follow the computer the browser runs on: a computer that runs work applies its own effective policy to its own browsers, never its home's (`rules`, `src/core/browser/taskBrowserOptions.ts`), and an unreadable source there turns `disableBrowser` on before any of them is read.
+A computer that runs work holds its browsers to the strictest of its own effective policy and its home's for these keys, as a task's policy is for every other key (`rules`, `src/core/browser/taskBrowserOptions.ts`; `strictestBrowserRules`, `src/shared/managedPolicy.ts`), and an unreadable source there turns `disableBrowser` on before any of them is read.
+It reads the home's five keys in the home's answer to `inf:work:browser-policy`, asked before each page is checked and again when the home says its policy changed, and saves that answer, which stands while the home is out of reach and across a restart (`homeRules`, `src/core/helper/browsers.ts`).
+While a home that has the keys never answered for this grant, every address is refused, downloads are off and Open over http is removed; a home without the `home-browser-rules` change has no such keys, so the computer's own policy alone holds (`home-browser-rules.md`).
 
 An address filter in `browserBlockedUrls`, `browserAllowedUrls` and a record's `urls` is written as Chrome's `URLBlocklist` writes one, so a list kept for Chrome is pasted as it is (`src/shared/urlFilters.ts`): `[scheme://][.]host[:port][/path]`.
 A host matches itself and every name under it, a leading `.` only itself, an IP address only itself, and `*` every host; `https://*` is every https address; a port must be the address's, its scheme's default counting; a path is a prefix, compared as written.
