@@ -133,6 +133,10 @@ A drag that starts inside one of them and goes sideways stays the body's, so the
 Android has no content world of its own for that script, so it runs beside the body's scripts, which can change only the rectangles it reports.
 A card's choices sit at its foot in the iPhone's footer order, quiet ones such as the app's Decline first and the default last at the trailing edge, wrapping onto another line when they do not fit, and a label wider than the row wraps inside its button; a live note has only its one button, Done or Got it.
 While a required question in the body has no answer, the default is drawn muted, a faint hairline with muted words, and a press on it says to answer each required question first.
+A decision whose body asks questions starts its choices' first line with the count of its answers, in the iPhone's words (`CardAnswersCount`): the questions still to answer, then the picks once every required one has one, with the changed answers and those left to their default after them.
+The count keeps its whole line beside the choices, which go on to the next line when it leaves them no room, as the iPhone's choice row places them.
+From one question a person can reach, the count is a stepper as on the iPhone (`docs/keyboard.md`, "Moving between a card's questions"): a tap on it goes to the next question with no answer, from two questions an arrow before it goes to the previous question and one after it to the next, each going round past either end, and the card's scroller brings the question to the middle of its view, or to its top when the question is taller, as it does for the body's own Enter or Shift+Enter.
+A preview's staged settings, which a person cannot step to, show only the words.
 A choice, a note's button, a reply and Put aside are shown at the tap, as on the iPhone: the card leaves the row before the computer answers, and a refusal brings it back with the computer's words in the change notice.
 One tapped while the computer is out of reach comes back with the session's changes-off words, which say nothing will be sent later, as on the iPhone (`PhoneSession.shown`), never the join screen's.
 A scroll still in progress takes the next press to stop itself, and a swipe that moves nothing leaves one behind for a frame or two: the card's fling at its edge, then the row's pager settling the leftover speed.
@@ -317,6 +321,7 @@ The `take-over` part (`TakeOverJourney`) starts a standby with `tests/helpers/ph
 | Ctrl+Shift+] and Ctrl+Shift+[ | The next and previous card on Home, going round past either end; held, each turns one card |
 | Ctrl+, | Settings |
 | Ctrl+I | Your computer: the arrows move among the kept computers and Enter shows one |
+| Ctrl+J, Ctrl+Shift+J | The shown card's next or previous question, with focus on it so its keys answer it |
 | Ctrl+Enter | Send the message box or the Steer box |
 | Ctrl+C in the Crewmate tab | Stop |
 | Context-menu key on a row | Open record, Pin and the row's moves |
@@ -453,6 +458,7 @@ If the journey needs a feature another task has not built, keep the phase first 
 That task adds the passing emulator journey with its feature and replaces the pending entry with the journey's class name.
 The ledger is empty when every row names a journey, which is the Phase 3 gate.
 A row marked pending names the feature tasks that build what its journey checks; the journey's test class waits on the branch `inf/android-journeys-pending-features` and returns with its feature, in the same change that replaces the row's pending mark with its name.
+A journey back without some of its iPhone part's cards names them here with the task that owns them, which brings them back from that branch: `CardQuestionsJourney` waits on INF-12328 for its plan and batch setup cards.
 
 | iPhone part | iPhone test | Android |
 | --- | --- | --- |
@@ -491,14 +497,14 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
 | `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
 | `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |
-| `cards-drafts` | `testCardDrafts` | Phase 1, pending INF-11846, INF-11845 |
+| `cards-drafts` | `testCardDrafts` | Phase 1, pending INF-11845 |
 | `cards-run` | `testRunCard` | `CardsRunJourney` |
 | `cards-reads` | `testCardLiveReads` | Phase 1, pending INF-11843 |
 | `keyboard-pinned` | `testKeyboardOverPinnedCard` | Phase 1, pending INF-11880 |
 | `keyboard-scrolling` | `testKeyboardOverScrollingCard` | Phase 1, pending INF-11880, INF-11881 |
 | `keyboard-ways-out` | `testKeyboardWaysOut` | Phase 1, pending INF-11881, INF-11812 |
 | `body-field` | `testCardBodyFieldKeyboard` | Phase 1, pending INF-11880, INF-11881 |
-| `card-questions` | `testCardQuestionSteps` | Phase 1, pending INF-11846 |
+| `card-questions` | `testCardQuestionSteps` | `CardQuestionsJourney` |
 | `google` | `testGoogleSignInAndOut` | `GoogleJourney` |
 | `settings-pages` | `testSettingsPages` | Phase 3 |
 | `languages` | `testLanguages` | Phase 1, pending INF-11874 |
