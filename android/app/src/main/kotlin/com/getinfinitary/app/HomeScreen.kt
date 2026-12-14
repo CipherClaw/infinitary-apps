@@ -141,14 +141,14 @@ fun HomeScreen(home: PhoneHome, session: PhoneSession) = PhoneWorkspace(home, se
 /**
  * Home's stage: the row of cards the stage's rule keeps, or the crew when it keeps none. `bodies` holds each kept body's height in pixels, which the
  * workspace reads to keep the frost only while every one fits the GPU's largest texture (`PhoneGpu`). `pagerKeys` is how
- * the workspace's Ctrl+Shift+] and Ctrl+Shift+[ reach the row. `inView` hears the card the row shows, and null while no
- * row shows, for the message box to name.
+ * the workspace's Ctrl+Shift+] and Ctrl+Shift+[ reach the row, and `keeper` holds the row's bodies while another tab
+ * shows. `inView` hears the card the row shows, and null while no row shows, for the message box to name.
  */
 @Composable
 fun HomeStage(
     session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, scene: CrewSceneHost, focus: String?, modifier: Modifier,
     panels: PanelsModel? = null, pagerKeys: PagerKeys? = null, frosted: Boolean = false, openTask: (String) -> Unit = {},
-    onHidePast: () -> Unit, inView: (PhoneCard?) -> Unit = {},
+    keeper: CardBodyKeeper? = null, onHidePast: () -> Unit, inView: (PhoneCard?) -> Unit = {},
 ) {
     val view = LocalView.current
     LaunchedEffect(session) {
@@ -157,7 +157,7 @@ fun HomeStage(
         }
     }
     // An empty stage is the crew's: the scene draws under the whole window and this frame lines it up (`CrewStage`).
-    if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask) else CardRow(session, stage, bodies, modifier, panels, pagerKeys, inView, onHidePast)
+    if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask) else CardRow(session, stage, bodies, modifier, panels, pagerKeys, keeper, inView, onHidePast)
 }
 
 /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
@@ -257,7 +257,7 @@ class PagerKeys {
  */
 @Composable
 private fun CardRow(
-    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?,
+    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?, keeper: CardBodyKeeper?,
     inView: (PhoneCard?) -> Unit, onHidePast: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -327,6 +327,13 @@ private fun CardRow(
         inView(current)
         onDispose { inView(null) }
     }
+    // The row keeps the bodies around the page it is on and around the card shown, which a row back from another tab
+    // turns to from its first page; every other parked body closes.
+    val shownIndex = stage.indexOfFirst { it.id == shown?.card }
+    SideEffect {
+        val kept = stage.indices.filter { abs(it - pager.currentPage) <= neighbours || (shownIndex >= 0 && abs(it - shownIndex) <= neighbours) }
+        keeper?.keep(only = kept.map { stage[it].id }.toSet())
+    }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(
             state = pager,
@@ -342,7 +349,7 @@ private fun CardRow(
                 // A panel's card is drawn by its panel's card view, and only while it is the card shown.
                 if (card.panelEntryId != null && panels != null) PanelCardPage(panels, card.id, shown = pager.currentPage == index)
                 else CardPage(
-                    session, card, shown = pager.currentPage == index, keepsBody = abs(pager.currentPage - index) <= neighbours, bodies,
+                    session, card, shown = pager.currentPage == index, keepsBody = abs(pager.currentPage - index) <= neighbours, bodies, keeper,
                     atRest = !departing && pager.settledPage == index && !pager.isScrollInProgress, onRead = { walk = walk.reading(card) }, onHidePast = onHidePast,
                 )
             }
@@ -408,7 +415,7 @@ private fun NewCards(count: Int, onPress: () -> Unit) {
  */
 @Composable
 private fun CardPage(
-    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>,
+    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?,
     atRest: Boolean = shown, onRead: () -> Unit = {}, onHidePast: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -435,6 +442,9 @@ private fun CardPage(
     var drewBody by remember { mutableStateOf<CardBody?>(null) }
     val bodyDrawn: (Int) -> Unit = { bodies[card.id] = (it * density).toInt(); height = it }
     val drawsBody = keepsBody && CardBody.supported
+    // Whether the page still keeps its body as the body is let go: a page that leaves with Home parks it, one that stops
+    // keeping it closes it.
+    val keeps by rememberUpdatedState(drawsBody)
     DisposableEffect(card.id, drawsBody) {
         if (drawsBody) bodies[card.id] = (height * density).toInt() else bodies.remove(card.id)
         onDispose { bodies.remove(card.id) }
@@ -707,16 +717,17 @@ private fun CardPage(
         // send. The computer gives a card a new offer whenever anything it shows changes, so a new offer, lifecycle,
         // ending or marks build the body again; the drafts' fill carries the answers already given across.
         // A card past the cap holds its body's last height with no page, so the row keeps its place without a WebView.
+        val bodyKey = listOf(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation)
         if (!keepsBody) Box(Modifier.fillMaxWidth().height(bodyHeight).testTag("card-body-held"))
-        else if (CardBody.supported) key(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation) { AndroidView(
+        else if (CardBody.supported) key(bodyKey) { AndroidView(
             modifier = Modifier.onPlaced { bodyTop[0] = it.positionInParent().y }
                 .fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body"),
             factory = { viewContext ->
                 // A past card's body shows the answers its closing choice sent.
                 val fill = if (card.isPast) card.value["answers"] ?: JsonArray(emptyList()) else drafts.fill(card.id)
-                // The body this page draws, so its drawn signal names it.
+                // The body this page draws, a parked one taken back included, so its drawn signal names it.
                 var made: CardBody? = null
-                CardBody(viewContext, card, dark, colorTheme, fill, object : CardBody.Events {
+                val events = object : CardBody.Events {
                     override fun drawn(height: Int) { bodyDrawn(height); drewBody = made }
                     override fun answers(reading: JsonElement) {
                         bodyRead(reading)
@@ -738,16 +749,27 @@ private fun CardPage(
                             listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("frame"), value, submission()),
                         )
                     }
-                }, scope, CardBody.assets(viewContext, session)).also { body ->
-                    made = body
-                    // Every body of a live card writes its answers to the card's draft and takes another screen's picks.
-                    if (!card.isPast) body.detach = drafts.attach(card.id) { body.fill(it) }
-                    drawnBody.set(body)
                 }
+                // A body parked while another tab showed comes back as it was; its draft stayed attached while it waited.
+                // Its rebind hands over what it drew at once, so `made` names it first and the card counts it as drawn.
+                val parked = keeper?.take(card.id, bodyKey)
+                val body = parked
+                    ?: CardBody(viewContext, card, dark, colorTheme, fill, events, scope, CardBody.assets(viewContext, session), session).also { body ->
+                        // Every body of a live card writes its answers to the card's draft and takes another screen's picks.
+                        if (!card.isPast) body.detach = drafts.attach(card.id) { body.fill(it) }
+                    }
+                made = body
+                parked?.rebind(events, scope)
+                keeper?.drawing(card.id, body)
+                drawnBody.set(body)
+                body
             },
-            onRelease = {
-                if (drewBody === it) drewBody = null
-                drawnBody.compareAndSet(it, null); it.detach?.invoke(); it.close()
+            // A card its author ended keeps its offer, so the same body stays and only stops its live reads.
+            update = { it.declare(card) },
+            onRelease = { body ->
+                if (drewBody === body) drewBody = null
+                drawnBody.compareAndSet(body, null)
+                if (keeper?.park(card.id, bodyKey, body, wanted = keeps) != true) { body.detach?.invoke(); body.close() }
             },
         ) }
         if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
