@@ -1243,6 +1243,7 @@
         <item quantity="other">%1$s hat %2$s gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Nutzungsseite auf %1$s öffnen</string>
+    <string name="cardSignInAgainNotNow">Nicht jetzt</string>
     <string name="cardSinceSeenApproved">Du hast eine frühere Version genehmigt · %1$s</string>
     <string name="cardSinceSeenChose">Du hast „%1$s“ gewählt · %2$s</string>
     <string name="cardSinceSeenSaw">Seit der Karte, die du gesehen hast · %1$s</string>

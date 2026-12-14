@@ -620,6 +620,7 @@
     "other": "{account} tiene {count} restablecimientos guardados que puedes usar ahora para renovar su asignación."
   },
   "cardSavedResetsOpenPage": "Abrir la página de uso en {site}",
+  "cardSignInAgainNotNow": "Ahora no",
   "cardSinceSeenApproved": "Aprobaste una versión anterior · {when}",
   "cardSinceSeenChose": "Elegiste «{button}» · {when}",
   "cardSinceSeenSaw": "Desde la tarjeta que viste · {when}",

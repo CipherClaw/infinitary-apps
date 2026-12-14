@@ -1304,6 +1304,7 @@
         <item quantity="other">%1$s tiene %2$s restablecimientos guardados que puedes usar ahora para renovar su asignación.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Abrir la página de uso en %1$s</string>
+    <string name="cardSignInAgainNotNow">Ahora no</string>
     <string name="cardSinceSeenApproved">Aprobaste una versión anterior · %1$s</string>
     <string name="cardSinceSeenChose">Elegiste «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">Desde la tarjeta que viste · %1$s</string>

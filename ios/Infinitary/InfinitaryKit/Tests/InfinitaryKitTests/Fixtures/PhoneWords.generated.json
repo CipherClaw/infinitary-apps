@@ -1027,6 +1027,7 @@
   {"said":{"m":"cardSavedResetsNow","a":{"account":"‹account›","count":2}},"words":"‹account› has 2 saved resets you can use now to refill its allowance."},
   {"said":{"m":"cardSavedResetsNow","a":{"account":"‹account›","count":1234}},"words":"‹account› has 1,234 saved resets you can use now to refill its allowance."},
   {"said":{"m":"cardSavedResetsOpenPage","a":{"site":"‹site›"}},"words":"Open the usage page on ‹site›"},
+  {"said":{"m":"cardSignInAgainNotNow"},"words":"Not now"},
   {"said":{"m":"cardSinceSeenApproved","a":{"when":"‹when›"}},"words":"You approved an earlier version · ‹when›"},
   {"said":{"m":"cardSinceSeenChose","a":{"button":"‹button›","when":"‹when›"}},"words":"You chose “‹button›” · ‹when›"},
   {"said":{"m":"cardSinceSeenSaw","a":{"when":"‹when›"}},"words":"Since the card you saw · ‹when›"},

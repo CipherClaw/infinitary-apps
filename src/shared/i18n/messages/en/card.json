@@ -587,6 +587,7 @@
     "other": "{account} has {count} saved resets you can use now to refill its allowance."
   },
   "cardSavedResetsOpenPage": "Open the usage page on {site}",
+  "cardSignInAgainNotNow": "Not now",
   "cardSinceSeenApproved": "You approved an earlier version · {when}",
   "cardSinceSeenChose": "You chose “{button}” · {when}",
   "cardSinceSeenSaw": "Since the card you saw · {when}",

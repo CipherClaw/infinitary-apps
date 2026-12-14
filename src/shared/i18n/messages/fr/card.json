@@ -620,6 +620,7 @@
     "other": "{account} a {count} réinitialisations enregistrées que vous pouvez utiliser maintenant pour renouveler son allocation."
   },
   "cardSavedResetsOpenPage": "Ouvrir la page d’utilisation sur {site}",
+  "cardSignInAgainNotNow": "Pas maintenant",
   "cardSinceSeenApproved": "Vous avez approuvé une version précédente · {when}",
   "cardSinceSeenChose": "Vous avez choisi « {button} » · {when}",
   "cardSinceSeenSaw": "Depuis la carte que vous avez vue · {when}",

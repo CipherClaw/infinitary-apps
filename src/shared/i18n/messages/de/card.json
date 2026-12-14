@@ -587,6 +587,7 @@
     "other": "{account} hat {count} gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst."
   },
   "cardSavedResetsOpenPage": "Nutzungsseite auf {site} öffnen",
+  "cardSignInAgainNotNow": "Nicht jetzt",
   "cardSinceSeenApproved": "Du hast eine frühere Version genehmigt · {when}",
   "cardSinceSeenChose": "Du hast „{button}“ gewählt · {when}",
   "cardSinceSeenSaw": "Seit der Karte, die du gesehen hast · {when}",

@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "Crew work drops to a weaker model or waits until its allowance resets, unless you use a saved reset.";
 "cardSavedResetCrewWaitsThere" = "Crew work %1$@ drops to a weaker model or waits until its allowance resets, unless you use a saved reset.";
 "cardSavedResetsOpenPage" = "Open the usage page on %1$@";
+"cardSignInAgainNotNow" = "Not now";
 "cardSinceSeenApproved" = "You approved an earlier version · %1$@";
 "cardSinceSeenChose" = "You chose “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Since the card you saw · %1$@";

@@ -1182,6 +1182,7 @@
         <item quantity="other">%1$s có %2$s lượt đặt lại đã lưu mà bạn có thể dùng ngay để nạp lại hạn mức.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Mở trang sử dụng trên %1$s</string>
+    <string name="cardSignInAgainNotNow">Để sau</string>
     <string name="cardSinceSeenApproved">Bạn đã duyệt một phiên bản trước · %1$s</string>
     <string name="cardSinceSeenChose">Bạn đã chọn “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Kể từ thẻ bạn đã xem · %1$s</string>

@@ -554,6 +554,7 @@
     "other": "{account} 有 {count} 次已儲存的重設可以立即使用，用來恢復額度。"
   },
   "cardSavedResetsOpenPage": "在 {site} 開啟用量頁面",
+  "cardSignInAgainNotNow": "暫時不要",
   "cardSinceSeenApproved": "你核准了較早的版本 · {when}",
   "cardSinceSeenChose": "你選擇了「{button}」 · {when}",
   "cardSinceSeenSaw": "自你看過的卡片以來 · {when}",

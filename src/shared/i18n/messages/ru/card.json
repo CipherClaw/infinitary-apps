@@ -653,6 +653,7 @@
     "other": "У аккаунта {account} есть {count} сохранённых сброса, которыми можно сейчас восполнить лимит."
   },
   "cardSavedResetsOpenPage": "Открыть страницу использования на {site}",
+  "cardSignInAgainNotNow": "Не сейчас",
   "cardSinceSeenApproved": "Вы одобрили более раннюю версию · {when}",
   "cardSinceSeenChose": "Вы выбрали «{button}» · {when}",
   "cardSinceSeenSaw": "После карточки, которую вы видели · {when}",

@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "Công việc của thủy thủ đoàn sẽ chuyển sang mô hình yếu hơn hoặc chờ đến khi hạn mức đặt lại, trừ khi bạn dùng một lượt đặt lại đã lưu.";
 "cardSavedResetCrewWaitsThere" = "Công việc của thủy thủ đoàn %1$@ sẽ chuyển sang mô hình yếu hơn hoặc chờ đến khi hạn mức đặt lại, trừ khi bạn dùng một lượt đặt lại đã lưu.";
 "cardSavedResetsOpenPage" = "Mở trang sử dụng trên %1$@";
+"cardSignInAgainNotNow" = "Để sau";
 "cardSinceSeenApproved" = "Bạn đã duyệt một phiên bản trước · %1$@";
 "cardSinceSeenChose" = "Bạn đã chọn “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Kể từ thẻ bạn đã xem · %1$@";

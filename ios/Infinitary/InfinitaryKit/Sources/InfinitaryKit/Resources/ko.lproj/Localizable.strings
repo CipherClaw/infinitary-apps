@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "저장된 재설정을 사용하지 않으면 선원들의 작업은 더 약한 모델로 바뀌거나 사용량이 재설정될 때까지 기다려요.";
 "cardSavedResetCrewWaitsThere" = "저장된 재설정을 사용하지 않으면 선원들이 %1$@ 하는 작업은 더 약한 모델로 바뀌거나 사용량이 재설정될 때까지 기다려요.";
 "cardSavedResetsOpenPage" = "%1$@에서 사용량 페이지 열기";
+"cardSignInAgainNotNow" = "나중에";
 "cardSinceSeenApproved" = "이전 버전을 승인함 · %1$@";
 "cardSinceSeenChose" = "“%1$@”을(를) 고름 · %2$@";
 "cardSinceSeenSaw" = "확인한 카드 이후 · %1$@";

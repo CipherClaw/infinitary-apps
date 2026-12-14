@@ -1243,6 +1243,7 @@
         <item quantity="other">%1$s has %2$s saved resets you can use now to refill its allowance.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Open the usage page on %1$s</string>
+    <string name="cardSignInAgainNotNow">Not now</string>
     <string name="cardSinceSeenApproved">You approved an earlier version · %1$s</string>
     <string name="cardSinceSeenChose">You chose “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Since the card you saw · %1$s</string>

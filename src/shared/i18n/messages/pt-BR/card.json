@@ -620,6 +620,7 @@
     "other": "{account} tem {count} redefinições salvas que você pode usar agora para renovar a franquia."
   },
   "cardSavedResetsOpenPage": "Abrir a página de uso em {site}",
+  "cardSignInAgainNotNow": "Agora não",
   "cardSinceSeenApproved": "Você aprovou uma versão anterior · {when}",
   "cardSinceSeenChose": "Você escolheu “{button}” · {when}",
   "cardSinceSeenSaw": "Desde o cartão que você viu · {when}",

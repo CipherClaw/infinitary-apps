@@ -1487,6 +1487,7 @@
         <item quantity="other">لدى %1$s إعادات تعيين محفوظة (%2$s) يمكنك استخدام إحداها الآن لتجديد رصيده.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">افتح صفحة الاستخدام على %1$s</string>
+    <string name="cardSignInAgainNotNow">ليس الآن</string>
     <string name="cardSinceSeenApproved">وافقت على نسخة سابقة · %1$s</string>
     <string name="cardSinceSeenChose">اخترت «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">منذ البطاقة التي رأيتها · %1$s</string>

@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "除非你使用一次已保存的重置，否则船员的工作会改用较弱的模型，或等到额度重置。";
 "cardSavedResetCrewWaitsThere" = "除非你使用一次已保存的重置，否则船员%1$@进行的工作会改用较弱的模型，或等到额度重置。";
 "cardSavedResetsOpenPage" = "在 %1$@ 打开用量页面";
+"cardSignInAgainNotNow" = "暂不";
 "cardSinceSeenApproved" = "你批准了较早的版本 · %1$@";
 "cardSinceSeenChose" = "你选择了“%1$@” · %2$@";
 "cardSinceSeenSaw" = "自你看过的卡片以来 · %1$@";

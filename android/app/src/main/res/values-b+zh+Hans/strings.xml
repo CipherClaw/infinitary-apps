@@ -1182,6 +1182,7 @@
         <item quantity="other">%1$s 有 %2$s 次已保存的重置可以立即使用，用来恢复额度。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">在 %1$s 打开用量页面</string>
+    <string name="cardSignInAgainNotNow">暂不</string>
     <string name="cardSinceSeenApproved">你批准了较早的版本 · %1$s</string>
     <string name="cardSinceSeenChose">你选择了“%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">自你看过的卡片以来 · %1$s</string>

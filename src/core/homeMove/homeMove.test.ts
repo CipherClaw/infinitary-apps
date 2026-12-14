@@ -275,10 +275,15 @@ describe("moving the first mate to a computer that runs work", () => {
     const cards = {
       ask: (id: string, signIn: SignInToAsk, from: string) =>
         asked.push(`${id} ${signIn.name} from ${from}`),
+      revise: () => {},
       clear: (id: string) => cleared.push(id),
     };
     const signedIn = { providers: [] as string[], forges: [] as string[] };
-    const here = { providers: () => signedIn.providers, forges: () => signedIn.forges };
+    const here = {
+      providers: () => signedIn.providers,
+      forges: () => signedIn.forges,
+      forgeInUse: () => true,
+    };
     askSignInsAgain(to.homeData, here, cards);
     expect(asked).toEqual([
       `${SIGN_IN_AGAIN_CARD}provider-claude Claude from MacBook Pro`,
@@ -501,8 +506,8 @@ describe("moving the first mate to a computer that runs work", () => {
     const asked: string[] = [];
     askSignInsAgain(
       to.homeData,
-      { providers: () => ["claude"], forges: () => [] },
-      { ask: (id) => asked.push(id), clear: () => {} },
+      { providers: () => ["claude"], forges: () => [], forgeInUse: () => true },
+      { ask: (id) => asked.push(id), revise: () => {}, clear: () => {} },
     );
     expect(asked).toEqual([`${SIGN_IN_AGAIN_CARD}forge-github.com`]);
   });
@@ -1340,6 +1345,12 @@ describe("moving the first mate to a computer that runs work", () => {
           ],
         }),
       },
+      // A project lives on each host, so each one's sign-in is in use here.
+      repos: {
+        list: () =>
+          ["github.com", "gitlab.com", "codeberg.org"].map((name) => ({ host: { name } })),
+      },
+      scheduler: { listeners: () => 0 },
     } as unknown as CoreServices;
     askSignInsAgainAt(services, (sink) => {
       sinks.push(sink);
@@ -1361,9 +1372,10 @@ describe("moving the first mate to a computer that runs work", () => {
       title: expect.stringContaining("Claude"),
     });
     // It lands with Claude's new account's sign-in started (INF-8749's spec).
-    expect(cards.get(`${SIGN_IN_AGAIN_CARD}provider-claude`)?.actions.map((a) => a.effect)).toEqual(
-      [{ kind: "open", target: "subscriptions", addAccount: "claude" }],
-    );
+    expect(
+      cards.get(`${SIGN_IN_AGAIN_CARD}provider-claude`)?.actions.find((a) => a.id === "sign-in")
+        ?.effect,
+    ).toEqual({ kind: "open", target: "subscriptions", addAccount: "claude" });
     // Claude is signed in there: the next quota push takes its card down, and Codeberg's stays.
     accounts.push({ providerId: "claude" });
     for (const sink of sinks) sink("inf:quota", {} as never);

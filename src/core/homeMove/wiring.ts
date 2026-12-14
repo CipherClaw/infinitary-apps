@@ -30,6 +30,7 @@ import { localNetworkRefused } from "../devices/nearby";
 import type { CoreEventSink } from "../events";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
+import { forgeHostIntegrationIds } from "../integrations/providers/forgeHosts";
 import { type McpRuns, parseRuns } from "../integrations/providers/mcp/runs";
 import { hostPlatform } from "../platform";
 import { sealedFor } from "../standby/sealedSecrets";
@@ -76,7 +77,9 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
 /**
  * The new home's asks for each sign-in the old home had (`askSignInsAgain`):
  * now, and again whenever the accounts or the hosts where projects live
- * change, so a card goes once its sign-in is here.
+ * change, so a card goes once its sign-in is here. A host where projects
+ * live is in use while a project here lives there or an automation rule
+ * waits on its events.
  */
 export function askSignInsAgainAt(
   services: CoreServices,
@@ -94,9 +97,14 @@ export function askSignInsAgainAt(
             // Unknown or unavailable is not absent: only the host's own refusal asks again.
             .signIns.filter((signIn) => signIn.state !== "needs_reauth")
             .map((signIn) => signIn.host),
+        forgeInUse: (host) =>
+          services.repos.list().some((repo) => repo.host?.name === host) ||
+          forgeHostIntegrationIds(host).some((id) => services.scheduler.listeners(id) > 0),
       },
       {
         ask: (id, signIn, from) => cards.addSignInAgainCard(id, signIn, from),
+        revise: (id, signIn, from) =>
+          cards.addSignInAgainCard(id, signIn, from, { reviseOnly: true }),
         clear: (id) => cards.clearAuthDecisionCard(id),
       },
     );
