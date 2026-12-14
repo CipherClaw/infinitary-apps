@@ -1,7 +1,7 @@
 # The freeze notice checks standing directions before it offers a card
 
 The `freeze-recorded` wake told the first mate to offer a stall-diagnosis fix task on a decision card and to file or start nothing before the captain's choice.
-It never mentioned standing directions, so a captain-origin direction saying to start such diagnosis at once with no card lost to the wake's own, later instruction each time a new version started (INF-13354's finding, built as INF-13361's app change).
+It never mentioned standing directions, so a captain-origin direction saying to start such diagnosis at once with no card lost to the wake's own, later instruction each time a new version started (INF-13354's finding, built as INF-13355).
 
 What the first mate is now told, in both freeze wakes (the version summary and a saved single incident):
 
