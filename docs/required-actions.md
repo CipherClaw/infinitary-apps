@@ -85,9 +85,10 @@ Work that waits only on a step reads as waiting on the captain, as work they sto
 
 A look can need the captain's step before anything is approved, such as a read-only report only an administrator can run (INF-13003, finding 3).
 A crewmate marks such a step `now: true` on a card without a merge, on any task, and the host files it at once as the first mate's own steps on such a card are: an `operation` task with its own card, which shows the command with Copy and Run in Terminal and says where to press it (`keepPlanSteps`, `fileStepsNow`).
-The card that declared it lists it with "Its own card is up now", and emit_card's answer names the step's task, so the crewmate can report with `waits_on` naming it and hear when it closes.
-Showing the card again files nothing twice: the step's task takes the newer offer, as any re-filed step does.
-The plan keeps only its other steps for the approval, and `start_plan` files only those.
+The card that declared it lists it with "Its own card is up now", or, while a prerequisite is not done and its card is held, that its card comes up once that work is done; emit_card's answer names the step's task, so the crewmate can report with `waits_on` naming it and hear when it closes.
+Filing it leaves the task's kept declaration as it stands (`fileRequiredActionsNow`), so a change's merge-card steps stay its own.
+Showing the card again files nothing twice: while the step's task is open it takes the newer offer, as any re-filed step does, and once it has closed nothing files it again, the card says it already closed and the answer says so; asking again takes a new step id.
+The plan keeps only its other steps for the approval, and `start_plan` files only those; a part or step that needs a step filed now waits on that step's task instead.
 A revision that leaves the step out takes nothing back; the first mate drops a step no longer needed.
 The emit_card tool reads `now` off each step before the step's shape is saved, so the saved step, its card and every copy keep the shape they had; a computer that runs work hands the ids to its home as `stepsNow` (`src/shared/contract-changes/card-steps-now.md`), and refuses such a card while its home does not list that change.
 The card is refused when a step marked `now` sits on a merge card, whose steps wait for its merge, carries a `when`, `waits_for` or tag wait, which only a kept step takes, or waits on a part of the plan, which is filed only at the approval (`checkStepsNow`).

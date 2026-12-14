@@ -4318,7 +4318,9 @@
     <string name="planStepAsksAtApproval">Fragt dich, sobald du diesen Plan freigibst</string>
     <string name="planStepAtApproval">Fragt dich, sobald du freigibst</string>
     <string name="planStepAtApprovalAfterWork">Fragt dich, sobald du freigibst und die Arbeit fertig ist, auf die er wartet</string>
+    <string name="planStepCardUpAfterWork">Seine eigene Karte kommt, sobald die Arbeit fertig ist, auf die er wartet</string>
     <string name="planStepCardUpNow">Seine eigene Karte ist jetzt da</string>
+    <string name="planStepClosed">Schon abgeschlossen, er fragt dich nicht noch einmal</string>
     <string name="planStepCommand">Der Befehl, den er ausführt</string>
     <string name="planStepYou">Du</string>
     <string name="policyAsksFirst">Fragt vorher</string>

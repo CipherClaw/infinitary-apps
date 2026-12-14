@@ -4610,7 +4610,9 @@
     <string name="planStepAsksAtApproval">Спросит вас, когда вы одобрите этот план</string>
     <string name="planStepAtApproval">Спросит вас, когда вы одобрите</string>
     <string name="planStepAtApprovalAfterWork">Спросит вас, когда вы одобрите и работа, которую он ждёт, будет готова</string>
+    <string name="planStepCardUpAfterWork">Его отдельная карточка появится, когда работа, которую он ждёт, будет готова</string>
     <string name="planStepCardUpNow">Его отдельная карточка уже показана</string>
+    <string name="planStepClosed">Уже закрыт, поэтому не спросит вас снова</string>
     <string name="planStepCommand">Команда, которую он выполняет</string>
     <string name="planStepYou">Вы</string>
     <string name="policyAsksFirst">Сначала спрашивает</string>

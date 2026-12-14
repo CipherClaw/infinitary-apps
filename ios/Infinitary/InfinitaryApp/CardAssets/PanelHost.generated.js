@@ -92995,6 +92995,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Asks you once you approve and the work it waits on is done`;
   }
+  function planStepCardUpAfterWork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر بطاقته الخاصة بعد اكتمال العمل الذي ينتظره`;
+      case "de":
+        return `Seine eigene Karte kommt, sobald die Arbeit fertig ist, auf die er wartet`;
+      case "es":
+        return `Su propia tarjeta aparece cuando termine el trabajo que espera`;
+      case "fr":
+        return `Sa propre carte s’affiche dès que le travail qu’il attend est terminé`;
+      case "ja":
+        return `待っている作業が完了すると専用のカードを表示します`;
+      case "ko":
+        return `기다리는 작업이 끝나면 전용 카드가 표시돼요`;
+      case "pt-BR":
+        return `O cartão próprio dele aparece quando o trabalho que ele espera estiver concluído`;
+      case "ru":
+        return `Его отдельная карточка появится, когда работа, которую он ждёт, будет готова`;
+      case "vi":
+        return `Thẻ riêng của nó hiện ra khi việc nó chờ đã xong`;
+      case "zh-Hans":
+        return `它等的工作完成后，它自己的卡片才会显示`;
+      case "zh-Hant":
+        return `它等的工作完成後，它自己的卡片才會顯示`;
+      case "en-XA":
+        return `[Îţš öŵñ çáŕð çöɱéš ûþ öñçé ţĥé ŵöŕķ îţ ŵáîţš öñ îš ðöñé ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its own card comes up once the work it waits on is done‬`;
+    }
+    return `Its own card comes up once the work it waits on is done`;
+  }
   function planStepCardUpNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -93025,6 +93056,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its own card is up now‬`;
     }
     return `Its own card is up now`;
+  }
+  function planStepClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلق بالفعل، فلن يسألك مرة أخرى`;
+      case "de":
+        return `Schon abgeschlossen, er fragt dich nicht noch einmal`;
+      case "es":
+        return `Ya está cerrado, así que no te lo vuelve a pedir`;
+      case "fr":
+        return `Déjà clos, il ne vous sollicite plus`;
+      case "ja":
+        return `すでに完了しているため、もう一度は確認しません`;
+      case "ko":
+        return `이미 닫혀서 다시 묻지 않아요`;
+      case "pt-BR":
+        return `Já foi encerrado, então não pergunta de novo`;
+      case "ru":
+        return `Уже закрыт, поэтому не спросит вас снова`;
+      case "vi":
+        return `Đã đóng rồi, nên sẽ không hỏi bạn lần nữa`;
+      case "zh-Hans":
+        return `已经关闭，不会再来问你`;
+      case "zh-Hant":
+        return `已經關閉，不會再來問你`;
+      case "en-XA":
+        return `[Åļŕéáðý çļöšéð, šö îţ ðöéš ñöţ ášķ ýöû áĝáîñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Already closed, so it does not ask you again‬`;
+    }
+    return `Already closed, so it does not ask you again`;
   }
   function planStepCommand() {
     switch (currentLanguage()) {
@@ -218171,7 +218233,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     planStepAsksAtApproval,
     planStepAtApproval,
     planStepAtApprovalAfterWork,
+    planStepCardUpAfterWork,
     planStepCardUpNow,
+    planStepClosed,
     planStepCommand,
     planStepYou,
     policyAsksFirst,
@@ -224367,7 +224431,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "planStepAsksAtApproval": [],
     "planStepAtApproval": [],
     "planStepAtApprovalAfterWork": [],
+    "planStepCardUpAfterWork": [],
     "planStepCardUpNow": [],
+    "planStepClosed": [],
     "planStepCommand": [],
     "planStepYou": [],
     "policyAsksFirst": [],

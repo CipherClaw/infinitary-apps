@@ -890,10 +890,25 @@ export class TaskDeliveries {
     })();
   }
 
-  /** Called inside successful close's transaction; receipts make restart/retry recovery idempotent. */
-  activateRequiredActions(sourceId: string): void {
+  /**
+   * Files a crewmate's steps marked now in one write, leaving the task's kept
+   * declaration as it stands: only a later merge card's or plan's declaration
+   * replaces that (docs/required-actions.md, "A step the captain needs now").
+   */
+  fileRequiredActionsNow(id: string, offer: RequiredActionOffer): void {
+    this.writer.write(() => {
+      const actions = this.validateRequiredActions(id, offer.actions);
+      this.activateRequiredActions(id, { ...offer, actions });
+    })();
+  }
+
+  /**
+   * Called inside successful close's transaction; receipts make restart/retry
+   * recovery idempotent. `given` files that offer instead of the kept one.
+   */
+  activateRequiredActions(sourceId: string, given?: RequiredActionOffer): void {
     const source = this.writer.mustGet(sourceId);
-    const offer = source.delivery?.requiredActionOffer;
+    const offer = given ?? source.delivery?.requiredActionOffer;
     if (!offer) return; // Historical offers are unknown, not an empty declaration.
     for (const action of offer.actions) {
       const receipt = `${sourceId}:${offer.offerId}:${action.id}`;

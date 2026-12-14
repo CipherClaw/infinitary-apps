@@ -52,6 +52,7 @@ export function planPartsStrip(
   { tasks, repos }: Pick<CrewSupervisorOptions, "tasks" | "repos">,
   planId: string,
   input: { body?: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
+  now: ReadonlyMap<string, NowStep> = new Map(),
 ): string {
   const parts = input.planParts ?? [];
   if (!parts.length) return "";
@@ -337,12 +338,16 @@ export function planPartsStrip(
       id: step.id,
       number: saidMark(said("planStepYou")),
       label: `<strong>${escapeCardText(step.title)}</strong>`,
-      lines: `${list(
-        said("planStepAsksAtApproval"),
-        (need) => said("planStepAsksAfter", { need }),
-        said("planStepAsksAfterAll"),
-        needs,
-      )}${onlyIfLine(step.when)}`,
+      lines: `${
+        now.has(step.id)
+          ? line(said(NOW_STEP_WORDS[now.get(step.id) as NowStep]))
+          : list(
+              said("planStepAsksAtApproval"),
+              (need) => said("planStepAsksAfter", { need }),
+              said("planStepAsksAfterAll"),
+              needs,
+            )
+      }${onlyIfLine(step.when)}`,
       start: startOf(waits),
       waits,
       order: PLAN_ROWS + parts.length + [...steps.keys()].indexOf(step.id),
@@ -545,7 +550,7 @@ export function planCardBody(
   answer = false,
 ): string {
   const declared = input.requiredActions ?? [];
-  const when = { now: new Set(input.stepsNow ?? []), kept: answer };
+  const when = { now: nowSteps(options.tasks, planId, declared, input.stepsNow), kept: answer };
   if (!input.planParts?.length)
     return merges ||
       !declared.length ||
@@ -554,7 +559,7 @@ export function planCardBody(
         !declared.some((step) => step.when || step.waits_for || step.moment))
       ? input.body
       : placePlanStrips(input.body, planStepsPanel(declared, input.body, true, when));
-  const parts = planPartsStrip(options, planId, input);
+  const parts = planPartsStrip(options, planId, input, when.now);
   const steps = merges ? "" : planStepsPanel(declared, input.body, false, when);
   return placePlanStrips(input.body, `${parts}${steps}`);
 }
@@ -594,7 +599,7 @@ export function placePlanStrips(body: string, strips: string): string {
  * `events`, on a card with no parts and so no chart, a step's outside event
  * (`waits_for`) and tag wait read here as its chart row would read them, and
  * a step kept for the plan's approval (`kept`) says when it asks. A step
- * filed now (`now`) says its own card is up. A step that runs in the
+ * filed now (`now`) says where its own card stands (`nowSteps`). A step that runs in the
  * captain's terminal shows its command under a fold, so what it would run is
  * never hidden; Copy and Run in Terminal stay on its own card.
  */
@@ -602,12 +607,16 @@ export function planStepsPanel(
   steps: readonly RequiredAction[],
   body = "",
   events = false,
-  { now = new Set<string>(), kept = false }: { now?: ReadonlySet<string>; kept?: boolean } = {},
+  {
+    now = new Map<string, NowStep>(),
+    kept = false,
+  }: { now?: ReadonlyMap<string, NowStep>; kept?: boolean } = {},
 ): string {
   if (!steps.length) return "";
   const labels = choiceLabels(body);
   const asks = (step: RequiredAction): string => {
-    if (now.has(step.id)) return saidMark(said("planStepCardUpNow"), "p");
+    const filed = now.get(step.id);
+    if (filed) return saidMark(said(NOW_STEP_WORDS[filed]), "p");
     const waits = events ? stepWaitsLine(step) : "";
     if (waits || !kept || !events) return waits;
     return saidMark(
@@ -626,6 +635,53 @@ export function planStepsPanel(
     )
     .join("");
   return `<section class="inf-plan-steps" data-inf-plan-steps>${saidMark(said("cardCaptainStepsLead"), "p", 'class="inf-plan-steps-k"')}<ul>${items}</ul></section>`;
+}
+
+/** Where a step filed now stands, as the card that declared it says. */
+export type NowStep = "up" | "after-work" | "closed";
+
+const NOW_STEP_WORDS = {
+  up: "planStepCardUpNow",
+  "after-work": "planStepCardUpAfterWork",
+  closed: "planStepClosed",
+} as const;
+
+/**
+ * Each step marked now, read from the record as the card is drawn: closed
+ * when its task from this source already closed, which no revision files
+ * again (`keepPlanSteps`); after its work while a prerequisite is not done,
+ * since its card is held until then (`presentRequiredAction`); else up.
+ */
+function nowSteps(
+  tasks: Pick<TaskService, "listWithRequirementFrom" | "resolve">,
+  sourceId: string,
+  steps: readonly RequiredAction[],
+  stepsNow: readonly string[] | undefined,
+): Map<string, NowStep> {
+  const out = new Map<string, NowStep>();
+  if (!stepsNow?.length) return out;
+  const held = tasks.listWithRequirementFrom(sourceId, []);
+  for (const step of steps) {
+    if (!stepsNow.includes(step.id)) continue;
+    const rows = held.filter((row) =>
+      row.delivery?.captainAction?.requirements.some(
+        (requirement) => requirement.source === sourceId && requirement.action.id === step.id,
+      ),
+    );
+    const waiting = step.prerequisites.some((ref) => {
+      const task = tasks.resolve(ref);
+      return task !== undefined && !TaskService.blockerCleared(task);
+    });
+    out.set(
+      step.id,
+      rows.length && rows.every((row) => TaskService.isClosed(row))
+        ? "closed"
+        : waiting
+          ? "after-work"
+          : "up",
+    );
+  }
+  return out;
 }
 
 /** A part's or step's tag wait in the words its row names it, or undefined when it waits for none. */

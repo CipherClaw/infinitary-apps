@@ -4172,7 +4172,9 @@
     <string name="planStepAsksAtApproval">你核准這個計畫後來問你</string>
     <string name="planStepAtApproval">你核准後來問你</string>
     <string name="planStepAtApprovalAfterWork">你核准且它等的工作完成後來問你</string>
+    <string name="planStepCardUpAfterWork">它等的工作完成後，它自己的卡片才會顯示</string>
     <string name="planStepCardUpNow">它自己的卡片現在已顯示</string>
+    <string name="planStepClosed">已經關閉，不會再來問你</string>
     <string name="planStepCommand">它執行的指令</string>
     <string name="planStepYou">你</string>
     <string name="policyAsksFirst">先問過你</string>

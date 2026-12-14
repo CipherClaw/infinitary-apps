@@ -4902,7 +4902,9 @@
     <string name="planStepAsksAtApproval">يسألك عندما توافق على هذه الخطة</string>
     <string name="planStepAtApproval">يسألك بعد موافقتك</string>
     <string name="planStepAtApprovalAfterWork">يسألك بعد موافقتك واكتمال العمل الذي ينتظره</string>
+    <string name="planStepCardUpAfterWork">تظهر بطاقته الخاصة بعد اكتمال العمل الذي ينتظره</string>
     <string name="planStepCardUpNow">بطاقته الخاصة معروضة الآن</string>
+    <string name="planStepClosed">أُغلق بالفعل، فلن يسألك مرة أخرى</string>
     <string name="planStepCommand">الأمر الذي يشغّله</string>
     <string name="planStepYou">أنت</string>
     <string name="policyAsksFirst">يسأل أولًا</string>

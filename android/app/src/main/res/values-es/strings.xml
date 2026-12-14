@@ -4464,7 +4464,9 @@
     <string name="planStepAsksAtApproval">Te pregunta cuando apruebes este plan</string>
     <string name="planStepAtApproval">Te pregunta cuando lo apruebes</string>
     <string name="planStepAtApprovalAfterWork">Te pregunta cuando lo apruebes y termine el trabajo que espera</string>
+    <string name="planStepCardUpAfterWork">Su propia tarjeta aparece cuando termine el trabajo que espera</string>
     <string name="planStepCardUpNow">Su propia tarjeta ya está a la vista</string>
+    <string name="planStepClosed">Ya está cerrado, así que no te lo vuelve a pedir</string>
     <string name="planStepCommand">El comando que ejecuta</string>
     <string name="planStepYou">Tú</string>
     <string name="policyAsksFirst">Pregunta antes</string>

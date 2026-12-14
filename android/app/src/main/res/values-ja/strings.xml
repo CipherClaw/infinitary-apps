@@ -4172,7 +4172,9 @@
     <string name="planStepAsksAtApproval">この計画を承認すると確認します</string>
     <string name="planStepAtApproval">承認後に確認します</string>
     <string name="planStepAtApprovalAfterWork">承認され、待っている作業が完了すると確認します</string>
+    <string name="planStepCardUpAfterWork">待っている作業が完了すると専用のカードを表示します</string>
     <string name="planStepCardUpNow">専用のカードを表示中です</string>
+    <string name="planStepClosed">すでに完了しているため、もう一度は確認しません</string>
     <string name="planStepCommand">実行するコマンド</string>
     <string name="planStepYou">あなた</string>
     <string name="policyAsksFirst">先に確認</string>

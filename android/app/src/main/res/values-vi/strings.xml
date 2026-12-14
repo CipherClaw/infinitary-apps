@@ -4172,7 +4172,9 @@
     <string name="planStepAsksAtApproval">Hỏi bạn khi bạn phê duyệt kế hoạch này</string>
     <string name="planStepAtApproval">Hỏi bạn sau khi bạn phê duyệt</string>
     <string name="planStepAtApprovalAfterWork">Hỏi bạn sau khi bạn phê duyệt và việc nó chờ đã xong</string>
+    <string name="planStepCardUpAfterWork">Thẻ riêng của nó hiện ra khi việc nó chờ đã xong</string>
     <string name="planStepCardUpNow">Thẻ riêng của nó đang hiển thị</string>
+    <string name="planStepClosed">Đã đóng rồi, nên sẽ không hỏi bạn lần nữa</string>
     <string name="planStepCommand">Lệnh mà nó chạy</string>
     <string name="planStepYou">Bạn</string>
     <string name="policyAsksFirst">Hỏi trước</string>

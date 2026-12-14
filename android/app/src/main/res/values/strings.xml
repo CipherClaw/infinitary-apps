@@ -4318,7 +4318,9 @@
     <string name="planStepAsksAtApproval">Asks you when you approve this plan</string>
     <string name="planStepAtApproval">Asks you once you approve</string>
     <string name="planStepAtApprovalAfterWork">Asks you once you approve and the work it waits on is done</string>
+    <string name="planStepCardUpAfterWork">Its own card comes up once the work it waits on is done</string>
     <string name="planStepCardUpNow">Its own card is up now</string>
+    <string name="planStepClosed">Already closed, so it does not ask you again</string>
     <string name="planStepCommand">The command it runs</string>
     <string name="planStepYou">You</string>
     <string name="policyAsksFirst">Asks first</string>

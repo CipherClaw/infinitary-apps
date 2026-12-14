@@ -3731,7 +3731,9 @@
 "planStepAsksAtApproval" = "Vous sollicite quand vous approuvez ce plan";
 "planStepAtApproval" = "Vous sollicite dès que vous approuvez";
 "planStepAtApprovalAfterWork" = "Vous sollicite dès que vous approuvez et que le travail qu’il attend est terminé";
+"planStepCardUpAfterWork" = "Sa propre carte s’affiche dès que le travail qu’il attend est terminé";
 "planStepCardUpNow" = "Sa propre carte est affichée";
+"planStepClosed" = "Déjà clos, il ne vous sollicite plus";
 "planStepCommand" = "La commande qu’il exécute";
 "planStepYou" = "Vous";
 "policyAsksFirst" = "Demande d’abord";

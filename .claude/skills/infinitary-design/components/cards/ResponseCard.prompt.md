@@ -242,6 +242,8 @@ Under the key a `--text-xs` `--fg-3` line says every bar is drawn the same lengt
 When every part and step starts as the captain approves, the bars would all start at one place, so the host draws no track, key or bar note: the rows sit in a plain list of two columns, the number and the words, `--space-2` apart with no rules between them, and an existing task already done gets no row of its own.
 Each line is a saved fact, so the Mac and the phone word it in their own language.
 Right after it, the plan's steps only the captain can do sit in their own `--line-1` / `--radius-m` panel (`.inf-plan-steps`) under "Steps only you can do" in `--warn`, each step's title and target in `--fg-1`, its consequence in `--fg-2`, and under it, when the step names one, its “Why only you” line in `--fg-2`.
+Each step then says when it asks in `--fg-2`, a saved fact as every line here: on a card without parts, “Asks you once you approve” or its wait; for a step filed at once, “Its own card is up now”, or that it comes up once its work is done, or that it already closed.
+A step that runs in the captain's terminal ends with a closed native disclosure, “The command it runs”, holding the whole command in a `pre.inf-mono`; Copy and Run in Terminal stay on the step's own card.
 At the end of the body on a card whose button sends something where the project lives, the host draws what the click sends, once (`.inf-call`): a `--line-1` / `--radius-m` panel with the `h6` micro label naming where it goes, the call in `--font-mono`, and one `--text-sm` line in `--fg-3`.
 For a merge past the branch rules it reads the pull request, its version and squash, then one row per rule it may skip with its rule set in `--fg-3` and one `--warn` row per failed check, and the host names the button `Merge, skipping the rules`; the author's `Not now` stays beside it.
 For a write a crewmate asks to send (`request_write`) it reads the method and path, then the JSON body in a `pre` on `--bg-1` with `--radius-s`, at most 240 px tall and scrolled inside, and the host names the button `Send it to GitHub` after the host's own name, or `Submit feedback` for a `/feedback` draft; the author's `Not now` stays beside it.
@@ -434,9 +436,9 @@ The host writes it as the body document's own last part, an `inf-panel` below th
 Beside the risk chart it keeps its border clear of the chart, as any panel does.
 The strip draws nothing when the card has neither required captain actions nor after-merge steps.
 The required captain actions come first, under the lead “After merging, you need to…” in `--warn`, the only tinted words in the strip: they are work only the captain can do.
-A card that merges nothing, such as a plan card, draws its steps for the captain in the same strip at the start of its body under the lead “Steps only you can do” in `--warn`, since no merge comes first; a merge card keeps the merge lead and the end of its body after its buttons go, read from its risk chart (`stepsWaitForMerge`).
-A plan card that declares parts draws those steps in its body instead, beside when each part starts, and the strip leaves them out.
-Each names its action, target and consequence in the normal body size, followed by its “Why only you” line when available, with no count, disclosure or truncation.
+A card that merges nothing draws its steps for the captain in the same strip at the start of its body under the lead “Steps only you can do” in `--warn`, since no merge comes first; a merge card keeps the merge lead and the end of its body after its buttons go, read from its risk chart (`stepsWaitForMerge`).
+A plan card, and any card with a step filed at once, draws those steps in its body instead, in the `.inf-plan-steps` panel after its words and questions, and the strip leaves them out.
+In the strip each names its action, target and consequence in the normal body size, followed by its “Why only you” line when available, with no count, disclosure or truncation.
 After successful merging, each independent obligation gets a decision card that repeats the reason beside its inert instructions, with a specific confirmation and Not now.
 Deferred obligations remain under Waiting on you in Tasks with Show the card; manual results read Confirmed by you and observed results Checked by your first mate.
 

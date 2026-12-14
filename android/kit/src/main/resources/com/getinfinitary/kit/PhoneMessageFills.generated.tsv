@@ -3876,7 +3876,9 @@ planStepAsksAfterAll
 planStepAsksAtApproval		
 planStepAtApproval		
 planStepAtApprovalAfterWork		
+planStepCardUpAfterWork		
 planStepCardUpNow		
+planStepClosed		
 planStepCommand		
 planStepYou		
 policyAsksFirst		

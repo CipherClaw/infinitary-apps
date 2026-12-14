@@ -2,6 +2,7 @@ import type { PlanPart } from "@shared/planParts";
 import type { RequiredAction } from "@shared/requiredActions";
 import { CardRefusedError } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
+import { TaskService } from "../tasks/taskService";
 
 /**
  * What a crewmate's card does with the steps only the captain can do that it
@@ -63,13 +64,22 @@ export function stepsAnswerWords(
   const byStep = new Map(
     filed.flatMap(({ row, shown }) =>
       (row.delivery?.captainAction?.requirements ?? []).map(
-        (requirement) => [requirement.action.id, { key: row.key || row.id, shown }] as const,
+        (requirement) =>
+          [
+            requirement.action.id,
+            { key: row.key || row.id, shown, closed: TaskService.isClosed(row) },
+          ] as const,
       ),
     ),
   );
   const nowWords = steps.flatMap((step) => {
     const one = byStep.get(step.id);
     if (!one) return [];
+    if (one.closed)
+      // i18n-exempt: served only to the crewmate that declared the steps
+      return [
+        ` Step ${step.id} was filed before as ${one.key}, which has closed, so nothing filed it again and the card says it is closed. To ask the captain for it again, give the step a new id.`,
+      ];
     // i18n-exempt: served only to the crewmate that declared the steps
     return [
       ` Step ${step.id} is filed now as ${one.key}, on a card of its own that ${one.shown ? "is up now" : "goes up once the work it waits on is done"}, with its command or instructions and where to do it. Its outcome reaches the first mate; to wait for it, report with waits_on naming ${one.key}.`,
