@@ -110,7 +110,7 @@ export const CLAUDE_FOLDERS = [
 export const CLAUDE_PREFIX = "claude";
 
 /** A task's own folders that are this computer's only: its temporary files and a move's packs. */
-const SKIPPED_IN_TASK = new Set(["temp", "move"]);
+export const SKIPPED_IN_TASK = new Set(["temp", "move"]);
 
 /** What SQLite keeps beside a database, which a database's own backup already holds. */
 export const DATABASE_SIDECARS = ["-wal", "-shm", "-journal"] as const;
