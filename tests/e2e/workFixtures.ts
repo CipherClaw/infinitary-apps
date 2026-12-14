@@ -1,7 +1,12 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shellWord } from "../../src/core/devices/joinCommand";
-import { JOIN_FAILED_FILE, JOINING_FILE, type JoinFailed } from "../../src/core/homeMove/joinHere";
+import {
+  JOIN_FAILED_FILE,
+  JOINING_FILE,
+  JOINING_STEPS_FILE,
+  type JoinFailed,
+} from "../../src/core/homeMove/joinHere";
 
 /**
  * INF-2394 measure 4: isolated background-manager behavior and retained-file fixtures have one owner.
@@ -56,19 +61,18 @@ export function seedJoinFailed(userDataDir: string, failed: JoinFailed): void {
 /**
  * A join of the work service beside a first mate that stopped part way, one
  * step of which its undo cannot take back: the copy that step puts back
- * cannot be read, as after a lost permission. Answers the journal's text.
+ * cannot be read, as after a lost permission. Answers the text of its step log.
  * @journey-area src/core/homeMove/joinHere.ts
  */
 export function seedJoinHeld(userDataDir: string, deviceId: string): string {
   const copy = join(userDataDir, "moved-away", "joined-1", "kept-copy");
   mkdirSync(join(copy, ".."), { recursive: true });
   writeFileSync(copy, "before\n", { mode: 0o000 });
-  const journal = `${JSON.stringify({
-    id: "joined-1",
-    deviceId,
-    paused: false,
-    steps: [{ kind: "kept", path: join(userDataDir, "kept-file"), copy }],
-  })}\n`;
-  writeFileSync(join(userDataDir, JOINING_FILE), journal);
-  return journal;
+  writeFileSync(
+    join(userDataDir, JOINING_FILE),
+    `${JSON.stringify({ id: "joined-1", deviceId, paused: false })}\n`,
+  );
+  const steps = `${JSON.stringify({ kind: "kept", path: join(userDataDir, "kept-file"), copy })}\n`;
+  writeFileSync(join(userDataDir, JOINING_STEPS_FILE), steps);
+  return steps;
 }

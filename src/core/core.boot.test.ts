@@ -21,7 +21,7 @@ import { PrivateSites } from "./browser/privateSites";
 import { WebSignIns } from "./browser/webSignIns";
 import { createKeyIdentity } from "./devices/identity";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
-import { JOINING_FILE, JoinHeldError } from "./homeMove/joinHere";
+import { JOINING_FILE, JOINING_STEPS_FILE, JoinHeldError } from "./homeMove/joinHere";
 import { absentKeychain, type HostCapabilities, type HostTaskBrowser } from "./host";
 import { type Core, startCore } from "./index";
 import { KnowledgeService } from "./knowledge/knowledgeService";
@@ -1314,13 +1314,12 @@ describe("a join of the work beside the first mate held part way", () => {
     const copy = join(userData, "moved-away", "joined-1", "kept-copy");
     mkdirSync(join(copy, ".."), { recursive: true });
     writeFileSync(copy, "before\n", { mode: 0o000 });
-    const journal = {
-      id: "joined-1",
-      deviceId: "work-device",
-      paused: false,
-      steps: [{ kind: "kept", path: join(userData, "kept-file"), copy }],
-    };
-    writeFileSync(join(userData, JOINING_FILE), JSON.stringify(journal));
+    writeFileSync(
+      join(userData, JOINING_FILE),
+      JSON.stringify({ id: "joined-1", deviceId: "work-device", paused: false }),
+    );
+    const steps = `${JSON.stringify({ kind: "kept", path: join(userData, "kept-file"), copy })}\n`;
+    writeFileSync(join(userData, JOINING_STEPS_FILE), steps);
 
     await expect(
       startCore(fakeHost(userData).host, {
@@ -1328,9 +1327,7 @@ describe("a join of the work beside the first mate held part way", () => {
       }),
     ).rejects.toBeInstanceOf(JoinHeldError);
     expect(existsSync(join(userData, "firstmate.db"))).toBe(false);
-    expect(JSON.parse(readFileSync(join(userData, JOINING_FILE), "utf8")).steps).toEqual(
-      journal.steps,
-    );
+    expect(readFileSync(join(userData, JOINING_STEPS_FILE), "utf8")).toBe(steps);
   });
 });
 

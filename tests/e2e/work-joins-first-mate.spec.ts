@@ -6,7 +6,7 @@ import { claimLink } from "../../src/core/devices/dial";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { CoreEventBus } from "../../src/core/events";
-import { JOINING_FILE, JoinHeldError } from "../../src/core/homeMove/joinHere";
+import { JOINING_STEPS_FILE, JoinHeldError } from "../../src/core/homeMove/joinHere";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -219,7 +219,7 @@ test("a join held part way keeps the record shut and says why, in its window and
     expect(await ran.exited, ran.error()).toBe(1);
     for (const line of RUN_WORDS.refusal(refusal)) expect(ran.error()).toContain(line);
     // The step stays noted for the next start, which tries it again.
-    expect(readFileSync(join(home, JOINING_FILE), "utf8")).toBe(journal);
+    expect(readFileSync(join(home, JOINING_STEPS_FILE), "utf8")).toBe(journal);
   } finally {
     await app?.close().catch(() => {});
     endCommands();

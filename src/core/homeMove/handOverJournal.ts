@@ -54,12 +54,13 @@ export type HandOverStep = z.infer<typeof handOverStepSchema>;
  */
 /**
  * Where a journal keeps its steps: rewritten whole on each step, or a step
- * log that adds one line per step, which a hand-over of thousands of tasks
- * needs, since a whole rewrite grows with every step before it.
+ * log (`HandOverStepLog`) that adds one line per step and per step taken
+ * back, which a hand-over of thousands of tasks needs, since a whole rewrite
+ * grows with every step before it.
  */
 export type HandOverSave =
   | ((steps: readonly HandOverStep[]) => void)
-  | { append: (step: HandOverStep) => void; replace: (steps: readonly HandOverStep[]) => void };
+  | { append: (step: HandOverStep) => void; undone: (step: HandOverStep) => void };
 
 export class HandOverJournal {
   constructor(
@@ -84,10 +85,17 @@ export class HandOverJournal {
 
   /** Takes back every step since `mark`, as one piece of the hand-over falling back, and forgets those it took back. */
   undoSince(mark: number, log: (line: string) => void): void {
-    const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark);
+    const save = this.save;
+    if (typeof save === "function") {
+      const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark);
+      this.steps.splice(mark, this.steps.length - mark, ...left);
+      save(this.steps);
+      return;
+    }
+    const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark, {
+      undone: (step) => save.undone(step),
+    });
     this.steps.splice(mark, this.steps.length - mark, ...left);
-    if (typeof this.save === "function") this.save(this.steps);
-    else this.save.replace(this.steps);
   }
 
   /** Moves `from` to `to`, making `to`'s folder; refuses a `to` already there, so nothing is written over. */
@@ -177,76 +185,126 @@ export function undoHandOver(
   aside: string,
   log: (line: string) => void,
   first = 0,
+  hooks: {
+    /** A test's look before each step is taken back; a throw stands in for the app ending there. */
+    before?: (step: HandOverStep) => void;
+    /** Each step once it is back, or found as it was, so an undo cut short never takes it back twice. */
+    undone?: (step: HandOverStep) => void;
+  } = {},
 ): HandOverStep[] {
   const left: HandOverStep[] = [];
   for (const [index, step] of [...steps.entries()].reverse()) {
+    hooks.before?.(step);
     try {
-      if (step.kind === "rename") {
-        if (!existsSync(step.to)) continue;
-        if (existsSync(step.from)) {
-          const made = join(aside, `${first + index}-${basename(step.from)}`);
-          mkdirSync(aside, { recursive: true, mode: 0o700 });
-          renameSync(step.from, made);
-        }
-        mkdirSync(dirname(step.from), { recursive: true, mode: 0o700 });
-        renameSync(step.to, step.from);
-      } else if (step.kind === "write") {
-        if (step.before === null) rmSync(step.path, { force: true });
-        else {
-          mkdirSync(dirname(step.path), { recursive: true, mode: 0o700 });
-          writeFileSync(step.path, Buffer.from(step.before, "base64"), {
-            mode: step.mode ?? 0o600,
-          });
-        }
-      } else if (step.kind === "made") rmSync(step.path, { recursive: true, force: true });
-      else if (step.kind === "kept") {
-        if (step.copy === null) rmSync(step.path, { recursive: true, force: true });
-        // A copy cut short before it was whole changed nothing yet: what is at the path is as it was.
-        else if (existsSync(step.copy)) {
-          rmSync(step.path, { recursive: true, force: true });
-          mkdirSync(dirname(step.path), { recursive: true, mode: 0o700 });
-          if (statSync(step.copy).isDirectory()) cpSync(step.copy, step.path, { recursive: true });
-          else copyFileSync(step.copy, step.path, constants.COPYFILE_FICLONE);
-        }
-      } else if (existsSync(step.path) && readdirSync(step.path).length === 0) rmdirSync(step.path);
+      takeBackStep(step, join(aside, `${first + index}-${basename(stepPath(step))}`), aside);
     } catch (caught) {
       // i18n-exempt: a line of the work log, not shown
       log(`could not take back a step of the hand-over: ${String(caught)}`);
       left.unshift(step);
+      continue;
     }
+    hooks.undone?.(step);
   }
   return left;
 }
 
+function stepPath(step: HandOverStep): string {
+  return step.kind === "rename" ? step.from : step.path;
+}
+
+/** Puts back one step; what was made again at a rename's `from` meanwhile goes to `made`, under `aside`. */
+function takeBackStep(step: HandOverStep, made: string, aside: string): void {
+  if (step.kind === "rename") {
+    if (!existsSync(step.to)) return;
+    if (existsSync(step.from)) {
+      mkdirSync(aside, { recursive: true, mode: 0o700 });
+      renameSync(step.from, made);
+    }
+    mkdirSync(dirname(step.from), { recursive: true, mode: 0o700 });
+    renameSync(step.to, step.from);
+  } else if (step.kind === "write") {
+    if (step.before === null) rmSync(step.path, { force: true });
+    else {
+      mkdirSync(dirname(step.path), { recursive: true, mode: 0o700 });
+      writeFileSync(step.path, Buffer.from(step.before, "base64"), {
+        mode: step.mode ?? 0o600,
+      });
+    }
+  } else if (step.kind === "made") rmSync(step.path, { recursive: true, force: true });
+  else if (step.kind === "kept") {
+    if (step.copy === null) rmSync(step.path, { recursive: true, force: true });
+    // A copy cut short before it was whole changed nothing yet: what is at the path is as it was.
+    else if (existsSync(step.copy)) {
+      rmSync(step.path, { recursive: true, force: true });
+      mkdirSync(dirname(step.path), { recursive: true, mode: 0o700 });
+      if (statSync(step.copy).isDirectory()) cpSync(step.copy, step.path, { recursive: true });
+      else copyFileSync(step.copy, step.path, constants.COPYFILE_FICLONE);
+    }
+  } else if (existsSync(step.path) && readdirSync(step.path).length === 0) rmdirSync(step.path);
+}
+
 /**
- * A journal's steps as one JSON line each (`HandOverSave`). A step is
- * appended before its change is made, so a last line a crash cut short names
- * a change never made, and reading drops it; any other unreadable line makes
- * the whole log unreadable (null).
+ * A journal's steps as one JSON line each (`HandOverSave`), and after them a
+ * mark line for each step taken back, so an undo a stop cut short, read
+ * again, skips what it already took back: taking a step back twice is not
+ * safe, as a second undo of a copy made again would remove the copy the
+ * first undo put back. A step is appended before its change is made, so a
+ * last line a crash cut short names a change never made, and reading drops
+ * it; any other unreadable line makes the whole log unreadable (null).
  */
-export const handOverStepLog = {
-  append(path: string, step: HandOverStep): void {
-    appendFileSync(path, `${JSON.stringify(step)}\n`, { mode: 0o600 });
-  },
-  replace(path: string, steps: readonly HandOverStep[]): void {
-    const temp = `${path}.tmp`;
-    writeFileSync(temp, steps.map((step) => `${JSON.stringify(step)}\n`).join(""), { mode: 0o600 });
-    renameSync(temp, path);
-  },
-  read(path: string): HandOverStep[] | null {
-    if (!existsSync(path)) return [];
-    const lines = readFileSync(path, "utf8").split("\n");
+export class HandOverStepLog {
+  /** Each step's place among the log's step lines, which its mark names. */
+  private readonly places = new Map<HandOverStep, number>();
+  private count = 0;
+
+  constructor(readonly path: string) {}
+
+  append(step: HandOverStep): void {
+    this.line(step);
+    this.places.set(step, this.count++);
+  }
+
+  undone(step: HandOverStep): void {
+    const place = this.places.get(step);
+    if (place !== undefined) this.line({ undone: place });
+  }
+
+  /** The steps not yet taken back, in the order they were taken. */
+  read(): HandOverStep[] | null {
+    if (!existsSync(this.path)) return [];
+    const lines = readFileSync(this.path, "utf8").split("\n");
     // What follows the last newline: nothing, or an append a crash cut short.
     lines.pop();
     const steps: HandOverStep[] = [];
+    const undone = new Set<number>();
     for (const line of lines) {
-      const step = handOverStepSchema.safeParse(safeJson(line));
+      const value = safeJson(line);
+      const mark = undoneMarkSchema.safeParse(value);
+      if (mark.success) {
+        undone.add(mark.data.undone);
+        continue;
+      }
+      const step = handOverStepSchema.safeParse(value);
       if (!step.success) return null;
       steps.push(step.data);
     }
-    return steps;
-  },
-};
+    this.places.clear();
+    const left: HandOverStep[] = [];
+    for (const [place, step] of steps.entries()) {
+      if (undone.has(place)) continue;
+      this.places.set(step, place);
+      left.push(step);
+    }
+    this.count = steps.length;
+    return left;
+  }
+
+  private line(value: unknown): void {
+    appendFileSync(this.path, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+  }
+}
+
+const undoneMarkSchema = z.object({ undone: z.number().int().nonnegative() }).strict();
 
 function safeJson(line: string): unknown {
   try {

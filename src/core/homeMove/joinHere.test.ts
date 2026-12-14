@@ -232,6 +232,8 @@ describe("a first mate joining the work service beside it at its start", () => {
       const at = await world();
       const sizes = new Set<number>();
       const lines: [number, number][] = [];
+      // A rewrite through a new file and a rename gives the log a new inode; appending keeps its one.
+      const inodes = new Set<number>();
       expect(
         await join_(at, {
           beforeStep: (index) => {
@@ -239,12 +241,14 @@ describe("a first mate joining the work service beside it at its start", () => {
             const log = join(at.homeData, JOINING_STEPS_FILE);
             const text = existsSync(log) ? readFileSync(log, "utf8") : "";
             lines.push([index, text.split("\n").length - 1]);
+            if (existsSync(log)) inodes.add(statSync(log).ino);
           },
         }),
       ).toBe("joined");
       expect(lines.length).toBeGreaterThan(10);
       expect(lines.filter(([index, count]) => index !== count)).toEqual([]);
       expect(sizes.size).toBe(1);
+      expect(inodes.size).toBe(1);
       expect(existsSync(join(at.homeData, JOINING_STEPS_FILE))).toBe(false);
     },
     TIMEOUT_MS,
@@ -275,6 +279,47 @@ describe("a first mate joining the work service beside it at its start", () => {
       expect(filesOf(at.root)).toEqual(before);
     },
     TIMEOUT_MS,
+  );
+
+  it(
+    "takes a join back whole when the app ended part way through its undo, never taking a step back twice",
+    async () => {
+      // The forward steps a test cuts at each place (above) only end the join; here the undo of a
+      // failure is cut at each of its steps, and the next start takes back only what is left. A
+      // working copy with submodules cannot be re-linked, so it is set aside and unpacked anew,
+      // and taking that back twice would remove the copy the first undo put back.
+      const at = await world({ submodules: true });
+      withBackground(at.workDir);
+      const before = filesOf(at.root);
+      const failure = new Error("the disk is full");
+      for (let cutAt = 0; ; cutAt++) {
+        let undone = 0;
+        let lateStep = false;
+        const cut = new JoinCutShort("ended here");
+        const outcome = await join_(at, {
+          service: serviceManager(),
+          // Fails once the tasks and working copies were handed over, as the service's folder goes aside.
+          beforeStep: (_index, step) => {
+            if (lateStep) throw failure;
+            if (step.kind === "rename" && step.from === join(at.workDir, "accounts")) lateStep = true;
+          },
+          beforeUndo: () => {
+            if (undone++ === cutAt) throw cut;
+          },
+        }).catch((caught: unknown) => {
+          if (caught !== cut) throw caught;
+          return "ended" as const;
+        });
+        if (outcome === "failed") break;
+        expect([cutAt, outcome]).toEqual([cutAt, "ended"]);
+        const service = serviceManager();
+        expect([cutAt, await join_(at, { service })]).toEqual([cutAt, "failed"]);
+        expect([cutAt, service.asked.at(-1), filesOf(at.root)]).toEqual([cutAt, "resume", before]);
+        rmSync(join(at.homeData, JOIN_FAILED_FILE), { force: true });
+      }
+      expect(filesOf(at.root)).toEqual(before);
+    },
+    BOUNDED_TIMEOUT_MS,
   );
 
   it(
