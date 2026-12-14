@@ -1296,6 +1296,24 @@ class PhoneScreensTest {
         assertTrue("The answer keeps within 55% of the row: $answer in $row", answer.width <= row.width * 0.55f + 1)
     }
 
+    /**
+     * A phone on its side draws no rounds in the message area, as the iPhone's composer on its side draws none: there two
+     * rounds leave the card above them too little height to bring a text box in its body into view.
+     */
+    @Test @Config(qualifiers = "w891dp-h411dp-xxhdpi") fun aPhoneOnItsSideDrawsNoRoundsInTheMessageArea() {
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!, PhoneRequest.`conversation`.raw to conversation["pages"].list[0],
+        ))
+        val session = inReach(computer)
+        // The page an upright phone draws as a message and a card round is read before the picture.
+        until { computer.answer(); session.stripRounds.value.any { it.card != null } }
+        compose.waitForIdle()
+        picture("home-on-its-side")
+        compose.onNodeWithTag("message-box").assertIsDisplayed()
+        compose.onNodeWithTag("last-turn").assertDoesNotExist()
+        compose.onNodeWithTag("last-turn-older").assertDoesNotExist()
+    }
+
     @Test fun theConversationSheetReadsThePagesOldestFirst() {
         val page = conversation["pages"].list[0]
         val computer = StandInComputer(mapOf(
