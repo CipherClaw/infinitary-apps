@@ -505,7 +505,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `cards-files` | `testCardFiles` | `CardsFilesJourney` |
 | `task-files` | `testTaskFiles` | `TaskFilesJourney` |
 | `cards-form` | `testCardForm` | `CardsFormJourney` |
-| `cards-media` | `testCardMediaAndBody` | Phase 1, pending INF-11839 |
+| `cards-media` | `testCardMediaAndBody` | `CardsMediaJourney` |
 | `address` | `testJoinByAddress` | `AddressJourney` |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | `PickJourney` |
 | `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1, pending INF-11812 |
