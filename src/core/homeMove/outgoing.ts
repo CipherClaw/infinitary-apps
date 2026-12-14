@@ -18,6 +18,7 @@ import {
   FILES_PER_ORDER,
   HOME_ABANDON_ORDER,
   HOME_ARRIVE_ORDER,
+  HOME_ARRIVE_STEPS_ORDER,
   HOME_HOLDS_ORDER,
   HOME_LOCK_ORDER,
   HOME_MOVE_CHANGE,
@@ -146,6 +147,9 @@ const ASK_AGAIN_MS = 2_000;
  */
 export const START_HERE_OFFER_MS = 3 * 60_000;
 
+/** How often the old home asks the destination how far its arrive went while it waits for the arrive's answer. */
+export const ARRIVE_STEPS_ASK_MS = 3_000;
+
 /** What the old home's side of a move needs from the core. */
 export type OutgoingHost = {
   userData: string;
@@ -170,6 +174,10 @@ export type OutgoingHost = {
   speaksResume?: (deviceId: string) => boolean;
   /** Its version lists `home-move-programs`: it answers which programs it does not have. */
   speaksPrograms?: (deviceId: string) => boolean;
+  /** Its version lists `home-move-arrive-steps`: it says how far its arrive went while it runs. */
+  speaksArriveSteps?: (deviceId: string) => boolean;
+  /** How often to ask it; `ARRIVE_STEPS_ASK_MS` unless a test stands in a shorter wait. */
+  arriveStepsAskMs?: number;
   inReach: (deviceId: string) => boolean;
   /** The pin of the key this home keeps for that computer, which its reach answer must show; undefined when none. */
   pinOf: (deviceId: string) => string | undefined;
@@ -1108,26 +1116,31 @@ export class OutgoingHomeMove {
       ) as Promise<{ dropped: boolean }>;
     let arrived: Arrived | null = null;
     let refusal: unknown = null;
+    const stopAsking = this.askArriveSteps(running);
     // Each refusal is followed by the abandon; one that did not drop the move
     // asks the arrive again, which answers the arrival once it is there.
-    while (!arrived) {
-      try {
-        const answer = await arrive();
-        if (!answer.addresses[0]) throw new Error(words.notStarted(running.name));
-        arrived = answer;
-        break;
-      } catch (caught) {
-        if (caught instanceof StartedHere) return;
-        refusal = caught;
+    try {
+      while (!arrived) {
+        try {
+          const answer = await arrive();
+          if (!answer.addresses[0]) throw new Error(words.notStarted(running.name));
+          arrived = answer;
+          break;
+        } catch (caught) {
+          if (caught instanceof StartedHere) return;
+          refusal = caught;
+        }
+        try {
+          if ((await abandon()).dropped) break;
+          this.say(running, "arriving", words.waitingFor(running.name));
+        } catch (refused) {
+          if (refused instanceof StartedHere) return;
+          this.say(running, "arriving", words.notDropped(running.name, reason(refused)));
+        }
+        await new Promise((resolve) => setTimeout(resolve, ASK_AGAIN_MS));
       }
-      try {
-        if ((await abandon()).dropped) break;
-        this.say(running, "arriving", words.waitingFor(running.name));
-      } catch (refused) {
-        if (refused instanceof StartedHere) return;
-        this.say(running, "arriving", words.notDropped(running.name, reason(refused)));
-      }
-      await new Promise((resolve) => setTimeout(resolve, ASK_AGAIN_MS));
+    } finally {
+      stopAsking();
     }
     if (!arrived) {
       this.host.moveSecrets?.drop(pending.move, pending.to);
@@ -1179,6 +1192,46 @@ export class OutgoingHomeMove {
         cert: pending.movedHome.cert,
       },
     });
+  }
+
+  /**
+   * Asks the destination every `ARRIVE_STEPS_ASK_MS` how far its arrive
+   * went, for the start row, until the answer it returns stops it. A
+   * destination without `home-move-arrive-steps` is never asked, and its
+   * start shows only its time so far.
+   */
+  private askArriveSteps(running: Running): () => void {
+    if (this.host.speaksArriveSteps?.(running.to) !== true) return () => {};
+    const every = this.host.arriveStepsAskMs ?? ARRIVE_STEPS_ASK_MS;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ask = async () => {
+      try {
+        const answer = homeMoveOrders[HOME_ARRIVE_STEPS_ORDER].response.parse(
+          await this.host.ask(running.to, HOME_ARRIVE_STEPS_ORDER, [{ move: running.move }]),
+        );
+        if (answer && !stopped && this.running === running) {
+          running.steps.arriving(answer);
+          this.sayAgain(running);
+        }
+      } catch {
+        // The ask only reads: one unanswered, refused or out of reach leaves
+        // the start row as the last answer said, and the move decides nothing on it.
+      }
+      if (!stopped) timer = setTimeout(ask, every);
+    };
+    timer = setTimeout(ask, every);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }
+
+  /** The running move's last push again, with where its steps stand now. */
+  private sayAgain(running: Running): void {
+    if (!this.latest || this.running !== running) return;
+    this.latest = { ...this.latest, move: running.steps.snapshot() };
+    this.host.emit(this.latest);
   }
 
   /**

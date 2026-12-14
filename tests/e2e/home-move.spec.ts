@@ -92,6 +92,14 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   });
   if (!joined.ok) throw new Error(joined.reason);
   let mini: Promise<LaunchedApp> | null = null;
+  let starting = () => {};
+  const startAsked = new Promise<void>((resolve) => {
+    starting = resolve;
+  });
+  let releaseStart = () => {};
+  const startHeld = new Promise<void>((resolve) => {
+    releaseStart = resolve;
+  });
   const started = startHelper({
     dataDir,
     say: () => {},
@@ -102,8 +110,11 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     homeFolder: join(miniRoot, "home"),
     // The destination reads a disk with a terabyte free, so its room never depends on the runner's own disk.
     homeMoveFree: () => 1024 ** 4,
-    // The first mate starts there as the app on that folder, at the address the work mode gave.
+    // The first mate starts there as the app on that folder, at the address the work mode gave,
+    // once the journey has read the move panel's start row while it starts.
     startHome: async () => {
+      starting();
+      await startHeld;
       mini = launchApp({
         userDataDir: dirname(dataDir),
         env: {
@@ -140,7 +151,13 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   const exited = new Promise<void>((resolve) => pro.app.process().once("exit", () => resolve()));
   await test.step("Move now: the old home stops and its process ends", async () => {
     await pressKey(ready.getByRole("button", { name: m.settingsDevicesMoveNow() }), "Enter");
-    await expect(ready.locator("[data-home-move-panel]")).toBeVisible();
+    const panel = ready.locator("[data-home-move-panel]");
+    await expect(panel).toBeVisible();
+    await startAsked;
+    const start = panel.locator('li[data-step="start"]');
+    await expect(start).toHaveAttribute("data-state", "now");
+    await regionShot(panel, test.info().outputPath("home-move-starting.png"));
+    releaseStart();
     await exited;
     expect(readHomeNumber(join(miniRoot, "devices"))).toBe(2);
     // The old home kept a window's grant to the new home, at its next number.

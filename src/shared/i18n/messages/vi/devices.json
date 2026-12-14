@@ -224,6 +224,8 @@
     "plural": "count",
     "other": "khoảng {count} tệp"
   },
+  "devicesMoveStepChecked": "đã kiểm tra {done}/{total} tệp",
+  "devicesMoveStepCloning": "đang clone dự án {done}/{total}",
   "devicesMoveStepCopied": "{done}/{total}",
   "devicesMoveStepCopy": "Sao chép hồ sơ",
   "devicesMoveStepFiles": {
@@ -232,9 +234,11 @@
   },
   "devicesMoveStepLast": "Bản sao cuối",
   "devicesMoveStepLastNext": "thuyền phó tạm dừng từ đây",
+  "devicesMoveStepLaunching": "đang khởi động thuyền phó ở đó",
   "devicesMoveStepList": "Liệt kê các tệp của hồ sơ",
   "devicesMoveStepListed": "{done} trong khoảng {total} tệp",
   "devicesMoveStepMoved": "đã chuyển {done}/{total}",
+  "devicesMoveStepPlaced": "đã đặt {done}/{total} tệp vào chỗ",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "other": "{count} dự án"

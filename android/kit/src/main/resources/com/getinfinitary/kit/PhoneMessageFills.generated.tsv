@@ -1740,14 +1740,18 @@ devicesMoveSpanHours	hours,minutes
 devicesMoveSpanMinutes	minutes	
 devicesMoveSpanSeconds	seconds	
 devicesMoveStepAboutFiles	count	count
+devicesMoveStepChecked	done,total	
+devicesMoveStepCloning	done,total	
 devicesMoveStepCopied	done,total	
 devicesMoveStepCopy		
 devicesMoveStepFiles	count	count
 devicesMoveStepLast		
 devicesMoveStepLastNext		
+devicesMoveStepLaunching		
 devicesMoveStepList		
 devicesMoveStepListed	done,total	
 devicesMoveStepMoved	done,total	
+devicesMoveStepPlaced	done,total	
 devicesMoveStepProjectCount	count	count
 devicesMoveStepProjects		
 devicesMoveStepRate	size	

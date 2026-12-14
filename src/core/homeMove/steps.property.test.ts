@@ -1,4 +1,4 @@
-import { moveShare } from "@shared/homeMove";
+import { HOME_ARRIVE_PHASES, type HomeArriveStep, moveShare } from "@shared/homeMove";
 import { describe, expect, it } from "vitest";
 import { type MeasuredMove, MoveSteps } from "./steps";
 
@@ -8,6 +8,9 @@ import { type MeasuredMove, MoveSteps } from "./steps";
 // progress bar"; a bar that steps back or reads full early is not one.
 // Checked across generated moves: each case is one move's calls to its
 // steps in the order the move makes them, with calls said again out of turn.
+// Part move-start-steps adds the destination's answers on where its arrive
+// stands, which the start counts by: in order, said again, out of order, and
+// starting over as an arrive asked again does.
 
 /** A small seeded generator (mulberry32), so every run tries the same cases. */
 function seededRandom(seed: number): () => number {
@@ -26,6 +29,27 @@ const CASES = 2000;
 const GB = 1024 ** 3;
 
 type Call = { name: string; run: (steps: MoveSteps) => void };
+
+/** One answer of the destination's arrive: any of its steps, with a count of up to a million files or 20 projects, or none. */
+function arriveAnswer(next: () => number): HomeArriveStep {
+  const phase = HOME_ARRIVE_PHASES[Math.floor(next() * HOME_ARRIVE_PHASES.length)] ?? "check";
+  if (phase === "starting" || next() < 0.1) return { phase };
+  const total = Math.floor(next() * (phase === "clone" ? 20 : 1_000_000));
+  return { phase, done: Math.floor(next() * (total + 2)), total };
+}
+
+/** The destination's answers while the old home waits for its arrive: mostly in order, some said again or out of order. */
+function arriveCalls(next: () => number): Call[] {
+  const calls: Call[] = [];
+  for (let count = Math.floor(next() * 8); count > 0; count -= 1) {
+    const answer = arriveAnswer(next);
+    calls.push({
+      name: `arrive ${answer.phase} ${answer.done}/${answer.total}`,
+      run: (s) => s.arriving(answer),
+    });
+  }
+  return calls;
+}
 
 /** What the Ready list measured: a record from megabytes to 300 GB, projects from none to 20 GB, or nothing when the walk failed. */
 function measured(next: () => number): MeasuredMove {
@@ -97,8 +121,13 @@ function oneMove(next: () => number, move: MeasuredMove): { calls: Call[]; moves
     const c = crossed;
     calls.push({ name: `last copy ${c}`, run: (s) => s.copied(c, lastBytes, true) });
   }
+  // An answer before the start, as from an arrive asked by an earlier launch, says nothing.
+  if (next() < 0.1) calls.push(...arriveCalls(next));
   calls.push({ name: "start", run: (s) => s.begin("start") });
   wait();
+  calls.push(...arriveCalls(next));
+  wait();
+  calls.push(...arriveCalls(next));
   // Calls an earlier step makes once more after the move went past it.
   for (let late = int(3); late > 0; late -= 1) {
     const earlier = calls[int(calls.length)] as Call;
@@ -122,7 +151,9 @@ describe("a first mate move's whole share", () => {
       const move = measured(next);
       const resumed = next() < 0.1;
       const steps = new MoveSteps(() => (clock += Math.floor(next() * 30_000)), move, { resumed });
-      const { calls, moves } = resumed ? { calls: [], moves: next() < 0.8 } : oneMove(next, move);
+      const { calls, moves } = resumed
+        ? { calls: arriveCalls(next), moves: next() < 0.8 }
+        : oneMove(next, move);
       if (moves) calls.push({ name: "moved", run: (s) => s.moved() });
       let share = moveShare(steps.snapshot().steps);
       expect(share, `case ${index} at its start`).toBeLessThan(1);
@@ -164,11 +195,35 @@ describe("a first mate move's whole share", () => {
     recordFiles: 1000,
   };
 
-  it(`never goes down and reaches the whole only once moved, for every sequence of ${ALPHABET.length} calls up to ${BOUND} long`, () => {
+  // Every sequence of the start's own calls up to START_BOUND long: the
+  // destination's answers in every order, with the start, a wait and a
+  // failure among them.
+  const START_BOUND = 6;
+  const START_ALPHABET: Call[] = [
+    { name: "start", run: (s) => s.begin("start") },
+    {
+      name: "arrive check 900/1000",
+      run: (s) => s.arriving({ phase: "check", done: 900, total: 1000 }),
+    },
+    {
+      name: "arrive place 1000/1000",
+      run: (s) => s.arriving({ phase: "place", done: 1000, total: 1000 }),
+    },
+    { name: "arrive clone 2/2", run: (s) => s.arriving({ phase: "clone", done: 2, total: 2 }) },
+    { name: "arrive starting", run: (s) => s.arriving({ phase: "starting" }) },
+    {
+      name: "arrive check 1/1000",
+      run: (s) => s.arriving({ phase: "check", done: 1, total: 1000 }),
+    },
+    { name: "wait", run: (s) => s.waiting(true) },
+    { name: "failed", run: (s) => s.failed() },
+  ];
+
+  /** Walks every sequence of `alphabet` up to `bound` long, each with and without moved after it, from `start`. */
+  function walkEvery(alphabet: Call[], bound: number, start: () => MoveSteps): number {
     let sequences = 0;
     const check = (sequence: Call[], moves: boolean) => {
-      let clock = 0;
-      const steps = new MoveSteps(() => (clock += 1_000), MEASURED);
+      const steps = start();
       let share = moveShare(steps.snapshot().steps);
       const calls = moves
         ? [...sequence, { name: "moved", run: (s: MoveSteps) => s.moved() }]
@@ -187,10 +242,30 @@ describe("a first mate move's whole share", () => {
     const walk = (sequence: Call[]) => {
       check(sequence, false);
       check(sequence, true);
-      if (sequence.length === BOUND) return;
-      for (const call of ALPHABET) walk([...sequence, call]);
+      if (sequence.length === bound) return;
+      for (const call of alphabet) walk([...sequence, call]);
     };
     walk([]);
+    return sequences;
+  }
+
+  it(`never goes down and reaches the whole only once moved, for every sequence of the start's ${START_ALPHABET.length} calls up to ${START_BOUND} long, after the last copy`, () => {
+    const sequences = walkEvery(START_ALPHABET, START_BOUND, () => {
+      let clock = 0;
+      const steps = new MoveSteps(() => (clock += 1_000), MEASURED);
+      steps.copied(GB, GB, true);
+      return steps;
+    });
+    expect(sequences).toBe(
+      2 * ((START_ALPHABET.length ** (START_BOUND + 1) - 1) / (START_ALPHABET.length - 1)),
+    );
+  });
+
+  it(`never goes down and reaches the whole only once moved, for every sequence of ${ALPHABET.length} calls up to ${BOUND} long`, () => {
+    const sequences = walkEvery(ALPHABET, BOUND, () => {
+      let clock = 0;
+      return new MoveSteps(() => (clock += 1_000), MEASURED);
+    });
     // Every sequence of 0 to 5 calls, each with and without moved after it.
     expect(sequences).toBe(2 * ((ALPHABET.length ** (BOUND + 1) - 1) / (ALPHABET.length - 1)));
   });

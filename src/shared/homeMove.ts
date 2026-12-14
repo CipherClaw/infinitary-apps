@@ -178,6 +178,7 @@ export const HOME_PACK_ORDER = "inf:home:pack";
 export const HOME_HOLDS_ORDER = "inf:home:holds";
 export const HOME_REACH_ORDER = "inf:home:reach";
 export const HOME_DIAL_ORDER = "inf:home:dial";
+export const HOME_ARRIVE_STEPS_ORDER = "inf:home:arrive-steps";
 export const HOME_PROGRAMS_ORDER = "inf:home:programs";
 
 /**
@@ -227,6 +228,34 @@ export const HOME_MOVE_RESUME_CHANGE = "home-move-resume";
  */
 export const HOME_MOVE_REACH_CHANGE = "home-move-reach";
 export const HOME_MOVE_ADDED_ADDRESS_CHANGE = "home-move-added-address";
+
+/**
+ * The destination saying how far its arrive went while it runs
+ * (docs/devices.md, "Where a move stands"): the contract change's name
+ * (`src/shared/contract-changes/home-move-arrive-steps.md`). A home asks
+ * `inf:home:arrive-steps` only of a computer whose hello lists it.
+ */
+export const HOME_MOVE_ARRIVE_STEPS_CHANGE = "home-move-arrive-steps";
+
+/**
+ * The arrive's own steps on the destination, in the order it takes them:
+ * checking every file the list names, putting the record in place,
+ * cloning each project, and starting the first mate.
+ */
+export const HOME_ARRIVE_PHASES = ["check", "place", "clone", "starting"] as const;
+export type HomeArrivePhase = (typeof HOME_ARRIVE_PHASES)[number];
+
+/**
+ * Where a running arrive stands: files checked or put in place of the
+ * list's files, or the project being cloned of all, by its place from 1.
+ * `starting` counts nothing.
+ */
+export const homeArriveStepSchema = z.object({
+  phase: z.enum(HOME_ARRIVE_PHASES),
+  done: z.number().int().nonnegative().optional(),
+  total: z.number().int().nonnegative().optional(),
+});
+export type HomeArriveStep = z.infer<typeof homeArriveStepSchema>;
 
 /** How long the destination listens after `inf:home:reach`, in milliseconds. */
 export const HOME_REACH_LISTEN_MS = 60_000;
@@ -451,6 +480,17 @@ export const homeMoveOrders = {
     response: homeDialAnswerSchema,
   },
   /**
+   * Where this move's arrive stands while it runs, or null while none runs
+   * here (`home-move-arrive-steps`). It reads only: the old home asks it
+   * every few seconds beside the arrive, for the move panel's start row,
+   * and nothing the move decides waits on it.
+   */
+  [HOME_ARRIVE_STEPS_ORDER]: {
+    effect: "read",
+    request: z.tuple([z.object({ move: homeMoveIdSchema })]),
+    response: homeArriveStepSchema.nullable(),
+  },
+  /**
    * The lock the Secrets cross sealed to, for this move: the destination
    * reads its own lock, or makes one when it keeps none, and answers its
    * public half (X25519, SPKI DER as base64); null when it cannot keep one
@@ -576,6 +616,12 @@ export const homeMoveStepSchema = z.object({
   ofBytes: z.number().int().nonnegative().optional(),
   startedAt: z.number().int().nonnegative().optional(),
   endedAt: z.number().int().nonnegative().optional(),
+  /**
+   * The start's own step on the destination while it runs, as its arrive
+   * last answered, with `done` and `total` its count (`home-move-arrive-steps`);
+   * absent while the destination has not said, or cannot.
+   */
+  phase: z.enum(HOME_ARRIVE_PHASES).optional(),
 });
 export type HomeMoveStep = z.infer<typeof homeMoveStepSchema>;
 

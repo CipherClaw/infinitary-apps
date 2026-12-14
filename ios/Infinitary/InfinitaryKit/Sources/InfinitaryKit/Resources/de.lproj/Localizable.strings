@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ Std. %2$@ Min.";
 "devicesMoveSpanMinutes" = "%1$@ Min.";
 "devicesMoveSpanSeconds" = "%1$@ s";
+"devicesMoveStepChecked" = "%1$@ von %2$@ Dateien geprüft";
+"devicesMoveStepCloning" = "Projekt %1$@ von %2$@ wird geklont";
 "devicesMoveStepCopied" = "%1$@ von %2$@";
 "devicesMoveStepCopy" = "Protokoll kopieren";
 "devicesMoveStepLast" = "Letzte Kopie";
 "devicesMoveStepLastNext" = "ab hier pausiert dein erster Offizier";
+"devicesMoveStepLaunching" = "dein erster Offizier wird dort gestartet";
 "devicesMoveStepList" = "Dateien des Protokolls auflisten";
 "devicesMoveStepListed" = "%1$@ von etwa %2$@ Dateien";
 "devicesMoveStepMoved" = "%1$@ von %2$@ verschoben";
+"devicesMoveStepPlaced" = "%1$@ von %2$@ Dateien an ihrem Platz";
 "devicesMoveStepProjects" = "Projekte packen und senden";
 "devicesMoveStepRate" = "%1$@ pro Minute";
 "devicesMoveStepRunning" = "läuft";

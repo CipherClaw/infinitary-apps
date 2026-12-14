@@ -224,6 +224,8 @@
     "plural": "count",
     "other": "约 {count} 个文件"
   },
+  "devicesMoveStepChecked": "已检查 {done}/{total} 个文件",
+  "devicesMoveStepCloning": "正在克隆第 {done}/{total} 个项目",
   "devicesMoveStepCopied": "{done}/{total}",
   "devicesMoveStepCopy": "复制记录",
   "devicesMoveStepFiles": {
@@ -232,9 +234,11 @@
   },
   "devicesMoveStepLast": "最后一次复制",
   "devicesMoveStepLastNext": "你的大副从这里开始暂停",
+  "devicesMoveStepLaunching": "正在那边启动你的大副",
   "devicesMoveStepList": "列出记录中的文件",
   "devicesMoveStepListed": "约 {total} 个文件中的 {done} 个",
   "devicesMoveStepMoved": "已移动 {done}/{total}",
+  "devicesMoveStepPlaced": "已放置 {done}/{total} 个文件",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "other": "{count} 个项目"

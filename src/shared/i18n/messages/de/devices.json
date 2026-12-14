@@ -228,6 +228,8 @@
     "one": "etwa {count} Datei",
     "other": "etwa {count} Dateien"
   },
+  "devicesMoveStepChecked": "{done} von {total} Dateien geprüft",
+  "devicesMoveStepCloning": "Projekt {done} von {total} wird geklont",
   "devicesMoveStepCopied": "{done} von {total}",
   "devicesMoveStepCopy": "Protokoll kopieren",
   "devicesMoveStepFiles": {
@@ -237,9 +239,11 @@
   },
   "devicesMoveStepLast": "Letzte Kopie",
   "devicesMoveStepLastNext": "ab hier pausiert dein erster Offizier",
+  "devicesMoveStepLaunching": "dein erster Offizier wird dort gestartet",
   "devicesMoveStepList": "Dateien des Protokolls auflisten",
   "devicesMoveStepListed": "{done} von etwa {total} Dateien",
   "devicesMoveStepMoved": "{done} von {total} verschoben",
+  "devicesMoveStepPlaced": "{done} von {total} Dateien an ihrem Platz",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "one": "{count} Projekt",

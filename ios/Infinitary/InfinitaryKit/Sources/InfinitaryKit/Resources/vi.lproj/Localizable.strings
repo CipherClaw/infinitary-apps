@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ giờ %2$@ phút";
 "devicesMoveSpanMinutes" = "%1$@ phút";
 "devicesMoveSpanSeconds" = "%1$@ giây";
+"devicesMoveStepChecked" = "đã kiểm tra %1$@/%2$@ tệp";
+"devicesMoveStepCloning" = "đang clone dự án %1$@/%2$@";
 "devicesMoveStepCopied" = "%1$@/%2$@";
 "devicesMoveStepCopy" = "Sao chép hồ sơ";
 "devicesMoveStepLast" = "Bản sao cuối";
 "devicesMoveStepLastNext" = "thuyền phó tạm dừng từ đây";
+"devicesMoveStepLaunching" = "đang khởi động thuyền phó ở đó";
 "devicesMoveStepList" = "Liệt kê các tệp của hồ sơ";
 "devicesMoveStepListed" = "%1$@ trong khoảng %2$@ tệp";
 "devicesMoveStepMoved" = "đã chuyển %1$@/%2$@";
+"devicesMoveStepPlaced" = "đã đặt %1$@/%2$@ tệp vào chỗ";
 "devicesMoveStepProjects" = "Đóng gói và gửi các dự án";
 "devicesMoveStepRate" = "%1$@ mỗi phút";
 "devicesMoveStepRunning" = "đang chạy";

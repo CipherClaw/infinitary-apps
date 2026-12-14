@@ -5,6 +5,7 @@ import { deviceLabel, deviceRunsWork, wordedDeviceLabel } from "@shared/devices"
 import {
   HOME_DIAL_ORDER,
   HOME_MOVE_ADDED_ADDRESS_CHANGE,
+  HOME_MOVE_ARRIVE_STEPS_CHANGE,
   HOME_MOVE_CHANGE,
   HOME_MOVE_PACKS_CHANGE,
   HOME_MOVE_PROGRAMS_CHANGE,
@@ -217,6 +218,9 @@ export function outgoingHomeMove(
       services.workDevices.version(deviceId)?.changes?.includes(HOME_MOVE_RESUME_CHANGE) ?? false,
     speaksPrograms: (deviceId) =>
       services.workDevices.version(deviceId)?.changes?.includes(HOME_MOVE_PROGRAMS_CHANGE) ?? false,
+    speaksArriveSteps: (deviceId) =>
+      services.workDevices.version(deviceId)?.changes?.includes(HOME_MOVE_ARRIVE_STEPS_CHANGE) ??
+      false,
     pinOf: (deviceId) => services.devices.keyPinOf(deviceId),
     dial: pinnedReach,
     // A window here dials a Tailscale address through this built-in Tailscale after the move, so the check does too.
