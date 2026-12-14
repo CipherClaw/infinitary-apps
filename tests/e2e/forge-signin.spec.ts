@@ -218,7 +218,8 @@ test("the GitHub code can be copied by keyboard, with honest feedback scoped to 
   const chip = page.getByRole("button", { name: "Sign in to GitHub", exact: true });
   const code = codeOf(page);
   const copy = forges.getByRole("button", { name: "Copy code", exact: true });
-  const feedback = forges.getByRole("status");
+  // Copy address keeps a status line of its own below the code's.
+  const feedback = forges.locator("[data-code-step-line]").getByRole("status");
   const open = forges.getByRole("button", { name: "Copy code and open GitHub" });
   await chip.click();
   await expect(code).toHaveText(STUB_USER_CODE);
@@ -327,7 +328,9 @@ test("a refused native clipboard write leaves the GitHub sign-in code available"
   const copy = forges.getByRole("button", { name: "Copy code", exact: true });
   await focusOn(copy);
   await copy.press("Enter");
-  await expect(forges.getByRole("status")).toContainText(FORGE_SECTION_WORDS.copyFailed);
+  await expect(forges.locator("[data-code-step-line]").getByRole("status")).toContainText(
+    FORGE_SECTION_WORDS.copyFailed,
+  );
   expect(
     await launched.app.evaluate(
       () => (globalThis as { __fmPermissions?: string[] }).__fmPermissions,

@@ -577,7 +577,7 @@ function CodeStep({
   }
   return (
     <div className="fm-code-step" data-code-step={providerId}>
-      <div className="fm-code-step-line">
+      <div className="fm-code-step-line" data-code-step-line="">
         {m.accountsCodeStepEnter({ site: page })}
         <span className="fm-code-step-code" data-code-step-code="">
           {code}
