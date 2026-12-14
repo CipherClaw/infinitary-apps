@@ -18,8 +18,8 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.ComposeUiTestConfig
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneShown
 import org.junit.Assert.assertEquals
@@ -40,9 +40,10 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35])
 class TurnToShownTest {
-    // Turns end at their next frame, so the whole bound runs in seconds; an animation's length decides nothing here.
-    @OptIn(ExperimentalTestApi::class)
-    @get:Rule val compose = createComposeRule(effectContext = object : MotionDurationScale { override val scaleFactor = 0f })
+    // Turns end at their next frame, so the whole bound runs in seconds; an animation's length decides nothing here. The
+    // v2 rule queues a resumed turn as the app's main dispatcher does; the older rule runs it at once, even inside the
+    // measure pass that let it go on, where its scroll cannot measure the row.
+    @get:Rule val compose = createComposeRule(ComposeUiTestConfig(effectContext = object : MotionDurationScale { override val scaleFactor = 0f }))
 
     /**
      * How the row's change and the ask reach Home: in one frame, measured before the turn starts or only after it, as
