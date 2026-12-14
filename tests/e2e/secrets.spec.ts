@@ -661,19 +661,19 @@ test("recovery controls keep files private and restore without replaying history
     await pressKey(section.getByRole("button", { name: SECRETS_WORDS.save, exact: true }), "Enter");
     await expect(section.getByRole("status")).toHaveText(SECRETS_WORDS.saved);
     const original = await app.evaluate(
-      async (_electron, { cwd, ref }) => {
+      async (_electron, { cwd, ref, reason }) => {
         const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
         const settings = fixture.core.services.secrets;
         const receipt = await settings.commandFor({ task: "" }).inject({
           id: "pending-before-recovery",
-          reason: REASON,
+          reason,
           argv: ["/bin/sh", "-c", "exit 0"],
           cwd,
           env: { SERVICE_TOKEN: ref },
         });
         return { home: (await settings.view()).home, request: receipt.request };
       },
-      { cwd, ref: ENTERED },
+      { cwd, ref: ENTERED, reason: REASON },
     );
     const area = await secretsArea(page, "copy");
     const recovery = section.getByRole("region", {
