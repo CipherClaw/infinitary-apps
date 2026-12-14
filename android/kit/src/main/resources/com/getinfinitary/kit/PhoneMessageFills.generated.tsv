@@ -4546,6 +4546,7 @@ settingsAutomationEventSlackMessagePosted
 settingsAutomationEventSlackThreadReplied		
 settingsAutomationEventTaskClosed		
 settingsAutomationEventTaskTagged		
+settingsAutomationEventWorkflowRunSucceeded		
 settingsAutomationEventsPreview		
 settingsAutomationFilterGmailSearch		
 settingsAutomationFilterReleaseAtLeast		

@@ -38,6 +38,7 @@ export const GITHUB_RUN_EVENTS: readonly IntegrationEventSpec[] = [
   },
   {
     name: WORKFLOW_RUN_SUCCEEDED,
+    // i18n-exempt: the agents' name for the event; Settings shows the catalog's words
     label: "A workflow run succeeds",
     description:
       "A GitHub Actions run in the repository ends with the conclusion success: told once per run; a run that ends any other way is never told. Filter by workflow (its name, its file such as build.yml, or the file without .yml) and branch. The summary carries the run's id, workflow, branch, event, attempt, version and conclusion, and the run's page. Runs from a fork are left out.",
