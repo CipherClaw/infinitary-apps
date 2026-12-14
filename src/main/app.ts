@@ -1278,7 +1278,7 @@ export async function startApp(
         void letViewAgentGo(starter ?? commandStarter(starterOptions));
       // Only now, this computer's own first mate started on the accepted folder, does Start it here
       // let the job go: a refused launch ends above, and a window that opened as a view of another
-      // computer started nothing here, with the folder's job as it was.
+      // computer started nothing here and let the job go only through `letViewAgentGo` above.
       if (shell.core()) for (const recover of recoveries.splice(0)) recover();
       // The language the captain chose in Settings → Appearance, or the
       // computer's own: the menus, the tray, the dialogs and the crew follow

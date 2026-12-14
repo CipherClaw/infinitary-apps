@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "devices",
       "title": "A computer that controls your first mate elsewhere stops starting Infinitary in the background",
-      "body": "When a computer with Start at login on was added to your first mate on another computer while Infinitary was closed there, a background copy of Infinitary started at each login, found nothing to run and was started again about every ten seconds. Now that copy ends once and takes its start at login away, and opening Infinitary there takes it away too.",
+      "body": "When a computer with Start at login on was added to your first mate on another computer while Infinitary was closed there, opening Infinitary there left its start at login in place: a background copy started at each login, found nothing to run and was started again about every ten seconds. Now opening Infinitary there takes that start at login away, and a copy that still starts ends once and takes it away itself.",
       "noPicture": "Nothing on screen changes: the change is in what runs in the background.",
       "provenance": { "origin": "change" }
     },

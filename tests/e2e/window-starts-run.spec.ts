@@ -786,7 +786,7 @@ test("Start it here on a folder joined to another computer opens the view and as
     );
     await again.close();
     opened.pop();
-    // Whatever a view asks of its own, it asks no job to stop.
+    // With no run agent in place, whatever a view asks of its own, it asks no job to stop.
     const stopped = standIn
       .asks()
       .slice(before.length)
@@ -847,8 +847,9 @@ async function logIn(
  * another computer's first mate by its address while the window was closed, as a home's command
  * adds it. The run's login entry stayed, and its run, which has nothing to run beside the view,
  * ended with 1 at every login and its service manager started it again every ten seconds. Now the
- * window that opens as that home's view lets the entry go, and a run the entry starts before any
- * window opens ends once with 0, taking the entry away, and nothing starts it again. Completion:
+ * window that opens as that home's view lets the entry go, and a run the entry still starts once
+ * that window has opened as the view (as an earlier version left it) ends once with 0, taking the
+ * entry away, and nothing starts it again. Completion:
  * the entry's files, the stand-in's asks, runs and exits (it starts a failed run again after 1 s).
  */
 test("a computer added by its address while closed lets the run's Start at login entry go, from the view and from the run", async () => {
@@ -930,8 +931,9 @@ test("a computer added by its address while closed lets the run's Start at login
     opened.pop();
     expect(standIn.runs(LABEL)).toHaveLength(ranBefore);
 
-    // Section: a login with the entry still in place, as before any window opened as the view:
-    // its run ends once with 0 and takes the entry away, and nothing starts it again.
+    // Section: a login with the entry still in place after the window opened as the view, as an
+    // earlier version left it: its run ends once with 0 and takes the entry away, and nothing
+    // starts it again.
     for (const putBack of entriesBack) putBack();
     await logIn(standIn, { userDataDir, homeDir });
     await expect
