@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
@@ -141,4 +141,62 @@ it("retries a failed zypper call from the host that serves openSUSE's files itse
   ]);
   expect(result.status).toBe(0);
   expect(result.stderr).toContain("retrying once from downloadcontent.opensuse.org");
+});
+
+// Alpha run 188's Arch ARM64 check: pacman -U ran past its limit on a slow
+// Arch Linux ARM mirror, and the retry answered "unable to lock database" at
+// once, since the limit's SIGTERM ends pacman with its database lock still
+// taken. A pacman retry after the limit takes the lock the ended attempt left.
+it("retries a pacman call the limit ended past the database lock it left", () => {
+  const root = scratchDir("inf-package-attempt-pacman-");
+  const bin = join(root, "bin");
+  const lock = join(root, "var", "lib", "pacman", "db.lck");
+  const readings = join(root, "readings");
+  mkdirSync(bin);
+  mkdirSync(join(root, "var", "lib", "pacman"), { recursive: true });
+  // A stand-in pacman that takes its database lock as pacman does, refusing
+  // when the lock file is already there, and removes it only when it ends on
+  // its own: the first attempt stalls, as on a slow mirror, until the limit
+  // ends it.
+  writeFileSync(
+    join(bin, "pacman"),
+    [
+      "#!/bin/bash",
+      'lock="$PACKAGE_CHECK_ROOT/var/lib/pacman/db.lck"',
+      'if ! (set -o noclobber; : > "$lock") 2>/dev/null; then',
+      '  echo "error: failed to init transaction (unable to lock database)" >&2',
+      "  exit 1",
+      "fi",
+      'echo "attempt" >> "$READINGS"',
+      '[[ "$(grep -c "^attempt" "$READINGS")" -gt 1 ]] || exec sleep 5',
+      'rm "$lock"',
+    ].join("\n"),
+    { mode: 0o755 },
+  );
+  const result = spawnSync(
+    "bash",
+    [
+      "scripts/package-check-attempts.sh",
+      "0.5s",
+      "pacman",
+      "-U",
+      "--noconfirm",
+      "/tmp/build/infinitary-bin.pkg.tar.zst",
+    ],
+    {
+      encoding: "utf8",
+      env: {
+        ...hostEnv(),
+        PATH: `${bin}:${hostEnv().PATH}`,
+        READINGS: readings,
+        PACKAGE_CHECK_ROOT: root,
+      },
+      timeout: 4000,
+    },
+  );
+  expect(result.error).toBeUndefined();
+  expect(result.stderr).not.toContain("unable to lock database");
+  expect(readFileSync(readings, "utf8").trim().split("\n")).toEqual(["attempt", "attempt"]);
+  expect(result.status).toBe(0);
+  expect(existsSync(lock)).toBe(false);
 });
