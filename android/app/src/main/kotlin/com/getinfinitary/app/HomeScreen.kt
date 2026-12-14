@@ -641,6 +641,9 @@ private fun CardPage(
         turned = back
     }
     CardTurnKeys.Register(shown && hasBack) { turnOver(!showsBack) }
+    // A sent note's press on the back shows its part in the body, so the card turns to its face first, as the iPhone's
+    // `revealNote` does.
+    val revealNote: suspend (JsonElement) -> CardBody.NoteReveal = { note -> turnOver(false); notes.reveal(note) }
 
     val keyboardUp = WindowInsets.isImeVisible
     var replyFocused by remember { mutableStateOf(false) }
@@ -1004,7 +1007,7 @@ private fun CardPage(
         above = if (queuedNotes.isEmpty()) null else {
             {
                 QueuedNotes(queuedNotes, if (face) notes.joined else 0, fieldInView.takeIf { face }, enabled = refusal == null && !busy,
-                    failures = notes.failures, onEdit = { note -> scope.launch { notes.edit(note, bodyWidth) } }, onRemove = notes::remove,
+                    failures = notes.failures, onEdit = { note -> turnOver(false); scope.launch { notes.edit(note, bodyWidth) } }, onRemove = notes::remove,
                     onFollowed = notes::followed)
             }
         },
@@ -1177,6 +1180,7 @@ private fun CardPage(
         if (showsBack || angle > 0f) CardBack(
             session, card.title, messages, working, updated, asideEnabled = refusal == null || card.isPast,
             onReturn = { turnOver(false) }, onAside = ::putAside,
+            onNote = if (CardBody.supported) revealNote else null,
             modifier = Modifier.fillMaxSize().zIndex(if (faceUp) 0f else 1f)
                 .graphicsLayer { rotationY = angle - 180f; alpha = if (angle >= 90f) 1f else 0f; cameraDistance = 12f * density }
                 .then(if (faceUp) Modifier.clearAndSetSemantics {} else Modifier)

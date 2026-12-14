@@ -26,9 +26,9 @@ import org.junit.runner.RunWith
  * at, then a tap on the first paragraph, opens the note editor under it inside the card, whose comment stays in view above
  * the keyboard and queues one note, and Point at is off once it picked; words long-pressed in the second paragraph open
  * it again and it queues as-is; on its side the editor's comment stays in view too; the field counts two notes not sent;
- * one send empties the field's queue and gives the computer one captain line holding a paragraph note with its comment
- * and a text note with its range; the card's thread names both notes, and a press on one brings its paragraph into view
- * with nothing reported stale.
+ * one send empties the field's queue, turns the card to its back and gives the computer one captain line holding a
+ * paragraph note with its comment and a text note with its range; the thread on the card's back names both notes, and a
+ * press on one turns the card to its face and brings its paragraph into view.
  */
 @RunWith(AndroidJUnit4::class)
 class CardsNotesJourney : Journey() {
@@ -119,6 +119,7 @@ class CardsNotesJourney : Journey() {
 
         CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-send") }
         tap(By.res("card-send").enabled(true))
+        requireVisible(By.res("card-back"), "the card's back, which the send turned to")
         // The queued notes sit right above the field, so with room above the field in view a note left unsent would show.
         val room = (QUEUE_ROOM_DP * density).toInt()
         val unsentGone = CardNodes.waitUntil(WAIT_MS) {
@@ -126,7 +127,7 @@ class CardsNotesJourney : Journey() {
             !device.hasObject(By.res("queued-note")) && !device.hasObject(By.res("queued-notes-count"))
         }
         if (!unsentGone) fail("The sent notes still show as not sent\n${dump()}")
-        // In the card's thread the sent line names each note. The thread draws what the computer pushed, so once both
+        // On the card's back the sent line names each note. The back draws the thread the computer pushed, so once both
         // show the computer's own line is read once: the part with its comment, the words with their range.
         if (!CardNodes.waitUntil(REACH_MS) { sentNotes() != null }) fail("The sent line never named both notes\n${dump()}")
         picture("4-notes-in-the-thread")
@@ -146,7 +147,9 @@ class CardsNotesJourney : Journey() {
         assertTrue("The text note's words $excerptWords are not in the paragraph", words.contains(excerptWords))
         CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "thread-note") }
         tap(By.res("thread-note"))
-        requireAbsent(By.res("thread-note-status"), "A sent note reads as stale")
+        // A note the body could not show says so on the back, which has turned away by then, so the paragraph in view is
+        // what says the body showed it.
+        assertTrue("The note did not turn the card to its face\n${dump()}", waitForGone(By.res("card-back")))
         if (!CardNodes.waitUntil(WAIT_MS) { textBounds(part) != null }) fail("The noted paragraph is not in view\n${dump()}")
         picture("5-note-revealed-on-the-face")
     }
@@ -164,10 +167,9 @@ class CardsNotesJourney : Journey() {
     }
 
     /**
-     * Scrolls the shown card until both sent notes' rows show whole, and answers where they stand, or null. The thread is
-     * the card's last part, so the scroll runs down to it. The screen's tree holds only what the card shows, a row cut at
-     * its edge with its cut bounds, so a row counts once its whole press target is on the screen. The body draws again
-     * after a turn back, which can push the thread below the card's view at any moment, before the send or after it.
+     * Scrolls the shown card until both sent notes' rows show whole, and answers where they stand, or null. The back's
+     * thread opens at its foot, where the sent line comes. The screen's tree holds only what the card shows, a row cut at
+     * its edge with its cut bounds, so a row counts once its whole press target is on the screen.
      */
     private fun sentNotes(): Rect? {
         val whole = (NOTE_ROW_DP * instrumentation.targetContext.resources.displayMetrics.density).toInt()

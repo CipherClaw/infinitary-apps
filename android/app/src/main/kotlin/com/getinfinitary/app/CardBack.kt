@@ -68,6 +68,7 @@ import com.getinfinitary.kit.PhoneSentPictures
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
+import com.getinfinitary.kit.list
 import com.getinfinitary.kit.numeric
 import com.getinfinitary.kit.text
 import kotlinx.coroutines.CancellationException
@@ -166,6 +167,7 @@ internal fun CardBack(
     asideEnabled: Boolean,
     onReturn: () -> Unit,
     onAside: () -> Unit,
+    onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?,
     modifier: Modifier,
     foot: @Composable () -> Unit,
 ) {
@@ -214,7 +216,7 @@ internal fun CardBack(
                     Text(title, style = PhoneFonts.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2).testTag("thread-title"))
                 }
-                ThreadScroller(session, messages, working)
+                ThreadScroller(session, messages, working, onNote)
                 Column(
                     Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
                         .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
@@ -246,7 +248,7 @@ private val threadFloor = 96.dp
  * left it, and floats the jump down over its foot while the view is above it, counting the lines that came below.
  */
 @Composable
-private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, working: Boolean) {
+private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, working: Boolean, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
     val palette = LocalPalette.current
     val slack = with(LocalDensity.current) { PhoneTheme.space5.roundToPx() }
     val place = remember { ThreadPlace(slack) }
@@ -298,7 +300,7 @@ private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, w
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
         ) {
             messages.forEachIndexed { index, message ->
-                Box(Modifier.fillMaxWidth().onPlaced { lines[index] = it }) { ThreadLine(session, message) }
+                Box(Modifier.fillMaxWidth().onPlaced { lines[index] = it }) { ThreadLine(session, message, onNote) }
             }
             if (working) {
                 Row(Modifier.testTag("thread-working"), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
@@ -341,11 +343,12 @@ private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, w
 
 /**
  * One line of the thread, as the iPhone's `PhoneThreadMessage`: who wrote it in their color and when, then the words, the
- * app's own in the quiet color, and what the person sent drawn apart. A reply the computer has not carried yet is marked
- * Sending where its time will be (INF-2553).
+ * app's own in the quiet color, the notes a reply carried, each of which shows its part on the card's face when pressed
+ * (`onNote`), and what the person sent drawn apart. A reply the computer has not carried yet is marked Sending where its
+ * time will be (INF-2553).
  */
 @Composable
-private fun ThreadLine(session: PhoneSession, message: JsonElement) {
+private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
     val palette = LocalPalette.current
     if (message["text"].text == null) return
     val who = message["who"].text ?: "host"
@@ -353,6 +356,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement) {
     val sent = if (who == "captain") PhoneSentPictures.of(message["sent"]) else null
     val files = if (who == "captain") PhoneSentFile.list(message["files"]) else emptyList()
     val text = PhoneSentLine.words(message)
+    val notes = message["notes"].list
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
@@ -363,9 +367,10 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement) {
                 Text(PhoneFormats.time(it), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.alignByBaseline())
             }
         }
-        if (text.isNotEmpty() || (sent == null && files.isEmpty())) {
+        if (text.isNotEmpty() || (notes.isEmpty() && sent == null && files.isEmpty())) {
             Text(text, style = PhoneFonts.callout, color = if (who == "host") palette.secondary else palette.text)
         }
+        if (notes.isNotEmpty()) ThreadNotes(notes, onNote)
         SentRows(session, sent, files)
     }
 }
