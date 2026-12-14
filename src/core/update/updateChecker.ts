@@ -15,7 +15,7 @@ import type {
 } from "@shared/update";
 import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { PublishedBuilds } from "../devices/publishedBuilds";
-import { trialInProgress } from "../helper/updateTrial";
+import { firstCopyOnTrial } from "../helper/update";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
@@ -911,16 +911,17 @@ function whenKept(follow: { keepsOwnCopy: () => boolean }, ready: () => void): (
 }
 
 /**
- * Whether the work keeps its own copy and no update of it is on trial. A
- * first copy names itself in `installed.json` before its trial decides, and
- * that trial's way back is the installed app: the window's installer must not
- * replace it with the version on trial.
+ * Whether the work keeps its own copy and its first copy's trial is not
+ * open. A first copy names itself in `installed.json` before its trial
+ * decides, and that trial's way back is the installed app: the window's
+ * installer must not replace it with the version on trial. A later trial
+ * goes back to the copy before, which the installer never touches.
  */
 function keptAndSettled(follow: {
   keepsOwnCopy: () => boolean;
   workDataDir: string;
 }): () => boolean {
-  return () => follow.keepsOwnCopy() && !trialInProgress(follow.workDataDir);
+  return () => follow.keepsOwnCopy() && !firstCopyOnTrial(follow.workDataDir);
 }
 
 export type InstalledUpdateCheckerOptions = {
@@ -947,13 +948,13 @@ export type InstalledUpdateCheckerOptions = {
    * A window that does not install its own updates follows its home's
    * version on Windows by its installer, ending itself with `end`, only
    * while `keepsOwnCopy` says the work here keeps a copy of its own
-   * and no update of the work in `workDataDir` is on trial (docs/view.md,
+   * and its first copy's trial in `workDataDir` is not open (docs/view.md,
    * "Following the home's version"); absent, it cannot.
    */
   followWindows?: {
     end: () => void;
     keepsOwnCopy: () => boolean;
-    /** The work's data folder, whose open trial holds the follow. */
+    /** The work's data folder, whose first copy's open trial holds the follow. */
     workDataDir: string;
     /** Task Scheduler's start of the work's entry, which an installer's hand-over runs once it ends. */
     startWork?: () => readonly string[] | null;

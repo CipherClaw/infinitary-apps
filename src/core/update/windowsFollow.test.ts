@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { beginTrial, endTrial } from "../helper/updateTrial";
+import { writeInstalled } from "../helper/background";
+import { beginTrial, endTrial, setAside, setAsidePath } from "../helper/updateTrial";
 import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
 import { createInstalledUpdateChecker, WINDOWS_COPY_LOOK_MS } from "./updateChecker";
 
@@ -59,6 +60,22 @@ function windowsWindow(keepsOwnCopy: () => boolean) {
     followWindows: { end, keepsOwnCopy, workDataDir: userDataDir },
   });
   return { updates, asked, url, end, workDataDir: userDataDir };
+}
+
+/**
+ * The work's update on trial as `keepWindows` leaves it: the entry file and
+ * the record naming `before` set aside, the record naming the new copy.
+ */
+function workOnTrial(workDataDir: string, before: string, copies: string) {
+  mkdirSync(join(workDataDir, "app"), { recursive: true });
+  const service = { label: "Infinitary work", file: join(workDataDir, "work-task.xml") };
+  writeFileSync(service.file, `<Command>${before}</Command>\n`);
+  writeInstalled(workDataDir, { service, app: before });
+  const previous = setAsidePath(workDataDir);
+  setAside(previous, [{ path: service.file }, { path: join(workDataDir, "installed.json") }]);
+  const copy = join(copies, "a1b2c3-0.8.19-alpha.3", "Infinitary.exe");
+  writeInstalled(workDataDir, { service, app: copy });
+  beginTrial(workDataDir, copy, previous);
 }
 
 describe("a Windows window that also runs a home's work follows the home's version", () => {
@@ -125,19 +142,17 @@ describe("a Windows window that also runs a home's work follows the home's versi
       vi.useRealTimers();
     }
   });
-  // INF-12178's review, finding F19: the first copy names itself in installed.json before its
-  // trial decides, and that trial goes back to the installed app the window's installer replaces.
-  it("holds the follow and its look while the work's update is on trial, then follows once it ends", async () => {
+  // INF-12178's review, findings F19 and F24: the first copy names itself in installed.json before
+  // its trial decides, and that trial goes back to the installed app the window's installer
+  // replaces; a later trial goes back to the copy before, which the installer never touches.
+  it("holds the follow and its look while the work's first copy is on trial, then follows once it ends", async () => {
     vi.useFakeTimers();
     try {
       const f = windowsWindow(() => true);
-      // The work keeps its trial in its data folder's app folder, as on the PC.
-      mkdirSync(join(f.workDataDir, "app"));
-      const copy = join(f.workDataDir, "copies", "0.8.19-alpha.3", "Infinitary.exe");
-      beginTrial(
+      workOnTrial(
         f.workDataDir,
-        copy,
-        "C:\\Users\\pc\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+        join(scratchDir("programs-"), "Infinitary", "Infinitary.exe"),
+        scratchDir("infinitary-work-"),
       );
       expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: false, reason: "installation" });
       const ready = vi.fn();
@@ -151,5 +166,12 @@ describe("a Windows window that also runs a home's work follows the home's versi
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("follows while a later copy is on trial, whose way back is the copy before", async () => {
+    const f = windowsWindow(() => true);
+    const copies = scratchDir("infinitary-work-");
+    workOnTrial(f.workDataDir, join(copies, "a1b2c3-0.8.18", "Infinitary.exe"), copies);
+    expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: true });
   });
 });
