@@ -809,14 +809,12 @@ export async function startHomeDevices(options: {
       if (accountSignInEnded) onAccountSignInEnded = accountSignInEnded;
     },
     attachCrew: ({ supervisor, placed, repos, ticker }) => {
+      // Written only at the start, before the record opens (`joinWorkHere`), so read once.
+      const joinFailedId = joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id)) ?? null;
       // Your devices, and Remove for a computer that runs work (docs/devices.md).
       const list = new Computers({
         pairing: devices,
-        // Written only at the start, before the record opens (`joinWorkHere`), so read once.
-        joinFailedId: (
-          (failed) => () =>
-            failed
-        )(joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id))),
+        joinFailedId: () => joinFailedId,
         work: workDevices,
         tasks,
         repos,

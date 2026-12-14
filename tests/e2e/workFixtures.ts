@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shellWord } from "../../src/core/devices/joinCommand";
+import { JOIN_FAILED_FILE, type JoinFailed } from "../../src/core/homeMove/joinHere";
 
 /**
  * INF-2394 measure 4: isolated background-manager behavior and retained-file fixtures have one owner.
@@ -41,4 +42,13 @@ export function seedRetainedAccountDirectory(userDataDir: string): void {
 export function seedRetainedSignInSentinel(userDataDir: string): void {
   mkdirSync(join(userDataDir, "accounts"), { recursive: true });
   writeFileSync(join(userDataDir, "accounts", "kept"), "a sign-in\n");
+}
+
+/**
+ * The note a taken-back join of the work service beside a first mate keeps
+ * in its data folder, which holds later starts on that version.
+ * @journey-area src/core/homeMove/joinHere.ts
+ */
+export function seedJoinFailed(userDataDir: string, failed: JoinFailed): void {
+  writeFileSync(join(userDataDir, JOIN_FAILED_FILE), `${JSON.stringify(failed)}\n`);
 }

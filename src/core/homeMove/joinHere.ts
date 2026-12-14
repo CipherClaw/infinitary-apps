@@ -58,6 +58,8 @@ const joiningSchema = z.object({
 type Joining = z.infer<typeof joiningSchema>;
 
 const failedSchema = z.object({ version: z.string(), deviceId: z.string(), at: z.number() });
+/** What `JOIN_FAILED_FILE` keeps: the service whose join was taken back, and on which version. */
+export type JoinFailed = z.infer<typeof failedSchema>;
 const joinedSchema = z.object({ deviceId: z.string(), at: z.number(), told: z.boolean() });
 
 function readWith<T>(schema: z.ZodType<T>, path: string): T | null {
