@@ -8,6 +8,7 @@ import {
   realpathSync,
   renameSync,
   symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createServer } from "node:http";
@@ -1081,6 +1082,41 @@ describe("adding under the organization's install sources", () => {
       expect(existsSync(join(h.paths.pluginsDir, "token-watch"))).toBe(false);
       expect(h.records.get("token-watch")).toBeUndefined();
       expect(await h.personal.offPanels()).toEqual([]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+
+  // Review finding F17: serving asks for the blocked set on the core's main
+  // thread at every pull request read, story and crew brief, so judging a
+  // folder source on disk (a network share can hold it for its timeout)
+  // happens once per policy and per added item, not at each read.
+  it("judges an added item's folder once per policy, and again after the policy or the added items change", async () => {
+    let policy = UNMANAGED;
+    const h = await harness({ policy: () => policy });
+    const source = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
+    const approved = join(h.root, "approved");
+    try {
+      await h.installer.install({ source: "path", spec: source });
+      h.supervisor.cardActions.act(consentCardId("token-watch"), "add");
+      await h.settled();
+      // The entry names a link to the folder the panel came from, so allowing it reads the disk.
+      symlinkSync(join(h.root, "sources"), approved);
+      policy = installSources([`folder:${approved}`]);
+      expect([...h.records.blocked()]).toEqual([]);
+
+      // The link now leads elsewhere; the same policy keeps the answer it judged.
+      unlinkSync(approved);
+      mkdirSync(approved);
+      expect([...h.records.blocked()]).toEqual([]);
+
+      // The policy changes, with the same words: the folder is judged again.
+      policy = installSources([`folder:${approved}`]);
+      expect([...h.records.blocked()]).toEqual(["token-watch"]);
+
+      // The added items change: the panel goes, so nothing is blocked.
+      h.records.delete("token-watch");
+      expect([...h.records.blocked()]).toEqual([]);
     } finally {
       h.personal.dispose();
     }

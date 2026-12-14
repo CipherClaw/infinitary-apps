@@ -2,7 +2,7 @@ import { join } from "node:path";
 import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { PluginCapabilities } from "@shared/plugins/manifest";
 import type { AppDatabase } from "../storage/db";
-import { blockedIds } from "./installSources";
+import { blockedIds, limitsSources } from "./installSources";
 
 /**
  * The installed-plugin record (one plugin vehicle, Phase A item 2;
@@ -91,10 +91,32 @@ export class PluginRecords {
    * sources"), with those `computer`'s own policy keeps from a task there.
    */
   blocked(computer?: ManagedPolicy | null): ReadonlySet<string> {
-    const installed = this.installed();
-    const home = this.policy ? blockedIds(this.policy(), installed) : new Set<string>();
+    const home = this.policy ? this.blockedBy(this.policy()) : NONE;
     if (!computer) return home;
-    return new Set([...home, ...blockedIds(computer, installed)]);
+    return new Set([...home, ...this.blockedBy(computer)]);
+  }
+
+  /**
+   * Each policy's blocked set, kept until the policy object or an added item
+   * changes: serving reads this on the core's main thread for every pull
+   * request read, story and crew brief, and judging a folder source follows
+   * its links on disk, which a network share can hold for its timeout.
+   */
+  private judged = new WeakMap<ManagedPolicy, ReadonlySet<string>>();
+
+  private blockedBy(policy: ManagedPolicy): ReadonlySet<string> {
+    if (!limitsSources(policy)) return NONE;
+    let ids = this.judged.get(policy);
+    if (!ids) {
+      ids = blockedIds(policy, this.installed());
+      this.judged.set(policy, ids);
+    }
+    return ids;
+  }
+
+  /** An added item went in, changed or went: every kept judgment is stale. */
+  private addedChanged(): void {
+    this.judged = new WeakMap();
   }
 
   /** The added panels that serve: every one the policy does not block. */
@@ -188,6 +210,7 @@ export class PluginRecords {
         registry: staged.registry ?? null,
         at,
       });
+    this.addedChanged();
     return this.get(id) as PluginRecord;
   }
 
@@ -203,8 +226,11 @@ export class PluginRecords {
 
   delete(id: string): void {
     this.db.prepare("DELETE FROM plugins WHERE id = ?").run(id);
+    this.addedChanged();
   }
 }
+
+const NONE: ReadonlySet<string> = new Set();
 
 function fromRow(row: Row): PluginRecord {
   return {

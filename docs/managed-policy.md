@@ -425,7 +425,7 @@ An npm pack names the chosen registry on its command line, for the package's sco
 A refusal names the key and every entry the sources list, in the tool's answer or in a note when the click is refused.
 The registry an npm item was packed from is kept with its record (`plugins.registry`).
 
-An item added earlier is judged again by its saved source, spec and registry whenever the home serves (`blockedIds`): one whose place no longer matches stops serving, as does an npm item added before its registry was kept and one with no saved source.
+An item added earlier is judged again by its saved source, spec and registry whenever the policy changes or an added item goes in, changes or goes (`PluginRecords.blocked`, which keeps each judgment so serving reads no disk): one whose place no longer matches stops serving, as does an npm item added before its registry was kept and one with no saved source.
 A blocked added runbook serves nowhere, and a built-in it replaced serves again, as under `disablePersonalResources`; its row in Settings > Runbooks says Blocked by your organization with Remove, which leaves a built-in serving in its place on, and its switch is refused with `PolicyLocked`.
 A blocked added panel is not mounted, and Settings > General lists it under Your panels with Blocked by your organization and Remove, whether or not panels are on.
 Built-in runbooks and the person's own runbooks and panels are never judged by this key.
