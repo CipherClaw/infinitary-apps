@@ -1432,7 +1432,7 @@ correctionOfferUntilMerges	task
 correctionOfferYourCorrection		
 crewAPart		
 crewFirstmateLabel	state	
-crewModelNames		
+crewLabels		
 crewNextComputers		
 crewNextProjects		
 crewOrbitLabel	idle,working	
@@ -2928,6 +2928,7 @@ panelChangeCardSize
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewGrouping		
+panelChangeCrewLabels		
 panelChangeCrewModelNames		
 panelChangeCrewReasoning		
 panelChangeCrewSlots		
@@ -4504,8 +4505,12 @@ settingsAppearanceCrewGroupedByComputer
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
 settingsAppearanceCrewGroupingDescription		
-settingsAppearanceCrewModelNames		
-settingsAppearanceCrewModelNamesDescription		
+settingsAppearanceCrewLabels		
+settingsAppearanceCrewLabelsDescription	count	
+settingsAppearanceCrewLabelsKey		
+settingsAppearanceCrewLabelsModel		
+settingsAppearanceCrewLabelsOff		
+settingsAppearanceCrewLabelsShort		
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
@@ -5743,6 +5748,7 @@ settingsPlaceMissing	setting
 settingsPlacePath	section,setting	
 settingsPlaceSection	section	
 settingsPlaceWordsCostLimit		
+settingsPlaceWordsCrewLabels		
 settingsPlaceWordsDiagnostics		
 settingsPlaceWordsDictation		
 settingsPlaceWordsInbox		

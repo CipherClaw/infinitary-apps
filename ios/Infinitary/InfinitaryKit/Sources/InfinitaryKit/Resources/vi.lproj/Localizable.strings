@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "Chỉnh sửa của bạn";
 "crewAPart" = "Một phần";
 "crewFirstmateLabel" = "Thuyền phó - %1$@";
-"crewModelNames" = "Tên mô hình của thủy thủ đoàn";
+"crewLabels" = "Nhãn thủy thủ đoàn";
 "crewNextComputers" = "Các máy tính tiếp theo";
 "crewNextProjects" = "Các dự án tiếp theo";
 "crewOrbitLabel" = "Thủy thủ đoàn - %2$@ đang làm, %1$@ đang nghỉ";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
 "panelChangeCostLimit" = "Khi nào tác vụ hỏi trước khi chi thêm";
 "panelChangeCrewGrouping" = "Nhóm hoạt ảnh thủy thủ đoàn theo dự án";
-"panelChangeCrewModelNames" = "Hiện tên mô hình của thủy thủ đoàn";
+"panelChangeCrewLabels" = "Nội dung nhãn thủy thủ đoàn";
+"panelChangeCrewModelNames" = "Hiện nhãn thủy thủ đoàn";
 "panelChangeCrewReasoning" = "Mức suy luận của thủy thủ đoàn";
 "panelChangeCrewSlots" = "Các mô hình của thủy thủ đoàn";
 "panelChangeCrewSlotsReset" = "Đặt lại các mô hình của thủy thủ đoàn";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "Hình động thủy thủ đoàn nhóm theo dự án";
 "settingsAppearanceCrewGrouping" = "Nhóm hình động thủy thủ đoàn theo dự án";
 "settingsAppearanceCrewGroupingDescription" = "Trong hình động thủy thủ đoàn, các thủy thủ của mỗi dự án xoay quanh cùng nhau, bất kể máy tính nào đang chạy họ.";
-"settingsAppearanceCrewModelNames" = "Tên mô hình của thủy thủ đoàn";
-"settingsAppearanceCrewModelNamesDescription" = "Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.";
+"settingsAppearanceCrewLabels" = "Nhãn thủy thủ đoàn";
+"settingsAppearanceCrewLabelsDescription" = "Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ %1$@ thủy thủ trở xuống.";
+"settingsAppearanceCrewLabelsKey" = "Mã tác vụ";
+"settingsAppearanceCrewLabelsModel" = "Mô hình";
+"settingsAppearanceCrewLabelsOff" = "Tắt";
+"settingsAppearanceCrewLabelsShort" = "Tiêu đề ngắn";
 "settingsAppearanceHeading" = "Giao diện";
 "settingsAppearanceKeepMaximized" = "Giữ thẻ ở trạng thái phóng to";
 "settingsAppearanceKeepMaximizedDescription" = "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "Cài đặt › %1$@ › %2$@";
 "settingsPlaceSection" = "Cài đặt › %1$@";
 "settingsPlaceWordsCostLimit" = "chi tiêu, ngân sách, tiền, chi phí, đô la";
+"settingsPlaceWordsCrewLabels" = "tên mô hình, mã tác vụ, tiêu đề ngắn, hình động thủy thủ đoàn";
 "settingsPlaceWordsDiagnostics" = "báo cáo sự cố, nhật ký, quyền riêng tư, chia sẻ";
 "settingsPlaceWordsDictation" = "giọng nói, lời nói, micrô, nói";
 "settingsPlaceWordsInbox" = "hộp thư đến, ghi chú, dòng lệnh, terminal";

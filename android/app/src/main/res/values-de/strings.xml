@@ -1631,7 +1631,7 @@
     <string name="correctionOfferYourCorrection">Deine Korrektur</string>
     <string name="crewAPart">Ein Teil</string>
     <string name="crewFirstmateLabel">Erster Offizier – %1$s</string>
-    <string name="crewModelNames">Modellnamen der Crew</string>
+    <string name="crewLabels">Crew-Beschriftungen</string>
     <string name="crewNextComputers">Nächste Computer</string>
     <string name="crewNextProjects">Nächste Projekte</string>
     <string name="crewOrbitLabel">Crew – %2$s arbeiten, %1$s frei</string>
@@ -3277,7 +3277,8 @@
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
     <string name="panelChangeCostLimit">Wann eine Aufgabe fragt, bevor sie mehr ausgibt</string>
     <string name="panelChangeCrewGrouping">Crew-Animation nach Projekt gruppieren</string>
-    <string name="panelChangeCrewModelNames">Modellnamen der Crew anzeigen</string>
+    <string name="panelChangeCrewLabels">Was die Crew-Beschriftungen zeigen</string>
+    <string name="panelChangeCrewModelNames">Crew-Beschriftungen anzeigen</string>
     <string name="panelChangeCrewReasoning">Wie gründlich die Crew nachdenkt</string>
     <string name="panelChangeCrewSlots">Modelle der Crew</string>
     <string name="panelChangeCrewSlotsReset">Modelle der Crew zurücksetzen</string>
@@ -5084,8 +5085,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation nach Projekt gruppieren</string>
     <string name="settingsAppearanceCrewGroupingDescription">In der Crew-Animation kreist die Crew jedes Projekts gemeinsam, egal auf welchem Computer sie läuft.</string>
-    <string name="settingsAppearanceCrewModelNames">Modellnamen der Crew</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.</string>
+    <string name="settingsAppearanceCrewLabels">Crew-Beschriftungen</string>
+    <string name="settingsAppearanceCrewLabelsDescription">Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn %1$s Crewmitglieder oder weniger hat.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Aufgabenkürzel</string>
+    <string name="settingsAppearanceCrewLabelsModel">Modell</string>
+    <string name="settingsAppearanceCrewLabelsOff">Aus</string>
+    <string name="settingsAppearanceCrewLabelsShort">Kurztitel</string>
     <string name="settingsAppearanceHeading">Erscheinungsbild</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
@@ -6386,6 +6391,7 @@
     <string name="settingsPlacePath">Einstellungen › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Einstellungen › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">Ausgaben, Budget, Geld, Kosten, Dollar</string>
+    <string name="settingsPlaceWordsCrewLabels">Modellnamen, Aufgabenkürzel, Kurztitel, Crew-Animation</string>
     <string name="settingsPlaceWordsDiagnostics">Absturzberichte, Protokolle, Datenschutz, Teilen</string>
     <string name="settingsPlaceWordsDictation">Stimme, Sprache, Mikrofon, sprechen</string>
     <string name="settingsPlaceWordsInbox">Posteingang, Notizen, Befehlszeile, Terminal</string>

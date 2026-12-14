@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "Deine Korrektur";
 "crewAPart" = "Ein Teil";
 "crewFirstmateLabel" = "Erster Offizier – %1$@";
-"crewModelNames" = "Modellnamen der Crew";
+"crewLabels" = "Crew-Beschriftungen";
 "crewNextComputers" = "Nächste Computer";
 "crewNextProjects" = "Nächste Projekte";
 "crewOrbitLabel" = "Crew – %2$@ arbeiten, %1$@ frei";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
 "panelChangeCostLimit" = "Wann eine Aufgabe fragt, bevor sie mehr ausgibt";
 "panelChangeCrewGrouping" = "Crew-Animation nach Projekt gruppieren";
-"panelChangeCrewModelNames" = "Modellnamen der Crew anzeigen";
+"panelChangeCrewLabels" = "Was die Crew-Beschriftungen zeigen";
+"panelChangeCrewModelNames" = "Crew-Beschriftungen anzeigen";
 "panelChangeCrewReasoning" = "Wie gründlich die Crew nachdenkt";
 "panelChangeCrewSlots" = "Modelle der Crew";
 "panelChangeCrewSlotsReset" = "Modelle der Crew zurücksetzen";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "Crew-Animation nach Projekt gruppiert";
 "settingsAppearanceCrewGrouping" = "Crew-Animation nach Projekt gruppieren";
 "settingsAppearanceCrewGroupingDescription" = "In der Crew-Animation kreist die Crew jedes Projekts gemeinsam, egal auf welchem Computer sie läuft.";
-"settingsAppearanceCrewModelNames" = "Modellnamen der Crew";
-"settingsAppearanceCrewModelNamesDescription" = "Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.";
+"settingsAppearanceCrewLabels" = "Crew-Beschriftungen";
+"settingsAppearanceCrewLabelsDescription" = "Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn %1$@ Crewmitglieder oder weniger hat.";
+"settingsAppearanceCrewLabelsKey" = "Aufgabenkürzel";
+"settingsAppearanceCrewLabelsModel" = "Modell";
+"settingsAppearanceCrewLabelsOff" = "Aus";
+"settingsAppearanceCrewLabelsShort" = "Kurztitel";
 "settingsAppearanceHeading" = "Erscheinungsbild";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "Einstellungen › %1$@ › %2$@";
 "settingsPlaceSection" = "Einstellungen › %1$@";
 "settingsPlaceWordsCostLimit" = "Ausgaben, Budget, Geld, Kosten, Dollar";
+"settingsPlaceWordsCrewLabels" = "Modellnamen, Aufgabenkürzel, Kurztitel, Crew-Animation";
 "settingsPlaceWordsDiagnostics" = "Absturzberichte, Protokolle, Datenschutz, Teilen";
 "settingsPlaceWordsDictation" = "Stimme, Sprache, Mikrofon, sprechen";
 "settingsPlaceWordsInbox" = "Posteingang, Notizen, Befehlszeile, Terminal";

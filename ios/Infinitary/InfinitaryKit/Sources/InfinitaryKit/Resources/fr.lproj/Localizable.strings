@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "Votre correction";
 "crewAPart" = "Une partie";
 "crewFirstmateLabel" = "Second – %1$@";
-"crewModelNames" = "Noms des modèles de l’équipage";
+"crewLabels" = "Étiquettes de l’équipage";
 "crewNextComputers" = "Ordinateurs suivants";
 "crewNextProjects" = "Projets suivants";
 "crewOrbitLabel" = "Équipage – %2$@ au travail, %1$@ au repos";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "Arrêter de garder une copie sur un autre ordinateur";
 "panelChangeCostLimit" = "Quand une tâche demande avant de dépenser plus";
 "panelChangeCrewGrouping" = "Grouper l’animation de l’équipage par projet";
-"panelChangeCrewModelNames" = "Afficher les noms de modèle de l’équipage";
+"panelChangeCrewLabels" = "Ce qu’affichent les étiquettes de l’équipage";
+"panelChangeCrewModelNames" = "Afficher les étiquettes de l’équipage";
 "panelChangeCrewReasoning" = "La réflexion de l’équipage";
 "panelChangeCrewSlots" = "Les modèles de l’équipage";
 "panelChangeCrewSlotsReset" = "Réinitialiser les modèles de l’équipage";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "Animation de l’équipage groupée par projet";
 "settingsAppearanceCrewGrouping" = "Grouper l’animation de l’équipage par projet";
 "settingsAppearanceCrewGroupingDescription" = "Dans l’animation de l’équipage, les équipiers de chaque projet gravitent ensemble, quel que soit l’ordinateur qui les exécute.";
-"settingsAppearanceCrewModelNames" = "Noms des modèles de l’équipage";
-"settingsAppearanceCrewModelNamesDescription" = "Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.";
+"settingsAppearanceCrewLabels" = "Étiquettes de l’équipage";
+"settingsAppearanceCrewLabelsDescription" = "Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte %1$@ équipiers ou moins.";
+"settingsAppearanceCrewLabelsKey" = "Clé de tâche";
+"settingsAppearanceCrewLabelsModel" = "Modèle";
+"settingsAppearanceCrewLabelsOff" = "Désactivé";
+"settingsAppearanceCrewLabelsShort" = "Titre court";
 "settingsAppearanceHeading" = "Apparence";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "Réglages › %1$@ › %2$@";
 "settingsPlaceSection" = "Réglages › %1$@";
 "settingsPlaceWordsCostLimit" = "dépenses, budget, argent, coût, dollars";
+"settingsPlaceWordsCrewLabels" = "noms de modèle, clés de tâche, titres courts, animation de l’équipage";
 "settingsPlaceWordsDiagnostics" = "rapports de plantage, journaux, confidentialité, partage";
 "settingsPlaceWordsDictation" = "voix, parole, micro, parler";
 "settingsPlaceWordsInbox" = "boîte de réception, notes, ligne de commande, terminal";

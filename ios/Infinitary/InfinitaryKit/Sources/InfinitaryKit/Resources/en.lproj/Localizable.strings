@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "Your correction";
 "crewAPart" = "A part";
 "crewFirstmateLabel" = "First mate - %1$@";
-"crewModelNames" = "Crew model names";
+"crewLabels" = "Crew labels";
 "crewNextComputers" = "Next computers";
 "crewNextProjects" = "Next projects";
 "crewOrbitLabel" = "Crew - %2$@ working, %1$@ idle";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
 "panelChangeCostLimit" = "When a task asks before it spends more";
 "panelChangeCrewGrouping" = "Group the crew animation by project";
-"panelChangeCrewModelNames" = "Show the crew's model names";
+"panelChangeCrewLabels" = "What the crew labels show";
+"panelChangeCrewModelNames" = "Show the crew labels";
 "panelChangeCrewReasoning" = "How hard the crew thinks";
 "panelChangeCrewSlots" = "The crew's models";
 "panelChangeCrewSlotsReset" = "Reset the crew's models";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "Crew animation grouped by project";
 "settingsAppearanceCrewGrouping" = "Group crew animation by project";
 "settingsAppearanceCrewGroupingDescription" = "In the crew animation, each project's crew orbit together, whichever computer runs them.";
-"settingsAppearanceCrewModelNames" = "Crew model names";
-"settingsAppearanceCrewModelNamesDescription" = "Show model names while crewmates use only one orbit.";
+"settingsAppearanceCrewLabels" = "Crew labels";
+"settingsAppearanceCrewLabelsDescription" = "What each crewmate's label shows while one orbit holds %1$@ crew or fewer.";
+"settingsAppearanceCrewLabelsKey" = "Task key";
+"settingsAppearanceCrewLabelsModel" = "Model";
+"settingsAppearanceCrewLabelsOff" = "Off";
+"settingsAppearanceCrewLabelsShort" = "Short title";
 "settingsAppearanceHeading" = "Appearance";
 "settingsAppearanceKeepMaximized" = "Keep cards maximized";
 "settingsAppearanceKeepMaximizedDescription" = "After you maximize a card, every card stays maximized until you restore one.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "Settings › %1$@ › %2$@";
 "settingsPlaceSection" = "Settings › %1$@";
 "settingsPlaceWordsCostLimit" = "spending, budget, money, cost, dollars";
+"settingsPlaceWordsCrewLabels" = "model names, task keys, short titles, crew animation";
 "settingsPlaceWordsDiagnostics" = "crash reports, logs, privacy, sharing";
 "settingsPlaceWordsDictation" = "voice, speech, microphone, talk";
 "settingsPlaceWordsInbox" = "inbox, notes, command line, terminal";

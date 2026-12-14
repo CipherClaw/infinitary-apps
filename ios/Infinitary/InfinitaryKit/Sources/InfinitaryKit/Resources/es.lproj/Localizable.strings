@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "Tu corrección";
 "crewAPart" = "Una parte";
 "crewFirstmateLabel" = "Primer oficial - %1$@";
-"crewModelNames" = "Nombres de los modelos de la tripulación";
+"crewLabels" = "Etiquetas de la tripulación";
 "crewNextComputers" = "Computadoras siguientes";
 "crewNextProjects" = "Proyectos siguientes";
 "crewOrbitLabel" = "Tripulación - %2$@ trabajando, %1$@ en reposo";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
 "panelChangeCostLimit" = "Cuándo una tarea pregunta antes de gastar más";
 "panelChangeCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";
-"panelChangeCrewModelNames" = "Mostrar los nombres de modelo de la tripulación";
+"panelChangeCrewLabels" = "Qué muestran las etiquetas de la tripulación";
+"panelChangeCrewModelNames" = "Mostrar las etiquetas de la tripulación";
 "panelChangeCrewReasoning" = "Cuánto piensa la tripulación";
 "panelChangeCrewSlots" = "Los modelos de la tripulación";
 "panelChangeCrewSlotsReset" = "Restablecer los modelos de la tripulación";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "Animación de la tripulación agrupada por proyecto";
 "settingsAppearanceCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";
 "settingsAppearanceCrewGroupingDescription" = "En la animación de la tripulación, los tripulantes de cada proyecto orbitan juntos, sea cual sea la computadora que los ejecuta.";
-"settingsAppearanceCrewModelNames" = "Nombres de modelo de la tripulación";
-"settingsAppearanceCrewModelNamesDescription" = "Muestra los nombres de los modelos mientras los tripulantes usan una sola órbita.";
+"settingsAppearanceCrewLabels" = "Etiquetas de la tripulación";
+"settingsAppearanceCrewLabelsDescription" = "Lo que muestra la etiqueta de cada tripulante mientras una órbita tiene %1$@ tripulantes o menos.";
+"settingsAppearanceCrewLabelsKey" = "Clave de tarea";
+"settingsAppearanceCrewLabelsModel" = "Modelo";
+"settingsAppearanceCrewLabelsOff" = "Desactivado";
+"settingsAppearanceCrewLabelsShort" = "Título corto";
 "settingsAppearanceHeading" = "Apariencia";
 "settingsAppearanceKeepMaximized" = "Mantener las tarjetas maximizadas";
 "settingsAppearanceKeepMaximizedDescription" = "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "Configuración › %1$@ › %2$@";
 "settingsPlaceSection" = "Configuración › %1$@";
 "settingsPlaceWordsCostLimit" = "gasto, presupuesto, dinero, coste, dólares";
+"settingsPlaceWordsCrewLabels" = "nombres de modelo, claves de tarea, títulos cortos, animación de la tripulación";
 "settingsPlaceWordsDiagnostics" = "informes de fallos, registros, privacidad, compartir";
 "settingsPlaceWordsDictation" = "voz, habla, micrófono, hablar";
 "settingsPlaceWordsInbox" = "bandeja de entrada, notas, línea de comandos, terminal";

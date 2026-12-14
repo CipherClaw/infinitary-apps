@@ -1891,7 +1891,7 @@
     <string name="correctionOfferYourCorrection">تصحيحك</string>
     <string name="crewAPart">جزء</string>
     <string name="crewFirstmateLabel">نائب القبطان - %1$s</string>
-    <string name="crewModelNames">أسماء نماذج الطاقم</string>
+    <string name="crewLabels">تسميات الطاقم</string>
     <string name="crewNextComputers">الحواسيب التالية</string>
     <string name="crewNextProjects">المشاريع التالية</string>
     <string name="crewOrbitLabel">الطاقم - %2$s قيد العمل، %1$s خامل</string>
@@ -3737,7 +3737,8 @@
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>
     <string name="panelChangeCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>
-    <string name="panelChangeCrewModelNames">إظهار أسماء نماذج الطاقم</string>
+    <string name="panelChangeCrewLabels">ما تعرضه تسميات الطاقم</string>
+    <string name="panelChangeCrewModelNames">إظهار تسميات الطاقم</string>
     <string name="panelChangeCrewReasoning">مدى تفكير الطاقم</string>
     <string name="panelChangeCrewSlots">نماذج الطاقم</string>
     <string name="panelChangeCrewSlotsReset">إعادة ضبط نماذج الطاقم</string>
@@ -5852,8 +5853,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">جُمّعت رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="settingsAppearanceCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="settingsAppearanceCrewGroupingDescription">في رسوم الطاقم المتحركة، يدور طاقم كل مشروع معًا، أيًّا كان الحاسوب الذي يشغّله.</string>
-    <string name="settingsAppearanceCrewModelNames">أسماء نماذج الطاقم</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.</string>
+    <string name="settingsAppearanceCrewLabels">تسميات الطاقم</string>
+    <string name="settingsAppearanceCrewLabelsDescription">ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد %1$s من أفراد الطاقم أو أقل.</string>
+    <string name="settingsAppearanceCrewLabelsKey">رمز المهمة</string>
+    <string name="settingsAppearanceCrewLabelsModel">النموذج</string>
+    <string name="settingsAppearanceCrewLabelsOff">متوقف</string>
+    <string name="settingsAppearanceCrewLabelsShort">عنوان قصير</string>
     <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
@@ -7238,6 +7243,7 @@
     <string name="settingsPlacePath">الإعدادات ‹ %1$s ‹ %2$s</string>
     <string name="settingsPlaceSection">الإعدادات ‹ %1$s</string>
     <string name="settingsPlaceWordsCostLimit">الإنفاق, ميزانية, مال, تكلفة, دولارات</string>
+    <string name="settingsPlaceWordsCrewLabels">أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم الطاقم المتحركة</string>
     <string name="settingsPlaceWordsDiagnostics">تقارير الأعطال, سجلات, الخصوصية, مشاركة</string>
     <string name="settingsPlaceWordsDictation">صوت, كلام, ميكروفون, تحدث</string>
     <string name="settingsPlaceWordsInbox">صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية</string>

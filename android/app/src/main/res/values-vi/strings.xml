@@ -1566,7 +1566,7 @@
     <string name="correctionOfferYourCorrection">Chỉnh sửa của bạn</string>
     <string name="crewAPart">Một phần</string>
     <string name="crewFirstmateLabel">Thuyền phó - %1$s</string>
-    <string name="crewModelNames">Tên mô hình của thủy thủ đoàn</string>
+    <string name="crewLabels">Nhãn thủy thủ đoàn</string>
     <string name="crewNextComputers">Các máy tính tiếp theo</string>
     <string name="crewNextProjects">Các dự án tiếp theo</string>
     <string name="crewOrbitLabel">Thủy thủ đoàn - %2$s đang làm, %1$s đang nghỉ</string>
@@ -3162,7 +3162,8 @@
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
     <string name="panelChangeCostLimit">Khi nào tác vụ hỏi trước khi chi thêm</string>
     <string name="panelChangeCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn theo dự án</string>
-    <string name="panelChangeCrewModelNames">Hiện tên mô hình của thủy thủ đoàn</string>
+    <string name="panelChangeCrewLabels">Nội dung nhãn thủy thủ đoàn</string>
+    <string name="panelChangeCrewModelNames">Hiện nhãn thủy thủ đoàn</string>
     <string name="panelChangeCrewReasoning">Mức suy luận của thủy thủ đoàn</string>
     <string name="panelChangeCrewSlots">Các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
@@ -4892,8 +4893,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Hình động thủy thủ đoàn nhóm theo dự án</string>
     <string name="settingsAppearanceCrewGrouping">Nhóm hình động thủy thủ đoàn theo dự án</string>
     <string name="settingsAppearanceCrewGroupingDescription">Trong hình động thủy thủ đoàn, các thủy thủ của mỗi dự án xoay quanh cùng nhau, bất kể máy tính nào đang chạy họ.</string>
-    <string name="settingsAppearanceCrewModelNames">Tên mô hình của thủy thủ đoàn</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.</string>
+    <string name="settingsAppearanceCrewLabels">Nhãn thủy thủ đoàn</string>
+    <string name="settingsAppearanceCrewLabelsDescription">Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ %1$s thủy thủ trở xuống.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Mã tác vụ</string>
+    <string name="settingsAppearanceCrewLabelsModel">Mô hình</string>
+    <string name="settingsAppearanceCrewLabelsOff">Tắt</string>
+    <string name="settingsAppearanceCrewLabelsShort">Tiêu đề ngắn</string>
     <string name="settingsAppearanceHeading">Giao diện</string>
     <string name="settingsAppearanceKeepMaximized">Giữ thẻ ở trạng thái phóng to</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.</string>
@@ -6173,6 +6178,7 @@
     <string name="settingsPlacePath">Cài đặt › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Cài đặt › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">chi tiêu, ngân sách, tiền, chi phí, đô la</string>
+    <string name="settingsPlaceWordsCrewLabels">tên mô hình, mã tác vụ, tiêu đề ngắn, hình động thủy thủ đoàn</string>
     <string name="settingsPlaceWordsDiagnostics">báo cáo sự cố, nhật ký, quyền riêng tư, chia sẻ</string>
     <string name="settingsPlaceWordsDictation">giọng nói, lời nói, micrô, nói</string>
     <string name="settingsPlaceWordsInbox">hộp thư đến, ghi chú, dòng lệnh, terminal</string>

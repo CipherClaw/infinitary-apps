@@ -1696,7 +1696,7 @@
     <string name="correctionOfferYourCorrection">Votre correction</string>
     <string name="crewAPart">Une partie</string>
     <string name="crewFirstmateLabel">Second – %1$s</string>
-    <string name="crewModelNames">Noms des modèles de l’équipage</string>
+    <string name="crewLabels">Étiquettes de l’équipage</string>
     <string name="crewNextComputers">Ordinateurs suivants</string>
     <string name="crewNextProjects">Projets suivants</string>
     <string name="crewOrbitLabel">Équipage – %2$s au travail, %1$s au repos</string>
@@ -3392,7 +3392,8 @@
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
     <string name="panelChangeCostLimit">Quand une tâche demande avant de dépenser plus</string>
     <string name="panelChangeCrewGrouping">Grouper l’animation de l’équipage par projet</string>
-    <string name="panelChangeCrewModelNames">Afficher les noms de modèle de l’équipage</string>
+    <string name="panelChangeCrewLabels">Ce qu’affichent les étiquettes de l’équipage</string>
+    <string name="panelChangeCrewModelNames">Afficher les étiquettes de l’équipage</string>
     <string name="panelChangeCrewReasoning">La réflexion de l’équipage</string>
     <string name="panelChangeCrewSlots">Les modèles de l’équipage</string>
     <string name="panelChangeCrewSlotsReset">Réinitialiser les modèles de l’équipage</string>
@@ -5276,8 +5277,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Animation de l’équipage groupée par projet</string>
     <string name="settingsAppearanceCrewGrouping">Grouper l’animation de l’équipage par projet</string>
     <string name="settingsAppearanceCrewGroupingDescription">Dans l’animation de l’équipage, les équipiers de chaque projet gravitent ensemble, quel que soit l’ordinateur qui les exécute.</string>
-    <string name="settingsAppearanceCrewModelNames">Noms des modèles de l’équipage</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.</string>
+    <string name="settingsAppearanceCrewLabels">Étiquettes de l’équipage</string>
+    <string name="settingsAppearanceCrewLabelsDescription">Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte %1$s équipiers ou moins.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Clé de tâche</string>
+    <string name="settingsAppearanceCrewLabelsModel">Modèle</string>
+    <string name="settingsAppearanceCrewLabelsOff">Désactivé</string>
+    <string name="settingsAppearanceCrewLabelsShort">Titre court</string>
     <string name="settingsAppearanceHeading">Apparence</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
@@ -6599,6 +6604,7 @@
     <string name="settingsPlacePath">Réglages › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Réglages › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">dépenses, budget, argent, coût, dollars</string>
+    <string name="settingsPlaceWordsCrewLabels">noms de modèle, clés de tâche, titres courts, animation de l’équipage</string>
     <string name="settingsPlaceWordsDiagnostics">rapports de plantage, journaux, confidentialité, partage</string>
     <string name="settingsPlaceWordsDictation">voix, parole, micro, parler</string>
     <string name="settingsPlaceWordsInbox">boîte de réception, notes, ligne de commande, terminal</string>

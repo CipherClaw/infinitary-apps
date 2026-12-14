@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "你的纠正";
 "crewAPart" = "一个部分";
 "crewFirstmateLabel" = "大副 - %1$@";
-"crewModelNames" = "船员的模型名称";
+"crewLabels" = "船员标签";
 "crewNextComputers" = "下一组电脑";
 "crewNextProjects" = "下一组项目";
 "crewOrbitLabel" = "船员 - %2$@ 个工作中，%1$@ 个空闲";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "停止在另一台电脑上保留副本";
 "panelChangeCostLimit" = "任务何时在多花之前询问";
 "panelChangeCrewGrouping" = "按项目分组船员动画";
-"panelChangeCrewModelNames" = "显示船员的模型名称";
+"panelChangeCrewLabels" = "船员标签显示的内容";
+"panelChangeCrewModelNames" = "显示船员标签";
 "panelChangeCrewReasoning" = "船员的思考深度";
 "panelChangeCrewSlots" = "船员的模型";
 "panelChangeCrewSlotsReset" = "重置船员的模型";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "船员动画已按项目分组";
 "settingsAppearanceCrewGrouping" = "按项目分组船员动画";
 "settingsAppearanceCrewGroupingDescription" = "在船员动画中，每个项目的船员一起环绕，无论它们在哪台电脑上运行。";
-"settingsAppearanceCrewModelNames" = "船员模型名称";
-"settingsAppearanceCrewModelNamesDescription" = "船员只使用一个轨道时显示模型名称。";
+"settingsAppearanceCrewLabels" = "船员标签";
+"settingsAppearanceCrewLabelsDescription" = "一个轨道上的船员不超过 %1$@ 位时，每位船员的标签显示的内容。";
+"settingsAppearanceCrewLabelsKey" = "任务编号";
+"settingsAppearanceCrewLabelsModel" = "模型";
+"settingsAppearanceCrewLabelsOff" = "关闭";
+"settingsAppearanceCrewLabelsShort" = "简短标题";
 "settingsAppearanceHeading" = "外观";
 "settingsAppearanceKeepMaximized" = "保持卡片最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "设置 › %1$@ › %2$@";
 "settingsPlaceSection" = "设置 › %1$@";
 "settingsPlaceWordsCostLimit" = "花费, 预算, 钱, 费用, 美元";
+"settingsPlaceWordsCrewLabels" = "模型名称, 任务编号, 简短标题, 船员动画";
 "settingsPlaceWordsDiagnostics" = "崩溃报告, 日志, 隐私, 共享";
 "settingsPlaceWordsDictation" = "语音, 说话, 麦克风, 听写";
 "settingsPlaceWordsInbox" = "收件箱, 笔记, 命令行, 终端";

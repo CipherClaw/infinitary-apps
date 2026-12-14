@@ -1631,7 +1631,7 @@
     <string name="correctionOfferYourCorrection">Your correction</string>
     <string name="crewAPart">A part</string>
     <string name="crewFirstmateLabel">First mate - %1$s</string>
-    <string name="crewModelNames">Crew model names</string>
+    <string name="crewLabels">Crew labels</string>
     <string name="crewNextComputers">Next computers</string>
     <string name="crewNextProjects">Next projects</string>
     <string name="crewOrbitLabel">Crew - %2$s working, %1$s idle</string>
@@ -3277,7 +3277,8 @@
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
     <string name="panelChangeCostLimit">When a task asks before it spends more</string>
     <string name="panelChangeCrewGrouping">Group the crew animation by project</string>
-    <string name="panelChangeCrewModelNames">Show the crew\'s model names</string>
+    <string name="panelChangeCrewLabels">What the crew labels show</string>
+    <string name="panelChangeCrewModelNames">Show the crew labels</string>
     <string name="panelChangeCrewReasoning">How hard the crew thinks</string>
     <string name="panelChangeCrewSlots">The crew\'s models</string>
     <string name="panelChangeCrewSlotsReset">Reset the crew\'s models</string>
@@ -5084,8 +5085,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Crew animation grouped by project</string>
     <string name="settingsAppearanceCrewGrouping">Group crew animation by project</string>
     <string name="settingsAppearanceCrewGroupingDescription">In the crew animation, each project\'s crew orbit together, whichever computer runs them.</string>
-    <string name="settingsAppearanceCrewModelNames">Crew model names</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Show model names while crewmates use only one orbit.</string>
+    <string name="settingsAppearanceCrewLabels">Crew labels</string>
+    <string name="settingsAppearanceCrewLabelsDescription">What each crewmate\'s label shows while one orbit holds %1$s crew or fewer.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Task key</string>
+    <string name="settingsAppearanceCrewLabelsModel">Model</string>
+    <string name="settingsAppearanceCrewLabelsOff">Off</string>
+    <string name="settingsAppearanceCrewLabelsShort">Short title</string>
     <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
@@ -6386,6 +6391,7 @@
     <string name="settingsPlacePath">Settings › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Settings › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">spending, budget, money, cost, dollars</string>
+    <string name="settingsPlaceWordsCrewLabels">model names, task keys, short titles, crew animation</string>
     <string name="settingsPlaceWordsDiagnostics">crash reports, logs, privacy, sharing</string>
     <string name="settingsPlaceWordsDictation">voice, speech, microphone, talk</string>
     <string name="settingsPlaceWordsInbox">inbox, notes, command line, terminal</string>

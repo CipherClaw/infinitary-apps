@@ -1566,7 +1566,7 @@
     <string name="correctionOfferYourCorrection">あなたの訂正</string>
     <string name="crewAPart">パート</string>
     <string name="crewFirstmateLabel">一等航海士 - %1$s</string>
-    <string name="crewModelNames">乗組員のモデル名</string>
+    <string name="crewLabels">乗組員のラベル</string>
     <string name="crewNextComputers">次のコンピューター</string>
     <string name="crewNextProjects">次のプロジェクト</string>
     <string name="crewOrbitLabel">乗組員 - %2$s人が作業中、%1$s人が待機中</string>
@@ -3162,7 +3162,8 @@
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
     <string name="panelChangeCrewGrouping">クルーのアニメーションをプロジェクトごとにまとめる</string>
-    <string name="panelChangeCrewModelNames">クルーのモデル名を表示</string>
+    <string name="panelChangeCrewLabels">乗組員のラベルの表示内容</string>
+    <string name="panelChangeCrewModelNames">乗組員のラベルを表示</string>
     <string name="panelChangeCrewReasoning">クルーの思考の深さ</string>
     <string name="panelChangeCrewSlots">クルーのモデル</string>
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
@@ -4892,8 +4893,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションをプロジェクトごとにまとめる</string>
     <string name="settingsAppearanceCrewGroupingDescription">乗組員のアニメーションで、どのコンピューターで動いていても、プロジェクトごとの乗組員が一緒に周回します。</string>
-    <string name="settingsAppearanceCrewModelNames">乗組員のモデル名</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">乗組員が1つの軌道だけを使うとき、モデル名を表示します。</string>
+    <string name="settingsAppearanceCrewLabels">乗組員のラベル</string>
+    <string name="settingsAppearanceCrewLabelsDescription">1つの軌道の乗組員が%1$s人以下のとき、各乗組員のラベルに表示する内容です。</string>
+    <string name="settingsAppearanceCrewLabelsKey">タスクキー</string>
+    <string name="settingsAppearanceCrewLabelsModel">モデル</string>
+    <string name="settingsAppearanceCrewLabelsOff">オフ</string>
+    <string name="settingsAppearanceCrewLabelsShort">短いタイトル</string>
     <string name="settingsAppearanceHeading">外観</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
@@ -6173,6 +6178,7 @@
     <string name="settingsPlacePath">設定 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">設定 › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">支出, 予算, お金, コスト, ドル</string>
+    <string name="settingsPlaceWordsCrewLabels">モデル名, タスクキー, 短いタイトル, 乗組員のアニメーション</string>
     <string name="settingsPlaceWordsDiagnostics">クラッシュレポート, ログ, プライバシー, 共有</string>
     <string name="settingsPlaceWordsDictation">音声, 声, マイク, 話す</string>
     <string name="settingsPlaceWordsInbox">受信箱, メモ, コマンドライン, ターミナル</string>

@@ -1696,7 +1696,7 @@
     <string name="correctionOfferYourCorrection">Sua correção</string>
     <string name="crewAPart">Uma parte</string>
     <string name="crewFirstmateLabel">Imediato - %1$s</string>
-    <string name="crewModelNames">Nomes dos modelos da tripulação</string>
+    <string name="crewLabels">Rótulos da tripulação</string>
     <string name="crewNextComputers">Próximos computadores</string>
     <string name="crewNextProjects">Próximos projetos</string>
     <string name="crewOrbitLabel">Tripulação - %2$s trabalhando, %1$s ociosos</string>
@@ -3392,7 +3392,8 @@
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
     <string name="panelChangeCostLimit">Quando uma tarefa pergunta antes de gastar mais</string>
     <string name="panelChangeCrewGrouping">Agrupar a animação da tripulação por projeto</string>
-    <string name="panelChangeCrewModelNames">Mostrar os nomes de modelo da tripulação</string>
+    <string name="panelChangeCrewLabels">O que os rótulos da tripulação mostram</string>
+    <string name="panelChangeCrewModelNames">Mostrar os rótulos da tripulação</string>
     <string name="panelChangeCrewReasoning">Quanto a tripulação pensa</string>
     <string name="panelChangeCrewSlots">Os modelos da tripulação</string>
     <string name="panelChangeCrewSlotsReset">Redefinir os modelos da tripulação</string>
@@ -5276,8 +5277,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Animação da tripulação agrupada por projeto</string>
     <string name="settingsAppearanceCrewGrouping">Agrupar a animação da tripulação por projeto</string>
     <string name="settingsAppearanceCrewGroupingDescription">Na animação da tripulação, os tripulantes de cada projeto orbitam juntos, seja qual for o computador que os executa.</string>
-    <string name="settingsAppearanceCrewModelNames">Nomes dos modelos da tripulação</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Mostra os nomes dos modelos enquanto os tripulantes usam só uma órbita.</string>
+    <string name="settingsAppearanceCrewLabels">Rótulos da tripulação</string>
+    <string name="settingsAppearanceCrewLabelsDescription">O que o rótulo de cada tripulante mostra enquanto uma órbita tem %1$s tripulantes ou menos.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Chave da tarefa</string>
+    <string name="settingsAppearanceCrewLabelsModel">Modelo</string>
+    <string name="settingsAppearanceCrewLabelsOff">Desativado</string>
+    <string name="settingsAppearanceCrewLabelsShort">Título curto</string>
     <string name="settingsAppearanceHeading">Aparência</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
@@ -6599,6 +6604,7 @@
     <string name="settingsPlacePath">Ajustes › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Ajustes › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">gastos, orçamento, dinheiro, custo, dólares</string>
+    <string name="settingsPlaceWordsCrewLabels">nomes de modelo, chaves de tarefa, títulos curtos, animação da tripulação</string>
     <string name="settingsPlaceWordsDiagnostics">relatórios de falhas, registros, privacidade, compartilhar</string>
     <string name="settingsPlaceWordsDictation">voz, fala, microfone, falar</string>
     <string name="settingsPlaceWordsInbox">caixa de entrada, notas, linha de comando, terminal</string>

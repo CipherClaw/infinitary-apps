@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "تصحيحك";
 "crewAPart" = "جزء";
 "crewFirstmateLabel" = "نائب القبطان - %1$@";
-"crewModelNames" = "أسماء نماذج الطاقم";
+"crewLabels" = "تسميات الطاقم";
 "crewNextComputers" = "الحواسيب التالية";
 "crewNextProjects" = "المشاريع التالية";
 "crewOrbitLabel" = "الطاقم - %2$@ قيد العمل، %1$@ خامل";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
 "panelChangeCostLimit" = "متى تسأل المهمة قبل أن تنفق أكثر";
 "panelChangeCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
-"panelChangeCrewModelNames" = "إظهار أسماء نماذج الطاقم";
+"panelChangeCrewLabels" = "ما تعرضه تسميات الطاقم";
+"panelChangeCrewModelNames" = "إظهار تسميات الطاقم";
 "panelChangeCrewReasoning" = "مدى تفكير الطاقم";
 "panelChangeCrewSlots" = "نماذج الطاقم";
 "panelChangeCrewSlotsReset" = "إعادة ضبط نماذج الطاقم";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "جُمّعت رسوم الطاقم المتحركة حسب المشروع";
 "settingsAppearanceCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
 "settingsAppearanceCrewGroupingDescription" = "في رسوم الطاقم المتحركة، يدور طاقم كل مشروع معًا، أيًّا كان الحاسوب الذي يشغّله.";
-"settingsAppearanceCrewModelNames" = "أسماء نماذج الطاقم";
-"settingsAppearanceCrewModelNamesDescription" = "إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.";
+"settingsAppearanceCrewLabels" = "تسميات الطاقم";
+"settingsAppearanceCrewLabelsDescription" = "ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد %1$@ من أفراد الطاقم أو أقل.";
+"settingsAppearanceCrewLabelsKey" = "رمز المهمة";
+"settingsAppearanceCrewLabelsModel" = "النموذج";
+"settingsAppearanceCrewLabelsOff" = "متوقف";
+"settingsAppearanceCrewLabelsShort" = "عنوان قصير";
 "settingsAppearanceHeading" = "المظهر";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "الإعدادات ‹ %1$@ ‹ %2$@";
 "settingsPlaceSection" = "الإعدادات ‹ %1$@";
 "settingsPlaceWordsCostLimit" = "الإنفاق, ميزانية, مال, تكلفة, دولارات";
+"settingsPlaceWordsCrewLabels" = "أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم الطاقم المتحركة";
 "settingsPlaceWordsDiagnostics" = "تقارير الأعطال, سجلات, الخصوصية, مشاركة";
 "settingsPlaceWordsDictation" = "صوت, كلام, ميكروفون, تحدث";
 "settingsPlaceWordsInbox" = "صندوق الوارد, ملاحظات, سطر الأوامر, الطرفية";

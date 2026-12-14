@@ -1761,7 +1761,7 @@
     <string name="correctionOfferYourCorrection">Ваша поправка</string>
     <string name="crewAPart">Часть</string>
     <string name="crewFirstmateLabel">Старпом — %1$s</string>
-    <string name="crewModelNames">Названия моделей экипажа</string>
+    <string name="crewLabels">Подписи экипажа</string>
     <string name="crewNextComputers">Следующие компьютеры</string>
     <string name="crewNextProjects">Следующие проекты</string>
     <string name="crewOrbitLabel">Экипаж — работают: %2$s, свободны: %1$s</string>
@@ -3507,7 +3507,8 @@
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
     <string name="panelChangeCostLimit">Когда задача спрашивает, прежде чем потратить больше</string>
     <string name="panelChangeCrewGrouping">Группировать анимацию экипажа по проектам</string>
-    <string name="panelChangeCrewModelNames">Показывать названия моделей экипажа</string>
+    <string name="panelChangeCrewLabels">Что показывают подписи экипажа</string>
+    <string name="panelChangeCrewModelNames">Показывать подписи экипажа</string>
     <string name="panelChangeCrewReasoning">Глубина рассуждений экипажа</string>
     <string name="panelChangeCrewSlots">Модели экипажа</string>
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
@@ -5468,8 +5469,12 @@
     <string name="settingsAppearanceCrewGroupedByProject">Анимация экипажа сгруппирована по проектам</string>
     <string name="settingsAppearanceCrewGrouping">Группировать анимацию экипажа по проектам</string>
     <string name="settingsAppearanceCrewGroupingDescription">В анимации экипаж каждого проекта движется по общей орбите, на каком бы компьютере он ни работал.</string>
-    <string name="settingsAppearanceCrewModelNames">Названия моделей экипажа</string>
-    <string name="settingsAppearanceCrewModelNamesDescription">Показывать названия моделей, пока члены экипажа занимают только одну орбиту.</string>
+    <string name="settingsAppearanceCrewLabels">Подписи экипажа</string>
+    <string name="settingsAppearanceCrewLabelsDescription">Что показывает подпись каждого члена экипажа, пока на одной орбите не больше %1$s членов экипажа.</string>
+    <string name="settingsAppearanceCrewLabelsKey">Номер задачи</string>
+    <string name="settingsAppearanceCrewLabelsModel">Модель</string>
+    <string name="settingsAppearanceCrewLabelsOff">Выкл.</string>
+    <string name="settingsAppearanceCrewLabelsShort">Краткое название</string>
     <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
@@ -6812,6 +6817,7 @@
     <string name="settingsPlacePath">Настройки › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Настройки › %1$s</string>
     <string name="settingsPlaceWordsCostLimit">расходы, бюджет, деньги, стоимость, доллары</string>
+    <string name="settingsPlaceWordsCrewLabels">названия моделей, номера задач, краткие названия, анимация экипажа</string>
     <string name="settingsPlaceWordsDiagnostics">отчёты о сбоях, журналы, конфиденциальность, отправка</string>
     <string name="settingsPlaceWordsDictation">голос, речь, микрофон, говорить</string>
     <string name="settingsPlaceWordsInbox">входящие, заметки, командная строка, терминал</string>

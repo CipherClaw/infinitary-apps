@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "你的修正";
 "crewAPart" = "一個部分";
 "crewFirstmateLabel" = "大副 - %1$@";
-"crewModelNames" = "船員的模型名稱";
+"crewLabels" = "船員標籤";
 "crewNextComputers" = "下一組電腦";
 "crewNextProjects" = "下一組專案";
 "crewOrbitLabel" = "船員 - %2$@ 位工作中，%1$@ 位閒置";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
 "panelChangeCostLimit" = "任務何時在多花之前詢問";
 "panelChangeCrewGrouping" = "按專案分組船員動畫";
-"panelChangeCrewModelNames" = "顯示船員的模型名稱";
+"panelChangeCrewLabels" = "船員標籤顯示的內容";
+"panelChangeCrewModelNames" = "顯示船員標籤";
 "panelChangeCrewReasoning" = "船員的思考深度";
 "panelChangeCrewSlots" = "船員的模型";
 "panelChangeCrewSlotsReset" = "重設船員的模型";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "船員動畫已按專案分組";
 "settingsAppearanceCrewGrouping" = "按專案分組船員動畫";
 "settingsAppearanceCrewGroupingDescription" = "在船員動畫中，每個專案的船員一起環繞，無論它們在哪台電腦上執行。";
-"settingsAppearanceCrewModelNames" = "船員模型名稱";
-"settingsAppearanceCrewModelNamesDescription" = "船員只使用一個軌道時，顯示模型名稱。";
+"settingsAppearanceCrewLabels" = "船員標籤";
+"settingsAppearanceCrewLabelsDescription" = "一個軌道上的船員不超過 %1$@ 位時，每位船員的標籤顯示的內容。";
+"settingsAppearanceCrewLabelsKey" = "任務編號";
+"settingsAppearanceCrewLabelsModel" = "模型";
+"settingsAppearanceCrewLabelsOff" = "關閉";
+"settingsAppearanceCrewLabelsShort" = "簡短標題";
 "settingsAppearanceHeading" = "外觀";
 "settingsAppearanceKeepMaximized" = "讓卡片保持最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "設定 › %1$@ › %2$@";
 "settingsPlaceSection" = "設定 › %1$@";
 "settingsPlaceWordsCostLimit" = "花費, 預算, 錢, 費用, 美元";
+"settingsPlaceWordsCrewLabels" = "模型名稱, 任務編號, 簡短標題, 船員動畫";
 "settingsPlaceWordsDiagnostics" = "當機報告, 記錄, 隱私, 分享";
 "settingsPlaceWordsDictation" = "語音, 說話, 麥克風, 聽寫";
 "settingsPlaceWordsInbox" = "收件匣, 筆記, 命令列, 終端機";

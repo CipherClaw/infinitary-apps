@@ -6537,6 +6537,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
+    "crew-labels": true,
     "crew-grouping": true,
     "side-by-side-views": true,
     "ambient-music": true,
@@ -50452,36 +50453,36 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate - ${state2}`;
   }
-  function crewModelNames() {
+  function crewLabels() {
     switch (currentLanguage()) {
       case "ar":
-        return `أسماء نماذج الطاقم`;
+        return `تسميات الطاقم`;
       case "de":
-        return `Modellnamen der Crew`;
+        return `Crew-Beschriftungen`;
       case "es":
-        return `Nombres de los modelos de la tripulación`;
+        return `Etiquetas de la tripulación`;
       case "fr":
-        return `Noms des modèles de l’équipage`;
+        return `Étiquettes de l’équipage`;
       case "ja":
-        return `乗組員のモデル名`;
+        return `乗組員のラベル`;
       case "ko":
-        return `선원 모델 이름`;
+        return `선원 라벨`;
       case "pt-BR":
-        return `Nomes dos modelos da tripulação`;
+        return `Rótulos da tripulação`;
       case "ru":
-        return `Названия моделей экипажа`;
+        return `Подписи экипажа`;
       case "vi":
-        return `Tên mô hình của thủy thủ đoàn`;
+        return `Nhãn thủy thủ đoàn`;
       case "zh-Hans":
-        return `船员的模型名称`;
+        return `船员标签`;
       case "zh-Hant":
-        return `船員的模型名稱`;
+        return `船員標籤`;
       case "en-XA":
-        return `[Çŕéŵ ɱöðéļ ñáɱéš ~~~~~~]`;
+        return `[Çŕéŵ ļáƀéļš ~~~~]`;
       case "ar-XB":
-        return `‮Crew model names‬`;
+        return `‮Crew labels‬`;
     }
-    return `Crew model names`;
+    return `Crew labels`;
   }
   function crewNextComputers() {
     switch (currentLanguage()) {
@@ -87409,36 +87410,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Group the crew animation by project`;
   }
+  function panelChangeCrewLabels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما تعرضه تسميات الطاقم`;
+      case "de":
+        return `Was die Crew-Beschriftungen zeigen`;
+      case "es":
+        return `Qué muestran las etiquetas de la tripulación`;
+      case "fr":
+        return `Ce qu’affichent les étiquettes de l’équipage`;
+      case "ja":
+        return `乗組員のラベルの表示内容`;
+      case "ko":
+        return `선원 라벨에 보여 줄 내용`;
+      case "pt-BR":
+        return `O que os rótulos da tripulação mostram`;
+      case "ru":
+        return `Что показывают подписи экипажа`;
+      case "vi":
+        return `Nội dung nhãn thủy thủ đoàn`;
+      case "zh-Hans":
+        return `船员标签显示的内容`;
+      case "zh-Hant":
+        return `船員標籤顯示的內容`;
+      case "en-XA":
+        return `[Ŵĥáţ ţĥé çŕéŵ ļáƀéļš šĥöŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What the crew labels show‬`;
+    }
+    return `What the crew labels show`;
+  }
   function panelChangeCrewModelNames() {
     switch (currentLanguage()) {
       case "ar":
-        return `إظهار أسماء نماذج الطاقم`;
+        return `إظهار تسميات الطاقم`;
       case "de":
-        return `Modellnamen der Crew anzeigen`;
+        return `Crew-Beschriftungen anzeigen`;
       case "es":
-        return `Mostrar los nombres de modelo de la tripulación`;
+        return `Mostrar las etiquetas de la tripulación`;
       case "fr":
-        return `Afficher les noms de modèle de l’équipage`;
+        return `Afficher les étiquettes de l’équipage`;
       case "ja":
-        return `クルーのモデル名を表示`;
+        return `乗組員のラベルを表示`;
       case "ko":
-        return `크루의 모델 이름 표시`;
+        return `선원 라벨 표시`;
       case "pt-BR":
-        return `Mostrar os nomes de modelo da tripulação`;
+        return `Mostrar os rótulos da tripulação`;
       case "ru":
-        return `Показывать названия моделей экипажа`;
+        return `Показывать подписи экипажа`;
       case "vi":
-        return `Hiện tên mô hình của thủy thủ đoàn`;
+        return `Hiện nhãn thủy thủ đoàn`;
       case "zh-Hans":
-        return `显示船员的模型名称`;
+        return `显示船员标签`;
       case "zh-Hant":
-        return `顯示船員的模型名稱`;
+        return `顯示船員標籤`;
       case "en-XA":
-        return `[Šĥöŵ ţĥé çŕéŵ'š ɱöðéļ ñáɱéš ~~~~~~~~~]`;
+        return `[Šĥöŵ ţĥé çŕéŵ ļáƀéļš ~~~~~~~]`;
       case "ar-XB":
-        return `‮Show the crew's model names‬`;
+        return `‮Show the crew labels‬`;
     }
-    return `Show the crew's model names`;
+    return `Show the crew labels`;
   }
   function panelChangeCrewReasoning() {
     switch (currentLanguage()) {
@@ -116352,67 +116384,192 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `In the crew animation, each project's crew orbit together, whichever computer runs them.`;
   }
-  function settingsAppearanceCrewModelNames() {
+  function settingsAppearanceCrewLabels() {
     switch (currentLanguage()) {
       case "ar":
-        return `أسماء نماذج الطاقم`;
+        return `تسميات الطاقم`;
       case "de":
-        return `Modellnamen der Crew`;
+        return `Crew-Beschriftungen`;
       case "es":
-        return `Nombres de modelo de la tripulación`;
+        return `Etiquetas de la tripulación`;
       case "fr":
-        return `Noms des modèles de l’équipage`;
+        return `Étiquettes de l’équipage`;
       case "ja":
-        return `乗組員のモデル名`;
+        return `乗組員のラベル`;
       case "ko":
-        return `선원 모델 이름`;
+        return `선원 라벨`;
       case "pt-BR":
-        return `Nomes dos modelos da tripulação`;
+        return `Rótulos da tripulação`;
       case "ru":
-        return `Названия моделей экипажа`;
+        return `Подписи экипажа`;
       case "vi":
-        return `Tên mô hình của thủy thủ đoàn`;
+        return `Nhãn thủy thủ đoàn`;
       case "zh-Hans":
-        return `船员模型名称`;
+        return `船员标签`;
       case "zh-Hant":
-        return `船員模型名稱`;
+        return `船員標籤`;
       case "en-XA":
-        return `[Çŕéŵ ɱöðéļ ñáɱéš ~~~~~~]`;
+        return `[Çŕéŵ ļáƀéļš ~~~~]`;
       case "ar-XB":
-        return `‮Crew model names‬`;
+        return `‮Crew labels‬`;
     }
-    return `Crew model names`;
+    return `Crew labels`;
   }
-  function settingsAppearanceCrewModelNamesDescription() {
+  function settingsAppearanceCrewLabelsDescription(input2) {
+    const count = input2.count;
     switch (currentLanguage()) {
       case "ar":
-        return `إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.`;
+        return `ما تعرضه تسمية كل فرد من الطاقم ما دام في المدار الواحد ${count} من أفراد الطاقم أو أقل.`;
       case "de":
-        return `Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.`;
+        return `Was die Beschriftung jedes Crewmitglieds zeigt, solange eine Umlaufbahn ${count} Crewmitglieder oder weniger hat.`;
       case "es":
-        return `Muestra los nombres de los modelos mientras los tripulantes usan una sola órbita.`;
+        return `Lo que muestra la etiqueta de cada tripulante mientras una órbita tiene ${count} tripulantes o menos.`;
       case "fr":
-        return `Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.`;
+        return `Ce qu’affiche l’étiquette de chaque équipier tant qu’une orbite compte ${count} équipiers ou moins.`;
       case "ja":
-        return `乗組員が1つの軌道だけを使うとき、モデル名を表示します。`;
+        return `1つの軌道の乗組員が${count}人以下のとき、各乗組員のラベルに表示する内容です。`;
       case "ko":
-        return `선원들이 궤도 하나만 쓸 때 모델 이름을 보여 줘요.`;
+        return `궤도 하나에 선원이 ${count}명 이하일 때 각 선원의 라벨에 보여 줄 내용이에요.`;
       case "pt-BR":
-        return `Mostra os nomes dos modelos enquanto os tripulantes usam só uma órbita.`;
+        return `O que o rótulo de cada tripulante mostra enquanto uma órbita tem ${count} tripulantes ou menos.`;
       case "ru":
-        return `Показывать названия моделей, пока члены экипажа занимают только одну орбиту.`;
+        return `Что показывает подпись каждого члена экипажа, пока на одной орбите не больше ${count} членов экипажа.`;
       case "vi":
-        return `Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.`;
+        return `Nội dung nhãn của mỗi thủy thủ khi một quỹ đạo có từ ${count} thủy thủ trở xuống.`;
       case "zh-Hans":
-        return `船员只使用一个轨道时显示模型名称。`;
+        return `一个轨道上的船员不超过 ${count} 位时，每位船员的标签显示的内容。`;
       case "zh-Hant":
-        return `船員只使用一個軌道時，顯示模型名稱。`;
+        return `一個軌道上的船員不超過 ${count} 位時，每位船員的標籤顯示的內容。`;
       case "en-XA":
-        return `[Šĥöŵ ɱöðéļ ñáɱéš ŵĥîļé çŕéŵɱáţéš ûšé öñļý öñé öŕƀîţ. ~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ éáçĥ çŕéŵɱáţé'š ļáƀéļ šĥöŵš ŵĥîļé öñé öŕƀîţ ĥöļðš ${count} çŕéŵ öŕ ƒéŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show model names while crewmates use only one orbit.‬`;
+        return `‮What each crewmate's label shows while one orbit holds ‬${count}‮ crew or fewer.‬`;
     }
-    return `Show model names while crewmates use only one orbit.`;
+    return `What each crewmate's label shows while one orbit holds ${count} crew or fewer.`;
+  }
+  function settingsAppearanceCrewLabelsKey() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز المهمة`;
+      case "de":
+        return `Aufgabenkürzel`;
+      case "es":
+        return `Clave de tarea`;
+      case "fr":
+        return `Clé de tâche`;
+      case "ja":
+        return `タスクキー`;
+      case "ko":
+        return `작업 키`;
+      case "pt-BR":
+        return `Chave da tarefa`;
+      case "ru":
+        return `Номер задачи`;
+      case "vi":
+        return `Mã tác vụ`;
+      case "zh-Hans":
+        return `任务编号`;
+      case "zh-Hant":
+        return `任務編號`;
+      case "en-XA":
+        return `[Ţášķ ķéý ~~~]`;
+      case "ar-XB":
+        return `‮Task key‬`;
+    }
+    return `Task key`;
+  }
+  function settingsAppearanceCrewLabelsModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج`;
+      case "de":
+        return `Modell`;
+      case "es":
+        return `Modelo`;
+      case "fr":
+        return `Modèle`;
+      case "ja":
+        return `モデル`;
+      case "ko":
+        return `모델`;
+      case "pt-BR":
+        return `Modelo`;
+      case "ru":
+        return `Модель`;
+      case "vi":
+        return `Mô hình`;
+      case "zh-Hans":
+        return `模型`;
+      case "zh-Hant":
+        return `模型`;
+      case "en-XA":
+        return `[Ṁöðéļ ~~]`;
+      case "ar-XB":
+        return `‮Model‬`;
+    }
+    return `Model`;
+  }
+  function settingsAppearanceCrewLabelsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف`;
+      case "de":
+        return `Aus`;
+      case "es":
+        return `Desactivado`;
+      case "fr":
+        return `Désactivé`;
+      case "ja":
+        return `オフ`;
+      case "ko":
+        return `꺼짐`;
+      case "pt-BR":
+        return `Desativado`;
+      case "ru":
+        return `Выкл.`;
+      case "vi":
+        return `Tắt`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Öƒƒ ~]`;
+      case "ar-XB":
+        return `‮Off‬`;
+    }
+    return `Off`;
+  }
+  function settingsAppearanceCrewLabelsShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عنوان قصير`;
+      case "de":
+        return `Kurztitel`;
+      case "es":
+        return `Título corto`;
+      case "fr":
+        return `Titre court`;
+      case "ja":
+        return `短いタイトル`;
+      case "ko":
+        return `짧은 제목`;
+      case "pt-BR":
+        return `Título curto`;
+      case "ru":
+        return `Краткое название`;
+      case "vi":
+        return `Tiêu đề ngắn`;
+      case "zh-Hans":
+        return `简短标题`;
+      case "zh-Hant":
+        return `簡短標題`;
+      case "en-XA":
+        return `[Šĥöŕţ ţîţļé ~~~~]`;
+      case "ar-XB":
+        return `‮Short title‬`;
+    }
+    return `Short title`;
   }
   function settingsAppearanceHeading() {
     switch (currentLanguage()) {
@@ -156888,6 +157045,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮spending, budget, money, cost, dollars‬`;
     }
     return `spending, budget, money, cost, dollars`;
+  }
+  function settingsPlaceWordsCrewLabels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسماء النماذج, رموز المهام, عناوين قصيرة, رسوم الطاقم المتحركة`;
+      case "de":
+        return `Modellnamen, Aufgabenkürzel, Kurztitel, Crew-Animation`;
+      case "es":
+        return `nombres de modelo, claves de tarea, títulos cortos, animación de la tripulación`;
+      case "fr":
+        return `noms de modèle, clés de tâche, titres courts, animation de l’équipage`;
+      case "ja":
+        return `モデル名, タスクキー, 短いタイトル, 乗組員のアニメーション`;
+      case "ko":
+        return `모델 이름, 작업 키, 짧은 제목, 선원 애니메이션`;
+      case "pt-BR":
+        return `nomes de modelo, chaves de tarefa, títulos curtos, animação da tripulação`;
+      case "ru":
+        return `названия моделей, номера задач, краткие названия, анимация экипажа`;
+      case "vi":
+        return `tên mô hình, mã tác vụ, tiêu đề ngắn, hình động thủy thủ đoàn`;
+      case "zh-Hans":
+        return `模型名称, 任务编号, 简短标题, 船员动画`;
+      case "zh-Hant":
+        return `模型名稱, 任務編號, 簡短標題, 船員動畫`;
+      case "en-XA":
+        return `[ɱöðéļ ñáɱéš, ţášķ ķéýš, šĥöŕţ ţîţļéš, çŕéŵ áñîɱáţîöñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮model names, task keys, short titles, crew animation‬`;
+    }
+    return `model names, task keys, short titles, crew animation`;
   }
   function settingsPlaceWordsDiagnostics() {
     switch (currentLanguage()) {
@@ -218054,7 +218242,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferYourCorrection,
     crewAPart,
     crewFirstmateLabel,
-    crewModelNames,
+    crewLabels,
     crewNextComputers,
     crewNextProjects,
     crewOrbitLabel,
@@ -219164,6 +219352,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCopyStop,
     panelChangeCostLimit,
     panelChangeCrewGrouping,
+    panelChangeCrewLabels,
     panelChangeCrewModelNames,
     panelChangeCrewReasoning,
     panelChangeCrewSlots,
@@ -219965,8 +220154,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
     settingsAppearanceCrewGroupingDescription,
-    settingsAppearanceCrewModelNames,
-    settingsAppearanceCrewModelNamesDescription,
+    settingsAppearanceCrewLabels,
+    settingsAppearanceCrewLabelsDescription,
+    settingsAppearanceCrewLabelsKey,
+    settingsAppearanceCrewLabelsModel,
+    settingsAppearanceCrewLabelsOff,
+    settingsAppearanceCrewLabelsShort,
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
@@ -221204,6 +221397,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPlacePath,
     settingsPlaceSection,
     settingsPlaceWordsCostLimit,
+    settingsPlaceWordsCrewLabels,
     settingsPlaceWordsDiagnostics,
     settingsPlaceWordsDictation,
     settingsPlaceWordsInbox,
@@ -224287,7 +224481,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
-    "crewModelNames": [],
+    "crewLabels": [],
     "crewNextComputers": [],
     "crewNextProjects": [],
     "crewOrbitLabel": ["idle", "working"],
@@ -225397,6 +225591,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
     "panelChangeCrewGrouping": [],
+    "panelChangeCrewLabels": [],
     "panelChangeCrewModelNames": [],
     "panelChangeCrewReasoning": [],
     "panelChangeCrewSlots": [],
@@ -226198,8 +226393,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
     "settingsAppearanceCrewGroupingDescription": [],
-    "settingsAppearanceCrewModelNames": [],
-    "settingsAppearanceCrewModelNamesDescription": [],
+    "settingsAppearanceCrewLabels": [],
+    "settingsAppearanceCrewLabelsDescription": ["count"],
+    "settingsAppearanceCrewLabelsKey": [],
+    "settingsAppearanceCrewLabelsModel": [],
+    "settingsAppearanceCrewLabelsOff": [],
+    "settingsAppearanceCrewLabelsShort": [],
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
@@ -227437,6 +227636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPlacePath": ["section", "setting"],
     "settingsPlaceSection": ["section"],
     "settingsPlaceWordsCostLimit": [],
+    "settingsPlaceWordsCrewLabels": [],
     "settingsPlaceWordsDiagnostics": [],
     "settingsPlaceWordsDictation": [],
     "settingsPlaceWordsInbox": [],
@@ -247926,6 +248126,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "window-wash",
     "window-size",
     "crew-model-names",
+    "crew-labels",
     "ambient-music",
     "notifications",
     "cost-limit",

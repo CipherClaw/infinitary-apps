@@ -1368,7 +1368,7 @@
 "correctionOfferYourCorrection" = "あなたの訂正";
 "crewAPart" = "パート";
 "crewFirstmateLabel" = "一等航海士 - %1$@";
-"crewModelNames" = "乗組員のモデル名";
+"crewLabels" = "乗組員のラベル";
 "crewNextComputers" = "次のコンピューター";
 "crewNextProjects" = "次のプロジェクト";
 "crewOrbitLabel" = "乗組員 - %2$@人が作業中、%1$@人が待機中";
@@ -2814,7 +2814,8 @@
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
 "panelChangeCostLimit" = "タスクが追加の支出前に確認するタイミング";
 "panelChangeCrewGrouping" = "クルーのアニメーションをプロジェクトごとにまとめる";
-"panelChangeCrewModelNames" = "クルーのモデル名を表示";
+"panelChangeCrewLabels" = "乗組員のラベルの表示内容";
+"panelChangeCrewModelNames" = "乗組員のラベルを表示";
 "panelChangeCrewReasoning" = "クルーの思考の深さ";
 "panelChangeCrewSlots" = "クルーのモデル";
 "panelChangeCrewSlotsReset" = "クルーのモデルをリセット";
@@ -4313,8 +4314,12 @@
 "settingsAppearanceCrewGroupedByProject" = "乗組員のアニメーションをプロジェクトごとにまとめました";
 "settingsAppearanceCrewGrouping" = "乗組員のアニメーションをプロジェクトごとにまとめる";
 "settingsAppearanceCrewGroupingDescription" = "乗組員のアニメーションで、どのコンピューターで動いていても、プロジェクトごとの乗組員が一緒に周回します。";
-"settingsAppearanceCrewModelNames" = "乗組員のモデル名";
-"settingsAppearanceCrewModelNamesDescription" = "乗組員が1つの軌道だけを使うとき、モデル名を表示します。";
+"settingsAppearanceCrewLabels" = "乗組員のラベル";
+"settingsAppearanceCrewLabelsDescription" = "1つの軌道の乗組員が%1$@人以下のとき、各乗組員のラベルに表示する内容です。";
+"settingsAppearanceCrewLabelsKey" = "タスクキー";
+"settingsAppearanceCrewLabelsModel" = "モデル";
+"settingsAppearanceCrewLabelsOff" = "オフ";
+"settingsAppearanceCrewLabelsShort" = "短いタイトル";
 "settingsAppearanceHeading" = "外観";
 "settingsAppearanceKeepMaximized" = "カードを最大化したままにする";
 "settingsAppearanceKeepMaximizedDescription" = "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。";
@@ -5531,6 +5536,7 @@
 "settingsPlacePath" = "設定 › %1$@ › %2$@";
 "settingsPlaceSection" = "設定 › %1$@";
 "settingsPlaceWordsCostLimit" = "支出, 予算, お金, コスト, ドル";
+"settingsPlaceWordsCrewLabels" = "モデル名, タスクキー, 短いタイトル, 乗組員のアニメーション";
 "settingsPlaceWordsDiagnostics" = "クラッシュレポート, ログ, プライバシー, 共有";
 "settingsPlaceWordsDictation" = "音声, 声, マイク, 話す";
 "settingsPlaceWordsInbox" = "受信箱, メモ, コマンドライン, ターミナル";
