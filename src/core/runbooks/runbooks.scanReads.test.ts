@@ -304,7 +304,7 @@ describe("the kept runbook scan", () => {
     >[0]);
     const listed = (views: { id: string }[]) => views.some((view) => view.id === "my-names");
     expect(listed(books.list({ kept: true }))).toBe(false);
-    namingBookAt(join(personal, "my-names"), "my-names", "My names");
+    offerBookAt(join(personal, "my-names"), "my-names", "My names");
     expect(listed(books.list({ kept: true }))).toBe(false);
     expect(listed(settings["inf:settings:runbooks:get"]())).toBe(true);
     expect(listed(books.list({ kept: true }))).toBe(true);
