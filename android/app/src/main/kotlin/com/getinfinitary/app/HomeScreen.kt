@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -131,6 +132,7 @@ import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
 import com.getinfinitary.kit.secretsHome
@@ -321,16 +323,7 @@ private fun CardRow(
         // A row composed in the window's other layout may have set its own turn before this one leaves.
         onDispose { if (pagerKeys != null && pagerKeys.turn === mine) pagerKeys.turn = null }
     }
-    // A card brought back at the tap joins the stage a moment after it is shown, so its arrival turns the pager too.
-    val shownOnStage = shown?.let { s -> stage.any { it.id == s.card } } == true
-    LaunchedEffect(shown, shownOnStage) {
-        val index = stage.indexOfFirst { it.id == shown?.card }
-        if (index < 0) return@LaunchedEffect
-        // Another scroll of the row cancels this animation, even before its first frame, as can happen while the window
-        // comes back for an alert's tap; the row still ends on the card asked for. The effect's own cancellation rethrows.
-        try { pager.animateScrollToPage(index) } catch (interrupted: CancellationException) { ensureActive() }
-        if (pager.currentPage != index) pager.scrollToPage(index)
-    }
+    TurnToShown(pager, stage.map { it.id }, shown)
     // A past card stands alone in the row; once it is hidden the row turns back to the card it covered.
     val alone = stage.singleOrNull()?.isPast == true
     val rowCards by rememberUpdatedState(stage)
@@ -418,6 +411,39 @@ private fun CardRow(
         }
     }
 }
+
+/**
+ * Turns Home's row to the card another screen or an alert's tap showed (`PhoneSession.shownCard`), once that card is on
+ * the row: a card brought back at the tap joins the row a moment after it is shown, so its arrival turns the row too.
+ * `row` holds the row's card ids in order, which are the pager's keys.
+ */
+@Composable
+internal fun TurnToShown(pager: PagerState, row: List<String>, shown: PhoneShown?) {
+    val ids by rememberUpdatedState(row)
+    val onRow = shown != null && shown.card in row
+    LaunchedEffect(shown, onRow) {
+        val card = shown?.takeIf { onRow }?.card ?: return@LaunchedEffect
+        val index = pager.measured { ids }.indexOf(card)
+        if (index < 0) return@LaunchedEffect
+        // Another scroll of the row cancels this animation, even before its first frame, as can happen while the window
+        // comes back for an alert's tap; the row still ends on the card asked for. The effect's own cancellation rethrows.
+        try { pager.animateScrollToPage(index) } catch (interrupted: CancellationException) { ensureActive() }
+        val now = pager.measured { ids }.indexOf(card)
+        if (now >= 0 && pager.currentPage != now) pager.scrollToPage(now)
+    }
+}
+
+/**
+ * The row once the pages in view stand where the row puts them. Cards that come with the ask, as the cards that came
+ * while the app was away do with an alert's tap, move the cards' places, and the pager moves its current page to its
+ * card's new place, by its key, only at its next measure, which can come after the turn starts while the window comes
+ * back. A turn begun before then starts from the old place and stops at once when that is the asked card's new place,
+ * leaving the row on the card it showed.
+ */
+private suspend fun PagerState.measured(row: () -> List<String>): List<String> = snapshotFlow {
+    val pages = layoutInfo.visiblePagesInfo
+    row().takeIf { ids -> pages.any { it.index == currentPage } && pages.all { it.key == ids.getOrNull(it.index) } }
+}.filterNotNull().first()
 
 /** The row and its shown card as the last composition of Home's row left them, which no composition reads as state. */
 private class RowBefore {

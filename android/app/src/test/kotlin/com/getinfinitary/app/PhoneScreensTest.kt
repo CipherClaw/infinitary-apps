@@ -136,7 +136,10 @@ class PhoneScreensTest {
 
     private fun picture(name: String) = compose.onRoot().captureRoboImage(File(pictures, "$name.png").path)
 
-    /** A session joined to the stand-in, in reach with the fixture's cards once every first read is answered. */
+    /**
+     * A session joined to the stand-in, in reach with the fixture's cards once every first read is answered. With
+     * `measures`, the window measures Home only while it holds (`MeasuredWhile`).
+     */
     private fun inReach(
         computer: StandInComputer,
         dark: Boolean = false,
@@ -147,15 +150,17 @@ class PhoneScreensTest {
         changes: List<String> = emptyList(),
         decoding: CoroutineDispatcher = Dispatchers.Default,
         restoration: StateRestorationTester? = null,
+        measures: (() -> Boolean)? = null,
     ): PhoneSession {
         val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
-        val content = @Composable {
+        val workspace = @Composable {
             PhoneLook(dark = dark, appearance = appearance) {
                 val home = PhoneHome(context, scope, "1.0.0")
                 if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
             }
         }
+        val content = @Composable { if (measures == null) workspace() else MeasuredWhile(measures, workspace) }
         // Home is on screen first: the test's main looper runs the session only while Compose has content to idle.
         if (restoration == null) compose.setContent(content) else restoration.setContent(content)
         session.start()
@@ -950,6 +955,34 @@ class PhoneScreensTest {
         compose.onNodeWithTag("filter-p-inf").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(hasTestTag("card-title") and hasText("Relight the lamp")).assertCountEquals(0)
+    }
+
+    /**
+     * An alert's tap shows its card (docs/android.md, "Card alerts"). The cards that came while the app was away reach Home
+     * with the tap's ask, and the window coming back for the tap can measure Home only after the row starts to turn. Here
+     * the tide card comes back from aside into the place of the buoy card the row rests on, and the row still comes to
+     * rest on the tide card.
+     */
+    @Test fun aCardShownBeforeTheWindowMeasuresTheCardsThatCameWithItComesUp() {
+        val computer = StandInComputer()
+        var measures by mutableStateOf(true)
+        val session = inReach(computer, measures = { measures })
+        fun position(at: Int, of: Int) = PhoneMessages.`phoneCardsPagerPosition`(`position` = "$at", `total` = "$of")
+        session.show("c-buoys")
+        until { compose.onAllNodesWithText(position(2, of = 2)).fetchSemanticsNodes().isNotEmpty() }
+        val (chart, buoys, tide) = StandInComputer.home.list
+        measures = false
+        compose.waitForIdle()
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
+        until { computer.answer(); session.cards.value.map { it.id to it.minimized } == listOf("c-chart" to false, "c-tide" to false, "c-buoys" to false) }
+        session.show("c-tide")
+        compose.waitForIdle()
+        measures = true
+        compose.waitForIdle()
+        // Taken before the checks, so a build that leaves the row on the buoy card pictures it there.
+        picture("home-shown-card-moved")
+        compose.onNodeWithText(position(2, of = 3)).assertIsDisplayed()
+        compose.onNodeWithText("Tide tables for next week").assertIsDisplayed()
     }
 
     /**

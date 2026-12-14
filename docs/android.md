@@ -334,6 +334,7 @@ The config's API key is restricted to the app's package with the committed debug
 - **An alert.**
   `CardAlertService` opens each data message with each kept computer's key and posts the card's title and words on the one Cards channel, naming the computer under the title while the phone keeps more than one; a card push no kept key opens posts "A card is ready", and nothing makes a network call.
   Nothing is posted while the app is in front with that computer in reach, since Home shows the card; a tap shows that computer and opens the card.
+  The cards that came while the app was away reach Home's row in the same frame as the tap, so the row turns to the card only once the pager has placed them, and it rests on that card wherever they moved it (`TurnToShown`).
   A withdrawal cancels the alerts of the pushes it names, and each welcome, and each change to the shown computer's cards, cancels its alerts for cards seen or gone.
 - **Dropped messages.**
   FCM keeps at most 100 messages for a phone it cannot reach and then drops them all, card pushes and withdrawals alike, and the relay keeps each withdrawal a day, so they count toward that limit; `onDeletedMessages` schedules a job that reads each kept computer afresh once a network is there, cancels its alerts for cards no longer due, and posts one for each due card that shows none.
