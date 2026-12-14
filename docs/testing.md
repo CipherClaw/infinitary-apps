@@ -539,7 +539,7 @@ Without `playwright-core`'s patch, Playwright's runner ends every test at once a
 A fresh install patches every package.
 `scripts/apply-skipped-patches.ts` runs second in the project's own `postinstall`: in each folder the install links a package `pnpm-workspace.yaml` patches from, it applies a patch that is not applied yet with `git apply`, and fails the install on a patch that neither applies nor is applied.
 It reads `patchedDependencies` only as `name@version: path`, the form `pnpm patch-commit` writes, and fails on any other.
-pnpm runs no `postinstall` when it finds nothing to install, so a working copy already left without a patch gets it at its next install that changes anything.
+A working copy already left without a patch gets it at its next install that changes anything, since pnpm runs no `postinstall` when it finds nothing to install.
 `tests/apply-skipped-patches.test.ts` runs the project's own pnpm, with the step as its `postinstall`, against a stand-in registry publishing packages shaped as Playwright's are, and installs from a lockfile carrying a changed patch over an earlier install.
 
 ## GitHub refusing a job's token
