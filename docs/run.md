@@ -109,6 +109,9 @@ When it cannot start, it says why on its error output and exits 1, where the app
 | This account's Infinitary controls a first mate on another computer (`docs/view.md`) | "Infinitary here controls your first mate on another computer, so there is nothing for a command to run here." and "Leave it from Infinitary's window here first, then run this again." |
 | Anything else stopped its start | "Infinitary could not start: " and the reason |
 
+A run its own agent started (`startedByAgent`) on a folder that controls a first mate on another computer says the same words but ends with 0, and on a Mac or Linux takes that agent's files away first, as a run whose first mate moved does (`RunLife.endControls`, `forgetRunAgentFiles`): such a folder stays a view until a person leaves it, so the agent would only start the same end again, ten seconds after each under launchd's KeepAlive and the Linux unit's restart, and at each login.
+On Windows the run leaves its Task Scheduler task, which starts it once per login and never again after a clean end; the window that opens as the view takes that task away (`letViewAgentGo`, `docs/view.md`).
+
 The folder moved and newer saved work stay until a person acts, so starting the same version again only meets the same refusal; their 65 lets a starter that starts a failed run again spare them (`RUN_REFUSED_EXIT`, `src/main/runCommand.ts`), as the Linux service does ("Starting at boot" below), while a move's hold goes by itself.
 
 A run whose first mate moved to another computer ends for good (`docs/devices.md`, "Moving the first mate"): it says "Your first mate moved to another computer, so this run ends for good.", forgets its background so nothing starts it again, and exits 0.

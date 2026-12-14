@@ -221,6 +221,8 @@ A Mac (`mac`, `docs/devices.md`) both controls that Mac's first mate from its wi
   A Linux computer joins a Mac's or a Linux computer's first mate this way, and a Mac a Linux computer's, each with its own system's Infinitary.
   Nothing runs there until a project is set to run on it.
 - **Added by a command or its address**: Infinitary opened here with no grant of its own starts as a view of the home its work runs for, with that grant and no new link (`Shell.start`, `windowFromWork`); one already open at its first launch follows along (above, "Following along").
+  A window that opens that way beside no command lets this computer's run agent go for good, as a join does, when Start at login or an earlier start left it in place (`letViewAgentGo`, `src/main/commandStarter.ts`); a run that agent starts on a folder whose window already opened as the view - as an earlier version left it, or where that let-go failed - ends with 0 and takes the agent's files away itself (`docs/run.md`, "Stopping and its reasons").
+  A run with no window before then starts this computer's own first mate, since only a window adopts a waiting grant (above).
   It follows where the work's grant dials, and dials through the route the home's SSH keeps when the home reaches it that way.
 - **Clicking Infinitary there** while its work runs opens its window as a view of the home, however it joined.
   On a Mac joined here at its first launch the work runs this same app, so macOS may hand the click to the work, which opens the app beside itself as a new copy that becomes this view (`docs/helper.md`, "What it is").

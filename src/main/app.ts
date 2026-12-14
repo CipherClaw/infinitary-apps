@@ -74,7 +74,7 @@ import {
 } from "./besideRun";
 import { type CardOverlayHost, cardOverlayAbsence, startCardOverlay } from "./cardOverlayWindow";
 import { disableChromiumFeatures } from "./chromiumFeatures";
-import { commandStarter, moveLoginToCommand } from "./commandStarter";
+import { commandStarter, letViewAgentGo, moveLoginToCommand } from "./commandStarter";
 import { windowFileViews } from "./frames/fileViews";
 import { frameFontFiles } from "./frames/fontFiles";
 import { frameLibPins } from "./frames/frameLibFiles";
@@ -1323,12 +1323,16 @@ export async function startApp(
       // A run is this computer's own first mate: an app that controls one
       // elsewhere has nothing to run with no window.
       if (windowless && !shell.core()) {
-        endRun(1, RUN_WORDS.controls);
+        life.endControls();
         return;
       }
+      // A window that opened as another computer's view beside no command lets the run agent go
+      // that a grant left while it was closed kept in place, so no login starts a run here again.
+      if (!windowless && !besideRun && !shell.core())
+        void letViewAgentGo(starter ?? commandStarter(starterOptions));
       // Only now, this computer's own first mate started on the accepted folder, does Start it here
       // let the job go: a refused launch ends above, and a window that opened as a view of another
-      // computer started nothing here, with the folder's job as it was.
+      // computer started nothing here and let the job go only through `letViewAgentGo` above.
       if (shell.core()) for (const recover of recoveries.splice(0)) recover();
       // The language the captain chose in Settings → Appearance, or the
       // computer's own: the menus, the tray, the dialogs and the crew follow
