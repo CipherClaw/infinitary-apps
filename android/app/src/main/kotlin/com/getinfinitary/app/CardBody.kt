@@ -276,6 +276,9 @@ class CardBody(
             "actions" to JsonArray((if (card.isPast || covering != null) emptyList() else actions).map(::JsonPrimitive)),
             "width" to (card.value["width"]?.takeUnless { it is JsonNull } ?: JsonPrimitive("wide")),
             "keys" to JsonArray(emptyList()),
+            // The WebView at times keeps stale parts of the page's and the body's accessibility trees, which then miss
+            // words on screen; each is rebuilt once as the body first reports drawn (docs/android.md, "Home").
+            "rebuildsAccessibility" to JsonPrimitive(true),
         )
         if (covering == null) {
             val facts = mutableMapOf<String, JsonElement>("actions" to JsonArray(card.actions))
