@@ -173,6 +173,7 @@
   "devicesMountLimitNext": "{device}을(를) 재시작해 오래된 마운트를 정리한 다음 다시 추가하세요.",
   "devicesMoveCheckAddress": "확인",
   "devicesMoveDestinationSsh": "지금은 {computer}에서 SSH를 사용해요. 이동 후에는 그곳의 일등항해사가 작업을 이어받아 SSH 연결이 필요 없어요.",
+  "devicesMoveFirstMateStops": "{computer}에서 {provider}에 로그인하기 전까지 일등항해사는 그곳에서 답할 수 없어요. 옮기기 전에 그곳에서 로그인하세요.",
   "devicesMoveGiveAddress": "다른 주소 입력",
   "devicesMoveGivenAddressReached": "{name}이(가) {address}에서 응답했습니다. 이동 후 기기에서 이 주소를 먼저 시도합니다.",
   "devicesMoveListed": "{computer}에 복사할 일등항해사의 기록 파일 목록을 만드는 중이에요. 지금까지 {count}개를 찾았어요.",

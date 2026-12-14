@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Redémarrez %1$@ pour retirer ses anciens montages, puis ajoutez-le de nouveau.";
 "devicesMoveCheckAddress" = "Vérifier";
 "devicesMoveDestinationSsh" = "%1$@ utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.";
+"devicesMoveFirstMateStops" = "Votre second ne peut pas répondre sur %1$@ tant que vous ne vous connectez pas à %2$@ là-bas : connectez-vous là-bas avant de le déplacer.";
 "devicesMoveGiveAddress" = "Indiquer une autre adresse";
 "devicesMoveGivenAddressReached" = "%2$@ a répondu à l’adresse %1$@. Après le transfert, vos appareils essaieront cette adresse en premier.";
 "devicesMoveListed" = "Liste des fichiers de la fiche de votre second à copier sur %1$@ : %2$@ trouvés pour l’instant.";

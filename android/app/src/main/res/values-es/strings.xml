@@ -1988,6 +1988,7 @@
     <string name="devicesMountLimitNext">Reinicia %1$s para quitar sus montajes antiguos y luego vuelve a agregarla.</string>
     <string name="devicesMoveCheckAddress">Comprobar</string>
     <string name="devicesMoveDestinationSsh">%1$s usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.</string>
+    <string name="devicesMoveFirstMateStops">Tu primer oficial no puede responder en %1$s hasta que inicies sesión en %2$s allí, así que inicia sesión allí antes de moverlo.</string>
     <string name="devicesMoveGiveAddress">Indicar otra dirección</string>
     <string name="devicesMoveGivenAddressReached">%2$s respondió en %1$s. Tus dispositivos probarán primero esta dirección después del traslado.</string>
     <string name="devicesMoveListed">Listando los archivos del registro de tu primer oficial para copiarlos a %1$s: %2$s encontrados hasta ahora.</string>

@@ -179,6 +179,7 @@
   "devicesMountLimitNext": "Reinicie {device} para limpar as montagens antigas e depois adicione-o de novo.",
   "devicesMoveCheckAddress": "Verificar",
   "devicesMoveDestinationSsh": "{computer} usa SSH agora. Depois da mudança, o imediato de lá assume o trabalho dele e não precisa mais de uma conexão SSH com ele.",
+  "devicesMoveFirstMateStops": "Seu imediato não consegue responder em {computer} até você fazer login em {provider} lá, então faça login lá antes de movê-lo.",
   "devicesMoveGiveAddress": "Informar outro endereço",
   "devicesMoveGivenAddressReached": "{name} respondeu em {address}. Após a transferência, seus dispositivos tentarão este endereço primeiro.",
   "devicesMoveListed": "Listando os arquivos do registro do seu imediato para copiar para {computer}: {count} encontrados até agora.",

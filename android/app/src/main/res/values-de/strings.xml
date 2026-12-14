@@ -1916,6 +1916,7 @@
     <string name="devicesMountLimitNext">Starte %1$s neu, damit seine alten Mounts verschwinden, und füg ihn dann noch einmal hinzu.</string>
     <string name="devicesMoveCheckAddress">Prüfen</string>
     <string name="devicesMoveDestinationSsh">%1$s verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.</string>
+    <string name="devicesMoveFirstMateStops">Dein erster Offizier kann auf %1$s erst antworten, wenn du dich dort bei %2$s anmeldest. Melde dich also dort an, bevor du ihn umziehst.</string>
     <string name="devicesMoveGiveAddress">Andere Adresse eingeben</string>
     <string name="devicesMoveGivenAddressReached">%2$s hat unter %1$s geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.</string>
     <string name="devicesMoveListed">Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$s zu kopieren: bisher %2$s gefunden.</string>

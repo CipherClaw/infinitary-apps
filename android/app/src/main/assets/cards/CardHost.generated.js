@@ -59086,6 +59086,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.`;
   }
+  function devicesMoveFirstMateStops(input2) {
+    const computer = input2.computer;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع نائب القبطان الرد على ${computer} حتى تسجّل الدخول إلى ${provider} هناك، لذا سجّل الدخول هناك قبل نقله.`;
+      case "de":
+        return `Dein erster Offizier kann auf ${computer} erst antworten, wenn du dich dort bei ${provider} anmeldest. Melde dich also dort an, bevor du ihn umziehst.`;
+      case "es":
+        return `Tu primer oficial no puede responder en ${computer} hasta que inicies sesión en ${provider} allí, así que inicia sesión allí antes de moverlo.`;
+      case "fr":
+        return `Votre second ne peut pas répondre sur ${computer} tant que vous ne vous connectez pas à ${provider} là-bas : connectez-vous là-bas avant de le déplacer.`;
+      case "ja":
+        return `${computer} で ${provider} にサインインするまで、一等航海士はそこで応答できません。移動する前にそこでサインインしてください。`;
+      case "ko":
+        return `${computer}에서 ${provider}에 로그인하기 전까지 일등항해사는 그곳에서 답할 수 없어요. 옮기기 전에 그곳에서 로그인하세요.`;
+      case "pt-BR":
+        return `Seu imediato não consegue responder em ${computer} até você fazer login em ${provider} lá, então faça login lá antes de movê-lo.`;
+      case "ru":
+        return `Старпом не сможет отвечать на компьютере ${computer}, пока вы не войдёте там в ${provider}, поэтому войдите там до переноса.`;
+      case "vi":
+        return `Thuyền phó của bạn không thể trả lời trên ${computer} cho đến khi bạn đăng nhập ${provider} ở đó, vì vậy hãy đăng nhập ở đó trước khi chuyển.`;
+      case "zh-Hans":
+        return `在你于 ${computer} 上登录 ${provider} 之前，你的大副无法在那里回复，所以请在迁移前先在那里登录。`;
+      case "zh-Hant":
+        return `在你於 ${computer} 上登入 ${provider} 之前，你的大副無法在那裡回覆，所以請在搬移前先在那裡登入。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé çáññöţ áñšŵéŕ öñ ${computer} ûñţîļ ýöû šîĝñ îñ ţö ${provider} ţĥéŕé, šö šîĝñ îñ ţĥéŕé ƀéƒöŕé ýöû ɱöṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate cannot answer on ‬${computer}‮ until you sign in to ‬${provider}‮ there, so sign in there before you move it.‬`;
+    }
+    return `Your first mate cannot answer on ${computer} until you sign in to ${provider} there, so sign in there before you move it.`;
+  }
   function devicesMoveGiveAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -217704,6 +217737,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMountLimitNext,
     devicesMoveCheckAddress,
     devicesMoveDestinationSsh,
+    devicesMoveFirstMateStops,
     devicesMoveGiveAddress,
     devicesMoveGivenAddressReached,
     devicesMoveListed,
@@ -223925,6 +223959,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMountLimitNext": ["device"],
     "devicesMoveCheckAddress": [],
     "devicesMoveDestinationSsh": ["computer"],
+    "devicesMoveFirstMateStops": ["computer", "provider"],
     "devicesMoveGiveAddress": [],
     "devicesMoveGivenAddressReached": ["address", "name"],
     "devicesMoveListed": ["computer", "count"],

@@ -1844,6 +1844,7 @@
     <string name="devicesMountLimitNext">请重启 %1$s 以清除旧的挂载，然后重新添加它。</string>
     <string name="devicesMoveCheckAddress">检查</string>
     <string name="devicesMoveDestinationSsh">%1$s 目前使用 SSH。迁移后，那里的大副会接管它的工作，不再需要到它的 SSH 连接。</string>
+    <string name="devicesMoveFirstMateStops">在你于 %1$s 上登录 %2$s 之前，你的大副无法在那里回复，所以请在迁移前先在那里登录。</string>
     <string name="devicesMoveGiveAddress">输入另一个地址</string>
     <string name="devicesMoveGivenAddressReached">%2$s 已在 %1$s 响应。迁移后，你的设备会先尝试此地址。</string>
     <string name="devicesMoveListed">正在列出你的大副的记录中的文件，以复制到 %1$s：目前已找到 %2$s 个。</string>

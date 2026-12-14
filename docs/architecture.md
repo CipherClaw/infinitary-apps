@@ -907,6 +907,7 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   The card is raised once and revised in place when its words change; revision-only updates do not recreate a card removed by a choice or withdrawal.
   The minus keeps the pause card pending, while a changed class or rung replaces it.
   The pause card also replaces the generic sign-in card a failed turn raised before the proof.
+  A turn that ends clean takes that generic sign-in card down too, since the seat was served: it stays only while a reply under it waits.
   Whenever the seat's account serves, any pause card up - one a previous run left too - is taken down.
 - **Nothing is attempted while paused.**
   The drain returns at admission before any prompt; a failed seat turn releases its rows through the honest retry (`releaseAfterProviderFailure`, never before a spent allowance's reset) instead of spending attempts; a cut-off turn that pauses the seat parks the captain's live words and every steer it took in on the inbox as theirs; a cut-off the account does not hold (a spent allowance with no known reset) pauses nothing, so it is an ordinary failure with its card, its words - live and steered - waiting through the honest retry like any failed turn's, never invisible and retried.

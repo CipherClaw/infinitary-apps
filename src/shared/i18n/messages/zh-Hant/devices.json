@@ -173,6 +173,7 @@
   "devicesMountLimitNext": "請將 {device} 重新開機以清除舊的掛載，然後重新加入它。",
   "devicesMoveCheckAddress": "檢查",
   "devicesMoveDestinationSsh": "{computer} 目前使用 SSH。移動後，那裡的大副會接手它的工作，不再需要連到它的 SSH 連線。",
+  "devicesMoveFirstMateStops": "在你於 {computer} 上登入 {provider} 之前，你的大副無法在那裡回覆，所以請在搬移前先在那裡登入。",
   "devicesMoveGiveAddress": "輸入另一個位址",
   "devicesMoveGivenAddressReached": "{name} 已在 {address} 回應。移轉後，你的裝置會先嘗試此位址。",
   "devicesMoveListed": "正在列出你的大副的紀錄中的檔案，以複製到 {computer}：目前已找到 {count} 個。",

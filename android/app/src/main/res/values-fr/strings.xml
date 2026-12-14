@@ -1988,6 +1988,7 @@
     <string name="devicesMountLimitNext">Redémarrez %1$s pour retirer ses anciens montages, puis ajoutez-le de nouveau.</string>
     <string name="devicesMoveCheckAddress">Vérifier</string>
     <string name="devicesMoveDestinationSsh">%1$s utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.</string>
+    <string name="devicesMoveFirstMateStops">Votre second ne peut pas répondre sur %1$s tant que vous ne vous connectez pas à %2$s là-bas : connectez-vous là-bas avant de le déplacer.</string>
     <string name="devicesMoveGiveAddress">Indiquer une autre adresse</string>
     <string name="devicesMoveGivenAddressReached">%2$s a répondu à l’adresse %1$s. Après le transfert, vos appareils essaieront cette adresse en premier.</string>
     <string name="devicesMoveListed">Liste des fichiers de la fiche de votre second à copier sur %1$s : %2$s trouvés pour l’instant.</string>

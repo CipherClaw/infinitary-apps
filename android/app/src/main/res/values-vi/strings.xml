@@ -1844,6 +1844,7 @@
     <string name="devicesMountLimitNext">Hãy khởi động lại %1$s để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.</string>
     <string name="devicesMoveCheckAddress">Kiểm tra</string>
     <string name="devicesMoveDestinationSsh">Hiện %1$s dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.</string>
+    <string name="devicesMoveFirstMateStops">Thuyền phó của bạn không thể trả lời trên %1$s cho đến khi bạn đăng nhập %2$s ở đó, vì vậy hãy đăng nhập ở đó trước khi chuyển.</string>
     <string name="devicesMoveGiveAddress">Nhập địa chỉ khác</string>
     <string name="devicesMoveGivenAddressReached">%2$s đã phản hồi tại %1$s. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.</string>
     <string name="devicesMoveListed">Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$s: đến giờ đã tìm thấy %2$s.</string>

@@ -1844,6 +1844,7 @@
     <string name="devicesMountLimitNext">%1$s を再起動して古いマウントを片付けてから、もう一度追加してください。</string>
     <string name="devicesMoveCheckAddress">確認</string>
     <string name="devicesMoveDestinationSsh">現在、%1$s は SSH を使用しています。移動後は、そこで動く一等航海士がその作業を引き継ぎ、SSH 接続は不要になります。</string>
+    <string name="devicesMoveFirstMateStops">%1$s で %2$s にサインインするまで、一等航海士はそこで応答できません。移動する前にそこでサインインしてください。</string>
     <string name="devicesMoveGiveAddress">別のアドレスを入力</string>
     <string name="devicesMoveGivenAddressReached">%2$s が %1$s で応答しました。移動後、デバイスはこのアドレスを最初に試します。</string>
     <string name="devicesMoveListed">%1$s へコピーするため、一等航海士の記録のファイルを一覧にしています。これまでに %2$s 件見つかりました。</string>

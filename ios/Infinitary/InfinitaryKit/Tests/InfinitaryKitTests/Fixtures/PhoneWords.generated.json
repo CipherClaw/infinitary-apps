@@ -1700,6 +1700,7 @@
   {"said":{"m":"devicesMountLimitNext","a":{"device":"‹device›"}},"words":"Restart ‹device› to clear its old mounts, then add it again."},
   {"said":{"m":"devicesMoveCheckAddress"},"words":"Check"},
   {"said":{"m":"devicesMoveDestinationSsh","a":{"computer":"‹computer›"}},"words":"‹computer› uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it."},
+  {"said":{"m":"devicesMoveFirstMateStops","a":{"computer":"‹computer›","provider":"‹provider›"}},"words":"Your first mate cannot answer on ‹computer› until you sign in to ‹provider› there, so sign in there before you move it."},
   {"said":{"m":"devicesMoveGiveAddress"},"words":"Give another address"},
   {"said":{"m":"devicesMoveGivenAddressReached","a":{"address":"‹address›","name":"‹name›"}},"words":"‹name› answered at ‹address›. Your devices will try this address first after the move."},
   {"said":{"m":"devicesMoveListed","a":{"computer":"‹computer›","count":"‹count›"}},"words":"Listing the files of your first mate's record to copy to ‹computer›: ‹count› found so far."},

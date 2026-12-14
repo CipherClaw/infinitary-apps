@@ -179,6 +179,7 @@
   "devicesMountLimitNext": "Redémarrez {device} pour retirer ses anciens montages, puis ajoutez-le de nouveau.",
   "devicesMoveCheckAddress": "Vérifier",
   "devicesMoveDestinationSsh": "{computer} utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.",
+  "devicesMoveFirstMateStops": "Votre second ne peut pas répondre sur {computer} tant que vous ne vous connectez pas à {provider} là-bas : connectez-vous là-bas avant de le déplacer.",
   "devicesMoveGiveAddress": "Indiquer une autre adresse",
   "devicesMoveGivenAddressReached": "{name} a répondu à l’adresse {address}. Après le transfert, vos appareils essaieront cette adresse en premier.",
   "devicesMoveListed": "Liste des fichiers de la fiche de votre second à copier sur {computer} : {count} trouvés pour l’instant.",

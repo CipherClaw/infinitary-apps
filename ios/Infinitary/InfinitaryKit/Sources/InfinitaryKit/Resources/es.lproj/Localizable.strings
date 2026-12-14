@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Reinicia %1$@ para quitar sus montajes antiguos y luego vuelve a agregarla.";
 "devicesMoveCheckAddress" = "Comprobar";
 "devicesMoveDestinationSsh" = "%1$@ usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.";
+"devicesMoveFirstMateStops" = "Tu primer oficial no puede responder en %1$@ hasta que inicies sesión en %2$@ allí, así que inicia sesión allí antes de moverlo.";
 "devicesMoveGiveAddress" = "Indicar otra dirección";
 "devicesMoveGivenAddressReached" = "%2$@ respondió en %1$@. Tus dispositivos probarán primero esta dirección después del traslado.";
 "devicesMoveListed" = "Listando los archivos del registro de tu primer oficial para copiarlos a %1$@: %2$@ encontrados hasta ahora.";

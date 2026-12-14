@@ -173,6 +173,7 @@
   "devicesMountLimitNext": "Hãy khởi động lại {device} để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.",
   "devicesMoveCheckAddress": "Kiểm tra",
   "devicesMoveDestinationSsh": "Hiện {computer} dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.",
+  "devicesMoveFirstMateStops": "Thuyền phó của bạn không thể trả lời trên {computer} cho đến khi bạn đăng nhập {provider} ở đó, vì vậy hãy đăng nhập ở đó trước khi chuyển.",
   "devicesMoveGiveAddress": "Nhập địa chỉ khác",
   "devicesMoveGivenAddressReached": "{name} đã phản hồi tại {address}. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.",
   "devicesMoveListed": "Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang {computer}: đến giờ đã tìm thấy {count}.",

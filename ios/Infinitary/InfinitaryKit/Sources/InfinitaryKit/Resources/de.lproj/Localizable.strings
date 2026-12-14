@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Starte %1$@ neu, damit seine alten Mounts verschwinden, und füg ihn dann noch einmal hinzu.";
 "devicesMoveCheckAddress" = "Prüfen";
 "devicesMoveDestinationSsh" = "%1$@ verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.";
+"devicesMoveFirstMateStops" = "Dein erster Offizier kann auf %1$@ erst antworten, wenn du dich dort bei %2$@ anmeldest. Melde dich also dort an, bevor du ihn umziehst.";
 "devicesMoveGiveAddress" = "Andere Adresse eingeben";
 "devicesMoveGivenAddressReached" = "%2$@ hat unter %1$@ geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.";
 "devicesMoveListed" = "Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$@ zu kopieren: bisher %2$@ gefunden.";

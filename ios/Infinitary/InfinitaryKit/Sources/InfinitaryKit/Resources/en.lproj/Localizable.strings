@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Restart %1$@ to clear its old mounts, then add it again.";
 "devicesMoveCheckAddress" = "Check";
 "devicesMoveDestinationSsh" = "%1$@ uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.";
+"devicesMoveFirstMateStops" = "Your first mate cannot answer on %1$@ until you sign in to %2$@ there, so sign in there before you move it.";
 "devicesMoveGiveAddress" = "Give another address";
 "devicesMoveGivenAddressReached" = "%2$@ answered at %1$@. Your devices will try this address first after the move.";
 "devicesMoveListed" = "Listing the files of your first mate's record to copy to %1$@: %2$@ found so far.";

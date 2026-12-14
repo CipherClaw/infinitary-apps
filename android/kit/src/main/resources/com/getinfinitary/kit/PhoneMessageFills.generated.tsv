@@ -1696,6 +1696,7 @@ devicesMountLimit	device
 devicesMountLimitNext	device	
 devicesMoveCheckAddress		
 devicesMoveDestinationSsh	computer	
+devicesMoveFirstMateStops	computer,provider	
 devicesMoveGiveAddress		
 devicesMoveGivenAddressReached	address,name	
 devicesMoveListed	computer,count	

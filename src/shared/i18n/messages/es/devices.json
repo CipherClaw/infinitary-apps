@@ -179,6 +179,7 @@
   "devicesMountLimitNext": "Reinicia {device} para quitar sus montajes antiguos y luego vuelve a agregarla.",
   "devicesMoveCheckAddress": "Comprobar",
   "devicesMoveDestinationSsh": "{computer} usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.",
+  "devicesMoveFirstMateStops": "Tu primer oficial no puede responder en {computer} hasta que inicies sesión en {provider} allí, así que inicia sesión allí antes de moverlo.",
   "devicesMoveGiveAddress": "Indicar otra dirección",
   "devicesMoveGivenAddressReached": "{name} respondió en {address}. Tus dispositivos probarán primero esta dirección después del traslado.",
   "devicesMoveListed": "Listando los archivos del registro de tu primer oficial para copiarlos a {computer}: {count} encontrados hasta ahora.",

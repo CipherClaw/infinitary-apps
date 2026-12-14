@@ -2060,6 +2060,7 @@
     <string name="devicesMountLimitNext">Перезагрузите компьютер %1$s, чтобы убрать старые монтирования, а затем добавьте его снова.</string>
     <string name="devicesMoveCheckAddress">Проверить</string>
     <string name="devicesMoveDestinationSsh">Сейчас %1$s использует SSH. После переноса старпом там берёт его работу на себя, и SSH-соединение с ним больше не нужно.</string>
+    <string name="devicesMoveFirstMateStops">Старпом не сможет отвечать на компьютере %1$s, пока вы не войдёте там в %2$s, поэтому войдите там до переноса.</string>
     <string name="devicesMoveGiveAddress">Указать другой адрес</string>
     <string name="devicesMoveGivenAddressReached">Компьютер %2$s ответил по адресу %1$s. После переноса ваши устройства сначала попробуют этот адрес.</string>
     <string name="devicesMoveListed">Составляется список файлов журнала вашего старпома для копирования на компьютер %1$s: пока найдено %2$s.</string>

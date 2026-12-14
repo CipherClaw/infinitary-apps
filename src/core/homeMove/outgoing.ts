@@ -45,6 +45,7 @@ import {
   type ReachDial,
   type ReachResult,
 } from "./reach";
+import { signInsLine } from "./signInsLine";
 import { type FreeBytes, freeAt, spaceShort } from "./space";
 import { MoveSteps } from "./steps";
 import { HOME_MOVE_WORDS } from "./words";
@@ -174,6 +175,8 @@ export type OutgoingHost = {
   providers: () => { id: string; name: string }[];
   forges: () => { host: string; name: string }[];
   signInsThere?: (deviceId: string) => Promise<Record<"providers" | "forges", string[]> | null>;
+  /** The provider of the model the first mate runs on, or null while it has not chosen one. */
+  firstMateProvider?: () => string | null;
   /** The computers that reach this home only through its own SSH connection. */
   sshComputers: () => { id: string; name: string }[];
   secretsKept: () => boolean;
@@ -463,14 +466,8 @@ export class OutgoingHomeMove {
       gaps.push({ id: "tasks", level: "notes", text: words.tasksMoveFirst(moving.length, name) });
     if (facts.ownRecord)
       gaps.push({ id: "own-record", level: "notes", text: words.ownRecord(name) });
-    // Nothing here is copied; the first mate arriving there takes over the sign-ins it holds.
-    const there = await this.host.signInsThere?.(deviceId).catch(() => null);
-    const signIns = [
-      ...this.host.providers().filter((p) => !there?.providers.includes(p.id)),
-      ...this.host.forges().filter((f) => !there?.forges.includes(f.host)),
-    ].map((held) => held.name);
-    if (signIns.length)
-      gaps.push({ id: "sign-ins", level: "notes", text: words.signInAgain(name, signIns) });
+    const signIns = await signInsLine(this.host, deviceId, name);
+    gaps.push(...signIns.gaps);
     for (const computer of this.host.sshComputers())
       gaps.push({
         id: `ssh-${computer.id}`.slice(0, 64),
@@ -542,6 +539,7 @@ export class OutgoingHomeMove {
       left: facts.leftBytes ?? 0,
       ...(canGiveAddress ? { canGiveAddress: true } : {}),
       ...(addressCheck ? { addressCheck } : {}),
+      ...(signIns.missing ? { missing: signIns.missing } : {}),
     };
   }
 

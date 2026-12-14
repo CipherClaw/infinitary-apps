@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Hãy khởi động lại %1$@ để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.";
 "devicesMoveCheckAddress" = "Kiểm tra";
 "devicesMoveDestinationSsh" = "Hiện %1$@ dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.";
+"devicesMoveFirstMateStops" = "Thuyền phó của bạn không thể trả lời trên %1$@ cho đến khi bạn đăng nhập %2$@ ở đó, vì vậy hãy đăng nhập ở đó trước khi chuyển.";
 "devicesMoveGiveAddress" = "Nhập địa chỉ khác";
 "devicesMoveGivenAddressReached" = "%2$@ đã phản hồi tại %1$@. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.";
 "devicesMoveListed" = "Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$@: đến giờ đã tìm thấy %2$@.";

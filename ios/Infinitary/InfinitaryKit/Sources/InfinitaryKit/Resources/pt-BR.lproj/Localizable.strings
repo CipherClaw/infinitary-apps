@@ -1625,6 +1625,7 @@
 "devicesMountLimitNext" = "Reinicie %1$@ para limpar as montagens antigas e depois adicione-o de novo.";
 "devicesMoveCheckAddress" = "Verificar";
 "devicesMoveDestinationSsh" = "%1$@ usa SSH agora. Depois da mudança, o imediato de lá assume o trabalho dele e não precisa mais de uma conexão SSH com ele.";
+"devicesMoveFirstMateStops" = "Seu imediato não consegue responder em %1$@ até você fazer login em %2$@ lá, então faça login lá antes de movê-lo.";
 "devicesMoveGiveAddress" = "Informar outro endereço";
 "devicesMoveGivenAddressReached" = "%2$@ respondeu em %1$@. Após a transferência, seus dispositivos tentarão este endereço primeiro.";
 "devicesMoveListed" = "Listando os arquivos do registro do seu imediato para copiar para %1$@: %2$@ encontrados até agora.";

@@ -2204,6 +2204,7 @@
     <string name="devicesMountLimitNext">أعد تشغيل %1$s لإزالة نقاط الربط القديمة، ثم أضِفه مرة أخرى.</string>
     <string name="devicesMoveCheckAddress">تحقّق</string>
     <string name="devicesMoveDestinationSsh">يستخدم %1$s اتصال SSH الآن. بعد النقل، يتولى نائب القبطان هناك عمله ولا يحتاج إلى اتصال SSH به.</string>
+    <string name="devicesMoveFirstMateStops">لا يستطيع نائب القبطان الرد على %1$s حتى تسجّل الدخول إلى %2$s هناك، لذا سجّل الدخول هناك قبل نقله.</string>
     <string name="devicesMoveGiveAddress">إدخال عنوان آخر</string>
     <string name="devicesMoveGivenAddressReached">استجاب %2$s على العنوان %1$s. ستجرّب أجهزتك هذا العنوان أولًا بعد النقل.</string>
     <string name="devicesMoveListed">يجري سرد ملفات سجل نائب القبطان لنسخها إلى %1$s: عُثر على %2$s حتى الآن.</string>

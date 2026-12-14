@@ -1988,6 +1988,7 @@
     <string name="devicesMountLimitNext">Reinicie %1$s para limpar as montagens antigas e depois adicione-o de novo.</string>
     <string name="devicesMoveCheckAddress">Verificar</string>
     <string name="devicesMoveDestinationSsh">%1$s usa SSH agora. Depois da mudança, o imediato de lá assume o trabalho dele e não precisa mais de uma conexão SSH com ele.</string>
+    <string name="devicesMoveFirstMateStops">Seu imediato não consegue responder em %1$s até você fazer login em %2$s lá, então faça login lá antes de movê-lo.</string>
     <string name="devicesMoveGiveAddress">Informar outro endereço</string>
     <string name="devicesMoveGivenAddressReached">%2$s respondeu em %1$s. Após a transferência, seus dispositivos tentarão este endereço primeiro.</string>
     <string name="devicesMoveListed">Listando os arquivos do registro do seu imediato para copiar para %1$s: %2$s encontrados até agora.</string>

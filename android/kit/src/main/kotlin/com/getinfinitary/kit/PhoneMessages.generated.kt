@@ -1702,6 +1702,7 @@ object PhoneMessages {
     fun `devicesMountLimitNext`(`device`: String): String = PhoneWords.format("devicesMountLimitNext", listOf(`device`))
     fun `devicesMoveCheckAddress`(): String = PhoneWords.format("devicesMoveCheckAddress", listOf())
     fun `devicesMoveDestinationSsh`(`computer`: String): String = PhoneWords.format("devicesMoveDestinationSsh", listOf(`computer`))
+    fun `devicesMoveFirstMateStops`(`computer`: String, `provider`: String): String = PhoneWords.format("devicesMoveFirstMateStops", listOf(`computer`, `provider`))
     fun `devicesMoveGiveAddress`(): String = PhoneWords.format("devicesMoveGiveAddress", listOf())
     fun `devicesMoveGivenAddressReached`(`address`: String, `name`: String): String = PhoneWords.format("devicesMoveGivenAddressReached", listOf(`address`, `name`))
     fun `devicesMoveListed`(`computer`: String, `count`: String): String = PhoneWords.format("devicesMoveListed", listOf(`computer`, `count`))

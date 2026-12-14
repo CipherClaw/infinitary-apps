@@ -188,6 +188,7 @@
   "devicesMountLimitNext": "أعد تشغيل {device} لإزالة نقاط الربط القديمة، ثم أضِفه مرة أخرى.",
   "devicesMoveCheckAddress": "تحقّق",
   "devicesMoveDestinationSsh": "يستخدم {computer} اتصال SSH الآن. بعد النقل، يتولى نائب القبطان هناك عمله ولا يحتاج إلى اتصال SSH به.",
+  "devicesMoveFirstMateStops": "لا يستطيع نائب القبطان الرد على {computer} حتى تسجّل الدخول إلى {provider} هناك، لذا سجّل الدخول هناك قبل نقله.",
   "devicesMoveGiveAddress": "إدخال عنوان آخر",
   "devicesMoveGivenAddressReached": "استجاب {name} على العنوان {address}. ستجرّب أجهزتك هذا العنوان أولًا بعد النقل.",
   "devicesMoveListed": "يجري سرد ملفات سجل نائب القبطان لنسخها إلى {computer}: عُثر على {count} حتى الآن.",

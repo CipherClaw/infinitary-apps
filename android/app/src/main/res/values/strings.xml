@@ -1916,6 +1916,7 @@
     <string name="devicesMountLimitNext">Restart %1$s to clear its old mounts, then add it again.</string>
     <string name="devicesMoveCheckAddress">Check</string>
     <string name="devicesMoveDestinationSsh">%1$s uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.</string>
+    <string name="devicesMoveFirstMateStops">Your first mate cannot answer on %1$s until you sign in to %2$s there, so sign in there before you move it.</string>
     <string name="devicesMoveGiveAddress">Give another address</string>
     <string name="devicesMoveGivenAddressReached">%2$s answered at %1$s. Your devices will try this address first after the move.</string>
     <string name="devicesMoveListed">Listing the files of your first mate\'s record to copy to %1$s: %2$s found so far.</string>
