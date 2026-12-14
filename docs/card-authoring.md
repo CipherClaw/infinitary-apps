@@ -1227,10 +1227,12 @@ Five sentence habits (contract 4.58, FI3-542): one fact per sentence in at most 
 The design skill's `copy/Vocabulary.prompt.md` ("How a line reads") is their home and says where they came from.
 They are scored by hand on recorded cards (`clear_copy_share`, `docs/replay-harness.md`) and never linted.
 
-A card about a change (INF-2326) says near its start whether people using the project will notice it, or whether it changes only how the project is built, checked or documented.
-`CARD_AUTHORING` carries it to every card author, and the merge card's What changed section asks for that effect first.
-The design skill's `copy/Vocabulary.prompt.md` ("A card about a change") is its home.
-It is scored by hand on recorded cards (`change_effect_share`, `docs/replay-harness.md`).
+A card about a change (INF-2326) says near its start whether people using the project will notice it, naming any loss beside any gain, or that it changes only how the project is built, checked or documented.
+A card recommending for or against a change (INF-13270's approved plan) also says in the open, in one or two sentences beside its recommendation, how serious the problem is and which quality it touches, as far as its evidence shows, and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them.
+One recommending against a change also says what the change would put at risk, and another choice it offers gets a sentence only for a cost beyond leaving things as they are.
+`CARD_AUTHORING` carries both to every card author, and the merge card's What changed section asks for that effect first.
+The design skill's `copy/Vocabulary.prompt.md` ("A card about a change") is their home.
+They are scored by hand on recorded cards (`change_effect_share` and `change_stakes_share`, `docs/replay-harness.md`).
 
 The first mate and crew choose a card's words themselves, technical terms included: no served rule steers them off a technical name or asks them to explain one (`STRATEGY.md`).
 `CARD_AUTHORING` keeps two word habits that match the app's own controls: file means the backlog and start means now or with its moment, offering both for each proposed task; and a key or a file path sits in mono.
@@ -1290,9 +1292,9 @@ A crewmate's prompt keeps only what every crewmate needs - the question-card fla
   The builder first checks the plan against the current code and asks one specific question on a card only when something the plan relied on changed or a question was left unanswered.
 - The captain's **Approve and build** submits the current values, including unchanged defaults, and authorizes implementation, not merging; the captain's explicit build or ship words do the same, in a reply too, with no second approval.
   Selection, praise, finish/keep, dismissal, script-triggered actions, a preview's own report, settings capture and controls do not; feedback revises the preview.
-- Before a plan card goes up, its planner checks the plan against what the project does now, work merged or under way on the same part (closed tasks included, found by several of the ask's words), and the captain's earlier choices there, in a few searches (INF-7851's approved plan).
-  Every plan card folds the result in a closed part, its first folded part after the questions, whose summary reads "How this fits" in the captain's language, a few lines kept current on each revision: what already exists, each closest related task by key with its state, each earlier choice the plan keeps or changes, or the searches that found nothing (the captain's words on INF-7809's How this fits line: "this should be hidden in an expand").
-  A finding that changes the captain's decision is in the open too: an ask already met leads the card, and a plan that would undo an earlier choice asks about it in its own question, naming the card where it was made.
+- Before a plan card, or any card recommending that a change be started, filed or skipped, goes up, its author checks the change against what the project does now, work merged or under way on the same part (closed tasks included, found by several of the ask's words), and the captain's earlier choices there, in a few searches (INF-7851's approved plan, widened by INF-13270's).
+  Every such card folds the result in a closed part, its first folded part after the questions, whose summary reads "How this fits" in the captain's language, a few lines kept current on each revision: what already exists, each closest related task by key with its state, each earlier choice the change keeps or changes, or the searches that found nothing (the captain's words on INF-7809's How this fits line: "this should be hidden in an expand").
+  A finding that changes the captain's decision is in the open too: an ask already met leads the card, a change that would undo an earlier choice asks about it in its own question, naming the card where it was made, and one that undoes none says so in a few words beside its recommendation.
   No host check reads the part, and the host never judges whether two pieces of work overlap; the plan fit evaluation shows whether a planner follows it (`docs/account-evaluation.md`).
 - A planner never edits product code: on an approval by reply it reports the approval words and current settings with needs_firstmate, and the first mate starts a builder grounded on that answer.
 - The first mate starts the builder without planning again, naming the answer's task as `basis`; the host carries its report, card, thread, choice and latest answers into the brief (`docs/sequences.md`).
