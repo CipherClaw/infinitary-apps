@@ -76748,6 +76748,28 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "tree": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "number"
+                        },
+                        "closed": {
+                          "type": "number"
+                        },
+                        "closedIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "closed",
+                        "closedIds"
+                      ]
                     }
                   },
                   "required": [
@@ -79070,6 +79092,28 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "tree": {
+                "type": "object",
+                "properties": {
+                  "total": {
+                    "type": "number"
+                  },
+                  "closed": {
+                    "type": "number"
+                  },
+                  "closedIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "total",
+                  "closed",
+                  "closedIds"
+                ]
               }
             },
             "required": [
@@ -81296,6 +81340,28 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "tree": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "number"
+                        },
+                        "closed": {
+                          "type": "number"
+                        },
+                        "closedIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "closed",
+                        "closedIds"
+                      ]
                     }
                   },
                   "required": [
@@ -88680,6 +88746,28 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "tree": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "number"
+                    },
+                    "closed": {
+                      "type": "number"
+                    },
+                    "closedIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "closed",
+                    "closedIds"
+                  ]
                 }
               },
               "required": [
@@ -90904,6 +90992,28 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "tree": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "number"
+                    },
+                    "closed": {
+                      "type": "number"
+                    },
+                    "closedIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "closed",
+                    "closedIds"
+                  ]
                 }
               },
               "required": [
@@ -163546,6 +163656,28 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "tree": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "number"
+                        },
+                        "closed": {
+                          "type": "number"
+                        },
+                        "closedIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "closed",
+                        "closedIds"
+                      ]
                     }
                   },
                   "required": [
@@ -165819,6 +165951,28 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "tree": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "number"
+                        },
+                        "closed": {
+                          "type": "number"
+                        },
+                        "closedIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "closed",
+                        "closedIds"
+                      ]
                     }
                   },
                   "required": [

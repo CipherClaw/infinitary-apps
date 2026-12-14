@@ -26,8 +26,18 @@ export type TaskStatus = "open" | "active" | "done" | "dropped";
 /**
  * A parent's parts: how many, how many closed, and the closed ones' ids in
  * the order they closed, oldest first, for the Tasks panel's parts bar.
+ * `tree` counts every task under it at any depth the same way, on a parent
+ * one of whose parts has parts of its own (`TreeCounts`).
  */
-export type PartCounts = { total: number; closed: number; closedIds?: string[] };
+export type PartCounts = {
+  total: number;
+  closed: number;
+  closedIds?: string[];
+  tree?: TreeCounts;
+};
+
+/** Every task under a parent at any depth: how many, how many closed, and the closed ones' ids. */
+export type TreeCounts = { total: number; closed: number; closedIds: string[] };
 export type TaskActivity = "starting" | "running" | "idle" | "interrupted";
 export type TaskClosedReason =
   | "landed"

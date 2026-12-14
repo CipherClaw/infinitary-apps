@@ -5,7 +5,10 @@ import type { TaskView } from "@shared/tasks";
  * Each view's `partsStatus` read from the views of its parts among these
  * (INF-6805's plan, piece 2): a part's own status word is read only once its
  * own parts are settled, so a parent of a parent follows its deepest work.
- * A part the views leave out is not counted. Answers the views whose
+ * A finished part passes up the open work under it in its place (INF-13436's
+ * plan, the captain's answer "the mark reads the same work as the bar"), so
+ * a plan answered with its builds filed under it still lends them to its
+ * parent. A part the views leave out is not counted. Answers the views whose
  * `partsStatus` moved, each a new object; every other view keeps its
  * identity, so a board push carries only the parents that moved.
  */
@@ -30,7 +33,7 @@ export function settlePartsStatus(views: ReadonlyMap<string, TaskView>): Map<str
     if (reading.has(id)) return view;
     reading.add(id);
     const ids = partIds.get(id) ?? [];
-    const parts = ids.map((part) => settle(part));
+    const parts = ids.flatMap((part) => liveUnder(settle(part)));
     const status = ids.length > 0 ? partsStatusOf(view, parts) : undefined;
     let next = view;
     if (view.partsStatus !== status) {
@@ -40,6 +43,13 @@ export function settlePartsStatus(views: ReadonlyMap<string, TaskView>): Map<str
     }
     settled.set(id, next);
     return next;
+  };
+  // An open part reads as itself; a finished one as the open work under it,
+  // through finished parts of its own, each already settled.
+  const liveUnder = (part: TaskView, depth = 0): TaskView[] => {
+    if (part.status !== "done" && part.status !== "dropped") return [part];
+    if (depth >= 64) return [];
+    return (partIds.get(part.id) ?? []).flatMap((id) => liveUnder(settle(id), depth + 1));
   };
   for (const id of views.keys()) settle(id);
   return moved;

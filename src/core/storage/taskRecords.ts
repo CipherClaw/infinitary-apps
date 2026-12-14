@@ -12,6 +12,7 @@ import type {
   TaskRecord,
   TaskRetentionFields,
   TaskStatus,
+  TreeCounts,
 } from "./taskRecordTypes";
 
 export type * from "./taskRecordTypes";
@@ -1409,6 +1410,44 @@ export class TaskStore {
     for (const row of rows) {
       const closedIds = JSON.parse(row.closed_ids) as string[];
       counts.set(row.parent_id, { total: row.total, closed: row.closed, closedIds });
+    }
+    return counts;
+  }
+
+  /**
+   * Every task under each of these parents at any depth, counted as
+   * `childCounts` counts its parts, for a parent one of whose parts has
+   * parts of its own; a parent whose tree is its parts alone is left out.
+   * The walk stops 64 levels down, the hierarchy cap `shownOf` keeps too, so
+   * a loop of parents the graph refused to write cannot run without end.
+   */
+  treeCounts(parentIds: readonly string[]): Map<string, TreeCounts> {
+    const counts = new Map<string, TreeCounts>();
+    if (parentIds.length === 0) return counts;
+    const rows = prepared(
+      this.db,
+      `WITH RECURSIVE under(root, id, status, closed_at, created_at, depth) AS (
+         SELECT parent_id, id, status, closed_at, created_at, 1
+         FROM tasks WHERE parent_id IN (SELECT value FROM json_each(?))
+         UNION ALL
+         SELECT under.root, t.id, t.status, t.closed_at, t.created_at, under.depth + 1
+         FROM tasks t JOIN under ON t.parent_id = under.id
+         WHERE under.depth < 64
+       )
+       SELECT root, COUNT(*) AS total,
+              SUM(status NOT IN ('open', 'active')) AS closed,
+              json_group_array(id ORDER BY closed_at, created_at, id)
+                FILTER (WHERE status NOT IN ('open', 'active')) AS closed_ids
+       FROM under GROUP BY root HAVING MAX(depth) > 1`,
+    ).all(JSON.stringify(parentIds)) as {
+      root: string;
+      total: number;
+      closed: number;
+      closed_ids: string;
+    }[];
+    for (const row of rows) {
+      const closedIds = JSON.parse(row.closed_ids) as string[];
+      counts.set(row.root, { total: row.total, closed: row.closed, closedIds });
     }
     return counts;
   }

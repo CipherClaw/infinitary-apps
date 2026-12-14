@@ -873,6 +873,75 @@ describe("the task protocol (task-system P3)", () => {
     expect(protocol.detail("plan")?.children).toEqual(children);
   });
 
+  // INF-13436's plan, the captain's choice "Count and bar read the whole tree": a task whose
+  // parts have parts counts every task under it, kept current by a write two levels down.
+  it("counts a task's whole tree beside its parts, once a part has parts, and keeps it current", () => {
+    const f = taskProtocolFixture();
+    const unstarted = { status: "queued", startPolicy: "on-request" } as const;
+    seedTask(f.tasks, { id: "axi", title: "Agent tools to commands", ...unstarted });
+    seedTask(f.tasks, { id: "rerun", title: "Rerun the gate", parentId: "axi", ...unstarted });
+    seedTask(f.tasks, { id: "alpha", title: "Alpha builds", parentId: "axi", ...unstarted });
+    const row = (id: string) => f.protocol.board().tasks.find((task) => task.id === id);
+    // Its parts have none of their own: the tree is its parts, and none is sent.
+    expect(row("axi")?.children).toEqual({ total: 2, closed: 0, closedIds: [] });
+    seedTask(f.tasks, { id: "plan", title: "Plan the fixes", parentId: "axi", ...unstarted });
+    seedTask(f.tasks, { id: "built", title: "Built fix", parentId: "plan", ...unstarted });
+    seedTask(f.tasks, { id: "flag", title: "Show the flag", parentId: "plan", ...unstarted });
+    seedTask(f.tasks, { id: "review", title: "Review the flag", parentId: "flag", ...unstarted });
+    f.tick(1_000);
+    f.tasks.close("rerun", { status: "done", reason: "merged", actor: "host" });
+    f.tick(1_000);
+    f.tasks.close("built", { status: "done", reason: "merged", actor: "host" });
+    f.tick(1_000);
+    f.tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
+    expect(row("axi")?.children).toEqual({
+      total: 3,
+      closed: 2,
+      closedIds: ["rerun", "plan"],
+      tree: { total: 6, closed: 3, closedIds: ["rerun", "built", "plan"] },
+    });
+    // A write three levels down reaches the top's tree with no write of the top.
+    f.tick(1_000);
+    f.tasks.close("review", { status: "done", reason: "settled", actor: "host" });
+    expect(row("axi")?.children.tree).toEqual({
+      total: 6,
+      closed: 4,
+      closedIds: ["rerun", "built", "plan", "review"],
+    });
+    expect(f.protocol.board().tasks).toEqual(f.fresh().tasks);
+    f.protocol.dispose();
+    f.db.close();
+  });
+
+  // INF-13436's plan, the captain's answer "the mark reads the same work as the bar": a plan part
+  // closed as answered passes up the open work filed under it.
+  it("reads a backlog parent's status through a finished part, on its row and its record", () => {
+    const f = taskProtocolFixture();
+    const unstarted = { status: "queued", startPolicy: "on-request" } as const;
+    seedTask(f.tasks, { id: "axi", title: "Agent tools to commands", ...unstarted });
+    seedTask(f.tasks, { id: "plan", title: "Plan the fixes", parentId: "axi", ...unstarted });
+    seedTask(f.tasks, { id: "flag", title: "Show the flag", parentId: "plan", ...unstarted });
+    f.tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
+    const row = (id: string) => f.protocol.board().tasks.find((task) => task.id === id);
+    expect(row("axi")?.partsStatus).toBe("backlog");
+    f.cards.push({
+      id: "card-flag",
+      taskId: "flag",
+      author: "crewmate",
+      priority: 1,
+      title: "Which flag?",
+      meta: "",
+      body: "",
+      actions: [{ id: "yes", label: "Yes", default: true }],
+      status: "ready",
+      createdAt: f.clock(),
+    });
+    expect(row("axi")?.partsStatus).toBe("waiting");
+    expect(f.protocol.detail("axi").partsStatus).toBe("waiting");
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   // INF-6805's plan, piece 2, the captain's answer status_word: "Follow its parts: Working while
   // a part works, Waiting on you while a part's card waits".
   it("reads a backlog parent's status from its open parts, following a part's card with no write of the parent", () => {

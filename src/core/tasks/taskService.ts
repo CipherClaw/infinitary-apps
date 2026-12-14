@@ -41,6 +41,7 @@ import type {
   TaskRetentionFields,
   TaskStartPolicy,
   TaskStatus,
+  TreeCounts,
 } from "../storage/taskRecords";
 import {
   REFERENCE_SHAPE_FIELDS,
@@ -685,6 +686,11 @@ export class TaskService {
   /** How many children each of these parents has, and how many of them closed. */
   childCounts(parentIds: readonly string[]): Map<string, PartCounts> {
     return this.writer.store.childCounts(parentIds);
+  }
+
+  /** Every task under each of these parents at any depth, for a parent whose parts have parts. */
+  treeCounts(parentIds: readonly string[]): Map<string, TreeCounts> {
+    return this.writer.store.treeCounts(parentIds);
   }
 
   timeline(id: string): TaskEvent[] {

@@ -229,7 +229,8 @@ export function partsDoTheWork(
  * status_word: parts). Undefined for any other task, for a parent a blocker
  * holds (its blocker leads, as in its sentence), and with no open part.
  * The host sets it as the row's `partsStatus`; each part is read as its own
- * row reads, its own `partsStatus` included.
+ * row reads, its own `partsStatus` included, and a finished part is passed
+ * as the open work under it (`settlePartsStatus`).
  */
 export function partsStatusOf(
   parent: Pick<TaskView, "status" | "children" | "startPolicy" | "program" | "blockedBy" | "flags">,

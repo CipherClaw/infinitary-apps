@@ -63,14 +63,16 @@ export function taskDetailOf(
   const partRows = tasks.graph.children(id);
   // Its status word, and each part's, follows the open work beneath it as
   // its board row's does (INF-6805's plan, piece 2): an open part's own
-  // open parts are read too, down to the deepest, since a closed row's
-  // parts never count.
+  // open parts are read too, down to the deepest, and a finished part's
+  // parts, since it passes up the open work under it (INF-13436's plan).
   const deeper: TaskRecord[] = [];
   const seen = new Set([id, ...partRows.map((part) => part.id)]);
   const reach = [...partRows];
   for (let row = reach.pop(); row; row = reach.pop()) {
-    if (TaskService.isClosed(row)) continue;
-    for (const part of tasks.graph.openChildren(row.id)) {
+    const under = TaskService.isClosed(row)
+      ? tasks.graph.children(row.id)
+      : tasks.graph.openChildren(row.id);
+    for (const part of under) {
       if (seen.has(part.id)) continue;
       seen.add(part.id);
       deeper.push(part);

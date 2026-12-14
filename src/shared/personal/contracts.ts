@@ -289,8 +289,16 @@ export type PanelTaskRow = {
    * state. Absent while it is not pinned, and on an older home.
    */
   pinnedAt?: number;
-  /** Its parts: how many, how many are closed, and the closed ones' ids in the order they closed, oldest first (absent on an older home). */
-  children: { total: number; closed: number; closedIds?: string[] };
+  /**
+   * Its parts: how many, how many are closed, and the closed ones' ids in the order they closed, oldest first (absent on an older home).
+   * `tree` counts every task under it at any depth the same way, on a board row one of whose parts has parts of its own.
+   */
+  children: {
+    total: number;
+    closed: number;
+    closedIds?: string[];
+    tree?: { total: number; closed: number; closedIds: string[] };
+  };
   /** Reachable shown ready decision, null on hidden/working/closed tasks. */
   waitingCardId: string | null;
   /** A saved marked answer waits for the captain’s Done, even after it is read. */
