@@ -801,11 +801,9 @@ export function verbCallTemplate(
   shows: readonly string[] = [],
 ): string {
   const parts = [commandName, verb];
-  const fields = buildFieldDescriptors(parameters);
-  const unknown = shows.filter((name) => !fields.some((field) => field.name === name));
-  if (unknown.length > 0)
-    throw new Error(`${commandName} ${verb} shows fields its tool lacks: ${unknown.join(", ")}`);
-  for (const field of fields) {
+  // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
+  // version of each tool, which may predate the field.
+  for (const field of buildFieldDescriptors(parameters)) {
     const shown = !field.required && shows.includes(field.name);
     if (!field.required && !shown) continue;
     if (shown && field.kind === "json") {
