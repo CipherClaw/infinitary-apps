@@ -2408,6 +2408,9 @@
     <string name="devicesUpdateSavingUntil">إن بقي عمل يعمل عند %1$s، يُوقَف حينها ويُكمل بعد التحديث.</string>
     <string name="devicesUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="devicesWorkCopyGone">لم تعد نسخة Infinitary التي كان عمل %1$s يبدأ منها موجودة، لذا يبدأ عمله الآن من Infinitary المثبّت هناك.</string>
+    <string name="devicesWorkJoinHeldMessage">بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.</string>
+    <string name="devicesWorkJoinHeldNext">أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.</string>
+    <string name="devicesWorkJoinHeldTitle">تعذّر على Infinitary فتح عملك المحفوظ بعد</string>
     <string name="devicesWorkJoined">انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا</string>
     <string name="devicesWorkSavedByNewer">حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة.</string>
     <string name="dialogAdd">إضافة</string>

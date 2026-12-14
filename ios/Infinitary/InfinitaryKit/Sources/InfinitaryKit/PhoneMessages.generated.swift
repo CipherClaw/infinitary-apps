@@ -1885,6 +1885,9 @@ public enum PhoneMessages {
     public static func `devicesUpdateSavingUntil`(`time`: String) -> String { PhoneWords.format("devicesUpdateSavingUntil", [`time`]) }
     public static func `devicesUpdateWaitingFor`(`tasks`: String) -> String { PhoneWords.format("devicesUpdateWaitingFor", [`tasks`]) }
     public static func `devicesWorkCopyGone`(`device`: String) -> String { PhoneWords.format("devicesWorkCopyGone", [`device`]) }
+    public static func `devicesWorkJoinHeldMessage`() -> String { PhoneWords.format("devicesWorkJoinHeldMessage", []) }
+    public static func `devicesWorkJoinHeldNext`() -> String { PhoneWords.format("devicesWorkJoinHeldNext", []) }
+    public static func `devicesWorkJoinHeldTitle`() -> String { PhoneWords.format("devicesWorkJoinHeldTitle", []) }
     public static func `devicesWorkJoined`() -> String { PhoneWords.format("devicesWorkJoined", []) }
     public static func `devicesWorkSavedByNewer`() -> String { PhoneWords.format("devicesWorkSavedByNewer", []) }
     public static func `dialogAdd`() -> String { PhoneWords.format("dialogAdd", []) }
@@ -9423,6 +9426,9 @@ extension PhoneWords {
         "devicesUpdateSavingUntil": ["time"],
         "devicesUpdateWaitingFor": ["tasks"],
         "devicesWorkCopyGone": ["device"],
+        "devicesWorkJoinHeldMessage": [],
+        "devicesWorkJoinHeldNext": [],
+        "devicesWorkJoinHeldTitle": [],
         "devicesWorkJoined": [],
         "devicesWorkSavedByNewer": [],
         "dialogAdd": [],

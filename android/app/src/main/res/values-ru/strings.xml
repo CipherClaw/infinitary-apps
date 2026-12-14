@@ -2258,6 +2258,9 @@
     <string name="devicesUpdateSavingUntil">Если в %1$s работа ещё будет идти, она будет остановлена и продолжится после обновления.</string>
     <string name="devicesUpdateWaitingFor">Ждём, пока задачи %1$s закончат то, что выполняется.</string>
     <string name="devicesWorkCopyGone">На компьютере %1$s больше не было копии Infinitary, с которой начиналась его работа, поэтому теперь работа запускается с установленного там Infinitary.</string>
+    <string name="devicesWorkJoinHeldMessage">Infinitary начал передавать работу этого компьютера вашему старпому и не смог всё вернуть, когда остановился на полпути. Infinitary пробует снова при каждом запуске.</string>
+    <string name="devicesWorkJoinHeldNext">Закройте другие программы, которые используют файлы в папке Infinitary, и снова откройте Infinitary.</string>
+    <string name="devicesWorkJoinHeldTitle">Infinitary пока не удалось открыть вашу сохранённую работу</string>
     <string name="devicesWorkJoined">Работа этого компьютера перешла к вашему старпому: его подписки, входы и задачи теперь принадлежат старпому, а в «Настройки → Устройства» показан один компьютер</string>
     <string name="devicesWorkSavedByNewer">Эту работу сохранил более новый Infinitary, поэтому эта версия оставляет её как есть. Чтобы продолжить, установите здесь эту более новую версию Infinitary.</string>
     <string name="dialogAdd">Добавить</string>

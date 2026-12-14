@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
@@ -129,12 +130,14 @@ export class JoinCutShort extends Error {}
  * start tries that step again.
  */
 export class JoinHeldError extends Error {
-  readonly refusal: DataRefusal = {
-    title: "Infinitary could not open your saved work yet",
-    message:
-      "Infinitary started joining the work service on this computer into your first mate, and could not put everything back after it stopped part way. Infinitary tries again each time it opens.",
-    next: "Close any other program using files in Infinitary's folder, then open Infinitary again.",
-  };
+  /** Read when the window shows it, in the language the app speaks then. */
+  get refusal(): DataRefusal {
+    return {
+      title: m.devicesWorkJoinHeldTitle(),
+      message: m.devicesWorkJoinHeldMessage(),
+      next: m.devicesWorkJoinHeldNext(),
+    };
+  }
   constructor() {
     super("A step of joining this computer's work could not be taken back yet.");
     this.name = "JoinHeldError";
