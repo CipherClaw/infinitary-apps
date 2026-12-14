@@ -3,19 +3,15 @@
  * max-3-word desc of the task"; INF-13224's approved plan, part
  * task-short-title; docs/task-record.md, "A task's short title"). Whoever
  * writes a title writes it - the first mate's spawn, planned task and title
- * edit, a crewmate's follow-up and program - and one past its room is refused
+ * edit, a crewmate's follow-up and program (crewmatePrograms.test.ts) - and one past its room is refused
  * naming the room and its length, with nothing filed or changed. The board
  * and a task's detail carry it. Each case drives the supervisor's intake,
  * the crewmate's own tools or the record's writers, and reads the record.
  */
 
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { SHORT_TITLE_MAX } from "@shared/taskTitle";
 import { describe, expect, it, vi } from "vitest";
 import {
-  bundledRunbooks,
-  type FakeCrewmate,
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
@@ -26,7 +22,6 @@ import { plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { fileFollowupToolFor } from "../pi/crewmateTaskTools";
 import { bindTool } from "../session/tools";
-import { forkChildProcess } from "../sql/forkChildProcess";
 import { TaskProtocol } from "../tasks/taskProtocol";
 import { seedProject } from "../workspace/seedProject";
 import type { CrewmateSpec } from "./crewSession";
@@ -198,57 +193,6 @@ describe("a task's short title", () => {
     });
     const filed = h.tasks.list().find((row) => row.title === "Name the meter's unit in its label");
     expect(filed?.shortTitle).toBe("Meter unit");
-  });
-
-  it("names a crewmate's program, and its parts, whose titles the host makes, carry none", async () => {
-    const sessions = [fakeCrewmate(), fakeCrewmate()];
-    const h = setup(sessions[0] as FakeCrewmate, {
-      crewmates: sessions.slice(1),
-      programProcess: forkChildProcess(
-        fileURLToPath(new URL("../program/programProcess.ts", import.meta.url)),
-      ),
-      runbooks: bundledRunbooks(),
-    });
-    const dir = scratchDir("infinitary-short-title-program-");
-    execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
-    const { repo } = await h.repos.setup({ kind: "adopt", path: dir, name: "meterlab" });
-    await h.supervisor.intake.commission({
-      title: "Cap the meter's results",
-      intent: intentOf("cap what the meter renders; use start_program to do this"),
-      repoId: repo.id,
-    });
-    await vi.waitFor(() => expect(sessions[0]?.promptCalls).toHaveLength(1), {
-      timeout: 20_000,
-      interval: 25,
-    });
-    const refused = await h.specs[0]?.onStartProgram?.({
-      title: "Audit the meter",
-      shortTitle: FOUR_WORDS,
-      goal: "Every defect in the meter is found.",
-      script: 'return await task("Find a defect in the meter.");',
-      bound: 1,
-    });
-    expect(refused).toContain("Nothing was filed. The short title is 4 words");
-    expect(h.tasks.list().some((row) => row.shape?.program)).toBe(false);
-    await h.specs[0]?.onStartProgram?.({
-      title: "Audit the meter",
-      shortTitle: "Meter audit",
-      goal: "Every defect in the meter is found.",
-      script: 'return await task("Find a defect in the meter.");',
-      bound: 1,
-    });
-    const program = h.tasks.list().find((row) => row.shape?.program);
-    expect(program?.shortTitle).toBe("Meter audit");
-    const part = await vi.waitFor(
-      () => {
-        const found = h.tasks.graph.children(program?.id ?? "")[0];
-        if (!found) throw new Error("the program has filed no part yet");
-        return found;
-      },
-      { timeout: 20_000, interval: 25 },
-    );
-    expect(part.shape?.program_part).toBeDefined();
-    expect(part.shortTitle).toBeNull();
   });
 
   it("files a plan part with the short title its plan card declared, and refuses one past its room", async () => {
