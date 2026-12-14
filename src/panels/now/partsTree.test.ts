@@ -74,7 +74,7 @@ describe("a task whose parts have parts (INF-13436)", () => {
   const deep = task({
     id: "deep",
     key: "FI3-24",
-    parentId: "tools",
+    parentId: "alpha",
     status: "active",
     activity: "idle",
     waitingCardId: "card-deep",
@@ -112,8 +112,8 @@ describe("a task whose parts have parts (INF-13436)", () => {
       { state: "done", id: "plan" },
       // Its open parts first, each followed by the open work under it...
       { state: "rest", id: "alpha" },
-      { state: "rest", id: "tools" },
       { state: "waiting", id: "deep" },
+      { state: "rest", id: "tools" },
       // ...then the open work under its finished part.
       { state: "working", id: "templates" },
       { state: "rest", id: "rerun-gate" },

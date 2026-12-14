@@ -79,15 +79,28 @@ export function taskDetailOf(
       reach.push(part);
     }
   }
+  // Of the rows under a finished part, only the open ones and the finished
+  // ones on the way to them are viewed: the rest of its finished history
+  // moves no word.
+  const deeperById = new Map(deeper.map((row) => [row.id, row]));
+  const onTheWay = new Set<string>();
+  for (const row of deeper) {
+    if (TaskService.isClosed(row)) continue;
+    for (let up = deeperById.get(row.parentId ?? ""); up; up = deeperById.get(up.parentId ?? "")) {
+      if (onTheWay.has(up.id)) break;
+      onTheWay.add(up.id);
+    }
+  }
+  const kept = deeper.filter((row) => !TaskService.isClosed(row) || onTheWay.has(row.id));
   for (const each of seen) named.delete(each);
-  const graph = graphFor(options, [record, ...partRows, ...deeper, ...tasks.getMany([...named])]);
+  const graph = graphFor(options, [record, ...partRows, ...kept, ...tasks.getMany([...named])]);
   const own = viewOf(options, record, graph, tiersOf(options, [record]), liveFacts(record));
   const viewsOf = (rows: TaskRecord[]) => {
     const rowTiers = tiersOf(options, rows);
     return rows.map((row) => viewOf(options, row, graph, rowTiers, liveFacts(row)));
   };
   const read = viewsOf(partRows);
-  const under = new Map([own, ...read, ...viewsOf(deeper)].map((each) => [each.id, each] as const));
+  const under = new Map([own, ...read, ...viewsOf(kept)].map((each) => [each.id, each] as const));
   const moved = settlePartsStatus(under);
   const view = moved.get(id) ?? own;
   const parts = read.map((part) => moved.get(part.id) ?? part);
