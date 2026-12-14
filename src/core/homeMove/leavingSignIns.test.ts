@@ -120,7 +120,7 @@ describe("the sign-ins a first mate left on its computer", () => {
     for (const lay of [
       (homeData: string) => writeFileSync(join(homeData, "firstmate.db"), ""),
       (_: string, workDir: string) =>
-        writeJson(join(workDir, HOME_ARRIVING_DIR, ARRIVING_FILE), {}),
+        writeJson(join(workDir, HOME_ARRIVING_DIR, "move-2", ARRIVING_FILE), { steps: [] }),
     ]) {
       const { homeData, workDir, homeKey } = leftWithSignIns();
       lay(homeData, workDir);
@@ -146,6 +146,17 @@ describe("the sign-ins a first mate left on its computer", () => {
     });
 
     expect(taken).toEqual({ kind: "undone", error: "Error: The disk refused a rename." });
+    expect(listing(homeData)).toEqual(before);
+  });
+
+  it("stay where they are when the account list left does not read, and the work still starts", () => {
+    const { homeData, workDir, homeKey } = leftWithSignIns();
+    writeFileSync(join(homeData, "accounts", "registry.json"), "{not json");
+    const before = listing(homeData);
+
+    const taken = takeSignInsLeftHere({ workDir, homeKey, log: quiet });
+
+    expect(taken.kind).toBe("undone");
     expect(listing(homeData)).toEqual(before);
   });
 

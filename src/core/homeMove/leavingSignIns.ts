@@ -2,14 +2,13 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { ownHomePin, writePrivate } from "../devices/identity";
-import { ARRIVING_FILE, HOME_ARRIVING_DIR } from "./arriving";
+import { arriveUnderWay } from "./arriving";
 import { HandOverJournal, handOverStepSchema, undoHandOver } from "./handOverJournal";
 import {
   handOverAccounts,
   handOverForges,
   handOverWebSignIns,
   keptProfiles,
-  readRegistry,
 } from "./handOverSignIns";
 import { MOVED_AWAY_DIR } from "./record";
 
@@ -92,7 +91,6 @@ export function leftRecordFor(homeData: string, homeKey: string): string | null 
 
 /** Whether the main folder still holds a sign-in store or kept profile for the work half to take. */
 function holdsSignIns(homeData: string): boolean {
-  if (readRegistry(join(homeData, "accounts"))?.accounts.length) return true;
   return [
     ...STORES.map((store) => join(homeData, store)),
     ...keptProfiles(homeData).map((name) => join(homeData, name)),
@@ -135,7 +133,7 @@ export function takeSignInsLeftHere(options: TakeSignInsOptions): SignInsLeftTak
   }
   // A first mate lives here, or is arriving: its sign-ins are its own.
   if (existsSync(join(homeData, "firstmate.db"))) return { kind: "none" };
-  if (existsSync(join(workDir, HOME_ARRIVING_DIR, ARRIVING_FILE))) return { kind: "none" };
+  if (arriveUnderWay(workDir)) return { kind: "none" };
   const move = leftRecordFor(homeData, homeKey);
   if (!move || !holdsSignIns(homeData)) return { kind: "none" };
   const aside = join(homeData, MOVED_AWAY_DIR, move, LEFT_HERE_DIR);

@@ -21,9 +21,16 @@ import { scratchDir } from "./scratchDirs";
  * which a move never carries.
  */
 
+// MOVE and writeJson match workTakeoverWorld.ts's, which these unit tests
+// cannot import: it drives real git, which the unit cohort refuses.
 export const MOVE = "move-1";
 
-/** An account row as `AccountVault` writes it (`AccountRecord`). */
+export function writeJson(path: string, value: unknown): void {
+  mkdirSync(join(path, ".."), { recursive: true });
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+/** An account row as `AccountVault` writes it (`AccountRecord`), with no login when none is given. */
 export function accountRow(id: string, providerId: string, login?: string) {
   return {
     id,
@@ -34,11 +41,6 @@ export function accountRow(id: string, providerId: string, login?: string) {
     createdAt: 1,
     ...(login ? { login } : {}),
   };
-}
-
-export function writeJson(path: string, value: unknown): void {
-  mkdirSync(join(path, ".."), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
 /**
@@ -62,18 +64,13 @@ export function leftComputer(cert: string = createKeyIdentity("Home").cert): {
   return { homeData, workDir, homeKey };
 }
 
-/**
- * Every file, link and folder under `root`, with what each holds and its
- * mode, leaving out the hand-over's own journal and the folder an undo
- * keeps what was made again in, which hold none of either side's sign-ins.
- */
-export function listing(root: string, leaveOut: readonly string[] = []): string[] {
+/** Every file, link and folder under `root`, with what each holds and its mode. */
+export function listing(root: string): string[] {
   const lines: string[] = [];
   const walk = (dir: string) => {
     for (const name of readdirSync(dir).sort()) {
       const path = join(dir, name);
       const at = relative(root, path);
-      if (leaveOut.includes(at)) continue;
       const info = lstatSync(path);
       const mode = (info.mode & 0o777).toString(8);
       if (info.isSymbolicLink()) lines.push(`${at} link ${readlinkSync(path)}`);

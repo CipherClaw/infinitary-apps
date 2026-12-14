@@ -203,7 +203,14 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // that run left running (docs/inbox.md, "A turn the app stops under twice").
   const runNote = beginRunNote(dataDir, { log });
   // The sign-ins a first mate that moved away from here left, before any loads (docs/devices.md, "The computer it leaves").
-  takeSignInsLeftHere({ workDir: dataDir, homeKey: joined.grant.homeKey, log });
+  // One that throws is taken back from its journal at the next start; the
+  // work run starts with its own sign-ins meanwhile.
+  try {
+    takeSignInsLeftHere({ workDir: dataDir, homeKey: joined.grant.homeKey, log });
+  } catch (error) {
+    // i18n-exempt: a line of the work log, never shown
+    log(`the sign-ins a first mate left here stay where they are: ${String(error)}`);
+  }
   // With the folder held, an agent or copy a move left behind goes.
   if (options.background)
     void retireStrays(options.background.context).catch((error) =>
