@@ -438,7 +438,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         "pnpm build",
         "pnpm check",
         "pnpm typecheck",
-        tailscalePaths?.run,
+        tailscalePaths?.run?.trim(),
         ...(change
           ? [
               count?.run,
