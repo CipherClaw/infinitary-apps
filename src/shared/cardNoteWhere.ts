@@ -140,7 +140,13 @@ function textNodes(node: Node): Node[] {
 function rowWords(row: Node): string {
   return (row.children ?? [])
     .filter((cell) => tag(cell) === "td" || tag(cell) === "th")
-    .map((cell) => collapse(textNodes(cell).map((node) => node.data ?? "").join("")))
+    .map((cell) =>
+      collapse(
+        textNodes(cell)
+          .map((node) => node.data ?? "")
+          .join(""),
+      ),
+    )
     .filter(Boolean)
     .join(" · ");
 }
