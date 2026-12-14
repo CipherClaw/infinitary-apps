@@ -1,7 +1,17 @@
 import { createHash } from "node:crypto";
-import type { ChangePresentation, ChangePresentationRecord } from "@shared/changePresentation";
+import type {
+  ChangePresentation,
+  ChangePresentationRecord,
+  PresentationPublication,
+} from "@shared/changePresentation";
 import { appTool } from "../axi/appToolWords";
-import { type ForgeChange, presentationLines } from "../forge";
+import {
+  changeTitle,
+  type Forge,
+  type ForgeChange,
+  presentationCommitMessage,
+  presentationLines,
+} from "../forge";
 
 /** Binds a reconciliation to the public reading, including the request and code it describes. */
 export function squashReading(change: ForgeChange, title = change.title): string {
@@ -51,5 +61,47 @@ export function publishedSquash(
     ...(inComment ? { title } : {}),
     ...(squash.subject !== title ? { squashSubject: squash.subject } : {}),
     squashMessage: squash.body,
+  };
+}
+
+/** A refreshed publication keeps its original comparison with the contributor's words. */
+export function observedSquashSource(
+  forge: Forge,
+  story: ChangePresentation,
+  fresh: ForgeChange | null,
+  observed: PresentationPublication | undefined,
+): Pick<PresentationPublication, "observedTitle" | "contributorDescriptionHash"> {
+  return {
+    ...(fresh && (forge.storyInComment || story.version === 1)
+      ? {
+          observedTitle: observed
+            ? (observed.observedTitle ?? (forge.storyInComment ? undefined : observed.title))
+            : changeTitle(forge.kind, fresh),
+        }
+      : {}),
+    ...(fresh?.contributorDescriptionHash
+      ? {
+          contributorDescriptionHash: observed
+            ? observed.contributorDescriptionHash
+            : fresh.contributorDescriptionHash,
+        }
+      : {}),
+  };
+}
+
+/** A batch displays the public title but writes the authored subject and body to Git. */
+export function batchSquash(story: ChangePresentation): {
+  title: string;
+  body: string;
+  squashSubject?: string;
+} {
+  if (!story.squash)
+    throw new Error(
+      "Prepare this older branch story again with its intended squash subject and body before delivery.",
+    );
+  return {
+    title: story.title,
+    ...(story.squash.subject !== story.title ? { squashSubject: story.squash.subject } : {}),
+    body: presentationCommitMessage(story),
   };
 }

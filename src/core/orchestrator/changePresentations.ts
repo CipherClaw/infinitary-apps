@@ -49,7 +49,6 @@ import {
   presentationAround,
   presentationBodyLimit,
   presentationCardBody,
-  presentationCommitMessage,
   presentationContentHash,
   presentationLines,
   presentationMarkdown,
@@ -74,7 +73,7 @@ import { releaseClosedStoryPull } from "./closedStoryPull";
 import type { PublicationOpening } from "./publicationOpening";
 import { sameStoryWords, shownRevision } from "./storyRevisions";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
-import { publishedSquash, squashReading } from "./storySquash";
+import { batchSquash, observedSquashSource, publishedSquash, squashReading } from "./storySquash";
 import { StoryValidation, withKeptEvidence } from "./storyValidation";
 
 export type PresentationLedger = Pick<TaskService, "get"> & {
@@ -712,20 +711,7 @@ export class ChangePresentations {
           ? { refreshOf: kept.refreshOf }
           : {}),
       ...(story.version === 2 || !fresh ? { title } : {}),
-      ...(fresh && (forge.storyInComment || story.version === 1)
-        ? {
-            observedTitle: observed
-              ? (observed.observedTitle ?? (forge.storyInComment ? undefined : observed.title))
-              : changeTitle(forge.kind, fresh),
-          }
-        : {}),
-      ...(fresh?.contributorDescriptionHash
-        ? {
-            contributorDescriptionHash: observed
-              ? observed.contributorDescriptionHash
-              : fresh.contributorDescriptionHash,
-          }
-        : {}),
+      ...observedSquashSource(forge, story, fresh, observed),
       ...(fresh?.number ? { number: fresh.number } : {}),
     };
     this.options.tasks.delivery.updateChangePresentation(
@@ -1089,25 +1075,8 @@ export class ChangePresentations {
     });
   }
 
-  /**
-   * A batch displays the story title but writes the authored commit text.
-   * A legacy story can still be read; only its author can supply the missing words.
-   */
-  batchCommit(
-    taskId: string,
-    branch: string,
-    head: string,
-  ): { title: string; body: string; squashSubject?: string } {
-    const story = this.publishedStory(taskId, branch, head);
-    if (!story.squash)
-      throw new Error(
-        "Prepare this older branch story again with its intended squash subject and body before delivery.",
-      );
-    return {
-      title: story.title,
-      ...(story.squash.subject !== story.title ? { squashSubject: story.squash.subject } : {}),
-      body: presentationCommitMessage(story),
-    };
+  batchCommit(taskId: string, branch: string, head: string) {
+    return batchSquash(this.publishedStory(taskId, branch, head));
   }
 
   /**
