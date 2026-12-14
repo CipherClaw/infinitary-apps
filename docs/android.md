@@ -140,7 +140,13 @@ The minus hears a press its card or the row took that way as its own tap once th
 A change runs on the session's own scope, so a card that leaves at the tap still hears its outcome.
 Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sends the choice with no intent (`PhoneSession.pressInPlace`), so the card stays on the row and the computer redraws it in place, and a refusal shows in the change notice.
 Replies keep their drafts per card, threads show under the card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
-The shown card reads its thread and is marked seen once the computer is in reach, again each time it comes back.
+The shown card reads its thread once the computer is in reach, again each time it comes back.
+A card is read once its body drew while it was shown at rest with the app in front, or once it rests on a phone whose WebView cannot draw a body; a card a press or a swipe passes before it draws was never read.
+A read card's sighting goes once the computer is in reach and counts at once, so the card leaves the new count before the computer's mark comes back; one the computer did not take leaves the card new with no notice and goes again the next time the computer comes back in reach (`PhoneSession.markSeen`), as on the iPhone (`docs/ios.md`, "Changes show at the tap").
+"N new" sits beside the pager, outside the chevrons' centred group so they never move under a finger, and counts the new cards besides the shown one (`PhoneNewWalk`).
+Each press shows the first new card in the stack's order that it has not shown or left, and once it has shown them all it goes away, whether or not their sightings reached the computer, rather than going round again; before it goes, it comes back once to each card it passed before that card read; a card update that arrives later is new to it again.
+The walk starts over, as the row's place does, when Home's row is built again, such as after another tab showed on a compact window.
+When the shown card leaves the row, an unread card comes up first, else the card after it, else the one before it, by the Mac's rule (`PhoneCardDeparture`).
 A card's pictures, project fonts, recordings, sound clips and proof logs come through the pinned connection by their minted names alone, as the iPhone's `CardAssets` reads them (`PhoneCardAssets`); any other address a body asks for loads nothing.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
@@ -465,14 +471,14 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `cards-media` | `testCardMediaAndBody` | Phase 1, pending INF-11839 |
 | `address` | `testJoinByAddress` | `AddressJourney` |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | `PickJourney` |
-| `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1, pending INF-11812, INF-11813 |
-| `cards-top-bar` | `testCardTopBar` | Phase 1, pending INF-11812, INF-11813 |
+| `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1, pending INF-11812 |
+| `cards-top-bar` | `testCardTopBar` | Phase 1, pending INF-11812 |
 | `cards-revised-scroll` | `testRevisedCardScrollsToItsChoices` | `CardsRevisedScrollJourney` |
 | `project-filter` | `testProjectFilter` | `ProjectFilterJourney` |
-| `project-filter-cards` | `testProjectFilterCards` | Phase 1, pending INF-11856, INF-11813 |
+| `project-filter-cards` | `testProjectFilterCards` | Phase 1, pending INF-11856 |
 | `tasks-rest` | `testTasksRestAtWorkingsEnd` | `TasksRestJourney` |
 | `scene-drift` | `testFirstMateStaysWhereDraggedAfterCards` | Phase 1, pending INF-11857 |
-| `cards-new` | `testNewCardsWalk` | Phase 1, pending INF-11812, INF-11813 |
+| `cards-new` | `testNewCardsWalk` | `CardsNewJourney` |
 | `cards-reader` | `testReaderCardUnsafeLine` | `CardsReaderJourney` |
 | `cards-edges` | `testCardRowEdges` | `CardsEdgesJourney` |
 | `cards-swipe` | `testCardsSwipeToDecide` | Phase 3 |

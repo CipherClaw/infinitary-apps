@@ -340,6 +340,11 @@ class PhoneSession(
     private val restorers = mutableMapOf<Int, () -> Unit>()
     private var syncedCards: List<PhoneCard> = emptyList()
     private var syncedThreads: Map<String, JsonElement> = emptyMap()
+    /**
+     * Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399), as the iPhone's
+     * `owedSightings`: without them a card the person read stayed new on the phone.
+     */
+    private val owedSightings = mutableSetOf<PhoneIntent.Kind.Seen>()
     private var welcomes = 0
     private var welcomeSeq = 0
     private var epoch: String? = null
@@ -1060,6 +1065,7 @@ class PhoneSession(
             readDrafts()
             readCrewGrouping()
             handUsage()
+            sendOwedSightings()
             if (resyncOnReach) { resyncOnReach = false; onPanelResync?.invoke() }
             onReached?.invoke()
             serving?.let { address ->
@@ -1402,18 +1408,43 @@ class PhoneSession(
 
     private fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }
 
-    /** The person read this card's current update: N new and the row's marks skip it before the home's own mark returns. */
+    /**
+     * The person read this card's current update: its body drew while it was shown at rest. N new and the row's marks
+     * skip it at once, before the home's own mark returns.
+     */
     fun markSeen(card: PhoneCard) {
         if (_notice.value?.cardId == card.id) _notice.value = null
         val update = card.currentUpdateId ?: return
         val lifecycle = card.lifecycleId ?: return
         if (card.currentUpdateSeen || !canChange) return
-        val kind = PhoneIntent.Kind.Seen(card.id, lifecycle, update)
+        sendSighting(PhoneIntent.Kind.Seen(card.id, lifecycle, update))
+    }
+
+    /** Sends a sighting shown at once; one the computer did not take leaves the card new and is owed until it is back in reach. */
+    private fun sendSighting(kind: PhoneIntent.Kind.Seen) {
         if (ledger.intents.any { it.kind == kind }) return
         scope.launch {
-            runCatching {
-                change(kind, PhoneCardRequest.`seenUpdate`, listOf(JsonPrimitive(card.id), JsonPrimitive(lifecycle), JsonPrimitive(update)))
+            // Checked again where the intent is added, with no suspension between, so a sighting goes once at a time.
+            if (ledger.intents.any { it.kind == kind }) return@launch
+            try {
+                change(kind, PhoneCardRequest.`seenUpdate`, listOf(JsonPrimitive(kind.card), JsonPrimitive(kind.lifecycle), JsonPrimitive(kind.update)))
+                owedSightings -= kind
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Throwable) {
+                owedSightings += kind
             }
+        }
+    }
+
+    /** A sighting owed for an update the card no longer shows, or one the computer has marked since, is let go. */
+    private fun sendOwedSightings() {
+        val owed = owedSightings.toList()
+        owedSightings.clear()
+        for (kind in owed) {
+            val card = syncedCards.firstOrNull { it.id == kind.card } ?: continue
+            if (card.lifecycleId != kind.lifecycle || card.currentUpdateId != kind.update || card.currentUpdateSeen) continue
+            sendSighting(kind)
         }
     }
 
@@ -1503,7 +1534,7 @@ class PhoneSession(
 
     private fun clearContent() {
         wakeReachWaiters()
-        syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear()
+        syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear(); owedSightings.clear()
         syncedBoard = null
         _notice.value = null; unprime()
         _cards.value = emptyList(); _threads.value = emptyMap(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null
