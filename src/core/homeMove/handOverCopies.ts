@@ -84,6 +84,30 @@ async function gitDirOf(project: string): Promise<string> {
 }
 
 /**
+ * Fetches one object of the copy into `ref` of the project folder. It is
+ * fetched from the project's side rather than pushed from the copy: a push
+ * to the folder a clone's remote names also writes that remote's tracking
+ * ref in the clone on some git versions, which no step notes or takes back.
+ * The index's tree is on no ref, so the copy's side is allowed to send any
+ * object; the allowance reaches its upload-pack through git's own -c.
+ */
+async function fetchInto(project: string, copy: string, object: string, ref: string) {
+  await git(project, [
+    "-c",
+    "uploadpack.allowAnySHA1InWant=true",
+    "fetch",
+    "--quiet",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "--no-recurse-submodules",
+    "--no-auto-gc",
+    "--no-auto-maintenance",
+    copy,
+    `${object}:${ref}`,
+  ]);
+}
+
+/**
  * Brings what a copy reaches into the project folder: its branch, created
  * there as it is in the clone, and the objects its index names, which no
  * commit may hold yet. A temporary ref names the index's tree while it is
@@ -112,7 +136,7 @@ async function carryObjects(
         journal.folder(dirname(log));
         journal.made(log);
       }
-      await git(copy, ["push", "--no-verify", "--quiet", project, `${reading.head}:${ref}`]);
+      await fetchInto(project, copy, reading.head, ref);
     }
   }
   // git leaves the temporary refs' folder behind once they go, so it is noted as a folder made.
@@ -124,7 +148,7 @@ async function carryObjects(
   ] as const) {
     const ref = `${temporary}-${name}`;
     if ((await hasRef(project, ref)) !== null) await git(project, ["update-ref", "-d", ref]);
-    await git(copy, ["push", "--no-verify", "--quiet", project, `${object}:${ref}`]);
+    await fetchInto(project, copy, object, ref);
     await git(project, ["update-ref", "-d", ref]);
   }
 }
