@@ -1746,7 +1746,8 @@ A turn running there is cut off, as when that computer restarts.
 
 ### Keeping a copy on a Linux package computer
 
-A joined Linux computer on a system package can update by itself if its user can create a user namespace, FUSE 2 is available, and its systemd user service can run the trial watcher.
+A joined Linux computer on a system package can update by itself if a unit of its user's systemd can create a user namespace, FUSE 2 is available, and its systemd user service can run the trial watcher.
+The copy starts as such a unit, outside the package's AppArmor profile, so Ubuntu 24.04 and later, which refuse it a user namespace unless the person turned that restriction off, keep the package route below.
 Its hello then says `canKeepCopy` (`package-kept-copy`), so this Mac sends its AppImage without asking for administrator rights or a password.
 The worker starts the AppImage from its work folder; if it never reaches this Mac, it goes back to the package.
 Once the copy runs, the Devices row says it runs a copy of Infinitary of its own, and later updates replace that copy.

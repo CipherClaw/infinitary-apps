@@ -128,13 +128,14 @@ With no store the install must add GNOME Keyring alone, with KWallet's store or 
 The no-store case is the check's own container, which the journey then runs on, and each other case runs in a throwaway container of the same image.
 On Ubuntu every case's container keeps apt's package lists, the packages it downloads and its mirror list in one folder of the runner's, so the first case downloads them and a later case downloads only the store it puts there first and what that store needs.
 
-The Ubuntu package depends on `libfuse2t64 | libfuse2` so a joined worker that can create a user namespace can run the AppImage it receives from its home.
+The Ubuntu package depends on `libfuse2t64 | libfuse2` so a joined worker whose user's systemd can create a user namespace can run the AppImage it receives from its home.
 The package remains installed when that worker changes to its own copy (`docs/devices.md`, "Keeping a copy on a Linux package computer").
 
 ## The sandbox
 
 Chromium's sandbox stays on in every package wherever it can start: no package, desktop entry or AppImage names `--no-sandbox` in how it is started, and only a launcher adds it, where the sandbox cannot start.
 On Ubuntu 24.04 and newer, which restrict user namespaces, the Ubuntu package's install script loads electron-builder's AppArmor profile that allows them.
+The profile follows the package's program and every program it starts, never a unit the user's systemd starts, so a joined worker there keeps no AppImage of its own (`docs/devices.md`, "Keeping a copy on a Linux package computer").
 Elsewhere it tests user namespaces as a person, with a uid map (`runuser -u nobody -- unshare -Ur true`), as Chromium makes them; where that fails and no profile loaded, it makes the sandbox helper setuid instead.
 The test runs as a person because a privileged container on a system that restricts user namespaces lets root make one but no other user, while its setuid helper works.
 Fedora, Arch and NixOS allow user namespaces, so the Arch recipe and the Nix package keep the helper an ordinary program.
