@@ -300,6 +300,11 @@
       "why": "lists their manifests"
     },
     {
+      "from": "shared",
+      "to": "runbooks",
+      "why": "lists the batches panel's manifest"
+    },
+    {
       "from": "personal workspace",
       "to": "renderer",
       "why": "the lesson panel draws with the design library"
@@ -373,6 +378,11 @@
       "from": "core",
       "to": "search services you add",
       "why": "sends a crewmate's search query with the person's key while that service is added and allowed"
+    },
+    {
+      "from": "runbooks",
+      "to": "renderer",
+      "why": "the batches panel draws with the design library"
     }
   ]
 }
