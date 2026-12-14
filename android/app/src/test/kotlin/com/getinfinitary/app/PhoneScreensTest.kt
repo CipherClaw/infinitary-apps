@@ -28,7 +28,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.StateRestorationTester
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -47,31 +46,22 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.input.key.Key
-import com.getinfinitary.kit.PhoneKeptMacs
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneConversation
 import com.getinfinitary.kit.PhoneRequest
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.test.core.app.ApplicationProvider
-import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneCardRequest
 import com.getinfinitary.kit.PhoneIntent
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSession
-import com.getinfinitary.kit.PhoneWords
 import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.bool
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
 import com.getinfinitary.kit.whole
-import com.github.takahirom.roborazzi.captureRoboImage
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import com.getinfinitary.kit.PhoneJson
 import com.getinfinitary.kit.PhoneTaskGroup
 import com.getinfinitary.kit.PhoneTaskList
@@ -80,15 +70,11 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
-import org.junit.Rule
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.app.scene.CrewStage
 import com.getinfinitary.app.scene.SceneLevel
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -99,78 +85,17 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLooper
-import java.util.concurrent.TimeUnit
-import java.io.File
 
 /**
- * The Android app's first screens, from INF-10375's ask: joining a computer, and Home's card row with choices shown at
- * the tap. Home reads a stand-in computer holding the iPhone kit's own Home fixture through the real session. A test
- * that names a picture takes it into `build/outputs/roborazzi`; together they cover light and dark, Arabic and 200% text.
+ * Home reads the iPhone kit's Home fixture from a stand-in computer through the real session. The pictures cover light
+ * and dark, Arabic and 200% text, and go into `build/outputs/roborazzi`.
  *
  * Robolectric has no System WebView, so a card's body is not drawn here; the emulator's live run shows it.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
-class PhoneScreensTest {
-    @get:Rule val compose = createComposeRule()
-
-    private val context: Application = ApplicationProvider.getApplicationContext()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private val pictures = File("build/outputs/roborazzi")
-    private val mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio")
-
-    @Before fun words() { PhoneWords.source = ResourceWords(context.resources, context.packageName) }
-
-    @After fun end() = scope.cancel()
-
-    /**
-     * Waits for `condition` while moving the main looper's clock: the session's waits run on Robolectric's paused main
-     * looper, whose clock stands still unless a test moves it.
-     */
-    private fun until(condition: () -> Boolean) = compose.waitUntil(5_000) {
-        ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS)
-        condition()
-    }
-
-    private fun picture(name: String) = compose.onRoot().captureRoboImage(File(pictures, "$name.png").path)
-
-    /**
-     * A session joined to the stand-in, in reach with the fixture's cards once every first read is answered. With
-     * `measures`, the window measures Home only while it holds (`MeasuredWhile`).
-     */
-    private fun inReach(
-        computer: StandInComputer,
-        dark: Boolean = false,
-        cards: JsonElement = StandInComputer.home,
-        appearance: PhoneAppearance? = null,
-        now: () -> Long = { System.nanoTime() / 1_000_000 },
-        scene: ((PhoneSession) -> CrewSceneHost)? = null,
-        changes: List<String> = emptyList(),
-        decoding: CoroutineDispatcher = Dispatchers.Default,
-        restoration: StateRestorationTester? = null,
-        measures: (() -> Boolean)? = null,
-    ): PhoneSession {
-        val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
-        val host = scene?.invoke(session)
-        val workspace = @Composable {
-            PhoneLook(dark = dark, appearance = appearance) {
-                val home = PhoneHome(context, scope, "1.0.0")
-                if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
-            }
-        }
-        val content = @Composable { if (measures == null) workspace() else MeasuredWhile(measures, workspace) }
-        // Home is on screen first: the test's main looper runs the session only while Compose has content to idle.
-        if (restoration == null) compose.setContent(content) else restoration.setContent(content)
-        session.start()
-        until { computer.sent.isNotEmpty() }
-        computer.welcome(seq = 0, catchUp = "reload", changes = changes)
-        // The stand-in answers each first read as it arrives; the reach waits on all of them.
-        until { computer.answer(cards); session.reach.value == PhoneReach.InReach }
-        return session
-    }
-
+class PhoneScreensTest : PhoneScreenFixture() {
     @Test fun joiningOffersTheCameraCodeAndAPastedLink() {
         compose.setContent { PhoneLook(dark = false) { JoinScreen(PhoneHome(context, scope, "1.0.0")) } }
         compose.onNodeWithText(PhoneMessages.`phoneJoinScanTitle`()).assertIsDisplayed()
@@ -599,25 +524,6 @@ class PhoneScreensTest {
         press(window, android.view.KeyEvent.KEYCODE_ENTER)
         compose.waitForIdle()
         compose.onNodeWithTag("record-tab-crewmate").assertIsSelected().assertIsFocused()
-    }
-
-    /**
-     * A hardware key takes a phone out of touch mode, which lets buttons take focus; a window Robolectric builds never
-     * leaves it on a dispatched key, so a test leaves it as the system would.
-     */
-    private fun leaveTouchMode(window: android.view.View) {
-        val attachInfo = android.view.View::class.java.getDeclaredField("mAttachInfo").apply { isAccessible = true }.get(window)
-        attachInfo.javaClass.getDeclaredField("mInTouchMode").apply { isAccessible = true }.setBoolean(attachInfo, false)
-        android.view.ViewTreeObserver::class.java.getDeclaredMethod("dispatchOnTouchModeChanged", Boolean::class.javaPrimitiveType)
-            .apply { isAccessible = true }.invoke(window.viewTreeObserver, false)
-        compose.waitForIdle()
-    }
-
-    /** One hardware key pressed and let go in `window`, the way the system hands it to the focused window. */
-    private fun press(window: android.view.View, code: Int) {
-        for (action in listOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP))
-            window.dispatchKeyEvent(android.view.KeyEvent(action, code))
-        compose.waitForIdle()
     }
 
     /**
@@ -1480,90 +1386,6 @@ class PhoneScreensTest {
         picture("conversation-card-answered")
     }
 
-    @Test fun settingsOffersTheComputerAppearanceAndVersion() {
-        inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
-        compose.onNodeWithTag("settings-button").performClick()
-        compose.onNodeWithTag("settings-sheet").assertIsDisplayed()
-        compose.onNodeWithTag("settings-computer").assertIsDisplayed()
-        compose.onNodeWithTag("settings-version").assertExists()
-        picture("settings")
-        compose.onNodeWithTag("settings-appearance").performClick()
-        compose.onNodeWithTag("phone-theme").assertExists()
-        picture("settings-appearance")
-    }
-
-    /**
-     * docs/android.md, "Google in Settings" and "Updating the computer": Settings names the computer's Google sign-in
-     * under Integrations, General shows the computer's own update, and the line under the message box says what the
-     * update waits on, with Update later.
-     */
-    @Test fun settingsShowsTheComputersGoogleSignInAndItsUpdate() {
-        val computer = StandInComputer(mapOf(
-            PhoneRequest.`integrations`.raw to PhoneJson.parse(
-                """{"integrations":[{"id":"int-google","kind":"google","account":"ada@example.com","health":"ok","client":{"kept":true,"withoutDrive":true}}],"addable":[]}""",
-            ),
-            // The computer's answer, as src/shared/homeUpdate.ts shapes it, while it saves work before the restart.
-            PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(
-                """{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"saving","waitingFor":["Fix the footer"],"stops":{"tasks":["Fix the footer"],"jobs":0},"problem":null}""",
-            ),
-        ))
-        inReach(computer, changes = listOf(PhoneContract.homeUpdate))
-        until { computer.answer(); compose.onAllNodesWithTag("home-update-line").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("home-update-line").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
-        compose.onNodeWithTag("home-update-later").assertIsDisplayed()
-        picture("home-update-line")
-
-        compose.onNodeWithTag("settings-button").performClick()
-        until { computer.answer(); compose.onAllNodesWithText("Google: ada@example.com").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-status"))
-        compose.onNodeWithTag("home-update-status").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
-        picture("settings-integrations-and-update")
-
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-integrations"))
-        compose.onNodeWithTag("settings-integrations").performClick()
-        until { computer.answer(); compose.onAllNodesWithTag("google-account").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasText("ada@example.com", substring = true) and hasTestTag("google-account")).assertIsDisplayed()
-        compose.onNodeWithTag("google-client-state").assertTextEquals("Drive, Docs and Sheets not added")
-        picture("settings-google")
-    }
-
-    /**
-     * INF-13058: Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
-     * General ends with one (docs/ios.md, "Settings"). Android's General ends with Privacy policy too, under the computer's
-     * update; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens the published policy in
-     * the phone's browser.
-     */
-    @Test fun settingsGeneralEndsWithThePrivacyPolicy() {
-        val computer = StandInComputer(mapOf(
-            // The computer's answer, as src/shared/homeUpdate.ts shapes it, while it saves work before the restart.
-            PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(
-                """{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"saving","waitingFor":["Fix the footer"],"stops":{"tasks":["Fix the footer"],"jobs":0},"problem":null}""",
-            ),
-        ))
-        inReach(computer, changes = listOf(PhoneContract.homeUpdate))
-        compose.onNodeWithTag("settings-button").performClick()
-        val later = hasTestTag("home-update-later") and hasAnyAncestor(hasTestTag("settings-sheet"))
-        until { computer.answer(); compose.onAllNodes(later).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("privacy-policy"))
-        val link = compose.onNodeWithTag("privacy-policy").assertIsDisplayed().assertTextEquals("Privacy policy")
-        assertTrue(
-            "Privacy policy sits under the computer's update",
-            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNode(later).fetchSemanticsNode().boundsInRoot.bottom,
-        )
-        picture("settings-privacy-policy")
-
-        val window = org.robolectric.shadows.ShadowDialog.getLatestDialog().window!!.decorView
-        fun focused() = link.fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) == true
-        leaveTouchMode(window)
-        repeat(20) { if (!focused()) press(window, android.view.KeyEvent.KEYCODE_TAB) }
-        link.assertIsFocused()
-        press(window, android.view.KeyEvent.KEYCODE_ENTER)
-        val opened = org.robolectric.Shadows.shadowOf(context).nextStartedActivity
-        assertEquals(android.content.Intent.ACTION_VIEW, opened?.action)
-        // src/shared/sitePages.ts, PRIVACY_POLICY_PAGE.
-        assertEquals("https://getinfinitary.com/privacy/", opened?.dataString)
-    }
-
     /** docs/keyboard.md, "A new feature": Ctrl+2 opens Tasks, Ctrl+1 returns Home, and Ctrl+Enter sends the message box. */
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
     @Test fun theKeyboardMovesBetweenTabsAndSendsTheMessage() {
@@ -1740,17 +1562,6 @@ class PhoneScreensTest {
         picture("conversation-$look")
     }
 
-    /** Settings, then its Appearance page. */
-    private fun pictureSettings(look: String, dark: Boolean = false) {
-        inReach(StandInComputer(), dark = dark, appearance = PhoneAppearance(PreferencesSaved(context)))
-        compose.onNodeWithTag("settings-button").performClick()
-        compose.onNodeWithTag("settings-computer").assertIsDisplayed()
-        picture("settings-$look")
-        compose.onNodeWithTag("settings-appearance").performClick()
-        compose.onNodeWithTag("phone-theme").assertExists()
-        picture("settings-appearance-$look")
-    }
-
     @Test @Config(qualifiers = "+night") fun tasksInDark() = pictureTasksSearchAndRecord("dark", dark = true)
     @Test @Config(qualifiers = "+ar") fun tasksInArabic() = pictureTasksSearchAndRecord("arabic")
     @Test @Config(fontScale = 2.0f) fun tasksAtTwiceTheTextSize() = pictureTasksSearchAndRecord("text-200")
@@ -1766,63 +1577,4 @@ class PhoneScreensTest {
     @Test @Config(fontScale = 2.0f) fun messageBoxAtTwiceTheTextSize() = pictureMessageBoxAndConversation("text-200")
     @Test @Config(qualifiers = WIDE) fun messageBoxOnAWideTablet() = pictureMessageBoxAndConversation("wide")
 
-    /** A second computer kept beside the shown one, as a phone that joined two keeps them. */
-    private val laptop = JoinedMac(listOf("10.0.0.4:47623"), "b".repeat(43), "phone-2", "Laptop")
-
-    private fun keepTwo() = JoinedStore(context.noBackupFilesDir).write(PhoneKeptMacs(mac, listOf(laptop)))
-
-    /** Your computer with two computers kept: the shown one with Leave, the other with its look under way, and Add another. */
-    private fun pictureYourComputer(look: String, dark: Boolean = false) {
-        keepTwo()
-        inReach(StandInComputer(), dark = dark, appearance = PhoneAppearance(PreferencesSaved(context)))
-        compose.onNodeWithTag("settings-button").performClick()
-        compose.onNodeWithTag("settings-computer").performClick()
-        compose.onNodeWithTag("kept-computer").assertIsDisplayed()
-        compose.onNodeWithTag("add-computer").assertIsDisplayed()
-        picture("your-computer-$look")
-    }
-
-    @Test fun yourComputerLight() = pictureYourComputer("light")
-    @Test @Config(qualifiers = "+night") fun yourComputerDark() = pictureYourComputer("dark", dark = true)
-    @Test @Config(fontScale = 2.0f) fun yourComputerAtTwiceTheTextSize() = pictureYourComputer("text-200")
-
-    /** Add another computer: the first screen's ways in under its own title, with Cancel and no sample. */
-    @Test fun addAnotherComputer() {
-        keepTwo()
-        val home = PhoneHome(context, scope, "1.0.0")
-        home.addAnother()
-        compose.setContent { PhoneLook(dark = false) { JoinScreen(home) } }
-        compose.onNodeWithTag("join-cancel").assertIsDisplayed()
-        compose.onNodeWithTag("open-sample").assertDoesNotExist()
-        picture("add-another")
-    }
-
-    @Test @Config(qualifiers = "+night") fun settingsInDark() = pictureSettings("dark", dark = true)
-    @Test @Config(qualifiers = "+ar") fun settingsInArabic() = pictureSettings("arabic")
-    @Test @Config(fontScale = 2.0f) fun settingsAtTwiceTheTextSize() = pictureSettings("text-200")
-    @Test @Config(qualifiers = WIDE) fun settingsOnAWideTablet() = pictureSettings("wide")
-
-    /**
-     * INF-11905: Appearance's Language row names the language the app speaks in that language's own name, as the
-     * iPhone's Language row does, beside its way to Android's language page.
-     */
-    private fun languageRowNames(name: String, look: String) {
-        inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
-        compose.onNodeWithTag("settings-button").performClick()
-        compose.onNodeWithTag("settings-appearance").performClick()
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
-        picture("settings-language-$look")
-        compose.onNodeWithTag("settings-language").assertTextContains(name)
-        compose.onNodeWithTag("settings-language").assertTextContains(PhoneMessages.`phoneSettingsLanguageOpen`())
-    }
-
-    @Test fun languageRowInEnglish() = languageRowNames("English", "english")
-    @Test @Config(qualifiers = "+ar") fun languageRowInArabic() = languageRowNames("العربية", "arabic")
-    @Test @Config(qualifiers = "+ja") fun languageRowInJapanese() = languageRowNames("日本語", "japanese")
-
-    /** A phone language the catalog lacks, such as Swahili, leaves the app speaking English, and the row says so. */
-    @Test @Config(qualifiers = "+sw") fun languageRowForALanguageTheCatalogLacks() = languageRowNames("English", "swahili")
 }
-
-// A tablet held sideways, as the pictures' own Wide look (pictures/PictureVariant.kt) draws it.
-private const val WIDE = "w1280dp-h800dp-xhdpi"
