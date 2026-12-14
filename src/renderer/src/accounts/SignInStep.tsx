@@ -490,8 +490,9 @@ export type EnterpriseChoice = {
  * page, Cancel, and a line that says the app is waiting - or, on a computer
  * that runs work, that it finishes the sign-in itself. A computer with no
  * working browser opener (WSL with no Windows hand-off, #1354) shows the
- * no-browser alert instead of nothing, and the address stays to copy. Copilot adds that GitHub asks to approve a Copilot
- * app, and a new account's row to use GitHub Enterprise instead.
+ * no-browser alert instead of nothing, and the address stays to copy.
+ * Copilot adds that GitHub asks to approve a Copilot app, and a new
+ * account's row to use GitHub Enterprise instead.
  */
 function CodeStep({
   providerId,
