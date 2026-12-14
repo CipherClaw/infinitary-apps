@@ -138,7 +138,7 @@ So each engine refuses such a move before Chrome acts on it, in three ways:
   From then until new input reaches the page, each page's answer (an HTML document, not a download) gets a policy that lets its frames load only the schemes the browser loads itself (`Content-Security-Policy: frame-src`), so the frame written in the page cannot ask again as the page comes back: Chrome 158 refused that second ask by itself, while Chrome 159 lets it ask and shows a new question.
   The engine gives such an answer whole (`Fetch.fulfillRequest`), since Chrome keeps the policies it read from an answer as it came when only its headers change (`Fetch.continueResponse`).
   The blank page and back runs once until new input too, since an ask the policy does not reach would come again each time the page came back, and never on a page that answers a sent form, which going back would send again.
-  So a form's answer whose own markup holds a frame to such an address, or that sends a form to one from a script (`form.submit()`, which no submit event announces), keeps Chrome's question until someone answers it in Chrome's window.
+  So a form's answer whose own markup holds a frame to such an address, or that sends a form to one from a script (`form.submit()`, which no submit event announces), keeps Chrome's question until someone answers it in Chrome's window, which on a Mac goes back to the Dock when a person brings it out ("The person's own browser on a Mac").
   With no app claiming it, Chrome on macOS and Windows asks nothing and the page is left alone; Chrome on Linux hands every such address to xdg-open and asks all the same, so there the page goes to a blank page and back whether or not an app claims it.
 
 A new window or tab to such an address is refused by the core like any other second page ("A second page").
@@ -981,6 +981,22 @@ It uses its installed browser identity and does not suppress its automation indi
   The host sends every command that prepares a page without waiting for its answer, then lets the page run: Chrome answers some only once the page runs, as for a page a form opens with its answer.
 - The page commands both engines share - the outline, input at a point, a list's option, the pictures and the picture stream, the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`).
 - Chrome's protocol has no way to pick a client certificate, so Chrome asks in its own window, where nobody answers.
+
+### The person's own browser on a Mac
+
+On a Mac, the installed engine's Chrome or Edge is the person's own app run from its own bundle, so macOS counts it as that browser running (outside request #1044). macOS sends a running copy of a browser the Dock click on its icon and every link another app opens in it, to the copy that started first, so while the person's own copy is not running, or started after it, the engine's copy gets them. macOS lets no other program change how it counts a running app, so the engine hands each on to the person's own copy instead (`ownBrowser`, `src/main/host/chrome/chromeEngine.ts`):
+
+- A page Chrome opens with no opener and with an address no page of its own asked to open (`fromOutside`), a web or file address, came from another app: it closes without running, the window it came out in goes back to the Dock, and the person's own copy opens the address.
+  A page's own new tab, such as a link it opens with a modifier key, also has no opener, but its page asked first (`Page.frameRequestedNavigation`, `Page.windowOpen`), and Chrome names no address until it runs, so it opens as the browser's second page ("Installed browser engines").
+- A new window Chrome opens with its new tab page and no opener is a Dock click while no window of its is open, as the kept profile's Chrome keeps running with none: it closes, and the person's own copy opens.
+- A window the host put in the Dock that comes out while no page is opening and the host did not bring it out is a Dock click that showed Chrome's last window: it goes back to the Dock, and the person's own copy opens.
+  The engine checks every 300 ms (`DOCK_WATCH_MS`); a page's opening, which brings its window out until the host puts it back, holds the check until 1.5 s after it settles (`OPENING_QUIET_MS`).
+  So a task's window a person brings out of the Dock themselves goes back too; the page stays in the task's Browser tab.
+
+The person's own copy starts as a new instance of its app (`open -n -a`, `ownBrowserArguments` in `src/main/host/chrome/findChrome.ts`); when it is already running it takes the address from that instance through its own profile, and the new instance exits.
+A Dock click within 3 s of anything handed on is the same click's (`HANDED_MS`), so the person's copy opens once.
+The link's own request still reaches its site from the engine's copy before the engine hears of the page, with whatever that context holds for the site, since Chrome loads an address it was sent before it shows the page; the page itself never runs there.
+Windows and Linux send a link to the copy of the person's own profile, never to the engine's, so the engine hands on nothing there.
 
 ### Under the organization's policy
 
