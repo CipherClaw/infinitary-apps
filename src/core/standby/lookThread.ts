@@ -63,7 +63,7 @@ export type SeenFile = [path: string, facts: { size: number; mtimeMs: number } |
  * a thread. Its walk is `recordEntries`'s in `src/core/homeMove/record.ts`
  * with kinds off; `lookThread.test.ts` holds the two to the same files.
  */
-const CORE = String.raw`
+const CORE = `
 function recordLooks(fs, path, places) {
   const skipped = new Set(places.skippedInTask);
   // Each file as last known, stamped with the look that last found it, so a
@@ -234,7 +234,9 @@ export class LookThread {
       this.waiting.clear();
       lost(why);
     };
+    // i18n-exempt: a developer log line.
     this.thread.on("error", (error) => end(`the record's thread failed: ${String(error)}`));
+    // i18n-exempt: a developer log line.
     this.thread.on("exit", (code) => end(`the record's thread ended (${code})`));
   }
 
@@ -242,6 +244,7 @@ export class LookThread {
     order: { kind: "list" | "look"; pages: readonly string[] } | { kind: "bytes" },
     changed?: (paths: string[]) => void,
   ): Promise<{ files?: number; bytes?: number }> {
+    // i18n-exempt: a developer log line.
     if (this.ended) return Promise.reject(new Error("the record's thread has ended"));
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
@@ -271,6 +274,7 @@ export class LookThread {
   close(): void {
     if (this.ended) return;
     this.ended = true;
+    // i18n-exempt: a developer log line.
     for (const waiting of this.waiting.values())
       waiting.reject(new Error("the record's thread was closed"));
     this.waiting.clear();

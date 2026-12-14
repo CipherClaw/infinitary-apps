@@ -144,13 +144,14 @@ describe("the record's thread", () => {
  * database whose changes cross as pages is never found.
  */
 describe("a look's findings, every case of two files", () => {
-  const SECONDS = [1_700_000_000, 1_700_000_100];
+  const EARLIER = 1_700_000_000;
+  const LATER = 1_700_000_100;
   /** A file's states: gone, and three readings that differ by time, by size, or both from the first. */
   const STATES = [
     null,
-    { content: "a", time: SECONDS[0] },
-    { content: "a", time: SECONDS[1] },
-    { content: "ab", time: SECONDS[0] },
+    { content: "a", time: EARLIER },
+    { content: "a", time: LATER },
+    { content: "ab", time: EARLIER },
   ] as const;
   type State = (typeof STATES)[number];
   const facts = (state: State) =>
@@ -161,21 +162,19 @@ describe("a look's findings, every case of two files", () => {
   it("finds exactly the files that differ from what was last known, in all 1,280 cases", () => {
     const { userData, claudeDir } = record();
     const places = recordPlaces(userData, claudeDir);
-    const files = [
-      {
-        path: "crewmates/t1/evidence/run.log",
-        abs: join(userData, "crewmates", "t1", "evidence", "run.log"),
-      },
-      {
-        path: "claude/1/s.jsonl",
-        abs: join(
-          claudeDir,
-          "projects",
-          encodeClaudeProjectDir(join(userData, "firstmate")),
-          "s.jsonl",
-        ),
-      },
-    ];
+    const firstFile = {
+      path: "crewmates/t1/evidence/run.log",
+      abs: join(userData, "crewmates", "t1", "evidence", "run.log"),
+    };
+    const secondFile = {
+      path: "claude/1/s.jsonl",
+      abs: join(
+        claudeDir,
+        "projects",
+        encodeClaudeProjectDir(join(userData, "firstmate")),
+        "s.jsonl",
+      ),
+    };
     const pagesDb = join(userData, "firstmate.db");
     const put = (abs: string, state: State) => {
       if (state === null) rmSync(abs, { force: true });
@@ -193,25 +192,25 @@ describe("a look's findings, every case of two files", () => {
     // The second file never has a sent reading: the rule is per file, and it only checks that one file's case leaves the other's alone.
     for (const first of perFile)
       for (const second of perFile.filter((one) => one.sent === undefined)) {
-        const each = [first, second];
-        each.forEach((one, index) => put(files[index]!.abs, one.listed));
+        const each = [
+          { ...first, file: firstFile },
+          { ...second, file: secondFile },
+        ];
+        for (const one of each) put(one.file.abs, one.listed);
         writeFileSync(pagesDb, "before");
         const looks = recordLooksHere(places);
         looks.list(PAGES);
         const seen: SeenFile[] = [];
-        each.forEach((one, index) => {
-          if (one.sent !== undefined) seen.push([files[index]!.path, facts(one.sent)]);
-        });
+        for (const one of each)
+          if (one.sent !== undefined) seen.push([one.file.path, facts(one.sent)]);
         looks.seen(seen);
-        each.forEach((one, index) => put(files[index]!.abs, one.now));
+        for (const one of each) put(one.file.abs, one.now);
         writeFileSync(pagesDb, "after, longer");
         const expected = each
-          .map((one, index) => ({ one, path: files[index]!.path }))
           .filter(
-            ({ one }) =>
-              !same(facts(one.sent === undefined ? one.listed : one.sent), facts(one.now)),
+            (one) => !same(facts(one.sent === undefined ? one.listed : one.sent), facts(one.now)),
           )
-          .map(({ path }) => path);
+          .map((one) => one.file.path);
         expect(looks.look(PAGES).sort(), JSON.stringify(each)).toEqual(expected.sort());
         cases++;
       }
