@@ -107,7 +107,7 @@ class CardsFormJourney : Journey() {
         device.swipe(up, track.centerY(), up, track.centerY() - 200, 40)
         device.waitForIdle()
         assertTrue("A drag up from the slider left the card unscrolled\n${dump()}", shownColumn()?.let { shownWords(it) } != unscrolled)
-        assertEquals("A drag up from the slider changed cards\n${dump()}", choiceColumn, shownColumn()?.resourceName)
+        assertEquals("A drag up from the slider changed cards\n${dump()}", choiceCard, shownCard()?.resourceName)
         val after = reveal(By.text(Pattern.compile("Chart depth \\d+")), "the slider's depth after a drag up from it").text
         assertEquals("A drag up from the slider set its value\n${dump()}", moved, after)
         // The upward drag and the picks below read the card from its top, where the harbour choices show.
