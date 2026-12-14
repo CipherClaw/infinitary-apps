@@ -117,6 +117,8 @@ const ALL_ON = {
   hooks: {},
   // An unreadable address leaves only the ask approval mode and adds no review rule.
   allowedApprovalModes: [],
+  // An unreadable address allows adding runbooks and panels from nowhere (docs/managed-policy.md, "Install sources").
+  allowedInstallSources: [],
   autoReview: { environment: [], allow: [], soft_deny: [], hard_deny: [] },
   updateChannel: "stable",
   runbooks: {},
