@@ -110,6 +110,15 @@ export type ActionLine = {
     result: unknown,
     before: unknown,
   ) => Record<string, unknown> | null;
+  /**
+   * A `trailOf` line whose act changes one setting of several (an
+   * integration's action, a computer's switch): which one, and its state
+   * before and after, from the value `trailOf` said, so the captain's steps
+   * on it settle as one run and steps on another never join it
+   * (docs/orchestrator-contract.md, "Settled runs"). Absent, each act is a
+   * line of its own.
+   */
+  settlesAs?: (said: Record<string, unknown>) => { target: string; from: unknown; to: unknown };
   /** What the handler's answer tells the first mate beside the value read after, for an act. */
   answers?: (result: unknown) => Record<string, unknown>;
   /**

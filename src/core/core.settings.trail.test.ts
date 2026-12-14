@@ -444,6 +444,69 @@ describe("the trail a change leaves, driven through the core with no Electron in
     await adding;
   }, 20_000);
 
+  // #1325: Settings' Always allow on an MCP server's action wrote "Changed approval for
+  // undefined's undefined", and its Remove wrote "Removed integration undefined". Each
+  // line names the server and the action, and steps on two actions never settle together.
+  it("names the MCP server and action whose approval the captain changed, and the server removed", async () => {
+    const notes = join(scratchDir("catalog-mcp-rule-"), "notes.json");
+    writeFileSync(notes, JSON.stringify({ notes: SAMPLE_NOTES }));
+    const runs = `'${process.execPath}' '${join(process.cwd(), "tests/helpers/mcpStandIn.ts")}' stdio modern '${notes}'`;
+    // Every step lands inside one settle window.
+    const clock = vi.spyOn(core.services.ticker, "now").mockReturnValue(Date.now());
+    const before = new Set(core.services.tasks.list().map((task) => task.id));
+    const operations = () =>
+      core.services.tasks
+        .list()
+        .filter((task) => task.kind === "operation" && !before.has(task.id))
+        // The title is cut to the board's length; the outcome keeps the whole line.
+        .map((task) => task.outcome);
+    const captain = (text: string) =>
+      feedLineFrom({ type: "personalized", actor: "captain", text })?.text;
+    const feed = async () => (await core.dispatch("inf:feed:recent", [])).map((line) => line.text);
+    let id: string | undefined;
+    try {
+      await core.dispatch("inf:integrations:add", [{ name: "Kitchen notes", runs }]);
+      const row = () => {
+        const found = core.services.integrations
+          .view()
+          .integrations.find((entry) => entry.name === "Kitchen notes");
+        if (!found) throw new Error("Missing the Kitchen notes row");
+        return found;
+      };
+      id = row().id;
+      const rule = (action: string, allowed: boolean) =>
+        core.dispatch("inf:integrations:rule", [row().id, action, allowed, row().runsRevision]);
+      await rule("list_notes", true);
+      await rule("add_note", true);
+      expect((await feed()).slice(-3)).toEqual([
+        captain("Added MCP server Kitchen notes"),
+        captain("Changed approval for Kitchen notes's list_notes to Always allowed"),
+        captain("Changed approval for Kitchen notes's add_note to Always allowed"),
+      ]);
+      // add_note back where its run started withdraws its line; list_notes' stays.
+      await rule("add_note", false);
+      expect((await feed()).slice(-2)).toEqual([
+        captain("Added MCP server Kitchen notes"),
+        captain("Changed approval for Kitchen notes's list_notes to Always allowed"),
+      ]);
+      expect(operations()).toEqual([
+        "Added MCP server Kitchen notes",
+        "Changed approval for Kitchen notes's list_notes to Always allowed",
+      ]);
+      await core.dispatch("inf:integrations:remove", [row().id]);
+      id = undefined;
+      expect(operations()).toEqual([
+        "Added MCP server Kitchen notes",
+        "Changed approval for Kitchen notes's list_notes to Always allowed",
+        "Removed integration Kitchen notes",
+      ]);
+      expect((await feed()).at(-1)).toBe(captain("Removed integration Kitchen notes"));
+    } finally {
+      clock.mockRestore();
+      if (id) await core.services.integrations.remove(id);
+    }
+  }, 20_000);
+
   // SCR-523 (INF-1137 friction 10): the captain connected Google and the
   // operation read "undefined sign-in started"; a click names what it signed in to.
   it("names the integration a captain's sign-in click started", async () => {

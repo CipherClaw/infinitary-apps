@@ -353,7 +353,7 @@ export function createCatalogDispatch({
       const trailOf = ACTIONS[name].trailOf;
       if (trailOf) {
         const said = trailOf(args, result, before.get(name));
-        if (said) trail(name, said, actor);
+        if (said) trail(name, said, actor, ACTIONS[name].settlesAs?.(said));
         continue;
       }
       // A window's setter answers its whole value, validated, so a change it
