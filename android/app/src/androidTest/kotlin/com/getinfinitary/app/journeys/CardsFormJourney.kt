@@ -42,6 +42,8 @@ class CardsFormJourney : Journey() {
         // Android's card head scrolls with the card, so the shown card is told by its own column, which keeps its name.
         val choiceColumn = shownColumn()?.resourceName ?: throw AssertionError("The choice has no column of its own\n${dump()}")
         reveal(By.text(BOUNDARY), "the body's boundary words")
+        // Revealing the words can scroll the head, and its minus, off the card.
+        toTop()
 
         // The card's own controls keep Android's 48 dp touch area, as the iPhone's keep 44 points.
         val least = (48 * instrumentation.targetContext.resources.displayMetrics.density).toInt() - 1
@@ -182,19 +184,29 @@ class CardsFormJourney : Journey() {
     }
 
     /**
-     * Finds what matches on the shown card, scrolling the card down and then up until it shows: UiAutomator reads only
-     * what is on the screen.
+     * Finds what matches on the shown card, scrolling the card down and then up until it lies inside the card's column.
+     * A body's nodes report bounds past the column's clip, over the pager and the message box, so a match found there
+     * is still hidden and a press on it lands on whatever is drawn over it.
      */
     private fun reveal(selector: BySelector, why: String, timeout: Long = 2_000): UiObject2 {
-        waitFor(selector, timeout)?.let { return it }
+        waitFor(selector, timeout)
         for (direction in listOf(Direction.DOWN, Direction.UP)) {
             for (step in 0 until 12) {
-                device.findObject(selector)?.let { return it }
+                onCard(selector)?.let { return it }
                 if (!scrollCard(direction)) break
             }
         }
-        return requireVisible(selector, why, 2_000)
+        return onCard(selector) ?: throw AssertionError("Never showed inside the shown card: $why\n${dump()}")
     }
+
+    /** The match lying wholly inside the shown card's column, rather than on a neighbour's edge beside it or under its clip. */
+    private fun onCard(selector: BySelector): UiObject2? = runCatching {
+        val column = shownColumn()?.visibleBounds ?: return null
+        device.findObjects(selector).firstOrNull {
+            val bounds = it.visibleBounds
+            bounds.centerX() in column.left..column.right && bounds.top >= column.top && bounds.bottom <= column.bottom
+        }
+    }.getOrNull()
 
     /**
      * The body's slider, scrolled whole inside the shown card's column first: a body's nodes report bounds past the
