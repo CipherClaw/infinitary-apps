@@ -24,12 +24,12 @@ import org.junit.runner.RunWith
  *
  * Data: a first mate card whose body holds two paragraphs and a list, behind a card shown ahead of it. Completion: the
  * pager moves to the notes card, and words long-pressed there open the note editor from the selection's Annotate; Point
- * at, then a tap on the first paragraph, opens the note editor under it inside the card, whose comment stays in view above
- * the keyboard and queues one note, and Point at is off once it picked; words long-pressed in the second paragraph open
- * it again and it queues as-is; on its side the editor's comment stays in view too; the field counts two notes not sent;
- * one send empties the field's queue, turns the card to its back and gives the computer one captain line holding a
- * paragraph note with its comment and a text note with its range; the thread on the card's back names both notes, and a
- * press on one turns the card to its face and brings its paragraph into view.
+ * at, then a tap on the first paragraph, opens the note editor under it inside the card, which stays whole in view above
+ * the keyboard and queues one note with a comment, and Point at is off once it picked; words long-pressed in the second
+ * paragraph open it again and it queues as-is; on its side the editor's comment stays in view too; the field counts two
+ * notes not sent; one send empties the field's queue, turns the card to its back and gives the computer one captain line
+ * holding a paragraph note with its comment and a text note with its range; the thread on the card's back names both
+ * notes, and a press on one turns the card to its face and brings its paragraph into view.
  */
 @RunWith(AndroidJUnit4::class)
 class CardsNotesJourney : Journey() {
@@ -67,8 +67,12 @@ class CardsNotesJourney : Journey() {
         val frame = editor.visibleBounds
         assertTrue("The editor $frame runs past the card $card", card.left <= frame.left && frame.right <= card.right)
         assertTrue("The editor $frame covers its part $paragraph", frame.top >= paragraph.bottom - 1)
+        val heading = editorHeading()?.height() ?: 0
+        assertTrue("The editor opened with no heading in view\n${dump()}", heading > 0)
         comment.click()
         commentAboveKeyboard("note comment under its part")
+        if (!CardNodes.waitUntil(WAIT_MS) { editorHeading()?.height() == heading })
+            fail("The keyboard left the editor's heading ${editorHeading()} cut, $heading px tall when it opened\n${dump()}")
         val said = "Say which check this waits for."
         requireVisible(By.res("note-comment"), "the note's comment field").text = said
         if (!CardNodes.waitUntil(WAIT_MS) { device.findObject(By.res("note-comment"))?.text == said }) fail("The comment never held its words\n${dump()}")
@@ -219,6 +223,12 @@ class CardsNotesJourney : Journey() {
 
     private fun textBounds(words: String): Rect? =
         CardNodes.topmost(instrumentation).firstOrNull { it.label == words && it.visible && !it.bounds.isEmpty }?.bounds
+
+    /**
+     * The open editor's heading as it shows, cut where the card's top cuts it. The emulator's 320 by 640 dp screen has room
+     * for the whole editor above the keyboard, so the card keeps it whole there, as it keeps a reply that types.
+     */
+    private fun editorHeading(): Rect? = device.findObject(By.res("note-editor"))?.findObject(By.textStartsWith("Annotate "))?.visibleBounds
 
     /** The note's comment field stays in view above the keyboard once it has focus, as the iPhone's viewport probe reads. */
     private fun commentAboveKeyboard(where: String) {
