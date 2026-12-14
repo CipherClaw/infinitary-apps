@@ -245,10 +245,17 @@ abstract class SecretsJourney : Journey() {
         return bounds.height() >= MIN_SHOWN && bounds.bottom <= device.displayHeight
     }
 
-    /** Waits until the control holding `node` takes a press; a card's choices wait for its body to be drawn. */
+    /**
+     * Waits until the control `selector` finds takes a press while it shows on the shown card, revealing it again on
+     * each try. A card lays its foot out under the body's 48 dp placeholder until the body draws, and the drawn body then
+     * pushes the foot down, past the fold on a long body such as the three-row Secrets card; UiAutomator finds only what
+     * is on the screen, so a control revealed before that move reads as missing after it.
+     */
     protected fun waitUntilEnabled(selector: BySelector, why: String, timeout: Long = 20_000) {
-        reveal(selector, why)
-        eventually("$why never took a press", timeout) { device.findObject(selector)?.isEnabled == true }
+        eventually("$why never took a press", timeout) {
+            reveal(selector, why)
+            shown(selector)?.isEnabled == true
+        }
     }
 
     /** The words a control shows, its own or its first child's. */
