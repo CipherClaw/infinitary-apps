@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
@@ -35,7 +36,7 @@ import {
 import { deferCoreDisposal } from "../lifecycle";
 import { type ChromeEngine, ChromeUnavailable, createChromeEngine } from "./chrome/chromeEngine";
 import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
-import { findInstalledBrowser } from "./chrome/findChrome";
+import { findInstalledBrowser, ownBrowserArguments } from "./chrome/findChrome";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
 import { systemClipboard } from "./pageClipboard";
 import {
@@ -959,6 +960,27 @@ function installedBrowserPolicy(browser: InstalledBrowser) {
   });
 }
 
+/**
+ * Start the person's own copy of the installed browser on a Mac, with the
+ * link another app sent the app's copy (docs/task-browser.md, "The person's
+ * own browser on a Mac").
+ */
+function openOwnBrowser(executable: string | undefined, url: string | undefined): void {
+  if (!executable) return;
+  try {
+    const child = spawn("/usr/bin/open", ownBrowserArguments(executable, url), {
+      env: hostEnv(),
+      stdio: "ignore",
+    });
+    child.once("error", (error) =>
+      console.warn(`[task-browser] could not open the browser: ${error}`),
+    );
+    child.unref();
+  } catch (error) {
+    console.warn(`[task-browser] could not open the browser: ${String(error)}`);
+  }
+}
+
 /** Each browser's own Chrome still running, stopped as the app quits. */
 const freshEngines = new Set<ChromeEngine>();
 function forget(engine: ChromeEngine): void {
@@ -982,9 +1004,11 @@ function chromeEngine(
   } = {},
 ): ChromeEngine {
   const data = app.getPath("userData");
+  const executable = (): string | undefined =>
+    findInstalledBrowser(browser, hostPlatform(), process.env, homedir());
   const engine = createChromeEngine({
     browser,
-    executable: () => findInstalledBrowser(browser, hostPlatform(), process.env, homedir()),
+    executable,
     platform: hostPlatform(),
     profileDir:
       options.profileDir ??
@@ -1000,6 +1024,9 @@ function chromeEngine(
     clipboard: systemClipboard,
     log: (line) => console.info(line),
     claims: (url) => app.getApplicationNameForProtocol(url) !== "",
+    ...(hostPlatform() === "darwin"
+      ? { ownBrowser: (url) => openOwnBrowser(executable(), url) }
+      : {}),
     ...(options.kept ? { kept: true as const } : {}),
     ...(options.fresh ? { fresh: options.fresh } : {}),
   });
