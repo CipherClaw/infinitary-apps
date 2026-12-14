@@ -200,10 +200,7 @@ class PhoneSession(
      */
     val stripRounds: StateFlow<List<PhoneConversationRound>> = _stripRounds.asStateFlow()
     private val _conversationRevision = MutableStateFlow(0)
-    /**
-     * The iPhone's `conversationRevision`: moves each time the strip reads a newest page unlike the one it held, and on no
-     * other read, so an open Conversation reads its own page again on each move and a card answered meanwhile shows there.
-     */
+    /** The iPhone's `conversationRevision`: moves only when the strip reads a newest page unlike the one it held, so an open Conversation reads again. */
     val conversationRevision: StateFlow<Int> = _conversationRevision.asStateFlow()
     /** The conversation's newest rounds as last read; null before the first read and while the computer cannot answer it. */
     private var stripPage: List<PhoneConversationRound>? = null
@@ -314,8 +311,7 @@ class PhoneSession(
 
     /**
      * A sign-in waits on the browser, which opens over the app and so sends it away: the connection stays while it
-     * waits, so the browser's return reaches the computer, and the away wait starts once it ends (docs/android.md,
-     * "Google in Settings").
+     * waits, so the browser's return reaches the computer, and the away wait starts once it ends (docs/android.md, "Google in Settings").
      */
     var holdsWhileAway = false
         set(value) {
@@ -334,8 +330,7 @@ class PhoneSession(
     private val _homeRestarting = MutableStateFlow(false)
     /**
      * The connection ended just as the computer was about to restart for its update: the line says Restarting, never
-     * Out of reach, and after `PhoneHomeUpdate.RESTART_PATIENCE_MS` says it has not come back. It never claims the update
-     * worked.
+     * Out of reach, and after `PhoneHomeUpdate.RESTART_PATIENCE_MS` says it has not come back. It never claims the update worked.
      */
     val homeRestarting: StateFlow<Boolean> = _homeRestarting.asStateFlow()
     private val _homeNotBack = MutableStateFlow(false)
@@ -1251,8 +1246,7 @@ class PhoneSession(
 
     /**
      * One of the asks a panel's page makes, on a channel the generated list allows. A read waits for the computer to be in
-     * reach and asks again after a reconnect, so a panel out of reach keeps what it last drew; a change is sent once and
-     * never repeated.
+     * reach and asks again after a reconnect, so a panel out of reach keeps what it last drew; a change is sent once and never repeated.
      */
     suspend fun panelAsk(channel: PhonePanelRequest, args: List<JsonElement>): JsonElement {
         if (!_servesPanels.value) throw PhoneError.Unavailable
@@ -1709,8 +1703,7 @@ class PhoneSession(
             try {
                 val page = PhoneConversationPage.read(read(PhoneRequest.`conversation`.raw, listOf(JsonObject(query)))).rounds
                 if (current == generation && PhoneConversation.sentSince(asked, turn) == 0 && focus == conversationFocus) {
-                    if (page != stripPage) { stripPage = page; _conversationRevision.value += 1 }
-                    stripReadAt = turn; stripFocus = focus
+                    if (page != stripPage) { stripPage = page; _conversationRevision.value += 1 }; stripReadAt = turn; stripFocus = focus
                     restrip()
                 }
             } catch (failed: Exception) {
