@@ -1236,6 +1236,23 @@ describe("after a restart", () => {
     expect(home.members()).toEqual(["t-parser", "t-export", "t-legend"]);
   });
 
+  // Intent: INF-7742's goal: after a restart that finds the open batch's pull request closed
+  // unmerged, the app opens exactly one new batch pull request.
+  it("opens one pull request for the next batch when the start, the tick and an approval ask at once over a closed one", async () => {
+    const home = await batchOfTwo();
+    (home.host.pulls.get(31) as StandInPull).state = "closed";
+    await Promise.all([home.restart(), home.batches.sweep(), home.approve(LEGEND)]);
+    // An approval starts its pass without waiting for it; one more pass ends after that one.
+    await home.pass();
+    expect(
+      [...home.host.pulls.values()].map((pull) => ({ number: pull.number, state: pull.state })),
+    ).toEqual([
+      { number: 31, state: "closed" },
+      { number: 32, state: "open" },
+    ]);
+    expect(home.open()).toMatchObject({ number: 32, branch: "infinitary-batch/8be04a67" });
+  });
+
   it("keeps a held batch held without telling the first mate again", async () => {
     const home = await batchOfTwo();
     home.host.report([failed("unit-tests")]);
