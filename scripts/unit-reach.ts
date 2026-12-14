@@ -184,6 +184,13 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/orchestrator/mergeReviews.test.ts",
     ],
   },
+  // The GitLab merge review test reaches the forge barrel through
+  // tests/helpers/prCiHarness.ts, a hub over TWO_HOP_IMPORTER_CAP since its
+  // 26th test importer (changePublication.deliveryMove.test.ts).
+  {
+    owns: (path) => path === "src/core/forge/index.ts",
+    readers: ["tests/gitlabMergeReview.test.ts"],
+  },
   // A placed computer's working copy is published through the delivery that
   // tests/helpers/placedHome.ts builds: an address guard refused its stand-in.
   {
