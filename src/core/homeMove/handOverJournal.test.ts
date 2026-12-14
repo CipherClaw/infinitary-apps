@@ -1,8 +1,22 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, onTestFinished } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { HandOverJournal, undoHandOver } from "./handOverJournal";
+import { HandOverJournal, HandOverStepLog, undoHandOver } from "./handOverJournal";
+
+/** The next append to the step log writes half its line and fails, as on a full disk. */
+const fullDisk = vi.hoisted(() => ({ next: false }));
+vi.mock("node:fs", async (importOriginal) => {
+  const real = await importOriginal<typeof import("node:fs")>();
+  const appendFileSync: typeof real.appendFileSync = (path, data, options) => {
+    if (!fullDisk.next) return real.appendFileSync(path, data, options);
+    fullDisk.next = false;
+    const text = String(data);
+    real.appendFileSync(path, text.slice(0, text.length / 2), options);
+    throw Object.assign(new Error("ENOSPC: no space left on device, write"), { code: "ENOSPC" });
+  };
+  return { ...real, default: { ...real, appendFileSync }, appendFileSync };
+});
 
 /**
  * INF-13042 (INF-13035's approved plan, part 1): the hand-over's undo puts
@@ -72,5 +86,31 @@ describe("the hand-over's undo", () => {
     chmodSync(join(root, "b"), 0o700);
     expect(undoHandOver(journal.steps, join(root, "made-since"), () => {})).toEqual([]);
     expect(readFileSync(join(root, "a", "one.txt"), "utf8")).toBe("first\n");
+  });
+});
+
+describe("a hand-over's step log", () => {
+  it("keeps every step left readable when a write of a step failed part way and the same run's undo marked steps after it", () => {
+    const root = scratchDir("infinitary-hand-over-step-log-");
+    const log = new HandOverStepLog(join(root, "steps.jsonl"));
+    const journal = new HandOverJournal([], log, join(root, "made-since"));
+    mkdirSync(join(root, "a"), { recursive: true });
+    for (const name of ["one", "two", "three"])
+      writeFileSync(join(root, "a", `${name}.txt`), `${name}\n`);
+    journal.rename(join(root, "a", "one.txt"), join(root, "b", "one.txt"));
+    const mark = journal.mark();
+    const kept = [...journal.steps];
+    journal.rename(join(root, "a", "two.txt"), join(root, "b", "two.txt"));
+    fullDisk.next = true;
+    expect(() =>
+      journal.rename(join(root, "a", "three.txt"), join(root, "b", "three.txt")),
+    ).toThrow("ENOSPC");
+    // The piece falls back as a working copy's does, marking what it took back after the failed write.
+    journal.undoSince(mark, (line) => {
+      throw new Error(line);
+    });
+
+    expect(new HandOverStepLog(log.path).read()).toEqual(kept);
+    expect(readFileSync(join(root, "a", "two.txt"), "utf8")).toBe("two\n");
   });
 });

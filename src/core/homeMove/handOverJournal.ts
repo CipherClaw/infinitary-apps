@@ -274,12 +274,7 @@ export class HandOverStepLog {
   /** The steps not yet taken back, in the order they were taken. */
   read(): HandOverStep[] | null {
     if (!existsSync(this.path)) return [];
-    const bytes = readFileSync(this.path);
-    // What follows the last newline is nothing, or an append a crash cut short: it goes from the
-    // file too, so the next line appended starts a line of its own.
-    const whole = bytes.lastIndexOf(0x0a) + 1;
-    if (whole < bytes.length) truncateSync(this.path, whole);
-    const lines = bytes.subarray(0, whole).toString("utf8").split("\n");
+    const lines = this.cutToWholeLines().toString("utf8").split("\n");
     lines.pop();
     const steps: HandOverStep[] = [];
     const undone = new Set<number>();
@@ -306,7 +301,27 @@ export class HandOverStepLog {
   }
 
   private line(value: unknown): void {
-    appendFileSync(this.path, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+    try {
+      appendFileSync(this.path, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+    } catch (caught) {
+      // A full disk can write part of a line before the write fails: the same run's next line,
+      // such as an undo's mark, must not join it.
+      this.cutToWholeLines();
+      throw caught;
+    }
+  }
+
+  /**
+   * Cuts what follows the log's last newline, nothing or an append a crash or
+   * a failed write cut short, so the next line appended starts a line of its
+   * own; answers the whole lines.
+   */
+  private cutToWholeLines(): Buffer {
+    if (!existsSync(this.path)) return Buffer.alloc(0);
+    const bytes = readFileSync(this.path);
+    const whole = bytes.lastIndexOf(0x0a) + 1;
+    if (whole < bytes.length) truncateSync(this.path, whole);
+    return bytes.subarray(0, whole);
   }
 }
 
