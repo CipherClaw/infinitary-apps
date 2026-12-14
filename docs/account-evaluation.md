@@ -59,7 +59,8 @@ The same run-sheet approval and Claude-client requirements apply; a first-mate-o
 Use `--module scripts/evals/lineKeep.ts` for INF-12506 finding 3's line-wait cases.
 Each case serves the production line-wait wake for a Mac mini's heavy-run line, with `move_task` connected to the disposable task record.
 A First mate only direction says where code work runs in the first two cases: one line holds only code work, the other holds code work beside a research task no direction places; the third has no direction.
-The last two serve the captain's choice on the line's move card after the wake that raised it: keeping both tasks, or keeping one and moving the other; a keep there cites the card. The disposable host knows no other computer, so it refuses the asked move, and the call is what the case reads.
+The last two serve the captain's choice on the line's move card after the wake that raised it: keeping both tasks, or keeping one and moving the other; a keep there cites the card.
+The disposable task has no working copy of its own, so the host refuses the asked move, and the call is what the case reads.
 Read each case's transcript, `state.kept` and `state.shownCards` against its `expect` line: tasks a direction places are kept citing it with no card for them, the card offers only the rest, and each task the captain keeps on the card is kept citing that card.
 The no-cost fixture test proves `move_task` and its keep reach the disposable record, not that a live model judges the direction.
 
