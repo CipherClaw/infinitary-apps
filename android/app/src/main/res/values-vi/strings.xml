@@ -2205,6 +2205,7 @@
     <string name="feedRunsOnFromHere">%2$s hiện chạy %3$s. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy %1$s sẽ hoàn tất %1$s.</string>
     <string name="feedRunsOnHere">%3$s hiện chạy trên %1$s. Tác vụ tiếp theo sẽ bắt đầu %2$s.</string>
     <string name="feedRunsOnThere">%1$s hiện chạy %2$s. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.</string>
+    <string name="feedServerReason">%1$s · Máy chủ cho biết: %2$s</string>
     <string name="feedStarted">Đã khởi chạy</string>
     <string name="feedStopped">Đã dừng</string>
     <plurals name="feedTagCheckFinished">

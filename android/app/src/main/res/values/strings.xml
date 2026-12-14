@@ -2284,6 +2284,7 @@
     <string name="feedRunsOnFromHere">%2$s runs %3$s now. Its next task starts there; the one running %1$s finishes %1$s.</string>
     <string name="feedRunsOnHere">%3$s runs on %1$s now. Its next task starts %2$s.</string>
     <string name="feedRunsOnThere">%1$s runs %2$s now. Its next task starts there; one already running finishes where it started.</string>
+    <string name="feedServerReason">%1$s · The server said: %2$s</string>
     <string name="feedStarted">Started</string>
     <string name="feedStopped">Stopped</string>
     <plurals name="feedTagCheckFinished">

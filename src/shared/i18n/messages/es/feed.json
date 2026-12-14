@@ -162,6 +162,7 @@
   "feedRunsOnFromHere": "{name} ahora se ejecuta {where}. Su próxima tarea empieza allí; la que se ejecuta {here} termina {here}.",
   "feedRunsOnHere": "{name} ahora se ejecuta en {computer}. Su próxima tarea empieza {here}.",
   "feedRunsOnThere": "{name} ahora se ejecuta {where}. Su próxima tarea empieza allí; una que ya se esté ejecutando termina donde empezó.",
+  "feedServerReason": "{line} · El servidor dijo: {reason}",
   "feedStarted": "Iniciada",
   "feedStopped": "Detenida",
   "feedTagCheckFinished": {

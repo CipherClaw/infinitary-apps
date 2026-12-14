@@ -70762,6 +70762,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} runs ${where} now. Its next task starts there; one already running finishes where it started.`;
   }
+  function feedServerReason(input2) {
+    const line2 = input2.line;
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${line2} · قال الخادم: ${reason}`;
+      case "de":
+        return `${line2} · Der Server meldete: ${reason}`;
+      case "es":
+        return `${line2} · El servidor dijo: ${reason}`;
+      case "fr":
+        return `${line2} · Le serveur a répondu : ${reason}`;
+      case "ja":
+        return `${line2} · サーバーの説明：${reason}`;
+      case "ko":
+        return `${line2} · 서버 응답: ${reason}`;
+      case "pt-BR":
+        return `${line2} · O servidor disse: ${reason}`;
+      case "ru":
+        return `${line2} · Ответ сервера: ${reason}`;
+      case "vi":
+        return `${line2} · Máy chủ cho biết: ${reason}`;
+      case "zh-Hans":
+        return `${line2} · 服务器说明：${reason}`;
+      case "zh-Hant":
+        return `${line2} · 伺服器說明：${reason}`;
+      case "en-XA":
+        return `[${line2} · Ţĥé šéŕṽéŕ šáîð: ${reason} ~~~~~~~]`;
+      case "ar-XB":
+        return `${line2}‮ · The server said: ‬${reason}`;
+    }
+    return `${line2} · The server said: ${reason}`;
+  }
   function feedStarted() {
     switch (currentLanguage()) {
       case "ar":
@@ -218617,6 +218650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedRunsOnFromHere,
     feedRunsOnHere,
     feedRunsOnThere,
+    feedServerReason,
     feedStarted,
     feedStopped,
     feedTagCheckFinished,
@@ -224856,6 +224890,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedRunsOnFromHere": ["here", "name", "where"],
     "feedRunsOnHere": ["computer", "here", "name"],
     "feedRunsOnThere": ["name", "where"],
+    "feedServerReason": ["line", "reason"],
     "feedStarted": [],
     "feedStopped": [],
     "feedTagCheckFinished": ["count", "project"],
@@ -248269,6 +248304,13 @@ ${startersHtml()}`;
      * from a backend that reports prose only, and on an older side.
      */
     refused: object({ category: string().optional() }).optional(),
+    /**
+     * The server's own reason for a request it refused, as a custom
+     * connection's guarded transport kept it: one cleaned line, cut, never a
+     * secret (docs/custom-api.md, "P1: guarded transport"). It rides beside
+     * `error`, never in it. Absent from every other backend, and on an older side.
+     */
+    serverReason: string().optional(),
     /**
      * A Claude Code policy left the client in neither permission bypass nor
      * auto mode, so a crewmate's commands and edits would each wait for a yes

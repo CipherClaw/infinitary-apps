@@ -154,6 +154,7 @@
   "feedRunsOnFromHere": "{name} hiện chạy {where}. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy {here} sẽ hoàn tất {here}.",
   "feedRunsOnHere": "{name} hiện chạy trên {computer}. Tác vụ tiếp theo sẽ bắt đầu {here}.",
   "feedRunsOnThere": "{name} hiện chạy {where}. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.",
+  "feedServerReason": "{line} · Máy chủ cho biết: {reason}",
   "feedStarted": "Đã khởi chạy",
   "feedStopped": "Đã dừng",
   "feedTagCheckFinished": {

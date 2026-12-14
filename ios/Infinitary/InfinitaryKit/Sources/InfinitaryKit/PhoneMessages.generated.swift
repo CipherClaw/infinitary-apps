@@ -2049,6 +2049,7 @@ public enum PhoneMessages {
     public static func `feedRunsOnFromHere`(`here`: String, `name`: String, `where`: String) -> String { PhoneWords.format("feedRunsOnFromHere", [`here`, `name`, `where`]) }
     public static func `feedRunsOnHere`(`computer`: String, `here`: String, `name`: String) -> String { PhoneWords.format("feedRunsOnHere", [`computer`, `here`, `name`]) }
     public static func `feedRunsOnThere`(`name`: String, `where`: String) -> String { PhoneWords.format("feedRunsOnThere", [`name`, `where`]) }
+    public static func `feedServerReason`(`line`: String, `reason`: String) -> String { PhoneWords.format("feedServerReason", [`line`, `reason`]) }
     public static func `feedStarted`() -> String { PhoneWords.format("feedStarted", []) }
     public static func `feedStopped`() -> String { PhoneWords.format("feedStopped", []) }
     public static func `feedTagCheckFinished`(`count`: Int, `project`: String) -> String { PhoneWords.format("feedTagCheckFinished", [`count`, `project`]) }
@@ -9608,6 +9609,7 @@ extension PhoneWords {
         "feedRunsOnFromHere": ["here", "name", "where"],
         "feedRunsOnHere": ["computer", "here", "name"],
         "feedRunsOnThere": ["name", "where"],
+        "feedServerReason": ["line", "reason"],
         "feedStarted": [],
         "feedStopped": [],
         "feedTagCheckFinished": ["count", "project"],

@@ -2043,6 +2043,7 @@ feedRunsOnAutomatic	name
 feedRunsOnFromHere	here,name,where	
 feedRunsOnHere	computer,here,name	
 feedRunsOnThere	name,where	
+feedServerReason	line,reason	
 feedStarted		
 feedStopped		
 feedTagCheckFinished	count,project	count

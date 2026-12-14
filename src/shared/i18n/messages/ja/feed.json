@@ -154,6 +154,7 @@
   "feedRunsOnFromHere": "{name} は今後{where}実行されます。次のタスクはそちらで開始し、現在{here}実行中のタスクは{here}完了します。",
   "feedRunsOnHere": "{name} は今後 {computer} で実行されます。次のタスクは{here}開始します。",
   "feedRunsOnThere": "{name} は今後{where}実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。",
+  "feedServerReason": "{line} · サーバーの説明：{reason}",
   "feedStarted": "開始",
   "feedStopped": "停止",
   "feedTagCheckFinished": {

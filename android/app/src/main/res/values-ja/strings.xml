@@ -2205,6 +2205,7 @@
     <string name="feedRunsOnFromHere">%2$s は今後%3$s実行されます。次のタスクはそちらで開始し、現在%1$s実行中のタスクは%1$s完了します。</string>
     <string name="feedRunsOnHere">%3$s は今後 %1$s で実行されます。次のタスクは%2$s開始します。</string>
     <string name="feedRunsOnThere">%1$s は今後%2$s実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。</string>
+    <string name="feedServerReason">%1$s · サーバーの説明：%2$s</string>
     <string name="feedStarted">開始</string>
     <string name="feedStopped">停止</string>
     <plurals name="feedTagCheckFinished">

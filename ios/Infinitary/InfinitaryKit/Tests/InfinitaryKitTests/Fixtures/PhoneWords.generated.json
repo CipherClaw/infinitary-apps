@@ -2068,6 +2068,7 @@
   {"said":{"m":"feedRunsOnFromHere","a":{"here":"‹here›","name":"‹name›","where":"‹where›"}},"words":"‹name› runs ‹where› now. Its next task starts there; the one running ‹here› finishes ‹here›."},
   {"said":{"m":"feedRunsOnHere","a":{"computer":"‹computer›","here":"‹here›","name":"‹name›"}},"words":"‹name› runs on ‹computer› now. Its next task starts ‹here›."},
   {"said":{"m":"feedRunsOnThere","a":{"name":"‹name›","where":"‹where›"}},"words":"‹name› runs ‹where› now. Its next task starts there; one already running finishes where it started."},
+  {"said":{"m":"feedServerReason","a":{"line":"‹line›","reason":"‹reason›"}},"words":"‹line› · The server said: ‹reason›"},
   {"said":{"m":"feedStarted"},"words":"Started"},
   {"said":{"m":"feedStopped"},"words":"Stopped"},
   {"said":{"m":"feedTagCheckFinished","a":{"count":0,"project":"‹project›"}},"words":"‹project›: checked 0 tasks for tags."},

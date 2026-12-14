@@ -1965,6 +1965,7 @@
 "feedRunsOnFromHere" = "%2$@ hiện chạy %3$@. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy %1$@ sẽ hoàn tất %1$@.";
 "feedRunsOnHere" = "%3$@ hiện chạy trên %1$@. Tác vụ tiếp theo sẽ bắt đầu %2$@.";
 "feedRunsOnThere" = "%1$@ hiện chạy %2$@. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.";
+"feedServerReason" = "%1$@ · Máy chủ cho biết: %2$@";
 "feedStarted" = "Đã khởi chạy";
 "feedStopped" = "Đã dừng";
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";

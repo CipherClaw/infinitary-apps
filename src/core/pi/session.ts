@@ -65,6 +65,7 @@ import { claimStagingFolder } from "../session/stagingFolders";
 import { createWebSearchTool, runCodexSearch, servesCodexSearch } from "./codexSearch";
 import { PI_CONTROL_PROFILE } from "./controlProfile";
 import { speedRuntime } from "./crewSpeed";
+import { withoutCompactedThinking } from "./customCompactedThinking";
 import { customCompaction } from "./customCompaction";
 import { customPictureContext } from "./customPictureContext";
 import { piCardWriter, type WireEffort, wireEffort } from "./piCardWriter";
@@ -496,7 +497,9 @@ class PiRollingSession implements ModelSession {
         typedWordsBlocks(
           await convert.call(
             agent,
-            isCustomApiProvider(session.model?.provider ?? "") ? pictures(messages) : messages,
+            isCustomApiProvider(session.model?.provider ?? "")
+              ? withoutCompactedThinking(pictures(messages), session.model, session.thinkingLevel)
+              : messages,
           ),
         );
     }

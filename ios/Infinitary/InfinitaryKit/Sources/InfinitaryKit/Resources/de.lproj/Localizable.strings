@@ -1965,6 +1965,7 @@
 "feedRunsOnFromHere" = "%2$@ läuft jetzt %3$@. Seine nächste Aufgabe startet dort; die %1$@ laufende endet %1$@.";
 "feedRunsOnHere" = "%3$@ läuft jetzt auf %1$@. Seine nächste Aufgabe startet %2$@.";
 "feedRunsOnThere" = "%1$@ läuft jetzt %2$@. Seine nächste Aufgabe startet dort; eine bereits laufende endet dort, wo sie begonnen hat.";
+"feedServerReason" = "%1$@ · Der Server meldete: %2$@";
 "feedStarted" = "Gestartet";
 "feedStopped" = "Gestoppt";
 "feedUndelivered" = "Nachricht nicht zugestellt: %1$@";
