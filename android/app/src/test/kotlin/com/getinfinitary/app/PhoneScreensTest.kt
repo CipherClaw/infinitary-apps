@@ -933,6 +933,7 @@ class PhoneScreensTest {
         until { compose.onAllNodesWithText(position(2, of = 2)).fetchSemanticsNodes().isNotEmpty() }
         val (chart, buoys, tide) = StandInComputer.home.list
         measures = false
+        compose.waitForIdle()
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(chart, JsonObject(tide.jsonObject - "minimized"), buoys)))
         until { computer.answer(); session.cards.value.map { it.id to it.minimized } == listOf("c-chart" to false, "c-tide" to false, "c-buoys" to false) }
         session.show("c-tide")

@@ -111,7 +111,9 @@ class TurnToShownTest {
             when (c.order) {
                 Order.Together -> Snapshot.withMutableSnapshot { row = c.after; shown = ask }
                 Order.TogetherMeasuredLate -> {
-                    Snapshot.withMutableSnapshot { measures = false; row = c.after; shown = ask }
+                    measures = false
+                    compose.waitForIdle()
+                    Snapshot.withMutableSnapshot { row = c.after; shown = ask }
                     compose.waitForIdle()
                     measures = true
                 }
@@ -129,7 +131,8 @@ class TurnToShownTest {
 /**
  * Measures and places `content` only while `measures` holds, as a window that has not measured since it came back does
  * not. The content is measured as it is placed, so while it is held nothing measures it unless it asks for a measure of
- * its own, as a scroll does.
+ * its own, as a scroll does. The hold starts a frame before the change it holds back: a pass measures every node waiting
+ * for a measure before it places any, so content that changes in the frame the hold starts is still measured.
  */
 @Composable
 internal fun MeasuredWhile(measures: () -> Boolean, content: @Composable () -> Unit) = Layout(content) { measurables, constraints ->
