@@ -3,7 +3,7 @@ import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from
 
 /**
  * GitHub's events (docs/integrations.md, "GitHub's events"): a workflow
- * run that fails, and one that finishes, in one repository, read on the
+ * run that fails, one that finishes, and one that succeeds, in one repository, read on the
  * app's tick through the captain's GitHub sign-in. Each item is one run by
  * its id, with the run's typed facts in its summary; what to do about it is
  * the rule's own words, never this file's.
@@ -11,6 +11,7 @@ import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from
 
 export const WORKFLOW_RUN_FAILED = "workflow_run_failed";
 export const WORKFLOW_RUN_FINISHED = "workflow_run_finished";
+export const WORKFLOW_RUN_SUCCEEDED = "workflow_run_succeeded";
 
 const FILTERS = [
   { name: "repository", label: "Repository (owner/name)", required: true },
@@ -32,6 +33,14 @@ export const GITHUB_RUN_EVENTS: readonly IntegrationEventSpec[] = [
     label: "A workflow run finishes",
     description:
       "A GitHub Actions run in the repository ends, whatever its conclusion: told once per run. Filter by workflow (its name, its file such as build.yml, or the file without .yml) and branch. The summary carries the run's id, workflow, branch, event, attempt, version and conclusion, each failed job with its failed step, the newest passing run of that workflow on that branch when this one did not pass, and the run's page. Runs from a fork are left out.",
+    every: 2,
+    filters: FILTERS,
+  },
+  {
+    name: WORKFLOW_RUN_SUCCEEDED,
+    label: "A workflow run succeeds",
+    description:
+      "A GitHub Actions run in the repository ends with the conclusion success: told once per run; a run that ends any other way is never told. Filter by workflow (its name, its file such as build.yml, or the file without .yml) and branch. The summary carries the run's id, workflow, branch, event, attempt, version and conclusion, and the run's page. Runs from a fork are left out.",
     every: 2,
     filters: FILTERS,
   },
@@ -188,9 +197,13 @@ export async function lookForRuns(
       run.head_repository.full_name !== run.repository.full_name;
     if (fork || !workflowMatches(run, workflow) || (branch && run.head_branch !== branch)) continue;
     const ended = run.status === "completed";
-    if (event === WORKFLOW_RUN_FINISHED) {
+    if (event === WORKFLOW_RUN_FINISHED || event === WORKFLOW_RUN_SUCCEEDED) {
       if (!ended) {
         going.push(run.created_at);
+        continue;
+      }
+      if (event === WORKFLOW_RUN_SUCCEEDED) {
+        if (run.conclusion === "success") items.push(await told(read, base, run, [], ended));
         continue;
       }
       const jobs = run.conclusion === "success" ? [] : await failedJobs(read, base, run.id);
