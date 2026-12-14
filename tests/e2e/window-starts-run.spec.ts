@@ -872,9 +872,24 @@ test("a computer added by its address while closed lets the run's Start at login
     // Section: this computer's own first mate, in the command its window started, starts at login.
     const own = await launchApp({ userDataDir, homeDir, env });
     opened.push(own);
+    // The window draws before the command it started welcomes it (docs/run.md, "Drawn before
+    // the first welcome"), and General reads Start at login once, when it opens: a read before
+    // the welcome is refused as out of reach and leaves the switch disabled.
+    await expect
+      .poll(
+        () =>
+          own.page.evaluate(() =>
+            window.infinitary.presence.get().then(
+              () => true,
+              () => false,
+            ),
+          ),
+        { timeout: 60_000 },
+      )
+      .toBe(true);
     await openGeneral(own);
     const login = settingRow(own.page, "start-at-login").getByRole("switch");
-    await expect(login).toBeEnabled({ timeout: 60_000 });
+    await expect(login).toBeEnabled();
     await focusOn(login);
     await pressKey(login, "Space");
     await expect(login).toHaveAttribute("aria-checked", "true");
