@@ -141,7 +141,7 @@ class CardFieldTest {
                 val scene = remember { CrewSceneHost(context, session) }
                 DisposableEffect(scene) { onDispose { scene.release() } }
                 val cards by session.cards.collectAsState()
-                HomeStage(session, cards, remember { mutableStateMapOf() }, scene, null, Modifier.fillMaxSize(), fieldPhotos = photos)
+                HomeStage(session, cards, remember { mutableStateMapOf() }, scene, null, Modifier.fillMaxSize(), onHidePast = {}, fieldPhotos = photos)
             }
         }
         session.start()
