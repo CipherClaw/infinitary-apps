@@ -120,7 +120,7 @@ describe("the first mate's wake about a version's freezes", () => {
     expect(text).toContain("2. 2 stalls, 240 ms in all, 220 ms processor time, longest 120 ms");
     expect(text).toContain("The longest stopped it for 1020 ms at 2026-10-31T07:12:04.512Z");
     expect(text).toContain('project "infinitary" (repo_id infinitary)');
-    expect(text).toContain("offer a fix task in that project on a decision card");
+    expect(text).toContain("offer that fix task on a decision card");
     expect(text).not.toContain("marked waited");
   });
 
