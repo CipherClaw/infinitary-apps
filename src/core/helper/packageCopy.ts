@@ -154,7 +154,7 @@ function keptUnitProbe(systemdRun: string): Promise<string | null> {
 /**
  * Whether this package computer can keep its home's AppImage as its own copy
  * (docs/devices.md, "Keeping a copy on a Linux package computer"). Each answer
- * goes to `log`, the run's own log (`service.log`), with what decided it.
+ * goes to `log`, the run's own log (`work.log`), with what decided it.
  */
 export async function canKeepPackageCopy(
   context: BackgroundContext,
