@@ -1,6 +1,6 @@
 {
   "name": "core",
-  "about": "Everything the app does with no window: the first mate, the crew, models, projects and saved state.",
+  "about": "Everything the app does with no window: the first mate, the crew, models, projects and saved state. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
   "groups": [
     {
       "name": "First mate and crew",

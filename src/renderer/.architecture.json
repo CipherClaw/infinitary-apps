@@ -1,6 +1,6 @@
 {
   "name": "renderer",
-  "about": "What the window draws, with main.tsx starting it.",
+  "about": "What the window draws, with main.tsx starting it. A link stands for a value import or a use its why names, so a part that imports only another part's types may have no link to it, even when it calls an object of those types handed in at start.",
   "parts": [
     {
       "name": "app",
