@@ -362,6 +362,7 @@ export class CrewSupervisor {
       runtimes: () => this.tasks.values(),
       raiseCard: (card) => this.cards.put(card),
       takeDown: (id, resolution) => this.cards.takeDown(id, resolution),
+      openCards: () => this.cards.values(),
       sweepTaskLane: (taskId, at) => this.watch.sweepTaskLane(taskId, at),
       sweepGates: (at) => this.watch.sweepGates(at),
       moveToBacklog: (taskId, source) => this.hostOps.moveToBacklog(taskId, source),
@@ -774,6 +775,7 @@ export class CrewSupervisor {
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       sweepGates: (at) => this.watch.sweepGates(at),
       steer: (taskId, wake) => this.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
+      retireCards: (taskId, reason, options) => this.cards.retireTaskCards(taskId, reason, options),
     });
     this.programs = new ProgramRunner({
       tasks: options.tasks,
