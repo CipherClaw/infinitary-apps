@@ -111,3 +111,144 @@ export function smokeVerdict(
     inputPerAttempt,
   };
 }
+
+/** One case's input per trial (fresh input, cache reads and cache writes) in each arm's trials. */
+export type CaseInput = { id: string; tools: readonly number[]; commands: readonly number[] };
+
+/** Resamples the efficiency rule's interval draws, and the seed they are drawn with. */
+export const EFFICIENCY_RESAMPLES = 4000;
+export const EFFICIENCY_SEED = 7;
+
+export type EfficiencyReading = {
+  verdict: "pass" | "fail";
+  /** Cases read: those with at least one trial in each arm, in the order given. */
+  cases: number;
+  /** Cases left out for having no trial in one arm. */
+  unpaired: string[];
+  /** The mean over cases of each arm's mean input per trial. */
+  inputPerTrial: Record<"tools" | "commands", number>;
+  /** The mean per-case difference in input per trial, commands minus tools. */
+  difference: number;
+  /** Its 95% interval: a percentile bootstrap over cases. */
+  interval: [number, number];
+  /** Commands' input per trial against tools', as a percent change. */
+  percent: number;
+  reasons: string[];
+};
+
+/**
+ * The efficiency rule, read on one runtime's round beside the accuracy rule above: commands pass
+ * only when the mean per-case difference in input per trial, commands minus tools, has a 95%
+ * interval wholly below zero (INF-13056's approved plan). Each case weighs the same however many
+ * trials it ran, and the interval resamples cases, since trials of one case share its task.
+ */
+export function efficiencyVerdict(cases: readonly CaseInput[]): EfficiencyReading {
+  const mean = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const paired = cases.filter((c) => c.tools.length > 0 && c.commands.length > 0);
+  const unpaired = cases.filter((c) => !paired.includes(c)).map((c) => c.id);
+  if (paired.length < 2)
+    return {
+      verdict: "fail",
+      cases: paired.length,
+      unpaired,
+      inputPerTrial: { tools: Number.NaN, commands: Number.NaN },
+      difference: Number.NaN,
+      interval: [Number.NaN, Number.NaN],
+      percent: Number.NaN,
+      reasons: [`${paired.length} cases ran in both arms; the interval needs at least 2`],
+    };
+  const tools = paired.map((c) => mean(c.tools));
+  const commands = paired.map((c) => mean(c.commands));
+  const differences = commands.map((value, i) => value - tools[i]!);
+  const difference = mean(differences);
+  const random = pythonRandom(EFFICIENCY_SEED);
+  const n = differences.length;
+  const means: number[] = [];
+  for (let b = 0; b < EFFICIENCY_RESAMPLES; b++) {
+    const draw: number[] = [];
+    for (let i = 0; i < n; i++) draw.push(differences[random.below(n)]!);
+    means.push(mean(draw));
+  }
+  means.sort((a, b) => a - b);
+  const interval: [number, number] = [
+    means[Math.floor(EFFICIENCY_RESAMPLES * 0.025)]!,
+    means[Math.floor(EFFICIENCY_RESAMPLES * 0.975)]!,
+  ];
+  const inputPerTrial = { tools: mean(tools), commands: mean(commands) };
+  const reasons =
+    interval[1] < 0
+      ? []
+      : [
+          `commands read ${signed(difference)} input tokens per trial against tools (95% interval ${signed(interval[0])} to ${signed(interval[1])}), not wholly below zero`,
+        ];
+  return {
+    verdict: reasons.length ? "fail" : "pass",
+    cases: n,
+    unpaired,
+    inputPerTrial,
+    difference,
+    interval,
+    percent: (inputPerTrial.commands / inputPerTrial.tools - 1) * 100,
+    reasons,
+  };
+}
+
+const signed = (value: number) => `${value < 0 ? "-" : "+"}${Math.round(Math.abs(value)).toLocaleString("en-US")}`;
+
+/**
+ * Draws as Python's `random.seed(seed)` and `random.randrange(n)` do (MT19937, seeded by
+ * `init_by_array`, a draw of `n.bit_length()` bits retried until below `n`), so the rule reads the
+ * same interval as the plan's prototype read on the same rounds. Only for `n` below 2^32.
+ */
+function pythonRandom(seed: number): { below: (n: number) => number } {
+  const mt = new Uint32Array(624);
+  let index = 624;
+  mt[0] = 19650218;
+  for (let i = 1; i < 624; i++) mt[i] = (Math.imul(1812433253, mt[i - 1]! ^ (mt[i - 1]! >>> 30)) + i) >>> 0;
+  const key = [seed >>> 0];
+  let i = 1;
+  let j = 0;
+  for (let k = Math.max(624, key.length); k > 0; k--) {
+    mt[i] = ((mt[i]! ^ Math.imul(mt[i - 1]! ^ (mt[i - 1]! >>> 30), 1664525)) + key[j]! + j) >>> 0;
+    i++;
+    j++;
+    if (i >= 624) {
+      mt[0] = mt[623]!;
+      i = 1;
+    }
+    if (j >= key.length) j = 0;
+  }
+  for (let k = 623; k > 0; k--) {
+    mt[i] = ((mt[i]! ^ Math.imul(mt[i - 1]! ^ (mt[i - 1]! >>> 30), 1566083941)) - i) >>> 0;
+    i++;
+    if (i >= 624) {
+      mt[0] = mt[623]!;
+      i = 1;
+    }
+  }
+  mt[0] = 0x80000000;
+  const next = () => {
+    if (index >= 624) {
+      for (let k = 0; k < 624; k++) {
+        const y = (mt[k]! & 0x80000000) | (mt[(k + 1) % 624]! & 0x7fffffff);
+        mt[k] = mt[(k + 397) % 624]! ^ (y >>> 1) ^ (y & 1 ? 0x9908b0df : 0);
+      }
+      index = 0;
+    }
+    let y = mt[index++]!;
+    y ^= y >>> 11;
+    y ^= (y << 7) & 0x9d2c5680;
+    y ^= (y << 15) & 0xefc60000;
+    y ^= y >>> 18;
+    return y >>> 0;
+  };
+  return {
+    below: (n) => {
+      const bits = Math.max(1, 32 - Math.clz32(n));
+      for (;;) {
+        const r = next() >>> (32 - bits);
+        if (r < n) return r;
+      }
+    },
+  };
+}
