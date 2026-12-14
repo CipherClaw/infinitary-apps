@@ -10,7 +10,7 @@ import type { ComputerResourcesView } from "@shared/resources";
 import { expect, it, vi } from "vitest";
 import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { EVERYWHERE_SCOPE } from "../knowledge/access";
+import { EVERYWHERE_SCOPE, PRIVATE_SCOPE } from "../knowledge/access";
 import type { LineWaitFacts } from "../placed/lineWait";
 import { LineWait } from "../placed/lineWait";
 import { LoadLine } from "../placed/loadLine";
@@ -195,6 +195,29 @@ it("keeps a task by a standing direction that says where such work runs, quoting
   });
 });
 
+it("keeps a task by a First mate only direction without quoting its words where the crew reads", async () => {
+  // The Dec 12 direction behind finding 3 is First mate only: docs/knowledge.md
+  // gives that scope to how the first mate runs the work, routing included.
+  const { tasks, run, knowledge, key } = await seat();
+  knowledge.directions.change({
+    op: "add",
+    id: "d-uidqyu",
+    scope: PRIVATE_SCOPE,
+    text: "Every crewmate that ships code runs on the Mac mini, never on the MacBook, even when the Mac mini is busy.",
+    reason: "The captain said so.",
+    heard: { from: "turn" },
+  });
+
+  const kept = await run("move_task", { task_id: "0b12185a", stay_from: "d:d-uidqyu" });
+
+  expect(kept).toContain(`Kept ${key("0b12185a")} where it waits, from d:d-uidqyu.`);
+  expect(tasks.get("0b12185a")?.shape?.line_kept).toMatchObject({ on: MINI, from: "d:d-uidqyu" });
+  expect(tasks.timeline("0b12185a").at(-1)).toMatchObject({
+    feed: true,
+    text: "Stays in the heavy-run line here: you kept it, so moving it is not offered again",
+  });
+});
+
 it("records no keep from a card or direction that does not exist, or beside a move", async () => {
   const { tasks, run } = await seat();
   await run("emit_card", CARD);
@@ -203,7 +226,7 @@ it("records no keep from a card or direction that does not exist, or beside a mo
     "Not kept: there is no card line-move-studio.",
   );
   expect(await run("move_task", { task_id: "0b11061a", stay_from: "d:code-on-mini" })).toBe(
-    "Not kept: there is no current direction d:code-on-mini that this task's crew reads.",
+    "Not kept: No direction d:code-on-mini exists. Read your standing directions for its whole d: id, or a start of it of 8 characters or more, and change that one; never add it again.",
   );
   expect(
     await run("move_task", {

@@ -3,11 +3,15 @@ import { resolveFirstmateCardId } from "../pi/cardTool";
 import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 
-/** A standing direction the task's crew reads, by its `d:` id, or why there is none. */
+/**
+ * A standing direction that applies to the task's project, by its `d:` id or
+ * a start of it, or why there is none: its whole id, and its words only when
+ * the task's crew may read them.
+ */
 export type LineKeepDirection = (
   taskId: string,
   id: string,
-) => { ok: true; words: string } | { ok: false; text: string };
+) => { ok: true; id: string; words?: string } | { ok: false; text: string };
 
 /**
  * Whether the captain kept a task on this computer's line (`WorkShape.line_kept`):
@@ -56,12 +60,18 @@ export function keepInLine(
     };
     // i18n-exempt: a tool answer served to the first mate
     if (!found.ok) return { ok: false, text: `Not kept: ${found.text}` };
-    source = named;
+    source = `d:${found.id}`;
     const words =
-      found.words.length > DIRECTION_QUOTE_CHARS
+      found.words !== undefined && found.words.length > DIRECTION_QUOTE_CHARS
         ? `${found.words.slice(0, DIRECTION_QUOTE_CHARS - 1).trimEnd()}…`
         : found.words;
-    line = saidLine(said("feedLineKeptByDirection", { direction: words }));
+    // A First mate only direction's words stay out of the crew-readable
+    // timeline: its line is the card keep's, which quotes nothing.
+    line = saidLine(
+      words === undefined
+        ? said("feedLineKeptOnCard")
+        : said("feedLineKeptByDirection", { direction: words }),
+    );
   } else {
     // The id the first mate gave emit_card, or the card's full id.
     const card = [named, resolveFirstmateCardId(named)].find((id) => cards.stored(id));

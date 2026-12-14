@@ -139,21 +139,26 @@ export function buildFirstmateTools(
       },
     ),
   };
-  // A direction move_task's stay_from may cite: one the task's crew reads,
-  // whatever its origin, since a keep asks nothing of the captain.
+  // A direction move_task's stay_from may cite: one that applies to the
+  // task's project, First mate only ones included, as the computer question
+  // reads them (`computerChoice.ts`); a keep asks nothing of the captain,
+  // whatever its origin. The feed line quotes its words only when the task's
+  // crew reads it, since crew read task timelines (docs/knowledge.md).
   const standingDirection: LineKeepDirection = (taskId, cited) => {
     const directions = host.options.knowledge?.directions;
     // i18n-exempt: tool answers served to the first mate
     if (!directions) return { ok: false, text: "The standing directions cannot be read here." };
-    const id = cited.replace(/^d:/, "");
+    const named = directions.resolveId(cited);
+    if (!named.ok) return { ok: false, text: named.text };
     const repoId = host.options.tasks.get(taskId)?.repoId ?? "";
-    const row = directions
+    const row = directions.applying(repoId).find((entry) => entry.id === named.id);
+    if (!row)
+      // i18n-exempt: a tool answer served to the first mate
+      return { ok: false, text: `d:${named.id} does not apply to this task's project.` };
+    const crewReads = directions
       .standing({ kind: "crewmate", taskId, repoId })
-      .find((entry) => entry.id === id);
-    return row
-      ? { ok: true, words: row.text }
-      : // i18n-exempt: a tool answer served to the first mate
-        { ok: false, text: `there is no current direction d:${id} that this task's crew reads.` };
+      .some((entry) => entry.id === row.id);
+    return { ok: true, id: row.id, ...(crewReads ? { words: row.text } : {}) };
   };
   // A close the first mate asked for (INF-547): it carries the first mate's
   // sentence, keyed by the record whichever reference named it, and a
