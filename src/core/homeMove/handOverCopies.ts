@@ -88,19 +88,20 @@ async function gitDirOf(project: string): Promise<string> {
  * fetched from the project's side rather than pushed from the copy: a push
  * to the folder a clone's remote names also writes that remote's tracking
  * ref in the clone on some git versions, which no step notes or takes back.
- * The index's tree is on no ref, so the copy's side is allowed to send any
- * object; the allowance reaches its upload-pack through git's own -c.
+ * The index's tree is on no ref: protocol v2 lets a fetch ask for any
+ * object, while v0, which a person's git config may pin, refuses one no ref
+ * advertises, and git hands no -c setting to a local fetch's upload-pack,
+ * so v2 is asked for here.
  */
 async function fetchInto(project: string, copy: string, object: string, ref: string) {
   await git(project, [
     "-c",
-    "uploadpack.allowAnySHA1InWant=true",
+    "protocol.version=2",
     "fetch",
     "--quiet",
     "--no-tags",
     "--no-write-fetch-head",
     "--no-recurse-submodules",
-    "--no-auto-gc",
     "--no-auto-maintenance",
     copy,
     `${object}:${ref}`,
