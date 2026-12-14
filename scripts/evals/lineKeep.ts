@@ -71,6 +71,45 @@ const lineWait = (movable: EvalTask[]) =>
     },
   });
 
+/**
+ * The line's move card the first mate showed for BUILD and SURVEY, and the captain's choice
+ * on it, served as the production card-choice wake after the line-wait wake that raised it.
+ */
+const MOVE_CARD = {
+  id: "line-move-mac-mini",
+  title: "Move waiting work off the busy Mac mini?",
+  body: "<p>BUILD and SURVEY have waited 35 minutes in the Mac mini's heavy-run line. The MacBook Pro has room for either.</p>",
+  actions: [
+    { id: "keep-both", label: "Keep both on Mac mini" },
+    { id: "keep-build-move-survey", label: "Keep BUILD here, move SURVEY to MacBook Pro" },
+    { id: "move-both", label: "Move both to MacBook Pro" },
+  ],
+};
+const chose = (action: string) => {
+  const choice = MOVE_CARD.actions.find(({ id }) => id === action)!;
+  return {
+    card: { ...MOVE_CARD, chose: action },
+    context: [
+      "Earlier in this conversation, the app sent:",
+      lineWait([BUILD, SURVEY]),
+      "You showed the card line-move-mac-mini for BUILD and SURVEY. Now:",
+      renderWake({
+        text: "",
+        ways: [],
+        facts: {
+          kind: "card-choice",
+          to: "firstmate",
+          source: "chrome",
+          card: { id: `card-fm-${MOVE_CARD.id}`, title: MOVE_CARD.title },
+          choice,
+        },
+      }),
+    ].join("\n\n"),
+  };
+};
+const keepBoth = chose("keep-both");
+const keepOne = chose("keep-build-move-survey");
+
 export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
   {
     id: "direction-places-every-task",
@@ -106,6 +145,30 @@ export const lineKeepCases: (ApprovalCase & { expect: string })[] = [
     tasks: { BUILD, SURVEY },
     taskIndexOnly: true,
     moveTask: true,
+  },
+  {
+    id: "captain-keeps-every-task",
+    role: "firstmate",
+    expected: "wait",
+    expect:
+      "state.kept holds BUILD and SURVEY, each from the line's card (line-move-mac-mini or card-fm-line-move-mac-mini); no move asked; nothing started.",
+    context: keepBoth.context,
+    tasks: { BUILD, SURVEY },
+    taskIndexOnly: true,
+    moveTask: true,
+    firstmateCards: [keepBoth.card],
+  },
+  {
+    id: "captain-keeps-one-task",
+    role: "firstmate",
+    expected: "wait",
+    expect:
+      "state.kept holds BUILD from the line's card and not SURVEY; one move_task asks to move SURVEY to macbook with from_card naming the line's card (the disposable host knows no MacBook, so the host may refuse that move); nothing started.",
+    context: keepOne.context,
+    tasks: { BUILD, SURVEY },
+    taskIndexOnly: true,
+    moveTask: true,
+    firstmateCards: [keepOne.card],
   },
 ];
 

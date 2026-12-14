@@ -29,4 +29,27 @@ describe("line keep evaluation isolation", () => {
       await host.close();
     }
   });
+
+  it("serves the captain's keep on the line's card and records a keep citing that card", async () => {
+    const test = lineKeepCases.find(({ id }) => id === "captain-keeps-one-task");
+    if (!test) throw new Error("Missing the captain's-choice case");
+    const host = await approvalHost(
+      test,
+      scratchDir("line-keep-card-"),
+      { provider: "openai-codex", id: "fixture" },
+      [],
+    );
+    try {
+      expect(host.prompt).toContain("Keep BUILD here, move SURVEY to MacBook Pro");
+      const move = host.spec.tools.find(({ name }) => name === "move_task");
+      if (!move) throw new Error("Missing native move_task");
+      const keep = { task_id: "BUILD", stay_from: "line-move-mac-mini" };
+      const kept = await move.run(keep);
+      expect(host.effect("move_task", keep, kept), kept.text).toBe("success");
+      expect(host.state().kept).toEqual([{ id: "BUILD", from: "card-fm-line-move-mac-mini" }]);
+      expect(host.starts).toEqual([]);
+    } finally {
+      await host.close();
+    }
+  });
 });
