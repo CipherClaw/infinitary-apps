@@ -133,9 +133,8 @@ export async function handOverWork(
     // i18n-exempt: a line of the work log, never shown
     log(`kept the first mate's own sign-in for ${forges.kept.length} host(s) both held`);
   const web = handOverWebSignIns(
-    join(workDir, "chromium"),
-    join(workDir, "web-sign-ins"),
-    homeData,
+    { profiles: join(workDir, "chromium"), sites: join(workDir, "web-sign-ins") },
+    { profiles: homeData, sites: join(homeData, "web-sign-ins") },
     journal,
   );
   const tasks: HandedOver["tasks"] = [];

@@ -3,8 +3,10 @@ import { join } from "node:path";
 import type { HandOverJournal } from "./handOverJournal";
 
 /**
- * The sign-ins a computer's work service hands to the first mate arriving on
- * the same computer (docs/devices.md, "The work already there"). Both sides
+ * The sign-ins one half of a computer hands to the other: a work service's
+ * to the first mate arriving on the same computer (docs/devices.md, "The
+ * work already there"), and a first mate's to the work half of the computer
+ * it leaves (docs/devices.md, "The computer it leaves"). Both sides
  * keep them in the same formats, written by the same writers
  * (`AccountVault`, `ForgeSignIns`, `WebSignIns`), so a sign-in moves as its
  * folder, and no sign-in's contents are ever read: only the account
@@ -59,7 +61,7 @@ export function readRegistry(dir: string): Registry | null {
 }
 
 /**
- * Where the first mate's store already holds the same account: the same
+ * Where the receiving store already holds the same account: the same
  * provider and the same login, as each store last read it. A row with no
  * login is never the same as another, so both are kept.
  */
@@ -90,20 +92,21 @@ function files(dir: string): string[] {
 }
 
 /**
- * Moves the service's accounts into the first mate's store: each account's
- * folder keeps its id, so its Claude folder and saved-password item still
- * match; where both stores hold the same login, the first mate's row is
- * kept and the service's id is answered as it. A provider the first mate
- * pins nothing for takes the service's pin.
+ * Moves the accounts of the store in `fromAccounts` into the one in
+ * `toAccounts`: each account's folder keeps its id, so its Claude folder and
+ * saved-password item still match; where both stores hold the same login,
+ * the receiving store's row is kept and the other id is answered as it. A
+ * provider the receiving store pins nothing for takes the other's pin. The
+ * giving store's registry is left as it was, for its caller to set aside.
  */
 export function handOverAccounts(
-  workAccounts: string,
-  ownAccounts: string,
+  fromAccounts: string,
+  toAccounts: string,
   journal: HandOverJournal,
 ): Record<string, string> {
-  const theirs = readRegistry(workAccounts);
+  const theirs = readRegistry(fromAccounts);
   if (!theirs) return {};
-  const own = readRegistry(ownAccounts) ?? { version: 1, accounts: [], pins: {} };
+  const own = readRegistry(toAccounts) ?? { version: 1, accounts: [], pins: {} };
   const ids: Record<string, string> = {};
   const merged: Registry = { ...own, accounts: [...own.accounts], pins: { ...own.pins } };
   for (const row of theirs.accounts) {
@@ -112,8 +115,8 @@ export function handOverAccounts(
       ids[row.id] = same.id;
       continue;
     }
-    const from = join(workAccounts, row.providerId, row.id);
-    if (existsSync(from)) journal.rename(from, join(ownAccounts, row.providerId, row.id));
+    const from = join(fromAccounts, row.providerId, row.id);
+    if (existsSync(from)) journal.rename(from, join(toAccounts, row.providerId, row.id));
     merged.accounts.push(row);
     ids[row.id] = row.id;
   }
@@ -126,29 +129,29 @@ export function handOverAccounts(
       ...new Set([...(own.oneActiveMigrated ?? []), ...theirs.oneActiveMigrated]),
     ];
   if (theirs.accounts.length)
-    journal.write(join(ownAccounts, REGISTRY_FILE), `${JSON.stringify(merged, null, 2)}\n`);
+    journal.write(join(toAccounts, REGISTRY_FILE), `${JSON.stringify(merged, null, 2)}\n`);
   return ids;
 }
 
 /**
- * Moves each host's sign-in where projects live that the first mate holds
- * none for; where both hold one, the first mate's stays and the service's
- * goes aside with the rest of its folder.
+ * Moves each host's sign-in where projects live that `toForges` holds none
+ * for; where both hold one, the receiving side's stays and the other is left
+ * where it is, for its caller to set aside.
  */
 export function handOverForges(
-  workForges: string,
-  ownForges: string,
+  fromForges: string,
+  toForges: string,
   journal: HandOverJournal,
 ): { moved: string[]; kept: string[] } {
   const moved: string[] = [];
   const kept: string[] = [];
-  for (const host of folders(workForges)) {
-    const to = join(ownForges, host);
+  for (const host of folders(fromForges)) {
+    const to = join(toForges, host);
     if (existsSync(to)) {
       kept.push(host);
       continue;
     }
-    journal.rename(join(workForges, host), to);
+    journal.rename(join(fromForges, host), to);
     moved.push(host);
   }
   return { moved, kept };
@@ -159,38 +162,40 @@ const KEPT_PROFILES = /^task-browser-[a-z0-9-]+-kept$/;
 // i18n-exempt: a folder name of Chromium's
 const KEPT_PARTITION_FOLDER = join("Partitions", "task-browser-kept");
 
+/** Where one side keeps its kept browser profiles (its Chromium folder) and the records of the sites signed in there. */
+export type WebSignInsAt = { profiles: string; sites: string };
+
 /**
- * Moves the service's kept browser profiles that the first mate lacks, and
- * then the records of the sites signed in there: a site's sign-in lives in
- * its profile, so a record moves only when a profile moved with it, and
- * never over one the first mate holds already.
+ * Moves the kept browser profiles `to` lacks, and then the records of the
+ * sites signed in there: a site's sign-in lives in its profile, so a record
+ * moves only when a profile moved with it, and never over one `to` holds
+ * already.
  */
 export function handOverWebSignIns(
-  workChromium: string,
-  workSites: string,
-  ownData: string,
+  from: WebSignInsAt,
+  to: WebSignInsAt,
   journal: HandOverJournal,
 ): { profiles: string[]; sites: string[] } {
   const profiles: string[] = [];
-  const candidates = [
-    KEPT_PARTITION_FOLDER,
-    ...folders(workChromium).filter((name) => KEPT_PROFILES.test(name)),
-  ];
-  for (const name of candidates) {
-    const from = join(workChromium, name);
-    const to = join(ownData, name);
-    if (!existsSync(from) || existsSync(to)) continue;
-    journal.rename(from, to);
+  for (const name of keptProfiles(from.profiles)) {
+    const source = join(from.profiles, name);
+    const target = join(to.profiles, name);
+    if (!existsSync(source) || existsSync(target)) continue;
+    journal.rename(source, target);
     profiles.push(name);
   }
   const sites: string[] = [];
   if (!profiles.length) return { profiles, sites };
-  const ownSites = join(ownData, "web-sign-ins");
-  for (const name of files(workSites)) {
-    const to = join(ownSites, name);
-    if (existsSync(to)) continue;
-    journal.rename(join(workSites, name), to);
+  for (const name of files(from.sites)) {
+    const target = join(to.sites, name);
+    if (existsSync(target)) continue;
+    journal.rename(join(from.sites, name), target);
     sites.push(name);
   }
   return { profiles, sites };
+}
+
+/** The kept browser profiles a Chromium folder may hold, by their path under it. */
+export function keptProfiles(chromium: string): string[] {
+  return [KEPT_PARTITION_FOLDER, ...folders(chromium).filter((name) => KEPT_PROFILES.test(name))];
 }
