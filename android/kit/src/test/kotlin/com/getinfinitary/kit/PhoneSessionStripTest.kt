@@ -33,9 +33,9 @@ class PhoneSessionStripTest {
 
     private data class Joined(val session: PhoneSession, val computer: StandInComputer)
 
-    /** A session in reach of a computer holding the recording's last turn, its first conversation read still out. */
-    private fun TestScope.joined(): Joined {
-        val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to lastTurn))
+    /** A session in reach of a computer holding `turn` as its last turn, its first conversation read still out. */
+    private fun TestScope.joined(turn: JsonElement = lastTurn): Joined {
+        val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to turn))
         val session = PhoneSession(
             mac = mac, dialer = { computer }, scope = backgroundScope, appVersion = "1.0.0",
             now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
@@ -156,6 +156,54 @@ class PhoneSessionStripTest {
         val asked = computer.conversationReads()[index]["args"].list[0]["projectId"].text
         assertEquals("$sequence: the page shown was read for another project", focus, asked)
         assertFalse("$sequence: the page shown, read ${index + 1}, was asked before the last change", index < changedAt)
+    }
+
+    /**
+     * INF-13078's rule, as the iPhone's `conversationRevision` keeps it: an open Conversation is told to read again each
+     * time the message area takes a newest page unlike the one it showed, and at no other step, whatever order card
+     * changes, focus moves and answers come in. Every sequence of up to five steps runs on the real session, with the
+     * recording's own strip on each side of the captain's Got it on a note; a focus is answered the same rounds, since
+     * none of them is about a project.
+     */
+    @Test fun anOpenConversationIsToldToReadAgainExactlyWhenTheStripTakesAnotherPage() {
+        val steps = listOf("card", "answer before", "answer after", "focus p-a", "focus none")
+        var tried = 0
+        fun every(sequence: List<String>) {
+            replayRevision(sequence); tried += 1
+            if (sequence.size < 5) steps.forEach { every(sequence + it) }
+        }
+        every(emptyList())
+        assertEquals(3906, tried)
+    }
+
+    private fun replayRevision(sequence: List<String>) = runTest {
+        val pressed = conversation["notePressed"]
+        val (session, computer) = joined(pressed["before"]["lastTurn"]!!)
+        var answered = 0
+        var seq = 0
+        var rounds = session.stripRounds.value
+        var revision = session.conversationRevision.value
+        for (step in sequence) {
+            when (step) {
+                "card" -> {
+                    seq += 1
+                    computer.frame("t" to "push", "seq" to seq, "channel" to "inf:cards", "payload" to pressed["after"]["cards"])
+                    runCurrent()
+                }
+                "answer before", "answer after" -> if (answered < computer.conversationReads().size) {
+                    val side = pressed[step.removePrefix("answer ")]
+                    reply(computer, computer.conversationReads()[answered], side["strip"]!!)
+                    answered += 1
+                }
+                "focus p-a" -> { session.focusConversation("p-a"); runCurrent() }
+                "focus none" -> { session.focusConversation(null); runCurrent() }
+            }
+            val changed = session.stripRounds.value != rounds
+            assertEquals("$sequence, at $step: the strip's rounds ${if (changed) "changed" else "stayed"}",
+                if (changed) 1 else 0, session.conversationRevision.value - revision)
+            rounds = session.stripRounds.value
+            revision = session.conversationRevision.value
+        }
     }
 
     /** The recording's card round, as the page answering read `index` holds it: the round's id names the read. */

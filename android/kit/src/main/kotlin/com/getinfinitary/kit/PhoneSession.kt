@@ -199,6 +199,12 @@ class PhoneSession(
      * before the first read and while the computer cannot answer it.
      */
     val stripRounds: StateFlow<List<PhoneConversationRound>> = _stripRounds.asStateFlow()
+    private val _conversationRevision = MutableStateFlow(0)
+    /**
+     * The iPhone's `conversationRevision`: moves each time the strip reads a newest page unlike the one it held, and on no
+     * other read, so an open Conversation reads its own page again on each move and a card answered meanwhile shows there.
+     */
+    val conversationRevision: StateFlow<Int> = _conversationRevision.asStateFlow()
     /** The conversation's newest rounds as last read; null before the first read and while the computer cannot answer it. */
     private var stripPage: List<PhoneConversationRound>? = null
     /** The last turn as `stripPage` was read, which says which of its messages were sent since (`sentSince`). */
@@ -1703,7 +1709,8 @@ class PhoneSession(
             try {
                 val page = PhoneConversationPage.read(read(PhoneRequest.`conversation`.raw, listOf(JsonObject(query)))).rounds
                 if (current == generation && PhoneConversation.sentSince(asked, turn) == 0 && focus == conversationFocus) {
-                    stripPage = page; stripReadAt = turn; stripFocus = focus
+                    if (page != stripPage) { stripPage = page; _conversationRevision.value += 1 }
+                    stripReadAt = turn; stripFocus = focus
                     restrip()
                 }
             } catch (failed: Exception) {
