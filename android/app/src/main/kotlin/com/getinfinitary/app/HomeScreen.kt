@@ -328,7 +328,7 @@ private fun CardRow(
         // A row composed in the window's other layout may have set its own turn before this one leaves.
         onDispose { if (pagerKeys != null && pagerKeys.turn === mine) pagerKeys.turn = null }
     }
-    TurnToShown(pager, stage.map { it.id }, shown)
+    TurnToShown(pager, stage.map { it.id }, shown, keys = stage.map(::pageKey))
     // A past card stands alone in the row; once it is hidden the row turns back to the card it covered.
     val alone = stage.singleOrNull()?.isPast == true
     val rowCards by rememberUpdatedState(stage)
@@ -376,11 +376,7 @@ private fun CardRow(
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(
             state = pager,
-            // The pager keeps each page's saved state, the card's scroll among it, under its key for as long as Home lives.
-            // A card that comes back to the stack under its id is a new opening with a new lifecycle (docs/card-evidence.md),
-            // so keying by the opening too opens it at its top, as the iPhone draws it anew, while a revision in place and a
-            // turn of the phone keep its place.
-            key = { stage[it].let { card -> "${card.id} ${card.lifecycleId.orEmpty()}" } },
+            key = { pageKey(stage[it]) },
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
             pageSpacing = 8.dp,
             beyondViewportPageCount = neighbours,
@@ -422,22 +418,31 @@ private fun CardRow(
 }
 
 /**
+ * The key Home's pager keeps a card's page under, and with it the page's saved state, the card's scroll among it, for as
+ * long as Home lives. A card that comes back to the stack under its id is a new opening with a new lifecycle
+ * (docs/card-evidence.md), so keying by the opening too opens it at its top, as the iPhone draws it anew, while a revision
+ * in place and a turn of the phone keep its place.
+ */
+private fun pageKey(card: PhoneCard): Any = "${card.id} ${card.lifecycleId.orEmpty()}"
+
+/**
  * Turns Home's row to the card another screen or an alert's tap showed (`PhoneSession.shownCard`), once that card is on
  * the row: a card brought back at the tap joins the row a moment after it is shown, so its arrival turns the row too.
- * `row` holds the row's card ids in order, which are the pager's keys.
+ * `row` holds the row's card ids in order, and `keys` the pager's key for each, in the same order.
  */
 @Composable
-internal fun TurnToShown(pager: PagerState, row: List<String>, shown: PhoneShown?) {
+internal fun TurnToShown(pager: PagerState, row: List<String>, shown: PhoneShown?, keys: List<Any> = row) {
     val ids by rememberUpdatedState(row)
+    val pageKeys by rememberUpdatedState(keys)
     val onRow = shown != null && shown.card in row
     LaunchedEffect(shown, onRow) {
         val card = shown?.takeIf { onRow }?.card ?: return@LaunchedEffect
-        val index = pager.measured { ids }.indexOf(card)
+        val index = pager.measured({ ids }, { pageKeys }).indexOf(card)
         if (index < 0) return@LaunchedEffect
         // Another scroll of the row cancels this animation, even before its first frame, as can happen while the window
         // comes back for an alert's tap; the row still ends on the card asked for. The effect's own cancellation rethrows.
         try { pager.animateScrollToPage(index) } catch (interrupted: CancellationException) { ensureActive() }
-        val now = pager.measured { ids }.indexOf(card)
+        val now = pager.measured({ ids }, { pageKeys }).indexOf(card)
         if (now >= 0 && pager.currentPage != now) pager.scrollToPage(now)
     }
 }
@@ -449,9 +454,10 @@ internal fun TurnToShown(pager: PagerState, row: List<String>, shown: PhoneShown
  * back. A turn begun before then starts from the old place and stops at once when that is the asked card's new place,
  * leaving the row on the card it showed.
  */
-private suspend fun PagerState.measured(row: () -> List<String>): List<String> = snapshotFlow {
+private suspend fun PagerState.measured(row: () -> List<String>, keys: () -> List<Any>): List<String> = snapshotFlow {
     val pages = layoutInfo.visiblePagesInfo
-    row().takeIf { ids -> pages.any { it.index == currentPage } && pages.all { it.key == ids.getOrNull(it.index) } }
+    val pageKeys = keys()
+    row().takeIf { pages.any { it.index == currentPage } && pages.all { it.key == pageKeys.getOrNull(it.index) } }
 }.filterNotNull().first()
 
 /** The row and its shown card as the last composition of Home's row left them, which no composition reads as state. */
