@@ -141,6 +141,8 @@ class CardBody(
      * in a window on the screen is counted, so a card paged away from or an app in the background is never stopped.
      */
     var front = false
+    /** A cover's last place, handed back before the page could mount (a body drawn again after a turn), for the mount to pass on. */
+    private var handedBack: PhoneCardPlace? = null
 
     /** The last height the page said it drew at, so the log names each new height once. */
     private var drawnAt = -1
@@ -313,6 +315,8 @@ class CardBody(
         evaluateJavascript("window.phoneCard.mount(${PhoneJson.write(JsonObject(fields))})", null)
         mounted = true
         moment("mounted")
+        handedBack?.let { handBack(it) }
+        handedBack = null
     }
 
     /**
@@ -369,9 +373,13 @@ class CardBody(
         )
     }
 
-    /** Where the part stood when its cover closed, so the card's own part goes there too. */
+    /**
+     * Where the part stood when its cover closed, so the card's own part goes there too. The page keeps a place handed
+     * back before its body drew until it has; one handed back before the page mounted waits here for the mount.
+     */
     fun handBack(place: PhoneCardPlace) {
-        if (closed || covering != null || !mounted) return
+        if (closed || covering != null) return
+        if (!mounted) { handedBack = place; return }
         evaluateJavascript("window.phoneCard.expanded(${place.index}, ${PhoneJson.write(JsonPrimitive(place.state))})", null)
     }
 

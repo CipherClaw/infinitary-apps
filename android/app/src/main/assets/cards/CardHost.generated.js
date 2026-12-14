@@ -252860,6 +252860,8 @@ svg { ${pinned} }
   let frame;
   let documentID;
   let input;
+  let handedBack;
+  let bodyDrawn = false;
   let linked = [];
   let scale = 1;
   let notes;
@@ -252925,8 +252927,13 @@ svg { ${pinned} }
           break;
         }
         frame.style.height = `${Math.max(48, Math.min(1e6, message.height))}px`;
-        if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {
-        });
+        if (message.initialized) {
+          void native({ type: "drawn", height: message.height }).catch(() => {
+          });
+          bodyDrawn = true;
+          if (handedBack) send({ type: "expanded", document: documentID, ...handedBack });
+          handedBack = void 0;
+        }
         break;
       case "pong":
         void native({ type: "pong", seq: message.seq }).catch(() => {
@@ -253209,7 +253216,9 @@ svg { ${pinned} }
       reads.resync();
     },
     expanded(index, state) {
-      if (documentID && !input.expanded && typeof state === "string") send({ type: "expanded", document: documentID, index, state });
+      if (input.expanded || typeof state !== "string") return;
+      if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });
+      else handedBack = { index, state };
     },
     reveal(value) {
       const note = cardNoteSchema.safeParse(value);
