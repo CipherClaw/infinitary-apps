@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneLook as LookChoice
+import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneGoogle
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneOwnTheme
@@ -239,14 +240,19 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
         else PhoneMessages.`phoneSettingsLanguageFollowsAndroid`(`computer` = computer),
         style = PhoneFonts.callout, color = palette.secondary,
     )
-    PhoneButton(PhoneMessages.`phoneSettingsLanguageOpen`(), tag = "settings-language") {
-        val intent = if (ownLanguage) {
-            Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))
-        } else Intent(Settings.ACTION_LOCALE_SETTINGS)
-        try {
-            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (_: ActivityNotFoundException) {
-            context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    // The language Android picked the app's words from, which each language's strings.xml names; a phone language the
+    // catalog lacks reads English, as the app then speaks it (docs/android-build.md, "Words").
+    val language = PhoneFormats.languageName(context.getString(R.string.catalog_language))
+    Group {
+        SettingsRow(language, PhoneMessages.`phoneSettingsLanguageOpen`(), icon = null, tag = "settings-language") {
+            val intent = if (ownLanguage) {
+                Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))
+            } else Intent(Settings.ACTION_LOCALE_SETTINGS)
+            try {
+                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (_: ActivityNotFoundException) {
+                context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
         }
     }
 }
@@ -438,14 +444,16 @@ private fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun SettingsRow(title: String, detail: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, open: () -> Unit) {
+private fun SettingsRow(title: String, detail: String, icon: androidx.compose.ui.graphics.vector.ImageVector?, tag: String, open: () -> Unit) {
     val palette = LocalPalette.current
     Row(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = open).padding(PhoneTheme.space3).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, tint = palette.text, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(PhoneTheme.space3))
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = palette.text, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(PhoneTheme.space3))
+        }
         Column(Modifier.weight(1f)) {
             Text(title, style = PhoneFonts.body, color = palette.text)
             Text(detail, style = PhoneFonts.caption, color = palette.secondary, maxLines = 2)
