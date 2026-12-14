@@ -18,6 +18,8 @@ export type McpIntegrationOptions = {
   resolve?: McpResolver;
   /** How long a program may sit unused before it is stopped. */
   idleMs?: number;
+  /** How long an address's version probe waits before it connects the older way. */
+  probeWaitMs?: number;
   /** Where a server's keys are kept; a run without Secrets keeps a line's values as written. */
   keys?: IntegrationKeys;
   /**

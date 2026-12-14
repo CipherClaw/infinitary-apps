@@ -5,6 +5,8 @@ import {
   Client,
   extractWWWAuthenticateParams,
   type McpSubscription,
+  SdkError,
+  SdkErrorCode,
   SdkHttpError,
   StreamableHTTPClientTransport,
   type Transport,
@@ -128,6 +130,12 @@ const SIGN_IN_BROKER = "mcp-sign-in";
 /** An access key this close to running out is renewed before a request. */
 const RENEW_EARLY_MS = 30_000;
 /**
+ * The wait for an address's answer to the version probe before it connects
+ * the older way. The library's own wait is its 60 s request timeout, which a
+ * server whose probe answer carries another id spends in full (#1379).
+ */
+const PROBE_WAIT_MS = 10_000;
+/**
  * The label an address server's answers and event summaries reach agents
  * under: words anyone who can write to that service wrote
  * (docs/integrations.md, "Data from outside"). A program's answers are its
@@ -184,6 +192,7 @@ export function mcpIntegration(
   const links = new Map<string, Promise<Link>>();
   const editing = new Map<string, string>();
   const idleMs = options.idleMs ?? IDLE_MS;
+  const probeWaitMs = options.probeWaitMs ?? PROBE_WAIT_MS;
   const now = options.now ?? Date.now;
   const ownAppPort = options.ownAppPort ?? MCP_OWN_APP_PORT;
   const signInStore = new McpSignInStore(options.root);
@@ -369,7 +378,19 @@ export function mcpIntegration(
       throw new McpConnectError(wordsOf(error, link));
     }
     try {
-      await link.client.connect(made);
+      if (made instanceof StreamableHTTPClientTransport) {
+        link.client.setVersionNegotiation({ mode: "auto", probe: { timeoutMs: probeWaitMs } });
+        try {
+          await link.client.connect(made);
+        } catch (error) {
+          // Over HTTP the library calls an unanswered probe an outage, but a
+          // 2025-era server that answers the unknown `server/discover` with
+          // another request's id leaves it just as unanswered and connects the
+          // older way (#1379). The library has already closed `made`.
+          if (!isProbeTimeout(error, probeWaitMs)) throw error;
+          await link.client.connect(transport(), { prior: { kind: "legacy" } });
+        }
+      } else await link.client.connect(made);
     } catch (error) {
       await link.client.close().catch(() => undefined);
       throw (id ? signedOutBy(id, error) : undefined) ?? new McpConnectError(wordsOf(error, link));
@@ -1501,6 +1522,16 @@ function runsAtOf(line: string): Pick<IntegrationConnection, "runsAt"> {
   } catch {
     return {};
   }
+}
+
+/**
+ * The library's verdict on a probe that heard no answer with its own id
+ * within `wait`; a later request's timeout carries the 60 s default instead.
+ */
+function isProbeTimeout(error: unknown, wait: number): boolean {
+  if (!SdkError.isInstance(error) || error.code !== SdkErrorCode.RequestTimeout) return false;
+  const data = error.data as { timeout?: unknown } | undefined;
+  return data?.timeout === wait;
 }
 
 function isAddress(line: string): boolean {

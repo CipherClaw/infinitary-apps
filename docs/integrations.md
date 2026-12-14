@@ -256,6 +256,8 @@ An MCP server is added by its name and what it runs (`src/core/integrations/prov
 The name takes at most 64 characters and what it runs at most 2,048 (`INTEGRATION_NAME_MAX` and `MCP_RUNS_MAX` in `src/shared/integrations.ts`): Settings' form says which field is over before Connect can send, and the boundary's refusal of a longer one names the field and its limit (`parseInvokeRequest` in `src/shared/ipc.ts`).
 Each successful addition through Settings or `app_change` keeps its own completed operation and attributed Activity line, naming the added server; a refused addition writes neither.
 The binding speaks MCP through the SDK's second version (`@modelcontextprotocol/client`), which reaches a server in either protocol era, the 2025 one or 2026-07-28's; the first version stays for the in-process Claude tool server.
+It asks an address which era it speaks with a version probe that waits 10 seconds (`PROBE_WAIT_MS`) for an answer carrying the probe's own id; with none, it connects again the older way, as a 2025-era server, before calling the server unreachable, since a 2025-era server may answer the unknown probe with another id (#1379).
+A program's probe needs no such step: the library already treats a program's silence as the 2025 era.
 What it runs is read by no shell (`runs.ts`): quotes group words, leading `NAME=value` words set the program's environment, and a pipe, a redirect, a `$` or a backtick is refused in words.
 A backslash escapes the next character, as a shell's does, except on Windows, where it is part of the word inside quotes or out, so a path is written as Windows writes it and a `"` inside a word goes in single quotes.
 The form's hint says to put a path with spaces in quotes.
