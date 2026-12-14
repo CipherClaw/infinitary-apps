@@ -15,7 +15,6 @@ import {
 } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
-import type { StepRunner } from "../freeze/passSteps";
 
 /** The old home's staging folder for a move, with its mark; set aside with the record once answered. */
 export const HOME_MOVING = "home-moving";
@@ -172,8 +171,6 @@ export const WALK_SLICE_MS = 8;
 export type WalkOptions = {
   kinds?: boolean;
   sliceMs?: number;
-  /** Runs each turn of the walk as this tallied step, for the freeze recorder (`PassSteps.run`). */
-  step?: { run: StepRunner; name: string };
 };
 
 /**
@@ -186,7 +183,7 @@ export async function walkRecordInTurns(
   userData: string,
   claudeDir: string | null,
   each: (entry: RecordEntry) => void,
-  { sliceMs = WALK_SLICE_MS, step, ...options }: WalkOptions = {},
+  { sliceMs = WALK_SLICE_MS, ...options }: WalkOptions = {},
 ): Promise<void> {
   const entries = recordEntries(userData, claudeDir, options);
   const turn = (): boolean => {
@@ -197,8 +194,7 @@ export async function walkRecordInTurns(
     }
     return false;
   };
-  const timed = step ? () => step.run(step.name, turn, { tally: true }) : turn;
-  while (timed()) await new Promise((resolve) => setImmediate(resolve));
+  while (turn()) await new Promise((resolve) => setImmediate(resolve));
 }
 
 /** Every file of the record, as `listRecord` answers it, read by `walkRecordInTurns`. */

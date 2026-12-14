@@ -114,7 +114,7 @@ describe("the record's thread", () => {
       utimesSync(later, 1_700_000_000, 1_700_000_000);
       looks.seen([
         ["crewmates/t1/transcript.jsonl", { size: 11, mtimeMs: 1_700_000_000_000 }],
-        ["fleet/personal/notes.md", { size: 15, mtimeMs: 1_700_000_000_000 }],
+        ["fleet/personal/notes.md", { size: 14, mtimeMs: 1_700_000_000_000 }],
       ]);
       writeFileSync(later, "# notes\n\nmore, and more\n");
       const found: string[] = [];

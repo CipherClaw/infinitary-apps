@@ -154,7 +154,7 @@ const PIECE = PLACED_COPY_CHUNK_BYTES;
  * beside the watch: a system may drop watch events under load, and a look
  * reads only each file's size and time, on the record's own thread.
  */
-const RESCAN_MS = 60_000;
+export const RESCAN_MS = 60_000;
 /**
  * How long the home first waits before asking a computer that cannot keep a
  * copy yet, or one that refused, again; each failure in a row doubles it, to
