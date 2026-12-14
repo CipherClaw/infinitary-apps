@@ -270,7 +270,7 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
     });
 
     await test.step("a certificate that does not verify stays refused on an allowed site", async () => {
-      await told(await open(untrustedUrl), "its certificate did not verify");
+      await told(await open(untrustedUrl), "certificate did not verify");
     });
   } finally {
     writeFileSync(info.outputPath("rules-transcript.txt"), transcript.join("\n\n"));
