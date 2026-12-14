@@ -147,7 +147,13 @@ describe("the start on the destination, counted", () => {
 
   it("never asks a destination without the change, and a read it cannot answer changes nothing the move does", async () => {
     // A destination without home-move-arrive-steps: never asked, its start counting nothing.
-    const older = move(oldHome(), destination());
+    // Its start takes ten asks' time, so an ask it should never get would come in it.
+    const olderTo = destination(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      olderTo.started.push(olderTo.homeData);
+      return true;
+    });
+    const older = move(oldHome(), olderTo, { speaksArriveSteps: () => false, arriveStepsAskMs: 5 });
     await older.outgoing.start("mini");
     expect(await finished(older.progress)).toMatchObject({ stage: "moved" });
     expect(older.orders).not.toContain(HOME_ARRIVE_STEPS_ORDER);
