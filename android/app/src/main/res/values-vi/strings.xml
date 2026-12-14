@@ -1743,6 +1743,8 @@
     <string name="devicesFirstMatesSwitch">Chuyển thuyền phó</string>
     <string name="devicesFirstMatesSwitchNamed">Chuyển thuyền phó, đang hiện %1$s</string>
     <string name="devicesFirstMatesThisComputer">Trên máy tính này</string>
+    <string name="devicesHandOverRunsOn">Chạy trên: máy tính này, nơi giờ chạy thuyền phó của bạn và công việc của nó</string>
+    <string name="devicesHandOverTask">Giờ chạy ở đây: thuyền phó của bạn đã chuyển đến máy tính đang chạy nó và tiếp quản công việc, vẫn bản làm việc và các tệp cũ</string>
     <string name="devicesHomeAccountAsk">Tạo một tài khoản tên infinitary ở đó cho thuyền phó của bạn?</string>
     <string name="devicesHomeAccountMake">Tạo tài khoản</string>
     <string name="devicesHomeAddressHead">Thiết lập tôi trên một máy tính khác</string>
@@ -1838,7 +1840,7 @@
     <string name="devicesMountLimit">%1$s không thể khởi chạy Infinitary: FUSE trên máy đó đã chạm giới hạn số điểm gắn kết (mount_max).</string>
     <string name="devicesMountLimitNext">Hãy khởi động lại %1$s để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.</string>
     <string name="devicesMoveCheckAddress">Kiểm tra</string>
-    <string name="devicesMoveDestinationSsh">Hiện %1$s dùng SSH. Sau khi chuyển, các tác vụ hiện có sẽ kết nối ngay trên máy mà không cần kết nối SSH này.</string>
+    <string name="devicesMoveDestinationSsh">Hiện %1$s dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.</string>
     <string name="devicesMoveGiveAddress">Nhập địa chỉ khác</string>
     <string name="devicesMoveGivenAddressReached">%2$s đã phản hồi tại %1$s. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.</string>
     <string name="devicesMoveListed">Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$s: đến giờ đã tìm thấy %2$s.</string>

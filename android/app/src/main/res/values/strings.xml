@@ -1813,6 +1813,8 @@
     <string name="devicesFirstMatesSwitch">Switch first mate</string>
     <string name="devicesFirstMatesSwitchNamed">Switch first mate, showing %1$s</string>
     <string name="devicesFirstMatesThisComputer">On this computer</string>
+    <string name="devicesHandOverRunsOn">Runs on: this computer, which now runs your first mate and its work</string>
+    <string name="devicesHandOverTask">Runs here now: your first mate arrived on the computer that ran it and took its work over, with the same working copy and files</string>
     <string name="devicesHomeAccountAsk">Make an account named infinitary there for your first mate?</string>
     <string name="devicesHomeAccountMake">Make it</string>
     <string name="devicesHomeAddressHead">Set me up on another computer</string>
@@ -1910,7 +1912,7 @@
     <string name="devicesMountLimit">%1$s could not start Infinitary: FUSE there reached its limit on mounts (mount_max).</string>
     <string name="devicesMountLimitNext">Restart %1$s to clear its old mounts, then add it again.</string>
     <string name="devicesMoveCheckAddress">Check</string>
-    <string name="devicesMoveDestinationSsh">%1$s uses SSH now. After the move, its existing tasks connect locally without that SSH connection.</string>
+    <string name="devicesMoveDestinationSsh">%1$s uses SSH now. After the move, the first mate there takes over its work and needs no SSH connection to it.</string>
     <string name="devicesMoveGiveAddress">Give another address</string>
     <string name="devicesMoveGivenAddressReached">%2$s answered at %1$s. Your devices will try this address first after the move.</string>
     <string name="devicesMoveListed">Listing the files of your first mate\'s record to copy to %1$s: %2$s found so far.</string>

@@ -1530,6 +1530,8 @@
 "devicesFirstMatesSwitch" = "Cambiar de primer oficial";
 "devicesFirstMatesSwitchNamed" = "Cambiar de primer oficial; se muestra %1$@";
 "devicesFirstMatesThisComputer" = "En este ordenador";
+"devicesHandOverRunsOn" = "Se ejecuta en: este ordenador, que ahora ejecuta tu primer oficial y su trabajo";
+"devicesHandOverTask" = "Se ejecuta aquí ahora: tu primer oficial llegó al ordenador que la ejecutaba y se hizo cargo de su trabajo, con la misma copia de trabajo y los mismos archivos";
 "devicesHomeAccountAsk" = "¿Crear allí una cuenta llamada infinitary para tu primer oficial?";
 "devicesHomeAccountMake" = "Crearla";
 "devicesHomeAddressHead" = "Configúrame en otra computadora";
@@ -1619,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ no pudo iniciar Infinitary: FUSE alcanzó allí su límite de montajes (mount_max).";
 "devicesMountLimitNext" = "Reinicia %1$@ para quitar sus montajes antiguos y luego vuelve a agregarla.";
 "devicesMoveCheckAddress" = "Comprobar";
-"devicesMoveDestinationSsh" = "%1$@ usa SSH ahora. Después de la mudanza, sus tareas existentes se conectarán localmente sin esa conexión SSH.";
+"devicesMoveDestinationSsh" = "%1$@ usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.";
 "devicesMoveGiveAddress" = "Indicar otra dirección";
 "devicesMoveGivenAddressReached" = "%2$@ respondió en %1$@. Tus dispositivos probarán primero esta dirección después del traslado.";
 "devicesMoveListed" = "Listando los archivos del registro de tu primer oficial para copiarlos a %1$@: %2$@ encontrados hasta ahora.";

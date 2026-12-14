@@ -1530,6 +1530,8 @@
 "devicesFirstMatesSwitch" = "一等航海士を切り替える";
 "devicesFirstMatesSwitchNamed" = "一等航海士を切り替える（表示中：%1$@）";
 "devicesFirstMatesThisComputer" = "このコンピュータ上";
+"devicesHandOverRunsOn" = "実行場所: このコンピュータ。一等航海士とその作業をここで実行しています";
+"devicesHandOverTask" = "ここで実行中: 一等航海士がこのタスクを実行していたコンピュータに移り、同じ作業コピーとファイルのまま作業を引き継ぎました";
 "devicesHomeAccountAsk" = "一等航海士用に、そちらに infinitary という名前のアカウントを作りますか？";
 "devicesHomeAccountMake" = "作成する";
 "devicesHomeAddressHead" = "別のコンピューターに私を準備する";
@@ -1619,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ で Infinitary を起動できませんでした。そこでは FUSE のマウント数が上限 (mount_max) に達しています。";
 "devicesMountLimitNext" = "%1$@ を再起動して古いマウントを片付けてから、もう一度追加してください。";
 "devicesMoveCheckAddress" = "確認";
-"devicesMoveDestinationSsh" = "現在、%1$@ は SSH を使用しています。移動後、既存のタスクはこの SSH 接続を使わず、ローカルで接続します。";
+"devicesMoveDestinationSsh" = "現在、%1$@ は SSH を使用しています。移動後は、そこで動く一等航海士がその作業を引き継ぎ、SSH 接続は不要になります。";
 "devicesMoveGiveAddress" = "別のアドレスを入力";
 "devicesMoveGivenAddressReached" = "%2$@ が %1$@ で応答しました。移動後、デバイスはこのアドレスを最初に試します。";
 "devicesMoveListed" = "%1$@ へコピーするため、一等航海士の記録のファイルを一覧にしています。これまでに %2$@ 件見つかりました。";

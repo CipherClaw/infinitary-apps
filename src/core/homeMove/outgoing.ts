@@ -180,6 +180,7 @@ export type OutgoingHost = {
   /** This home's subscriptions, by provider, and the hosts where projects live it is signed in to. */
   providers: () => { id: string; name: string }[];
   forges: () => { host: string; name: string }[];
+  signInsThere?: (deviceId: string) => Promise<Record<"providers" | "forges", string[]> | null>;
   /** The computers that reach this home only through its own SSH connection. */
   sshComputers: () => { id: string; name: string }[];
   secretsKept: () => boolean;
@@ -519,11 +520,12 @@ export class OutgoingHomeMove {
       gaps.push({ id: "tasks", level: "notes", text: words.tasksMoveFirst(moving.length, name) });
     if (facts.ownRecord)
       gaps.push({ id: "own-record", level: "notes", text: words.ownRecord(name) });
-    // Nothing signed in here is copied: the new home asks for each sign-in.
+    // Nothing here is copied; the first mate arriving there takes over the sign-ins it holds.
+    const there = await this.host.signInsThere?.(deviceId).catch(() => null);
     const signIns = [
-      ...this.host.providers().map((provider) => provider.name),
-      ...this.host.forges().map((forge) => forge.name),
-    ];
+      ...this.host.providers().filter((p) => !there?.providers.includes(p.id)),
+      ...this.host.forges().filter((f) => !there?.forges.includes(f.host)),
+    ].map((held) => held.name);
     if (signIns.length)
       gaps.push({ id: "sign-ins", level: "notes", text: words.signInAgain(name, signIns) });
     for (const computer of this.host.sshComputers())

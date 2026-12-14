@@ -61,13 +61,14 @@ import {
 import { deliverableOf } from "./workShape";
 
 /**
- * A policy, override, allowance, kept-copy or Review carefully notice: guidance a turn
+ * A policy, override, allowance, kept-copy, quiet hand-over or Review carefully notice: guidance a turn
  * carries, never a reason to start or resume one, nor the task moving.
  */
 export function isStandingNotice(row: InboxRow): boolean {
   return (
     row.facts?.kind === "task-policies-changed" ||
     row.facts?.kind === "away-copy-kept" ||
+    (row.facts?.kind === "work-handed-over" && !row.facts.running) ||
     row.facts?.kind === "task-override-changed" ||
     row.facts?.kind === "task-allowed-changed" ||
     row.facts?.kind === "review-from-card"

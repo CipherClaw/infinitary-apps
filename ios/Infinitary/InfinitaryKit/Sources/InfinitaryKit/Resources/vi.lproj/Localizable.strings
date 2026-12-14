@@ -1530,6 +1530,8 @@
 "devicesFirstMatesSwitch" = "Chuyển thuyền phó";
 "devicesFirstMatesSwitchNamed" = "Chuyển thuyền phó, đang hiện %1$@";
 "devicesFirstMatesThisComputer" = "Trên máy tính này";
+"devicesHandOverRunsOn" = "Chạy trên: máy tính này, nơi giờ chạy thuyền phó của bạn và công việc của nó";
+"devicesHandOverTask" = "Giờ chạy ở đây: thuyền phó của bạn đã chuyển đến máy tính đang chạy nó và tiếp quản công việc, vẫn bản làm việc và các tệp cũ";
 "devicesHomeAccountAsk" = "Tạo một tài khoản tên infinitary ở đó cho thuyền phó của bạn?";
 "devicesHomeAccountMake" = "Tạo tài khoản";
 "devicesHomeAddressHead" = "Thiết lập tôi trên một máy tính khác";
@@ -1619,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ không thể khởi chạy Infinitary: FUSE trên máy đó đã chạm giới hạn số điểm gắn kết (mount_max).";
 "devicesMountLimitNext" = "Hãy khởi động lại %1$@ để xoá các điểm gắn kết cũ, rồi thêm lại máy đó.";
 "devicesMoveCheckAddress" = "Kiểm tra";
-"devicesMoveDestinationSsh" = "Hiện %1$@ dùng SSH. Sau khi chuyển, các tác vụ hiện có sẽ kết nối ngay trên máy mà không cần kết nối SSH này.";
+"devicesMoveDestinationSsh" = "Hiện %1$@ dùng SSH. Sau khi chuyển, thuyền phó ở đó tiếp quản công việc của máy và không cần kết nối SSH tới máy nữa.";
 "devicesMoveGiveAddress" = "Nhập địa chỉ khác";
 "devicesMoveGivenAddressReached" = "%2$@ đã phản hồi tại %1$@. Sau khi chuyển, các thiết bị của bạn sẽ thử địa chỉ này trước.";
 "devicesMoveListed" = "Đang liệt kê các tệp trong hồ sơ của thuyền phó để sao chép sang %1$@: đến giờ đã tìm thấy %2$@.";

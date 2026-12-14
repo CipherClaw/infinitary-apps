@@ -1883,6 +1883,8 @@
     <string name="devicesFirstMatesSwitch">Changer de second</string>
     <string name="devicesFirstMatesSwitchNamed">Changer de second, %1$s affiché</string>
     <string name="devicesFirstMatesThisComputer">Sur cet ordinateur</string>
+    <string name="devicesHandOverRunsOn">S’exécute sur : cet ordinateur, qui exécute désormais votre second et son travail</string>
+    <string name="devicesHandOverTask">S’exécute ici désormais : votre second est arrivé sur l’ordinateur qui l’exécutait et a repris son travail, avec la même copie de travail et les mêmes fichiers</string>
     <string name="devicesHomeAccountAsk">Créer là-bas un compte nommé infinitary pour votre second ?</string>
     <string name="devicesHomeAccountMake">Le créer</string>
     <string name="devicesHomeAddressHead">Installez-moi sur un autre ordinateur</string>
@@ -1982,7 +1984,7 @@
     <string name="devicesMountLimit">%1$s n’a pas pu lancer Infinitary : FUSE y a atteint sa limite de montages (mount_max).</string>
     <string name="devicesMountLimitNext">Redémarrez %1$s pour retirer ses anciens montages, puis ajoutez-le de nouveau.</string>
     <string name="devicesMoveCheckAddress">Vérifier</string>
-    <string name="devicesMoveDestinationSsh">%1$s utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.</string>
+    <string name="devicesMoveDestinationSsh">%1$s utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.</string>
     <string name="devicesMoveGiveAddress">Indiquer une autre adresse</string>
     <string name="devicesMoveGivenAddressReached">%2$s a répondu à l’adresse %1$s. Après le transfert, vos appareils essaieront cette adresse en premier.</string>
     <string name="devicesMoveListed">Liste des fichiers de la fiche de votre second à copier sur %1$s : %2$s trouvés pour l’instant.</string>

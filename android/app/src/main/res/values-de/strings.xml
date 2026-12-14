@@ -1813,6 +1813,8 @@
     <string name="devicesFirstMatesSwitch">Ersten Offizier wechseln</string>
     <string name="devicesFirstMatesSwitchNamed">Ersten Offizier wechseln, gezeigt wird %1$s</string>
     <string name="devicesFirstMatesThisComputer">Auf diesem Computer</string>
+    <string name="devicesHandOverRunsOn">Läuft auf: diesem Computer, der jetzt deinen ersten Offizier und seine Arbeit ausführt</string>
+    <string name="devicesHandOverTask">Läuft jetzt hier: Dein erster Offizier ist auf dem Computer angekommen, der sie ausgeführt hat, und hat ihre Arbeit übernommen, mit derselben Arbeitskopie und denselben Dateien</string>
     <string name="devicesHomeAccountAsk">Dort ein Konto namens infinitary für deinen ersten Offizier anlegen?</string>
     <string name="devicesHomeAccountMake">Anlegen</string>
     <string name="devicesHomeAddressHead">Richte mich auf einem anderen Computer ein</string>
@@ -1910,7 +1912,7 @@
     <string name="devicesMountLimit">%1$s konnte Infinitary nicht starten: FUSE hat dort seine Grenze an Mounts erreicht (mount_max).</string>
     <string name="devicesMountLimitNext">Starte %1$s neu, damit seine alten Mounts verschwinden, und füg ihn dann noch einmal hinzu.</string>
     <string name="devicesMoveCheckAddress">Prüfen</string>
-    <string name="devicesMoveDestinationSsh">%1$s verwendet jetzt SSH. Nach dem Umzug verbinden sich die vorhandenen Aufgaben lokal, ohne diese SSH-Verbindung.</string>
+    <string name="devicesMoveDestinationSsh">%1$s verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.</string>
     <string name="devicesMoveGiveAddress">Andere Adresse eingeben</string>
     <string name="devicesMoveGivenAddressReached">%2$s hat unter %1$s geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.</string>
     <string name="devicesMoveListed">Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$s zu kopieren: bisher %2$s gefunden.</string>

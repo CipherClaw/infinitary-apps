@@ -305,6 +305,14 @@ export function outgoingHomeMove(
     },
     forges: () =>
       services.forges.view().signIns.map((signIn) => ({ host: signIn.host, name: signIn.name })),
+    signInsThere: async (deviceId) => {
+      const there = await services.deviceSignIns.signInsOf(deviceId);
+      if (!there) return null;
+      return {
+        providers: there.accounts.map((account) => account.providerId),
+        forges: (there.forges?.signIns ?? []).map((signIn) => signIn.host),
+      };
+    },
     sshComputers: () =>
       services.devices.sshConnections().map((each) => {
         const device = services.computers.list().find((one) => one.id === each.deviceId);

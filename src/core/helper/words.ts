@@ -318,6 +318,12 @@ export const helperWords = {
     restarts ? "It starts again now." : "Start it again to run its work.",
   ],
 
+  /** The first mate arrived here and took this computer's work over (docs/devices.md, "The work already there"). */
+  handedOver: [
+    // i18n-exempt: said in Terminal, in English as the rest of this run's words
+    "Your first mate runs on this computer now and took its work over, so this work run ends here.",
+  ],
+
   removed: (place: HomePlace, name: string | null) =>
     place.thisMac
       ? [`Infinitary on ${HERE.this} removed this user.`, "A new command from it joins it again."]

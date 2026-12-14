@@ -1530,6 +1530,8 @@
 "devicesFirstMatesSwitch" = "Changer de second";
 "devicesFirstMatesSwitchNamed" = "Changer de second, %1$@ affiché";
 "devicesFirstMatesThisComputer" = "Sur cet ordinateur";
+"devicesHandOverRunsOn" = "S’exécute sur : cet ordinateur, qui exécute désormais votre second et son travail";
+"devicesHandOverTask" = "S’exécute ici désormais : votre second est arrivé sur l’ordinateur qui l’exécutait et a repris son travail, avec la même copie de travail et les mêmes fichiers";
 "devicesHomeAccountAsk" = "Créer là-bas un compte nommé infinitary pour votre second ?";
 "devicesHomeAccountMake" = "Le créer";
 "devicesHomeAddressHead" = "Installez-moi sur un autre ordinateur";
@@ -1619,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ n’a pas pu lancer Infinitary : FUSE y a atteint sa limite de montages (mount_max).";
 "devicesMountLimitNext" = "Redémarrez %1$@ pour retirer ses anciens montages, puis ajoutez-le de nouveau.";
 "devicesMoveCheckAddress" = "Vérifier";
-"devicesMoveDestinationSsh" = "%1$@ utilise actuellement SSH. Après le déplacement, ses tâches existantes se connecteront localement, sans cette connexion SSH.";
+"devicesMoveDestinationSsh" = "%1$@ utilise actuellement SSH. Après le déplacement, le second y reprend son travail et n’a plus besoin d’une connexion SSH vers lui.";
 "devicesMoveGiveAddress" = "Indiquer une autre adresse";
 "devicesMoveGivenAddressReached" = "%2$@ a répondu à l’adresse %1$@. Après le transfert, vos appareils essaieront cette adresse en premier.";
 "devicesMoveListed" = "Liste des fichiers de la fiche de votre second à copier sur %1$@ : %2$@ trouvés pour l’instant.";

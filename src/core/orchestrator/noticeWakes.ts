@@ -324,6 +324,18 @@ export type NoticeFacts =
       here: boolean;
     }
   | {
+      /**
+       * The first mate arrived on the computer whose work service ran the
+       * task and took that work over (docs/devices.md, "The work already
+       * there"): its conversation reopened here from its own file, and its
+       * task folders moved into the first mate's. Told once; it starts a
+       * turn only when one was under way as the work was handed over.
+       */
+      kind: "work-handed-over";
+      /** A turn was under way when the work service stopped it. */
+      running: boolean;
+    }
+  | {
       kind: "task-policies-changed";
       task: { id: string; key: string; title: string };
       policies: EffectiveTaskPolicies;
@@ -898,6 +910,9 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "batch-stalled": (facts) => renderBatchStalled(facts),
   "batch-no-checks": (facts) => renderBatchNoChecks(facts),
   "away-copy-kept": (facts) => awayCopyKeptWords(facts),
+  "work-handed-over": ({ running }) =>
+    // i18n-exempt: a notice served to a crewmate, never shown to a person
+    `Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. ${running ? "Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped." : "Keep working without restarting; this notice changes nothing else."}`,
   "task-policies-changed": (facts) =>
     `Current policies for ${facts.task.key || facts.task.id}: ${JSON.stringify(facts.policies)}. These replace earlier delivery/care/merging instructions, not scope. Keep working without restarting; never start queued work from this notice. Before the next push or merge, perform any validation/review the new care requires. Retain published work, the existing pull request, evidence, repair counts and all unrelated holds. A lower care removes only policy-owned requirements. Explicit self-merging permission can release an already-ready result: the first mate rechecks every requirement and uses the existing settle path, without another approval click. It grants no permission past other decisions, explicit withdrawal holds, dependencies, caps or failed checks. Ask-first cancels unsent merges; a merge already sent cannot be stopped. Read the current record before acting.${facts.guidance?.length ? `\n\n${POLICY_GUIDANCE_HEADING}\n\n${facts.guidance.join("\n\n")}` : ""}`,
   "review-from-card": ({ review, undone }) =>

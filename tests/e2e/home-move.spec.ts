@@ -43,19 +43,21 @@ import { pressKey } from "./windowKeys";
  * the record in place and starts the first mate there, which this journey
  * does by launching the built app on that folder at the address the work
  * mode gave. The old home's window then opens as a window of the new home
- * with no new link, the computer that runs work follows the new home, and
- * the new home keeps the project the old one kept, cloned with its branches.
+ * with no new link, the work mode that ran there ends once the first mate
+ * took its work over, so the computer is one device (docs/devices.md, "The
+ * work already there"), and the new home keeps the project the old one
+ * kept, cloned with its branches.
  *
  * Promised result: the move ends with the new home at number 2 holding the
  * old record, the old home's process ended and its window controlling the
- * new home, and the work computer in reach of the new home. While the work
- * mode starts the first mate, the move panel's start row says so from its
- * answer (INF-13037's approved plan, part move-start-steps: the start counts
+ * new home, and the work mode there ended. While the work mode starts the
+ * first mate, the move panel's start row says so from its answer
+ * (INF-13037's approved plan, part move-start-steps: the start counts
  * "files checked, the record put in place, project i of n cloned, then the
  * first mate starting").
  * Data: a scratch home with one project repository with a second branch.
- * Completion signal: the window's Remote control reads in reach, and the
- * work mode reads in reach, both of the new home.
+ * Completion signal: the window's Remote control reads in reach of the new
+ * home, and the work mode's run ended as stopped.
  * Platform prerequisites: none beyond git; it runs on Linux and the Mac.
  * Shared resources: two loopback ports this journey claims.
  */
@@ -68,7 +70,7 @@ test.afterEach(async () => {
   endCommands();
 });
 
-test("the captain moves the live first mate to a computer that runs work: the old home stops and opens as a window of the new one, and the work computer follows", async () => {
+test("the captain moves the live first mate to a computer that runs work: the old home stops and opens as a window of the new one, and the work mode there hands its work over", async () => {
   test.setTimeout(300_000);
   const proDir = scratchDir("infinitary-home-move-pro-");
   const pro = await launchApp({
@@ -214,7 +216,12 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     expect(named.standbys.map((each) => each.deviceId)).toContain(left?.id);
   });
 
-  await test.step("the old home opens as a window of the new home, and the work computer follows it", async () => {
+  await test.step("the old home opens as a window of the new home, and the work mode there ended", async () => {
+    // The work mode's own run ends once the first mate took its work over.
+    let ended: string | undefined;
+    void started.run.ended.then((how) => {
+      ended = how;
+    });
     const window = await launchApp({
       userDataDir: proDir,
       env: MACBOOK,
@@ -225,7 +232,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
       "in-reach",
       { timeout: 90_000 },
     );
-    await expect.poll(() => started.run.state().contact, { timeout: 90_000 }).toBe("in-reach");
+    await expect.poll(() => ended, { timeout: 90_000 }).toBe("stopped");
     await openDevices(window.page);
     await expect(window.page.locator('[data-device-row="this-mac"]')).toContainText(
       m.settingsDevicesLivesThere(),

@@ -599,6 +599,10 @@ export function placementCandidateLines(snapshot: PlacementSnapshot): string[] {
  * pause (docs/heavy-runs.md, "A task that moves").
  * `card`: the card whose captain choice asked the move (move_task's
  * `from_card`); a cancel by the first mate writes its why in that thread.
+ * `joined`: `from` was the work service on the computer the first mate
+ * arrived on, which handed its work over (docs/devices.md, "The work
+ * already there"): the working copy stayed where it was, so nothing is
+ * installed again or removed on `from`, which is gone.
  */
 export const computerMoveSchema = z.object({
   from: z.string().min(1),
@@ -615,6 +619,7 @@ export const computerMoveSchema = z.object({
   unconfirmed: z.literal(true).optional(),
   listed: z.literal(true).optional(),
   card: z.string().min(1).optional(),
+  joined: z.literal(true).optional(),
 });
 export type ComputerMove = z.infer<typeof computerMoveSchema>;
 

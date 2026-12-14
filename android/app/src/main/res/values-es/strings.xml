@@ -1883,6 +1883,8 @@
     <string name="devicesFirstMatesSwitch">Cambiar de primer oficial</string>
     <string name="devicesFirstMatesSwitchNamed">Cambiar de primer oficial; se muestra %1$s</string>
     <string name="devicesFirstMatesThisComputer">En este ordenador</string>
+    <string name="devicesHandOverRunsOn">Se ejecuta en: este ordenador, que ahora ejecuta tu primer oficial y su trabajo</string>
+    <string name="devicesHandOverTask">Se ejecuta aquí ahora: tu primer oficial llegó al ordenador que la ejecutaba y se hizo cargo de su trabajo, con la misma copia de trabajo y los mismos archivos</string>
     <string name="devicesHomeAccountAsk">¿Crear allí una cuenta llamada infinitary para tu primer oficial?</string>
     <string name="devicesHomeAccountMake">Crearla</string>
     <string name="devicesHomeAddressHead">Configúrame en otra computadora</string>
@@ -1982,7 +1984,7 @@
     <string name="devicesMountLimit">%1$s no pudo iniciar Infinitary: FUSE alcanzó allí su límite de montajes (mount_max).</string>
     <string name="devicesMountLimitNext">Reinicia %1$s para quitar sus montajes antiguos y luego vuelve a agregarla.</string>
     <string name="devicesMoveCheckAddress">Comprobar</string>
-    <string name="devicesMoveDestinationSsh">%1$s usa SSH ahora. Después de la mudanza, sus tareas existentes se conectarán localmente sin esa conexión SSH.</string>
+    <string name="devicesMoveDestinationSsh">%1$s usa SSH ahora. Después de la mudanza, el primer oficial de allí asume su trabajo y ya no necesita una conexión SSH con él.</string>
     <string name="devicesMoveGiveAddress">Indicar otra dirección</string>
     <string name="devicesMoveGivenAddressReached">%2$s respondió en %1$s. Tus dispositivos probarán primero esta dirección después del traslado.</string>
     <string name="devicesMoveListed">Listando los archivos del registro de tu primer oficial para copiarlos a %1$s: %2$s encontrados hasta ahora.</string>

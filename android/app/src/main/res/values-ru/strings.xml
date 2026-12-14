@@ -1953,6 +1953,8 @@
     <string name="devicesFirstMatesSwitch">Сменить старпома</string>
     <string name="devicesFirstMatesSwitchNamed">Сменить старпома, сейчас показан %1$s</string>
     <string name="devicesFirstMatesThisComputer">На этом компьютере</string>
+    <string name="devicesHandOverRunsOn">Где выполняется: этот компьютер, на котором теперь работают ваш старпом и его задачи</string>
+    <string name="devicesHandOverTask">Теперь выполняется здесь: ваш старпом перешёл на компьютер, где она выполнялась, и принял её работу — с той же рабочей копией и теми же файлами</string>
     <string name="devicesHomeAccountAsk">Создать там для старпома аккаунт с именем infinitary?</string>
     <string name="devicesHomeAccountMake">Создать</string>
     <string name="devicesHomeAddressHead">Настройте меня на другом компьютере</string>
@@ -2054,7 +2056,7 @@
     <string name="devicesMountLimit">Компьютер %1$s не смог запустить Infinitary: FUSE там достиг предела монтирований (mount_max).</string>
     <string name="devicesMountLimitNext">Перезагрузите компьютер %1$s, чтобы убрать старые монтирования, а затем добавьте его снова.</string>
     <string name="devicesMoveCheckAddress">Проверить</string>
-    <string name="devicesMoveDestinationSsh">Сейчас %1$s использует SSH. После переноса существующие задачи будут подключаться локально, без этого SSH-соединения.</string>
+    <string name="devicesMoveDestinationSsh">Сейчас %1$s использует SSH. После переноса старпом там берёт его работу на себя, и SSH-соединение с ним больше не нужно.</string>
     <string name="devicesMoveGiveAddress">Указать другой адрес</string>
     <string name="devicesMoveGivenAddressReached">Компьютер %2$s ответил по адресу %1$s. После переноса ваши устройства сначала попробуют этот адрес.</string>
     <string name="devicesMoveListed">Составляется список файлов журнала вашего старпома для копирования на компьютер %1$s: пока найдено %2$s.</string>

@@ -1743,6 +1743,8 @@
     <string name="devicesFirstMatesSwitch">切换大副</string>
     <string name="devicesFirstMatesSwitchNamed">切换大副，正在显示 %1$s</string>
     <string name="devicesFirstMatesThisComputer">在这台电脑上</string>
+    <string name="devicesHandOverRunsOn">运行位置：这台电脑，现在由它运行你的大副及其工作</string>
+    <string name="devicesHandOverTask">现在在这里运行：你的大副来到了原本运行它的电脑，并接管了它的工作，工作副本和文件保持不变</string>
     <string name="devicesHomeAccountAsk">要在那里为你的大副建一个名为 infinitary 的账户吗？</string>
     <string name="devicesHomeAccountMake">建立</string>
     <string name="devicesHomeAddressHead">把我设置在另一台电脑上</string>
@@ -1838,7 +1840,7 @@
     <string name="devicesMountLimit">%1$s 无法启动 Infinitary：那里的 FUSE 已达到挂载数量上限（mount_max）。</string>
     <string name="devicesMountLimitNext">请重启 %1$s 以清除旧的挂载，然后重新添加它。</string>
     <string name="devicesMoveCheckAddress">检查</string>
-    <string name="devicesMoveDestinationSsh">%1$s 目前使用 SSH。迁移后，已有任务会在本机连接，不再使用这条 SSH 连接。</string>
+    <string name="devicesMoveDestinationSsh">%1$s 目前使用 SSH。迁移后，那里的大副会接管它的工作，不再需要到它的 SSH 连接。</string>
     <string name="devicesMoveGiveAddress">输入另一个地址</string>
     <string name="devicesMoveGivenAddressReached">%2$s 已在 %1$s 响应。迁移后，你的设备会先尝试此地址。</string>
     <string name="devicesMoveListed">正在列出你的大副的记录中的文件，以复制到 %1$s：目前已找到 %2$s 个。</string>

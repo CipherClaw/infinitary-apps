@@ -1743,6 +1743,8 @@
     <string name="devicesFirstMatesSwitch">일등항해사 전환</string>
     <string name="devicesFirstMatesSwitchNamed">일등항해사 전환, 지금 %1$s 표시 중</string>
     <string name="devicesFirstMatesThisComputer">이 컴퓨터에 있어요</string>
+    <string name="devicesHandOverRunsOn">실행 위치: 이 컴퓨터. 이제 일등항해사와 그 작업을 여기서 실행합니다</string>
+    <string name="devicesHandOverTask">이제 여기서 실행됨: 일등항해사가 이 작업을 실행하던 컴퓨터로 옮겨 와 같은 작업 사본과 파일로 작업을 넘겨받았습니다</string>
     <string name="devicesHomeAccountAsk">일등항해사를 위해 그곳에 infinitary라는 계정을 만들까요?</string>
     <string name="devicesHomeAccountMake">만들기</string>
     <string name="devicesHomeAddressHead">다른 컴퓨터에 나를 설정하기</string>
@@ -1838,7 +1840,7 @@
     <string name="devicesMountLimit">%1$s에서 Infinitary를 시작하지 못했어요. 그곳의 FUSE가 마운트 한도(mount_max)에 도달했어요.</string>
     <string name="devicesMountLimitNext">%1$s을(를) 재시작해 오래된 마운트를 정리한 다음 다시 추가하세요.</string>
     <string name="devicesMoveCheckAddress">확인</string>
-    <string name="devicesMoveDestinationSsh">지금은 %1$s에서 SSH를 사용해요. 이동 후에는 기존 작업이 이 SSH 연결 없이 로컬에서 연결돼요.</string>
+    <string name="devicesMoveDestinationSsh">지금은 %1$s에서 SSH를 사용해요. 이동 후에는 그곳의 일등항해사가 작업을 이어받아 SSH 연결이 필요 없어요.</string>
     <string name="devicesMoveGiveAddress">다른 주소 입력</string>
     <string name="devicesMoveGivenAddressReached">%2$s이(가) %1$s에서 응답했습니다. 이동 후 기기에서 이 주소를 먼저 시도합니다.</string>
     <string name="devicesMoveListed">%1$s에 복사할 일등항해사의 기록 파일 목록을 만드는 중이에요. 지금까지 %2$s개를 찾았어요.</string>

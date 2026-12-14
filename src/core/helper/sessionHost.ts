@@ -423,6 +423,11 @@ export class SessionHost {
       for (const flush of held.flushes.splice(0)) flush.reject(new HomeLinkStoppedError(false));
   }
 
+  /** The first mate arriving here takes this computer's work over (`UpdateSaves.saveForHandOver`). */
+  saveForHandOver(limitMs: number): Promise<void> {
+    return this.updates.saveForHandOver(limitMs);
+  }
+
   /**
    * This computer stops: every conversation lets go, a running turn ends
    * as `interrupted`, and what is not on disk is written.

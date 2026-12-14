@@ -1530,6 +1530,8 @@
 "devicesFirstMatesSwitch" = "Ersten Offizier wechseln";
 "devicesFirstMatesSwitchNamed" = "Ersten Offizier wechseln, gezeigt wird %1$@";
 "devicesFirstMatesThisComputer" = "Auf diesem Computer";
+"devicesHandOverRunsOn" = "Läuft auf: diesem Computer, der jetzt deinen ersten Offizier und seine Arbeit ausführt";
+"devicesHandOverTask" = "Läuft jetzt hier: Dein erster Offizier ist auf dem Computer angekommen, der sie ausgeführt hat, und hat ihre Arbeit übernommen, mit derselben Arbeitskopie und denselben Dateien";
 "devicesHomeAccountAsk" = "Dort ein Konto namens infinitary für deinen ersten Offizier anlegen?";
 "devicesHomeAccountMake" = "Anlegen";
 "devicesHomeAddressHead" = "Richte mich auf einem anderen Computer ein";
@@ -1619,7 +1621,7 @@
 "devicesMountLimit" = "%1$@ konnte Infinitary nicht starten: FUSE hat dort seine Grenze an Mounts erreicht (mount_max).";
 "devicesMountLimitNext" = "Starte %1$@ neu, damit seine alten Mounts verschwinden, und füg ihn dann noch einmal hinzu.";
 "devicesMoveCheckAddress" = "Prüfen";
-"devicesMoveDestinationSsh" = "%1$@ verwendet jetzt SSH. Nach dem Umzug verbinden sich die vorhandenen Aufgaben lokal, ohne diese SSH-Verbindung.";
+"devicesMoveDestinationSsh" = "%1$@ verwendet jetzt SSH. Nach dem Umzug übernimmt der erste Offizier dort seine Arbeit und braucht keine SSH-Verbindung mehr dorthin.";
 "devicesMoveGiveAddress" = "Andere Adresse eingeben";
 "devicesMoveGivenAddressReached" = "%2$@ hat unter %1$@ geantwortet. Nach dem Umzug versuchen deine Geräte es zuerst mit dieser Adresse.";
 "devicesMoveListed" = "Die Dateien im Protokoll deines ersten Offiziers werden aufgelistet, um sie auf %1$@ zu kopieren: bisher %2$@ gefunden.";
