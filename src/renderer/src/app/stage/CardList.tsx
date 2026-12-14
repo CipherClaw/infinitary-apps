@@ -455,6 +455,8 @@ const DOT_CELL: React.CSSProperties = { gridColumnStart: 2 };
 
 const rowGrid: React.CSSProperties = {
   ...ROWS_OF_COLUMNS,
+  // A row's one track fills its height, so its cells center in the row, not at its top.
+  alignContent: "stretch",
   alignItems: "center",
   height: ROW_HEIGHT,
   cursor: "pointer",
