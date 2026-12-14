@@ -67,7 +67,8 @@ export type CrewServing = { personal?: boolean; locks?: PolicyLocks; computer?: 
 
 /**
  * How a task's runbooks serve under its policy, the strictest of its home's
- * and its computer's, with what that computer said, null for the home.
+ * and its computer's, with that computer's own policy: the home's for a task
+ * at the home, none for a computer that said nothing.
  */
 export function crewServing(policy: EffectivePolicy, computer?: ManagedPolicy | null): CrewServing {
   return {

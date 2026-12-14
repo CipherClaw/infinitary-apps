@@ -270,6 +270,12 @@ test("adds runbooks and panels only from places the organization's policy allows
       await pressKey(confirm, "Enter");
       await expect(row).toHaveCount(0);
       expect(existsSync(join(plugins, studio.id))).toBe(false);
+      // The captain's answer to the change's review: removing a blocked runbook
+      // keeps the built-in that served in its place (docs/runbooks.md, "Adding and removing").
+      await expect(settingRow(page, "runbook-sequences").getByRole("switch")).toHaveAttribute(
+        "aria-checked",
+        "true",
+      );
     });
   } finally {
     await at.close();

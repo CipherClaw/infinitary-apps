@@ -1478,48 +1478,54 @@ describe("adding runbooks through the panel installer's consent", () => {
   // The captain's answer to the review of the install sources change: removing
   // a runbook the policy blocks turns the built-in it replaced back on, so the
   // removal changes nothing the crew is served (docs/runbooks.md, "Adding and removing").
-  it("turns the built-in a blocked runbook replaced back on when it is removed", async () => {
-    const id = "studio-workflows";
-    let policy = UNMANAGED;
-    const h = await harness({ policy: () => policy });
-    try {
-      const dir = h.plugin(id, {
-        "runbook.json": JSON.stringify({
-          id,
-          name: "Studio workflows",
-          description: "Plan and build with the studio's guidance.",
-          author: "Studio",
-          version: "1.0.0",
-          firstmate: "firstmate.json",
-          replaces: "sequences",
-        }),
-        "firstmate.json": JSON.stringify(
-          readFileSync(
-            join(process.cwd(), "resources/runbooks/sequences/guide.md"),
-            "utf8",
-          ).replace("# Common workflows", "# Studio workflows"),
-        ),
-      });
-      await h.installer.install({ source: "path", spec: dir });
-      h.supervisor.cardActions.act(consentCardId(id), "add");
-      await h.settled();
-      expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
+  // A built-in serves in a blocked runbook's place only while that runbook's
+  // own switch is on, so removal turns it on only then.
+  for (const switched of ["on", "off"] as const) {
+    it(`leaves the crew served what it was served when a blocked runbook switched ${switched} is removed`, async () => {
+      const id = "studio-workflows";
+      let policy = UNMANAGED;
+      const h = await harness({ policy: () => policy });
+      try {
+        const dir = h.plugin(id, {
+          "runbook.json": JSON.stringify({
+            id,
+            name: "Studio workflows",
+            description: "Plan and build with the studio's guidance.",
+            author: "Studio",
+            version: "1.0.0",
+            firstmate: "firstmate.json",
+            replaces: "sequences",
+          }),
+          "firstmate.json": JSON.stringify(
+            readFileSync(
+              join(process.cwd(), "resources/runbooks/sequences/guide.md"),
+              "utf8",
+            ).replace("# Common workflows", "# Studio workflows"),
+          ),
+        });
+        await h.installer.install({ source: "path", spec: dir });
+        h.supervisor.cardActions.act(consentCardId(id), "add");
+        await h.settled();
+        expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
+        if (switched === "off") h.books.set(id, false);
+        const served = switched === "on";
 
-      policy = installSources([`folder:${join(h.root, "approved")}`]);
-      h.books.policyChanged();
-      expect(runbookGuidesRead(h.books)).toContain("# Common workflows");
-      expect(runbookGuidesRead(h.books)).not.toContain("# Studio workflows");
+        policy = installSources([`folder:${join(h.root, "approved")}`]);
+        h.books.policyChanged();
+        expect(runbookGuidesRead(h.books).includes("# Common workflows")).toBe(served);
+        expect(runbookGuidesRead(h.books)).not.toContain("# Studio workflows");
 
-      expect(await h.installer.install({ source: "path", spec: id, action: "remove" })).toBe(
-        "The runbook was removed; the feed line is the answer.",
-      );
-      expect(h.records.get(id)).toBeUndefined();
-      expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(true);
-      expect(runbookGuidesRead(h.books)).toContain("# Common workflows");
-    } finally {
-      h.personal.dispose();
-    }
-  });
+        expect(await h.installer.install({ source: "path", spec: id, action: "remove" })).toBe(
+          "The runbook was removed; the feed line is the answer.",
+        );
+        expect(h.records.get(id)).toBeUndefined();
+        expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(served);
+        expect(runbookGuidesRead(h.books).includes("# Common workflows")).toBe(served);
+      } finally {
+        h.personal.dispose();
+      }
+    });
+  }
   for (const source of ["path", "git", "npm"] as const) {
     it(`pins a ${source} runbook, serves nothing before consent, and shows its agreed panel only while on, and keeps a separate panel door`, async () => {
       const h = await harness();

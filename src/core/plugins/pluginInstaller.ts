@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import { saidLine } from "@shared/i18n/said";
-import { type ManagedPolicy, PolicyLocked } from "@shared/managedPolicy";
+import type { ManagedPolicy } from "@shared/managedPolicy";
 import type { PersonalManifest } from "@shared/personal/contracts";
 import {
   manifestCapabilities,
@@ -543,9 +543,10 @@ export class PluginInstaller {
   }
 
   /**
-   * The built-in a blocked runbook replaced, which serves in its place while
-   * it is blocked (docs/runbooks.md, "Adding and removing"); its own switch
-   * is still the off one adding the runbook left.
+   * The built-in a blocked runbook replaced, when it serves in that runbook's
+   * place now (docs/runbooks.md, "Adding and removing"): its own switch is
+   * still the off one adding the runbook left. One the person switched the
+   * runbook off over, or one the policy locks or keeps off, is not serving.
    */
   private blockedReplacement(id: string): string | undefined {
     const books = this.options.runbooks;
@@ -557,18 +558,14 @@ export class PluginInstaller {
       // Unreadable files served nothing, so no built-in stood in for them.
       return undefined;
     }
-    if (!replaces || books.locked(replaces)) return undefined;
-    return books.builtins().some((book) => book.id === replaces) ? replaces : undefined;
+    // A locked built-in serves as the policy sets it, and its switch refuses a change.
+    if (!replaces || books.locked(replaces) || !books.isOn(replaces)) return undefined;
+    return replaces;
   }
 
   /** Removing a blocked runbook leaves the crew served what it was served while blocked. */
   private restoreBuiltin(id: string): void {
-    try {
-      this.options.runbooks?.set(id, true);
-    } catch (error) {
-      // A runbook the policy locks on that replaces it too keeps it off, as it was served.
-      if (!(error instanceof PolicyLocked)) throw error;
-    }
+    this.options.runbooks?.set(id, true);
   }
 
   private async runUninstall(
