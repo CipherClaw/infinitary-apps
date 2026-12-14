@@ -1255,6 +1255,7 @@ export async function startApp(
                 followWindows: {
                   end: host.endForInstaller,
                   keepsOwnCopy: () => workKeepsOwnCopy(work),
+                  workDataDir: work.place.dataDir,
                   startWork: () => workEntryStart(work),
                 },
               }

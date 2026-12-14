@@ -433,8 +433,6 @@ describe("an app following the version of the computer it controls", () => {
   });
 });
 
-// Locked values: update channel and runbooks (docs/managed-policy.md, "The update channel"):
-// a view computer an organization keeps on Stable refuses to follow an alpha home and says why.
 // INF-12178's review, finding F3: the captain chose "Check again once the work keeps its copy,
 // then follow when idle" for a Windows window that could not follow at its first update.
 describe("a Windows window whose work keeps its first copy after the window could not follow", () => {
@@ -486,6 +484,8 @@ describe("a Windows window whose work keeps its first copy after the window coul
   });
 });
 
+// Locked values: update channel and runbooks (docs/managed-policy.md, "The update channel"):
+// a view computer an organization keeps on Stable refuses to follow an alpha home and says why.
 describe("an app its organization keeps on Stable", () => {
   it("refuses an alpha home with the policy reason when the home knows it", async () => {
     const a = app({ locked: true, hearsPolicy: true, home: "0.8.4-alpha.649" });

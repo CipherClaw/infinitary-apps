@@ -4,6 +4,7 @@ import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { beginTrial, endTrial } from "../helper/updateTrial";
 import { buildDownloadUrl, buildUpdateTarget } from "./updateChannels";
 import { createInstalledUpdateChecker, WINDOWS_COPY_LOOK_MS } from "./updateChecker";
 
@@ -55,9 +56,9 @@ function windowsWindow(keepsOwnCopy: () => boolean) {
     openExternal: () => {},
     env: { INFINITARY_UPDATE_WINDOWS_INSTALLER: "1", INFINITARY_UPDATE_BUILDS_URL: BUILDS },
     fetchImpl,
-    followWindows: { end, keepsOwnCopy },
+    followWindows: { end, keepsOwnCopy, workDataDir: userDataDir },
   });
-  return { updates, asked, url, end };
+  return { updates, asked, url, end, workDataDir: userDataDir };
 }
 
 describe("a Windows window that also runs a home's work follows the home's version", () => {
@@ -114,11 +115,39 @@ describe("a Windows window that also runs a home's work follows the home's versi
       let keeps = false;
       const f = windowsWindow(() => keeps);
       const ready = vi.fn();
+      expect(f.updates.whenFollowable).toBeDefined();
       const stop = f.updates.whenFollowable?.(ready);
       stop?.();
       keeps = true;
       vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS * 3);
       expect(ready).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  // INF-12178's review, finding F19: the first copy names itself in installed.json before its
+  // trial decides, and that trial goes back to the installed app the window's installer replaces.
+  it("holds the follow and its look while the work's update is on trial, then follows once it ends", async () => {
+    vi.useFakeTimers();
+    try {
+      const f = windowsWindow(() => true);
+      // The work keeps its trial in its data folder's app folder, as on the PC.
+      mkdirSync(join(f.workDataDir, "app"));
+      const copy = join(f.workDataDir, "copies", "0.8.19-alpha.3", "Infinitary.exe");
+      beginTrial(
+        f.workDataDir,
+        copy,
+        "C:\\Users\\pc\\AppData\\Local\\Programs\\Infinitary\\Infinitary.exe",
+      );
+      expect(await f.updates.follow?.(HOME_VERSION)).toEqual({ ok: false, reason: "installation" });
+      const ready = vi.fn();
+      const stop = f.updates.whenFollowable?.(ready);
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS * 3);
+      expect(ready).not.toHaveBeenCalled();
+      expect(endTrial(f.workDataDir)).toBe(true);
+      vi.advanceTimersByTime(WINDOWS_COPY_LOOK_MS);
+      expect(ready).toHaveBeenCalledTimes(1);
+      stop?.();
     } finally {
       vi.useRealTimers();
     }

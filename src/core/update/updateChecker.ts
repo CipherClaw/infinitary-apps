@@ -15,6 +15,7 @@ import type {
 } from "@shared/update";
 import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "@shared/updateWords";
 import { PublishedBuilds } from "../devices/publishedBuilds";
+import { trialInProgress } from "../helper/updateTrial";
 import type { HostAppInfo } from "../host";
 import { hostEnv } from "../hostEnv";
 import { thisDeviceSystem } from "../platform";
@@ -210,8 +211,6 @@ export type CreateUpdateCheckerOptions = {
    */
   followWindows?: {
     keepsOwnCopy: () => boolean;
-    /** How often `whenFollowable` looks at `keepsOwnCopy`; `WINDOWS_COPY_LOOK_MS` by default. */
-    lookEveryMs?: number;
     versionDownload: (version: string) => Promise<BuildDownload | null>;
     install: (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void>;
   };
@@ -901,17 +900,27 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
  */
 export const WINDOWS_COPY_LOOK_MS = 15_000;
 
-/** Calls `ready` once `keepsOwnCopy` says yes, looking every `lookEveryMs`; answers its stop. */
-function whenKept(
-  follow: { keepsOwnCopy: () => boolean; lookEveryMs?: number },
-  ready: () => void,
-): () => void {
+/** Calls `ready` once `keepsOwnCopy` says yes, looking every `WINDOWS_COPY_LOOK_MS`; answers its stop. */
+function whenKept(follow: { keepsOwnCopy: () => boolean }, ready: () => void): () => void {
   const timer = setInterval(() => {
     if (!follow.keepsOwnCopy()) return;
     clearInterval(timer);
     ready();
-  }, follow.lookEveryMs ?? WINDOWS_COPY_LOOK_MS);
+  }, WINDOWS_COPY_LOOK_MS);
   return () => clearInterval(timer);
+}
+
+/**
+ * Whether the work keeps its own copy and no update of it is on trial. A
+ * first copy names itself in `installed.json` before its trial decides, and
+ * that trial's way back is the installed app: the window's installer must not
+ * replace it with the version on trial.
+ */
+function keptAndSettled(follow: {
+  keepsOwnCopy: () => boolean;
+  workDataDir: string;
+}): () => boolean {
+  return () => follow.keepsOwnCopy() && !trialInProgress(follow.workDataDir);
 }
 
 export type InstalledUpdateCheckerOptions = {
@@ -938,11 +947,14 @@ export type InstalledUpdateCheckerOptions = {
    * A window that does not install its own updates follows its home's
    * version on Windows by its installer, ending itself with `end`, only
    * while `keepsOwnCopy` says the work here keeps a copy of its own
-   * (docs/view.md, "Following the home's version"); absent, it cannot.
+   * and no update of the work in `workDataDir` is on trial (docs/view.md,
+   * "Following the home's version"); absent, it cannot.
    */
   followWindows?: {
     end: () => void;
     keepsOwnCopy: () => boolean;
+    /** The work's data folder, whose open trial holds the follow. */
+    workDataDir: string;
     /** Task Scheduler's start of the work's entry, which an installer's hand-over runs once it ends. */
     startWork?: () => readonly string[] | null;
   };
@@ -1151,7 +1163,7 @@ export function createInstalledUpdateChecker(
       : windows && options.followWindows
         ? {
             followWindows: {
-              keepsOwnCopy: options.followWindows.keepsOwnCopy,
+              keepsOwnCopy: keptAndSettled(options.followWindows),
               versionDownload: (version: string) =>
                 new PublishedBuilds({
                   version,
