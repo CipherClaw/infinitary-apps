@@ -175,6 +175,10 @@ const isolatedUnit = [
   "src/main/host/macUpdates.test.ts",
   "src/main/voice/voiceHelper.test.ts",
   "src/main/voice/voiceProtocol.test.ts",
+  // Its electron mock must reach windows.ts, which a shared worker may already
+  // hold unmocked, with no BrowserWindow, through another file's import, such
+  // as reset/screen.test.ts's through savedDataRefusal.ts.
+  "src/main/windows.test.ts",
   "src/main/work.test.ts",
   "src/renderer/src/app/appearance.test.ts",
   "src/renderer/src/app/cardActions.test.ts",
