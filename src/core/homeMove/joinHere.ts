@@ -174,8 +174,8 @@ export function serviceBeside(
 }
 
 /**
- * The service beside the first mate whose join failed and was put back, or
- * held part way (`JOIN_FAILED_FILE`), while it is still beside it.
+ * The service beside the first mate whose join failed and was wholly put
+ * back (`JOIN_FAILED_FILE`), while it is still beside it.
  */
 export function joinFailedBeside(
   homeData: string,

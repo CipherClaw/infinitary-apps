@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { startConnection } from "../../src/core/connection/connection";
@@ -6,9 +6,11 @@ import { claimLink } from "../../src/core/devices/dial";
 import { JoinedHome } from "../../src/core/devices/joinedHome";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { CoreEventBus } from "../../src/core/events";
+import { JOINING_FILE, JoinHeldError } from "../../src/core/homeMove/joinHere";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { RUN_WORDS } from "../../src/main/runCommand";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CODEX_PROVIDER_ID } from "../../src/shared/providers";
 import { placedTaskFolders } from "../../src/shared/work";
@@ -16,7 +18,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { forwardSocket } from "../helpers/socketForward";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
-import { endCommands } from "./commandRun";
+import { endCommands, run, runEnv } from "./commandRun";
 import { BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { leaveSettings } from "./handoverCards";
 import { appVersion, MACBOOK } from "./homeMoveFixtures";
@@ -25,7 +27,7 @@ import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { feedLineOf } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
-import { seedJoinFailed } from "./workFixtures";
+import { seedJoinFailed, seedJoinHeld } from "./workFixtures";
 
 // INF-13043 (INF-13035's approved plan, part 2): a first mate a move put beside its own computer's
 // work service, before moves took that work over, is two devices with two sets of sign-ins. The
@@ -186,6 +188,38 @@ test("a service whose work could not join says so on its row", async () => {
     await expect(row.locator('[data-ability="work"]')).toBeVisible();
     await expect(row.locator('[data-ability="run"], [data-ability="runs"]')).toHaveCount(0);
     await regionShot(row, test.info().outputPath("join-failed.png"));
+  } finally {
+    await app?.close().catch(() => {});
+    endCommands();
+  }
+});
+
+test("a join held part way keeps the record shut and says why, in its window and its run", async () => {
+  test.setTimeout(120_000);
+  const { home, deviceId } = await movedOnto();
+  const journal = seedJoinHeld(home, deviceId);
+  const { refusal } = new JoinHeldError();
+  let app: LaunchedApp | undefined;
+  try {
+    app = await launchApp({
+      userDataDir: home,
+      env: { ...MACBOOK, INFINITARY_SSH: "/usr/bin/false" },
+      shell: false,
+    });
+    await expect(app.page.getByRole("heading", { name: refusal.title })).toBeVisible();
+    await expect(app.page.getByRole("main")).toContainText(refusal.message);
+    await expect(app.page.getByRole("main")).toContainText(refusal.next);
+    expect(await app.page.evaluate(() => typeof window.infinitary)).toBe("undefined");
+    await app.page.screenshot({ path: test.info().outputPath("join-held.png") });
+    await app.close();
+    app = undefined;
+
+    // Started by a command, the run ends with the same words and the code its starter tries again.
+    const ran = run(await runEnv(home));
+    expect(await ran.exited, ran.error()).toBe(1);
+    for (const line of RUN_WORDS.refusal(refusal)) expect(ran.error()).toContain(line);
+    // The step stays noted for the next start, which tries it again.
+    expect(readFileSync(join(home, JOINING_FILE), "utf8")).toBe(journal);
   } finally {
     await app?.close().catch(() => {});
     endCommands();
