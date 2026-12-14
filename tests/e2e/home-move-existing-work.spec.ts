@@ -92,7 +92,7 @@ test("existing work at the SSH destination of a home move", async () => {
     const codex = {
       id: CODEX_ACCOUNT,
       providerId: CODEX_PROVIDER_ID,
-      kind: "oauth",
+      kind: "subscription_oauth",
       label: "Codex",
       enabled: true,
       createdAt: Date.now(),
