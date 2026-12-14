@@ -4757,6 +4757,35 @@ public enum PhoneMessages {
     public static func `settingsDecisionUseTagsName`() -> String { PhoneWords.format("settingsDecisionUseTagsName", []) }
     public static func `settingsDecisionUseTagsReads`() -> String { PhoneWords.format("settingsDecisionUseTagsReads", []) }
     public static func `settingsDecisionsActions`() -> String { PhoneWords.format("settingsDecisionsActions", []) }
+    public static func `settingsDecisionsAnswerActionAllow`() -> String { PhoneWords.format("settingsDecisionsAnswerActionAllow", []) }
+    public static func `settingsDecisionsAnswerActionData`() -> String { PhoneWords.format("settingsDecisionsAnswerActionData", []) }
+    public static func `settingsDecisionsAnswerActionHardDeny`() -> String { PhoneWords.format("settingsDecisionsAnswerActionHardDeny", []) }
+    public static func `settingsDecisionsAnswerActionSignIn`() -> String { PhoneWords.format("settingsDecisionsAnswerActionSignIn", []) }
+    public static func `settingsDecisionsAnswerActionSoftDeny`() -> String { PhoneWords.format("settingsDecisionsAnswerActionSoftDeny", []) }
+    public static func `settingsDecisionsAnswerComputerKeep`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerKeep", []) }
+    public static func `settingsDecisionsAnswerComputerNamed`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerNamed", []) }
+    public static func `settingsDecisionsAnswerComputerOther`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerOther", []) }
+    public static func `settingsDecisionsAnswerComputerWait`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerWait", []) }
+    public static func `settingsDecisionsAnswerEventMatch`() -> String { PhoneWords.format("settingsDecisionsAnswerEventMatch", []) }
+    public static func `settingsDecisionsAnswerEventUnrelated`() -> String { PhoneWords.format("settingsDecisionsAnswerEventUnrelated", []) }
+    public static func `settingsDecisionsAnswerJobInside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobInside", []) }
+    public static func `settingsDecisionsAnswerJobOutside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobOutside", []) }
+    public static func `settingsDecisionsAnswerOpeningSays`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningSays", []) }
+    public static func `settingsDecisionsAnswerOpeningUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsaid", []) }
+    public static func `settingsDecisionsAnswerOpeningUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsure", []) }
+    public static func `settingsDecisionsAnswerProposeNothing`() -> String { PhoneWords.format("settingsDecisionsAnswerProposeNothing", []) }
+    public static func `settingsDecisionsAnswerProposeWorth`() -> String { PhoneWords.format("settingsDecisionsAnswerProposeWorth", []) }
+    public static func `settingsDecisionsAnswerResetUse`() -> String { PhoneWords.format("settingsDecisionsAnswerResetUse", []) }
+    public static func `settingsDecisionsAnswerResetWait`() -> String { PhoneWords.format("settingsDecisionsAnswerResetWait", []) }
+    public static func `settingsDecisionsAnswerReviewerNamed`() -> String { PhoneWords.format("settingsDecisionsAnswerReviewerNamed", []) }
+    public static func `settingsDecisionsAnswerReviewerWait`() -> String { PhoneWords.format("settingsDecisionsAnswerReviewerWait", []) }
+    public static func `settingsDecisionsAnswerSentencesLong`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesLong", []) }
+    public static func `settingsDecisionsAnswerSentencesShort`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesShort", []) }
+    public static func `settingsDecisionsAnswerSentencesUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesUnsure", []) }
+    public static func `settingsDecisionsAnswerTagsFit`(`count`: Int) -> String { PhoneWords.format("settingsDecisionsAnswerTagsFit", [`count`]) }
+    public static func `settingsDecisionsAnswerTagsNone`() -> String { PhoneWords.format("settingsDecisionsAnswerTagsNone", []) }
+    public static func `settingsDecisionsAnswerUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerUnsure", []) }
+    public static func `settingsDecisionsAnswerUsualPick`() -> String { PhoneWords.format("settingsDecisionsAnswerUsualPick", []) }
     public static func `settingsDecisionsAnswerWith`(`model`: String) -> String { PhoneWords.format("settingsDecisionsAnswerWith", [`model`]) }
     public static func `settingsDecisionsAuto`() -> String { PhoneWords.format("settingsDecisionsAuto", []) }
     public static func `settingsDecisionsCannotAnswer`() -> String { PhoneWords.format("settingsDecisionsCannotAnswer", []) }
@@ -4782,7 +4811,9 @@ public enum PhoneMessages {
     public static func `settingsDecisionsKeyPlaceholder`(`vendor`: String) -> String { PhoneWords.format("settingsDecisionsKeyPlaceholder", [`vendor`]) }
     public static func `settingsDecisionsKeyRejected`() -> String { PhoneWords.format("settingsDecisionsKeyRejected", []) }
     public static func `settingsDecisionsKeysFrom`(`url`: String) -> String { PhoneWords.format("settingsDecisionsKeysFrom", [`url`]) }
-    public static func `settingsDecisionsLastAnswer`(`tokens`: String, `value`: String) -> String { PhoneWords.format("settingsDecisionsLastAnswer", [`tokens`, `value`]) }
+    public static func `settingsDecisionsLastAnswerSaid`(`answer`: String, `tokens`: String, `use`: String) -> String { PhoneWords.format("settingsDecisionsLastAnswerSaid", [`answer`, `tokens`, `use`]) }
+    public static func `settingsDecisionsLastAnswerTokens`(`tokens`: String) -> String { PhoneWords.format("settingsDecisionsLastAnswerTokens", [`tokens`]) }
+    public static func `settingsDecisionsLastAnswerUse`(`tokens`: String, `use`: String) -> String { PhoneWords.format("settingsDecisionsLastAnswerUse", [`tokens`, `use`]) }
     public static func `settingsDecisionsLineNative`(`model`: String, `vendor`: String) -> String { PhoneWords.format("settingsDecisionsLineNative", [`model`, `vendor`]) }
     public static func `settingsDecisionsModelPrice`(`model`: String, `price`: String) -> String { PhoneWords.format("settingsDecisionsModelPrice", [`model`, `price`]) }
     public static func `settingsDecisionsPicker`() -> String { PhoneWords.format("settingsDecisionsPicker", []) }
@@ -12185,6 +12216,35 @@ extension PhoneWords {
         "settingsDecisionUseTagsName": [],
         "settingsDecisionUseTagsReads": [],
         "settingsDecisionsActions": [],
+        "settingsDecisionsAnswerActionAllow": [],
+        "settingsDecisionsAnswerActionData": [],
+        "settingsDecisionsAnswerActionHardDeny": [],
+        "settingsDecisionsAnswerActionSignIn": [],
+        "settingsDecisionsAnswerActionSoftDeny": [],
+        "settingsDecisionsAnswerComputerKeep": [],
+        "settingsDecisionsAnswerComputerNamed": [],
+        "settingsDecisionsAnswerComputerOther": [],
+        "settingsDecisionsAnswerComputerWait": [],
+        "settingsDecisionsAnswerEventMatch": [],
+        "settingsDecisionsAnswerEventUnrelated": [],
+        "settingsDecisionsAnswerJobInside": [],
+        "settingsDecisionsAnswerJobOutside": [],
+        "settingsDecisionsAnswerOpeningSays": [],
+        "settingsDecisionsAnswerOpeningUnsaid": [],
+        "settingsDecisionsAnswerOpeningUnsure": [],
+        "settingsDecisionsAnswerProposeNothing": [],
+        "settingsDecisionsAnswerProposeWorth": [],
+        "settingsDecisionsAnswerResetUse": [],
+        "settingsDecisionsAnswerResetWait": [],
+        "settingsDecisionsAnswerReviewerNamed": [],
+        "settingsDecisionsAnswerReviewerWait": [],
+        "settingsDecisionsAnswerSentencesLong": [],
+        "settingsDecisionsAnswerSentencesShort": [],
+        "settingsDecisionsAnswerSentencesUnsure": [],
+        "settingsDecisionsAnswerTagsFit": ["count"],
+        "settingsDecisionsAnswerTagsNone": [],
+        "settingsDecisionsAnswerUnsure": [],
+        "settingsDecisionsAnswerUsualPick": [],
         "settingsDecisionsAnswerWith": ["model"],
         "settingsDecisionsAuto": [],
         "settingsDecisionsCannotAnswer": [],
@@ -12210,7 +12270,9 @@ extension PhoneWords {
         "settingsDecisionsKeyPlaceholder": ["vendor"],
         "settingsDecisionsKeyRejected": [],
         "settingsDecisionsKeysFrom": ["url"],
-        "settingsDecisionsLastAnswer": ["tokens", "value"],
+        "settingsDecisionsLastAnswerSaid": ["answer", "tokens", "use"],
+        "settingsDecisionsLastAnswerTokens": ["tokens"],
+        "settingsDecisionsLastAnswerUse": ["tokens", "use"],
         "settingsDecisionsLineNative": ["model", "vendor"],
         "settingsDecisionsModelPrice": ["model", "price"],
         "settingsDecisionsPicker": [],
@@ -15051,6 +15113,7 @@ extension PhoneWords {
         "settingsAutomationRunCatchingUpMissed": "count",
         "settingsAutomationRunEvents": "count",
         "settingsAutomationRunsEachTimeLooks": "count",
+        "settingsDecisionsAnswerTagsFit": "count",
         "settingsDevicesCarryAsk": "count",
         "settingsDevicesCarryEarlier": "count",
         "settingsDevicesRemoveRunsAfter": "count",

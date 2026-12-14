@@ -8,6 +8,7 @@ import {
   type DecisionsView,
   decisionsViewBeforeChecks,
   decisionsViewBeforeGemini,
+  decisionsViewBeforeLastUse,
   decisionsViewBeforeProviders,
 } from "@shared/decisions";
 import { type DeviceAbilities, narrowedKind } from "@shared/deviceAbilities";
@@ -738,6 +739,8 @@ export const DECISION_PROVIDERS = contractChange("decision-providers");
 export const DECISION_CHECKS = contractChange("decision-checks");
 /** A Gemini decision model beside Jev (`gemini-decision-model.md`). */
 export const DECISION_GEMINI = contractChange("gemini-decision-model");
+/** A last answer that names its use and every answer of its call (`decision-last-use.md`). */
+export const DECISION_LAST_USE = contractChange("decision-last-use");
 /** The answers that carry the Decisions view, which an older view reads strictly. */
 const DECISIONS_CHANNELS = new Set([
   "inf:settings:decisions",
@@ -747,16 +750,19 @@ const DECISIONS_CHANNELS = new Set([
   "inf:decisions:use:set",
 ]);
 
-/** The Decisions view as a view from before `decision-checks` or `decision-providers` reads it. */
+/** The Decisions view as a view from before `decision-checks`, `decision-providers` or `decision-last-use` reads it. */
 export function decisionsFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
 ): unknown {
   if (!DECISIONS_CHANNELS.has(channel)) return value;
-  const known = listsChange(changes, DECISION_GEMINI)
+  const gemini = listsChange(changes, DECISION_GEMINI)
     ? (value as DecisionsView)
     : decisionsViewBeforeGemini(value as DecisionsView);
+  const known = listsChange(changes, DECISION_LAST_USE)
+    ? gemini
+    : decisionsViewBeforeLastUse(gemini);
   if (listsChange(changes, DECISION_CHECKS)) return known;
   const checked = decisionsViewBeforeChecks(known);
   return listsChange(changes, DECISION_PROVIDERS) ? checked : decisionsViewBeforeProviders(checked);

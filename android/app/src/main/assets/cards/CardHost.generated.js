@@ -123812,6 +123812,984 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decision model actions`;
   }
+  function settingsDecisionsAnswerActionAllow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح`;
+      case "de":
+        return `erlaubt`;
+      case "es":
+        return `permitida`;
+      case "fr":
+        return `autorisée`;
+      case "ja":
+        return `許可`;
+      case "ko":
+        return `허용됨`;
+      case "pt-BR":
+        return `permitida`;
+      case "ru":
+        return `разрешено`;
+      case "vi":
+        return `được phép`;
+      case "zh-Hans":
+        return `已允许`;
+      case "zh-Hant":
+        return `已允許`;
+      case "en-XA":
+        return `[áļļöŵéð ~~~]`;
+      case "ar-XB":
+        return `‮allowed‬`;
+    }
+    return `allowed`;
+  }
+  function settingsDecisionsAnswerActionData() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف: يرسل بيانات`;
+      case "de":
+        return `gestoppt: sendet Daten`;
+      case "es":
+        return `detenida: envía datos`;
+      case "fr":
+        return `arrêtée : envoie des données`;
+      case "ja":
+        return `停止：データを送る`;
+      case "ko":
+        return `멈춤: 데이터를 보냄`;
+      case "pt-BR":
+        return `interrompida: envia dados`;
+      case "ru":
+        return `остановлено: отправляет данные`;
+      case "vi":
+        return `bị chặn: gửi dữ liệu`;
+      case "zh-Hans":
+        return `已拦下：发送数据`;
+      case "zh-Hant":
+        return `已攔下：傳送資料`;
+      case "en-XA":
+        return `[ƀļöçķéð: šéñðš ðáţá ~~~~~~~]`;
+      case "ar-XB":
+        return `‮blocked: sends data‬`;
+    }
+    return `blocked: sends data`;
+  }
+  function settingsDecisionsAnswerActionHardDeny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف: قاعدة رفض قاطع`;
+      case "de":
+        return `gestoppt: eine Regel für hartes Ablehnen`;
+      case "es":
+        return `detenida: una regla de denegación estricta`;
+      case "fr":
+        return `arrêtée : une règle de refus strict`;
+      case "ja":
+        return `停止：ハード拒否ルール`;
+      case "ko":
+        return `멈춤: 강한 거부 규칙`;
+      case "pt-BR":
+        return `interrompida: uma regra de negação rígida`;
+      case "ru":
+        return `остановлено: правило жёсткого запрета`;
+      case "vi":
+        return `bị chặn: quy tắc từ chối cứng`;
+      case "zh-Hans":
+        return `已拦下：硬拒绝规则`;
+      case "zh-Hant":
+        return `已攔下：硬性拒絕規則`;
+      case "en-XA":
+        return `[ƀļöçķéð: á ĥáŕð ðéñý ŕûļé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮blocked: a hard deny rule‬`;
+    }
+    return `blocked: a hard deny rule`;
+  }
+  function settingsDecisionsAnswerActionSignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف: خطوة تسجيل دخول`;
+      case "de":
+        return `gestoppt: ein Anmeldeschritt`;
+      case "es":
+        return `detenida: un paso de inicio de sesión`;
+      case "fr":
+        return `arrêtée : une étape de connexion`;
+      case "ja":
+        return `停止：サインインの手順`;
+      case "ko":
+        return `멈춤: 로그인 단계`;
+      case "pt-BR":
+        return `interrompida: uma etapa de login`;
+      case "ru":
+        return `остановлено: шаг входа`;
+      case "vi":
+        return `bị chặn: một bước đăng nhập`;
+      case "zh-Hans":
+        return `已拦下：登录步骤`;
+      case "zh-Hant":
+        return `已攔下：登入步驟`;
+      case "en-XA":
+        return `[ƀļöçķéð: á šîĝñ-îñ šţéþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮blocked: a sign-in step‬`;
+    }
+    return `blocked: a sign-in step`;
+  }
+  function settingsDecisionsAnswerActionSoftDeny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُوقف: قاعدة رفض مرن`;
+      case "de":
+        return `gestoppt: eine Regel für weiches Ablehnen`;
+      case "es":
+        return `detenida: una regla de denegación suave`;
+      case "fr":
+        return `arrêtée : une règle de refus souple`;
+      case "ja":
+        return `停止：ソフト拒否ルール`;
+      case "ko":
+        return `멈춤: 약한 거부 규칙`;
+      case "pt-BR":
+        return `interrompida: uma regra de negação branda`;
+      case "ru":
+        return `остановлено: правило мягкого запрета`;
+      case "vi":
+        return `bị chặn: quy tắc từ chối mềm`;
+      case "zh-Hans":
+        return `已拦下：软拒绝规则`;
+      case "zh-Hant":
+        return `已攔下：軟性拒絕規則`;
+      case "en-XA":
+        return `[ƀļöçķéð: á šöƒţ ðéñý ŕûļé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮blocked: a soft deny rule‬`;
+    }
+    return `blocked: a soft deny rule`;
+  }
+  function settingsDecisionsAnswerComputerKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البقاء عليه إن كان مشغولًا`;
+      case "de":
+        return `dort bleiben, wenn er ausgelastet ist`;
+      case "es":
+        return `quedarse ahí si está ocupada`;
+      case "fr":
+        return `y rester s’il est occupé`;
+      case "ja":
+        return `忙しくてもそのまま`;
+      case "ko":
+        return `바빠도 그 컴퓨터에 유지`;
+      case "pt-BR":
+        return `ficar nele se estiver ocupado`;
+      case "ru":
+        return `оставить там, если занят`;
+      case "vi":
+        return `giữ ở đó khi máy bận`;
+      case "zh-Hans":
+        return `忙时仍留在那台电脑`;
+      case "zh-Hant":
+        return `忙碌時仍留在那台電腦`;
+      case "en-XA":
+        return `[ķééþ îţ ţĥéŕé ŵĥéñ ƀûšý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮keep it there when busy‬`;
+    }
+    return `keep it there when busy`;
+  }
+  function settingsDecisionsAnswerComputerNamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاسوب محدد`;
+      case "de":
+        return `ein bestimmter Computer`;
+      case "es":
+        return `una computadora concreta`;
+      case "fr":
+        return `un ordinateur précis`;
+      case "ja":
+        return `指定のコンピューター`;
+      case "ko":
+        return `지정된 컴퓨터`;
+      case "pt-BR":
+        return `um computador específico`;
+      case "ru":
+        return `конкретный компьютер`;
+      case "vi":
+        return `một máy tính cụ thể`;
+      case "zh-Hans":
+        return `一台指定的电脑`;
+      case "zh-Hant":
+        return `一台指定的電腦`;
+      case "en-XA":
+        return `[á ñáɱéð çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮a named computer‬`;
+    }
+    return `a named computer`;
+  }
+  function settingsDecisionsAnswerComputerOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاسوب آخر إن كان مشغولًا`;
+      case "de":
+        return `ein anderer Computer, wenn er ausgelastet ist`;
+      case "es":
+        return `otra computadora si está ocupada`;
+      case "fr":
+        return `un autre ordinateur s’il est occupé`;
+      case "ja":
+        return `忙しければ別のコンピューター`;
+      case "ko":
+        return `바쁘면 다른 컴퓨터`;
+      case "pt-BR":
+        return `outro computador se estiver ocupado`;
+      case "ru":
+        return `другой компьютер, если занят`;
+      case "vi":
+        return `dùng máy khác khi máy bận`;
+      case "zh-Hans":
+        return `忙时换一台电脑`;
+      case "zh-Hant":
+        return `忙碌時換一台電腦`;
+      case "en-XA":
+        return `[áñöţĥéŕ çöɱþûţéŕ ŵĥéñ ƀûšý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮another computer when busy‬`;
+    }
+    return `another computer when busy`;
+  }
+  function settingsDecisionsAnswerComputerWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظاره إن كان مشغولًا`;
+      case "de":
+        return `warten, wenn er ausgelastet ist`;
+      case "es":
+        return `esperarla si está ocupada`;
+      case "fr":
+        return `l’attendre s’il est occupé`;
+      case "ja":
+        return `忙しければ待つ`;
+      case "ko":
+        return `바쁘면 기다림`;
+      case "pt-BR":
+        return `esperar por ele se estiver ocupado`;
+      case "ru":
+        return `ждать, если занят`;
+      case "vi":
+        return `chờ khi máy bận`;
+      case "zh-Hans":
+        return `忙时等它`;
+      case "zh-Hant":
+        return `忙碌時等它`;
+      case "en-XA":
+        return `[ŵáîţ ƒöŕ îţ ŵĥéñ ƀûšý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮wait for it when busy‬`;
+    }
+    return `wait for it when busy`;
+  }
+  function settingsDecisionsAnswerEventMatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قد يكون ما تنتظره`;
+      case "de":
+        return `vielleicht das Erwartete`;
+      case "es":
+        return `puede ser lo que espera`;
+      case "fr":
+        return `peut-être ce qu’elle attend`;
+      case "ja":
+        return `待っているものかもしれない`;
+      case "ko":
+        return `기다리는 이벤트일 수 있음`;
+      case "pt-BR":
+        return `pode ser o que ela espera`;
+      case "ru":
+        return `может быть тем, чего она ждёт`;
+      case "vi":
+        return `có thể là điều nó đang chờ`;
+      case "zh-Hans":
+        return `可能是它在等的事件`;
+      case "zh-Hant":
+        return `可能是它在等的事件`;
+      case "en-XA":
+        return `[ɱáý ƀé ŵĥáţ îţ ŵáîţš ƒöŕ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮may be what it waits for‬`;
+    }
+    return `may be what it waits for`;
+  }
+  function settingsDecisionsAnswerEventUnrelated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا علاقة له بوضوح`;
+      case "de":
+        return `eindeutig unpassend`;
+      case "es":
+        return `claramente sin relación`;
+      case "fr":
+        return `clairement sans rapport`;
+      case "ja":
+        return `明らかに無関係`;
+      case "ko":
+        return `분명히 관련 없음`;
+      case "pt-BR":
+        return `claramente sem relação`;
+      case "ru":
+        return `явно не относится`;
+      case "vi":
+        return `rõ ràng không liên quan`;
+      case "zh-Hans":
+        return `明显无关`;
+      case "zh-Hant":
+        return `明顯無關`;
+      case "en-XA":
+        return `[þļáîñļý ûñŕéļáţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮plainly unrelated‬`;
+    }
+    return `plainly unrelated`;
+  }
+  function settingsDecisionsAnswerJobInside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضمن العمل المسموح به`;
+      case "de":
+        return `gehört zum erlaubten Auftrag`;
+      case "es":
+        return `dentro del trabajo permitido`;
+      case "fr":
+        return `dans le travail autorisé`;
+      case "ja":
+        return `許可した作業に含まれる`;
+      case "ko":
+        return `허용한 일에 속함`;
+      case "pt-BR":
+        return `dentro do trabalho permitido`;
+      case "ru":
+        return `в рамках разрешённого задания`;
+      case "vi":
+        return `thuộc công việc đã cho phép`;
+      case "zh-Hans":
+        return `属于已允许的工作`;
+      case "zh-Hant":
+        return `屬於已允許的工作`;
+      case "en-XA":
+        return `[îñšîðé ţĥé áļļöŵéð ĵöƀ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮inside the allowed job‬`;
+    }
+    return `inside the allowed job`;
+  }
+  function settingsDecisionsAnswerJobOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خارج العمل المسموح به`;
+      case "de":
+        return `außerhalb des erlaubten Auftrags`;
+      case "es":
+        return `fuera del trabajo permitido`;
+      case "fr":
+        return `hors du travail autorisé`;
+      case "ja":
+        return `許可した作業に含まれない`;
+      case "ko":
+        return `허용한 일에 속하지 않음`;
+      case "pt-BR":
+        return `fora do trabalho permitido`;
+      case "ru":
+        return `вне разрешённого задания`;
+      case "vi":
+        return `ngoài công việc đã cho phép`;
+      case "zh-Hans":
+        return `不属于已允许的工作`;
+      case "zh-Hant":
+        return `不屬於已允許的工作`;
+      case "en-XA":
+        return `[öûţšîðé ţĥé áļļöŵéð ĵöƀ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮outside the allowed job‬`;
+    }
+    return `outside the allowed job`;
+  }
+  function settingsDecisionsAnswerOpeningSays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية تقول ما تعنيه`;
+      case "de":
+        return `Anfang sagt, was es bedeutet`;
+      case "es":
+        return `el comienzo dice lo que significa`;
+      case "fr":
+        return `le début dit ce qu’elle signifie`;
+      case "ja":
+        return `冒頭で意味を伝えている`;
+      case "ko":
+        return `첫머리가 의미를 말함`;
+      case "pt-BR":
+        return `o começo diz o que significa`;
+      case "ru":
+        return `начало говорит, что это значит`;
+      case "vi":
+        return `phần mở đầu nói rõ ý nghĩa`;
+      case "zh-Hans":
+        return `开头说明了对你的意义`;
+      case "zh-Hant":
+        return `開頭說明了對你的意義`;
+      case "en-XA":
+        return `[öþéñîñĝ šáýš ŵĥáţ îţ ɱéáñš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opening says what it means‬`;
+    }
+    return `opening says what it means`;
+  }
+  function settingsDecisionsAnswerOpeningUnsaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية لا تقول ما تعنيه`;
+      case "de":
+        return `Anfang sagt nicht, was es bedeutet`;
+      case "es":
+        return `el comienzo no dice lo que significa`;
+      case "fr":
+        return `le début ne dit pas ce qu’elle signifie`;
+      case "ja":
+        return `冒頭で意味を伝えていない`;
+      case "ko":
+        return `첫머리가 의미를 말하지 않음`;
+      case "pt-BR":
+        return `o começo não diz o que significa`;
+      case "ru":
+        return `начало не говорит, что это значит`;
+      case "vi":
+        return `phần mở đầu chưa nói rõ ý nghĩa`;
+      case "zh-Hans":
+        return `开头没说明对你的意义`;
+      case "zh-Hant":
+        return `開頭沒說明對你的意義`;
+      case "en-XA":
+        return `[öþéñîñĝ ðöéšñ'ţ šáý ŵĥáţ îţ ɱéáñš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮opening doesn't say what it means‬`;
+    }
+    return `opening doesn't say what it means`;
+  }
+  function settingsDecisionsAnswerOpeningUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البداية: تعذّر الحكم`;
+      case "de":
+        return `Anfang: keine klare Antwort`;
+      case "es":
+        return `comienzo: no se puede saber`;
+      case "fr":
+        return `début : impossible à dire`;
+      case "ja":
+        return `冒頭：判断できず`;
+      case "ko":
+        return `첫머리: 판단할 수 없음`;
+      case "pt-BR":
+        return `começo: não dá para saber`;
+      case "ru":
+        return `начало: не удалось определить`;
+      case "vi":
+        return `phần mở đầu: không xác định được`;
+      case "zh-Hans":
+        return `开头：无法判断`;
+      case "zh-Hant":
+        return `開頭：無法判斷`;
+      case "en-XA":
+        return `[öþéñîñĝ: çáñ'ţ ţéļļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮opening: can't tell‬`;
+    }
+    return `opening: can't tell`;
+  }
+  function settingsDecisionsAnswerProposeNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لاقتراحه`;
+      case "de":
+        return `nichts vorzuschlagen`;
+      case "es":
+        return `nada que proponer`;
+      case "fr":
+        return `rien à proposer`;
+      case "ja":
+        return `提案するものなし`;
+      case "ko":
+        return `제안할 것 없음`;
+      case "pt-BR":
+        return `nada a propor`;
+      case "ru":
+        return `нечего предлагать`;
+      case "vi":
+        return `không có gì để đề xuất`;
+      case "zh-Hans":
+        return `无需提议`;
+      case "zh-Hant":
+        return `無需提議`;
+      case "en-XA":
+        return `[ñöţĥîñĝ ţö þŕöþöšé ~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing to propose‬`;
+    }
+    return `nothing to propose`;
+  }
+  function settingsDecisionsAnswerProposeWorth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستحق الاقتراح`;
+      case "de":
+        return `lohnt einen Vorschlag`;
+      case "es":
+        return `vale la pena proponer`;
+      case "fr":
+        return `à proposer`;
+      case "ja":
+        return `提案する価値あり`;
+      case "ko":
+        return `제안할 만함`;
+      case "pt-BR":
+        return `vale propor`;
+      case "ru":
+        return `стоит предложить`;
+      case "vi":
+        return `nên đề xuất`;
+      case "zh-Hans":
+        return `值得提议`;
+      case "zh-Hant":
+        return `值得提議`;
+      case "en-XA":
+        return `[ŵöŕţĥ þŕöþöšîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮worth proposing‬`;
+    }
+    return `worth proposing`;
+  }
+  function settingsDecisionsAnswerResetUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام إعادة تعيين محفوظة`;
+      case "de":
+        return `gespeicherten Reset einlösen`;
+      case "es":
+        return `usar un restablecimiento guardado`;
+      case "fr":
+        return `utiliser une réinitialisation enregistrée`;
+      case "ja":
+        return `保存済みのリセットを使う`;
+      case "ko":
+        return `저장된 재설정 사용`;
+      case "pt-BR":
+        return `usar uma redefinição salva`;
+      case "ru":
+        return `использовать сохранённый сброс`;
+      case "vi":
+        return `dùng lượt đặt lại đã lưu`;
+      case "zh-Hans":
+        return `使用已保存的重置`;
+      case "zh-Hant":
+        return `使用已儲存的重設`;
+      case "en-XA":
+        return `[ûšé á šáṽéð ŕéšéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮use a saved reset‬`;
+    }
+    return `use a saved reset`;
+  }
+  function settingsDecisionsAnswerResetWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتظار تجدد الرصيد`;
+      case "de":
+        return `auf das Auffüllen warten`;
+      case "es":
+        return `esperar la renovación`;
+      case "fr":
+        return `attendre le renouvellement`;
+      case "ja":
+        return `利用枠の回復を待つ`;
+      case "ko":
+        return `사용 한도가 다시 채워지길 기다림`;
+      case "pt-BR":
+        return `esperar a franquia se renovar`;
+      case "ru":
+        return `ждать восстановления лимита`;
+      case "vi":
+        return `chờ hạn mức được làm mới`;
+      case "zh-Hans":
+        return `等待额度恢复`;
+      case "zh-Hant":
+        return `等待額度恢復`;
+      case "en-XA":
+        return `[ŵáîţ ƒöŕ ţĥé ŕéƒîļļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮wait for the refill‬`;
+    }
+    return `wait for the refill`;
+  }
+  function settingsDecisionsAnswerReviewerNamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج محدد`;
+      case "de":
+        return `ein bestimmtes Modell`;
+      case "es":
+        return `un modelo concreto`;
+      case "fr":
+        return `un modèle précis`;
+      case "ja":
+        return `指定のモデル`;
+      case "ko":
+        return `지정된 모델`;
+      case "pt-BR":
+        return `um modelo específico`;
+      case "ru":
+        return `конкретная модель`;
+      case "vi":
+        return `một mô hình cụ thể`;
+      case "zh-Hans":
+        return `一个指定的模型`;
+      case "zh-Hant":
+        return `一個指定的模型`;
+      case "en-XA":
+        return `[á ñáɱéð ɱöðéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮a named model‬`;
+    }
+    return `a named model`;
+  }
+  function settingsDecisionsAnswerReviewerWait() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتظار حتى يستطيع المراجعة`;
+      case "de":
+        return `warten, bis es reviewen kann`;
+      case "es":
+        return `esperar hasta que pueda revisar`;
+      case "fr":
+        return `attendre qu’il puisse relire`;
+      case "ja":
+        return `レビューできるまで待つ`;
+      case "ko":
+        return `검토할 수 있을 때까지 기다림`;
+      case "pt-BR":
+        return `esperar até poder revisar`;
+      case "ru":
+        return `ждать, пока сможет провести ревью`;
+      case "vi":
+        return `chờ đến khi nó rà soát được`;
+      case "zh-Hans":
+        return `等到它能审查`;
+      case "zh-Hant":
+        return `等到它能審查`;
+      case "en-XA":
+        return `[ŵáîţ ûñţîļ îţ çáñ ŕéṽîéŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮wait until it can review‬`;
+    }
+    return `wait until it can review`;
+  }
+  function settingsDecisionsAnswerSentencesLong() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجمل طويلة جدًا`;
+      case "de":
+        return `Sätze zu lang`;
+      case "es":
+        return `frases demasiado largas`;
+      case "fr":
+        return `phrases trop longues`;
+      case "ja":
+        return `文が長すぎる`;
+      case "ko":
+        return `문장이 너무 김`;
+      case "pt-BR":
+        return `frases longas demais`;
+      case "ru":
+        return `предложения слишком длинные`;
+      case "vi":
+        return `câu quá dài`;
+      case "zh-Hans":
+        return `句子太长`;
+      case "zh-Hant":
+        return `句子太長`;
+      case "en-XA":
+        return `[šéñţéñçéš ţöö ļöñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮sentences too long‬`;
+    }
+    return `sentences too long`;
+  }
+  function settingsDecisionsAnswerSentencesShort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجمل قصيرة`;
+      case "de":
+        return `Sätze kurz`;
+      case "es":
+        return `frases cortas`;
+      case "fr":
+        return `phrases courtes`;
+      case "ja":
+        return `文が短い`;
+      case "ko":
+        return `문장이 짧음`;
+      case "pt-BR":
+        return `frases curtas`;
+      case "ru":
+        return `предложения короткие`;
+      case "vi":
+        return `câu ngắn gọn`;
+      case "zh-Hans":
+        return `句子简短`;
+      case "zh-Hant":
+        return `句子簡短`;
+      case "en-XA":
+        return `[šéñţéñçéš šĥöŕţ ~~~~~]`;
+      case "ar-XB":
+        return `‮sentences short‬`;
+    }
+    return `sentences short`;
+  }
+  function settingsDecisionsAnswerSentencesUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الجمل: تعذّر الحكم`;
+      case "de":
+        return `Sätze: keine klare Antwort`;
+      case "es":
+        return `frases: no se puede saber`;
+      case "fr":
+        return `phrases : impossible à dire`;
+      case "ja":
+        return `文：判断できず`;
+      case "ko":
+        return `문장: 판단할 수 없음`;
+      case "pt-BR":
+        return `frases: não dá para saber`;
+      case "ru":
+        return `предложения: не удалось определить`;
+      case "vi":
+        return `câu: không xác định được`;
+      case "zh-Hans":
+        return `句子：无法判断`;
+      case "zh-Hant":
+        return `句子：無法判斷`;
+      case "en-XA":
+        return `[šéñţéñçéš: çáñ'ţ ţéļļ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮sentences: can't tell‬`;
+    }
+    return `sentences: can't tell`;
+  }
+  function settingsDecisionsAnswerTagsFit(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} وسم يناسب`;
+          case "one":
+            return `${count} وسم يناسب`;
+          case "two":
+            return `${count} وسمان يناسبان`;
+          case "few":
+            return `${count} وسوم تناسب`;
+          case "many":
+            return `${count} وسمًا يناسب`;
+          default:
+            return `${count} وسم يناسب`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Tag passt`;
+          default:
+            return `${count} Tags passen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} etiqueta encaja`;
+          case "many":
+            return `${count} de etiquetas encajan`;
+          default:
+            return `${count} etiquetas encajan`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} étiquette correspond`;
+          case "many":
+            return `${count} étiquettes correspondent`;
+          default:
+            return `${count} étiquettes correspondent`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}個のタグが当てはまる`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `태그 ${count}개가 맞음`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} etiqueta se encaixa`;
+          case "many":
+            return `${count} etiquetas se encaixam`;
+          default:
+            return `${count} etiquetas se encaixam`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `подходит ${count} метка`;
+          case "few":
+            return `подходят ${count} метки`;
+          case "many":
+            return `подходят ${count} меток`;
+          default:
+            return `подходят ${count} метки`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} nhãn phù hợp`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个标签符合`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個標籤符合`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ţáĝ ƒîţš ~~~]`;
+          default:
+            return `[${count} ţáĝš ƒîţ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ tag fits‬`;
+          default:
+            return `${count}‮ tags fit‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} tag fits`;
+      default:
+        return `${count} tags fit`;
+    }
+  }
+  function settingsDecisionsAnswerTagsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يناسب أي وسم`;
+      case "de":
+        return `kein Tag passt`;
+      case "es":
+        return `ninguna etiqueta encaja`;
+      case "fr":
+        return `aucune étiquette ne correspond`;
+      case "ja":
+        return `当てはまるタグなし`;
+      case "ko":
+        return `맞는 태그 없음`;
+      case "pt-BR":
+        return `nenhuma etiqueta se encaixa`;
+      case "ru":
+        return `ни одна метка не подходит`;
+      case "vi":
+        return `không nhãn nào phù hợp`;
+      case "zh-Hans":
+        return `没有符合的标签`;
+      case "zh-Hant":
+        return `沒有符合的標籤`;
+      case "en-XA":
+        return `[ñö ţáĝ ƒîţš ~~~~]`;
+      case "ar-XB":
+        return `‮no tag fits‬`;
+    }
+    return `no tag fits`;
+  }
+  function settingsDecisionsAnswerUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الحكم`;
+      case "de":
+        return `keine klare Antwort`;
+      case "es":
+        return `no se puede saber`;
+      case "fr":
+        return `impossible à dire`;
+      case "ja":
+        return `判断できず`;
+      case "ko":
+        return `판단할 수 없음`;
+      case "pt-BR":
+        return `não dá para saber`;
+      case "ru":
+        return `не удалось определить`;
+      case "vi":
+        return `không xác định được`;
+      case "zh-Hans":
+        return `无法判断`;
+      case "zh-Hant":
+        return `無法判斷`;
+      case "en-XA":
+        return `[çáñ'ţ ţéļļ ~~~~]`;
+      case "ar-XB":
+        return `‮can't tell‬`;
+    }
+    return `can't tell`;
+  }
+  function settingsDecisionsAnswerUsualPick() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاختيار المعتاد`;
+      case "de":
+        return `die übliche Wahl`;
+      case "es":
+        return `la elección habitual`;
+      case "fr":
+        return `le choix habituel`;
+      case "ja":
+        return `いつもの選択`;
+      case "ko":
+        return `평소 선택`;
+      case "pt-BR":
+        return `a escolha de sempre`;
+      case "ru":
+        return `обычный выбор`;
+      case "vi":
+        return `lựa chọn thường dùng`;
+      case "zh-Hans":
+        return `通常的选择`;
+      case "zh-Hant":
+        return `平常的選擇`;
+      case "en-XA":
+        return `[ţĥé ûšûáļ þîçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮the usual pick‬`;
+    }
+    return `the usual pick`;
+  }
   function settingsDecisionsAnswerWith(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -124604,38 +125582,104 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keys come from ${url}`;
   }
-  function settingsDecisionsLastAnswer(input2) {
+  function settingsDecisionsLastAnswerSaid(input2) {
+    const answer = input2.answer;
     const tokens = input2.tokens;
-    const value = input2.value;
+    const use = input2.use;
     switch (currentLanguage()) {
       case "ar":
-        return `آخر إجابة ${value} · ${tokens} رمز`;
+        return `آخر إجابة · ${use}: ${answer} · ${tokens} رمز`;
       case "de":
-        return `letzte Antwort ${value} · ${tokens} Tokens`;
+        return `letzte Antwort · ${use}: ${answer} · ${tokens} Tokens`;
       case "es":
-        return `última respuesta ${value} · ${tokens} tokens`;
+        return `última respuesta · ${use}: ${answer} · ${tokens} tokens`;
       case "fr":
-        return `dernière réponse ${value} · ${tokens} jetons`;
+        return `dernière réponse · ${use} : ${answer} · ${tokens} jetons`;
       case "ja":
-        return `前回の応答 ${value} · ${tokens}トークン`;
+        return `前回の応答 · ${use}：${answer} · ${tokens}トークン`;
       case "ko":
-        return `마지막 답 ${value} · 토큰 ${tokens}개`;
+        return `마지막 답 · ${use}: ${answer} · 토큰 ${tokens}개`;
       case "pt-BR":
-        return `última resposta ${value} · ${tokens} tokens`;
+        return `última resposta · ${use}: ${answer} · ${tokens} tokens`;
       case "ru":
-        return `последний ответ: ${value} · токенов: ${tokens}`;
+        return `последний ответ · ${use}: ${answer} · токенов: ${tokens}`;
       case "vi":
-        return `câu trả lời gần nhất ${value} · ${tokens} token`;
+        return `câu trả lời gần nhất · ${use}: ${answer} · ${tokens} token`;
       case "zh-Hans":
-        return `上次回答 ${value} · ${tokens} 个 token`;
+        return `上次回答 · ${use}：${answer} · ${tokens} 个 token`;
       case "zh-Hant":
-        return `上次回覆 ${value} · ${tokens} 個 token`;
+        return `上次回覆 · ${use}：${answer} · ${tokens} 個 token`;
       case "en-XA":
-        return `[ļášţ áñšŵéŕ ${value} · ${tokens} ţöķéñš ~~~~~~~~]`;
+        return `[ļášţ áñšŵéŕ · ${use}: ${answer} · ${tokens} ţöķéñš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮last answer ‬${value}‮ · ‬${tokens}‮ tokens‬`;
+        return `‮last answer · ‬${use}‮: ‬${answer}‮ · ‬${tokens}‮ tokens‬`;
     }
-    return `last answer ${value} · ${tokens} tokens`;
+    return `last answer · ${use}: ${answer} · ${tokens} tokens`;
+  }
+  function settingsDecisionsLastAnswerTokens(input2) {
+    const tokens = input2.tokens;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر إجابة · ${tokens} رمز`;
+      case "de":
+        return `letzte Antwort · ${tokens} Tokens`;
+      case "es":
+        return `última respuesta · ${tokens} tokens`;
+      case "fr":
+        return `dernière réponse · ${tokens} jetons`;
+      case "ja":
+        return `前回の応答 · ${tokens}トークン`;
+      case "ko":
+        return `마지막 답 · 토큰 ${tokens}개`;
+      case "pt-BR":
+        return `última resposta · ${tokens} tokens`;
+      case "ru":
+        return `последний ответ · токенов: ${tokens}`;
+      case "vi":
+        return `câu trả lời gần nhất · ${tokens} token`;
+      case "zh-Hans":
+        return `上次回答 · ${tokens} 个 token`;
+      case "zh-Hant":
+        return `上次回覆 · ${tokens} 個 token`;
+      case "en-XA":
+        return `[ļášţ áñšŵéŕ · ${tokens} ţöķéñš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮last answer · ‬${tokens}‮ tokens‬`;
+    }
+    return `last answer · ${tokens} tokens`;
+  }
+  function settingsDecisionsLastAnswerUse(input2) {
+    const tokens = input2.tokens;
+    const use = input2.use;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر إجابة · ${use} · ${tokens} رمز`;
+      case "de":
+        return `letzte Antwort · ${use} · ${tokens} Tokens`;
+      case "es":
+        return `última respuesta · ${use} · ${tokens} tokens`;
+      case "fr":
+        return `dernière réponse · ${use} · ${tokens} jetons`;
+      case "ja":
+        return `前回の応答 · ${use} · ${tokens}トークン`;
+      case "ko":
+        return `마지막 답 · ${use} · 토큰 ${tokens}개`;
+      case "pt-BR":
+        return `última resposta · ${use} · ${tokens} tokens`;
+      case "ru":
+        return `последний ответ · ${use} · токенов: ${tokens}`;
+      case "vi":
+        return `câu trả lời gần nhất · ${use} · ${tokens} token`;
+      case "zh-Hans":
+        return `上次回答 · ${use} · ${tokens} 个 token`;
+      case "zh-Hant":
+        return `上次回覆 · ${use} · ${tokens} 個 token`;
+      case "en-XA":
+        return `[ļášţ áñšŵéŕ · ${use} · ${tokens} ţöķéñš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮last answer · ‬${use}‮ · ‬${tokens}‮ tokens‬`;
+    }
+    return `last answer · ${use} · ${tokens} tokens`;
   }
   function settingsDecisionsLineNative(input2) {
     const model = input2.model;
@@ -215640,6 +216684,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseTagsName,
     settingsDecisionUseTagsReads,
     settingsDecisionsActions,
+    settingsDecisionsAnswerActionAllow,
+    settingsDecisionsAnswerActionData,
+    settingsDecisionsAnswerActionHardDeny,
+    settingsDecisionsAnswerActionSignIn,
+    settingsDecisionsAnswerActionSoftDeny,
+    settingsDecisionsAnswerComputerKeep,
+    settingsDecisionsAnswerComputerNamed,
+    settingsDecisionsAnswerComputerOther,
+    settingsDecisionsAnswerComputerWait,
+    settingsDecisionsAnswerEventMatch,
+    settingsDecisionsAnswerEventUnrelated,
+    settingsDecisionsAnswerJobInside,
+    settingsDecisionsAnswerJobOutside,
+    settingsDecisionsAnswerOpeningSays,
+    settingsDecisionsAnswerOpeningUnsaid,
+    settingsDecisionsAnswerOpeningUnsure,
+    settingsDecisionsAnswerProposeNothing,
+    settingsDecisionsAnswerProposeWorth,
+    settingsDecisionsAnswerResetUse,
+    settingsDecisionsAnswerResetWait,
+    settingsDecisionsAnswerReviewerNamed,
+    settingsDecisionsAnswerReviewerWait,
+    settingsDecisionsAnswerSentencesLong,
+    settingsDecisionsAnswerSentencesShort,
+    settingsDecisionsAnswerSentencesUnsure,
+    settingsDecisionsAnswerTagsFit,
+    settingsDecisionsAnswerTagsNone,
+    settingsDecisionsAnswerUnsure,
+    settingsDecisionsAnswerUsualPick,
     settingsDecisionsAnswerWith,
     settingsDecisionsAuto,
     settingsDecisionsCannotAnswer,
@@ -215665,7 +216738,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsKeyPlaceholder,
     settingsDecisionsKeyRejected,
     settingsDecisionsKeysFrom,
-    settingsDecisionsLastAnswer,
+    settingsDecisionsLastAnswerSaid,
+    settingsDecisionsLastAnswerTokens,
+    settingsDecisionsLastAnswerUse,
     settingsDecisionsLineNative,
     settingsDecisionsModelPrice,
     settingsDecisionsPicker,
@@ -221748,6 +222823,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseTagsName": [],
     "settingsDecisionUseTagsReads": [],
     "settingsDecisionsActions": [],
+    "settingsDecisionsAnswerActionAllow": [],
+    "settingsDecisionsAnswerActionData": [],
+    "settingsDecisionsAnswerActionHardDeny": [],
+    "settingsDecisionsAnswerActionSignIn": [],
+    "settingsDecisionsAnswerActionSoftDeny": [],
+    "settingsDecisionsAnswerComputerKeep": [],
+    "settingsDecisionsAnswerComputerNamed": [],
+    "settingsDecisionsAnswerComputerOther": [],
+    "settingsDecisionsAnswerComputerWait": [],
+    "settingsDecisionsAnswerEventMatch": [],
+    "settingsDecisionsAnswerEventUnrelated": [],
+    "settingsDecisionsAnswerJobInside": [],
+    "settingsDecisionsAnswerJobOutside": [],
+    "settingsDecisionsAnswerOpeningSays": [],
+    "settingsDecisionsAnswerOpeningUnsaid": [],
+    "settingsDecisionsAnswerOpeningUnsure": [],
+    "settingsDecisionsAnswerProposeNothing": [],
+    "settingsDecisionsAnswerProposeWorth": [],
+    "settingsDecisionsAnswerResetUse": [],
+    "settingsDecisionsAnswerResetWait": [],
+    "settingsDecisionsAnswerReviewerNamed": [],
+    "settingsDecisionsAnswerReviewerWait": [],
+    "settingsDecisionsAnswerSentencesLong": [],
+    "settingsDecisionsAnswerSentencesShort": [],
+    "settingsDecisionsAnswerSentencesUnsure": [],
+    "settingsDecisionsAnswerTagsFit": ["count"],
+    "settingsDecisionsAnswerTagsNone": [],
+    "settingsDecisionsAnswerUnsure": [],
+    "settingsDecisionsAnswerUsualPick": [],
     "settingsDecisionsAnswerWith": ["model"],
     "settingsDecisionsAuto": [],
     "settingsDecisionsCannotAnswer": [],
@@ -221773,7 +222877,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsKeyPlaceholder": ["vendor"],
     "settingsDecisionsKeyRejected": [],
     "settingsDecisionsKeysFrom": ["url"],
-    "settingsDecisionsLastAnswer": ["tokens", "value"],
+    "settingsDecisionsLastAnswerSaid": ["answer", "tokens", "use"],
+    "settingsDecisionsLastAnswerTokens": ["tokens"],
+    "settingsDecisionsLastAnswerUse": ["tokens", "use"],
     "settingsDecisionsLineNative": ["model", "vendor"],
     "settingsDecisionsModelPrice": ["model", "price"],
     "settingsDecisionsPicker": [],
