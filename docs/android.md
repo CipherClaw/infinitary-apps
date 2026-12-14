@@ -239,6 +239,8 @@ General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the p
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
 Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
+Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
+The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
 
 #### Google in Settings
 
@@ -497,7 +499,7 @@ A row marked pending names the feature tasks that build what its journey checks;
 | `card-questions` | `testCardQuestionSteps` | Phase 1, pending INF-11846 |
 | `google` | `testGoogleSignInAndOut` | `GoogleJourney` |
 | `settings-pages` | `testSettingsPages` | Phase 3 |
-| `languages` | `testLanguages` | Phase 1, pending INF-11905, INF-11874 |
+| `languages` | `testLanguages` | Phase 1, pending INF-11874 |
 | `sample` | `testSample` | `SampleJourney` |
 | `panels-files` | `testPanelFiles` | `PanelFilesJourney` |
 | `panels` | `testPanelsTab` | `PanelsTabJourney` |
