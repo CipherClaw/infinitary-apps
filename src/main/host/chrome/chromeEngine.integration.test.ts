@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
@@ -91,6 +92,7 @@ document.getElementById('facts').textContent = JSON.stringify({
   "/file": `<!doctype html><title>File</title><input type="file" id="f">`,
   "/opens": `<!doctype html><title>Opener</title><button id="open" onclick="window.open('/second')">Open</button><button id="other" onclick="window.open('/refused-window')">Other</button>`,
   "/second": `<!doctype html><title>Second</title><p>second page</p>`,
+  "/new-tab": `<!doctype html><title>New tab</title><a id="to" href="/sent">Sent</a><button onclick="document.getElementById('to').dispatchEvent(new MouseEvent('click', { metaKey: true, ctrlKey: true, bubbles: true, cancelable: true }))">New tab</button>`,
   "/audit": `<!doctype html><title>Audit</title><iframe src="/second"></iframe>`,
   "/audit-away": `<!doctype html><title>Away</title><script>location.href = "http://169.254.169.254/latest/"</script>`,
   "/opens-check": `<!doctype html><title>Shop</title><button onclick="window.open('/check', 'bank-check')">Pay</button>`,
@@ -274,10 +276,12 @@ function engine(
   dir = scratchDir("chrome-engine-"),
   kept?: { kept: true },
   claims?: (url: string) => boolean,
+  ownBrowser?: (url: string | undefined) => void,
 ): ChromeEngine {
   const made = createChromeEngine({
     ...kept,
     ...(claims ? { claims } : {}),
+    ...(ownBrowser ? { ownBrowser } : {}),
     executable: () => chrome,
     platform: process.platform,
     profileDir: join(dir, "profile"),
@@ -811,6 +815,101 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     await two.load(local("/show"));
     expect(await until(() => textOf(two, "stored"))).toBe("stored null");
     two.close();
+  });
+});
+
+/**
+ * What macOS does to a running Chrome of the app's when the person's own
+ * is not running, as another start of the same Chrome on the same profile
+ * does on every computer: it hands the running one a link to open, or with
+ * none, a new window. The start exits once it has handed it on.
+ */
+async function startAgain(dir: string, url?: string): Promise<void> {
+  const again = spawn(
+    chrome ?? "",
+    [`--user-data-dir=${join(dir, "profile")}`, ...(url ? [url] : [])],
+    {
+      env: chromiumTempEnv(),
+      stdio: "ignore",
+    },
+  );
+  await new Promise<void>((resolve) => again.once("exit", () => resolve()));
+}
+
+// Outside request #1044: a task browser's Chrome took the person's Dock
+// clicks and links on a Mac, and the person's own Chrome never opened.
+describe.skipIf(!chrome)("the person's own browser, never a task browser's Chrome", () => {
+  it.each([
+    ["an empty context", undefined],
+    ["the kept profile", { kept: true }],
+  ] as const)(
+    "hands a link another app sent Chrome to the person's own browser, never a page of a task browser, in %s",
+    async (_where, kept) => {
+      secondPages.length = 0;
+      const handed: (string | undefined)[] = [];
+      const dir = scratchDir("chrome-engine-");
+      const { open, recorded } = await opening({ popups: true });
+      const running = engine(dir, kept, undefined, (url) => handed.push(url));
+      const page = await running.open(open);
+      await page.load(local("/"));
+      await startAgain(dir, local("/outside"));
+      await until(() => handed.length > 0 || undefined);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      expect(handed).toEqual([local("/outside")]);
+      expect(recorded.popups).toEqual([]);
+      expect(secondPages).toEqual([]);
+      expect(running.pages().map((reading) => reading.url())).toEqual([local("/")]);
+      page.close();
+    },
+  );
+
+  it("opens the person's own browser for a Dock click on the kept profile's Chrome with no browser open", async () => {
+    const handed: (string | undefined)[] = [];
+    const dir = scratchDir("chrome-engine-");
+    const { open } = await opening();
+    const kept = engine(dir, { kept: true }, undefined, (url) => handed.push(url));
+    const page = await kept.open(open);
+    page.close();
+    await until(() => kept.pages().length === 0 || undefined);
+    await startAgain(dir);
+    await until(() => handed.length > 0 || undefined);
+    expect(handed).toEqual([undefined]);
+    await until(() => kept.pages().length === 0 || undefined);
+  });
+
+  it("puts a task window brought out of the Dock back, and opens the person's own browser instead", async () => {
+    const handed: (string | undefined)[] = [];
+    const { open } = await opening();
+    const running = engine(undefined, undefined, undefined, (url) => handed.push(url));
+    const page = await running.open(open);
+    await page.load(local("/"));
+    const reading = running.pages()[0];
+    await reading?.undock();
+    await until(() => handed.length > 0 || undefined);
+    expect(handed).toEqual([undefined]);
+    expect(await until(async () => (await reading?.shown()) === false || undefined)).toBe(true);
+    page.close();
+  });
+
+  it("opens a page's own second page and new tab as the browser's, handing the person's own browser nothing", async () => {
+    secondPages.length = 0;
+    const handed: (string | undefined)[] = [];
+    const { open, recorded } = await opening({ popups: true });
+    const page = await engine(undefined, undefined, undefined, (url) => handed.push(url)).open(
+      open,
+    );
+    await page.load(local("/opens"));
+    await press(page, "Open");
+    await until(() => secondPages[0]);
+    // A link a page opens in a new tab by a modifier key has no opener.
+    await page.load(local("/new-tab"));
+    await press(page, "New tab");
+    const tab = await until(() => secondPages[1]);
+    await until(() => tab.url().endsWith("/sent") || undefined);
+    await new Promise((resolve) => setTimeout(resolve, 2_000));
+    expect(recorded.popups).toHaveLength(2);
+    expect(handed).toEqual([]);
+    page.close();
   });
 });
 
