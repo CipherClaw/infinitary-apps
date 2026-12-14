@@ -133,6 +133,8 @@ A sideways swipe anywhere on the card pages the row, except one that starts on t
 A drag that starts inside one of them and goes sideways stays the body's, so the control moves and the row stays; one that goes up or down still scrolls the card.
 Chromium sets a range input to wherever a touch lands on it as the touch starts, while the iPhone's WebKit moves a slider only for a touch that starts on its thumb, so a touch that lands on a slider reaches the body only once its drag goes sideways or the finger lifts, and a drag up or down from it scrolls the card and leaves the slider's value (`CardBodyTouches`, INF-13060).
 Android has no content world of its own for that script, so it runs beside the body's scripts, which can change only the rectangles and slider marks it reports.
+The WebView at times keeps a stale list of an element's children in the page's or the body's accessibility tree once they are built, so words on screen never reach TalkBack or a journey's reads.
+So the page passes `rebuildsAccessibility` with the mount, and as the body first reports drawn the page and the body's bridge (`rebuildAccessibility` on `initialize`) each set and restore `aria-hidden` on their root element, which makes Chromium rebuild that document's accessibility tree; nothing on screen changes.
 A native watchdog removes a body that stops answering, as the iPhone's does (`PhoneCardWatchdog`, `docs/ios.md`): every two seconds it pings the body, and three looks in a row that heard nothing since the one before stop it.
 It counts only while the card is at the front of the row, its page loaded and its view in a window on the screen, and only once the page has run something, the card's mount or an answer; until the body's bridge says ready, the page answers each ping for it.
 WebView runs a body's frame on its page's thread and every page of the app on one renderer, so a body whose script loops stops its page answering, and so can another page's long script.
@@ -515,7 +517,7 @@ If the journey needs a feature another task has not built, keep the phase first 
 That task adds the passing emulator journey with its feature and replaces the pending entry with the journey's class name.
 The ledger is empty when every row names a journey, which is the Phase 3 gate.
 A row marked pending names the feature tasks that build what its journey checks; the journey's test class waits on the branch `inf/android-journeys-pending-features` and returns with its feature, in the same change that replaces the row's pending mark with its name.
-A journey back without some of its iPhone part's cards names them here with the task that owns them, which brings them back from that branch: `CardQuestionsJourney` waits on INF-12328 for its plan and batch setup cards.
+A journey back without some of its iPhone part's cards names them here with the task that owns them, which brings them back from that branch.
 
 | iPhone part | iPhone test | Android |
 | --- | --- | --- |

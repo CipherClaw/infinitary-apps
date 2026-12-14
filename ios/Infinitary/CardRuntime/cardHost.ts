@@ -53,6 +53,11 @@ type Input = {
   expanded?: { index: number; state: string };
   /** The device's Text Size as a factor of the Mac's sizes (docs/ios.md, "Text size"); 1 draws them as the Mac does. */
   textScale?: number;
+  /**
+   * Android's WebView can keep stale parts of a page's accessibility tree once the page is built, so this page and the
+   * body each have theirs rebuilt once as the body first reports drawn (docs/android.md, "Home").
+   */
+  rebuildsAccessibility?: boolean;
 } & CardReads;
 /**
  * INF-5531 piece 2: the live reads and views the open card's crewmate declared, which its body's own script may
@@ -90,6 +95,19 @@ let input: Input;
 let handedBack: { index: number; state: string } | undefined;
 let bodyDrawn = false;
 let linked: string[] = [];
+/** The body whose first drawing had this page's accessibility tree rebuilt (`rebuildsAccessibility`). */
+let rebuiltFor: string | undefined;
+/**
+ * Any change to aria-hidden makes Chromium drop the element's whole accessibility subtree and build it again from the
+ * document, as the body's bridge does for its own (`rebuildAccessibility` in frameScript.ts); "false" hides nothing,
+ * and the attribute is back as it was before anything draws.
+ */
+function rebuildAccessibility(element: HTMLElement) {
+  const was = element.getAttribute("aria-hidden");
+  element.setAttribute("aria-hidden", "false");
+  if (was === null) element.removeAttribute("aria-hidden");
+  else element.setAttribute("aria-hidden", was);
+}
 /** The factor the body draws at now: the mount's, then each Text Size change since. */
 let scale = 1;
 /** The body's parts as the frame draws them, the card's own body and the map from its offsets to the drawn ones. */
@@ -148,7 +166,7 @@ window.addEventListener("message", (event: MessageEvent) => {
     if (linked.length > 0) send({ type: "tasks", keys: linked });
     // INF-1562: a picture comes over the connection and waits while the computer is out of reach, so the body draws
     // and takes its height without it; WebKit's fonts.ready alone would wait for every picture.
-    send({ type: "initialize", document: documentID, latePictures: true });
+    send({ type: "initialize", document: documentID, latePictures: true, ...(input.rebuildsAccessibility ? { rebuildAccessibility: true } : {}) });
     return;
   }
   if (!documentID || ("document" in message && message.document && message.document !== documentID)) return;
@@ -166,6 +184,10 @@ window.addEventListener("message", (event: MessageEvent) => {
       break;
     }
     case "resize":
+      if (message.initialized && input.rebuildsAccessibility && rebuiltFor !== documentID) {
+        rebuiltFor = documentID;
+        rebuildAccessibility(window.document.documentElement);
+      }
       // The phone owns one scrolling WebView. The iframe grows within it, not a second scroller. A cover's frame fills
       // the cover instead, so its drawn height only says it drew.
       if (input.expanded) { if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {}); break; }
