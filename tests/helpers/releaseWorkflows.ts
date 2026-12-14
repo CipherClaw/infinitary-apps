@@ -320,9 +320,8 @@ export type CiJob = {
 export function ciJobs(
   eventName: string,
   sweep = eventName === "workflow_dispatch",
-  // What the paths step of a pull request or a pushed branch decided
-  // (scripts/pr-paths.ts); a request runs no paths step.
-  paths: { build: boolean; browser: boolean } = { build: true, browser: true },
+  // What the branch path checks selected; a plain request selects no build or browser paths.
+  paths: { build: boolean; browser: boolean; tailscale?: boolean } = { build: true, browser: true },
   // The batch version the base step of a pushed branch built on one names,
   // as a held batch's repair is; empty for every other branch.
   batch = "",
@@ -342,26 +341,29 @@ export function ciJobs(
     event: { pull_request: { head: { repo: { full_name: repository } } } },
   };
   const change = eventName !== "workflow_dispatch" || branchCheck;
-  const steps = change
-    ? batch
-      ? {
-          base: { outputs: { batch } },
+  const steps = {
+    "tailscale-paths": { outputs: { run: !batch && paths.tailscale ? "true" : "" } },
+    ...(change
+      ? batch
+        ? {
+            base: { outputs: { batch } },
+            paths: { outputs: {} },
+            "critical-path": { outcome: "skipped" },
+            "window-methods": { outcome: "skipped" },
+          }
+        : {
+            base: { outputs: {} },
+            paths: { outputs: { build: String(paths.build), browser: String(paths.browser) } },
+            "critical-path": { outcome: paths.build ? "success" : "skipped" },
+            "window-methods": { outcome: paths.build ? "success" : "skipped" },
+          }
+      : {
+          base: { outputs: {} },
           paths: { outputs: {} },
           "critical-path": { outcome: "skipped" },
           "window-methods": { outcome: "skipped" },
-        }
-      : {
-          base: { outputs: {} },
-          paths: { outputs: { build: String(paths.build), browser: String(paths.browser) } },
-          "critical-path": { outcome: paths.build ? "success" : "skipped" },
-          "window-methods": { outcome: paths.build ? "success" : "skipped" },
-        }
-    : {
-        base: { outputs: {} },
-        paths: { outputs: {} },
-        "critical-path": { outcome: "skipped" },
-        "window-methods": { outcome: "skipped" },
-      };
+        }),
+  };
   // A request asks for the sweep through ci.yml's `sweep` input; a push and
   // a pull request carry no inputs.
   const inputs = eventName === "workflow_dispatch" ? { sweep, branch_check: branchCheck } : {};
