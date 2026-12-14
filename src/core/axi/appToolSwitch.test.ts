@@ -78,8 +78,8 @@ describe("appCommandLines", () => {
 
   it("says only what the held verbs do on a command the seat holds in part", () => {
     expect(appCommandLines(held)).toEqual([
-      "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record. Verbs: report, progress, program, tasks. Read `infinitary-task-axi --help` once before first use: it lists every verb's flags and fields.",
-      "- `infinitary-card-axi`: Show cards to the captain. Verbs: emit. Read `infinitary-card-axi --help` once before first use: it lists every verb's flags and fields.",
+      "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record. Verbs: report, progress, program, tasks. Read `infinitary-task-axi --help` once before first use: it lists every verb's usage and how to read a verb's flags.",
+      "- `infinitary-card-axi`: Show cards to the captain. Verbs: emit. Read `infinitary-card-axi --help` once before first use: it lists every verb's usage and how to read a verb's flags.",
     ]);
   });
 
@@ -88,7 +88,7 @@ describe("appCommandLines", () => {
       (name) => ({ name }),
     );
     expect(appCommandLines(whole)).toEqual([
-      "- `infinitary-change-axi`: Prepare change stories, open pull or merge requests, check CI status, and show merge cards. Verbs: prepare, open, check, merge-card. Read `infinitary-change-axi --help` once before first use: it lists every verb's flags and fields.",
+      "- `infinitary-change-axi`: Prepare change stories, open pull or merge requests, check CI status, and show merge cards. Verbs: prepare, open, check, merge-card. Read `infinitary-change-axi --help` once before first use: it lists every verb's usage and how to read a verb's flags.",
     ]);
   });
 });

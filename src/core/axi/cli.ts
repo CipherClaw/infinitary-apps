@@ -20,8 +20,12 @@ export type AxiCommand<Context> = {
   flags?: Record<string, AxiFlagKind>;
   /** Optional per-flag help lines included in validation errors when a flag is misused. */
   flagHelp?: Record<string, string>;
-  /** Optional structured help payload replacing the default `{ flags }` block on `<cmd> <verb> --help`. */
-  helpDetails?: Record<string, unknown>;
+  /**
+   * The answer to `<cmd> <command> --help` after its command and usage, in
+   * place of the description and flag list; `full` is true when `--full`
+   * is given beside `--help`, asking for every word.
+   */
+  helpAnswer?: (full: boolean) => Record<string, unknown>;
   /** How a refused flag is answered and which spellings resolve; see `AxiParseOptions`. */
   parse?: AxiParseOptions;
   /** An object prints as TOON; a string prints as it is, for a tool that composes its own. */
@@ -44,15 +48,10 @@ export type TaskAxiCli<Context> = {
   /** The launcher supplies its task-bound channel here, never a task id from argv. */
   connect: () => Promise<Context>;
   /**
-   * Lines every help answer of this tool carries, such as how its flags are
-   * written, said once at the top of `--help` and in each command's help.
+   * `--help` is an index: one line per command with its usage, and how to
+   * read a command's own help, which alone holds its flags.
    */
-  helpNotes?: Record<string, unknown>;
-  /**
-   * `--help` carries every command's `helpDetails` too, so one read gives
-   * each command's flags: a model reads help once per tool, not per command.
-   */
-  fullHelp?: boolean;
+  index?: boolean;
 };
 
 export type AxiParseOptions = {
@@ -221,18 +220,39 @@ export async function runTaskAxiCli<Context>(
     command,
     usage: `${tool.name} ${spec.usage}`,
     description: spec.description,
-    ...(tool.fullHelp ? (spec.helpDetails ?? { flags: spec.flags ?? {} }) : {}),
   }));
+  // i18n-exempt: served to the crew in English
+  const topLevelHelp = tool.index
+    ? encode({
+        tool: tool.name,
+        description: tool.description,
+        commands: Object.values(tool.commands).map((spec) => `${tool.name} ${spec.usage}`),
+        help: [
+          `Run \`${tool.name} <command> --help\` for a command's flags and examples, adding --full for every word`,
+        ],
+      })
+    : encode({
+        tool: tool.name,
+        description: tool.description,
+        commands: descriptions,
+        help: [`${tool.name} <command> --help`],
+      });
+  // The SDK recognizes --help anywhere; content after -- is not a flag.
+  const flagArgs = argv.includes("--") ? argv.slice(0, argv.indexOf("--")) : argv;
+  const full = flagArgs.includes("--full");
   const help = (command: string): string | undefined => {
     const spec = Object.hasOwn(tool.commands, command) ? tool.commands[command] : undefined;
     if (!spec) return undefined;
     return `${encode({
       command,
       usage: `${tool.name} ${spec.usage}`,
-      description: spec.description,
-      ...(tool.helpNotes ?? {}),
-      ...(spec.helpDetails ? spec.helpDetails : { flags: spec.flags ?? {} }),
-      help: [`${tool.name} --help`],
+      ...(spec.helpAnswer
+        ? spec.helpAnswer(full)
+        : {
+            description: spec.description,
+            flags: spec.flags ?? {},
+            help: [`${tool.name} --help`],
+          }),
     })}\n`;
   };
   // Reserved handlers exist even when absent from our public command table.
@@ -254,11 +274,10 @@ export async function runTaskAxiCli<Context>(
   await runAxiCli({
     description: tool.description,
     version: tool.version,
-    // The SDK recognizes --help anywhere; content after -- is not a flag.
-    argv: argv.includes("--") ? argv.slice(0, argv.indexOf("--")) : argv,
+    argv: flagArgs,
     stdout,
     commands,
-    topLevelHelp: `${encode({ tool: tool.name, description: tool.description, ...(tool.helpNotes ?? {}), commands: descriptions, help: [`${tool.name} <command> --help`] })}\n`,
+    topLevelHelp: `${topLevelHelp}\n`,
     getCommandHelp: help,
     renderUnknownCommand: (command) => unknownCommandAnswer(tool, command),
     home: async () => tool.home(await tool.connect()),
