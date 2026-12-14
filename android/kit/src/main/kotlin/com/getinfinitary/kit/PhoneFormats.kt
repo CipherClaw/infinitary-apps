@@ -53,7 +53,7 @@ object PhoneFormats {
     val locale: Locale get() = Locale.getDefault()
 
     /** A language named in itself, as the system settings list it: `English`, `日本語`, `العربية`. */
-    fun languageName(tag: String = locale.toLanguageTag()): String {
+    fun languageName(tag: String): String {
         val own = Locale.forLanguageTag(tag)
         val name = own.getDisplayName(own)
         return if (name.isEmpty()) tag else name.replaceFirstChar { it.titlecase(own) }

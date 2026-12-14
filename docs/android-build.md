@@ -60,6 +60,8 @@ Every message reaches Android as a string resource, compiled and checked by Andr
   A word is a getter, never a stored value, because Android changes the app's language without a new process.
 - The debug build turns on Android's pseudo-locales (`isPseudoLocalesEnabled`), `en-XA` and `ar-XB`, which the resource compiler writes from the English `strings.xml` at build time: under `en-XA` every catalog word reads bracketed and accented, so the `languages` journey finds a word that skipped the catalog by its missing brackets, as the iPhone's does under Apple's pseudo-languages.
   The release bundle ships neither, and `locales_config.xml` lists only the catalog's languages, so Android's per-app language page never offers them; a journey sets one with `LocaleManager`, which needs no entry there.
+- Each language's `strings.xml` also names its own catalog language in `catalog_language`, so the app reads which catalog language Android picked its words from, as the iPhone reads its string files' language: a phone language the catalog lacks reads `en`.
+  The name is kept out of translation, so the pseudo-locales never rewrite it.
 
 The kit cannot see the app's resources, so it reads words through `PhoneWords.source`, which the app sets to `ResourceWords`; `PhoneMessageFills.generated.tsv` gives each message's fills and count in the order the format numbers them, kept out of Kotlin because a table of every message passes the JVM's limit on one method's size.
 `android/app/src/test/kotlin/com/getinfinitary/app/PhoneMessagesTest.kt` words every message in every language from the compiled resources and holds it to the catalog, reads every message bracketed under `en-XA`, and words every saved fact of the desktop's fixture as the desktop does.
