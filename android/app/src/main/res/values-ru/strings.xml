@@ -1365,6 +1365,7 @@
         <item quantity="other">У аккаунта %1$s есть %2$s сохранённых сброса, которыми можно сейчас восполнить лимит.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Открыть страницу использования на %1$s</string>
+    <string name="cardSignInAgainNotNow">Не сейчас</string>
     <string name="cardSinceSeenApproved">Вы одобрили более раннюю версию · %1$s</string>
     <string name="cardSinceSeenChose">Вы выбрали «%1$s» · %2$s</string>
     <string name="cardSinceSeenSaw">После карточки, которую вы видели · %1$s</string>

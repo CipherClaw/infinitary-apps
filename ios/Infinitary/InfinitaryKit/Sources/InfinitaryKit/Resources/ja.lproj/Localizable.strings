@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "保存済みのリセットを使わない限り、乗組員の作業は弱いモデルに切り替わるか、利用枠がリセットされるまで待ちます。";
 "cardSavedResetCrewWaitsThere" = "保存済みのリセットを使わない限り、乗組員が%1$@行う作業は弱いモデルに切り替わるか、利用枠がリセットされるまで待ちます。";
 "cardSavedResetsOpenPage" = "%1$@ の使用量ページを開く";
+"cardSignInAgainNotNow" = "今はしない";
 "cardSinceSeenApproved" = "以前のバージョンを承認しました · %1$@";
 "cardSinceSeenChose" = "「%1$@」を選択しました · %2$@";
 "cardSinceSeenSaw" = "前に見たカードから · %1$@";

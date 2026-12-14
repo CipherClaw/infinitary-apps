@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "Le travail de l’équipage passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetCrewWaitsThere" = "Le travail de l’équipage %1$@ passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetsOpenPage" = "Ouvrir la page d’utilisation sur %1$@";
+"cardSignInAgainNotNow" = "Pas maintenant";
 "cardSinceSeenApproved" = "Vous avez approuvé une version précédente · %1$@";
 "cardSinceSeenChose" = "Vous avez choisi « %1$@ » · %2$@";
 "cardSinceSeenSaw" = "Depuis la carte que vous avez vue · %1$@";

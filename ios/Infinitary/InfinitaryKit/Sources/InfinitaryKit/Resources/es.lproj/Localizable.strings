@@ -996,6 +996,7 @@
 "cardSavedResetCrewWaits" = "El trabajo de la tripulación pasa a un modelo más débil o espera hasta que se restablezca su asignación, a menos que uses un restablecimiento guardado.";
 "cardSavedResetCrewWaitsThere" = "El trabajo de la tripulación %1$@ pasa a un modelo más débil o espera hasta que se restablezca su asignación, a menos que uses un restablecimiento guardado.";
 "cardSavedResetsOpenPage" = "Abrir la página de uso en %1$@";
+"cardSignInAgainNotNow" = "Ahora no";
 "cardSinceSeenApproved" = "Aprobaste una versión anterior · %1$@";
 "cardSinceSeenChose" = "Elegiste «%1$@» · %2$@";
 "cardSinceSeenSaw" = "Desde la tarjeta que viste · %1$@";

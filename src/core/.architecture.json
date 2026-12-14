@@ -2721,7 +2721,7 @@
     {
       "from": "homeMove",
       "to": "integrations",
-      "why": "finds the programs of MCP servers"
+      "why": "finds the programs of MCP servers and the integrations a host's sign-in serves"
     },
     {
       "from": "homeMove",

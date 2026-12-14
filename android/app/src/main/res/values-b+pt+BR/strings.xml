@@ -1304,6 +1304,7 @@
         <item quantity="other">%1$s tem %2$s redefinições salvas que você pode usar agora para renovar a franquia.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Abrir a página de uso em %1$s</string>
+    <string name="cardSignInAgainNotNow">Agora não</string>
     <string name="cardSinceSeenApproved">Você aprovou uma versão anterior · %1$s</string>
     <string name="cardSinceSeenChose">Você escolheu “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Desde o cartão que você viu · %1$s</string>

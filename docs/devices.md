@@ -1248,6 +1248,8 @@ The new home uses that computer's own sign-ins, the ones its work service held a
 The Ready list names only the subscriptions and hosts where projects live that computer does not hold itself, as it last said of its sign-ins (`signInsThere`).
 The move's list of files names each subscription and host where projects live the old home was signed in to, and the new home keeps them in `sign-in-again.json` (`src/core/homeMove/signInAgain.ts`).
 It raises a card for each one not signed in there, once, and takes it down when the captain signs in; the file goes once none is left.
+Each card offers Not now beside its sign-in, the captain's no, which only closes it; since each is asked once, it never comes back, and a card an earlier version raised gains Not now in place.
+A host where projects live is asked for only while a project here lives there or an enabled automation rule waits on its events; once nothing here uses it, its card comes down and the file forgets it.
 
 ## Keeping a copy on another computer
 

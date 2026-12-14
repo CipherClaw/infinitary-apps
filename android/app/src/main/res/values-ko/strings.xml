@@ -1182,6 +1182,7 @@
         <item quantity="other">%1$s에 지금 사용할 수 있는 저장된 재설정이 %2$s개 있어 한도를 다시 채울 수 있어요.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s에서 사용량 페이지 열기</string>
+    <string name="cardSignInAgainNotNow">나중에</string>
     <string name="cardSinceSeenApproved">이전 버전을 승인함 · %1$s</string>
     <string name="cardSinceSeenChose">“%1$s”을(를) 고름 · %2$s</string>
     <string name="cardSinceSeenSaw">확인한 카드 이후 · %1$s</string>

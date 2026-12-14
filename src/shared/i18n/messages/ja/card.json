@@ -554,6 +554,7 @@
     "other": "{account} には今すぐ使える保存済みのリセットが {count} 回分あり、利用枠を回復できます。"
   },
   "cardSavedResetsOpenPage": "{site} の使用量ページを開く",
+  "cardSignInAgainNotNow": "今はしない",
   "cardSinceSeenApproved": "以前のバージョンを承認しました · {when}",
   "cardSinceSeenChose": "「{button}」を選択しました · {when}",
   "cardSinceSeenSaw": "前に見たカードから · {when}",

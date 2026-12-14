@@ -1182,6 +1182,7 @@
         <item quantity="other">%1$s には今すぐ使える保存済みのリセットが %2$s 回分あり、利用枠を回復できます。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s の使用量ページを開く</string>
+    <string name="cardSignInAgainNotNow">今はしない</string>
     <string name="cardSinceSeenApproved">以前のバージョンを承認しました · %1$s</string>
     <string name="cardSinceSeenChose">「%1$s」を選択しました · %2$s</string>
     <string name="cardSinceSeenSaw">前に見たカードから · %1$s</string>

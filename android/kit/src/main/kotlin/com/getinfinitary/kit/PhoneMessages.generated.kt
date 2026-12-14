@@ -1062,6 +1062,7 @@ object PhoneMessages {
     fun `cardSavedResetCrewWaitsThere`(`where`: String): String = PhoneWords.format("cardSavedResetCrewWaitsThere", listOf(`where`))
     fun `cardSavedResetsNow`(`account`: String, `count`: Int): String = PhoneWords.format("cardSavedResetsNow", listOf(`account`, `count`), count = `count`)
     fun `cardSavedResetsOpenPage`(`site`: String): String = PhoneWords.format("cardSavedResetsOpenPage", listOf(`site`))
+    fun `cardSignInAgainNotNow`(): String = PhoneWords.format("cardSignInAgainNotNow", listOf())
     fun `cardSinceSeenApproved`(`when`: String): String = PhoneWords.format("cardSinceSeenApproved", listOf(`when`))
     fun `cardSinceSeenChose`(`button`: String, `when`: String): String = PhoneWords.format("cardSinceSeenChose", listOf(`button`, `when`))
     fun `cardSinceSeenSaw`(`when`: String): String = PhoneWords.format("cardSinceSeenSaw", listOf(`when`))

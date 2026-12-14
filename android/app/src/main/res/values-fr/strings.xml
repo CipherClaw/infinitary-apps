@@ -1304,6 +1304,7 @@
         <item quantity="other">%1$s a %2$s réinitialisations enregistrées que vous pouvez utiliser maintenant pour renouveler son allocation.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Ouvrir la page d’utilisation sur %1$s</string>
+    <string name="cardSignInAgainNotNow">Pas maintenant</string>
     <string name="cardSinceSeenApproved">Vous avez approuvé une version précédente · %1$s</string>
     <string name="cardSinceSeenChose">Vous avez choisi « %1$s » · %2$s</string>
     <string name="cardSinceSeenSaw">Depuis la carte que vous avez vue · %1$s</string>
