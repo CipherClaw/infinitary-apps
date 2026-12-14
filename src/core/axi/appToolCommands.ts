@@ -845,8 +845,15 @@ function verbForms(
   return forms;
 }
 
-/** Past this many characters an example's JSON value is read from a file instead. */
-const EXAMPLE_INLINE_MAX = 120;
+/**
+ * How deep a value nests: 0 for a scalar, one more than its deepest member
+ * for an object or a list. An example writes a value inline up to a list of
+ * flat objects (2) and reads a deeper one, such as a story, from a file.
+ */
+function depth(value: unknown): number {
+  if (value === null || typeof value !== "object") return 0;
+  return 1 + Math.max(0, ...Object.values(value).map(depth));
+}
 
 /** A schema's least value as an example writes it: required keys only, one item a list. */
 function exampleValue(schema: JsonSchema, name: string): unknown {
@@ -880,8 +887,7 @@ function exampleFlag(field: FieldDescriptor): string {
   if (field.kind === "boolean") return field.flag;
   const value = exampleValue(field.schema, field.name);
   if (field.kind === "json") {
-    if (JSON.stringify(value).length > EXAMPLE_INLINE_MAX)
-      return `${field.flag} @${field.kebab}.json`;
+    if (depth(value) > 2) return `${field.flag} @${field.kebab}.json`;
     return `${field.jsonFlag ?? field.flag} ${exampleArgument(value)}`;
   }
   return `${field.flag} ${exampleArgument(Array.isArray(value) ? value[0] : value)}`;
@@ -919,14 +925,12 @@ function verbExamples(
     ...(extra ? [`${flagged} ${exampleFlag(extra)}`] : lead ? [flagged] : []),
   ];
   const inputFields = required.length > 0 ? required : extra ? [extra] : [];
-  const input = JSON.stringify(
-    Object.fromEntries(
-      inputFields.map((field) => [field.name, exampleValue(field.schema, field.name)]),
-    ),
+  const call = Object.fromEntries(
+    inputFields.map((field) => [field.name, exampleValue(field.schema, field.name)]),
   );
   if (examples.length < 2)
     examples.push(
-      `${head} --input ${input.length <= EXAMPLE_INLINE_MAX ? `'${input}'` : "@call.json"}`,
+      `${head} --input ${depth(call) > 2 ? "@call.json" : `'${JSON.stringify(call)}'`}`,
     );
   return examples;
 }

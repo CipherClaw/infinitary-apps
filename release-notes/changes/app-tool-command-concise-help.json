@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "app-tool-command-concise-help",
-      "reason": "Internal: each bridged app-tool verb's --help becomes a concise reference (every flag with its type, required mark and allowed values, the first sentence of each description, and examples), --help --full gives every description whole, and a command's --help lists each verb's usage; commands stay switched off for every crewmate until the evaluation gate passes, so people using the app see no change."
+      "reason": "Internal: each bridged app-tool verb's --help becomes a concise reference with examples, --help --full gives every description whole, and a command's --help lists each verb's usage; commands stay switched off for every crewmate until the evaluation gate passes, so people using the app see no change."
     }
   ]
 }
