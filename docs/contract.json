@@ -76118,6 +76118,9 @@
                 "title": {
                   "type": "string"
                 },
+                "shortTitle": {
+                  "type": "string"
+                },
                 "goal": {
                   "anyOf": [
                     {
@@ -78437,6 +78440,9 @@
           "title": {
             "type": "string"
           },
+          "shortTitle": {
+            "type": "string"
+          },
           "goal": {
             "anyOf": [
               {
@@ -80658,6 +80664,9 @@
                   ]
                 },
                 "title": {
+                  "type": "string"
+                },
+                "shortTitle": {
                   "type": "string"
                 },
                 "goal": {
@@ -88033,6 +88042,9 @@
             "title": {
               "type": "string"
             },
+            "shortTitle": {
+              "type": "string"
+            },
             "goal": {
               "anyOf": [
                 {
@@ -90252,6 +90264,9 @@
               ]
             },
             "title": {
+              "type": "string"
+            },
+            "shortTitle": {
               "type": "string"
             },
             "goal": {
@@ -138558,6 +138573,10 @@
                           "minLength": 1,
                           "maxLength": 64
                         },
+                        "short_title": {
+                          "type": "string",
+                          "minLength": 1
+                        },
                         "goal": {
                           "type": "string",
                           "minLength": 1,
@@ -139111,6 +139130,9 @@
                   "title": {
                     "type": "string"
                   },
+                  "shortTitle": {
+                    "type": "string"
+                  },
                   "goal": {
                     "type": "string"
                   },
@@ -139194,6 +139216,9 @@
                 "type": "object",
                 "properties": {
                   "title": {
+                    "type": "string"
+                  },
+                  "shortTitle": {
                     "type": "string"
                   },
                   "goal": {
@@ -162474,6 +162499,9 @@
                 "title": {
                   "type": "string"
                 },
+                "shortTitle": {
+                  "type": "string"
+                },
                 "goal": {
                   "anyOf": [
                     {
@@ -164742,6 +164770,9 @@
                   ]
                 },
                 "title": {
+                  "type": "string"
+                },
+                "shortTitle": {
                   "type": "string"
                 },
                 "goal": {
