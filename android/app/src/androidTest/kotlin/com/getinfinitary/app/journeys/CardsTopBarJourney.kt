@@ -41,9 +41,9 @@ class CardsTopBarJourney : CardLayoutJourney() {
         problems += topBarProblems("1 first shown", tall)
         picture("top-bar-hero")
 
-        // The thread above the card's reply row and choices, the crewmate's revision while it shows, then the card's own
-        // words again.
-        reveal(tall, By.res("card-thread").hasDescendant(By.text("Would a third boat help instead?")), "the card's thread with the question asked")
+        // The thread's latest line on the face, above the card's reply row and choices, the crewmate's revision while it
+        // shows, then the card's own words again. The cue is one control with no words of its own to a reader.
+        reveal(tall, By.res("thread-cue"), "the thread's latest line on the card's face")
         val added = home("top-bar-card-revise").getString("added")
         reveal(tall, By.text(added), "the revision's added words in the body")
         problems += topBarProblems("2 thread, revision and Card", tall)
