@@ -389,6 +389,17 @@ export async function startApp(
       dataDir: app.getPath("userData"),
     });
     ownDisplay = own.kind === "started";
+    // Chromium's GPU process keeps the display this process started with,
+    // so a run started inside a desktop session would draw its pages' windows
+    // on its own display but composite them on the desktop's, where no window
+    // has their numbers: ANGLE's GLX surface then reads a missing window's
+    // visual and the GPU process crashes (#610). Graphics as a thread of
+    // this process, off the hardware, use the display it now names, as the
+    // work mode's do: a display in memory has no graphics card to lose.
+    if (ownDisplay) {
+      app.disableHardwareAcceleration();
+      app.commandLine.appendSwitch("in-process-gpu");
+    }
     if (
       !ownDisplay &&
       hostPlatform() === "linux" &&
