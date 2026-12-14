@@ -171,11 +171,11 @@ class CardsMediaJourney : Journey() {
             device.findObject(By.res("card-sound-time"))?.text?.takeIf { !it.startsWith("0:00") }
         }
         assertTrue("The strip reads the clip's own length: $time", time.endsWith(" / 0:20"))
-        assertEquals("The strip carries the clip's caption", SOUND_CAPTION, requireVisible(By.res("card-sound-caption"), "the strip's caption").text)
+        assertEquals("The strip carries the clip's caption", SOUND_CAPTION, reveal("the strip's caption", By.res("card-sound-caption")).text)
         picture("card-sound-playing")
-        requireVisible(soundToggle(), "the strip's toggle").click()
+        reveal("the strip's toggle", soundToggle()).click()
         toggleReads(PLAY, "Pause holds the clip")
-        requireVisible(soundToggle(), "the strip's toggle").click()
+        reveal("the strip's toggle", soundToggle()).click()
         toggleReads(PAUSE, "Play goes on with the clip")
         device.pressHome()
         waitForStop()
