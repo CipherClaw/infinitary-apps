@@ -1,6 +1,6 @@
-import { createHash, randomBytes } from "node:crypto";
-import { open, readFile, realpath, rm } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { randomBytes } from "node:crypto";
+import { open, rm } from "node:fs/promises";
+import { join } from "node:path";
 import { cardSizeRefusal } from "@shared/cardSize";
 import {
   type ChangePresentation,
@@ -9,18 +9,12 @@ import {
   type PresentationAsset,
   type PresentationFile,
   type PresentationPublication,
-  type PresentationReceipt,
   type PresentationRecovery,
   presentationCardFiles,
   readyPresentation,
   type StoryAround,
 } from "@shared/changePresentation";
-import {
-  CHANGE_REQUEST_HOSTS,
-  type ChangeRequestKind,
-  changeRequestHost,
-  changeRequestKind,
-} from "@shared/forgeKinds";
+import { changeRequestHost } from "@shared/forgeKinds";
 import { servedNumber } from "@shared/i18n/format";
 import {
   assertBranchStoryAddress,
@@ -38,7 +32,6 @@ import {
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { appTool } from "../axi/appToolWords";
 import {
-  AttachmentUploadError,
   changeTitle,
   type Forge,
   type ForgeChange,
@@ -59,18 +52,18 @@ import {
   replaceAroundPresentation,
   replacePresentationRegion,
   sameAroundPresentation,
-  sameAttachmentDestination,
   storyAlone,
 } from "../forge";
 import { type RecordSectionLookup, recordFallbackWords } from "../forge/recordSections";
-import { restoreKeptCopy } from "../pi/cardImages";
 import type { StagedChangePresentation } from "../pi/changePresentation";
-import { noteStep } from "../session/requestLimit";
 import { storyLedgers } from "../storage/changeProjection";
 import { clickedShownRevision } from "../tasks/taskDeliveries";
 import type { TaskService } from "../tasks/taskService";
 import { releaseClosedStoryPull } from "./closedStoryPull";
 import type { PublicationOpening } from "./publicationOpening";
+import { nativeAssets, receiptMatches, StoryAttachments } from "./storyAttachments";
+import { hostWords } from "./storyHostWords";
+import { checkRetained, hash, readAsset } from "./storyRetainedMedia";
 import { sameStoryWords, shownRevision } from "./storyRevisions";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
 import { batchSquash, observedSquashSource, publishedSquash, squashReading } from "./storySquash";
@@ -82,43 +75,8 @@ export type PresentationLedger = Pick<TaskService, "get"> & {
     "changePresentation" | "updateChangePresentation" | "afterMergeRefusal" | "afterMergeShown"
   >;
 };
-const hash = (text: string | Uint8Array) => createHash("sha256").update(text).digest("hex");
-
-/**
- * What to do when the app's stored copy of a story picture is gone and no
- * identical copy is left to keep again: the view and side it showed, and
- * preparing again from the picture's original file, whose bytes still pass
- * the kept Before comparison (INF-3672).
- */
-function missingMediaWords(story: ChangePresentation, asset: PresentationAsset): string {
-  for (const view of story.views)
-    for (const side of ["before", "after"] as const)
-      if (view[side].some((media) => media.asset === asset.id || media.poster === asset.id))
-        return `The app's stored copy of the ${side === "before" ? "Before" : "After"} picture for ${view.caption} is gone, and no identical copy is left. Prepare the story again naming that picture's original file.`;
-  return "The app's stored copy of a story picture is gone, and no identical copy is left. Prepare the story again naming each picture's original file.";
-}
 /** GitHub's body limit covers the rendered region and all surrounding project/human text. */
 export const GITHUB_STORY_BODY_LIMIT = presentationBodyLimit("github.com");
-
-/** What each kind calls the two branches a change joins, in its one-open-change rule. */
-// i18n-exempt: a tool answer served to the crewmate, not shown to a person
-const BRANCH_PAIR_WORDS: Record<ChangeRequestKind, string> = {
-  github: "head and base",
-  gitlab: "source and target branch",
-  bitbucket: "source and destination branch",
-};
-
-/** The host's own words in a crewmate's tool text: GitHub's pull request, GitLab's merge request. */
-function hostWords(forge: Forge): { place: string; change: string; oneOpen: string } {
-  const place = forge.place ?? "the project's host";
-  const kind = changeRequestKind(forge.kind) ?? "github";
-  const change = CHANGE_REQUEST_HOSTS[kind].changeWord;
-  return {
-    place,
-    change,
-    oneOpen: `${place} permits only one open ${change} for this ${BRANCH_PAIR_WORDS[kind]}`,
-  };
-}
 
 type PresentationTarget = Forge | LocalPresentationDestination;
 
@@ -152,6 +110,7 @@ export const parseStory = (input: unknown): ChangePresentation =>
 
 export class ChangePresentations {
   private readonly proof: StoryValidation;
+  private readonly attachments: StoryAttachments;
   private readonly active = new Map<string, ReadonlySet<string>>();
 
   constructor(
@@ -191,6 +150,12 @@ export class ChangePresentations {
     },
   ) {
     this.proof = new StoryValidation((id) => options.tasks.get(id), options.mediaDir);
+    this.attachments = new StoryAttachments({
+      tasks: options.tasks,
+      mediaDir: options.mediaDir,
+      ledger: (taskId, branch, number) => this.ledger(taskId, branch, number),
+      required: (record) => this.required(record),
+    });
   }
 
   /**
@@ -367,7 +332,7 @@ export class ChangePresentations {
               throw new Error("The approved project address changed. Prepare the story again.");
             const record = retired ? undefined : saved;
             const receipts = [...(record?.receipts ?? [])];
-            for (const asset of this.nativeAssets(story)) {
+            for (const asset of nativeAssets(story)) {
               if (!hostedPresentation(story.destination))
                 throw new Error("An upload needs a host.");
               if (receipts.some((receipt) => receiptMatches(story, asset, receipt))) continue;
@@ -661,7 +626,7 @@ export class ChangePresentations {
             story,
             // Never saved as a receipt or sent: a real receipt's length, for sizing alone.
             new Map(
-              this.nativeAssets(story).map((asset) => [
+              nativeAssets(story).map((asset) => [
                 asset.id,
                 presentationSizingUrl(destination.host, asset.mediaType),
               ]),
@@ -673,7 +638,7 @@ export class ChangePresentations {
       existing,
     );
     opening?.beforePublish?.(story.head);
-    const urls = await this.uploadAssets(story, branch, forge, destination, recovery);
+    const urls = await this.attachments.upload(story, branch, forge, destination, recovery);
     // Uploading may have taken time. No write until code, destination and all retained files still match.
     await this.validateCurrent(story, forge, branch, remoteOnly);
     const region =
@@ -854,7 +819,7 @@ export class ChangePresentations {
       const copies: PresentationAsset[] = [];
       try {
         for (const asset of story.assets) {
-          const bytes = await this.readAsset(story, asset);
+          const bytes = await readAsset(this.options.mediaDir, story, asset);
           const id = `${taskId}-${randomBytes(16).toString("hex")}`;
           const copy = { ...asset, id, file: asset.file.replace(asset.id, id) };
           const file = await open(join(this.options.mediaDir(taskId), copy.file), "wx");
@@ -965,75 +930,6 @@ export class ChangePresentations {
     });
   }
 
-  /** Send each selected file once, by its receipt; a failed or uncertain upload stops before any write. */
-  private async uploadAssets(
-    story: ChangePresentation,
-    branch: string,
-    forge: Forge,
-    destination: PresentationReceipt["destination"],
-    recovery?: PresentationRecovery,
-  ): Promise<Map<string, string>> {
-    const urls = new Map<string, string>();
-    const [words, assets] = [hostWords(forge), this.nativeAssets(story)];
-    for (const [index, asset] of assets.entries()) {
-      if (!forge.attachments)
-        throw new Error("Native evidence publication is not available on this host.");
-      let receipt = this.receipt(story, branch, asset);
-      if (receipt?.state === "sending" || receipt?.state === "uncertain") {
-        this.keepReceipt(story, branch, { ...receipt, state: "uncertain" });
-        if (!recovery?.retryUploads?.includes(asset.uploadSha256))
-          throw new Error(
-            `An attachment may already exist on ${words.place}. Disclose this possible orphan on a card before asking for a deliberate new attempt; then pass recovery.retryUploads with digest ${asset.uploadSha256}. No upload was resent.`,
-          );
-        receipt = { ...receipt, possibleOrphan: true };
-      }
-      if (receipt?.state === "confirmed" && receipt.url) {
-        urls.set(asset.id, receipt.url);
-        continue;
-      }
-      const bytes = await this.readAsset(story, asset).catch((error: unknown) => {
-        this.keepReceipt(story, branch, {
-          destination: destination,
-          digest: asset.uploadSha256,
-          mediaType: asset.mediaType,
-          state: "unavailable",
-          problem: "The retained evidence is unavailable or changed.",
-        });
-        throw error;
-      });
-      receipt = {
-        ...(receipt?.possibleOrphan ? { possibleOrphan: true } : {}),
-        destination: destination,
-        digest: asset.uploadSha256,
-        mediaType: asset.mediaType,
-        state: "sending",
-      };
-      this.keepReceipt(story, branch, receipt);
-      noteStep(`uploading media ${index + 1} of ${assets.length} to ${words.place}`); // i18n-exempt: a step served to the crew
-      try {
-        const uploaded = await forge.attachments.upload(destination, {
-          bytes,
-          sha256: asset.uploadSha256,
-          mediaType: asset.mediaType,
-        });
-        receipt = { ...receipt, state: "confirmed", url: uploaded.url };
-        this.keepReceipt(story, branch, receipt);
-        urls.set(asset.id, uploaded.url);
-      } catch (error) {
-        this.keepReceipt(story, branch, {
-          ...receipt,
-          state: error instanceof AttachmentUploadError ? error.outcome : "uncertain",
-          problem:
-            error instanceof AttachmentUploadError
-              ? error.message
-              : "The upload outcome was not confirmed. Do not resend automatically; disclose the possible orphan before asking for another attempt.",
-        });
-        throw error;
-      }
-    }
-    return urls;
-  }
-
   /**
    * Confirm a story on its pushed branch where its change takes no pull
    * request of its own (docs/forge.md, "Batches of your own"): the pushed
@@ -1099,7 +995,7 @@ export class ChangePresentations {
       if (!hostedPresentation(story.destination))
         throw new Error("A batch needs a host that keeps a description.");
       await this.validatePrepared(story, forge, true);
-      const urls = await this.uploadAssets(story, branch, forge, story.destination);
+      const urls = await this.attachments.upload(story, branch, forge, story.destination);
       return { story, region: presentationMarkdown(story, urls, "pending", this.records(taskId)) };
     });
   }
@@ -1167,8 +1063,8 @@ export class ChangePresentations {
       };
     }
     if (!record.published) throw new Error("The current story has not been published.");
-    for (const asset of this.nativeAssets(story)) {
-      const receipt = this.receipt(story, branch, asset, change.number);
+    for (const asset of nativeAssets(story)) {
+      const receipt = this.attachments.receipt(story, branch, asset, change.number);
       if (receipt?.state !== "confirmed" || !receipt.url)
         throw new Error("The current story is missing a confirmed attachment.");
     }
@@ -1624,43 +1520,6 @@ export class ChangePresentations {
     if (!record) throw new Error("Prepare the change story before opening its pull request.");
     return record;
   }
-  private nativeAssets(story: ChangePresentation): PresentationAsset[] {
-    if (!nativePresentationMedia(story.destination)) return [];
-    const ids = new Set(
-      story.views.flatMap((view) => [...view.before, ...view.after].map((entry) => entry.asset)),
-    );
-    return story.assets.filter((asset) => ids.has(asset.id));
-  }
-  private receipt(
-    story: ChangePresentation,
-    branch: string,
-    asset: PresentationAsset,
-    number?: number,
-  ): PresentationReceipt | undefined {
-    return this.ledger(story.taskId, branch, number).receipts.find((receipt) =>
-      receiptMatches(story, asset, receipt),
-    );
-  }
-  private keepReceipt(story: ChangePresentation, branch: string, next: PresentationReceipt): void {
-    this.options.tasks.delivery.updateChangePresentation(
-      story.taskId,
-      (record) => ({
-        ...this.required(record),
-        receipts: [
-          ...this.required(record).receipts.filter(
-            (receipt) =>
-              !(
-                receipt.digest === next.digest &&
-                receipt.mediaType === next.mediaType &&
-                sameAttachmentDestination(receipt.destination, next.destination)
-              ),
-          ),
-          next,
-        ],
-      }),
-      branch,
-    );
-  }
   /**
    * An approved story whose project only became readable by more people
    * since it was saved, bound to the audience read now: its words were
@@ -1701,40 +1560,7 @@ export class ChangePresentations {
     await this.checkRetained(story);
   }
   private async checkRetained(story: ChangePresentation): Promise<void> {
-    for (const asset of story.assets) await this.readAsset(story, asset);
-    const ids = new Set(story.assets.map((asset) => asset.id));
-    if (ids.size !== story.assets.length)
-      throw new Error("Duplicate retained attachment identities.");
-    for (const view of story.views)
-      for (const media of [...view.before, ...view.after]) {
-        if (!ids.has(media.asset) || (media.poster && !ids.has(media.poster)))
-          throw new Error("Missing retained attachment identity.");
-      }
-  }
-  private async readAsset(
-    story: ChangePresentation,
-    asset: PresentationAsset,
-  ): Promise<Uint8Array> {
-    const dir = this.options.mediaDir(story.taskId);
-    if (!asset.id.startsWith(`${story.taskId}-`))
-      throw new Error("The retained media belongs to another task.");
-    // A lost copy comes back from an identical one, or the refusal says what to do (INF-3672).
-    if (
-      !restoreKeptCopy(dir, asset.file, {
-        taskId: story.taskId,
-        sha256: asset.uploadSha256,
-        bytes: asset.bytes,
-      })
-    )
-      throw new Error(missingMediaWords(story, asset));
-    const root = await realpath(dir);
-    const file = await realpath(join(root, asset.file));
-    if (relative(root, file) !== asset.file)
-      throw new Error("The retained media escaped its task folder.");
-    const bytes = await readFile(file);
-    if (bytes.length !== asset.bytes || hash(bytes) !== asset.uploadSha256)
-      throw new Error("The retained media changed after inspection.");
-    return bytes;
+    await checkRetained(this.options.mediaDir, story);
   }
   private async serial<T>(
     taskId: string,
@@ -1777,17 +1603,4 @@ function completionWayOut(
 /** The refusal when the committed code is ahead of the pushed branch. */
 function pushFirst(committed: string, pushed: string): string {
   return `The current code changed before the merge card: the branch is at ${committed}, and the pushed branch at ${pushed}. Push it; the app republishes the published story at the pushed version.`;
-}
-
-function receiptMatches(
-  story: ChangePresentation,
-  asset: PresentationAsset,
-  receipt: PresentationReceipt,
-): boolean {
-  return (
-    hostedPresentation(story.destination) &&
-    receipt.digest === asset.uploadSha256 &&
-    receipt.mediaType === asset.mediaType &&
-    sameAttachmentDestination(receipt.destination, story.destination)
-  );
 }
