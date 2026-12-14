@@ -1411,7 +1411,7 @@ class PhoneScreensTest {
         compose.onNodeWithTag("conversation-round-$press").assertDoesNotExist()
 
         // The captain presses Got it on the computer: the note leaves the cards, and the message area reads its page.
-        computer.frame("t" to "push", "seq" to 1, "channel" to PhoneContract.cards, "payload" to after["cards"])
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to after["cards"])
         until { answerReads(after); compose.onAllNodesWithTag("conversation-round-$press").fetchSemanticsNodes().isNotEmpty() }
         val inRound = hasAnyAncestor(hasTestTag("conversation-round-$press"))
         compose.onNode(hasText("Usage this week") and inRound).assertIsDisplayed()
