@@ -3801,6 +3801,24 @@
       <string>%1$ld acciones</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsHomeLine</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con este inicio de sesión.</string>
+      <key>many</key>
+      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+      <key>other</key>
+      <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

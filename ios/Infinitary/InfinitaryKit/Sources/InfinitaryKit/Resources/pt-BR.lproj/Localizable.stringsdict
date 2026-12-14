@@ -3801,6 +3801,24 @@
       <string>%1$ld ações</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsHomeLine</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao %2$@ por este login.</string>
+      <key>many</key>
+      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
+      <key>other</key>
+      <string>O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$@ por estes logins.</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

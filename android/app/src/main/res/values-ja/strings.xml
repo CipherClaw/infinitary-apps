@@ -5695,13 +5695,17 @@
     <string name="settingsForgeCancel">キャンセル</string>
     <string name="settingsForgeChecking">確認中...</string>
     <string name="settingsForgeCodeExpired">コードの期限が切れました。</string>
+    <string name="settingsForgeCommitChange">変更</string>
+    <string name="settingsForgeCommitChangeLabel">%2$s %1$s 経由でコミットする作成者を変更</string>
     <string name="settingsForgeCommitDefault">Git の設定を使用</string>
     <string name="settingsForgeCommitEmail">メールアドレス</string>
-    <string name="settingsForgeCommitIdentitySummary">コミットの作成者情報：%1$s</string>
+    <string name="settingsForgeCommitGit">%1$sの Git の設定</string>
+    <string name="settingsForgeCommitHint">タスクが%1$sこのサインインで作る新しいコミットには、この名前とメールアドレスが入ります。作成済みのコミットはそのままです。</string>
     <string name="settingsForgeCommitSaveFailed">コミットの作成者情報を保存できませんでした。</string>
-    <string name="settingsForgeCommitUnreadable">保存済みの作成者情報を読み取れません</string>
+    <string name="settingsForgeCommitUnreadable">保存済みの名前を読み取れません</string>
+    <string name="settingsForgeCommitsAs">コミットの作成者</string>
     <string name="settingsForgeConnecting">接続中...</string>
-    <string name="settingsForgeDeviceRole">自分の作業をクローンしてプッシュ</string>
+    <string name="settingsForgeDeviceRole">クローンしてプッシュ</string>
     <string name="settingsForgeKeyDataCenterScopes">トークンに Project read と Repository write の権限を付与します。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s は Bitbucket Data Center 8.19 以降として応答しませんでした。アドレスを確認してください。</string>
     <string name="settingsForgeMakeKey">%1$s でキーを作成</string>
@@ -5884,9 +5888,15 @@
     <string name="settingsIntegrationsCommandOff">オンにすると、実行する行が表示されます。</string>
     <string name="settingsIntegrationsCommandOffKept">オフです。保存されたメモは残り、オンにするまでコマンドはエラーを返します。</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary コマンド</string>
+    <string name="settingsIntegrationsConnectionsLead">一等航海士と乗組員がどのコンピュータからでも届くその他の先です。</string>
+    <string name="settingsIntegrationsConnectionsTitle">接続</string>
     <string name="settingsIntegrationsCopying">コピー中...</string>
     <string name="settingsIntegrationsData">データ</string>
-    <string name="settingsIntegrationsIntro">一等航海士と乗組員がプロジェクトの外で届く先です。各行は、あなたとしてサインインした1つの接続です。</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="other">一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで %2$s に届きます。</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">一等航海士のコンピュータです。</string>
+    <string name="settingsIntegrationsIntro">一等航海士と乗組員がプロジェクトの外で届く先と、各コンピュータがプロジェクトの保管先に届く方法です。</string>
     <string name="settingsIntegrationsMcpAdd">MCP サーバー</string>
     <string name="settingsIntegrationsPauseDetail">再開するまで誰もアクセスできません</string>
     <string name="settingsIntegrationsPaused">一時停止中</string>
@@ -5897,6 +5907,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s は確認しなくなりました（%3$s に「%2$s」を選択）。</string>
     <string name="settingsIntegrationsPlaceRemove">削除</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">%1$s の「ここでは常に許可」を削除</string>
+    <string name="settingsIntegrationsPlacesLead">各コンピュータは自分のサインインでクローンとプッシュをします。新しいコミットには、ここで設定した名前とメールアドレスが入ります。</string>
+    <string name="settingsIntegrationsPlacesTitle">プロジェクトの保管先</string>
     <string name="settingsIntegrationsQuiet">まだ何も接続されていません。</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s、折りたたみ</string>
     <string name="settingsIntegrationsRowExpanded">%1$s、展開</string>
@@ -5904,6 +5916,7 @@
     <string name="settingsIntegrationsRuleNote">「確認する」か「常に許可」を選択</string>
     <string name="settingsIntegrationsRuleNoteAsker">「確認する」か「%1$s が確認」を選択</string>
     <string name="settingsIntegrationsRuleOff">承認方法を変更するには、操作をオンにしてください</string>
+    <string name="settingsIntegrationsRunsAt">%1$s実行</string>
     <string name="settingsIntegrationsSignInAgain">もう一度サインイン</string>
     <string name="settingsIntegrationsSignOutRemove">サインアウトして削除</string>
     <string name="settingsIntegrationsSignedIn">サインイン済み</string>

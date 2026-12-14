@@ -6,6 +6,7 @@ import { MERGE_WRITE_REFUSAL } from "../../src/core/forge/apiWriteGuard";
 import { SYNC_CAP_MS } from "../../src/core/jobs/jobManager";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "../../src/shared/forges";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { BUNDLED_NAMING } from "../helpers/namingRunbook";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -489,7 +490,8 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
 
   const row = page.locator('[data-forge-row="github.com"]');
   await expect(row).toHaveAttribute("data-forge-state", "ok", { timeout: 15_000 });
-  await expect(row).toContainText(`as ${STUB_LOGIN} · ${FORGE_CLI_WORDS.through}`);
+  await expect(row).toContainText(`GitHub · ${STUB_LOGIN}`);
+  await expect(row).toContainText(`${m.settingsForgeDeviceRole()} · ${FORGE_CLI_WORDS.through}`);
   await expect(page.locator("[data-code-step]")).toHaveCount(0);
   await regionShot(row, test.info().outputPath("forge-signin-github-cli-row.png"));
   expect(cli.calls()).toContain("auth token --hostname github.com");

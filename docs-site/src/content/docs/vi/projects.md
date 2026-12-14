@@ -5,7 +5,7 @@ source:
   "#add-a-project":
     "090669ea089c0625"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "6c6452e7d2e1708f"
+    "aa29f8ec21026628"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -92,7 +92,7 @@ Trên một dự án Bitbucket, thủy thủ đoàn của bạn cũng có thể 
 Nếu một lần đăng nhập ngừng hoạt động, một thẻ sẽ yêu cầu bạn đăng nhập lại.
 Công việc cần đến nó sẽ chờ cho đến khi bạn đăng nhập lại.
 
-Trong **Cài đặt → Tích hợp**, mở **Danh tính commit** trên một kết nối GitHub hoặc GitLab để đặt tên và email cho các commit mới của tác vụ.
+Trong **Cài đặt → Tích hợp**, nhấn **Đổi** ở **Commit với tên**, dưới một đăng nhập trong nhóm của một máy tính, để đặt tên và email cho các commit mới của tác vụ trên máy tính đó.
 Chọn **Dùng cài đặt của Git** để giữ mặc định.
 Việc này không thay đổi đăng nhập của bạn hay các commit trước đó.
 

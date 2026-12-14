@@ -3379,6 +3379,22 @@
       <string>%1$ld actions</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsHomeLine</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through this sign-in.</string>
+      <key>other</key>
+      <string>The first mate’s computer. Your first mate and your crew on every computer reach %2$@ through these sign-ins.</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

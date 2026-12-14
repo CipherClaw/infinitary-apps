@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "2a45f040d3491b41"
+    "81e781a2166fb061"
   "#where-integrations-live":
-    "9267803a718b9a80"
+    "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "aaf85f26d19f3420"
+    "b04272ea2607adcb"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -38,16 +38,21 @@ description: 連結 GitHub、GitLab、Bitbucket、Google 和 MCP 伺服器，讓
 每一個都以你的身分登入。
 你的大副、船員、自動化和面板都用同樣的方式使用它，透過同一個登入、遵守同樣的規則。
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定的整合區：一個已連結的 Notes 伺服器，它的每個讀取動作和變更動作都設為「詢問你」，旁邊的開關是開啟的；下方是加入 GitHub、Google、MCP 伺服器、Notion、Linear、Bitbucket、GitLab 或 GitHub Enterprise 的按鈕，已關閉的 Infinitary 指令，以及空白的私人網站清單。" width="1180" height="709" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定的整合區：一個已連結的 Notes 伺服器，它的每個讀取動作和變更動作都設為「詢問你」，旁邊的開關是開啟的；下方是加入 GitHub、Google、MCP 伺服器、Notion、Linear、Bitbucket、GitLab 或 GitHub Enterprise 的按鈕，已關閉的 Infinitary 指令，以及空白的私人網站清單。" width="1180" height="709" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定的整合區：「專案所在處」裡有這台電腦的一組，包含一個 GitHub 登入、它的「提交身分」一列，以及加入 GitHub Enterprise、GitLab 或 Bitbucket 的按鈕；接著是另一台電腦的一組，帶有它自己的 GitHub 登入；然後是「連線」，其中有一個在這台電腦上執行的 Notes 伺服器，以及加入 Google、MCP 伺服器、Notion、Linear、Atlassian 或 Slack 的按鈕。" width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定的整合區：「專案所在處」裡有這台電腦的一組，包含一個 GitHub 登入、它的「提交身分」一列，以及加入 GitHub Enterprise、GitLab 或 Bitbucket 的按鈕；接著是另一台電腦的一組，帶有它自己的 GitHub 登入；然後是「連線」，其中有一個在這台電腦上執行的 Notes 伺服器，以及加入 Google、MCP 伺服器、Notion、Linear、Atlassian 或 Slack 的按鈕。" width="1100" height="665" />
 
 ## 整合在哪裡 {#where-integrations-live}
 
 開啟 **設定**，再選 **整合**。
 你也可以在指令搜尋中搜尋 **開啟整合**。
 
+這個分頁有兩個清單。
+**專案所在處** 為你的每台電腦各列一組，大副的電腦排在最前面。
+每一組會顯示那台電腦在 GitHub、GitLab、GitHub Enterprise 或 Bitbucket 的登入，並在每個登入下方顯示 **提交身分**：新任務提交在那裡使用的姓名和電子郵件。
+**連線** 包含你的大副和船員會使用的其他所有東西，來自每一台電腦。
+
 每一列是一個連線。
-列上會顯示連線的名稱、它以誰的身分登入或執行什麼，以及有幾個動作是開啟的。
+列上會顯示連線的名稱、它以誰的身分登入或在哪裡執行，以及有幾個動作是開啟的。
 打開一列，就能看到它的動作，以及它能通知你的自動化哪些事。
 
 每一列最後的選單有：
@@ -57,7 +62,7 @@ description: 連結 GitHub、GitLab、Bitbucket、Google 和 MCP 伺服器，讓
 - **編輯命令**，適用於本機 MCP 伺服器。
 - **登出並移除**，MCP 伺服器則是 **移除**。
 
-清單下方的按鈕可以連結新的東西，例如 **GitHub**、**Google** 或 **MCP 伺服器**。
+每一組下方和 **連線** 下方的按鈕可以連結新的東西，例如 **GitHub**、**Google** 或 **MCP 伺服器**。
 你也可以請大副幫你連結。
 登入一定要由你自己完成，所以大副會給你一張卡片，用來開啟這個分頁。
 
@@ -78,7 +83,7 @@ Infinitary 如何用它來複製專案、提出變更，請看 [專案](/zh-hant
 大副和船員在任務本身的工作之外，要在那裡查資料或採取行動時，用的就是這兩個動作。
 任務的分支、pull request、檢查和合併，則依照你專案的設定進行。
 
-如果有另一台電腦替你執行工作，它自己用來在那裡複製和推送的 GitHub 登入，也會在這裡有一列。
+如果有另一台電腦替你執行工作，它在這裡有自己的一組，裡面有它自己用來在那裡複製和推送的 GitHub 登入。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
 
 登出 GitHub 後，在你重新登入之前，私人存放庫的複製和 pull request 都會停止。

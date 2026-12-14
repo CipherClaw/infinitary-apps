@@ -65,7 +65,7 @@ Your sign-in stays on this computer.
 If a sign-in stops working, a card asks you to sign in again.
 Work that needs it waits until you do.
 
-In **Settings → Integrations**, open **Commit identity** on a GitHub or GitLab connection to set the name and email for new task commits.
+In **Settings → Integrations**, press **Change** on **Commits as**, under a sign-in in a computer's group, to set the name and email for new task commits on that computer.
 Choose **Use Git’s settings** to keep the default.
 This changes neither your sign-in nor past commits.
 

@@ -5281,11 +5281,15 @@ settingsForgeBrowserStepScopes	api,confidential,write
 settingsForgeCancel		
 settingsForgeChecking		
 settingsForgeCodeExpired		
+settingsForgeCommitChange		
+settingsForgeCommitChangeLabel	host,where	
 settingsForgeCommitDefault		
 settingsForgeCommitEmail		
-settingsForgeCommitIdentitySummary	identity	
+settingsForgeCommitGit	where	
+settingsForgeCommitHint	where	
 settingsForgeCommitSaveFailed		
 settingsForgeCommitUnreadable		
+settingsForgeCommitsAs		
 settingsForgeConnecting		
 settingsForgeDeviceRole		
 settingsForgeKeyDataCenterScopes		
@@ -5458,8 +5462,12 @@ settingsIntegrationsCommandIntro	computer
 settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		
 settingsIntegrationsCommandTitle		
+settingsIntegrationsConnectionsLead		
+settingsIntegrationsConnectionsTitle		
 settingsIntegrationsCopying		
 settingsIntegrationsData		
+settingsIntegrationsHomeLine	count,hosts	count
+settingsIntegrationsHomeLineNone		
 settingsIntegrationsIntro		
 settingsIntegrationsMcpAdd		
 settingsIntegrationsPauseDetail		
@@ -5471,6 +5479,8 @@ settingsIntegrationsPlaceKeptAsks	asker,choice,date
 settingsIntegrationsPlaceKeptOff	asker,choice,date	
 settingsIntegrationsPlaceRemove		
 settingsIntegrationsPlaceRemoveLabel	place	
+settingsIntegrationsPlacesLead		
+settingsIntegrationsPlacesTitle		
 settingsIntegrationsQuiet		
 settingsIntegrationsRowCollapsed	name	
 settingsIntegrationsRowExpanded	name	
@@ -5478,6 +5488,7 @@ settingsIntegrationsRuleAsker	asker
 settingsIntegrationsRuleNote		
 settingsIntegrationsRuleNoteAsker	asker	
 settingsIntegrationsRuleOff		
+settingsIntegrationsRunsAt	where	
 settingsIntegrationsSignInAgain		
 settingsIntegrationsSignOutRemove		
 settingsIntegrationsSignedIn		

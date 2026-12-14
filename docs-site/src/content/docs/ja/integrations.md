@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "2a45f040d3491b41"
+    "81e781a2166fb061"
   "#where-integrations-live":
-    "9267803a718b9a80"
+    "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "aaf85f26d19f3420"
+    "b04272ea2607adcb"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -38,16 +38,21 @@ description: GitHub、GitLab、Bitbucket、Google、MCP サーバーを接続し
 どの連携も、あなたとしてサインインしています。
 一等航海士、乗組員、自動化、パネルは、同じサインインと同じルールを通じて、どれも同じ方法でそこにアクセスします。
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定の「連携」セクション：接続済みの Notes サーバーがあり、その読み取りと変更の各操作がオンのスイッチの横で「確認する」に設定されています。その下に GitHub、Google、MCP サーバー、Notion、Linear、Bitbucket、GitLab、GitHub Enterprise を追加するボタン、オフになった Infinitary コマンド、空のプライベートサイト一覧があります。" width="1180" height="709" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定の「連携」セクション：接続済みの Notes サーバーがあり、その読み取りと変更の各操作がオンのスイッチの横で「確認する」に設定されています。その下に GitHub、Google、MCP サーバー、Notion、Linear、Bitbucket、GitLab、GitHub Enterprise を追加するボタン、オフになった Infinitary コマンド、空のプライベートサイト一覧があります。" width="1180" height="709" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、このコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、このコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、このコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、このコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
 
 ## 連携の場所 {#where-integrations-live}
 
 **設定** を開き、**連携** を開きます。
 コマンド検索で **連携を開く** を検索することもできます。
 
+このタブには一覧が 2 つあります。
+**プロジェクトの保管先** には、コンピューターごとに 1 つずつグループがあり、一等航海士のコンピューターが最初に表示されます。
+各グループには、そのコンピューターの GitHub、GitLab、GitHub Enterprise、Bitbucket へのサインインが表示され、各サインインの下に **コミットの作成者**（そこで新しいタスクのコミットに付く名前とメールアドレス）が表示されます。
+**接続** には、一等航海士と乗組員がアクセスするそれ以外のすべてが、すべてのコンピューターの分まとめて表示されます。
+
 1 行が 1 つの接続です。
-行には、接続の名前、誰としてサインインしているか（または何を実行しているか）、オンになっている操作の数が表示されます。
+行には、接続の名前、誰としてサインインしているか（またはどこで実行しているか）、オンになっている操作の数が表示されます。
 行を開くと、その操作と、自動化に知らせられることが表示されます。
 
 行の末尾にあるメニューには、次の項目があります。
@@ -57,7 +62,7 @@ description: GitHub、GitLab、Bitbucket、Google、MCP サーバーを接続し
 - **コマンドを編集**：ローカル MCP サーバーで利用できます。
 - **サインアウトして削除**、MCP サーバーの場合は **削除**。
 
-一覧の下のボタンで、**GitHub**、**Google**、**MCP サーバー** など、新しいものを接続します。
+各グループの下と **接続** の下のボタンで、**GitHub**、**Google**、**MCP サーバー** など、新しいものを接続します。
 一等航海士に接続を頼むこともできます。
 サインインは必ずあなた自身が行うので、一等航海士はこのタブを開くカードを届けます。
 
@@ -78,7 +83,7 @@ Infinitary がこのサインインを使ってプロジェクトをクローン
 一等航海士と乗組員は、タスク自体の作業以外で、そこで調べものをしたり何かをしたりするときにこれらを使います。
 タスクのブランチ、プルリクエスト、チェック、マージは、代わりにプロジェクトの設定に従います。
 
-ほかのコンピューターが作業を実行している場合は、そこでクローンやプッシュに使うそのコンピューター自身の GitHub サインインも、ここに行として表示されます。
+ほかのコンピューターが作業を実行している場合は、そのコンピューターにもここに専用のグループがあり、そこでクローンやプッシュに使うそのコンピューター自身の GitHub サインインが表示されます。
 [ほかのコンピューター](/ja/your-other-computers/)を参照してください。
 
 GitHub からサインアウトすると、もう一度サインインするまで、非公開のクローンとプルリクエストが止まります。

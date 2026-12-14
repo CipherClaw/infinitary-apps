@@ -1136,6 +1136,7 @@ export function mcpIntegration(
     ...(heldByPolicy(server) ? { held: "loopback-policy" as const } : {}),
     name: server.name,
     runs: server.runs,
+    ...runsAtOf(server.runs),
     ...(!isAddress(server.runs) ? { canEditRuns: true as const } : {}),
     actions: actionsOf(server, slackServer(server)),
     ...(slackServer(server) ? { about: SLACK_ABOUT } : {}),
@@ -1489,6 +1490,17 @@ export function mcpIntegration(
       options.changed();
     },
   };
+}
+
+/** Where a saved line runs, for its row's line; a line that cannot be read names nowhere. */
+function runsAtOf(line: string): Pick<IntegrationConnection, "runsAt"> {
+  try {
+    const runs = parseRuns(line);
+    if (runs.kind === "program") return { runsAt: { kind: "program" } };
+    return { runsAt: { kind: "address", host: new URL(runs.url).host } };
+  } catch {
+    return {};
+  }
 }
 
 function isAddress(line: string): boolean {

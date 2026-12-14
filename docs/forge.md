@@ -33,7 +33,8 @@ Bitbucket is Bitbucket Cloud at bitbucket.org ("Bitbucket sign-in and projects" 
 
 ## Commit identity on a connection
 
-Under Settings → Integrations, each GitHub or GitLab connection on a work computer offers **Commit identity**.
+Under Settings → Integrations, each signed-in GitHub, GitHub Enterprise, GitLab or Bitbucket row, in its computer's group, has a **Commits as** row under it: the name and email new task commits through that sign-in carry on that computer, or Git's settings there, and a small **Change** that opens the form under it with the focus on Name (`CommitsAs.tsx`).
+Save, Cancel or Escape gives the focus back to Change.
 **Use Git’s settings** preserves the working copy’s current identity behavior; a project without a remote also keeps that behavior.
 Saving a name and email there sets both author and committer for new commits in fresh crewmate sessions on that connection, without writing repository or global Git settings.
 The session uses the host on its branch’s saved remote, even when the project folder’s origin changes.
@@ -321,7 +322,7 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
 - **Its health and card**: the health read asks GitHub CLI afresh, then the host.
   GitHub CLI holding no sign-in, or the host's 401, is `needs_reauth`; a program gone from its path is `unknown`; one that could not be asked is `unavailable`.
   Only the person signs GitHub CLI in again, so the row reads "Sign in to GitHub CLI again, then Check now." with a Check now button, and the host card names GitHub CLI and opens Integrations without starting a code (`forgeCliRefusedText`).
-- **Its row** reads "as octo · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
+- **Its row** reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
 - **The owner's earlier verdict**, "ignore any GitHub sign-in already on the Mac", stays the default: GitHub CLI is asked only for a host whose sign-in the person chose to make through it (`tests/e2e/forge-seam.spec.ts` keeps asserting that nothing else asks it).
 - **On a computer that runs work**: its own GitHub row offers the same line, and that computer asks its own GitHub CLI ("A computer's own sign-in" below).
 - **Not yet**: the row does not say which of the app's three scopes GitHub CLI's sign-in lacks; and the app cannot tell a blocked organization from a missing repository.
@@ -560,11 +561,11 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
 - **Or GitHub CLI's sign-in there.**
   A computer with GitHub CLI on its own search path says so with its forges (`githubCli`), and its GitHub aside in Integrations then closes with the line "Use GitHub CLI", as this Mac's does ("GitHub CLI's sign-in" below), naming that computer.
   The click asks `inf:forges:sign-in-cli` with that computer's `deviceId` (with `inf:devices:forge-sign-in-cli` as an alias), which asks the computer `inf:sign-ins:forge-cli` (`DeviceSignIns.forgeWithCli`); the computer asks its own GitHub CLI and GitHub who that is (`ForgeSignIns.signInWithCli`), keeps only the way and the program's path, and answers whether it kept it, so no token crosses or reaches a log.
-  Its row then reads "Mac mini · through GitHub CLI · clones and pushes its own work" (`way`), and its git's helper asks that computer's GitHub CLI at each push.
+  Its row then reads "clones and pushes · through GitHub CLI" (`way`), and its git's helper asks that computer's GitHub CLI at each push.
   An older computer that sends no `githubCli` is offered the code alone.
 - **Hosts on the person's own server, there.**
   The computer's `ForgeSignIns` also holds the same servers as this Mac (`forgeSignInServers`): GitHub Enterprise and GitLab, on gitlab.com or the person's own server, and Bitbucket, at bitbucket.org or on a Bitbucket Data Center server ("Hosts on your own server", "GitLab sign-in", "Bitbucket sign-in" and "Bitbucket Data Center" above).
-  Its forges list them (`servers`), and Settings -> Integrations draws a chip for each under that computer's rows, "GitHub Enterprise on Mac mini" and "GitLab on Mac mini", which opens the same key form, or GitLab's browser setup, naming that computer.
+  Its forges list them (`servers`), and Settings -> Integrations draws a chip for each in that computer's group's foot, "+ GitHub Enterprise" and "+ GitLab", whose spoken name says "on Mac mini", which opens the same key form, or GitLab's browser setup, naming that computer.
   A key is typed here and sent once with `inf:forges:sign-in-key` and that computer's `deviceId` (with `inf:devices:forge-sign-in-key` as an alias), which asks the computer `inf:sign-ins:forge-key` (`DeviceSignIns.forgeWithKey`); the computer asks the server who the key is and keeps it, and answers only whether it kept it, so this Mac keeps nothing of it.
   GitLab's browser code runs there like GitHub's (`inf:forges:sign-in-browser` with `deviceId` and its `inf:devices:forge-sign-in-browser` alias, `inf:sign-ins:forge-browser`): the computer asks the server for the code with the Application ID the captain entered here, the code shows under the chips, and the computer keeps the sign-in.
   A host it lists before it is signed in is only one of its own public hosts' kinds; a server host joins its rows once it holds that host's sign-in, so an older home never offers a code it cannot draw.
@@ -579,8 +580,9 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
   Every child the computer starts carries the app's own helper pointed at its `forges/` (`configureComputerGit`; "Git that never prompts" above), so its git answers GitHub with the computer's own sign-in, never prompts, and never reaches another sign-in on that Mac.
   Its clones and pushes themselves are piece 10.
 - **Where it shows.**
-  Settings -> Integrations lists a row per computer and host under this computer's own connections, in the same box (`settings/DeviceForgeRows.tsx`): "GitHub · octo" over "Mac mini · clones and pushes its own work", or the computer's name over "not signed in to GitHub" with a secondary Sign in, whose code to read shows in the aside under the row, and a signed-in row's menu holds Sign out.
-  This computer's own GitHub connection above it is the sign-in that opens, checks and merges pull requests.
+  Settings -> Integrations' Where your projects live box draws each computer as its own group, headed by its name and "Its own sign-ins.
+  A task that runs on Mac mini uses only these.", after the first mate's computer's group (`settings/DeviceForgeRows.tsx`, `settings/ComputerGroup.tsx`): a row per host, "GitHub · octo" over "clones and pushes", or "GitHub" over "not signed in to GitHub" with a secondary Sign in, whose code to read shows in the aside under the row, and a signed-in row's menu holds Sign out.
+  The first mate's computer's group holds its own code-host sign-ins, which open, check and merge pull requests and carry the actions the crew uses from every computer.
   Settings -> Projects holds no sign-in, this computer's or another's.
   A computer older than `FORGE_SIGN_INS_SINCE` says no hosts, so it gets no row.
 - **The card, and the typed refusal** (the captain's picks on FI3-1350).
