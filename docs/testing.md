@@ -532,6 +532,16 @@ Each package that needs a left-out package still links to it, so pnpm leaves a l
 The Windows installer check installs without scripts and runs the check by itself.
 `tests/check-installed-packages.test.ts` runs the project's own pnpm, with the check as its `postinstall`, against a stand-in registry publishing a package shaped as the Claude SDK is, whose native part arrives slowly.
 
+pnpm can also install a patched package without its patch, and says nothing.
+An install over an earlier one, in a working copy after a pull or a reused worktree, patches only the changed packages it reaches from the project's own changed dependencies.
+A new patch on a package the project reaches through an unchanged one, as it reaches `playwright-core` through `@playwright/test` and `playwright`, leaves that package as published, and a later install reads it as installed.
+Without `playwright-core`'s patch, Playwright's runner ends every test at once as passed with its body never run.
+A fresh install patches every package.
+`scripts/apply-skipped-patches.ts` runs second in the project's own `postinstall`: in each folder the install links a package `pnpm-workspace.yaml` patches from, it applies a patch that is not applied yet with `git apply`, and fails the install on a patch that neither applies nor is applied.
+It reads `patchedDependencies` only as `name@version: path`, the form `pnpm patch-commit` writes, and fails on any other.
+A working copy already left without a patch gets it at its next install that changes anything, since pnpm runs no `postinstall` when it finds nothing to install.
+`tests/apply-skipped-patches.test.ts` runs the project's own pnpm, with the step as its `postinstall`, against a stand-in registry publishing packages shaped as Playwright's are, and installs from a lockfile carrying a changed patch over an earlier install.
+
 ## GitHub refusing a job's token
 
 Every checkout in main's check and in a release waits while GitHub refuses the job's token, then checks out once more.

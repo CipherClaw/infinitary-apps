@@ -735,6 +735,7 @@
         "!tests/electron-builder-tools.test.ts",
         "!tests/pnpm-action.test.ts",
         "!tests/check-installed-packages.test.ts",
+        "!tests/apply-skipped-patches.test.ts",
         "!tests/checkout-patience.test.ts",
         "!tests/docs-site-publish-workflow.test.ts",
         "!tests/release-checkouts.test.ts",
