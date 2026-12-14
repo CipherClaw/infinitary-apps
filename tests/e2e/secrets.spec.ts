@@ -48,7 +48,7 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 // check before any card, and the card lists what was checked (piece 3).
 // Prerequisites: Electron,
 // the built renderer and /bin/sh. No shared account, native store or network.
-const USING_TASK = { id: "secrets-ui-proof-task", title: "Check the staging deployment" };
+const USING_TASK = { id: "secrets-ui-proof-task", title: REASON };
 test("secure entry and an exact command meet at the app's trusted approval", async () => {
   const cwd = realpathSync(scratchDir("secrets-journey-recipient-"));
   const marker = join(cwd, "executions");
@@ -666,7 +666,7 @@ test("recovery controls keep files private and restore without replaying history
         const settings = fixture.core.services.secrets;
         const receipt = await settings.commandFor({ task: "" }).inject({
           id: "pending-before-recovery",
-          reason: "Check the staging deployment",
+          reason: REASON,
           argv: ["/bin/sh", "-c", "exit 0"],
           cwd,
           env: { SERVICE_TOKEN: ref },
