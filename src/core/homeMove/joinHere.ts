@@ -7,6 +7,7 @@ import { DevicePairing } from "../devices/pairing";
 import { readInstalled } from "../helper/background";
 import { takeFolderWithin } from "../helper/lock";
 import { homeWorkId } from "../helper/movedHomeWork";
+import type { DataRefusal } from "../storage/dataFolderRefusal";
 import { finishHandOver, handedOverDir, handOverWork, madeSinceOf } from "./handOver";
 import {
   HandOverJournal,
@@ -14,7 +15,6 @@ import {
   handOverStepSchema,
   undoHandOver,
 } from "./handOverJournal";
-import type { DataRefusal } from "../storage/dataFolderRefusal";
 import { MOVED_AWAY_DIR } from "./record";
 
 /**
@@ -139,6 +139,7 @@ export class JoinHeldError extends Error {
     };
   }
   constructor() {
+    // i18n-exempt: the error's own message, read only in a log; the window reads `refusal`
     super("A step of joining this computer's work could not be taken back yet.");
     this.name = "JoinHeldError";
   }

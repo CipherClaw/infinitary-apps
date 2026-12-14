@@ -1785,4 +1785,3 @@ describe("a work service beside the first mate that joins its work", () => {
     }
   });
 });
-
