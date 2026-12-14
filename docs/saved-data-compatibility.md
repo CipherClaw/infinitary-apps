@@ -1109,11 +1109,12 @@ A captain approval an older build kept with no such entry is read once at each a
 Any other task, including one whose approval came from the app or whose review was read after the click, follows the ordinary review path.
 No database migration or format revision change is needed.
 
-## The home's saved browser engine key
+## The home's saved browser keys
 
-The work folder's optional `home-browser-engine.json` holds a version, the grant's device id and the home's last `disableBuiltInBrowserEngine` answer.
-An answer saved under another grant, a missing file or one that does not read counts as a home never heard.
-An older app never reads or writes it and leaves it in place; a newer one reads it only for its own grant.
+The work folder's optional `home-browser-engine.json` holds a version, the grant's device id, the home's last `disableBuiltInBrowserEngine` answer and, in `rules`, its last answer of its five browser keys, null for a home without them (`home-browser-rules.md`).
+An answer saved under another grant, a missing file or one that does not read counts as a home never heard; a file without `rules`, or with `rules` that do not read, counts as a home whose browser keys were never heard.
+An app built before the engine key never reads or writes it and leaves it in place; one built with the engine key but before the browser keys reads its engine answer and drops `rules` when it rewrites the file, so the next newer app counts them as never heard until the home answers again.
+A newer one reads it only for its own grant.
 No database migration or saved-data format boundary changes.
 
 ## A switch to another model that waits

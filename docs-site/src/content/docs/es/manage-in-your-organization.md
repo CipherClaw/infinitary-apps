@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Administrar Infinitary en tu organización
-description: Para administradores. Desactiva el navegador de la tripulación, el acceso remoto, los Diagnósticos y los informes de uso propios de una persona, pide un permiso antes de que otro dispositivo controle una computadora, limita cuánto hace la tripulación por su cuenta y ejecuta tus propios hooks antes de cada acción de la tripulación, en las computadoras que administras, con un perfil de Mac, una directiva de grupo de Windows o un archivo de directiva, y envía el uso, los errores y un registro de auditoría a tu propio recopilador.
+description: Para administradores. Desactiva el navegador de la tripulación, el acceso remoto, los Diagnósticos y los informes de uso propios de una persona, limita los sitios que abre el navegador de la tripulación y las cuentas en las que inicia sesión, pide un permiso antes de que otro dispositivo controle una computadora, limita cuánto hace la tripulación por su cuenta y ejecuta tus propios hooks antes de cada acción de la tripulación, en las computadoras que administras, con un perfil de Mac, una directiva de grupo de Windows o un archivo de directiva, y envía el uso, los errores y un registro de auditoría a tu propio recopilador.
 ---
 
 Esta página es para quien administra computadoras que ejecutan Infinitary.
@@ -237,6 +241,79 @@ Un servidor que la lista deja fuera no se puede agregar, y uno agregado antes se
 La fila de Google muestra **Bloqueado por tu organización** cuando la lista no permite ninguno de los servicios de Google, y se conserva su inicio de sesión; mientras la lista permita algunos, se rechazan las acciones de la tripulación en los demás.
 En Windows, escribe cada entrada como su texto JSON en una línea propia, como `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary lee solo estas claves: `allowedMcpServers` y `deniedMcpServers` en la configuración administrada de Claude Code limitan a Claude Code, no a Infinitary.
+
+## Limitar lo que abre el navegador de la tripulación {#limit-what-the-crews-browser-opens}
+
+Cinco claves más limitan el navegador de la tripulación en la computadora donde se ejecuta, sin desactivarlo.
+Una tarea en otra de las computadoras de la persona sigue también para estas claves la más estricta entre la directiva de esa computadora y la directiva donde vive el primer oficial, como con cualquier otra clave.
+
+| Clave | Lo que hace |
+| --- | --- |
+| `browserBlockedUrls` | Una lista de direcciones que ninguna página ni marco del navegador de la tripulación abre. |
+| `browserAllowedUrls` | Una lista de las únicas direcciones que abre una página o un marco. Una dirección que nombran ambas listas sigue bloqueada. |
+| `browserRequestHeaders` | Encabezados que el navegador agrega a cada solicitud a las direcciones que nombra cada regla. |
+| `disableBrowserDownloads` | `true` impide que el navegador guarde cualquier archivo que ofrezca un sitio web. |
+| `disableBrowserHttpOverride` | `true` quita **Abrir por http**, así que el navegador nunca abre un sitio web público por http simple. |
+
+Escribe cada dirección como lo hace la directiva `URLBlocklist` de Chrome, así una lista que mantienes para Chrome se puede pegar tal cual:
+
+- `example.com` abarca ese sitio y todo nombre bajo él, con cualquier esquema y ruta;
+- `.example.com`, con un punto inicial, abarca solo `example.com` en sí;
+- `https://*` abarca toda dirección https, y `*` toda dirección;
+- `example.com:8443` abarca solo ese puerto, y `example.com/admin` esa ruta y toda ruta bajo ella.
+
+`*.example.com` no coincide con nada, como en Chrome; escribe `example.com` en su lugar.
+Una dirección con una consulta, o una dirección `file:`, aparece en Configuración como una que esta versión no lee, y no coincide con nada.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+Las listas juzgan las páginas y los marcos que abre el navegador, como hace la lista de Chrome: una imagen o un script que una página carga desde una dirección bloqueada se sigue cargando.
+Cuando varios lugares establecen una lista de bloqueo, se bloquea toda dirección que incluya cualquiera de ellos.
+Cuando varios lugares establecen una lista de permitidas, solo siguen permitidas las direcciones que todos incluyen, así que escribe las mismas entradas en cada uno.
+Una lista de permitidas también impide que el navegador abra las páginas propias de esta computadora, como un servidor de desarrollo o una vista previa que sirve una tarea; incluye `localhost` y `127.0.0.1` para conservarlas.
+Chrome suele configurarse con una `URLBlocklist` de `*` y excepciones en `URLAllowlist`; aquí una dirección que nombra una lista de bloqueo sigue bloqueada, así que pon esas excepciones solo en `browserAllowedUrls` y deja `*` fuera de `browserBlockedUrls`.
+Un lugar que no se puede leer desactiva el navegador de la tripulación.
+
+### Limitar los inicios de sesión a las cuentas de tu organización {#keep-sign-ins-to-your-organizations-accounts}
+
+Varios servicios de inicio de sesión limitan un navegador a las cuentas propias de tu organización cuando cada solicitud que reciben lleva un encabezado que nombra esas cuentas.
+Cada regla de `browserRequestHeaders` es un objeto con las direcciones a las que va (`urls`, escritas como arriba), el `name` del encabezado y su `value`:
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Servicio | Encabezado y valor | Direcciones | Página del proveedor |
+| --- | --- | --- | --- |
+| Restricciones de inquilino v2 de Microsoft Entra | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` y los demás hosts de inicio de sesión que enumera Microsoft | [Configurar las restricciones de inquilino v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Restricciones de inquilino v1 de Microsoft Entra | `Restrict-Access-To-Tenants`: los dominios o ID de tus inquilinos, separados por comas; y `Restrict-Access-Context`: el ID de tu directorio | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Restringir el acceso a un inquilino](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: tus dominios, separados por comas | `google.com` | [Bloquear el acceso a cuentas personales](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: el ID de tu espacio de trabajo u organización; y `X-Slack-Allowed-Workspaces`: los ID de los espacios de trabajo u organizaciones permitidos, separados por comas | `slack.com` | [Aprobar espacios de trabajo de Slack para tu red](https://slack.com/help/articles/360024821873) |
+| Dropbox | El encabezado y el valor que Dropbox da a tu equipo para el control de red | Las direcciones que nombra Dropbox | [Control de red](https://help.dropbox.com/security/network-control) |
+
+El control de red de Dropbox forma parte de sus planes para empresas, y Dropbox da el encabezado a cada equipo en lugar de nombrarlo en su página, así que pide ambos a Dropbox antes de escribir la regla.
+Un servicio que necesita dos encabezados lleva dos reglas con las mismas direcciones.
+
+Las reglas de todos los lugares se suman.
+Cuando dos reglas dan a un encabezado valores distintos para la misma dirección, el navegador no abre nada en esa dirección, ya que enviar cualquiera de los dos valores relajaría el otro, y Configuración nombra el encabezado y sus direcciones.
+El propio navegador establece algunos encabezados, como `Host` y `Cookie`, y una regla que nombra uno hace ilegible su lugar.
+
+En una Mac, escribe cada regla como un `<dict>` dentro de un `<array>`; en un archivo, como los objetos de arriba; en Windows, como el texto JSON de una regla en cada valor numerado de una subclave `browserRequestHeaders`, como se escriben las directivas de lista de Chrome, o como un solo `REG_SZ` que contiene todo el arreglo JSON.
+Las listas de bloqueo y de permitidas se escriben como cualquier otra lista: un `<array>` de elementos `<string>` en una Mac, y un `REG_MULTI_SZ` o una subclave de valores numerados en Windows.
 
 ## Descargar los ejemplos {#download-the-samples}
 

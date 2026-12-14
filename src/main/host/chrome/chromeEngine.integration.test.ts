@@ -7,6 +7,7 @@ import { connect } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { type ConnectionGuardHandle, startConnectionGuard } from "@core/browser/connectionGuard";
+import { decidePageRequest, headersOf } from "@core/browser/destinations";
 import { TaskBrowsers } from "@core/browser/taskBrowsers";
 import {
   FORM_RESEND,
@@ -18,6 +19,7 @@ import {
   type HostPopup,
 } from "@core/host";
 import { createOrgTelemetry } from "@core/usageReport/createOrgTelemetry";
+import { type BrowserRules, NO_BROWSER_RULES } from "@shared/browserRules";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
 import { customApiCaFixture } from "../../../../tests/helpers/customApiCaFixture";
@@ -59,8 +61,8 @@ const chrome =
     ? undefined
     : findChrome(process.platform, process.env, homedir());
 const site = { server: undefined as Server | undefined, port: 0 };
-/** What the local site saw: each path it was asked for. */
-const seen: { path: string }[] = [];
+/** What the local site saw: each path it was asked for, and the headers it came with. */
+const seen: { path: string; headers?: IncomingMessage["headers"] }[] = [];
 /** Connections the guard made for a browser, each to a public address it checked. */
 const guarded: string[] = [];
 /** A name off this computer the guard resolves to a stand-in address, which it reaches on loopback. */
@@ -101,6 +103,7 @@ document.getElementById('facts').textContent = JSON.stringify({
   "/form": `<!doctype html><title>Form</title><form method="post" action="/sent"><button id="send">Send</button></form>`,
   "/form-popup": `<!doctype html><title>Form popup</title><form method="post" action="/sent" target="_blank"><input name="confirmation" value="draft"><button>Send</button></form>`,
   "/asks": `<!doctype html><title>Asks</title><button id="notify" onclick="Notification.requestPermission().then((a) => { document.getElementById('said').textContent = 'answer ' + a + ', now ' + Notification.permission })">Notify</button><p id="said"></p>`,
+  "/rules-frames": `<!doctype html><title>Rules</title><img src="/blocked/logo.png"><iframe src="/blocked/frame"></iframe>`,
   "/cookie": `<!doctype html><title>Cookie</title><script>document.cookie = "club=member; path=/"</script>`,
   "/stored": `<!doctype html><title>Stored</title><script>localStorage.setItem("session", "sam")</script>`,
   "/long": `<!doctype html><title>Long</title><style>body{margin:0} .band{height:1000px;border-bottom:4px solid #000}</style><div class="band" style="background:#e5484d">top</div>${Array.from({ length: 11 }, (_, at) => `<div class="band">band ${at}</div>`).join("")}<div role="button" aria-label="Green" style="width:300px;height:120px;background:#30a46c"></div>`,
@@ -148,7 +151,7 @@ ${PROBE}`,
 
 function serve(request: IncomingMessage, response: ServerResponse): void {
   const path = (request.url ?? "/").replace(/^https?:\/\/[^/]+/, "");
-  seen.push({ path });
+  seen.push({ path, headers: request.headers });
   if (path === "/app-redirect") {
     response.writeHead(302, { location: APP });
     response.end();
@@ -1035,6 +1038,85 @@ describe.skipIf(!chrome)(
     });
   },
 );
+
+/**
+ * Intent: the approved plan's part "browser-native rules" and the captain's
+ * answer "pages-only" (docs/task-browser.md, "An organization's rules"): in
+ * Chrome, the organization's blocked path is refused as a page and as a
+ * frame while a picture from it loads, and its header reaches every request
+ * to the site it names, in a browser of its own and in the kept profile,
+ * with the site's cookies still sent. The core's real decision and headers
+ * (`decidePageRequest`, `headersOf`) answer the engine.
+ */
+describe.skipIf(!chrome)("the organization's rules in Chrome", () => {
+  const HEADER = "X-GoogApps-Allowed-Domains";
+  const ruled = async () => {
+    const { open, recorded } = await opening();
+    const origin = `http://127.0.0.1:${site.port}`;
+    const rules: BrowserRules = {
+      ...NO_BROWSER_RULES,
+      blocked: [`127.0.0.1:${site.port}/blocked`],
+      headers: [{ urls: [`127.0.0.1:${site.port}`], name: HEADER, value: "example.com" }],
+    };
+    const ruledOpen: HostBrowserOpen = {
+      ...open,
+      allow: (request) => {
+        const decision = decidePageRequest(
+          request,
+          new Set([origin]),
+          new Set(),
+          undefined,
+          undefined,
+          rules,
+        );
+        if (!decision.allowed) recorded.blocked.push(request.url);
+        return decision.allowed;
+      },
+      headers: (url) => headersOf(rules, url),
+    };
+    return { open: ruledOpen, recorded };
+  };
+  const asked = (path: string) => seen.filter((hit) => hit.path === path);
+
+  it("refuses a blocked path as a page and as a frame, and loads a picture from it", async () => {
+    const { open, recorded } = await ruled();
+    const page = await engine().open(open);
+    seen.length = 0;
+    expect(await page.load(local("/blocked/page"))).toEqual({
+      ok: false,
+      code: "ERR_BLOCKED_BY_CLIENT",
+    });
+    await page.load(local("/rules-frames"));
+    await until(() => recorded.blocked.includes(local("/blocked/frame")) || undefined);
+    await until(() => asked("/blocked/logo.png").length > 0 || undefined);
+    expect(asked("/blocked/page")).toEqual([]);
+    expect(asked("/blocked/frame")).toEqual([]);
+    page.close();
+  });
+
+  it.each([
+    ["a browser of its own", undefined],
+    ["the kept profile", { kept: true } as const],
+  ])(
+    "adds the header to the site's requests in %s, with its cookie, and to no other site",
+    async (_, kept) => {
+      const { open } = await ruled();
+      const page = await engine(undefined, kept).open(open);
+      await page.load(local("/cookie"));
+      seen.length = 0;
+      await page.load(local("/rules-frames"));
+      await until(() => asked("/blocked/logo.png").length > 0 || undefined);
+      const document = asked("/rules-frames")[0];
+      expect(document?.headers?.[HEADER.toLowerCase()]).toBe("example.com");
+      expect(document?.headers?.cookie).toContain("club=member");
+      expect(asked("/blocked/logo.png")[0]?.headers?.[HEADER.toLowerCase()]).toBe("example.com");
+      seen.length = 0;
+      await page.load(`http://localhost:${site.port}/second`);
+      expect(asked("/second")[0]?.headers?.[HEADER.toLowerCase()]).toBeUndefined();
+      page.close();
+    },
+  );
+});
 
 describe("a computer whose Chrome cannot open the browser", () => {
   it("says Chrome is not installed when the computer has none", async () => {

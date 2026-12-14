@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 조직에서 Infinitary 관리하기
-description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우저, 원격 접근, 진단, 각 사람의 사용량 보고를 Mac 프로파일, Windows 그룹 정책 또는 정책 파일로 끄고, 다른 기기가 컴퓨터를 조작하기 전에 허용을 받도록 하고, 선원들이 스스로 하는 범위를 제한하고, 선원들의 각 동작 전에 자체 훅을 실행하고, 사용량, 오류, 감사 로그를 자체 컬렉터로 보내요.
+description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우저, 원격 접근, 진단, 각 사람의 사용량 보고를 Mac 프로파일, Windows 그룹 정책 또는 정책 파일로 끄고, 선원들의 브라우저가 여는 사이트와 로그인하는 계정을 제한하고, 다른 기기가 컴퓨터를 조작하기 전에 허용을 받도록 하고, 선원들이 스스로 하는 범위를 제한하고, 선원들의 각 동작 전에 자체 훅을 실행하고, 사용량, 오류, 감사 로그를 자체 컬렉터로 보내요.
 ---
 
 이 페이지는 Infinitary가 실행되는 컴퓨터의 관리자를 위한 거예요.
@@ -237,6 +241,79 @@ Notion, Linear, Atlassian, Slack, Google 서비스도 MCP 서버로 연결되며
 목록이 Google의 서비스를 하나도 허용하지 않으면 Google 행은 **조직이 차단함**으로 표시되고 로그인은 유지됩니다. 목록이 일부를 허용하는 동안에는 나머지 서비스에 대한 크루의 작업이 거부됩니다.
 Windows에서는 각 항목을 JSON 텍스트로 한 줄에 하나씩 씁니다(예: `{"serverUrl":"https://mcp.notion.com/*"}`).
 Infinitary는 이 키만 읽습니다. Claude Code 관리 설정의 `allowedMcpServers`와 `deniedMcpServers`는 Claude Code를 제한할 뿐 Infinitary는 제한하지 않습니다.
+
+## 선원들의 브라우저가 여는 것 제한하기 {#limit-what-the-crews-browser-opens}
+
+키 다섯 개를 더 쓰면 선원들의 브라우저를 끄지 않고, 브라우저가 실행되는 컴퓨터에서 제한할 수 있어요.
+그 사람의 다른 컴퓨터에서 실행되는 작업은 다른 모든 키처럼 이 키들에 대해서도 그 컴퓨터의 정책과 일등항해사가 있는 컴퓨터의 정책 중 더 엄격한 쪽을 따라요.
+
+| 키 | 하는 일 |
+| --- | --- |
+| `browserBlockedUrls` | 선원들의 브라우저에서 어떤 페이지나 프레임도 열지 않는 주소 목록. |
+| `browserAllowedUrls` | 페이지나 프레임이 열 수 있는 유일한 주소 목록. 두 목록에 모두 있는 주소는 계속 차단돼요. |
+| `browserRequestHeaders` | 각 규칙이 지정한 주소로 가는 모든 요청에 브라우저가 추가하는 헤더. |
+| `disableBrowserDownloads` | `true`는 웹사이트가 제공하는 어떤 파일도 브라우저가 저장하지 못하게 해요. |
+| `disableBrowserHttpOverride` | `true`는 **http로 열기**를 없애서, 브라우저가 공개 웹사이트를 일반 http로 절대 열지 않아요. |
+
+Chrome용으로 관리하는 목록을 그대로 붙여 넣을 수 있도록, 각 주소는 Chrome의 `URLBlocklist` 정책과 같은 방식으로 적어요.
+
+- `example.com`은 그 사이트와 그 아래의 모든 이름을 어떤 스킴과 경로로든 포함해요.
+- 앞에 점을 붙인 `.example.com`은 `example.com` 자체만 포함해요.
+- `https://*`는 모든 https 주소를, `*`는 모든 주소를 포함해요.
+- `example.com:8443`은 그 포트만, `example.com/admin`은 그 경로와 그 아래의 모든 경로를 포함해요.
+
+`*.example.com`은 Chrome에서처럼 아무것에도 일치하지 않으니, 대신 `example.com`이라고 적으세요.
+쿼리가 있는 주소나 `file:` 주소는 이 버전이 읽지 않는 주소로 설정에 표시되고, 아무것에도 일치하지 않아요.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+목록은 Chrome의 목록처럼 브라우저가 여는 페이지와 프레임을 판단해요. 페이지가 차단된 주소에서 불러오는 이미지나 스크립트는 그대로 불러와져요.
+여러 위치에서 차단 목록을 설정하면, 어느 위치든 나열한 주소는 모두 차단돼요.
+여러 위치에서 허용 목록을 설정하면, 모든 위치가 나열한 주소만 계속 허용되므로 각 위치에 같은 항목을 적으세요.
+허용 목록은 개발 서버나 작업이 제공하는 미리 보기처럼 이 컴퓨터 자체의 페이지도 브라우저가 열지 못하게 해요. 그런 페이지를 열려면 `localhost`와 `127.0.0.1`을 나열하세요.
+Chrome은 흔히 `*`로 된 `URLBlocklist`와 `URLAllowlist` 예외로 설정해요. 여기서는 차단 목록이 나열한 주소는 계속 차단되므로, 그 예외는 `browserAllowedUrls`에만 적고 `browserBlockedUrls`에는 `*`를 넣지 마세요.
+읽을 수 없는 위치가 있으면 선원들의 브라우저가 꺼져요.
+
+### 로그인을 조직의 계정으로 제한하기 {#keep-sign-ins-to-your-organizations-accounts}
+
+여러 로그인 서비스는 자기에게 가는 모든 요청에 조직의 계정을 지정하는 헤더가 있으면 브라우저를 그 조직 자체의 계정으로 제한해요.
+`browserRequestHeaders`의 각 규칙은 보낼 주소(`urls`, 위와 같은 방식으로 적음), 헤더의 `name`, 그 `value`를 가진 객체예요.
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| 서비스 | 헤더와 값 | 주소 | 공급업체 페이지 |
+| --- | --- | --- | --- |
+| Microsoft Entra 테넌트 제한 v2 | `sec-Restrict-Tenant-Access-Policy`: `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` 및 Microsoft가 나열한 다른 로그인 호스트 | [테넌트 제한 v2 설정하기](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra 테넌트 제한 v1 | `Restrict-Access-To-Tenants`: 쉼표로 구분한 테넌트 도메인 또는 ID, 그리고 `Restrict-Access-Context`: 디렉터리 ID | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [테넌트에 대한 접근 제한하기](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`: 쉼표로 구분한 도메인 | `google.com` | [개인 계정 접근 차단하기](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`: 워크스페이스 또는 조직 ID, 그리고 `X-Slack-Allowed-Workspaces`: 쉼표로 구분한 허용 워크스페이스 또는 조직 ID | `slack.com` | [네트워크에서 쓸 Slack 워크스페이스 승인하기](https://slack.com/help/articles/360024821873) |
+| Dropbox | Dropbox가 네트워크 제어를 위해 팀에 주는 헤더와 값 | Dropbox가 지정한 주소 | [네트워크 제어](https://help.dropbox.com/security/network-control) |
+
+Dropbox의 네트워크 제어는 비즈니스 요금제에 포함되고, Dropbox는 헤더를 페이지에 밝히지 않고 팀마다 따로 주므로, 규칙을 적기 전에 Dropbox에 둘 다 문의하세요.
+헤더가 두 개 필요한 서비스는 같은 주소로 규칙 두 개를 써요.
+
+모든 위치의 규칙이 합쳐져요.
+두 규칙이 같은 주소에서 한 헤더에 서로 다른 값을 주면, 어느 값을 보내도 다른 값을 느슨하게 만들기 때문에 브라우저는 그 주소에서 아무것도 열지 않고, 설정에 그 헤더와 주소가 표시돼요.
+`Host`와 `Cookie`처럼 브라우저가 직접 설정하는 헤더가 있어서, 그중 하나를 지정한 규칙은 그 위치를 읽을 수 없게 만들어요.
+
+Mac에서는 각 규칙을 `<array>` 안의 `<dict>`로, 파일에서는 위의 객체로, Windows에서는 Chrome의 목록 정책처럼 `browserRequestHeaders` 하위 키의 번호 매긴 값마다 규칙 하나의 JSON 텍스트로 적거나 JSON 배열 전체를 담은 `REG_SZ` 하나로 적어요.
+차단 목록과 허용 목록은 다른 목록처럼 Mac에서는 `<string>` 항목으로 된 `<array>`로, Windows에서는 `REG_MULTI_SZ` 또는 번호 매긴 값으로 된 하위 키로 적어요.
 
 ## 샘플 내려받기 {#download-the-samples}
 

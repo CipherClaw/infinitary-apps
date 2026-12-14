@@ -23578,6 +23578,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Could not open this address. Please try again.`;
   }
+  function cardBrowserAddressHttpLocked(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${site} عبر https، ولا تسمح مؤسستك لمتصفحات المهام بفتح مواقع الويب عبر http غير المشفّر.`;
+      case "de":
+        return `${site} hat nicht über https geantwortet, und deine Organisation erlaubt Aufgabenbrowsern keine Websites über unverschlüsseltes http.`;
+      case "es":
+        return `${site} no respondió por https, y tu organización no permite que los navegadores de tareas abran sitios web por http sin cifrar.`;
+      case "fr":
+        return `${site} n’a pas répondu en https, et votre organisation ne permet pas aux navigateurs des tâches d’ouvrir des sites web en http non chiffré.`;
+      case "ja":
+        return `${site} は https で応答せず、組織の設定によりタスクのブラウザーは暗号化されていない http のWeb サイトを開けません。`;
+      case "ko":
+        return `${site}이(가) https로 응답하지 않았고, 조직에서 작업 브라우저가 암호화되지 않은 http 웹사이트를 열도록 허용하지 않아요.`;
+      case "pt-BR":
+        return `${site} não respondeu por https, e sua organização não permite que os navegadores das tarefas abram sites por http sem criptografia.`;
+      case "ru":
+        return `${site} не ответил по https, а ваша организация не разрешает браузерам задач открывать сайты по незашифрованному http.`;
+      case "vi":
+        return `${site} không trả lời qua https, và tổ chức của bạn không cho trình duyệt tác vụ mở trang web qua http không mã hóa.`;
+      case "zh-Hans":
+        return `${site} 没有通过 https 应答，而你的组织不允许任务浏览器打开未加密 http 网站。`;
+      case "zh-Hant":
+        return `${site} 沒有透過 https 回應，而你的組織不允許任務瀏覽器開啟未加密 http 網站。`;
+      case "en-XA":
+        return `[${site} ðîð ñöţ áñšŵéŕ öṽéŕ ĥţţþš, áñð ýöûŕ öŕĝáñîžáţîöñ ðöéš ñöţ ļéţ ţášķ ƀŕöŵšéŕš öþéñ ŵéƀšîţéš öṽéŕ þļáîñ ĥţţþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${site}‮ did not answer over https, and your organization does not let task browsers open websites over plain http.‬`;
+    }
+    return `${site} did not answer over https, and your organization does not let task browsers open websites over plain http.`;
+  }
   function cardBrowserAddressListener(input2) {
     const site = input2.site;
     switch (currentLanguage()) {
@@ -23641,6 +23673,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${site}‮ did not answer over https. Over plain http, anyone on the network between can read or change the page.‬`;
     }
     return `${site} did not answer over https. Over plain http, anyone on the network between can read or change the page.`;
+  }
+  function cardBrowserAddressPolicy(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح مؤسستك لمتصفحات المهام بفتح ${site}.`;
+      case "de":
+        return `Deine Organisation erlaubt Aufgabenbrowsern nicht, ${site} zu öffnen.`;
+      case "es":
+        return `Tu organización no permite que los navegadores de tareas abran ${site}.`;
+      case "fr":
+        return `Votre organisation ne permet pas aux navigateurs des tâches d’ouvrir ${site}.`;
+      case "ja":
+        return `組織の設定により、タスクのブラウザーは ${site} を開けません。`;
+      case "ko":
+        return `조직에서 작업 브라우저가 ${site}을(를) 열도록 허용하지 않아요.`;
+      case "pt-BR":
+        return `Sua organização não permite que os navegadores das tarefas abram ${site}.`;
+      case "ru":
+        return `Ваша организация не разрешает браузерам задач открывать ${site}.`;
+      case "vi":
+        return `Tổ chức của bạn không cho trình duyệt tác vụ mở ${site}.`;
+      case "zh-Hans":
+        return `你的组织不允许任务浏览器打开 ${site}。`;
+      case "zh-Hant":
+        return `你的組織不允許任務瀏覽器開啟 ${site}。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ ðöéš ñöţ ļéţ ţášķ ƀŕöŵšéŕš öþéñ ${site}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization does not let task browsers open ‬${site}‮.‬`;
+    }
+    return `Your organization does not let task browsers open ${site}.`;
   }
   function cardBrowserAddressPrivate(input2) {
     const site = input2.site;
@@ -23925,6 +23989,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Infinitary blocked ‬${site}‮, a program on the browser's computer. Return control, and the crewmate can let the page reach it.‬`;
     }
     return `Infinitary blocked ${site}, a program on the browser's computer. Return control, and the crewmate can let the page reach it.`;
+  }
+  function cardBrowserBlockedPolicy(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حظرت مؤسستك ${site} في متصفحات المهام.`;
+      case "de":
+        return `Deine Organisation hat ${site} in Aufgabenbrowsern blockiert.`;
+      case "es":
+        return `Tu organización bloqueó ${site} en los navegadores de tareas.`;
+      case "fr":
+        return `Votre organisation a bloqué ${site} dans les navigateurs des tâches.`;
+      case "ja":
+        return `組織がタスクのブラウザーで ${site} をブロックしました。`;
+      case "ko":
+        return `조직에서 작업 브라우저의 ${site}을(를) 차단했어요.`;
+      case "pt-BR":
+        return `Sua organização bloqueou ${site} nos navegadores das tarefas.`;
+      case "ru":
+        return `Ваша организация заблокировала ${site} в браузерах задач.`;
+      case "vi":
+        return `Tổ chức của bạn đã chặn ${site} trong trình duyệt tác vụ.`;
+      case "zh-Hans":
+        return `你的组织在任务浏览器中阻止了 ${site}。`;
+      case "zh-Hant":
+        return `你的組織在任務瀏覽器中封鎖了 ${site}。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ ƀļöçķéð ${site} îñ ţášķ ƀŕöŵšéŕš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization blocked ‬${site}‮ in task browsers.‬`;
+    }
+    return `Your organization blocked ${site} in task browsers.`;
   }
   function cardBrowserBlockedPrivate(input2) {
     const site = input2.site;
@@ -157273,6 +157369,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Task browsers`;
   }
+  function settingsPolicyBrowserAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مواقع الويب التي يمكن لمتصفحات المهام فتحها`;
+      case "de":
+        return `Websites, die Aufgabenbrowser öffnen dürfen`;
+      case "es":
+        return `Sitios web que pueden abrir los navegadores de tareas`;
+      case "fr":
+        return `Sites web que les navigateurs des tâches peuvent ouvrir`;
+      case "ja":
+        return `タスクのブラウザーが開けるWeb サイト`;
+      case "ko":
+        return `작업 브라우저가 열 수 있는 웹사이트`;
+      case "pt-BR":
+        return `Sites que os navegadores das tarefas podem abrir`;
+      case "ru":
+        return `Сайты, которые могут открывать браузеры задач`;
+      case "vi":
+        return `Trang web trình duyệt tác vụ được mở`;
+      case "zh-Hans":
+        return `任务浏览器可以打开的网站`;
+      case "zh-Hant":
+        return `任務瀏覽器可以開啟的網站`;
+      case "en-XA":
+        return `[Ŵéƀšîţéš ţášķ ƀŕöŵšéŕš ɱáý öþéñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Websites task browsers may open‬`;
+    }
+    return `Websites task browsers may open`;
+  }
+  function settingsPolicyBrowserBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مواقع الويب التي لا تفتحها متصفحات المهام أبدًا`;
+      case "de":
+        return `Websites, die Aufgabenbrowser nie öffnen`;
+      case "es":
+        return `Sitios web que los navegadores de tareas nunca abren`;
+      case "fr":
+        return `Sites web que les navigateurs des tâches n’ouvrent jamais`;
+      case "ja":
+        return `タスクのブラウザーが開かないWeb サイト`;
+      case "ko":
+        return `작업 브라우저가 열지 않는 웹사이트`;
+      case "pt-BR":
+        return `Sites que os navegadores das tarefas nunca abrem`;
+      case "ru":
+        return `Сайты, которые браузеры задач никогда не открывают`;
+      case "vi":
+        return `Trang web trình duyệt tác vụ không bao giờ mở`;
+      case "zh-Hans":
+        return `任务浏览器从不打开的网站`;
+      case "zh-Hant":
+        return `任務瀏覽器從不開啟的網站`;
+      case "en-XA":
+        return `[Ŵéƀšîţéš ţášķ ƀŕöŵšéŕš ñéṽéŕ öþéñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Websites task browsers never open‬`;
+    }
+    return `Websites task browsers never open`;
+  }
+  function settingsPolicyBrowserDownloads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التنزيلات في متصفحات المهام`;
+      case "de":
+        return `Downloads in Aufgabenbrowsern`;
+      case "es":
+        return `Descargas en los navegadores de tareas`;
+      case "fr":
+        return `Téléchargements dans les navigateurs des tâches`;
+      case "ja":
+        return `タスクのブラウザーでのダウンロード`;
+      case "ko":
+        return `작업 브라우저의 다운로드`;
+      case "pt-BR":
+        return `Downloads nos navegadores das tarefas`;
+      case "ru":
+        return `Загрузки в браузерах задач`;
+      case "vi":
+        return `Tải xuống trong trình duyệt tác vụ`;
+      case "zh-Hans":
+        return `任务浏览器中的下载`;
+      case "zh-Hant":
+        return `任務瀏覽器中的下載`;
+      case "en-XA":
+        return `[Ðöŵñļöáðš îñ ţášķ ƀŕöŵšéŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Downloads in task browsers‬`;
+    }
+    return `Downloads in task browsers`;
+  }
+  function settingsPolicyBrowserDownloadsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف. لا يحفظ متصفح المهمة أي ملف يعرضه موقع ويب.`;
+      case "de":
+        return `Aus. Ein Aufgabenbrowser speichert keine Datei, die eine Website anbietet.`;
+      case "es":
+        return `Desactivado. Un navegador de tareas no guarda ningún archivo que ofrezca un sitio web.`;
+      case "fr":
+        return `Désactivé. Un navigateur de tâche n’enregistre aucun fichier proposé par un site web.`;
+      case "ja":
+        return `オフ。タスクのブラウザーはWeb サイトが提供するファイルを保存しません。`;
+      case "ko":
+        return `꺼짐. 작업 브라우저는 웹사이트가 제공하는 파일을 저장하지 않아요.`;
+      case "pt-BR":
+        return `Desativado. Um navegador da tarefa não salva nenhum arquivo que um site oferece.`;
+      case "ru":
+        return `Выключено. Браузер задачи не сохраняет файлы, которые предлагает сайт.`;
+      case "vi":
+        return `Tắt. Trình duyệt tác vụ không lưu tệp nào mà trang web cung cấp.`;
+      case "zh-Hans":
+        return `关闭。任务浏览器不会保存网站提供的任何文件。`;
+      case "zh-Hant":
+        return `關閉。任務瀏覽器不會儲存網站提供的任何檔案。`;
+      case "en-XA":
+        return `[Öƒƒ. Å ţášķ ƀŕöŵšéŕ šáṽéš ñö ƒîļé á ŵéƀšîţé öƒƒéŕš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off. A task browser saves no file a website offers.‬`;
+    }
+    return `Off. A task browser saves no file a website offers.`;
+  }
   function settingsPolicyBrowserEngine() {
     switch (currentLanguage()) {
       case "ar":
@@ -157365,6 +157585,196 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Off. Task browsers are off too, so the crew opens no browser, not even an installed Chrome or Edge.‬`;
     }
     return `Off. Task browsers are off too, so the crew opens no browser, not even an installed Chrome or Edge.`;
+  }
+  function settingsPolicyBrowserHeaders() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الترويسات التي ترسلها متصفحات المهام`;
+      case "de":
+        return `Header, die Aufgabenbrowser senden`;
+      case "es":
+        return `Encabezados que envían los navegadores de tareas`;
+      case "fr":
+        return `En-têtes envoyés par les navigateurs des tâches`;
+      case "ja":
+        return `タスクのブラウザーが送るヘッダー`;
+      case "ko":
+        return `작업 브라우저가 보내는 헤더`;
+      case "pt-BR":
+        return `Cabeçalhos que os navegadores das tarefas enviam`;
+      case "ru":
+        return `Заголовки, которые отправляют браузеры задач`;
+      case "vi":
+        return `Tiêu đề trình duyệt tác vụ gửi`;
+      case "zh-Hans":
+        return `任务浏览器发送的标头`;
+      case "zh-Hant":
+        return `任務瀏覽器傳送的標頭`;
+      case "en-XA":
+        return `[Ĥéáðéŕš ţášķ ƀŕöŵšéŕš šéñð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Headers task browsers send‬`;
+    }
+    return `Headers task browsers send`;
+  }
+  function settingsPolicyBrowserHeadersAdded(input2) {
+    const name = input2.name;
+    const sites = input2.sites;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} إلى ${sites}.`;
+      case "de":
+        return `${name} an ${sites}.`;
+      case "es":
+        return `${name} a ${sites}.`;
+      case "fr":
+        return `${name} vers ${sites}.`;
+      case "ja":
+        return `${sites} に ${name}。`;
+      case "ko":
+        return `${sites}에 ${name}.`;
+      case "pt-BR":
+        return `${name} para ${sites}.`;
+      case "ru":
+        return `${name} для ${sites}.`;
+      case "vi":
+        return `${name} tới ${sites}.`;
+      case "zh-Hans":
+        return `向 ${sites} 发送 ${name}。`;
+      case "zh-Hant":
+        return `向 ${sites} 傳送 ${name}。`;
+      case "en-XA":
+        return `[${name} ţö ${sites}. ~~]`;
+      case "ar-XB":
+        return `${name}‮ to ‬${sites}‮.‬`;
+    }
+    return `${name} to ${sites}.`;
+  }
+  function settingsPolicyBrowserHeadersClash(input2) {
+    const name = input2.name;
+    const sites = input2.sites;
+    switch (currentLanguage()) {
+      case "ar":
+        return `للترويسة ${name} قيمتان لـ ${sites}، لذا لا تفتح متصفحات المهام أيًا منها.`;
+      case "de":
+        return `${name} hat zwei Werte für ${sites}, daher öffnen Aufgabenbrowser keine davon.`;
+      case "es":
+        return `${name} tiene dos valores para ${sites}, así que los navegadores de tareas no abren ninguno.`;
+      case "fr":
+        return `${name} a deux valeurs pour ${sites}, donc les navigateurs des tâches n’en ouvrent aucun.`;
+      case "ja":
+        return `${name} は ${sites} に対して 2 つの値があるため、タスクのブラウザーはどれも開きません。`;
+      case "ko":
+        return `${name}에 ${sites}에 대한 값이 두 개 있어 작업 브라우저는 그중 어느 것도 열지 않아요.`;
+      case "pt-BR":
+        return `${name} tem dois valores para ${sites}, então os navegadores das tarefas não abrem nenhum deles.`;
+      case "ru":
+        return `У ${name} два значения для ${sites}, поэтому браузеры задач не открывают ни один из них.`;
+      case "vi":
+        return `${name} có hai giá trị cho ${sites}, nên trình duyệt tác vụ không mở trang nào trong số đó.`;
+      case "zh-Hans":
+        return `${name} 对 ${sites} 有两个值，因此任务浏览器不会打开其中任何一个。`;
+      case "zh-Hant":
+        return `${name} 對 ${sites} 有兩個值，因此任務瀏覽器不會開啟其中任何一個。`;
+      case "en-XA":
+        return `[${name} ĥáš ţŵö ṽáļûéš ƒöŕ ${sites}, šö ţášķ ƀŕöŵšéŕš öþéñ ñöñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ has two values for ‬${sites}‮, so task browsers open none of them.‬`;
+    }
+    return `${name} has two values for ${sites}, so task browsers open none of them.`;
+  }
+  function settingsPolicyBrowserHeadersNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُضاف أي ترويسة.`;
+      case "de":
+        return `Es wird kein Header hinzugefügt.`;
+      case "es":
+        return `No se añade ningún encabezado.`;
+      case "fr":
+        return `Aucun en-tête n’est ajouté.`;
+      case "ja":
+        return `追加するヘッダーはありません。`;
+      case "ko":
+        return `추가되는 헤더가 없어요.`;
+      case "pt-BR":
+        return `Nenhum cabeçalho é adicionado.`;
+      case "ru":
+        return `Заголовки не добавляются.`;
+      case "vi":
+        return `Không thêm tiêu đề nào.`;
+      case "zh-Hans":
+        return `不添加任何标头。`;
+      case "zh-Hant":
+        return `不新增任何標頭。`;
+      case "en-XA":
+        return `[Ñö ĥéáðéŕ îš áððéð. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No header is added.‬`;
+    }
+    return `No header is added.`;
+  }
+  function settingsPolicyBrowserHttp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مواقع الويب عبر http غير المشفّر`;
+      case "de":
+        return `Websites über unverschlüsseltes http`;
+      case "es":
+        return `Sitios web por http sin cifrar`;
+      case "fr":
+        return `Sites web en http non chiffré`;
+      case "ja":
+        return `暗号化されていない http のWeb サイト`;
+      case "ko":
+        return `암호화되지 않은 http 웹사이트`;
+      case "pt-BR":
+        return `Sites por http sem criptografia`;
+      case "ru":
+        return `Сайты по незашифрованному http`;
+      case "vi":
+        return `Trang web qua http không mã hóa`;
+      case "zh-Hans":
+        return `未加密 http 网站`;
+      case "zh-Hant":
+        return `未加密 http 網站`;
+      case "en-XA":
+        return `[Ŵéƀšîţéš öṽéŕ þļáîñ ĥţţþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Websites over plain http‬`;
+    }
+    return `Websites over plain http`;
+  }
+  function settingsPolicyBrowserHttpOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف. عندما لا يجيب موقع ويب عبر https، لا يعرض متصفح المهمة فتحه عبر http غير المشفّر.`;
+      case "de":
+        return `Aus. Antwortet eine Website nicht über https, bietet ein Aufgabenbrowser nicht an, sie über unverschlüsseltes http zu öffnen.`;
+      case "es":
+        return `Desactivado. Cuando un sitio web no responde por https, un navegador de tareas no ofrece abrirlo por http sin cifrar.`;
+      case "fr":
+        return `Désactivé. Quand un site web ne répond pas en https, un navigateur de tâche ne propose pas de l’ouvrir en http non chiffré.`;
+      case "ja":
+        return `オフ。Web サイトが https で応答しないとき、タスクのブラウザーは暗号化されていない http で開くことを提案しません。`;
+      case "ko":
+        return `꺼짐. 웹사이트가 https로 응답하지 않으면 작업 브라우저는 암호화되지 않은 http로 열겠다고 제안하지 않아요.`;
+      case "pt-BR":
+        return `Desativado. Quando um site não responde por https, um navegador da tarefa não oferece abri-lo por http sem criptografia.`;
+      case "ru":
+        return `Выключено. Если сайт не отвечает по https, браузер задачи не предлагает открыть его по незашифрованному http.`;
+      case "vi":
+        return `Tắt. Khi một trang web không trả lời qua https, trình duyệt tác vụ không đề nghị mở nó qua http không mã hóa.`;
+      case "zh-Hans":
+        return `关闭。网站没有通过 https 应答时，任务浏览器不会提供通过未加密 http 打开它。`;
+      case "zh-Hant":
+        return `關閉。網站沒有透過 https 回應時，任務瀏覽器不會提供透過未加密 http 開啟它。`;
+      case "en-XA":
+        return `[Öƒƒ. Ŵĥéñ á ŵéƀšîţé ðöéš ñöţ áñšŵéŕ öṽéŕ ĥţţþš, á ţášķ ƀŕöŵšéŕ ðöéš ñöţ öƒƒéŕ ţö öþéñ îţ öṽéŕ þļáîñ ĥţţþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off. When a website does not answer over https, a task browser does not offer to open it over plain http.‬`;
+    }
+    return `Off. When a website does not answer over https, a task browser does not offer to open it over plain http.`;
   }
   function settingsPolicyBrowserOff() {
     switch (currentLanguage()) {
@@ -216105,8 +216515,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserActualSize,
     cardBrowserAddress,
     cardBrowserAddressFailed,
+    cardBrowserAddressHttpLocked,
     cardBrowserAddressListener,
     cardBrowserAddressNoHttps,
+    cardBrowserAddressPolicy,
     cardBrowserAddressPrivate,
     cardBrowserAddressUpdate,
     cardBrowserAddressWords,
@@ -216116,6 +216528,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserBlockedInsecureHeld,
     cardBrowserBlockedLocal,
     cardBrowserBlockedLocalHeld,
+    cardBrowserBlockedPolicy,
     cardBrowserBlockedPrivate,
     cardBrowserControlName,
     cardBrowserCopyAddress,
@@ -220045,9 +220458,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyAutoReviewOverLimit,
     settingsPolicyAutoReviewRules,
     settingsPolicyBrowser,
+    settingsPolicyBrowserAllowed,
+    settingsPolicyBrowserBlocked,
+    settingsPolicyBrowserDownloads,
+    settingsPolicyBrowserDownloadsOff,
     settingsPolicyBrowserEngine,
     settingsPolicyBrowserEngineOff,
     settingsPolicyBrowserEngineOffBrowserOff,
+    settingsPolicyBrowserHeaders,
+    settingsPolicyBrowserHeadersAdded,
+    settingsPolicyBrowserHeadersClash,
+    settingsPolicyBrowserHeadersNone,
+    settingsPolicyBrowserHttp,
+    settingsPolicyBrowserHttpOff,
     settingsPolicyBrowserOff,
     settingsPolicyDiagnostics,
     settingsPolicyDiagnosticsOff,
@@ -222308,8 +222731,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserActualSize": [],
     "cardBrowserAddress": [],
     "cardBrowserAddressFailed": [],
+    "cardBrowserAddressHttpLocked": ["site"],
     "cardBrowserAddressListener": ["site"],
     "cardBrowserAddressNoHttps": ["site"],
+    "cardBrowserAddressPolicy": ["site"],
     "cardBrowserAddressPrivate": ["site"],
     "cardBrowserAddressUpdate": [],
     "cardBrowserAddressWords": [],
@@ -222319,6 +222744,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserBlockedInsecureHeld": ["site"],
     "cardBrowserBlockedLocal": ["site"],
     "cardBrowserBlockedLocalHeld": ["site"],
+    "cardBrowserBlockedPolicy": ["site"],
     "cardBrowserBlockedPrivate": ["site"],
     "cardBrowserControlName": ["action", "holder"],
     "cardBrowserCopyAddress": [],
@@ -226248,9 +226674,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyAutoReviewOverLimit": [],
     "settingsPolicyAutoReviewRules": ["allow", "environment", "hardDeny", "softDeny"],
     "settingsPolicyBrowser": [],
+    "settingsPolicyBrowserAllowed": [],
+    "settingsPolicyBrowserBlocked": [],
+    "settingsPolicyBrowserDownloads": [],
+    "settingsPolicyBrowserDownloadsOff": [],
     "settingsPolicyBrowserEngine": [],
     "settingsPolicyBrowserEngineOff": [],
     "settingsPolicyBrowserEngineOffBrowserOff": [],
+    "settingsPolicyBrowserHeaders": [],
+    "settingsPolicyBrowserHeadersAdded": ["name", "sites"],
+    "settingsPolicyBrowserHeadersClash": ["name", "sites"],
+    "settingsPolicyBrowserHeadersNone": [],
+    "settingsPolicyBrowserHttp": [],
+    "settingsPolicyBrowserHttpOff": [],
     "settingsPolicyBrowserOff": [],
     "settingsPolicyDiagnostics": [],
     "settingsPolicyDiagnosticsOff": [],
@@ -249744,6 +250180,19 @@ ${startersHtml()}`;
        * it is now, so it goes once the page moves on.
        */
       blocked: _enum(TASK_BROWSER_BLOCKS).optional(),
+      /**
+       * The page is on an address the organization's rules keep its browser
+       * from (docs/task-browser.md, "An organization's rules"), so it shows the
+       * browser's own refusal. Its own field rather than a kind of `blocked`,
+       * so a view that does not know it shows no line rather than failing to
+       * read the fact (`browser-policy-rules.md`).
+       */
+      policyBlocked: literal(true).optional(),
+      /**
+       * The organization turned Open over http off on the browser's computer
+       * (`disableBrowserHttpOverride`): the view never offers it.
+       */
+      httpLocked: literal(true).optional(),
       ...browserIdentity
     }),
     object({

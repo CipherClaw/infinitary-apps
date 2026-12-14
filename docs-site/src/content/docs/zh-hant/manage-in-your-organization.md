@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: 在你的組織中管理 Infinitary
-description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取、診斷，以及個人自己的用量回報，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
+description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取、診斷，以及個人自己的用量回報，限制船員的瀏覽器開啟的網站和登入的帳號，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
 ---
 
 這一頁寫給執行 Infinitary 的電腦的管理員。
@@ -237,6 +241,79 @@ Notion、Linear、Atlassian、Slack 和 Google 的服務也透過 MCP 伺服器�
 清單不允許 Google 的任何服務時，Google 那一列顯示 **已被你的組織封鎖**，登入會保留；清單只允許其中一部分時，團隊對其餘服務的操作會被拒絕。
 在 Windows 上，把每個項目寫成 JSON 文字，每行一個，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
 Infinitary 只讀取這些鍵：Claude Code 受管設定中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
+
+## 限制船員的瀏覽器開啟的內容 {#limit-what-the-crews-browser-opens}
+
+另有五個鍵可以在船員的瀏覽器執行的電腦上限制它，而不必關閉它。
+在這個人的另一台電腦上執行的任務，在這些鍵上也和其他鍵一樣，遵循那台電腦的原則與大副所在電腦的原則中較嚴格的一方。
+
+| 鍵 | 作用 |
+| --- | --- |
+| `browserBlockedUrls` | 一份網址清單，船員的瀏覽器中的任何頁面或框架都不會開啟其中的網址。 |
+| `browserAllowedUrls` | 頁面或框架唯一可以開啟的網址清單。兩份清單都列出的網址仍會被封鎖。 |
+| `browserRequestHeaders` | 瀏覽器對每條規則列出的網址發出的每個要求都會加上的標頭。 |
+| `disableBrowserDownloads` | `true` 會讓瀏覽器不儲存網站提供的任何檔案。 |
+| `disableBrowserHttpOverride` | `true` 會移除 **透過 http 開啟**，所以瀏覽器絕不會透過一般 http 開啟公開網站。 |
+
+依照 Chrome 的 `URLBlocklist` 原則的寫法寫每個網址，這樣你為 Chrome 維護的清單就能原樣貼上：
+
+- `example.com` 涵蓋該網站及其下的每個名稱，不限通訊協定和路徑；
+- 開頭加一個點的 `.example.com` 只涵蓋 `example.com` 本身；
+- `https://*` 涵蓋每個 https 網址，`*` 涵蓋每個網址；
+- `example.com:8443` 只涵蓋該連接埠，`example.com/admin` 涵蓋該路徑及其下的每個路徑。
+
+和 Chrome 一樣，`*.example.com` 不會比對到任何網址；請改寫成 `example.com`。
+帶有查詢字串的網址或 `file:` 網址，會在設定中列為這個版本不讀取的網址，而且不會比對到任何網址。
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+和 Chrome 的清單一樣，清單判斷的是瀏覽器開啟的頁面和框架：頁面從被封鎖的網址載入的圖片或指令碼仍會載入。
+多個位置都設定了封鎖清單時，其中任何一個列出的每個網址都會被封鎖。
+多個位置都設定了允許清單時，只有每個位置都列出的網址仍然允許，所以請在每個位置寫相同的項目。
+允許清單也會讓瀏覽器打不開這台電腦自己的頁面，例如開發伺服器或任務提供的預覽；列出 `localhost` 和 `127.0.0.1` 即可保留它們。
+Chrome 常被設定為 `URLBlocklist` 為 `*`、例外寫在 `URLAllowlist` 中；而這裡封鎖清單列出的網址一律保持封鎖，所以請只把這些例外寫在 `browserAllowedUrls` 中，不要把 `*` 寫進 `browserBlockedUrls`。
+無法讀取的位置會關閉船員的瀏覽器。
+
+### 讓登入只限於你組織的帳號 {#keep-sign-ins-to-your-organizations-accounts}
+
+當送往某些登入服務的每個要求都帶有指明你組織帳號的標頭時，這些服務會讓瀏覽器只能使用你組織自己的帳號。
+`browserRequestHeaders` 中的每條規則都是一個物件，包含它送往的網址（`urls`，寫法同上）、標頭的 `name` 和它的 `value`：
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| 服務 | 標頭和值 | 網址 | 廠商頁面 |
+| --- | --- | --- | --- |
+| Microsoft Entra 租用戶限制 v2 | `sec-Restrict-Tenant-Access-Policy`：`<tenant ID>:<policy ID>` | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net`、`.login.live.com` 以及 Microsoft 列出的其他登入主機 | [設定租用戶限制 v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Microsoft Entra 租用戶限制 v1 | `Restrict-Access-To-Tenants`：你的租用戶網域或 ID，以逗號分隔；以及 `Restrict-Access-Context`：你的目錄 ID | `.login.microsoftonline.com`、`.login.microsoft.com`、`.login.windows.net` | [限制對租用戶的存取](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains`：你的網域，以逗號分隔 | `google.com` | [封鎖對個人帳號的存取](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester`：你的工作區或組織 ID；以及 `X-Slack-Allowed-Workspaces`：允許的工作區或組織 ID，以逗號分隔 | `slack.com` | [為你的網路核准 Slack 工作區](https://slack.com/help/articles/360024821873) |
+| Dropbox | Dropbox 為網路控管提供給你團隊的標頭和值 | Dropbox 指定的網址 | [網路控管](https://help.dropbox.com/security/network-control) |
+
+Dropbox 的網路控管屬於其商務方案，而且 Dropbox 會把標頭個別提供給每個團隊，而不是寫在它的頁面上，所以在寫規則之前，請向 Dropbox 索取這兩者。
+需要兩個標頭的服務要寫兩條網址相同的規則。
+
+來自所有位置的規則會累加。
+當兩條規則為同一網址的同一個標頭給出不同的值時，瀏覽器在該網址什麼都不會開啟，因為傳送任何一個值都會放寬另一個，而且設定中會寫明該標頭及其網址。
+瀏覽器自己會設定某些標頭，例如 `Host` 和 `Cookie`，寫了其中任何一個的規則會讓它所在的位置無法讀取。
+
+在 Mac 上，把每條規則寫成 `<array>` 中的一個 `<dict>`；在檔案中，寫成上面那樣的物件；在 Windows 上，依照 Chrome 清單原則的寫法，在 `browserRequestHeaders` 子機碼的每個編號值中寫一條規則的 JSON 文字，或寫成一個包含整個 JSON 陣列的 `REG_SZ`。
+封鎖清單和允許清單的寫法和其他清單相同：在 Mac 上是由 `<string>` 項目組成的 `<array>`，在 Windows 上是 `REG_MULTI_SZ` 或由編號值組成的子機碼。
 
 ## 下載範例 {#download-the-samples}
 

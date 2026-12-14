@@ -1,7 +1,7 @@
 ---
 source:
   start:
-    "bbf3e56dc9f5cee8"
+    "4fedbfcecd3cbbc3"
   "#what-you-can-turn-off":
     "76b616b8e61f2914"
   "#allow-only-some-kinds-of-remote-connection":
@@ -16,6 +16,10 @@ source:
     "b8d462f8e5666041"
   "#allow-only-some-mcp-servers":
     "1559cf764ae221be"
+  "#limit-what-the-crews-browser-opens":
+    "4f28b2714f8f4613"
+  "#keep-sign-ins-to-your-organizations-accounts":
+    "e0c30b9396bd948f"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -61,7 +65,7 @@ source:
   "#what-claude-code-and-antigravity-still-enforce":
     "906c4068edf75cdb"
 title: Gérer Infinitary dans votre organisation
-description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
+description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, limitez les sites qu’ouvre le navigateur de l’équipage et les comptes auxquels il se connecte, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
 ---
 
 Cette page s’adresse à l’administrateur des ordinateurs sur lesquels tourne Infinitary.
@@ -237,6 +241,79 @@ Un serveur que la liste omet ne peut pas être ajouté, et un serveur ajouté pl
 La ligne de Google affiche **Bloqué par votre organisation** quand la liste n’autorise aucun des services de Google, et sa connexion est conservée ; tant que la liste en autorise certains, les actions de l’équipage sur les autres sont refusées.
 Sous Windows, écrivez chaque entrée sous forme de texte JSON sur une ligne à part, comme `{"serverUrl":"https://mcp.notion.com/*"}`.
 Infinitary ne lit que ces clés : `allowedMcpServers` et `deniedMcpServers` dans les réglages gérés de Claude Code limitent Claude Code, pas Infinitary.
+
+## Limiter ce qu’ouvre le navigateur de l’équipage {#limit-what-the-crews-browser-opens}
+
+Cinq clés de plus limitent le navigateur de l’équipage sur l’ordinateur où il tourne, sans le désactiver.
+Une tâche sur un autre ordinateur de la personne suit aussi pour ces clés la plus stricte entre la stratégie de cet ordinateur et celle de l’ordinateur où vit le second, comme pour toute autre clé.
+
+| Clé | Ce qu’elle fait |
+| --- | --- |
+| `browserBlockedUrls` | Une liste d’adresses qu’aucune page ni aucun cadre du navigateur de l’équipage n’ouvre. |
+| `browserAllowedUrls` | Une liste des seules adresses qu’une page ou un cadre ouvre. Une adresse que les deux listes nomment reste bloquée. |
+| `browserRequestHeaders` | Des en-têtes que le navigateur ajoute à chaque requête vers les adresses que nomme chaque règle. |
+| `disableBrowserDownloads` | `true` empêche le navigateur d’enregistrer tout fichier qu’un site web propose. |
+| `disableBrowserHttpOverride` | `true` retire **Ouvrir en http**, si bien que le navigateur n’ouvre jamais un site web public en http simple. |
+
+Écrivez chaque adresse comme le fait la stratégie `URLBlocklist` de Chrome, pour qu’une liste que vous tenez pour Chrome puisse être collée telle quelle :
+
+- `example.com` couvre ce site et chaque nom sous lui, avec n’importe quel schéma et chemin ;
+- `.example.com`, avec un point au début, ne couvre que `example.com` lui-même ;
+- `https://*` couvre chaque adresse https, et `*` chaque adresse ;
+- `example.com:8443` ne couvre que ce port, et `example.com/admin` ce chemin et chaque chemin sous lui.
+
+`*.example.com` ne correspond à rien, comme dans Chrome ; écrivez plutôt `example.com`.
+Une adresse avec une requête, ou une adresse `file:`, est listée dans les Réglages comme une adresse que cette version ne lit pas, et ne correspond à rien.
+
+```json
+{
+  "browserBlockedUrls": ["example.com/admin", "files.example.net"],
+  "browserAllowedUrls": ["example.com", "github.com"],
+  "disableBrowserDownloads": true
+}
+```
+
+Les listes jugent les pages et les cadres que le navigateur ouvre, comme le fait la liste de Chrome : une image ou un script qu’une page charge depuis une adresse bloquée se charge quand même.
+Quand plusieurs endroits fixent une liste bloquée, chaque adresse que l’un d’eux liste est bloquée.
+Quand plusieurs endroits fixent une liste autorisée, seules les adresses que chacun liste restent autorisées, donc écrivez les mêmes entrées dans chacun.
+Une liste autorisée tient aussi le navigateur à l’écart des pages propres à cet ordinateur, comme un serveur de développement ou un aperçu qu’une tâche sert ; listez `localhost` et `127.0.0.1` pour les garder.
+Chrome est souvent configuré avec une `URLBlocklist` de `*` et des exceptions dans `URLAllowlist` ; ici, une adresse qu’une liste bloquée nomme reste bloquée, donc mettez ces exceptions dans `browserAllowedUrls` seule et laissez `*` hors de `browserBlockedUrls`.
+Un endroit illisible désactive le navigateur de l’équipage.
+
+### Limiter les connexions aux comptes de votre organisation {#keep-sign-ins-to-your-organizations-accounts}
+
+Plusieurs services de connexion limitent un navigateur aux propres comptes de votre organisation quand chaque requête qui leur est adressée porte un en-tête qui nomme ces comptes.
+Chaque règle de `browserRequestHeaders` est un objet avec les adresses où elle va (`urls`, écrites comme ci-dessus), le `name` de l’en-tête et sa `value` :
+
+```json
+{
+  "browserRequestHeaders": [
+    {
+      "urls": ["google.com"],
+      "name": "X-GoogApps-Allowed-Domains",
+      "value": "example.com,example.org"
+    }
+  ]
+}
+```
+
+| Service | En-tête et valeur | Adresses | Page de l’éditeur |
+| --- | --- | --- | --- |
+| Restrictions de locataire v2 de Microsoft Entra | `sec-Restrict-Tenant-Access-Policy` : `<tenant ID>:<policy ID>` | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net`, `.login.live.com` et les autres hôtes de connexion que Microsoft liste | [Configurer les restrictions de locataire v2](https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2) |
+| Restrictions de locataire v1 de Microsoft Entra | `Restrict-Access-To-Tenants` : les domaines ou identifiants de vos locataires, séparés par des virgules ; et `Restrict-Access-Context` : l’identifiant de votre annuaire | `.login.microsoftonline.com`, `.login.microsoft.com`, `.login.windows.net` | [Restreindre l’accès à un locataire](https://learn.microsoft.com/entra/identity/enterprise-apps/tenant-restrictions) |
+| Google Workspace | `X-GoogApps-Allowed-Domains` : vos domaines, séparés par des virgules | `google.com` | [Bloquer l’accès aux comptes personnels](https://knowledge.workspace.google.com/admin/security/block-access-to-consumer-accounts) |
+| Slack | `X-Slack-Allowed-Workspaces-Requester` : l’identifiant de votre espace de travail ou de votre organisation ; et `X-Slack-Allowed-Workspaces` : les identifiants des espaces de travail ou organisations autorisés, séparés par des virgules | `slack.com` | [Approuver des espaces de travail Slack pour votre réseau](https://slack.com/help/articles/360024821873) |
+| Dropbox | L’en-tête et la valeur que Dropbox donne à votre équipe pour le contrôle réseau | Les adresses que Dropbox nomme | [Contrôle réseau](https://help.dropbox.com/security/network-control) |
+
+Le contrôle réseau de Dropbox fait partie de ses offres professionnelles, et Dropbox donne l’en-tête à chaque équipe plutôt que de le nommer sur sa page, donc demandez les deux à Dropbox avant d’écrire la règle.
+Un service qui a besoin de deux en-têtes prend deux règles avec les mêmes adresses.
+
+Les règles de tous les endroits s’additionnent.
+Quand deux règles donnent à un en-tête des valeurs différentes pour la même adresse, le navigateur n’ouvre rien à cette adresse, puisque envoyer l’une ou l’autre valeur assouplirait l’autre, et les Réglages nomment l’en-tête et ses adresses.
+Le navigateur fixe lui-même certains en-têtes, comme `Host` et `Cookie`, et une règle qui en nomme un rend son endroit illisible.
+
+Sur un Mac, écrivez chaque règle comme un `<dict>` dans un `<array>` ; dans un fichier, comme les objets ci-dessus ; sous Windows, comme le texte JSON d’une règle dans chaque valeur numérotée d’une sous-clé `browserRequestHeaders`, comme s’écrivent les stratégies de liste de Chrome, ou comme un seul `REG_SZ` contenant tout le tableau JSON.
+Les listes bloquée et autorisée s’écrivent comme toute autre liste : un `<array>` d’éléments `<string>` sur un Mac, et un `REG_MULTI_SZ` ou une sous-clé de valeurs numérotées sous Windows.
 
 ## Télécharger les exemples {#download-the-samples}
 
