@@ -183,6 +183,18 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
       transcript.push(`look\n${text}`);
       return text;
     };
+    // A notice the browser tells once rides the answer of whichever call comes
+    // first after it lands, the open that caused it or a later look, so its
+    // words are read from both.
+    const told = async (opened: string, words: string) => {
+      let said = opened;
+      await expect
+        .poll(async () => {
+          if (!said.includes(words)) said += `\n${await look()}`;
+          return said;
+        })
+        .toContain(words);
+    };
     const reread = () => run("reread");
     const asked = (path: string) => seen.filter((request) => request.path === path);
 
@@ -207,9 +219,9 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
     });
 
     await test.step("a page's own move to the blocked path is refused", async () => {
-      await open(`${site}/link`);
-      await expect.poll(() => asked("/link").length).toBe(1);
-      expect(await look()).toContain("your organization's policy keeps this browser from");
+      const opened = await open(`${site}/link`);
+      expect(asked("/link")).toHaveLength(1);
+      await told(opened, "your organization's policy keeps this browser from");
       expect(asked("/blocked/next")).toEqual([]);
     });
 
@@ -221,10 +233,9 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
     });
 
     await test.step("with downloads off, a file is not saved and the crewmate is told why", async () => {
-      await open(`${site}/letter.pdf`);
+      const opened = await open(`${site}/letter.pdf`);
       await expect.poll(() => asked("/letter.pdf").length).toBeGreaterThan(0);
-      const text = await look();
-      expect(text).toContain("your organization turned off downloads in this browser");
+      await told(opened, "your organization turned off downloads in this browser");
       expect(existsSync(join(evidence, "downloads", "letter.pdf"))).toBe(false);
     });
 
@@ -259,8 +270,7 @@ test("the organization's rules keep the crew's built-in browser from blocked pag
     });
 
     await test.step("a certificate that does not verify stays refused on an allowed site", async () => {
-      await open(untrustedUrl);
-      expect(await look()).toContain("its certificate did not verify");
+      await told(await open(untrustedUrl), "its certificate did not verify");
     });
   } finally {
     writeFileSync(info.outputPath("rules-transcript.txt"), transcript.join("\n\n"));
