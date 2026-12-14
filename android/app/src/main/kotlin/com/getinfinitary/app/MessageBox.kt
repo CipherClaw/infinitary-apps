@@ -122,10 +122,11 @@ private const val READING_MS = 15_000L
  * Conversation").
  * While the box holds the software keyboard, the keyboard-down button sits just before send, on send's center line.
  *
- * `short` is a phone on its side with the keyboard up, which leaves about two lines of room: the box drops its last rounds
- * and the update controls and grows to two lines at most. `aside` is the box stepped aside for a card's field, still
- * composed so its sending state stays; it then answers to `message-box-aside`, as the iPhone's composer answers to
- * `phone-composer-aside`, so a reading of the message box never finds it undrawn.
+ * `onItsSide` is a phone on its side, where the box draws no last rounds, as the iPhone's composer on its side, so the
+ * card above keeps the little height there is. `short` is a phone on its side with the keyboard up, which leaves about
+ * two lines of room: the box also drops the update controls and grows to two lines at most. `aside` is the box stepped
+ * aside for a card's field, still composed so its sending state stays; it then answers to `message-box-aside`, as the
+ * iPhone's composer answers to `phone-composer-aside`, so a reading of the message box never finds it undrawn.
  */
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -133,6 +134,7 @@ fun MessageBox(
     session: PhoneSession, draft: MessageDraft, focus: String?, hint: () -> Map<String, String>, haze: HazeState, frosted: Boolean, over: OverScene?,
     openConversation: () -> Unit,
     pastCard: String? = null,
+    onItsSide: Boolean = false,
     short: Boolean = false,
     aside: Boolean = false,
 ) {
@@ -300,7 +302,7 @@ fun MessageBox(
         Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space2),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        if (!short) LastRounds(rounds, sending, busy, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
+        if (!onItsSide) LastRounds(rounds, sending, busy, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
         // The Mac's mark on a recalled draft: an Edit put the newest message's words back, and the next send replaces it;
         // the cross drops the mark and keeps the words, so the next send goes as a new message.
         if (replaces != null) {
