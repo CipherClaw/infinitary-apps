@@ -225,9 +225,12 @@ export async function cleanUp(options: CleanUpOptions): Promise<CleanUpResult> {
   ) {
     // A Windows PC's own copies (docs/helper.md, "A Windows PC's own copy"):
     // every one this folder keeps goes; Windows keeps the files of the one a
-    // program runs from, which goes once that program ended.
+    // program runs from, which goes once that program ended. Awaited: the
+    // PowerShell that starts the waiting script is this run's child, and
+    // ending the run's Task Scheduler entry below ends it before it started
+    // the script outside the entry.
     sweepWindowsCopies(windowsCopies, background.flavor, dataDir, null);
-    if (existsSync(dirname(installed.app))) void removeCopyAfterExit(windowsCopies, installed.app);
+    if (existsSync(dirname(installed.app))) await removeCopyAfterExit(windowsCopies, installed.app);
   } else if (installed.app && finished()) {
     remove(installed.app);
     // What a kept AppImage saved to go back to its package goes with it.
