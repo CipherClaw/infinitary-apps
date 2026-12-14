@@ -1,6 +1,7 @@
 package com.getinfinitary.app
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,12 +12,15 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -52,6 +56,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.foundation.focusable
@@ -141,7 +148,7 @@ enum class PhoneSheet { None, Settings, Computer, Filter, Conversation }
  * change notice floats under it; on a compact window's Tasks and Activity a new card's notice floats at the top of the
  * list. A task's record opens over the list it was opened from, and back closes it first.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun PhoneWorkspace(
     home: PhoneHome,
@@ -165,6 +172,7 @@ fun PhoneWorkspace(
     // Home's card bodies wait here while another tab shows, so each card comes back with what it drew, as on the iPhone.
     val keeper = remember(session) { CardBodyKeeper() }
     DisposableEffect(keeper) { onDispose { keeper.close() } }
+    val typing = remember { CardTyping() }
     val largest by produceState(PhoneGpu.PROMISED_TEXTURE) { value = withContext(Dispatchers.Default) { PhoneGpu.largestTexture } }
     DisposableEffect(scene) { onDispose { scene.release() } }
     val google = remember(session) { home.google(session) }
@@ -336,6 +344,22 @@ fun PhoneWorkspace(
     ) {
         val wide = PhoneLayout.wide(maxWidth.value.toInt(), maxHeight.value.toInt())
         val shown = if (wide) PhoneTab.Home else tab
+        // A phone on its side leaves Home about two lines above the keyboard, so while the keyboard is up there the bar,
+        // and the reach line and the focus row under it, step aside for the field and come back as it closes.
+        val onItsSide = maxHeight < PhoneLayout.REGULAR_HEIGHT.dp
+        val barAside = onItsSide && shown == PhoneTab.Home && WindowInsets.isImeVisible
+        // The status bar steps aside with it, as an iPhone on its side shows none, which leaves a three-line reply room
+        // above the keyboard; a swipe from the screen's edge shows it for a moment.
+        val activity = LocalActivity.current
+        DisposableEffect(barAside, activity) {
+            val bars = activity?.window?.takeIf { barAside }?.let { WindowCompat.getInsetsController(it, it.decorView) }
+            bars?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            bars?.hide(WindowInsetsCompat.Type.statusBars())
+            onDispose {
+                bars?.show(WindowInsetsCompat.Type.statusBars())
+                bars?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+            }
+        }
         SideEffect {
             wideWindow = wide
             panels.visible = if (wide) rail == PhoneTab.Panels && record == null else shown == PhoneTab.Panels
@@ -370,8 +394,8 @@ fun PhoneWorkspace(
         }
 
         Column(Modifier.fillMaxSize().hazeSource(haze).safeDrawingPadding()) {
-            Spacer(Modifier.height(TOP_BAR))
-            Column(Modifier.fillMaxWidth().onSizeChanged { underBar = with(density) { it.height.toDp() } }) {
+            Spacer(Modifier.height(if (barAside) 0.dp else TOP_BAR))
+            Column(Modifier.fillMaxWidth().stepAside(barAside).onSizeChanged { underBar = with(density) { it.height.toDp() } }) {
                 // The sample says so on the same line, with Leave the sample beside it.
                 if (session.isSample) SampleLine(home::leaveSample) else ReachLine(session, reach) { sheet = PhoneSheet.Computer }
                 FocusRow(session, focus) { openFilter(fromKeys = false) }
@@ -402,16 +426,16 @@ fun PhoneWorkspace(
                         }
                         side(rail, Modifier.weight(1f).fillMaxWidth())
                     }
-                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
+                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, typing, onItsSide, Modifier.weight(1f))
                 }
             } else when (shown) {
-                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, Modifier.weight(1f))
+                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, typing, onItsSide, Modifier.weight(1f))
                 else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
         }
 
         // The top bar floats over the content, frosted where the phone keeps up.
-        Row(
+        if (!barAside) Row(
             Modifier.safeDrawingPadding().fillMaxWidth().height(TOP_BAR).padding(horizontal = PhoneTheme.space2),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -521,7 +545,14 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
     }
 }
 
-/** Home: the stage's row of cards and, under it, the message box with its last two rounds. */
+/**
+ * Home: the stage's row of cards and, under it, the message box with its last two rounds. While a card's reply or a text
+ * box in its body holds the keyboard, the pager and the message box step aside, the box keeping its draft and photos, and
+ * the card grows down to 8 dp above the keyboard; they come back as the keyboard closes. On a phone on its side
+ * (`onItsSide`), whenever the keyboard is up the pager steps aside, the message box shortens and the card drops the
+ * 8 dp above and under it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HomeColumn(
     session: PhoneSession,
@@ -542,12 +573,18 @@ private fun HomeColumn(
     pagerKeys: PagerKeys,
     openConversation: () -> Unit,
     openTask: (String) -> Unit,
+    typing: CardTyping,
+    onItsSide: Boolean,
     modifier: Modifier,
 ) {
     var inView by remember { mutableStateOf<com.getinfinitary.kit.PhoneCard?>(null) }
+    val keyboardUp = WindowInsets.isImeVisible
+    val cardTyping = keyboardUp && typing.card != null
     Column(modifier.fillMaxHeight().imePadding()) {
-        HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast) { inView = it }
-        MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past)
+        HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { inView = it }
+        Box(Modifier.stepAside(cardTyping)) {
+            MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past, short = keyboardUp && onItsSide, aside = cardTyping)
+        }
     }
 }
 
