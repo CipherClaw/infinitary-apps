@@ -22,6 +22,8 @@ export type AxiCommand<Context> = {
   flagHelp?: Record<string, string>;
   /** Optional structured help payload replacing the default `{ flags }` block on `<cmd> <verb> --help`. */
   helpDetails?: Record<string, unknown>;
+  /** How a refused flag is answered and which spellings resolve; see `AxiParseOptions`. */
+  parse?: AxiParseOptions;
   /** An object prints as TOON; a string prints as it is, for a tool that composes its own. */
   run: (args: AxiArguments, context: Context) => Promise<Record<string, unknown> | string>;
 };
@@ -53,6 +55,34 @@ export type TaskAxiCli<Context> = {
   fullHelp?: boolean;
 };
 
+export type AxiParseOptions = {
+  /**
+   * `--card_id` resolves to `--card-id` when only the dashed flag exists: a
+   * model writes the tool's field name as often as the flag made from it.
+   */
+  underscores?: boolean;
+  /**
+   * Lines a refused flag's answer carries in place of the list of every
+   * flag spelling, such as each flag with its type, so a retry needs no help.
+   */
+  refusalHelp?: readonly string[];
+};
+
+/** The longest stretch of a person's or model's argument a refusal quotes back. */
+export const REFUSAL_QUOTE_MAX_CHARACTERS = 80;
+
+function clipped(value: string, write: (text: string) => string): string {
+  const chars = [...value];
+  if (chars.length <= REFUSAL_QUOTE_MAX_CHARACTERS) return write(value);
+  // i18n-exempt: served to the crew in English
+  return `${write(chars.slice(0, REFUSAL_QUOTE_MAX_CHARACTERS).join(""))}... (${chars.length} characters)`;
+}
+
+/** An argument as a refusal quotes it: JSON-quoted, cut to its first 80 characters. */
+export function quoteArgument(value: string): string {
+  return clipped(value, (text) => JSON.stringify(text));
+}
+
 function invalid(message: string, suggestions: string[]): never {
   throw new AxiError(message, "VALIDATION_ERROR", suggestions);
 }
@@ -62,12 +92,20 @@ export function parseAxiArguments(
   args: string[],
   flags: Record<string, AxiFlagKind> = {},
   flagHelp: Record<string, string> = {},
+  options: AxiParseOptions = {},
 ): AxiArguments {
   const result: AxiArguments = { positional: [], flags: Object.create(null) };
   const valid = ["--help", ...Object.keys(flags)].join(", ");
+  const listed = options.refusalHelp ? [...options.refusalHelp] : [`Valid flags: ${valid}`];
   const helpFor = (flag: string): string[] => {
     const note = Object.hasOwn(flagHelp, flag) ? flagHelp[flag] : undefined;
-    return note ? [`${flag}: ${note}`, `Valid flags: ${valid}`] : [`Valid flags: ${valid}`];
+    return note ? [`${flag}: ${note}`, ...listed] : listed;
+  };
+  const resolve = (written: string): string => {
+    if (Object.hasOwn(flags, written) || !options.underscores || !written.includes("_"))
+      return written;
+    const dashed = `--${written.replace(/^-+/, "").replace(/_/g, "-")}`;
+    return Object.hasOwn(flags, dashed) ? dashed : written;
   };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -81,10 +119,11 @@ export function parseAxiArguments(
       continue;
     }
     const eq = arg.startsWith("--") ? arg.indexOf("=") : -1;
-    const flagName = eq > 2 ? arg.slice(0, eq) : arg;
+    const flagName = resolve(eq > 2 ? arg.slice(0, eq) : arg);
     const inlineValue = eq > 2 ? arg.slice(eq + 1) : undefined;
     const kind = Object.hasOwn(flags, flagName) ? flags[flagName] : undefined;
-    if (!kind) invalid(`Unknown flag: ${flagName}`, [`Valid flags: ${valid}`]);
+    // i18n-exempt: served to the crew in English
+    if (!kind) invalid(`Unknown flag: ${clipped(flagName, (text) => text)}`, listed);
     if (kind !== "values" && Object.hasOwn(result.flags, flagName))
       invalid(`Repeated flag: ${flagName}`, helpFor(flagName));
     if (kind === "switch") {
@@ -208,7 +247,7 @@ export async function runTaskAxiCli<Context>(
     }
     commands[name] = async () => {
       // Validate before connecting, so invalid flags cannot cause task effects.
-      const parsed = parseAxiArguments(argv.slice(1), spec.flags, spec.flagHelp);
+      const parsed = parseAxiArguments(argv.slice(1), spec.flags, spec.flagHelp, spec.parse);
       return spec.run(parsed, await tool.connect());
     };
   }
@@ -244,7 +283,7 @@ export async function answerTaskAxiCommand<Context>(
   if (!spec || flags.includes("--help")) return undefined;
   try {
     const output = await spec.run(
-      parseAxiArguments(argv.slice(1), spec.flags, spec.flagHelp),
+      parseAxiArguments(argv.slice(1), spec.flags, spec.flagHelp, spec.parse),
       await tool.connect(),
     );
     return { exitCode: 0, stdout: `${typeof output === "string" ? output : encode(output)}\n` };
