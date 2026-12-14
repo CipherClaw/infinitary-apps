@@ -212,7 +212,12 @@ export class MoveSteps {
     else delete start.done;
     if (answer.total !== undefined) start.total = answer.total;
     else delete start.total;
-    const part = answer.phase === "starting" ? 0 : ratio(answer.done, answer.total);
+    // A clone's count names the project being cloned, so the ones before it are the ones done.
+    const done =
+      answer.phase === "clone" && answer.done !== undefined
+        ? Math.max(0, answer.done - 1)
+        : answer.done;
+    const part = answer.phase === "starting" ? 0 : ratio(done, answer.total);
     const index = HOME_ARRIVE_PHASES.indexOf(answer.phase);
     this.fill("start", Math.min(SHORT_OF_FULL, (index + part) / HOME_ARRIVE_PHASES.length));
   }

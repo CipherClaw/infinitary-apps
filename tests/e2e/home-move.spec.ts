@@ -163,6 +163,11 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     await expect(start).toHaveAttribute("data-state", "now");
     await expect(start).toHaveAttribute("data-phase", "starting", { timeout: 30_000 });
     await expect(start).toContainText(m.devicesMoveStepLaunching());
+    // Its segment shows what the destination counted: three of its four steps, no stripe.
+    const segment = panel.locator('[role="progressbar"] [data-step="start"]');
+    await expect(segment).not.toHaveAttribute("data-busy");
+    // The fill the panel set from the step's count, read as the page keeps it: 75% to 99.x%.
+    await expect(segment.locator("i")).toHaveAttribute("style", /width: (7[5-9]|[89]\d)(\.\d+)?%/);
     expect(Number(await panel.getByRole("progressbar").getAttribute("aria-valuenow"))).toBeLessThan(
       100,
     );

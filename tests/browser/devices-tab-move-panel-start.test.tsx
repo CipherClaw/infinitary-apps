@@ -77,7 +77,7 @@ test("the start's row says what the computer it moves to does, with its count, a
       "place",
     ],
     [
-      { phase: "clone", done: 2, total: 3, fill: (2 + 2 / 3) / 4 },
+      { phase: "clone", done: 2, total: 3, fill: (2 + 1 / 3) / 4 },
       m.devicesMoveStepCloning({ done: "2", total: "3" }),
       "clone",
     ],

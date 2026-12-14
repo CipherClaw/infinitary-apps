@@ -139,8 +139,8 @@ describe("a move's start on the destination", () => {
       fill: 0.0625,
     });
     steps.arriving({ phase: "clone", done: 2, total: 3 });
-    // Two steps done, and project 2 of 3 being cloned: (2 + 2/3) / 4.
-    expect(start()?.fill).toBeCloseTo(2 / 3, 10);
+    // Two steps done, and project 2 of 3 being cloned, so 1 of 3 cloned: (2 + 1/3) / 4.
+    expect(start()?.fill).toBeCloseTo(7 / 12, 10);
     expect(start()).toMatchObject({ phase: "clone", done: 2, total: 3 });
     steps.arriving({ phase: "starting" });
     // Three steps done: 3 / 4.
