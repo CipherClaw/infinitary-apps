@@ -10,7 +10,7 @@ Settings -> Integrations: what the first mate and the crew reach outside the per
 <IntegrationsTab integrations={[]} addable={[GITHUB_KIND, GOOGLE_KIND, MCP_KIND]} setup="google"/>  // setting up the person's own Google client
 ```
 The tab's head is the Automation tab's: the title "Integrations" at `--text-md` weight 500, then one `--text-sm --fg-3` intro, "What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live."
-Two list boxes follow, each the box `ForgeRow` draws (`--bg-1`, `--line-1` hairline, `--radius-m`) with a head like Private sites' (padded 14 by `--space-4`, the name in `--text-md` weight 500 over one `--text-sm --fg-2` lead), and each connection draws in exactly one of them.
+Two list boxes follow, each a box (`--bg-1`, `--line-1` hairline, `--radius-m`) with a head like Private sites' (padded 14 by `--space-4`, the name in `--text-md` weight 500 over one `--text-sm --fg-2` lead), and each connection draws in exactly one of them.
 First "Where your projects live", over "Each computer clones and pushes with its own sign-in.
 Its new commits carry the name and email set here.": one group per computer, the first mate's computer first, then each computer that runs work in the Devices order, all drawn by one component.
 A group's head is a `--line-1` hairline, the computer's name as a micro label (`--text-xs` weight 500, `--tracking-label`, uppercase, `--fg-3`) and one `--text-sm --fg-3` line: "The first mate's computer.

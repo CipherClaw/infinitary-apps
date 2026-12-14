@@ -1,9 +1,10 @@
-/* The host sign-in rows and forms (design skill components/projects/ForgeRow),
-   drawn in Settings -> Integrations' boxes: a group per computer where
-   projects live, a row per sign-in or connection on the Subscriptions rows'
-   rhythm, one quiet line when nothing is connected, and the chip foot with
-   its device-code aside. The layout rules inline styles cannot express live
-   here. */
+/* The host sign-in rows and forms drawn in Settings -> Integrations' boxes
+   (design skill components/integrations/IntegrationRow for the boxes, groups
+   and rows; components/projects/ForgeRow for the chips and sign-in forms): a
+   group per computer where projects live, a row per sign-in or connection on
+   the Subscriptions rows' rhythm, one quiet line when nothing is connected,
+   and the chip foot with its device-code aside. The layout rules inline
+   styles cannot express live here. */
 
 .fm-forges-box {
   background: var(--bg-1);
