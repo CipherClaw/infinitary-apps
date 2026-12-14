@@ -785,6 +785,36 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[]): string 
   return parts.join(" ");
 }
 
+/**
+ * A verb's call template for the prompt: the command, the verb and each
+ * required flag with a placeholder, the form a first call is written in
+ * without a help read. A text placeholder sits in double quotes, as the shell
+ * needs for words with spaces; a field with allowed values names them.
+ */
+export function verbCallTemplate(
+  commandName: string,
+  verb: string,
+  parameters: JsonSchema,
+): string {
+  const parts = [commandName, verb];
+  for (const field of buildFieldDescriptors(parameters)) {
+    if (!field.required) continue;
+    const values = field.kind !== "json" ? field.values?.join("|") : undefined;
+    const placeholder =
+      field.kind === "boolean"
+        ? "<true|false>"
+        : values
+          ? `<${values}>`
+          : field.kind === "json"
+            ? "<json|@file>"
+            : field.kind === "string" || field.kind === "scalar-array"
+              ? `"<${field.name}>"`
+              : `<${field.name}>`;
+    parts.push(`${field.flag} ${placeholder}`);
+  }
+  return parts.join(" ");
+}
+
 /** How each kind of flag is written, said once in a verb's help answer. */
 // i18n-exempt: served to the crew in English
 export const APP_TOOL_FLAG_FORMS = {
