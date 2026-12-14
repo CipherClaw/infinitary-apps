@@ -194,7 +194,7 @@ A window made again, as for a new appearance or language, keeps it, or keeps it 
 A message sent while it stands names it as `pastCardId`.
 A card's pictures, project fonts, recordings, sound clips and proof logs come through the pinned connection by their minted names alone, as the iPhone's `CardAssets` reads them (`PhoneCardAssets`); any other address a body asks for loads nothing.
 A press in a body that sends its frame to a web address goes nowhere and the body stays, as on the iPhone: Android's WebView never asks the app about a frame's navigation to a web address, so the page's policy lets it reach the app's answer to each request, which gives it no content, and Chromium shows no page for that (`PhoneCardPage`).
-A frame sent to an address of another kind, such as a `data:` address, still leaves the body: the page's policy refuses it, and Chromium's error page takes the body's place until the card is drawn again.
+A frame sent to an address of another kind, such as a `data:` address, still leaves the body: the page's policy refuses it, Chromium's error page takes the body's place, and the watchdog (`PhoneCardWatchdog`) then stops the body, which no longer answers, and offers Retry.
 Safe Browsing is off for a body's page, since it loads nothing from the web, and its warning page would otherwise take the body's place.
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
