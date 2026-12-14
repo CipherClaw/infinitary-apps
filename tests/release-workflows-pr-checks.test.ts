@@ -546,7 +546,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
   // The captain's branch-check pick in INF-12505: only a change to the helper,
   // license generator or a generated notice needs Go and the license check.
   it("selects the Tailscale steps from the actual change against its base", () => {
-    const steps = loadCi().jobs["code-checks"].steps;
+    const steps = loadCi().jobs["code-checks"]?.steps ?? [];
     const select = steps.find((step) => step.id === "tailscale-paths");
     const setup = steps.find((step) => step.name === "Set up Go for Tailscale helper tests");
     const check = steps.find((step) => step.name === "Test built-in Tailscale helper");
