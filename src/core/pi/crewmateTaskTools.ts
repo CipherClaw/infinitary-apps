@@ -388,7 +388,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       ),
       finished: Type.Optional(
         Type.Boolean({
-          description: `True after the captain acknowledges your outcome and nothing remains; the first mate is woken to close it. ${ORDINARY_NOTE_READ_ACK} Aside is not acknowledgement; saved answers await Done: use waiting_on_captain.`,
+          description: `True after the captain's click (Got it, Done, a choice or a merge) or words saying the work is over end your outcome and nothing remains; the first mate is woken to close it. Their thanks or acknowledgement in a reply alone ends nothing. ${ORDINARY_NOTE_READ_ACK} Aside is not acknowledgement; saved answers await Done: use waiting_on_captain.`,
         }),
       ),
       responses: Type.Optional(

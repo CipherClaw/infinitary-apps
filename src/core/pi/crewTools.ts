@@ -1015,7 +1015,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       captain_words: Type.Optional(
         Type.String({
           description:
-            "For done on the captain's own words asking it: turn, or the card id or crewmate-tab they came in",
+            "For done on the captain's own words asking the close or saying the work is over, never thanks or an acknowledgement alone: turn, or the card id or crewmate-tab they came in",
         }),
       ),
       drop_waiting: Type.Optional(
