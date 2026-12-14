@@ -83,7 +83,6 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.platform.LocalContext
@@ -610,7 +609,6 @@ private fun CardPage(
     val firstmateBusy by session.firstmateBusy.collectAsState()
     val working = card.working(firstmateBusy, card.workTaskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.activity })
     val focusManager = LocalFocusManager.current
-    val inputMode = LocalInputModeManager.current
     // Each side's reply field, and the side whose field takes the caret once it is drawn (true for the back).
     val faceReply = remember { FocusRequester() }
     val backReply = remember { FocusRequester() }

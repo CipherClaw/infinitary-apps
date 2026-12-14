@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-card-page-one-input-mode",
+      "reason": "Internal: two changes that met in one batch each declared the card page's keyboard input mode, so the Android app stopped building; it is now declared once, and nothing a person sees changes."
+    }
+  ]
+}
