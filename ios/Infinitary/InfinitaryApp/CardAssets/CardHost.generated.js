@@ -230903,7 +230903,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       Array.from(control.labels || []).forEach(function (owner) {
         if (on && !owner.hasAttribute(mark)) owner.setAttribute(mark, "");
         else if (!on && owner.hasAttribute(mark)) owner.removeAttribute(mark);
+        else return;
+        rename(control);
       });
+    }
+    // A tag is its label's ::after text, part of the control's accessible
+    // name. Chromium (Android System WebView 133 at least) does not name a
+    // control again when the ::after of a label wrapping it changes, so a tag
+    // landing after the frame's first accessibility pass stays out of what a
+    // screen reader hears until something else touches the control. An
+    // attribute change on the control itself makes Chromium name it again;
+    // aria-busy, flipped and put back in one task, leaves it as it was.
+    function rename(control) {
+      var busy = control.getAttribute("aria-busy");
+      control.setAttribute("aria-busy", busy === "true" ? "false" : "true");
+      if (busy === null) control.removeAttribute("aria-busy");
+      else control.setAttribute("aria-busy", busy);
     }
     document.querySelectorAll("input[data-inf-current]:is([type=radio], [type=checkbox])").forEach(function (control) {
       label(control, "data-inf-current-label", true);
@@ -234206,7 +234221,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-2+wWLpmpwfF6xSRD1yKaZwChA+TJMqHV1ykxv14LEVE=";
+  const FRAME_BRIDGE_SHA256 = "sha256-bPhcdQk1s2jaqxRnb7dlFsUjxJw0xK+kSIz80jueJ7U=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
