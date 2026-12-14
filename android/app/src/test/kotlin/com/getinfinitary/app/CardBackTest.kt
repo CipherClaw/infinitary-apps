@@ -128,7 +128,10 @@ class CardBackTest {
     private fun inThread(text: String, substring: Boolean = false) =
         compose.onNode(hasText(text, substring = substring) and hasAnyAncestor(hasTestTag("card-thread")))
 
-    /** The fixture's first mate card, whose thread holds a question, the captain's answer and a crewmate's line. */
+    /** The fixture's first mate card alone, so its face is the only one beside its back. */
+    private val chart: JsonElement get() = json(listOf(StandInComputer.home.list.first { it["id"].text == "c-chart" }))
+
+    /** Its thread: a question, the captain's answer and a crewmate's line. */
     private val chartThread = json(mapOf("cardId" to "c-chart", "messages" to listOf(
         line("firstmate", "Should the chart mark the new buoy at the bar?", 1_793_000_100_000),
         line("captain", "Yes, mark it with its light.", 1_793_000_160_000),
@@ -136,7 +139,7 @@ class CardBackTest {
     )))
 
     @Test fun eachThreadLineNamesWhoWroteItAndWhen() {
-        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), StandInComputer.home)
+        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
         turnToBack()
         // 2026-10-26 at 07:35, 07:36 and 07:40 UTC.
         for ((who, time) in listOf(
@@ -173,7 +176,7 @@ class CardBackTest {
     @Test fun anAskToKeepASecretTakesItsReplyOnItsBackThroughChat() {
         val fields = """{"fields":[{"id":"s1","name":"Stripe test key","place":"Test"}]}"""
         val ask = mapOf(
-            "id" to "card-secrets-ask-t1", "title" to "Add Stripe test key to Secrets?", "author" to "host", "awaiting" to "captain",
+            "id" to "card-secrets-ask-t1", "title" to "Add Stripe test key to Secrets?", "author" to "host",
             "body" to "<p>A crewmate asks to keep a secret.</p>",
             "actions" to listOf(
                 mapOf("id" to "pass-1", "label" to "Save secret", "effect" to mapOf("kind" to "host", "op" to "secrets-keep", "arg" to fields)),
@@ -215,7 +218,7 @@ class CardBackTest {
     }
 
     @Test fun aCaretInOneSidesFieldGoesOnToTheOthersAsTheCardTurns() {
-        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), StandInComputer.home)
+        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
         until { shows("thread-cue") }
         compose.onNodeWithTag("card-reply").performScrollTo().performClick()
         compose.onNodeWithTag("card-reply").assertIsFocused()
@@ -228,7 +231,7 @@ class CardBackTest {
     }
 
     @Test fun aTouchTurnWithNoCaretLeavesTheKeyboardDown() {
-        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), StandInComputer.home)
+        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
         turnToBack()
         compose.onNodeWithTag("card-reply").assertIsNotFocused()
     }
