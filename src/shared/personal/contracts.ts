@@ -688,7 +688,10 @@ export type PanelSettingValues = {
   font: { fonts: { app?: string; reading?: string; code?: string } };
   "window-wash": { strength: number };
   "window-size": { size: number };
+  /** Whether the crew labels show at all, whatever they show. */
   "crew-model-names": { visible: boolean };
+  /** What each crewmate's label in the crew animation shows: its model, its task's key, its task's short title, or nothing. */
+  "crew-labels": { label: "model" | "key" | "short" | "off" };
   /** Whether the ambient music is on, paused by the captain, its style and its volume in percent. */
   "ambient-music": { on: boolean; paused: boolean; style: string; volume: number };
   notifications: { enabled: boolean };
@@ -1186,6 +1189,7 @@ export type PanelChangeSetting =
   | "copy-stop"
   | "cost-limit"
   | "crew-grouping"
+  | "crew-labels"
   | "crew-model-names"
   | "crew-reasoning"
   | "crew-slots"

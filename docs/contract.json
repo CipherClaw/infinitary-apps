@@ -95304,6 +95304,15 @@
           "showCrewModelNames": {
             "type": "boolean"
           },
+          "crewLabels": {
+            "type": "string",
+            "enum": [
+              "model",
+              "key",
+              "short",
+              "off"
+            ]
+          },
           "crewGrouping": {
             "type": "string",
             "enum": [
@@ -108154,6 +108163,15 @@
               "showCrewModelNames": {
                 "type": "boolean"
               },
+              "crewLabels": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "key",
+                  "short",
+                  "off"
+                ]
+              },
               "crewGrouping": {
                 "type": "string",
                 "enum": [
@@ -110142,6 +110160,15 @@
           "showCrewModelNames": {
             "type": "boolean"
           },
+          "crewLabels": {
+            "type": "string",
+            "enum": [
+              "model",
+              "key",
+              "short",
+              "off"
+            ]
+          },
           "crewGrouping": {
             "type": "string",
             "enum": [
@@ -112040,7 +112067,7 @@
         "prefixItems": [
           {
             "minItems": 1,
-            "maxItems": 11,
+            "maxItems": 12,
             "type": "array",
             "items": {
               "type": "string",
@@ -112050,6 +112077,7 @@
                 "window-wash",
                 "window-size",
                 "crew-model-names",
+                "crew-labels",
                 "ambient-music",
                 "notifications",
                 "cost-limit",
@@ -112780,6 +112808,15 @@
               },
               "showCrewModelNames": {
                 "type": "boolean"
+              },
+              "crewLabels": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "key",
+                  "short",
+                  "off"
+                ]
               },
               "crewGrouping": {
                 "type": "string",
@@ -133234,6 +133271,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -133921,6 +133959,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -134848,6 +134887,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -167074,6 +167114,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -167761,6 +167802,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -168548,6 +168590,7 @@
                       "window-wash",
                       "window-size",
                       "crew-model-names",
+                      "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
                       "ambient-music",
@@ -168904,6 +168947,15 @@
               },
               "showCrewModelNames": {
                 "type": "boolean"
+              },
+              "crewLabels": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "key",
+                  "short",
+                  "off"
+                ]
               },
               "crewGrouping": {
                 "type": "string",

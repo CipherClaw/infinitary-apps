@@ -479,6 +479,14 @@ An older build refuses the profile on its migration history ("Before services st
 Grouping the crew animation by project (`docs/crew-orbits.md`, "Grouping by project") is the `crew-grouping` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and groups by computer.
 The appearance it hands a view carries `crewGrouping` only for a view whose hello lists the `crew-grouping` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## What crew labels show
+
+What crew labels show (`docs/crew-orbits.md`, "Crew labels") is the `crew-labels` settings row, written only while it is Task key or Short title; Model and Off stay the look's `showCrewModelNames`, true or false, which every older build reads.
+So a profile with nothing chosen needs no migration and reads Model, one whose switch was off reads Off, and an older build ignores the row and shows model names for a key or short title.
+`showCrewModelNames` false is Off whatever the row says (`crewLabelsOf`), so an older build that turns the switch off is obeyed, and the next save removes the row.
+A computer showing another's first mate keeps the same choice beside its own look in `crew-labels.json` (`docs/view.md`), since an older version reads `appearance.json` strictly.
+The appearance it hands a view carries `crewLabels` only for a view whose hello lists the `crew-labels` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## The card list view
 
 The card list view (`docs/renderer.md`, "The list view") is the `card-view` settings row, written only while it is `list`, so a profile with nothing chosen needs no migration and an older build ignores the row and shows the stack.
