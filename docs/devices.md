@@ -1230,7 +1230,7 @@ At its first start on a version that takes work over, before the record opens, t
 3. The hand-over above runs as an arrive's does, steps 2 to 7, with the conversations reopening on the first mate as it starts.
 4. The service's grant and background start go aside (`finishHandOver`), the record's kept copies go, and Activity says once that this computer's work joined the first mate (`work-joined.json`).
 
-Every step is noted in `work-joining.json` before it is made, in the same journal a move's hand-over keeps.
+Every step is noted before it is made, in the same journal a move's hand-over keeps: `work-joining.json` holds the join itself, and each step adds one line to `work-joining-steps.jsonl`, so a join of thousands of tasks, over a hundred thousand steps, never rewrites the steps before it; a line the app ended part way through names a step never taken.
 A step that fails takes every noted step back, starts the service again, and keeps the version that failed in `work-join-failed.json`: Settings → Devices marks the service's row with a line saying its work could not join and keeps running as before (`DeviceView.joinFailed`), and the next start tries again only on a later version.
 A start cut short part way takes the noted steps back at the next start, before anything else, and then holds until a later version as a failure does; a join cut short after its hand-over finished only stops a service its background started again meanwhile, sets the service's start aside and lets the kept copies go.
 A step the undo cannot take back yet stays noted, and the record does not open over it: the app says the first mate could not start, and the next start tries that step again; the failure is kept only once every step is back.

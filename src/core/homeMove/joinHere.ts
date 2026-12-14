@@ -12,6 +12,7 @@ import { finishHandOver, handedOverDir, handOverWork, madeSinceOf } from "./hand
 import {
   HandOverJournal,
   type HandOverStep,
+  handOverStepLog,
   handOverStepSchema,
   undoHandOver,
 } from "./handOverJournal";
@@ -23,14 +24,21 @@ import { MOVED_AWAY_DIR } from "./record";
  * beside the first mate"): at its start, before its record opens, it stops
  * that service as a hand-over does and takes its work over with the move's
  * own hand-over (`handOverWork`), so the computer is one device with one set
- * of sign-ins and one pool of tasks. Every change is noted first in
- * `work-joining.json`, the record's database and device files included,
- * which no move's undo puts back here, so a failure, or a start after one
- * that ended part way, takes all of it back and starts the service again.
+ * of sign-ins and one pool of tasks. Every change is noted first in the
+ * join's journal (`work-joining.json` and its step log), the record's
+ * database and device files included, which no move's undo puts back here,
+ * so a failure, or a start after one that ended part way, takes all of it
+ * back and starts the service again.
  */
 
 /** The join's journal while it runs, in the first mate's data folder. */
 export const JOINING_FILE = "work-joining.json";
+/**
+ * The journal's steps as they are taken, one line each (`handOverStepLog`):
+ * a join of thousands of tasks notes over a hundred thousand steps, and
+ * rewriting them whole for each would hold the start for hours.
+ */
+export const JOINING_STEPS_FILE = "work-joining-steps.jsonl";
 /** A join that failed and was taken back, by the version that tried it: a later version tries again. */
 export const JOIN_FAILED_FILE = "work-join-failed.json";
 /** A join that finished, until Activity said so once. */
@@ -73,7 +81,8 @@ const joiningSchema = z.object({
   paused: z.boolean(),
   /** The hand-over and the record's changes are all done: what is left only sets the service's start aside. */
   finished: z.boolean().optional(),
-  steps: z.array(handOverStepSchema),
+  /** Steps an undo could not take back, kept here once the step log goes. */
+  steps: z.array(handOverStepSchema).default([]),
 });
 type Joining = z.infer<typeof joiningSchema>;
 
@@ -92,6 +101,20 @@ function readWith<T>(schema: z.ZodType<T>, path: string): T | null {
 
 function keep(path: string, value: unknown): void {
   writePrivate(path, `${JSON.stringify(value)}\n`);
+}
+
+/** The join's journal: its own fields, then the steps it kept, then those its step log noted since. */
+function readJoining(homeData: string): Joining | null {
+  const joining = readWith(joiningSchema, join(homeData, JOINING_FILE));
+  const logged = handOverStepLog.read(join(homeData, JOINING_STEPS_FILE));
+  if (!joining || !logged) return null;
+  return { ...joining, steps: [...joining.steps, ...logged] };
+}
+
+/** Removes the join's journal: its step log first, so a stop between leaves a journal that reads whole. */
+function removeJoining(homeData: string): void {
+  rmSync(join(homeData, JOINING_STEPS_FILE), { force: true });
+  rmSync(join(homeData, JOINING_FILE), { force: true });
 }
 
 /** What the service's background start can do from the first mate's start. */
@@ -214,7 +237,10 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
   const workDir = join(homeData, "work");
   const now = options.now ?? Date.now;
   const joining: Joining = { id: `joined-${now()}`, deviceId, paused: false, steps: [] };
-  const save = () => keep(joiningFile, joining);
+  const stepsFile = join(homeData, JOINING_STEPS_FILE);
+  // A step log no journal names is left from a join already settled.
+  rmSync(stepsFile, { force: true });
+  const save = () => keep(joiningFile, { ...joining, steps: [] });
   save();
   let release: (() => void) | null = null;
   try {
@@ -228,7 +254,10 @@ export async function joinWorkHere(options: JoinWorkOptions): Promise<JoinOutcom
     if (!release) throw new Error("the work service beside the first mate did not stop in time");
     const journal = new HandOverJournal(
       joining.steps,
-      save,
+      {
+        append: (step) => handOverStepLog.append(stepsFile, step),
+        replace: (steps) => handOverStepLog.replace(stepsFile, steps),
+      },
       madeSinceOf(homeData, joining.id),
       options.beforeStep,
     );
@@ -293,7 +322,7 @@ function finishJoin(options: JoinWorkOptions, joining: Joining): void {
     });
   removeKept(homeData, joining.id);
   rmSync(join(homeData, JOIN_FAILED_FILE), { force: true });
-  rmSync(join(homeData, JOINING_FILE), { force: true });
+  removeJoining(homeData);
 }
 
 /** Takes the join's steps back, starts the service again and keeps the failure for this version. */
@@ -309,6 +338,7 @@ async function takeBack(
   const left = undoHandOver(joining.steps, madeSinceOf(homeData, joining.id), log);
   if (left.length) {
     keep(joiningFile, { ...joining, steps: left });
+    rmSync(join(homeData, JOINING_STEPS_FILE), { force: true });
     // i18n-exempt: a line of the log, never shown
     log(`could not take back ${left.length} step(s) of joining this computer's work`);
     return "held";
@@ -321,7 +351,7 @@ async function takeBack(
   });
   // What was made again meanwhile stays aside.
   removeKept(homeData, joining.id);
-  rmSync(joiningFile, { force: true });
+  removeJoining(homeData);
   release();
   if (joining.paused && options.service)
     await options.service.resume().catch((error: unknown) => {
@@ -351,10 +381,9 @@ function removeKept(homeData: string, id: string): void {
  */
 async function settleCutShort(options: JoinWorkOptions): Promise<JoinOutcome | "taken-back"> {
   const { homeData } = options;
-  const joiningFile = join(homeData, JOINING_FILE);
-  const joining = readWith(joiningSchema, joiningFile);
+  const joining = readJoining(homeData);
   if (!joining) {
-    rmSync(joiningFile, { force: true });
+    removeJoining(homeData);
     return "taken-back";
   }
   const workDir = join(homeData, "work");

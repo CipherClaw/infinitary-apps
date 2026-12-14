@@ -24,6 +24,7 @@ import { AccountVault } from "../pi/accountVault";
 import {
   JOIN_FAILED_FILE,
   JOINING_FILE,
+  JOINING_STEPS_FILE,
   JoinCutShort,
   type JoinWorkOptions,
   joinedToTell,
@@ -219,6 +220,59 @@ describe("a first mate joining the work service beside it at its start", () => {
       expect(service.asked.at(-1)).toBe("resume");
       expect(filesOf(at.root)).toEqual(before);
       expect(existsSync(join(at.homeData, JOIN_FAILED_FILE))).toBe(true);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "notes each step as one more line of its step log, never rewriting the steps before it",
+    async () => {
+      // On a real computer a move left beside its own service, the join took over 10,000 tasks in
+      // over 100,000 steps; a journal rewritten whole for each step held the start for hours.
+      const at = await world();
+      const sizes = new Set<number>();
+      const lines: [number, number][] = [];
+      expect(
+        await join_(at, {
+          beforeStep: (index) => {
+            sizes.add(statSync(join(at.homeData, JOINING_FILE)).size);
+            const log = join(at.homeData, JOINING_STEPS_FILE);
+            const text = existsSync(log) ? readFileSync(log, "utf8") : "";
+            lines.push([index, text.split("\n").length - 1]);
+          },
+        }),
+      ).toBe("joined");
+      expect(lines.length).toBeGreaterThan(10);
+      expect(lines.filter(([index, count]) => index !== count)).toEqual([]);
+      expect(sizes.size).toBe(1);
+      expect(existsSync(join(at.homeData, JOINING_STEPS_FILE))).toBe(false);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "takes a join back whole at the next start when the app ended part way through noting a step",
+    async () => {
+      const at = await world();
+      withBackground(at.workDir);
+      const before = filesOf(at.root);
+      const cut = new JoinCutShort("ended here");
+      await expect(
+        join_(at, {
+          service: serviceManager(),
+          beforeStep: (index) => {
+            if (index === 12) throw cut;
+          },
+        }),
+      ).rejects.toBe(cut);
+      // The step being noted when the app ended: half a line, its change never made.
+      const log = join(at.homeData, JOINING_STEPS_FILE);
+      writeFileSync(log, `${readFileSync(log, "utf8")}{"kind":"rename","from":"/`);
+
+      const service = serviceManager();
+      expect(await join_(at, { service })).toBe("failed");
+      expect(service.asked.at(-1)).toBe("resume");
+      expect(filesOf(at.root)).toEqual(before);
     },
     TIMEOUT_MS,
   );

@@ -1,4 +1,5 @@
 import {
+  appendFileSync,
   constants,
   copyFileSync,
   cpSync,
@@ -51,10 +52,19 @@ export type HandOverStep = z.infer<typeof handOverStepSchema>;
  * undo finds either done or not yet done, and takes back only what is there.
  * `beforeStep` lets a test stop the hand-over at any step.
  */
+/**
+ * Where a journal keeps its steps: rewritten whole on each step, or a step
+ * log that adds one line per step, which a hand-over of thousands of tasks
+ * needs, since a whole rewrite grows with every step before it.
+ */
+export type HandOverSave =
+  | ((steps: readonly HandOverStep[]) => void)
+  | { append: (step: HandOverStep) => void; replace: (steps: readonly HandOverStep[]) => void };
+
 export class HandOverJournal {
   constructor(
     readonly steps: HandOverStep[],
-    private readonly save: (steps: readonly HandOverStep[]) => void,
+    private readonly save: HandOverSave,
     /** Where an undo keeps what was made again at a path it puts back (`undoHandOver`). */
     private readonly aside: string,
     private readonly beforeStep?: (index: number, step: HandOverStep) => void,
@@ -63,7 +73,8 @@ export class HandOverJournal {
   private note(step: HandOverStep): void {
     this.beforeStep?.(this.steps.length, step);
     this.steps.push(step);
-    this.save(this.steps);
+    if (typeof this.save === "function") this.save(this.steps);
+    else this.save.append(step);
   }
 
   /** Where the next step will be noted, for `undoSince`. */
@@ -75,7 +86,8 @@ export class HandOverJournal {
   undoSince(mark: number, log: (line: string) => void): void {
     const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark);
     this.steps.splice(mark, this.steps.length - mark, ...left);
-    this.save(this.steps);
+    if (typeof this.save === "function") this.save(this.steps);
+    else this.save.replace(this.steps);
   }
 
   /** Moves `from` to `to`, making `to`'s folder; refuses a `to` already there, so nothing is written over. */
@@ -204,4 +216,42 @@ export function undoHandOver(
     }
   }
   return left;
+}
+
+/**
+ * A journal's steps as one JSON line each (`HandOverSave`). A step is
+ * appended before its change is made, so a last line a crash cut short names
+ * a change never made, and reading drops it; any other unreadable line makes
+ * the whole log unreadable (null).
+ */
+export const handOverStepLog = {
+  append(path: string, step: HandOverStep): void {
+    appendFileSync(path, `${JSON.stringify(step)}\n`, { mode: 0o600 });
+  },
+  replace(path: string, steps: readonly HandOverStep[]): void {
+    const temp = `${path}.tmp`;
+    writeFileSync(temp, steps.map((step) => `${JSON.stringify(step)}\n`).join(""), { mode: 0o600 });
+    renameSync(temp, path);
+  },
+  read(path: string): HandOverStep[] | null {
+    if (!existsSync(path)) return [];
+    const lines = readFileSync(path, "utf8").split("\n");
+    // What follows the last newline: nothing, or an append a crash cut short.
+    lines.pop();
+    const steps: HandOverStep[] = [];
+    for (const line of lines) {
+      const step = handOverStepSchema.safeParse(safeJson(line));
+      if (!step.success) return null;
+      steps.push(step.data);
+    }
+    return steps;
+  },
+};
+
+function safeJson(line: string): unknown {
+  try {
+    return JSON.parse(line);
+  } catch {
+    return undefined;
+  }
 }
