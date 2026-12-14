@@ -486,6 +486,10 @@ class CardsMediaJourney : Journey() {
         val high = bounds.top + bounds.height() / 4
         if (direction == Direction.DOWN) device.swipe(x, low, x, high, SCROLL_STEPS) else device.swipe(x, high, x, low, SCROLL_STEPS)
         device.waitForIdle()
+        // A swipe that moved nothing sends no accessibility event, so waitForIdle returns at the lift, while the row's pager
+        // still settles the swipe's leftover fling (34 to 51 ms measured): a press in that window goes to the pager, which
+        // drags it along its own axis and leaves the card where it was. The next swipe starts after that settle.
+        SystemClock.sleep(SETTLE_MS)
         return shownWords(shownColumn() ?: return false) != before
     }
 
@@ -601,6 +605,8 @@ class CardsMediaJourney : Journey() {
         const val TAP_GAP_MS = 100L
         const val FLING_STEPS = 8
         const val SCROLL_STEPS = 60
+        /** About four times the row pager's longest measured settle after a vertical swipe's lift. */
+        const val SETTLE_MS = 200L
         const val MOST_SCROLLS = 16
         const val INK_GAP = 0.5
 
