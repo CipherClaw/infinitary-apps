@@ -182,7 +182,7 @@ An outside contributor's pull request that reaches Windows-relevant files builds
 ### Named journeys
 
 A request may name the journeys it runs (`journeys`): the file names under `tests/windows` without `.spec.ts`, such as `installed-windows`, separated by spaces or commas.
-An empty `journeys` runs every journey the check job runs, as a batch and a release always do, since neither passes it; the update check's journey runs in its own job and is not one of them.
+An empty `journeys` runs every journey the check job runs, as a batch and a release always do, since neither passes it; the update check's journeys, `windows-update` and `windows-work-copy`, run in its own job and are not among them, and a request naming either fails before anything is built, as one the check job does not run.
 `build` reads the names first (`scripts/windows-journeys.ts`), and a name that is no journey fails the run before anything is built.
 `check` then runs a job for each named journey, and each job only its journey's steps; `tests/windows-journeys.test.ts` holds every journey file to a step guarded that way.
 Such a run is a diagnostic, never a change's proof: the batch's own run of the whole check is.
