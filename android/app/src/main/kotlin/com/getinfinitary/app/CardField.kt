@@ -164,6 +164,7 @@ internal fun CardField(
     room: Dp = Dp.Infinity,
     above: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     val palette = LocalPalette.current
     val open = refusal == null
@@ -171,7 +172,7 @@ internal fun CardField(
     val hides = focused && WindowInsets.isImeVisible
     // A field that leaves with its side tells no focus change of its own.
     DisposableEffect(Unit) { onDispose { onFocus(false) } }
-    Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3)) {
+    Column(modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3)) {
         above?.invoke()
         if (photos.isNotEmpty()) {
             PhotoChips(photos, "reply-photo-chip", onRemovePhoto)
