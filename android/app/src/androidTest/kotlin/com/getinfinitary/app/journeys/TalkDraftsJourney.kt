@@ -222,7 +222,17 @@ class TalkDraftsJourney : Journey() {
 
     private fun textOf(selector: BySelector, timeout: Long = WAIT_MS): String? = runCatching { waitFor(selector, timeout)?.text }.getOrNull()
 
-    private fun photosOff(): Boolean = waitFor(By.res("photos-button"), 1_000)?.isEnabled != true
+    /**
+     * Photos are off when no photos button shows within a second, or the first one read is off. The message box draws
+     * again as the phone reads a new home, and a button found in uiautomator's copy of the screen can have left the
+     * screen before its state is read (StaleObjectException, which `waitUntil` catches); a button gone that way offers
+     * nothing, so the read looks again until a button on the screen answers or the second ends.
+     */
+    private fun photosOff(): Boolean {
+        var on = false
+        waitUntil(1_000) { device.findObject(By.res("photos-button"))?.isEnabled?.also { on = it } != null }
+        return !on
+    }
 
     /** Waits until the reach line says Out of reach, which the phone says only after its grace. */
     /**
