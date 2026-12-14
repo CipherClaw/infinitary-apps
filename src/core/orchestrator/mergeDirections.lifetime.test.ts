@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { EMPTY_BATCH_RECORD } from "@shared/batches";
-import type { DecisionState } from "@shared/decisions";
+import type { DecisionOutcome, DecisionState } from "@shared/decisions";
 import type { MergeReview } from "@shared/mergeReview";
 import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
@@ -12,6 +12,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { combine } from "../batches/combine";
 import { combined, toldRebuild } from "../batches/line";
 import { homeCopiesOf } from "../computers/computers";
+import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
@@ -73,6 +74,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     const called = deferred<void>();
     const answer = deferred<void>();
     let choice = "merge:d:d-meter";
+    let outcome: DecisionOutcome = "answered";
     let delayed = false;
     const owner = new MergeDirections(
       { ...h, copiesOf: () => homeCopiesOf(h.tasks, h.realWorkspace!) },
@@ -83,13 +85,21 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
         models: {
           allowsUse: () => true,
           switchMark: () => 0,
-          decide: async (_caller, state) => {
+          decide: async (_caller, state, questions) => {
             states.push(state);
             if (delayed) {
               called.resolve();
               await answer.promise;
             }
-            return { merge: { value: choice, outcome: "answered", version: "merge1" } };
+            const serving = nativeServing(questions, "meter-model");
+            if (outcome === "failed") return serving.fail("provider").answers;
+            return {
+              merge: {
+                value: outcome === "abstained" ? "unsure" : choice,
+                outcome,
+                version: serving.versions.merge!,
+              },
+            };
           },
         },
       },
@@ -230,14 +240,12 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     });
     expect(again?.choice).toBe("merge:d:d-meter");
     const beforeRepeat = states.length;
-    expect((await owner.offer(record(), undefined, card))?.row).toBe(again!.row);
-    expect(states).toHaveLength(beforeRepeat);
+    expect.soft((await owner.offer(record(), undefined, card))?.row).toBe(again?.row);
+    expect.soft(states).toHaveLength(beforeRepeat);
     delayed = true;
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    const pending = owner.offer(record(), undefined, {
-      title: "Meter reading",
-      body: "<p>Also changes the displayed units.</p>",
-    });
+    const revised = { title: "Meter reading", body: "<p>Also changes the displayed units.</p>" };
+    const pending = owner.offer(record(), undefined, revised);
     await called.promise;
     await vi.advanceTimersByTimeAsync(19_999);
     expect(owner.current(record())).toBe("checking");
@@ -249,6 +257,25 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
     answer.resolve();
     await vi.advanceTimersByTimeAsync(0);
     expect(owner.current(record())).toEqual(expired);
+    vi.useRealTimers();
+    delayed = false;
+    const afterTimeout = states.length;
+    const recovered = await owner.offer(record(), undefined, revised);
+    expect.soft(states).toHaveLength(afterTimeout + 1);
+    expect.soft(recovered?.choice).toBe("merge:d:d-meter");
+
+    outcome = "failed";
+    const failure = await owner.offer(record(), undefined, card);
+    expect(failure?.choice).toBe("unsure");
+    const afterFailure = states.length;
+    outcome = "abstained";
+    const abstention = await owner.offer(record(), undefined, card);
+    expect.soft(states).toHaveLength(afterFailure + 1);
+    expect.soft(abstention?.row).not.toBe(failure?.row);
+    expect.soft(abstention?.choice).toBe("unsure");
+    outcome = "answered";
+    expect.soft(await owner.offer(record(), undefined, card)).toEqual(abstention);
+    expect.soft(states).toHaveLength(afterFailure + 1);
   } finally {
     vi.useRealTimers();
     repo.dispose();

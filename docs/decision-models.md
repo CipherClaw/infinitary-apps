@@ -224,6 +224,7 @@ The listed uses are:
 - `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, the task’s recorded origin, care and review at the offered version, the person’s words and the applicable standing directions.
   For an instructed batch rebuild the app measures the offered commit from the batch or practice version it was rebuilt on, excluding other members’ work; an ordinary change is measured against its merge destination.
   Showing the same version with unchanged card words and facts reuses the recorded answer without another model call or Activity line.
+  An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
   Changing the words or facts asks again; a kept approval waits without sending until that check finishes.
   Activity records each new answer with the offered version and any direction it names.
   A contributor’s fork review stays with the maintainer and asks no merge question.

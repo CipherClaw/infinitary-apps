@@ -122,6 +122,7 @@ export async function readMergeQuestion(
   ).merge;
   return {
     choice: mergeChoice(answer, input.directions),
+    outcome: answer?.outcome ?? "failed",
     version: answer?.version ?? MERGE_QUESTION_VERSION,
     model: answer?.source,
   };

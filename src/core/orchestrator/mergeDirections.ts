@@ -159,7 +159,8 @@ export class MergeDirections {
     const controller = new AbortController();
     const reusable = (stateSha: string) =>
       previous?.head === t.head &&
-      previous.version === MERGE_QUESTION_VERSION &&
+      (previous.outcome === "answered" || previous.outcome === "abstained") &&
+      previous.version.replace(/-[a-f0-9]{12}$/, "") === MERGE_QUESTION_VERSION &&
       previous.contextSha === contextSha &&
       previous.stateSha === stateSha
         ? previous
@@ -167,13 +168,16 @@ export class MergeDirections {
     let stateSha = sha([t.head, contextSha, offeredCard]);
     const fallback = {
       choice: "unsure" as const,
+      outcome: "failed" as const,
       version: MERGE_QUESTION_VERSION,
       model: undefined,
     };
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const read = async () => {
-        if (!facts.directions.length) return { ...fallback, choice: "none" as const };
+        // With no applicable directions the host knows the answer, without a model call.
+        if (!facts.directions.length)
+          return { ...fallback, choice: "none" as const, outcome: "answered" as const };
         // A different repository or review base must not borrow the task checkout's files.
         if (t.repo !== record.repoId || (t.pull && !t.pull.base && t.pull.branch !== record.branch))
           return fallback;
@@ -238,6 +242,7 @@ export class MergeDirections {
           stateSha,
           contextSha,
           choice: result.choice,
+          outcome: result.outcome,
           ...(direction
             ? {
                 direction: {

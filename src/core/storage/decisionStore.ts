@@ -1,5 +1,9 @@
 import type { QuotaBudget } from "@shared/budget";
-import { type DecisionAnswer, decisionAnswerSchema } from "@shared/decisions";
+import {
+  type DecisionAnswer,
+  decisionAnswerSchema,
+  decisionOutcomeSchema,
+} from "@shared/decisions";
 import type { CandidateOutcome, CrewDecidedBy, ReviewerOutcomeKind } from "@shared/modelChoice";
 import type { Slot } from "@shared/modelSlots";
 import type { SpendBand } from "@shared/quotaSignals";
@@ -37,6 +41,7 @@ import { prepared } from "./statements";
 export type DecisionKind = "routing" | "account" | "sort" | "correction" | "merge";
 
 const mergeReceiptSchema = z.object({
+  outcome: decisionOutcomeSchema.optional(),
   head: z.string(),
   version: z.string(),
   stateSha: z.string(),
