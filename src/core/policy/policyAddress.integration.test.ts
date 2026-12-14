@@ -362,6 +362,7 @@ async function workCommand(args: readonly string[], dataDir: string, policyDir: 
     },
     launcher: { executable: process.execPath, args: [] },
     serviceManager: null,
+    homeDir: scratchDir("infinitary-policy-work-user-"),
     backgroundEnv: {},
     env: { INFINITARY_MANAGED_POLICY_DIR: policyDir },
     stdin: new PassThrough(),

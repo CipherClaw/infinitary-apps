@@ -324,6 +324,7 @@ A working copy's `current` link is a folder junction, which needs no administrat
 A Windows PC that runs work for another computer takes no update yet, and its window there installs none (`docs/windows.md`); the home sends it no copy and asks it for no update; its Devices row says to install the newer Infinitary on that PC (`installedThere`, `src/shared/devices.ts`).
 
 A development run may stand in its own service manager with `INFINITARY_LAUNCHCTL` on a Mac, `INFINITARY_SYSTEMCTL` on Linux or `INFINITARY_SCHTASKS` on Windows, and carries its stand-ins (`INFINITARY_HELPER_DATA_DIR`, `INFINITARY_FOLDER_SPELLING`, `INFINITARY_DEVICE_NAME`, `INFINITARY_LAUNCHCTL`, `INFINITARY_SYSTEMCTL`, `INFINITARY_SCHTASKS`, `INFINITARY_CLAUDE_CLI`, `INFINITARY_SYSTEM_GIT`, `PI_OFFLINE`) into the agent; one whose data a test isolated with `INFINITARY_HELPER_DATA_DIR` and no stand-in sets up nothing in the background, so no test ever loads an agent.
+The work mode's caller names this user's home folder (`CliContext.homeDir`, `src/core/helper/cli.ts`), and the agent's file goes under it, so a unit test that runs the command against a stand-in service manager writes that file into a scratch folder, never the real account's `~/Library/LaunchAgents`.
 
 ### Under the other name
 
