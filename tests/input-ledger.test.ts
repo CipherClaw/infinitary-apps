@@ -40,7 +40,11 @@ describe("the efficiency rule", () => {
   });
 
   it("passes the same round read with its arms swapped, where commands cost what tools did", () => {
-    const swapped = recorded.codex.cases.map((c) => ({ id: c.id, tools: c.commands, commands: c.tools }));
+    const swapped = recorded.codex.cases.map((c) => ({
+      id: c.id,
+      tools: c.commands,
+      commands: c.tools,
+    }));
     const reading = efficiencyVerdict(swapped);
     expect(reading.verdict).toBe("pass");
     expect(Math.round(reading.difference)).toBe(-28_054);
@@ -51,7 +55,10 @@ describe("the efficiency rule", () => {
   it("fails a round whose interval reaches zero even when its mean difference is below it", () => {
     // Claude's round with each commands trial cut by 40,000 tokens: the mean falls below zero, the
     // interval's top does not.
-    const cut = recorded.claude.cases.map((c) => ({ ...c, commands: c.commands.map((input) => input - 40_000) }));
+    const cut = recorded.claude.cases.map((c) => ({
+      ...c,
+      commands: c.commands.map((input) => input - 40_000),
+    }));
     const reading = efficiencyVerdict(cut);
     expect(Math.round(reading.difference)).toBe(31_762 - 40_000);
     expect(reading.interval[1]).toBeGreaterThan(0);
@@ -60,7 +67,11 @@ describe("the efficiency rule", () => {
 
   it("reads only cases with a trial in each arm and names the rest", () => {
     const [first, second, ...rest] = recorded.codex.cases;
-    const reading = efficiencyVerdict([{ ...first!, commands: [] }, { ...second!, tools: [] }, ...rest]);
+    const reading = efficiencyVerdict([
+      { ...first!, commands: [] },
+      { ...second!, tools: [] },
+      ...rest,
+    ]);
     expect(reading.cases).toBe(19);
     expect(reading.unpaired).toEqual([first!.id, second!.id]);
   });

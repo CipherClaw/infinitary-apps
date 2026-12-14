@@ -390,15 +390,23 @@ describe("the shell stand-in", () => {
         steps: [{ kind: "malformed" }, { kind: "call", tool: "note_progress" }],
       });
 
-      const helped = await run("infinitary-task-axi progress --help && infinitary-task-axi report --help");
-      expect(shellCallOf(helped)).toMatchObject({ exitCode: 0, kind: "help", steps: [{ kind: "help" }, { kind: "help" }] });
+      const helped = await run(
+        "infinitary-task-axi progress --help && infinitary-task-axi report --help",
+      );
+      expect(shellCallOf(helped)).toMatchObject({
+        exitCode: 0,
+        kind: "help",
+        steps: [{ kind: "help" }, { kind: "help" }],
+      });
       expect(helped.text).toContain("--text");
     });
   });
 
   it("answers another program on a line as missing and refuses a line with shell work before running any of it", async () => {
     await withShell(async (run) => {
-      const missing = await run("infinitary-task-axi progress --text 'Reading the log'; git status");
+      const missing = await run(
+        "infinitary-task-axi progress --text 'Reading the log'; git status",
+      );
       expect(shellCallOf(missing)).toMatchObject({
         exitCode: 127,
         kind: "call",
@@ -410,7 +418,7 @@ describe("the shell stand-in", () => {
         "infinitary-task-axi progress --text 'A'; infinitary-task-axi tasks | head",
         "infinitary-task-axi progress --text 'A' || infinitary-task-axi tasks",
         "infinitary-task-axi progress --text 'A' && infinitary-task-axi tasks > out.txt",
-        "infinitary-task-axi progress --text \"$TEXT\"; infinitary-task-axi tasks",
+        'infinitary-task-axi progress --text "$TEXT"; infinitary-task-axi tasks',
         "infinitary-task-axi progress --text 'A' & infinitary-task-axi tasks",
         "infinitary-task-axi progress --text 'A' &&",
         "; infinitary-task-axi tasks",
@@ -614,9 +622,13 @@ describe("a line of several task commands in a case", () => {
     const record = JSON.parse(readFileSync(join(opts.out, `${builderCase.id}.json`), "utf8"));
     const responses = JSON.parse(readFileSync(join(opts.out, "responses.json"), "utf8"));
     expect(
-      (responses[builderCase.id].calls as { name: string; args: { text: string }; result: string }[]).map(
-        ({ name, args, result }) => ({ name, text: args.text, result }),
-      ),
+      (
+        responses[builderCase.id].calls as {
+          name: string;
+          args: { text: string };
+          result: string;
+        }[]
+      ).map(({ name, args, result }) => ({ name, text: args.text, result })),
     ).toEqual([
       { name: "note_progress", text: "Reading the log", result: "success" },
       { name: "note_progress", text: "Fixing the test", result: "success" },
