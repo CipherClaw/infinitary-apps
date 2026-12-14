@@ -4170,6 +4170,10 @@
     <string name="planStepAsksAfter">Hỏi bạn sau khi %1$s</string>
     <string name="planStepAsksAfterAll">Hỏi bạn sau tất cả các mục sau:</string>
     <string name="planStepAsksAtApproval">Hỏi bạn khi bạn phê duyệt kế hoạch này</string>
+    <string name="planStepAtApproval">Hỏi bạn sau khi bạn phê duyệt</string>
+    <string name="planStepAtApprovalAfterWork">Hỏi bạn sau khi bạn phê duyệt và việc nó chờ đã xong</string>
+    <string name="planStepCardUpNow">Thẻ riêng của nó đang hiển thị</string>
+    <string name="planStepCommand">Lệnh mà nó chạy</string>
     <string name="planStepYou">Bạn</string>
     <string name="policyAsksFirst">Hỏi trước</string>
     <string name="policyCareBound">Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho các pull request.</string>

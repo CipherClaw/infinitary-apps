@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "Asks you after %1$@";
 "planStepAsksAfterAll" = "Asks you after all of these:";
 "planStepAsksAtApproval" = "Asks you when you approve this plan";
+"planStepAtApproval" = "Asks you once you approve";
+"planStepAtApprovalAfterWork" = "Asks you once you approve and the work it waits on is done";
+"planStepCardUpNow" = "Its own card is up now";
+"planStepCommand" = "The command it runs";
 "planStepYou" = "You";
 "policyAsksFirst" = "Asks first";
 "policyCareBound" = "Local merge uses Default rigor; Careful remains requested for pull requests.";

@@ -4462,6 +4462,10 @@
     <string name="planStepAsksAfter">Vous sollicite quand %1$s</string>
     <string name="planStepAsksAfterAll">Vous sollicite quand tout ceci est fait :</string>
     <string name="planStepAsksAtApproval">Vous sollicite quand vous approuvez ce plan</string>
+    <string name="planStepAtApproval">Vous sollicite dès que vous approuvez</string>
+    <string name="planStepAtApprovalAfterWork">Vous sollicite dès que vous approuvez et que le travail qu’il attend est terminé</string>
+    <string name="planStepCardUpNow">Sa propre carte est affichée</string>
+    <string name="planStepCommand">La commande qu’il exécute</string>
     <string name="planStepYou">Vous</string>
     <string name="policyAsksFirst">Demande d’abord</string>
     <string name="policyCareBound">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>

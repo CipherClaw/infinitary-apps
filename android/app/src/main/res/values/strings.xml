@@ -4316,6 +4316,10 @@
     <string name="planStepAsksAfter">Asks you after %1$s</string>
     <string name="planStepAsksAfterAll">Asks you after all of these:</string>
     <string name="planStepAsksAtApproval">Asks you when you approve this plan</string>
+    <string name="planStepAtApproval">Asks you once you approve</string>
+    <string name="planStepAtApprovalAfterWork">Asks you once you approve and the work it waits on is done</string>
+    <string name="planStepCardUpNow">Its own card is up now</string>
+    <string name="planStepCommand">The command it runs</string>
     <string name="planStepYou">You</string>
     <string name="policyAsksFirst">Asks first</string>
     <string name="policyCareBound">Local merge uses Default rigor; Careful remains requested for pull requests.</string>

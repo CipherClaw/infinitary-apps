@@ -48,6 +48,8 @@ export const placedCardSchema = z.object({
   interim: z.boolean().optional(),
   riskDeclaration: riskDeclarationSchema.optional(),
   requiredActions: requiredActionsSchema.optional(),
+  /** Its steps filed at once rather than at an approval (`card-steps-now.md`); an older home drops them. */
+  stepsNow: z.array(z.string()).optional(),
   /** A plan card's parts (`plan-parts.md`); an older home drops them. */
   planParts: planPartsSchema.optional(),
   asking: z.boolean().optional(),

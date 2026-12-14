@@ -523,24 +523,39 @@ function rowItem(row: ChartRow, track: string): string {
  * A plan card's body as the host shows it (INF-7986's plan): the author's
  * words and questions, then when each part and step starts, then on a card
  * that merges nothing the steps only the captain can do, then the author's
- * folded sections. A card that declares no parts keeps its body as written,
- * unless one of its steps carries a `when`, a `waits_for` or a tag wait: then
- * the host draws the steps itself, so the captain reads each condition and
- * wait before approving, in the words the chart's step row uses.
+ * folded sections. A card that declares no parts draws its steps the same
+ * way when it keeps them for the plan's approval (`answer`), when one is
+ * filed now (`stepsNow`), or when one carries a `when`, a `waits_for` or a
+ * tag wait, so the captain reads under the body when each asks them, in the
+ * words the chart's step row uses (INF-13003, finding 3: a step kept for
+ * approval drew only its title at the top, and the captain asked where its
+ * command was). Any other card that declares no parts keeps its body as
+ * written.
  */
 export function planCardBody(
   options: Pick<CrewSupervisorOptions, "tasks" | "repos">,
   planId: string,
-  input: { body: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
+  input: {
+    body: string;
+    planParts?: PlanPart[];
+    requiredActions?: RequiredAction[];
+    stepsNow?: readonly string[];
+  },
   merges: boolean,
+  answer = false,
 ): string {
   const declared = input.requiredActions ?? [];
+  const when = { now: new Set(input.stepsNow ?? []), kept: answer };
   if (!input.planParts?.length)
-    return merges || !declared.some((step) => step.when || step.waits_for || step.moment)
+    return merges ||
+      !declared.length ||
+      (!answer &&
+        !when.now.size &&
+        !declared.some((step) => step.when || step.waits_for || step.moment))
       ? input.body
-      : placePlanStrips(input.body, planStepsPanel(declared, input.body, true));
+      : placePlanStrips(input.body, planStepsPanel(declared, input.body, true, when));
   const parts = planPartsStrip(options, planId, input);
-  const steps = merges ? "" : planStepsPanel(declared, input.body);
+  const steps = merges ? "" : planStepsPanel(declared, input.body, false, when);
   return placePlanStrips(input.body, `${parts}${steps}`);
 }
 
@@ -577,19 +592,37 @@ export function placePlanStrips(body: string, strips: string): string {
  * their own lead for a body holding this one (`data-inf-plan-steps`). A
  * step's `when` reads in the words of the body's options it names. With
  * `events`, on a card with no parts and so no chart, a step's outside event
- * (`waits_for`) and tag wait read here as its chart row would read them.
+ * (`waits_for`) and tag wait read here as its chart row would read them, and
+ * a step kept for the plan's approval (`kept`) says when it asks. A step
+ * filed now (`now`) says its own card is up. A step that runs in the
+ * captain's terminal shows its command under a fold, so what it would run is
+ * never hidden; Copy and Run in Terminal stay on its own card.
  */
 export function planStepsPanel(
   steps: readonly RequiredAction[],
   body = "",
   events = false,
+  { now = new Set<string>(), kept = false }: { now?: ReadonlySet<string>; kept?: boolean } = {},
 ): string {
   if (!steps.length) return "";
   const labels = choiceLabels(body);
+  const asks = (step: RequiredAction): string => {
+    if (now.has(step.id)) return saidMark(said("planStepCardUpNow"), "p");
+    const waits = events ? stepWaitsLine(step) : "";
+    if (waits || !kept || !events) return waits;
+    return saidMark(
+      said(step.prerequisites.length ? "planStepAtApprovalAfterWork" : "planStepAtApproval"),
+      "p",
+    );
+  };
+  const command = (step: RequiredAction): string =>
+    step.terminal
+      ? `<details><summary>${saidMark(said("planStepCommand"))}</summary><pre class="inf-mono">${escapeCardText(step.terminal.command)}</pre></details>`
+      : "";
   const items = steps
     .map(
       (step) =>
-        `<li><span>${escapeCardText(`${step.title} · ${step.target}`)}</span><p>${escapeCardText(step.consequence)}</p>${step.whyOnlyYou ? saidMark(said("cardWhyOnlyYou", { reason: step.whyOnlyYou }), "p") : ""}${events ? stepWaitsLine(step) : ""}${onlyIf(step.when, labels)}</li>`,
+        `<li><span>${escapeCardText(`${step.title} · ${step.target}`)}</span><p>${escapeCardText(step.consequence)}</p>${step.whyOnlyYou ? saidMark(said("cardWhyOnlyYou", { reason: step.whyOnlyYou }), "p") : ""}${asks(step)}${onlyIf(step.when, labels)}${command(step)}</li>`,
     )
     .join("");
   return `<section class="inf-plan-steps" data-inf-plan-steps>${saidMark(said("cardCaptainStepsLead"), "p", 'class="inf-plan-steps-k"')}<ul>${items}</ul></section>`;

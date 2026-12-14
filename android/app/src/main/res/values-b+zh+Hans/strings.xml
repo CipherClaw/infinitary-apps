@@ -4170,6 +4170,10 @@
     <string name="planStepAsksAfter">等%1$s后来问你</string>
     <string name="planStepAsksAfterAll">以下全部完成后来问你：</string>
     <string name="planStepAsksAtApproval">你批准这个计划后来问你</string>
+    <string name="planStepAtApproval">你批准后来问你</string>
+    <string name="planStepAtApprovalAfterWork">你批准且它等的工作完成后来问你</string>
+    <string name="planStepCardUpNow">它自己的卡片现在已显示</string>
+    <string name="planStepCommand">它运行的命令</string>
     <string name="planStepYou">你</string>
     <string name="policyAsksFirst">先询问</string>
     <string name="policyCareBound">本地合并使用默认把关；拉取请求仍然要求谨慎把关。</string>

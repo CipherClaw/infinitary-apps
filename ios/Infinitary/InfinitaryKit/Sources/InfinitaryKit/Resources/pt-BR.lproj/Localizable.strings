@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "Pergunta a você quando %1$@";
 "planStepAsksAfterAll" = "Pergunta a você quando tudo isto acontecer:";
 "planStepAsksAtApproval" = "Pergunta a você quando você aprovar este plano";
+"planStepAtApproval" = "Pergunta a você quando você aprovar";
+"planStepAtApprovalAfterWork" = "Pergunta a você quando você aprovar e o trabalho que ele espera estiver concluído";
+"planStepCardUpNow" = "O cartão próprio dele já está à vista";
+"planStepCommand" = "O comando que ele executa";
 "planStepYou" = "Você";
 "policyAsksFirst" = "Pergunta antes";
 "policyCareBound" = "A mesclagem local usa o cuidado Padrão; o Cuidadoso continua pedido para solicitações de pull.";

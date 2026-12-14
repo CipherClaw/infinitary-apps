@@ -3874,6 +3874,10 @@ planPartsLead
 planStepAsksAfter	need	
 planStepAsksAfterAll		
 planStepAsksAtApproval		
+planStepAtApproval		
+planStepAtApprovalAfterWork		
+planStepCardUpNow		
+planStepCommand		
 planStepYou		
 policyAsksFirst		
 policyCareBound		

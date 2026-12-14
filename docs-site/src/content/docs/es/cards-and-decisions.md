@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "025ed1270e1337c3"
+    "404d3a06cbbda400"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -304,7 +304,7 @@ A veces un cambio necesita, después de fusionarse, algo que solo tú puedes hac
 La tarjeta de fusión lo enumera entonces después de describir el cambio, bajo «Después de fusionar, necesitas…», con lo que pasa si esperas.
 Un plan también puede necesitar un paso así, como una compra o una solicitud a tu nombre.
 Su tarjeta lo enumera bajo «Pasos que solo tú puedes hacer», y cuando apruebas el plan, las partes que necesitan el paso lo esperan.
-Un plan dividido en partes muestra «Cuándo empieza cada parte y cada paso» como un gráfico después de su propio texto y sus preguntas, con esos pasos justo después; cualquier otro plan enumera sus pasos en su parte superior.
+Un plan dividido en partes muestra «Cuándo empieza cada parte y cada paso» como un gráfico después de su propio texto y sus preguntas, con esos pasos justo después; cualquier otro plan enumera sus pasos después de su propio texto y sus preguntas, cada uno diciendo cuándo te pregunta, con el comando de un paso bajo «El comando que ejecuta».
 En el gráfico, cada parte y cada paso es una barra donde empieza, como cuando apruebas el plan o cuando se fusiona una parte anterior, con una línea discontinua desde cada cosa que espera.
 Todas las barras miden lo mismo: la app sabe en qué orden empiezan las partes, no cuánto tarda cada una.
 Una leyenda bajo el gráfico nombra cada marca que dibuja, y una parte que entrega un cambio tiene su casilla de revisión cuidadosa en su fila; una parte que solo encuentra una respuesta dice que no cambia nada y no tiene casilla.
@@ -326,6 +326,7 @@ En la ventana de Infinitary en un ordenador que nombra el paso, **Ejecutar en Te
 Tu terminal vuelve a mostrar el comando y solo lo ejecuta cuando pulsas Return; cerrar la ventana no ejecuta nada.
 Cómo terminó vuelve al hilo de la tarjeta con el final de su salida, y un paso que se completa cuando su comando tiene éxito se completa solo.
 En una ventana en otro ordenador, o en tu teléfono, la tarjeta dice dónde pulsar **Ejecutar en Terminal**.
+Cuando un tripulante necesita un paso así antes de que se apruebe nada, como un informe del disco que solo un administrador puede ejecutar, la propia tarjeta del paso aparece enseguida, y la tarjeta del tripulante dice que ya está a la vista.
 
 ## Tarjetas anteriores {#past-cards}
 

@@ -4462,6 +4462,10 @@
     <string name="planStepAsksAfter">Pergunta a você quando %1$s</string>
     <string name="planStepAsksAfterAll">Pergunta a você quando tudo isto acontecer:</string>
     <string name="planStepAsksAtApproval">Pergunta a você quando você aprovar este plano</string>
+    <string name="planStepAtApproval">Pergunta a você quando você aprovar</string>
+    <string name="planStepAtApprovalAfterWork">Pergunta a você quando você aprovar e o trabalho que ele espera estiver concluído</string>
+    <string name="planStepCardUpNow">O cartão próprio dele já está à vista</string>
+    <string name="planStepCommand">O comando que ele executa</string>
     <string name="planStepYou">Você</string>
     <string name="policyAsksFirst">Pergunta antes</string>
     <string name="policyCareBound">A mesclagem local usa o cuidado Padrão; o Cuidadoso continua pedido para solicitações de pull.</string>

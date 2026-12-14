@@ -3880,6 +3880,10 @@ public enum PhoneMessages {
     public static func `planStepAsksAfter`(`need`: String) -> String { PhoneWords.format("planStepAsksAfter", [`need`]) }
     public static func `planStepAsksAfterAll`() -> String { PhoneWords.format("planStepAsksAfterAll", []) }
     public static func `planStepAsksAtApproval`() -> String { PhoneWords.format("planStepAsksAtApproval", []) }
+    public static func `planStepAtApproval`() -> String { PhoneWords.format("planStepAtApproval", []) }
+    public static func `planStepAtApprovalAfterWork`() -> String { PhoneWords.format("planStepAtApprovalAfterWork", []) }
+    public static func `planStepCardUpNow`() -> String { PhoneWords.format("planStepCardUpNow", []) }
+    public static func `planStepCommand`() -> String { PhoneWords.format("planStepCommand", []) }
     public static func `planStepYou`() -> String { PhoneWords.format("planStepYou", []) }
     public static func `policyAsksFirst`() -> String { PhoneWords.format("policyAsksFirst", []) }
     public static func `policyCareBound`() -> String { PhoneWords.format("policyCareBound", []) }
@@ -11392,6 +11396,10 @@ extension PhoneWords {
         "planStepAsksAfter": ["need"],
         "planStepAsksAfterAll": [],
         "planStepAsksAtApproval": [],
+        "planStepAtApproval": [],
+        "planStepAtApprovalAfterWork": [],
+        "planStepCardUpNow": [],
+        "planStepCommand": [],
         "planStepYou": [],
         "policyAsksFirst": [],
         "policyCareBound": [],

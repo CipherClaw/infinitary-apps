@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "Hỏi bạn sau khi %1$@";
 "planStepAsksAfterAll" = "Hỏi bạn sau tất cả các mục sau:";
 "planStepAsksAtApproval" = "Hỏi bạn khi bạn phê duyệt kế hoạch này";
+"planStepAtApproval" = "Hỏi bạn sau khi bạn phê duyệt";
+"planStepAtApprovalAfterWork" = "Hỏi bạn sau khi bạn phê duyệt và việc nó chờ đã xong";
+"planStepCardUpNow" = "Thẻ riêng của nó đang hiển thị";
+"planStepCommand" = "Lệnh mà nó chạy";
 "planStepYou" = "Bạn";
 "policyAsksFirst" = "Hỏi trước";
 "policyCareBound" = "Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho các pull request.";

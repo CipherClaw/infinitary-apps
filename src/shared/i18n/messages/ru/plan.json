@@ -30,5 +30,9 @@
   "planStepAsksAfter": "Спросит вас, когда {need}",
   "planStepAsksAfterAll": "Спросит вас, когда всё это выполнено:",
   "planStepAsksAtApproval": "Спросит вас, когда вы одобрите этот план",
+  "planStepAtApproval": "Спросит вас, когда вы одобрите",
+  "planStepAtApprovalAfterWork": "Спросит вас, когда вы одобрите и работа, которую он ждёт, будет готова",
+  "planStepCardUpNow": "Его отдельная карточка уже показана",
+  "planStepCommand": "Команда, которую он выполняет",
   "planStepYou": "Вы"
 }

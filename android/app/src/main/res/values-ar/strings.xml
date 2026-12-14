@@ -4900,6 +4900,10 @@
     <string name="planStepAsksAfter">يسألك بعد %1$s</string>
     <string name="planStepAsksAfterAll">يسألك بعد اكتمال كل ما يلي:</string>
     <string name="planStepAsksAtApproval">يسألك عندما توافق على هذه الخطة</string>
+    <string name="planStepAtApproval">يسألك بعد موافقتك</string>
+    <string name="planStepAtApprovalAfterWork">يسألك بعد موافقتك واكتمال العمل الذي ينتظره</string>
+    <string name="planStepCardUpNow">بطاقته الخاصة معروضة الآن</string>
+    <string name="planStepCommand">الأمر الذي يشغّله</string>
     <string name="planStepYou">أنت</string>
     <string name="policyAsksFirst">يسأل أولًا</string>
     <string name="policyCareBound">الدمج المحلي يستخدم العناية الافتراضية؛ وتبقى العناية المتأنّية مطلوبة لطلبات السحب.</string>

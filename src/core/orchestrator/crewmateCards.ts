@@ -76,6 +76,7 @@ import { CardBrowserActions } from "./cardBrowserActions";
 import { revisionNotice } from "./cardChanges";
 import { crewmateCardId, ownCardId, ownCardShown } from "./cardEmit";
 import type { CardService } from "./cardService";
+import { checkStepsNow, stepsAnswerWords } from "./cardSteps";
 import type { CardCaller } from "./cardThreads";
 import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } from "./cardYeses";
 import type { TaskRuntime } from "./crewRuntime";
@@ -794,6 +795,10 @@ export class CrewmateCards {
         "required_actions is missing",
       );
     checkPlanDeclaration(this.options, task.id, this.isAnswerTask(task.id), input, this.host);
+    checkStepsNow(input.requiredActions ?? [], input.stepsNow ?? [], {
+      merges: mergeOf(input.actions) !== undefined || input.riskDeclaration !== undefined,
+      parts: input.planParts ?? [],
+    });
     // A merge the blocks rule would refuse on the click is refused here
     // instead: only Firstmate can clear the wait, so the card would be a
     // button that cannot work. (Open children stay a click-time decision:
@@ -935,7 +940,13 @@ export class CrewmateCards {
     const seen = ownMerge ? seenBefore(record?.delivery, offered) : undefined;
     const summary = seen ? sinceSeenSection(sinceSeen, seen) : "";
     const merges = mergeOf(shown.actions) !== undefined || riskDeclaration !== undefined;
-    const body = planCardBody(this.options, task.id, { ...input, body: shown.body }, merges);
+    const body = planCardBody(
+      this.options,
+      task.id,
+      { ...input, body: shown.body },
+      merges,
+      this.isAnswerTask(task.id),
+    );
     const card =
       strip || summary || body !== shown.body
         ? { ...shown, body: `${summary}${body}${strip}` }
@@ -954,6 +965,8 @@ export class CrewmateCards {
     const paused =
       handoff && !revisesHeld ? this.browser.pauseForCaptain(task.id, handoff) : undefined;
     const publish = (checked: boolean, risk?: RiskAssessment) => {
+      // What the card did with its steps, told to its author (`stepsAnswerWords`).
+      let stepsWords = "";
       // The task may have closed while its completion checks were read.
       // A late tool result must not recreate choices retirement removed.
       const current = this.options.tasks.get(task.id);
@@ -1061,7 +1074,14 @@ export class CrewmateCards {
         if (appMerges && shownCard && this.mergeFromCard(task.id, id, declaredMerge))
           this.showMerging(task.id, shownCard);
       } else
-        keepPlanSteps(this.options.tasks, task.id, this.host.cards.get(id), { ...input, ...card });
+        stepsWords = stepsAnswerWords(
+          card.requiredActions ?? [],
+          keepPlanSteps(this.options.tasks, task.id, this.host.cards.get(id), {
+            ...input,
+            ...card,
+          }).map((row) => ({ row, shown: this.host.cards.presentRequiredAction(row.id) })),
+          { merges, answer: this.isAnswerTask(task.id) },
+        );
       const since =
         ownMerge || sinceSeen
           ? sinceSeenNotice({
@@ -1072,7 +1092,7 @@ export class CrewmateCards {
               summary: sinceSeen !== undefined,
             })
           : "";
-      return `${id}${revisionNotice(this.host.cards.revisionChanges(id))}${since}`;
+      return `${id}${revisionNotice(this.host.cards.revisionChanges(id))}${since}${stepsWords}`;
     };
     const gate = this.pendingCiGate(task.id, card);
     const advisory =

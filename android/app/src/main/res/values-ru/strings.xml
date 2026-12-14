@@ -4608,6 +4608,10 @@
     <string name="planStepAsksAfter">Спросит вас, когда %1$s</string>
     <string name="planStepAsksAfterAll">Спросит вас, когда всё это выполнено:</string>
     <string name="planStepAsksAtApproval">Спросит вас, когда вы одобрите этот план</string>
+    <string name="planStepAtApproval">Спросит вас, когда вы одобрите</string>
+    <string name="planStepAtApprovalAfterWork">Спросит вас, когда вы одобрите и работа, которую он ждёт, будет готова</string>
+    <string name="planStepCardUpNow">Его отдельная карточка уже показана</string>
+    <string name="planStepCommand">Команда, которую он выполняет</string>
     <string name="planStepYou">Вы</string>
     <string name="policyAsksFirst">Сначала спрашивает</string>
     <string name="policyCareBound">Локальное слияние использует тщательность «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».</string>

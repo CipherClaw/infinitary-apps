@@ -111,6 +111,8 @@ function filesForHome<File extends { kind?: unknown }>(
 /** A story's card sections (`story-sections.md`). */
 const STORY_SECTIONS = contractChange("story-sections");
 
+/** A crewmate's steps filed at once (`card-steps-now.md`). */
+const CARD_STEPS_NOW = contractChange("card-steps-now");
 /** A plan card's parts past an older home's count (`plan-parts-uncapped.md`). */
 const PLAN_PARTS_UNCAPPED = contractChange("plan-parts-uncapped");
 /** What a home without `plan-parts-uncapped` reads of one plan card: its strict schema refuses more. */
@@ -223,6 +225,15 @@ export function toolCallbacks(
           ) {
             throw new Error(
               `Card refused: ${HOME.the} runs an older Infinitary that files at most ${OLDER_HOME_PLAN_PARTS_MAX} parts of one plan, and this card declares ${card.planParts?.length}. Declare at most ${OLDER_HOME_PLAN_PARTS_MAX} parts here and the rest on a later plan card, or wait until it is updated.`,
+            );
+          }
+          // An older home drops the mark and keeps the step for an approval that may never come.
+          if (
+            card.stepsNow?.length &&
+            !listsChange(options.homeChanges?.() ?? null, CARD_STEPS_NOW)
+          ) {
+            throw new Error(
+              `Card refused: ${HOME.the} runs an older Infinitary that cannot file a step now, so step ${card.stepsNow[0]} would wait for an approval instead. Leave now out and say in the card's words what the captain runs, or wait until it is updated.`,
             );
           }
           const newKind = card.planParts?.find(

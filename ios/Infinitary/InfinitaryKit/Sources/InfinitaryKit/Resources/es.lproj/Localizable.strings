@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "Te pregunta cuando %1$@";
 "planStepAsksAfterAll" = "Te pregunta cuando ocurra todo esto:";
 "planStepAsksAtApproval" = "Te pregunta cuando apruebes este plan";
+"planStepAtApproval" = "Te pregunta cuando lo apruebes";
+"planStepAtApprovalAfterWork" = "Te pregunta cuando lo apruebes y termine el trabajo que espera";
+"planStepCardUpNow" = "Su propia tarjeta ya está a la vista";
+"planStepCommand" = "El comando que ejecuta";
 "planStepYou" = "Tú";
 "policyAsksFirst" = "Pregunta antes";
 "policyCareBound" = "La fusión local usa el cuidado Predeterminado; Cuidadoso sigue solicitado para las solicitudes de incorporación de cambios.";

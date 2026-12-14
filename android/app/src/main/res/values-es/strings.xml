@@ -4462,6 +4462,10 @@
     <string name="planStepAsksAfter">Te pregunta cuando %1$s</string>
     <string name="planStepAsksAfterAll">Te pregunta cuando ocurra todo esto:</string>
     <string name="planStepAsksAtApproval">Te pregunta cuando apruebes este plan</string>
+    <string name="planStepAtApproval">Te pregunta cuando lo apruebes</string>
+    <string name="planStepAtApprovalAfterWork">Te pregunta cuando lo apruebes y termine el trabajo que espera</string>
+    <string name="planStepCardUpNow">Su propia tarjeta ya está a la vista</string>
+    <string name="planStepCommand">El comando que ejecuta</string>
     <string name="planStepYou">Tú</string>
     <string name="policyAsksFirst">Pregunta antes</string>
     <string name="policyCareBound">La fusión local usa el cuidado Predeterminado; Cuidadoso sigue solicitado para las solicitudes de incorporación de cambios.</string>

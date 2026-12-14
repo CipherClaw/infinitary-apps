@@ -138225,6 +138225,12 @@
                       ]
                     }
                   },
+                  "stepsNow": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
                   "planParts": {
                     "type": "array",
                     "items": {

@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "等%1$@後來問你";
 "planStepAsksAfterAll" = "以下全部完成後來問你：";
 "planStepAsksAtApproval" = "你核准這個計畫後來問你";
+"planStepAtApproval" = "你核准後來問你";
+"planStepAtApprovalAfterWork" = "你核准且它等的工作完成後來問你";
+"planStepCardUpNow" = "它自己的卡片現在已顯示";
+"planStepCommand" = "它執行的指令";
 "planStepYou" = "你";
 "policyAsksFirst" = "先問過你";
 "policyCareBound" = "本機合併使用預設謹慎度；pull request 仍要求謹慎。";

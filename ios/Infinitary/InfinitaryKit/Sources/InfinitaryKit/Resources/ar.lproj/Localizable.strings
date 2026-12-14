@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "يسألك بعد %1$@";
 "planStepAsksAfterAll" = "يسألك بعد اكتمال كل ما يلي:";
 "planStepAsksAtApproval" = "يسألك عندما توافق على هذه الخطة";
+"planStepAtApproval" = "يسألك بعد موافقتك";
+"planStepAtApprovalAfterWork" = "يسألك بعد موافقتك واكتمال العمل الذي ينتظره";
+"planStepCardUpNow" = "بطاقته الخاصة معروضة الآن";
+"planStepCommand" = "الأمر الذي يشغّله";
 "planStepYou" = "أنت";
 "policyAsksFirst" = "يسأل أولًا";
 "policyCareBound" = "الدمج المحلي يستخدم العناية الافتراضية؛ وتبقى العناية المتأنّية مطلوبة لطلبات السحب.";

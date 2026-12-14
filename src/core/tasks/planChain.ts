@@ -717,7 +717,12 @@ export function startPlan(
           { ...offer, actions: steps, chain: { ...chain, filed: record } },
           true,
         );
-        const stepTasks = stepTasksOf(tasks, planId, offer.offerId);
+        const stepTasks = stepTasksOf(
+          tasks,
+          planId,
+          offer.offerId,
+          new Set(steps.map((step) => step.id)),
+        );
         // The tag wait update_task sets on a filed step, set in the same write.
         for (const step of resolved.steps) {
           const task = stepTasks.get(step.id);
@@ -794,16 +799,25 @@ export function tagWaitWords(expression: string | undefined): string {
   return `a tag${expression ? ` matching ${expression}` : ""} holding that merged work`;
 }
 
-/** The step tasks the plan's offer filed, by step id. */
+/**
+ * The step tasks the plan's offer filed, by step id: only the plan's own
+ * steps, since a step the same card filed at once (`stepsNow`) holds the same
+ * offer and is no step of the approved plan.
+ */
 function stepTasksOf(
   tasks: Pick<TaskService, "listWithRequirementFrom">,
   planId: string,
   offerId: string,
+  stepIds: ReadonlySet<string>,
 ): Map<string, TaskRecord> {
   const out = new Map<string, TaskRecord>();
   for (const row of tasks.listWithRequirementFrom(planId, []))
     for (const requirement of row.delivery?.captainAction?.requirements ?? [])
-      if (requirement.source === planId && requirement.offer === offerId)
+      if (
+        requirement.source === planId &&
+        requirement.offer === offerId &&
+        stepIds.has(requirement.action.id)
+      )
         out.set(requirement.action.id, row);
   return out;
 }

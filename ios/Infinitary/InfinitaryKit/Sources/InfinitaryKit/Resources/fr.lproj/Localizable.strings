@@ -3729,6 +3729,10 @@
 "planStepAsksAfter" = "Vous sollicite quand %1$@";
 "planStepAsksAfterAll" = "Vous sollicite quand tout ceci est fait :";
 "planStepAsksAtApproval" = "Vous sollicite quand vous approuvez ce plan";
+"planStepAtApproval" = "Vous sollicite dès que vous approuvez";
+"planStepAtApprovalAfterWork" = "Vous sollicite dès que vous approuvez et que le travail qu’il attend est terminé";
+"planStepCardUpNow" = "Sa propre carte est affichée";
+"planStepCommand" = "La commande qu’il exécute";
 "planStepYou" = "Vous";
 "policyAsksFirst" = "Demande d’abord";
 "policyCareBound" = "La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.";

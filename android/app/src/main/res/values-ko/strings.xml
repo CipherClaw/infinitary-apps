@@ -4170,6 +4170,10 @@
     <string name="planStepAsksAfter">%1$s 물어봐요</string>
     <string name="planStepAsksAfterAll">다음이 모두 끝나면 물어봐요:</string>
     <string name="planStepAsksAtApproval">이 계획을 승인하면 물어봐요</string>
+    <string name="planStepAtApproval">승인하면 물어봐요</string>
+    <string name="planStepAtApprovalAfterWork">승인하고 기다리는 작업이 끝나면 물어봐요</string>
+    <string name="planStepCardUpNow">전용 카드가 지금 표시돼요</string>
+    <string name="planStepCommand">실행할 명령</string>
     <string name="planStepYou">나</string>
     <string name="policyAsksFirst">먼저 물어봄</string>
     <string name="policyCareBound">로컬 병합은 주의 수준 기본으로 하고, 끌어오기 요청에는 신중하게를 계속 요청해요.</string>
