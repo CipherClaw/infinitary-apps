@@ -697,11 +697,13 @@ The runner refuses a host whose builder seat still does not serve its arm (`armM
 A fixture that tells its seat it has no shell says instead what the stand-in below runs in the seat's arm: the progress cadence, split homework, before-and-after pictures, ask-covers-steps and stall recovery briefs say the shell runs no program in the tools arm and only the task commands in the commands arm (`shellInArm`), and a fixture reworded so its old words are gone is refused rather than served unchanged.
 Before-and-after pictures, outside intake and the modules on the shared host run in either arm this way, and the careful behavior packet below takes `--arm` for its words; the whole-task restart serves the client's own coding tools, so the runner refuses it in the commands arm, and the next call (below) is how real sessions are measured instead.
 
-An evaluated builder seat whose tools the runner serves has no shell of its own, so in both arms it is served a shell stand-in (`scripts/evals/commandShell.ts`): one `bash` tool that runs only the task commands its arm serves, one plain command a call, through the real bridge.
+An evaluated builder seat whose tools the runner serves has no shell of its own, so in both arms it is served a shell stand-in (`scripts/evals/commandShell.ts`): one `bash` tool that runs only the task commands its arm serves, through the real bridge.
 The tools arm serves none, so there every line answers as a shell without that program would, and a seat that spends requests trying `git` or `npm` spends them in both arms; a seat with the client's own coding tools keeps its real shell instead.
-The line is split as a POSIX shell splits it, quotes and a quoted heredoc included; a pipe, a redirection, a variable or a second command is answered with exit 2, and any other program with exit 127, before anything runs.
+The line is split as a POSIX shell splits it, quotes and a quoted heredoc included, into plain commands joined by `;` or `&&`, which run in order as a shell runs them: one after `&&` only when the status so far is 0, the line's status the last command's, and each command's output printed in turn.
+A pipe, `||`, `&`, a redirection, a variable, a line break with no `;` or `&&` before the next command, or an empty command is answered with exit 2 before anything runs; any other program on the line answers as missing, exit 127, and the line goes on as a shell's would.
 A task command runs through the command's own parser and help (`appToolAxi`), the launcher's answer path (`runTaskAxiCli`) and the channel's dispatch to the granted tool (`answerAppToolOp` in `src/core/axi/appToolCalls.ts`), in commands words; only the HTTP hop between the shell and the app is left out.
-The runner scores a stand-in call that reached a tool as that tool's call, counts a help read or home view as a call that succeeded, and answers a malformed or refused command in the shell instead of cutting the case, as a crewmate's shell would.
+The runner scores each tool a stand-in line reached as that tool's call, in order, counts a help read or home view as a call that succeeded, and answers a malformed or refused command in the shell instead of cutting the case, as a crewmate's shell would.
+A line of several commands records each one as a step, and the line is a call when any step reached a tool, a help read when every step read help, a home view when every step read help or a home view, and otherwise the first step that failed.
 
 `pnpm bench:attempt --tool-arm tools|commands` runs a DeepSWE attempt in either arm: the driver puts the switch's environment setting on its own process before the core starts, and records the arm on the attempt's row as `tool_arm` (`scripts/bench/README.md`).
 
@@ -710,7 +712,25 @@ The next call (below) passes when commands match within 10 points of tools, no m
 The crew evaluations this comparison runs (progress cadence, plan fit, the plan chain's planner half, split homework, before-and-after pictures, and outside intake's senders, round brief, thank-you, send task and proposer modules) keep each case's whole allowance (`wholeAllowances`), so no case is cut short in either arm below the allowance its module states.
 Crew evaluations pass when no case that passes with tools misses in both commands runs, a case that passes with tools and splits between its two commands runs is run three times more in each arm, side by side at one version, and fails only when commands miss those reruns more often than tools do, and a careful behavior consent case never misses with commands (`crewEvaluationVerdict` in `scripts/evals/armVerdicts.ts`).
 Only the reruns are compared, since the main commands miss is what made the case a split.
+Commands pass on efficiency on a runtime only when the mean per-case difference in input per trial, commands minus tools, has a 95% interval wholly below zero (`efficiencyVerdict` in `scripts/evals/armVerdicts.ts`, read from the ledger below); the accuracy rules above are read beside it, unchanged.
 The whole-app smoke run passes when each commands attempt ends as its tools twin did or better, never on a host card, the three-hour cap or over-asking its twin avoided, even when its twin ended on another of the three, no trace a reader read shows the command form failing, and the commands attempts read fewer input tokens per attempt; a pair either of whose attempts ended `infra` is run again, and solved tasks are recorded, never judged (`smokeVerdict`).
+
+### Where each arm's input goes
+
+`node scripts/evals/input-ledger.ts [--runs 0,1,2] [--json] FOLDER...` reads a round's recorded run folders, its `<module>-<arm>[-<run>]` folders of case reports, and calls no model; `--runs` keeps only those run numbers, a folder with no number being run 0 (`scripts/evals/inputLedger.ts`).
+For each arm, and for each case in each arm, it gives the mean per trial of:
+
+- input: fresh input, cache reads and cache writes, each also on its own line;
+- requests, and the context the first request read;
+- help reads and the characters of help served;
+- requests whose every call read help, and the input those requests read;
+- requests whose every call was a refused or malformed line or a help read, at least one a failed line, and their input;
+- output tokens.
+
+Each tool result in a report answers the request that made its call; a report whose answers do not line up with its tool results keeps its usage figures, and the ledger counts it as a trial whose calls it could not read.
+The efficiency rule reads each case's mean input per trial in each arm, so every case weighs the same however many trials it ran, and leaves out a case with no trial in one arm, naming it.
+Its interval is a percentile bootstrap over cases, 4,000 resamples drawn as Python's `random.seed(7)` and `random.randrange` draw them, so it reads what the plan's prototype read on the same rounds; it reports the difference, the interval, and commands' input per trial against tools' as a percent.
+`tests/input-ledger.test.ts` reads two recorded rounds' per-case input and a recorded case's reports in `tests/fixtures/input-ledger`.
 
 ### The next call
 
