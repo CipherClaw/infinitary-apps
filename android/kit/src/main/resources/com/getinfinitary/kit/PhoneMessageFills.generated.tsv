@@ -1698,6 +1698,23 @@ devicesMoveListing	computer
 devicesMoveLookOff		
 devicesMoveLookRoom	computer	
 devicesMoveLookStarted	computer	
+devicesMovePanelBarLabel	computer	
+devicesMovePanelBarText	percent,step	
+devicesMovePanelBarTextLeft	left,percent,step	
+devicesMovePanelFoot		
+devicesMovePanelFootMoved		
+devicesMovePanelFootStopped		
+devicesMovePanelLeft	duration	
+devicesMovePanelLeftLater		
+devicesMovePanelPausedAt	paused,time	
+devicesMovePanelPausedFor	duration	
+devicesMovePanelPausedSoFar	duration	
+devicesMovePanelSecretsStay	computer	
+devicesMovePanelStarted	time	
+devicesMovePanelStopped	computer	
+devicesMovePanelTitle	computer	
+devicesMovePanelTook	duration	
+devicesMovePanelWaitingFor	computer	
 devicesMoveProgramMissing	computer,program,server	
 devicesMoveProject	computer	
 devicesMoveProjects	computer,count,index	
@@ -1715,8 +1732,31 @@ devicesMoveReachRefused
 devicesMoveReachUnchecked	computer,devices	
 devicesMoveReached	address,computer	
 devicesMoveReachedTailscale	address,computer	
+devicesMoveSizeGb	size	
+devicesMoveSizeMb	size	
 devicesMoveSpace	computer,free,needs,short	
 devicesMoveSpaceHere	computer,free,needs,short	
+devicesMoveSpanHours	hours,minutes	
+devicesMoveSpanMinutes	minutes	
+devicesMoveSpanSeconds	seconds	
+devicesMoveStepAboutFiles	count	count
+devicesMoveStepCopied	done,total	
+devicesMoveStepCopy		
+devicesMoveStepFiles	count	count
+devicesMoveStepLast		
+devicesMoveStepLastNext		
+devicesMoveStepList		
+devicesMoveStepListed	done,total	
+devicesMoveStepMoved	done,total	
+devicesMoveStepProjectCount	count	count
+devicesMoveStepProjects		
+devicesMoveStepRate	size	
+devicesMoveStepRunning		
+devicesMoveStepSent	done,total	
+devicesMoveStepStart	computer	
+devicesMoveStepStarting		
+devicesMoveStepTasks		
+devicesMoveStepWaiting		
 devicesMoveStoppedAnswering	computer	
 devicesMoveTask	computer	
 devicesMoveTasks	computer,done,total	
