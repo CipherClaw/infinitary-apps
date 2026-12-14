@@ -18,10 +18,12 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
-import { plannerWithPlanCard } from "../../../tests/helpers/planCards";
+import { firstmateSeat } from "../../../tests/helpers/firstmateTools";
+import { GOOGLE_REQUEST, plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { fileFollowupToolFor } from "../pi/crewmateTaskTools";
 import { bindTool } from "../session/tools";
+import { seedTask } from "../tasks/seedTask";
 import { TaskProtocol } from "../tasks/taskProtocol";
 import { seedProject } from "../workspace/seedProject";
 import type { CrewmateSpec } from "./crewSession";
@@ -182,6 +184,31 @@ describe("a task's short title", () => {
     expect(h.tasks.get(h.taskId)?.shortTitle).toBe("Asleep presses");
   });
 
+  it("reaches update_task and spawn_crewmate through the first mate's own tools as they name it, short_title", async () => {
+    const { tools, tasks } = await firstmateSeat();
+    const tool = (name: string) => {
+      const found = tools.find((candidate) => candidate.name === name);
+      if (!found) throw new Error(`the first mate serves no ${name}`);
+      return found;
+    };
+    seedTask(tasks, { id: "meter", title: "Count the meter's presses", status: "queued" });
+    const { text } = await tool("update_task").run({
+      task: "meter",
+      title: "Count every press on the meter",
+      short_title: "Press count",
+    } as never);
+    expect(text).toContain('short title "Press count"');
+    expect(tasks.get("meter")?.shortTitle).toBe("Press count");
+    await tool("spawn_crewmate").run({
+      title: "Name the meter's unit in its label",
+      short_title: "Meter unit",
+      goal: "The meter's label names its unit.",
+      user_words: "the meter's label should say its unit",
+    } as never);
+    const spawned = tasks.list().find((row) => row.title === "Name the meter's unit in its label");
+    expect(spawned?.shortTitle).toBe("Meter unit");
+  });
+
   it("reaches the follow-up through the crewmate's tool as it names it, short_title", async () => {
     const h = await working();
     const tool = bindTool(fileFollowupToolFor(), h.specs.at(-1) as CrewmateSpec);
@@ -226,5 +253,49 @@ describe("a task's short title", () => {
       h.tasks.get(started.filed.find((entry) => entry.id === id)?.task.id ?? "");
     expect(filed("short-title")?.shortTitle).toBe("Short title");
     expect(filed("label-choice")?.shortTitle).toBeNull();
+  });
+
+  it("follows start_plan's changes: replaced, dropped with a new title, kept with the same title, refused on a step", async () => {
+    const part = (id: string, shortTitle: string) => ({
+      id,
+      title: `Build the ${id} part`,
+      short_title: shortTitle,
+      goal: `Build the ${id} part of the crew labels.`,
+      kind: "implement",
+      needs: [],
+    });
+    const h = await plannerWithPlanCard({
+      parts: [
+        part("record", "Short title"),
+        part("setting", "Label choice"),
+        part("docs", "Label docs"),
+      ],
+      required_actions: [GOOGLE_REQUEST],
+    });
+    h.supervisor.cardActions.act(h.plan.id, "build", "chrome", { answers: [] });
+    await tick();
+    const refused = h.supervisor.startPlan(h.taskId, {
+      changes: [{ id: GOOGLE_REQUEST.id, short_title: "Google ask" }],
+    });
+    expect(refused).toEqual({
+      refused: `changes may only drop or include step ${GOOGLE_REQUEST.id}, or replace its outside event.`,
+    });
+    const started = h.supervisor.startPlan(h.taskId, {
+      changes: [
+        { id: "record", short_title: "Record field" },
+        { id: "setting", title: "Let a person choose crew labels" },
+        { id: "docs", title: "Build the docs part" },
+      ],
+    });
+    await tick();
+    if ("refused" in started) throw new Error(started.refused);
+    const filed = (id: string) =>
+      h.tasks.get(started.filed.find((entry) => entry.id === id)?.task.id ?? "");
+    expect(filed("record")?.shortTitle).toBe("Record field");
+    expect(filed("setting")).toMatchObject({
+      title: "Let a person choose crew labels",
+      shortTitle: null,
+    });
+    expect(filed("docs")?.shortTitle).toBe("Label docs");
   });
 });

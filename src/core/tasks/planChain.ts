@@ -397,7 +397,8 @@ export function resolvePlan(
       };
       if (change.waits_for === null) delete changed.waits_for;
       // A new title without a short title of its own drops the one that named the old title.
-      if (change.title && !change.short_title) delete changed.short_title;
+      if (change.title && change.title !== part.title && !change.short_title)
+        delete changed.short_title;
       parts.set(change.id, changed);
     }
   }
