@@ -610,10 +610,11 @@ Dictation runs only in the window on the first mate's own computer, so a compute
 
 ## Live, catching up or out of reach
 
-The top line, at the top bar's left (`RemoteControlLine`), says how fresh what the window shows is (`freshnessOf`, `src/renderer/src/devices/viewWords.ts`):
+The top line, at the top bar's left (`RemoteControlLine`), names the other computer after a dot and says how fresh what the window shows is (`freshnessOf`, `src/renderer/src/devices/viewWords.ts`).
+The dot's words, on rest and focus, say what the short line leaves out: "Controlling MacBook Pro", or "MacBook Pro is out of reach".
 
-- **Live**: "Controlling your first mate on MacBook Pro · live", once every change there is shown here.
-- **Catching up**: "· catching up on what was missed" while a replay's pushes arrive, or "· catching up, reading everything again" while a reload's reads are under way (`catchUpOf`).
+- **Live**: "MacBook Pro" alone after an `ok` dot, once every change there is shown here.
+- **Catching up**: "MacBook Pro · catching up" after a ring, while a replay's pushes arrive or a reload's reads are under way (`catchUpOf`).
   The window counts a reload read once `resync` has answered: the store's `rereadThrough` follows `caughtUp` only then.
   A reload is counted in the same word that says the Mac is in reach, so nothing reads live between out of reach and catching up.
 - **Out of reach**: "MacBook Pro is out of reach · since 14:32", the time in mono, and "since Nov 11 14:32" when that was not today (`sinceWhen`).

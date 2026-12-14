@@ -55533,37 +55533,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking…`;
   }
-  function devicesFirstMatesLineOwn() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `نائب القبطان على`;
-      case "de":
-        return `Dein erster Offizier auf`;
-      case "es":
-        return `Tu primer oficial en`;
-      case "fr":
-        return `Votre second sur`;
-      case "ja":
-        return `一等航海士：`;
-      case "ko":
-        return `일등항해사:`;
-      case "pt-BR":
-        return `Seu imediato em`;
-      case "ru":
-        return `Ваш старпом на компьютере`;
-      case "vi":
-        return `Thuyền phó của bạn trên`;
-      case "zh-Hans":
-        return `大副：`;
-      case "zh-Hant":
-        return `大副：`;
-      case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé öñ ~~~~~~]`;
-      case "ar-XB":
-        return `‮Your first mate on‬`;
-    }
-    return `Your first mate on`;
-  }
   function devicesFirstMatesLineOwnNamed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -62897,95 +62866,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function devicesRemoteLineCatchingUp() {
     switch (currentLanguage()) {
       case "ar":
-        return `· يلحق بما فاته`;
+        return `· يلحق`;
       case "de":
-        return `· holt Verpasstes nach`;
+        return `· holt auf`;
       case "es":
-        return `· poniéndose al día con lo que se perdió`;
+        return `· poniéndose al día`;
       case "fr":
-        return `· rattrapage de ce qui a été manqué`;
+        return `· rattrapage`;
       case "ja":
-        return `· 見逃した変更を取り込み中`;
+        return `· 追いつき中`;
       case "ko":
-        return `· 놓친 변경 사항을 따라잡는 중`;
+        return `· 따라잡는 중`;
       case "pt-BR":
-        return `· recuperando o que perdeu`;
+        return `· atualizando`;
       case "ru":
-        return `· загружает пропущенное`;
+        return `· загружает изменения`;
       case "vi":
-        return `· đang cập nhật phần đã lỡ`;
+        return `· đang cập nhật`;
       case "zh-Hans":
-        return `· 正在补上错过的更改`;
+        return `· 正在追上`;
       case "zh-Hant":
-        return `· 正在補上錯過的變更`;
+        return `· 正在追上`;
       case "en-XA":
-        return `[· çáţçĥîñĝ ûþ öñ ŵĥáţ ŵáš ɱîššéð ~~~~~~~~~~~]`;
+        return `[· çáţçĥîñĝ ûþ ~~~~~]`;
       case "ar-XB":
-        return `‮· catching up on what was missed‬`;
+        return `‮· catching up‬`;
     }
-    return `· catching up on what was missed`;
-  }
-  function devicesRemoteLineControlling() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التحكم في نائب القبطان على`;
-      case "de":
-        return `Du steuerst deinen ersten Offizier auf`;
-      case "es":
-        return `Controlando tu primer oficial en`;
-      case "fr":
-        return `Contrôle de votre second sur`;
-      case "ja":
-        return `一等航海士を操作中：`;
-      case "ko":
-        return `일등항해사 제어 중:`;
-      case "pt-BR":
-        return `Controlando seu imediato em`;
-      case "ru":
-        return `Управление старпомом на компьютере`;
-      case "vi":
-        return `Đang điều khiển thuyền phó của bạn trên`;
-      case "zh-Hans":
-        return `控制大副：`;
-      case "zh-Hant":
-        return `控制大副：`;
-      case "en-XA":
-        return `[Çöñţŕöļļîñĝ ýöûŕ ƒîŕšţ ɱáţé öñ ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Controlling your first mate on‬`;
-    }
-    return `Controlling your first mate on`;
-  }
-  function devicesRemoteLineLive() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `· مباشر`;
-      case "de":
-        return `· live`;
-      case "es":
-        return `· en vivo`;
-      case "fr":
-        return `· en direct`;
-      case "ja":
-        return `· 最新`;
-      case "ko":
-        return `· 실시간`;
-      case "pt-BR":
-        return `· ao vivo`;
-      case "ru":
-        return `· на связи`;
-      case "vi":
-        return `· trực tiếp`;
-      case "zh-Hans":
-        return `· 实时`;
-      case "zh-Hant":
-        return `· 即時`;
-      case "en-XA":
-        return `[· ļîṽé ~~]`;
-      case "ar-XB":
-        return `‮· live‬`;
-    }
-    return `· live`;
+    return `· catching up`;
   }
   function devicesRemoteLineOutOfReach() {
     switch (currentLanguage()) {
@@ -63079,37 +62986,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮· read only‬`;
     }
     return `· read only`;
-  }
-  function devicesRemoteLineReadingAgain() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `· يلحق، ويقرأ كل شيء من جديد`;
-      case "de":
-        return `· holt auf, liest alles neu`;
-      case "es":
-        return `· poniéndose al día, leyendo todo de nuevo`;
-      case "fr":
-        return `· rattrapage, tout est relu`;
-      case "ja":
-        return `· 追いつき中、すべてを読み直しています`;
-      case "ko":
-        return `· 따라잡는 중, 모두 다시 읽는 중`;
-      case "pt-BR":
-        return `· atualizando, lendo tudo de novo`;
-      case "ru":
-        return `· загружает всё заново`;
-      case "vi":
-        return `· đang cập nhật, đọc lại toàn bộ`;
-      case "zh-Hans":
-        return `· 正在追上，重新读取全部内容`;
-      case "zh-Hant":
-        return `· 正在追上，重新讀取全部內容`;
-      case "en-XA":
-        return `[· çáţçĥîñĝ ûþ, ŕéáðîñĝ éṽéŕýţĥîñĝ áĝáîñ ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮· catching up, reading everything again‬`;
-    }
-    return `· catching up, reading everything again`;
   }
   function devicesRemoteOutOfReach(input2) {
     const name = input2.name;
@@ -212669,33 +212545,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function viewWorkFolded() {
     switch (currentLanguage()) {
       case "ar":
-        return `عمل هذا الحاسوب: اعرف السبب`;
+        return `العمل: اعرف السبب`;
       case "de":
-        return `Arbeit dieses Computers: Grund ansehen`;
+        return `Arbeit: Grund ansehen`;
       case "es":
-        return `Trabajo de esta computadora: ver por qué`;
+        return `Trabajo: ver por qué`;
       case "fr":
-        return `Travail de cet ordinateur : voir pourquoi`;
+        return `Travail : voir pourquoi`;
       case "ja":
-        return `このコンピューターの作業: 理由を見る`;
+        return `作業: 理由を見る`;
       case "ko":
-        return `이 컴퓨터의 작업: 이유 보기`;
+        return `작업: 이유 보기`;
       case "pt-BR":
-        return `Trabalho deste computador: ver por quê`;
+        return `Trabalho: ver por quê`;
       case "ru":
-        return `Работа этого компьютера: узнать почему`;
+        return `Работа: узнать почему`;
       case "vi":
-        return `Công việc của máy tính này: xem lý do`;
+        return `Công việc: xem lý do`;
       case "zh-Hans":
-        return `这台电脑的工作：查看原因`;
+        return `工作：查看原因`;
       case "zh-Hant":
-        return `這台電腦的工作：查看原因`;
+        return `工作：查看原因`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ: šéé ŵĥý ~~~~~~~~~~]`;
+        return `[Ŵöŕķ: šéé ŵĥý ~~~~~]`;
       case "ar-XB":
-        return `‮This computer's work: see why‬`;
+        return `‮Work: see why‬`;
     }
-    return `This computer's work: see why`;
+    return `Work: see why`;
   }
   function viewWorkLocalNetwork(input2) {
     const home = input2.home;
@@ -216809,7 +216685,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesFirstMatesAnswers,
     devicesFirstMatesCannotControl,
     devicesFirstMatesChecking,
-    devicesFirstMatesLineOwn,
     devicesFirstMatesLineOwnNamed,
     devicesFirstMatesManage,
     devicesFirstMatesMenu,
@@ -217030,12 +216905,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesRemoteChangesOff,
     devicesRemoteControlling,
     devicesRemoteLineCatchingUp,
-    devicesRemoteLineControlling,
-    devicesRemoteLineLive,
     devicesRemoteLineOutOfReach,
     devicesRemoteLineOutOfReachSince,
     devicesRemoteLineReadOnly,
-    devicesRemoteLineReadingAgain,
     devicesRemoteOutOfReach,
     devicesRestart,
     devicesRestartBusy,
@@ -223005,7 +222877,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesFirstMatesAnswers": [],
     "devicesFirstMatesCannotControl": [],
     "devicesFirstMatesChecking": [],
-    "devicesFirstMatesLineOwn": [],
     "devicesFirstMatesLineOwnNamed": ["name"],
     "devicesFirstMatesManage": [],
     "devicesFirstMatesMenu": [],
@@ -223226,12 +223097,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesRemoteChangesOff": [],
     "devicesRemoteControlling": ["name"],
     "devicesRemoteLineCatchingUp": [],
-    "devicesRemoteLineControlling": [],
-    "devicesRemoteLineLive": [],
     "devicesRemoteLineOutOfReach": [],
     "devicesRemoteLineOutOfReachSince": [],
     "devicesRemoteLineReadOnly": [],
-    "devicesRemoteLineReadingAgain": [],
     "devicesRemoteOutOfReach": ["name"],
     "devicesRestart": [],
     "devicesRestartBusy": ["device"],

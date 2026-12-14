@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ description: Infinitary 賦予特定意思的詞語，每一個用一兩句話�
 ### 正在控制（Controlling） {#controlling}
 
 你加入的另一台電腦在開著 Infinitary 時做的事：從大副所在的電腦顯示你的大副。
-它的視窗頂端會顯示「控制大副：」和那台電腦的名稱。
+它的視窗頂端會在一個圓點後顯示那台電腦的名稱；把指標停在圓點上，或用 Tab 移到它上面，就能看到「正在控制」和那個名稱。
 請看 [你的其他電腦](/zh-hant/your-other-computers/#control-your-first-mate-from-another-computer)。
 
 ### 大副的副本（Copy of your first mate） {#copy-of-your-first-mate}

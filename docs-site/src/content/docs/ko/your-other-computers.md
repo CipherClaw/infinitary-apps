@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Infinitary가 그곳에서 일등항해사를 제어할지 한 번 물어보면 
 ## 다른 컴퓨터에서 일등항해사 제어하기 {#control-your-first-mate-from-another-computer}
 
 컴퓨터가 참여하면 그곳에서 Infinitary를 열 때 일등항해사가 보여요.
-창 맨 위에 "일등항해사 제어 중:"과 그 컴퓨터의 이름이 보여요.
+창 맨 위에 점 뒤로 그 컴퓨터의 이름이 보여요. 점 위에 포인터를 올려 두거나 Tab으로 점에 가면 그 이름과 "제어 중"이 보여요.
 카드, 작업, 대화는 일등항해사가 있는 컴퓨터에 남아요.
 
 컴퓨터마다 모양, 키보드, 패널을 따로 가져요.

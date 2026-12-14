@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/#the-computer-where-
 ### Controlando {#controlling}
 
 O que outro computador que você adicionou faz enquanto o Infinitary está aberto nele: mostra o seu imediato a partir do computador onde ele vive.
-O topo da janela dele diz “Controlando seu imediato em” e o nome desse computador.
+O topo da janela dele mostra o nome desse computador depois de um ponto; deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ler “Controlando” e esse nome.
 Veja [Seus outros computadores](/pt-br/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Cópia do seu imediato {#copy-of-your-first-mate}

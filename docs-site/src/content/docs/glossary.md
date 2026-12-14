@@ -85,7 +85,7 @@ See [Your other computers](/your-other-computers/#the-computer-where-your-first-
 ### Controlling
 
 What another computer you added does while Infinitary is open there: it shows your first mate from the computer where it lives.
-The top of its window reads "Controlling your first mate on" and that computer's name.
+The top of its window shows that computer's name after a dot; rest on the dot, or reach it with Tab, to read "Controlling" and that name.
 See [Your other computers](/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Copy of your first mate

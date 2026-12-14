@@ -33,7 +33,7 @@ source:
   "#computer-where-your-first-mate-lives":
     "83a7f690d4e71aa8"
   "#controlling":
-    "99168d68de8647f8"
+    "25ff0e7c86001454"
   "#copy-of-your-first-mate":
     "be61dea015d1c5e3"
   "#crews-browser":
@@ -224,7 +224,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/#the-computer-where-your
 ### Steuert {#controlling}
 
 Was ein weiterer Computer, den du hinzugefügt hast, tut, solange Infinitary dort offen ist: Er zeigt deinen ersten Offizier von dem Computer aus, auf dem er lebt.
-Oben in seinem Fenster steht „Steuert deinen ersten Offizier auf“ und der Name dieses Computers.
+Oben in seinem Fenster steht der Name dieses Computers hinter einem Punkt; bleib mit dem Zeiger auf dem Punkt, oder erreiche ihn mit Tab, um zu lesen, dass dieser Computer gesteuert wird.
 Siehe [Deine anderen Computer](/de/your-other-computers/#control-your-first-mate-from-another-computer).
 
 ### Kopie deines ersten Offiziers {#copy-of-your-first-mate}

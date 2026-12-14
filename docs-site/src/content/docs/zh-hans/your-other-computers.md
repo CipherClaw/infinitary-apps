@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Infinitary 会问一次是否要从那里控制你的大副；点击 **从这里
 ## 从另一台电脑控制大副 {#control-your-first-mate-from-another-computer}
 
 电脑一旦加入，在那里打开 Infinitary 就会看到你的大副。
-窗口顶部显示“控制大副：”和那台电脑的名称。
+窗口顶部会在一个圆点后显示那台电脑的名称；把指针停在圆点上，或用 Tab 移到它上面，就能看到“正在控制”和那个名称。
 你的卡片、任务和对话仍留在大副所在的电脑上。
 
 每台电脑各自保留自己的外观、键盘和面板设置。

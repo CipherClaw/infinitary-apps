@@ -7,7 +7,7 @@ source:
   "#add-a-computer":
     "4c6a82734bedff90"
   "#control-your-first-mate-from-another-computer":
-    "ad2a81c593365b72"
+    "c2534d300cf2cdb3"
   "#keep-several-first-mates":
     "c68466f31df2f3f3"
   "#rename-a-computer":
@@ -102,7 +102,7 @@ Bạn cũng có thể tham gia từ máy tính kia: ở lần mở đầu tiên,
 ## Điều khiển thuyền phó từ một máy tính khác {#control-your-first-mate-from-another-computer}
 
 Khi một máy tính đã tham gia, mở Infinitary ở đó sẽ hiển thị thuyền phó của bạn.
-Phía trên cửa sổ ghi “Đang điều khiển thuyền phó của bạn trên” và tên của máy tính đó.
+Phía trên cửa sổ hiện tên của máy tính đó sau một chấm; đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để đọc “Đang điều khiển” kèm tên đó.
 Các thẻ, tác vụ và cuộc trò chuyện của bạn vẫn ở trên máy tính nơi thuyền phó của bạn sống.
 
 Mỗi máy tính giữ Giao diện, Bàn phím và Bảng riêng của mình.
