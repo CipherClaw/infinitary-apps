@@ -173,6 +173,10 @@ const isolatedUnit = [
   // It puts its Electron stand-in in Node's module cache for the updater library.
   "src/main/host/macUpdateFeed.test.ts",
   "src/main/host/macUpdates.test.ts",
+  // Its electron and platform mocks must reach pageClipboard.ts, which a shared
+  // worker may already hold unmocked, with no clipboard, through another file's
+  // import, such as reset/screen.test.ts's through windows.ts and taskBrowser.ts.
+  "src/main/host/pageClipboard.test.ts",
   "src/main/voice/voiceHelper.test.ts",
   "src/main/voice/voiceProtocol.test.ts",
   // Its electron mock must reach windows.ts, which a shared worker may already
