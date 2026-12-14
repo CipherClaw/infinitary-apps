@@ -273,6 +273,18 @@ describe("a first mate joining the work service beside it at its start", () => {
       const log = join(at.homeData, JOINING_STEPS_FILE);
       writeFileSync(log, `${readFileSync(log, "utf8")}{"kind":"rename","from":"/`);
 
+      // The next start's undo ends part way too, once it marked a step back after that half line.
+      let undone = 0;
+      const again = new JoinCutShort("ended again");
+      await expect(
+        join_(at, {
+          service: serviceManager(),
+          beforeUndo: () => {
+            if (undone++ === 2) throw again;
+          },
+        }),
+      ).rejects.toBe(again);
+
       const service = serviceManager();
       expect(await join_(at, { service })).toBe("failed");
       expect(service.asked.at(-1)).toBe("resume");

@@ -11,6 +11,7 @@ import {
   rmdirSync,
   rmSync,
   statSync,
+  truncateSync,
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -249,8 +250,9 @@ function takeBackStep(step: HandOverStep, made: string, aside: string): void {
  * again, skips what it already took back: taking a step back twice is not
  * safe, as a second undo of a copy made again would remove the copy the
  * first undo put back. A step is appended before its change is made, so a
- * last line a crash cut short names a change never made, and reading drops
- * it; any other unreadable line makes the whole log unreadable (null).
+ * last line a crash cut short names a change never made, and reading cuts it
+ * from the file; any other unreadable line makes the whole log unreadable
+ * (null).
  */
 export class HandOverStepLog {
   /** Each step's place among the log's step lines, which its mark names. */
@@ -272,8 +274,12 @@ export class HandOverStepLog {
   /** The steps not yet taken back, in the order they were taken. */
   read(): HandOverStep[] | null {
     if (!existsSync(this.path)) return [];
-    const lines = readFileSync(this.path, "utf8").split("\n");
-    // What follows the last newline: nothing, or an append a crash cut short.
+    const bytes = readFileSync(this.path);
+    // What follows the last newline is nothing, or an append a crash cut short: it goes from the
+    // file too, so the next line appended starts a line of its own.
+    const whole = bytes.lastIndexOf(0x0a) + 1;
+    if (whole < bytes.length) truncateSync(this.path, whole);
+    const lines = bytes.subarray(0, whole).toString("utf8").split("\n");
     lines.pop();
     const steps: HandOverStep[] = [];
     const undone = new Set<number>();
