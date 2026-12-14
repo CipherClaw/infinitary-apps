@@ -8195,11 +8195,11 @@
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
     <string name="viewWorkFolded">This computer\'s work: see why</string>
-    <string name="viewWorkLocalNetwork">This computer\'s work has not reached %1$s: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy &amp; Security › Local Network, then try again.</string>
+    <string name="viewWorkLocalNetwork">The work this computer runs for %1$s in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy &amp; Security › Local Network, then try again.</string>
     <string name="viewWorkNewerWork">This computer cannot run work for %1$s: a newer Infinitary saved its work here. Install that newer Infinitary to carry on.</string>
     <string name="viewWorkNoBackground">This computer cannot run work for %1$s: it has no way to run Infinitary in the background.</string>
     <string name="viewWorkNotNow">Not now</string>
-    <string name="viewWorkNotReached">This computer\'s work runs, but it has not reached %1$s.</string>
+    <string name="viewWorkNotReached">This window reaches %1$s, but the work this computer runs for it in the background has not reached it.</string>
     <string name="viewWorkOtherEntry">This computer cannot run work for %1$s: it already runs that work as another computer on its Devices list. Remove that one there, then try again.</string>
     <string name="viewWorkOtherHome">This computer cannot run work for %1$s: it already runs another first mate\'s work.</string>
     <string name="viewWorkRemovalUnfinished">This computer cannot run work for %1$s yet: an earlier removal here has not finished.</string>

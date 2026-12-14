@@ -452,6 +452,7 @@ Otherwise:
    A background that will not move takes the new copy away again, changes nothing, and the order is refused.
    Another user on the home's Mac runs that Mac's own app, which is the home's already, so nothing is got.
    A separate Mac whose agent starts its own installed app - one that joined at its first launch (above, "A Mac that also controls") - is not on the home's version, so its first update keeps the home's copy in `app/` as a command-added Mac keeps one, and rewrites its agent to start that copy before the answer goes; once the run let the folder go, a shell in a session of its own takes the agent away and sets it up again, since taking it away ends every process of the run but one in its own session (`reloadInBackground`).
+   Since launchd answers the bootout before the run it ends has exited, and refuses a bootstrap of that label until it has (`Bootstrap failed: 5: Input/output error`), a refused bootstrap is asked again once `launchctl print` no longer finds the label, asking every half second for at most 30 seconds (`reloadAgentCommand`, `src/core/helper/serviceLifecycle.ts`).
    Should that not happen, the agent starts the copy from the next login; every later update replaces the kept copy, and the installed app is left as it is.
    A home that sends an app the agent's label is not for changes nothing, and the order is refused.
    A joined Linux package worker that passes `unshare -Ur true`, has FUSE 2 and has a running systemd user service with `systemd-run` also keeps its first copy from its home (`keepPackageCopy`).
@@ -580,7 +581,7 @@ If removal finds the watcher already restoring, it leaves the unit alone until r
 Three other routes keep a trial the same way, each setting aside what it replaces in `app/before-update/`, the trial's previous, which ending the trial takes away whole (`setAside`):
 
 - A Mac’s or Linux package worker’s first copy ("Updated by its home"): the agent or unit and `installed.json` are copied aside before the service is rewritten.
-  Going back restores both files, takes the kept copy away, and starts the installed app again using launchd (`bootout`, then `bootstrap`) or systemd (`daemon-reload`, then `restart`).
+  Going back restores both files, takes the kept copy away, and starts the installed app again using launchd (`bootout`, then `bootstrap` once launchd let the label go, as above) or systemd (`daemon-reload`, then `restart`).
 - A copy under the other name of the rename, whose work stays in its folder: `installed.json` is copied aside before the background moves, and once the run let the folder go the old copy and its agent's file are moved aside before the old agent is let go.
   Going back puts the three back, takes the new copy and its agent away, and starts the old agent again.
 - An update over Remote Login ("Started by the home"): the agent's file and `installed.json` are copied aside and the copy kept here moved aside before the sent copy is kept; the watcher starts once the background is running again.

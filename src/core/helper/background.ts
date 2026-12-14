@@ -24,6 +24,8 @@ import {
   type Launcher,
   launchdLifecycle,
   plistString,
+  reloadAgent,
+  reloadAgentCommand,
   type StopAnswer,
   type Systemctl,
   systemdLifecycle,
@@ -662,34 +664,24 @@ export function rewriteInBackground(
  * agent's own run: what an update that rewrote the agent of the run asking
  * does last (`./update.ts`, "Kept here first"). Taking the agent away ends
  * every process of its run but one in a session of its own, so a shell in
- * its own session takes it away and sets it up again, outliving the run; a
- * stand-in asked in this process is asked here, in the same order. Nothing
- * is waited for: run from that agent, the first step ends this process.
+ * its own session takes it away and sets it up again, outliving the run,
+ * and waits for launchd to let the ending run's label go before it loads
+ * the file (`reloadAgentCommand`); a stand-in asked in this process is
+ * asked here, in the same order. Nothing is waited for: run from that
+ * agent, the first step ends this process.
  */
 export async function reloadInBackground(
   context: BackgroundContext,
   service: Service,
 ): Promise<void> {
   if (!("launchctl" in context)) throw new Error("Only a Mac's agent is read anew this way.");
-  const domain = `gui/${context.uid}`;
   const { launchctl } = context;
   if (!launchctl.program) {
-    await launchctl(["bootout", `${domain}/${service.label}`]);
-    await launchctl(["bootstrap", domain, service.file]);
+    await reloadAgent(launchctl, context.uid, service);
     return;
   }
-  spawn(
-    "/bin/sh",
-    [
-      "-c",
-      '"$0" bootout "$1"; "$0" bootstrap "$2" "$3"',
-      launchctl.program,
-      `${domain}/${service.label}`,
-      domain,
-      service.file,
-    ],
-    { detached: true, stdio: "ignore", env: hostEnv() },
-  ).unref();
+  const [shell, ...args] = reloadAgentCommand(launchctl.program, context.uid, service);
+  spawn(shell, args, { detached: true, stdio: "ignore", env: hostEnv() }).unref();
 }
 
 /**

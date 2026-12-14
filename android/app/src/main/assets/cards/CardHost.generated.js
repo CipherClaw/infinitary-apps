@@ -212701,33 +212701,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يصل عمل هذا الحاسوب إلى ${home}: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.`;
+        return `العمل الذي يشغّله هذا الحاسوب لـ${home} في الخلفية لم يصل إليه: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.`;
       case "de":
-        return `Die Arbeit dieses Computers hat ${home} nicht erreicht: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk und versuche es dann erneut.`;
+        return `Die Arbeit, die dieser Computer für ${home} im Hintergrund ausführt, kommt dort nicht an: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk und versuche es dann erneut.`;
       case "es":
-        return `El trabajo de esta computadora no ha llegado a ${home}: macOS no ha dejado que Infinitary use tu red local. Permítelo en Configuración del Sistema › Privacidad y seguridad › Red local y vuelve a intentarlo.`;
+        return `El trabajo que esta computadora ejecuta en segundo plano para ${home} no ha llegado: macOS no ha dejado que Infinitary use tu red local. Permítelo en Configuración del Sistema › Privacidad y seguridad › Red local y vuelve a intentarlo.`;
       case "fr":
-        return `Le travail de cet ordinateur n’a pas joint ${home} : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.`;
+        return `Le travail que cet ordinateur fait tourner en arrière-plan pour ${home} ne l’a pas joint : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.`;
       case "ja":
-        return `このコンピューターの作業が ${home} に届いていません。macOS が Infinitary にローカルネットワークの使用を許可していません。システム設定 › プライバシーとセキュリティ › ローカルネットワーク で許可してから再試行してください。`;
+        return `このコンピューターが ${home} のためにバックグラウンドで実行している作業が届いていません。macOS が Infinitary にローカルネットワークの使用を許可していません。システム設定 › プライバシーとセキュリティ › ローカルネットワーク で許可してから再試行してください。`;
       case "ko":
-        return `이 컴퓨터의 작업이 ${home}에 연결되지 않았어요. macOS가 Infinitary의 로컬 네트워크 사용을 허용하지 않았어요. 시스템 설정 › 개인정보 보호 및 보안 › 로컬 네트워크에서 허용한 다음 다시 시도하세요.`;
+        return `이 컴퓨터가 백그라운드에서 실행하는 ${home}의 작업이 연결되지 않았어요. macOS가 Infinitary의 로컬 네트워크 사용을 허용하지 않았어요. 시스템 설정 › 개인정보 보호 및 보안 › 로컬 네트워크에서 허용한 다음 다시 시도하세요.`;
       case "pt-BR":
-        return `O trabalho deste computador não alcançou ${home}: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.`;
+        return `O trabalho que este computador roda em segundo plano para ${home} não o alcançou: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.`;
       case "ru":
-        return `Этот компьютер не связался с компьютером ${home}, чтобы выполнять работу: macOS не разрешила Infinitary использовать вашу локальную сеть. Разрешите это в Системных настройках › Конфиденциальность и безопасность › Локальная сеть, затем попробуйте снова.`;
+        return `Работа, которую этот компьютер выполняет в фоновом режиме для компьютера ${home}, не связалась с ним: macOS не разрешила Infinitary использовать вашу локальную сеть. Разрешите это в Системных настройках › Конфиденциальность и безопасность › Локальная сеть, затем попробуйте снова.`;
       case "vi":
-        return `Công việc của máy tính này chưa liên lạc được với ${home}: macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, rồi thử lại.`;
+        return `Công việc mà máy tính này chạy ở chế độ nền cho ${home} chưa liên lạc được với máy đó: macOS chưa cho phép Infinitary dùng mạng cục bộ của bạn. Hãy cho phép trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, rồi thử lại.`;
       case "zh-Hans":
-        return `这台电脑的工作还没有连上 ${home}：macOS 没有允许 Infinitary 使用你的本地网络。请在“系统设置” › “隐私与安全性” › “本地网络”中允许，然后重试。`;
+        return `这台电脑在后台为 ${home} 运行的工作还没有连上它：macOS 没有允许 Infinitary 使用你的本地网络。请在“系统设置” › “隐私与安全性” › “本地网络”中允许，然后重试。`;
       case "zh-Hant":
-        return `這台電腦的工作還沒有連上 ${home}：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
+        return `這台電腦在背景為 ${home} 執行的工作還沒有連上它：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĥáš ñöţ ŕéáçĥéð ${home}: ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ ${home} îñ ţĥé ƀáçķĝŕöûñð ĥáš ñöţ ŕéáçĥéð îţ: ɱáçÖŠ ĥáš ñöţ ļéţ Îñƒîñîţáŕý ûšé ýöûŕ ļöçáļ ñéţŵöŕķ. Åļļöŵ îţ îñ Šýšţéɱ Šéţţîñĝš › Þŕîṽáçý & Šéçûŕîţý › Ļöçáļ Ñéţŵöŕķ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer's work has not reached ‬${home}‮: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
+        return `‮The work this computer runs for ‬${home}‮ in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.‬`;
     }
-    return `This computer's work has not reached ${home}: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.`;
+    return `The work this computer runs for ${home} in the background has not reached it: macOS has not let Infinitary use your local network. Allow it in System Settings › Privacy & Security › Local Network, then try again.`;
   }
   function viewWorkNewerWork(input2) {
     const home = input2.home;
@@ -212828,33 +212828,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `عمل هذا الحاسوب يعمل، لكنه لم يصل إلى ${home}.`;
+        return `هذه النافذة تصل إلى ${home}، لكن العمل الذي يشغّله هذا الحاسوب في الخلفية لم يصل إليه.`;
       case "de":
-        return `Die Arbeit dieses Computers läuft, hat ${home} aber nicht erreicht.`;
+        return `Dieses Fenster erreicht ${home}, die Arbeit, die dieser Computer dafür im Hintergrund ausführt, aber nicht.`;
       case "es":
-        return `El trabajo de esta computadora está en marcha, pero no ha llegado a ${home}.`;
+        return `Esta ventana llega a ${home}, pero el trabajo que esta computadora ejecuta en segundo plano no ha llegado.`;
       case "fr":
-        return `Le travail de cet ordinateur tourne, mais il n’a pas joint ${home}.`;
+        return `Cette fenêtre joint ${home}, mais le travail que cet ordinateur fait tourner en arrière-plan ne l’a pas joint.`;
       case "ja":
-        return `このコンピューターの作業は実行中ですが、${home} に届いていません。`;
+        return `このウインドウは ${home} に届いていますが、このコンピューターがバックグラウンドで実行している作業は届いていません。`;
       case "ko":
-        return `이 컴퓨터의 작업은 실행 중이지만 ${home}에 연결되지 않았어요.`;
+        return `이 창은 ${home}에 연결되어 있지만, 이 컴퓨터가 백그라운드에서 실행하는 작업은 연결되지 않았어요.`;
       case "pt-BR":
-        return `O trabalho deste computador está rodando, mas não alcançou ${home}.`;
+        return `Esta janela alcança ${home}, mas o trabalho que este computador roda em segundo plano não o alcançou.`;
       case "ru":
-        return `Этот компьютер выполняет работу, но пока не связался с компьютером ${home}.`;
+        return `Это окно связано с компьютером ${home}, но работа, которую этот компьютер выполняет для него в фоновом режиме, пока с ним не связалась.`;
       case "vi":
-        return `Công việc của máy tính này đang chạy, nhưng chưa liên lạc được với ${home}.`;
+        return `Cửa sổ này liên lạc được với ${home}, nhưng công việc mà máy tính này chạy ở chế độ nền chưa liên lạc được với máy đó.`;
       case "zh-Hans":
-        return `这台电脑的工作正在运行，但还没有连上 ${home}。`;
+        return `这个窗口已连上 ${home}，但这台电脑在后台为它运行的工作还没有连上。`;
       case "zh-Hant":
-        return `這台電腦的工作正在執行，但還沒有連上 ${home}。`;
+        return `這個視窗已連上 ${home}，但這台電腦在背景為它執行的工作還沒有連上。`;
       case "en-XA":
-        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ŕûñš, ƀûţ îţ ĥáš ñöţ ŕéáçĥéð ${home}. ~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš ŵîñðöŵ ŕéáçĥéš ${home}, ƀûţ ţĥé ŵöŕķ ţĥîš çöɱþûţéŕ ŕûñš ƒöŕ îţ îñ ţĥé ƀáçķĝŕöûñð ĥáš ñöţ ŕéáçĥéð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This computer's work runs, but it has not reached ‬${home}‮.‬`;
+        return `‮This window reaches ‬${home}‮, but the work this computer runs for it in the background has not reached it.‬`;
     }
-    return `This computer's work runs, but it has not reached ${home}.`;
+    return `This window reaches ${home}, but the work this computer runs for it in the background has not reached it.`;
   }
   function viewWorkOtherEntry(input2) {
     const home = input2.home;

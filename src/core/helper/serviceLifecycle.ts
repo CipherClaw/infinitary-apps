@@ -465,9 +465,50 @@ export function writeAgent(agent: Agent, text: string): void {
   writePrivate(agent.file, text);
 }
 
-/** How long a restart asks launchd to let a label go, and how often: past launchd's own 20 s force. */
+/** How long a reload asks launchd to let a label go, and how often: past launchd's own 20 s force. */
 const LAUNCHD_LET_GO_MS = 30_000;
 const LAUNCHD_ASK_EVERY_MS = 500;
+
+/**
+ * Has launchd let an agent's job go and load it again from its file, true
+ * once launchd took it. A bootout answers before a run that is still ending
+ * has gone, and a bootstrap while launchd still lets that job go answers 5
+ * (Input/output error) and loads nothing, so after a refused bootstrap
+ * launchd is asked until it lets the label go, never a process number read,
+ * and the file is loaded once more.
+ */
+export async function reloadAgent(
+  launchctl: Launchctl,
+  uid: number,
+  agent: Agent,
+): Promise<boolean> {
+  const domain = `gui/${uid}`;
+  const job = `${domain}/${agent.label}`;
+  await launchctl(["bootout", job]);
+  if ((await launchctl(["bootstrap", domain, agent.file])).ok) return true;
+  for (let waited = 0; waited < LAUNCHD_LET_GO_MS; waited += LAUNCHD_ASK_EVERY_MS) {
+    if (!(await launchctl(["print", job])).ok) break;
+    await new Promise((resolve) => setTimeout(resolve, LAUNCHD_ASK_EVERY_MS));
+  }
+  return (await launchctl(["bootstrap", domain, agent.file])).ok;
+}
+
+/**
+ * `reloadAgent` as one command for the system's own shell, with the same
+ * asks in the same order: for a process outside the agent's run, which the
+ * bootout ends (`reloadInBackground`, an update trial's watcher).
+ */
+export function reloadAgentCommand(
+  program: string,
+  uid: number,
+  agent: Agent,
+): [string, ...string[]] {
+  const asks = LAUNCHD_LET_GO_MS / LAUNCHD_ASK_EVERY_MS;
+  const every = LAUNCHD_ASK_EVERY_MS / 1000;
+  // i18n-exempt: a shell script for the system's own shell, never words a person reads.
+  const script = `"$0" bootout "$1"; "$0" bootstrap "$2" "$3" && exit 0; i=0; while [ "$i" -lt ${asks} ] && "$0" print "$1" >/dev/null 2>&1; do sleep ${every}; i=$((i+1)); done; exec "$0" bootstrap "$2" "$3"`;
+  return ["/bin/sh", "-c", script, program, `gui/${uid}/${agent.label}`, `gui/${uid}`, agent.file];
+}
 
 /** launchd's lifecycle for this user's agents, in their own session (`gui/<uid>`). */
 export function launchdLifecycle(launchctl: Launchctl, uid: number) {
@@ -500,15 +541,7 @@ export function launchdLifecycle(launchctl: Launchctl, uid: number) {
      */
     async restart(agent: Agent): Promise<InBackgroundNow> {
       if (!(await launchctl(["print", domain])).ok) return "at-login";
-      await launchctl(["bootout", job(agent.label)]);
-      if ((await launchctl(["bootstrap", domain, agent.file])).ok) return "running";
-      // A bootout that answered before the run went leaves it loaded: launchd
-      // is asked until it lets the label go, never a process number read.
-      for (let waited = 0; waited < LAUNCHD_LET_GO_MS; waited += LAUNCHD_ASK_EVERY_MS) {
-        if (!(await launchctl(["print", job(agent.label)])).ok) break;
-        await new Promise((resolve) => setTimeout(resolve, LAUNCHD_ASK_EVERY_MS));
-      }
-      return (await launchctl(["bootstrap", domain, agent.file])).ok ? "running" : "failed";
+      return (await reloadAgent(launchctl, uid, agent)) ? "running" : "failed";
     },
     /** Whether launchd holds the job in this user's session; at-login with no session. */
     async state(label: string): Promise<InBackgroundNow> {

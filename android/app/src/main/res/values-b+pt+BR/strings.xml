@@ -8450,11 +8450,11 @@
     <string name="viewWorkAppPlace">Este computador não pode fazer trabalho para %1$s: o Infinitary abre de uma imagem de disco ou da pasta de downloads. Mova-o para Aplicativos, abra-o de lá e tente de novo.</string>
     <string name="viewWorkBackgroundOff">Este computador não pode fazer trabalho para %1$s: o Infinitary não tem permissão para rodar em segundo plano. Em um Mac, ative em Ajustes do Sistema › Geral › Itens de Início e tente de novo.</string>
     <string name="viewWorkFolded">Trabalho deste computador: ver por quê</string>
-    <string name="viewWorkLocalNetwork">O trabalho deste computador não alcançou %1$s: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.</string>
+    <string name="viewWorkLocalNetwork">O trabalho que este computador roda em segundo plano para %1$s não o alcançou: o macOS não deixou o Infinitary usar sua rede local. Permita em Ajustes do Sistema › Privacidade e Segurança › Rede Local e tente de novo.</string>
     <string name="viewWorkNewerWork">Este computador não pode fazer trabalho para %1$s: uma versão mais nova do Infinitary salvou o trabalho aqui. Instale essa versão mais nova do Infinitary para continuar.</string>
     <string name="viewWorkNoBackground">Este computador não pode fazer trabalho para %1$s: ele não tem como rodar o Infinitary em segundo plano.</string>
     <string name="viewWorkNotNow">Agora não</string>
-    <string name="viewWorkNotReached">O trabalho deste computador está rodando, mas não alcançou %1$s.</string>
+    <string name="viewWorkNotReached">Esta janela alcança %1$s, mas o trabalho que este computador roda em segundo plano não o alcançou.</string>
     <string name="viewWorkOtherEntry">Este computador não pode fazer trabalho para %1$s: ele já faz esse trabalho como outro computador da lista de dispositivos de lá. Remova esse outro lá e tente de novo.</string>
     <string name="viewWorkOtherHome">Este computador não pode fazer trabalho para %1$s: ele já faz o trabalho de outro imediato.</string>
     <string name="viewWorkRemovalUnfinished">Este computador ainda não pode fazer trabalho para %1$s: uma remoção anterior aqui não terminou.</string>

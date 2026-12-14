@@ -7940,11 +7940,11 @@
     <string name="viewWorkAppPlace">這台電腦無法為 %1$s 執行工作：Infinitary 是從磁碟映像檔或下載檔案夾開啟的。請把它移到「應用程式」，從那裡開啟，然後再試一次。</string>
     <string name="viewWorkBackgroundOff">這台電腦無法為 %1$s 執行工作：Infinitary 不允許在背景執行。在 Mac 上，請在「系統設定」›「一般」›「登入項目」中開啟它，然後再試一次。</string>
     <string name="viewWorkFolded">這台電腦的工作：查看原因</string>
-    <string name="viewWorkLocalNetwork">這台電腦的工作還沒有連上 %1$s：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。</string>
+    <string name="viewWorkLocalNetwork">這台電腦在背景為 %1$s 執行的工作還沒有連上它：macOS 沒有允許 Infinitary 使用你的區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許，然後再試一次。</string>
     <string name="viewWorkNewerWork">這台電腦無法為 %1$s 執行工作：這裡的工作由較新版本的 Infinitary 儲存。請安裝那個較新的 Infinitary 以繼續。</string>
     <string name="viewWorkNoBackground">這台電腦無法為 %1$s 執行工作：它沒有辦法在背景執行 Infinitary。</string>
     <string name="viewWorkNotNow">暫時不要</string>
-    <string name="viewWorkNotReached">這台電腦的工作正在執行，但還沒有連上 %1$s。</string>
+    <string name="viewWorkNotReached">這個視窗已連上 %1$s，但這台電腦在背景為它執行的工作還沒有連上。</string>
     <string name="viewWorkOtherEntry">這台電腦無法為 %1$s 執行工作：它已經以那邊裝置列表上的另一台電腦執行這項工作。請在那邊移除那一台，然後再試一次。</string>
     <string name="viewWorkOtherHome">這台電腦無法為 %1$s 執行工作：它已經在執行另一位大副的工作。</string>
     <string name="viewWorkRemovalUnfinished">這台電腦暫時無法為 %1$s 執行工作：這裡先前的一次移除還沒有完成。</string>

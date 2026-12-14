@@ -8195,11 +8195,11 @@
     <string name="viewWorkAppPlace">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es in den Ordner „Programme“, öffne es dort und versuche es dann erneut.</string>
     <string name="viewWorkBackgroundOff">Dieser Computer kann keine Arbeit für %1$s ausführen: Infinitary darf nicht im Hintergrund laufen. Schalte es auf einem Mac in Systemeinstellungen › Allgemein › Anmeldeobjekte ein und versuche es dann erneut.</string>
     <string name="viewWorkFolded">Arbeit dieses Computers: Grund ansehen</string>
-    <string name="viewWorkLocalNetwork">Die Arbeit dieses Computers hat %1$s nicht erreicht: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk und versuche es dann erneut.</string>
+    <string name="viewWorkLocalNetwork">Die Arbeit, die dieser Computer für %1$s im Hintergrund ausführt, kommt dort nicht an: macOS lässt Infinitary dein lokales Netzwerk nicht nutzen. Erlaube es in Systemeinstellungen › Datenschutz &amp; Sicherheit › Lokales Netzwerk und versuche es dann erneut.</string>
     <string name="viewWorkNewerWork">Dieser Computer kann keine Arbeit für %1$s ausführen: Eine neuere Infinitary-Version hat die Arbeit hier gespeichert. Installiere diese neuere Infinitary-Version, um weiterzumachen.</string>
     <string name="viewWorkNoBackground">Dieser Computer kann keine Arbeit für %1$s ausführen: Er kann Infinitary nicht im Hintergrund ausführen.</string>
     <string name="viewWorkNotNow">Nicht jetzt</string>
-    <string name="viewWorkNotReached">Die Arbeit dieses Computers läuft, hat %1$s aber nicht erreicht.</string>
+    <string name="viewWorkNotReached">Dieses Fenster erreicht %1$s, die Arbeit, die dieser Computer dafür im Hintergrund ausführt, aber nicht.</string>
     <string name="viewWorkOtherEntry">Dieser Computer kann keine Arbeit für %1$s ausführen: Er führt diese Arbeit bereits als anderer Computer in dessen Geräteliste aus. Entferne ihn dort und versuche es dann erneut.</string>
     <string name="viewWorkOtherHome">Dieser Computer kann keine Arbeit für %1$s ausführen: Er führt bereits die Arbeit eines anderen ersten Offiziers aus.</string>
     <string name="viewWorkRemovalUnfinished">Dieser Computer kann noch keine Arbeit für %1$s ausführen: Eine frühere Entfernung hier ist nicht abgeschlossen.</string>

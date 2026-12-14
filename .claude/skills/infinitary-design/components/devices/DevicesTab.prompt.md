@@ -199,10 +199,12 @@ The reasons are another first mate's work there, this first mate's work under an
 Held on the local network keeps its own strip beneath instead of a second one saying the same.
 While its work is starting the strip reads "Its work on iMac is starting.", the status reads "setting up" in `--fg-2`, and there is no Fix it.
 Once its work is in reach the line and the button go.
+While this computer updates or restarts that Mac's work, the row reads updating and adds no strip for a run that has not reached it yet.
 
 The joining window says the same from its side, in the quiet strip under the input the voice and diagnostics notices wear (`voice/VoiceInput.prompt.md`, "Under the pill"): one `--text-sm --fg-2` line naming why, such as "This computer cannot run work for MacBook Pro: Infinitary is not allowed to run in the background.
 On a Mac, turn it on in System Settings › General › Login Items, then try again.", a small ghost "Not now", and one small secondary "Try again", which reads "Trying again" while the check runs.
-It shows only while its work cannot start or has not reached that computer, never while it is starting, and goes once its work is in reach; the window checks again by itself as it comes back to the front, so a trip to System Settings clears it.
+It shows only while its work cannot start or has not reached that computer, never while it is starting or that computer updates it, and goes once its work is in reach; the window checks again by itself as it comes back to the front, so a trip to System Settings clears it.
+A run that has not reached that computer reads "This window reaches MacBook Pro, but the work this computer runs for it in the background has not reached it.", so the line never reads as if the window itself had not.
 Not now folds it into a quiet ghost line at the top bar's left, after the line that names the other computer: a 6px `--warn` dot and "This computer's work: see why" in `--text-sm`, whose press opens the notice again.
 It stays folded while the window runs and the reason stays the same; a new reason, or a stop after the work ran, shows it whole again.
 

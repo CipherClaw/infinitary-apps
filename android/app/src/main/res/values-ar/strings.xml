@@ -9215,11 +9215,11 @@
     <string name="viewWorkAppPlace">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: يُفتح Infinitary من صورة قرص أو من مجلد التنزيلات. انقله إلى التطبيقات وافتحه من هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkBackgroundOff">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: غير مسموح لـInfinitary بالعمل في الخلفية. على حاسوب Mac، فعّله من إعدادات النظام › عام › عناصر تسجيل الدخول، ثم حاول مجددًا.</string>
     <string name="viewWorkFolded">عمل هذا الحاسوب: اعرف السبب</string>
-    <string name="viewWorkLocalNetwork">لم يصل عمل هذا الحاسوب إلى %1$s: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.</string>
+    <string name="viewWorkLocalNetwork">العمل الذي يشغّله هذا الحاسوب لـ%1$s في الخلفية لم يصل إليه: لم يسمح macOS لـInfinitary باستخدام شبكتك المحلية. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الشبكة المحلية، ثم حاول مجددًا.</string>
     <string name="viewWorkNewerWork">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: حفظ إصدار أحدث من Infinitary العمل هنا. ثبّت ذلك الإصدار الأحدث من Infinitary للمتابعة.</string>
     <string name="viewWorkNoBackground">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: لا توجد لديه طريقة لتشغيل Infinitary في الخلفية.</string>
     <string name="viewWorkNotNow">ليس الآن</string>
-    <string name="viewWorkNotReached">عمل هذا الحاسوب يعمل، لكنه لم يصل إلى %1$s.</string>
+    <string name="viewWorkNotReached">هذه النافذة تصل إلى %1$s، لكن العمل الذي يشغّله هذا الحاسوب في الخلفية لم يصل إليه.</string>
     <string name="viewWorkOtherEntry">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: فهو يشغّل هذا العمل بالفعل كحاسوب آخر في قائمة أجهزته هناك. أزل ذلك الحاسوب هناك، ثم حاول مجددًا.</string>
     <string name="viewWorkOtherHome">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s: فهو يشغّل بالفعل عمل نائب قبطان آخر.</string>
     <string name="viewWorkRemovalUnfinished">لا يستطيع هذا الحاسوب تشغيل العمل لـ%1$s بعد: لم تنتهِ إزالة سابقة هنا.</string>

@@ -16,6 +16,7 @@ import { writePrivate } from "../devices/identity";
 import { shellWord } from "../devices/shellWord";
 import { hostEnv } from "../hostEnv";
 import type { BackgroundContext, Service } from "./background";
+import { reloadAgentCommand } from "./serviceLifecycle";
 
 /**
  * A copy that does not start (docs/helper.md, "A copy that does not start").
@@ -364,10 +365,7 @@ export function trialWatchOf(context: BackgroundContext, service: Service): Tria
     return {
       wrap: [],
       restart: [program, "kickstart", "-k", `${domain}/${service.label}`],
-      reload: (agent) => [
-        [program, "bootout", `${domain}/${agent.label}`],
-        [program, "bootstrap", domain, agent.file],
-      ],
+      reload: (agent) => [reloadAgentCommand(program, context.uid, agent)],
       unload: (label) => [program, "bootout", `${domain}/${label}`],
     };
   }

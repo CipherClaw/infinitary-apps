@@ -8450,11 +8450,11 @@
     <string name="viewWorkAppPlace">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le dans Applications, ouvrez-le depuis là, puis réessayez.</string>
     <string name="viewWorkBackgroundOff">Cet ordinateur ne peut pas faire de travail pour %1$s : Infinitary n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le dans Réglages Système › Général › Ouverture, puis réessayez.</string>
     <string name="viewWorkFolded">Travail de cet ordinateur : voir pourquoi</string>
-    <string name="viewWorkLocalNetwork">Le travail de cet ordinateur n’a pas joint %1$s : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.</string>
+    <string name="viewWorkLocalNetwork">Le travail que cet ordinateur fait tourner en arrière-plan pour %1$s ne l’a pas joint : macOS n’a pas laissé Infinitary utiliser votre réseau local. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Réseau local, puis réessayez.</string>
     <string name="viewWorkNewerWork">Cet ordinateur ne peut pas faire de travail pour %1$s : une version plus récente d’Infinitary a enregistré son travail ici. Installez cette version plus récente d’Infinitary pour continuer.</string>
     <string name="viewWorkNoBackground">Cet ordinateur ne peut pas faire de travail pour %1$s : il n’a aucun moyen de faire fonctionner Infinitary en arrière-plan.</string>
     <string name="viewWorkNotNow">Pas maintenant</string>
-    <string name="viewWorkNotReached">Le travail de cet ordinateur tourne, mais il n’a pas joint %1$s.</string>
+    <string name="viewWorkNotReached">Cette fenêtre joint %1$s, mais le travail que cet ordinateur fait tourner en arrière-plan ne l’a pas joint.</string>
     <string name="viewWorkOtherEntry">Cet ordinateur ne peut pas faire de travail pour %1$s : il fait déjà ce travail comme un autre ordinateur de sa liste d’appareils. Retirez celui-là là-bas, puis réessayez.</string>
     <string name="viewWorkOtherHome">Cet ordinateur ne peut pas faire de travail pour %1$s : il fait déjà le travail d’un autre second.</string>
     <string name="viewWorkRemovalUnfinished">Cet ordinateur ne peut pas encore faire de travail pour %1$s : un retrait précédent ici n’est pas terminé.</string>
