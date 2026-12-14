@@ -465,7 +465,8 @@ describe("a help read in the commands arm", () => {
 
   // Intent: INF-10405 - the tools arm reads every tool's description whole, so a commands case's
   // help read is served whole too; INF-9707's run served the card command's help at about a quarter
-  // of its length, cut at the proposer module's per-request budget with nothing saying so.
+  // of its length, cut at the proposer module's per-request budget with nothing saying so. The
+  // card command's whole help (`--help --full`) is the read that passes that budget.
   const budget = proposerEvaluation.toolResultBytes;
   it("ends a help read cut to a smaller budget on a line saying how much of it was shown", async () => {
     const appTools = crewmateToolsFor("commands")
@@ -482,7 +483,7 @@ describe("a help read in the commands arm", () => {
         }),
       );
     const help = (
-      await commandShell({ appTools }).run({ command: "infinitary-card-axi emit --help" })
+      await commandShell({ appTools }).run({ command: "infinitary-card-axi emit --help --full" })
     ).text;
     const cut = boundedToolText(help, budget);
     expect(Buffer.byteLength(cut)).toBeLessThanOrEqual(budget);
@@ -541,7 +542,7 @@ describe("a help read in the commands arm", () => {
     const api = await scriptedEndpoint((messages) =>
       messages.at(-1)!.role === "tool"
         ? undefined
-        : { name: SHELL_STAND_IN, args: { command: "infinitary-card-axi emit --help" } },
+        : { name: SHELL_STAND_IN, args: { command: "infinitary-card-axi emit --help --full" } },
     );
     closeProvider = api.close;
     const opts = { ...options(scratchDir("eval-arm-help-")), arm: "commands" as const };
