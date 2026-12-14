@@ -307,6 +307,20 @@ fun PhoneWorkspace(
 
     BoxWithConstraints(
         Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.onPreviewKeyEvent { event ->
+            // Back closes the record on top when the key is let go. The press is kept from the rest of Compose, which would
+            // spend it on moving the focus out of the record. Where the window hands Back to the app's back handlers first
+            // (Android 16 for this app), the record's own handler takes the release, which reaches here cancelled; closing
+            // on the press would take that handler away first, and the release would go to the system, which sends the app
+            // to the background.
+            if (event.key == Key.Back) {
+                val close: () -> Unit = when {
+                    sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { { sceneRecord = null } }
+                    record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { { record = null } }
+                    else -> return@onPreviewKeyEvent false
+                }
+                if (event.type == KeyEventType.KeyUp && !event.nativeKeyEvent.isCanceled) close()
+                return@onPreviewKeyEvent true
+            }
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             val command = event.isCtrlPressed || event.isMetaPressed
             when {
@@ -337,10 +351,6 @@ fun PhoneWorkspace(
                 // so the app is never left by Escape.
                 event.key == Key.Escape && sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { sceneRecord = null; true }
                 event.key == Key.Escape && record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { record = null; true }
-                // A Back key reaching Compose while the record holds focus would only move focus out of it (Compose
-                // reads Back as leaving the focused node), so the first Back would close nothing.
-                event.key == Key.Back && sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { sceneRecord = null; true }
-                event.key == Key.Back && record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { record = null; true }
                 else -> false
             }
         }.onFocusChanged { holdsFocus = it.hasFocus }.focusRequester(keys).focusable(),
