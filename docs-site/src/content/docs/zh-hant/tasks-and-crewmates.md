@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "ebf508fa38b04a21"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -91,6 +91,11 @@ description: 任務是什麼、它如何從待辦清單走到完成、在哪裡�
 拆成幾個部分的任務，會在它下面列出它的各個部分。
 它的某個部分開始之後，這項任務就會列在「工作中」底下，下面是它尚未完成的部分。
 排入佇列的任務在那裡保留排入佇列的標記；而由各部分負責工作的待辦清單任務，會顯示它最緊迫的未完成部分的標記，例如某個部分的卡片在等待時顯示「等你處理」。
+這也包括已完成部分之下仍未完成的工作，例如一個已以已回答關閉的計畫之下的建置工作。
+
+有部分的任務會顯示它之下已完成的任務數量，例如 4/9，並且計入每一層：它的部分、這些部分的部分，依此類推。
+按下這個數字即可收合任務：它的標題下方會出現一條進度列，其中每個任務各佔一段，已完成的在前，接著工作中的為橘色，等你處理的為藍色，其餘為外框。
+將指標停在某一段上可以閱讀該任務的摘要，點按它即可開啟該任務。
 
 任務尚未開始或進行中時，緊急、高或低優先順序會在狀態標記旁加上一個標記：<svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **緊急**、<svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **高**、<svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **低**。
 普通優先順序的任務不顯示標記。

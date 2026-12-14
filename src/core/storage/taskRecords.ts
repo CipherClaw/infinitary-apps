@@ -1426,6 +1426,7 @@ export class TaskStore {
     if (parentIds.length === 0) return counts;
     const rows = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `WITH RECURSIVE under(root, id, status, closed_at, created_at, depth) AS (
          SELECT parent_id, id, status, closed_at, created_at, 1
          FROM tasks WHERE parent_id IN (SELECT value FROM json_each(?))

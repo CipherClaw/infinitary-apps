@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "ebf508fa38b04a21"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -91,6 +91,11 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 여러 부분으로 나눈 작업은 그 아래에 부분들을 보여 줘요.
 부분 중 하나가 시작되면 작업은 작업 중 아래에 나타나고, 열린 부분들이 그 아래에 보여요.
 대기 중인 작업은 그곳에서도 대기 중 표시를 유지하고, 부분들이 일을 하는 백로그 작업은 열린 부분 중 가장 급한 부분의 표시를 보여 줘요. 예를 들어 한 부분의 카드가 기다리는 동안에는 선장님을 기다림 표시를 보여요.
+완료된 부분 아래의 열린 작업도 포함돼요. 예를 들어 답변됨으로 닫힌 계획 아래의 빌드 작업이에요.
+
+부분이 있는 작업은 그 아래에서 완료된 작업 수를 4/9처럼 모든 단계에 걸쳐 보여 줘요. 부분, 그 부분의 부분, 그렇게 계속 세요.
+그 수를 누르면 작업이 접히고, 제목 아래에 그 작업마다 한 칸씩 있는 막대가 나타나요. 완료된 것이 먼저, 그다음 작업 중인 것은 주황색, 선장님을 기다리는 것은 파란색, 나머지는 윤곽선으로 보여요.
+칸 위에 포인터를 올리면 그 작업의 요약을 읽을 수 있고, 클릭하면 그 작업이 열려요.
 
 작업이 열려 있거나 진행 중인 동안, 우선순위가 긴급, 높음, 낮음이면 상태 표시 옆에 표시가 붙습니다: <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **긴급**, <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **높음**, <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **낮음**.
 우선순위가 보통인 작업에는 붙지 않습니다.

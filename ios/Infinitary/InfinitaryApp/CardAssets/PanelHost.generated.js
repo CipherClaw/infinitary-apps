@@ -247821,11 +247821,16 @@ ${FRAME_KEYBOARD_SCRIPT}
     /**
      * Its parts: how many, how many closed, and the closed ones' ids in the
      * order they closed, oldest first. `closedIds` is absent on an older home.
+     * `tree` counts every task under it at any depth the same way, on a board
+     * row one of whose parts has parts of its own (the Tasks panel's count and
+     * bar, INF-13436's plan, the captain's choice "Count and bar read the
+     * whole tree"); absent on every other row, and from an older home.
      */
     children: object({
       total: number(),
       closed: number(),
-      closedIds: array(string()).optional()
+      closedIds: array(string()).optional(),
+      tree: object({ total: number(), closed: number(), closedIds: array(string()) }).optional()
     }),
     /**
      * The most pressing status among its open parts, on a backlog parent that

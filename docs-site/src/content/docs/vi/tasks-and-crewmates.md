@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "ebf508fa38b04a21"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -91,6 +91,11 @@ Ví dụ, một tác vụ Kho chờ trên máy tính đó hiện <svg class="tas
 Một tác vụ được chia thành nhiều phần liệt kê các phần của nó bên dưới.
 Khi một trong các phần bắt đầu, tác vụ được liệt kê dưới Đang làm, với các phần đang mở bên dưới.
 Một tác vụ đang xếp hàng giữ dấu Đang xếp hàng ở đó, còn một tác vụ trong kho chờ của bạn có các phần làm công việc sẽ mang dấu của phần đang mở cấp thiết nhất, chẳng hạn Đang chờ bạn khi thẻ của một phần đang chờ.
+Điều đó bao gồm cả công việc đang mở dưới một phần đã xong, chẳng hạn các bản dựng của một kế hoạch đã đóng ở trạng thái đã trả lời.
+
+Một tác vụ có các phần cho biết bao nhiêu tác vụ bên dưới nó đã xong, chẳng hạn 4/9, ở mọi cấp: các phần của nó, các phần của những phần đó, và cứ thế.
+Nhấn vào con số đó để thu gọn tác vụ: dưới tiêu đề của nó sẽ có một thanh với một đoạn cho mỗi tác vụ ấy, các tác vụ đã xong trước, rồi các tác vụ đang làm màu cam, các tác vụ đang chờ bạn màu xanh lam, và phần còn lại dạng viền.
+Đặt con trỏ lên một đoạn để đọc tóm tắt của tác vụ đó, và nhấp vào để mở nó.
 
 Khi một việc còn mở hoặc đang làm, mức ưu tiên khẩn cấp, cao hoặc thấp thêm một dấu bên cạnh dấu trạng thái: <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Khẩn cấp**, <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Cao**, <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **Thấp**.
 Việc có mức ưu tiên bình thường không có dấu nào.

@@ -5,7 +5,7 @@ source:
   "#where-a-task-stands":
     "efaed21c967abc09"
   "#the-mark-beside-each-task":
-    "b439081ad954bb46"
+    "ebf508fa38b04a21"
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
@@ -91,6 +91,11 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 المهمة المقسّمة إلى أجزاء تعرض أجزاءها تحتها.
 حين يبدأ أحد أجزائها، تُدرج المهمة تحت «قيد العمل»، وأجزاؤها المفتوحة تحتها.
 تحتفظ المهمة التي في قائمة الانتظار بعلامة «في قائمة الانتظار» هناك، أما المهمة المؤجلة التي تؤدي أجزاؤها العمل فتأخذ علامة أكثر أجزائها المفتوحة إلحاحًا، مثل «بانتظارك» حين تنتظر بطاقة أحد أجزائها.
+ويشمل ذلك العمل المفتوح تحت جزء منتهٍ، مثل أعمال البناء لخطة أُغلقت بعد الإجابة عنها.
+
+تعرض المهمة ذات الأجزاء عدد المهام المنتهية تحتها، مثل 4/9، على كل المستويات: أجزاؤها، وأجزاء أجزائها، وهكذا.
+اضغط ذلك العدد لطيّ المهمة: يظهر عندها شريط تحت عنوانها فيه مقطع لكل واحدة من تلك المهام، المنتهية أولًا، ثم العاملة بالبرتقالي، والتي تنتظرك بالأزرق، والباقية كخطوط محيطة.
+أرِح المؤشر على مقطع لقراءة ملخص تلك المهمة، وانقره لفتحها.
 
 ما دامت المهمة مفتوحة أو قيد العمل، تضيف الأولوية العاجلة أو العالية أو المنخفضة علامة بجانب علامة حالتها: <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5 8 4.5 12 8.5 M4 12.5 8 8.5 12 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **عاجلة**، <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6 12 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **عالية**، <svg class="task-mark task-mark-dim" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6 8 10 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> **منخفضة**.
 المهمة ذات الأولوية العادية لا تعرض أي علامة.
