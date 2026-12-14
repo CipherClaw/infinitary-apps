@@ -1,12 +1,14 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import {
   copyFileSync,
+  createReadStream,
   existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { createServer, type Server } from "node:https";
@@ -81,7 +83,25 @@ test.skip(
   "windows.yml's update check names the channel it checks",
 );
 
-const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+/**
+ * Read in pieces: the stand-in home shares this process, and a zip of some
+ * hundred megabytes read at once holds its connections still long enough for
+ * the PC's heartbeat and download to give up on it.
+ */
+async function sha256(file: string): Promise<string> {
+  const hash = createHash("sha256");
+  for await (const chunk of createReadStream(file)) hash.update(chunk);
+  return hash.digest("hex");
+}
+
+/** Runs a program without holding this process, which also runs the stand-in home. */
+function runAside(program: string, args: string[], timeoutMs: number): Promise<number | null> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(program, args, { stdio: "ignore", timeout: timeoutMs });
+    child.once("error", reject);
+    child.once("close", (code) => resolve(code));
+  });
+}
 
 /** The installed copy's version, as its removal entry in Windows Settings names it. */
 function installedVersion(): string | null {
@@ -121,8 +141,12 @@ async function standInHome() {
     name: () => "MacBook Pro",
   });
   const reached: string[] = [];
+  const inReach = new Set<string>();
   connection.onWorkDevice((contact) => {
-    if (contact.contact === "in-reach") reached.push(contact.deviceId);
+    if (contact.contact === "in-reach") {
+      reached.push(contact.deviceId);
+      inReach.add(contact.deviceId);
+    } else inReach.delete(contact.deviceId);
   });
   const versions: WorkDeviceVersion[] = [];
   connection.onWorkVersion((_deviceId, version) => {
@@ -133,6 +157,7 @@ async function standInHome() {
     port,
     pairing,
     reached,
+    inReach,
     versions,
     connection,
     close: async () => {
@@ -154,8 +179,11 @@ async function serveFiles(pfx: Buffer, passphrase: string, files: Record<string,
       response.writeHead(404).end();
       return;
     }
-    response.writeHead(200, { "Content-Type": "application/zip" });
-    response.end(readFileSync(file));
+    response.writeHead(200, {
+      "Content-Type": "application/zip",
+      "Content-Length": String(statSync(file).size),
+    });
+    createReadStream(file).pipe(response);
   });
   await new Promise<void>((done, fail) => {
     server.once("error", fail);
@@ -208,7 +236,7 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
     (await home?.connection.ask(
       deviceId,
       WORK_DOWNLOAD_ORDER,
-      [{ url: files?.url(name) ?? "", sha256: sha256(file) }],
+      [{ url: files?.url(name) ?? "", sha256: await sha256(file) }],
       { anyVersion: true },
     )) as WorkDownloadAnswer;
   /** The window opened before the work's updates still runs and still holds its unsent words. */
@@ -361,11 +389,11 @@ test("a Windows PC's work keeps its own copy of the home's version, goes back fr
       const [run] = workRuns();
       if (!run) throw new Error("no work run");
       const setup = join(installers, installerName(version));
-      const ran = spawnSync(setup, ["/S"], { stdio: "ignore", timeout: 10 * 60_000 });
-      expect(ran.status).toBe(0);
+      expect(await runAside(setup, ["/S"], 10 * 60_000)).toBe(0);
       expect(stillRunning([run.pid])).toEqual([run.pid]);
       expect(same(runTask(label)?.execute, firstCopy)).toBe(true);
       expect(installedVersion()).toBe(version);
+      await expect.poll(() => home?.inReach.has(deviceId), { timeout: 120_000 }).toBe(true);
       keep(
         "work-copy-after-installer.json",
         JSON.stringify({ runs: workRuns(), task: runTask(label) }, null, 2),
