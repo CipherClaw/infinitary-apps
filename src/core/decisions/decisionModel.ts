@@ -3,6 +3,7 @@ import type {
   DecisionAnswer,
   DecisionCaller,
   DecisionCheck,
+  DecisionLastAnswer,
   DecisionModelCatalogRow,
   DecisionModelId,
   DecisionOffering,
@@ -557,7 +558,7 @@ export type DecisionModelsOptions = {
  */
 export class DecisionModels {
   /** The last answer each native model gave, for its row's mono line. */
-  private readonly last = new Map<string, { value: string; tokens: number; at: number }>();
+  private readonly last = new Map<string, DecisionLastAnswer>();
   /** Whether the vendor rejected this key. Cleared when a new key is stored. */
   private readonly rejected = new Set<string>();
   /** Built once per stored key, until the key, the pick or the egress moves. */
@@ -973,12 +974,16 @@ export class DecisionModels {
         ...(burned.observed ? { observed: true as const } : {}),
       });
     }
-    if (model.native) this.recordNative(model, run);
+    if (model.native) this.recordNative(model, caller.use, run);
     return run.answers;
   }
 
   /** What a native call came to, so the row can say ready or key rejected. */
-  private recordNative(model: DecisionModel, run: DecisionRun): void {
+  private recordNative(
+    model: DecisionModel,
+    use: DecisionUseId | undefined,
+    run: DecisionRun,
+  ): void {
     const first = Object.values(run.answers)[0];
     if (!first) return;
     const id = model.id;
@@ -1000,10 +1005,16 @@ export class DecisionModels {
     // A working answer clears a standing rejection: the row is a state, not
     // a memory, and a replaced key that works says so on its first answer.
     this.rejected.delete(id);
+    // Every answer, with the use that asked: the row words them all, so a
+    // second question's verdict is never hidden behind the first's.
     this.last.set(model.pick ?? id, {
       value: first.value,
       tokens,
       at: Date.now(),
+      ...(use ? { use } : {}),
+      answers: Object.entries(run.answers)
+        .filter(([, answer]) => answer.outcome !== "failed")
+        .map(([question, answer]) => ({ question, value: answer.value })),
     });
   }
 }

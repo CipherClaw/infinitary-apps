@@ -3075,6 +3075,22 @@
       <string>Each time new events arrive. Infinitary looks every %1$ld minutes.</string>
     </dict>
   </dict>
+  <key>settingsDecisionsAnswerTagsFit</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld tag fits</string>
+      <key>other</key>
+      <string>%1$ld tags fit</string>
+    </dict>
+  </dict>
   <key>settingsDevicesCarryAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

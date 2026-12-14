@@ -4751,6 +4751,35 @@ settingsDecisionUseSavedResetReads
 settingsDecisionUseTagsName		
 settingsDecisionUseTagsReads		
 settingsDecisionsActions		
+settingsDecisionsAnswerActionAllow		
+settingsDecisionsAnswerActionData		
+settingsDecisionsAnswerActionHardDeny		
+settingsDecisionsAnswerActionSignIn		
+settingsDecisionsAnswerActionSoftDeny		
+settingsDecisionsAnswerComputerKeep		
+settingsDecisionsAnswerComputerNamed		
+settingsDecisionsAnswerComputerOther		
+settingsDecisionsAnswerComputerWait		
+settingsDecisionsAnswerEventMatch		
+settingsDecisionsAnswerEventUnrelated		
+settingsDecisionsAnswerJobInside		
+settingsDecisionsAnswerJobOutside		
+settingsDecisionsAnswerOpeningSays		
+settingsDecisionsAnswerOpeningUnsaid		
+settingsDecisionsAnswerOpeningUnsure		
+settingsDecisionsAnswerProposeNothing		
+settingsDecisionsAnswerProposeWorth		
+settingsDecisionsAnswerResetUse		
+settingsDecisionsAnswerResetWait		
+settingsDecisionsAnswerReviewerNamed		
+settingsDecisionsAnswerReviewerWait		
+settingsDecisionsAnswerSentencesLong		
+settingsDecisionsAnswerSentencesShort		
+settingsDecisionsAnswerSentencesUnsure		
+settingsDecisionsAnswerTagsFit	count	count
+settingsDecisionsAnswerTagsNone		
+settingsDecisionsAnswerUnsure		
+settingsDecisionsAnswerUsualPick		
 settingsDecisionsAnswerWith	model	
 settingsDecisionsAuto		
 settingsDecisionsCannotAnswer		
@@ -4776,7 +4805,9 @@ settingsDecisionsKeyNotKept
 settingsDecisionsKeyPlaceholder	vendor	
 settingsDecisionsKeyRejected		
 settingsDecisionsKeysFrom	url	
-settingsDecisionsLastAnswer	tokens,value	
+settingsDecisionsLastAnswerSaid	answer,tokens,use	
+settingsDecisionsLastAnswerTokens	tokens	
+settingsDecisionsLastAnswerUse	tokens,use	
 settingsDecisionsLineNative	model,vendor	
 settingsDecisionsModelPrice	model,price	
 settingsDecisionsPicker		
