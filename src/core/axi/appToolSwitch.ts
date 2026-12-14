@@ -102,5 +102,6 @@ export function appCommandsNote(held: readonly { name: string }[]): string | und
   return [
     "The app's tools for this task are commands in your shell; each answers for this task alone:",
     ...lines,
+    "Several of these commands may share one shell line joined by `;`, and each answers in turn.",
   ].join("\n");
 }

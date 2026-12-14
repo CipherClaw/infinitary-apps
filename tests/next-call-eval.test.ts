@@ -713,7 +713,7 @@ describe("the next-call scorer", () => {
       updatedInput: { command: expect.stringMatching(/^cat '.*answer-4\.txt'; exit 2$/) },
     });
     expect(readFileSync(`${scratch}/answer-4.txt`, "utf8")).toMatch(
-      /^noted: true\n[\s\S]*\nerror: unknown flag --bad\n$/,
+      /^noted: true\nerror: unknown flag --bad\n$/,
     );
   });
 

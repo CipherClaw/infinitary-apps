@@ -4,7 +4,13 @@ import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import { shapeAppToolAnswer } from "./appToolAnswers";
 import { appCommandDescription, appToolCommandSpec } from "./appToolRegistry";
-import type { AxiArguments, AxiCommand, AxiFlagKind, TaskAxiCli } from "./cli";
+import {
+  type AxiArguments,
+  type AxiCommand,
+  type AxiFlagKind,
+  quoteArgument,
+  type TaskAxiCli,
+} from "./cli";
 import type { ChannelReply } from "./protocol";
 
 /**
@@ -368,19 +374,53 @@ function invalid(message: string, help: string[]): never {
   throw new AxiError(message, "VALIDATION_ERROR", help);
 }
 
-function fieldHelpLines(
-  commandName: string,
-  verb: string,
-  field: Pick<FieldDescriptor, "name" | "flag" | "description" | "values">,
-): string[] {
-  const lines: string[] = [];
-  if (field.description) lines.push(`${field.flag} (${field.name}): ${field.description}`);
-  if (field.values)
-    // i18n-exempt: served to the crew in English
-    lines.push(`Allowed values for ${field.flag}: ${field.values.join(", ")}`);
+/**
+ * The one field a bare argument fills: a verb whose only required field is
+ * a string takes that value without its flag, as `progress "Tests pass"`.
+ */
+function positionalField(fields: readonly FieldDescriptor[]): FieldDescriptor | undefined {
+  const required = fields.filter((field) => field.required);
+  return required.length === 1 && required[0]?.kind === "string" ? required[0] : undefined;
+}
+
+function flagLine(field: FieldDescriptor): string {
+  const values = field.kind !== "json" ? field.values?.join("|") : undefined;
+  const type = values
+    ? field.kind === "scalar-array"
+      ? `(${values})[]`
+      : values
+    : field.kind === "json"
+      ? // i18n-exempt: served to the crew in English
+        `JSON ${shapeName(field.schema)}`
+      : typeWords(field.schema);
   // i18n-exempt: served to the crew in English
-  lines.push(`Run \`${commandName} ${verb} --help\` for every flag and field description`);
-  return lines;
+  return `${field.flag} ${type}${field.required ? " (required)" : ""}`;
+}
+
+/**
+ * Every flag of a verb with its type, required first, for a refused call:
+ * the retry is written from the refusal, with no help read between.
+ */
+function verbFlagLines(fields: readonly FieldDescriptor[]): string[] {
+  const ordered = [...fields.filter((f) => f.required), ...fields.filter((f) => !f.required)];
+  const lead = positionalField(fields);
+  return [
+    ...ordered.map(flagLine),
+    // i18n-exempt: served to the crew in English
+    ...(lead ? [`${lead.flag} may also be given as the one argument after the verb`] : []),
+    // i18n-exempt: served to the crew in English
+    "--input <json|@file> takes the whole call as one JSON object; a list flag repeats, a JSON flag also takes @file",
+  ];
+}
+
+function fieldHelpLines(
+  field: Pick<FieldDescriptor, "name" | "flag" | "description">,
+  flagLines: readonly string[],
+): string[] {
+  return [
+    ...(field.description ? [`${field.flag} (${field.name}): ${field.description}`] : []),
+    ...flagLines,
+  ];
 }
 
 function readUtf8File(rawPath: string, cwd: string, label: string, help: string[]): string {
@@ -389,25 +429,23 @@ function readUtf8File(rawPath: string, cwd: string, label: string, help: string[
     return readFileSync(target, "utf8");
   } catch {
     // i18n-exempt: served to the crew in English
-    invalid(`Cannot read ${label} file: ${rawPath}`, help);
+    invalid(`Cannot read ${label} file: ${quoteArgument(rawPath)}`, help);
   }
 }
 
 function parseScalar(
   raw: string,
   kind: "string" | "integer" | "number" | "boolean",
-  commandName: string,
-  verb: string,
   field: FieldDescriptor,
+  help: string[],
 ): string | number | boolean {
-  const help = fieldHelpLines(commandName, verb, field);
   if (kind === "string") return raw;
   if (kind === "boolean") {
     if (raw === "true") return true;
     if (raw === "false") return false;
     invalid(
       // i18n-exempt: served to the crew in English
-      `Invalid boolean for ${field.flag}: ${JSON.stringify(raw)} (expected true or false)`,
+      `Invalid boolean for ${field.flag}: ${quoteArgument(raw)} (expected true or false)`,
       help,
     );
   }
@@ -417,11 +455,11 @@ function parseScalar(
   const parsed = Number(trimmed);
   if (!Number.isFinite(parsed)) {
     // i18n-exempt: served to the crew in English
-    invalid(`Invalid ${kind} for ${field.flag}: ${JSON.stringify(raw)}`, help);
+    invalid(`Invalid ${kind} for ${field.flag}: ${quoteArgument(raw)}`, help);
   }
   if (kind === "integer" && !Number.isInteger(parsed)) {
     // i18n-exempt: served to the crew in English
-    invalid(`Invalid integer for ${field.flag}: ${JSON.stringify(raw)}`, help);
+    invalid(`Invalid integer for ${field.flag}: ${quoteArgument(raw)}`, help);
   }
   return parsed;
 }
@@ -431,18 +469,25 @@ function parseScalar(
  * where `validateToolArgs` runs the same schema check every runtime runs.
  */
 export function parseAppToolParams(
-  commandName: string,
+  _commandName: string,
   verb: string,
   tool: BridgeToolSpec,
   args: AxiArguments,
   cwd: string,
 ): Record<string, unknown> {
   const fields = buildFieldDescriptors(tool.parameters);
-  if (args.positional.length > 0) {
-    // i18n-exempt: served to the crew in English
+  const flagLines = verbFlagLines(fields);
+  const lead = positionalField(fields);
+  const positional = lead && args.positional.length === 1 ? args.positional[0] : undefined;
+  if (args.positional.length > 0 && positional === undefined) {
+    const extra = args.positional[lead ? 1 : 0] ?? "";
     invalid(
-      `${verb} takes flags rather than positional arguments: unexpected ${JSON.stringify(args.positional[0])}`,
-      [`Run \`${commandName} ${verb} --help\` for accepted flags`],
+      lead
+        ? // i18n-exempt: served to the crew in English
+          `${verb} takes at most one argument, its ${lead.flag}: unexpected ${quoteArgument(extra)}`
+        : // i18n-exempt: served to the crew in English
+          `${verb} takes flags rather than positional arguments: unexpected ${quoteArgument(extra)}`,
+      flagLines,
     );
   }
 
@@ -458,7 +503,8 @@ export function parseAppToolParams(
     const source = inline ? "--input" : `--input file ${path}`;
     // i18n-exempt: served to the crew in English
     const shapeHelp = [
-      `Give --input one JSON object of the call's fields: inline, @file or a file path; run \`${commandName} ${verb} --help\` for them`,
+      "Give --input one JSON object of the call's fields: inline, @file or a file path",
+      ...flagLines,
     ];
     const raw = inline ? input : readUtf8File(path, cwd, "--input", shapeHelp);
     let parsed: unknown;
@@ -478,7 +524,7 @@ export function parseAppToolParams(
   }
 
   for (const field of fields) {
-    const help = fieldHelpLines(commandName, verb, field);
+    const help = fieldHelpLines(field, flagLines);
     const hasMain = Object.hasOwn(args.flags, field.flag);
     const hasNo = field.noFlag !== undefined && Object.hasOwn(args.flags, field.noFlag);
     const hasFile = field.fileFlag !== undefined && Object.hasOwn(args.flags, field.fileFlag);
@@ -499,7 +545,13 @@ export function parseAppToolParams(
         // i18n-exempt: served to the crew in English
         invalid(`Cannot pass both ${field.flag} and ${field.fileFlag}`, help);
       }
-      if (hasMain) {
+      if (field === lead && positional !== undefined && (hasMain || hasFile)) {
+        // i18n-exempt: served to the crew in English
+        invalid(`Give ${field.flag} once: as a flag or as the one argument, not both`, help);
+      }
+      if (field === lead && positional !== undefined) {
+        params[field.name] = positional;
+      } else if (hasMain) {
         params[field.name] = String(args.flags[field.flag]);
       } else if (hasFile && field.fileFlag) {
         const path = String(args.flags[field.fileFlag]);
@@ -510,13 +562,7 @@ export function parseAppToolParams(
 
     if (field.kind === "integer" || field.kind === "number") {
       if (hasMain) {
-        params[field.name] = parseScalar(
-          String(args.flags[field.flag]),
-          field.kind,
-          commandName,
-          verb,
-          field,
-        );
+        params[field.name] = parseScalar(String(args.flags[field.flag]), field.kind, field, help);
       }
       continue;
     }
@@ -537,7 +583,7 @@ export function parseAppToolParams(
         const rawItems = args.flags[field.flag];
         const list = Array.isArray(rawItems) ? rawItems : [String(rawItems)];
         params[field.name] = list.map((item) =>
-          parseScalar(item, field.itemKind ?? "string", commandName, verb, field),
+          parseScalar(item, field.itemKind ?? "string", field, help),
         );
       } else if (hasJson && field.jsonFlag) {
         const raw = String(args.flags[field.jsonFlag]);
@@ -618,7 +664,7 @@ export function parseAppToolParams(
       // i18n-exempt: served to the crew in English
       invalid(
         `Missing required field "${field.name}" (${field.flag})`,
-        fieldHelpLines(commandName, verb, field),
+        fieldHelpLines(field, flagLines),
       );
     }
   }
@@ -629,6 +675,8 @@ export function parseAppToolParams(
 export type AnswerShapeContext = {
   readonly toolName: string;
   readonly params: Record<string, unknown>;
+  /** The verb's flag lines a call the tool's schema refused carries. */
+  readonly refusalHelp?: readonly string[];
 };
 
 function encodeWithHelp(data: Record<string, unknown>, help: string[]): string {
@@ -667,11 +715,13 @@ function answerOutput(
   return `${encode({ result: text || "ok", ...(help.length > 0 ? { help } : {}) })}\n`;
 }
 
-function refusal(answer: AppToolAnswer, lead = ""): never {
+function refusal(answer: AppToolAnswer, lead = "", refusalHelp: readonly string[] = []): never {
+  const malformed = answer.refused === "invalid";
   // i18n-exempt: served to the crew in English
   throw new AxiError(
     `${lead}${answer.text ?? "Refused."}`,
-    answer.refused === "invalid" ? "VALIDATION_ERROR" : "REFUSED",
+    malformed ? "VALIDATION_ERROR" : "REFUSED",
+    malformed ? [...refusalHelp] : [],
   );
 }
 
@@ -685,7 +735,7 @@ export function renderAppToolReply(
 ): string {
   switch (reply.kind) {
     case "answer":
-      if (reply.answer.refused) refusal(reply.answer);
+      if (reply.answer.refused) refusal(reply.answer, "", context?.refusalHelp);
       return answerOutput(commandName, verb, reply.answer, help, context);
     case "running":
       // i18n-exempt: served to the crew in English
@@ -829,8 +879,7 @@ function buildVerbCommand(
     ...(nestedDescriptions.length > 0 ? { fields: nestedDescriptions } : {}),
   };
 
-  // i18n-exempt: served to the crew in English
-  const answerHelp = [`Run \`${commandName} ${verb} --help\` for flags and rules`];
+  const flagLines = verbFlagLines(fields);
 
   return {
     usage: usageForVerb(verb, fields),
@@ -838,12 +887,14 @@ function buildVerbCommand(
     flags,
     flagHelp,
     helpDetails,
+    parse: { underscores: true, refusalHelp: flagLines },
     run: async (args, connection) => {
       const params = parseAppToolParams(commandName, verb, tool, args, cwd);
       const reply = await connection.call(verb, "app.call", { tool: tool.name, params });
-      return renderAppToolReply(commandName, verb, reply, answerHelp, {
+      return renderAppToolReply(commandName, verb, reply, [], {
         toolName: tool.name,
         params,
+        refusalHelp: flagLines,
       });
     },
   };
