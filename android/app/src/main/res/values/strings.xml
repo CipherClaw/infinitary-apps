@@ -2445,6 +2445,8 @@
     <string name="integrationsGoogleAgentOn">Google now takes your client.</string>
     <string name="integrationsGoogleAgentRefused">Mark your client for agents</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google\'s Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.</string>
+    <string name="integrationsGoogleBlocked">Your organization\'s policy allows none of Google\'s MCP servers, so Google cannot be signed in to.</string>
+    <string name="integrationsGoogleBlockedDetail">Your organization\'s policy allows none of Google\'s MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.</string>
     <string name="integrationsGoogleChecking">Checking…</string>
     <string name="integrationsGoogleClientFileIncomplete">That client file has no client ID or secret. Download it again from Google\'s page.</string>
     <string name="integrationsGoogleClientFileNotJson">That isn\'t a Google client file. On Google\'s page, download your client\'s file with Download JSON, then drop it here.</string>
@@ -2505,6 +2507,8 @@
     <string name="integrationsGoogleWithoutDrive">Drive, Docs and Sheets not added</string>
     <string name="integrationsGoogleWithoutDriveDetail">Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google\'s page.</string>
     <string name="integrationsMcpAdd">Add %1$s</string>
+    <string name="integrationsMcpBlocked">Blocked by your organization</string>
+    <string name="integrationsMcpBlockedDetail">Your organization\'s policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.</string>
     <string name="integrationsMcpEditCannotConnect">The new command did not answer as an MCP server. The saved command has not changed.</string>
     <string name="integrationsMcpEditChanged">The connection changed while saving. Open it again and retry.</string>
     <string name="integrationsMcpEditCommand">Edit command</string>
@@ -2536,6 +2540,9 @@
     <string name="integrationsMcpOwnAppOtherSite">%1$s\'s sign-in page is at %2$s, but its documents send your app\'s code and secret to %3$s, another site. Infinitary does not use an app of your own with a sign-in split across sites.</string>
     <string name="integrationsMcpOwnAppReturn">Return address</string>
     <string name="integrationsMcpOwnAppSecret">App secret, if it has one</string>
+    <string name="integrationsMcpPolicyNone">Your organization\'s policy allows no MCP server.</string>
+    <string name="integrationsMcpPolicyOnly">Your organization\'s policy allows only these MCP servers: %1$s.</string>
+    <string name="integrationsMcpPolicySetting">Your organization\'s policy allows only listed MCP servers, so the program line cannot set %1$s.</string>
     <string name="integrationsMcpRegistrationRejected">%1$s did not let Infinitary register itself to sign in (status %2$s). It may need an app of your own: register one there, then connect with its ID under “Use an app of your own” in the MCP server form.</string>
     <string name="integrationsMcpRenewOperation">Renew the %1$s sign-in so its tools keep working</string>
     <string name="integrationsMcpRenewReason">Infinitary renews your %1$s sign-in so its tools keep working.</string>
@@ -6384,7 +6391,7 @@
     <string name="settingsPolicyAddressAnswered">Last answered %1$s.</string>
     <string name="settingsPolicyAddressApplied">Applied</string>
     <string name="settingsPolicyAddressExpired">Its copy has expired.</string>
-    <string name="settingsPolicyAddressLocked">Until it answers with a good copy, every other setting above stays off, and MCP servers on this computer stay limited.</string>
+    <string name="settingsPolicyAddressLocked">Until it answers with a good copy, every other setting above stays off, and no MCP server starts.</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary has no signed copy of it yet.</string>
     <string name="settingsPolicyAddressNotAnswered">Not answered yet.</string>
     <string name="settingsPolicyAddressNotPolicy">Its answer is not a signed policy Infinitary can read.</string>
@@ -6425,6 +6432,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">Limited. An MCP server on this computer is reached only at localhost or 127.0.0.1, with a port from 1024 to 65535.</string>
     <string name="settingsPolicyManagedHooksOnly">Your own hooks</string>
     <string name="settingsPolicyManagedHooksOnlyOff">Only your organization\'s hooks run. Your own hooks and your projects\' hooks are off.</string>
+    <string name="settingsPolicyMcpServers">MCP servers allowed</string>
+    <string name="settingsPolicyMcpServersEvery">Only a server every source allows. They name %1$s.</string>
+    <string name="settingsPolicyMcpTools">MCP tools blocked</string>
     <string name="settingsPolicyOff">Off</string>
     <string name="settingsPolicyOn">Allowed</string>
     <string name="settingsPolicyPersonal">Global instructions and skills</string>
@@ -6460,7 +6470,7 @@
     <string name="settingsPolicyUnknownValues">List values this version does not know</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s. This version of Infinitary allows and blocks nothing for them.</string>
     <string name="settingsPolicyUnreadable">Policy that could not be read</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary could not read it, so every other setting above stays off, MCP servers on this computer stay limited, the crew works only under Ask first, and updates stay on stable releases, until it can.</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.</string>
     <string name="settingsPolicyUpdateChannel">Update channel</string>
     <string name="settingsPolicyUpdateChannelAlpha">This computer also updates to early releases.</string>
     <string name="settingsPolicyUpdateChannelStable">This computer updates only to stable releases, and waits for the next one rather than going back to an older version.</string>

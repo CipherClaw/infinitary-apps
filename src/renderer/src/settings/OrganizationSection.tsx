@@ -15,6 +15,7 @@ import {
   type PolicyRules,
   setBy,
 } from "@shared/managedPolicy";
+import { allowedWords, entryWords } from "@shared/mcpPolicy";
 import { allowedRemoteKinds, type RemotePolicy } from "@shared/remoteAccess";
 import { remoteAllowsWords } from "@shared/remoteAccessWords";
 import type { RunbookView } from "@shared/runbooks";
@@ -188,7 +189,31 @@ export const keyWords = (
     title: m.settingsPolicyManagedHooksOnly,
     off: m.settingsPolicyManagedHooksOnlyOff,
   },
+  allowedMcpServers: {
+    title: m.settingsPolicyMcpServers,
+    describe: (effective) =>
+      mcpServersWords((effective as EffectivePolicy).allowedMcpServers ?? []),
+  },
+  deniedMcpTools: {
+    title: m.settingsPolicyMcpTools,
+    describe: (effective) =>
+      listWords("block", (effective as EffectivePolicy).deniedMcpTools.map(entryWords)),
+  },
 });
+
+/**
+ * What the MCP allowlists come to: a server runs only where every list
+ * names it, so one empty list allows none, and several lists are named
+ * together with that rule rather than as what all of them allow.
+ */
+function mcpServersWords(lists: readonly (readonly string[])[]): string {
+  if (lists.length === 0 || lists.some((list) => list.length === 0))
+    return m.settingsPolicyListAllowedNone();
+  const items = allowedWords(lists).join(", ");
+  return lists.length === 1
+    ? m.settingsPolicyListAllowedOnly({ items })
+    : m.settingsPolicyMcpServersEvery({ items });
+}
 
 /** What a list comes to, in words: what it allows only, that it allows nothing, or what it blocks. */
 function listWords(kind: "allow" | "block", items: readonly string[]): string {
@@ -228,7 +253,8 @@ export function PolicyKeyRows<T extends PolicyRules>({
       !named &&
       !(rule.kind === "switch"
         ? value
-        : (rule.kind === "allow" || rule.kind === "choice") && value !== null)
+        : (rule.kind === "allow" || rule.kind === "choice" || rule.kind === "match") &&
+          value !== null)
     )
       return null;
     const keyWords = words[key as keyof T] as {
@@ -263,7 +289,7 @@ export function PolicyKeyRows<T extends PolicyRules>({
                 ? keyWords.means?.(typeof value === "string" ? value : "")
                 : rule.kind === "locks"
                   ? keyWords.locks?.(isLockMap(value) ? value : {})
-                  : rule.kind === "lists" || rule.kind === "hooks"
+                  : rule.kind === "lists" || rule.kind === "hooks" || rule.kind === "match"
                     ? null
                     : listWords(rule.kind, Array.isArray(value) ? value : [])
         }

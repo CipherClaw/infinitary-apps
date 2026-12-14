@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { HOOK_COMMAND_MAX } from "./hooks";
 import * as m from "./i18n/messages.generated";
+import { mcpServerItemSchema, mcpToolsItemSchema, policyEntryText } from "./mcpPolicy";
 import {
   type RemoteKind,
   type RemotePolicy,
@@ -21,6 +22,10 @@ import { runbookIdSchema } from "./runbooks";
  * - `switch`: on/off, on once any source turns it on;
  * - `allow`: a list of what is allowed, holding only what every source that
  *   names the key lists, with no limit while no source names it;
+ * - `match`: a list of patterns that allow what they match, each source's
+ *   list kept apart, so a thing is allowed only where every source that
+ *   names the key has a pattern matching it; no limit while none names it,
+ *   and an unreadable source adds a list that matches nothing;
  * - `block`: a list of what is blocked, holding what any source lists;
  * - `lists`: named lists of rules a reviewer reads, each holding what any
  *   source lists in it, as a block list does;
@@ -37,11 +42,18 @@ import { runbookIdSchema } from "./runbooks";
  * refuses is listed on its source and allows, blocks or locks nothing. A
  * `lists` key's list name this version does not know is listed the same
  * way. A choice this version does not know is listed and counts as the
- * strictest.
+ * strictest. `entry` is how a list whose items are objects (`match`,
+ * `block`) reads each item as one text (`policyEntryText`), so an item
+ * written as an object or as its JSON text is one item.
  */
 export type PolicyKeyRule =
   | { readonly kind: "switch" }
-  | { readonly kind: "allow" | "block" | "locks"; readonly item: z.ZodType<string> }
+  | { readonly kind: "allow" | "locks"; readonly item: z.ZodType<string> }
+  | {
+      readonly kind: "block" | "match";
+      readonly item: z.ZodType<string>;
+      readonly entry?: (item: unknown) => string | null;
+    }
   | {
       readonly kind: "lists";
       readonly lists: readonly string[];
@@ -78,6 +90,8 @@ export const POLICY_KEY_RULES = {
   runbooks: { kind: "locks", item: runbookIdSchema },
   hooks: { kind: "hooks" },
   allowManagedHooksOnly: { kind: "switch" },
+  allowedMcpServers: { kind: "match", item: mcpServerItemSchema, entry: policyEntryText },
+  deniedMcpTools: { kind: "block", item: mcpToolsItemSchema, entry: policyEntryText },
 } as const satisfies PolicyRules;
 export type ManagedPolicyKey = keyof typeof POLICY_KEY_RULES;
 
@@ -168,19 +182,22 @@ type EffectiveValueOf<R extends PolicyKeyRule> = R extends { kind: "switch" }
     ? PolicyHooks
     : R extends { kind: "allow" }
       ? string[] | null
-      : R extends { kind: "lists" }
-        ? { [N in ListsOf<R>]: string[] }
-        : R extends { kind: "choice"; choices: readonly (infer C)[] }
-          ? C | null
-          : R extends { kind: "locks" }
-            ? PolicyLocks
-            : string[];
+      : R extends { kind: "match" }
+        ? string[][] | null
+        : R extends { kind: "lists" }
+          ? { [N in ListsOf<R>]: string[] }
+          : R extends { kind: "choice"; choices: readonly (infer C)[] }
+            ? C | null
+            : R extends { kind: "locks" }
+              ? PolicyLocks
+              : string[];
 
 /** A key's value as one source sets it; a key a source leaves out is absent. */
 export type PolicyValuesOf<T extends PolicyRules> = { -readonly [K in keyof T]?: ValueOf<T[K]> };
 /**
- * What each key comes to: a switch on, an allow list (null: no limit), a
- * block list, a choice (null: none made) or the items locked on or off.
+ * What each key comes to: a switch on, an allow list (null: no limit), each
+ * source's list of patterns (null: no limit), a block list, a choice (null:
+ * none made) or the items locked on or off.
  */
 export type EffectiveOf<T extends PolicyRules> = {
   -readonly [K in keyof T]: EffectiveValueOf<T[K]>;
@@ -353,6 +370,14 @@ export function policySchemasFor<T extends PolicyRules>(rules: T) {
     } else if (rule.kind === "locks") {
       values[key] = lockMap.optional();
       effective[key] = lockMap.default({});
+    } else if (rule.kind === "match") {
+      values[key] = z.array(listItem).max(POLICY_LIST_ITEMS_MAX).optional();
+      // Each source's list, and an unreadable source's empty one, kept apart.
+      effective[key] = z
+        .array(z.array(listItem).max(POLICY_LIST_ITEMS_MAX))
+        .max(POLICY_SOURCES_MAX + POLICY_ADDRESSES_MAX)
+        .nullable()
+        .default(null);
     } else {
       values[key] = z.array(listItem).max(POLICY_LIST_ITEMS_MAX).optional();
       effective[key] =
@@ -428,7 +453,7 @@ export function noPolicyFor<T extends PolicyRules>(rules: T): EffectiveOf<T> {
     effective[key] =
       rule.kind === "switch"
         ? false
-        : rule.kind === "allow" || rule.kind === "choice"
+        : rule.kind === "allow" || rule.kind === "choice" || rule.kind === "match"
           ? null
           : rule.kind === "lists"
             ? Object.fromEntries(rule.lists.map((name) => [name, []]))
@@ -443,6 +468,7 @@ type Value =
   | boolean
   | string
   | string[]
+  | string[][]
   | PolicyLocks
   | Record<string, string[]>
   | PolicyHooks
@@ -455,6 +481,10 @@ const settled = (items: Iterable<string>) => [...new Set(items)].sort();
 
 /** A source that could not be read, apart from every value a key may hold, a choice's text included. */
 const UNREADABLE = Symbol("unreadable");
+
+/** An allow or block key's list of texts, never a match key's list of lists. */
+const isTextList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
 
 const isLocks = (value: unknown): value is PolicyLocks =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -507,7 +537,21 @@ const choiceRank = (choices: readonly string[], value: string) =>
 function strictestValue(
   rule: PolicyKeyRule,
   values: readonly (Value | undefined | typeof UNREADABLE)[],
+  merging: "sources" | "policies",
 ): Value {
+  if (rule.kind === "match") {
+    // A source's value is one list; a policy's is its sources' lists already.
+    const lists: string[][] = [];
+    for (const value of values) {
+      if (value === UNREADABLE) lists.push([]);
+      else if (Array.isArray(value))
+        if (merging === "sources") lists.push(settled(value as string[]));
+        else for (const list of value) if (Array.isArray(list)) lists.push(settled(list));
+    }
+    if (lists.length === 0) return null;
+    const once = new Map(lists.map((list) => [JSON.stringify(list), list]));
+    return [...once.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, l]) => l);
+  }
   if (rule.kind === "lists")
     return Object.fromEntries(
       rule.lists.map((name) => [
@@ -538,11 +582,11 @@ function strictestValue(
     return Object.fromEntries(Object.entries(locks).sort(([a], [b]) => (a < b ? -1 : 1)));
   }
   if (rule.kind === "block")
-    return settled(values.flatMap((value) => (Array.isArray(value) ? value : [])));
+    return settled(values.flatMap((value) => (isTextList(value) ? value : [])));
   if (values.includes(UNREADABLE)) return [];
   let allowed: string[] | null = null;
   for (const value of values) {
-    if (!Array.isArray(value)) continue;
+    if (!isTextList(value)) continue;
     allowed = allowed === null ? [...value] : allowed.filter((item) => value.includes(item));
   }
   return allowed === null ? null : settled(allowed);
@@ -567,6 +611,7 @@ export function strictestOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
           ? UNREADABLE
           : (source.values as Record<string, Value | undefined>)[key],
       ),
+      "sources",
     );
   return effective as EffectiveOf<T>;
 }
@@ -584,6 +629,7 @@ export function strictestPolicy<T extends PolicyRules = typeof POLICY_KEY_RULES>
     effective[key] = strictestValue(
       rule,
       policies.map((policy) => (policy as Record<string, Value> | null)?.[key] ?? undefined),
+      "policies",
     );
   return effective as EffectiveOf<T>;
 }
@@ -636,7 +682,12 @@ export function setBy<T extends PolicyRules = typeof POLICY_KEY_RULES>(
     // An unreadable source empties an allow list, makes the strictest choice
     // and adds nothing to a list that blocks or reviews, or to a lock.
     if (source.state === "unreadable")
-      return rule?.kind === "switch" || rule?.kind === "allow" || rule?.kind === "choice";
+      return (
+        rule?.kind === "switch" ||
+        rule?.kind === "allow" ||
+        rule?.kind === "match" ||
+        rule?.kind === "choice"
+      );
     if (rule?.kind === "choice")
       return typeof value === "string" && rule.choices[choiceRank(rule.choices, value)] === won;
     return rule?.kind === "switch" ? value === true : value !== undefined;
@@ -723,6 +774,10 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
       return m.settingsPolicyHooks();
     case "allowManagedHooksOnly":
       return m.settingsPolicyManagedHooksOnly();
+    case "allowedMcpServers":
+      return m.settingsPolicyMcpServers();
+    case "deniedMcpTools":
+      return m.settingsPolicyMcpTools();
   }
 }
 

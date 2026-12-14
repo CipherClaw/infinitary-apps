@@ -2114,6 +2114,8 @@
 "integrationsGoogleAgentOn" = "Google accepte désormais votre client.";
 "integrationsGoogleAgentRefused" = "Marquez votre client pour les agents";
 "integrationsGoogleAgentRefusedDetail" = "Les serveurs Gmail, Agenda et Drive de Google n’acceptent qu’un client marqué pour un agent IA. Ouvrez votre client dans Google Cloud, cochez « Use this client for an AI-powered agent » et enregistrez. Infinitary vérifie de nouveau à votre retour.";
+"integrationsGoogleBlocked" = "La politique de votre organisation n’autorise aucun des serveurs MCP de Google, vous ne pouvez donc pas vous connecter à Google.";
+"integrationsGoogleBlockedDetail" = "La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs et Sheets ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.";
 "integrationsGoogleChecking" = "Vérification…";
 "integrationsGoogleClientFileIncomplete" = "Ce fichier de client n’a pas d’identifiant ou de secret de client. Téléchargez-le de nouveau depuis la page de Google.";
 "integrationsGoogleClientFileNotJson" = "Ce n’est pas un fichier de client Google. Sur la page de Google, téléchargez le fichier de votre client avec Download JSON, puis déposez-le ici.";
@@ -2158,6 +2160,8 @@
 "integrationsGoogleWithoutDrive" = "Drive, Docs et Sheets non ajoutés";
 "integrationsGoogleWithoutDriveDetail" = "Votre connexion Google laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.";
 "integrationsMcpAdd" = "Ajouter %1$@";
+"integrationsMcpBlocked" = "Bloqué par votre organisation";
+"integrationsMcpBlockedDetail" = "La politique de votre organisation n’autorise pas ce serveur MCP, il ne démarre donc pas. Ses clés et sa connexion sont conservées. Supprimez-le, ou demandez à votre organisation de l’autoriser.";
 "integrationsMcpEditCannotConnect" = "La nouvelle commande n’a pas répondu comme un serveur MCP. La commande enregistrée n’a pas changé.";
 "integrationsMcpEditChanged" = "La connexion a changé pendant l’enregistrement. Rouvrez-la et réessayez.";
 "integrationsMcpEditCommand" = "Modifier la commande";
@@ -2189,6 +2193,9 @@
 "integrationsMcpOwnAppOtherSite" = "La page de connexion de %1$@ est sur %2$@, mais ses documents envoient le code et le secret de votre app à %3$@, un autre site. Infinitary n’utilise pas votre propre app avec une connexion répartie sur plusieurs sites.";
 "integrationsMcpOwnAppReturn" = "Adresse de retour";
 "integrationsMcpOwnAppSecret" = "Secret de l’app, s’il y en a un";
+"integrationsMcpPolicyNone" = "La politique de votre organisation n’autorise aucun serveur MCP.";
+"integrationsMcpPolicyOnly" = "La politique de votre organisation n’autorise que ces serveurs MCP : %1$@.";
+"integrationsMcpPolicySetting" = "La politique de votre organisation n’autorise que les serveurs MCP listés, la ligne du programme ne peut donc pas définir %1$@.";
 "integrationsMcpRegistrationRejected" = "%1$@ n’a pas laissé Infinitary s’enregistrer lui-même pour se connecter (statut %2$@). Il lui faut peut-être votre propre app : enregistrez-en une là-bas, puis connectez-vous avec son ID sous « Utiliser votre propre app » dans le formulaire de serveur MCP.";
 "integrationsMcpRenewOperation" = "Renouveler la connexion à %1$@ pour que ses outils continuent de fonctionner";
 "integrationsMcpRenewReason" = "Infinitary renouvelle votre connexion à %1$@ pour que ses outils continuent de fonctionner.";
@@ -5529,7 +5536,7 @@
 "settingsPolicyAddressAnswered" = "Dernière réponse %1$@.";
 "settingsPolicyAddressApplied" = "Appliquée";
 "settingsPolicyAddressExpired" = "Sa copie a expiré.";
-"settingsPolicyAddressLocked" = "Tant qu’elle ne répond pas avec une copie valide, chaque autre réglage ci-dessus reste désactivé, et les serveurs MCP sur cet ordinateur restent limités.";
+"settingsPolicyAddressLocked" = "Tant qu’elle ne répond pas avec une copie valide, chaque autre réglage ci-dessus reste désactivé, et aucun serveur MCP ne démarre.";
 "settingsPolicyAddressNoCopy" = "Infinitary n’en a encore aucune copie signée.";
 "settingsPolicyAddressNotAnswered" = "Pas encore de réponse.";
 "settingsPolicyAddressNotPolicy" = "Sa réponse n’est pas une stratégie signée qu’Infinitary peut lire.";
@@ -5570,6 +5577,9 @@
 "settingsPolicyLoopbackMcpLimited" = "Limité. Un serveur MCP sur cet ordinateur n’est atteint qu’à localhost ou 127.0.0.1, avec un port de 1024 à 65535.";
 "settingsPolicyManagedHooksOnly" = "Vos propres hooks";
 "settingsPolicyManagedHooksOnlyOff" = "Seuls les hooks de votre organisation s’exécutent. Vos propres hooks et ceux de vos projets sont désactivés.";
+"settingsPolicyMcpServers" = "Serveurs MCP autorisés";
+"settingsPolicyMcpServersEvery" = "Uniquement un serveur que chaque source autorise. Elles nomment %1$@.";
+"settingsPolicyMcpTools" = "Outils MCP bloqués";
 "settingsPolicyOff" = "Désactivé";
 "settingsPolicyOn" = "Autorisé";
 "settingsPolicyPersonal" = "Instructions et compétences globales";
@@ -5605,7 +5615,7 @@
 "settingsPolicyUnknownValues" = "Valeurs de liste que cette version ne connaît pas";
 "settingsPolicyUnknownValuesDescription" = "%1$@. Cette version d’Infinitary n’autorise et ne bloque rien pour elles.";
 "settingsPolicyUnreadable" = "Stratégie illisible";
-"settingsPolicyUnreadableDescription" = "Infinitary n’a pas pu la lire : chaque autre réglage ci-dessus reste désactivé, les serveurs MCP sur cet ordinateur restent limités, l’équipage ne travaille qu’en « Demander d’abord » et les mises à jour restent sur les versions stables, jusqu’à ce qu’il y parvienne.";
+"settingsPolicyUnreadableDescription" = "Infinitary n’a pas pu la lire : chaque autre réglage ci-dessus reste désactivé, aucun serveur MCP ne démarre, l’équipage ne travaille qu’en « Demander d’abord » et les mises à jour restent sur les versions stables, jusqu’à ce qu’il y parvienne.";
 "settingsPolicyUpdateChannel" = "Canal de mise à jour";
 "settingsPolicyUpdateChannelAlpha" = "Cet ordinateur se met aussi à jour vers les versions précoces.";
 "settingsPolicyUpdateChannelStable" = "Cet ordinateur ne se met à jour que vers des versions stables, et attend la suivante plutôt que de revenir à une version plus ancienne.";

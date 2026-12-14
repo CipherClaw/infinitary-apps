@@ -445,7 +445,11 @@ export function sourceOf<T extends PolicyRules = typeof POLICY_KEY_RULES>(
       values[key] = known;
       continue;
     }
-    const items = listItems(value);
+    // A list of entries reads each object, or its JSON text, as one text first.
+    const entry = "entry" in rule ? rule.entry : undefined;
+    const items = listItems(
+      entry && Array.isArray(value) ? value.map((item) => entry(item) ?? item) : value,
+    );
     if (!items) return unreadable;
     values[key] = items.filter((item) => rule.item.safeParse(item).success || unknown(key, item));
   }

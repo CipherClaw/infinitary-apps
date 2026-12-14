@@ -14,6 +14,8 @@ source:
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
+  "#allow-only-some-mcp-servers":
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -205,6 +207,36 @@ Trên Claude, hook mà cài đặt được quản lý của chính Claude Code 
 
 Mỗi mẫu đều có cả hai khóa: trong hồ sơ Mac, xóa hai dòng chú thích bao quanh chúng; trên Windows, bật **Run your organization's hooks**, với hook là văn bản JSON trên một dòng, và **Run only your organization's hooks**; với tệp, thêm `hooks.json` vào `managed-policy.d`.
 Thay lệnh của mẫu bằng đường dẫn của chương trình bạn đã cài, vì cho tới khi có chương trình ở đó, hook mẫu sẽ dừng mọi lệnh shell.
+
+## Chỉ cho phép một số máy chủ MCP {#allow-only-some-mcp-servers}
+
+`allowedMcpServers` liệt kê các máy chủ MCP được phép chạy, còn `deniedMcpTools` liệt kê các công cụ thủy thủ đoàn không được gọi trên chúng, theo dạng mục trong cài đặt được quản lý của Claude Code.
+Một mục nêu máy chủ bằng `serverUrl`, một địa chỉ trong đó `*` thay cho chuỗi ký tự bất kỳ, hoặc bằng `serverCommand`, chương trình và các đối số của nó đúng như khi chạy.
+`serverUrl` được so khớp riêng theo scheme, máy chủ, cổng và đường dẫn, nên `*` trong tên máy chủ không bao giờ lấn sang đường dẫn, và chữ hoa thường của tên máy chủ hay cổng mặc định được viết ra như `:443` đều không thay đổi gì.
+Mẫu không có đường dẫn bao gồm mọi đường dẫn trên máy chủ của nó, và mẫu không có cổng chỉ bao gồm cổng mặc định của scheme, nên hãy viết `:*` cho cổng bất kỳ; mẫu không có `://`, như `*`, được so với toàn bộ địa chỉ, nên `*` của nó lấn sang đường dẫn.
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverUrl": "https://mcp.notion.com/*" },
+    { "serverUrl": "https://*.googleapis.com/*" },
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-memory"] }
+  ],
+  "deniedMcpTools": [
+    { "serverUrl": "https://mcp.example.com/*", "tools": ["delete_page"] }
+  ]
+}
+```
+
+Khi nhiều nơi cùng đặt `allowedMcpServers`, một máy chủ chỉ chạy khi mọi danh sách đều nêu nó; danh sách rỗng không cho phép máy chủ nào, và nơi không đọc được cũng vậy.
+Công cụ bị bất kỳ nơi nào từ chối thì bị từ chối.
+Tên công cụ cũng có thể chứa `*`, nên `delete_*` từ chối mọi công cụ có tên bắt đầu bằng `delete_`.
+Notion, Linear, Atlassian, Slack và các dịch vụ của Google cũng kết nối qua máy chủ MCP, được so khớp theo những địa chỉ như `https://mcp.slack.com/mcp` và `https://gmailmcp.googleapis.com/mcp/v1`.
+Khi `allowedMcpServers` đang được đặt, lệnh nào đặt `PATH` hoặc một biến nạp mã khác, chẳng hạn `NODE_OPTIONS`, `LD_PRELOAD` hoặc `DYLD_INSERT_LIBRARIES`, đều bị từ chối, để lệnh trong danh sách chỉ chạy chương trình của chính nó.
+Máy chủ không có trong danh sách thì không thêm được, và máy chủ đã thêm trước đó sẽ dừng và hiện **Bị tổ chức của bạn chặn**, vẫn giữ khóa và phiên đăng nhập, cho đến khi người dùng gỡ nó hoặc bạn cho phép nó.
+Hàng của Google hiện **Bị tổ chức của bạn chặn** khi danh sách không cho phép dịch vụ nào của Google, và phiên đăng nhập vẫn được giữ; khi danh sách cho phép một số dịch vụ, các thao tác của đội trên những dịch vụ còn lại bị từ chối.
+Trên Windows, hãy viết mỗi mục dưới dạng văn bản JSON trên một dòng riêng, chẳng hạn `{"serverUrl":"https://mcp.notion.com/*"}`.
+Infinitary chỉ đọc các khóa này: `allowedMcpServers` và `deniedMcpServers` trong cài đặt được quản lý của Claude Code giới hạn Claude Code, không phải Infinitary.
 
 ## Tải các mẫu {#download-the-samples}
 

@@ -14,6 +14,8 @@ source:
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
+  "#allow-only-some-mcp-servers":
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -205,6 +207,36 @@ Infinitary 不讀取 Claude Code 的 `if` 篩選條件，所以帶有這種條�
 
 每個範例都帶有這兩個鍵：在 Mac 描述檔中，刪除它們前後那兩行註解；在 Windows 上，啟用 **Run your organization's hooks**，把 Hook 寫成一行 JSON 文字，並啟用 **Run only your organization's hooks**；使用檔案時，把 `hooks.json` 加到 `managed-policy.d`。
 請把範例中的指令換成你所安裝程式的路徑，因為在那裡有程式之前，範例 Hook 會停止每條 shell 指令。
+
+## 只允許部分 MCP 伺服器 {#allow-only-some-mcp-servers}
+
+`allowedMcpServers` 列出可以執行的 MCP 伺服器，`deniedMcpTools` 列出船員不能在這些伺服器上呼叫的工具，項目形式與 Claude Code 的受管設定相同。
+項目用 `serverUrl` 指定伺服器，即一個位址，其中 `*` 代表任意一串字元；或用 `serverCommand` 指定，即與執行時完全一致的程式及其引數。
+`serverUrl` 會分別比對協定、主機、連接埠和路徑，所以主機中的 `*` 不會延伸到路徑，主機的大小寫或寫出來的預設連接埠（如 `:443`）也不影響結果。
+沒有路徑的模式涵蓋其伺服器上的所有路徑，沒有連接埠的模式只涵蓋該協定的預設連接埠，所以要比對任意連接埠請寫 `:*`；沒有 `://` 的模式（如 `*`）會與整個位址比對，所以其中的 `*` 會延伸到路徑。
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverUrl": "https://mcp.notion.com/*" },
+    { "serverUrl": "https://*.googleapis.com/*" },
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-memory"] }
+  ],
+  "deniedMcpTools": [
+    { "serverUrl": "https://mcp.example.com/*", "tools": ["delete_page"] }
+  ]
+}
+```
+
+多個位置都設定了 `allowedMcpServers` 時，只有每個清單都列出的伺服器才會執行；空清單不允許任何伺服器，無法讀取的位置也一樣。
+任何位置拒絕的工具都會被拒絕。
+工具名稱也可以帶 `*`，所以 `delete_*` 會拒絕名稱以 `delete_` 開頭的每個工具。
+Notion、Linear、Atlassian、Slack 和 Google 的服務也透過 MCP 伺服器連線，依 `https://mcp.slack.com/mcp`、`https://gmailmcp.googleapis.com/mcp/v1` 這類位址比對。
+設定了 `allowedMcpServers` 時，會拒絕設定 `PATH` 或載入其他程式碼的變數（例如 `NODE_OPTIONS`、`LD_PRELOAD` 或 `DYLD_INSERT_LIBRARIES`）的命令，這樣清單中的命令只執行它自己的程式。
+清單之外的伺服器無法加入，之前加入的伺服器會停止並顯示 **已被你的組織封鎖**，它的金鑰和登入會保留，直到那個人移除它或你允許它。
+清單不允許 Google 的任何服務時，Google 那一列顯示 **已被你的組織封鎖**，登入會保留；清單只允許其中一部分時，團隊對其餘服務的操作會被拒絕。
+在 Windows 上，把每個項目寫成 JSON 文字，每行一個，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
+Infinitary 只讀取這些鍵：Claude Code 受管設定中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
 
 ## 下載範例 {#download-the-samples}
 

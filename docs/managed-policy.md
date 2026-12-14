@@ -11,7 +11,8 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `disableBrowser` | switch | `true` turns off the crew's browser (`docs/task-browser.md`). |
 | `disableRemoteAccess` | switch | `true` turns off remote connections in both directions, including joins, built-in Tailscale, SSH, standby and the phone push relay (`docs/connection.md`, `docs/devices.md`). |
 | `allowRemoteAccess` | allow list of `phones`, `computer-windows`, `work-computers` and `this-computer-users` | The kinds of remote connection that stay allowed, in both directions; every other kind is closed ("Remote access by kind", below). |
-| `requireLocalApproval` | switch | `true` keeps remote access on but asks first: no other device drives this computer until the person at it says yes ("A yes on this computer", below). || `restrictLoopbackMcp` | switch | `true` limits an MCP server, or its sign-in, on this computer to `localhost` or `127.0.0.1` with a written port from 1024 to 65535 (`docs/integrations.md`, "MCP servers"). |
+| `requireLocalApproval` | switch | `true` keeps remote access on but asks first: no other device drives this computer until the person at it says yes ("A yes on this computer", below). |
+| `restrictLoopbackMcp` | switch | `true` limits an MCP server, or its sign-in, on this computer to `localhost` or `127.0.0.1` with a written port from 1024 to 65535 (`docs/integrations.md`, "MCP servers"). |
 | `disableDiagnostics` | switch | `true` turns off Diagnostics: its install ID, the events waiting and every paired phone's events are dropped, and nothing is kept or sent (`docs/sharing.md`, "The administrator's policy"). |
 | `disableUsageConnection` | switch | `true` turns off the person's own reporting connection in Settings > Intelligence: none can be added or edited, and a saved one sends nothing and drops what waits, while it stays saved with Remove still offered (`docs/usage-report.md`, "Under an administrator's policy"). A company's Claude Code reporting setup is not this connection and keeps reporting. |
 | `disablePersonalResources` | switch | `true` turns off the person's own global instructions and skills, and their own runbooks, copies of built-ins included (`docs/personal-resources.md`, `docs/runbooks.md`). |
@@ -24,12 +25,15 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `runbooks` | locks by runbook id | `true` keeps a runbook on and `false` keeps it off, with no switch to change it ("The runbooks key" below, `docs/runbooks.md`). |
 | `hooks` | hooks, in Claude Code's `hooks` shape | The organization's hooks, which run before the person's at every crewmate call on every model, whether or not the person's Hooks is on; on Claude, one Claude Code's own managed settings also hold is run by Claude's client under Claude Code's rules instead (`docs/hooks.md`, "An organization's hooks"). Each command is an absolute path the administrator installs. |
 | `allowManagedHooksOnly` | switch | `true` keeps only the organization's hooks: the person's and projects' hooks are off, and the Hooks list cannot change them (`docs/hooks.md`). |
+| `allowedMcpServers` | match list of `{serverUrl}` or `{serverCommand}` entries | The only MCP servers that may run, Google's services and the presets included ("MCP servers", below). |
+| `deniedMcpTools` | block list of `{serverUrl or serverCommand, tools}` entries | Tools no first mate or crewmate may call on the servers each entry names ("MCP servers", below). |
 
 Each key declares its kind beside its schema in one table, `POLICY_KEY_RULES`, and a key is added there only with the part it limits.
-A key is one of seven kinds:
+A key is one of eight kinds:
 
 - A switch is a boolean; a source that leaves it out, or sets it to `false`, turns nothing off.
 - An allow list names the only things that stay allowed; while no source names it, nothing is limited.
+- A match list names patterns, and a thing is allowed only where every source's list has one that matches it; while no source names it, nothing is limited.
 - A block list names things that are blocked; while no source names it, nothing is.
 - Named lists are an object of lists, each of rules in prose; while no source names the key, every list is empty.
 - A choice is one of the values its key lists, strictest first; while no source names it, the person chooses.
@@ -77,6 +81,7 @@ A source's hooks hold at most 256 hooks in all, 256 events and 256 matcher group
 A hook keeps only `type`, `command`, `timeout`, `args` and `if`; other fields Claude Code knows, such as `statusMessage`, are left out.
 Infinitary does not read `if`, Claude Code's permission-rule filter: the hook runs on every call its matcher covers, and Settings shows the rule beside it saying so.
 An item a list repeats counts once.
+A list whose items are entries (`allowedMcpServers`, `deniedMcpTools`) holds each as an object where the source can, a profile's `<dict>` or a JSON object, or as that object's JSON text in any source, the registry's one way; either is read as one canonical text (`policyEntryText`, `src/shared/mcpPolicy.ts`), so an entry written both ways counts once, and an entry of a shape the key does not know is listed as an unknown item.
 A Windows list item is read without the spaces around it, through `reg` and PowerShell alike; PowerShell expands an expandable string's `%NAME%` variables where `reg` keeps them as written, so a list item holds none.
 A choice is read without the spaces around it.
 A Windows subkey whose values are all `REG_MULTI_SZ` is read as named lists, each value's items without the spaces around them.
@@ -103,6 +108,7 @@ Each key comes to the strictest value of every source, by its kind (`strictestOf
 
 - A switch is on - its part turned off - when any source sets it `true` or any source is unreadable.
 - An allow list holds only what every source that names it lists, and nothing when any source is unreadable.
+- A match list keeps each source's list apart, since a pattern from one and a pattern from another can both match a thing neither names alike; an unreadable source adds an empty list, which matches nothing.
 - A block list holds what any source lists; an unreadable source adds nothing to it.
 - Named lists hold, list by list, every rule any source names; an unreadable source adds nothing to them.
 - A choice comes to the strictest value any source sets, the first its key lists, and to that first value when any source is unreadable; `stable` wins over `alpha`.
@@ -112,7 +118,7 @@ Each key comes to the strictest value of every source, by its kind (`strictestOf
 So adding a source never loosens any key, and no order of sources can turn back on, allow again, unblock, choose a looser value or unlock what another source set.
 
 A source is unreadable when it is present but could not be read whole: a file that is not JSON or not an object, a known key whose value is not of its kind (a registry value other than the forms above), a list past its caps or holding an item that is not a string, named lists that are not an object of lists, a profile `plutil` cannot convert, a file or folder the app may not open, or a registry key neither `reg` nor PowerShell may read.
-An unreadable source turns every switch on, empties every allow list, locks the update channel at Stable and is named in Settings, so the administrator sees which source to fix.
+An unreadable source turns every switch on, empties every allow list, adds an empty match list, locks the update channel at Stable and is named in Settings, so the administrator sees which source to fix.
 A source that is not there is not a source; a computer with no source at all is unmanaged.
 
 A report carries at most 128 sources, and 64 unknown keys and 64 unknown list items per source; what the keys come to is worked out from every source before the list is cut.
@@ -237,6 +243,7 @@ A report carries its policy addresses in `addresses`, beside `sources`, so a sid
 To a home that does not list the `managed-policy-lists` change it says only its switches, in the shape that home reads (`policyForHome`, `src/core/policy/reportPolicy.ts`), so a list key there is applied by that computer alone; a home reads an older computer's report as no allow limit, nothing blocked and no unknown list items.
 A task's effective policy is the strictest of its home's and its computer's, key by key by the same rules (`taskPolicy`, `src/core/policy/computerPolicies.ts`), so a home's policy reaches work it sends to other computers, and a computer's own policy holds for work sent to it.
 MCP servers run only on the home, so `restrictLoopbackMcp` reads the home's own policy, followed as it changes (`startHomeIntegrations`).
+`allowedMcpServers` and `deniedMcpTools` read the home's policy too for what starts, what Settings shows and the first mate's calls, and a task's policy for that task's calls, so a computer's own policy holds for work sent to it ("MCP servers", below).
 A side built before that key sends no value for it, which reads as off (`restrict-loopback-mcp.md`).
 A crew session's approval mode and runbooks are worked out once more where it runs ("A session's own computer", below), so a computer's own policy holds even before its home has read it.
 Diagnostics and the reporting connection leave from the computer that keeps them, so each key reads that computer's own policy (`startHomeSharing`, `usageReportRoutes`); a side built before them sends no value, which reads as off (`policy-locked-switches.md`).
@@ -345,6 +352,24 @@ A runbook locked on turns off a built-in it replaces that no lock names; that bu
 A built-in locked off can still be copied into the person's own runbooks, through the first mate's runbook copy action (`Runbooks.copy`), and the copy is the person's own runbook with the same guidance; only `disablePersonalResources` keeps such a copy from serving, so a policy that keeps a built-in off sets both keys.
 The Set by your organization row lists such a personal runbook as kept off while `disablePersonalResources` holds, as its own row reads.
 
+## MCP servers
+
+`allowedMcpServers` and `deniedMcpTools` take the entry shapes of Claude Code's managed settings (`src/shared/mcpPolicy.ts`).
+An entry names a server by `serverUrl`, a pattern whose scheme, host, port and path are each matched against the saved address's own, where `*` stands for any run of characters within that part, or by `serverCommand`, the program and its arguments, matched exactly against the saved program line with the `NAME=value` settings before it left out.
+A `serverUrl` is matched apart so a host wildcard such as `https://*.googleapis.com/*` never reaches into the path, and one server's spellings match alike: scheme and host in any case, a host's trailing dot and its scheme's default port (`:443`, `:80`) left out, and a user part ignored, while the path keeps its case; a pattern with no path, such as `https://mcp.acme.com`, names every path on that server, a pattern with no port names only its scheme's default port, so `https://*` misses `https://host:8443` and `:*` names any port, and a pattern with no `://`, such as `*`, is matched against the whole address in that one spelling.
+A `deniedMcpTools` entry's `tools` are patterns too, matched against a tool's whole name, so `delete_*` denies every tool whose name starts with `delete_`.
+Every MCP connection is a server they match: one a person adds, the Notion, Linear and Atlassian picks, Slack (`https://mcp.slack.com/mcp`) and each of Google's five services by its MCP address, such as `https://gmailmcp.googleapis.com/mcp/v1`.
+Only these keys apply: Claude Code's own managed `allowedMcpServers` and `deniedMcpServers` limit Claude Code's servers, not Infinitary's.
+
+- A server runs only when every list matches it; with no list it runs, and an empty list, or an unreadable source, allows none.
+- While any list holds, a program line that sets `PATH` or a variable that changes what the program loads (`NODE_OPTIONS`, `NODE_PATH`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONSTARTUP`, `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `CLASSPATH`, any `LD_`, `DYLD_`, `NPM_CONFIG_`, `PIP_` or `UV_` name, in any case) is refused, so a line that matches an entry runs that program's own code.
+- Adding a server, or changing its command, is refused before anything connects, in words naming the policy and the entries it allows (`McpConnectError`); no key is kept.
+- A saved server the lists do not allow keeps its keys and sign-in, never starts, and reads `blocked: true`: Settings → Integrations shows it as Blocked by your organization with Remove, and the crew's list says why (`HELD_ROSTER_WORDS`).
+  Every start, call, look and sign-in again checks the lists as it happens, and a policy change stops each running server they no longer allow (`policyChanged`).
+- A tool an entry denies stays among its server's actions, marked `blocked` in the action's view and `denied` in the crew's list and `show`, and a call to it is refused at the integrations service, when a kept ask is sent and again at the binding, so nothing reaches the server.
+- Google's row reads `blocked: true` while the home's lists allow none of the services its sign-in reaches - all five, or Gmail and Calendar for a sign-in without Drive - and a new Google sign-in is refused before the browser opens; the sign-in already made is kept, and a list allowing any of them leaves the row as it is.
+- Google's binding checks each request its actions make, the tool list it reads first included (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
+
 ## In Settings
 
 Settings > General shows a Set by your organization section only on a computer some source manages, with one read-only row per key a source names: what a switch turns off or limits, what a list allows only or blocks, or how many review rules each named list holds, and the sources behind it.
@@ -356,6 +381,7 @@ Each policy address gets a row naming the address, the serial of the last copy a
 The rows have no switch; nothing a person does in the app changes them.
 The Kinds of connections allowed row names the remote access kinds every source leaves open, or Off when none is, as Settings → Devices names them.
 The Update channel row names the channel and what it means, and the Runbooks row names the runbooks kept on and off, and those not installed here by their ids.
+The MCP servers allowed row names each entry, saying when several sources each limit them that a server must be on every one, and Nothing is allowed when any list is empty; the MCP tools blocked row names each entry's server and tools.
 The window reads the policy over `inf:policy:get` and follows the `inf:policy` push.
 
 A setting a key locks also changes where it lives: its row shows its value, such as Off, in place of its control, with a line under it naming the sources that set it, as a value a repository's own settings file sets does (`docs/project-files.md`, "In Settings and on the phone").

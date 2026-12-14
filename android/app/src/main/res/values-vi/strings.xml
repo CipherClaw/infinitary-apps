@@ -2363,6 +2363,8 @@
     <string name="integrationsGoogleAgentOn">Google hiện đã chấp nhận ứng dụng khách của bạn.</string>
     <string name="integrationsGoogleAgentRefused">Đánh dấu ứng dụng khách cho tác nhân</string>
     <string name="integrationsGoogleAgentRefusedDetail">Các máy chủ Gmail, Lịch và Drive của Google chỉ chấp nhận ứng dụng khách được đánh dấu cho tác nhân dùng AI. Hãy mở ứng dụng khách của bạn trong Google Cloud, đánh dấu “Use this client for an AI-powered agent” rồi lưu. Infinitary sẽ kiểm tra lại khi bạn quay về.</string>
+    <string name="integrationsGoogleBlocked">Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên không thể đăng nhập Google.</string>
+    <string name="integrationsGoogleBlockedDetail">Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu và Trang tính không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.</string>
     <string name="integrationsGoogleChecking">Đang kiểm tra…</string>
     <string name="integrationsGoogleClientFileIncomplete">Tệp ứng dụng khách đó không có mã hoặc bí mật ứng dụng khách. Hãy tải lại từ trang của Google.</string>
     <string name="integrationsGoogleClientFileNotJson">Đó không phải tệp ứng dụng khách của Google. Trên trang của Google, hãy tải tệp ứng dụng khách bằng Download JSON, rồi thả vào đây.</string>
@@ -2419,6 +2421,8 @@
     <string name="integrationsGoogleWithoutDrive">Chưa thêm Drive, Tài liệu và Trang tính</string>
     <string name="integrationsGoogleWithoutDriveDetail">Đăng nhập Google của bạn không bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động. Để thêm các dịch vụ đó, hãy đăng nhập lại và nhấn Select all trên trang của Google.</string>
     <string name="integrationsMcpAdd">Thêm %1$s</string>
+    <string name="integrationsMcpBlocked">Bị tổ chức của bạn chặn</string>
+    <string name="integrationsMcpBlockedDetail">Chính sách của tổ chức bạn không cho phép máy chủ MCP này, nên nó không khởi động. Khóa và phiên đăng nhập của nó vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép nó.</string>
     <string name="integrationsMcpEditCannotConnect">Lệnh mới không phản hồi như một máy chủ MCP. Lệnh đã lưu không thay đổi.</string>
     <string name="integrationsMcpEditChanged">Kết nối đã thay đổi trong lúc lưu. Hãy mở lại và thử lại.</string>
     <string name="integrationsMcpEditCommand">Sửa lệnh</string>
@@ -2450,6 +2454,9 @@
     <string name="integrationsMcpOwnAppOtherSite">Trang đăng nhập của %1$s ở %2$s, nhưng tài liệu của nó gửi mã và bí mật của ứng dụng bạn tới %3$s, một trang khác. Infinitary không dùng ứng dụng của riêng bạn với một lần đăng nhập trải trên nhiều trang.</string>
     <string name="integrationsMcpOwnAppReturn">Địa chỉ quay lại</string>
     <string name="integrationsMcpOwnAppSecret">Mã bí mật của ứng dụng, nếu có</string>
+    <string name="integrationsMcpPolicyNone">Chính sách của tổ chức bạn không cho phép máy chủ MCP nào.</string>
+    <string name="integrationsMcpPolicyOnly">Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP này: %1$s.</string>
+    <string name="integrationsMcpPolicySetting">Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP có trong danh sách, nên dòng chương trình không được đặt %1$s.</string>
     <string name="integrationsMcpRegistrationRejected">%1$s đã không cho Infinitary tự đăng ký để đăng nhập (trạng thái %2$s). Có thể nó cần một ứng dụng của riêng bạn: hãy đăng ký một ứng dụng ở đó, rồi kết nối bằng ID của nó trong “Dùng ứng dụng của riêng bạn” ở biểu mẫu máy chủ MCP.</string>
     <string name="integrationsMcpRenewOperation">Gia hạn đăng nhập %1$s để các công cụ tiếp tục hoạt động</string>
     <string name="integrationsMcpRenewReason">Infinitary gia hạn đăng nhập %1$s của bạn để các công cụ tiếp tục hoạt động.</string>
@@ -6171,7 +6178,7 @@
     <string name="settingsPolicyAddressAnswered">Trả lời lần cuối %1$s.</string>
     <string name="settingsPolicyAddressApplied">Đã áp dụng</string>
     <string name="settingsPolicyAddressExpired">Bản sao của nó đã hết hạn.</string>
-    <string name="settingsPolicyAddressLocked">Cho đến khi nó trả lời bằng một bản sao hợp lệ, mọi cài đặt khác ở trên vẫn tắt, và máy chủ MCP trên máy tính này vẫn bị giới hạn.</string>
+    <string name="settingsPolicyAddressLocked">Cho đến khi nó trả lời bằng một bản sao hợp lệ, mọi cài đặt khác ở trên vẫn tắt, và không máy chủ MCP nào khởi động.</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary chưa có bản sao đã ký nào của nó.</string>
     <string name="settingsPolicyAddressNotAnswered">Chưa trả lời.</string>
     <string name="settingsPolicyAddressNotPolicy">Câu trả lời của nó không phải chính sách đã ký mà Infinitary đọc được.</string>
@@ -6212,6 +6219,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">Bị giới hạn. Chỉ kết nối tới máy chủ MCP trên máy tính này qua localhost hoặc 127.0.0.1, với cổng từ 1024 đến 65535.</string>
     <string name="settingsPolicyManagedHooksOnly">Hook của riêng bạn</string>
     <string name="settingsPolicyManagedHooksOnlyOff">Chỉ hook của tổ chức bạn được chạy. Hook của riêng bạn và hook của các dự án đều tắt.</string>
+    <string name="settingsPolicyMcpServers">Máy chủ MCP được phép</string>
+    <string name="settingsPolicyMcpServersEvery">Chỉ một máy chủ mà mọi nguồn đều cho phép. Các nguồn nêu %1$s.</string>
+    <string name="settingsPolicyMcpTools">Công cụ MCP bị chặn</string>
     <string name="settingsPolicyOff">Tắt</string>
     <string name="settingsPolicyOn">Được phép</string>
     <string name="settingsPolicyPersonal">Chỉ dẫn và kỹ năng chung</string>
@@ -6247,7 +6257,7 @@
     <string name="settingsPolicyUnknownValues">Giá trị danh sách mà phiên bản này không biết</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Phiên bản Infinitary này không cho phép hay chặn gì vì chúng.</string>
     <string name="settingsPolicyUnreadable">Chính sách không đọc được</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary không đọc được nó, nên mọi cài đặt khác ở trên vẫn tắt, máy chủ MCP trên máy tính này vẫn bị giới hạn, thủy thủ đoàn chỉ làm việc ở chế độ “Hỏi trước”, và bản cập nhật vẫn chỉ ở các bản ổn định, cho đến khi đọc được.</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary không đọc được nó, nên mọi cài đặt khác ở trên vẫn tắt, không máy chủ MCP nào khởi động, thủy thủ đoàn chỉ làm việc ở chế độ “Hỏi trước”, và bản cập nhật vẫn chỉ ở các bản ổn định, cho đến khi đọc được.</string>
     <string name="settingsPolicyUpdateChannel">Kênh cập nhật</string>
     <string name="settingsPolicyUpdateChannelAlpha">Máy tính này cũng cập nhật lên các bản phát hành sớm.</string>
     <string name="settingsPolicyUpdateChannelStable">Máy tính này chỉ cập nhật lên các bản ổn định, và chờ bản tiếp theo thay vì quay về phiên bản cũ hơn.</string>
