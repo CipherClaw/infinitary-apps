@@ -101,6 +101,7 @@ private const val READING_MS = 15_000L
 fun MessageBox(
     session: PhoneSession, draft: MessageDraft, focus: String?, hint: () -> Map<String, String>, haze: HazeState, frosted: Boolean, over: OverScene?,
     openConversation: () -> Unit,
+    pastCard: String? = null,
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -191,7 +192,8 @@ fun MessageBox(
         val replaced = replaces
         // Reading only, words alone go, as one plain string, as the iPhone sends them. A project focus goes with the
         // words as a window's focus does on the Mac; All projects says nothing. The open record's task or the card in view
-        // goes as a hint, never as the message's topic (`PhoneMessageHint`).
+        // goes as a hint, never as the message's topic (`PhoneMessageHint`). A past card on Home goes as the one the words
+        // were sent beside, as the iPhone names it.
         val args: List<JsonElement> = if (!canChange) listOf(JsonPrimitive(words)) else listOf(
             JsonObject(buildMap {
                 put("text", JsonPrimitive(words))
@@ -199,6 +201,7 @@ fun MessageBox(
                 focus?.let { put("focusedProjectId", JsonPrimitive(it)) }
                 replaced?.let { put("replaces", JsonPrimitive(it)) }
                 hint().forEach { (field, id) -> put(field, JsonPrimitive(id)) }
+                pastCard?.let { put("pastCardId", JsonPrimitive(it)) }
             }),
         )
         val mark = TurnMark.of(lastTurn)
