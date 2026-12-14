@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import { ACTIONS, type ActionName } from "@shared/actions";
 import { type OwnStyle, ownStyleId, type SavedOwnStyle } from "@shared/ambientOwn";
 import type { DeviceView } from "@shared/devices";
@@ -525,7 +526,15 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       await core.dispatch("inf:accounts:rename", [account.id, "Grok work"]);
       const checked = await asked("models-check", { accountId: account.id });
-      expect(checked.reply.answer).toEqual({ outcome: "checked" });
+      // INF-12506's finding 1: a checked answer also names when the catalog
+      // Infinitary runs from was published; this account has no pi.dev
+      // overlay, so that is the date of the data Pi ships.
+      const shipped = getBuiltinModelDataGeneratedAt();
+      expect(shipped).toEqual(expect.any(Number));
+      expect(checked.reply.answer).toEqual({
+        outcome: "checked",
+        catalogAt: new Date(shipped ?? 0).toISOString(),
+      });
       expect(checked.lines).toEqual(["checked Grok work for new models: checked"]);
 
       await core.dispatch("inf:accounts:set-enabled", [account.id, false]);
