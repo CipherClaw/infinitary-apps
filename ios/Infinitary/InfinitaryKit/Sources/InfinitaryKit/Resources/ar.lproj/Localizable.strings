@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ س %2$@ د";
 "devicesMoveSpanMinutes" = "%1$@ د";
 "devicesMoveSpanSeconds" = "%1$@ ث";
+"devicesMoveStepChecked" = "فُحص %1$@ من %2$@ ملف";
+"devicesMoveStepCloning" = "يجري استنساخ المشروع %1$@ من %2$@";
 "devicesMoveStepCopied" = "%1$@ من %2$@";
 "devicesMoveStepCopy" = "نسخ السجل";
 "devicesMoveStepLast" = "النسخة الأخيرة";
 "devicesMoveStepLastNext" = "من هنا يتوقف نائب القبطان مؤقتًا";
+"devicesMoveStepLaunching" = "يجري تشغيل نائب القبطان هناك";
 "devicesMoveStepList" = "سرد ملفات السجل";
 "devicesMoveStepListed" = "%1$@ من نحو %2$@ ملف";
 "devicesMoveStepMoved" = "نُقل %1$@ من %2$@";
+"devicesMoveStepPlaced" = "وُضع %1$@ من %2$@ ملف في مكانه";
 "devicesMoveStepProjects" = "تجميع المشاريع وإرسالها";
 "devicesMoveStepRate" = "%1$@ في الدقيقة";
 "devicesMoveStepRunning" = "يعمل";

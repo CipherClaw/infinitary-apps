@@ -7,7 +7,7 @@ import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
 import type { HomeHandOver } from "./homeMove/outgoing";
-import { movePending } from "./homeMove/outgoing";
+import { movePending } from "./homeMove/pendingMove";
 import { askSignInsAgainAt, homeMoveStaging, outgoingHomeMove } from "./homeMove/wiring";
 import type { HostCapabilities } from "./host";
 import { OwnWindow } from "./ownWindow";

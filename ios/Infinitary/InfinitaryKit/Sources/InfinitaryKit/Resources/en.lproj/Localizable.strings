@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ h %2$@ min";
 "devicesMoveSpanMinutes" = "%1$@ min";
 "devicesMoveSpanSeconds" = "%1$@ s";
+"devicesMoveStepChecked" = "%1$@ of %2$@ files checked";
+"devicesMoveStepCloning" = "cloning project %1$@ of %2$@";
 "devicesMoveStepCopied" = "%1$@ of %2$@";
 "devicesMoveStepCopy" = "Copy the record";
 "devicesMoveStepLast" = "Last copy";
 "devicesMoveStepLastNext" = "your first mate pauses from here";
+"devicesMoveStepLaunching" = "starting your first mate there";
 "devicesMoveStepList" = "List the record's files";
 "devicesMoveStepListed" = "%1$@ of about %2$@ files";
 "devicesMoveStepMoved" = "%1$@ of %2$@ moved";
+"devicesMoveStepPlaced" = "%1$@ of %2$@ files in place";
 "devicesMoveStepProjects" = "Pack and send projects";
 "devicesMoveStepRate" = "%1$@ a minute";
 "devicesMoveStepRunning" = "running";

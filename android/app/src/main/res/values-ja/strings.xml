@@ -1890,6 +1890,8 @@
     <plurals name="devicesMoveStepAboutFiles">
         <item quantity="other">約 %1$s 件のファイル</item>
     </plurals>
+    <string name="devicesMoveStepChecked">%2$s 件中 %1$s 件のファイルを確認済み</string>
+    <string name="devicesMoveStepCloning">プロジェクト %2$s 件中 %1$s 件目をクローンしています</string>
     <string name="devicesMoveStepCopied">%2$s 中 %1$s</string>
     <string name="devicesMoveStepCopy">記録をコピーする</string>
     <plurals name="devicesMoveStepFiles">
@@ -1897,9 +1899,11 @@
     </plurals>
     <string name="devicesMoveStepLast">最後のコピー</string>
     <string name="devicesMoveStepLastNext">ここから一等航海士は一時停止します</string>
+    <string name="devicesMoveStepLaunching">一等航海士を向こうで起動しています</string>
     <string name="devicesMoveStepList">記録のファイルを一覧にする</string>
     <string name="devicesMoveStepListed">約 %2$s 件中 %1$s 件のファイル</string>
     <string name="devicesMoveStepMoved">%2$s 件中 %1$s 件移動済み</string>
+    <string name="devicesMoveStepPlaced">%2$s 件中 %1$s 件のファイルを配置済み</string>
     <plurals name="devicesMoveStepProjectCount">
         <item quantity="other">%1$s 件のプロジェクト</item>
     </plurals>

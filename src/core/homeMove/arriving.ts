@@ -17,6 +17,7 @@ import { PAIRING_LINK_ALSO_MAX } from "@shared/devices";
 import {
   HOME_ABANDON_ORDER,
   HOME_ARRIVE_ORDER,
+  HOME_ARRIVE_STEPS_ORDER,
   HOME_DIAL_ORDER,
   HOME_HOLDS_ORDER,
   HOME_LOCK_ORDER,
@@ -27,6 +28,7 @@ import {
   HOME_REACH_ORDER,
   HOME_READY_ORDER,
   HOME_RECEIVE_ORDER,
+  type HomeArriveStep,
   type HomeDialAnswer,
   type HomeDialAsk,
   type HomeMoveFacts,
@@ -164,6 +166,8 @@ type Arrived = { addresses: string[]; started: true };
 export class IncomingHomeMove {
   /** Each arrive running now, by move: asked again, it answers the same one. */
   private readonly arriving = new Map<string, Promise<Arrived>>();
+  /** Where each running arrive stands, by move, as `inf:home:arrive-steps` answers it. */
+  private readonly steps = new Map<string, HomeArriveStep>();
   /** Each move's abandon while it runs, so a re-ask or an arrive never settles it twice. */
   private readonly abandoning = new Map<string, Promise<{ dropped: boolean }>>();
   /** The takeovers among the arrives: each project is cloned again from where it lives. */
@@ -221,6 +225,10 @@ export class IncomingHomeMove {
       case HOME_LOCK_ORDER: {
         const [{ move, hybrid }] = homeMoveOrders[HOME_LOCK_ORDER].request.parse(args);
         return this.lock(move, hybrid === true);
+      }
+      case HOME_ARRIVE_STEPS_ORDER: {
+        const [{ move }] = homeMoveOrders[HOME_ARRIVE_STEPS_ORDER].request.parse(args);
+        return Promise.resolve(this.steps.get(move) ?? null);
       }
     }
   }
@@ -409,6 +417,7 @@ export class IncomingHomeMove {
     if (!existsSync(arrivingFile)) return null;
     const state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
     if (!state.starting || !state.addresses?.length) return null;
+    this.steps.set(move, { phase: "starting" });
     let started = await firstMateAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
     try {
       if (!started) started = await this.options.startHome();
@@ -756,7 +765,10 @@ export class IncomingHomeMove {
     const abandoning = this.abandoning.get(order.move);
     const arrived = (abandoning ? abandoning.catch(() => {}) : Promise.resolve())
       .then(() => this.arriveOnce(order))
-      .finally(() => this.arriving.delete(order.move));
+      .finally(() => {
+        this.arriving.delete(order.move);
+        this.steps.delete(order.move);
+      });
     this.arriving.set(order.move, arrived);
     return arrived;
   }
@@ -795,9 +807,18 @@ export class IncomingHomeMove {
     // A takeover's files were laid out here, and a move's noted as they arrived.
     if (existsSync(join(dir, RECEIVED_FILE))) this.receivedOf(order.move);
     const turn = turnTaker();
+    // The list is counted first, so each step after says how far it is of all.
+    let total = 0;
+    for (const _file of reader.files()) {
+      total += 1;
+      await turn();
+    }
+    const step: HomeArriveStep = { phase: "check", done: 0, total };
+    this.steps.set(order.move, step);
     for (const file of reader.files()) {
       if (!(await this.whole(order.move, files, file)))
         throw new Error(`${file.path} did not arrive whole.`);
+      step.done = (step.done ?? 0) + 1;
       await turn();
       signal?.throwIfAborted();
     }
@@ -833,7 +854,10 @@ export class IncomingHomeMove {
       );
       state.aside = true;
       keep();
+      const placing: HomeArriveStep = { phase: "place", done: 0, total };
+      this.steps.set(order.move, placing);
       for (const file of reader.files()) {
+        placing.done = (placing.done ?? 0) + 1;
         const landing = landingOf(file.path, homeData, claudeDir ?? join(homeDir, ".claude"));
         if (!landing || (file.path.startsWith("claude/") && !claudeDir)) continue;
         place(join(files, ...file.path.split("/")), landing);
@@ -842,7 +866,12 @@ export class IncomingHomeMove {
       rewriteDatabases(homeData, [manifest.from.userData], homeData);
       // The new home asks for each sign-in the old one had: none crossed.
       if (manifest.signIns) keepSignInsToAsk(homeData, manifest.name, manifest.signIns);
-      for (const project of manifest.projects) {
+      for (const [index, project] of manifest.projects.entries()) {
+        this.steps.set(order.move, {
+          phase: "clone",
+          done: index + 1,
+          total: manifest.projects.length,
+        });
         const to = await this.cloneProject(
           project,
           manifest,
@@ -871,6 +900,7 @@ export class IncomingHomeMove {
       }
       state.starting = true;
       keep();
+      this.steps.set(order.move, { phase: "starting" });
       try {
         started = await this.options.startHome();
       } catch (caught) {

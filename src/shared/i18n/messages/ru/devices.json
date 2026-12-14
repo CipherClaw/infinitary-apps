@@ -236,6 +236,8 @@
     "many": "примерно {count} файлов",
     "other": "примерно {count} файла"
   },
+  "devicesMoveStepChecked": "проверено {done} из {total} файлов",
+  "devicesMoveStepCloning": "клонируется проект {done} из {total}",
   "devicesMoveStepCopied": "{done} из {total}",
   "devicesMoveStepCopy": "Скопировать журнал",
   "devicesMoveStepFiles": {
@@ -247,9 +249,11 @@
   },
   "devicesMoveStepLast": "Последняя копия",
   "devicesMoveStepLastNext": "отсюда старпом приостанавливается",
+  "devicesMoveStepLaunching": "старпом запускается там",
   "devicesMoveStepList": "Составить список файлов журнала",
   "devicesMoveStepListed": "{done} из примерно {total} файлов",
   "devicesMoveStepMoved": "перенесено {done} из {total}",
+  "devicesMoveStepPlaced": "на месте {done} из {total} файлов",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "one": "{count} проект",

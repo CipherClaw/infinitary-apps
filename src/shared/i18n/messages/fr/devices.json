@@ -232,6 +232,8 @@
     "many": "environ {count} de fichiers",
     "other": "environ {count} fichiers"
   },
+  "devicesMoveStepChecked": "{done} sur {total} fichiers vérifiés",
+  "devicesMoveStepCloning": "clonage du projet {done} sur {total}",
   "devicesMoveStepCopied": "{done} sur {total}",
   "devicesMoveStepCopy": "Copier la fiche",
   "devicesMoveStepFiles": {
@@ -242,9 +244,11 @@
   },
   "devicesMoveStepLast": "Dernière copie",
   "devicesMoveStepLastNext": "votre second se met en pause à partir d’ici",
+  "devicesMoveStepLaunching": "démarrage de votre second là-bas",
   "devicesMoveStepList": "Lister les fichiers de la fiche",
   "devicesMoveStepListed": "{done} sur environ {total} fichiers",
   "devicesMoveStepMoved": "{done} sur {total} déplacées",
+  "devicesMoveStepPlaced": "{done} sur {total} fichiers en place",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "one": "{count} projet",

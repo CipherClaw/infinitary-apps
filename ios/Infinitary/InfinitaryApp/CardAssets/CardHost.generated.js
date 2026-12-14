@@ -60586,6 +60586,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `about ${count} files`;
     }
   }
+  function devicesMoveStepChecked(input2) {
+    const done = input2.done;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فُحص ${done} من ${total} ملف`;
+      case "de":
+        return `${done} von ${total} Dateien geprüft`;
+      case "es":
+        return `${done} de ${total} archivos comprobados`;
+      case "fr":
+        return `${done} sur ${total} fichiers vérifiés`;
+      case "ja":
+        return `${total} 件中 ${done} 件のファイルを確認済み`;
+      case "ko":
+        return `${total}개 중 ${done}개 파일 확인함`;
+      case "pt-BR":
+        return `${done} de ${total} arquivos verificados`;
+      case "ru":
+        return `проверено ${done} из ${total} файлов`;
+      case "vi":
+        return `đã kiểm tra ${done}/${total} tệp`;
+      case "zh-Hans":
+        return `已检查 ${done}/${total} 个文件`;
+      case "zh-Hant":
+        return `已檢查 ${done}/${total} 個檔案`;
+      case "en-XA":
+        return `[${done} öƒ ${total} ƒîļéš çĥéçķéð ~~~~~~]`;
+      case "ar-XB":
+        return `${done}‮ of ‬${total}‮ files checked‬`;
+    }
+    return `${done} of ${total} files checked`;
+  }
+  function devicesMoveStepCloning(input2) {
+    const done = input2.done;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري استنساخ المشروع ${done} من ${total}`;
+      case "de":
+        return `Projekt ${done} von ${total} wird geklont`;
+      case "es":
+        return `clonando el proyecto ${done} de ${total}`;
+      case "fr":
+        return `clonage du projet ${done} sur ${total}`;
+      case "ja":
+        return `プロジェクト ${total} 件中 ${done} 件目をクローンしています`;
+      case "ko":
+        return `프로젝트 ${total}개 중 ${done}번째 복제 중`;
+      case "pt-BR":
+        return `clonando o projeto ${done} de ${total}`;
+      case "ru":
+        return `клонируется проект ${done} из ${total}`;
+      case "vi":
+        return `đang clone dự án ${done}/${total}`;
+      case "zh-Hans":
+        return `正在克隆第 ${done}/${total} 个项目`;
+      case "zh-Hant":
+        return `正在複製第 ${done}/${total} 個專案`;
+      case "en-XA":
+        return `[çļöñîñĝ þŕöĵéçţ ${done} öƒ ${total} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮cloning project ‬${done}‮ of ‬${total}`;
+    }
+    return `cloning project ${done} of ${total}`;
+  }
   function devicesMoveStepCopied(input2) {
     const done = input2.done;
     const total = input2.total;
@@ -60822,6 +60888,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your first mate pauses from here`;
   }
+  function devicesMoveStepLaunching() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري تشغيل نائب القبطان هناك`;
+      case "de":
+        return `dein erster Offizier wird dort gestartet`;
+      case "es":
+        return `iniciando a tu primer oficial allí`;
+      case "fr":
+        return `démarrage de votre second là-bas`;
+      case "ja":
+        return `一等航海士を向こうで起動しています`;
+      case "ko":
+        return `일등항해사를 그곳에서 시작하는 중`;
+      case "pt-BR":
+        return `iniciando seu imediato lá`;
+      case "ru":
+        return `старпом запускается там`;
+      case "vi":
+        return `đang khởi động thuyền phó ở đó`;
+      case "zh-Hans":
+        return `正在那边启动你的大副`;
+      case "zh-Hant":
+        return `正在那邊啟動你的大副`;
+      case "en-XA":
+        return `[šţáŕţîñĝ ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮starting your first mate there‬`;
+    }
+    return `starting your first mate there`;
+  }
   function devicesMoveStepList() {
     switch (currentLanguage()) {
       case "ar":
@@ -60918,6 +61015,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${done}‮ of ‬${total}‮ moved‬`;
     }
     return `${done} of ${total} moved`;
+  }
+  function devicesMoveStepPlaced(input2) {
+    const done = input2.done;
+    const total = input2.total;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وُضع ${done} من ${total} ملف في مكانه`;
+      case "de":
+        return `${done} von ${total} Dateien an ihrem Platz`;
+      case "es":
+        return `${done} de ${total} archivos en su sitio`;
+      case "fr":
+        return `${done} sur ${total} fichiers en place`;
+      case "ja":
+        return `${total} 件中 ${done} 件のファイルを配置済み`;
+      case "ko":
+        return `${total}개 중 ${done}개 파일 배치함`;
+      case "pt-BR":
+        return `${done} de ${total} arquivos no lugar`;
+      case "ru":
+        return `на месте ${done} из ${total} файлов`;
+      case "vi":
+        return `đã đặt ${done}/${total} tệp vào chỗ`;
+      case "zh-Hans":
+        return `已放置 ${done}/${total} 个文件`;
+      case "zh-Hant":
+        return `已放置 ${done}/${total} 個檔案`;
+      case "en-XA":
+        return `[${done} öƒ ${total} ƒîļéš îñ þļáçé ~~~~~~~]`;
+      case "ar-XB":
+        return `${done}‮ of ‬${total}‮ files in place‬`;
+    }
+    return `${done} of ${total} files in place`;
   }
   function devicesMoveStepProjectCount(input2) {
     const count = formatNumber(input2.count);
@@ -216769,14 +216899,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMoveSpanMinutes,
     devicesMoveSpanSeconds,
     devicesMoveStepAboutFiles,
+    devicesMoveStepChecked,
+    devicesMoveStepCloning,
     devicesMoveStepCopied,
     devicesMoveStepCopy,
     devicesMoveStepFiles,
     devicesMoveStepLast,
     devicesMoveStepLastNext,
+    devicesMoveStepLaunching,
     devicesMoveStepList,
     devicesMoveStepListed,
     devicesMoveStepMoved,
+    devicesMoveStepPlaced,
     devicesMoveStepProjectCount,
     devicesMoveStepProjects,
     devicesMoveStepRate,
@@ -222959,14 +223093,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMoveSpanMinutes": ["minutes"],
     "devicesMoveSpanSeconds": ["seconds"],
     "devicesMoveStepAboutFiles": ["count"],
+    "devicesMoveStepChecked": ["done", "total"],
+    "devicesMoveStepCloning": ["done", "total"],
     "devicesMoveStepCopied": ["done", "total"],
     "devicesMoveStepCopy": [],
     "devicesMoveStepFiles": ["count"],
     "devicesMoveStepLast": [],
     "devicesMoveStepLastNext": [],
+    "devicesMoveStepLaunching": [],
     "devicesMoveStepList": [],
     "devicesMoveStepListed": ["done", "total"],
     "devicesMoveStepMoved": ["done", "total"],
+    "devicesMoveStepPlaced": ["done", "total"],
     "devicesMoveStepProjectCount": ["count"],
     "devicesMoveStepProjects": [],
     "devicesMoveStepRate": ["size"],

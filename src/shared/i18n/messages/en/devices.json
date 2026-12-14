@@ -228,6 +228,8 @@
     "one": "about {count} file",
     "other": "about {count} files"
   },
+  "devicesMoveStepChecked": "{done} of {total} files checked",
+  "devicesMoveStepCloning": "cloning project {done} of {total}",
   "devicesMoveStepCopied": "{done} of {total}",
   "devicesMoveStepCopy": "Copy the record",
   "devicesMoveStepFiles": {
@@ -237,9 +239,11 @@
   },
   "devicesMoveStepLast": "Last copy",
   "devicesMoveStepLastNext": "your first mate pauses from here",
+  "devicesMoveStepLaunching": "starting your first mate there",
   "devicesMoveStepList": "List the record's files",
   "devicesMoveStepListed": "{done} of about {total} files",
   "devicesMoveStepMoved": "{done} of {total} moved",
+  "devicesMoveStepPlaced": "{done} of {total} files in place",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "one": "{count} project",

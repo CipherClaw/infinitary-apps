@@ -1668,13 +1668,17 @@
 "devicesMoveSpanHours" = "%1$@ 小时 %2$@ 分钟";
 "devicesMoveSpanMinutes" = "%1$@ 分钟";
 "devicesMoveSpanSeconds" = "%1$@ 秒";
+"devicesMoveStepChecked" = "已检查 %1$@/%2$@ 个文件";
+"devicesMoveStepCloning" = "正在克隆第 %1$@/%2$@ 个项目";
 "devicesMoveStepCopied" = "%1$@/%2$@";
 "devicesMoveStepCopy" = "复制记录";
 "devicesMoveStepLast" = "最后一次复制";
 "devicesMoveStepLastNext" = "你的大副从这里开始暂停";
+"devicesMoveStepLaunching" = "正在那边启动你的大副";
 "devicesMoveStepList" = "列出记录中的文件";
 "devicesMoveStepListed" = "约 %2$@ 个文件中的 %1$@ 个";
 "devicesMoveStepMoved" = "已移动 %1$@/%2$@";
+"devicesMoveStepPlaced" = "已放置 %1$@/%2$@ 个文件";
 "devicesMoveStepProjects" = "打包并发送项目";
 "devicesMoveStepRate" = "每分钟 %1$@";
 "devicesMoveStepRunning" = "运行中";

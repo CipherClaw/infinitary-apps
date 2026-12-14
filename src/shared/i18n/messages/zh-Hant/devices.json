@@ -224,6 +224,8 @@
     "plural": "count",
     "other": "約 {count} 個檔案"
   },
+  "devicesMoveStepChecked": "已檢查 {done}/{total} 個檔案",
+  "devicesMoveStepCloning": "正在複製第 {done}/{total} 個專案",
   "devicesMoveStepCopied": "{done}/{total}",
   "devicesMoveStepCopy": "複製紀錄",
   "devicesMoveStepFiles": {
@@ -232,9 +234,11 @@
   },
   "devicesMoveStepLast": "最後一次複製",
   "devicesMoveStepLastNext": "你的大副從這裡開始暫停",
+  "devicesMoveStepLaunching": "正在那邊啟動你的大副",
   "devicesMoveStepList": "列出紀錄中的檔案",
   "devicesMoveStepListed": "約 {total} 個檔案中的 {done} 個",
   "devicesMoveStepMoved": "已移動 {done}/{total}",
+  "devicesMoveStepPlaced": "已放置 {done}/{total} 個檔案",
   "devicesMoveStepProjectCount": {
     "plural": "count",
     "other": "{count} 個專案"
