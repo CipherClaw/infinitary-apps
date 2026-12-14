@@ -375,7 +375,7 @@ export class IncomingHomeMove {
         homeNumber: readHomeNumber(join(this.options.homeData, "devices")),
       };
     signal?.throwIfAborted();
-    this.undo(move);
+    if (!this.undo(move)) return null;
     this.closeReceived(move);
     rmSync(dir, { recursive: true, force: true });
     return null;
@@ -420,7 +420,7 @@ export class IncomingHomeMove {
     if (this.arriving.has(move) || existsSync(join(dir, ARRIVED_FILE))) return { dropped: false };
     if (await this.settleStarting(move, signal)) return { dropped: false };
     signal?.throwIfAborted();
-    this.undo(move);
+    if (!this.undo(move)) return { dropped: false };
     await this.dropLockMade(move);
     this.closeReceived(move);
     this.closeEarlier(move);
@@ -558,15 +558,23 @@ export class IncomingHomeMove {
         continue;
       }
       // The rest of the arrive waits for the old home's next ask, which undoes it.
-      undoHandOver(
+      const left = undoHandOver(
         state.handOver.steps,
         madeSinceOf(this.options.homeData, move),
         this.options.log,
       );
-      delete state.handOver;
+      if (left.length) {
+        // What it could not take back is tried again at the next start; meanwhile the work stays handed over.
+        state.handOver = { ...state.handOver, steps: left };
+        holds = true;
+      } else delete state.handOver;
       writePrivate(arrivingFile, `${JSON.stringify(state)}\n`);
       // i18n-exempt: a line of the work log, never shown
-      this.options.log(`took back a hand-over a restart cut short: ${move}`);
+      this.options.log(
+        left.length
+          ? `could not take back ${left.length} step(s) of a hand-over a restart cut short: ${move}`
+          : `took back a hand-over a restart cut short: ${move}`,
+      );
     }
     return holds;
   }
@@ -731,17 +739,36 @@ export class IncomingHomeMove {
     return { lacks: lacks.sort((a, b) => a - b) };
   }
 
-  /** Undoes an arrive that stopped part way, from what it kept of how far it went. */
-  private undo(move: string): void {
+  /**
+   * Undoes an arrive that stopped part way, from what it kept of how far it
+   * went. Answers false, keeping the move's folder, when a step of the
+   * hand-over could not be taken back: the next undo tries it again.
+   */
+  private undo(move: string): boolean {
     const dir = this.dirOf(move);
     const arrivingFile = join(dir, ARRIVING_FILE);
-    if (!existsSync(arrivingFile)) return;
+    if (!existsSync(arrivingFile)) return true;
     const { homeData, homeDir, claudeDir } = this.options;
     const state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
     // The hand-over moved files into the placed record's folders: they go
     // back before what was placed is removed.
     if (state.handOver) {
-      undoHandOver(state.handOver.steps, madeSinceOf(homeData, move), this.options.log);
+      const left = undoHandOver(
+        state.handOver.steps,
+        madeSinceOf(homeData, move),
+        this.options.log,
+      );
+      if (left.length) {
+        // The record's folders may hold all that is left of what those steps
+        // moved, sessions included: they stay, with the steps, for the next undo.
+        state.handOver = { ...state.handOver, steps: left };
+        writePrivate(arrivingFile, `${JSON.stringify(state)}\n`);
+        // i18n-exempt: a line of the work log, never shown
+        this.options.log(
+          `could not take back ${left.length} step(s) of a move's hand-over: ${move}`,
+        );
+        return false;
+      }
       this.options.handOver?.resume();
     }
     if (state.aside) {
@@ -762,6 +789,7 @@ export class IncomingHomeMove {
     restoreAside(homeData, move, [...ALSO_ASIDE, ADDED_ADDRESS_PATH]);
     rmSync(arrivingFile, { force: true });
     this.options.log(`undid a move that did not finish: ${move}`);
+    return true;
   }
 
   private dirOf(move: string): string {

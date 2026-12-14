@@ -64,10 +64,10 @@ export class HandOverJournal {
     return this.steps.length;
   }
 
-  /** Takes back every step since `mark`, as one piece of the hand-over falling back, and forgets them. */
+  /** Takes back every step since `mark`, as one piece of the hand-over falling back, and forgets those it took back. */
   undoSince(mark: number, log: (line: string) => void): void {
-    undoHandOver(this.steps.slice(mark), this.aside, log, mark);
-    this.steps.splice(mark);
+    const left = undoHandOver(this.steps.slice(mark), this.aside, log, mark);
+    this.steps.splice(mark, this.steps.length - mark, ...left);
     this.save(this.steps);
   }
 
@@ -127,14 +127,17 @@ export class HandOverJournal {
  * happened. One whose `from` was made again since goes back all the same:
  * what was made there moves into `aside` first, under the step's number, so
  * nothing is written over or left where the undo removes the placed record.
- * `first` is the number of the first of `steps` in its journal.
+ * `first` is the number of the first of `steps` in its journal. Answers the
+ * steps it could not take back, in journal order, for the next undo to try:
+ * while any is left, what the record holds may be all that is left of it.
  */
 export function undoHandOver(
   steps: readonly HandOverStep[],
   aside: string,
   log: (line: string) => void,
   first = 0,
-): void {
+): HandOverStep[] {
+  const left: HandOverStep[] = [];
   for (const [index, step] of [...steps.entries()].reverse()) {
     try {
       if (step.kind === "rename") {
@@ -159,6 +162,8 @@ export function undoHandOver(
     } catch (caught) {
       // i18n-exempt: a line of the work log, not shown
       log(`could not take back a step of the hand-over: ${String(caught)}`);
+      left.unshift(step);
     }
   }
+  return left;
 }

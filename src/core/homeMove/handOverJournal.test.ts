@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { HandOverJournal, undoHandOver } from "./handOverJournal";
 
@@ -50,5 +50,27 @@ describe("the hand-over's undo", () => {
     expect(readFileSync(join(aside, `${mark}-two.txt`), "utf8")).toBe("made again\n");
     expect(readFileSync(join(root, "b", "one.txt"), "utf8")).toBe("first\n");
     expect(journal.steps).toHaveLength(mark);
+  });
+
+  it("keeps in the journal a step it could not take back, for the next undo", () => {
+    const root = scratchDir("infinitary-hand-over-journal-");
+    const journal = new HandOverJournal([], () => {}, join(root, "made-since"));
+    mkdirSync(join(root, "a"), { recursive: true });
+    writeFileSync(join(root, "a", "one.txt"), "first\n");
+    journal.rename(join(root, "a", "one.txt"), join(root, "b", "one.txt"));
+    // A folder that lets nothing out, as Windows refuses a rename while a file is open.
+    chmodSync(join(root, "b"), 0o500);
+    onTestFinished(() => chmodSync(join(root, "b"), 0o700));
+    const lines: string[] = [];
+
+    journal.undoSince(0, (line) => lines.push(line));
+    expect(journal.steps).toEqual([
+      { kind: "rename", from: join(root, "a", "one.txt"), to: join(root, "b", "one.txt") },
+    ]);
+    expect(readFileSync(join(root, "b", "one.txt"), "utf8")).toBe("first\n");
+    expect(lines).toHaveLength(1);
+    chmodSync(join(root, "b"), 0o700);
+    expect(undoHandOver(journal.steps, join(root, "made-since"), () => {})).toEqual([]);
+    expect(readFileSync(join(root, "a", "one.txt"), "utf8")).toBe("first\n");
   });
 });

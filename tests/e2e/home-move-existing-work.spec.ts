@@ -36,6 +36,7 @@ import { pressKey } from "./windowKeys";
 // and its crewmates with one set of sign-ins (docs/devices.md, "The work already there").
 // The socket forward stands in for SSH; pairing and the move use the real connections.
 const CODEX_ACCOUNT = "acct-codex-service";
+const CLOSED_GITHUB_API = "http://127.0.0.1:9";
 test("existing work at the SSH destination of a home move", async () => {
   test.setTimeout(300_000);
   const oldDir = scratchDir("inf-move-from-");
@@ -61,6 +62,10 @@ test("existing work at the SSH destination of a home move", async () => {
   let old: LaunchedApp | undefined,
     newer: Promise<LaunchedApp> | undefined,
     runner: HelperRun | undefined;
+  // The seeded GitHub sign-in is a stand-in key: the work service, which runs in this
+  // process, and the new home read GitHub at a closed port, so no read leaves this computer.
+  const githubApi = process.env.INFINITARY_GITHUB_API_URL;
+  process.env.INFINITARY_GITHUB_API_URL = CLOSED_GITHUB_API;
   try {
     const { link } = paired.invite(
       { kind: "mac", at: `127.0.0.1:${oldPort}` },
@@ -144,8 +149,7 @@ test("existing work at the SSH destination of a home move", async () => {
             env: {
               INFINITARY_DEVICE_NAME: name,
               INFINITARY_CONNECTION_LOOPBACK_PORT: String(newPort),
-              // The handed-over GitHub sign-in is a stand-in key, so no read of it leaves this computer.
-              INFINITARY_GITHUB_API_URL: "http://127.0.0.1:9",
+              INFINITARY_GITHUB_API_URL: CLOSED_GITHUB_API,
             },
           });
           return true;
@@ -232,5 +236,7 @@ test("existing work at the SSH destination of a home move", async () => {
     await conn.close().catch(() => {});
     paired.dispose();
     endCommands();
+    if (githubApi === undefined) delete process.env.INFINITARY_GITHUB_API_URL;
+    else process.env.INFINITARY_GITHUB_API_URL = githubApi;
   }
 });
