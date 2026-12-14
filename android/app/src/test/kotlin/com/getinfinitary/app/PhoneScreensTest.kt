@@ -916,7 +916,8 @@ class PhoneScreensTest {
         val computer = StandInComputer(served)
         val session = inReach(computer, changes = listOf(PhoneContract.takeBackMessage))
         until { shown("last-turn-revert") }
-        compose.onNodeWithTag("last-turn").requestFocus().performKeyInput { pressKey(Key.Menu) }
+        leaveTouchMode((compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView)
+        compose.onNodeWithTag("last-turn").requestFocus().assertIsFocused().performKeyInput { pressKey(Key.Menu) }
         until { shown("last-turn-menu-revert") }
         compose.onNodeWithTag("last-turn-menu-edit").assertIsDisplayed()
         val before = computer.invokes.size
