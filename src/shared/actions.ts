@@ -1026,7 +1026,16 @@ const actionLines = {
     line: "Check an integration's connection now when asked; its row and integrations read the same answer.",
     toRequest: (v) => [v.id],
     readValue: (c) => ({ integrations: integrationsBrief(c as IntegrationsView) }),
-    done: (v) => `Checked integration ${v.id}`,
+    // A check whose answer changed the checked row names it; one that found it as it was is no line.
+    trailOf: ([id], result, before) => {
+      const rowOf = (view: unknown) =>
+        integrationsBrief(view as IntegrationsView).find((row) => row.id === id);
+      const now = rowOf(result);
+      return now && JSON.stringify(now) !== JSON.stringify(rowOf(before))
+        ? { name: now.name }
+        : null;
+    },
+    done: (v) => `Checked integration ${v.name}`,
   },
   "forge-sign-out": {
     area: "projects",
