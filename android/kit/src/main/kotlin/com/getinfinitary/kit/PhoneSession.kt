@@ -190,29 +190,15 @@ class PhoneSession(
     private val _pastCards = MutableStateFlow<List<PhoneCard>>(emptyList())
     /** Closed cards the computer opened again, newest first, each as its last read gave it (the iPhone's `pastCards`). */
     val pastCards: StateFlow<List<PhoneCard>> = _pastCards.asStateFlow()
-    /** `lastTurn` read, for the strip; null when the computer holds none or sent a shape this phone cannot read. */
-    private var turn: PhoneLastTurn? = null
-    private val _stripRounds = MutableStateFlow<List<PhoneConversationRound>>(emptyList())
+    private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) })
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone
      * before the first read and while the computer cannot answer it.
      */
-    val stripRounds: StateFlow<List<PhoneConversationRound>> = _stripRounds.asStateFlow()
-    private val _conversationRevision = MutableStateFlow(0)
+    val stripRounds: StateFlow<List<PhoneConversationRound>> = strip.stripRounds
     /** The iPhone's `conversationRevision`: moves only when the strip reads a newest page unlike the one it held, so an open Conversation reads again. */
-    val conversationRevision: StateFlow<Int> = _conversationRevision.asStateFlow()
-    /** The conversation's newest rounds as last read; null before the first read and while the computer cannot answer it. */
-    private var stripPage: List<PhoneConversationRound>? = null
-    /** The last turn as `stripPage` was read, which says which of its messages were sent since (`sentSince`). */
-    private var stripReadAt: PhoneLastTurn? = null
-    private var stripFocus: String? = null // the project `stripPage` was read for
-    /** The project the conversation's reads ask for, which the screens set from the phone's focus (`focusConversation`). */
-    private var conversationFocus: String? = null
-    private var stripReading: Job? = null
-    private var stripOwed = false // something the strip shows changed while a read was out, so one more read follows it
-    /** False once this connection's computer refused the read: an older one, which answers it at no later ask. */
-    private var conversationReadable = true
+    val conversationRevision: StateFlow<Int> = strip.conversationRevision
     private val _shownCard = MutableStateFlow<PhoneShown?>(null)
     /** A card another screen showed, which Home turns to; each show is its own value, so the same card shows again. */
     val shownCard: StateFlow<PhoneShown?> = _shownCard.asStateFlow()
@@ -320,31 +306,26 @@ class PhoneSession(
         }
     private var awayHeld = false
 
+    private val update = PhoneSessionHomeUpdate(scope, { contact }, { _access.value }, { _mac.value.name }, { ask(it) })
     /**
      * The computer answers its own update's requests (`home-update`), said in its welcome or implied by the major that
      * folded it in; `homeUpdate` is its last answer (docs/android.md, "Updating the computer").
      */
-    var homeUpdates = false; private set
-    private val _homeUpdate = MutableStateFlow<PhoneHomeUpdate?>(null)
-    val homeUpdate: StateFlow<PhoneHomeUpdate?> = _homeUpdate.asStateFlow()
-    private val _homeRestarting = MutableStateFlow(false)
+    val homeUpdates: Boolean get() = update.homeUpdates
+    val homeUpdate: StateFlow<PhoneHomeUpdate?> = update.homeUpdate
     /**
      * The connection ended just as the computer was about to restart for its update: the line says Restarting, never
      * Out of reach, and after `PhoneHomeUpdate.RESTART_PATIENCE_MS` says it has not come back. It never claims the update worked.
      */
-    val homeRestarting: StateFlow<Boolean> = _homeRestarting.asStateFlow()
-    private val _homeNotBack = MutableStateFlow(false)
-    val homeNotBack: StateFlow<Boolean> = _homeNotBack.asStateFlow()
-    private var homeRestartTimer: Job? = null
-    private val _homeUpdateLine = MutableStateFlow<String?>(null)
+    val homeRestarting: StateFlow<Boolean> = update.homeRestarting
+    val homeNotBack: StateFlow<Boolean> = update.homeNotBack
     /** The line under the message box about the computer's update, naming it; null when there is nothing to say. */
-    val homeUpdateLine: StateFlow<String?> = _homeUpdateLine.asStateFlow()
-    private val _homeUpdatePolls = MutableStateFlow(false)
+    val homeUpdateLine: StateFlow<String?> = update.homeUpdateLine
     /**
      * The phone reads the update again every few seconds only while it moves on by itself, or while the versions
      * differ, when bringing the computer up to date is the way back to changes.
      */
-    val homeUpdatePolls: StateFlow<Boolean> = _homeUpdatePolls.asStateFlow()
+    val homeUpdatePolls: StateFlow<Boolean> = update.homeUpdatePolls
 
     private fun refreshChangesOff() {
         _changesOff.value = changeRefusal
@@ -758,65 +739,17 @@ class PhoneSession(
         if (value == PhoneReach.InReach || value == PhoneReach.Removed) _homeLost.value = false
         refreshChangesOff()
         settleReach()
-        if (value != was) noteHomeContact(was)
-    }
-
-    /**
-     * A connection that ends while the computer is about to restart is the restart; one that comes back ends it, and
-     * the update is read again, so what the phone says next is what the computer answers.
-     */
-    private fun noteHomeContact(was: PhoneReach) {
-        if (contact == PhoneReach.InReach) {
-            homeRestartTimer?.cancel(); homeRestartTimer = null
-            // What the computer said before it restarted no longer holds: nothing shows until it answers again.
-            if (_homeRestarting.value) _homeUpdate.value = null
-            _homeRestarting.value = false; _homeNotBack.value = false
-            if (homeUpdates) scope.launch { runCatching { readHomeUpdate() } }
-            refreshHomeUpdateLine()
-            return
-        }
-        refreshHomeUpdateLine()
-        if (was != PhoneReach.InReach || _homeRestarting.value || _homeUpdate.value?.aboutToRestart != true) return
-        _homeRestarting.value = true
-        refreshHomeUpdateLine()
-        homeRestartTimer = scope.launch {
-            delay(PhoneHomeUpdate.RESTART_PATIENCE_MS)
-            if (_homeRestarting.value) { _homeNotBack.value = true; refreshHomeUpdateLine() }
-        }
-    }
-
-    private fun refreshHomeUpdateLine() {
-        val name = _mac.value.name
-        _homeUpdateLine.value = when {
-            _homeNotBack.value -> PhoneMessages.`viewHomeUpdateNotBack`(`name` = name)
-            _homeRestarting.value -> PhoneMessages.`viewHomeUpdateRestarting`(`name` = name)
-            !homeUpdates || contact != PhoneReach.InReach -> null
-            else -> _homeUpdate.value?.line(name)
-        }
-        _homeUpdatePolls.value = homeUpdates && contact == PhoneReach.InReach &&
-            (_homeUpdate.value?.underWay == true || _access.value != "full")
+        if (value != was) update.noteHomeContact(was)
     }
 
     /** Reads the computer's own update; a computer that does not answer it leaves nothing to read. */
-    suspend fun readHomeUpdate() {
-        if (!homeUpdates) return
-        _homeUpdate.value = PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdate`))
-        refreshHomeUpdateLine()
-    }
+    suspend fun readHomeUpdate() = update.readHomeUpdate()
 
     /** Update: the computer saves its crew's work and installs the offered version, as its own Version row does. */
-    suspend fun installHomeUpdate() {
-        if (!homeUpdates) throw PhoneError.Unavailable
-        _homeUpdate.value = PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdateInstall`))
-        refreshHomeUpdateLine()
-    }
+    suspend fun installHomeUpdate() = update.installHomeUpdate()
 
     /** Update later: the computer keeps its version, as its own update notice's button does. */
-    suspend fun laterHomeUpdate() {
-        if (!homeUpdates) throw PhoneError.Unavailable
-        _homeUpdate.value = PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdateLater`))
-        refreshHomeUpdateLine()
-    }
+    suspend fun laterHomeUpdate() = update.laterHomeUpdate()
 
     /** The words follow `contact`, except that In reach stays until the computer was last heard `PATIENCE_MS` ago. */
     private fun settleReach() {
@@ -923,8 +856,7 @@ class PhoneSession(
         if (grants != panelChangesOn) { panelChangesOn = grants; onPanelGrant?.invoke() }
         if (catchUp == "reload") resyncOnReach = true
         homeTakesSignInReturn = folded || PhoneGoogleWords.signInReturn in changes
-        homeUpdates = PhoneHomeUpdate.supported(frame["protocolVersion"].text, changes)
-        if (!homeUpdates) _homeUpdate.value = null
+        update.welcomed(frame["protocolVersion"].text, changes)
         _homeTakesPushes.value = PhoneContract.phonePushFcm in changes
         homeTakesWithdrawals = PhoneContract.phonePushWithdraw in changes
         setContact(PhoneReach.Reaching)
@@ -1119,7 +1051,7 @@ class PhoneSession(
             readCrewGrouping()
             handUsage()
             sendOwedSightings()
-            conversationReadable = true; readStrip()
+            strip.reached()
             if (resyncOnReach) {
                 resyncOnReach = false
                 onPanelResync?.invoke()
@@ -1164,7 +1096,7 @@ class PhoneSession(
             observeCards(syncedCards)
         }
         refold()
-        readStrip()
+        strip.readStrip()
         if (catchUp.panelPushes.isNotEmpty()) onPanelPush?.invoke(catchUp.panelPushes.toList())
     }
 
@@ -1604,7 +1536,7 @@ class PhoneSession(
         syncedBoard = null
         _notice.value = null; unprime()
         _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null
-        turn = null; stripPage = null; stripReadAt = null; stripFocus = null; conversationReadable = true; restrip()
+        strip.clear()
     }
 
     /** Reads the computer's crew grouping at each reach; a look push carries each later change. */
@@ -1664,7 +1596,7 @@ class PhoneSession(
         if (!show) return
         refold()
         // A card's press, a line under a card or a message each change the rounds; cards and threads push for the first two.
-        if (snapshot is PhoneSnapshot.Cards || snapshot is PhoneSnapshot.Thread || snapshot is PhoneSnapshot.Turn) readStrip()
+        if (snapshot is PhoneSnapshot.Cards || snapshot is PhoneSnapshot.Thread || snapshot is PhoneSnapshot.Turn) strip.readStrip()
     }
 
     /**
@@ -1673,62 +1605,14 @@ class PhoneSession(
      * one that moves while a read is out: that read, for the focus left, will not show, and the page it would have
      * replaced may predate a change it was asked for.
      */
-    fun focusConversation(project: String?) {
-        val moved = project != conversationFocus
-        conversationFocus = project
-        if (project != stripFocus || (moved && stripReading != null)) readStrip()
-    }
-
-    /** The strip's rounds from the last turn and the page as they stand now. */
-    private fun restrip() {
-        _stripRounds.value = PhoneConversation.strip(turn, stripPage, stripReadAt)
-    }
-
-    /**
-     * Reads the strip's page again, as many rounds as the strip shows; asks made while a read is out are owed one read
-     * after it. A page read across a message sent meanwhile cannot say which messages it holds, and one read for a focus
-     * since left is about another project, so neither shows: the turn's or the focus's change owes the read after it.
-     */
-    private fun readStrip() {
-        if (!conversationReadable || contact != PhoneReach.InReach) return
-        if (stripReading != null) { stripOwed = true; return }
-        val current = generation
-        val asked = turn
-        val focus = conversationFocus
-        val query = buildMap<String, JsonElement> {
-            put("limit", JsonPrimitive(PhoneConversation.roundsAtRest))
-            focus?.let { put("projectId", JsonPrimitive(it)) }
-        }
-        stripReading = scope.launch {
-            try {
-                val page = PhoneConversationPage.read(read(PhoneRequest.`conversation`.raw, listOf(JsonObject(query)))).rounds
-                if (current == generation && PhoneConversation.sentSince(asked, turn) == 0 && focus == conversationFocus) {
-                    if (page != stripPage) { stripPage = page; _conversationRevision.value += 1 }; stripReadAt = turn; stripFocus = focus
-                    restrip()
-                }
-            } catch (failed: Exception) {
-                if (failed is CancellationException) throw failed
-                // Out of reach or a lost answer keeps the page: the next reach reads again.
-                if ((failed is PhoneError.Refused || failed is PhoneError.InvalidReply) && current == generation) unreadable()
-            }
-            stripReading = null
-            if (stripOwed) { stripOwed = false; readStrip() }
-        }
-    }
-
-    /** An older computer refused the read, so the strip shows the last turn alone until the next reach asks again. */
-    private fun unreadable() {
-        conversationReadable = false; stripPage = null; stripReadAt = null
-        restrip()
-    }
+    fun focusConversation(project: String?) = strip.focusConversation(project)
 
     private fun refold() {
         _intents.value = ledger.intents
         // The last turn shows as soon as it is read, as it did before it held marks, catch-up or not.
         _lastTurn.value = PhoneIntentFold.lastTurn(syncedTurn, ledger.intents)
         // The strip reads the folded turn, so a message taken back shows struck there at the tap too.
-        turn = _lastTurn.value?.let { runCatching { PhoneLastTurn.read(it) }.getOrNull() }
-        restrip()
+        strip.folded(_lastTurn.value)
         if (held != null) return
         _cards.value = PhoneIntentFold.cards(syncedCards, ledger.intents)
         _threads.value = PhoneIntentFold.threads(syncedThreads, ledger.intents)
