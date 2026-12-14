@@ -75811,6 +75811,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.`;
   }
+  function integrationsGoogleBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يمكن تسجيل الدخول إلى Google.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb ist keine Anmeldung bei Google möglich.`;
+      case "es":
+        return `La política de tu organización no permite ninguno de los servidores MCP de Google, así que no puedes iniciar sesión en Google.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise aucun des serveurs MCP de Google, vous ne pouvez donc pas vous connecter à Google.`;
+      case "ja":
+        return `組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。`;
+      case "ko":
+        return `조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Google에 로그인할 수 없어요.`;
+      case "pt-BR":
+        return `A política da sua organização não permite nenhum dos servidores MCP do Google, então não é possível entrar no Google.`;
+      case "ru":
+        return `Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому войти в Google нельзя.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên không thể đăng nhập Google.`;
+      case "zh-Hans":
+        return `你的组织的策略不允许 Google 的任何 MCP 服务器，所以无法登录 Google。`;
+      case "zh-Hant":
+        return `你的組織的政策不允許 Google 的任何 MCP 伺服器，所以無法登入 Google。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñöñé öƒ Ĝööĝļé'š ṀÇÞ šéŕṽéŕš, šö Ĝööĝļé çáññöţ ƀé šîĝñéð îñ ţö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows none of Google's MCP servers, so Google cannot be signed in to.‬`;
+    }
+    return `Your organization's policy allows none of Google's MCP servers, so Google cannot be signed in to.`;
+  }
+  function integrationsGoogleBlockedDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يُوصَل إلى Gmail وCalendar وDrive وDocs وSheets. يبقى تسجيل دخولك محفوظًا. أزِله، أو اطلب من مؤسستك السماح بها.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs und Sheets nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.`;
+      case "es":
+        return `La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs ni Sheets. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs et Sheets ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.`;
+      case "ja":
+        return `組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。`;
+      case "ko":
+        return `조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Gmail, Calendar, Drive, Docs, Sheets에 연결하지 않아요. 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.`;
+      case "pt-BR":
+        return `A política da sua organização não permite nenhum dos servidores MCP do Google, então Gmail, Agenda, Drive, Docs e Planilhas não são acessados. Seu login é mantido. Remova-o ou peça à sua organização que os permita.`;
+      case "ru":
+        return `Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому к Gmail, Календарю, Диску, Документам и Таблицам нет обращений. Ваш вход сохранён. Удалите его или попросите организацию их разрешить.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu và Trang tính không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.`;
+      case "zh-Hans":
+        return `你的组织的策略不允许 Google 的任何 MCP 服务器，所以不会访问 Gmail、日历、云端硬盘、文档和表格。你的登录会保留。移除它，或请你的组织允许它们。`;
+      case "zh-Hant":
+        return `你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件和試算表。你的登入會保留。移除它，或請你的組織允許它們。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñöñé öƒ Ĝööĝļé'š ṀÇÞ šéŕṽéŕš, šö Ĝɱáîļ, Çáļéñðáŕ, Ðŕîṽé, Ðöçš áñð Šĥééţš áŕé ñöţ ŕéáçĥéð. Ýöûŕ šîĝñ-îñ îš ķéþţ. Ŕéɱöṽé îţ, öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ ţö áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.‬`;
+    }
+    return `Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.`;
+  }
   function integrationsGoogleChecking() {
     switch (currentLanguage()) {
       case "ar":
@@ -77623,6 +77685,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add ${name}`;
   }
+  function integrationsMcpBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حظرته مؤسستك`;
+      case "de":
+        return `Von deiner Organisation blockiert`;
+      case "es":
+        return `Bloqueado por tu organización`;
+      case "fr":
+        return `Bloqué par votre organisation`;
+      case "ja":
+        return `組織がブロック中`;
+      case "ko":
+        return `조직이 차단함`;
+      case "pt-BR":
+        return `Bloqueado pela sua organização`;
+      case "ru":
+        return `Заблокирован вашей организацией`;
+      case "vi":
+        return `Bị tổ chức của bạn chặn`;
+      case "zh-Hans":
+        return `已被你的组织阻止`;
+      case "zh-Hant":
+        return `已被你的組織封鎖`;
+      case "en-XA":
+        return `[Ɓļöçķéð ƀý ýöûŕ öŕĝáñîžáţîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Blocked by your organization‬`;
+    }
+    return `Blocked by your organization`;
+  }
+  function integrationsMcpBlockedDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك بخادم MCP هذا، لذا لا يبدأ. تبقى مفاتيحه وتسجيل دخوله محفوظة. أزِله، أو اطلب من مؤسستك السماح به.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt diesen MCP-Server nicht, deshalb startet er nicht. Seine Schlüssel und seine Anmeldung bleiben erhalten. Entferne ihn oder bitte deine Organisation, ihn zu erlauben.`;
+      case "es":
+        return `La política de tu organización no permite este servidor MCP, así que no se inicia. Se conservan sus claves y su inicio de sesión. Quítalo o pide a tu organización que lo permita.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise pas ce serveur MCP, il ne démarre donc pas. Ses clés et sa connexion sont conservées. Supprimez-le, ou demandez à votre organisation de l’autoriser.`;
+      case "ja":
+        return `組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。`;
+      case "ko":
+        return `조직의 정책이 이 MCP 서버를 허용하지 않아서 시작되지 않아요. 키와 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.`;
+      case "pt-BR":
+        return `A política da sua organização não permite este servidor MCP, então ele não inicia. As chaves e o login dele são mantidos. Remova-o ou peça à sua organização que o permita.`;
+      case "ru":
+        return `Политика вашей организации не разрешает этот MCP-сервер, поэтому он не запускается. Его ключи и вход сохранены. Удалите его или попросите организацию разрешить его.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP này, nên nó không khởi động. Khóa và phiên đăng nhập của nó vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép nó.`;
+      case "zh-Hans":
+        return `你的组织的策略不允许这个 MCP 服务器，所以它不会启动。它的密钥和登录都会保留。移除它，或请你的组织允许它。`;
+      case "zh-Hant":
+        return `你的組織的政策不允許這個 MCP 伺服器，所以它不會啟動。它的金鑰和登入都會保留。移除它，或請你的組織允許它。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý ðöéš ñöţ áļļöŵ ţĥîš ṀÇÞ šéŕṽéŕ, šö îţ ðöéš ñöţ šţáŕţ. Îţš ķéýš áñð šîĝñ-îñ áŕé ķéþţ. Ŕéɱöṽé îţ, öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ ţö áļļöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.‬`;
+    }
+    return `Your organization's policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.`;
+  }
   function integrationsMcpEditCannotConnect() {
     switch (currentLanguage()) {
       case "ar":
@@ -78590,6 +78714,101 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮App secret, if it has one‬`;
     }
     return `App secret, if it has one`;
+  }
+  function integrationsMcpPolicyNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك بأي خادم MCP.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt keinen MCP-Server.`;
+      case "es":
+        return `La política de tu organización no permite ningún servidor MCP.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise aucun serveur MCP.`;
+      case "ja":
+        return `組織のポリシーはどの MCP サーバーも許可していません。`;
+      case "ko":
+        return `조직의 정책이 어떤 MCP 서버도 허용하지 않아요.`;
+      case "pt-BR":
+        return `A política da sua organização não permite nenhum servidor MCP.`;
+      case "ru":
+        return `Политика вашей организации не разрешает ни одного MCP-сервера.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP nào.`;
+      case "zh-Hans":
+        return `你的组织的策略不允许任何 MCP 服务器。`;
+      case "zh-Hant":
+        return `你的組織的政策不允許任何 MCP 伺服器。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñö ṀÇÞ šéŕṽéŕ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows no MCP server.‬`;
+    }
+    return `Your organization's policy allows no MCP server.`;
+  }
+  function integrationsMcpPolicyOnly(input2) {
+    const servers = input2.servers;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك إلا بخوادم MCP هذه: ${servers}.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt nur diese MCP-Server: ${servers}.`;
+      case "es":
+        return `La política de tu organización solo permite estos servidores MCP: ${servers}.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise que ces serveurs MCP : ${servers}.`;
+      case "ja":
+        return `組織のポリシーが許可している MCP サーバーは次のものだけです: ${servers}。`;
+      case "ko":
+        return `조직의 정책이 허용하는 MCP 서버는 이것뿐이에요: ${servers}.`;
+      case "pt-BR":
+        return `A política da sua organização permite somente estes servidores MCP: ${servers}.`;
+      case "ru":
+        return `Политика вашей организации разрешает только эти MCP-серверы: ${servers}.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP này: ${servers}.`;
+      case "zh-Hans":
+        return `你的组织的策略只允许这些 MCP 服务器：${servers}。`;
+      case "zh-Hant":
+        return `你的組織的政策只允許這些 MCP 伺服器：${servers}。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš öñļý ţĥéšé ṀÇÞ šéŕṽéŕš: ${servers}. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows only these MCP servers: ‬${servers}‮.‬`;
+    }
+    return `Your organization's policy allows only these MCP servers: ${servers}.`;
+  }
+  function integrationsMcpPolicySetting(input2) {
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح سياسة مؤسستك إلا بخوادم MCP المدرجة، لذا لا يمكن لسطر البرنامج ضبط ${names}.`;
+      case "de":
+        return `Die Richtlinie deiner Organisation erlaubt nur aufgeführte MCP-Server, deshalb darf die Programmzeile ${names} nicht setzen.`;
+      case "es":
+        return `La política de tu organización solo permite servidores MCP de su lista, así que la línea del programa no puede definir ${names}.`;
+      case "fr":
+        return `La politique de votre organisation n’autorise que les serveurs MCP listés, la ligne du programme ne peut donc pas définir ${names}.`;
+      case "ja":
+        return `組織のポリシーは一覧にある MCP サーバーだけを許可しているため、プログラムの行で ${names} は設定できません。`;
+      case "ko":
+        return `조직의 정책이 목록에 있는 MCP 서버만 허용해서, 프로그램 줄에서 ${names}을(를) 설정할 수 없어요.`;
+      case "pt-BR":
+        return `A política da sua organização permite somente servidores MCP listados, então a linha do programa não pode definir ${names}.`;
+      case "ru":
+        return `Политика вашей организации разрешает только перечисленные MCP-серверы, поэтому строка программы не может задавать ${names}.`;
+      case "vi":
+        return `Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP có trong danh sách, nên dòng chương trình không được đặt ${names}.`;
+      case "zh-Hans":
+        return `你的组织的策略只允许列出的 MCP 服务器，所以程序行不能设置 ${names}。`;
+      case "zh-Hant":
+        return `你的組織的政策只允許列出的 MCP 伺服器，所以程式行不能設定 ${names}。`;
+      case "en-XA":
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš öñļý ļîšţéð ṀÇÞ šéŕṽéŕš, šö ţĥé þŕöĝŕáɱ ļîñé çáññöţ šéţ ${names}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your organization's policy allows only listed MCP servers, so the program line cannot set ‬${names}‮.‬`;
+    }
+    return `Your organization's policy allows only listed MCP servers, so the program line cannot set ${names}.`;
   }
   function integrationsMcpRegistrationRejected(input2) {
     const name = input2.name;
@@ -156585,33 +156804,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyAddressLocked() {
     switch (currentLanguage()) {
       case "ar":
-        return `إلى أن يردّ بنسخة صالحة، يبقى كل إعداد آخر أعلاه متوقفًا، وتبقى خوادم MCP على هذا الحاسوب مقيّدة.`;
+        return `إلى أن يردّ بنسخة صالحة، يبقى كل إعداد آخر أعلاه متوقفًا، ولا يبدأ أي خادم MCP.`;
       case "de":
-        return `Bis sie mit einer gültigen Kopie antwortet, bleibt jede andere Einstellung oben aus und MCP-Server auf diesem Computer bleiben eingeschränkt.`;
+        return `Bis sie mit einer gültigen Kopie antwortet, bleibt jede andere Einstellung oben aus und kein MCP-Server startet.`;
       case "es":
-        return `Hasta que responda con una copia válida, cada otro ajuste de arriba sigue desactivado, y los servidores MCP en esta computadora siguen limitados.`;
+        return `Hasta que responda con una copia válida, cada otro ajuste de arriba sigue desactivado, y no se inicia ningún servidor MCP.`;
       case "fr":
-        return `Tant qu’elle ne répond pas avec une copie valide, chaque autre réglage ci-dessus reste désactivé, et les serveurs MCP sur cet ordinateur restent limités.`;
+        return `Tant qu’elle ne répond pas avec une copie valide, chaque autre réglage ci-dessus reste désactivé, et aucun serveur MCP ne démarre.`;
       case "ja":
-        return `正しいコピーで応答するまで、上のほかの設定はすべてオフのまま、このコンピューター上の MCP サーバーは制限されたままです。`;
+        return `正しいコピーで応答するまで、上のほかの設定はすべてオフのまま、MCP サーバーは起動しません。`;
       case "ko":
-        return `올바른 사본으로 응답할 때까지 위의 다른 모든 설정은 꺼진 채로, 이 컴퓨터의 MCP 서버는 제한된 채로 있어요.`;
+        return `올바른 사본으로 응답할 때까지 위의 다른 모든 설정은 꺼진 채로, MCP 서버는 시작되지 않아요.`;
       case "pt-BR":
-        return `Até que ele responda com uma cópia válida, cada outro ajuste acima fica desativado, e os servidores MCP neste computador ficam limitados.`;
+        return `Até que ele responda com uma cópia válida, cada outro ajuste acima fica desativado, e nenhum servidor MCP inicia.`;
       case "ru":
-        return `Пока адрес не ответит действительной копией, все остальные настройки выше отключены, а MCP-серверы на этом компьютере ограничены.`;
+        return `Пока адрес не ответит действительной копией, все остальные настройки выше отключены, и ни один MCP-сервер не запускается.`;
       case "vi":
-        return `Cho đến khi nó trả lời bằng một bản sao hợp lệ, mọi cài đặt khác ở trên vẫn tắt, và máy chủ MCP trên máy tính này vẫn bị giới hạn.`;
+        return `Cho đến khi nó trả lời bằng một bản sao hợp lệ, mọi cài đặt khác ở trên vẫn tắt, và không máy chủ MCP nào khởi động.`;
       case "zh-Hans":
-        return `在它以有效副本应答之前，上面的其他每项设置都保持关闭，这台电脑上的 MCP 服务器保持受限。`;
+        return `在它以有效副本应答之前，上面的其他每项设置都保持关闭，不会启动任何 MCP 服务器。`;
       case "zh-Hant":
-        return `在它以有效副本回應之前，上面的其他每項設定都保持關閉，這台電腦上的 MCP 伺服器保持受限。`;
+        return `在它以有效副本回應之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器。`;
       case "en-XA":
-        return `[Ûñţîļ îţ áñšŵéŕš ŵîţĥ á ĝööð çöþý, éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, áñð ṀÇÞ šéŕṽéŕš öñ ţĥîš çöɱþûţéŕ šţáý ļîɱîţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûñţîļ îţ áñšŵéŕš ŵîţĥ á ĝööð çöþý, éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, áñð ñö ṀÇÞ šéŕṽéŕ šţáŕţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Until it answers with a good copy, every other setting above stays off, and MCP servers on this computer stay limited.‬`;
+        return `‮Until it answers with a good copy, every other setting above stays off, and no MCP server starts.‬`;
     }
-    return `Until it answers with a good copy, every other setting above stays off, and MCP servers on this computer stay limited.`;
+    return `Until it answers with a good copy, every other setting above stays off, and no MCP server starts.`;
   }
   function settingsPolicyAddressNoCopy() {
     switch (currentLanguage()) {
@@ -157864,6 +158083,100 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Only your organization's hooks run. Your own hooks and your projects' hooks are off.`;
   }
+  function settingsPolicyMcpServers() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خوادم MCP المسموح بها`;
+      case "de":
+        return `Erlaubte MCP-Server`;
+      case "es":
+        return `Servidores MCP permitidos`;
+      case "fr":
+        return `Serveurs MCP autorisés`;
+      case "ja":
+        return `許可された MCP サーバー`;
+      case "ko":
+        return `허용된 MCP 서버`;
+      case "pt-BR":
+        return `Servidores MCP permitidos`;
+      case "ru":
+        return `Разрешённые MCP-серверы`;
+      case "vi":
+        return `Máy chủ MCP được phép`;
+      case "zh-Hans":
+        return `允许的 MCP 服务器`;
+      case "zh-Hant":
+        return `允許的 MCP 伺服器`;
+      case "en-XA":
+        return `[ṀÇÞ šéŕṽéŕš áļļöŵéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮MCP servers allowed‬`;
+    }
+    return `MCP servers allowed`;
+  }
+  function settingsPolicyMcpServersEvery(input2) {
+    const items = input2.items;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط خادم يسمح به كل مصدر. تذكر المصادر ${items}.`;
+      case "de":
+        return `Nur ein Server, den jede Quelle erlaubt. Sie nennen ${items}.`;
+      case "es":
+        return `Solo un servidor que permita cada fuente. Nombran ${items}.`;
+      case "fr":
+        return `Uniquement un serveur que chaque source autorise. Elles nomment ${items}.`;
+      case "ja":
+        return `すべての取得元が許可するサーバーだけです。挙げられているのは ${items} です。`;
+      case "ko":
+        return `모든 출처가 허용하는 서버만 돼요. 출처들이 적은 것은 ${items}예요.`;
+      case "pt-BR":
+        return `Somente um servidor que cada fonte permita. Elas citam ${items}.`;
+      case "ru":
+        return `Только сервер, который разрешает каждый источник. Они называют ${items}.`;
+      case "vi":
+        return `Chỉ một máy chủ mà mọi nguồn đều cho phép. Các nguồn nêu ${items}.`;
+      case "zh-Hans":
+        return `只限每个来源都允许的服务器。它们列出了 ${items}。`;
+      case "zh-Hant":
+        return `只限每個來源都允許的伺服器。它們列出了 ${items}。`;
+      case "en-XA":
+        return `[Öñļý á šéŕṽéŕ éṽéŕý šöûŕçé áļļöŵš. Ţĥéý ñáɱé ${items}. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only a server every source allows. They name ‬${items}‮.‬`;
+    }
+    return `Only a server every source allows. They name ${items}.`;
+  }
+  function settingsPolicyMcpTools() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدوات MCP المحظورة`;
+      case "de":
+        return `Blockierte MCP-Werkzeuge`;
+      case "es":
+        return `Herramientas MCP bloqueadas`;
+      case "fr":
+        return `Outils MCP bloqués`;
+      case "ja":
+        return `ブロックされた MCP ツール`;
+      case "ko":
+        return `차단된 MCP 도구`;
+      case "pt-BR":
+        return `Ferramentas MCP bloqueadas`;
+      case "ru":
+        return `Заблокированные инструменты MCP`;
+      case "vi":
+        return `Công cụ MCP bị chặn`;
+      case "zh-Hans":
+        return `已阻止的 MCP 工具`;
+      case "zh-Hant":
+        return `已封鎖的 MCP 工具`;
+      case "en-XA":
+        return `[ṀÇÞ ţööļš ƀļöçķéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮MCP tools blocked‬`;
+    }
+    return `MCP tools blocked`;
+  }
   function settingsPolicyOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -158962,33 +159275,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyUnreadableDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر على Infinitary قراءتها، لذا يبقى كل إعداد آخر أعلاه متوقفًا، وتبقى خوادم MCP على هذا الحاسوب مقيّدة، ولا يعمل الطاقم إلا وفق «السؤال أولًا»، وتبقى التحديثات على الإصدارات المستقرة، حتى يتمكن من قراءتها.`;
+        return `تعذّر على Infinitary قراءتها، لذا يبقى كل إعداد آخر أعلاه متوقفًا، ولا يبدأ أي خادم MCP، ولا يعمل الطاقم إلا وفق «السؤال أولًا»، وتبقى التحديثات على الإصدارات المستقرة، حتى يتمكن من قراءتها.`;
       case "de":
-        return `Infinitary konnte sie nicht lesen. Deshalb bleibt jede andere Einstellung oben aus, MCP-Server auf diesem Computer bleiben eingeschränkt, die Crew arbeitet nur unter „Vorher fragen“ und Updates bleiben bei stabilen Versionen, bis es sie lesen kann.`;
+        return `Infinitary konnte sie nicht lesen. Deshalb bleibt jede andere Einstellung oben aus, kein MCP-Server startet, die Crew arbeitet nur unter „Vorher fragen“ und Updates bleiben bei stabilen Versionen, bis es sie lesen kann.`;
       case "es":
-        return `Infinitary no pudo leerla, así que cada otro ajuste de arriba sigue desactivado, los servidores MCP en esta computadora siguen limitados, la tripulación solo trabaja en «Preguntar antes» y las actualizaciones siguen en versiones estables, hasta que pueda.`;
+        return `Infinitary no pudo leerla, así que cada otro ajuste de arriba sigue desactivado, no se inicia ningún servidor MCP, la tripulación solo trabaja en «Preguntar antes» y las actualizaciones siguen en versiones estables, hasta que pueda.`;
       case "fr":
-        return `Infinitary n’a pas pu la lire : chaque autre réglage ci-dessus reste désactivé, les serveurs MCP sur cet ordinateur restent limités, l’équipage ne travaille qu’en « Demander d’abord » et les mises à jour restent sur les versions stables, jusqu’à ce qu’il y parvienne.`;
+        return `Infinitary n’a pas pu la lire : chaque autre réglage ci-dessus reste désactivé, aucun serveur MCP ne démarre, l’équipage ne travaille qu’en « Demander d’abord » et les mises à jour restent sur les versions stables, jusqu’à ce qu’il y parvienne.`;
       case "ja":
-        return `Infinitary はこれを読み取れませんでした。読み取れるようになるまで、上のほかの設定はすべてオフのまま、このコンピューター上の MCP サーバーは制限されたまま、乗組員は「先に確認」でのみ動き、アップデートは安定版に限られたままです。`;
+        return `Infinitary はこれを読み取れませんでした。読み取れるようになるまで、上のほかの設定はすべてオフのまま、MCP サーバーは起動せず、乗組員は「先に確認」でのみ動き、アップデートは安定版に限られたままです。`;
       case "ko":
-        return `Infinitary가 이것을 읽지 못해서, 읽을 수 있을 때까지 위의 다른 모든 설정은 꺼진 채로, 이 컴퓨터의 MCP 서버는 제한된 채로 있고, 선원들은 ‘먼저 묻기’로만 일하며, 업데이트는 안정 버전에 머물러요.`;
+        return `Infinitary가 이것을 읽지 못해서, 읽을 수 있을 때까지 위의 다른 모든 설정은 꺼진 채로, MCP 서버는 시작되지 않고, 선원들은 ‘먼저 묻기’로만 일하며, 업데이트는 안정 버전에 머물러요.`;
       case "pt-BR":
-        return `O Infinitary não conseguiu lê-la, então cada outro ajuste acima fica desativado, os servidores MCP neste computador ficam limitados, a tripulação só trabalha em “Perguntar antes” e as atualizações ficam nas versões estáveis, até que consiga.`;
+        return `O Infinitary não conseguiu lê-la, então cada outro ajuste acima fica desativado, nenhum servidor MCP inicia, a tripulação só trabalha em “Perguntar antes” e as atualizações ficam nas versões estáveis, até que consiga.`;
       case "ru":
-        return `Infinitary не удалось прочитать политику. Пока она недоступна, все остальные настройки выше отключены, MCP-серверы на этом компьютере ограничены, экипаж работает только в режиме «Сначала спрашивать», а обновления остаются на стабильных версиях.`;
+        return `Infinitary не удалось прочитать политику. Пока она недоступна, все остальные настройки выше отключены, ни один MCP-сервер не запускается, экипаж работает только в режиме «Сначала спрашивать», а обновления остаются на стабильных версиях.`;
       case "vi":
-        return `Infinitary không đọc được nó, nên mọi cài đặt khác ở trên vẫn tắt, máy chủ MCP trên máy tính này vẫn bị giới hạn, thủy thủ đoàn chỉ làm việc ở chế độ “Hỏi trước”, và bản cập nhật vẫn chỉ ở các bản ổn định, cho đến khi đọc được.`;
+        return `Infinitary không đọc được nó, nên mọi cài đặt khác ở trên vẫn tắt, không máy chủ MCP nào khởi động, thủy thủ đoàn chỉ làm việc ở chế độ “Hỏi trước”, và bản cập nhật vẫn chỉ ở các bản ổn định, cho đến khi đọc được.`;
       case "zh-Hans":
-        return `Infinitary 无法读取它，所以在能读取之前，上面的其他每项设置都保持关闭，这台电脑上的 MCP 服务器保持受限，船员只在“先询问”下工作，更新保持在稳定版。`;
+        return `Infinitary 无法读取它，所以在能读取之前，上面的其他每项设置都保持关闭，不会启动任何 MCP 服务器，船员只在“先询问”下工作，更新保持在稳定版。`;
       case "zh-Hant":
-        return `Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，這台電腦上的 MCP 伺服器保持受限，船員只在「先問過你」下工作，更新保持在穩定版。`;
+        return `Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器，船員只在「先問過你」下工作，更新保持在穩定版。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţ, šö éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, ṀÇÞ šéŕṽéŕš öñ ţĥîš çöɱþûţéŕ šţáý ļîɱîţéð, ţĥé çŕéŵ ŵöŕķš öñļý ûñðéŕ Åšķ ƒîŕšţ, áñð ûþðáţéš šţáý öñ šţáƀļé ŕéļéášéš, ûñţîļ îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ŕéáð îţ, šö éṽéŕý öţĥéŕ šéţţîñĝ áƀöṽé šţáýš öƒƒ, ñö ṀÇÞ šéŕṽéŕ šţáŕţš, ţĥé çŕéŵ ŵöŕķš öñļý ûñðéŕ Åšķ ƒîŕšţ, áñð ûþðáţéš šţáý öñ šţáƀļé ŕéļéášéš, ûñţîļ îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary could not read it, so every other setting above stays off, MCP servers on this computer stay limited, the crew works only under Ask first, and updates stay on stable releases, until it can.‬`;
+        return `‮Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.‬`;
     }
-    return `Infinitary could not read it, so every other setting above stays off, MCP servers on this computer stay limited, the crew works only under Ask first, and updates stay on stable releases, until it can.`;
+    return `Infinitary could not read it, so every other setting above stays off, no MCP server starts, the crew works only under Ask first, and updates stay on stable releases, until it can.`;
   }
   function settingsPolicyUpdateChannel() {
     switch (currentLanguage()) {
@@ -217292,6 +217605,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleAgentOn,
     integrationsGoogleAgentRefused,
     integrationsGoogleAgentRefusedDetail,
+    integrationsGoogleBlocked,
+    integrationsGoogleBlockedDetail,
     integrationsGoogleChecking,
     integrationsGoogleClientFileIncomplete,
     integrationsGoogleClientFileNotJson,
@@ -217340,6 +217655,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleWithoutDrive,
     integrationsGoogleWithoutDriveDetail,
     integrationsMcpAdd,
+    integrationsMcpBlocked,
+    integrationsMcpBlockedDetail,
     integrationsMcpEditCannotConnect,
     integrationsMcpEditChanged,
     integrationsMcpEditCommand,
@@ -217371,6 +217688,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpOwnAppOtherSite,
     integrationsMcpOwnAppReturn,
     integrationsMcpOwnAppSecret,
+    integrationsMcpPolicyNone,
+    integrationsMcpPolicyOnly,
+    integrationsMcpPolicySetting,
     integrationsMcpRegistrationRejected,
     integrationsMcpRenewOperation,
     integrationsMcpRenewReason,
@@ -219718,6 +220038,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyLoopbackMcpLimited,
     settingsPolicyManagedHooksOnly,
     settingsPolicyManagedHooksOnlyOff,
+    settingsPolicyMcpServers,
+    settingsPolicyMcpServersEvery,
+    settingsPolicyMcpTools,
     settingsPolicyOff,
     settingsPolicyOn,
     settingsPolicyPersonal,
@@ -223484,6 +223807,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleAgentOn": [],
     "integrationsGoogleAgentRefused": [],
     "integrationsGoogleAgentRefusedDetail": [],
+    "integrationsGoogleBlocked": [],
+    "integrationsGoogleBlockedDetail": [],
     "integrationsGoogleChecking": [],
     "integrationsGoogleClientFileIncomplete": [],
     "integrationsGoogleClientFileNotJson": [],
@@ -223532,6 +223857,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleWithoutDrive": [],
     "integrationsGoogleWithoutDriveDetail": [],
     "integrationsMcpAdd": ["name"],
+    "integrationsMcpBlocked": [],
+    "integrationsMcpBlockedDetail": [],
     "integrationsMcpEditCannotConnect": [],
     "integrationsMcpEditChanged": [],
     "integrationsMcpEditCommand": [],
@@ -223563,6 +223890,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpOwnAppOtherSite": ["name", "page", "token"],
     "integrationsMcpOwnAppReturn": [],
     "integrationsMcpOwnAppSecret": [],
+    "integrationsMcpPolicyNone": [],
+    "integrationsMcpPolicyOnly": ["servers"],
+    "integrationsMcpPolicySetting": ["names"],
     "integrationsMcpRegistrationRejected": ["name", "status"],
     "integrationsMcpRenewOperation": ["name"],
     "integrationsMcpRenewReason": ["name"],
@@ -225910,6 +226240,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyLoopbackMcpLimited": [],
     "settingsPolicyManagedHooksOnly": [],
     "settingsPolicyManagedHooksOnlyOff": [],
+    "settingsPolicyMcpServers": [],
+    "settingsPolicyMcpServersEvery": ["items"],
+    "settingsPolicyMcpTools": [],
     "settingsPolicyOff": [],
     "settingsPolicyOn": [],
     "settingsPolicyPersonal": [],

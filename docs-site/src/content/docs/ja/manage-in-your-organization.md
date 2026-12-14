@@ -14,6 +14,8 @@ source:
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
+  "#allow-only-some-mcp-servers":
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -206,6 +208,36 @@ Claude では、Claude Code 自身の管理対象設定にもあるフックは 
 
 各サンプルに両方のキーが含まれています。Mac のプロファイルでは、それらを囲むコメントの 2 行を削除します。Windows では **Run your organization's hooks**（組織のフックを実行する）を有効にしてフックを 1 行の JSON テキストとして入力し、**Run only your organization's hooks**（組織のフックだけを実行する）も有効にします。ファイルの場合は `hooks.json` を `managed-policy.d` に追加します。
 サンプルのコマンドは、インストールしたプログラムのパスに置き換えてください。そこにプログラムが置かれるまで、サンプルのフックはすべてのシェルコマンドを止めます。
+
+## 一部の MCP サーバーだけを許可する {#allow-only-some-mcp-servers}
+
+`allowedMcpServers` は実行してよい MCP サーバーを、`deniedMcpTools` はそのサーバーで乗組員が呼び出せないツールを、Claude Code の管理設定と同じエントリーの形で並べます。
+エントリーはサーバーを `serverUrl`（`*` が任意の文字列を表すアドレス）か、`serverCommand`（実行されるとおりのプログラムと引数）で指定します。
+`serverUrl` はスキーム、ホスト、ポート、パスを別々に照合するため、ホストの `*` がパスにまで及ぶことはなく、ホストの大文字小文字や `:443` のように書いた既定のポートは結果を変えません。
+パスのないパターンはそのサーバー上のすべてのパスに、ポートのないパターンはスキームの既定のポートだけに当てはまるため、任意のポートには `:*` と書きます。`*` のように `://` のないパターンはアドレス全体と照合され、その `*` はパスにまで及びます。
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverUrl": "https://mcp.notion.com/*" },
+    { "serverUrl": "https://*.googleapis.com/*" },
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-memory"] }
+  ],
+  "deniedMcpTools": [
+    { "serverUrl": "https://mcp.example.com/*", "tools": ["delete_page"] }
+  ]
+}
+```
+
+複数の場所が `allowedMcpServers` を設定したときは、すべての一覧に含まれるサーバーだけが実行されます。空の一覧はどのサーバーも許可せず、読み取れない場所も同じです。
+どこかの場所が拒否したツールは拒否されます。
+ツール名にも `*` を使えるので、`delete_*` は名前が `delete_` で始まるすべてのツールを拒否します。
+Notion、Linear、Atlassian、Slack、Google のサービスも MCP サーバーを通じて接続し、`https://mcp.slack.com/mcp` や `https://gmailmcp.googleapis.com/mcp/v1` のようなアドレスで照合されます。
+`allowedMcpServers` が設定されている間は、`PATH` や、ほかのコードを読み込む変数（`NODE_OPTIONS`、`LD_PRELOAD`、`DYLD_INSERT_LIBRARIES` など）を設定するコマンドは拒否されます。これにより、一覧にあるコマンドはそのプログラム自身だけを実行します。
+一覧にないサーバーは追加できず、以前に追加したサーバーは停止して **組織がブロック中** と表示されます。キーとサインインは、本人が削除するかあなたが許可するまで保持されます。
+一覧が Google のサービスをどれも許可しないとき、Google の行は **組織がブロック中** と表示され、サインインは保持されます。一部を許可している間は、それ以外のサービスへのクルーの操作が拒否されます。
+Windows では、各エントリーを JSON テキストとして 1 行ずつ書きます（例: `{"serverUrl":"https://mcp.notion.com/*"}`）。
+Infinitary が読むのはこれらのキーだけです。Claude Code の管理設定にある `allowedMcpServers` と `deniedMcpServers` は Claude Code を制限するもので、Infinitary は制限しません。
 
 ## サンプルをダウンロードする {#download-the-samples}
 

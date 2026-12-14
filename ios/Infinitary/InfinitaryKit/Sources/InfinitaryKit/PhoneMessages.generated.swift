@@ -2201,6 +2201,8 @@ public enum PhoneMessages {
     public static func `integrationsGoogleAgentOn`() -> String { PhoneWords.format("integrationsGoogleAgentOn", []) }
     public static func `integrationsGoogleAgentRefused`() -> String { PhoneWords.format("integrationsGoogleAgentRefused", []) }
     public static func `integrationsGoogleAgentRefusedDetail`() -> String { PhoneWords.format("integrationsGoogleAgentRefusedDetail", []) }
+    public static func `integrationsGoogleBlocked`() -> String { PhoneWords.format("integrationsGoogleBlocked", []) }
+    public static func `integrationsGoogleBlockedDetail`() -> String { PhoneWords.format("integrationsGoogleBlockedDetail", []) }
     public static func `integrationsGoogleChecking`() -> String { PhoneWords.format("integrationsGoogleChecking", []) }
     public static func `integrationsGoogleClientFileIncomplete`() -> String { PhoneWords.format("integrationsGoogleClientFileIncomplete", []) }
     public static func `integrationsGoogleClientFileNotJson`() -> String { PhoneWords.format("integrationsGoogleClientFileNotJson", []) }
@@ -2249,6 +2251,8 @@ public enum PhoneMessages {
     public static func `integrationsGoogleWithoutDrive`() -> String { PhoneWords.format("integrationsGoogleWithoutDrive", []) }
     public static func `integrationsGoogleWithoutDriveDetail`() -> String { PhoneWords.format("integrationsGoogleWithoutDriveDetail", []) }
     public static func `integrationsMcpAdd`(`name`: String) -> String { PhoneWords.format("integrationsMcpAdd", [`name`]) }
+    public static func `integrationsMcpBlocked`() -> String { PhoneWords.format("integrationsMcpBlocked", []) }
+    public static func `integrationsMcpBlockedDetail`() -> String { PhoneWords.format("integrationsMcpBlockedDetail", []) }
     public static func `integrationsMcpEditCannotConnect`() -> String { PhoneWords.format("integrationsMcpEditCannotConnect", []) }
     public static func `integrationsMcpEditChanged`() -> String { PhoneWords.format("integrationsMcpEditChanged", []) }
     public static func `integrationsMcpEditCommand`() -> String { PhoneWords.format("integrationsMcpEditCommand", []) }
@@ -2280,6 +2284,9 @@ public enum PhoneMessages {
     public static func `integrationsMcpOwnAppOtherSite`(`name`: String, `page`: String, `token`: String) -> String { PhoneWords.format("integrationsMcpOwnAppOtherSite", [`name`, `page`, `token`]) }
     public static func `integrationsMcpOwnAppReturn`() -> String { PhoneWords.format("integrationsMcpOwnAppReturn", []) }
     public static func `integrationsMcpOwnAppSecret`() -> String { PhoneWords.format("integrationsMcpOwnAppSecret", []) }
+    public static func `integrationsMcpPolicyNone`() -> String { PhoneWords.format("integrationsMcpPolicyNone", []) }
+    public static func `integrationsMcpPolicyOnly`(`servers`: String) -> String { PhoneWords.format("integrationsMcpPolicyOnly", [`servers`]) }
+    public static func `integrationsMcpPolicySetting`(`names`: String) -> String { PhoneWords.format("integrationsMcpPolicySetting", [`names`]) }
     public static func `integrationsMcpRegistrationRejected`(`name`: String, `status`: String) -> String { PhoneWords.format("integrationsMcpRegistrationRejected", [`name`, `status`]) }
     public static func `integrationsMcpRenewOperation`(`name`: String) -> String { PhoneWords.format("integrationsMcpRenewOperation", [`name`]) }
     public static func `integrationsMcpRenewReason`(`name`: String) -> String { PhoneWords.format("integrationsMcpRenewReason", [`name`]) }
@@ -5788,6 +5795,9 @@ public enum PhoneMessages {
     public static func `settingsPolicyLoopbackMcpLimited`() -> String { PhoneWords.format("settingsPolicyLoopbackMcpLimited", []) }
     public static func `settingsPolicyManagedHooksOnly`() -> String { PhoneWords.format("settingsPolicyManagedHooksOnly", []) }
     public static func `settingsPolicyManagedHooksOnlyOff`() -> String { PhoneWords.format("settingsPolicyManagedHooksOnlyOff", []) }
+    public static func `settingsPolicyMcpServers`() -> String { PhoneWords.format("settingsPolicyMcpServers", []) }
+    public static func `settingsPolicyMcpServersEvery`(`items`: String) -> String { PhoneWords.format("settingsPolicyMcpServersEvery", [`items`]) }
+    public static func `settingsPolicyMcpTools`() -> String { PhoneWords.format("settingsPolicyMcpTools", []) }
     public static func `settingsPolicyOff`() -> String { PhoneWords.format("settingsPolicyOff", []) }
     public static func `settingsPolicyOn`() -> String { PhoneWords.format("settingsPolicyOn", []) }
     public static func `settingsPolicyPersonal`() -> String { PhoneWords.format("settingsPolicyPersonal", []) }
@@ -9713,6 +9723,8 @@ extension PhoneWords {
         "integrationsGoogleAgentOn": [],
         "integrationsGoogleAgentRefused": [],
         "integrationsGoogleAgentRefusedDetail": [],
+        "integrationsGoogleBlocked": [],
+        "integrationsGoogleBlockedDetail": [],
         "integrationsGoogleChecking": [],
         "integrationsGoogleClientFileIncomplete": [],
         "integrationsGoogleClientFileNotJson": [],
@@ -9761,6 +9773,8 @@ extension PhoneWords {
         "integrationsGoogleWithoutDrive": [],
         "integrationsGoogleWithoutDriveDetail": [],
         "integrationsMcpAdd": ["name"],
+        "integrationsMcpBlocked": [],
+        "integrationsMcpBlockedDetail": [],
         "integrationsMcpEditCannotConnect": [],
         "integrationsMcpEditChanged": [],
         "integrationsMcpEditCommand": [],
@@ -9792,6 +9806,9 @@ extension PhoneWords {
         "integrationsMcpOwnAppOtherSite": ["name", "page", "token"],
         "integrationsMcpOwnAppReturn": [],
         "integrationsMcpOwnAppSecret": [],
+        "integrationsMcpPolicyNone": [],
+        "integrationsMcpPolicyOnly": ["servers"],
+        "integrationsMcpPolicySetting": ["names"],
         "integrationsMcpRegistrationRejected": ["name", "status"],
         "integrationsMcpRenewOperation": ["name"],
         "integrationsMcpRenewReason": ["name"],
@@ -13300,6 +13317,9 @@ extension PhoneWords {
         "settingsPolicyLoopbackMcpLimited": [],
         "settingsPolicyManagedHooksOnly": [],
         "settingsPolicyManagedHooksOnlyOff": [],
+        "settingsPolicyMcpServers": [],
+        "settingsPolicyMcpServersEvery": ["items"],
+        "settingsPolicyMcpTools": [],
         "settingsPolicyOff": [],
         "settingsPolicyOn": [],
         "settingsPolicyPersonal": [],

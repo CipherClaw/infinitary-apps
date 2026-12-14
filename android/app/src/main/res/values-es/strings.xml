@@ -2527,6 +2527,8 @@
     <string name="integrationsGoogleAgentOn">Google ya acepta tu cliente.</string>
     <string name="integrationsGoogleAgentRefused">Marca tu cliente para agentes</string>
     <string name="integrationsGoogleAgentRefusedDetail">Los servidores de Gmail, Calendar y Drive de Google solo aceptan un cliente marcado para un agente con IA. Abre tu cliente en Google Cloud, marca “Use this client for an AI-powered agent” y guarda. Infinitary vuelve a comprobarlo cuando regresas.</string>
+    <string name="integrationsGoogleBlocked">La política de tu organización no permite ninguno de los servidores MCP de Google, así que no puedes iniciar sesión en Google.</string>
+    <string name="integrationsGoogleBlockedDetail">La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs ni Sheets. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.</string>
     <string name="integrationsGoogleChecking">Comprobando…</string>
     <string name="integrationsGoogleClientFileIncomplete">A ese archivo de cliente le falta el ID o el secreto del cliente. Vuelve a descargarlo desde la página de Google.</string>
     <string name="integrationsGoogleClientFileNotJson">Ese no es un archivo de cliente de Google. En la página de Google, descarga el archivo de tu cliente con Download JSON y suéltalo aquí.</string>
@@ -2591,6 +2593,8 @@
     <string name="integrationsGoogleWithoutDrive">Drive, Documentos y Hojas de cálculo sin añadir</string>
     <string name="integrationsGoogleWithoutDriveDetail">Tu inicio de sesión de Google deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.</string>
     <string name="integrationsMcpAdd">Añadir %1$s</string>
+    <string name="integrationsMcpBlocked">Bloqueado por tu organización</string>
+    <string name="integrationsMcpBlockedDetail">La política de tu organización no permite este servidor MCP, así que no se inicia. Se conservan sus claves y su inicio de sesión. Quítalo o pide a tu organización que lo permita.</string>
     <string name="integrationsMcpEditCannotConnect">El nuevo comando no respondió como servidor MCP. El comando guardado no ha cambiado.</string>
     <string name="integrationsMcpEditChanged">La conexión cambió al guardar. Ábrela de nuevo e inténtalo otra vez.</string>
     <string name="integrationsMcpEditCommand">Editar comando</string>
@@ -2622,6 +2626,9 @@
     <string name="integrationsMcpOwnAppOtherSite">La página de inicio de sesión de %1$s está en %2$s, pero sus documentos envían el código y el secreto de tu app a %3$s, otro sitio. Infinitary no usa una app propia con un inicio de sesión repartido entre sitios.</string>
     <string name="integrationsMcpOwnAppReturn">Dirección de vuelta</string>
     <string name="integrationsMcpOwnAppSecret">Secreto de la app, si tiene</string>
+    <string name="integrationsMcpPolicyNone">La política de tu organización no permite ningún servidor MCP.</string>
+    <string name="integrationsMcpPolicyOnly">La política de tu organización solo permite estos servidores MCP: %1$s.</string>
+    <string name="integrationsMcpPolicySetting">La política de tu organización solo permite servidores MCP de su lista, así que la línea del programa no puede definir %1$s.</string>
     <string name="integrationsMcpRegistrationRejected">%1$s no dejó que Infinitary se registrara solo para iniciar sesión (estado %2$s). Puede que necesite una app propia: registra una ahí y luego conéctate con su ID en «Usar una app propia» del formulario de servidor MCP.</string>
     <string name="integrationsMcpRenewOperation">Renovar el inicio de sesión en %1$s para que sus herramientas sigan funcionando</string>
     <string name="integrationsMcpRenewReason">Infinitary renueva tu inicio de sesión en %1$s para que sus herramientas sigan funcionando.</string>
@@ -6597,7 +6604,7 @@
     <string name="settingsPolicyAddressAnswered">Última respuesta %1$s.</string>
     <string name="settingsPolicyAddressApplied">Aplicada</string>
     <string name="settingsPolicyAddressExpired">Su copia ha caducado.</string>
-    <string name="settingsPolicyAddressLocked">Hasta que responda con una copia válida, cada otro ajuste de arriba sigue desactivado, y los servidores MCP en esta computadora siguen limitados.</string>
+    <string name="settingsPolicyAddressLocked">Hasta que responda con una copia válida, cada otro ajuste de arriba sigue desactivado, y no se inicia ningún servidor MCP.</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary aún no tiene una copia firmada de ella.</string>
     <string name="settingsPolicyAddressNotAnswered">Aún no ha respondido.</string>
     <string name="settingsPolicyAddressNotPolicy">Su respuesta no es una directiva firmada que Infinitary pueda leer.</string>
@@ -6638,6 +6645,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">Limitado. Solo se llega a un servidor MCP en esta computadora en localhost o 127.0.0.1, con un puerto de 1024 a 65535.</string>
     <string name="settingsPolicyManagedHooksOnly">Tus propios hooks</string>
     <string name="settingsPolicyManagedHooksOnlyOff">Solo se ejecutan los hooks de tu organización. Tus propios hooks y los de tus proyectos están desactivados.</string>
+    <string name="settingsPolicyMcpServers">Servidores MCP permitidos</string>
+    <string name="settingsPolicyMcpServersEvery">Solo un servidor que permita cada fuente. Nombran %1$s.</string>
+    <string name="settingsPolicyMcpTools">Herramientas MCP bloqueadas</string>
     <string name="settingsPolicyOff">Desactivado</string>
     <string name="settingsPolicyOn">Permitido</string>
     <string name="settingsPolicyPersonal">Instrucciones y habilidades globales</string>
@@ -6673,7 +6683,7 @@
     <string name="settingsPolicyUnknownValues">Valores de lista que esta versión no conoce</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s. Esta versión de Infinitary no permite ni bloquea nada por ellos.</string>
     <string name="settingsPolicyUnreadable">Directiva que no se pudo leer</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary no pudo leerla, así que cada otro ajuste de arriba sigue desactivado, los servidores MCP en esta computadora siguen limitados, la tripulación solo trabaja en «Preguntar antes» y las actualizaciones siguen en versiones estables, hasta que pueda.</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary no pudo leerla, así que cada otro ajuste de arriba sigue desactivado, no se inicia ningún servidor MCP, la tripulación solo trabaja en «Preguntar antes» y las actualizaciones siguen en versiones estables, hasta que pueda.</string>
     <string name="settingsPolicyUpdateChannel">Canal de actualizaciones</string>
     <string name="settingsPolicyUpdateChannelAlpha">Esta computadora también se actualiza a versiones tempranas.</string>
     <string name="settingsPolicyUpdateChannelStable">Esta computadora solo se actualiza a versiones estables, y espera a la siguiente en lugar de volver a una versión anterior.</string>

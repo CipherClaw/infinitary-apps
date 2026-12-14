@@ -2363,6 +2363,8 @@
     <string name="integrationsGoogleAgentOn">Google がクライアントを受け付けるようになりました。</string>
     <string name="integrationsGoogleAgentRefused">クライアントをエージェント用に設定してください</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google の Gmail、カレンダー、ドライブのサーバーは、AI エージェント用に設定されたクライアントしか受け付けません。Google Cloud でクライアントを開き、「Use this client for an AI-powered agent」にチェックを入れて保存してください。戻ってくると Infinitary がもう一度確認します。</string>
+    <string name="integrationsGoogleBlocked">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。</string>
+    <string name="integrationsGoogleBlockedDetail">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
     <string name="integrationsGoogleChecking">確認中…</string>
     <string name="integrationsGoogleClientFileIncomplete">このクライアント ファイルにはクライアント ID かシークレットがありません。Google のページからもう一度ダウンロードしてください。</string>
     <string name="integrationsGoogleClientFileNotJson">これは Google のクライアント ファイルではありません。Google のページで Download JSON からクライアントのファイルをダウンロードし、ここにドロップしてください。</string>
@@ -2419,6 +2421,8 @@
     <string name="integrationsGoogleWithoutDrive">ドライブ、ドキュメント、スプレッドシートは未追加</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="integrationsMcpAdd">%1$s を追加</string>
+    <string name="integrationsMcpBlocked">組織がブロック中</string>
+    <string name="integrationsMcpBlockedDetail">組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
     <string name="integrationsMcpEditCannotConnect">新しいコマンドは MCP サーバーとして応答しませんでした。保存済みのコマンドは変更されていません。</string>
     <string name="integrationsMcpEditChanged">保存中に接続が変更されました。もう一度開いてやり直してください。</string>
     <string name="integrationsMcpEditCommand">コマンドを編集</string>
@@ -2450,6 +2454,9 @@
     <string name="integrationsMcpOwnAppOtherSite">%1$s のサインインページは %2$s にありますが、そのドキュメントはアプリのコードとシークレットを別のサイトの %3$s に送ります。Infinitary は、複数のサイトにまたがるサインインでは自分のアプリを使いません。</string>
     <string name="integrationsMcpOwnAppReturn">戻り先アドレス</string>
     <string name="integrationsMcpOwnAppSecret">アプリのシークレット（ある場合）</string>
+    <string name="integrationsMcpPolicyNone">組織のポリシーはどの MCP サーバーも許可していません。</string>
+    <string name="integrationsMcpPolicyOnly">組織のポリシーが許可している MCP サーバーは次のものだけです: %1$s。</string>
+    <string name="integrationsMcpPolicySetting">組織のポリシーは一覧にある MCP サーバーだけを許可しているため、プログラムの行で %1$s は設定できません。</string>
     <string name="integrationsMcpRegistrationRejected">%1$s は Infinitary の自己登録によるサインインを受け付けませんでした（ステータス %2$s）。自分のアプリが必要かもしれません。そこでアプリを登録し、MCP サーバーのフォームの「自分のアプリを使う」でその ID を使って接続してください。</string>
     <string name="integrationsMcpRenewOperation">ツールが動き続けるよう %1$s のサインインを更新する</string>
     <string name="integrationsMcpRenewReason">ツールが動き続けるよう、Infinitary が %1$s のサインインを更新します。</string>
@@ -6171,7 +6178,7 @@
     <string name="settingsPolicyAddressAnswered">最後の応答 %1$s。</string>
     <string name="settingsPolicyAddressApplied">適用中</string>
     <string name="settingsPolicyAddressExpired">コピーの有効期限が切れています。</string>
-    <string name="settingsPolicyAddressLocked">正しいコピーで応答するまで、上のほかの設定はすべてオフのまま、このコンピューター上の MCP サーバーは制限されたままです。</string>
+    <string name="settingsPolicyAddressLocked">正しいコピーで応答するまで、上のほかの設定はすべてオフのまま、MCP サーバーは起動しません。</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary にはまだ署名付きのコピーがありません。</string>
     <string name="settingsPolicyAddressNotAnswered">まだ応答がありません。</string>
     <string name="settingsPolicyAddressNotPolicy">応答が、Infinitary が読み取れる署名付きポリシーではありません。</string>
@@ -6212,6 +6219,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">制限中。このコンピューター上の MCP サーバーには、localhost または 127.0.0.1 の 1024 から 65535 までのポートでしか接続しません。</string>
     <string name="settingsPolicyManagedHooksOnly">自分のフック</string>
     <string name="settingsPolicyManagedHooksOnlyOff">組織のフックだけが実行されます。自分のフックとプロジェクトのフックはオフです。</string>
+    <string name="settingsPolicyMcpServers">許可された MCP サーバー</string>
+    <string name="settingsPolicyMcpServersEvery">すべての取得元が許可するサーバーだけです。挙げられているのは %1$s です。</string>
+    <string name="settingsPolicyMcpTools">ブロックされた MCP ツール</string>
     <string name="settingsPolicyOff">オフ</string>
     <string name="settingsPolicyOn">許可</string>
     <string name="settingsPolicyPersonal">全体の指示とスキル</string>
@@ -6247,7 +6257,7 @@
     <string name="settingsPolicyUnknownValues">このバージョンが知らないリストの値</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s。このバージョンの Infinitary はこれらについて何も許可もブロックもしません。</string>
     <string name="settingsPolicyUnreadable">読み取れなかったポリシー</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary はこれを読み取れませんでした。読み取れるようになるまで、上のほかの設定はすべてオフのまま、このコンピューター上の MCP サーバーは制限されたまま、乗組員は「先に確認」でのみ動き、アップデートは安定版に限られたままです。</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary はこれを読み取れませんでした。読み取れるようになるまで、上のほかの設定はすべてオフのまま、MCP サーバーは起動せず、乗組員は「先に確認」でのみ動き、アップデートは安定版に限られたままです。</string>
     <string name="settingsPolicyUpdateChannel">アップデートチャンネル</string>
     <string name="settingsPolicyUpdateChannelAlpha">このコンピューターは早期リリースにもアップデートします。</string>
     <string name="settingsPolicyUpdateChannelStable">このコンピューターは安定版にのみアップデートし、古いバージョンに戻らず次の安定版を待ちます。</string>

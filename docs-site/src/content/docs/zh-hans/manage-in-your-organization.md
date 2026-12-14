@@ -14,6 +14,8 @@ source:
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
+  "#allow-only-some-mcp-servers":
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -205,6 +207,36 @@ Infinitary 不读取 Claude Code 的 `if` 过滤条件，所以带有这种条�
 
 每个示例都带有这两个键：在 Mac 描述文件中，删除它们前后那两行注释；在 Windows 上，启用“**Run your organization's hooks**”，把钩子写成一行 JSON 文本，并启用“**Run only your organization's hooks**”；使用文件时，把 `hooks.json` 添加到 `managed-policy.d`。
 请把示例中的命令换成你所安装程序的路径，因为在那里有程序之前，示例钩子会停止每条 shell 命令。
+
+## 只允许部分 MCP 服务器 {#allow-only-some-mcp-servers}
+
+`allowedMcpServers` 列出可以运行的 MCP 服务器，`deniedMcpTools` 列出船员不能在这些服务器上调用的工具，条目形式与 Claude Code 的托管设置相同。
+条目用 `serverUrl` 指定服务器，即一个地址，其中 `*` 代表任意一串字符；或用 `serverCommand` 指定，即与运行时完全一致的程序及其参数。
+`serverUrl` 会分别比对协议、主机、端口和路径，所以主机中的 `*` 不会延伸到路径，主机的大小写或写出来的默认端口（如 `:443`）也不影响结果。
+没有路径的模式涵盖其服务器上的所有路径，没有端口的模式只涵盖该协议的默认端口，所以要匹配任意端口请写 `:*`；没有 `://` 的模式（如 `*`）会与整个地址比对，所以其中的 `*` 会延伸到路径。
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverUrl": "https://mcp.notion.com/*" },
+    { "serverUrl": "https://*.googleapis.com/*" },
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-memory"] }
+  ],
+  "deniedMcpTools": [
+    { "serverUrl": "https://mcp.example.com/*", "tools": ["delete_page"] }
+  ]
+}
+```
+
+多个位置都设置了 `allowedMcpServers` 时，只有每个列表都列出的服务器才会运行；空列表不允许任何服务器，无法读取的位置也一样。
+任何位置拒绝的工具都会被拒绝。
+工具名也可以带 `*`，所以 `delete_*` 会拒绝名称以 `delete_` 开头的每个工具。
+Notion、Linear、Atlassian、Slack 和 Google 的服务也通过 MCP 服务器连接，按 `https://mcp.slack.com/mcp`、`https://gmailmcp.googleapis.com/mcp/v1` 这样的地址匹配。
+设置了 `allowedMcpServers` 时，会拒绝设置 `PATH` 或加载其他代码的变量（例如 `NODE_OPTIONS`、`LD_PRELOAD` 或 `DYLD_INSERT_LIBRARIES`）的命令，这样列表中的命令只运行它自己的程序。
+列表之外的服务器无法添加，之前添加的服务器会停止并显示 **已被你的组织阻止**，它的密钥和登录会保留，直到那个人移除它或你允许它。
+列表不允许 Google 的任何服务时，Google 那一行显示 **已被你的组织阻止**，登录会保留；列表只允许其中一部分时，团队对其余服务的操作会被拒绝。
+在 Windows 上，把每个条目写成 JSON 文本，每行一个，例如 `{"serverUrl":"https://mcp.notion.com/*"}`。
+Infinitary 只读取这些键：Claude Code 托管设置中的 `allowedMcpServers` 和 `deniedMcpServers` 限制的是 Claude Code，而不是 Infinitary。
 
 ## 下载示例 {#download-the-samples}
 

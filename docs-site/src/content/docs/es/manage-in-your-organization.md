@@ -14,6 +14,8 @@ source:
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
     "b8d462f8e5666041"
+  "#allow-only-some-mcp-servers":
+    "1559cf764ae221be"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -205,6 +207,36 @@ Con Claude, un hook que también contienen los ajustes administrados propios de 
 
 Cada ejemplo incluye ambas claves: en el perfil de Mac, elimina las dos líneas del comentario que las rodea; en Windows, habilita **Run your organization's hooks**, con los hooks como texto JSON en una sola línea, y **Run only your organization's hooks**; con archivos, agrega `hooks.json` a `managed-policy.d`.
 Reemplaza el comando del ejemplo por la ruta del programa que instalaste, ya que hasta que haya un programa allí, el hook de ejemplo detiene cada comando de shell.
+
+## Permitir solo algunos servidores MCP {#allow-only-some-mcp-servers}
+
+`allowedMcpServers` enumera los servidores MCP que pueden ejecutarse, y `deniedMcpTools` enumera las herramientas que la tripulación no puede llamar en ellos, con las formas de entrada de la configuración administrada de Claude Code.
+Una entrada nombra un servidor por `serverUrl`, una dirección en la que `*` representa cualquier serie de caracteres, o por `serverCommand`, el programa y sus argumentos exactamente como se ejecutan.
+Un `serverUrl` se compara por esquema, host, puerto y ruta por separado, así que un `*` en el host nunca llega a la ruta, y ni las mayúsculas del host ni un puerto predeterminado escrito como `:443` cambian nada.
+Un patrón sin ruta cubre todas las rutas de su servidor, y uno sin puerto solo el puerto predeterminado del esquema, así que escribe `:*` para cualquier puerto; un patrón sin `://`, como `*`, se compara con la dirección entera, así que su `*` llega a la ruta.
+
+```json
+{
+  "allowedMcpServers": [
+    { "serverUrl": "https://mcp.notion.com/*" },
+    { "serverUrl": "https://*.googleapis.com/*" },
+    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-memory"] }
+  ],
+  "deniedMcpTools": [
+    { "serverUrl": "https://mcp.example.com/*", "tools": ["delete_page"] }
+  ]
+}
+```
+
+Cuando varios lugares definen `allowedMcpServers`, un servidor solo se ejecuta si todas las listas lo nombran; una lista vacía no permite ninguno, y tampoco un lugar que no se puede leer.
+Una herramienta que cualquier lugar deniega queda denegada.
+El nombre de una herramienta también puede llevar `*`, así que `delete_*` deniega toda herramienta cuyo nombre empiece por `delete_`.
+Notion, Linear, Atlassian, Slack y los servicios de Google también se conectan mediante servidores MCP, y se reconocen por direcciones como `https://mcp.slack.com/mcp` y `https://gmailmcp.googleapis.com/mcp/v1`.
+Mientras `allowedMcpServers` esté definido, se rechaza un comando que define `PATH` o una variable que carga otro código, como `NODE_OPTIONS`, `LD_PRELOAD` o `DYLD_INSERT_LIBRARIES`, para que un comando de la lista ejecute solo su propio programa.
+Un servidor que la lista deja fuera no se puede agregar, y uno agregado antes se detiene y muestra **Bloqueado por tu organización**, conservando sus claves y su inicio de sesión, hasta que la persona lo quite o tú lo permitas.
+La fila de Google muestra **Bloqueado por tu organización** cuando la lista no permite ninguno de los servicios de Google, y se conserva su inicio de sesión; mientras la lista permita algunos, se rechazan las acciones de la tripulación en los demás.
+En Windows, escribe cada entrada como su texto JSON en una línea propia, como `{"serverUrl":"https://mcp.notion.com/*"}`.
+Infinitary lee solo estas claves: `allowedMcpServers` y `deniedMcpServers` en la configuración administrada de Claude Code limitan a Claude Code, no a Infinitary.
 
 ## Descargar los ejemplos {#download-the-samples}
 

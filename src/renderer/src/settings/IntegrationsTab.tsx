@@ -631,9 +631,13 @@ export function IntegrationsTab() {
           onPause={(paused) => configure(integration.id, { paused })}
           onRemove={() => change(() => window.infinitary.integrations.remove(integration.id))}
         />
-        {integration.held && (
+        {(integration.held || integration.blocked) && (
           <p className="fm-integrations-renamed" data-integration-held={integration.id}>
-            {m.integrationsMcpHeldDetail()}
+            {!integration.blocked
+              ? m.integrationsMcpHeldDetail()
+              : integration.kind === "google"
+                ? m.integrationsGoogleBlockedDetail()
+                : m.integrationsMcpBlockedDetail()}
           </p>
         )}
         {integration.renamed && (
@@ -1136,7 +1140,17 @@ function IntegrationActions({
         {integration.actions.map((action) => (
           <Fragment key={action.name}>
             <li data-integration-action={action.name}>
-              <span className="fm-integrations-action-label">{action.label}</span>
+              <span className="fm-integrations-action-label">
+                {action.label}
+                {action.blocked && (
+                  <span
+                    className="fm-integrations-action-blocked"
+                    data-integration-action-blocked={action.name}
+                  >
+                    {m.integrationsMcpBlocked()}
+                  </span>
+                )}
+              </span>
               <Badge tone="outline">{INTEGRATION_EFFECT_WORDS[action.effect]}</Badge>
               <ActionRule action={action} asker={asker} onRule={onRule} />
               <Switch

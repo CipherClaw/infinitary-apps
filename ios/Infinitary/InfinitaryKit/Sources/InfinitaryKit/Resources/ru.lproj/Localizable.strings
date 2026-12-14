@@ -2114,6 +2114,8 @@
 "integrationsGoogleAgentOn" = "Теперь Google принимает ваш клиент.";
 "integrationsGoogleAgentRefused" = "Отметьте клиент для агентов";
 "integrationsGoogleAgentRefusedDetail" = "Серверы Gmail, Календаря и Диска от Google принимают только клиент, отмеченный для агента на базе ИИ. Откройте свой клиент в Google Cloud, поставьте флажок «Use this client for an AI-powered agent» и сохраните. Infinitary проверит снова, когда вы вернётесь.";
+"integrationsGoogleBlocked" = "Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому войти в Google нельзя.";
+"integrationsGoogleBlockedDetail" = "Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому к Gmail, Календарю, Диску, Документам и Таблицам нет обращений. Ваш вход сохранён. Удалите его или попросите организацию их разрешить.";
 "integrationsGoogleChecking" = "Проверка…";
 "integrationsGoogleClientFileIncomplete" = "В этом файле клиента нет идентификатора клиента или секрета. Скачайте его заново на странице Google.";
 "integrationsGoogleClientFileNotJson" = "Это не файл клиента Google. На странице Google скачайте файл своего клиента кнопкой «Скачать JSON», затем перетащите его сюда.";
@@ -2158,6 +2160,8 @@
 "integrationsGoogleWithoutDrive" = "Диск, Документы и Таблицы не добавлены";
 "integrationsGoogleWithoutDriveDetail" = "Ваш вход в Google не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.";
 "integrationsMcpAdd" = "Добавить %1$@";
+"integrationsMcpBlocked" = "Заблокирован вашей организацией";
+"integrationsMcpBlockedDetail" = "Политика вашей организации не разрешает этот MCP-сервер, поэтому он не запускается. Его ключи и вход сохранены. Удалите его или попросите организацию разрешить его.";
 "integrationsMcpEditCannotConnect" = "Новая команда не ответила как сервер MCP. Сохранённая команда не изменилась.";
 "integrationsMcpEditChanged" = "Подключение изменилось во время сохранения. Откройте его снова и повторите попытку.";
 "integrationsMcpEditCommand" = "Изменить команду";
@@ -2189,6 +2193,9 @@
 "integrationsMcpOwnAppOtherSite" = "Страница входа сервера %1$@ находится по адресу %2$@, но его документы отправляют код и секрет вашего приложения по адресу %3$@ — на другой сайт. Infinitary не использует своё приложение, когда вход разделён между разными сайтами.";
 "integrationsMcpOwnAppReturn" = "Адрес возврата";
 "integrationsMcpOwnAppSecret" = "Секрет приложения, если он есть";
+"integrationsMcpPolicyNone" = "Политика вашей организации не разрешает ни одного MCP-сервера.";
+"integrationsMcpPolicyOnly" = "Политика вашей организации разрешает только эти MCP-серверы: %1$@.";
+"integrationsMcpPolicySetting" = "Политика вашей организации разрешает только перечисленные MCP-серверы, поэтому строка программы не может задавать %1$@.";
 "integrationsMcpRegistrationRejected" = "Сервер %1$@ не позволил Infinitary самостоятельно зарегистрироваться для входа (статус %2$@). Возможно, нужно своё приложение: зарегистрируйте его там, затем подключитесь с его ID в пункте «Использовать своё приложение» в форме сервера MCP.";
 "integrationsMcpRenewOperation" = "Обновить вход в %1$@, чтобы его инструменты продолжали работать";
 "integrationsMcpRenewReason" = "Infinitary обновляет ваш вход в %1$@, чтобы его инструменты продолжали работать.";
@@ -5529,7 +5536,7 @@
 "settingsPolicyAddressAnswered" = "Последний ответ %1$@.";
 "settingsPolicyAddressApplied" = "Применена";
 "settingsPolicyAddressExpired" = "Срок действия копии истёк.";
-"settingsPolicyAddressLocked" = "Пока адрес не ответит действительной копией, все остальные настройки выше отключены, а MCP-серверы на этом компьютере ограничены.";
+"settingsPolicyAddressLocked" = "Пока адрес не ответит действительной копией, все остальные настройки выше отключены, и ни один MCP-сервер не запускается.";
 "settingsPolicyAddressNoCopy" = "У Infinitary пока нет подписанной копии.";
 "settingsPolicyAddressNotAnswered" = "Ответа пока не было.";
 "settingsPolicyAddressNotPolicy" = "Ответ не является подписанной политикой, которую Infinitary может прочитать.";
@@ -5570,6 +5577,9 @@
 "settingsPolicyLoopbackMcpLimited" = "Ограничено. К MCP-серверу на этом компьютере обращаются только по адресу localhost или 127.0.0.1 с портом от 1024 до 65535.";
 "settingsPolicyManagedHooksOnly" = "Ваши собственные хуки";
 "settingsPolicyManagedHooksOnlyOff" = "Запускаются только хуки вашей организации. Ваши собственные хуки и хуки ваших проектов выключены.";
+"settingsPolicyMcpServers" = "Разрешённые MCP-серверы";
+"settingsPolicyMcpServersEvery" = "Только сервер, который разрешает каждый источник. Они называют %1$@.";
+"settingsPolicyMcpTools" = "Заблокированные инструменты MCP";
 "settingsPolicyOff" = "Отключено";
 "settingsPolicyOn" = "Разрешено";
 "settingsPolicyPersonal" = "Глобальные инструкции и навыки";
@@ -5605,7 +5615,7 @@
 "settingsPolicyUnknownValues" = "Значения списков, которых эта версия не знает";
 "settingsPolicyUnknownValuesDescription" = "%1$@. Эта версия Infinitary ничего не разрешает и не блокирует из-за них.";
 "settingsPolicyUnreadable" = "Не удалось прочитать политику";
-"settingsPolicyUnreadableDescription" = "Infinitary не удалось прочитать политику. Пока она недоступна, все остальные настройки выше отключены, MCP-серверы на этом компьютере ограничены, экипаж работает только в режиме «Сначала спрашивать», а обновления остаются на стабильных версиях.";
+"settingsPolicyUnreadableDescription" = "Infinitary не удалось прочитать политику. Пока она недоступна, все остальные настройки выше отключены, ни один MCP-сервер не запускается, экипаж работает только в режиме «Сначала спрашивать», а обновления остаются на стабильных версиях.";
 "settingsPolicyUpdateChannel" = "Канал обновлений";
 "settingsPolicyUpdateChannelAlpha" = "Этот компьютер обновляется и до ранних версий.";
 "settingsPolicyUpdateChannelStable" = "Этот компьютер обновляется только до стабильных версий и ждёт следующую, а не возвращается к более старой.";

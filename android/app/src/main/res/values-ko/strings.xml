@@ -2363,6 +2363,8 @@
     <string name="integrationsGoogleAgentOn">이제 Google이 클라이언트를 받아들여요.</string>
     <string name="integrationsGoogleAgentRefused">클라이언트를 에이전트용으로 표시하세요</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google의 Gmail, 캘린더, 드라이브 서버는 AI 에이전트용으로 표시된 클라이언트만 받아요. Google Cloud에서 클라이언트를 열고 “Use this client for an AI-powered agent”를 체크한 뒤 저장하세요. 돌아오면 Infinitary가 다시 확인해요.</string>
+    <string name="integrationsGoogleBlocked">조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Google에 로그인할 수 없어요.</string>
+    <string name="integrationsGoogleBlockedDetail">조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Gmail, Calendar, Drive, Docs, Sheets에 연결하지 않아요. 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.</string>
     <string name="integrationsGoogleChecking">확인 중…</string>
     <string name="integrationsGoogleClientFileIncomplete">이 클라이언트 파일에 클라이언트 ID나 보안 비밀이 없습니다. Google 페이지에서 다시 내려받으세요.</string>
     <string name="integrationsGoogleClientFileNotJson">Google 클라이언트 파일이 아닙니다. Google 페이지에서 Download JSON으로 클라이언트 파일을 내려받은 뒤 여기에 놓으세요.</string>
@@ -2419,6 +2421,8 @@
     <string name="integrationsGoogleWithoutDrive">드라이브, 문서, 스프레드시트 추가 안 됨</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google 로그인에 드라이브, 문서, 스프레드시트가 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.</string>
     <string name="integrationsMcpAdd">%1$s 추가</string>
+    <string name="integrationsMcpBlocked">조직이 차단함</string>
+    <string name="integrationsMcpBlockedDetail">조직의 정책이 이 MCP 서버를 허용하지 않아서 시작되지 않아요. 키와 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.</string>
     <string name="integrationsMcpEditCannotConnect">새 명령이 MCP 서버로 응답하지 않았습니다. 저장된 명령은 변경되지 않았습니다.</string>
     <string name="integrationsMcpEditChanged">저장 중에 연결이 변경되었습니다. 다시 열고 시도하세요.</string>
     <string name="integrationsMcpEditCommand">명령 편집</string>
@@ -2450,6 +2454,9 @@
     <string name="integrationsMcpOwnAppOtherSite">%1$s의 로그인 페이지는 %2$s에 있지만, 문서에 따르면 내 앱의 코드와 시크릿이 다른 사이트인 %3$s(으)로 전송돼요. Infinitary는 여러 사이트에 걸친 로그인에는 내 앱을 사용하지 않아요.</string>
     <string name="integrationsMcpOwnAppReturn">돌아올 주소</string>
     <string name="integrationsMcpOwnAppSecret">앱 비밀 값(있는 경우)</string>
+    <string name="integrationsMcpPolicyNone">조직의 정책이 어떤 MCP 서버도 허용하지 않아요.</string>
+    <string name="integrationsMcpPolicyOnly">조직의 정책이 허용하는 MCP 서버는 이것뿐이에요: %1$s.</string>
+    <string name="integrationsMcpPolicySetting">조직의 정책이 목록에 있는 MCP 서버만 허용해서, 프로그램 줄에서 %1$s을(를) 설정할 수 없어요.</string>
     <string name="integrationsMcpRegistrationRejected">%1$s이(가) Infinitary가 로그인을 위해 스스로 등록하는 것을 허용하지 않았어요(상태 %2$s). 내 앱이 필요할 수 있어요. 거기서 앱을 등록한 뒤, MCP 서버 양식의 ‘내 앱 사용’에서 앱 ID로 연결하세요.</string>
     <string name="integrationsMcpRenewOperation">도구가 계속 작동하도록 %1$s 로그인을 갱신</string>
     <string name="integrationsMcpRenewReason">도구가 계속 작동하도록 Infinitary가 %1$s 로그인을 갱신해요.</string>
@@ -6171,7 +6178,7 @@
     <string name="settingsPolicyAddressAnswered">마지막 응답 %1$s.</string>
     <string name="settingsPolicyAddressApplied">적용됨</string>
     <string name="settingsPolicyAddressExpired">사본이 만료됐어요.</string>
-    <string name="settingsPolicyAddressLocked">올바른 사본으로 응답할 때까지 위의 다른 모든 설정은 꺼진 채로, 이 컴퓨터의 MCP 서버는 제한된 채로 있어요.</string>
+    <string name="settingsPolicyAddressLocked">올바른 사본으로 응답할 때까지 위의 다른 모든 설정은 꺼진 채로, MCP 서버는 시작되지 않아요.</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary에 아직 서명된 사본이 없어요.</string>
     <string name="settingsPolicyAddressNotAnswered">아직 응답이 없어요.</string>
     <string name="settingsPolicyAddressNotPolicy">응답이 Infinitary가 읽을 수 있는 서명된 정책이 아니에요.</string>
@@ -6212,6 +6219,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">제한됨. 이 컴퓨터의 MCP 서버에는 localhost 또는 127.0.0.1, 1024부터 65535까지의 포트로만 연결해요.</string>
     <string name="settingsPolicyManagedHooksOnly">내 훅</string>
     <string name="settingsPolicyManagedHooksOnlyOff">조직의 훅만 실행돼요. 내 훅과 프로젝트의 훅은 꺼져 있어요.</string>
+    <string name="settingsPolicyMcpServers">허용된 MCP 서버</string>
+    <string name="settingsPolicyMcpServersEvery">모든 출처가 허용하는 서버만 돼요. 출처들이 적은 것은 %1$s예요.</string>
+    <string name="settingsPolicyMcpTools">차단된 MCP 도구</string>
     <string name="settingsPolicyOff">꺼짐</string>
     <string name="settingsPolicyOn">허용됨</string>
     <string name="settingsPolicyPersonal">전역 지침과 스킬</string>
@@ -6247,7 +6257,7 @@
     <string name="settingsPolicyUnknownValues">이 버전이 모르는 목록 값</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s. 이 버전의 Infinitary는 이것들에 대해 아무것도 허용하거나 차단하지 않아요.</string>
     <string name="settingsPolicyUnreadable">읽지 못한 정책</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary가 이것을 읽지 못해서, 읽을 수 있을 때까지 위의 다른 모든 설정은 꺼진 채로, 이 컴퓨터의 MCP 서버는 제한된 채로 있고, 선원들은 ‘먼저 묻기’로만 일하며, 업데이트는 안정 버전에 머물러요.</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary가 이것을 읽지 못해서, 읽을 수 있을 때까지 위의 다른 모든 설정은 꺼진 채로, MCP 서버는 시작되지 않고, 선원들은 ‘먼저 묻기’로만 일하며, 업데이트는 안정 버전에 머물러요.</string>
     <string name="settingsPolicyUpdateChannel">업데이트 채널</string>
     <string name="settingsPolicyUpdateChannelAlpha">이 컴퓨터는 초기 버전으로도 업데이트해요.</string>
     <string name="settingsPolicyUpdateChannelStable">이 컴퓨터는 안정 버전으로만 업데이트하고, 이전 버전으로 돌아가지 않고 다음 안정 버전을 기다려요.</string>

@@ -20176,6 +20176,22 @@
                         },
                         "allowManagedHooksOnly": {
                           "type": "boolean"
+                        },
+                        "allowedMcpServers": {
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
+                        },
+                        "deniedMcpTools": {
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
                         }
                       }
                     },
@@ -20401,6 +20417,22 @@
                         },
                         "allowManagedHooksOnly": {
                           "type": "boolean"
+                        },
+                        "allowedMcpServers": {
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
+                        },
+                        "deniedMcpTools": {
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
                         }
                       }
                     },
@@ -20681,6 +20713,34 @@
                   "allowManagedHooksOnly": {
                     "default": false,
                     "type": "boolean"
+                  },
+                  "allowedMcpServers": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "maxItems": 144,
+                        "type": "array",
+                        "items": {
+                          "maxItems": 256,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "deniedMcpTools": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 2048
+                    }
                   }
                 }
               }
@@ -54824,6 +54884,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -54975,7 +55039,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -55549,6 +55619,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -55700,7 +55774,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -56232,6 +56312,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -56383,7 +56467,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -57250,6 +57340,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -57401,7 +57495,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -57921,6 +58021,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -58072,7 +58176,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -58608,6 +58718,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -58759,7 +58873,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -59293,6 +59413,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -59444,7 +59568,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -60024,6 +60154,10 @@
                               "label",
                               "at"
                             ]
+                          },
+                          "blocked": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -60175,7 +60309,13 @@
                     },
                     "held": {
                       "type": "string",
-                      "const": "loopback-policy"
+                      "enum": [
+                        "loopback-policy"
+                      ]
+                    },
+                    "blocked": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "client": {
                       "type": "object",
@@ -60701,6 +60841,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -60852,7 +60996,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -61381,6 +61531,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -61532,7 +61686,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -62081,6 +62241,10 @@
                               "label",
                               "at"
                             ]
+                          },
+                          "blocked": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -62232,7 +62396,13 @@
                     },
                     "held": {
                       "type": "string",
-                      "const": "loopback-policy"
+                      "enum": [
+                        "loopback-policy"
+                      ]
+                    },
+                    "blocked": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "client": {
                       "type": "object",
@@ -62817,6 +62987,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -62968,7 +63142,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -63481,6 +63661,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -63632,7 +63816,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -93481,6 +93671,22 @@
                     },
                     "allowManagedHooksOnly": {
                       "type": "boolean"
+                    },
+                    "allowedMcpServers": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    },
+                    "deniedMcpTools": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
                     }
                   }
                 },
@@ -93707,6 +93913,22 @@
                     },
                     "allowManagedHooksOnly": {
                       "type": "boolean"
+                    },
+                    "allowedMcpServers": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    },
+                    "deniedMcpTools": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
                     }
                   }
                 },
@@ -93994,6 +94216,34 @@
               "allowManagedHooksOnly": {
                 "default": false,
                 "type": "boolean"
+              },
+              "allowedMcpServers": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "maxItems": 144,
+                    "type": "array",
+                    "items": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "deniedMcpTools": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
               }
             },
             "required": [
@@ -94013,7 +94263,9 @@
               "updateChannel",
               "runbooks",
               "hooks",
-              "allowManagedHooksOnly"
+              "allowManagedHooksOnly",
+              "allowedMcpServers",
+              "deniedMcpTools"
             ]
           }
         },
@@ -171299,6 +171551,10 @@
                           "label",
                           "at"
                         ]
+                      },
+                      "blocked": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -171450,7 +171706,13 @@
                 },
                 "held": {
                   "type": "string",
-                  "const": "loopback-policy"
+                  "enum": [
+                    "loopback-policy"
+                  ]
+                },
+                "blocked": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "client": {
                   "type": "object",
@@ -173632,6 +173894,22 @@
                     },
                     "allowManagedHooksOnly": {
                       "type": "boolean"
+                    },
+                    "allowedMcpServers": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    },
+                    "deniedMcpTools": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
                     }
                   }
                 },
@@ -173858,6 +174136,22 @@
                     },
                     "allowManagedHooksOnly": {
                       "type": "boolean"
+                    },
+                    "allowedMcpServers": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    },
+                    "deniedMcpTools": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
                     }
                   }
                 },
@@ -174145,6 +174439,34 @@
               "allowManagedHooksOnly": {
                 "default": false,
                 "type": "boolean"
+              },
+              "allowedMcpServers": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "maxItems": 144,
+                    "type": "array",
+                    "items": {
+                      "maxItems": 256,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2048
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "deniedMcpTools": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
               }
             },
             "required": [
@@ -174164,7 +174486,9 @@
               "updateChannel",
               "runbooks",
               "hooks",
-              "allowManagedHooksOnly"
+              "allowManagedHooksOnly",
+              "allowedMcpServers",
+              "deniedMcpTools"
             ]
           }
         },

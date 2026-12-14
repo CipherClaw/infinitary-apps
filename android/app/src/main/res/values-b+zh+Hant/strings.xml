@@ -2363,6 +2363,8 @@
     <string name="integrationsGoogleAgentOn">Google 現在接受你的用戶端了。</string>
     <string name="integrationsGoogleAgentRefused">請把你的用戶端標示為供代理程式使用</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google 的 Gmail、日曆和雲端硬碟伺服器只接受標記為 AI 代理使用的用戶端。在 Google Cloud 中開啟你的用戶端，勾選「Use this client for an AI-powered agent」並儲存。你回來時，Infinitary 會再次檢查。</string>
+    <string name="integrationsGoogleBlocked">你的組織的政策不允許 Google 的任何 MCP 伺服器，所以無法登入 Google。</string>
+    <string name="integrationsGoogleBlockedDetail">你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件和試算表。你的登入會保留。移除它，或請你的組織允許它們。</string>
     <string name="integrationsGoogleChecking">正在檢查…</string>
     <string name="integrationsGoogleClientFileIncomplete">這個用戶端檔案缺少用戶端 ID 或密鑰。請從 Google 的頁面重新下載。</string>
     <string name="integrationsGoogleClientFileNotJson">這不是 Google 用戶端檔案。請在 Google 的頁面上用 Download JSON 下載用戶端檔案，然後拖到這裡。</string>
@@ -2419,6 +2421,8 @@
     <string name="integrationsGoogleWithoutDrive">未新增雲端硬碟、文件和試算表</string>
     <string name="integrationsGoogleWithoutDriveDetail">你的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="integrationsMcpAdd">新增 %1$s</string>
+    <string name="integrationsMcpBlocked">已被你的組織封鎖</string>
+    <string name="integrationsMcpBlockedDetail">你的組織的政策不允許這個 MCP 伺服器，所以它不會啟動。它的金鑰和登入都會保留。移除它，或請你的組織允許它。</string>
     <string name="integrationsMcpEditCannotConnect">新命令未以 MCP 伺服器的身分回應。已儲存的命令未變更。</string>
     <string name="integrationsMcpEditChanged">儲存時連線已變更。請重新開啟後再試。</string>
     <string name="integrationsMcpEditCommand">編輯命令</string>
@@ -2450,6 +2454,9 @@
     <string name="integrationsMcpOwnAppOtherSite">%1$s 的登入頁面在 %2$s，但它的文件會把你 App 的代碼和用戶端密碼傳送到另一個網站 %3$s。對於跨網站的登入，Infinitary 不使用你自己的 App。</string>
     <string name="integrationsMcpOwnAppReturn">返回位址</string>
     <string name="integrationsMcpOwnAppSecret">App 的用戶端密碼（如有）</string>
+    <string name="integrationsMcpPolicyNone">你的組織的政策不允許任何 MCP 伺服器。</string>
+    <string name="integrationsMcpPolicyOnly">你的組織的政策只允許這些 MCP 伺服器：%1$s。</string>
+    <string name="integrationsMcpPolicySetting">你的組織的政策只允許列出的 MCP 伺服器，所以程式行不能設定 %1$s。</string>
     <string name="integrationsMcpRegistrationRejected">%1$s 沒有允許 Infinitary 自行註冊來登入（狀態 %2$s）。它可能需要你自己的 App：請在那裡註冊一個，然後在 MCP 伺服器表單的「使用你自己的 App」中用它的 ID 連線。</string>
     <string name="integrationsMcpRenewOperation">續期 %1$s 的登入，讓它的工具繼續可用</string>
     <string name="integrationsMcpRenewReason">Infinitary 會續期你的 %1$s 登入，讓它的工具繼續可用。</string>
@@ -6171,7 +6178,7 @@
     <string name="settingsPolicyAddressAnswered">上次回應 %1$s。</string>
     <string name="settingsPolicyAddressApplied">已套用</string>
     <string name="settingsPolicyAddressExpired">它的副本已過期。</string>
-    <string name="settingsPolicyAddressLocked">在它以有效副本回應之前，上面的其他每項設定都保持關閉，這台電腦上的 MCP 伺服器保持受限。</string>
+    <string name="settingsPolicyAddressLocked">在它以有效副本回應之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器。</string>
     <string name="settingsPolicyAddressNoCopy">Infinitary 還沒有它的簽署副本。</string>
     <string name="settingsPolicyAddressNotAnswered">尚未回應。</string>
     <string name="settingsPolicyAddressNotPolicy">它的回應不是 Infinitary 能讀取的簽署原則。</string>
@@ -6212,6 +6219,9 @@
     <string name="settingsPolicyLoopbackMcpLimited">受限。只透過 localhost 或 127.0.0.1、連接埠 1024 到 65535 連線這台電腦上的 MCP 伺服器。</string>
     <string name="settingsPolicyManagedHooksOnly">你自己的 Hook</string>
     <string name="settingsPolicyManagedHooksOnlyOff">只執行你的組織的 Hook。你自己的 Hook 和你的專案的 Hook 都已關閉。</string>
+    <string name="settingsPolicyMcpServers">允許的 MCP 伺服器</string>
+    <string name="settingsPolicyMcpServersEvery">只限每個來源都允許的伺服器。它們列出了 %1$s。</string>
+    <string name="settingsPolicyMcpTools">已封鎖的 MCP 工具</string>
     <string name="settingsPolicyOff">關閉</string>
     <string name="settingsPolicyOn">允許</string>
     <string name="settingsPolicyPersonal">全域指示和技能</string>
@@ -6247,7 +6257,7 @@
     <string name="settingsPolicyUnknownValues">此版本不認識的清單值</string>
     <string name="settingsPolicyUnknownValuesDescription">%1$s。此版本的 Infinitary 不會因它們允許或封鎖任何內容。</string>
     <string name="settingsPolicyUnreadable">無法讀取的原則</string>
-    <string name="settingsPolicyUnreadableDescription">Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，這台電腦上的 MCP 伺服器保持受限，船員只在「先問過你」下工作，更新保持在穩定版。</string>
+    <string name="settingsPolicyUnreadableDescription">Infinitary 無法讀取它，所以在能讀取之前，上面的其他每項設定都保持關閉，不會啟動任何 MCP 伺服器，船員只在「先問過你」下工作，更新保持在穩定版。</string>
     <string name="settingsPolicyUpdateChannel">更新管道</string>
     <string name="settingsPolicyUpdateChannelAlpha">這台電腦也會更新到早期版本。</string>
     <string name="settingsPolicyUpdateChannelStable">這台電腦只更新到穩定版，並等待下一個穩定版，而不會退回到更舊的版本。</string>

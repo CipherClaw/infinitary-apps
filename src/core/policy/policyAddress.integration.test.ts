@@ -120,6 +120,9 @@ const ALL_ON = {
   autoReview: { environment: [], allow: [], soft_deny: [], hard_deny: [] },
   updateChannel: "stable",
   runbooks: {},
+  // An unreadable source counts as an empty MCP allowlist, kept as one list every server must match.
+  allowedMcpServers: [[]],
+  deniedMcpTools: [],
 };
 
 /** The one address source of a policy. */

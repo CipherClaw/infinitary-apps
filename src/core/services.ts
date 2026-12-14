@@ -737,7 +737,7 @@ export async function createServices(
     crew: () => supervisor,
     decisions: () => decisions,
     deleteOutside: () => savedOutsideData.deleteNow(),
-    policy,
+    policy: { home: policy, on: devicePolicy },
     now: ticker.now,
     emit,
     audit: (owner, call) => org.telemetry.audit(owner, call),
