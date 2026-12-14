@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "如果到 %1$@ 仍有工作在运行，届时会停下，并在更新后继续。";
 "devicesUpdateWaitingFor" = "正在等待 %1$@ 完成正在运行的内容。";
 "devicesWorkCopyGone" = "%1$@ 上已经没有它的工作原先启动的那份 Infinitary 副本，所以它的工作现在从那里安装的 Infinitary 启动。";
+"devicesWorkJoinHeldMessage" = "Infinitary 开始把这台电脑的工作并入你的大副，但中途停止后未能把一切恢复原样。Infinitary 每次打开时都会再试一次。";
+"devicesWorkJoinHeldNext" = "关闭其他正在使用 Infinitary 文件夹中文件的程序，然后重新打开 Infinitary。";
+"devicesWorkJoinHeldTitle" = "Infinitary 暂时无法打开你保存的工作";
+"devicesWorkJoined" = "这台电脑的工作已并入你的大副：它的订阅、登录和任务现在都归你的大副所有，设置 → 设备中只显示一台电脑";
 "devicesWorkSavedByNewer" = "这份工作由更新版本的 Infinitary 保存，所以这个版本不会改动它。请在这里安装那个更新的 Infinitary 以继续。";
 "dialogAdd" = "添加";
 "dialogAttach" = "附加";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "要让它们连入，请以管理员身份在 PowerShell 中运行一次：";
 "settingsDevicesWorkAppPlace" = "它的工作无法开始：%1$@ 上的 Infinitary 是从磁盘映像或下载文件夹打开的。请在那边把它移到“应用程序”，再重新打开。";
 "settingsDevicesWorkBackgroundOff" = "它的工作无法开始：%1$@ 上的 Infinitary 不允许在后台运行。在 Mac 上，请在那边的“系统设置” › “通用” › “登录项”中打开它。";
+"settingsDevicesWorkJoinFailed" = "它的工作未能并入同一台电脑上的大副，所以仍像以前一样运行。你的大副会在下次更新后再试一次。";
 "settingsDevicesWorkNewerWork" = "它的工作无法开始：%1$@ 上的工作由更新版本的 Infinitary 保存。请在那里安装那个更新的 Infinitary。";
 "settingsDevicesWorkNoBackground" = "它的工作无法开始：%1$@ 没有办法在后台运行 Infinitary。";
 "settingsDevicesWorkNotReached" = "它的工作正在 %1$@ 上运行，但还没有连上这台电脑。";

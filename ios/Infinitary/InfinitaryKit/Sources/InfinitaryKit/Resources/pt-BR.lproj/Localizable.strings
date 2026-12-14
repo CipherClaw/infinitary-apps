@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "Se ainda houver trabalho rodando às %1$@, ele é interrompido e continua depois da atualização.";
 "devicesUpdateWaitingFor" = "Esperando %1$@ terminar o que está rodando.";
 "devicesWorkCopyGone" = "%1$@ não tinha mais a cópia do Infinitary da qual o trabalho dele começava, então agora o trabalho começa pelo Infinitary instalado lá.";
+"devicesWorkJoinHeldMessage" = "O Infinitary começou a passar o trabalho deste computador para o seu imediato e não conseguiu desfazer tudo depois de parar no meio do caminho. O Infinitary tenta de novo sempre que é aberto.";
+"devicesWorkJoinHeldNext" = "Feche qualquer outro programa que use arquivos da pasta do Infinitary e abra o Infinitary de novo.";
+"devicesWorkJoinHeldTitle" = "O Infinitary ainda não conseguiu abrir seu trabalho salvo";
+"devicesWorkJoined" = "O trabalho deste computador passou para o seu imediato: as assinaturas, os logins e as tarefas dele agora são do seu imediato, e Ajustes → Dispositivos mostra um só computador";
 "devicesWorkSavedByNewer" = "Uma versão mais nova do Infinitary salvou este trabalho, então esta versão o deixa como está. Instale aqui essa versão mais nova do Infinitary para continuar.";
 "dialogAdd" = "Adicionar";
 "dialogAttach" = "Anexar";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "Para deixá-los entrar, rode isto uma vez no PowerShell como administrador:";
 "settingsDevicesWorkAppPlace" = "O trabalho dele não pode começar: o Infinitary em %1$@ abre de uma imagem de disco ou da pasta de downloads. Mova-o lá para Aplicativos e abra de novo.";
 "settingsDevicesWorkBackgroundOff" = "O trabalho dele não pode começar: o Infinitary em %1$@ não tem permissão para rodar em segundo plano. Em um Mac, ative lá em Ajustes do Sistema › Geral › Itens de Início.";
+"settingsDevicesWorkJoinFailed" = "O trabalho dele não pôde passar para o seu imediato no mesmo computador, então continua rodando como antes. O seu imediato tenta de novo depois da próxima atualização.";
 "settingsDevicesWorkNewerWork" = "O trabalho dele não pode começar: uma versão mais nova do Infinitary salvou o trabalho dele em %1$@. Instale lá essa versão mais nova do Infinitary.";
 "settingsDevicesWorkNoBackground" = "O trabalho dele não pode começar: %1$@ não tem como rodar o Infinitary em segundo plano.";
 "settingsDevicesWorkNotReached" = "O trabalho dele está rodando em %1$@, mas não alcançou este computador.";

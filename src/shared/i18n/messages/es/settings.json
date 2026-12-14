@@ -878,6 +878,7 @@
   "settingsDevicesWindowsFirewallWay": "Para dejarlos entrar, ejecuta esto una vez en PowerShell como administrador:",
   "settingsDevicesWorkAppPlace": "Su trabajo no puede empezar: Infinitary en {device} se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo allí a Aplicaciones y vuelve a abrirlo.",
   "settingsDevicesWorkBackgroundOff": "Su trabajo no puede empezar: Infinitary en {device} no tiene permiso para funcionar en segundo plano. En una Mac, actívalo allí en Configuración del Sistema › General › Ítems de inicio.",
+  "settingsDevicesWorkJoinFailed": "Su trabajo no pudo unirse a tu primer oficial en el mismo ordenador, así que sigue ejecutándose como antes. Tu primer oficial lo intentará de nuevo tras su próxima actualización.",
   "settingsDevicesWorkNewerWork": "Su trabajo no puede empezar: una versión más nueva de Infinitary guardó su trabajo en {device}. Instala allí esa versión más nueva de Infinitary.",
   "settingsDevicesWorkNoBackground": "Su trabajo no puede empezar: {device} no tiene forma de ejecutar Infinitary en segundo plano.",
   "settingsDevicesWorkNotReached": "Su trabajo está en marcha en {device}, pero no ha llegado a esta computadora.",

@@ -863,6 +863,7 @@
   "settingsDevicesWindowsFirewallWay": "To let them in, run this once in PowerShell as an administrator:",
   "settingsDevicesWorkAppPlace": "Its work cannot start: Infinitary on {device} opens from a disk image or its download folder. Move it to Applications there and open it again.",
   "settingsDevicesWorkBackgroundOff": "Its work cannot start: Infinitary on {device} is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.",
+  "settingsDevicesWorkJoinFailed": "Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.",
   "settingsDevicesWorkNewerWork": "Its work cannot start: a newer Infinitary saved its work on {device}. Install that newer Infinitary there.",
   "settingsDevicesWorkNoBackground": "Its work cannot start: {device} has no way to run Infinitary in the background.",
   "settingsDevicesWorkNotReached": "Its work runs on {device}, but it has not reached this computer.",

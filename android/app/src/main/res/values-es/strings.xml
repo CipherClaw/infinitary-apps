@@ -2183,6 +2183,10 @@
     <string name="devicesUpdateSavingUntil">Si a las %1$s sigue habiendo trabajo en curso, se detiene entonces y continúa después de la actualización.</string>
     <string name="devicesUpdateWaitingFor">Esperando a que %1$s termine lo que está ejecutando.</string>
     <string name="devicesWorkCopyGone">%1$s ya no tenía la copia de Infinitary desde la que empezaba su trabajo, así que ahora su trabajo empieza desde el Infinitary instalado allí.</string>
+    <string name="devicesWorkJoinHeldMessage">Infinitary empezó a unir el trabajo de este ordenador a tu primer oficial y no pudo dejarlo todo como estaba tras detenerse a medias. Infinitary lo intenta de nuevo cada vez que se abre.</string>
+    <string name="devicesWorkJoinHeldNext">Cierra cualquier otro programa que use archivos de la carpeta de Infinitary y vuelve a abrir Infinitary.</string>
+    <string name="devicesWorkJoinHeldTitle">Infinitary aún no pudo abrir tu trabajo guardado</string>
+    <string name="devicesWorkJoined">El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador</string>
     <string name="devicesWorkSavedByNewer">Una versión más nueva de Infinitary guardó este trabajo, así que esta versión lo deja como está. Instala aquí esa versión más nueva de Infinitary para continuar.</string>
     <string name="dialogAdd">Agregar</string>
     <string name="dialogAttach">Adjuntar</string>
@@ -6075,6 +6079,7 @@
     <string name="settingsDevicesWindowsFirewallWay">Para dejarlos entrar, ejecuta esto una vez en PowerShell como administrador:</string>
     <string name="settingsDevicesWorkAppPlace">Su trabajo no puede empezar: Infinitary en %1$s se abre desde una imagen de disco o desde su carpeta de descargas. Muévelo allí a Aplicaciones y vuelve a abrirlo.</string>
     <string name="settingsDevicesWorkBackgroundOff">Su trabajo no puede empezar: Infinitary en %1$s no tiene permiso para funcionar en segundo plano. En una Mac, actívalo allí en Configuración del Sistema › General › Ítems de inicio.</string>
+    <string name="settingsDevicesWorkJoinFailed">Su trabajo no pudo unirse a tu primer oficial en el mismo ordenador, así que sigue ejecutándose como antes. Tu primer oficial lo intentará de nuevo tras su próxima actualización.</string>
     <string name="settingsDevicesWorkNewerWork">Su trabajo no puede empezar: una versión más nueva de Infinitary guardó su trabajo en %1$s. Instala allí esa versión más nueva de Infinitary.</string>
     <string name="settingsDevicesWorkNoBackground">Su trabajo no puede empezar: %1$s no tiene forma de ejecutar Infinitary en segundo plano.</string>
     <string name="settingsDevicesWorkNotReached">Su trabajo está en marcha en %1$s, pero no ha llegado a esta computadora.</string>

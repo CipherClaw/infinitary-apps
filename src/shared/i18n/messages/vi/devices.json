@@ -365,5 +365,9 @@
   "devicesUpdateSavingUntil": "Nếu công việc vẫn đang chạy vào lúc {time}, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.",
   "devicesUpdateWaitingFor": "Đang chờ {tasks} hoàn tất phần đang chạy.",
   "devicesWorkCopyGone": "{device} không còn bản sao Infinitary mà công việc của máy bắt đầu từ đó, nên công việc hiện sẽ khởi chạy từ bản Infinitary đã cài đặt ở đó.",
+  "devicesWorkJoinHeldMessage": "Infinitary đã bắt đầu nhập công việc của máy tính này vào thuyền phó của bạn và không thể khôi phục mọi thứ sau khi dừng giữa chừng. Infinitary thử lại mỗi lần được mở.",
+  "devicesWorkJoinHeldNext": "Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.",
+  "devicesWorkJoinHeldTitle": "Infinitary chưa mở được công việc đã lưu của bạn",
+  "devicesWorkJoined": "Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính",
   "devicesWorkSavedByNewer": "Một phiên bản Infinitary mới hơn đã lưu công việc này, nên phiên bản này giữ nguyên như vậy. Hãy cài đặt phiên bản Infinitary mới hơn đó tại đây để tiếp tục."
 }

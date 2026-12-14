@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "Nếu công việc vẫn đang chạy vào lúc %1$@, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.";
 "devicesUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
 "devicesWorkCopyGone" = "%1$@ không còn bản sao Infinitary mà công việc của máy bắt đầu từ đó, nên công việc hiện sẽ khởi chạy từ bản Infinitary đã cài đặt ở đó.";
+"devicesWorkJoinHeldMessage" = "Infinitary đã bắt đầu nhập công việc của máy tính này vào thuyền phó của bạn và không thể khôi phục mọi thứ sau khi dừng giữa chừng. Infinitary thử lại mỗi lần được mở.";
+"devicesWorkJoinHeldNext" = "Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.";
+"devicesWorkJoinHeldTitle" = "Infinitary chưa mở được công việc đã lưu của bạn";
+"devicesWorkJoined" = "Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính";
 "devicesWorkSavedByNewer" = "Một phiên bản Infinitary mới hơn đã lưu công việc này, nên phiên bản này giữ nguyên như vậy. Hãy cài đặt phiên bản Infinitary mới hơn đó tại đây để tiếp tục.";
 "dialogAdd" = "Thêm";
 "dialogAttach" = "Đính kèm";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "Để cho phép chúng kết nối, hãy chạy lệnh này một lần trong PowerShell với quyền quản trị viên:";
 "settingsDevicesWorkAppPlace" = "Không thể khởi chạy công việc: Infinitary trên %1$@ đang mở từ tệp ảnh đĩa hoặc thư mục tải xuống. Hãy chuyển ứng dụng vào Applications ở đó rồi mở lại.";
 "settingsDevicesWorkBackgroundOff" = "Không thể khởi chạy công việc: Infinitary trên %1$@ chưa được phép chạy nền. Trên máy Mac, hãy bật mục này ở đó trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập.";
+"settingsDevicesWorkJoinFailed" = "Không thể nhập công việc của nó vào thuyền phó của bạn trên cùng máy tính, nên nó vẫn tiếp tục chạy như trước. Thuyền phó sẽ thử lại sau lần cập nhật tiếp theo.";
 "settingsDevicesWorkNewerWork" = "Không thể khởi chạy công việc: một phiên bản Infinitary mới hơn đã lưu công việc trên %1$@. Hãy cài phiên bản Infinitary mới hơn đó ở đó.";
 "settingsDevicesWorkNoBackground" = "Không thể khởi chạy công việc: %1$@ không có cách chạy Infinitary ở chế độ nền.";
 "settingsDevicesWorkNotReached" = "Công việc đang chạy trên %1$@, nhưng chưa liên lạc được với máy tính này.";

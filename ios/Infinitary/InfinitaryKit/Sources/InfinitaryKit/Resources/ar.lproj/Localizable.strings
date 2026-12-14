@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "إن بقي عمل يعمل عند %1$@، يُوقَف حينها ويُكمل بعد التحديث.";
 "devicesUpdateWaitingFor" = "في انتظار أن تُنهي %1$@ ما يعمل الآن.";
 "devicesWorkCopyGone" = "لم تعد نسخة Infinitary التي كان عمل %1$@ يبدأ منها موجودة، لذا يبدأ عمله الآن من Infinitary المثبّت هناك.";
+"devicesWorkJoinHeldMessage" = "بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.";
+"devicesWorkJoinHeldNext" = "أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.";
+"devicesWorkJoinHeldTitle" = "تعذّر على Infinitary فتح عملك المحفوظ بعد";
+"devicesWorkJoined" = "انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا";
 "devicesWorkSavedByNewer" = "حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة.";
 "dialogAdd" = "إضافة";
 "dialogAttach" = "إرفاق";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "للسماح لها بالدخول، شغّل هذا مرة واحدة في PowerShell بصفتك مسؤولًا:";
 "settingsDevicesWorkAppPlace" = "لا يمكن أن يبدأ عمله: يُفتح Infinitary على %1$@ من صورة قرص أو من مجلد التنزيلات. انقله هناك إلى التطبيقات وافتحه من جديد.";
 "settingsDevicesWorkBackgroundOff" = "لا يمكن أن يبدأ عمله: غير مسموح لـInfinitary على %1$@ بالعمل في الخلفية. على حاسوب Mac، فعّله هناك من إعدادات النظام › عام › عناصر تسجيل الدخول.";
+"settingsDevicesWorkJoinFailed" = "تعذّر ضمّ عمله إلى نائب القبطان على الحاسوب نفسه، لذا يستمر في العمل كما كان. يحاول نائب القبطان مجددًا بعد تحديثه التالي.";
 "settingsDevicesWorkNewerWork" = "لا يمكن أن يبدأ عمله: حفظ إصدار أحدث من Infinitary عمله على %1$@. ثبّت هناك ذلك الإصدار الأحدث من Infinitary.";
 "settingsDevicesWorkNoBackground" = "لا يمكن أن يبدأ عمله: لا توجد لدى %1$@ طريقة لتشغيل Infinitary في الخلفية.";
 "settingsDevicesWorkNotReached" = "عمله يعمل على %1$@، لكنه لم يصل إلى هذا الحاسوب.";

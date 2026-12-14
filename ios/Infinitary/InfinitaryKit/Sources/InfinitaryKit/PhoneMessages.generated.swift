@@ -1885,6 +1885,10 @@ public enum PhoneMessages {
     public static func `devicesUpdateSavingUntil`(`time`: String) -> String { PhoneWords.format("devicesUpdateSavingUntil", [`time`]) }
     public static func `devicesUpdateWaitingFor`(`tasks`: String) -> String { PhoneWords.format("devicesUpdateWaitingFor", [`tasks`]) }
     public static func `devicesWorkCopyGone`(`device`: String) -> String { PhoneWords.format("devicesWorkCopyGone", [`device`]) }
+    public static func `devicesWorkJoinHeldMessage`() -> String { PhoneWords.format("devicesWorkJoinHeldMessage", []) }
+    public static func `devicesWorkJoinHeldNext`() -> String { PhoneWords.format("devicesWorkJoinHeldNext", []) }
+    public static func `devicesWorkJoinHeldTitle`() -> String { PhoneWords.format("devicesWorkJoinHeldTitle", []) }
+    public static func `devicesWorkJoined`() -> String { PhoneWords.format("devicesWorkJoined", []) }
     public static func `devicesWorkSavedByNewer`() -> String { PhoneWords.format("devicesWorkSavedByNewer", []) }
     public static func `dialogAdd`() -> String { PhoneWords.format("dialogAdd", []) }
     public static func `dialogAttach`() -> String { PhoneWords.format("dialogAttach", []) }
@@ -5257,6 +5261,7 @@ public enum PhoneMessages {
     public static func `settingsDevicesWindowsFirewallWay`() -> String { PhoneWords.format("settingsDevicesWindowsFirewallWay", []) }
     public static func `settingsDevicesWorkAppPlace`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkAppPlace", [`device`]) }
     public static func `settingsDevicesWorkBackgroundOff`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkBackgroundOff", [`device`]) }
+    public static func `settingsDevicesWorkJoinFailed`() -> String { PhoneWords.format("settingsDevicesWorkJoinFailed", []) }
     public static func `settingsDevicesWorkNewerWork`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkNewerWork", [`device`]) }
     public static func `settingsDevicesWorkNoBackground`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkNoBackground", [`device`]) }
     public static func `settingsDevicesWorkNotReached`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkNotReached", [`device`]) }
@@ -9433,6 +9438,10 @@ extension PhoneWords {
         "devicesUpdateSavingUntil": ["time"],
         "devicesUpdateWaitingFor": ["tasks"],
         "devicesWorkCopyGone": ["device"],
+        "devicesWorkJoinHeldMessage": [],
+        "devicesWorkJoinHeldNext": [],
+        "devicesWorkJoinHeldTitle": [],
+        "devicesWorkJoined": [],
         "devicesWorkSavedByNewer": [],
         "dialogAdd": [],
         "dialogAttach": [],
@@ -12805,6 +12814,7 @@ extension PhoneWords {
         "settingsDevicesWindowsFirewallWay": [],
         "settingsDevicesWorkAppPlace": ["device"],
         "settingsDevicesWorkBackgroundOff": ["device"],
+        "settingsDevicesWorkJoinFailed": [],
         "settingsDevicesWorkNewerWork": ["device"],
         "settingsDevicesWorkNoBackground": ["device"],
         "settingsDevicesWorkNotReached": ["device"],

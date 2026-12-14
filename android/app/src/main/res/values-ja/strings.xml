@@ -2033,6 +2033,10 @@
     <string name="devicesUpdateSavingUntil">%1$s になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。</string>
     <string name="devicesUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
     <string name="devicesWorkCopyGone">%1$s には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。</string>
+    <string name="devicesWorkJoinHeldMessage">Infinitary はこのコンピュータの作業を一等航海士に統合し始めましたが、途中で止まった後にすべてを元に戻せませんでした。Infinitary は開くたびにもう一度試します。</string>
+    <string name="devicesWorkJoinHeldNext">Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。</string>
+    <string name="devicesWorkJoinHeldTitle">Infinitary は保存された作業をまだ開けませんでした</string>
+    <string name="devicesWorkJoined">このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます</string>
     <string name="devicesWorkSavedByNewer">この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。</string>
     <string name="dialogAdd">追加</string>
     <string name="dialogAttach">添付</string>
@@ -5665,6 +5669,7 @@
     <string name="settingsDevicesWindowsFirewallWay">許可するには、管理者として PowerShell でこれを一度実行してください:</string>
     <string name="settingsDevicesWorkAppPlace">作業を開始できません。%1$s の Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。そちらでアプリケーションフォルダーに移動し、もう一度開いてください。</string>
     <string name="settingsDevicesWorkBackgroundOff">作業を開始できません。%1$s の Infinitary はバックグラウンドでの実行を許可されていません。Mac では、そちらの システム設定 › 一般 › ログイン項目 でオンにしてください。</string>
+    <string name="settingsDevicesWorkJoinFailed">同じコンピュータの一等航海士にこの作業を統合できなかったため、これまでどおり実行を続けます。一等航海士は次のアップデート後にもう一度試します。</string>
     <string name="settingsDevicesWorkNewerWork">作業を開始できません。%1$s の作業は新しいバージョンの Infinitary が保存しました。その新しい Infinitary をそこにインストールしてください。</string>
     <string name="settingsDevicesWorkNoBackground">作業を開始できません。%1$s には Infinitary をバックグラウンドで実行する方法がありません。</string>
     <string name="settingsDevicesWorkNotReached">%1$s で作業は実行中ですが、このコンピューターに届いていません。</string>

@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "%1$@ になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。";
 "devicesUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
 "devicesWorkCopyGone" = "%1$@ には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。";
+"devicesWorkJoinHeldMessage" = "Infinitary はこのコンピュータの作業を一等航海士に統合し始めましたが、途中で止まった後にすべてを元に戻せませんでした。Infinitary は開くたびにもう一度試します。";
+"devicesWorkJoinHeldNext" = "Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。";
+"devicesWorkJoinHeldTitle" = "Infinitary は保存された作業をまだ開けませんでした";
+"devicesWorkJoined" = "このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます";
 "devicesWorkSavedByNewer" = "この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。";
 "dialogAdd" = "追加";
 "dialogAttach" = "添付";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "許可するには、管理者として PowerShell でこれを一度実行してください:";
 "settingsDevicesWorkAppPlace" = "作業を開始できません。%1$@ の Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。そちらでアプリケーションフォルダーに移動し、もう一度開いてください。";
 "settingsDevicesWorkBackgroundOff" = "作業を開始できません。%1$@ の Infinitary はバックグラウンドでの実行を許可されていません。Mac では、そちらの システム設定 › 一般 › ログイン項目 でオンにしてください。";
+"settingsDevicesWorkJoinFailed" = "同じコンピュータの一等航海士にこの作業を統合できなかったため、これまでどおり実行を続けます。一等航海士は次のアップデート後にもう一度試します。";
 "settingsDevicesWorkNewerWork" = "作業を開始できません。%1$@ の作業は新しいバージョンの Infinitary が保存しました。その新しい Infinitary をそこにインストールしてください。";
 "settingsDevicesWorkNoBackground" = "作業を開始できません。%1$@ には Infinitary をバックグラウンドで実行する方法がありません。";
 "settingsDevicesWorkNotReached" = "%1$@ で作業は実行中ですが、このコンピューターに届いていません。";

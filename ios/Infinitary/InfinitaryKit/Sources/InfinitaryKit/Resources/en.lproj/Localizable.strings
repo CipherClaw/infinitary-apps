@@ -1805,6 +1805,10 @@
 "devicesUpdateSavingUntil" = "If work still runs at %1$@, it is stopped then and carries on after the update.";
 "devicesUpdateWaitingFor" = "Waiting for %1$@ to finish what is running.";
 "devicesWorkCopyGone" = "%1$@ no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.";
+"devicesWorkJoinHeldMessage" = "Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.";
+"devicesWorkJoinHeldNext" = "Close any other program using files in Infinitary's folder, then open Infinitary again.";
+"devicesWorkJoinHeldTitle" = "Infinitary could not open your saved work yet";
+"devicesWorkJoined" = "This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer";
 "devicesWorkSavedByNewer" = "A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on.";
 "dialogAdd" = "Add";
 "dialogAttach" = "Attach";
@@ -5047,6 +5051,7 @@
 "settingsDevicesWindowsFirewallWay" = "To let them in, run this once in PowerShell as an administrator:";
 "settingsDevicesWorkAppPlace" = "Its work cannot start: Infinitary on %1$@ opens from a disk image or its download folder. Move it to Applications there and open it again.";
 "settingsDevicesWorkBackgroundOff" = "Its work cannot start: Infinitary on %1$@ is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.";
+"settingsDevicesWorkJoinFailed" = "Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.";
 "settingsDevicesWorkNewerWork" = "Its work cannot start: a newer Infinitary saved its work on %1$@. Install that newer Infinitary there.";
 "settingsDevicesWorkNoBackground" = "Its work cannot start: %1$@ has no way to run Infinitary in the background.";
 "settingsDevicesWorkNotReached" = "Its work runs on %1$@, but it has not reached this computer.";

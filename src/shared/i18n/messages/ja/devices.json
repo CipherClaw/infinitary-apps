@@ -365,5 +365,9 @@
   "devicesUpdateSavingUntil": "{time} になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。",
   "devicesUpdateWaitingFor": "{tasks} が実行中の処理を終えるのを待っています。",
   "devicesWorkCopyGone": "{device} には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。",
+  "devicesWorkJoinHeldMessage": "Infinitary はこのコンピュータの作業を一等航海士に統合し始めましたが、途中で止まった後にすべてを元に戻せませんでした。Infinitary は開くたびにもう一度試します。",
+  "devicesWorkJoinHeldNext": "Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。",
+  "devicesWorkJoinHeldTitle": "Infinitary は保存された作業をまだ開けませんでした",
+  "devicesWorkJoined": "このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます",
   "devicesWorkSavedByNewer": "この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。"
 }

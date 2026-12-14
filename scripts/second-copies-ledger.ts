@@ -29,9 +29,12 @@ const OWN_POLICY = "this computer's own surface applies its own administrator's 
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
+const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
+
 export const LEDGER: Ledger = {
   branches: {
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
+    "src/core/homeMove/joinHere.ts": [stands("link", JOIN_HERE, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/pi/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/codex/autoSavedResets.ts": [stands("owns", SIGN_IN_THERE, 2)],

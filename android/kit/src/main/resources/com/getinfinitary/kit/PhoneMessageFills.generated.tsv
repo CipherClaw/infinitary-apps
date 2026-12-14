@@ -1879,6 +1879,10 @@ devicesUpdateSaving	device
 devicesUpdateSavingUntil	time	
 devicesUpdateWaitingFor	tasks	
 devicesWorkCopyGone	device	
+devicesWorkJoinHeldMessage		
+devicesWorkJoinHeldNext		
+devicesWorkJoinHeldTitle		
+devicesWorkJoined		
 devicesWorkSavedByNewer		
 dialogAdd		
 dialogAttach		
@@ -5251,6 +5255,7 @@ settingsDevicesWaysReady
 settingsDevicesWindowsFirewallWay		
 settingsDevicesWorkAppPlace	device	
 settingsDevicesWorkBackgroundOff	device	
+settingsDevicesWorkJoinFailed		
 settingsDevicesWorkNewerWork	device	
 settingsDevicesWorkNoBackground	device	
 settingsDevicesWorkNotReached	device	

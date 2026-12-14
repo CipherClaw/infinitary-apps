@@ -65148,6 +65148,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.`;
   }
+  function devicesWorkJoinHeldMessage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.`;
+      case "de":
+        return `Infinitary hat begonnen, die Arbeit dieses Computers deinem ersten Offizier zuzuführen, und konnte nach einem Abbruch mittendrin nicht alles zurücksetzen. Infinitary versucht es bei jedem Öffnen erneut.`;
+      case "es":
+        return `Infinitary empezó a unir el trabajo de este ordenador a tu primer oficial y no pudo dejarlo todo como estaba tras detenerse a medias. Infinitary lo intenta de nuevo cada vez que se abre.`;
+      case "fr":
+        return `Infinitary a commencé à rattacher le travail de cet ordinateur à votre second et n'a pas pu tout remettre en place après s'être arrêté en cours de route. Infinitary réessaie à chaque ouverture.`;
+      case "ja":
+        return `Infinitary はこのコンピュータの作業を一等航海士に統合し始めましたが、途中で止まった後にすべてを元に戻せませんでした。Infinitary は開くたびにもう一度試します。`;
+      case "ko":
+        return `Infinitary가 이 컴퓨터의 작업을 일등항해사에게 합치기 시작했지만, 도중에 멈춘 뒤 모든 것을 되돌리지 못했습니다. Infinitary는 열 때마다 다시 시도합니다.`;
+      case "pt-BR":
+        return `O Infinitary começou a passar o trabalho deste computador para o seu imediato e não conseguiu desfazer tudo depois de parar no meio do caminho. O Infinitary tenta de novo sempre que é aberto.`;
+      case "ru":
+        return `Infinitary начал передавать работу этого компьютера вашему старпому и не смог всё вернуть, когда остановился на полпути. Infinitary пробует снова при каждом запуске.`;
+      case "vi":
+        return `Infinitary đã bắt đầu nhập công việc của máy tính này vào thuyền phó của bạn và không thể khôi phục mọi thứ sau khi dừng giữa chừng. Infinitary thử lại mỗi lần được mở.`;
+      case "zh-Hans":
+        return `Infinitary 开始把这台电脑的工作并入你的大副，但中途停止后未能把一切恢复原样。Infinitary 每次打开时都会再试一次。`;
+      case "zh-Hant":
+        return `Infinitary 開始把這台電腦的工作併入你的大副，但中途停止後未能把一切恢復原狀。Infinitary 每次開啟時都會再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţéð ĵöîñîñĝ ţĥîš çöɱþûţéŕ'š ŵöŕķ îñţö ýöûŕ ƒîŕšţ ɱáţé áñð çöûļð ñöţ þûţ éṽéŕýţĥîñĝ ƀáçķ áƒţéŕ îţ šţöþþéð þáŕţ ŵáý. Îñƒîñîţáŕý ţŕîéš áĝáîñ éáçĥ ţîɱé îţ öþéñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.‬`;
+    }
+    return `Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.`;
+  }
+  function devicesWorkJoinHeldNext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.`;
+      case "de":
+        return `Schließe alle anderen Programme, die Dateien im Ordner von Infinitary verwenden, und öffne Infinitary dann erneut.`;
+      case "es":
+        return `Cierra cualquier otro programa que use archivos de la carpeta de Infinitary y vuelve a abrir Infinitary.`;
+      case "fr":
+        return `Fermez tout autre programme qui utilise des fichiers du dossier d'Infinitary, puis rouvrez Infinitary.`;
+      case "ja":
+        return `Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。`;
+      case "ko":
+        return `Infinitary 폴더의 파일을 사용하는 다른 프로그램을 모두 닫은 다음 Infinitary를 다시 여세요.`;
+      case "pt-BR":
+        return `Feche qualquer outro programa que use arquivos da pasta do Infinitary e abra o Infinitary de novo.`;
+      case "ru":
+        return `Закройте другие программы, которые используют файлы в папке Infinitary, и снова откройте Infinitary.`;
+      case "vi":
+        return `Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.`;
+      case "zh-Hans":
+        return `关闭其他正在使用 Infinitary 文件夹中文件的程序，然后重新打开 Infinitary。`;
+      case "zh-Hant":
+        return `關閉其他正在使用 Infinitary 資料夾中檔案的程式，然後重新開啟 Infinitary。`;
+      case "en-XA":
+        return `[Çļöšé áñý öţĥéŕ þŕöĝŕáɱ ûšîñĝ ƒîļéš îñ Îñƒîñîţáŕý'š ƒöļðéŕ, ţĥéñ öþéñ Îñƒîñîţáŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Close any other program using files in Infinitary's folder, then open Infinitary again.‬`;
+    }
+    return `Close any other program using files in Infinitary's folder, then open Infinitary again.`;
+  }
+  function devicesWorkJoinHeldTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على Infinitary فتح عملك المحفوظ بعد`;
+      case "de":
+        return `Infinitary konnte deine gespeicherte Arbeit noch nicht öffnen`;
+      case "es":
+        return `Infinitary aún no pudo abrir tu trabajo guardado`;
+      case "fr":
+        return `Infinitary n'a pas encore pu ouvrir votre travail enregistré`;
+      case "ja":
+        return `Infinitary は保存された作業をまだ開けませんでした`;
+      case "ko":
+        return `Infinitary가 저장된 작업을 아직 열지 못했습니다`;
+      case "pt-BR":
+        return `O Infinitary ainda não conseguiu abrir seu trabalho salvo`;
+      case "ru":
+        return `Infinitary пока не удалось открыть вашу сохранённую работу`;
+      case "vi":
+        return `Infinitary chưa mở được công việc đã lưu của bạn`;
+      case "zh-Hans":
+        return `Infinitary 暂时无法打开你保存的工作`;
+      case "zh-Hant":
+        return `Infinitary 暫時無法開啟你儲存的工作`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ öþéñ ýöûŕ šáṽéð ŵöŕķ ýéţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not open your saved work yet‬`;
+    }
+    return `Infinitary could not open your saved work yet`;
+  }
+  function devicesWorkJoined() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا`;
+      case "de":
+        return `Die Arbeit dieses Computers gehört jetzt zu deinem ersten Offizier: seine Abos, Anmeldungen und Aufgaben sind jetzt die deines ersten Offiziers, und Einstellungen → Geräte zeigt einen Computer`;
+      case "es":
+        return `El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador`;
+      case "fr":
+        return `Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur`;
+      case "ja":
+        return `このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます`;
+      case "ko":
+        return `이 컴퓨터의 작업이 일등항해사에게 합쳐졌습니다. 구독, 로그인, 작업은 이제 일등항해사의 것이며, 설정 → 기기에 컴퓨터 한 대로 표시됩니다`;
+      case "pt-BR":
+        return `O trabalho deste computador passou para o seu imediato: as assinaturas, os logins e as tarefas dele agora são do seu imediato, e Ajustes → Dispositivos mostra um só computador`;
+      case "ru":
+        return `Работа этого компьютера перешла к вашему старпому: его подписки, входы и задачи теперь принадлежат старпому, а в «Настройки → Устройства» показан один компьютер`;
+      case "vi":
+        return `Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính`;
+      case "zh-Hans":
+        return `这台电脑的工作已并入你的大副：它的订阅、登录和任务现在都归你的大副所有，设置 → 设备中只显示一台电脑`;
+      case "zh-Hant":
+        return `這台電腦的工作已併入你的大副：它的訂閱、登入和任務現在都歸你的大副所有，設定 → 裝置中只顯示一台電腦`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƒîŕšţ ɱáţé: îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ýöûŕ ƒîŕšţ ɱáţé'š öŵñ ñöŵ, áñð Šéţţîñĝš → Ðéṽîçéš šĥöŵš öñé çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer‬`;
+    }
+    return `This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer`;
+  }
   function devicesWorkSavedByNewer() {
     switch (currentLanguage()) {
       case "ar":
@@ -140585,6 +140709,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its work cannot start: Infinitary on ‬${device}‮ is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.‬`;
     }
     return `Its work cannot start: Infinitary on ${device} is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.`;
+  }
+  function settingsDevicesWorkJoinFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر ضمّ عمله إلى نائب القبطان على الحاسوب نفسه، لذا يستمر في العمل كما كان. يحاول نائب القبطان مجددًا بعد تحديثه التالي.`;
+      case "de":
+        return `Seine Arbeit konnte nicht zu deinem ersten Offizier auf demselben Computer wechseln, deshalb läuft sie weiter wie bisher. Dein erster Offizier versucht es nach seinem nächsten Update erneut.`;
+      case "es":
+        return `Su trabajo no pudo unirse a tu primer oficial en el mismo ordenador, así que sigue ejecutándose como antes. Tu primer oficial lo intentará de nuevo tras su próxima actualización.`;
+      case "fr":
+        return `Son travail n’a pas pu rejoindre votre second sur le même ordinateur, il continue donc de s’exécuter comme avant. Votre second réessaiera après sa prochaine mise à jour.`;
+      case "ja":
+        return `同じコンピュータの一等航海士にこの作業を統合できなかったため、これまでどおり実行を続けます。一等航海士は次のアップデート後にもう一度試します。`;
+      case "ko":
+        return `같은 컴퓨터의 일등항해사에게 작업을 합치지 못해 이전처럼 계속 실행합니다. 일등항해사는 다음 업데이트 후 다시 시도합니다.`;
+      case "pt-BR":
+        return `O trabalho dele não pôde passar para o seu imediato no mesmo computador, então continua rodando como antes. O seu imediato tenta de novo depois da próxima atualização.`;
+      case "ru":
+        return `Его работу не удалось передать вашему старпому на том же компьютере, поэтому она продолжает выполняться, как раньше. Старпом попробует снова после следующего обновления.`;
+      case "vi":
+        return `Không thể nhập công việc của nó vào thuyền phó của bạn trên cùng máy tính, nên nó vẫn tiếp tục chạy như trước. Thuyền phó sẽ thử lại sau lần cập nhật tiếp theo.`;
+      case "zh-Hans":
+        return `它的工作未能并入同一台电脑上的大副，所以仍像以前一样运行。你的大副会在下次更新后再试一次。`;
+      case "zh-Hant":
+        return `它的工作未能併入同一台電腦上的大副，所以仍像以前一樣執行。你的大副會在下次更新後再試一次。`;
+      case "en-XA":
+        return `[Îţš ŵöŕķ çöûļð ñöţ ĵöîñ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥé šáɱé çöɱþûţéŕ, šö îţ ķééþš ŕûññîñĝ áš ƀéƒöŕé. Ýöûŕ ƒîŕšţ ɱáţé ţŕîéš áĝáîñ áƒţéŕ îţš ñéẋţ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.‬`;
+    }
+    return `Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.`;
   }
   function settingsDevicesWorkNewerWork(input2) {
     const device = input2.device;
@@ -218111,6 +218266,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesUpdateSavingUntil,
     devicesUpdateWaitingFor,
     devicesWorkCopyGone,
+    devicesWorkJoinHeldMessage,
+    devicesWorkJoinHeldNext,
+    devicesWorkJoinHeldTitle,
+    devicesWorkJoined,
     devicesWorkSavedByNewer,
     dialogAdd,
     dialogAttach,
@@ -220322,6 +220481,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWindowsFirewallWay,
     settingsDevicesWorkAppPlace,
     settingsDevicesWorkBackgroundOff,
+    settingsDevicesWorkJoinFailed,
     settingsDevicesWorkNewerWork,
     settingsDevicesWorkNoBackground,
     settingsDevicesWorkNotReached,
@@ -224339,6 +224499,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesUpdateSavingUntil": ["time"],
     "devicesUpdateWaitingFor": ["tasks"],
     "devicesWorkCopyGone": ["device"],
+    "devicesWorkJoinHeldMessage": [],
+    "devicesWorkJoinHeldNext": [],
+    "devicesWorkJoinHeldTitle": [],
+    "devicesWorkJoined": [],
     "devicesWorkSavedByNewer": [],
     "dialogAdd": [],
     "dialogAttach": [],
@@ -226550,6 +226714,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWindowsFirewallWay": [],
     "settingsDevicesWorkAppPlace": ["device"],
     "settingsDevicesWorkBackgroundOff": ["device"],
+    "settingsDevicesWorkJoinFailed": [],
     "settingsDevicesWorkNewerWork": ["device"],
     "settingsDevicesWorkNoBackground": ["device"],
     "settingsDevicesWorkNotReached": ["device"],
@@ -243895,8 +244060,19 @@ ${startersHtml()}`;
      * a device that joined before the home recorded it.
      */
     onThisMac: boolean().optional(),
-    /** This paired work service runs beside its own home, which represents it in the map. */
+    /**
+     * Retired: an older home's mark on its own computer's work service, which
+     * a home that lists `work-joins-home` takes over at its start instead
+     * (docs/devices.md, "Work a move left beside the first mate") and never sends.
+     */
     homeWork: literal(true).optional(),
+    /**
+     * This computer's own work service, whose work could not join the first
+     * mate at its start and was put back: it runs as before, and the first
+     * mate tries again after its next update. A view that does not list
+     * `work-joins-home` is sent the list without it.
+     */
+    joinFailed: literal(true).optional(),
     /**
      * The address its person added it at over Remote Login, such as
      * `sam@mini.local` (docs/devices.md, "Adding a computer by its address"): the

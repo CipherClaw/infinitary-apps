@@ -2408,6 +2408,10 @@
     <string name="devicesUpdateSavingUntil">إن بقي عمل يعمل عند %1$s، يُوقَف حينها ويُكمل بعد التحديث.</string>
     <string name="devicesUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="devicesWorkCopyGone">لم تعد نسخة Infinitary التي كان عمل %1$s يبدأ منها موجودة، لذا يبدأ عمله الآن من Infinitary المثبّت هناك.</string>
+    <string name="devicesWorkJoinHeldMessage">بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.</string>
+    <string name="devicesWorkJoinHeldNext">أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.</string>
+    <string name="devicesWorkJoinHeldTitle">تعذّر على Infinitary فتح عملك المحفوظ بعد</string>
+    <string name="devicesWorkJoined">انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا</string>
     <string name="devicesWorkSavedByNewer">حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة.</string>
     <string name="dialogAdd">إضافة</string>
     <string name="dialogAttach">إرفاق</string>
@@ -6690,6 +6694,7 @@
     <string name="settingsDevicesWindowsFirewallWay">للسماح لها بالدخول، شغّل هذا مرة واحدة في PowerShell بصفتك مسؤولًا:</string>
     <string name="settingsDevicesWorkAppPlace">لا يمكن أن يبدأ عمله: يُفتح Infinitary على %1$s من صورة قرص أو من مجلد التنزيلات. انقله هناك إلى التطبيقات وافتحه من جديد.</string>
     <string name="settingsDevicesWorkBackgroundOff">لا يمكن أن يبدأ عمله: غير مسموح لـInfinitary على %1$s بالعمل في الخلفية. على حاسوب Mac، فعّله هناك من إعدادات النظام › عام › عناصر تسجيل الدخول.</string>
+    <string name="settingsDevicesWorkJoinFailed">تعذّر ضمّ عمله إلى نائب القبطان على الحاسوب نفسه، لذا يستمر في العمل كما كان. يحاول نائب القبطان مجددًا بعد تحديثه التالي.</string>
     <string name="settingsDevicesWorkNewerWork">لا يمكن أن يبدأ عمله: حفظ إصدار أحدث من Infinitary عمله على %1$s. ثبّت هناك ذلك الإصدار الأحدث من Infinitary.</string>
     <string name="settingsDevicesWorkNoBackground">لا يمكن أن يبدأ عمله: لا توجد لدى %1$s طريقة لتشغيل Infinitary في الخلفية.</string>
     <string name="settingsDevicesWorkNotReached">عمله يعمل على %1$s، لكنه لم يصل إلى هذا الحاسوب.</string>

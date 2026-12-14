@@ -16027,6 +16027,10 @@
               "type": "boolean",
               "const": true
             },
+            "joinFailed": {
+              "type": "boolean",
+              "const": true
+            },
             "remoteLogin": {
               "type": "string",
               "minLength": 1,
@@ -16704,6 +16708,10 @@
                 "type": "boolean"
               },
               "homeWork": {
+                "type": "boolean",
+                "const": true
+              },
+              "joinFailed": {
                 "type": "boolean",
                 "const": true
               },
@@ -17853,6 +17861,10 @@
                 "type": "boolean"
               },
               "homeWork": {
+                "type": "boolean",
+                "const": true
+              },
+              "joinFailed": {
                 "type": "boolean",
                 "const": true
               },
@@ -21260,6 +21272,10 @@
             "type": "boolean",
             "const": true
           },
+          "joinFailed": {
+            "type": "boolean",
+            "const": true
+          },
           "remoteLogin": {
             "type": "string",
             "minLength": 1,
@@ -21917,6 +21933,10 @@
             "type": "boolean",
             "const": true
           },
+          "joinFailed": {
+            "type": "boolean",
+            "const": true
+          },
           "remoteLogin": {
             "type": "string",
             "minLength": 1,
@@ -22485,6 +22505,10 @@
             "type": "boolean"
           },
           "homeWork": {
+            "type": "boolean",
+            "const": true
+          },
+          "joinFailed": {
             "type": "boolean",
             "const": true
           },
@@ -23410,6 +23434,10 @@
                 "type": "boolean"
               },
               "homeWork": {
+                "type": "boolean",
+                "const": true
+              },
+              "joinFailed": {
                 "type": "boolean",
                 "const": true
               },
@@ -172910,6 +172938,10 @@
               "type": "boolean"
             },
             "homeWork": {
+              "type": "boolean",
+              "const": true
+            },
+            "joinFailed": {
               "type": "boolean",
               "const": true
             },

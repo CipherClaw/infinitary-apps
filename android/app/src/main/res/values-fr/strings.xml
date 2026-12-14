@@ -2183,6 +2183,10 @@
     <string name="devicesUpdateSavingUntil">Si du travail tourne encore à %1$s, il est alors arrêté et reprend après la mise à jour.</string>
     <string name="devicesUpdateWaitingFor">En attente que %1$s termine ce qui est en cours.</string>
     <string name="devicesWorkCopyGone">%1$s n’avait plus la copie d’Infinitary à partir de laquelle son travail démarrait, donc son travail démarre maintenant depuis l’Infinitary installé là-bas.</string>
+    <string name="devicesWorkJoinHeldMessage">Infinitary a commencé à rattacher le travail de cet ordinateur à votre second et n\'a pas pu tout remettre en place après s\'être arrêté en cours de route. Infinitary réessaie à chaque ouverture.</string>
+    <string name="devicesWorkJoinHeldNext">Fermez tout autre programme qui utilise des fichiers du dossier d\'Infinitary, puis rouvrez Infinitary.</string>
+    <string name="devicesWorkJoinHeldTitle">Infinitary n\'a pas encore pu ouvrir votre travail enregistré</string>
+    <string name="devicesWorkJoined">Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur</string>
     <string name="devicesWorkSavedByNewer">Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer.</string>
     <string name="dialogAdd">Ajouter</string>
     <string name="dialogAttach">Joindre</string>
@@ -6075,6 +6079,7 @@
     <string name="settingsDevicesWindowsFirewallWay">Pour les laisser entrer, exécutez ceci une fois dans PowerShell en tant qu’administrateur :</string>
     <string name="settingsDevicesWorkAppPlace">Son travail ne peut pas démarrer : Infinitary sur %1$s s’ouvre depuis une image disque ou son dossier de téléchargement. Placez-le là-bas dans Applications et rouvrez-le.</string>
     <string name="settingsDevicesWorkBackgroundOff">Son travail ne peut pas démarrer : Infinitary sur %1$s n’est pas autorisé à fonctionner en arrière-plan. Sur un Mac, activez-le là-bas dans Réglages Système › Général › Ouverture.</string>
+    <string name="settingsDevicesWorkJoinFailed">Son travail n’a pas pu rejoindre votre second sur le même ordinateur, il continue donc de s’exécuter comme avant. Votre second réessaiera après sa prochaine mise à jour.</string>
     <string name="settingsDevicesWorkNewerWork">Son travail ne peut pas démarrer : une version plus récente d’Infinitary a enregistré son travail sur %1$s. Installez-y cette version plus récente d’Infinitary.</string>
     <string name="settingsDevicesWorkNoBackground">Son travail ne peut pas démarrer : %1$s n’a aucun moyen de faire fonctionner Infinitary en arrière-plan.</string>
     <string name="settingsDevicesWorkNotReached">Son travail tourne sur %1$s, mais il n’a pas joint cet ordinateur.</string>

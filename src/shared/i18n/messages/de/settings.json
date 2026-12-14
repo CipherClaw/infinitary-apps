@@ -863,6 +863,7 @@
   "settingsDevicesWindowsFirewallWay": "Um sie hereinzulassen, führe dies einmal in PowerShell als Administrator aus:",
   "settingsDevicesWorkAppPlace": "Seine Arbeit kann nicht starten: Infinitary auf {device} startet von einem Disk-Image oder aus seinem Download-Ordner. Bewege es dort in den Ordner „Programme“ und öffne es erneut.",
   "settingsDevicesWorkBackgroundOff": "Seine Arbeit kann nicht starten: Infinitary auf {device} darf nicht im Hintergrund laufen. Schalte es auf einem Mac dort in Systemeinstellungen › Allgemein › Anmeldeobjekte ein.",
+  "settingsDevicesWorkJoinFailed": "Seine Arbeit konnte nicht zu deinem ersten Offizier auf demselben Computer wechseln, deshalb läuft sie weiter wie bisher. Dein erster Offizier versucht es nach seinem nächsten Update erneut.",
   "settingsDevicesWorkNewerWork": "Seine Arbeit kann nicht starten: Eine neuere Infinitary-Version hat seine Arbeit auf {device} gespeichert. Installiere dort diese neuere Infinitary-Version.",
   "settingsDevicesWorkNoBackground": "Seine Arbeit kann nicht starten: {device} kann Infinitary nicht im Hintergrund ausführen.",
   "settingsDevicesWorkNotReached": "Seine Arbeit läuft auf {device}, hat diesen Computer aber nicht erreicht.",

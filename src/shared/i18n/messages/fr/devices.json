@@ -377,5 +377,9 @@
   "devicesUpdateSavingUntil": "Si du travail tourne encore à {time}, il est alors arrêté et reprend après la mise à jour.",
   "devicesUpdateWaitingFor": "En attente que {tasks} termine ce qui est en cours.",
   "devicesWorkCopyGone": "{device} n’avait plus la copie d’Infinitary à partir de laquelle son travail démarrait, donc son travail démarre maintenant depuis l’Infinitary installé là-bas.",
+  "devicesWorkJoinHeldMessage": "Infinitary a commencé à rattacher le travail de cet ordinateur à votre second et n'a pas pu tout remettre en place après s'être arrêté en cours de route. Infinitary réessaie à chaque ouverture.",
+  "devicesWorkJoinHeldNext": "Fermez tout autre programme qui utilise des fichiers du dossier d'Infinitary, puis rouvrez Infinitary.",
+  "devicesWorkJoinHeldTitle": "Infinitary n'a pas encore pu ouvrir votre travail enregistré",
+  "devicesWorkJoined": "Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur",
   "devicesWorkSavedByNewer": "Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer."
 }

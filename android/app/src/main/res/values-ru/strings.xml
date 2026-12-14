@@ -2258,6 +2258,10 @@
     <string name="devicesUpdateSavingUntil">Если в %1$s работа ещё будет идти, она будет остановлена и продолжится после обновления.</string>
     <string name="devicesUpdateWaitingFor">Ждём, пока задачи %1$s закончат то, что выполняется.</string>
     <string name="devicesWorkCopyGone">На компьютере %1$s больше не было копии Infinitary, с которой начиналась его работа, поэтому теперь работа запускается с установленного там Infinitary.</string>
+    <string name="devicesWorkJoinHeldMessage">Infinitary начал передавать работу этого компьютера вашему старпому и не смог всё вернуть, когда остановился на полпути. Infinitary пробует снова при каждом запуске.</string>
+    <string name="devicesWorkJoinHeldNext">Закройте другие программы, которые используют файлы в папке Infinitary, и снова откройте Infinitary.</string>
+    <string name="devicesWorkJoinHeldTitle">Infinitary пока не удалось открыть вашу сохранённую работу</string>
+    <string name="devicesWorkJoined">Работа этого компьютера перешла к вашему старпому: его подписки, входы и задачи теперь принадлежат старпому, а в «Настройки → Устройства» показан один компьютер</string>
     <string name="devicesWorkSavedByNewer">Эту работу сохранил более новый Infinitary, поэтому эта версия оставляет её как есть. Чтобы продолжить, установите здесь эту более новую версию Infinitary.</string>
     <string name="dialogAdd">Добавить</string>
     <string name="dialogAttach">Прикрепить</string>
@@ -6280,6 +6284,7 @@
     <string name="settingsDevicesWindowsFirewallWay">Чтобы впустить их, выполните это один раз в PowerShell от имени администратора:</string>
     <string name="settingsDevicesWorkAppPlace">Его работа не может начаться: Infinitary на компьютере %1$s открывается из образа диска или из папки загрузок. Переместите там приложение в папку «Программы» и откройте его снова.</string>
     <string name="settingsDevicesWorkBackgroundOff">Работа не может начаться: приложению Infinitary на компьютере %1$s не разрешено работать в фоне. На Mac включите это там: Системные настройки › Основные › Объекты входа.</string>
+    <string name="settingsDevicesWorkJoinFailed">Его работу не удалось передать вашему старпому на том же компьютере, поэтому она продолжает выполняться, как раньше. Старпом попробует снова после следующего обновления.</string>
     <string name="settingsDevicesWorkNewerWork">Работа не может начаться: более новая версия Infinitary сохранила свою работу на компьютере %1$s. Установите там эту более новую версию Infinitary.</string>
     <string name="settingsDevicesWorkNoBackground">Работа не может начаться: на компьютере %1$s нет способа запускать Infinitary в фоне.</string>
     <string name="settingsDevicesWorkNotReached">Работа на компьютере %1$s запущена, но пока не связалась с этим компьютером.</string>
