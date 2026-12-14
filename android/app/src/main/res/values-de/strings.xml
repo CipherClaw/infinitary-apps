@@ -1023,6 +1023,7 @@
     <string name="cardLeaveHideRest">Ausblenden · die Aufgabe geht weiter</string>
     <string name="cardLinkRefused">Infinitary hat diese Adresse nicht geöffnet</string>
     <string name="cardLinkRefusedDismiss">Ausblenden</string>
+    <string name="cardModelAndEffort">%2$s · Denkaufwand: %1$s</string>
     <string name="cardModelCreditsMove">Deinen ersten Offizier bis dahin zu %1$s wechseln?</string>
     <string name="cardModelCreditsOthers">Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.</string>
     <string name="cardModelCreditsSpent">%2$s braucht zusätzliche Nutzung, und %1$s hat sie aufgebraucht</string>

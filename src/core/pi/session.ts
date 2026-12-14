@@ -58,6 +58,7 @@ import {
   StoppedBeforeStartError,
   type TaskShell,
   type ThinkingLevel,
+  type WritingModel,
 } from "../session/session";
 import { stagePluginTrees } from "../session/stagedPlugins";
 import { claimStagingFolder } from "../session/stagingFolders";
@@ -66,6 +67,7 @@ import { PI_CONTROL_PROFILE } from "./controlProfile";
 import { speedRuntime } from "./crewSpeed";
 import { customCompaction } from "./customCompaction";
 import { customPictureContext } from "./customPictureContext";
+import { piCardWriter, type WireEffort, wireEffort } from "./piCardWriter";
 import { typedWordsBlocks } from "./typedWordsBlocks";
 
 export { PI_CONTROL_PROFILE } from "./controlProfile";
@@ -432,6 +434,7 @@ class PiRollingSession implements ModelSession {
   /** The words of the prompt open now and of each steer given into it, as their owners gave them. */
   private given: string[] = [];
   private lastAssistant: AssistantMessage | undefined;
+  private writer: WritingModel | undefined;
   private disposed = false;
   /** Includes host-side prompt preparation before Pi itself becomes busy. */
   private readonly promptFinishes = new Set<Promise<void>>();
@@ -501,6 +504,19 @@ class PiRollingSession implements ModelSession {
     // asked once the stop stands never runs and says why, and a call it
     // lets run is one the stop waits on.
     if (agent) {
+      let request: WireEffort | undefined;
+      if (options.perTurn) {
+        const payload = agent.onPayload;
+        agent.onPayload = async (body, model) => {
+          const changed = await payload?.call(agent, body, model);
+          request = {
+            provider: model.provider,
+            model: model.id,
+            level: wireEffort(changed ?? body),
+          };
+          return changed;
+        };
+      }
       const before = agent.beforeToolCall;
       agent.beforeToolCall = async (context, signal) => {
         if (this.stop) return { block: true, reason: SAFE_STOP_BLOCKED_TEXT };
@@ -508,6 +524,13 @@ class PiRollingSession implements ModelSession {
         if (result?.block) return result;
         if (this.stop) return { block: true, reason: SAFE_STOP_BLOCKED_TEXT };
         const { id, name } = context.toolCall;
+        if (name === "emit_card" && options.perTurn)
+          this.writer = piCardWriter(
+            context.assistantMessage,
+            session.modelRuntime,
+            request,
+            options.local,
+          );
         this.executing.set(id, { callId: id, toolName: name });
         return result;
       };
@@ -547,6 +570,10 @@ class PiRollingSession implements ModelSession {
 
   modelLabel(): string | undefined {
     return this.session.model?.name;
+  }
+
+  writingModel(): WritingModel | undefined {
+    return this.writer;
   }
 
   subscribe(listener: (event: SessionEvent) => void): () => void {

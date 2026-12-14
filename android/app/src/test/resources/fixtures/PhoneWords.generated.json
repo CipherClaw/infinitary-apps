@@ -807,6 +807,7 @@
   {"said":{"m":"cardLeaveHideRest"},"words":"Hide · the task goes on"},
   {"said":{"m":"cardLinkRefused"},"words":"Infinitary did not open this address"},
   {"said":{"m":"cardLinkRefusedDismiss"},"words":"Dismiss"},
+  {"said":{"m":"cardModelAndEffort","a":{"level":"‹level›","model":"‹model›"}},"words":"‹model› · Reasoning: ‹level›"},
   {"said":{"m":"cardModelCreditsMove","a":{"model":"‹model›"}},"words":"Move your first mate to ‹model› until then?"},
   {"said":{"m":"cardModelCreditsOthers"},"words":"Its other models still have allowance, and your messages are kept."},
   {"said":{"m":"cardModelCreditsSpent","a":{"account":"‹account›","model":"‹model›"}},"words":"‹model› needs extra usage, and ‹account› has used it up"},

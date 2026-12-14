@@ -973,6 +973,7 @@
     <string name="cardLeaveHideRest">Ẩn · tác vụ vẫn tiếp tục</string>
     <string name="cardLinkRefused">Infinitary không mở địa chỉ này</string>
     <string name="cardLinkRefusedDismiss">Bỏ qua</string>
+    <string name="cardModelAndEffort">%2$s · Suy luận: %1$s</string>
     <string name="cardModelCreditsMove">Chuyển thuyền phó của bạn sang %1$s cho đến lúc đó?</string>
     <string name="cardModelCreditsOthers">Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.</string>
     <string name="cardModelCreditsSpent">%2$s cần mức dùng thêm, và %1$s đã dùng hết</string>

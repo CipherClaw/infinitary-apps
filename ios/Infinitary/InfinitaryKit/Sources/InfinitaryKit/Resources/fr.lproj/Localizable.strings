@@ -820,6 +820,7 @@
 "cardLeaveHideRest" = "Masquer · la tâche continue";
 "cardLinkRefused" = "Infinitary n’a pas ouvert cette adresse";
 "cardLinkRefusedDismiss" = "Ignorer";
+"cardModelAndEffort" = "%2$@ · Raisonnement : %1$@";
 "cardModelCreditsMove" = "Passer votre second à %1$@ d’ici là ?";
 "cardModelCreditsOthers" = "Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.";
 "cardModelCreditsSpent" = "%2$@ a besoin d’utilisation supplémentaire, et %1$@ l’a épuisée";

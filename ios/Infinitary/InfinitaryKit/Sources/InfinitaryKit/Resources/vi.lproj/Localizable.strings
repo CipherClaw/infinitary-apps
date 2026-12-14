@@ -820,6 +820,7 @@
 "cardLeaveHideRest" = "Ẩn · tác vụ vẫn tiếp tục";
 "cardLinkRefused" = "Infinitary không mở địa chỉ này";
 "cardLinkRefusedDismiss" = "Bỏ qua";
+"cardModelAndEffort" = "%2$@ · Suy luận: %1$@";
 "cardModelCreditsMove" = "Chuyển thuyền phó của bạn sang %1$@ cho đến lúc đó?";
 "cardModelCreditsOthers" = "Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.";
 "cardModelCreditsSpent" = "%2$@ cần mức dùng thêm, và %1$@ đã dùng hết";

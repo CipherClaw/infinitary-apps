@@ -973,6 +973,7 @@
     <string name="cardLeaveHideRest">隠す · タスクは続行します</string>
     <string name="cardLinkRefused">Infinitary はこのアドレスを開きませんでした</string>
     <string name="cardLinkRefusedDismiss">閉じる</string>
+    <string name="cardModelAndEffort">%2$s · 推論：%1$s</string>
     <string name="cardModelCreditsMove">それまで一等航海士を %1$s に移動しますか？</string>
     <string name="cardModelCreditsOthers">ほかのモデルにはまだ利用枠があり、メッセージは保存されています。</string>
     <string name="cardModelCreditsSpent">%2$s には追加使用量が必要ですが、%1$s はそれを使い切りました</string>

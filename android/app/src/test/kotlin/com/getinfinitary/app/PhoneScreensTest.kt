@@ -200,12 +200,18 @@ class PhoneScreensTest {
     }
 
     @Test fun homeShowsTheComputersCardsOnTheStage() {
-        inReach(StandInComputer())
+        val computer = StandInComputer()
+        val session = inReach(computer)
         // The fixture's third card is put aside, so the stage holds two, and the reach line says nothing while in reach.
         compose.onNodeWithText("Chart the northern entrance").assertIsDisplayed()
         compose.onNodeWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "1", `total` = "2")).assertIsDisplayed()
         compose.onNodeWithTag("reach-line").assertDoesNotExist()
+        val model = compose.onNodeWithText(PhoneMessages.cardModelAndEffort(level = PhoneMessages.phoneTaskFactsLevelMedium(), model = "GPT-6.2 Astra"))
+        model.assertIsDisplayed()
         picture("home-light")
+        computer.cancel(1001)
+        until { session.changesOff.value != null }
+        model.assertIsDisplayed()
     }
 
     /**

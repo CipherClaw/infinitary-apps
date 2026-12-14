@@ -1223,6 +1223,7 @@
     <string name="cardLeaveHideRest">إخفاء · تستمر المهمة</string>
     <string name="cardLinkRefused">لم يفتح Infinitary هذا العنوان</string>
     <string name="cardLinkRefusedDismiss">تجاهل</string>
+    <string name="cardModelAndEffort">%2$s · الاستدلال: %1$s</string>
     <string name="cardModelCreditsMove">هل تنقل نائب القبطان إلى %1$s حتى ذلك الحين؟</string>
     <string name="cardModelCreditsOthers">لا يزال لدى نماذجه الأخرى رصيد، ورسائلك محفوظة.</string>
     <string name="cardModelCreditsSpent">يحتاج %2$s إلى استخدام إضافي، وقد استنفده %1$s</string>

@@ -356,6 +356,7 @@
   "cardLeaveHideRest": "Hide · the task goes on",
   "cardLinkRefused": "Infinitary did not open this address",
   "cardLinkRefusedDismiss": "Dismiss",
+  "cardModelAndEffort": "{model} · Reasoning: {level}",
   "cardModelCreditsMove": "Move your first mate to {model} until then?",
   "cardModelCreditsOthers": "Its other models still have allowance, and your messages are kept.",
   "cardModelCreditsSpent": "{model} needs extra usage, and {account} has used it up",

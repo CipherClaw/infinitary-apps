@@ -3150,14 +3150,7 @@ export async function startPhoneHome(
           result = await core.dispatch("inf:cards:show-past", [cardIDs.context]);
           break;
         case "POST context-sent":
-          await until(() =>
-            core.services.tasks.capture
-              .listAsks()
-              .some(
-                (ask) => ask.text.startsWith("Keep this reference") && ask.turnState !== "open",
-              ),
-          );
-          result = { writes: structuredClone(writes) };
+          result = await talk.contextSent();
           observations.push({ check: "past-card-message-context", result });
           break;
         case "POST scene-fixture":

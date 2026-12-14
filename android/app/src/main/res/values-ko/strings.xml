@@ -973,6 +973,7 @@
     <string name="cardLeaveHideRest">숨기기 · 작업은 계속돼요</string>
     <string name="cardLinkRefused">Infinitary가 이 주소를 열지 않았어요</string>
     <string name="cardLinkRefusedDismiss">닫기</string>
+    <string name="cardModelAndEffort">%2$s · 추론: %1$s</string>
     <string name="cardModelCreditsMove">그때까지 일등항해사를 %1$s(으)로 옮길까요?</string>
     <string name="cardModelCreditsOthers">다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.</string>
     <string name="cardModelCreditsSpent">%2$s에는 추가 사용량이 필요한데, %1$s에서 모두 써 버렸어요</string>

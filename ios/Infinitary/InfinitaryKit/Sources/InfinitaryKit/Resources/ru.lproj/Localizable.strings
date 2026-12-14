@@ -820,6 +820,7 @@
 "cardLeaveHideRest" = "Скрыть · задача продолжается";
 "cardLinkRefused" = "Infinitary не открыл этот адрес";
 "cardLinkRefusedDismiss" = "Закрыть";
+"cardModelAndEffort" = "%2$@ · Рассуждение: %1$@";
 "cardModelCreditsMove" = "Перевести вашего старпома на модель %1$@ до тех пор?";
 "cardModelCreditsOthers" = "У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.";
 "cardModelCreditsSpent" = "Модели %2$@ нужно дополнительное использование, а аккаунт %1$@ его исчерпал";

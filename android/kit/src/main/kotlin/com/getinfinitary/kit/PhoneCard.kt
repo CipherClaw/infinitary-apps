@@ -31,6 +31,12 @@ class PhoneCard private constructor(val value: JsonObject) {
 
     val author: String get() = value["author"].text!!
     val meta: String? get() = value["meta"].text
+    val firstmateModelChip: String? get() {
+        if (author != "firstmate") return null
+        val model = value["model"].text ?: return null
+        val level = value["modelEffort"].text?.let { PhoneTaskFacts.levelWords[it] } ?: return model
+        return PhoneMessages.cardModelAndEffort(level = level, model = model)
+    }
     /** INF-2714: the first mate's own answer, whose head says first mate and names no task, as the Mac's `firstmateOwnCard`. */
     val isFirstmateOwn: Boolean get() = author == "firstmate" && meta == "firstmate"
     val body: String get() = value["body"].text!!
