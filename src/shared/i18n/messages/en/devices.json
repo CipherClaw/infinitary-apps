@@ -371,5 +371,6 @@
   "devicesUpdateSavingUntil": "If work still runs at {time}, it is stopped then and carries on after the update.",
   "devicesUpdateWaitingFor": "Waiting for {tasks} to finish what is running.",
   "devicesWorkCopyGone": "{device} no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.",
+  "devicesWorkJoined": "This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer",
   "devicesWorkSavedByNewer": "A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on."
 }

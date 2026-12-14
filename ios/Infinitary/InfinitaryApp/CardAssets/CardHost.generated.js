@@ -65148,6 +65148,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.`;
   }
+  function devicesWorkJoined() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا`;
+      case "de":
+        return `Die Arbeit dieses Computers gehört jetzt zu deinem ersten Offizier: seine Abos, Anmeldungen und Aufgaben sind jetzt die deines ersten Offiziers, und Einstellungen → Geräte zeigt einen Computer`;
+      case "es":
+        return `El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador`;
+      case "fr":
+        return `Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur`;
+      case "ja":
+        return `このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます`;
+      case "ko":
+        return `이 컴퓨터의 작업이 일등항해사에게 합쳐졌습니다. 구독, 로그인, 작업은 이제 일등항해사의 것이며, 설정 → 기기에 컴퓨터 한 대로 표시됩니다`;
+      case "pt-BR":
+        return `O trabalho deste computador passou para o seu imediato: as assinaturas, os logins e as tarefas dele agora são do seu imediato, e Ajustes → Dispositivos mostra um só computador`;
+      case "ru":
+        return `Работа этого компьютера перешла к вашему старпому: его подписки, входы и задачи теперь принадлежат старпому, а в «Настройки → Устройства» показан один компьютер`;
+      case "vi":
+        return `Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính`;
+      case "zh-Hans":
+        return `这台电脑的工作已并入你的大副：它的订阅、登录和任务现在都归你的大副所有，设置 → 设备中只显示一台电脑`;
+      case "zh-Hant":
+        return `這台電腦的工作已併入你的大副：它的訂閱、登入和任務現在都歸你的大副所有，設定 → 裝置中只顯示一台電腦`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ'š ŵöŕķ ĵöîñéð ýöûŕ ƒîŕšţ ɱáţé: îţš šûƀšçŕîþţîöñš, šîĝñ-îñš áñð ţášķš áŕé ýöûŕ ƒîŕšţ ɱáţé'š öŵñ ñöŵ, áñð Šéţţîñĝš → Ðéṽîçéš šĥöŵš öñé çöɱþûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer‬`;
+    }
+    return `This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer`;
+  }
   function devicesWorkSavedByNewer() {
     switch (currentLanguage()) {
       case "ar":
@@ -140488,6 +140519,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its work cannot start: Infinitary on ‬${device}‮ is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.‬`;
     }
     return `Its work cannot start: Infinitary on ${device} is not allowed to run in the background. On a Mac, turn it on there in System Settings › General › Login Items.`;
+  }
+  function settingsDevicesWorkJoinFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر ضمّ عمله إلى نائب القبطان على الحاسوب نفسه، لذا يستمر في العمل كما كان. يحاول نائب القبطان مجددًا بعد تحديثه التالي.`;
+      case "de":
+        return `Seine Arbeit konnte nicht zu deinem ersten Offizier auf demselben Computer wechseln, deshalb läuft sie weiter wie bisher. Dein erster Offizier versucht es nach seinem nächsten Update erneut.`;
+      case "es":
+        return `Su trabajo no pudo unirse a tu primer oficial en el mismo ordenador, así que sigue ejecutándose como antes. Tu primer oficial lo intentará de nuevo tras su próxima actualización.`;
+      case "fr":
+        return `Son travail n’a pas pu rejoindre votre second sur le même ordinateur, il continue donc de s’exécuter comme avant. Votre second réessaiera après sa prochaine mise à jour.`;
+      case "ja":
+        return `同じコンピュータの一等航海士にこの作業を統合できなかったため、これまでどおり実行を続けます。一等航海士は次のアップデート後にもう一度試します。`;
+      case "ko":
+        return `같은 컴퓨터의 일등항해사에게 작업을 합치지 못해 이전처럼 계속 실행합니다. 일등항해사는 다음 업데이트 후 다시 시도합니다.`;
+      case "pt-BR":
+        return `O trabalho dele não pôde passar para o seu imediato no mesmo computador, então continua rodando como antes. O seu imediato tenta de novo depois da próxima atualização.`;
+      case "ru":
+        return `Его работу не удалось передать вашему старпому на том же компьютере, поэтому она продолжает выполняться, как раньше. Старпом попробует снова после следующего обновления.`;
+      case "vi":
+        return `Không thể nhập công việc của nó vào thuyền phó của bạn trên cùng máy tính, nên nó vẫn tiếp tục chạy như trước. Thuyền phó sẽ thử lại sau lần cập nhật tiếp theo.`;
+      case "zh-Hans":
+        return `它的工作未能并入同一台电脑上的大副，所以仍像以前一样运行。你的大副会在下次更新后再试一次。`;
+      case "zh-Hant":
+        return `它的工作未能併入同一台電腦上的大副，所以仍像以前一樣執行。你的大副會在下次更新後再試一次。`;
+      case "en-XA":
+        return `[Îţš ŵöŕķ çöûļð ñöţ ĵöîñ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥé šáɱé çöɱþûţéŕ, šö îţ ķééþš ŕûññîñĝ áš ƀéƒöŕé. Ýöûŕ ƒîŕšţ ɱáţé ţŕîéš áĝáîñ áƒţéŕ îţš ñéẋţ ûþðáţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.‬`;
+    }
+    return `Its work could not join your first mate on the same computer, so it keeps running as before. Your first mate tries again after its next update.`;
   }
   function settingsDevicesWorkNewerWork(input2) {
     const device = input2.device;
@@ -217732,6 +217794,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesUpdateSavingUntil,
     devicesUpdateWaitingFor,
     devicesWorkCopyGone,
+    devicesWorkJoined,
     devicesWorkSavedByNewer,
     dialogAdd,
     dialogAttach,
@@ -219940,6 +220003,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWindowsFirewallWay,
     settingsDevicesWorkAppPlace,
     settingsDevicesWorkBackgroundOff,
+    settingsDevicesWorkJoinFailed,
     settingsDevicesWorkNewerWork,
     settingsDevicesWorkNoBackground,
     settingsDevicesWorkNotReached,
@@ -223948,6 +224012,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesUpdateSavingUntil": ["time"],
     "devicesUpdateWaitingFor": ["tasks"],
     "devicesWorkCopyGone": ["device"],
+    "devicesWorkJoined": [],
     "devicesWorkSavedByNewer": [],
     "dialogAdd": [],
     "dialogAttach": [],
@@ -226156,6 +226221,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWindowsFirewallWay": [],
     "settingsDevicesWorkAppPlace": ["device"],
     "settingsDevicesWorkBackgroundOff": ["device"],
+    "settingsDevicesWorkJoinFailed": [],
     "settingsDevicesWorkNewerWork": ["device"],
     "settingsDevicesWorkNoBackground": ["device"],
     "settingsDevicesWorkNotReached": ["device"],
@@ -243474,8 +243540,19 @@ ${startersHtml()}`;
      * a device that joined before the home recorded it.
      */
     onThisMac: boolean().optional(),
-    /** This paired work service runs beside its own home, which represents it in the map. */
+    /**
+     * Retired: an older home's mark on its own computer's work service, which
+     * a home that lists `work-joins-home` takes over at its start instead
+     * (docs/devices.md, "Joining the work already beside it") and never sends.
+     */
     homeWork: literal(true).optional(),
+    /**
+     * This computer's own work service, whose work could not join the first
+     * mate at its start and was put back: it runs as before, and the first
+     * mate tries again after its next update. A view that does not list
+     * `work-joins-home` is sent the list without it.
+     */
+    joinFailed: literal(true).optional(),
     /**
      * The address its person added it at over Remote Login, such as
      * `sam@mini.local` (docs/devices.md, "Adding a computer by its address"): the

@@ -1,4 +1,7 @@
 import {
+  constants,
+  copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -23,7 +26,10 @@ import { z } from "zod";
  *   when there was none;
  * - `made`: a folder or file made new, removed whole;
  * - `folder`: a folder made on the way to another step's path, removed
- *   only while it holds nothing, so nothing in it is ever lost.
+ *   only while it holds nothing, so nothing in it is ever lost;
+ * - `kept`: a file or folder copied whole to `copy` before others change it
+ *   in place, such as the record's database, put back from that copy, or
+ *   removed when `copy` is null because there was none.
  */
 export const handOverStepSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("rename"), from: z.string().min(1), to: z.string().min(1) }),
@@ -35,6 +41,7 @@ export const handOverStepSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("made"), path: z.string().min(1) }),
   z.object({ kind: z.literal("folder"), path: z.string().min(1) }),
+  z.object({ kind: z.literal("kept"), path: z.string().min(1), copy: z.string().nullable() }),
 ]);
 export type HandOverStep = z.infer<typeof handOverStepSchema>;
 
@@ -115,6 +122,28 @@ export class HandOverJournal {
     }
   }
 
+  /**
+   * Copies what `path` holds now to `copy`, a path not there yet, for the
+   * undo to put back whole, before something changes it in place that no
+   * other step notes, such as a database written through SQLite. A file is
+   * cloned where the disk can, so a large one costs little room.
+   */
+  keep(path: string, copy: string): void {
+    if (!existsSync(path)) {
+      this.note({ kind: "kept", path, copy: null });
+      return;
+    }
+    if (existsSync(copy)) throw new Error(`${copy} is already there.`);
+    this.folder(dirname(copy));
+    // Noted before the copy is made: an undo of a copy cut short finds it
+    // part-made, so the step is taken back only once the copy is whole.
+    const partial = `${copy}.partial`;
+    this.note({ kind: "kept", path, copy });
+    if (statSync(path).isDirectory()) cpSync(path, partial, { recursive: true });
+    else copyFileSync(path, partial, constants.COPYFILE_FICLONE);
+    renameSync(partial, copy);
+  }
+
   /** Notes a folder or file about to be made at `path`, which the undo removes whole. */
   made(path: string): void {
     if (existsSync(path)) throw new Error(`${path} is already there.`);
@@ -158,7 +187,16 @@ export function undoHandOver(
           });
         }
       } else if (step.kind === "made") rmSync(step.path, { recursive: true, force: true });
-      else if (existsSync(step.path) && readdirSync(step.path).length === 0) rmdirSync(step.path);
+      else if (step.kind === "kept") {
+        if (step.copy === null) rmSync(step.path, { recursive: true, force: true });
+        // A copy cut short before it was whole changed nothing yet: what is at the path is as it was.
+        else if (existsSync(step.copy)) {
+          rmSync(step.path, { recursive: true, force: true });
+          mkdirSync(dirname(step.path), { recursive: true, mode: 0o700 });
+          if (statSync(step.copy).isDirectory()) cpSync(step.copy, step.path, { recursive: true });
+          else copyFileSync(step.copy, step.path, constants.COPYFILE_FICLONE);
+        }
+      } else if (existsSync(step.path) && readdirSync(step.path).length === 0) rmdirSync(step.path);
     } catch (caught) {
       // i18n-exempt: a line of the work log, not shown
       log(`could not take back a step of the hand-over: ${String(caught)}`);

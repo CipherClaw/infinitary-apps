@@ -377,5 +377,6 @@
   "devicesUpdateSavingUntil": "Si a las {time} sigue habiendo trabajo en curso, se detiene entonces y continúa después de la actualización.",
   "devicesUpdateWaitingFor": "Esperando a que {tasks} termine lo que está ejecutando.",
   "devicesWorkCopyGone": "{device} ya no tenía la copia de Infinitary desde la que empezaba su trabajo, así que ahora su trabajo empieza desde el Infinitary instalado allí.",
+  "devicesWorkJoined": "El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador",
   "devicesWorkSavedByNewer": "Una versión más nueva de Infinitary guardó este trabajo, así que esta versión lo deja como está. Instala aquí esa versión más nueva de Infinitary para continuar."
 }

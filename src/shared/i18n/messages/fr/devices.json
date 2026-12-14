@@ -377,5 +377,6 @@
   "devicesUpdateSavingUntil": "Si du travail tourne encore à {time}, il est alors arrêté et reprend après la mise à jour.",
   "devicesUpdateWaitingFor": "En attente que {tasks} termine ce qui est en cours.",
   "devicesWorkCopyGone": "{device} n’avait plus la copie d’Infinitary à partir de laquelle son travail démarrait, donc son travail démarre maintenant depuis l’Infinitary installé là-bas.",
+  "devicesWorkJoined": "Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur",
   "devicesWorkSavedByNewer": "Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer."
 }

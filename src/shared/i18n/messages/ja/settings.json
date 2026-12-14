@@ -848,6 +848,7 @@
   "settingsDevicesWindowsFirewallWay": "許可するには、管理者として PowerShell でこれを一度実行してください:",
   "settingsDevicesWorkAppPlace": "作業を開始できません。{device} の Infinitary がディスクイメージまたはダウンロードフォルダーから開かれています。そちらでアプリケーションフォルダーに移動し、もう一度開いてください。",
   "settingsDevicesWorkBackgroundOff": "作業を開始できません。{device} の Infinitary はバックグラウンドでの実行を許可されていません。Mac では、そちらの システム設定 › 一般 › ログイン項目 でオンにしてください。",
+  "settingsDevicesWorkJoinFailed": "同じコンピュータの一等航海士にこの作業を統合できなかったため、これまでどおり実行を続けます。一等航海士は次のアップデート後にもう一度試します。",
   "settingsDevicesWorkNewerWork": "作業を開始できません。{device} の作業は新しいバージョンの Infinitary が保存しました。その新しい Infinitary をそこにインストールしてください。",
   "settingsDevicesWorkNoBackground": "作業を開始できません。{device} には Infinitary をバックグラウンドで実行する方法がありません。",
   "settingsDevicesWorkNotReached": "{device} で作業は実行中ですが、このコンピューターに届いていません。",

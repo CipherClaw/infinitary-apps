@@ -848,6 +848,7 @@
   "settingsDevicesWindowsFirewallWay": "Để cho phép chúng kết nối, hãy chạy lệnh này một lần trong PowerShell với quyền quản trị viên:",
   "settingsDevicesWorkAppPlace": "Không thể khởi chạy công việc: Infinitary trên {device} đang mở từ tệp ảnh đĩa hoặc thư mục tải xuống. Hãy chuyển ứng dụng vào Applications ở đó rồi mở lại.",
   "settingsDevicesWorkBackgroundOff": "Không thể khởi chạy công việc: Infinitary trên {device} chưa được phép chạy nền. Trên máy Mac, hãy bật mục này ở đó trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập.",
+  "settingsDevicesWorkJoinFailed": "Không thể nhập công việc của nó vào thuyền phó của bạn trên cùng máy tính, nên nó vẫn tiếp tục chạy như trước. Thuyền phó sẽ thử lại sau lần cập nhật tiếp theo.",
   "settingsDevicesWorkNewerWork": "Không thể khởi chạy công việc: một phiên bản Infinitary mới hơn đã lưu công việc trên {device}. Hãy cài phiên bản Infinitary mới hơn đó ở đó.",
   "settingsDevicesWorkNoBackground": "Không thể khởi chạy công việc: {device} không có cách chạy Infinitary ở chế độ nền.",
   "settingsDevicesWorkNotReached": "Công việc đang chạy trên {device}, nhưng chưa liên lạc được với máy tính này.",

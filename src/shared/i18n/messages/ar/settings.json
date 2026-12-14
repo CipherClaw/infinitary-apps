@@ -923,6 +923,7 @@
   "settingsDevicesWindowsFirewallWay": "للسماح لها بالدخول، شغّل هذا مرة واحدة في PowerShell بصفتك مسؤولًا:",
   "settingsDevicesWorkAppPlace": "لا يمكن أن يبدأ عمله: يُفتح Infinitary على {device} من صورة قرص أو من مجلد التنزيلات. انقله هناك إلى التطبيقات وافتحه من جديد.",
   "settingsDevicesWorkBackgroundOff": "لا يمكن أن يبدأ عمله: غير مسموح لـInfinitary على {device} بالعمل في الخلفية. على حاسوب Mac، فعّله هناك من إعدادات النظام › عام › عناصر تسجيل الدخول.",
+  "settingsDevicesWorkJoinFailed": "تعذّر ضمّ عمله إلى نائب القبطان على الحاسوب نفسه، لذا يستمر في العمل كما كان. يحاول نائب القبطان مجددًا بعد تحديثه التالي.",
   "settingsDevicesWorkNewerWork": "لا يمكن أن يبدأ عمله: حفظ إصدار أحدث من Infinitary عمله على {device}. ثبّت هناك ذلك الإصدار الأحدث من Infinitary.",
   "settingsDevicesWorkNoBackground": "لا يمكن أن يبدأ عمله: لا توجد لدى {device} طريقة لتشغيل Infinitary في الخلفية.",
   "settingsDevicesWorkNotReached": "عمله يعمل على {device}، لكنه لم يصل إلى هذا الحاسوب.",

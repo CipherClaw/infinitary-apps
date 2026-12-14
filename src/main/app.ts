@@ -9,7 +9,12 @@ import { ownComputerName } from "@core/devices/computerName";
 import { homeFinder } from "@core/devices/findHome";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { dueMove, type FolderMove } from "@core/folderMove/due";
-import { startInBackground } from "@core/helper/background";
+import {
+  pauseInBackground,
+  readInstalled,
+  resumeInBackground,
+  startInBackground,
+} from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import { type Core, startCore } from "@core/index";
@@ -999,6 +1004,32 @@ export async function startApp(
         isDev ? settingFrom(process.env, "DNS_SD")?.trim() || undefined : undefined,
       );
       const { serviceManager } = work;
+      // This user's own work service, as an update pauses and resumes it
+      // (`pauseInBackground`), for a first mate that joins its work at its
+      // start (docs/devices.md, "Joining the work already beside it"). None
+      // where its folder is not the first mate's own `work` folder, which is
+      // where a move put it beside the first mate.
+      const ownWorkService = () => {
+        if (!serviceManager || work.place.dataDir !== join(dataDir, "work")) return null;
+        const background = {
+          flavor: work.place.flavor,
+          dataDir: work.place.dataDir,
+          spelling: work.place.folderSpelling,
+          homeDir: homedir(),
+          uid: process.getuid?.() ?? userInfo().uid,
+          ...serviceManager,
+        };
+        return {
+          pause: async () => {
+            const { service } = readInstalled(background.dataDir);
+            if (service) await pauseInBackground(background, service);
+          },
+          resume: async () => {
+            const { service } = readInstalled(background.dataDir);
+            if (service) await resumeInBackground(background, service);
+          },
+        };
+      };
       // Whether the program this window runs was replaced since it started,
       // read where a run follows it (`followInstalledProgram`).
       const programPath =
@@ -1135,6 +1166,12 @@ export async function startApp(
               : {}),
             computerLanguage: systemLanguage,
             ...(hooks?.onHomeMoved ? { onHomeMoved: hooks.onHomeMoved } : {}),
+            joinWork: {
+              version: app.getVersion(),
+              service: ownWorkService(),
+              // i18n-exempt: a line of the app's own log, never shown
+              log: (line) => console.warn(`[devices] ${line}`),
+            },
           });
           // A development run may hold its started core back from the startup that disposes it
           // while a file it names is there, so a journey stops it after its saved data was

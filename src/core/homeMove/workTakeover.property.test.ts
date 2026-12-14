@@ -1,24 +1,28 @@
-import { createHash } from "node:crypto";
 import {
   cpSync,
   existsSync,
-  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
-  readlinkSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { join, relative } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { CLAUDE, CODEX, handOver, MOVE, world } from "../../../tests/helpers/workTakeoverWorld";
+import {
+  CLAUDE,
+  CODEX,
+  handOver,
+  listing,
+  MOVE,
+  world,
+} from "../../../tests/helpers/workTakeoverWorld";
 import { madeSinceOf } from "./handOver";
 import { HandOverJournal, handOverStepSchema, undoHandOver } from "./handOverJournal";
 import { handOverAccounts, handOverForges, REGISTRY_FILE } from "./handOverSignIns";
-import { MOVED_AWAY_DIR, RECORD_ROOTS, removePlaced, restoreAside, setAsideRecord } from "./record";
+import { RECORD_ROOTS, removePlaced, restoreAside, setAsideRecord } from "./record";
 
 /**
  * INF-13042 (INF-13035's approved plan, part 1). Two rules checked across
@@ -59,37 +63,6 @@ function random(seed: number) {
 
 const pick = <T>(next: () => number, items: readonly T[]): T =>
   items[Math.floor(next() * items.length)] as T;
-
-/**
- * Every file, link and folder under `root`, with what each holds and its
- * mode, leaving out git's object stores, where a hand-over only ever adds
- * unreachable objects that git's own cleanup removes, and an empty
- * `moved-away` folder, which the arrive's set-aside makes and its undo
- * leaves, hand-over or not.
- */
-function listing(root: string): string[] {
-  const lines: string[] = [];
-  const walk = (dir: string) => {
-    for (const name of readdirSync(dir).sort()) {
-      const path = join(dir, name);
-      if (path.endsWith(`${sep}.git${sep}objects`)) continue;
-      if (name === MOVED_AWAY_DIR && readdirSync(path).length === 0) continue;
-      const info = lstatSync(path);
-      const at = relative(root, path);
-      const mode = (info.mode & 0o777).toString(8);
-      if (info.isSymbolicLink()) lines.push(`${at} link ${readlinkSync(path)}`);
-      else if (info.isDirectory()) {
-        lines.push(`${at}/ ${mode}`);
-        walk(path);
-      } else
-        lines.push(
-          `${at} ${mode} ${createHash("sha256").update(readFileSync(path)).digest("hex")}`,
-        );
-    }
-  };
-  walk(root);
-  return lines;
-}
 
 /**
  * The arrive as the hand-over finds it: the first mate's own record set

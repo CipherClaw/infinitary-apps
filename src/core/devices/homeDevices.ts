@@ -38,7 +38,7 @@ import type { CoreEventSink } from "../events";
 import type { StepRunner } from "../freeze/passSteps";
 import { appLauncher } from "../helper/launcher";
 import { bootedAt } from "../helper/lock";
-import { homeWorkId } from "../helper/movedHomeWork";
+import { joinFailedBeside } from "../homeMove/joinHere";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -812,7 +812,11 @@ export async function startHomeDevices(options: {
       // Your devices, and Remove for a computer that runs work (docs/devices.md).
       const list = new Computers({
         pairing: devices,
-        homeWorkId: homeWorkId(paths.userData, (id) => devices.keyPinOf(id)),
+        // Written only at the start, before the record opens (`joinWorkHere`), so read once.
+        joinFailedId: (
+          (failed) => () =>
+            failed
+        )(joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id))),
         work: workDevices,
         tasks,
         repos,

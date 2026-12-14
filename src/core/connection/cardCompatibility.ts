@@ -71,8 +71,8 @@ export const DEVICE_ADDS_BY_ADDRESS = contractChange("device-adds-by-address");
 export const COMPUTER_UPDATING = contractChange("computer-updating");
 /** A computer the home follows the restart of reads restarting (`computer-restarting.md`). */
 export const COMPUTER_RESTARTING = contractChange("computer-restarting");
-/** Only views listing this change can read `homeWork` on the strict device list. */
-export const HOME_MOVE_WORK = contractChange("home-move-work");
+/** Only views listing this change can read `joinFailed` on the strict device list (`work-joins-home.md`). */
+export const WORK_JOINS_HOME = contractChange("work-joins-home");
 /** A device's own name beside the name the person chose for it (`device-saved-names.md`). */
 export const DEVICE_SAVED_NAMES = contractChange("device-saved-names");
 /** Built-in Tailscale device support (`computer-tailnet.md`). */
@@ -137,7 +137,7 @@ const DEVICE_FIELDS = [
   "packageLineUbuntu",
   "updateLetGo",
   "ownName",
-  "homeWork",
+  "joinFailed",
   "tailscaleCaller",
   "abilities",
   "phoneTailscale",

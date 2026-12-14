@@ -1023,6 +1023,16 @@ describe("Settings -> Devices", () => {
     expect(followed).not.toContain("out of reach");
   });
 
+  // INF-13043: a work service whose join into the first mate beside it was taken back keeps running,
+  // and its row says so; a row of a service that joined, or never tried, says nothing.
+  it("says on a computer's row when its work could not join the first mate beside it", () => {
+    const html = render({ devices: [{ ...BUILDER, joinFailed: true }] });
+    expect(html).toMatch(
+      /data-notice="join-failed"[^>]*><span[^>]*>Its work could not join your first mate on the same computer, so it keeps running as before\. Your first mate tries again after its next update\.<\/span>/,
+    );
+    expect(render({ devices: [BUILDER] })).not.toContain('data-notice="join-failed"');
+  });
+
   it("says when a computer in reach has another version of Firstmate, and offers Update", () => {
     const older: DeviceView = {
       ...BUILDER,

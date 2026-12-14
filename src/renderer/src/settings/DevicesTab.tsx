@@ -92,7 +92,7 @@ import {
   useSetups,
 } from "./devicesState";
 import type { DevicePanelMake } from "./devicesWords";
-import { thisFacts, useOtherDevices, useOwnComputerNames } from "./ownComputerNames";
+import { thisFacts, useOwnComputerNames } from "./ownComputerNames";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 import { useManagedPolicyRead } from "./useManagedPolicy";
 
@@ -1314,7 +1314,7 @@ export function DevicesTabView(
     homePlace: fromAView ? here(HERE.this) : m.placeThisComputer(),
   };
   const { addresses, busy, problem } = props;
-  const devices = useOtherDevices(props.devices);
+  const devices = props.devices;
   const firewall = homeFirewallOf(addresses);
   const homeMove = useHomeMove(devices);
   const reveal = usePanelReveal(props);
