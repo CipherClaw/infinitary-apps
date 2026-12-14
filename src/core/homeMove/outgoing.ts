@@ -1,14 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import {
-  closeSync,
-  constants,
-  existsSync,
-  mkdirSync,
-  openSync,
-  readFileSync,
-  rmSync,
-  writeSync,
-} from "node:fs";
+import { closeSync, constants, mkdirSync, openSync, rmSync, writeSync } from "node:fs";
 import { copyFile, open, readFile, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
@@ -18,7 +9,6 @@ import {
   FILES_PER_ORDER,
   HOME_ABANDON_ORDER,
   HOME_ARRIVE_ORDER,
-  HOME_ARRIVE_STEPS_ORDER,
   HOME_HOLDS_ORDER,
   HOME_LOCK_ORDER,
   HOME_MOVE_CHANGE,
@@ -43,15 +33,15 @@ import {
   type RecordFile,
 } from "@shared/homeMove";
 import Database from "better-sqlite3";
-import { z } from "zod";
 import { DeviceOutOfReachError } from "../connection/connection";
-import { writePrivate } from "../devices/identity";
 import { isHalfKey, isLockKey } from "../standby/sealedSecrets";
 import { git } from "../workspace/git";
+import { ARRIVE_STEPS_ASK_MS, askArriveSteps } from "./arriveSteps";
 import { type DialFound, devicesDialAt, devicesLines } from "./devicesReach";
 import { MoveSizes } from "./moveSizes";
 import { readRemotes } from "./outgoingProjectReads";
 import { Inflight, type ListedFile, MoveList, PACK_BYTES, packBytes, sha256Of } from "./packs";
+import { type PendingMove, readPendingMove, writePendingMove } from "./pendingMove";
 import { programsMissing } from "./programs";
 import {
   answeredFirst,
@@ -102,41 +92,6 @@ export type MoveSpaceLine = "space" | "space-here";
 /** What the destination answers once the first mate is in place there. */
 type Arrived = { addresses: string[] };
 
-/** The move's mark, written before the commit and kept until the destination answered it. */
-const PENDING_FILE = "pending.json";
-
-const pendingMoveSchema = z.object({
-  version: z.literal(1),
-  move: z.string(),
-  to: z.string(),
-  name: z.string(),
-  homeNumber: z.number().int().min(2),
-  manifestSha256: z.string(),
-  movedHome: z.object({ deviceId: z.string(), key: z.string(), cert: z.string() }),
-  /** The destination's addresses that answered its reach check before the stop, which go first. */
-  reached: z.array(z.string()).optional(),
-});
-type PendingMove = z.infer<typeof pendingMoveSchema>;
-
-function writePendingMove(stagingDir: string, pending: PendingMove): void {
-  writePrivate(join(stagingDir, PENDING_FILE), `${JSON.stringify(pending)}\n`);
-}
-
-/**
- * The move a home stopped for and sent, whose destination has not answered
- * yet, or null. A mark that cannot be read is still a mark: the home keeps
- * its first mate stopped rather than risk running beside the new one.
- */
-export function readPendingMove(stagingDir: string): PendingMove | null {
-  const file = join(stagingDir, PENDING_FILE);
-  if (!existsSync(file)) return null;
-  return pendingMoveSchema.parse(JSON.parse(readFileSync(file, "utf8")));
-}
-
-export function movePending(stagingDir: string): boolean {
-  return existsSync(join(stagingDir, PENDING_FILE));
-}
-
 /** How long the old home waits before asking a destination out of reach again, after the stop. */
 const ASK_AGAIN_MS = 2_000;
 
@@ -146,9 +101,6 @@ const ASK_AGAIN_MS = 2_000;
  * that computer to restart and answer, as an update or a crash would.
  */
 export const START_HERE_OFFER_MS = 3 * 60_000;
-
-/** How often the old home asks the destination how far its arrive went while it waits for the arrive's answer. */
-export const ARRIVE_STEPS_ASK_MS = 3_000;
 
 /** What the old home's side of a move needs from the core. */
 export type OutgoingHost = {
@@ -1195,36 +1147,23 @@ export class OutgoingHomeMove {
   }
 
   /**
-   * Asks the destination every `ARRIVE_STEPS_ASK_MS` how far its arrive
-   * went, for the start row, until the answer it returns stops it. A
+   * Asks the destination how far its arrive went, for the start row. A
    * destination without `home-move-arrive-steps` is never asked, and its
    * start shows only its time so far.
    */
   private askArriveSteps(running: Running): () => void {
     if (this.host.speaksArriveSteps?.(running.to) !== true) return () => {};
-    const every = this.host.arriveStepsAskMs ?? ARRIVE_STEPS_ASK_MS;
-    let stopped = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const ask = async () => {
-      try {
-        const answer = homeMoveOrders[HOME_ARRIVE_STEPS_ORDER].response.parse(
-          await this.host.ask(running.to, HOME_ARRIVE_STEPS_ORDER, [{ move: running.move }]),
-        );
-        if (answer && !stopped && this.running === running) {
-          running.steps.arriving(answer);
-          this.sayAgain(running);
-        }
-      } catch {
-        // The ask only reads: one unanswered, refused or out of reach leaves
-        // the start row as the last answer said, and the move decides nothing on it.
-      }
-      if (!stopped) timer = setTimeout(ask, every);
-    };
-    timer = setTimeout(ask, every);
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-    };
+    const ask = (channel: string, args: unknown) => this.host.ask(running.to, channel, args);
+    return askArriveSteps(
+      ask,
+      running.move,
+      this.host.arriveStepsAskMs ?? ARRIVE_STEPS_ASK_MS,
+      (answer) => {
+        if (this.running !== running) return;
+        running.steps.arriving(answer);
+        this.sayAgain(running);
+      },
+    );
   }
 
   /** The running move's last push again, with where its steps stand now. */

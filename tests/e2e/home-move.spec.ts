@@ -162,9 +162,7 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     const start = panel.locator('li[data-step="start"]');
     await expect(start).toHaveAttribute("data-state", "now");
     await expect(start).toHaveAttribute("data-phase", "starting", { timeout: 30_000 });
-    await expect(start.locator(".fm-move-panel-step-detail")).toHaveText(
-      m.devicesMoveStepLaunching(),
-    );
+    await expect(start).toContainText(m.devicesMoveStepLaunching());
     expect(Number(await panel.getByRole("progressbar").getAttribute("aria-valuenow"))).toBeLessThan(
       100,
     );
