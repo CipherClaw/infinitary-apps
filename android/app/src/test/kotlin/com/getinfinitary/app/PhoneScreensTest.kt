@@ -57,6 +57,7 @@ import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
 import com.getinfinitary.kit.whole
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -133,8 +134,9 @@ class PhoneScreensTest {
         now: () -> Long = { System.nanoTime() / 1_000_000 },
         scene: ((PhoneSession) -> CrewSceneHost)? = null,
         changes: List<String> = emptyList(),
+        decoding: CoroutineDispatcher = Dispatchers.Default,
     ): PhoneSession {
-        val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now)
+        val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
         // Home is on screen first: the test's main looper runs the session only while Compose has content to idle.
         compose.setContent {
@@ -827,7 +829,10 @@ class PhoneScreensTest {
         val shown = projectFocus["kept"].list.single { it["focus"].text == null }["lines"].list.map { it.text!! }
         val computer = StandInComputer(mapOf(PhoneRequest.`board`.raw to projectFocus["board"]!!, PhoneContract.feed to projectFocus["lines"]!!))
         var clock = 0L
-        val session = inReach(computer, now = { clock })
+        // Frames decode on the main looper, so waitForIdle hears every frame the stand-in sent before the clock moves.
+        // A frame still decoding on another thread would be heard after the move, at the new time, and restart the
+        // 20 s patience on the looper's clock, which `until` moves only 50 ms a step.
+        val session = inReach(computer, now = { clock }, decoding = Dispatchers.Main)
         compose.onNodeWithTag("tab-activity").performClick()
         compose.waitForIdle()
         computer.cancel(1001)
