@@ -9,7 +9,7 @@
       "picture": {
         "dark": "collapsed-task-counts-whole-tree-dark.webp",
         "light": "collapsed-task-counts-whole-tree-light.webp",
-        "alt": "A collapsed task in Tasks reading 4/8, its bar showing four finished segments and four open ones, including the open work under a finished plan."
+        "alt": "A collapsed task in Tasks reading 4/8, its bar showing four finished segments, then outlined open ones and one orange segment for a build working under the task's finished plan."
       },
       "docsSite": ["tasks-and-crewmates"],
       "provenance": { "origin": "change" }
