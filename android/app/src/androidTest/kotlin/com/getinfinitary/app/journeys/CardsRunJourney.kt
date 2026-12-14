@@ -100,13 +100,18 @@ class CardsRunJourney : Journey() {
     }
 
     /** The radio buttons in the body's reading order, three to a row, each row read where the card shows it whole. */
-    private fun rows(): List<Row> = (0 until radios().size step order.size).map { start ->
-        val row = { nodes: List<CardNode> -> nodes.filter { it.className == "RadioButton" }.drop(start).take(order.size) }
-        reveal { row(CardNodes.read(instrumentation)).map { it.bounds }.reduceOrNull { all, one -> Rect(all).apply { union(one) } } }
-        val shot = CardNodes.screen(instrumentation)
-        val nodes = CardNodes.read(instrumentation)
-        val shown = row(nodes)
-        Row(shown.map { line(it, nodes) }, shown.filter { CardNodes.picked(it, shot) }.map { line(it, nodes) })
+    private fun rows(): List<Row> {
+        // A body scrolled wholly out of the card's view names no nodes at all, so the rows are counted only once the card
+        // shows its first choice: a short card scrolled down to its reply field leaves the whole body above its top.
+        reveal { radios().firstOrNull()?.bounds }
+        return (0 until radios().size step order.size).map { start ->
+            val row = { nodes: List<CardNode> -> nodes.filter { it.className == "RadioButton" }.drop(start).take(order.size) }
+            reveal { row(CardNodes.read(instrumentation)).map { it.bounds }.reduceOrNull { all, one -> Rect(all).apply { union(one) } } }
+            val shot = CardNodes.screen(instrumentation)
+            val nodes = CardNodes.read(instrumentation)
+            val shown = row(nodes)
+            Row(shown.map { line(it, nodes) }, shown.filter { CardNodes.picked(it, shot) }.map { line(it, nodes) })
+        }
     }
 
     /**
