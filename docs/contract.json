@@ -149756,6 +149756,9 @@
                                     }
                                   }
                                 },
+                                "serverReason": {
+                                  "type": "string"
+                                },
                                 "bypassWithheld": {
                                   "type": "boolean",
                                   "const": true
@@ -152073,6 +152076,9 @@
                                           "type": "string"
                                         }
                                       }
+                                    },
+                                    "serverReason": {
+                                      "type": "string"
                                     },
                                     "bypassWithheld": {
                                       "type": "boolean",
@@ -156789,6 +156795,9 @@
                     "type": "string"
                   }
                 }
+              },
+              "serverReason": {
+                "type": "string"
               },
               "bypassWithheld": {
                 "type": "boolean",
