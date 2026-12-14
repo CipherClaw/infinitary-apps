@@ -118,6 +118,22 @@ class PhoneCard private constructor(val value: JsonObject) {
     /** The task whose activity says whether its author works: none for the first mate's own card (INF-2714). */
     val workTaskId: String? get() = if (isFirstmateOwn) null else taskId ?: reviewTaskId
 
+    /**
+     * The lines the card's back shows, as the iPhone's `messages`: a past card's own, or else the computer's [thread]. A card
+     * its author ended carries the computer's app line among them by when it ended (INF-3071), so a line written after it,
+     * naming the work a reply started, reads under it.
+     */
+    fun messages(thread: JsonElement?): List<JsonElement> {
+        if (isPast) return value["messages"].list
+        val lines = thread["messages"].list
+        val ended = value["ended"]
+        val line = ended["line"].text ?: return lines
+        val at = ended["at"].numeric ?: Double.POSITIVE_INFINITY
+        val split = lines.indexOfFirst { (it["at"].numeric ?: 0.0) > at }.takeIf { it >= 0 } ?: lines.size
+        val app = PhoneJson.obj("who" to JsonPrimitive("host"), "text" to JsonPrimitive(line), "at" to ended["at"])
+        return lines.take(split) + app + lines.drop(split)
+    }
+
     override fun equals(other: Any?): Boolean = other is PhoneCard && other.value == value
     override fun hashCode(): Int = value.hashCode()
 

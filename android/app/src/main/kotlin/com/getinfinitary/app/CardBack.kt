@@ -5,6 +5,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
@@ -60,6 +60,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSentFile
 import com.getinfinitary.kit.PhoneSentLine
@@ -67,6 +68,7 @@ import com.getinfinitary.kit.PhoneSentPictures
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
+import com.getinfinitary.kit.numeric
 import com.getinfinitary.kit.text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
@@ -279,6 +281,15 @@ private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, w
                 if (target != value) try { scroll.scrollTo(target) } catch (_: CancellationException) { ensureActive() }
             }
     }
+    // The reader's own drag, which a move of the place's asking never starts, tells their scroll from the thread's own.
+    LaunchedEffect(scroll) {
+        scroll.interactionSource.interactions.collect {
+            when (it) {
+                is DragInteraction.Start -> place.drag(true)
+                is DragInteraction.Stop, is DragInteraction.Cancel -> place.drag(false)
+            }
+        }
+    }
     Box(Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(scroll).testTag("card-thread")
@@ -328,25 +339,33 @@ private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, w
     }
 }
 
-/** One line of the thread: the person's words at the trailing side, marked Sending until the computer's thread carries them. */
+/**
+ * One line of the thread, as the iPhone's `PhoneThreadMessage`: who wrote it in their color and when, then the words, the
+ * app's own in the quiet color, and what the person sent drawn apart. A reply the computer has not carried yet is marked
+ * Sending where its time will be (INF-2553).
+ */
 @Composable
 private fun ThreadLine(session: PhoneSession, message: JsonElement) {
     val palette = LocalPalette.current
-    val mine = message["who"].text == "captain"
     if (message["text"].text == null) return
+    val who = message["who"].text ?: "host"
     // A captain's line shows their own words, with what they sent drawn apart (`sent-pictures`, `sent-files`).
-    val sent = if (mine) PhoneSentPictures.of(message["sent"]) else null
-    val files = if (mine) PhoneSentFile.list(message["files"]) else emptyList()
+    val sent = if (who == "captain") PhoneSentPictures.of(message["sent"]) else null
+    val files = if (who == "captain") PhoneSentFile.list(message["files"]) else emptyList()
     val text = PhoneSentLine.words(message)
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (text.isNotEmpty() || (sent == null && files.isEmpty())) Text(
-            text, style = PhoneFonts.callout, color = palette.text,
-            modifier = Modifier.widthIn(max = 420.dp)
-                .background(if (mine) palette.accentDim else palette.panel, RoundedCornerShape(PhoneTheme.controlRadius))
-                .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2),
-        )
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+            Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
+            if (message["sending"].flag) {
+                Text(PhoneMessages.`phoneCommonSendingEllipsis`(), style = PhoneFonts.micro, color = palette.muted,
+                    modifier = Modifier.alignByBaseline().testTag("thread-sending"))
+            } else message["at"].numeric?.let {
+                Text(PhoneFormats.time(it), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.alignByBaseline())
+            }
+        }
+        if (text.isNotEmpty() || (sent == null && files.isEmpty())) {
+            Text(text, style = PhoneFonts.callout, color = if (who == "host") palette.secondary else palette.text)
+        }
         SentRows(session, sent, files)
-        if (message["sending"].flag) Text(PhoneMessages.`phoneCommonSending`(), style = PhoneFonts.micro, color = palette.muted)
     }
 }

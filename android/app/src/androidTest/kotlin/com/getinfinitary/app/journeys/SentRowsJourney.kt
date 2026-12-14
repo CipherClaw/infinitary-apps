@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -119,7 +120,7 @@ class SentRowsJourney : TalkJourney() {
         picture("4-thread-rows")
 
         // The viewer opens on the picture pressed, the second here.
-        reveal(tile(south), "the south picture").click()
+        pressBesideTheJump(tile(south), "the south picture")
         viewerShows(south)
         requireWords(By.res("picture-position"), "2 of 2", "The viewer opens on the pressed picture")
         viewerDone()
@@ -127,7 +128,7 @@ class SentRowsJourney : TalkJourney() {
         // The second picture's copy goes, and the first's full read fails, after the row read both small.
         home("sent-gone", body = read("card-message", 2))
         val before = gate("card-message", 1, "fail")
-        reveal(tile(north), "the north picture").click()
+        pressBesideTheJump(tile(north), "the north picture")
         viewerShows(north)
         home("sent-reads", body = read("card-message", 1, atLeast = before + 1))
         picture("5-full-read-failed-keeps-the-small-copy")
@@ -142,6 +143,22 @@ class SentRowsJourney : TalkJourney() {
         requireThat(requireVisible(tile(north), "the north picture").isEnabled, "The picture whose full read failed keeps its small copy in the row")
         picture("7-row-draws-the-copy-gone")
         gate("card-message", 1, "release")
+    }
+
+    /**
+     * Presses a sent picture in the card's thread where the jump down leaves it uncovered. The thread's lines start at its
+     * leading side, as the iPhone's do, so on a small screen a picture near the thread's foot can lie under the jump, and a
+     * press there would take the reader to the foot instead; the thread is read down beside the jump until the picture
+     * stands clear of it, or until the foot is reached and the jump goes.
+     */
+    private fun pressBesideTheJump(selector: BySelector, why: String) {
+        requireSoon("$why stands clear of the jump down") {
+            val picture = reveal(selector, why).visibleBounds
+            val jump = device.findObject(By.res("thread-jump"))?.visibleBounds
+            if (jump == null || !Rect.intersects(picture, jump)) true
+            else { besideTheJump()?.scroll(Direction.DOWN, 0.3f); device.waitForIdle(); false }
+        }
+        reveal(selector, why).click()
     }
 
     /**

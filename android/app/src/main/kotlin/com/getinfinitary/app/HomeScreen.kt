@@ -83,6 +83,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.platform.LocalContext
@@ -96,6 +97,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -570,18 +572,17 @@ private fun CardPage(
     // starts from its own offer.
     var bringTicked by remember(card.id) { mutableStateOf<Pair<String, Set<String>>?>(null) }
     val ticks = bring?.let { b -> bringTicked?.takeIf { it.first == b.pass }?.second ?: b.ticked }.orEmpty()
-    // The reply to a crewmate's ask is typed only after Chat, never in a plain field beside the masked one.
-    var chatting by remember(card.id) { mutableStateOf(false) }
-    val chatFocus = remember { FocusRequester() }
-    val backFocus = remember { FocusRequester() }
     var problem by remember(card.id) { mutableStateOf<String?>(null) }
     // INF-1919, the card's two sides: its face, and its thread on the back, which the face's latest line turns to.
     var turned by rememberSaveable { mutableStateOf(false) }
     // How many lines the back had shown, so the face counts the others' lines since; and the face's offer as it turned.
     var readCount by rememberSaveable { mutableStateOf<Int?>(null) }
     var faceOffer by rememberSaveable { mutableStateOf<String?>(null) }
-    val messages = if (card.isPast) card.value["messages"].list else threads[card.id]["messages"].list
-    val showsBack = turned && messages.isNotEmpty()
+    val messages = card.messages(threads[card.id])
+    // A live ask to keep a secret has a back from the start: its face holds no plain field beside the masked ones, so its
+    // reply is typed on the back, which Chat turns to.
+    val hasBack = messages.isNotEmpty() || ask != null
+    val showsBack = turned && hasBack
     // A step from the back turns the card to its face, where the question is, as the iPhone's `stepQuestion` does.
     fun stepQuestion(step: Int, unpicked: Boolean, keyboard: Boolean) {
         if (showsBack) turned = false
@@ -609,7 +610,26 @@ private fun CardPage(
     val firstmateBusy by session.firstmateBusy.collectAsState()
     val working = card.working(firstmateBusy, card.workTaskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.activity })
     val focusManager = LocalFocusManager.current
-    CardTurnKeys.Register(shown && messages.isNotEmpty()) { turned = !showsBack }
+    val inputMode = LocalInputModeManager.current
+    // Each side's reply field, and the side whose field takes the caret once it is drawn (true for the back).
+    val faceReply = remember { FocusRequester() }
+    val backReply = remember { FocusRequester() }
+    val focused = remember { CardSidesFocus() }
+    var focusTo by remember(card.id) { mutableStateOf<Boolean?>(null) }
+
+    /**
+     * Turns the card to its [back] or its face, as the iPhone's `turnOver`: a caret in the field of the side turning away
+     * goes on to the other side's field, and so does a keyboard's focus anywhere on that side, which would otherwise go with
+     * the side. A touch elsewhere leaves the keyboard down. An ask's face has no plain field, so its keyboard goes down.
+     */
+    fun turnOver(back: Boolean) {
+        if (back == showsBack) return
+        val from = if (back) focused.face else focused.back
+        val carries = from.field || (from.any && inputMode.inputMode == InputMode.Keyboard)
+        if (carries && !back && ask != null) { focusTo = null; focusManager.clearFocus() } else if (carries) focusTo = back
+        turned = back
+    }
+    CardTurnKeys.Register(shown && hasBack) { turnOver(!showsBack) }
 
     val keyboardUp = WindowInsets.isImeVisible
     var replyFocused by remember { mutableStateOf(false) }
@@ -634,7 +654,7 @@ private fun CardPage(
     LaunchedEffect(Unit) {
         if (!replyResumes) return@LaunchedEffect
         snapshotFlow { front }.first { it }
-        if (runCatching { chatFocus.requestFocus() }.isFailure) return@LaunchedEffect
+        if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
         snapshotFlow { window.isWindowFocused }.first { it }
         withFrameNanos {}
         softKeyboard?.show()
@@ -844,9 +864,10 @@ private fun CardPage(
         drafts.type(card.id, "")
         letGo(held)
         photoProblem = null
-        // INF-1919: a send from either side shows its line on the back, the first included, with the keyboard down. A
-        // secret ask's reply stays by its masked fields, where Chat opened it.
-        if (ask == null) { turned = true; focusManager.clearFocus() }
+        // INF-1919: a send from either side shows its line on the back, the first included, with the keyboard down.
+        turned = true
+        focusTo = null
+        focusManager.clearFocus()
         session.launch {
             runCatching {
                 session.change(
@@ -927,8 +948,9 @@ private fun CardPage(
             CardChoices(
                 card, reading, enabled = enabled && !carry.holds, onChoose = ::choose, onNoteDone = ::noteDone,
                 waiting = if (bring != null && ticks.isEmpty()) card.actions.filter(PhoneSecretBring::isBring).mapNotNull { it["id"].text }.toSet() else emptySet(),
-                leading = if (!back && ask != null && !chatting) {
-                    { PhoneButton(PhoneCardWords.chat, enabled = refusal == null, tag = "card-chat") { chatting = true } }
+                // Chat turns an ask to its back with the caret in the back's field, as Chat opens the Mac's thread.
+                leading = if (!back && ask != null) {
+                    { PhoneButton(PhoneCardWords.chat, enabled = refusal == null, tag = "card-chat") { focusTo = true; turned = true } }
                 } else null,
                 onStep = if (drawsBody) { step, unpicked -> stepQuestion(step, unpicked, keyboard = false) } else null,
                 omitted = { back && ((ask != null && PhoneSecretAsk.isKeep(it)) || (bring != null && PhoneSecretBring.isBring(it))) },
@@ -958,6 +980,7 @@ private fun CardPage(
                 .then(if (faceUp) Modifier else Modifier.clearAndSetSemantics {})
                 .then(surface)
                 .dragPutsKeyboardDown(keyboardNow, keyboardDown)
+                .onFocusChanged { focused.face.any = it.hasFocus }
                 .verticalScroll(scroll).testTag("card-${card.id}").onPlaced { content[0] = it },
         ) {
             Box(Modifier.fillMaxWidth().height(PhoneTheme.cardEdgeHeight(dark)).background(PhoneTheme.cardEdge(dark)))
@@ -1063,7 +1086,7 @@ private fun CardPage(
                 if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
                 // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
                 PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
-                if (messages.isNotEmpty()) ThreadCue(messages, working, unread) { turned = true }
+                if (messages.isNotEmpty()) ThreadCue(messages, working, unread) { turnOver(true) }
                 ask?.let { SecretAskFields(it, secretValues, enabled, onValue = { field, value -> secretValues = secretValues + (field to value) }, onKeep = { keepSecrets(it) }) }
                 bring?.let { b ->
                     BringRows(b, ticks, bringNote(secrets, card, computer), enabled) { row ->
@@ -1076,26 +1099,33 @@ private fun CardPage(
                     Text(it, style = PhoneFonts.callout, color = palette.warning,
                         modifier = Modifier.padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2).testTag("card-error"))
                 }
-                if (!card.isPast && (ask == null || chatting)) {
-                    Field(focus = chatFocus, onFocus = { replyFocused = it }, onPlaced = { placed -> placedIn(placed)?.let { replyAt = it } }, room = replyRoom)
-                    if (ask != null) LaunchedEffect(Unit) { chatFocus.requestFocus() }
+                // On an ask to keep a secret no plain field sits beside the masked ones: its reply is on the back.
+                if (!card.isPast && ask == null) {
+                    Field(focus = faceReply, onFocus = { focused.face.field = it; replyFocused = it }, onPlaced = { placed -> placedIn(placed)?.let { replyAt = it } }, room = replyRoom)
+                    if (focusTo == false) LaunchedEffect(Unit) { faceReply.requestFocus(); focusTo = null }
                 }
             }
             Spacer(Modifier.height(PhoneTheme.space3 + if (runsFurther) PhoneTheme.space4 else 0.dp))
         }
         if (showsBack || angle > 0f) CardBack(
             session, card.title, messages, working, updated, asideEnabled = refusal == null || card.isPast,
-            onReturn = { turned = false }, onAside = ::putAside,
+            onReturn = { turnOver(false) }, onAside = ::putAside,
             modifier = Modifier.fillMaxSize().zIndex(if (faceUp) 0f else 1f)
                 .graphicsLayer { rotationY = angle - 180f; alpha = if (angle >= 90f) 1f else 0f; cameraDistance = 12f * density }
                 .then(if (faceUp) Modifier.clearAndSetSemantics {} else Modifier)
-                .then(surface),
+                .then(surface)
+                .onFocusChanged { focused.back.any = it.hasFocus },
         ) {
             problem?.let {
                 Text(it, style = PhoneFonts.callout, color = palette.warning,
                     modifier = Modifier.padding(horizontal = PhoneTheme.space4).testTag("card-error"))
             }
-            if (!card.isPast) Field(focus = backFocus, onFocus = {}, onPlaced = {}, room = Dp.Infinity)
+            if (!card.isPast) {
+                Field(focus = backReply, onFocus = { focused.back.field = it }, onPlaced = {}, room = Dp.Infinity)
+                if (focusTo == true) LaunchedEffect(Unit) { backReply.requestFocus(); focusTo = null }
+            }
+            // The back leaves whole once the face has turned in, its own focus listener with it.
+            DisposableEffect(Unit) { onDispose { focused.back.any = false } }
             Choices(back = true)
         }
     }
@@ -1174,6 +1204,19 @@ internal fun CardChoices(
             ) { onChoose(action) }
         }
     }
+}
+
+/**
+ * Where focus is on each side of a card, read when the card turns: in the side's reply field, or anywhere on it. Layout
+ * state, never drawn from.
+ */
+private class CardSidesFocus {
+    class Side {
+        var field = false
+        var any = false
+    }
+    val face = Side()
+    val back = Side()
 }
 
 /**

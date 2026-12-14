@@ -18,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -164,6 +165,8 @@ internal fun CardField(
     val open = refusal == null
     var focused by remember { mutableStateOf(false) }
     val hides = focused && WindowInsets.isImeVisible
+    // A field that leaves with its side tells no focus change of its own.
+    DisposableEffect(Unit) { onDispose { onFocus(false) } }
     Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3)) {
         if (photos.isNotEmpty()) {
             PhotoChips(photos, "reply-photo-chip", onRemovePhoto)
@@ -175,7 +178,7 @@ internal fun CardField(
                 words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
                 leading = if (onAddPhotos != null) 44.dp else 0.dp, trailing = if (hides) 92.dp else 48.dp,
                 modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)
-                    .onFocusChanged { focused = it.isFocused; onFocus(it.isFocused) },
+                    .onFocusChanged { focused = it.isFocused; onFocus(it.hasFocus) },
             )
             if (onAddPhotos != null) IconButton(
                 onClick = onAddPhotos, enabled = open && addsPhotos,
