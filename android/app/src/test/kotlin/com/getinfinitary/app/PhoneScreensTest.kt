@@ -20,6 +20,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -78,6 +79,7 @@ import org.junit.Rule
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.app.scene.CrewStage
 import com.getinfinitary.app.scene.SceneLevel
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -135,16 +137,18 @@ class PhoneScreensTest {
         scene: ((PhoneSession) -> CrewSceneHost)? = null,
         changes: List<String> = emptyList(),
         decoding: CoroutineDispatcher = Dispatchers.Default,
+        restoration: StateRestorationTester? = null,
     ): PhoneSession {
         val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
-        // Home is on screen first: the test's main looper runs the session only while Compose has content to idle.
-        compose.setContent {
+        val content = @Composable {
             PhoneLook(dark = dark, appearance = appearance) {
                 val home = PhoneHome(context, scope, "1.0.0")
                 if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
             }
         }
+        // Home is on screen first: the test's main looper runs the session only while Compose has content to idle.
+        if (restoration == null) compose.setContent(content) else restoration.setContent(content)
         session.start()
         until { computer.sent.isNotEmpty() }
         computer.welcome(seq = 0, catchUp = "reload", changes = changes)
@@ -1060,6 +1064,69 @@ class PhoneScreensTest {
         compose.onNodeWithTag("last-turn-you", useUnmergedTree = true).performTouchInput { longClick() }
         compose.waitForIdle()
         compose.onNodeWithTag("last-turn-menu-edit").assertDoesNotExist()
+    }
+
+    /**
+     * INF-11874, as on the iPhone: a closed card the computer opens again stands alone on Home, read-only, with its Past
+     * mark, how it ended and the words its choice carried, and a message sent beside it names it as `pastCardId`. Hide
+     * gives the stage back, and the next message names no card.
+     */
+    @Test fun aClosedCardOpenedAgainStandsAloneOnHomeAsAPastCard() {
+        val chart = StandInComputer.home.list.first { it["id"].text == "c-chart" }.jsonObject
+        // The computer's past card (`pastCardSchema` in src/shared/cards.ts): the fixture's card as it closed, which has no
+        // offer any more, with how it ended, the answers its choice sent and its thread.
+        val past = JsonObject(chart - setOf("lifecycleId", "offerId", "currentUpdateId") + mapOf(
+            "meta" to JsonPrimitive("firstmate"),
+            "ending" to PhoneJson.obj(
+                "how" to JsonPrimitive("chose"), "at" to JsonPrimitive(1_797_199_000_000), "actionId" to JsonPrimitive("publish"),
+                "label" to JsonPrimitive("Publish the chart"), "by" to JsonPrimitive("captain"),
+            ),
+            "answers" to JsonArray(listOf(PhoneJson.obj(
+                "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
+                "changed" to JsonPrimitive(true), "written" to JsonPrimitive("Use the March soundings"),
+            ))),
+            "messages" to JsonArray(emptyList()),
+        ))
+        val computer = StandInComputer(mapOf(PhoneCardRequest.`past`.raw to past))
+        val window = StateRestorationTester(compose)
+        inReach(computer, cards = JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }), restoration = window)
+        compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
+        until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("card-c-buoys").assertDoesNotExist()
+        compose.onNodeWithTag("card-kind").assertTextEquals("Past")
+        compose.onNodeWithTag("past-ending").assertTextContains("You chose Publish the chart · ", substring = true)
+        compose.onNodeWithTag("past-sent-words").assertTextEquals("${PhoneCardWords.sentWithChoice} Use the March soundings")
+        compose.onNodeWithTag("card-action-publish").assertIsNotEnabled()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Chosen"))
+        compose.onNodeWithTag("card-action-hold").assertIsNotEnabled()
+        compose.onNodeWithTag("card-reply").assertDoesNotExist()
+        picture("home-past-card")
+        // A window made again, as for a new appearance or language, keeps the past card on Home.
+        window.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("card-kind").assertTextEquals("Past")
+
+        val words = "Why was the chart published?"
+        fun send(): JsonObject {
+            val before = computer.invokes.size
+            compose.onNodeWithTag("send-button").performClick()
+            until { computer.invokes.drop(before).any { it["channel"].text == PhoneRequest.`converse`.raw } }
+            return computer.invokes.drop(before).last { it["channel"].text == PhoneRequest.`converse`.raw }
+        }
+        compose.onNodeWithTag("message-input").performTextInput(words)
+        val beside = send()
+        assertEquals("c-chart", beside["args"].list[0]["pastCardId"].text)
+        // A message holds Send until its turn is answered; the computer refuses this one, which puts its words back.
+        computer.frame("t" to "result", "id" to beside["id"].whole, "ok" to false, "error" to "The first mate is restarting")
+        until { compose.onNodeWithTag("message-input").fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text == words }
+        compose.onNodeWithTag("card-aside").assertContentDescriptionEquals("Hide").performClick()
+        until { compose.onAllNodesWithTag("card-c-buoys").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("card-c-chart").assertDoesNotExist()
+        // And keeps it hidden once Hide let it go.
+        window.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
+        compose.onNodeWithTag("card-c-chart").assertDoesNotExist()
+        assertEquals(null, send()["args"].list[0]["pastCardId"])
     }
 
     @Test fun theConversationSheetReadsThePagesOldestFirst() {
