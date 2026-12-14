@@ -795,8 +795,6 @@ async function drivePage(
       await layOut(send, state);
       if (!closed) await restream(send, state);
     },
-    revokeAsks: () => grants.revoke(),
-    allowCopies: () => grants.holdWrites(),
     close: () => {
       if (closed) return;
       closed = true;

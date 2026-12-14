@@ -507,11 +507,12 @@ export type HostBrowserPage = {
   ) => Promise<HostBrowserInputAnswer>;
   /**
    * The captain holds the browser (docs/task-browser.md, "Copy"): from now
-   * until `revokeAsks`, a site of its pages may write the clipboard once his
-   * input reached it, as a site's copy button does in a person's browser.
-   * The grant is by site: in Chrome's kept profile it covers that site in
-   * every browser of the profile until `revokeAsks`. A page's own copy command
-   * is not held back by it.
+   * until `revokeAsks`, the page's copy commands run and a site of the page
+   * may write the clipboard once the captain's input reached it, as a site's
+   * copy button does in a person's browser. Until then, the page's guard
+   * refuses both. The write grant is by site: in Chrome's kept profile it
+   * covers that site in every browser of the profile until `revokeAsks`, and
+   * the guard still refuses a write in a page this was not called on.
    */
   allowCopies: () => void;
   /**

@@ -807,8 +807,6 @@ export async function driveChromePage(input: ChromePageInput): Promise<ChromePag
       await layOut(send, state);
       if (!closed) await restream(send, state);
     },
-    revokeAsks: () => input.grants.revoke(),
-    allowCopies: () => input.grants.holdWrites(),
     showWindow: input.showWindow,
     close: () => {
       if (closed) return;
