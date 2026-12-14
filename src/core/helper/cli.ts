@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { homedir, hostname, userInfo } from "node:os";
+import { hostname, userInfo } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import type { BuildIdentity } from "@shared/buildIdentity";
@@ -130,6 +130,14 @@ export type CliContext = Pick<
      */
     serviceManager: ServiceManager | null;
     /**
+     * This user's home folder, whose `Library/LaunchAgents` (or systemd's
+     * services folder under `.config`) holds the background agent. Named by
+     * the caller, never read here from the process: a test that runs the
+     * command against a stand-in service manager writes its agent into a
+     * scratch folder, never the real account's.
+     */
+    homeDir: string;
+    /**
      * What the background carries of this process's environment: a
      * development run's stand-ins alone, never anything of an installed app's.
      */
@@ -199,7 +207,7 @@ function backgroundOf(
     flavor: context.place.flavor,
     dataDir: at.dataDir,
     spelling: at.spelling,
-    homeDir: homedir(),
+    homeDir: context.homeDir,
     uid,
     ...context.serviceManager,
   };
@@ -752,9 +760,9 @@ async function runCommand(
                 (await startRunAgent({
                   label: runLabelOf(place.flavor),
                   dataDir: dirname(dataDir),
-                  homeDir: homedir(),
+                  homeDir: context.homeDir,
                   uid,
-                  unitsDir: userUnitsDir(context.env, homedir()),
+                  unitsDir: userUnitsDir(context.env, context.homeDir),
                   launcher: fetchedLauncher(readInstalled(dataDir).app) ?? context.launcher,
                   env: context.backgroundEnv,
                   ...serviceManager,

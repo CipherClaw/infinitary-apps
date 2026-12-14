@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { hostname, tmpdir } from "node:os";
+import { homedir, hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { runCli } from "@core/helper/cli";
@@ -262,6 +262,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     // installed app itself, or Electron with the checkout's folder.
     launcher,
     serviceManager,
+    homeDir: homedir(),
     backgroundEnv,
     // The app's own git helper, outside the archive in a packaged app.
     gitAskpass: app.isPackaged
