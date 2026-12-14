@@ -271,7 +271,7 @@ A window that only controls, or a computer that runs no work, checks nothing; a 
 
 What the check found (`WorkSetupReport`, `src/shared/workSetup.ts`) is never only logged.
 The window keeps it for its own notice and tells its home over the connection (`inf:devices:work-setup`), only when the home lists the `work-setup` change; an older home hears nothing and the notice still shows here.
-The home's list says what it reads of this Mac's own row, so the window clears the notice once its work is in reach there, and shows the home's reading, `local-network` or `not-reached`, while its own check found a run.
+The home's list says what it reads of this Mac's own row, so the window clears the notice once its work is in reach there, and shows the home's reading, `local-network` or `not-reached`, while its own check found a run; while the home updates or restarts that work, it reads nothing of its reach and the window shows no notice for it (`docs/devices.md`, "A Mac that has not finished setting up").
 The notice sits under the input, in the quiet strip the other notices wear (`WorkSetupNotice`, design skill `components/devices/DevicesTab`, "A Mac that has not finished setting up"), with the reason, Not now and Try again, which checks again now.
 Not now folds it, for as long as the window runs, into a quiet line at the top bar's left that opens it again; a new reason, or a stop after the work ran, shows it whole again.
 A maximized card puts it aside with the main message, its buttons' labels included.

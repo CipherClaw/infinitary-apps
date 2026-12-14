@@ -260,7 +260,8 @@ The row of a Mac whose window is connected and whose work is not in reach carrie
 
 - `blocked` with the window's own reason: another first mate's work there (`other-home`), this first mate's work under another entry on the list (`other-entry`), an earlier removal there not finished (`removal-unfinished`), work there a newer Infinitary saved, which that window's version cannot read (`newer-work`), the app running from a disk image or a moved-aside copy (`app-place`), the system refusing the background (`background-off`), or no background the app can use (`no-background`);
 - `starting` for `WORK_REACH_GRACE_MS` (30 seconds) after the window found a run or asked the background for one;
-- after that moment a run that has not reached this Mac is `blocked` with this Mac's own reading: `local-network` when its work's dial is held on the local network (below, "Held on the local network"), and `not-reached` otherwise.
+- after that moment a run that has not reached this Mac is `blocked` with this Mac's own reading: `local-network` when its work's dial is held on the local network (below, "Held on the local network"), and `not-reached` otherwise;
+- while this Mac updates or restarts that work (`updatingOf`), its work is out of reach on purpose and the row reads updating, so this Mac reads nothing of its reach, and a run the window found is neither `starting` nor `blocked` until that is over; a reason the window found itself still shows.
 
 Held on the local network is decided from the work's own contact alone: the window's connection never writes when that Mac was last seen (`viewContact`), so a connected window does not hide that its work's dial is held.
 A window that goes takes what it said with it, and says it again at its next connection.

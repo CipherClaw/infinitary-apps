@@ -1041,7 +1041,10 @@ export class Computers {
    * What a Mac's row says of its work half while its window is connected and
    * its work is not in reach: what the window found, and once a run it found
    * or asked for has had its moment, the home's own reading of why that run has not
-   * reached it, from the work's own contact.
+   * reached it, from the work's own contact. While this computer updates or
+   * restarts that work (`updatingOf`), the work is out of reach on purpose and
+   * the row says updating, so the home reads nothing of its reach, and the
+   * window that reads this row shows no notice.
    */
   private workSetupOf(
     deviceId: string,
@@ -1053,6 +1056,7 @@ export class Computers {
     const { report, at } = heard;
     if (report.state === "blocked")
       return { workSetup: { state: "blocked", reason: report.reason ?? "not-reached" } };
+    if (this.updatingOf(deviceId)) return {};
     if (this.options.now() - at < WORK_REACH_GRACE_MS) return { workSetup: { state: "starting" } };
     const held = mayBeHeld && this.options.pairing.heldOnLocalNetwork(deviceId);
     return { workSetup: { state: "blocked", reason: held ? "local-network" : "not-reached" } };
