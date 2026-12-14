@@ -164,6 +164,9 @@ class CardsMediaJourney : Journey() {
         listen.click()
         reveal("the sound strip's toggle", soundToggle(), timeout = PLAYER_MS)
         toggleReads(PAUSE, "The press plays the clip", PLAYER_MS)
+        // The time shares the strip's second line with the toggle; on a card a round under the stage shortens, that line
+        // can rest below the card's edge, where it is drawn but not on screen.
+        reveal("the clip's time", By.res("card-sound-time"))
         val time = eventually("The clip's time moves while it plays") {
             device.findObject(By.res("card-sound-time"))?.text?.takeIf { !it.startsWith("0:00") }
         }
@@ -183,7 +186,8 @@ class CardsMediaJourney : Journey() {
 
     private fun replyInTheThread(chart: String, answer: String) {
         reveal("the reply field", By.res("card-reply")).text = REPLY
-        reveal("the send button", By.res("card-send")).click()
+        // Send takes a press only once the card's draft holds the words, a recomposition after the field shows them.
+        reveal("the lit send button", By.res("card-send").enabled(true)).click()
         reveal("the reply in the card's thread", By.res("card-thread").hasDescendant(By.text(REPLY)))
         // The reply wakes the first mate, whose answer joins the thread a turn later.
         reveal("the first mate's answer in the thread", By.res("card-thread").hasDescendant(By.text(answer)), timeout = LOG_MS)

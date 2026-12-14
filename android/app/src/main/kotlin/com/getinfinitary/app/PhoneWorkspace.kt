@@ -89,6 +89,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.getinfinitary.kit.PhoneMessageHint
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneMessages
@@ -212,6 +213,10 @@ fun PhoneWorkspace(
     // list does under its record: leaving the layout would otherwise drop what it remembers.
     val panes = rememberSaveableStateHolder()
     val focus = rememberProjectFocus(session)
+    // The message area's rounds are read for the project focus, as the iPhone's `conversationFocus`: a computer that
+    // keeps no board names no project to read for, so the read takes every project's rounds.
+    val conversationFocus = if (focus.board == null) null else focus.focus
+    LaunchedEffect(session, conversationFocus) { session.focusConversation(conversationFocus) }
     val mac by session.mac.collectAsState()
     val worksOwnThemes by session.homeWorksOwnThemes.collectAsState()
     // The person's own themes, worked out on the computer, are read each time it comes into reach, as the iPhone does.
@@ -565,8 +570,8 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
  * Home: the stage's row of cards and, under it, the message box with its last two rounds. While a card's reply or a text
  * box in its body holds the keyboard, the pager and the message box step aside, the box keeping its draft and photos, and
  * the card grows down to 8 dp above the keyboard; they come back as the keyboard closes. On a phone on its side
- * (`onItsSide`), whenever the keyboard is up the pager steps aside, the message box shortens and the card drops the
- * 8 dp above and under it.
+ * (`onItsSide`) the message box draws no last rounds, and whenever the keyboard is up the pager steps aside, the message
+ * box shortens and the card drops the 8 dp above and under it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -601,9 +606,11 @@ private fun HomeColumn(
     val cardTyping = keyboardUp && typing.card != null
     CompositionLocalProvider(LocalWorkspaceFocus provides keys) {
         Column(modifier.fillMaxHeight().imePadding()) {
-            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { inView = it }
+            // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
+            // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
+            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { inView = it }
             Box(Modifier.stepAside(cardTyping)) {
-                MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past, short = keyboardUp && onItsSide, aside = cardTyping)
+                MessageBox(session, draft, focus, { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past, onItsSide = onItsSide, short = keyboardUp && onItsSide, aside = cardTyping)
             }
         }
     }

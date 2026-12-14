@@ -86,7 +86,7 @@ class CardsFormJourney : Journey() {
         // A drag that starts on the body's own slider moves the slider and never the card. The finger rests on the slider
         // for 50 ms, then drags slowly for 600 ms, as the iPhone's press and slow drag do.
         val shownPlace = place()
-        val depth = reveal(By.clazz("android.widget.SeekBar"), "the body's Chart depth slider").visibleBounds
+        val depth = sliderOnCard()
         requireVisible(By.text("Chart depth 8"), "the slider at the fixture's depth before the drag", 2_000)
         val from = Point(depth.left + depth.width() * 8 / 10, depth.centerY())
         val to = depth.left + depth.width() / 20
@@ -95,6 +95,8 @@ class CardsFormJourney : Journey() {
         assertEquals("A drag on the body's slider changed cards\n${dump()}", choiceColumn, shownColumn()?.resourceName)
         assertEquals("A drag on the body's slider changed cards\n${dump()}", shownPlace, place())
         requireVisible(By.text(Pattern.compile("Chart depth (?!8$)\\d+")), "the slider at a new depth after the drag", 2_000)
+        // The upward drag and the picks below read the card from its top, where the harbour choices show.
+        toTop()
         val row = requireVisible(By.res("card-row"), "the card row").visibleBounds
         device.swipe(row.centerX(), row.top + row.height() * 6 / 10, row.centerX() - 30, row.top + row.height() * 6 / 10 - 160, 40)
         device.waitForIdle()
@@ -180,6 +182,23 @@ class CardsFormJourney : Journey() {
             }
         }
         return requireVisible(selector, why, 2_000)
+    }
+
+    /**
+     * The body's slider, scrolled whole inside the shown card's column first: a body's nodes report bounds past the
+     * column's clip, so a slider below the card's fold reads as found while the pager covers it, and a drag there misses it.
+     */
+    private fun sliderOnCard(): Rect {
+        val selector = By.clazz("android.widget.SeekBar")
+        reveal(selector, "the body's Chart depth slider")
+        val column = shownColumn()?.visibleBounds ?: throw AssertionError("The choice has no column of its own\n${dump()}")
+        val slider = CardNodes.reveal(device) {
+            runCatching { device.findObjects(selector).firstOrNull { it.visibleBounds.centerX() in column.left..column.right }?.visibleBounds }.getOrNull()
+        }
+        if (slider == null || slider.top < column.top || slider.bottom > column.bottom) {
+            throw AssertionError("The Chart depth slider never came inside the card at $column: $slider\n${dump()}")
+        }
+        return slider
     }
 
     /**
