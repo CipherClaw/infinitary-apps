@@ -57,7 +57,7 @@ export function customApiStream(
           content: [],
           timestamp: Date.now(),
           stopReason: options?.signal?.aborted ? "aborted" : "error",
-          errorMessage: safe.message,
+          errorMessage: turnWords(safe),
           usage: {
             input: unknown,
             output: unknown,
@@ -86,4 +86,20 @@ export function customApiStream(
     void run();
     return stream;
   };
+}
+
+/**
+ * The words a failed turn records. A request the server refused with a 4xx
+ * no other category names carries its status, as Pi's own clients' words do,
+ * so the crew reads it as a refusal: three alike hold the task as stuck at
+ * its provider instead of retrying the same history forever (outside issue
+ * #1393). The server's reason stays on the error, never in these words
+ * (docs/custom-api.md, "P1: guarded transport").
+ */
+function turnWords(error: CustomApiError): string {
+  const { category, status } = error;
+  return category === "server" && status !== undefined && status >= 400 && status < 500
+    ? // i18n-exempt: a provider failure's raw words, as Pi's own clients record them; the crew reads the status and its feed line comes from the catalog
+      `The server refused the request (${status}).`
+    : error.message;
 }
