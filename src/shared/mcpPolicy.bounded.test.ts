@@ -15,15 +15,18 @@ import { type McpServerFacts, policyEntryText, serverAllowed, toolDenied } from 
  * matches it - with no source naming the key it runs, and an empty list or
  * an unreadable source allows none - and a tool is denied when any source's
  * `deniedMcpTools` entry naming its server has a tool pattern matching it,
- * `*` standing for any run of characters. A task's calls follow
- * the strictest of its home's and its computer's policies by the same rule,
- * so splitting the sources between two computers changes nothing.
+ * `*` standing for any run of characters. A `serverUrl` names a server by
+ * its scheme, host, port and path apart, however its host and default port
+ * are spelled. A task's calls follow the strictest of its home's and its
+ * computer's policies by the same rule, so splitting the sources between two
+ * computers changes nothing.
  *
  * A bounded check on the real merge and match: every list of up to three
  * sources, each unreadable or read with each allowlist and denied list
- * below, in every order, against five servers. Which entry matches which
- * server is typed here from the entries' words, never worked out by the
- * matcher it checks.
+ * below, in every order, against seven servers, one of them Notion's address
+ * spelled another way and one naming Google only in its path. Which entry
+ * matches which server is typed here from the entries' words, never worked
+ * out by the matcher it checks.
  */
 
 const NOTION = { serverUrl: "https://mcp.notion.com/*" };
@@ -33,6 +36,10 @@ const MEMORY = { serverCommand: ["npx", "-y", "@modelcontextprotocol/server-memo
 type Server = { name: string; facts: McpServerFacts };
 const SERVERS: readonly Server[] = [
   { name: "notion", facts: { url: "https://mcp.notion.com/mcp" } },
+  // The same server written another way: host case and its default port.
+  { name: "notion-spelled", facts: { url: "https://MCP.Notion.com:443/mcp" } },
+  // A host that is not Google's, with Google's name in its path.
+  { name: "path-trick", facts: { url: "https://other.host/.googleapis.com/mcp" } },
   { name: "gmail", facts: { url: "https://gmailmcp.googleapis.com/mcp/v1" } },
   { name: "slack", facts: { url: "https://mcp.slack.com/mcp" } },
   { name: "memory", facts: { command: ["npx", "-y", "@modelcontextprotocol/server-memory"] } },
@@ -44,7 +51,7 @@ const SERVERS: readonly Server[] = [
 
 /** The servers each entry names, typed from its words. */
 const MATCHES = new Map<object, readonly string[]>([
-  [NOTION, ["notion"]],
+  [NOTION, ["notion", "notion-spelled"]],
   [GOOGLE, ["gmail"]],
   [MEMORY, ["memory"]],
 ]);
@@ -65,8 +72,14 @@ const ANY_DELETE_ON_NOTION = { ...NOTION, tools: ["delete_*"] };
 const FORGET_ON_MEMORY = { ...MEMORY, tools: ["forget", "delete_page"] };
 /** The tools each denied entry takes away, by server, typed from its words. */
 const DENIES = new Map<object, Record<string, readonly string[]>>([
-  [DELETE_ON_NOTION, { notion: ["delete_page"] }],
-  [ANY_DELETE_ON_NOTION, { notion: ["delete_page", "delete_project"] }],
+  [DELETE_ON_NOTION, { notion: ["delete_page"], "notion-spelled": ["delete_page"] }],
+  [
+    ANY_DELETE_ON_NOTION,
+    {
+      notion: ["delete_page", "delete_project"],
+      "notion-spelled": ["delete_page", "delete_project"],
+    },
+  ],
   [FORGET_ON_MEMORY, { memory: ["delete_page", "forget"] }],
 ]);
 const DENIED: readonly (object[] | undefined)[] = [

@@ -103,22 +103,101 @@ export const toolsEntryOf = (text: string): McpToolsEntry | null =>
  */
 export type McpServerFacts = { url: string } | { command: readonly string[] };
 
-/** Whether `address` is the whole of `pattern`, each `*` standing for any run of characters. */
-export function addressMatches(pattern: string, address: string): boolean {
+/** Whether `text` is the whole of `pattern`, each `*` standing for any run of characters. */
+export function wildcardMatches(pattern: string, text: string): boolean {
   const parts = pattern.split("*");
-  if (parts.length === 1) return pattern === address;
+  if (parts.length === 1) return pattern === text;
   const first = parts[0] as string;
   const last = parts[parts.length - 1] as string;
-  if (!address.startsWith(first)) return false;
-  if (address.length < first.length + last.length || !address.endsWith(last)) return false;
+  if (!text.startsWith(first)) return false;
+  if (text.length < first.length + last.length || !text.endsWith(last)) return false;
   let at = first.length;
-  const end = address.length - last.length;
+  const end = text.length - last.length;
   for (const part of parts.slice(1, -1)) {
-    const found = address.indexOf(part, at);
+    const found = text.indexOf(part, at);
     if (found < 0 || found + part.length > end) return false;
     at = found + part.length;
   }
   return true;
+}
+
+/** An address cut where a server is named: its scheme, host and port, and the rest, its path. */
+type AddressParts = { scheme: string; host: string; port: string; path: string };
+
+const DEFAULT_PORTS: Record<string, string> = { http: "80", https: "443", ws: "80", wss: "443" };
+
+/**
+ * One server has many spellings: a host in any case, with a trailing dot or
+ * not, and its scheme's default port written or left out. Both sides are
+ * brought to one before they are compared.
+ */
+function plainHost(host: string): string {
+  return host.toLowerCase().replace(/\.$/, "");
+}
+
+/** A saved address as the connection reads it, or null when it is not one. */
+function addressParts(address: string): AddressParts | null {
+  let url: URL;
+  try {
+    url = new URL(address);
+  } catch {
+    return null;
+  }
+  const scheme = url.protocol.slice(0, -1).toLowerCase();
+  return {
+    scheme,
+    host: plainHost(url.hostname),
+    port: url.port === DEFAULT_PORTS[scheme] ? "" : url.port,
+    path: `${url.pathname}${url.search}${url.hash}`,
+  };
+}
+
+/**
+ * A pattern cut the same way, `*` kept: written text that may not parse as
+ * an address. A pattern with no path names the server, every path on it,
+ * so an entry that names only a host denies its tools wherever they are
+ * served rather than none.
+ */
+function patternParts(pattern: string): AddressParts | null {
+  const cut = /^([^:/?#]*):\/\/([^/?#\\]*)(.*)$/s.exec(pattern);
+  if (!cut) return null;
+  const scheme = (cut[1] as string).toLowerCase();
+  // Who signs in is not which server it is, so a pattern's user part is left out as the address's is.
+  const authority = (cut[2] as string).slice((cut[2] as string).lastIndexOf("@") + 1);
+  const bracket = authority.startsWith("[") ? authority.indexOf("]") + 1 : 0;
+  const colon = authority.indexOf(":", bracket);
+  const host = colon < 0 ? authority : authority.slice(0, colon);
+  const port = colon < 0 ? "" : authority.slice(colon + 1);
+  return {
+    scheme,
+    host: plainHost(host),
+    port: port === DEFAULT_PORTS[scheme] ? "" : port,
+    path: (cut[3] as string) || "*",
+  };
+}
+
+/**
+ * Whether a `serverUrl` pattern names `address`. The scheme, host, port and
+ * path are matched apart, so a `*` in the host never reaches into the path,
+ * and a host's case, trailing dot or written default port change nothing. A
+ * pattern with no `://` is matched, `*` and all, against the whole address in
+ * that one spelling.
+ */
+export function addressMatches(pattern: string, address: string): boolean {
+  const want = patternParts(pattern);
+  const have = addressParts(address);
+  if (!want) {
+    if (!have) return wildcardMatches(pattern, address);
+    const port = have.port ? `:${have.port}` : "";
+    return wildcardMatches(pattern, `${have.scheme}://${have.host}${port}${have.path}`);
+  }
+  return (
+    have !== null &&
+    wildcardMatches(want.scheme, have.scheme) &&
+    wildcardMatches(want.host, have.host) &&
+    wildcardMatches(want.port, have.port) &&
+    wildcardMatches(want.path, have.path)
+  );
 }
 
 function entryNames(entry: McpServerEntry | McpToolsEntry, server: McpServerFacts): boolean {
@@ -150,7 +229,7 @@ export function serverAllowed(
 
 /**
  * Whether some entry naming this server denies `tool`: each of an entry's
- * tools is a pattern like a `serverUrl`, so `delete_*` denies every tool
+ * tools is a pattern, each `*` any run of characters, so `delete_*` denies every tool
  * whose name starts with `delete_`.
  */
 export function toolDenied(
@@ -163,7 +242,7 @@ export function toolDenied(
     return (
       entry !== null &&
       entryNames(entry, server) &&
-      entry.tools.some((pattern) => addressMatches(pattern, tool))
+      entry.tools.some((pattern) => wildcardMatches(pattern, tool))
     );
   });
 }
