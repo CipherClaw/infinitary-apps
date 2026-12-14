@@ -301,7 +301,8 @@ describe("a first mate joining the work service beside it at its start", () => {
           // Fails once the tasks and working copies were handed over, as the service's folder goes aside.
           beforeStep: (_index, step) => {
             if (lateStep) throw failure;
-            if (step.kind === "rename" && step.from === join(at.workDir, "accounts")) lateStep = true;
+            if (step.kind === "rename" && step.from === join(at.workDir, "accounts"))
+              lateStep = true;
           },
           beforeUndo: () => {
             if (undone++ === cutAt) throw cut;
