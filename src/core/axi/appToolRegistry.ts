@@ -49,7 +49,7 @@ export const APP_TOOL_COMMANDS = [
       "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "report", tool: "report", does: "report finished work" },
+      { verb: "report", tool: "report", does: "report finished work", shows: ["summary"] },
       {
         verb: "progress",
         tool: "note_progress",
@@ -59,7 +59,7 @@ export const APP_TOOL_COMMANDS = [
       },
       { verb: "followup", tool: "file_followup", does: "file follow-ups" },
       { verb: "program", tool: "start_program", does: "start programs" },
-      { verb: "tasks", tool: "tasks", does: "query the task record" },
+      { verb: "tasks", tool: "tasks", does: "query the task record", shows: ["key"] },
     ],
   },
   {
@@ -95,7 +95,12 @@ export const APP_TOOL_COMMANDS = [
       "Read and write where your project lives, inspect CI workflow runs and logs, and download CI artifacts.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "read", tool: "github_read", does: "read where your project lives" },
+      {
+        verb: "read",
+        tool: "github_read",
+        does: "read where your project lives",
+        shows: ["fields"],
+      },
       { verb: "write", tool: "github_write", does: "write where your project lives" },
       { verb: "workflow", tool: "read_workflow", does: "inspect CI workflow runs and logs" },
       { verb: "artifact", tool: "download_artifact", does: "download CI artifacts" },

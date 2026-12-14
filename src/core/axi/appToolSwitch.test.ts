@@ -80,7 +80,12 @@ describe("appToolCommandsOn", () => {
 // trials of INF-13089 progress was the first call, with no help read and no plan, and no trial
 // called it between steps; so progress's template shows the plan with its shape, and
 // note_progress's description, which says when to call it and to send the plan, sits whole under
-// it. Every other verb keeps its required flags only and no description.
+// it.
+// INF-13348's approved plan, part `templates-common-flags`: in INF-13089's Claude round the call
+// after a help read added one flag the template did not show, tasks --key on 54 of 79 reads,
+// forge read --fields on 62 of 62 and report --summary on 50 of 51; so those templates show that
+// flag, a list's flag twice as help says to repeat it. Every other verb keeps its required flags
+// only and no description.
 describe("appCommandLines", () => {
   const holding = (...names: string[]) =>
     CREWMATE_TOOLS.filter((tool) => names.includes(tool.name));
@@ -91,11 +96,11 @@ describe("appCommandLines", () => {
     ).toEqual([
       [
         "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
-        '  - `infinitary-task-axi report --text "<text>"`',
+        '  - `infinitary-task-axi report --text "<text>" --summary "<summary>"`',
         "  - `infinitary-task-axi progress --text \"<text>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `infinitary-task-axi program`",
-        "  - `infinitary-task-axi tasks`",
+        '  - `infinitary-task-axi tasks --key "<key>"`',
       ].join("\n"),
       [
         "- `infinitary-card-axi`: Show cards to the captain.",
@@ -104,14 +109,17 @@ describe("appCommandLines", () => {
     ]);
   });
 
-  it("names a required field's allowed values, a number bare and a JSON value's forms", () => {
-    expect(appCommandLines(holding("github_write", "read_workflow", "prepare_change"))).toEqual([
+  it("names a required field's allowed values, a number bare, a JSON value's forms and a shown list twice", () => {
+    expect(
+      appCommandLines(holding("github_read", "github_write", "read_workflow", "prepare_change")),
+    ).toEqual([
       [
         "- `infinitary-change-axi`: Prepare change stories.",
         "  - `infinitary-change-axi prepare --story <json|@file>`",
       ].join("\n"),
       [
-        "- `infinitary-forge-axi`: Write where your project lives and inspect CI workflow runs and logs.",
+        "- `infinitary-forge-axi`: Read where your project lives, write where your project lives, and inspect CI workflow runs and logs.",
+        '  - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`',
         '  - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>"`',
         "  - `infinitary-forge-axi workflow --run-id <runId>`",
       ].join("\n"),

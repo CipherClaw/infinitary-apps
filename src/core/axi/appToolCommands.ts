@@ -791,8 +791,9 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[]): string 
  * `shows`, the form a first call is written in without a help read. A text
  * placeholder sits in double quotes, as the shell needs for words with spaces;
  * a field with allowed values names them. A shown JSON field gives its JSON
- * flag and its shape as help writes it, since a session that copies the
- * template has no help read to learn the shape from.
+ * flag and its shape as help writes it, and a shown list its flag twice, since
+ * a session that copies the template has no help read to learn either form
+ * from.
  */
 export function verbCallTemplate(
   commandName: string,
@@ -822,6 +823,9 @@ export function verbCallTemplate(
               ? `"<${field.name}>"`
               : `<${field.name}>`;
     parts.push(`${field.flag} ${placeholder}`);
+    // A shown list gives its flag twice, as help's flag forms say to repeat it once per item, so a
+    // session copying the template sends two items as two flags, not as one joined value.
+    if (shown && field.kind === "scalar-array") parts.push(`${field.flag} ${placeholder}`);
   }
   return parts.join(" ");
 }
