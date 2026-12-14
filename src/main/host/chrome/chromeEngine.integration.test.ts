@@ -120,6 +120,24 @@ const builds = (label: string, name: string): string =>
   `<button style="display:block;width:400px;height:100px" onclick="const a=document.createElement('a');a.href=window.URL.createObjectURL(new Blob(['{&quot;type&quot;:&quot;service_account&quot;}'],{type:'application/json'}));a.download='${name}';a.click()">${label}</button>`;
 
 /**
+ * A button that runs the page's copy command with nothing selected and says
+ * what the command answered, counting presses. With nothing selected the
+ * command runs only because the page cancels `beforecopy`, and puts nothing
+ * on the clipboard, so this computer's own clipboard is never touched.
+ */
+const copiesNothing = (label: string): string =>
+  `<button>${label}</button><p>${label} never pressed</p><script>{
+const said = document.currentScript.previousElementSibling;
+let presses = 0;
+said.previousElementSibling.addEventListener("click", () => {
+  getSelection().removeAllRanges();
+  addEventListener("beforecopy", (event) => event.preventDefault(), { once: true });
+  presses += 1;
+  said.textContent = "${label} answered " + document.execCommand("copy") + " " + presses;
+});
+}</script>`;
+
+/**
  * An address only another app opens: Dictionary claims it on a Mac, so
  * Chrome there asks whether to open Dictionary, in a question that stops
  * the page taking input until someone answers it in Chrome's own window
@@ -202,6 +220,9 @@ function serve(request: IncomingMessage, response: ServerResponse): void {
     "/build-top": `<!doctype html><title>Keys</title><style>body{margin:0}iframe{border:0;width:400px;height:200px}</style><iframe src="http://localhost:${site.port}/build-middle"></iframe>`,
     "/build-middle": `<!doctype html><title>Middle</title><style>body{margin:0}iframe{border:0;width:400px;height:100px}</style>${builds("Build middle", "middle.json")}<iframe src="http://127.0.0.1:${site.port}/build-inner"></iframe>`,
     "/build-inner": `<!doctype html><title>Inner</title><style>body{margin:0}</style>${builds("Build inner", "inner.json")}`,
+    // A copy button on the page and one in a frame from another site.
+    "/copies": `<!doctype html><title>Copies</title><style>body{margin:0}button{display:block;width:300px;height:60px}iframe{border:0;width:400px;height:160px}</style>${copiesNothing("Copy on the page")}<iframe src="http://localhost:${site.port}/copies-frame"></iframe>`,
+    "/copies-frame": `<!doctype html><title>Frame</title><style>body{margin:0}button{display:block;width:300px;height:60px}</style>${copiesNothing("Copy in the frame")}`,
     "/nest-inner": `<!doctype html><title>Inner</title><script>
 fetch("http://127.0.0.1:${site.port}/refused-nested").catch(() => undefined);
 new Worker(URL.createObjectURL(new Blob(['fetch("http://127.0.0.1:${site.port}/refused-worker").catch(() => undefined)'], { type: "text/javascript" })));
@@ -433,6 +454,17 @@ async function press(page: HostBrowserPage, name: string, role = "button"): Prom
   const box = await page.box(await targetNamed(page, name, role));
   if (!box) throw new Error(`${name} has no box`);
   await page.click({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+}
+
+/** The captain's press on a button, as the view sends it: the pointer moves onto it first. */
+async function captainPress(page: HostBrowserPage, name: string): Promise<void> {
+  const box = await page.box(await targetNamed(page, name, "button"));
+  if (!box) throw new Error(`${name} has no box`);
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2, modifiers: 0 };
+  await page.input({ kind: "pointer", type: "move", ...at, button: "none", clickCount: 0 });
+  for (const type of ["down", "up"] as const) {
+    await page.input({ kind: "pointer", type, ...at, button: "left", clickCount: 1 });
+  }
 }
 
 describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", () => {
@@ -667,6 +699,47 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     expect(await until(() => textOf(page, "answer"))).toBe("answer denied, now denied");
     expect(recorded.asks).toEqual(["notifications", "notifications"]);
     page.close();
+  });
+
+  // INF-7386 found a crewmate's click on a site's copy button wrote this
+  // computer's clipboard, and INF-7387's review that in the kept profile the
+  // captain's write grant for a site reaches every browser on that site.
+  it("runs a site's copy command only in the kept browser the captain holds, its frames and later pages included, until the return", async () => {
+    const kept = engine(undefined, { kept: true });
+    // The kept profile's browsers share its one connection guard.
+    const { open } = await opening();
+    const held = await kept.open(open);
+    const driven = await kept.open(open);
+    for (const page of [held, driven]) {
+      await page.load(local("/copies"));
+      await until(() => textOf(page, "Copy in the frame never pressed"));
+    }
+    const answered = (page: HostBrowserPage, name: string, presses: number) =>
+      until(() =>
+        textOf(page, `${name} answered`).then((said) =>
+          said?.endsWith(` ${presses}`) ? said : undefined,
+        ),
+      );
+    held.allowCopies();
+    for (const name of ["Copy on the page", "Copy in the frame"]) {
+      await captainPress(held, name);
+      expect(await answered(held, name, 1)).toBe(`${name} answered true 1`);
+      await press(driven, name);
+      expect(await answered(driven, name, 1)).toBe(`${name} answered false 1`);
+    }
+    await held.load(local("/copies"));
+    await until(() => textOf(held, "Copy in the frame never pressed"));
+    for (const name of ["Copy on the page", "Copy in the frame"]) {
+      await captainPress(held, name);
+      expect(await answered(held, name, 1)).toBe(`${name} answered true 1`);
+    }
+    await held.revokeAsks();
+    for (const name of ["Copy on the page", "Copy in the frame"]) {
+      await press(held, name);
+      expect(await answered(held, name, 2)).toBe(`${name} answered false 2`);
+    }
+    held.close();
+    driven.close();
   });
 
   it("opens a second page the core lets in, and never one it refuses", async () => {
