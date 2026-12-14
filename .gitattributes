@@ -26,3 +26,9 @@ resources/runbooks/architecture/skills/advanced-architecture/parts/map-page.html
 scripts/wsl-computer.sh text eol=lf
 resources/axi-bin/infinitary-win-launch text eol=lf
 resources/axi-bin/*.cmd text eol=crlf
+
+# pnpm and the postinstall's scripts/apply-skipped-patches.ts read each
+# dependency patch as committed. A Windows checkout would write it with CRLF
+# line endings, and git apply then reads every line as differing from the LF
+# file pnpm installs.
+patches/*.patch -text

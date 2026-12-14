@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { patchedDependencies } from "../scripts/apply-skipped-patches.ts";
 import { hostEnv } from "../src/core/hostEnv";
@@ -148,5 +148,31 @@ describe(script, () => {
       ({ name, version, patch }) => [`${name}@${version}`, patch] as const,
     );
     expect(Object.fromEntries(checked)).toEqual(JSON.parse(read.stdout));
+  });
+
+  // A merge batch's Windows installer check failed its install on every
+  // patch: Git for Windows checks text out with CRLF line endings
+  // (core.autocrlf), and git apply read each CRLF line as differing from the
+  // LF file pnpm installed.
+  it("reaches a Windows checkout with every patch as committed", () => {
+    const git = (cwd: string, ...args: string[]) => {
+      const run = spawnSync("git", args, { cwd, env: hostEnv(), encoding: "utf8" });
+      expect(run.status, run.stderr).toBe(0);
+    };
+    const committed = join(folder, "committed");
+    const patches = patchedDependencies(repoRoot).map(({ patch }) => relative(repoRoot, patch));
+    mkdirSync(join(committed, "patches"), { recursive: true });
+    cpSync(join(repoRoot, ".gitattributes"), join(committed, ".gitattributes"));
+    for (const patch of patches) cpSync(join(repoRoot, patch), join(committed, patch));
+    git(committed, "init", "-q");
+    git(committed, "add", "-A");
+    git(committed, "-c", "user.name=T", "-c", "user.email=t@l", "commit", "-q", "-m", "patches");
+    const windows = join(folder, "windows");
+    git(folder, "clone", "-q", "-c", "core.autocrlf=true", committed, windows);
+    for (const patch of patches) {
+      expect(readFileSync(join(windows, patch), "utf8"), patch).toBe(
+        readFileSync(join(committed, patch), "utf8"),
+      );
+    }
   });
 });
