@@ -5900,13 +5900,17 @@
     <string name="settingsForgeCancel">Abbrechen</string>
     <string name="settingsForgeChecking">Wird geprüft ...</string>
     <string name="settingsForgeCodeExpired">Der Code ist abgelaufen.</string>
+    <string name="settingsForgeCommitChange">Ändern</string>
+    <string name="settingsForgeCommitChangeLabel">Ändern, wer über %1$s %2$s committet</string>
     <string name="settingsForgeCommitDefault">Git-Einstellungen verwenden</string>
     <string name="settingsForgeCommitEmail">E-Mail</string>
-    <string name="settingsForgeCommitIdentitySummary">Commit-Identität: %1$s</string>
+    <string name="settingsForgeCommitGit">Git-Einstellungen %1$s</string>
+    <string name="settingsForgeCommitHint">Neue Commits von Aufgaben %1$s über diese Anmeldung tragen diesen Namen und diese E-Mail. Bereits gemachte Commits behalten ihre.</string>
     <string name="settingsForgeCommitSaveFailed">Die Commit-Identität konnte nicht gespeichert werden.</string>
-    <string name="settingsForgeCommitUnreadable">Gespeicherte Identität nicht lesbar</string>
+    <string name="settingsForgeCommitUnreadable">Gespeicherter Name nicht lesbar</string>
+    <string name="settingsForgeCommitsAs">Commits als</string>
     <string name="settingsForgeConnecting">Wird verbunden ...</string>
-    <string name="settingsForgeDeviceRole">klont und pusht seine eigene Arbeit</string>
+    <string name="settingsForgeDeviceRole">klont und pusht</string>
     <string name="settingsForgeKeyDataCenterScopes">Gib dem Token die Berechtigungen Project read und Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s hat nicht wie Bitbucket Data Center 8.19 oder neuer geantwortet. Prüf die Adresse.</string>
     <string name="settingsForgeMakeKey">Einen Schlüssel auf %1$s erstellen</string>
@@ -6095,9 +6099,16 @@
     <string name="settingsIntegrationsCommandOff">Schalte ihn ein, um die Zeile zu sehen, die du ausführst.</string>
     <string name="settingsIntegrationsCommandOffKept">Aus. Die gespeicherten Notizen bleiben, und der Befehl antwortet mit einem Fehler, bis du ihn einschaltest.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary-Befehl</string>
+    <string name="settingsIntegrationsConnectionsLead">Alles andere, was dein erster Offizier und deine Crew erreichen, von jedem Computer aus.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Verbindungen</string>
     <string name="settingsIntegrationsCopying">Wird kopiert ...</string>
     <string name="settingsIntegrationsData">Daten</string>
-    <string name="settingsIntegrationsIntro">Was dein erster Offizier und deine Crew außerhalb deiner Projekte erreichen können. Jede Zeile ist eine Verbindung, angemeldet als du.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="one">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldung.</item>
+        <item quantity="other">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldungen.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">Der Computer des ersten Offiziers.</string>
+    <string name="settingsIntegrationsIntro">Was dein erster Offizier und deine Crew außerhalb deiner Projekte erreichen, und wie jeder Computer erreicht, wo deine Projekte liegen.</string>
     <string name="settingsIntegrationsMcpAdd">MCP-Server</string>
     <string name="settingsIntegrationsPauseDetail">Niemand erreicht es, bis du es fortsetzt</string>
     <string name="settingsIntegrationsPaused">pausiert</string>
@@ -6108,6 +6119,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s fragt nicht mehr nach: Du hast am %3$s „%2$s“ gewählt.</string>
     <string name="settingsIntegrationsPlaceRemove">Entfernen</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">„Hier immer erlauben“ für %1$s entfernen</string>
+    <string name="settingsIntegrationsPlacesLead">Jeder Computer klont und pusht mit seiner eigenen Anmeldung. Seine neuen Commits tragen den Namen und die E-Mail, die hier stehen.</string>
+    <string name="settingsIntegrationsPlacesTitle">Wo deine Projekte liegen</string>
     <string name="settingsIntegrationsQuiet">Noch nichts verbunden.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, eingeklappt</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, ausgeklappt</string>
@@ -6115,6 +6128,7 @@
     <string name="settingsIntegrationsRuleNote">Wähle „Fragt dich“ oder „Immer erlaubt“</string>
     <string name="settingsIntegrationsRuleNoteAsker">Wähle „Fragt dich“ oder „%1$s fragt“</string>
     <string name="settingsIntegrationsRuleOff">Schalte die Aktion ein, um ihre Freigabe zu ändern</string>
+    <string name="settingsIntegrationsRunsAt">läuft %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Erneut anmelden</string>
     <string name="settingsIntegrationsSignOutRemove">Abmelden und entfernen</string>
     <string name="settingsIntegrationsSignedIn">angemeldet</string>

@@ -186,6 +186,8 @@ export type IntegrationConnection = {
   name?: string;
   /** What it runs, for Settings alone (`IntegrationView.runs`). */
   runs?: string;
+  /** Where it runs, for Settings alone (`IntegrationView.runsAt`). */
+  runsAt?: IntegrationView["runsAt"];
   canEditRuns?: true;
   actions: readonly IntegrationActionSpec[];
   events?: readonly IntegrationEventSpec[];

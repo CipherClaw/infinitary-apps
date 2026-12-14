@@ -91,6 +91,8 @@ export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
  * view's `signingIn`, which an older view reads strictly.
  */
 export const SIGN_IN_ATTEMPTS = contractChange("integration-sign-in-attempts");
+/** A view that reads where an MCP server's row runs (`integration-runs-at.md`), which an older view reads strictly. */
+export const INTEGRATION_RUNS_AT = contractChange("integration-runs-at");
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
 
@@ -384,12 +386,16 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     type Listed = { integrations: object[]; signingIn?: object };
     const view = value as Partial<Listed> & { view?: Listed };
     const strip = (listed: Listed): object => {
-      const rows = unread.includes("runsRevision")
-        ? {
-            ...(without(listed, ["refreshPending"]) as object),
-            integrations: listed.integrations.map((row) => without(row, ["runsRevision"])),
-          }
-        : listed;
+      const rowFields = ["runsRevision", "runsAt"].filter((field) => unread.includes(field));
+      const rows =
+        rowFields.length > 0
+          ? {
+              ...(unread.includes("runsRevision")
+                ? (without(listed, ["refreshPending"]) as object)
+                : listed),
+              integrations: listed.integrations.map((row) => without(row, rowFields)),
+            }
+          : listed;
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...rows, signingIn: without(listed.signingIn, ["attempt"]) }
         : rows;
@@ -463,7 +469,9 @@ function devicesRead(channel: string, unread: readonly string[]): boolean {
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
-    (unread.includes("runsRevision") || unread.includes("signInAttempt"))
+    (unread.includes("runsRevision") ||
+      unread.includes("runsAt") ||
+      unread.includes("signInAttempt"))
   );
 }
 

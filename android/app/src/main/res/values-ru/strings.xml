@@ -6310,13 +6310,17 @@
     <string name="settingsForgeCancel">Отменить</string>
     <string name="settingsForgeChecking">Проверка…</string>
     <string name="settingsForgeCodeExpired">Срок действия кода истёк.</string>
+    <string name="settingsForgeCommitChange">Изменить</string>
+    <string name="settingsForgeCommitChangeLabel">Изменить автора коммитов через %1$s %2$s</string>
     <string name="settingsForgeCommitDefault">Использовать настройки Git</string>
     <string name="settingsForgeCommitEmail">Эл. почта</string>
-    <string name="settingsForgeCommitIdentitySummary">Автор коммитов: %1$s</string>
+    <string name="settingsForgeCommitGit">Настройки Git %1$s</string>
+    <string name="settingsForgeCommitHint">Новые коммиты задач %1$s через этот вход несут это имя и почту. Уже сделанные коммиты сохраняют свои.</string>
     <string name="settingsForgeCommitSaveFailed">Не удалось сохранить автора коммитов.</string>
-    <string name="settingsForgeCommitUnreadable">Не удаётся прочитать сохранённого автора</string>
+    <string name="settingsForgeCommitUnreadable">Не удаётся прочитать сохранённое имя</string>
+    <string name="settingsForgeCommitsAs">Автор коммитов</string>
     <string name="settingsForgeConnecting">Подключение…</string>
-    <string name="settingsForgeDeviceRole">клонирует и отправляет свою работу</string>
+    <string name="settingsForgeDeviceRole">клонирует и отправляет</string>
     <string name="settingsForgeKeyDataCenterScopes">Дайте токену права «Project read» и «Repository write».</string>
     <string name="settingsForgeKeyNotDataCenter">Сервер %1$s ответил не так, как Bitbucket Data Center 8.19 или новее. Проверьте адрес.</string>
     <string name="settingsForgeMakeKey">Создать ключ на %1$s</string>
@@ -6517,9 +6521,18 @@
     <string name="settingsIntegrationsCommandOff">Включите её, чтобы увидеть строку для запуска.</string>
     <string name="settingsIntegrationsCommandOffKept">Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.</string>
     <string name="settingsIntegrationsCommandTitle">Команда Infinitary</string>
+    <string name="settingsIntegrationsConnectionsLead">Всё остальное, что старпом и экипаж используют с каждого компьютера.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Подключения</string>
     <string name="settingsIntegrationsCopying">Копирование…</string>
     <string name="settingsIntegrationsData">Данные</string>
-    <string name="settingsIntegrationsIntro">Что ваш старпом и экипаж могут использовать за пределами ваших проектов. Каждая строка — одно подключение, вход в которое выполнен от вашего имени.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="one">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через этот вход.</item>
+        <item quantity="few">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через эти входы.</item>
+        <item quantity="many">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через эти входы.</item>
+        <item quantity="other">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через эти входы.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">Компьютер старпома.</string>
+    <string name="settingsIntegrationsIntro">Что ваш старпом и экипаж используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.</string>
     <string name="settingsIntegrationsMcpAdd">Сервер MCP</string>
     <string name="settingsIntegrationsPauseDetail">Никто не обращается к ней, пока вы её не возобновите</string>
     <string name="settingsIntegrationsPaused">на паузе</string>
@@ -6530,6 +6543,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s больше не спрашивает: вы выбрали «%2$s» %3$s.</string>
     <string name="settingsIntegrationsPlaceRemove">Убрать</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">Убрать «Разрешать всегда здесь» — %1$s</string>
+    <string name="settingsIntegrationsPlacesLead">Каждый компьютер клонирует и отправляет со своим входом. Его новые коммиты несут имя и почту, заданные здесь.</string>
+    <string name="settingsIntegrationsPlacesTitle">Где размещены ваши проекты</string>
     <string name="settingsIntegrationsQuiet">Пока ничего не подключено.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, свёрнуто</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, развёрнуто</string>
@@ -6537,6 +6552,7 @@
     <string name="settingsIntegrationsRuleNote">Выберите «Спрашивает вас» или «Всегда разрешено»</string>
     <string name="settingsIntegrationsRuleNoteAsker">Выберите «Спрашивает вас» или «Спрашивает %1$s»</string>
     <string name="settingsIntegrationsRuleOff">Включите действие, чтобы изменить его одобрение</string>
+    <string name="settingsIntegrationsRunsAt">работает %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Войти снова</string>
     <string name="settingsIntegrationsSignOutRemove">Выйти и удалить</string>
     <string name="settingsIntegrationsSignedIn">вход выполнен</string>

@@ -6105,13 +6105,17 @@
     <string name="settingsForgeCancel">Annuler</string>
     <string name="settingsForgeChecking">Vérification...</string>
     <string name="settingsForgeCodeExpired">Le code a expiré.</string>
+    <string name="settingsForgeCommitChange">Modifier</string>
+    <string name="settingsForgeCommitChangeLabel">Modifier qui signe les commits via %1$s %2$s</string>
     <string name="settingsForgeCommitDefault">Utiliser les réglages de Git</string>
     <string name="settingsForgeCommitEmail">Adresse e-mail</string>
-    <string name="settingsForgeCommitIdentitySummary">Identité des commits : %1$s</string>
+    <string name="settingsForgeCommitGit">Réglages de Git %1$s</string>
+    <string name="settingsForgeCommitHint">Les nouveaux commits des tâches %1$s via cette connexion portent ce nom et cet e-mail. Les commits déjà faits gardent les leurs.</string>
     <string name="settingsForgeCommitSaveFailed">Impossible d’enregistrer l’identité des commits.</string>
-    <string name="settingsForgeCommitUnreadable">Identité enregistrée illisible</string>
+    <string name="settingsForgeCommitUnreadable">Nom enregistré illisible</string>
+    <string name="settingsForgeCommitsAs">Commits au nom de</string>
     <string name="settingsForgeConnecting">Connexion...</string>
-    <string name="settingsForgeDeviceRole">clone et pousse son propre travail</string>
+    <string name="settingsForgeDeviceRole">clone et pousse</string>
     <string name="settingsForgeKeyDataCenterScopes">Donnez au jeton les autorisations Project read et Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s n’a pas répondu comme Bitbucket Data Center 8.19 ou plus récent. Vérifiez l’adresse.</string>
     <string name="settingsForgeMakeKey">Créer une clé sur %1$s</string>
@@ -6306,9 +6310,17 @@
     <string name="settingsIntegrationsCommandOff">Activez-la pour voir la ligne à exécuter.</string>
     <string name="settingsIntegrationsCommandOffKept">Désactivée. Les notes enregistrées restent, et la commande répond par une erreur jusqu’à ce que vous l’activiez.</string>
     <string name="settingsIntegrationsCommandTitle">Commande Infinitary</string>
+    <string name="settingsIntegrationsConnectionsLead">Tout le reste que votre second et votre équipage atteignent, depuis chaque ordinateur.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Connexions</string>
     <string name="settingsIntegrationsCopying">Copie...</string>
     <string name="settingsIntegrationsData">Données</string>
-    <string name="settingsIntegrationsIntro">Ce que votre second et votre équipage peuvent atteindre en dehors de vos projets. Chaque ligne est une connexion, établie en votre nom.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="one">L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$s par cette connexion.</item>
+        <item quantity="many">L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$s par ces connexions.</item>
+        <item quantity="other">L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$s par ces connexions.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">L’ordinateur du second.</string>
+    <string name="settingsIntegrationsIntro">Ce que votre second et votre équipage atteignent en dehors de vos projets, et comment chaque ordinateur atteint là où vos projets sont hébergés.</string>
     <string name="settingsIntegrationsMcpAdd">Serveur MCP</string>
     <string name="settingsIntegrationsPauseDetail">Personne n’y accède tant que vous ne la reprenez pas</string>
     <string name="settingsIntegrationsPaused">en pause</string>
@@ -6319,6 +6331,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s ne demande plus : vous avez choisi « %2$s » le %3$s.</string>
     <string name="settingsIntegrationsPlaceRemove">Retirer</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">Retirer « Toujours autoriser ici » pour %1$s</string>
+    <string name="settingsIntegrationsPlacesLead">Chaque ordinateur clone et pousse avec sa propre connexion. Ses nouveaux commits portent le nom et l’e-mail définis ici.</string>
+    <string name="settingsIntegrationsPlacesTitle">Là où vos projets sont hébergés</string>
     <string name="settingsIntegrationsQuiet">Rien n’est encore connecté.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, replié</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, développé</string>
@@ -6326,6 +6340,7 @@
     <string name="settingsIntegrationsRuleNote">Choisissez « Vous demande » ou « Toujours autorisée »</string>
     <string name="settingsIntegrationsRuleNoteAsker">Choisissez « Vous demande » ou « %1$s demande »</string>
     <string name="settingsIntegrationsRuleOff">Activez l’action pour modifier son approbation</string>
+    <string name="settingsIntegrationsRunsAt">s’exécute %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Se reconnecter</string>
     <string name="settingsIntegrationsSignOutRemove">Se déconnecter et retirer</string>
     <string name="settingsIntegrationsSignedIn">connecté</string>

@@ -5,7 +5,7 @@ source:
   "#add-a-project":
     "090669ea089c0625"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "6c6452e7d2e1708f"
+    "aa29f8ec21026628"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -92,7 +92,7 @@ Deine Anmeldung bleibt auf diesem Computer.
 Wenn eine Anmeldung nicht mehr funktioniert, bittet dich eine Karte, dich erneut anzumelden.
 Arbeit, die sie braucht, wartet, bis du das getan hast.
 
-Öffne unter **Einstellungen → Integrationen** die **Commit-Identität** einer GitHub- oder GitLab-Verbindung, um Namen und E-Mail-Adresse für neue Aufgaben-Commits festzulegen.
+Drücke unter **Einstellungen → Integrationen** bei **Commits als**, unter einer Anmeldung in der Gruppe eines Computers, auf **Ändern**, um Namen und E-Mail-Adresse für neue Aufgaben-Commits auf diesem Computer festzulegen.
 Mit **Git-Einstellungen verwenden** behältst du die Voreinstellung.
 Deine Anmeldung und frühere Commits bleiben unverändert.
 

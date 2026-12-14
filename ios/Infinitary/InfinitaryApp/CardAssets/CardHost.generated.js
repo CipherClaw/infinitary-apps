@@ -141529,6 +141529,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The code expired.`;
   }
+  function settingsForgeCommitChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير`;
+      case "de":
+        return `Ändern`;
+      case "es":
+        return `Cambiar`;
+      case "fr":
+        return `Modifier`;
+      case "ja":
+        return `変更`;
+      case "ko":
+        return `변경`;
+      case "pt-BR":
+        return `Alterar`;
+      case "ru":
+        return `Изменить`;
+      case "vi":
+        return `Đổi`;
+      case "zh-Hans":
+        return `更改`;
+      case "zh-Hant":
+        return `變更`;
+      case "en-XA":
+        return `[Çĥáñĝé ~~]`;
+      case "ar-XB":
+        return `‮Change‬`;
+    }
+    return `Change`;
+  }
+  function settingsForgeCommitChangeLabel(input2) {
+    const host = input2.host;
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير من يودِع عبر ${host} ${where}`;
+      case "de":
+        return `Ändern, wer über ${host} ${where} committet`;
+      case "es":
+        return `Cambiar quién confirma con ${host} ${where}`;
+      case "fr":
+        return `Modifier qui signe les commits via ${host} ${where}`;
+      case "ja":
+        return `${where} ${host} 経由でコミットする作成者を変更`;
+      case "ko":
+        return `${where} ${host}(으)로 커밋하는 작성자 변경`;
+      case "pt-BR":
+        return `Alterar quem faz commits pelo ${host} ${where}`;
+      case "ru":
+        return `Изменить автора коммитов через ${host} ${where}`;
+      case "vi":
+        return `Đổi người commit qua ${host} ${where}`;
+      case "zh-Hans":
+        return `更改通过 ${host}（${where}）提交的身份`;
+      case "zh-Hant":
+        return `變更透過 ${host}（${where}）提交的身分`;
+      case "en-XA":
+        return `[Çĥáñĝé ŵĥö çöɱɱîţš ţĥŕöûĝĥ ${host} ${where} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Change who commits through ‬${host}‮ ‬${where}`;
+    }
+    return `Change who commits through ${host} ${where}`;
+  }
   function settingsForgeCommitDefault() {
     switch (currentLanguage()) {
       case "ar":
@@ -141591,37 +141655,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Email`;
   }
-  function settingsForgeCommitIdentitySummary(input2) {
-    const identity = input2.identity;
+  function settingsForgeCommitGit(input2) {
+    const where = input2.where;
     switch (currentLanguage()) {
       case "ar":
-        return `هوية الالتزام: ${identity}`;
+        return `إعدادات Git ${where}`;
       case "de":
-        return `Commit-Identität: ${identity}`;
+        return `Git-Einstellungen ${where}`;
       case "es":
-        return `Identidad de los commits: ${identity}`;
+        return `Configuración de Git ${where}`;
       case "fr":
-        return `Identité des commits : ${identity}`;
+        return `Réglages de Git ${where}`;
       case "ja":
-        return `コミットの作成者情報：${identity}`;
+        return `${where}の Git の設定`;
       case "ko":
-        return `커밋 작성자 정보: ${identity}`;
+        return `${where} Git 설정`;
       case "pt-BR":
-        return `Identidade dos commits: ${identity}`;
+        return `Configurações do Git ${where}`;
       case "ru":
-        return `Автор коммитов: ${identity}`;
+        return `Настройки Git ${where}`;
       case "vi":
-        return `Danh tính commit: ${identity}`;
+        return `Cài đặt của Git ${where}`;
       case "zh-Hans":
-        return `提交身份：${identity}`;
+        return `${where}的 Git 设置`;
       case "zh-Hant":
-        return `提交身分：${identity}`;
+        return `${where}的 Git 設定`;
       case "en-XA":
-        return `[Çöɱɱîţ îðéñţîţý: ${identity} ~~~~~~]`;
+        return `[Ĝîţ’š šéţţîñĝš ${where} ~~~~~]`;
       case "ar-XB":
-        return `‮Commit identity: ‬${identity}`;
+        return `‮Git’s settings ‬${where}`;
     }
-    return `Commit identity: ${identity}`;
+    return `Git’s settings ${where}`;
+  }
+  function settingsForgeCommitHint(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحمل الإيداعات الجديدة للمهام ${where} عبر تسجيل الدخول هذا هذا الاسم والبريد. تحتفظ الإيداعات السابقة بما لديها.`;
+      case "de":
+        return `Neue Commits von Aufgaben ${where} über diese Anmeldung tragen diesen Namen und diese E-Mail. Bereits gemachte Commits behalten ihre.`;
+      case "es":
+        return `Las nuevas confirmaciones de las tareas ${where} con este inicio de sesión llevan este nombre y correo. Las confirmaciones ya hechas conservan los suyos.`;
+      case "fr":
+        return `Les nouveaux commits des tâches ${where} via cette connexion portent ce nom et cet e-mail. Les commits déjà faits gardent les leurs.`;
+      case "ja":
+        return `タスクが${where}このサインインで作る新しいコミットには、この名前とメールアドレスが入ります。作成済みのコミットはそのままです。`;
+      case "ko":
+        return `작업이 ${where} 이 로그인으로 만드는 새 커밋에는 이 이름과 이메일이 들어가요. 이미 만든 커밋은 그대로예요.`;
+      case "pt-BR":
+        return `Novos commits de tarefas ${where} por este login levam este nome e e-mail. Commits já feitos mantêm os seus.`;
+      case "ru":
+        return `Новые коммиты задач ${where} через этот вход несут это имя и почту. Уже сделанные коммиты сохраняют свои.`;
+      case "vi":
+        return `Commit mới của các tác vụ ${where} qua đăng nhập này mang tên và email này. Commit đã có giữ nguyên tên và email của chúng.`;
+      case "zh-Hans":
+        return `任务${where}通过这个登录做出的新提交使用这个姓名和邮箱。已有的提交保持原样。`;
+      case "zh-Hant":
+        return `任務${where}透過這個登入做出的新提交會使用這個姓名和電子郵件。已有的提交保持原樣。`;
+      case "en-XA":
+        return `[Ñéŵ çöɱɱîţš ƀý ţášķš ${where} ţĥŕöûĝĥ ţĥîš šîĝñ-îñ çáŕŕý ţĥîš ñáɱé áñð éɱáîļ. Çöɱɱîţš áļŕéáðý ɱáðé ķééþ ţĥéîŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮New commits by tasks ‬${where}‮ through this sign-in carry this name and email. Commits already made keep theirs.‬`;
+    }
+    return `New commits by tasks ${where} through this sign-in carry this name and email. Commits already made keep theirs.`;
   }
   function settingsForgeCommitSaveFailed() {
     switch (currentLanguage()) {
@@ -141657,33 +141753,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsForgeCommitUnreadable() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذرت قراءة الهوية المحفوظة`;
+        return `تعذرت قراءة الاسم المحفوظ`;
       case "de":
-        return `Gespeicherte Identität nicht lesbar`;
+        return `Gespeicherter Name nicht lesbar`;
       case "es":
-        return `No se puede leer la identidad guardada`;
+        return `No se puede leer el nombre guardado`;
       case "fr":
-        return `Identité enregistrée illisible`;
+        return `Nom enregistré illisible`;
       case "ja":
-        return `保存済みの作成者情報を読み取れません`;
+        return `保存済みの名前を読み取れません`;
       case "ko":
-        return `저장된 작성자 정보를 읽을 수 없음`;
+        return `저장된 이름을 읽을 수 없음`;
       case "pt-BR":
-        return `Não foi possível ler a identidade salva`;
+        return `Não foi possível ler o nome salvo`;
       case "ru":
-        return `Не удаётся прочитать сохранённого автора`;
+        return `Не удаётся прочитать сохранённое имя`;
       case "vi":
-        return `Không thể đọc danh tính đã lưu`;
+        return `Không thể đọc tên đã lưu`;
       case "zh-Hans":
-        return `无法读取已保存的身份`;
+        return `无法读取已保存的姓名`;
       case "zh-Hant":
-        return `無法讀取已儲存的身分`;
+        return `無法讀取已儲存的姓名`;
       case "en-XA":
-        return `[Çáññöţ ŕéáð šáṽéð îðéñţîţý ~~~~~~~~~]`;
+        return `[Çáññöţ ŕéáð ţĥé šáṽéð ñáɱé ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Cannot read saved identity‬`;
+        return `‮Cannot read the saved name‬`;
     }
-    return `Cannot read saved identity`;
+    return `Cannot read the saved name`;
+  }
+  function settingsForgeCommitsAs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يودِع باسم`;
+      case "de":
+        return `Commits als`;
+      case "es":
+        return `Confirma como`;
+      case "fr":
+        return `Commits au nom de`;
+      case "ja":
+        return `コミットの作成者`;
+      case "ko":
+        return `커밋 작성자`;
+      case "pt-BR":
+        return `Commits como`;
+      case "ru":
+        return `Автор коммитов`;
+      case "vi":
+        return `Commit với tên`;
+      case "zh-Hans":
+        return `提交身份`;
+      case "zh-Hant":
+        return `提交身分`;
+      case "en-XA":
+        return `[Çöɱɱîţš áš ~~~~]`;
+      case "ar-XB":
+        return `‮Commits as‬`;
+    }
+    return `Commits as`;
   }
   function settingsForgeConnecting() {
     switch (currentLanguage()) {
@@ -141719,33 +141846,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsForgeDeviceRole() {
     switch (currentLanguage()) {
       case "ar":
-        return `يستنسخ عمله ويدفعه بنفسه`;
+        return `يستنسخ ويدفع`;
       case "de":
-        return `klont und pusht seine eigene Arbeit`;
+        return `klont und pusht`;
       case "es":
-        return `clona e inserta su propio trabajo`;
+        return `clona e inserta`;
       case "fr":
-        return `clone et pousse son propre travail`;
+        return `clone et pousse`;
       case "ja":
-        return `自分の作業をクローンしてプッシュ`;
+        return `クローンしてプッシュ`;
       case "ko":
-        return `자기 작업을 복제하고 푸시해요`;
+        return `복제하고 푸시해요`;
       case "pt-BR":
-        return `clona e faz push do próprio trabalho`;
+        return `clona e faz push`;
       case "ru":
-        return `клонирует и отправляет свою работу`;
+        return `клонирует и отправляет`;
       case "vi":
-        return `tự sao chép kho (clone) và đẩy công việc của mình lên`;
+        return `clone và đẩy lên`;
       case "zh-Hans":
-        return `克隆并推送自己的工作`;
+        return `克隆并推送`;
       case "zh-Hant":
-        return `複製並推送自己的工作`;
+        return `複製並推送`;
       case "en-XA":
-        return `[çļöñéš áñð þûšĥéš îţš öŵñ ŵöŕķ ~~~~~~~~~~]`;
+        return `[çļöñéš áñð þûšĥéš ~~~~~~]`;
       case "ar-XB":
-        return `‮clones and pushes its own work‬`;
+        return `‮clones and pushes‬`;
     }
-    return `clones and pushes its own work`;
+    return `clones and pushes`;
   }
   function settingsForgeKeyDataCenterScopes() {
     switch (currentLanguage()) {
@@ -147531,6 +147658,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary command`;
   }
+  function settingsIntegrationsConnectionsLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ما عدا ذلك مما يصل إليه نائب القبطان والطاقم، من كل حاسوب.`;
+      case "de":
+        return `Alles andere, was dein erster Offizier und deine Crew erreichen, von jedem Computer aus.`;
+      case "es":
+        return `Todo lo demás que tu primer oficial y tu tripulación alcanzan, desde cada computadora.`;
+      case "fr":
+        return `Tout le reste que votre second et votre équipage atteignent, depuis chaque ordinateur.`;
+      case "ja":
+        return `一等航海士と乗組員がどのコンピュータからでも届くその他の先です。`;
+      case "ko":
+        return `일등항해사와 선원들이 모든 컴퓨터에서 닿는 그 밖의 모든 곳이에요.`;
+      case "pt-BR":
+        return `Todo o resto que seu imediato e sua tripulação alcançam, de qualquer computador.`;
+      case "ru":
+        return `Всё остальное, что старпом и экипаж используют с каждого компьютера.`;
+      case "vi":
+        return `Mọi thứ khác thuyền phó và thủy thủ đoàn truy cập, từ mọi máy tính.`;
+      case "zh-Hans":
+        return `大副和船员在每台电脑上能访问的其他一切。`;
+      case "zh-Hant":
+        return `大副和船員在每台電腦上能存取的其他一切。`;
+      case "en-XA":
+        return `[Éṽéŕýţĥîñĝ éļšé ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ, ƒŕöɱ éṽéŕý çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Everything else your first mate and your crew reach, from every computer.‬`;
+    }
+    return `Everything else your first mate and your crew reach, from every computer.`;
+  }
+  function settingsIntegrationsConnectionsTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصالات`;
+      case "de":
+        return `Verbindungen`;
+      case "es":
+        return `Conexiones`;
+      case "fr":
+        return `Connexions`;
+      case "ja":
+        return `接続`;
+      case "ko":
+        return `연결`;
+      case "pt-BR":
+        return `Conexões`;
+      case "ru":
+        return `Подключения`;
+      case "vi":
+        return `Kết nối`;
+      case "zh-Hans":
+        return `连接`;
+      case "zh-Hant":
+        return `連線`;
+      case "en-XA":
+        return `[Çöññéçţîöñš ~~~~]`;
+      case "ar-XB":
+        return `‮Connections‬`;
+    }
+    return `Connections`;
+  }
   function settingsIntegrationsCopying() {
     switch (currentLanguage()) {
       case "ar":
@@ -147593,36 +147782,178 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Data`;
   }
+  function settingsIntegrationsHomeLine(input2) {
+    formatNumber(input2.count);
+    const hosts = input2.hosts;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيلات الدخول هذه.`;
+          case "one":
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيل الدخول هذا.`;
+          case "two":
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيلات الدخول هذه.`;
+          case "few":
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيلات الدخول هذه.`;
+          case "many":
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيلات الدخول هذه.`;
+          default:
+            return `حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى ${hosts} عبر تسجيلات الدخول هذه.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen ${hosts} über diese Anmeldung.`;
+          default:
+            return `Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen ${hosts} über diese Anmeldungen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a ${hosts} con este inicio de sesión.`;
+          case "many":
+            return `La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a ${hosts} con estos inicios de sesión.`;
+          default:
+            return `La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a ${hosts} con estos inicios de sesión.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent ${hosts} par cette connexion.`;
+          case "many":
+            return `L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent ${hosts} par ces connexions.`;
+          default:
+            return `L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent ${hosts} par ces connexions.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで ${hosts} に届きます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `일등항해사의 컴퓨터예요. 모든 컴퓨터의 일등항해사와 선원들이 이 로그인으로 ${hosts}에 닿아요.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao ${hosts} por este login.`;
+          case "many":
+            return `O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a ${hosts} por estes logins.`;
+          default:
+            return `O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a ${hosts} por estes logins.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в ${hosts} через этот вход.`;
+          case "few":
+            return `Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в ${hosts} через эти входы.`;
+          case "many":
+            return `Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в ${hosts} через эти входы.`;
+          default:
+            return `Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в ${hosts} через эти входы.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập ${hosts} qua đăng nhập này.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 ${hosts}。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `大副所在的電腦。每台電腦上的大副和船員都透過這裡的登入存取 ${hosts}。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥîš šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ öñ éṽéŕý çöɱþûţéŕ ŕéáçĥ ${hosts} ţĥŕöûĝĥ ţĥéšé šîĝñ-îñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮The first mate’s computer. Your first mate and your crew on every computer reach ‬${hosts}‮ through this sign-in.‬`;
+          default:
+            return `‮The first mate’s computer. Your first mate and your crew on every computer reach ‬${hosts}‮ through these sign-ins.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `The first mate’s computer. Your first mate and your crew on every computer reach ${hosts} through this sign-in.`;
+      default:
+        return `The first mate’s computer. Your first mate and your crew on every computer reach ${hosts} through these sign-ins.`;
+    }
+  }
+  function settingsIntegrationsHomeLineNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاسوب نائب القبطان.`;
+      case "de":
+        return `Der Computer des ersten Offiziers.`;
+      case "es":
+        return `La computadora del primer oficial.`;
+      case "fr":
+        return `L’ordinateur du second.`;
+      case "ja":
+        return `一等航海士のコンピュータです。`;
+      case "ko":
+        return `일등항해사의 컴퓨터예요.`;
+      case "pt-BR":
+        return `O computador do imediato.`;
+      case "ru":
+        return `Компьютер старпома.`;
+      case "vi":
+        return `Máy tính của thuyền phó.`;
+      case "zh-Hans":
+        return `大副所在的电脑。`;
+      case "zh-Hant":
+        return `大副所在的電腦。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé’š çöɱþûţéŕ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate’s computer.‬`;
+    }
+    return `The first mate’s computer.`;
+  }
   function settingsIntegrationsIntro() {
     switch (currentLanguage()) {
       case "ar":
-        return `ما يستطيع نائب القبطان وطاقمك الوصول إليه خارج مشاريعك. كل صف اتصال واحد، مسجَّل الدخول باسمك.`;
+        return `ما يصل إليه نائب القبطان وطاقمك خارج مشاريعك، وكيف يصل كل حاسوب إلى حيث تُستضاف مشاريعك.`;
       case "de":
-        return `Was dein erster Offizier und deine Crew außerhalb deiner Projekte erreichen können. Jede Zeile ist eine Verbindung, angemeldet als du.`;
+        return `Was dein erster Offizier und deine Crew außerhalb deiner Projekte erreichen, und wie jeder Computer erreicht, wo deine Projekte liegen.`;
       case "es":
-        return `Lo que tu primer oficial y tu tripulación pueden alcanzar fuera de tus proyectos. Cada fila es una conexión, con tu sesión iniciada.`;
+        return `Lo que tu primer oficial y tu tripulación alcanzan fuera de tus proyectos, y cómo cada computadora llega a donde se alojan tus proyectos.`;
       case "fr":
-        return `Ce que votre second et votre équipage peuvent atteindre en dehors de vos projets. Chaque ligne est une connexion, établie en votre nom.`;
+        return `Ce que votre second et votre équipage atteignent en dehors de vos projets, et comment chaque ordinateur atteint là où vos projets sont hébergés.`;
       case "ja":
-        return `一等航海士と乗組員がプロジェクトの外で届く先です。各行は、あなたとしてサインインした1つの接続です。`;
+        return `一等航海士と乗組員がプロジェクトの外で届く先と、各コンピュータがプロジェクトの保管先に届く方法です。`;
       case "ko":
-        return `일등항해사와 선원들이 프로젝트 밖에서 닿을 수 있는 곳이에요. 각 줄은 내 계정으로 로그인한 연결 하나예요.`;
+        return `일등항해사와 선원들이 프로젝트 밖에서 닿을 수 있는 곳, 그리고 각 컴퓨터가 프로젝트가 있는 곳에 닿는 방법이에요.`;
       case "pt-BR":
-        return `O que seu imediato e sua tripulação podem alcançar fora dos seus projetos. Cada linha é uma conexão, com login como você.`;
+        return `O que seu imediato e sua tripulação alcançam fora dos seus projetos, e como cada computador chega aonde seus projetos ficam.`;
       case "ru":
-        return `Что ваш старпом и экипаж могут использовать за пределами ваших проектов. Каждая строка — одно подключение, вход в которое выполнен от вашего имени.`;
+        return `Что ваш старпом и экипаж используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.`;
       case "vi":
-        return `Những nơi thuyền phó và thủy thủ đoàn có thể truy cập bên ngoài các dự án của bạn. Mỗi dòng là một kết nối, đăng nhập bằng tài khoản của bạn.`;
+        return `Những nơi thuyền phó và thủy thủ đoàn truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.`;
       case "zh-Hans":
-        return `你的大副和船员能在你的项目之外访问的内容。每一行是一个以你的身份登录的连接。`;
+        return `你的大副和船员能在你的项目之外访问的内容，以及每台电脑如何访问项目托管处。`;
       case "zh-Hant":
-        return `你的大副和船員能在你的專案之外存取的內容。每一列是一個以你的身分登入的連線。`;
+        return `你的大副和船員能在你的專案之外存取的內容，以及每台電腦如何存取專案所在處。`;
       case "en-XA":
-        return `[Ŵĥáţ ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ çáñ ŕéáçĥ öûţšîðé ýöûŕ þŕöĵéçţš. Éáçĥ ŕöŵ îš öñé çöññéçţîöñ, šîĝñéð îñ áš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥáţ ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öûţšîðé ýöûŕ þŕöĵéçţš, áñð ĥöŵ éáçĥ çöɱþûţéŕ ŕéáçĥéš ŵĥéŕé ýöûŕ þŕöĵéçţš ļîṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮What your first mate and your crew can reach outside your projects. Each row is one connection, signed in as you.‬`;
+        return `‮What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.‬`;
     }
-    return `What your first mate and your crew can reach outside your projects. Each row is one connection, signed in as you.`;
+    return `What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.`;
   }
   function settingsIntegrationsMcpAdd() {
     switch (currentLanguage()) {
@@ -147946,6 +148277,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove Always allow here for ${place}`;
   }
+  function settingsIntegrationsPlacesLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستنسخ كل حاسوب ويدفع بتسجيل دخوله الخاص. تحمل إيداعاته الجديدة الاسم والبريد المحددين هنا.`;
+      case "de":
+        return `Jeder Computer klont und pusht mit seiner eigenen Anmeldung. Seine neuen Commits tragen den Namen und die E-Mail, die hier stehen.`;
+      case "es":
+        return `Cada computadora clona e inserta con su propio inicio de sesión. Sus nuevas confirmaciones llevan el nombre y el correo definidos aquí.`;
+      case "fr":
+        return `Chaque ordinateur clone et pousse avec sa propre connexion. Ses nouveaux commits portent le nom et l’e-mail définis ici.`;
+      case "ja":
+        return `各コンピュータは自分のサインインでクローンとプッシュをします。新しいコミットには、ここで設定した名前とメールアドレスが入ります。`;
+      case "ko":
+        return `각 컴퓨터는 자기 로그인으로 복제하고 푸시해요. 새 커밋에는 여기서 정한 이름과 이메일이 들어가요.`;
+      case "pt-BR":
+        return `Cada computador clona e faz push com o próprio login. Os novos commits dele levam o nome e o e-mail definidos aqui.`;
+      case "ru":
+        return `Каждый компьютер клонирует и отправляет со своим входом. Его новые коммиты несут имя и почту, заданные здесь.`;
+      case "vi":
+        return `Mỗi máy tính clone và đẩy lên bằng đăng nhập riêng của nó. Commit mới của máy đó mang tên và email đặt ở đây.`;
+      case "zh-Hans":
+        return `每台电脑用自己的登录克隆和推送。它的新提交使用这里设置的姓名和邮箱。`;
+      case "zh-Hant":
+        return `每台電腦用自己的登入複製和推送。它的新提交會使用這裡設定的姓名和電子郵件。`;
+      case "en-XA":
+        return `[Éáçĥ çöɱþûţéŕ çļöñéš áñð þûšĥéš ŵîţĥ îţš öŵñ šîĝñ-îñ. Îţš ñéŵ çöɱɱîţš çáŕŕý ţĥé ñáɱé áñð éɱáîļ šéţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each computer clones and pushes with its own sign-in. Its new commits carry the name and email set here.‬`;
+    }
+    return `Each computer clones and pushes with its own sign-in. Its new commits carry the name and email set here.`;
+  }
+  function settingsIntegrationsPlacesTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حيث تُستضاف مشاريعك`;
+      case "de":
+        return `Wo deine Projekte liegen`;
+      case "es":
+        return `Donde se alojan tus proyectos`;
+      case "fr":
+        return `Là où vos projets sont hébergés`;
+      case "ja":
+        return `プロジェクトの保管先`;
+      case "ko":
+        return `프로젝트가 있는 곳`;
+      case "pt-BR":
+        return `Onde seus projetos ficam`;
+      case "ru":
+        return `Где размещены ваши проекты`;
+      case "vi":
+        return `Nơi lưu trữ dự án`;
+      case "zh-Hans":
+        return `项目托管处`;
+      case "zh-Hant":
+        return `專案所在處`;
+      case "en-XA":
+        return `[Ŵĥéŕé ýöûŕ þŕöĵéçţš ļîṽé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where your projects live‬`;
+    }
+    return `Where your projects live`;
+  }
   function settingsIntegrationsQuiet() {
     switch (currentLanguage()) {
       case "ar":
@@ -148166,6 +148559,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Turn the action on to change its approval‬`;
     }
     return `Turn the action on to change its approval`;
+  }
+  function settingsIntegrationsRunsAt(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل ${where}`;
+      case "de":
+        return `läuft ${where}`;
+      case "es":
+        return `se ejecuta ${where}`;
+      case "fr":
+        return `s’exécute ${where}`;
+      case "ja":
+        return `${where}実行`;
+      case "ko":
+        return `${where} 실행`;
+      case "pt-BR":
+        return `roda ${where}`;
+      case "ru":
+        return `работает ${where}`;
+      case "vi":
+        return `chạy ${where}`;
+      case "zh-Hans":
+        return `${where}运行`;
+      case "zh-Hant":
+        return `${where}執行`;
+      case "en-XA":
+        return `[ŕûñš ${where} ~~]`;
+      case "ar-XB":
+        return `‮runs ‬${where}`;
+    }
+    return `runs ${where}`;
   }
   function settingsIntegrationsSignInAgain() {
     switch (currentLanguage()) {
@@ -218724,11 +219149,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeCancel,
     settingsForgeChecking,
     settingsForgeCodeExpired,
+    settingsForgeCommitChange,
+    settingsForgeCommitChangeLabel,
     settingsForgeCommitDefault,
     settingsForgeCommitEmail,
-    settingsForgeCommitIdentitySummary,
+    settingsForgeCommitGit,
+    settingsForgeCommitHint,
     settingsForgeCommitSaveFailed,
     settingsForgeCommitUnreadable,
+    settingsForgeCommitsAs,
     settingsForgeConnecting,
     settingsForgeDeviceRole,
     settingsForgeKeyDataCenterScopes,
@@ -218901,8 +219330,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsCommandOff,
     settingsIntegrationsCommandOffKept,
     settingsIntegrationsCommandTitle,
+    settingsIntegrationsConnectionsLead,
+    settingsIntegrationsConnectionsTitle,
     settingsIntegrationsCopying,
     settingsIntegrationsData,
+    settingsIntegrationsHomeLine,
+    settingsIntegrationsHomeLineNone,
     settingsIntegrationsIntro,
     settingsIntegrationsMcpAdd,
     settingsIntegrationsPauseDetail,
@@ -218914,6 +219347,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsPlaceKeptOff,
     settingsIntegrationsPlaceRemove,
     settingsIntegrationsPlaceRemoveLabel,
+    settingsIntegrationsPlacesLead,
+    settingsIntegrationsPlacesTitle,
     settingsIntegrationsQuiet,
     settingsIntegrationsRowCollapsed,
     settingsIntegrationsRowExpanded,
@@ -218921,6 +219356,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsRuleNote,
     settingsIntegrationsRuleNoteAsker,
     settingsIntegrationsRuleOff,
+    settingsIntegrationsRunsAt,
     settingsIntegrationsSignInAgain,
     settingsIntegrationsSignOutRemove,
     settingsIntegrationsSignedIn,
@@ -224903,11 +225339,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeCancel": [],
     "settingsForgeChecking": [],
     "settingsForgeCodeExpired": [],
+    "settingsForgeCommitChange": [],
+    "settingsForgeCommitChangeLabel": ["host", "where"],
     "settingsForgeCommitDefault": [],
     "settingsForgeCommitEmail": [],
-    "settingsForgeCommitIdentitySummary": ["identity"],
+    "settingsForgeCommitGit": ["where"],
+    "settingsForgeCommitHint": ["where"],
     "settingsForgeCommitSaveFailed": [],
     "settingsForgeCommitUnreadable": [],
+    "settingsForgeCommitsAs": [],
     "settingsForgeConnecting": [],
     "settingsForgeDeviceRole": [],
     "settingsForgeKeyDataCenterScopes": [],
@@ -225080,8 +225520,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsCommandOff": [],
     "settingsIntegrationsCommandOffKept": [],
     "settingsIntegrationsCommandTitle": [],
+    "settingsIntegrationsConnectionsLead": [],
+    "settingsIntegrationsConnectionsTitle": [],
     "settingsIntegrationsCopying": [],
     "settingsIntegrationsData": [],
+    "settingsIntegrationsHomeLine": ["count", "hosts"],
+    "settingsIntegrationsHomeLineNone": [],
     "settingsIntegrationsIntro": [],
     "settingsIntegrationsMcpAdd": [],
     "settingsIntegrationsPauseDetail": [],
@@ -225093,6 +225537,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsPlaceKeptOff": ["asker", "choice", "date"],
     "settingsIntegrationsPlaceRemove": [],
     "settingsIntegrationsPlaceRemoveLabel": ["place"],
+    "settingsIntegrationsPlacesLead": [],
+    "settingsIntegrationsPlacesTitle": [],
     "settingsIntegrationsQuiet": [],
     "settingsIntegrationsRowCollapsed": ["name"],
     "settingsIntegrationsRowExpanded": ["name"],
@@ -225100,6 +225546,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsRuleNote": [],
     "settingsIntegrationsRuleNoteAsker": ["asker"],
     "settingsIntegrationsRuleOff": [],
+    "settingsIntegrationsRunsAt": ["where"],
     "settingsIntegrationsSignInAgain": [],
     "settingsIntegrationsSignOutRemove": [],
     "settingsIntegrationsSignedIn": [],

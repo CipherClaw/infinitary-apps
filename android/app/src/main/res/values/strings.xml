@@ -5900,13 +5900,17 @@
     <string name="settingsForgeCancel">Cancel</string>
     <string name="settingsForgeChecking">Checking...</string>
     <string name="settingsForgeCodeExpired">The code expired.</string>
+    <string name="settingsForgeCommitChange">Change</string>
+    <string name="settingsForgeCommitChangeLabel">Change who commits through %1$s %2$s</string>
     <string name="settingsForgeCommitDefault">Use Git’s settings</string>
     <string name="settingsForgeCommitEmail">Email</string>
-    <string name="settingsForgeCommitIdentitySummary">Commit identity: %1$s</string>
+    <string name="settingsForgeCommitGit">Git’s settings %1$s</string>
+    <string name="settingsForgeCommitHint">New commits by tasks %1$s through this sign-in carry this name and email. Commits already made keep theirs.</string>
     <string name="settingsForgeCommitSaveFailed">Could not save the commit identity.</string>
-    <string name="settingsForgeCommitUnreadable">Cannot read saved identity</string>
+    <string name="settingsForgeCommitUnreadable">Cannot read the saved name</string>
+    <string name="settingsForgeCommitsAs">Commits as</string>
     <string name="settingsForgeConnecting">Connecting...</string>
-    <string name="settingsForgeDeviceRole">clones and pushes its own work</string>
+    <string name="settingsForgeDeviceRole">clones and pushes</string>
     <string name="settingsForgeKeyDataCenterScopes">Give the token Project read and Repository write permissions.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s did not answer as Bitbucket Data Center 8.19 or newer does. Check the address.</string>
     <string name="settingsForgeMakeKey">Make a key on %1$s</string>
@@ -6095,9 +6099,16 @@
     <string name="settingsIntegrationsCommandOff">Turn it on to see the line to run.</string>
     <string name="settingsIntegrationsCommandOffKept">Off. The saved notes stay, and the command answers with an error until you turn it on.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary command</string>
+    <string name="settingsIntegrationsConnectionsLead">Everything else your first mate and your crew reach, from every computer.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Connections</string>
     <string name="settingsIntegrationsCopying">Copying...</string>
     <string name="settingsIntegrationsData">Data</string>
-    <string name="settingsIntegrationsIntro">What your first mate and your crew can reach outside your projects. Each row is one connection, signed in as you.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="one">The first mate’s computer. Your first mate and your crew on every computer reach %2$s through this sign-in.</item>
+        <item quantity="other">The first mate’s computer. Your first mate and your crew on every computer reach %2$s through these sign-ins.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">The first mate’s computer.</string>
+    <string name="settingsIntegrationsIntro">What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.</string>
     <string name="settingsIntegrationsMcpAdd">MCP server</string>
     <string name="settingsIntegrationsPauseDetail">Nobody reaches it until you resume it</string>
     <string name="settingsIntegrationsPaused">paused</string>
@@ -6108,6 +6119,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s stopped asking: you chose “%2$s” on %3$s.</string>
     <string name="settingsIntegrationsPlaceRemove">Remove</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">Remove Always allow here for %1$s</string>
+    <string name="settingsIntegrationsPlacesLead">Each computer clones and pushes with its own sign-in. Its new commits carry the name and email set here.</string>
+    <string name="settingsIntegrationsPlacesTitle">Where your projects live</string>
     <string name="settingsIntegrationsQuiet">Nothing connected yet.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, collapsed</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, expanded</string>
@@ -6115,6 +6128,7 @@
     <string name="settingsIntegrationsRuleNote">Choose Asks you or Always allowed</string>
     <string name="settingsIntegrationsRuleNoteAsker">Choose Asks you or %1$s asks</string>
     <string name="settingsIntegrationsRuleOff">Turn the action on to change its approval</string>
+    <string name="settingsIntegrationsRunsAt">runs %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Sign in again</string>
     <string name="settingsIntegrationsSignOutRemove">Sign out and remove</string>
     <string name="settingsIntegrationsSignedIn">signed in</string>

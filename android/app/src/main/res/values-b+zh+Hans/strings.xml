@@ -5695,13 +5695,17 @@
     <string name="settingsForgeCancel">取消</string>
     <string name="settingsForgeChecking">正在检查...</string>
     <string name="settingsForgeCodeExpired">代码已过期。</string>
+    <string name="settingsForgeCommitChange">更改</string>
+    <string name="settingsForgeCommitChangeLabel">更改通过 %1$s（%2$s）提交的身份</string>
     <string name="settingsForgeCommitDefault">使用 Git 设置</string>
     <string name="settingsForgeCommitEmail">电子邮箱</string>
-    <string name="settingsForgeCommitIdentitySummary">提交身份：%1$s</string>
+    <string name="settingsForgeCommitGit">%1$s的 Git 设置</string>
+    <string name="settingsForgeCommitHint">任务%1$s通过这个登录做出的新提交使用这个姓名和邮箱。已有的提交保持原样。</string>
     <string name="settingsForgeCommitSaveFailed">无法保存提交身份。</string>
-    <string name="settingsForgeCommitUnreadable">无法读取已保存的身份</string>
+    <string name="settingsForgeCommitUnreadable">无法读取已保存的姓名</string>
+    <string name="settingsForgeCommitsAs">提交身份</string>
     <string name="settingsForgeConnecting">正在连接...</string>
-    <string name="settingsForgeDeviceRole">克隆并推送自己的工作</string>
+    <string name="settingsForgeDeviceRole">克隆并推送</string>
     <string name="settingsForgeKeyDataCenterScopes">为令牌授予 Project read 和 Repository write 权限。</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s 没有像 Bitbucket Data Center 8.19 或更新版本那样响应。请检查地址。</string>
     <string name="settingsForgeMakeKey">在 %1$s 上生成密钥</string>
@@ -5884,9 +5888,15 @@
     <string name="settingsIntegrationsCommandOff">开启后即可看到要运行的命令行。</string>
     <string name="settingsIntegrationsCommandOffKept">已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary 命令</string>
+    <string name="settingsIntegrationsConnectionsLead">大副和船员在每台电脑上能访问的其他一切。</string>
+    <string name="settingsIntegrationsConnectionsTitle">连接</string>
     <string name="settingsIntegrationsCopying">正在复制...</string>
     <string name="settingsIntegrationsData">数据</string>
-    <string name="settingsIntegrationsIntro">你的大副和船员能在你的项目之外访问的内容。每一行是一个以你的身份登录的连接。</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="other">大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 %2$s。</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">大副所在的电脑。</string>
+    <string name="settingsIntegrationsIntro">你的大副和船员能在你的项目之外访问的内容，以及每台电脑如何访问项目托管处。</string>
     <string name="settingsIntegrationsMcpAdd">MCP 服务器</string>
     <string name="settingsIntegrationsPauseDetail">在你继续之前，谁都无法使用它</string>
     <string name="settingsIntegrationsPaused">已暂停</string>
@@ -5897,6 +5907,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s 已不再询问：你在 %3$s 选择了“%2$s”。</string>
     <string name="settingsIntegrationsPlaceRemove">移除</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">移除 %1$s 的“在这里始终允许”</string>
+    <string name="settingsIntegrationsPlacesLead">每台电脑用自己的登录克隆和推送。它的新提交使用这里设置的姓名和邮箱。</string>
+    <string name="settingsIntegrationsPlacesTitle">项目托管处</string>
     <string name="settingsIntegrationsQuiet">还没有连接任何内容。</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s，已折叠</string>
     <string name="settingsIntegrationsRowExpanded">%1$s，已展开</string>
@@ -5904,6 +5916,7 @@
     <string name="settingsIntegrationsRuleNote">选择“询问你”或“始终允许”</string>
     <string name="settingsIntegrationsRuleNoteAsker">选择“询问你”或“%1$s 询问”</string>
     <string name="settingsIntegrationsRuleOff">打开此操作后才能更改它的批准方式</string>
+    <string name="settingsIntegrationsRunsAt">%1$s运行</string>
     <string name="settingsIntegrationsSignInAgain">重新登录</string>
     <string name="settingsIntegrationsSignOutRemove">退出登录并移除</string>
     <string name="settingsIntegrationsSignedIn">已登录</string>

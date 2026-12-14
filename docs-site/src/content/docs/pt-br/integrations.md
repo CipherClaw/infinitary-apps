@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "2a45f040d3491b41"
+    "81e781a2166fb061"
   "#where-integrations-live":
-    "9267803a718b9a80"
+    "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "aaf85f26d19f3420"
+    "b04272ea2607adcb"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -38,16 +38,21 @@ Uma integração é uma conexão com algo fora dos seus projetos, como o GitHub,
 Cada uma tem o login feito em seu nome.
 Seu imediato, sua tripulação, suas automações e seus painéis a alcançam do mesmo jeito, pelo mesmo login e com as mesmas regras.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Ajustes, seção Integrações: um servidor Notes conectado com cada uma das suas leituras e a sua alteração definidas como Pergunta a você ao lado de uma chave ligada, depois botões para adicionar GitHub, Google, um servidor MCP, Notion, Linear, Bitbucket, GitLab ou GitHub Enterprise, o comando Infinitary desligado e uma lista de Sites privados vazia." width="1180" height="709" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Ajustes, seção Integrações: um servidor Notes conectado com cada uma das suas leituras e a sua alteração definidas como Pergunta a você ao lado de uma chave ligada, depois botões para adicionar GitHub, Google, um servidor MCP, Notion, Linear, Bitbucket, GitLab ou GitHub Enterprise, o comando Infinitary desligado e uma lista de Sites privados vazia." width="1180" height="709" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo deste computador, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda neste computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo deste computador, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda neste computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
 
 ## Onde ficam as integrações {#where-integrations-live}
 
 Abra **Ajustes** e depois **Integrações**.
 Você também pode buscar **Abrir Integrações** na busca de comandos.
 
+A aba tem duas listas.
+**Onde seus projetos ficam** tem um grupo para cada um dos seus computadores, começando pelo computador do seu imediato.
+Cada grupo mostra os logins desse computador no GitHub, GitLab, GitHub Enterprise ou Bitbucket e, abaixo de cada login, **Commits como**: o nome e o e-mail que os novos commits de tarefas levam ali.
+**Conexões** tem todo o resto que seu imediato e sua tripulação alcançam, de qualquer computador.
+
 Cada linha é uma conexão.
-Ela mostra o nome da conexão, com qual login ela está ou o que ela roda, e quantas das suas ações estão ativadas.
+Ela mostra o nome da conexão, com qual login ela está ou onde ela roda, e quantas das suas ações estão ativadas.
 Abra uma linha para ver as ações dela e o que ela pode avisar às suas automações.
 
 O menu no fim de uma linha tem:
@@ -57,7 +62,7 @@ O menu no fim de uma linha tem:
 - **Editar comando**, disponível para um servidor MCP local.
 - **Sair e remover**, ou **Remover** para um servidor MCP.
 
-Os botões abaixo da lista conectam algo novo, como **GitHub**, **Google** ou **Servidor MCP**.
+Os botões abaixo de cada grupo e abaixo de **Conexões** conectam algo novo, como **GitHub**, **Google** ou **Servidor MCP**.
 Você também pode pedir ao seu imediato que conecte algo.
 Fazer login é sempre com você, então seu imediato traz um cartão que abre esta aba.
 
@@ -78,7 +83,7 @@ Cada linha tem duas ações: uma que lê e outra que altera algo, como **Alterar
 São elas que seu imediato e sua tripulação usam para consultar coisas ou agir ali além do trabalho da própria tarefa.
 O branch de uma tarefa, a solicitação de pull dela, as verificações e a mesclagem seguem os ajustes do seu projeto.
 
-Se outro computador roda trabalho para você, o login do GitHub dele, para clonar e fazer push ali, também tem uma linha aqui.
+Se outro computador roda trabalho para você, ele tem seu próprio grupo aqui, com o próprio login do GitHub para clonar e fazer push ali.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
 Sair do GitHub interrompe clones privados e solicitações de pull até você fazer login de novo.

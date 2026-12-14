@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "2a45f040d3491b41"
+    "81e781a2166fb061"
   "#where-integrations-live":
-    "9267803a718b9a80"
+    "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "aaf85f26d19f3420"
+    "b04272ea2607adcb"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -38,16 +38,21 @@ Tích hợp là một kết nối đến thứ gì đó bên ngoài các dự á
 Mỗi tích hợp được đăng nhập dưới tên bạn.
 Thuyền phó, thủy thủ đoàn, các tự động hóa và các bảng của bạn truy cập nó theo cùng một cách, qua cùng một đăng nhập và cùng các quy tắc.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: một máy chủ Notes đã kết nối, mỗi thao tác đọc và thao tác thay đổi của nó đặt ở Hỏi bạn bên cạnh một công tắc đang bật, tiếp theo là các nút để thêm GitHub, Google, máy chủ MCP, Notion, Linear, Bitbucket, GitLab hoặc GitHub Enterprise, Lệnh Infinitary đang tắt và một danh sách Trang riêng tư trống." width="1180" height="709" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: một máy chủ Notes đã kết nối, mỗi thao tác đọc và thao tác thay đổi của nó đặt ở Hỏi bạn bên cạnh một công tắc đang bật, tiếp theo là các nút để thêm GitHub, Google, máy chủ MCP, Notion, Linear, Bitbucket, GitLab hoặc GitHub Enterprise, Lệnh Infinitary đang tắt và một danh sách Trang riêng tư trống." width="1180" height="709" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Cài đặt, mục Tích hợp: Nơi lưu trữ dự án, với nhóm của máy tính này gồm một đăng nhập GitHub, hàng Commit với tên của nó và các nút để thêm GitHub Enterprise, GitLab hoặc Bitbucket, tiếp theo là nhóm của một máy tính khác với đăng nhập GitHub riêng, rồi Kết nối với một máy chủ Notes chạy trên máy tính này và các nút để thêm Google, máy chủ MCP, Notion, Linear, Atlassian hoặc Slack." width="1100" height="665" />
 
 ## Các tích hợp nằm ở đâu {#where-integrations-live}
 
 Mở **Cài đặt**, rồi **Tích hợp**.
 Bạn cũng có thể tìm **Mở Tích hợp** trong tìm kiếm lệnh.
 
+Thẻ mục này có hai danh sách.
+**Nơi lưu trữ dự án** có một nhóm cho mỗi máy tính của bạn, máy tính của thuyền phó đứng đầu.
+Mỗi nhóm hiển thị các đăng nhập của máy tính đó vào GitHub, GitLab, GitHub Enterprise hoặc Bitbucket, và dưới mỗi đăng nhập là **Commit với tên**: tên và email mà các commit mới của tác vụ mang ở đó.
+**Kết nối** chứa mọi thứ khác mà thuyền phó và thủy thủ đoàn của bạn truy cập, từ mọi máy tính.
+
 Mỗi hàng là một kết nối.
-Hàng hiển thị tên kết nối, tài khoản nó đăng nhập hoặc thứ nó chạy, và số thao tác của nó đang bật.
+Hàng hiển thị tên kết nối, tài khoản nó đăng nhập hoặc nơi nó chạy, và số thao tác của nó đang bật.
 Mở một hàng để xem các thao tác của nó và những gì nó có thể báo cho các tự động hóa của bạn.
 
 Menu ở cuối mỗi hàng có:
@@ -57,7 +62,7 @@ Menu ở cuối mỗi hàng có:
 - **Sửa lệnh**, có cho máy chủ MCP cục bộ.
 - **Đăng xuất và gỡ bỏ**, hoặc **Gỡ bỏ** với máy chủ MCP.
 
-Các nút bên dưới danh sách kết nối thứ gì đó mới, chẳng hạn **GitHub**, **Google** hoặc **Máy chủ MCP**.
+Các nút bên dưới mỗi nhóm và bên dưới **Kết nối** kết nối thứ gì đó mới, chẳng hạn **GitHub**, **Google** hoặc **Máy chủ MCP**.
 Bạn cũng có thể nhờ thuyền phó kết nối một thứ gì đó.
 Việc đăng nhập luôn do bạn thực hiện, nên thuyền phó sẽ mang đến cho bạn một thẻ mở thẻ mục này.
 
@@ -78,7 +83,7 @@ Mỗi hàng có hai thao tác: một thao tác đọc, và một thao tác thay 
 Đó là những gì thuyền phó và thủy thủ đoàn dùng để tra cứu hoặc hành động ở đó ngoài công việc riêng của một tác vụ.
 Nhánh, pull request, các kiểm tra và việc gộp của một tác vụ thì theo cài đặt dự án của bạn.
 
-Nếu một máy tính khác chạy công việc cho bạn, đăng nhập GitHub riêng của máy đó, để clone và đẩy lên từ đó, cũng có một hàng ở đây.
+Nếu một máy tính khác chạy công việc cho bạn, máy đó có nhóm riêng ở đây, với đăng nhập GitHub riêng để clone và đẩy lên từ đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 Đăng xuất khỏi GitHub sẽ dừng việc clone dự án riêng tư và tạo pull request cho đến khi bạn đăng nhập lại.

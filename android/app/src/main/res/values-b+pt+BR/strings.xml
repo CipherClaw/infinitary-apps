@@ -6105,13 +6105,17 @@
     <string name="settingsForgeCancel">Cancelar</string>
     <string name="settingsForgeChecking">Verificando...</string>
     <string name="settingsForgeCodeExpired">O código expirou.</string>
+    <string name="settingsForgeCommitChange">Alterar</string>
+    <string name="settingsForgeCommitChangeLabel">Alterar quem faz commits pelo %1$s %2$s</string>
     <string name="settingsForgeCommitDefault">Usar as configurações do Git</string>
     <string name="settingsForgeCommitEmail">E-mail</string>
-    <string name="settingsForgeCommitIdentitySummary">Identidade dos commits: %1$s</string>
+    <string name="settingsForgeCommitGit">Configurações do Git %1$s</string>
+    <string name="settingsForgeCommitHint">Novos commits de tarefas %1$s por este login levam este nome e e-mail. Commits já feitos mantêm os seus.</string>
     <string name="settingsForgeCommitSaveFailed">Não foi possível salvar a identidade dos commits.</string>
-    <string name="settingsForgeCommitUnreadable">Não foi possível ler a identidade salva</string>
+    <string name="settingsForgeCommitUnreadable">Não foi possível ler o nome salvo</string>
+    <string name="settingsForgeCommitsAs">Commits como</string>
     <string name="settingsForgeConnecting">Conectando...</string>
-    <string name="settingsForgeDeviceRole">clona e faz push do próprio trabalho</string>
+    <string name="settingsForgeDeviceRole">clona e faz push</string>
     <string name="settingsForgeKeyDataCenterScopes">Dê ao token as permissões Project read e Repository write.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s não respondeu como o Bitbucket Data Center 8.19 ou mais recente. Confira o endereço.</string>
     <string name="settingsForgeMakeKey">Criar uma chave no %1$s</string>
@@ -6306,9 +6310,17 @@
     <string name="settingsIntegrationsCommandOff">Ative para ver a linha a executar.</string>
     <string name="settingsIntegrationsCommandOffKept">Desativado. As notas salvas continuam, e o comando responde com um erro até você ativá-lo.</string>
     <string name="settingsIntegrationsCommandTitle">Comando do Infinitary</string>
+    <string name="settingsIntegrationsConnectionsLead">Todo o resto que seu imediato e sua tripulação alcançam, de qualquer computador.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Conexões</string>
     <string name="settingsIntegrationsCopying">Copiando...</string>
     <string name="settingsIntegrationsData">Dados</string>
-    <string name="settingsIntegrationsIntro">O que seu imediato e sua tripulação podem alcançar fora dos seus projetos. Cada linha é uma conexão, com login como você.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="one">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao %2$s por este login.</item>
+        <item quantity="many">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$s por estes logins.</item>
+        <item quantity="other">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$s por estes logins.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">O computador do imediato.</string>
+    <string name="settingsIntegrationsIntro">O que seu imediato e sua tripulação alcançam fora dos seus projetos, e como cada computador chega aonde seus projetos ficam.</string>
     <string name="settingsIntegrationsMcpAdd">Servidor MCP</string>
     <string name="settingsIntegrationsPauseDetail">Ninguém acessa até você retomar</string>
     <string name="settingsIntegrationsPaused">pausada</string>
@@ -6319,6 +6331,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">O %1$s parou de perguntar: você escolheu “%2$s” em %3$s.</string>
     <string name="settingsIntegrationsPlaceRemove">Remover</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">Remover “Sempre permitir aqui” para %1$s</string>
+    <string name="settingsIntegrationsPlacesLead">Cada computador clona e faz push com o próprio login. Os novos commits dele levam o nome e o e-mail definidos aqui.</string>
+    <string name="settingsIntegrationsPlacesTitle">Onde seus projetos ficam</string>
     <string name="settingsIntegrationsQuiet">Nada conectado ainda.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, recolhido</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, expandido</string>
@@ -6326,6 +6340,7 @@
     <string name="settingsIntegrationsRuleNote">Escolha “Pergunta a você” ou “Sempre permitida”</string>
     <string name="settingsIntegrationsRuleNoteAsker">Escolha “Pergunta a você” ou “%1$s pergunta”</string>
     <string name="settingsIntegrationsRuleOff">Ative a ação para mudar a aprovação dela</string>
+    <string name="settingsIntegrationsRunsAt">roda %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Fazer login de novo</string>
     <string name="settingsIntegrationsSignOutRemove">Sair e remover</string>
     <string name="settingsIntegrationsSignedIn">com login feito</string>

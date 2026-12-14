@@ -5695,13 +5695,17 @@
     <string name="settingsForgeCancel">Hủy</string>
     <string name="settingsForgeChecking">Đang kiểm tra…</string>
     <string name="settingsForgeCodeExpired">Mã đã hết hạn.</string>
+    <string name="settingsForgeCommitChange">Đổi</string>
+    <string name="settingsForgeCommitChangeLabel">Đổi người commit qua %1$s %2$s</string>
     <string name="settingsForgeCommitDefault">Dùng cài đặt của Git</string>
     <string name="settingsForgeCommitEmail">Email</string>
-    <string name="settingsForgeCommitIdentitySummary">Danh tính commit: %1$s</string>
+    <string name="settingsForgeCommitGit">Cài đặt của Git %1$s</string>
+    <string name="settingsForgeCommitHint">Commit mới của các tác vụ %1$s qua đăng nhập này mang tên và email này. Commit đã có giữ nguyên tên và email của chúng.</string>
     <string name="settingsForgeCommitSaveFailed">Không thể lưu danh tính commit.</string>
-    <string name="settingsForgeCommitUnreadable">Không thể đọc danh tính đã lưu</string>
+    <string name="settingsForgeCommitUnreadable">Không thể đọc tên đã lưu</string>
+    <string name="settingsForgeCommitsAs">Commit với tên</string>
     <string name="settingsForgeConnecting">Đang kết nối…</string>
-    <string name="settingsForgeDeviceRole">tự sao chép kho (clone) và đẩy công việc của mình lên</string>
+    <string name="settingsForgeDeviceRole">clone và đẩy lên</string>
     <string name="settingsForgeKeyDataCenterScopes">Cấp cho mã thông báo quyền đọc Dự án và quyền ghi Kho lưu trữ.</string>
     <string name="settingsForgeKeyNotDataCenter">%1$s không phản hồi như Bitbucket Data Center 8.19 trở lên. Hãy kiểm tra lại địa chỉ.</string>
     <string name="settingsForgeMakeKey">Tạo khóa trên %1$s</string>
@@ -5884,9 +5888,15 @@
     <string name="settingsIntegrationsCommandOff">Bật lên để xem dòng lệnh cần chạy.</string>
     <string name="settingsIntegrationsCommandOffKept">Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.</string>
     <string name="settingsIntegrationsCommandTitle">Lệnh Infinitary</string>
+    <string name="settingsIntegrationsConnectionsLead">Mọi thứ khác thuyền phó và thủy thủ đoàn truy cập, từ mọi máy tính.</string>
+    <string name="settingsIntegrationsConnectionsTitle">Kết nối</string>
     <string name="settingsIntegrationsCopying">Đang sao chép…</string>
     <string name="settingsIntegrationsData">Dữ liệu</string>
-    <string name="settingsIntegrationsIntro">Những nơi thuyền phó và thủy thủ đoàn có thể truy cập bên ngoài các dự án của bạn. Mỗi dòng là một kết nối, đăng nhập bằng tài khoản của bạn.</string>
+    <plurals name="settingsIntegrationsHomeLine">
+        <item quantity="other">Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập %2$s qua đăng nhập này.</item>
+    </plurals>
+    <string name="settingsIntegrationsHomeLineNone">Máy tính của thuyền phó.</string>
+    <string name="settingsIntegrationsIntro">Những nơi thuyền phó và thủy thủ đoàn truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.</string>
     <string name="settingsIntegrationsMcpAdd">Máy chủ MCP</string>
     <string name="settingsIntegrationsPauseDetail">Không ai truy cập được cho đến khi bạn tiếp tục</string>
     <string name="settingsIntegrationsPaused">đang tạm dừng</string>
@@ -5897,6 +5907,8 @@
     <string name="settingsIntegrationsPlaceKeptOff">%1$s đã ngừng hỏi: bạn đã chọn “%2$s” vào %3$s.</string>
     <string name="settingsIntegrationsPlaceRemove">Gỡ bỏ</string>
     <string name="settingsIntegrationsPlaceRemoveLabel">Gỡ bỏ Luôn cho phép tại đây cho %1$s</string>
+    <string name="settingsIntegrationsPlacesLead">Mỗi máy tính clone và đẩy lên bằng đăng nhập riêng của nó. Commit mới của máy đó mang tên và email đặt ở đây.</string>
+    <string name="settingsIntegrationsPlacesTitle">Nơi lưu trữ dự án</string>
     <string name="settingsIntegrationsQuiet">Chưa có kết nối nào.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, đang thu gọn</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, đang mở rộng</string>
@@ -5904,6 +5916,7 @@
     <string name="settingsIntegrationsRuleNote">Chọn Hỏi bạn hoặc Luôn cho phép</string>
     <string name="settingsIntegrationsRuleNoteAsker">Chọn Hỏi bạn hoặc %1$s hỏi</string>
     <string name="settingsIntegrationsRuleOff">Bật thao tác này để thay đổi chế độ duyệt</string>
+    <string name="settingsIntegrationsRunsAt">chạy %1$s</string>
     <string name="settingsIntegrationsSignInAgain">Đăng nhập lại</string>
     <string name="settingsIntegrationsSignOutRemove">Đăng xuất và gỡ bỏ</string>
     <string name="settingsIntegrationsSignedIn">đã đăng nhập</string>

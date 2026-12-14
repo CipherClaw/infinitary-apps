@@ -1,11 +1,11 @@
 ---
 source:
   start:
-    "2a45f040d3491b41"
+    "81e781a2166fb061"
   "#where-integrations-live":
-    "9267803a718b9a80"
+    "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "aaf85f26d19f3420"
+    "b04272ea2607adcb"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -38,16 +38,21 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 각 연동은 선장님으로 로그인돼 있어요.
 일등항해사, 선원들, 자동화, 패널은 모두 같은 로그인과 같은 규칙으로 같은 방식으로 연동에 닿아요.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="설정의 연동 항목: 연결된 Notes 서버의 읽기와 변경이 모두 켜진 스위치 옆에서 묻기로 설정돼 있어요. 그 아래에 GitHub, Google, MCP 서버, Notion, Linear, Bitbucket, GitLab, GitHub Enterprise를 추가하는 버튼, 꺼진 Infinitary 명령, 빈 비공개 사이트 목록이 있어요." width="1180" height="709" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="설정의 연동 항목: 연결된 Notes 서버의 읽기와 변경이 모두 켜진 스위치 옆에서 묻기로 설정돼 있어요. 그 아래에 GitHub, Google, MCP 서버, Notion, Linear, Bitbucket, GitLab, GitHub Enterprise를 추가하는 버튼, 꺼진 Infinitary 명령, 빈 비공개 사이트 목록이 있어요." width="1180" height="709" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 이 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 이 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="설정의 연동 항목: 프로젝트가 있는 곳에 이 컴퓨터의 그룹이 있고, 그 안에 GitHub 로그인, 그 로그인의 커밋 작성자 줄, GitHub Enterprise, GitLab, Bitbucket을 추가하는 버튼이 있어요. 이어서 자체 GitHub 로그인이 있는 다른 컴퓨터의 그룹이 있어요. 그 아래 연결에는 이 컴퓨터에서 실행되는 Notes 서버와 Google, MCP 서버, Notion, Linear, Atlassian, Slack을 추가하는 버튼이 있어요." width="1100" height="665" />
 
 ## 연동이 있는 곳 {#where-integrations-live}
 
 **설정**을 열고 **연동**으로 가세요.
 명령 검색에서 **연동 열기**를 찾을 수도 있어요.
 
+이 탭에는 목록이 두 개 있어요.
+**프로젝트가 있는 곳**에는 선장님의 컴퓨터마다 그룹이 하나씩 있고, 일등항해사의 컴퓨터가 맨 먼저 나와요.
+각 그룹은 그 컴퓨터의 GitHub, GitLab, GitHub Enterprise, Bitbucket 로그인을 보여 주고, 각 로그인 아래에 **커밋 작성자**, 즉 그곳에서 새 작업 커밋에 담기는 이름과 이메일을 보여 줘요.
+**연결**에는 일등항해사와 선원들이 모든 컴퓨터에서 닿는 나머지 전부가 있어요.
+
 줄마다 연결이 하나예요.
-줄은 연결의 이름, 누구로 로그인했는지 또는 무엇을 실행하는지, 동작 중 몇 개가 켜져 있는지 보여 줘요.
+줄은 연결의 이름, 누구로 로그인했는지 또는 어디에서 실행되는지, 동작 중 몇 개가 켜져 있는지 보여 줘요.
 줄을 열면 그 동작들과, 자동화에 알려 줄 수 있는 것을 볼 수 있어요.
 
 줄 끝의 메뉴에는 다음이 있어요:
@@ -57,7 +62,7 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 - **명령 편집**: 로컬 MCP 서버에서 사용할 수 있어요.
 - **로그아웃하고 제거**, MCP 서버는 **제거**예요.
 
-목록 아래의 버튼은 **GitHub**, **Google**, **MCP 서버**처럼 새로운 것을 연결해요.
+각 그룹 아래와 **연결** 아래의 버튼은 **GitHub**, **Google**, **MCP 서버**처럼 새로운 것을 연결해요.
 일등항해사에게 연결해 달라고 요청할 수도 있어요.
 로그인은 언제나 선장님이 직접 하므로, 일등항해사는 이 탭을 여는 카드를 가져와요.
 
@@ -78,7 +83,7 @@ Infinitary가 이 로그인으로 프로젝트를 복제하고 변경을 제안�
 일등항해사와 선원들은 작업 자체의 일을 넘어 그곳에서 무언가를 찾아보거나 행동할 때 이 동작들을 써요.
 작업의 분기, 끌어오기 요청, 검사, 병합은 대신 프로젝트의 설정을 따라요.
 
-다른 컴퓨터가 선장님 대신 일을 실행한다면, 그곳에서 복제하고 푸시하는 그 컴퓨터 자체의 GitHub 로그인도 여기에 줄로 보여요.
+다른 컴퓨터가 선장님 대신 일을 실행한다면, 그 컴퓨터는 여기에 자기 그룹이 있고, 그곳에서 복제하고 푸시하는 그 컴퓨터 자체의 GitHub 로그인도 그 안에 있어요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
 
 GitHub에서 로그아웃하면 다시 로그인할 때까지 비공개 복제와 끌어오기 요청이 멈춰요.
