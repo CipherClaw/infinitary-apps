@@ -67,6 +67,7 @@ import { HomeLink, type HomeLinkState } from "../devices/homeLink";
 import { JoinedHome } from "../devices/joinedHome";
 import { FileReach, protectedPlaces } from "../files/fileReach";
 import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../homeMove/arriving";
+import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
 import {
   answerDial,
   pinnedReach,
@@ -201,6 +202,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // here stopped in order, which the conversations tell the home with a turn
   // that run left running (docs/inbox.md, "A turn the app stops under twice").
   const runNote = beginRunNote(dataDir, { log });
+  // The sign-ins a first mate that moved away from here left, before any loads (docs/devices.md, "The computer it leaves").
+  takeSignInsLeftHere({ workDir: dataDir, homeKey: joined.grant.homeKey, log });
   // With the folder held, an agent or copy a move left behind goes.
   if (options.background)
     void retireStrays(options.background.context).catch((error) =>

@@ -75,7 +75,7 @@ import { type FreeBytes, freeAt, oneDisk } from "./space";
 export const HOME_ARRIVING_DIR = "home-arriving";
 const ARRIVED_FILE = "arrived.json";
 /** Written before the destination changes anything of its own, and gone once the arrive finished or was undone. */
-const ARRIVING_FILE = "arriving.json";
+export const ARRIVING_FILE = "arriving.json";
 /** The lock this computer made for the move, which the move's abandon removes: its public half. */
 const LOCK_MADE_FILE = "lock-made.json";
 /** How many files of one pack are written at once. */
