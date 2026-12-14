@@ -58,6 +58,7 @@ export const ANDROID_PARTS = [
   { name: "task-updates-finish-short", test: "com.getinfinitary.app.journeys.TaskListFamilyFinishesToFitJourney", iphone: "task-updates-finish-short", owns: [TASK_LIST_JOURNEY] },
   { name: "pick", test: "com.getinfinitary.app.journeys.PickJourney", iphone: "pick" },
   { name: "cards-form", test: "com.getinfinitary.app.journeys.CardsFormJourney", iphone: "cards-form" },
+  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks" },
   { name: "cards-media", test: "com.getinfinitary.app.journeys.CardsMediaJourney", iphone: "cards-media" },
   { name: "cards-revised-scroll", test: "com.getinfinitary.app.journeys.CardsRevisedScrollJourney", iphone: "cards-revised-scroll" },
   { name: "cards-reader", test: "com.getinfinitary.app.journeys.CardsReaderJourney", iphone: "cards-reader" },
@@ -102,6 +103,7 @@ export const ANDROID_PARTS = [
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
   { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
+  { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY] },
   // The first screen's sample (docs/android.md, "The sample"): its made-up cards, tasks and Activity, and both ways out.
   { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample" },
 ] as const satisfies readonly AndroidPartRow[];

@@ -572,7 +572,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `cards-run` | `testRunCard` | `CardsRunJourney` |
 | `cards-reads` | `testCardLiveReads` | `CardsReadsJourney` |
 | `keyboard-pinned` | `testKeyboardOverPinnedCard` | `KeyboardPinnedJourney` |
-| `keyboard-scrolling` | `testKeyboardOverScrollingCard` | Phase 1, pending INF-12220 |
+| `keyboard-scrolling` | `testKeyboardOverScrollingCard` | `KeyboardScrollingJourney` |
 | `keyboard-ways-out` | `testKeyboardWaysOut` | Phase 1, pending INF-11812 |
 | `body-field` | `testCardBodyFieldKeyboard` | `BodyFieldJourney` |
 | `card-questions` | `testCardQuestionSteps` | `CardQuestionsJourney` |
@@ -590,7 +590,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `weak-link` | `PhoneWeakLinkTests` (kit tests) | Phase 1, as JVM kit tests |
 | `sent-rows` | `testSentPicturesAndFiles` | `SentRowsJourney` |
 | `tailscale` | `testTailscaleInApp` | `TailscaleJourney` |
-| `talk-tasks` | `testTasksAndSteer` | Phase 1, pending INF-11893, INF-11856 |
+| `talk-tasks` | `testTasksAndSteer` | `TalkTasksJourney` |
 | `cards-carried` | `testCardChoiceCarries` | Phase 1, pending INF-11845 |
 | `talk-compose` | `testComposeAndSend` | Phase 1, pending INF-11857 |
 | `rest` | `testCharacterAndPastChoices` | Phase 1 |
