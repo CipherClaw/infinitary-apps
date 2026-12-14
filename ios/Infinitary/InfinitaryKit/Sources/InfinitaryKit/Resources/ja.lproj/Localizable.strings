@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録: %2$@";
 "feedGuidanceKeepsPlace" = "「%1$@」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。";
 "feedHandedToFirstmate" = "一等航海士に渡しました。一等航海士が自分のツールで行います";
+"feedLineKeptByDirection" = "方針どおり、ここで重い実行の順番待ちを続けます：%1$@";
+"feedLineKeptOnCard" = "ここで重い実行の順番待ちを続けます。残すと選ばれたので、移動はもう提案しません";
 "feedMerged" = "マージ済み";
 "feedMergesOnItsOwn" = "自動でマージ";
 "feedModelCreditsRanOut" = "このモデルには追加使用量が必要ですが、使い切っています - 追加使用量に余裕が戻るか、プランがリセットされると再開します";

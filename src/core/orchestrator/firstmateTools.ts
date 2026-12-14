@@ -68,6 +68,7 @@ import type { DecisionCapture } from "./decisionCapture";
 import { refuseStepDone } from "./doneClose";
 import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { keepInLine, type LineKeepDirection } from "./lineKeep";
 import { readOpenWork } from "./openWork";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
@@ -137,6 +138,22 @@ export function buildFirstmateTools(
         if (input.action === "publish" || input.action === "revise") host.replyEmote("tuck");
       },
     ),
+  };
+  // A direction move_task's stay_from may cite: one the task's crew reads,
+  // whatever its origin, since a keep asks nothing of the captain.
+  const standingDirection: LineKeepDirection = (taskId, cited) => {
+    const directions = host.options.knowledge?.directions;
+    // i18n-exempt: tool answers served to the first mate
+    if (!directions) return { ok: false, text: "The standing directions cannot be read here." };
+    const id = cited.replace(/^d:/, "");
+    const repoId = host.options.tasks.get(taskId)?.repoId ?? "";
+    const row = directions
+      .standing({ kind: "crewmate", taskId, repoId })
+      .find((entry) => entry.id === id);
+    return row
+      ? { ok: true, words: row.text }
+      : // i18n-exempt: a tool answer served to the first mate
+        { ok: false, text: `there is no current direction d:${id} that this task's crew reads.` };
   };
   // A close the first mate asked for (INF-547): it carries the first mate's
   // sentence, keyed by the record whichever reference named it, and a
@@ -352,6 +369,20 @@ export function buildFirstmateTools(
         host.options.tasks,
         { taskId, computer, keep, leaveBehind },
         asked,
+      );
+      if (done.ok) {
+        host.turn.delivered = true;
+        host.noteDelivery({ outcome: "action", kind: "work", tool: "move_task", ref: taskId });
+      }
+      return done;
+    },
+    keepInLine: (taskId, from) => {
+      const done = keepInLine(
+        supervisor.cards,
+        host.options.tasks,
+        standingDirection,
+        taskId,
+        from,
       );
       if (done.ok) {
         host.turn.delivered = true;

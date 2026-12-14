@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "%1$@ 合并时，按其合并卡片所列，记为大副的任务：%2$@";
 "feedGuidanceKeepsPlace" = "你对“%1$@”的合并仍然保留，它的改动也保留原位。等船员说你的新话不改变你批准的工作后，它就会合并。";
 "feedHandedToFirstmate" = "已交给大副，由大副用自己的工具完成";
+"feedLineKeptByDirection" = "按你的指引，留在这里繁重运行的排队中：%1$@";
+"feedLineKeptOnCard" = "留在这里繁重运行的排队中：你选择了保留，所以不再提议移走";
 "feedMerged" = "已合并";
 "feedMergesOnItsOwn" = "自动合并";
 "feedModelCreditsRanOut" = "这个模型需要额外用量，而它已用完 - 额外用量重新有余量或套餐重置后会继续";

@@ -2055,6 +2055,8 @@ public enum PhoneMessages {
     public static func `feedFirstmateStepFiledWhy`(`change`: String, `why`: String) -> String { PhoneWords.format("feedFirstmateStepFiledWhy", [`change`, `why`]) }
     public static func `feedGuidanceKeepsPlace`(`task`: String) -> String { PhoneWords.format("feedGuidanceKeepsPlace", [`task`]) }
     public static func `feedHandedToFirstmate`() -> String { PhoneWords.format("feedHandedToFirstmate", []) }
+    public static func `feedLineKeptByDirection`(`direction`: String) -> String { PhoneWords.format("feedLineKeptByDirection", [`direction`]) }
+    public static func `feedLineKeptOnCard`() -> String { PhoneWords.format("feedLineKeptOnCard", []) }
     public static func `feedMerged`() -> String { PhoneWords.format("feedMerged", []) }
     public static func `feedMergesOnItsOwn`() -> String { PhoneWords.format("feedMergesOnItsOwn", []) }
     public static func `feedModelCreditsRanOut`() -> String { PhoneWords.format("feedModelCreditsRanOut", []) }
@@ -9824,6 +9826,8 @@ extension PhoneWords {
         "feedFirstmateStepFiledWhy": ["change", "why"],
         "feedGuidanceKeepsPlace": ["task"],
         "feedHandedToFirstmate": [],
+        "feedLineKeptByDirection": ["direction"],
+        "feedLineKeptOnCard": [],
         "feedMerged": [],
         "feedMergesOnItsOwn": [],
         "feedModelCreditsRanOut": [],

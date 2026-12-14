@@ -294,6 +294,8 @@ export type CrewDelegate = {
     leaveBehind?: boolean,
     asked?: { fromCard?: string; why?: string },
   ): Promise<{ ok: boolean; text: string }>;
+  /** move_task's `stay_from`: the captain's keep of a task in its computer's heavy-run line. */
+  keepInLine?(taskId: string, from: string): { ok: boolean; text: string };
   /**
    * Records a task started with `repairs_batch` as the repair of its
    * project's held batch; answers why not in words, or nothing.
@@ -1112,8 +1114,22 @@ export function createCrewTools(delegate: CrewDelegate) {
       ),
       // The description above is the one home of its rule.
       leave_behind: Type.Optional(Type.Boolean()),
+      stay_from: Type.Optional(
+        Type.String({
+          description:
+            "Instead of a move, alone: the captain keeps this task where its run waits. The card id they chose that on, or the d: id of a standing direction that already says where such work runs. The app records it in the feed, and later line waits leave the task off the move card until it closes; a move the captain asks for still goes.",
+        }),
+      ),
     }),
     run: async (params) => {
+      const stayFrom = params.stay_from?.trim();
+      if (stayFrom) {
+        if (params.cancel || params.computer?.trim())
+          return { text: "Pass stay_from alone, without computer or cancel." };
+        if (!delegate.keepInLine)
+          return { text: "Keeping a task in its computer's line is not available." };
+        return { text: delegate.keepInLine(params.task_id, stayFrom).text };
+      }
       if (!delegate.moveTask)
         return { text: "Moving a task to another computer is not available." };
       if (!params.cancel && !params.computer?.trim())

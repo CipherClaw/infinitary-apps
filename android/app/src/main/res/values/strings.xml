@@ -2296,6 +2296,8 @@
     <string name="feedFirstmateStepFiledWhy">Filed for your first mate when %1$s merged, as its merge card listed: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Your merge of \"%1$s\" is kept, and its change keeps its place. It merges once its crewmate says your newer words leave the work you approved as it was.</string>
     <string name="feedHandedToFirstmate">Handed to your first mate, which does it with its own tools</string>
+    <string name="feedLineKeptByDirection">Stays in the heavy-run line here, as your direction says: %1$s</string>
+    <string name="feedLineKeptOnCard">Stays in the heavy-run line here: you kept it, so moving it is not offered again</string>
     <string name="feedMerged">Merged</string>
     <string name="feedMergesOnItsOwn">merges on its own</string>
     <string name="feedModelCreditsRanOut">this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets</string>
