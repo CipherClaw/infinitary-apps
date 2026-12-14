@@ -5,9 +5,9 @@ import { join } from "node:path";
 import type { DeviceUser } from "@shared/connection";
 import { parsePairingLink } from "@shared/devices";
 import { afterEach } from "vitest";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { createKeyIdentity, type KeyIdentity } from "./identity";
-import { DevicePairing, type DevicePairingOptions } from "./pairing";
+import { createKeyIdentity, type KeyIdentity } from "../../src/core/devices/identity";
+import { DevicePairing, type DevicePairingOptions } from "../../src/core/devices/pairing";
+import { scratchDir } from "./scratchDirs";
 
 function manualClock() {
   let now = 5_000_000;

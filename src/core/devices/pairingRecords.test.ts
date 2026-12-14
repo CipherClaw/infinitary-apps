@@ -4,8 +4,15 @@ import { join } from "node:path";
 import { CONNECTION_PORT } from "@shared/connection";
 import { isPhone, parsePairingLink } from "@shared/devices";
 import { describe, expect, it } from "vitest";
+import {
+  BUILDER,
+  claimWith,
+  HOME_UID,
+  iface,
+  pairingFixture,
+  shown,
+} from "../../../tests/helpers/pairingFixtures";
 import { createKeyIdentity, type KeyIdentity } from "./identity";
-import { BUILDER, claimWith, HOME_UID, iface, pairingFixture, shown } from "./pairingFixtures";
 
 describe("device pairing", () => {
   const pairingAt = pairingFixture();

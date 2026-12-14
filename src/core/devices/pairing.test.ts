@@ -9,9 +9,16 @@ import {
   parsePairingLink,
 } from "@shared/devices";
 import { describe, expect, it } from "vitest";
+import {
+  BUILDER,
+  claimWith,
+  HOME_UID,
+  iface,
+  pairingFixture,
+  shown,
+} from "../../../tests/helpers/pairingFixtures";
 import { createKeyIdentity, type KeyIdentity } from "./identity";
 import type { DevicePairing } from "./pairing";
-import { BUILDER, claimWith, HOME_UID, iface, pairingFixture, shown } from "./pairingFixtures";
 
 /**
  * Pairing invitations, claims and finding the home again (docs/devices.md).
