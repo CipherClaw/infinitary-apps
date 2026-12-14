@@ -52,7 +52,7 @@ export async function startHomeRunbooks({
         : [],
     () => !policy.current().effective.disablePersonalResources,
     () => policy.current().effective.runbooks,
-    () => pluginRecords.blocked(),
+    (computer) => pluginRecords.blocked(computer),
   );
   policy.subscribe(() => runbooks.policyChanged());
   startTimings.mark("settings-runbooks");

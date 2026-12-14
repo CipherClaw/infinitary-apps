@@ -62,7 +62,7 @@ export function plainSettingsChannels(
       services.runbooks.copy(id, copyId, name),
     "inf:settings:runbooks:set": (id: string, enabled: boolean) =>
       services.runbooks.set(id, enabled),
-    // The same removal as the first mate's, by the installer's queue (docs/runbooks.md, "Adding a runbook").
+    // The same removal as the first mate's, by the installer's queue (docs/runbooks.md, "Adding and removing").
     "inf:settings:runbooks:remove": async (id: string) => {
       await services.removeRunbook(id);
       return services.runbooks.list();

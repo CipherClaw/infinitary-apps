@@ -87,10 +87,34 @@ export class PluginRecords {
 
   /**
    * The ids of added items the home's policy keeps from serving, since it no
-   * longer allows where they came from (docs/managed-policy.md, "Install sources").
+   * longer allows where they came from (docs/managed-policy.md, "Install
+   * sources"), with those `computer`'s own policy keeps from a task there.
    */
-  blocked(): ReadonlySet<string> {
-    return this.policy ? blockedIds(this.policy(), this.installed()) : new Set();
+  blocked(computer?: ManagedPolicy | null): ReadonlySet<string> {
+    const installed = this.installed();
+    const home = this.policy ? blockedIds(this.policy(), installed) : new Set<string>();
+    if (!computer) return home;
+    return new Set([...home, ...blockedIds(computer, installed)]);
+  }
+
+  /** The added panels that serve: every one the policy does not block. */
+  servedPanels(): { id: string; name: string; capabilities: PluginCapabilities }[] {
+    const blocked = this.blocked();
+    return this.installed().flatMap((record) =>
+      record.kind === "panel" && record.name && record.capabilities && !blocked.has(record.id)
+        ? [{ id: record.id, name: record.name, capabilities: record.capabilities }]
+        : [],
+    );
+  }
+
+  /** The added panels the policy blocks, which Settings lists for Remove. */
+  blockedPanels(): { id: string; name: string }[] {
+    const blocked = this.blocked();
+    return this.installed().flatMap((record) =>
+      record.kind === "panel" && blocked.has(record.id)
+        ? [{ id: record.id, name: record.name ?? record.id }]
+        : [],
+    );
   }
 
   get(id: string): PluginRecord | undefined {

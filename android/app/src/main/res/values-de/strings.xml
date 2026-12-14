@@ -2125,6 +2125,9 @@
     <string name="displayXvfbSaid">Xvfb meldete: %1$s</string>
     <string name="displayXvfbSilent">Xvfb hat sich beendet, ohne einen Grund zu nennen.</string>
     <string name="displayXvfbSlow">Xvfb startete noch, als Infinitary aufhörte, darauf zu warten.</string>
+    <string name="feedAddRefusedNowhere">„%1$s“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels von nirgendwo.</string>
+    <string name="feedAddRefusedSources">„%2$s“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels nur von %1$s.</string>
+    <string name="feedAddRefusedUnreadable">„%1$s“ konnte nicht hinzugefügt werden: Eine Quelle der Richtlinie deiner Organisation ließ sich nicht lesen, daher lässt sich kein Leitfaden und kein Panel von irgendwo hinzufügen.</string>
     <string name="feedAmbientMusicOff">%3$sAmbient-Musik aus, Lautstärke %2$s %%, Stil %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sAmbient-Musik aus, Lautstärke %3$s %%, Stil %2$s auf %1$s</string>
     <string name="feedAmbientMusicOn">%3$sAmbient-Musik an, Lautstärke %2$s %%, Stil %1$s</string>

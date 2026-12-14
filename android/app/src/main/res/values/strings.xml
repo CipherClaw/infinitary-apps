@@ -2125,6 +2125,9 @@
     <string name="displayXvfbSaid">Xvfb said: %1$s</string>
     <string name="displayXvfbSilent">Xvfb stopped without saying why.</string>
     <string name="displayXvfbSlow">Xvfb was still starting when Infinitary stopped waiting for it.</string>
+    <string name="feedAddRefusedNowhere">Could not add \"%1$s\": your organization\'s policy allows adding runbooks and panels from nowhere.</string>
+    <string name="feedAddRefusedSources">Could not add \"%2$s\": your organization\'s policy allows adding runbooks and panels only from %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Could not add \"%1$s\": a source of your organization\'s policy could not be read, so no runbook or panel can be added from anywhere.</string>
     <string name="feedAmbientMusicOff">%3$sambient music off, volume %2$s%%, style %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sambient music off, volume %3$s%%, style %2$s on %1$s</string>
     <string name="feedAmbientMusicOn">%3$sambient music on, volume %2$s%%, style %1$s</string>

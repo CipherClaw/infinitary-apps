@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb 메시지: %1$@";
 "displayXvfbSilent" = "Xvfb가 이유를 알리지 않고 멈췄어요.";
 "displayXvfbSlow" = "Infinitary가 기다리기를 멈췄을 때 Xvfb는 아직 시작 중이었어요.";
+"feedAddRefusedNowhere" = "\"%1$@\"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 어디에서도 추가할 수 없어요.";
+"feedAddRefusedSources" = "\"%2$@\"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 %1$@에서만 추가할 수 있어요.";
+"feedAddRefusedUnreadable" = "\"%1$@\"을(를) 추가하지 못했어요: 조직 정책의 소스 하나를 읽을 수 없어서 어디에서도 런북이나 패널을 추가할 수 없어요.";
 "feedAmbientMusicOff" = "%3$@앰비언트 음악 끔, 음량 %2$@%%, 스타일 %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@에서 앰비언트 음악 끔, 음량 %3$@%%, 스타일 %2$@";
 "feedAmbientMusicOn" = "%3$@앰비언트 음악 켬, 음량 %2$@%%, 스타일 %1$@";

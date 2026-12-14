@@ -426,10 +426,11 @@ A refusal names the key and every entry the sources list, in the tool's answer o
 The registry an npm item was packed from is kept with its record (`plugins.registry`).
 
 An item added earlier is judged again by its saved source, spec and registry whenever the home serves (`blockedIds`): one whose place no longer matches stops serving, as does an npm item added before its registry was kept and one with no saved source.
-A blocked added runbook serves nowhere, and a built-in it replaced serves again, as under `disablePersonalResources`; its row in Settings > Runbooks says Blocked by your organization with Remove, and its switch is refused with `PolicyLocked`.
+A blocked added runbook serves nowhere, and a built-in it replaced serves again, as under `disablePersonalResources`; its row in Settings > Runbooks says Blocked by your organization with Remove, which leaves that built-in on, and its switch is refused with `PolicyLocked`.
 A blocked added panel is not mounted, and Settings > General lists it under Your panels with Blocked by your organization and Remove, whether or not panels are on.
 Built-in runbooks and the person's own runbooks and panels are never judged by this key.
-Serving reads the home's policy alone; a computer that runs work does not withdraw an added runbook or panel its home serves.
+A task's crew is judged by its home's policy and, on a computer that runs work, by that computer's own sources too, one by one (`crewServing`): a runbook either leaves out serves to no crewmate there, while the home and its other tasks keep it.
+Panels serve only at the home, so only the home's policy blocks them.
 
 ## In Settings
 

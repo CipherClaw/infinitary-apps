@@ -9,7 +9,7 @@
       "picture": {
         "dark": "install-sources-policy-dark.webp",
         "light": "install-sources-policy-light.webp",
-        "alt": "Settings, Runbooks, with an added runbook that reads Blocked by your organization and offers Remove in place of its switch"
+        "alt": "Settings, General, Your panels, with an added panel that reads Blocked by your organization beside its remove button"
       },
       "docsSite": ["manage-in-your-organization"],
       "provenance": { "origin": "change" }

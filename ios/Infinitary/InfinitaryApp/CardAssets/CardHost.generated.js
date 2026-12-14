@@ -65676,6 +65676,103 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Xvfb was still starting when Infinitary stopped waiting for it.`;
   }
+  function feedAddRefusedNowhere(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إضافة "${title}": لا تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من أي مكان.`;
+      case "de":
+        return `„${title}“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels von nirgendwo.`;
+      case "es":
+        return `No se pudo agregar «${title}»: la política de tu organización no permite agregar manuales ni paneles desde ningún lugar.`;
+      case "fr":
+        return `Impossible d’ajouter « ${title} » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux depuis aucun emplacement.`;
+      case "ja":
+        return `「${title}」を追加できませんでした：組織のポリシーで、ランブックとパネルはどこからも追加できません。`;
+      case "ko":
+        return `"${title}"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 어디에서도 추가할 수 없어요.`;
+      case "pt-BR":
+        return `Não foi possível adicionar "${title}": a política da sua organização não permite adicionar manuais e painéis de lugar nenhum.`;
+      case "ru":
+        return `Не удалось добавить «${title}»: политика вашей организации не разрешает добавлять руководства и панели ниоткуда.`;
+      case "vi":
+        return `Không thể thêm "${title}": chính sách của tổ chức bạn không cho phép thêm quy trình và bảng từ bất kỳ đâu.`;
+      case "zh-Hans":
+        return `无法添加“${title}”：你所在组织的策略不允许从任何位置添加操作手册和面板。`;
+      case "zh-Hant":
+        return `無法新增「${title}」：你所在組織的政策不允許從任何位置新增作業手冊和面板。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ áðð "${title}": ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš áððîñĝ ŕûñƀööķš áñð þáñéļš ƒŕöɱ ñöŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not add "‬${title}‮": your organization's policy allows adding runbooks and panels from nowhere.‬`;
+    }
+    return `Could not add "${title}": your organization's policy allows adding runbooks and panels from nowhere.`;
+  }
+  function feedAddRefusedSources(input2) {
+    const entries = input2.entries;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إضافة "${title}": تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من ${entries} فقط.`;
+      case "de":
+        return `„${title}“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels nur von ${entries}.`;
+      case "es":
+        return `No se pudo agregar «${title}»: la política de tu organización solo permite agregar manuales y paneles desde ${entries}.`;
+      case "fr":
+        return `Impossible d’ajouter « ${title} » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux que depuis ${entries}.`;
+      case "ja":
+        return `「${title}」を追加できませんでした：組織のポリシーで、ランブックとパネルは ${entries} からのみ追加できます。`;
+      case "ko":
+        return `"${title}"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 ${entries}에서만 추가할 수 있어요.`;
+      case "pt-BR":
+        return `Não foi possível adicionar "${title}": a política da sua organização só permite adicionar manuais e painéis de ${entries}.`;
+      case "ru":
+        return `Не удалось добавить «${title}»: политика вашей организации разрешает добавлять руководства и панели только из ${entries}.`;
+      case "vi":
+        return `Không thể thêm "${title}": chính sách của tổ chức bạn chỉ cho phép thêm quy trình và bảng từ ${entries}.`;
+      case "zh-Hans":
+        return `无法添加“${title}”：你所在组织的策略只允许从 ${entries} 添加操作手册和面板。`;
+      case "zh-Hant":
+        return `無法新增「${title}」：你所在組織的政策只允許從 ${entries} 新增作業手冊和面板。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ áðð "${title}": ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš áððîñĝ ŕûñƀööķš áñð þáñéļš öñļý ƒŕöɱ ${entries}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not add "‬${title}‮": your organization's policy allows adding runbooks and panels only from ‬${entries}‮.‬`;
+    }
+    return `Could not add "${title}": your organization's policy allows adding runbooks and panels only from ${entries}.`;
+  }
+  function feedAddRefusedUnreadable(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت إضافة "${title}": تعذّرت قراءة أحد مصادر سياسة مؤسستك، لذا لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.`;
+      case "de":
+        return `„${title}“ konnte nicht hinzugefügt werden: Eine Quelle der Richtlinie deiner Organisation ließ sich nicht lesen, daher lässt sich kein Leitfaden und kein Panel von irgendwo hinzufügen.`;
+      case "es":
+        return `No se pudo agregar «${title}»: no se pudo leer un origen de la política de tu organización, así que no se puede agregar ningún manual ni panel desde ningún lugar.`;
+      case "fr":
+        return `Impossible d’ajouter « ${title} » : une source de la politique de votre organisation est illisible, donc aucune procédure ni aucun panneau ne peut être ajouté depuis où que ce soit.`;
+      case "ja":
+        return `「${title}」を追加できませんでした：組織のポリシーのソースを読み取れないため、ランブックもパネルもどこからも追加できません。`;
+      case "ko":
+        return `"${title}"을(를) 추가하지 못했어요: 조직 정책의 소스 하나를 읽을 수 없어서 어디에서도 런북이나 패널을 추가할 수 없어요.`;
+      case "pt-BR":
+        return `Não foi possível adicionar "${title}": não foi possível ler uma origem da política da sua organização, então nenhum manual ou painel pode ser adicionado de lugar nenhum.`;
+      case "ru":
+        return `Не удалось добавить «${title}»: один из источников политики вашей организации не читается, поэтому ни руководство, ни панель нельзя добавить ниоткуда.`;
+      case "vi":
+        return `Không thể thêm "${title}": không đọc được một nguồn trong chính sách của tổ chức bạn, nên không thể thêm quy trình hay bảng nào từ bất kỳ đâu.`;
+      case "zh-Hans":
+        return `无法添加“${title}”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。`;
+      case "zh-Hant":
+        return `無法新增「${title}」：無法讀取你所在組織政策的某個來源，因此無法從任何位置新增作業手冊或面板。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ áðð "${title}": á šöûŕçé öƒ ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý çöûļð ñöţ ƀé ŕéáð, šö ñö ŕûñƀööķ öŕ þáñéļ çáñ ƀé áððéð ƒŕöɱ áñýŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not add "‬${title}‮": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.‬`;
+    }
+    return `Could not add "${title}": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.`;
+  }
   function feedAmbientMusicOff(input2) {
     const style = input2.style;
     const volume2 = input2.volume;
@@ -218031,6 +218128,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     displayXvfbSaid,
     displayXvfbSilent,
     displayXvfbSlow,
+    feedAddRefusedNowhere,
+    feedAddRefusedSources,
+    feedAddRefusedUnreadable,
     feedAmbientMusicOff,
     feedAmbientMusicOffThere,
     feedAmbientMusicOn,
@@ -224256,6 +224356,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "displayXvfbSaid": ["said"],
     "displayXvfbSilent": [],
     "displayXvfbSlow": [],
+    "feedAddRefusedNowhere": ["title"],
+    "feedAddRefusedSources": ["entries", "title"],
+    "feedAddRefusedUnreadable": ["title"],
     "feedAmbientMusicOff": ["style", "volume", "who"],
     "feedAmbientMusicOffThere": ["computer", "style", "volume", "who"],
     "feedAmbientMusicOn": ["style", "volume", "who"],

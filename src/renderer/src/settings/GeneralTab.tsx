@@ -83,7 +83,7 @@ function YourPanelsRow() {
       title={YOUR_PANELS_WORDS.title}
       description={description}
       // Off, it lists every panel to remove; on, only those the organization's
-      // policy blocks (docs/ui-plugins.md, "Install sources").
+      // policy blocks (docs/managed-policy.md, "Install sources").
       below={
         panels && (
           <OffPanelList focusSwitch={() => switchRef.current?.querySelector("button")?.focus()} />

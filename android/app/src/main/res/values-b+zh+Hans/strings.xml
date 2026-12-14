@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb 提示：%1$s</string>
     <string name="displayXvfbSilent">Xvfb 停止了，没有说明原因。</string>
     <string name="displayXvfbSlow">Infinitary 停止等待时，Xvfb 仍在启动。</string>
+    <string name="feedAddRefusedNowhere">无法添加“%1$s”：你所在组织的策略不允许从任何位置添加操作手册和面板。</string>
+    <string name="feedAddRefusedSources">无法添加“%2$s”：你所在组织的策略只允许从 %1$s 添加操作手册和面板。</string>
+    <string name="feedAddRefusedUnreadable">无法添加“%1$s”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。</string>
     <string name="feedAmbientMusicOff">%3$s环境音乐已关闭，音量 %2$s%%，风格 %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$s%1$s 上的环境音乐已关闭，音量 %3$s%%，风格 %2$s</string>
     <string name="feedAmbientMusicOn">%3$s环境音乐已开启，音量 %2$s%%，风格 %1$s</string>

@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb のメッセージ: %1$s</string>
     <string name="displayXvfbSilent">Xvfb は理由を示さずに停止しました。</string>
     <string name="displayXvfbSlow">Infinitary が待つのをやめた時点で、Xvfb はまだ起動中でした。</string>
+    <string name="feedAddRefusedNowhere">「%1$s」を追加できませんでした：組織のポリシーで、ランブックとパネルはどこからも追加できません。</string>
+    <string name="feedAddRefusedSources">「%2$s」を追加できませんでした：組織のポリシーで、ランブックとパネルは %1$s からのみ追加できます。</string>
+    <string name="feedAddRefusedUnreadable">「%1$s」を追加できませんでした：組織のポリシーのソースを読み取れないため、ランブックもパネルもどこからも追加できません。</string>
     <string name="feedAmbientMusicOff">%3$sアンビエント音楽オフ、音量 %2$s%%、スタイル %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$s%1$s のアンビエント音楽オフ、音量 %3$s%%、スタイル %2$s</string>
     <string name="feedAmbientMusicOn">%3$sアンビエント音楽オン、音量 %2$s%%、スタイル %1$s</string>

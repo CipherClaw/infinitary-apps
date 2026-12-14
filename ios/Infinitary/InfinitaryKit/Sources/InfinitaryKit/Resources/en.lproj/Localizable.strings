@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb said: %1$@";
 "displayXvfbSilent" = "Xvfb stopped without saying why.";
 "displayXvfbSlow" = "Xvfb was still starting when Infinitary stopped waiting for it.";
+"feedAddRefusedNowhere" = "Could not add \"%1$@\": your organization's policy allows adding runbooks and panels from nowhere.";
+"feedAddRefusedSources" = "Could not add \"%2$@\": your organization's policy allows adding runbooks and panels only from %1$@.";
+"feedAddRefusedUnreadable" = "Could not add \"%1$@\": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.";
 "feedAmbientMusicOff" = "%3$@ambient music off, volume %2$@%%, style %1$@";
 "feedAmbientMusicOffThere" = "%4$@ambient music off, volume %3$@%%, style %2$@ on %1$@";
 "feedAmbientMusicOn" = "%3$@ambient music on, volume %2$@%%, style %1$@";

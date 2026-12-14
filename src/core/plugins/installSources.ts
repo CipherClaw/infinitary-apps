@@ -2,6 +2,7 @@ import { realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { type Said, said } from "@shared/i18n/said";
 import {
   type GitPlace,
   gitPathWithin,
@@ -44,7 +45,8 @@ export type SourcePlace =
 /** What the policy says about one add: allowed (with the registry an npm pack must name) or refused. */
 export type SourceVerdict =
   | { allowed: true; registry?: string }
-  | { allowed: false; refusal: string };
+  /** `entries` is every entry the sources list, or null when a source could not be read. */
+  | { allowed: false; refusal: string; entries: readonly string[] | null };
 
 const KEY = "allowedInstallSources";
 
@@ -181,16 +183,21 @@ function listed(policy: ManagedPolicy): string[] {
   return [...new Set(allSources(policy).flatMap((source) => source.values[KEY] ?? []))];
 }
 
-// i18n-exempt: a tool answer and a note naming the policy key, which the first mate words for the person.
+// i18n-exempt: the tool answer served to the first mate, a model; the click's note is `refusedAtClick`.
 export const refusalWords = (entries: readonly string[]) =>
   entries.length > 0
     ? `your organization's policy (allowedInstallSources) allows adding runbooks and panels only from ${entries.join(", ")}.`
     : "your organization's policy (allowedInstallSources) allows adding runbooks and panels from nowhere.";
 
-/** The note the click's second judgment leaves when it refuses an add (`PluginInstaller.runAdd`). */
-export const refusedAtClick = (title: string, refusal: string) =>
-  // i18n-exempt: as refusalWords.
-  `Could not add "${title}": ${refusal}`;
+/** The note the click's second judgment leaves when it refuses an add (`PluginInstaller.runAdd`), worded where it is shown. */
+export function refusedAtClick(
+  title: string,
+  { entries }: { entries: readonly string[] | null },
+): Said {
+  if (entries === null) return said("feedAddRefusedUnreadable", { title });
+  if (entries.length === 0) return said("feedAddRefusedNowhere", { title });
+  return said("feedAddRefusedSources", { title, entries: entries.join(", ") });
+}
 
 /**
  * Whether every place an add reaches is allowed. An npm add also needs a
@@ -212,9 +219,11 @@ export function judgeSource(
       // i18n-exempt: as refusalWords.
       refusal:
         "a source of your organization's policy could not be read, so no runbook or panel may be added from anywhere (allowedInstallSources).",
+      entries: null,
     };
   const { lists } = read;
-  const refused = { allowed: false as const, refusal: refusalWords(listed(policy)) };
+  const entries = listed(policy);
+  const refused = { allowed: false as const, refusal: refusalWords(entries), entries };
   // An npm item whose registry was never saved came from wherever the person's npm settings pointed.
   if (registry === null) return refused;
   const npm = places.find((place) => place.kind === "npm");

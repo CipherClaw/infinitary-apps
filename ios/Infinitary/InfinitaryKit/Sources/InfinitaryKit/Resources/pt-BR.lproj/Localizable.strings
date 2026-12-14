@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "O Xvfb disse: %1$@";
 "displayXvfbSilent" = "O Xvfb parou sem dizer por quê.";
 "displayXvfbSlow" = "O Xvfb ainda estava iniciando quando o Infinitary parou de esperar por ele.";
+"feedAddRefusedNowhere" = "Não foi possível adicionar \"%1$@\": a política da sua organização não permite adicionar manuais e painéis de lugar nenhum.";
+"feedAddRefusedSources" = "Não foi possível adicionar \"%2$@\": a política da sua organização só permite adicionar manuais e painéis de %1$@.";
+"feedAddRefusedUnreadable" = "Não foi possível adicionar \"%1$@\": não foi possível ler uma origem da política da sua organização, então nenhum manual ou painel pode ser adicionado de lugar nenhum.";
 "feedAmbientMusicOff" = "%3$@música ambiente desligada, volume %2$@%%, estilo %1$@";
 "feedAmbientMusicOffThere" = "%4$@música ambiente desligada, volume %3$@%%, estilo %2$@ em %1$@";
 "feedAmbientMusicOn" = "%3$@música ambiente ligada, volume %2$@%%, estilo %1$@";

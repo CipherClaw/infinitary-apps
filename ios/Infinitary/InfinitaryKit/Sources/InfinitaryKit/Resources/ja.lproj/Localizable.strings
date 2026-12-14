@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb のメッセージ: %1$@";
 "displayXvfbSilent" = "Xvfb は理由を示さずに停止しました。";
 "displayXvfbSlow" = "Infinitary が待つのをやめた時点で、Xvfb はまだ起動中でした。";
+"feedAddRefusedNowhere" = "「%1$@」を追加できませんでした：組織のポリシーで、ランブックとパネルはどこからも追加できません。";
+"feedAddRefusedSources" = "「%2$@」を追加できませんでした：組織のポリシーで、ランブックとパネルは %1$@ からのみ追加できます。";
+"feedAddRefusedUnreadable" = "「%1$@」を追加できませんでした：組織のポリシーのソースを読み取れないため、ランブックもパネルもどこからも追加できません。";
 "feedAmbientMusicOff" = "%3$@アンビエント音楽オフ、音量 %2$@%%、スタイル %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ のアンビエント音楽オフ、音量 %3$@%%、スタイル %2$@";
 "feedAmbientMusicOn" = "%3$@アンビエント音楽オン、音量 %2$@%%、スタイル %1$@";

@@ -6,11 +6,12 @@ import { refusalWords, refusedAtClick } from "../../src/core/plugins/installSour
 import { runbookIndexEntry } from "../../src/core/runbooks/runbooks";
 import { runbookAddedLine, runbookConsentTitle } from "../../src/core/runbooks/words";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { saidLine } from "../../src/shared/i18n/said";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { launchApp } from "./launch";
-import { heroShot, regionShot } from "./pictures";
+import { heroShot, regionShot, regionShotAbove } from "./pictures";
 import { promptInput } from "./prompt";
 import { latestServedTurn, servedInstructions } from "./providerRequest";
 import { feedLine, feedLineOf } from "./rails";
@@ -169,7 +170,7 @@ test("adds runbooks and panels only from places the organization's policy allows
       await expect(
         feedLineOf(page, {
           type: "firstmate_note",
-          text: refusedAtClick(night.name, refusalWords([moved])),
+          ...saidLine(refusedAtClick(night.name, { entries: [moved] })),
         }),
       ).toBeVisible();
       expect(existsSync(join(plugins, night.id))).toBe(false);
@@ -201,12 +202,11 @@ test("adds runbooks and panels only from places the organization's policy allows
         "aria-checked",
         "true",
       );
-      await regionShot(row, test.info().outputPath("after-runbooks.png"));
-      await heroShot(at.app, page, {
-        region: row,
-        name: "install-sources-policy",
-        dir: test.info().outputPath("hero"),
-      });
+      await regionShotAbove(
+        row,
+        row.locator("[data-policy-locked]"),
+        test.info().outputPath("after-runbooks.png"),
+      );
 
       await page.getByRole("tab", { name: "General", exact: true }).click();
       const panels = settingRow(page, "your-panels");
@@ -216,13 +216,23 @@ test("adds runbooks and panels only from places the organization's policy allows
       );
       await expect(panels.getByRole("switch")).toHaveAttribute("aria-checked", "true");
       await regionShot(panels, test.info().outputPath("after-panels.png"));
+      // The panel's row names no policy file, so the hero shows no folder of this run.
+      await heroShot(at.app, page, {
+        region: panels,
+        name: "install-sources-policy",
+        dir: test.info().outputPath("hero"),
+      });
       const sourcesRow = settingsSection(page, "general").locator(
         '[data-setting="policy-allowedInstallSources"]',
       );
       await expect(sourcesRow).toContainText(
         m.settingsPolicyInstallSourcesOnly({ items: `folder:${join(root, "moved")}` }),
       );
-      await regionShot(sourcesRow, test.info().outputPath("after-policy.png"));
+      await regionShotAbove(
+        sourcesRow,
+        sourcesRow.locator("[data-policy-source]").last(),
+        test.info().outputPath("after-policy.png"),
+      );
     });
 
     await test.step("Remove takes each away from the keyboard", async () => {
@@ -247,7 +257,11 @@ test("adds runbooks and panels only from places the organization's policy allows
       await expect(row.locator("[data-runbook-remove-ask]")).toContainText(
         m.settingsRunbooksRemoveAsk({ name: studio.name }),
       );
-      await regionShot(row, test.info().outputPath("after-runbooks-remove-ask.png"));
+      await regionShotAbove(
+        row,
+        row.locator("[data-policy-locked]"),
+        test.info().outputPath("after-runbooks-remove-ask.png"),
+      );
       const confirm = row.getByRole("button", {
         name: m.settingsRunbooksRemoveConfirm(),
         exact: true,

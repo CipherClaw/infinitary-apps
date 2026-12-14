@@ -47,7 +47,7 @@ import type { WorkspaceService } from "../workspace/workspaceService";
 import { panelChangeLabel } from "./consentWords";
 import { consentCardId, PluginInstaller } from "./pluginInstaller";
 import { PluginRecords } from "./pluginRecords";
-import { fetchPluginSource } from "./pluginSource";
+import { fetchPluginSource, type PluginFetcher } from "./pluginSource";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -64,17 +64,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * aside path without granting or declining. Wired as services.ts wires them.
  */
 async function harness(
-  options: {
-    locks?: () => PolicyLocks;
-    policy?: () => ManagedPolicy;
-    blocked?: () => ReadonlySet<string>;
-  } = {},
+  options: { locks?: () => PolicyLocks; policy?: () => ManagedPolicy; fetch?: PluginFetcher } = {},
 ) {
   const root = realpathSync(scratchDir("infinitary-plugin-install-"));
   const paths = appPathsFor(join(root, "user-data"));
   const db = freshDatabase();
   const store = new PersonalStore(db);
-  const records = new PluginRecords(db);
+  const records = new PluginRecords(db, Date.now, options.policy);
   const books = new Runbooks(
     join(process.cwd(), "resources/runbooks"),
     new SettingsStore(db),
@@ -87,6 +83,7 @@ async function harness(
     () => [],
     () => true,
     options.locks,
+    (computer) => records.blocked(computer),
   );
   const tasks = new TaskService({ db, strict: true });
   const events: FmEvent[] = [];
@@ -112,25 +109,8 @@ async function harness(
     installed: {
       dir: paths.pluginsDir,
       cacheRoot: paths.installedCacheDir,
-      list: () =>
-        records
-          .installed()
-          .flatMap((record) =>
-            record.kind === "panel" &&
-            record.name &&
-            record.capabilities &&
-            !options.blocked?.().has(record.id)
-              ? [{ id: record.id, name: record.name, capabilities: record.capabilities }]
-              : [],
-          ),
-      blocked: () =>
-        records
-          .installed()
-          .flatMap((record) =>
-            record.kind === "panel" && options.blocked?.().has(record.id)
-              ? [{ id: record.id, name: record.name ?? record.id }]
-              : [],
-          ),
+      list: () => records.servedPanels(),
+      blocked: () => records.blockedPanels(),
       runbooks: () =>
         books.panels().map((panel) => ({
           id: panel.id,
@@ -172,6 +152,7 @@ async function harness(
     ],
     panelsOn: () => personal.isEnabled,
     ...(options.policy ? { policy: options.policy } : {}),
+    ...(options.fetch ? { fetch: options.fetch } : {}),
   });
   supervisor.hostOps.setPluginConsent({
     add: (id) => void installer.add(id),
@@ -1049,10 +1030,17 @@ describe("adding under the organization's install sources", () => {
       expect(h.records.get("token-watch")).toBeUndefined();
       expect(h.feed()).toEqual([]);
       const notes = h.events.flatMap((event) =>
-        event.type === "firstmate_note" ? [event.text] : [],
+        event.type === "firstmate_note" ? [{ text: event.text, said: event.said }] : [],
       );
+      // A note a person reads, worded in their language from its fact.
       expect(notes).toEqual([
-        `Could not add "Token watch": your organization's policy (allowedInstallSources) allows adding runbooks and panels only from folder:${join(h.root, "approved")}.`,
+        {
+          text: `Could not add "Token watch": your organization's policy allows adding runbooks and panels only from folder:${join(h.root, "approved")}.`,
+          said: {
+            m: "feedAddRefusedSources",
+            a: { title: "Token watch", entries: `folder:${join(h.root, "approved")}` },
+          },
+        },
       ]);
     } finally {
       h.personal.dispose();
@@ -1060,8 +1048,8 @@ describe("adding under the organization's install sources", () => {
   });
 
   it("serves no added panel the policy blocks, and lists it for Remove while panels are on", async () => {
-    let blocked = new Set<string>();
-    const h = await harness({ blocked: () => blocked });
+    let policy = UNMANAGED;
+    const h = await harness({ policy: () => policy });
     const source = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
     try {
       await h.installer.install({ source: "path", spec: source });
@@ -1070,7 +1058,7 @@ describe("adding under the organization's install sources", () => {
       expect(h.installed().map((view) => view.id)).toEqual(["token-watch"]);
       expect(await h.personal.offPanels()).toEqual([]);
 
-      blocked = new Set(["token-watch"]);
+      policy = installSources([`folder:${join(h.root, "approved")}`]);
       await h.personal.refresh();
       expect(h.installed()).toEqual([]);
       const listed = await h.personal.offPanels();
@@ -1093,6 +1081,45 @@ describe("adding under the organization's install sources", () => {
       expect(existsSync(join(h.paths.pluginsDir, "token-watch"))).toBe(false);
       expect(h.records.get("token-watch")).toBeUndefined();
       expect(await h.personal.offPanels()).toEqual([]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+
+  // docs/saved-data-compatibility.md, "The registry an added npm item was
+  // packed from": an npm panel added before the policy kept its registry is
+  // blocked under a limit, and adding it again at the same version saves the
+  // registry the policy names, so it serves again.
+  it("serves an npm panel added before its registry was kept once it is added again", async () => {
+    let policy = UNMANAGED;
+    let folder = "";
+    const h = await harness({
+      policy: () => policy,
+      // The registry's package as npm's pack names and unpacks it; the pack itself has its own test below.
+      fetch: async (request) => ({
+        ...(await fetchPluginSource({ ...request, source: "path", spec: folder })),
+        pinned: "@acme/token-watch@1.0.0 sha512-tokenwatch",
+        suggestedId: "token-watch",
+        identity: "@acme/token-watch",
+      }),
+    });
+    folder = h.plugin("token-watch", { "manifest.json": manifest(), "panel.tsx": PANEL });
+    const add = { source: "npm" as const, spec: "@acme/token-watch@1.0.0" };
+    try {
+      await h.installer.install(add);
+      h.supervisor.cardActions.act(consentCardId("token-watch"), "add");
+      await h.settled();
+      expect(h.records.get("token-watch")?.registry).toBeNull();
+
+      policy = installSources(["npm:@acme"]);
+      await h.personal.refresh();
+      expect(h.installed()).toEqual([]);
+
+      // It asks for nothing new, so it goes in as an update without a card.
+      expect(await h.installer.install(add)).not.toContain("already added");
+      await h.settled();
+      expect(h.records.get("token-watch")?.registry).toBe("https://registry.npmjs.org/");
+      expect(h.installed().map((view) => view.id)).toEqual(["token-watch"]);
     } finally {
       h.personal.dispose();
     }
@@ -1444,6 +1471,51 @@ describe("adding runbooks through the panel installer's consent", () => {
       expect(h.books.list().find((book) => book.id === id)?.enabled).toBe(true);
       expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(true);
       expect(h.feed()).toEqual([runbookAddedLine("Studio workflows", "Studio")]);
+    } finally {
+      h.personal.dispose();
+    }
+  });
+  // The captain's answer to the review of the install sources change: removing
+  // a runbook the policy blocks turns the built-in it replaced back on, so the
+  // removal changes nothing the crew is served (docs/runbooks.md, "Adding and removing").
+  it("turns the built-in a blocked runbook replaced back on when it is removed", async () => {
+    const id = "studio-workflows";
+    let policy = UNMANAGED;
+    const h = await harness({ policy: () => policy });
+    try {
+      const dir = h.plugin(id, {
+        "runbook.json": JSON.stringify({
+          id,
+          name: "Studio workflows",
+          description: "Plan and build with the studio's guidance.",
+          author: "Studio",
+          version: "1.0.0",
+          firstmate: "firstmate.json",
+          replaces: "sequences",
+        }),
+        "firstmate.json": JSON.stringify(
+          readFileSync(
+            join(process.cwd(), "resources/runbooks/sequences/guide.md"),
+            "utf8",
+          ).replace("# Common workflows", "# Studio workflows"),
+        ),
+      });
+      await h.installer.install({ source: "path", spec: dir });
+      h.supervisor.cardActions.act(consentCardId(id), "add");
+      await h.settled();
+      expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(false);
+
+      policy = installSources([`folder:${join(h.root, "approved")}`]);
+      h.books.policyChanged();
+      expect(runbookGuidesRead(h.books)).toContain("# Common workflows");
+      expect(runbookGuidesRead(h.books)).not.toContain("# Studio workflows");
+
+      expect(await h.installer.install({ source: "path", spec: id, action: "remove" })).toBe(
+        "The runbook was removed; the feed line is the answer.",
+      );
+      expect(h.records.get(id)).toBeUndefined();
+      expect(h.books.list().find((book) => book.id === "sequences")?.enabled).toBe(true);
+      expect(runbookGuidesRead(h.books)).toContain("# Common workflows");
     } finally {
       h.personal.dispose();
     }

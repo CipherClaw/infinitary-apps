@@ -86,7 +86,7 @@ export function RunbooksTab() {
     // A built-in that a runbook the policy keeps on replaces is kept off with it.
     const replacedBy = book.policyReplacedBy;
     // An added runbook from a place the organization no longer allows is not
-    // served; its row offers only Remove (docs/runbooks.md, "Install sources").
+    // served; its row offers only Remove (docs/managed-policy.md, "Install sources").
     const blocked = book.policyBlocked === true;
     return (
       <SettingRow

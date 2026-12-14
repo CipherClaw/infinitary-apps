@@ -2200,6 +2200,9 @@
     <string name="displayXvfbSaid">Xvfb dijo: %1$s</string>
     <string name="displayXvfbSilent">Xvfb se detuvo sin decir por qué.</string>
     <string name="displayXvfbSlow">Xvfb todavía se estaba iniciando cuando Infinitary dejó de esperarlo.</string>
+    <string name="feedAddRefusedNowhere">No se pudo agregar «%1$s»: la política de tu organización no permite agregar manuales ni paneles desde ningún lugar.</string>
+    <string name="feedAddRefusedSources">No se pudo agregar «%2$s»: la política de tu organización solo permite agregar manuales y paneles desde %1$s.</string>
+    <string name="feedAddRefusedUnreadable">No se pudo agregar «%1$s»: no se pudo leer un origen de la política de tu organización, así que no se puede agregar ningún manual ni panel desde ningún lugar.</string>
     <string name="feedAmbientMusicOff">%3$smúsica ambiental desactivada, volumen %2$s %%, estilo %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$smúsica ambiental desactivada, volumen %3$s %%, estilo %2$s en %1$s</string>
     <string name="feedAmbientMusicOn">%3$smúsica ambiental activada, volumen %2$s %%, estilo %1$s</string>

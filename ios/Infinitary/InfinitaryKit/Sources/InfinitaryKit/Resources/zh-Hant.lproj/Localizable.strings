@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb 提示：%1$@";
 "displayXvfbSilent" = "Xvfb 停止了，沒有說明原因。";
 "displayXvfbSlow" = "Infinitary 停止等待時，Xvfb 仍在啟動。";
+"feedAddRefusedNowhere" = "無法新增「%1$@」：你所在組織的政策不允許從任何位置新增作業手冊和面板。";
+"feedAddRefusedSources" = "無法新增「%2$@」：你所在組織的政策只允許從 %1$@ 新增作業手冊和面板。";
+"feedAddRefusedUnreadable" = "無法新增「%1$@」：無法讀取你所在組織政策的某個來源，因此無法從任何位置新增作業手冊或面板。";
 "feedAmbientMusicOff" = "%3$@環境音樂已關閉，音量 %2$@%%，風格 %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ 上的環境音樂已關閉，音量 %3$@%%，風格 %2$@";
 "feedAmbientMusicOn" = "%3$@環境音樂已開啟，音量 %2$@%%，風格 %1$@";

@@ -2425,6 +2425,9 @@
     <string name="displayXvfbSaid">قال Xvfb: %1$s</string>
     <string name="displayXvfbSilent">توقف Xvfb من دون أن يذكر السبب.</string>
     <string name="displayXvfbSlow">كان Xvfb لا يزال يبدأ عندما توقف Infinitary عن انتظاره.</string>
+    <string name="feedAddRefusedNowhere">تعذّرت إضافة \"%1$s\": لا تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من أي مكان.</string>
+    <string name="feedAddRefusedSources">تعذّرت إضافة \"%2$s\": تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من %1$s فقط.</string>
+    <string name="feedAddRefusedUnreadable">تعذّرت إضافة \"%1$s\": تعذّرت قراءة أحد مصادر سياسة مؤسستك، لذا لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.</string>
     <string name="feedAmbientMusicOff">%3$sالموسيقى الهادئة متوقفة، مستوى الصوت %2$s%%، النمط %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sالموسيقى الهادئة متوقفة، مستوى الصوت %3$s%%، النمط %2$s على %1$s</string>
     <string name="feedAmbientMusicOn">%3$sالموسيقى الهادئة تعمل، مستوى الصوت %2$s%%، النمط %1$s</string>

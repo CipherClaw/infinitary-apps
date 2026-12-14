@@ -16,7 +16,12 @@ import {
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { type EffectivePolicy, PolicyLocked, type PolicyLocks } from "@shared/managedPolicy";
+import {
+  type EffectivePolicy,
+  type ManagedPolicy,
+  PolicyLocked,
+  type PolicyLocks,
+} from "@shared/managedPolicy";
 import { runbookName } from "@shared/runbookWords";
 import {
   crewSectionsOf,
@@ -52,12 +57,24 @@ export function runbookIndexEntry(manifest: Pick<RunbookManifest, "id" | "name">
   return `- ${manifest.id} (${manifest.name}): `;
 }
 
-/** How a crew session's runbooks serve beyond the home's own switches and policy. */
-export type CrewServing = { personal?: boolean; locks?: PolicyLocks };
+/**
+ * How a crew session's runbooks serve beyond the home's own switches and
+ * policy. `computer` is the policy the task's computer said, whose own
+ * install sources are judged source by source as the home's are, since a
+ * merged allow list keeps only entries named word for word.
+ */
+export type CrewServing = { personal?: boolean; locks?: PolicyLocks; computer?: ManagedPolicy };
 
-/** How a task's runbooks serve under its policy, the strictest of its home's and its computer's. */
-export function crewServing(policy: EffectivePolicy): CrewServing {
-  return { personal: !policy.disablePersonalResources, locks: policy.runbooks };
+/**
+ * How a task's runbooks serve under its policy, the strictest of its home's
+ * and its computer's, with what that computer said, null for the home.
+ */
+export function crewServing(policy: EffectivePolicy, computer?: ManagedPolicy | null): CrewServing {
+  return {
+    personal: !policy.disablePersonalResources,
+    locks: policy.runbooks,
+    ...(computer ? { computer } : {}),
+  };
 }
 
 type Entry = {
@@ -178,11 +195,12 @@ export class Runbooks {
     private readonly locks: () => PolicyLocks = () => ({}),
     /**
      * The ids of added runbooks whose saved source the home's administrator
-     * policy no longer allows (`allowedInstallSources`, docs/managed-policy.md):
-     * each serves nowhere, as a personal runbook does under
-     * `disablePersonalResources`, and its row offers only Remove.
+     * policy, and with `computer` that computer's own, no longer allows
+     * (`allowedInstallSources`, docs/managed-policy.md): each serves nowhere,
+     * as a personal runbook does under `disablePersonalResources`, and its
+     * row offers only Remove.
      */
-    private readonly blocked: () => ReadonlySet<string> = () => new Set(),
+    private readonly blocked: (computer?: ManagedPolicy) => ReadonlySet<string> = () => new Set(),
   ) {
     this.bundled = readdirSync(root)
       .sort()
@@ -612,7 +630,7 @@ export class Runbooks {
   private servedStates(entries: Entry[], serving: CrewServing = {}): Record<string, boolean> {
     const locks = this.servingLocks(serving);
     const allowed = serving.personal !== false && this.personalAllowed();
-    const blocked = this.blocked();
+    const blocked = this.blocked(serving.computer);
     const states = { ...this.settings.getRunbookStates(), ...locks };
     const kept = this.replacedByLock(entries, allowed, locks, blocked);
     for (const replaced of kept.keys()) states[replaced] = false;

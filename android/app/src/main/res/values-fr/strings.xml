@@ -2200,6 +2200,9 @@
     <string name="displayXvfbSaid">Xvfb a dit : %1$s</string>
     <string name="displayXvfbSilent">Xvfb s’est arrêté sans dire pourquoi.</string>
     <string name="displayXvfbSlow">Xvfb démarrait encore quand Infinitary a cessé de l’attendre.</string>
+    <string name="feedAddRefusedNowhere">Impossible d’ajouter « %1$s » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux depuis aucun emplacement.</string>
+    <string name="feedAddRefusedSources">Impossible d’ajouter « %2$s » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux que depuis %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Impossible d’ajouter « %1$s » : une source de la politique de votre organisation est illisible, donc aucune procédure ni aucun panneau ne peut être ajouté depuis où que ce soit.</string>
     <string name="feedAmbientMusicOff">%3$smusique d’ambiance désactivée, volume %2$s %%, style %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$smusique d’ambiance désactivée, volume %3$s %%, style %2$s sur %1$s</string>
     <string name="feedAmbientMusicOn">%3$smusique d’ambiance activée, volume %2$s %%, style %1$s</string>

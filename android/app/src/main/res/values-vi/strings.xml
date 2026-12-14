@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb báo: %1$s</string>
     <string name="displayXvfbSilent">Xvfb đã dừng mà không nêu lý do.</string>
     <string name="displayXvfbSlow">Xvfb vẫn đang khởi chạy khi Infinitary ngừng chờ.</string>
+    <string name="feedAddRefusedNowhere">Không thể thêm \"%1$s\": chính sách của tổ chức bạn không cho phép thêm quy trình và bảng từ bất kỳ đâu.</string>
+    <string name="feedAddRefusedSources">Không thể thêm \"%2$s\": chính sách của tổ chức bạn chỉ cho phép thêm quy trình và bảng từ %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Không thể thêm \"%1$s\": không đọc được một nguồn trong chính sách của tổ chức bạn, nên không thể thêm quy trình hay bảng nào từ bất kỳ đâu.</string>
     <string name="feedAmbientMusicOff">%3$snhạc nền tắt, âm lượng %2$s%%, phong cách %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$snhạc nền tắt, âm lượng %3$s%%, phong cách %2$s trên %1$s</string>
     <string name="feedAmbientMusicOn">%3$snhạc nền bật, âm lượng %2$s%%, phong cách %1$s</string>

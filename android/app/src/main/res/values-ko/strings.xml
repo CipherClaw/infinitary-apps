@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb 메시지: %1$s</string>
     <string name="displayXvfbSilent">Xvfb가 이유를 알리지 않고 멈췄어요.</string>
     <string name="displayXvfbSlow">Infinitary가 기다리기를 멈췄을 때 Xvfb는 아직 시작 중이었어요.</string>
+    <string name="feedAddRefusedNowhere">\"%1$s\"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 어디에서도 추가할 수 없어요.</string>
+    <string name="feedAddRefusedSources">\"%2$s\"을(를) 추가하지 못했어요: 조직 정책상 런북과 패널은 %1$s에서만 추가할 수 있어요.</string>
+    <string name="feedAddRefusedUnreadable">\"%1$s\"을(를) 추가하지 못했어요: 조직 정책의 소스 하나를 읽을 수 없어서 어디에서도 런북이나 패널을 추가할 수 없어요.</string>
     <string name="feedAmbientMusicOff">%3$s앰비언트 음악 끔, 음량 %2$s%%, 스타일 %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$s%1$s에서 앰비언트 음악 끔, 음량 %3$s%%, 스타일 %2$s</string>
     <string name="feedAmbientMusicOn">%3$s앰비언트 음악 켬, 음량 %2$s%%, 스타일 %1$s</string>

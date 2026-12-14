@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb 提示：%1$@";
 "displayXvfbSilent" = "Xvfb 停止了，没有说明原因。";
 "displayXvfbSlow" = "Infinitary 停止等待时，Xvfb 仍在启动。";
+"feedAddRefusedNowhere" = "无法添加“%1$@”：你所在组织的策略不允许从任何位置添加操作手册和面板。";
+"feedAddRefusedSources" = "无法添加“%2$@”：你所在组织的策略只允许从 %1$@ 添加操作手册和面板。";
+"feedAddRefusedUnreadable" = "无法添加“%1$@”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。";
 "feedAmbientMusicOff" = "%3$@环境音乐已关闭，音量 %2$@%%，风格 %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ 上的环境音乐已关闭，音量 %3$@%%，风格 %2$@";
 "feedAmbientMusicOn" = "%3$@环境音乐已开启，音量 %2$@%%，风格 %1$@";

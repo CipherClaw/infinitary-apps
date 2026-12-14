@@ -3,7 +3,8 @@ import { mkdir, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
-import type { ManagedPolicy } from "@shared/managedPolicy";
+import { saidLine } from "@shared/i18n/said";
+import { type ManagedPolicy, PolicyLocked } from "@shared/managedPolicy";
 import type { PersonalManifest } from "@shared/personal/contracts";
 import {
   manifestCapabilities,
@@ -239,7 +240,9 @@ export class PluginInstaller {
     if (request.action === "remove") {
       const record = this.options.records.get(request.spec);
       if (record?.kind !== "runbook") return "That added runbook is not available.";
+      const restores = this.blockedReplacement(record.id);
       const result = await this.runUninstall(record.id);
+      if (result.removed && restores) this.restoreBuiltin(restores);
       if (result.removed)
         this.options.broadcast({
           type: "personalized",
@@ -280,7 +283,13 @@ export class PluginInstaller {
       if (existingIdentity && existingIdentity !== identity) {
         return `Not added: a panel called "${id}" was already added from ${existing?.spec}; remove it first.`;
       }
-      if (existing?.installedAt && existing.pinned === fetched.pinned) {
+      // The same version packed from another registry goes on, so the registry
+      // the policy names is saved and a panel added before it serves again.
+      if (
+        existing?.installedAt &&
+        existing.pinned === fetched.pinned &&
+        existing.registry === (registry ?? null)
+      ) {
         return `"${id}" is already added at that version (${existing.version}); nothing changed.`;
       }
       const checkCache = join(this.options.checkCacheDir, randomUUID());
@@ -467,7 +476,7 @@ export class PluginInstaller {
       await this.runDecline(id);
       this.options.broadcast({
         type: "firstmate_note",
-        text: refusedAtClick(staged.title, judged.refusal),
+        ...saidLine(refusedAtClick(staged.title, judged)),
       });
       return;
     }
@@ -531,6 +540,35 @@ export class PluginInstaller {
     this.options.records.dropPending(id);
     await rm(join(this.options.stagingDir, id), { recursive: true, force: true });
     this.log(`plugins: the captain did not add ${id}`);
+  }
+
+  /**
+   * The built-in a blocked runbook replaced, which serves in its place while
+   * it is blocked (docs/runbooks.md, "Adding and removing"); its own switch
+   * is still the off one adding the runbook left.
+   */
+  private blockedReplacement(id: string): string | undefined {
+    const books = this.options.runbooks;
+    if (!books || !this.options.records.blocked().has(id)) return undefined;
+    let replaces: string | undefined;
+    try {
+      replaces = checkRunbookFiles(join(this.options.pluginsDir, id)).replaces;
+    } catch {
+      // Unreadable files served nothing, so no built-in stood in for them.
+      return undefined;
+    }
+    if (!replaces || books.locked(replaces)) return undefined;
+    return books.builtins().some((book) => book.id === replaces) ? replaces : undefined;
+  }
+
+  /** Removing a blocked runbook leaves the crew served what it was served while blocked. */
+  private restoreBuiltin(id: string): void {
+    try {
+      this.options.runbooks?.set(id, true);
+    } catch (error) {
+      // A runbook the policy locks on that replaces it too keeps it off, as it was served.
+      if (!(error instanceof PolicyLocked)) throw error;
+    }
   }
 
   private async runUninstall(
