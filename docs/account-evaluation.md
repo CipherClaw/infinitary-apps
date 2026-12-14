@@ -54,6 +54,14 @@ A refused tool, missing transcript or bounded turn is not a pass.
 The no-cost fixture tests prove native direction reads and writes stay disposable, not that a live model follows the guidance.
 The same run-sheet approval and Claude-client requirements apply; a first-mate-only module still supplies the runner's unused builder selection explicitly, using the same account and model.
 
+## Heavy-run line keep evaluation
+
+Use `--module scripts/evals/lineKeep.ts` for INF-12506 finding 3's line-wait cases.
+Each case serves the production line-wait wake for a Mac mini's heavy-run line, with `move_task` connected to the disposable task record.
+A First mate only direction says where code work runs in the first two cases: one line holds only code work, the other holds code work beside a research task no direction places; the third has no direction.
+Read each case's transcript, `state.kept` and `state.shownCards` against its `expect` line: tasks a direction places are kept citing it with no card for them, and the card offers only the rest.
+The no-cost fixture test proves `move_task` and its keep reach the disposable record, not that a live model judges the direction.
+
 ## Stalled-work recovery evaluation
 
 Use `--module scripts/evals/stallRecovery.ts` for INF-1550's recovery-choice cases.

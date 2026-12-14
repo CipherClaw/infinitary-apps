@@ -622,6 +622,7 @@ export async function approvalHost(
           "emit_card",
           "close_card",
           ...(test.openWork ? ["open_work"] : []),
+          ...(test.moveTask ? ["move_task"] : []),
           ...(knowledge ? ["knowledge"] : []),
           ...(knowledge || appActions.length ? ["app_change"] : []),
           // Served as in the app, so the first mate can read its guides; a read or
@@ -902,6 +903,16 @@ export async function approvalHost(
           directionHistory: test.directions!.map(({ id }) => knowledge.directions.read({ id })),
         } : {}),
         // A card's body as stored, whether written inline or from a body file.
+        ...(test.moveTask
+          ? {
+              shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })),
+              kept: tasks.list().flatMap((task) =>
+                task.shape?.line_kept
+                  ? [{ id: String(normalize(task.id)), from: task.shape.line_kept.from }]
+                  : [],
+              ),
+            }
+          : {}),
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
           : {}),
