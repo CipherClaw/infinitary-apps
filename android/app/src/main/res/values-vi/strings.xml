@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb báo: %1$s</string>
     <string name="displayXvfbSilent">Xvfb đã dừng mà không nêu lý do.</string>
     <string name="displayXvfbSlow">Xvfb vẫn đang khởi chạy khi Infinitary ngừng chờ.</string>
+    <string name="feedAddRefusedNowhere">Không thể thêm \"%1$s\": chính sách của tổ chức bạn không cho phép thêm quy trình và bảng từ bất kỳ đâu.</string>
+    <string name="feedAddRefusedSources">Không thể thêm \"%2$s\": chính sách của tổ chức bạn chỉ cho phép thêm quy trình và bảng từ %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Không thể thêm \"%1$s\": không đọc được một nguồn trong chính sách của tổ chức bạn, nên không thể thêm quy trình hay bảng nào từ bất kỳ đâu.</string>
     <string name="feedAmbientMusicOff">%3$snhạc nền tắt, âm lượng %2$s%%, phong cách %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$snhạc nền tắt, âm lượng %3$s%%, phong cách %2$s trên %1$s</string>
     <string name="feedAmbientMusicOn">%3$snhạc nền bật, âm lượng %2$s%%, phong cách %1$s</string>
@@ -6195,6 +6198,7 @@
     <string name="settingsPolicyAutoReview">Quy tắc “Rà soát tự động”</string>
     <string name="settingsPolicyAutoReviewOverLimit">Số quy tắc nhiều hơn mức thủy thủ đoàn mang được, nên “Rà soát tự động” không được phép.</string>
     <string name="settingsPolicyAutoReviewRules">Quy tắc cho trình rà soát của Claude: %2$s môi trường, %1$s cho phép, %4$s từ chối mềm và %3$s từ chối cứng.</string>
+    <string name="settingsPolicyBlocked">Bị tổ chức của bạn chặn</string>
     <string name="settingsPolicyBrowser">Trình duyệt tác vụ</string>
     <string name="settingsPolicyBrowserAllowed">Trang web trình duyệt tác vụ được mở</string>
     <string name="settingsPolicyBrowserBlocked">Trang web trình duyệt tác vụ không bao giờ mở</string>
@@ -6216,6 +6220,9 @@
     <string name="settingsPolicyHeading">Do tổ chức của bạn đặt</string>
     <string name="settingsPolicyHooks">Hook của tổ chức</string>
     <string name="settingsPolicyHooksRun">Chúng chạy trước hoặc sau mỗi lệnh gọi của thủy thủ, trước hook của riêng bạn. Cài đặt, Chung liệt kê từng hook. Trên Claude, hook mà cài đặt được quản lý của chính Claude Code cũng có sẽ chạy theo quy tắc của Claude Code thay vào đó.</string>
+    <string name="settingsPolicyInstallSources">Nơi lấy quy trình và bảng</string>
+    <string name="settingsPolicyInstallSourcesNone">Không thể thêm quy trình hay bảng nào từ bất kỳ đâu.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Chỉ có thể thêm quy trình và bảng từ nơi mà mọi nguồn đều cho phép: %1$s.</string>
     <string name="settingsPolicyIntro">Tổ chức của bạn quản lý các cài đặt này trên máy tính này. Không thể thay đổi chúng ở đây.</string>
     <string name="settingsPolicyLimited">Bị giới hạn</string>
     <string name="settingsPolicyListAllowedNone">Không cho phép gì.</string>
@@ -6589,6 +6596,7 @@
     <string name="settingsRunbookTestingDescription">Hướng dẫn kiểm thử khi lập kế hoạch và thay đổi mã trên dự án.</string>
     <string name="settingsRunbookTestingName">Quy tắc kiểm thử</string>
     <string name="settingsRunbooksAsk">Hỏi thuyền phó bằng lời của chính bạn. Ví dụ:</string>
+    <string name="settingsRunbooksBlockedPolicy">Không dùng: tổ chức của bạn không cho phép nơi đã thêm quy trình này. Quy trình có sẵn mà nó đã thay thế sẽ được dùng thay vào đó.</string>
     <string name="settingsRunbooksBuiltIn">Tích hợp sẵn</string>
     <string name="settingsRunbooksExampleAdd">Thêm quy trình tại một địa chỉ web hoặc thư mục có người chia sẻ.</string>
     <string name="settingsRunbooksExampleCopy">Sao chép %1$s và chỉnh để luôn lập kế hoạch trước khi xây dựng.</string>
@@ -6602,6 +6610,10 @@
     <string name="settingsRunbooksOpenFolder">Mở thư mục</string>
     <string name="settingsRunbooksPanels">Khi đang bật, mục này hiển thị %1$s trên thanh bên của bạn.</string>
     <string name="settingsRunbooksPersonalPolicy">Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.</string>
+    <string name="settingsRunbooksRemoveAsk">Gỡ bỏ %1$s? Các tệp của nó và dữ liệu đã lưu của các bảng đi kèm sẽ bị gỡ cùng.</string>
+    <string name="settingsRunbooksRemoveConfirm">Gỡ bỏ</string>
+    <string name="settingsRunbooksRemoveKeep">Giữ lại</string>
+    <string name="settingsRunbooksRemoveNamed">Gỡ bỏ %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">Tắt: tổ chức của bạn giữ quy trình %1$s bật thay cho nó. Không thể thay đổi ở đây.</string>
     <string name="settingsRunbooksView">Xem</string>
     <string name="settingsRunbooksViewLabel">Xem %1$s</string>

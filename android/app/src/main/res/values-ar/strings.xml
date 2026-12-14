@@ -2425,6 +2425,9 @@
     <string name="displayXvfbSaid">قال Xvfb: %1$s</string>
     <string name="displayXvfbSilent">توقف Xvfb من دون أن يذكر السبب.</string>
     <string name="displayXvfbSlow">كان Xvfb لا يزال يبدأ عندما توقف Infinitary عن انتظاره.</string>
+    <string name="feedAddRefusedNowhere">تعذّرت إضافة \"%1$s\": لا تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من أي مكان.</string>
+    <string name="feedAddRefusedSources">تعذّرت إضافة \"%2$s\": تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من %1$s فقط.</string>
+    <string name="feedAddRefusedUnreadable">تعذّرت إضافة \"%1$s\": تعذّرت قراءة أحد مصادر سياسة مؤسستك، لذا لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.</string>
     <string name="feedAmbientMusicOff">%3$sالموسيقى الهادئة متوقفة، مستوى الصوت %2$s%%، النمط %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sالموسيقى الهادئة متوقفة، مستوى الصوت %3$s%%، النمط %2$s على %1$s</string>
     <string name="feedAmbientMusicOn">%3$sالموسيقى الهادئة تعمل، مستوى الصوت %2$s%%، النمط %1$s</string>
@@ -7260,6 +7263,7 @@
     <string name="settingsPolicyAutoReview">قواعد «مراجعة تلقائية»</string>
     <string name="settingsPolicyAutoReviewOverLimit">القواعد أكثر مما يستطيع الطاقم حمله، لذا «مراجعة تلقائية» غير مسموح بها.</string>
     <string name="settingsPolicyAutoReviewRules">قواعد مراجِع Claude: البيئة %2$s، والسماح %1$s، والرفض المرن %4$s، والرفض القاطع %3$s.</string>
+    <string name="settingsPolicyBlocked">محظور من مؤسستك</string>
     <string name="settingsPolicyBrowser">متصفحات المهام</string>
     <string name="settingsPolicyBrowserAllowed">مواقع الويب التي يمكن لمتصفحات المهام فتحها</string>
     <string name="settingsPolicyBrowserBlocked">مواقع الويب التي لا تفتحها متصفحات المهام أبدًا</string>
@@ -7281,6 +7285,9 @@
     <string name="settingsPolicyHeading">مضبوط من مؤسستك</string>
     <string name="settingsPolicyHooks">خطافات المؤسسة</string>
     <string name="settingsPolicyHooksRun">تعمل قبل كل استدعاء من أفراد الطاقم أو بعده، قبل خطافاتك الخاصة. تسرد الإعدادات، عام كل واحد منها. على Claude، يعمل الخطاف الذي تحمله أيضًا إعدادات Claude Code المُدارة وفق قواعد Claude Code بدلًا من ذلك.</string>
+    <string name="settingsPolicyInstallSources">مصدر أدلة التشغيل واللوحات</string>
+    <string name="settingsPolicyInstallSourcesNone">لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.</string>
+    <string name="settingsPolicyInstallSourcesOnly">لا يمكن إضافة أدلة التشغيل واللوحات إلا من مكان تسمح به كل المصادر: %1$s.</string>
     <string name="settingsPolicyIntro">تدير مؤسستك هذه الإعدادات على هذا الحاسوب، ولا يمكن تغييرها هنا.</string>
     <string name="settingsPolicyLimited">مقيّد</string>
     <string name="settingsPolicyListAllowedNone">لا شيء مسموح.</string>
@@ -7719,6 +7726,7 @@
     <string name="settingsRunbookTestingDescription">إرشادات الاختبار لتخطيط تغييرات الشيفرة في المشروع.</string>
     <string name="settingsRunbookTestingName">قواعد الاختبار</string>
     <string name="settingsRunbooksAsk">اطلب من نائب القبطان بكلماتك الخاصة. مثلًا:</string>
+    <string name="settingsRunbooksBlockedPolicy">غير مستخدم: لا تسمح مؤسستك بالمكان الذي أُضيف منه دليل التشغيل هذا. يُستخدم دليل التشغيل المضمّن الذي استبدله مكانه.</string>
     <string name="settingsRunbooksBuiltIn">مدمجة</string>
     <string name="settingsRunbooksExampleAdd">أضف دليل التشغيل الموجود في عنوان ويب أو مجلد شاركه أحدهم.</string>
     <string name="settingsRunbooksExampleCopy">انسخ %1$s واجعله يخطط دائمًا قبل البناء.</string>
@@ -7732,6 +7740,10 @@
     <string name="settingsRunbooksOpenFolder">فتح المجلد</string>
     <string name="settingsRunbooksPanels">أثناء تشغيله، يعرض %1$s على أشرطتك.</string>
     <string name="settingsRunbooksPersonalPolicy">غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.</string>
+    <string name="settingsRunbooksRemoveAsk">إزالة %1$s؟ تُزال معه ملفاته والبيانات المحفوظة للوحاته.</string>
+    <string name="settingsRunbooksRemoveConfirm">إزالة</string>
+    <string name="settingsRunbooksRemoveKeep">إبقاء</string>
+    <string name="settingsRunbooksRemoveNamed">إزالة %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">متوقف: تُبقي مؤسستك دليل التشغيل %1$s قيد التشغيل مكانه. لا يمكن تغيير ذلك هنا.</string>
     <string name="settingsRunbooksView">عرض</string>
     <string name="settingsRunbooksViewLabel">عرض %1$s</string>

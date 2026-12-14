@@ -1,4 +1,7 @@
 {
+  "feedAddRefusedNowhere": "无法添加“{title}”：你所在组织的策略不允许从任何位置添加操作手册和面板。",
+  "feedAddRefusedSources": "无法添加“{title}”：你所在组织的策略只允许从 {entries} 添加操作手册和面板。",
+  "feedAddRefusedUnreadable": "无法添加“{title}”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。",
   "feedAmbientMusicOff": "{who}环境音乐已关闭，音量 {volume}%，风格 {style}",
   "feedAmbientMusicOffThere": "{who}{computer} 上的环境音乐已关闭，音量 {volume}%，风格 {style}",
   "feedAmbientMusicOn": "{who}环境音乐已开启，音量 {volume}%，风格 {style}",

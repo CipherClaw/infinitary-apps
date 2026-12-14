@@ -1,4 +1,7 @@
 {
+  "feedAddRefusedNowhere": "無法新增「{title}」：你所在組織的政策不允許從任何位置新增作業手冊和面板。",
+  "feedAddRefusedSources": "無法新增「{title}」：你所在組織的政策只允許從 {entries} 新增作業手冊和面板。",
+  "feedAddRefusedUnreadable": "無法新增「{title}」：無法讀取你所在組織政策的某個來源，因此無法從任何位置新增作業手冊或面板。",
   "feedAmbientMusicOff": "{who}環境音樂已關閉，音量 {volume}%，風格 {style}",
   "feedAmbientMusicOffThere": "{who}{computer} 上的環境音樂已關閉，音量 {volume}%，風格 {style}",
   "feedAmbientMusicOn": "{who}環境音樂已開啟，音量 {volume}%，風格 {style}",

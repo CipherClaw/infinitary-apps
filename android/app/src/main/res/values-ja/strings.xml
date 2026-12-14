@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb のメッセージ: %1$s</string>
     <string name="displayXvfbSilent">Xvfb は理由を示さずに停止しました。</string>
     <string name="displayXvfbSlow">Infinitary が待つのをやめた時点で、Xvfb はまだ起動中でした。</string>
+    <string name="feedAddRefusedNowhere">「%1$s」を追加できませんでした：組織のポリシーで、ランブックとパネルはどこからも追加できません。</string>
+    <string name="feedAddRefusedSources">「%2$s」を追加できませんでした：組織のポリシーで、ランブックとパネルは %1$s からのみ追加できます。</string>
+    <string name="feedAddRefusedUnreadable">「%1$s」を追加できませんでした：組織のポリシーのソースを読み取れないため、ランブックもパネルもどこからも追加できません。</string>
     <string name="feedAmbientMusicOff">%3$sアンビエント音楽オフ、音量 %2$s%%、スタイル %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$s%1$s のアンビエント音楽オフ、音量 %3$s%%、スタイル %2$s</string>
     <string name="feedAmbientMusicOn">%3$sアンビエント音楽オン、音量 %2$s%%、スタイル %1$s</string>
@@ -6195,6 +6198,7 @@
     <string name="settingsPolicyAutoReview">「自動レビュー」のルール</string>
     <string name="settingsPolicyAutoReviewOverLimit">ルールが乗組員の扱える数を超えているため、「自動レビュー」は許可されていません。</string>
     <string name="settingsPolicyAutoReviewRules">Claude のレビュー担当のルール：環境 %2$s、許可 %1$s、ソフト拒否 %4$s、ハード拒否 %3$s。</string>
+    <string name="settingsPolicyBlocked">組織によりブロックされています</string>
     <string name="settingsPolicyBrowser">タスクのブラウザー</string>
     <string name="settingsPolicyBrowserAllowed">タスクのブラウザーが開けるWeb サイト</string>
     <string name="settingsPolicyBrowserBlocked">タスクのブラウザーが開かないWeb サイト</string>
@@ -6216,6 +6220,9 @@
     <string name="settingsPolicyHeading">組織による設定</string>
     <string name="settingsPolicyHooks">組織のフック</string>
     <string name="settingsPolicyHooksRun">乗組員の呼び出しの前後に、自分のフックより先に実行されます。設定の「一般」にそれぞれが表示されます。 Claude では、Claude Code 自身の管理設定にも含まれるフックは、代わりに Claude Code のルールで実行されます。</string>
+    <string name="settingsPolicyInstallSources">ランブックとパネルの入手元</string>
+    <string name="settingsPolicyInstallSourcesNone">ランブックもパネルも、どこからも追加できません。</string>
+    <string name="settingsPolicyInstallSourcesOnly">ランブックとパネルは、すべてのソースが許可する場所からのみ追加できます：%1$s。</string>
     <string name="settingsPolicyIntro">このコンピューターでは、これらの設定を組織が管理しています。ここでは変更できません。</string>
     <string name="settingsPolicyLimited">制限中</string>
     <string name="settingsPolicyListAllowedNone">何も許可されていません。</string>
@@ -6589,6 +6596,7 @@
     <string name="settingsRunbookTestingDescription">プロジェクトの計画とコード変更のためのテストの指針。</string>
     <string name="settingsRunbookTestingName">テストのルール</string>
     <string name="settingsRunbooksAsk">一等航海士に自分の言葉で頼んでください。たとえば：</string>
+    <string name="settingsRunbooksBlockedPolicy">使用されません。このランブックを追加した場所を組織が許可していません。これが置き換えていた組み込みランブックが代わりに使われます。</string>
     <string name="settingsRunbooksBuiltIn">組み込み</string>
     <string name="settingsRunbooksExampleAdd">誰かが共有した Web アドレスやフォルダーにあるランブックを追加して。</string>
     <string name="settingsRunbooksExampleCopy">%1$sをコピーして、いつも構築の前に計画するようにして。</string>
@@ -6602,6 +6610,10 @@
     <string name="settingsRunbooksOpenFolder">フォルダを開く</string>
     <string name="settingsRunbooksPanels">オンの間、パネル列に %1$s を表示します。</string>
     <string name="settingsRunbooksPersonalPolicy">使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。</string>
+    <string name="settingsRunbooksRemoveAsk">%1$s を削除しますか？ファイルとパネルの保存データも一緒に削除されます。</string>
+    <string name="settingsRunbooksRemoveConfirm">削除</string>
+    <string name="settingsRunbooksRemoveKeep">残す</string>
+    <string name="settingsRunbooksRemoveNamed">%1$s を削除</string>
     <string name="settingsRunbooksReplacedByPolicy">オフ: 組織が代わりにランブック「%1$s」をオンにしています。ここでは変更できません。</string>
     <string name="settingsRunbooksView">表示</string>
     <string name="settingsRunbooksViewLabel">%1$s を表示</string>

@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "قال Xvfb: %1$@";
 "displayXvfbSilent" = "توقف Xvfb من دون أن يذكر السبب.";
 "displayXvfbSlow" = "كان Xvfb لا يزال يبدأ عندما توقف Infinitary عن انتظاره.";
+"feedAddRefusedNowhere" = "تعذّرت إضافة \"%1$@\": لا تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من أي مكان.";
+"feedAddRefusedSources" = "تعذّرت إضافة \"%2$@\": تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من %1$@ فقط.";
+"feedAddRefusedUnreadable" = "تعذّرت إضافة \"%1$@\": تعذّرت قراءة أحد مصادر سياسة مؤسستك، لذا لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.";
 "feedAmbientMusicOff" = "%3$@الموسيقى الهادئة متوقفة، مستوى الصوت %2$@%%، النمط %1$@";
 "feedAmbientMusicOffThere" = "%4$@الموسيقى الهادئة متوقفة، مستوى الصوت %3$@%%، النمط %2$@ على %1$@";
 "feedAmbientMusicOn" = "%3$@الموسيقى الهادئة تعمل، مستوى الصوت %2$@%%، النمط %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "قواعد «مراجعة تلقائية»";
 "settingsPolicyAutoReviewOverLimit" = "القواعد أكثر مما يستطيع الطاقم حمله، لذا «مراجعة تلقائية» غير مسموح بها.";
 "settingsPolicyAutoReviewRules" = "قواعد مراجِع Claude: البيئة %2$@، والسماح %1$@، والرفض المرن %4$@، والرفض القاطع %3$@.";
+"settingsPolicyBlocked" = "محظور من مؤسستك";
 "settingsPolicyBrowser" = "متصفحات المهام";
 "settingsPolicyBrowserAllowed" = "مواقع الويب التي يمكن لمتصفحات المهام فتحها";
 "settingsPolicyBrowserBlocked" = "مواقع الويب التي لا تفتحها متصفحات المهام أبدًا";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "مضبوط من مؤسستك";
 "settingsPolicyHooks" = "خطافات المؤسسة";
 "settingsPolicyHooksRun" = "تعمل قبل كل استدعاء من أفراد الطاقم أو بعده، قبل خطافاتك الخاصة. تسرد الإعدادات، عام كل واحد منها. على Claude، يعمل الخطاف الذي تحمله أيضًا إعدادات Claude Code المُدارة وفق قواعد Claude Code بدلًا من ذلك.";
+"settingsPolicyInstallSources" = "مصدر أدلة التشغيل واللوحات";
+"settingsPolicyInstallSourcesNone" = "لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.";
+"settingsPolicyInstallSourcesOnly" = "لا يمكن إضافة أدلة التشغيل واللوحات إلا من مكان تسمح به كل المصادر: %1$@.";
 "settingsPolicyIntro" = "تدير مؤسستك هذه الإعدادات على هذا الحاسوب، ولا يمكن تغييرها هنا.";
 "settingsPolicyLimited" = "مقيّد";
 "settingsPolicyListAllowedNone" = "لا شيء مسموح.";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "إرشادات الاختبار لتخطيط تغييرات الشيفرة في المشروع.";
 "settingsRunbookTestingName" = "قواعد الاختبار";
 "settingsRunbooksAsk" = "اطلب من نائب القبطان بكلماتك الخاصة. مثلًا:";
+"settingsRunbooksBlockedPolicy" = "غير مستخدم: لا تسمح مؤسستك بالمكان الذي أُضيف منه دليل التشغيل هذا. يُستخدم دليل التشغيل المضمّن الذي استبدله مكانه.";
 "settingsRunbooksBuiltIn" = "مدمجة";
 "settingsRunbooksExampleAdd" = "أضف دليل التشغيل الموجود في عنوان ويب أو مجلد شاركه أحدهم.";
 "settingsRunbooksExampleCopy" = "انسخ %1$@ واجعله يخطط دائمًا قبل البناء.";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "فتح المجلد";
 "settingsRunbooksPanels" = "أثناء تشغيله، يعرض %1$@ على أشرطتك.";
 "settingsRunbooksPersonalPolicy" = "غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.";
+"settingsRunbooksRemoveAsk" = "إزالة %1$@؟ تُزال معه ملفاته والبيانات المحفوظة للوحاته.";
+"settingsRunbooksRemoveConfirm" = "إزالة";
+"settingsRunbooksRemoveKeep" = "إبقاء";
+"settingsRunbooksRemoveNamed" = "إزالة %1$@";
 "settingsRunbooksReplacedByPolicy" = "متوقف: تُبقي مؤسستك دليل التشغيل %1$@ قيد التشغيل مكانه. لا يمكن تغيير ذلك هنا.";
 "settingsRunbooksView" = "عرض";
 "settingsRunbooksViewLabel" = "عرض %1$@";

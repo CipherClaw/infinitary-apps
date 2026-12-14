@@ -2125,6 +2125,9 @@
     <string name="displayXvfbSaid">Xvfb meldete: %1$s</string>
     <string name="displayXvfbSilent">Xvfb hat sich beendet, ohne einen Grund zu nennen.</string>
     <string name="displayXvfbSlow">Xvfb startete noch, als Infinitary aufhörte, darauf zu warten.</string>
+    <string name="feedAddRefusedNowhere">„%1$s“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels von nirgendwo.</string>
+    <string name="feedAddRefusedSources">„%2$s“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels nur von %1$s.</string>
+    <string name="feedAddRefusedUnreadable">„%1$s“ konnte nicht hinzugefügt werden: Eine Quelle der Richtlinie deiner Organisation ließ sich nicht lesen, daher lässt sich kein Leitfaden und kein Panel von irgendwo hinzufügen.</string>
     <string name="feedAmbientMusicOff">%3$sAmbient-Musik aus, Lautstärke %2$s %%, Stil %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sAmbient-Musik aus, Lautstärke %3$s %%, Stil %2$s auf %1$s</string>
     <string name="feedAmbientMusicOn">%3$sAmbient-Musik an, Lautstärke %2$s %%, Stil %1$s</string>
@@ -6408,6 +6411,7 @@
     <string name="settingsPolicyAutoReview">Regeln für „Automatisches Review“</string>
     <string name="settingsPolicyAutoReviewOverLimit">Mehr Regeln, als die Crew mitnehmen kann, daher ist „Automatisches Review“ nicht erlaubt.</string>
     <string name="settingsPolicyAutoReviewRules">Regeln für Claudes Reviewer: %2$s Umgebung, %1$s Erlauben, %4$s weiches Ablehnen und %3$s hartes Ablehnen.</string>
+    <string name="settingsPolicyBlocked">Von deiner Organisation blockiert</string>
     <string name="settingsPolicyBrowser">Aufgabenbrowser</string>
     <string name="settingsPolicyBrowserAllowed">Websites, die Aufgabenbrowser öffnen dürfen</string>
     <string name="settingsPolicyBrowserBlocked">Websites, die Aufgabenbrowser nie öffnen</string>
@@ -6429,6 +6433,9 @@
     <string name="settingsPolicyHeading">Von deiner Organisation festgelegt</string>
     <string name="settingsPolicyHooks">Hooks der Organisation</string>
     <string name="settingsPolicyHooksRun">Sie laufen vor oder nach jedem Aufruf eines Crewmitglieds, vor deinen eigenen Hooks. Einstellungen, Allgemein listet jeden auf. Auf Claude läuft ein Hook, den auch die verwalteten Einstellungen von Claude Code enthalten, stattdessen nach den Regeln von Claude Code.</string>
+    <string name="settingsPolicyInstallSources">Herkunft von Leitfäden und Panels</string>
+    <string name="settingsPolicyInstallSourcesNone">Kein Leitfaden und kein Panel lässt sich von irgendwo hinzufügen.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Leitfäden und Panels lassen sich nur von einem Ort hinzufügen, den jede Quelle erlaubt: %1$s.</string>
     <string name="settingsPolicyIntro">Deine Organisation verwaltet diese Einstellungen auf diesem Computer. Sie lassen sich hier nicht ändern.</string>
     <string name="settingsPolicyLimited">Eingeschränkt</string>
     <string name="settingsPolicyListAllowedNone">Nichts ist erlaubt.</string>
@@ -6815,6 +6822,7 @@
     <string name="settingsRunbookTestingDescription">Testanleitung für Planung und Codeänderungen in einem Projekt.</string>
     <string name="settingsRunbookTestingName">Testregeln</string>
     <string name="settingsRunbooksAsk">Frag deinen ersten Offizier, in deinen eigenen Worten. Zum Beispiel:</string>
+    <string name="settingsRunbooksBlockedPolicy">Nicht verwendet: Deine Organisation erlaubt den Ort nicht, von dem dieser Leitfaden hinzugefügt wurde. Ein mitgelieferter Leitfaden, den er ersetzt hat, wird stattdessen verwendet.</string>
     <string name="settingsRunbooksBuiltIn">Mitgeliefert</string>
     <string name="settingsRunbooksExampleAdd">Füge den Leitfaden aus einer Webadresse oder einem Ordner hinzu, den jemand geteilt hat.</string>
     <string name="settingsRunbooksExampleCopy">Kopiere %1$s und sorge dafür, dass immer vor dem Bauen geplant wird.</string>
@@ -6828,6 +6836,10 @@
     <string name="settingsRunbooksOpenFolder">Ordner öffnen</string>
     <string name="settingsRunbooksPanels">Solange er an ist, zeigt er %1$s auf deinen Leisten.</string>
     <string name="settingsRunbooksPersonalPolicy">Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.</string>
+    <string name="settingsRunbooksRemoveAsk">%1$s entfernen? Seine Dateien und die gespeicherten Daten seiner Panels werden mit entfernt.</string>
+    <string name="settingsRunbooksRemoveConfirm">Entfernen</string>
+    <string name="settingsRunbooksRemoveKeep">Behalten</string>
+    <string name="settingsRunbooksRemoveNamed">%1$s entfernen</string>
     <string name="settingsRunbooksReplacedByPolicy">Aus: Deine Organisation hält stattdessen den Leitfaden %1$s eingeschaltet. Das lässt sich hier nicht ändern.</string>
     <string name="settingsRunbooksView">Ansehen</string>
     <string name="settingsRunbooksViewLabel">%1$s ansehen</string>

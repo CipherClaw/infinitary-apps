@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb 提示：%1$@";
 "displayXvfbSilent" = "Xvfb 停止了，沒有說明原因。";
 "displayXvfbSlow" = "Infinitary 停止等待時，Xvfb 仍在啟動。";
+"feedAddRefusedNowhere" = "無法新增「%1$@」：你所在組織的政策不允許從任何位置新增作業手冊和面板。";
+"feedAddRefusedSources" = "無法新增「%2$@」：你所在組織的政策只允許從 %1$@ 新增作業手冊和面板。";
+"feedAddRefusedUnreadable" = "無法新增「%1$@」：無法讀取你所在組織政策的某個來源，因此無法從任何位置新增作業手冊或面板。";
 "feedAmbientMusicOff" = "%3$@環境音樂已關閉，音量 %2$@%%，風格 %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ 上的環境音樂已關閉，音量 %3$@%%，風格 %2$@";
 "feedAmbientMusicOn" = "%3$@環境音樂已開啟，音量 %2$@%%，風格 %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "「自動審查」規則";
 "settingsPolicyAutoReviewOverLimit" = "規則多於船員能承載的數量，所以不允許「自動審查」。";
 "settingsPolicyAutoReviewRules" = "Claude 審查者的規則：環境 %2$@ 條，允許 %1$@ 條，軟性拒絕 %4$@ 條，硬性拒絕 %3$@ 條。";
+"settingsPolicyBlocked" = "已被你的組織封鎖";
 "settingsPolicyBrowser" = "任務瀏覽器";
 "settingsPolicyBrowserAllowed" = "任務瀏覽器可以開啟的網站";
 "settingsPolicyBrowserBlocked" = "任務瀏覽器從不開啟的網站";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "由你的組織設定";
 "settingsPolicyHooks" = "組織的 Hook";
 "settingsPolicyHooksRun" = "它們在每次船員呼叫之前或之後執行，先於你自己的 Hook。設定的「一般」中逐一列出。在 Claude 上，Claude Code 自己的受管設定中也有的 Hook 改為依 Claude Code 的規則執行。";
+"settingsPolicyInstallSources" = "作業手冊和面板的來源";
+"settingsPolicyInstallSourcesNone" = "無法從任何位置新增作業手冊或面板。";
+"settingsPolicyInstallSourcesOnly" = "只能從每個來源都允許的位置新增作業手冊和面板：%1$@。";
 "settingsPolicyIntro" = "你的組織在這台電腦上管理這些設定，無法在這裡更改。";
 "settingsPolicyLimited" = "受限";
 "settingsPolicyListAllowedNone" = "不允許任何內容。";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "規劃和修改專案程式碼時的測試指南。";
 "settingsRunbookTestingName" = "測試規則";
 "settingsRunbooksAsk" = "用你自己的話問大副。例如：";
+"settingsRunbooksBlockedPolicy" = "未使用：你的組織不允許新增此作業手冊的位置。被它取代的內建作業手冊會代替它使用。";
 "settingsRunbooksBuiltIn" = "內建";
 "settingsRunbooksExampleAdd" = "加入別人分享的網址或資料夾裡的作業手冊。";
 "settingsRunbooksExampleCopy" = "複製%1$@，讓它總是先規劃再建置。";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "開啟資料夾";
 "settingsRunbooksPanels" = "開啟時，會在側欄上顯示 %1$@。";
 "settingsRunbooksPersonalPolicy" = "未使用：你的組織關閉了你自己的作業手冊，包括你複製的內建作業手冊。被你的副本取代的內建作業手冊會代替它使用。";
+"settingsRunbooksRemoveAsk" = "移除 %1$@？它的檔案和其面板儲存的資料會一併移除。";
+"settingsRunbooksRemoveConfirm" = "移除";
+"settingsRunbooksRemoveKeep" = "保留";
+"settingsRunbooksRemoveNamed" = "移除 %1$@";
 "settingsRunbooksReplacedByPolicy" = "已關閉：你的組織保持「%1$@」作業手冊開啟以取代它。無法在此變更。";
 "settingsRunbooksView" = "檢視";
 "settingsRunbooksViewLabel" = "檢視 %1$@";

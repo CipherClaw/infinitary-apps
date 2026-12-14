@@ -2200,6 +2200,9 @@
     <string name="displayXvfbSaid">Xvfb dijo: %1$s</string>
     <string name="displayXvfbSilent">Xvfb se detuvo sin decir por qué.</string>
     <string name="displayXvfbSlow">Xvfb todavía se estaba iniciando cuando Infinitary dejó de esperarlo.</string>
+    <string name="feedAddRefusedNowhere">No se pudo agregar «%1$s»: la política de tu organización no permite agregar manuales ni paneles desde ningún lugar.</string>
+    <string name="feedAddRefusedSources">No se pudo agregar «%2$s»: la política de tu organización solo permite agregar manuales y paneles desde %1$s.</string>
+    <string name="feedAddRefusedUnreadable">No se pudo agregar «%1$s»: no se pudo leer un origen de la política de tu organización, así que no se puede agregar ningún manual ni panel desde ningún lugar.</string>
     <string name="feedAmbientMusicOff">%3$smúsica ambiental desactivada, volumen %2$s %%, estilo %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$smúsica ambiental desactivada, volumen %3$s %%, estilo %2$s en %1$s</string>
     <string name="feedAmbientMusicOn">%3$smúsica ambiental activada, volumen %2$s %%, estilo %1$s</string>
@@ -6621,6 +6624,7 @@
     <string name="settingsPolicyAutoReview">Reglas de «Revisión automática»</string>
     <string name="settingsPolicyAutoReviewOverLimit">Hay más reglas de las que la tripulación puede llevar, así que «Revisión automática» no está permitida.</string>
     <string name="settingsPolicyAutoReviewRules">Reglas del revisor de Claude: %2$s de entorno, %1$s de permitir, %4$s de denegación suave y %3$s de denegación estricta.</string>
+    <string name="settingsPolicyBlocked">Bloqueado por tu organización</string>
     <string name="settingsPolicyBrowser">Navegadores de tareas</string>
     <string name="settingsPolicyBrowserAllowed">Sitios web que pueden abrir los navegadores de tareas</string>
     <string name="settingsPolicyBrowserBlocked">Sitios web que los navegadores de tareas nunca abren</string>
@@ -6642,6 +6646,9 @@
     <string name="settingsPolicyHeading">Establecido por tu organización</string>
     <string name="settingsPolicyHooks">Hooks de la organización</string>
     <string name="settingsPolicyHooksRun">Se ejecutan antes o después de cada llamada de un tripulante, antes que tus propios hooks. Ajustes, General enumera cada uno. En Claude, uno que también tienen los ajustes administrados de Claude Code se ejecuta en cambio según las reglas de Claude Code.</string>
+    <string name="settingsPolicyInstallSources">De dónde vienen los manuales y paneles</string>
+    <string name="settingsPolicyInstallSourcesNone">No se puede agregar ningún manual ni panel desde ningún lugar.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Solo se pueden agregar manuales y paneles desde un lugar que permita cada origen: %1$s.</string>
     <string name="settingsPolicyIntro">Tu organización administra estos ajustes en esta computadora. No se pueden cambiar aquí.</string>
     <string name="settingsPolicyLimited">Limitado</string>
     <string name="settingsPolicyListAllowedNone">No se permite nada.</string>
@@ -7041,6 +7048,7 @@
     <string name="settingsRunbookTestingDescription">Guía de pruebas para planificar y cambiar el código de un proyecto.</string>
     <string name="settingsRunbookTestingName">Reglas de pruebas</string>
     <string name="settingsRunbooksAsk">Pídeselo al primer oficial con tus propias palabras. Por ejemplo:</string>
+    <string name="settingsRunbooksBlockedPolicy">Sin usar: tu organización no permite el lugar desde el que se agregó este manual. Se usa en su lugar el manual incluido que reemplazó.</string>
     <string name="settingsRunbooksBuiltIn">Incluidos</string>
     <string name="settingsRunbooksExampleAdd">Agrega el manual de una dirección web o una carpeta que alguien compartió.</string>
     <string name="settingsRunbooksExampleCopy">Copia %1$s y haz que siempre planifique antes de construir.</string>
@@ -7054,6 +7062,10 @@
     <string name="settingsRunbooksOpenFolder">Abrir carpeta</string>
     <string name="settingsRunbooksPanels">Mientras está activo, muestra %1$s en tus barras.</string>
     <string name="settingsRunbooksPersonalPolicy">Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.</string>
+    <string name="settingsRunbooksRemoveAsk">¿Quitar %1$s? Sus archivos y los datos guardados de sus paneles se quitan con él.</string>
+    <string name="settingsRunbooksRemoveConfirm">Quitar</string>
+    <string name="settingsRunbooksRemoveKeep">Conservar</string>
+    <string name="settingsRunbooksRemoveNamed">Quitar %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">Desactivado: tu organización mantiene activado el manual %1$s en su lugar. No se puede cambiar aquí.</string>
     <string name="settingsRunbooksView">Ver</string>
     <string name="settingsRunbooksViewLabel">Ver %1$s</string>

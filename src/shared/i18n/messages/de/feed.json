@@ -1,4 +1,7 @@
 {
+  "feedAddRefusedNowhere": "„{title}“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels von nirgendwo.",
+  "feedAddRefusedSources": "„{title}“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels nur von {entries}.",
+  "feedAddRefusedUnreadable": "„{title}“ konnte nicht hinzugefügt werden: Eine Quelle der Richtlinie deiner Organisation ließ sich nicht lesen, daher lässt sich kein Leitfaden und kein Panel von irgendwo hinzufügen.",
   "feedAmbientMusicOff": "{who}Ambient-Musik aus, Lautstärke {volume} %, Stil {style}",
   "feedAmbientMusicOffThere": "{who}Ambient-Musik aus, Lautstärke {volume} %, Stil {style} auf {computer}",
   "feedAmbientMusicOn": "{who}Ambient-Musik an, Lautstärke {volume} %, Stil {style}",

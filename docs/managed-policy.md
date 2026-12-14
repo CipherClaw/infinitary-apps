@@ -32,6 +32,7 @@ The shape and the merge are `src/shared/managedPolicy.ts`; the reader is `src/co
 | `allowManagedHooksOnly` | switch | `true` keeps only the organization's hooks: the person's and projects' hooks are off, and the Hooks list cannot change them (`docs/hooks.md`). |
 | `allowedMcpServers` | match list of `{serverUrl}` or `{serverCommand}` entries | The only MCP servers that may run, Google's services and the presets included ("MCP servers", below). |
 | `deniedMcpTools` | block list of `{serverUrl or serverCommand, tools}` entries | Tools no first mate or crewmate may call on the servers each entry names ("MCP servers", below). |
+| `allowedInstallSources` | allow list of `folder:`, `git:` and `npm:` entries | The only places a runbook or panel may be added from; one added earlier from anywhere else stops serving ("Install sources" below, `docs/runbooks.md`, `docs/ui-plugins.md`). |
 
 Each key declares its kind beside its schema in one table, `POLICY_KEY_RULES`, and a key is added there only with the part it limits.
 A key is one of nine kinds:
@@ -49,6 +50,7 @@ A key is one of nine kinds:
 A list's item is one of the values its key knows, such as a mode; a list item the key does not know is listed in Settings with its source and allows or blocks nothing.
 A named list's item is any text that is not blank; a list name the key does not know is listed the same way and adds nothing.
 A choice the key does not know is listed in a row of its own, which says it counts as the strictest choice, so a later version's stricter value is never read as a looser one.
+An `allowedInstallSources` item is an entry "Install sources" below spells, and one it cannot read is listed the same way.
 A locked item is a runbook's id; an id no runbook here has is listed in the key's row in Settings, and locks nothing until such a runbook is installed.
 Every other key a source names is listed in Settings and does nothing, so a policy written for a later version of the app is never half-applied by an earlier one.
 A Mac profile's own `Payload…` keys belong to the profile and are not listed.
@@ -402,6 +404,34 @@ Only these keys apply: Claude Code's own managed `allowedMcpServers` and `denied
 - Google's row reads `blocked: true` while the home's lists allow none of the services its sign-in reaches - all five, or Gmail and Calendar for a sign-in without Drive - and a new Google sign-in is refused before the browser opens; the sign-in already made is kept, and a list allowing any of them leaves the row as it is.
 - Google's binding checks each request its actions make, the tool list it reads first included (`googleIntegration.ts`): an action that calls several tools stops at the first one refused, after the requests before it were sent, and Google's actions are not marked, since one action can call several tools.
 
+## Install sources
+
+`allowedInstallSources` limits where the first mate may add a runbook or panel from (`src/core/plugins/installSources.ts`); while no source names it, nothing is limited.
+Each entry is one string, so every source holds it the same way (`src/shared/installSources.ts`):
+
+- `folder:<absolute path>` allows that folder and everything inside it.
+  A folder add, a `file://` git address and a local repository path are compared by their real path with every link followed, so a link inside the folder that leads out of it is outside.
+- `git:<host>[/<path>]` allows a git host, or a path on it, matched on a path boundary: `git:github.com/acme` allows `github.com/acme/runbooks` and not `github.com/acme-tools`.
+  An https, ssh or `git@host:path` address reads as its host and path, with `.git` and a trailing slash ignored, and an entry may be written as any of them.
+  Every other address, such as `ext::`, `git://` or plain http, matches no entry.
+- `npm:<@scope or exact name>[ <https registry>]` allows a registry package by its scope or its exact name, packed from that registry, else `https://registry.npmjs.org/`. npm's git, `github:`, tarball, `file:` and alias specs match no entry.
+
+The rule is the strictest, as for every allow list, but each source is judged on its own: a place is allowed only when every source naming the key lists an entry that matches it, an unreadable source allows nothing, and a source whose list is empty allows nothing.
+An npm package also needs one registry that every such source allows it from.
+
+`PluginInstaller` judges an add before it fetches anything, and again when the person presses Add it on the consent card, since the policy may have changed in between.
+A git address is judged as written and again as the address the person's git settings send it to (`url.<base>.insteadOf`, read with `git ls-remote --get-url`).
+An npm pack names the chosen registry on its command line, for the package's scope too, so the person's own npm settings cannot send it elsewhere, and a pack that returns another package is refused.
+A refusal names the key and every entry the sources list, in the tool's answer or in a note when the click is refused.
+The registry an npm item was packed from is kept with its record (`plugins.registry`).
+
+An item added earlier is judged again by its saved source, spec and registry whenever the policy changes or an added item goes in, changes or goes (`PluginRecords.blocked`, which keeps each judgment so serving reads no disk): one whose place no longer matches stops serving, as does an npm item added before its registry was kept and one with no saved source.
+A blocked added runbook serves nowhere, and a built-in it replaced serves again, as under `disablePersonalResources`; its row in Settings > Runbooks says Blocked by your organization with Remove, which leaves a built-in serving in its place on, and its switch is refused with `PolicyLocked`.
+A blocked added panel is not mounted, and Settings > General lists it under Your panels with Blocked by your organization and Remove, whether or not panels are on.
+Built-in runbooks and the person's own runbooks and panels are never judged by this key.
+A task's crew is judged by its home's policy and, on a computer that runs work, by that computer's own sources too, one by one (`crewServing`): a runbook either leaves out serves to no crewmate there, while the home and its other tasks keep it.
+Panels serve only at the home, so only the home's policy blocks them.
+
 ## In Settings
 
 Settings > General shows a Set by your organization section only on a computer some source manages, with one read-only row per key a source names: what a switch turns off or limits, what a list allows only or blocks, how many review rules each named list holds, or each header the records add and the sites it goes to, with any header two records give different values on one site, and the sources behind it.
@@ -412,6 +442,7 @@ Where the organization's managed Claude Code settings name a collector the app c
 Each policy address gets a row naming the address, the serial of the last copy accepted and when it last answered, marked Applied or Unreadable, and while it is unreadable, why.
 The rows have no switch; nothing a person does in the app changes them.
 The Kinds of connections allowed row names the remote access kinds every source leaves open, or Off when none is, as Settings → Devices names them.
+The Where runbooks and panels come from row names every entry any source lists, or says nothing can be added when an unreadable source or empty lists allow nothing.
 The Update channel row names the channel and what it means, and the Runbooks row names the runbooks kept on and off, and those not installed here by their ids.
 The MCP servers allowed row names each entry, saying when several sources each limit them that a server must be on every one, and Nothing is allowed when any list is empty; the MCP tools blocked row names each entry's server and tools.
 The window reads the policy over `inf:policy:get` and follows the `inf:policy` push.
@@ -419,7 +450,7 @@ The window reads the policy over `inf:policy:get` and follows the `inf:policy` p
 A setting a key locks also changes where it lives: its row shows its value, such as Off, in place of its control, with a line under it naming the sources that set it, as a value a repository's own settings file sets does (`docs/project-files.md`, "In Settings and on the phone").
 The pieces are `useManagedPolicy`, `PolicyLockedValue` and `PolicyLockedLine` (`src/renderer/src/settings/policyLock.tsx`), so every locked row reads alike.
 Settings > General's Diagnostics and Update channel rows, Settings > Intelligence's Usage reporting and Global instructions and skills rows, and each personal or locked runbook's row in Settings > Runbooks use them, the Update channel row with the sources its update status carries (`PolicySourcesLine`); the reporting row keeps Remove beside its value while a connection is saved, the one button Tab reaches there, and offers no Add or Edit.
-No phone page shows Diagnostics, Usage reporting or the update channel, and the phones' Settings shows no Global instructions and skills row; the phone's Runbooks page carries the personal runbook's policy words on that row's line, and keeps a locked runbook's switch with the organization's words under it while the home refuses its change (`phonePages.ts`).
+No phone page shows Diagnostics, Usage reporting or the update channel, and the phones' Settings shows no Global instructions and skills row; the phone's Runbooks page carries the personal runbook's policy words on that row's line, and a blocked added runbook's the same way, and keeps a locked runbook's switch with the organization's words under it while the home refuses its change (`phonePages.ts`).
 Settings > General's Crew actions row offers the three modes in a select, with a mode the policy does not allow shown but not pickable, a line naming the mode the crew runs in when the pick is not allowed, and the sources behind the limit; setting a mode the policy does not allow is refused with `PolicyLocked`, from the window and the first mate's `crew-actions` action alike.
 
 ## Samples

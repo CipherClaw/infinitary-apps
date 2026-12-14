@@ -65,7 +65,12 @@ import {
   runbookRefusal,
 } from "./framedPanels";
 import { committedTrees, isPanelFolder } from "./liveWorkspace";
-import { findOffPanel, hasOwnPanelFolder, listOffPanels } from "./offPanelInventory";
+import {
+  findOffPanel,
+  hasOwnPanelFolder,
+  listBlockedPanels,
+  listOffPanels,
+} from "./offPanelInventory";
 import {
   PanelBuildTools,
   type PanelCaptureImage,
@@ -405,16 +410,26 @@ export class PersonalExtensions {
     await this.activate();
   }
 
+  /**
+   * The panels Settings lists for removal while none is mounted: every one
+   * while the switch has your panels off, and, whatever the switch says,
+   * the added panels the policy keeps from serving (`listBlockedPanels`).
+   */
   async offPanels(): Promise<OffPanel[]> {
-    if (this.enabled || this.disposed) return [];
-    const panels = await listOffPanels(this.options.workspaceDir, this.options.installed);
-    return this.enabled || this.disposed ? [] : panels;
+    if (this.disposed) return [];
+    const off = !this.enabled;
+    const panels = off
+      ? await listOffPanels(this.options.workspaceDir, this.options.installed)
+      : await listBlockedPanels(this.options.workspaceDir, this.options.installed);
+    if (this.disposed) return [];
+    return off === !this.enabled ? panels : panels.filter((panel) => panel.blocked);
   }
 
   async offPanel(id: string, source: RemovablePanelSource): Promise<OffPanel | null> {
-    if (this.enabled || this.disposed) return null;
+    if (this.disposed) return null;
     const panel = await findOffPanel(this.options.workspaceDir, this.options.installed, id, source);
-    return this.enabled || this.disposed ? null : panel;
+    if (this.disposed) return null;
+    return !this.enabled || panel?.blocked ? panel : null;
   }
 
   hasOwnFolder(id: string): Promise<boolean> {

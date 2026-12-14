@@ -2125,6 +2125,9 @@
     <string name="displayXvfbSaid">Xvfb said: %1$s</string>
     <string name="displayXvfbSilent">Xvfb stopped without saying why.</string>
     <string name="displayXvfbSlow">Xvfb was still starting when Infinitary stopped waiting for it.</string>
+    <string name="feedAddRefusedNowhere">Could not add \"%1$s\": your organization\'s policy allows adding runbooks and panels from nowhere.</string>
+    <string name="feedAddRefusedSources">Could not add \"%2$s\": your organization\'s policy allows adding runbooks and panels only from %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Could not add \"%1$s\": a source of your organization\'s policy could not be read, so no runbook or panel can be added from anywhere.</string>
     <string name="feedAmbientMusicOff">%3$sambient music off, volume %2$s%%, style %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$sambient music off, volume %3$s%%, style %2$s on %1$s</string>
     <string name="feedAmbientMusicOn">%3$sambient music on, volume %2$s%%, style %1$s</string>
@@ -6408,6 +6411,7 @@
     <string name="settingsPolicyAutoReview">Automatic review rules</string>
     <string name="settingsPolicyAutoReviewOverLimit">More rules than the crew can carry, so Automatic review is not allowed.</string>
     <string name="settingsPolicyAutoReviewRules">Rules for Claude\'s reviewer: %2$s environment, %1$s allow, %4$s soft deny and %3$s hard deny.</string>
+    <string name="settingsPolicyBlocked">Blocked by your organization</string>
     <string name="settingsPolicyBrowser">Task browsers</string>
     <string name="settingsPolicyBrowserAllowed">Websites task browsers may open</string>
     <string name="settingsPolicyBrowserBlocked">Websites task browsers never open</string>
@@ -6429,6 +6433,9 @@
     <string name="settingsPolicyHeading">Set by your organization</string>
     <string name="settingsPolicyHooks">Organization hooks</string>
     <string name="settingsPolicyHooksRun">They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code\'s own managed settings also hold runs under Claude Code\'s rules instead.</string>
+    <string name="settingsPolicyInstallSources">Where runbooks and panels come from</string>
+    <string name="settingsPolicyInstallSourcesNone">No runbook or panel can be added from anywhere.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Runbooks and panels can be added only from a place every source allows: %1$s.</string>
     <string name="settingsPolicyIntro">Your organization manages these settings on this computer. They cannot be changed here.</string>
     <string name="settingsPolicyLimited">Limited</string>
     <string name="settingsPolicyListAllowedNone">Nothing is allowed.</string>
@@ -6815,6 +6822,7 @@
     <string name="settingsRunbookTestingDescription">Testing guidance for planning and code changes on a project.</string>
     <string name="settingsRunbookTestingName">Testing rules</string>
     <string name="settingsRunbooksAsk">Ask the first mate, in your own words. For example:</string>
+    <string name="settingsRunbooksBlockedPolicy">Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.</string>
     <string name="settingsRunbooksBuiltIn">Built in</string>
     <string name="settingsRunbooksExampleAdd">Add the runbook at a web address or folder someone shared.</string>
     <string name="settingsRunbooksExampleCopy">Copy %1$s and make it always plan before building.</string>
@@ -6828,6 +6836,10 @@
     <string name="settingsRunbooksOpenFolder">Open folder</string>
     <string name="settingsRunbooksPanels">While it is on, it shows %1$s on your rails.</string>
     <string name="settingsRunbooksPersonalPolicy">Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.</string>
+    <string name="settingsRunbooksRemoveAsk">Remove %1$s? Its files and its panels\' saved data go with it.</string>
+    <string name="settingsRunbooksRemoveConfirm">Remove</string>
+    <string name="settingsRunbooksRemoveKeep">Keep</string>
+    <string name="settingsRunbooksRemoveNamed">Remove %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">Off: your organization keeps the %1$s runbook on in its place. It cannot be changed here.</string>
     <string name="settingsRunbooksView">View</string>
     <string name="settingsRunbooksViewLabel">View %1$s</string>

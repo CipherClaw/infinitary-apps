@@ -20,6 +20,8 @@ source:
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
+  "#allow-runbooks-and-panels-only-from-places-you-choose":
+    "00e57da3694cf551"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -39,7 +41,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "98a4862b3e42bdd3"
+    "bfc71f02d5578f6c"
   "#what-the-switches-leave-out":
     "526cad75fc76f61d"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -315,6 +317,28 @@ El propio navegador establece algunos encabezados, como `Host` y `Cookie`, y una
 En una Mac, escribe cada regla como un `<dict>` dentro de un `<array>`; en un archivo, como los objetos de arriba; en Windows, como el texto JSON de una regla en cada valor numerado de una subclave `browserRequestHeaders`, como se escriben las directivas de lista de Chrome, o como un solo `REG_SZ` que contiene todo el arreglo JSON.
 Las listas de bloqueo y de permitidas se escriben como cualquier otra lista: un `<array>` de elementos `<string>` en una Mac, y un `REG_MULTI_SZ` o una subclave de valores numerados en Windows.
 
+## Permitir manuales y paneles solo desde los lugares que elijas {#allow-runbooks-and-panels-only-from-places-you-choose}
+
+`allowedInstallSources` enumera los únicos lugares desde los que el primer oficial puede agregar un manual o un panel.
+Cada entrada es una línea de texto:
+
+| Entrada | Qué permite |
+| --- | --- |
+| `folder:/Library/Company/Runbooks` | Esa carpeta y todo lo que contiene, siguiendo cada enlace. |
+| `git:github.com/your-company` | Direcciones de Git en ese host bajo esa ruta, por https o ssh. |
+| `npm:@your-company` | Paquetes de npm en ese ámbito, o un paquete por su nombre exacto, desde el registro propio de npm. |
+| `npm:@your-company https://npm.example.com/` | Lo mismo, desde tu propio registro, digan lo que digan los ajustes de npm de la persona. |
+
+```json
+{ "allowedInstallSources": ["git:github.com/your-company", "npm:@your-company"] }
+```
+
+Una lista vacía no permite ningún lugar, y un lugar que no se puede leer tampoco permite ninguno.
+Cuando varios lugares establecen la lista, una fuente debe coincidir con una entrada en cada uno.
+Infinitary comprueba la fuente antes de obtener nada, y otra vez cuando la persona pulsa **Agregar**.
+Un manual o panel agregado antes desde un lugar que la lista deja fuera deja de funcionar, y Configuración lo muestra como **Bloqueado por tu organización** con **Quitar**.
+Los manuales incluidos siguen funcionando, igual que los manuales y paneles que crea la persona.
+
 ## Descargar los ejemplos {#download-the-samples}
 
 Cada ejemplo pone los cinco interruptores en `true`, permite solo **Revisión automática** y **Preguntar antes**, y da una regla de ejemplo en cada lista de revisión.
@@ -447,6 +471,7 @@ Un lugar que no se puede leer, y las claves o valores que esta versión no conoc
   **Establecido por tu organización** muestra los modos permitidos y cuántas reglas contiene cada lista de revisión.
 - Con hooks establecidos, **Hooks** en Configuración → **General** muestra los hooks de tu organización en **Establecido por tu organización**, de solo lectura, cada uno con su comando, su límite de tiempo, el lugar del que viene y si se ejecuta.
   Con solo los hooks de tu organización permitidos, **Hooks** muestra **Desactivado** con el lugar que lo establece, y los hooks propios de la persona no se pueden activar ni cambiar.
+- Con los manuales y paneles agregados limitados, la fila **De dónde vienen los manuales y paneles** enumera tus entradas, y cada uno bloqueado indica **Bloqueado por tu organización**, en Configuración → **Manuales** o bajo **Tus paneles** en Configuración → **General**.
 
 Consulta [Configuración](/es/settings/#general) para el resto de General, y [Lo que sale de tu computadora](/es/what-leaves-your-computer/) para lo que envía cada parte.
 

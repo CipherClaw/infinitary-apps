@@ -14040,6 +14040,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Testing rules`;
   }
+  function settingsRunbooksBlockedPolicy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مستخدم: لا تسمح مؤسستك بالمكان الذي أُضيف منه دليل التشغيل هذا. يُستخدم دليل التشغيل المضمّن الذي استبدله مكانه.`;
+      case "de":
+        return `Nicht verwendet: Deine Organisation erlaubt den Ort nicht, von dem dieser Leitfaden hinzugefügt wurde. Ein mitgelieferter Leitfaden, den er ersetzt hat, wird stattdessen verwendet.`;
+      case "es":
+        return `Sin usar: tu organización no permite el lugar desde el que se agregó este manual. Se usa en su lugar el manual incluido que reemplazó.`;
+      case "fr":
+        return `Non utilisée : votre organisation n’autorise pas l’emplacement d’où cette procédure a été ajoutée. La procédure intégrée qu’elle remplaçait est utilisée à sa place.`;
+      case "ja":
+        return `使用されません。このランブックを追加した場所を組織が許可していません。これが置き換えていた組み込みランブックが代わりに使われます。`;
+      case "ko":
+        return `사용 안 함: 이 런북을 추가한 곳을 조직이 허용하지 않아요. 이 런북이 대신하던 기본 제공 런북이 대신 사용돼요.`;
+      case "pt-BR":
+        return `Não usado: sua organização não permite o lugar de onde este manual foi adicionado. O manual incluído que ele substituía é usado no lugar dele.`;
+      case "ru":
+        return `Не используется: ваша организация не разрешает место, откуда добавлено это руководство. Вместо него используется встроенное руководство, которое оно заменяло.`;
+      case "vi":
+        return `Không dùng: tổ chức của bạn không cho phép nơi đã thêm quy trình này. Quy trình có sẵn mà nó đã thay thế sẽ được dùng thay vào đó.`;
+      case "zh-Hans":
+        return `未使用：你的组织不允许添加此操作手册的位置。被它替换的内置操作手册会代替它使用。`;
+      case "zh-Hant":
+        return `未使用：你的組織不允許新增此作業手冊的位置。被它取代的內建作業手冊會代替它使用。`;
+      case "en-XA":
+        return `[Ñöţ ûšéð: ýöûŕ öŕĝáñîžáţîöñ ðöéš ñöţ áļļöŵ ţĥé þļáçé ţĥîš ŕûñƀööķ ŵáš áððéð ƒŕöɱ. Å ƀûîļţ-îñ ŕûñƀööķ îţ ŕéþļáçéð îš ûšéð îñ îţš þļáçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.‬`;
+    }
+    return `Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.`;
+  }
   function settingsRunbooksBuiltIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -27138,6 +27169,7 @@ ${events}` : prompt;
       ...book.error ? { error: book.error } : {},
       // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
       ...book.policyOff && !book.error ? { error: settingsRunbooksPersonalPolicy() } : {},
+      ...book.policyBlocked && !book.error ? { error: settingsRunbooksBlockedPolicy() } : {},
       ...book.policyLocked && !book.error ? {
         error: settingsPolicyRefused({
           setting: settingsPolicyRunbook({ name: runbookName(book) })

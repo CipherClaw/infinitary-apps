@@ -2200,6 +2200,9 @@
     <string name="displayXvfbSaid">Xvfb a dit : %1$s</string>
     <string name="displayXvfbSilent">Xvfb s’est arrêté sans dire pourquoi.</string>
     <string name="displayXvfbSlow">Xvfb démarrait encore quand Infinitary a cessé de l’attendre.</string>
+    <string name="feedAddRefusedNowhere">Impossible d’ajouter « %1$s » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux depuis aucun emplacement.</string>
+    <string name="feedAddRefusedSources">Impossible d’ajouter « %2$s » : la politique de votre organisation n’autorise l’ajout de procédures et de panneaux que depuis %1$s.</string>
+    <string name="feedAddRefusedUnreadable">Impossible d’ajouter « %1$s » : une source de la politique de votre organisation est illisible, donc aucune procédure ni aucun panneau ne peut être ajouté depuis où que ce soit.</string>
     <string name="feedAmbientMusicOff">%3$smusique d’ambiance désactivée, volume %2$s %%, style %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$smusique d’ambiance désactivée, volume %3$s %%, style %2$s sur %1$s</string>
     <string name="feedAmbientMusicOn">%3$smusique d’ambiance activée, volume %2$s %%, style %1$s</string>
@@ -6621,6 +6624,7 @@
     <string name="settingsPolicyAutoReview">Règles de « Revue automatique »</string>
     <string name="settingsPolicyAutoReviewOverLimit">Plus de règles que l’équipage ne peut en porter, donc « Revue automatique » n’est pas autorisée.</string>
     <string name="settingsPolicyAutoReviewRules">Règles du relecteur de Claude : %2$s d’environnement, %1$s d’autorisation, %4$s de refus souple et %3$s de refus strict.</string>
+    <string name="settingsPolicyBlocked">Bloqué par votre organisation</string>
     <string name="settingsPolicyBrowser">Navigateurs des tâches</string>
     <string name="settingsPolicyBrowserAllowed">Sites web que les navigateurs des tâches peuvent ouvrir</string>
     <string name="settingsPolicyBrowserBlocked">Sites web que les navigateurs des tâches n’ouvrent jamais</string>
@@ -6642,6 +6646,9 @@
     <string name="settingsPolicyHeading">Défini par votre organisation</string>
     <string name="settingsPolicyHooks">Hooks de l’organisation</string>
     <string name="settingsPolicyHooksRun">Ils s’exécutent avant ou après chaque appel d’un équipier, avant vos propres hooks. Réglages, Général les liste un par un. Sur Claude, un hook que les réglages gérés de Claude Code contiennent aussi s’exécute plutôt selon les règles de Claude Code.</string>
+    <string name="settingsPolicyInstallSources">Provenance des procédures et des panneaux</string>
+    <string name="settingsPolicyInstallSourcesNone">Aucune procédure ni aucun panneau ne peut être ajouté depuis où que ce soit.</string>
+    <string name="settingsPolicyInstallSourcesOnly">Les procédures et les panneaux ne peuvent être ajoutés que depuis un emplacement que chaque source autorise : %1$s.</string>
     <string name="settingsPolicyIntro">Votre organisation gère ces réglages sur cet ordinateur. Ils ne peuvent pas être modifiés ici.</string>
     <string name="settingsPolicyLimited">Limité</string>
     <string name="settingsPolicyListAllowedNone">Rien n’est autorisé.</string>
@@ -7041,6 +7048,7 @@
     <string name="settingsRunbookTestingDescription">Conseils de test pour planifier et modifier le code d’un projet.</string>
     <string name="settingsRunbookTestingName">Règles de test</string>
     <string name="settingsRunbooksAsk">Demandez au second, avec vos propres mots. Par exemple :</string>
+    <string name="settingsRunbooksBlockedPolicy">Non utilisée : votre organisation n’autorise pas l’emplacement d’où cette procédure a été ajoutée. La procédure intégrée qu’elle remplaçait est utilisée à sa place.</string>
     <string name="settingsRunbooksBuiltIn">Intégrées</string>
     <string name="settingsRunbooksExampleAdd">Ajoute la procédure d’une adresse web ou d’un dossier que quelqu’un a partagé.</string>
     <string name="settingsRunbooksExampleCopy">Copie %1$s et fais en sorte qu’on planifie toujours avant de construire.</string>
@@ -7054,6 +7062,10 @@
     <string name="settingsRunbooksOpenFolder">Ouvrir le dossier</string>
     <string name="settingsRunbooksPanels">Tant qu’elle est activée, elle affiche %1$s dans vos colonnes.</string>
     <string name="settingsRunbooksPersonalPolicy">Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.</string>
+    <string name="settingsRunbooksRemoveAsk">Retirer %1$s ? Ses fichiers et les données enregistrées de ses panneaux sont retirés avec elle.</string>
+    <string name="settingsRunbooksRemoveConfirm">Retirer</string>
+    <string name="settingsRunbooksRemoveKeep">Garder</string>
+    <string name="settingsRunbooksRemoveNamed">Retirer %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">Désactivée : votre organisation garde la procédure %1$s activée à sa place. Cela ne peut pas être modifié ici.</string>
     <string name="settingsRunbooksView">Voir</string>
     <string name="settingsRunbooksViewLabel">Voir %1$s</string>

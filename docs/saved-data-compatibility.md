@@ -1131,3 +1131,11 @@ The columns are nullable.
 Earlier rows keep their original header, without backfill.
 An immutable offer records only the facts its version had.
 No published SQL view reads the new columns; dropping the three added columns reverses the migration.
+
+## The registry an added npm item was packed from
+
+A migration adds a nullable `plugins.registry`: the registry an administrator's install sources chose for an added npm runbook or panel (`docs/managed-policy.md`, "Install sources").
+Every row saved before it, and every row added while no policy limited install sources, keeps null, which serves as before while nothing is limited; under a limit that names npm, a null npm row counts as from an unknown registry and stops serving until it is added again.
+`PluginRecords` is the column's only writer.
+An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
+No published view reads the column; undoing it drops the column and removes the migration's history row.

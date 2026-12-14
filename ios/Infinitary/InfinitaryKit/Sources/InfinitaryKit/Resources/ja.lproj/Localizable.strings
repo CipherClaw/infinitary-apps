@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb のメッセージ: %1$@";
 "displayXvfbSilent" = "Xvfb は理由を示さずに停止しました。";
 "displayXvfbSlow" = "Infinitary が待つのをやめた時点で、Xvfb はまだ起動中でした。";
+"feedAddRefusedNowhere" = "「%1$@」を追加できませんでした：組織のポリシーで、ランブックとパネルはどこからも追加できません。";
+"feedAddRefusedSources" = "「%2$@」を追加できませんでした：組織のポリシーで、ランブックとパネルは %1$@ からのみ追加できます。";
+"feedAddRefusedUnreadable" = "「%1$@」を追加できませんでした：組織のポリシーのソースを読み取れないため、ランブックもパネルもどこからも追加できません。";
 "feedAmbientMusicOff" = "%3$@アンビエント音楽オフ、音量 %2$@%%、スタイル %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ のアンビエント音楽オフ、音量 %3$@%%、スタイル %2$@";
 "feedAmbientMusicOn" = "%3$@アンビエント音楽オン、音量 %2$@%%、スタイル %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "「自動レビュー」のルール";
 "settingsPolicyAutoReviewOverLimit" = "ルールが乗組員の扱える数を超えているため、「自動レビュー」は許可されていません。";
 "settingsPolicyAutoReviewRules" = "Claude のレビュー担当のルール：環境 %2$@、許可 %1$@、ソフト拒否 %4$@、ハード拒否 %3$@。";
+"settingsPolicyBlocked" = "組織によりブロックされています";
 "settingsPolicyBrowser" = "タスクのブラウザー";
 "settingsPolicyBrowserAllowed" = "タスクのブラウザーが開けるWeb サイト";
 "settingsPolicyBrowserBlocked" = "タスクのブラウザーが開かないWeb サイト";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "組織による設定";
 "settingsPolicyHooks" = "組織のフック";
 "settingsPolicyHooksRun" = "乗組員の呼び出しの前後に、自分のフックより先に実行されます。設定の「一般」にそれぞれが表示されます。 Claude では、Claude Code 自身の管理設定にも含まれるフックは、代わりに Claude Code のルールで実行されます。";
+"settingsPolicyInstallSources" = "ランブックとパネルの入手元";
+"settingsPolicyInstallSourcesNone" = "ランブックもパネルも、どこからも追加できません。";
+"settingsPolicyInstallSourcesOnly" = "ランブックとパネルは、すべてのソースが許可する場所からのみ追加できます：%1$@。";
 "settingsPolicyIntro" = "このコンピューターでは、これらの設定を組織が管理しています。ここでは変更できません。";
 "settingsPolicyLimited" = "制限中";
 "settingsPolicyListAllowedNone" = "何も許可されていません。";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "プロジェクトの計画とコード変更のためのテストの指針。";
 "settingsRunbookTestingName" = "テストのルール";
 "settingsRunbooksAsk" = "一等航海士に自分の言葉で頼んでください。たとえば：";
+"settingsRunbooksBlockedPolicy" = "使用されません。このランブックを追加した場所を組織が許可していません。これが置き換えていた組み込みランブックが代わりに使われます。";
 "settingsRunbooksBuiltIn" = "組み込み";
 "settingsRunbooksExampleAdd" = "誰かが共有した Web アドレスやフォルダーにあるランブックを追加して。";
 "settingsRunbooksExampleCopy" = "%1$@をコピーして、いつも構築の前に計画するようにして。";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "フォルダを開く";
 "settingsRunbooksPanels" = "オンの間、パネル列に %1$@ を表示します。";
 "settingsRunbooksPersonalPolicy" = "使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。";
+"settingsRunbooksRemoveAsk" = "%1$@ を削除しますか？ファイルとパネルの保存データも一緒に削除されます。";
+"settingsRunbooksRemoveConfirm" = "削除";
+"settingsRunbooksRemoveKeep" = "残す";
+"settingsRunbooksRemoveNamed" = "%1$@ を削除";
 "settingsRunbooksReplacedByPolicy" = "オフ: 組織が代わりにランブック「%1$@」をオンにしています。ここでは変更できません。";
 "settingsRunbooksView" = "表示";
 "settingsRunbooksViewLabel" = "%1$@ を表示";

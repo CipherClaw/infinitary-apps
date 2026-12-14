@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb meldete: %1$@";
 "displayXvfbSilent" = "Xvfb hat sich beendet, ohne einen Grund zu nennen.";
 "displayXvfbSlow" = "Xvfb startete noch, als Infinitary aufhörte, darauf zu warten.";
+"feedAddRefusedNowhere" = "„%1$@“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels von nirgendwo.";
+"feedAddRefusedSources" = "„%2$@“ konnte nicht hinzugefügt werden: Die Richtlinie deiner Organisation erlaubt Leitfäden und Panels nur von %1$@.";
+"feedAddRefusedUnreadable" = "„%1$@“ konnte nicht hinzugefügt werden: Eine Quelle der Richtlinie deiner Organisation ließ sich nicht lesen, daher lässt sich kein Leitfaden und kein Panel von irgendwo hinzufügen.";
 "feedAmbientMusicOff" = "%3$@Ambient-Musik aus, Lautstärke %2$@ %%, Stil %1$@";
 "feedAmbientMusicOffThere" = "%4$@Ambient-Musik aus, Lautstärke %3$@ %%, Stil %2$@ auf %1$@";
 "feedAmbientMusicOn" = "%3$@Ambient-Musik an, Lautstärke %2$@ %%, Stil %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "Regeln für „Automatisches Review“";
 "settingsPolicyAutoReviewOverLimit" = "Mehr Regeln, als die Crew mitnehmen kann, daher ist „Automatisches Review“ nicht erlaubt.";
 "settingsPolicyAutoReviewRules" = "Regeln für Claudes Reviewer: %2$@ Umgebung, %1$@ Erlauben, %4$@ weiches Ablehnen und %3$@ hartes Ablehnen.";
+"settingsPolicyBlocked" = "Von deiner Organisation blockiert";
 "settingsPolicyBrowser" = "Aufgabenbrowser";
 "settingsPolicyBrowserAllowed" = "Websites, die Aufgabenbrowser öffnen dürfen";
 "settingsPolicyBrowserBlocked" = "Websites, die Aufgabenbrowser nie öffnen";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "Von deiner Organisation festgelegt";
 "settingsPolicyHooks" = "Hooks der Organisation";
 "settingsPolicyHooksRun" = "Sie laufen vor oder nach jedem Aufruf eines Crewmitglieds, vor deinen eigenen Hooks. Einstellungen, Allgemein listet jeden auf. Auf Claude läuft ein Hook, den auch die verwalteten Einstellungen von Claude Code enthalten, stattdessen nach den Regeln von Claude Code.";
+"settingsPolicyInstallSources" = "Herkunft von Leitfäden und Panels";
+"settingsPolicyInstallSourcesNone" = "Kein Leitfaden und kein Panel lässt sich von irgendwo hinzufügen.";
+"settingsPolicyInstallSourcesOnly" = "Leitfäden und Panels lassen sich nur von einem Ort hinzufügen, den jede Quelle erlaubt: %1$@.";
 "settingsPolicyIntro" = "Deine Organisation verwaltet diese Einstellungen auf diesem Computer. Sie lassen sich hier nicht ändern.";
 "settingsPolicyLimited" = "Eingeschränkt";
 "settingsPolicyListAllowedNone" = "Nichts ist erlaubt.";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "Testanleitung für Planung und Codeänderungen in einem Projekt.";
 "settingsRunbookTestingName" = "Testregeln";
 "settingsRunbooksAsk" = "Frag deinen ersten Offizier, in deinen eigenen Worten. Zum Beispiel:";
+"settingsRunbooksBlockedPolicy" = "Nicht verwendet: Deine Organisation erlaubt den Ort nicht, von dem dieser Leitfaden hinzugefügt wurde. Ein mitgelieferter Leitfaden, den er ersetzt hat, wird stattdessen verwendet.";
 "settingsRunbooksBuiltIn" = "Mitgeliefert";
 "settingsRunbooksExampleAdd" = "Füge den Leitfaden aus einer Webadresse oder einem Ordner hinzu, den jemand geteilt hat.";
 "settingsRunbooksExampleCopy" = "Kopiere %1$@ und sorge dafür, dass immer vor dem Bauen geplant wird.";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "Ordner öffnen";
 "settingsRunbooksPanels" = "Solange er an ist, zeigt er %1$@ auf deinen Leisten.";
 "settingsRunbooksPersonalPolicy" = "Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.";
+"settingsRunbooksRemoveAsk" = "%1$@ entfernen? Seine Dateien und die gespeicherten Daten seiner Panels werden mit entfernt.";
+"settingsRunbooksRemoveConfirm" = "Entfernen";
+"settingsRunbooksRemoveKeep" = "Behalten";
+"settingsRunbooksRemoveNamed" = "%1$@ entfernen";
 "settingsRunbooksReplacedByPolicy" = "Aus: Deine Organisation hält stattdessen den Leitfaden %1$@ eingeschaltet. Das lässt sich hier nicht ändern.";
 "settingsRunbooksView" = "Ansehen";
 "settingsRunbooksViewLabel" = "%1$@ ansehen";

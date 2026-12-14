@@ -61,7 +61,13 @@ The rows are `runbookConsentBody` in `src/core/plugins/consentWords.ts`, each la
 Adding leaves one feed line, including that replacement; the built-in stays available to turn back on.
 An update cannot take a name from a different source or change a panel into a runbook.
 Ask the first mate to remove an added runbook by name; the installer's remove action uses its id and removes its files and record.
-Removal does not turn the replaced built-in back on or remove a separately installed panel.
+Removal does not turn the replaced built-in back on or remove a separately installed panel, except that removing a runbook the policy blocks (below) turns its replaced built-in on while that built-in serves in its place.
+
+An organization may limit where runbooks are added from with the `allowedInstallSources` policy key (`docs/managed-policy.md`, "Install sources").
+An add from a place no entry allows is refused before anything is fetched, and again at the Add it click.
+An added runbook whose saved source the policy no longer allows serves nowhere, and a built-in it replaced serves in its place.
+Its row in Settings > Runbooks reads Blocked by your organization, with Remove in place of its switch; Remove asks once in the row and removes it as the first mate's remove does (`inf:settings:runbooks:remove`), turning on the built-in it replaced only while that built-in serves in its place (the runbook's own switch on, the built-in neither locked nor replaced by a locked runbook), so removing it changes nothing the crew is served.
+Built-in runbooks and the person's own runbooks are never blocked by this key.
 
 An installed manifest uses the bundle's schema and additionally names `author` and `version`.
 The admission reader, `checkRunbookFiles`, accepts Markdown, text, JSON, HTML, CSS and pictures as plain files, not symlinks or executable source.

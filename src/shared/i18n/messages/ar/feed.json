@@ -1,4 +1,7 @@
 {
+  "feedAddRefusedNowhere": "تعذّرت إضافة \"{title}\": لا تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من أي مكان.",
+  "feedAddRefusedSources": "تعذّرت إضافة \"{title}\": تسمح سياسة مؤسستك بإضافة أدلة التشغيل واللوحات من {entries} فقط.",
+  "feedAddRefusedUnreadable": "تعذّرت إضافة \"{title}\": تعذّرت قراءة أحد مصادر سياسة مؤسستك، لذا لا يمكن إضافة أي دليل تشغيل أو لوحة من أي مكان.",
   "feedAmbientMusicOff": "{who}الموسيقى الهادئة متوقفة، مستوى الصوت {volume}%، النمط {style}",
   "feedAmbientMusicOffThere": "{who}الموسيقى الهادئة متوقفة، مستوى الصوت {volume}%، النمط {style} على {computer}",
   "feedAmbientMusicOn": "{who}الموسيقى الهادئة تعمل، مستوى الصوت {volume}%، النمط {style}",

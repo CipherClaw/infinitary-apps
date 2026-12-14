@@ -1,4 +1,7 @@
 {
+  "feedAddRefusedNowhere": "Could not add \"{title}\": your organization's policy allows adding runbooks and panels from nowhere.",
+  "feedAddRefusedSources": "Could not add \"{title}\": your organization's policy allows adding runbooks and panels only from {entries}.",
+  "feedAddRefusedUnreadable": "Could not add \"{title}\": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.",
   "feedAmbientMusicOff": "{who}ambient music off, volume {volume}%, style {style}",
   "feedAmbientMusicOffThere": "{who}ambient music off, volume {volume}%, style {style} on {computer}",
   "feedAmbientMusicOn": "{who}ambient music on, volume {volume}%, style {style}",

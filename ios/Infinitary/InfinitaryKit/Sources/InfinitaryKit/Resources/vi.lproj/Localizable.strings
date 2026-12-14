@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb báo: %1$@";
 "displayXvfbSilent" = "Xvfb đã dừng mà không nêu lý do.";
 "displayXvfbSlow" = "Xvfb vẫn đang khởi chạy khi Infinitary ngừng chờ.";
+"feedAddRefusedNowhere" = "Không thể thêm \"%1$@\": chính sách của tổ chức bạn không cho phép thêm quy trình và bảng từ bất kỳ đâu.";
+"feedAddRefusedSources" = "Không thể thêm \"%2$@\": chính sách của tổ chức bạn chỉ cho phép thêm quy trình và bảng từ %1$@.";
+"feedAddRefusedUnreadable" = "Không thể thêm \"%1$@\": không đọc được một nguồn trong chính sách của tổ chức bạn, nên không thể thêm quy trình hay bảng nào từ bất kỳ đâu.";
 "feedAmbientMusicOff" = "%3$@nhạc nền tắt, âm lượng %2$@%%, phong cách %1$@";
 "feedAmbientMusicOffThere" = "%4$@nhạc nền tắt, âm lượng %3$@%%, phong cách %2$@ trên %1$@";
 "feedAmbientMusicOn" = "%3$@nhạc nền bật, âm lượng %2$@%%, phong cách %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "Quy tắc “Rà soát tự động”";
 "settingsPolicyAutoReviewOverLimit" = "Số quy tắc nhiều hơn mức thủy thủ đoàn mang được, nên “Rà soát tự động” không được phép.";
 "settingsPolicyAutoReviewRules" = "Quy tắc cho trình rà soát của Claude: %2$@ môi trường, %1$@ cho phép, %4$@ từ chối mềm và %3$@ từ chối cứng.";
+"settingsPolicyBlocked" = "Bị tổ chức của bạn chặn";
 "settingsPolicyBrowser" = "Trình duyệt tác vụ";
 "settingsPolicyBrowserAllowed" = "Trang web trình duyệt tác vụ được mở";
 "settingsPolicyBrowserBlocked" = "Trang web trình duyệt tác vụ không bao giờ mở";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "Do tổ chức của bạn đặt";
 "settingsPolicyHooks" = "Hook của tổ chức";
 "settingsPolicyHooksRun" = "Chúng chạy trước hoặc sau mỗi lệnh gọi của thủy thủ, trước hook của riêng bạn. Cài đặt, Chung liệt kê từng hook. Trên Claude, hook mà cài đặt được quản lý của chính Claude Code cũng có sẽ chạy theo quy tắc của Claude Code thay vào đó.";
+"settingsPolicyInstallSources" = "Nơi lấy quy trình và bảng";
+"settingsPolicyInstallSourcesNone" = "Không thể thêm quy trình hay bảng nào từ bất kỳ đâu.";
+"settingsPolicyInstallSourcesOnly" = "Chỉ có thể thêm quy trình và bảng từ nơi mà mọi nguồn đều cho phép: %1$@.";
 "settingsPolicyIntro" = "Tổ chức của bạn quản lý các cài đặt này trên máy tính này. Không thể thay đổi chúng ở đây.";
 "settingsPolicyLimited" = "Bị giới hạn";
 "settingsPolicyListAllowedNone" = "Không cho phép gì.";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "Hướng dẫn kiểm thử khi lập kế hoạch và thay đổi mã trên dự án.";
 "settingsRunbookTestingName" = "Quy tắc kiểm thử";
 "settingsRunbooksAsk" = "Hỏi thuyền phó bằng lời của chính bạn. Ví dụ:";
+"settingsRunbooksBlockedPolicy" = "Không dùng: tổ chức của bạn không cho phép nơi đã thêm quy trình này. Quy trình có sẵn mà nó đã thay thế sẽ được dùng thay vào đó.";
 "settingsRunbooksBuiltIn" = "Tích hợp sẵn";
 "settingsRunbooksExampleAdd" = "Thêm quy trình tại một địa chỉ web hoặc thư mục có người chia sẻ.";
 "settingsRunbooksExampleCopy" = "Sao chép %1$@ và chỉnh để luôn lập kế hoạch trước khi xây dựng.";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "Mở thư mục";
 "settingsRunbooksPanels" = "Khi đang bật, mục này hiển thị %1$@ trên thanh bên của bạn.";
 "settingsRunbooksPersonalPolicy" = "Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.";
+"settingsRunbooksRemoveAsk" = "Gỡ bỏ %1$@? Các tệp của nó và dữ liệu đã lưu của các bảng đi kèm sẽ bị gỡ cùng.";
+"settingsRunbooksRemoveConfirm" = "Gỡ bỏ";
+"settingsRunbooksRemoveKeep" = "Giữ lại";
+"settingsRunbooksRemoveNamed" = "Gỡ bỏ %1$@";
 "settingsRunbooksReplacedByPolicy" = "Tắt: tổ chức của bạn giữ quy trình %1$@ bật thay cho nó. Không thể thay đổi ở đây.";
 "settingsRunbooksView" = "Xem";
 "settingsRunbooksViewLabel" = "Xem %1$@";

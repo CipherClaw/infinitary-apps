@@ -1713,4 +1713,11 @@ export const MIGRATIONS: readonly Migration[] = [
   // `TaskService` is the only writer; no published view reads it. Dropping
   // the column reverses it.
   (db) => addColumn(db, "tasks", "short_title", "TEXT"),
+  // The registry an added npm runbook or panel was packed from, which the
+  // administrator's install sources judge it by (docs/managed-policy.md,
+  // "Install sources"). Null on every existing row: such an item counts as
+  // from an unknown registry, so a policy that limits npm keeps it from
+  // serving until it is added again. `PluginRecords` is the only writer; no
+  // published view reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "plugins", "registry", "TEXT"),
 ];

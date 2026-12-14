@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb dijo: %1$@";
 "displayXvfbSilent" = "Xvfb se detuvo sin decir por qué.";
 "displayXvfbSlow" = "Xvfb todavía se estaba iniciando cuando Infinitary dejó de esperarlo.";
+"feedAddRefusedNowhere" = "No se pudo agregar «%1$@»: la política de tu organización no permite agregar manuales ni paneles desde ningún lugar.";
+"feedAddRefusedSources" = "No se pudo agregar «%2$@»: la política de tu organización solo permite agregar manuales y paneles desde %1$@.";
+"feedAddRefusedUnreadable" = "No se pudo agregar «%1$@»: no se pudo leer un origen de la política de tu organización, así que no se puede agregar ningún manual ni panel desde ningún lugar.";
 "feedAmbientMusicOff" = "%3$@música ambiental desactivada, volumen %2$@ %%, estilo %1$@";
 "feedAmbientMusicOffThere" = "%4$@música ambiental desactivada, volumen %3$@ %%, estilo %2$@ en %1$@";
 "feedAmbientMusicOn" = "%3$@música ambiental activada, volumen %2$@ %%, estilo %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "Reglas de «Revisión automática»";
 "settingsPolicyAutoReviewOverLimit" = "Hay más reglas de las que la tripulación puede llevar, así que «Revisión automática» no está permitida.";
 "settingsPolicyAutoReviewRules" = "Reglas del revisor de Claude: %2$@ de entorno, %1$@ de permitir, %4$@ de denegación suave y %3$@ de denegación estricta.";
+"settingsPolicyBlocked" = "Bloqueado por tu organización";
 "settingsPolicyBrowser" = "Navegadores de tareas";
 "settingsPolicyBrowserAllowed" = "Sitios web que pueden abrir los navegadores de tareas";
 "settingsPolicyBrowserBlocked" = "Sitios web que los navegadores de tareas nunca abren";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "Establecido por tu organización";
 "settingsPolicyHooks" = "Hooks de la organización";
 "settingsPolicyHooksRun" = "Se ejecutan antes o después de cada llamada de un tripulante, antes que tus propios hooks. Ajustes, General enumera cada uno. En Claude, uno que también tienen los ajustes administrados de Claude Code se ejecuta en cambio según las reglas de Claude Code.";
+"settingsPolicyInstallSources" = "De dónde vienen los manuales y paneles";
+"settingsPolicyInstallSourcesNone" = "No se puede agregar ningún manual ni panel desde ningún lugar.";
+"settingsPolicyInstallSourcesOnly" = "Solo se pueden agregar manuales y paneles desde un lugar que permita cada origen: %1$@.";
 "settingsPolicyIntro" = "Tu organización administra estos ajustes en esta computadora. No se pueden cambiar aquí.";
 "settingsPolicyLimited" = "Limitado";
 "settingsPolicyListAllowedNone" = "No se permite nada.";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "Guía de pruebas para planificar y cambiar el código de un proyecto.";
 "settingsRunbookTestingName" = "Reglas de pruebas";
 "settingsRunbooksAsk" = "Pídeselo al primer oficial con tus propias palabras. Por ejemplo:";
+"settingsRunbooksBlockedPolicy" = "Sin usar: tu organización no permite el lugar desde el que se agregó este manual. Se usa en su lugar el manual incluido que reemplazó.";
 "settingsRunbooksBuiltIn" = "Incluidos";
 "settingsRunbooksExampleAdd" = "Agrega el manual de una dirección web o una carpeta que alguien compartió.";
 "settingsRunbooksExampleCopy" = "Copia %1$@ y haz que siempre planifique antes de construir.";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "Abrir carpeta";
 "settingsRunbooksPanels" = "Mientras está activo, muestra %1$@ en tus barras.";
 "settingsRunbooksPersonalPolicy" = "Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.";
+"settingsRunbooksRemoveAsk" = "¿Quitar %1$@? Sus archivos y los datos guardados de sus paneles se quitan con él.";
+"settingsRunbooksRemoveConfirm" = "Quitar";
+"settingsRunbooksRemoveKeep" = "Conservar";
+"settingsRunbooksRemoveNamed" = "Quitar %1$@";
 "settingsRunbooksReplacedByPolicy" = "Desactivado: tu organización mantiene activado el manual %1$@ en su lugar. No se puede cambiar aquí.";
 "settingsRunbooksView" = "Ver";
 "settingsRunbooksViewLabel" = "Ver %1$@";

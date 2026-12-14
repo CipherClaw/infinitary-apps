@@ -2050,6 +2050,9 @@
     <string name="displayXvfbSaid">Xvfb 提示：%1$s</string>
     <string name="displayXvfbSilent">Xvfb 停止了，没有说明原因。</string>
     <string name="displayXvfbSlow">Infinitary 停止等待时，Xvfb 仍在启动。</string>
+    <string name="feedAddRefusedNowhere">无法添加“%1$s”：你所在组织的策略不允许从任何位置添加操作手册和面板。</string>
+    <string name="feedAddRefusedSources">无法添加“%2$s”：你所在组织的策略只允许从 %1$s 添加操作手册和面板。</string>
+    <string name="feedAddRefusedUnreadable">无法添加“%1$s”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。</string>
     <string name="feedAmbientMusicOff">%3$s环境音乐已关闭，音量 %2$s%%，风格 %1$s</string>
     <string name="feedAmbientMusicOffThere">%4$s%1$s 上的环境音乐已关闭，音量 %3$s%%，风格 %2$s</string>
     <string name="feedAmbientMusicOn">%3$s环境音乐已开启，音量 %2$s%%，风格 %1$s</string>
@@ -6195,6 +6198,7 @@
     <string name="settingsPolicyAutoReview">“自动审查”规则</string>
     <string name="settingsPolicyAutoReviewOverLimit">规则多于船员能承载的数量，所以不允许“自动审查”。</string>
     <string name="settingsPolicyAutoReviewRules">Claude 审查者的规则：环境 %2$s 条，允许 %1$s 条，软拒绝 %4$s 条，硬拒绝 %3$s 条。</string>
+    <string name="settingsPolicyBlocked">已被你的组织阻止</string>
     <string name="settingsPolicyBrowser">任务浏览器</string>
     <string name="settingsPolicyBrowserAllowed">任务浏览器可以打开的网站</string>
     <string name="settingsPolicyBrowserBlocked">任务浏览器从不打开的网站</string>
@@ -6216,6 +6220,9 @@
     <string name="settingsPolicyHeading">由你的组织设置</string>
     <string name="settingsPolicyHooks">组织的钩子</string>
     <string name="settingsPolicyHooksRun">它们在每次船员调用之前或之后运行，先于你自己的钩子。设置的“通用”中逐个列出。在 Claude 上，Claude Code 自己的托管设置中也有的钩子改为按 Claude Code 的规则运行。</string>
+    <string name="settingsPolicyInstallSources">操作手册和面板的来源</string>
+    <string name="settingsPolicyInstallSourcesNone">无法从任何位置添加操作手册或面板。</string>
+    <string name="settingsPolicyInstallSourcesOnly">只能从每个来源都允许的位置添加操作手册和面板：%1$s。</string>
     <string name="settingsPolicyIntro">你的组织在这台电脑上管理这些设置，无法在这里更改。</string>
     <string name="settingsPolicyLimited">受限</string>
     <string name="settingsPolicyListAllowedNone">不允许任何内容。</string>
@@ -6589,6 +6596,7 @@
     <string name="settingsRunbookTestingDescription">规划和修改项目代码时的测试指南。</string>
     <string name="settingsRunbookTestingName">测试规则</string>
     <string name="settingsRunbooksAsk">用你自己的话问大副。例如：</string>
+    <string name="settingsRunbooksBlockedPolicy">未使用：你的组织不允许添加此操作手册的位置。被它替换的内置操作手册会代替它使用。</string>
     <string name="settingsRunbooksBuiltIn">内置</string>
     <string name="settingsRunbooksExampleAdd">添加别人分享的网址或文件夹里的操作手册。</string>
     <string name="settingsRunbooksExampleCopy">复制%1$s，让它总是先规划再构建。</string>
@@ -6602,6 +6610,10 @@
     <string name="settingsRunbooksOpenFolder">打开文件夹</string>
     <string name="settingsRunbooksPanels">开启时，会在侧栏上显示 %1$s。</string>
     <string name="settingsRunbooksPersonalPolicy">未使用：你的组织关闭了你自己的操作手册，包括你复制的内置操作手册。被你的副本替换的内置操作手册会代替它使用。</string>
+    <string name="settingsRunbooksRemoveAsk">移除 %1$s？它的文件和其面板保存的数据会一并移除。</string>
+    <string name="settingsRunbooksRemoveConfirm">移除</string>
+    <string name="settingsRunbooksRemoveKeep">保留</string>
+    <string name="settingsRunbooksRemoveNamed">移除 %1$s</string>
     <string name="settingsRunbooksReplacedByPolicy">已关闭：你的组织保持“%1$s”操作手册开启以代替它。无法在此更改。</string>
     <string name="settingsRunbooksView">查看</string>
     <string name="settingsRunbooksViewLabel">查看 %1$s</string>

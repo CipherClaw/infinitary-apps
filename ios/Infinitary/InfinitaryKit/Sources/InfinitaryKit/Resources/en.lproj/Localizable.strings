@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb said: %1$@";
 "displayXvfbSilent" = "Xvfb stopped without saying why.";
 "displayXvfbSlow" = "Xvfb was still starting when Infinitary stopped waiting for it.";
+"feedAddRefusedNowhere" = "Could not add \"%1$@\": your organization's policy allows adding runbooks and panels from nowhere.";
+"feedAddRefusedSources" = "Could not add \"%2$@\": your organization's policy allows adding runbooks and panels only from %1$@.";
+"feedAddRefusedUnreadable" = "Could not add \"%1$@\": a source of your organization's policy could not be read, so no runbook or panel can be added from anywhere.";
 "feedAmbientMusicOff" = "%3$@ambient music off, volume %2$@%%, style %1$@";
 "feedAmbientMusicOffThere" = "%4$@ambient music off, volume %3$@%%, style %2$@ on %1$@";
 "feedAmbientMusicOn" = "%3$@ambient music on, volume %2$@%%, style %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "Automatic review rules";
 "settingsPolicyAutoReviewOverLimit" = "More rules than the crew can carry, so Automatic review is not allowed.";
 "settingsPolicyAutoReviewRules" = "Rules for Claude's reviewer: %2$@ environment, %1$@ allow, %4$@ soft deny and %3$@ hard deny.";
+"settingsPolicyBlocked" = "Blocked by your organization";
 "settingsPolicyBrowser" = "Task browsers";
 "settingsPolicyBrowserAllowed" = "Websites task browsers may open";
 "settingsPolicyBrowserBlocked" = "Websites task browsers never open";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "Set by your organization";
 "settingsPolicyHooks" = "Organization hooks";
 "settingsPolicyHooksRun" = "They run before or after each crewmate call, ahead of your own hooks. Settings, General lists each one. On Claude, one that Claude Code's own managed settings also hold runs under Claude Code's rules instead.";
+"settingsPolicyInstallSources" = "Where runbooks and panels come from";
+"settingsPolicyInstallSourcesNone" = "No runbook or panel can be added from anywhere.";
+"settingsPolicyInstallSourcesOnly" = "Runbooks and panels can be added only from a place every source allows: %1$@.";
 "settingsPolicyIntro" = "Your organization manages these settings on this computer. They cannot be changed here.";
 "settingsPolicyLimited" = "Limited";
 "settingsPolicyListAllowedNone" = "Nothing is allowed.";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "Testing guidance for planning and code changes on a project.";
 "settingsRunbookTestingName" = "Testing rules";
 "settingsRunbooksAsk" = "Ask the first mate, in your own words. For example:";
+"settingsRunbooksBlockedPolicy" = "Not used: your organization does not allow the place this runbook was added from. A built-in runbook it replaced is used in its place.";
 "settingsRunbooksBuiltIn" = "Built in";
 "settingsRunbooksExampleAdd" = "Add the runbook at a web address or folder someone shared.";
 "settingsRunbooksExampleCopy" = "Copy %1$@ and make it always plan before building.";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "Open folder";
 "settingsRunbooksPanels" = "While it is on, it shows %1$@ on your rails.";
 "settingsRunbooksPersonalPolicy" = "Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.";
+"settingsRunbooksRemoveAsk" = "Remove %1$@? Its files and its panels' saved data go with it.";
+"settingsRunbooksRemoveConfirm" = "Remove";
+"settingsRunbooksRemoveKeep" = "Keep";
+"settingsRunbooksRemoveNamed" = "Remove %1$@";
 "settingsRunbooksReplacedByPolicy" = "Off: your organization keeps the %1$@ runbook on in its place. It cannot be changed here.";
 "settingsRunbooksView" = "View";
 "settingsRunbooksViewLabel" = "View %1$@";

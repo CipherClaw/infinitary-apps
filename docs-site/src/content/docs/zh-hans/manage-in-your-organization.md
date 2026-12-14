@@ -20,6 +20,8 @@ source:
     "4f28b2714f8f4613"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
+  "#allow-runbooks-and-panels-only-from-places-you-choose":
+    "00e57da3694cf551"
   "#download-the-samples":
     "056a924464d3f6ae"
   "#where-the-policy-lives":
@@ -39,7 +41,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "98a4862b3e42bdd3"
+    "bfc71f02d5578f6c"
   "#what-the-switches-leave-out":
     "526cad75fc76f61d"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -315,6 +317,28 @@ Dropbox 的网络控制属于其商业版套餐，而且 Dropbox 会把请求头
 在 Mac 上，把每条规则写成 `<array>` 中的一个 `<dict>`；在文件中，写成上面那样的对象；在 Windows 上，按 Chrome 列表策略的写法，在 `browserRequestHeaders` 子项的每个编号值中写一条规则的 JSON 文本，或写成一个包含整个 JSON 数组的 `REG_SZ`。
 阻止列表和允许列表的写法与其他列表相同：在 Mac 上是由 `<string>` 项组成的 `<array>`，在 Windows 上是 `REG_MULTI_SZ` 或由编号值组成的子项。
 
+## 只允许从你选定的地方添加操作手册和面板 {#allow-runbooks-and-panels-only-from-places-you-choose}
+
+`allowedInstallSources` 列出大副可以从中添加操作手册或面板的唯一地方。
+每个条目是一行文本：
+
+| 条目 | 允许什么 |
+| --- | --- |
+| `folder:/Library/Company/Runbooks` | 该文件夹及其中的一切，比较时跟随每个链接。 |
+| `git:github.com/your-company` | 该主机上该路径下的 Git 地址，通过 https 或 ssh。 |
+| `npm:@your-company` | 该作用域中的 npm 包，或名称完全一致的一个包，从 npm 自己的注册表获取。 |
+| `npm:@your-company https://npm.example.com/` | 同上，但从你自己的注册表获取，不受这个人 npm 设置的影响。 |
+
+```json
+{ "allowedInstallSources": ["git:github.com/your-company", "npm:@your-company"] }
+```
+
+空列表不允许任何地方，无法读取的地方也不允许任何地方。
+当多个地方设置了这个列表时，来源必须在每一个里都匹配一个条目。
+Infinitary 在获取任何内容之前检查来源，并在这个人按下“**添加**”时再检查一次。
+以前从列表之外的地方添加的操作手册或面板会停止工作，设置中会显示“**已被你的组织阻止**”和“**移除**”。
+内置操作手册照常工作，这个人自己做的操作手册和面板也是。
+
 ## 下载示例 {#download-the-samples}
 
 每个示例都把五个开关设为 `true`，只允许“**自动审查**”和“**先询问**”，并在每个审查列表中给出一条示例规则。
@@ -447,6 +471,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
   “**由你的组织设置**”会列出允许的模式，以及每个审查列表中有多少条规则。
 - 设置了钩子后，设置 → “**通用**”中的“**钩子**”会在“**由你的组织设置**”下以只读方式列出你的组织的钩子，每个都附有它的命令、时间限制、来自哪个位置以及是否运行。
   只允许你的组织的钩子时，“**钩子**”显示“**关闭**”以及设置它的位置，这个人自己的钩子既不能打开也不能更改。
+- 限制了添加的操作手册和面板时，“**操作手册和面板的来源**”这一行会列出你的条目，每个被阻止的会在设置 → “**操作手册**”中，或在设置 → “**通用**”的“**你的面板**”下显示“**已被你的组织阻止**”。
 
 “通用”的其余内容请参阅[设置](/zh-hans/settings/#general)，每个部分发送什么请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/)。
 

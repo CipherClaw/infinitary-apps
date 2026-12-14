@@ -1822,6 +1822,9 @@
 "displayXvfbSaid" = "Xvfb 提示：%1$@";
 "displayXvfbSilent" = "Xvfb 停止了，没有说明原因。";
 "displayXvfbSlow" = "Infinitary 停止等待时，Xvfb 仍在启动。";
+"feedAddRefusedNowhere" = "无法添加“%1$@”：你所在组织的策略不允许从任何位置添加操作手册和面板。";
+"feedAddRefusedSources" = "无法添加“%2$@”：你所在组织的策略只允许从 %1$@ 添加操作手册和面板。";
+"feedAddRefusedUnreadable" = "无法添加“%1$@”：无法读取你所在组织策略的某个来源，因此无法从任何位置添加操作手册或面板。";
 "feedAmbientMusicOff" = "%3$@环境音乐已关闭，音量 %2$@%%，风格 %1$@";
 "feedAmbientMusicOffThere" = "%4$@%1$@ 上的环境音乐已关闭，音量 %3$@%%，风格 %2$@";
 "feedAmbientMusicOn" = "%3$@环境音乐已开启，音量 %2$@%%，风格 %1$@";
@@ -5553,6 +5556,7 @@
 "settingsPolicyAutoReview" = "“自动审查”规则";
 "settingsPolicyAutoReviewOverLimit" = "规则多于船员能承载的数量，所以不允许“自动审查”。";
 "settingsPolicyAutoReviewRules" = "Claude 审查者的规则：环境 %2$@ 条，允许 %1$@ 条，软拒绝 %4$@ 条，硬拒绝 %3$@ 条。";
+"settingsPolicyBlocked" = "已被你的组织阻止";
 "settingsPolicyBrowser" = "任务浏览器";
 "settingsPolicyBrowserAllowed" = "任务浏览器可以打开的网站";
 "settingsPolicyBrowserBlocked" = "任务浏览器从不打开的网站";
@@ -5574,6 +5578,9 @@
 "settingsPolicyHeading" = "由你的组织设置";
 "settingsPolicyHooks" = "组织的钩子";
 "settingsPolicyHooksRun" = "它们在每次船员调用之前或之后运行，先于你自己的钩子。设置的“通用”中逐个列出。在 Claude 上，Claude Code 自己的托管设置中也有的钩子改为按 Claude Code 的规则运行。";
+"settingsPolicyInstallSources" = "操作手册和面板的来源";
+"settingsPolicyInstallSourcesNone" = "无法从任何位置添加操作手册或面板。";
+"settingsPolicyInstallSourcesOnly" = "只能从每个来源都允许的位置添加操作手册和面板：%1$@。";
 "settingsPolicyIntro" = "你的组织在这台电脑上管理这些设置，无法在这里更改。";
 "settingsPolicyLimited" = "受限";
 "settingsPolicyListAllowedNone" = "不允许任何内容。";
@@ -5908,6 +5915,7 @@
 "settingsRunbookTestingDescription" = "规划和修改项目代码时的测试指南。";
 "settingsRunbookTestingName" = "测试规则";
 "settingsRunbooksAsk" = "用你自己的话问大副。例如：";
+"settingsRunbooksBlockedPolicy" = "未使用：你的组织不允许添加此操作手册的位置。被它替换的内置操作手册会代替它使用。";
 "settingsRunbooksBuiltIn" = "内置";
 "settingsRunbooksExampleAdd" = "添加别人分享的网址或文件夹里的操作手册。";
 "settingsRunbooksExampleCopy" = "复制%1$@，让它总是先规划再构建。";
@@ -5921,6 +5929,10 @@
 "settingsRunbooksOpenFolder" = "打开文件夹";
 "settingsRunbooksPanels" = "开启时，会在侧栏上显示 %1$@。";
 "settingsRunbooksPersonalPolicy" = "未使用：你的组织关闭了你自己的操作手册，包括你复制的内置操作手册。被你的副本替换的内置操作手册会代替它使用。";
+"settingsRunbooksRemoveAsk" = "移除 %1$@？它的文件和其面板保存的数据会一并移除。";
+"settingsRunbooksRemoveConfirm" = "移除";
+"settingsRunbooksRemoveKeep" = "保留";
+"settingsRunbooksRemoveNamed" = "移除 %1$@";
 "settingsRunbooksReplacedByPolicy" = "已关闭：你的组织保持“%1$@”操作手册开启以代替它。无法在此更改。";
 "settingsRunbooksView" = "查看";
 "settingsRunbooksViewLabel" = "查看 %1$@";
