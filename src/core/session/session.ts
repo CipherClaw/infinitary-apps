@@ -234,6 +234,12 @@ export type SessionSpec = {
   /** The id events carry (a task id, or "firstmate"), and host bash's owner. */
   owner: string;
   cwd: string;
+  /**
+   * Where a crewmate's client keeps its own scratch: its task's temporary
+   * folder, which the task's close removes (docs/task-retention.md). Claude's
+   * client otherwise keeps it in a shared folder it never empties.
+   */
+  scratch?: string;
   binding: SessionBinding;
   /** Absent defers to the backend's default. */
   model?: { provider: string; id: string };

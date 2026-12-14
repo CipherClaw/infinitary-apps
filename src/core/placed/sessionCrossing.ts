@@ -80,6 +80,10 @@ export const PLACED_SPEC_FIELDS = {
     stays: "owns",
     why: "a working copy lives on its own computer, which opens the conversation in its own copy of the task",
   },
+  scratch: {
+    stays: "owns",
+    why: "a task's temporary folder lives on the computer that runs it, which opens the conversation with its own (`placedTaskFolders`)",
+  },
   binding: { carries: ["binding"] },
   model: { carries: ["model"] },
   speed: { carries: ["speed"] },
