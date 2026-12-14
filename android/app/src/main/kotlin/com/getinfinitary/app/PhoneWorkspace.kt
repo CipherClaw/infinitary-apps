@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -253,7 +254,7 @@ fun PhoneWorkspace(
     val homeStage = past?.let(::listOf) ?: stage
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->
-        draft.text.value = if (draft.text.value.isEmpty()) words else "$words ${draft.text.value}"
+        draft.text.setTextAndPlaceCursorAtEnd(if (draft.text.text.isEmpty()) words else "$words ${draft.text.text}")
         record = null
         sceneRecord = null
         tab = PhoneTab.Home
