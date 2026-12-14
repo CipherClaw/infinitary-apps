@@ -48,7 +48,11 @@ import { pressKey } from "./windowKeys";
  *
  * Promised result: the move ends with the new home at number 2 holding the
  * old record, the old home's process ended and its window controlling the
- * new home, and the work computer in reach of the new home.
+ * new home, and the work computer in reach of the new home. While the work
+ * mode starts the first mate, the move panel's start row says so from its
+ * answer (INF-13037's approved plan, part move-start-steps: the start counts
+ * "files checked, the record put in place, project i of n cloned, then the
+ * first mate starting").
  * Data: a scratch home with one project repository with a second branch.
  * Completion signal: the window's Remote control reads in reach, and the
  * work mode reads in reach, both of the new home.
@@ -154,9 +158,19 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     const panel = ready.locator("[data-home-move-panel]");
     await expect(panel).toBeVisible();
     await startAsked;
+    // While Mac mini starts the first mate, the start's row says so from its own answer.
     const start = panel.locator('li[data-step="start"]');
     await expect(start).toHaveAttribute("data-state", "now");
+    await expect(start).toHaveAttribute("data-phase", "starting", { timeout: 30_000 });
+    await expect(start.locator(".fm-move-panel-step-detail")).toHaveText(
+      m.devicesMoveStepLaunching(),
+    );
+    expect(Number(await panel.getByRole("progressbar").getAttribute("aria-valuenow"))).toBeLessThan(
+      100,
+    );
     await regionShot(panel, test.info().outputPath("home-move-starting.png"));
+    // The release note's hero picture pair (docs/release-notes.md, "Hero pictures").
+    await heroShot(pro.app, pro.page, { region: panel, name: "move-start-steps" });
     releaseStart();
     await exited;
     expect(readHomeNumber(join(miniRoot, "devices"))).toBe(2);
