@@ -5,10 +5,12 @@ package com.getinfinitary.app
  * (docs/card-threads.md, "Keeping your place"). The thread opens at its foot and follows new lines only while the reader
  * rests there; new lines taller than the view open at their first line and hold there; the reader's own reply always goes
  * to the foot; once the reader scrolls up nothing else moves the view, and the other lines that arrive meanwhile are
- * counted for the jump down.
+ * counted for the jump down. Lines that arrive while the reader's own scroll is still under way, a finger dragging up from
+ * the foot included, are counted too, since following them would pull the view from under the finger.
  *
- * The scroller tells it what the thread holds ([took]) before it reads the layout those lines make ([read]), and moves the
- * view where the answers say ([target]). Distances are in the scroller's own pixels.
+ * The scroller tells it what the thread holds ([took]) before it reads the layout those lines make ([read]), when the
+ * reader's finger drags the thread ([drag]), and moves the view where the answers say ([target]). Distances are in the
+ * scroller's own pixels.
  */
 internal class ThreadPlace(private val slack: Int) {
     sealed interface Move {
@@ -31,6 +33,9 @@ internal class ThreadPlace(private val slack: Int) {
     /** The first of the new lines a following view is on its way to, so the next move of the view is that one, not the reader's. */
     private var opening: Int? = null
     private var resting = true
+    private var finger = false
+    /** From the reader's drag until their scroll, the fling after it included, comes to rest with the finger up. */
+    private var readerScrolls = false
     private var top: Int? = null
     private var taken = -1
 
@@ -44,9 +49,23 @@ internal class ThreadPlace(private val slack: Int) {
         if (old < 0 || count <= old) return
         when {
             (old until count).any(captain) -> { follows = true; opening = null; clear() }
-            !follows -> { if (unreadFrom == null) unreadFrom = old; unreadCount += count - old }
+            !follows || readerScrolls -> {
+                // Counted lines show the jump at once, a finger still on the thread included; reaching the foot ends it.
+                follows = false
+                if (unreadFrom == null) unreadFrom = old
+                unreadCount += count - old
+            }
             else -> opening = old
         }
+    }
+
+    /**
+     * The reader's finger began to drag the thread ([down]) or lifted from it. The drag's end and the scroll's rest reach
+     * the scroller apart, in either order, so the reader's scroll ends at whichever of them comes last.
+     */
+    fun drag(down: Boolean) {
+        finger = down
+        if (down) readerScrolls = true else if (resting) readerScrolls = false
     }
 
     /**
@@ -61,7 +80,10 @@ internal class ThreadPlace(private val slack: Int) {
         // A scroll that comes to rest decides whether the view follows; a move of this class's own asking ends the same way.
         if (resting == scrolling) {
             resting = !scrolling
-            if (resting) follows = atFoot
+            if (resting) {
+                follows = atFoot
+                if (!finger) readerScrolls = false
+            }
         }
         return when {
             atFoot -> { follows = true; opening = null; clear(); null }
