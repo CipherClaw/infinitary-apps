@@ -48,6 +48,8 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -192,6 +194,8 @@ internal fun PointAtButton(on: Boolean, enabled: Boolean, onToggle: () -> Unit) 
  * part it notes and as wide as the reply box. It holds what is picked, a comment that may stay empty, Cancel and Queue.
  * Return in the comment queues it, Ctrl- or Meta-Return queues it and sends every queued note, and Escape closes it
  * while the comment is empty. On a phone on its side it sets a short excerpt, the comment and its buttons on one row.
+ * While the comment holds the keyboard, the card keeps the editor in view as it keeps any box that types, told where the
+ * comment with its buttons sits (`onActing`) for a card with no room for the whole editor.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -204,24 +208,14 @@ internal fun NoteEditor(
     onQueue: (send: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onFocus: (Boolean) -> Unit = {},
+    onActing: (LayoutCoordinates) -> Unit = {},
 ) {
     val palette = LocalPalette.current
     var hint by remember(pick.note) { mutableStateOf(false) }
     val whole = remember { BringIntoViewRequester() }
-    val acting = remember { BringIntoViewRequester() }
     var focused by remember { mutableStateOf(false) }
-    val density = LocalDensity.current
-    val ime = WindowInsets.ime
     // As on the iPhone, the editor opens without the keyboard: a tap on the comment, or Tab, brings it.
     LaunchedEffect(pick.note) { whole.bringIntoView() }
-    // The keyboard takes the bottom of the window: once it settles, the comment and the buttons that act on it come back
-    // into view, which on a small phone is more than the card has room for beside the part's own lines. On its side they
-    // are the box's one row, so the whole box comes back, its border included.
-    LaunchedEffect(focused, compact) {
-        if (!focused) return@LaunchedEffect
-        val back = if (compact) whole else acting
-        snapshotFlow { ime.getBottom(density) }.collectLatest { delay(KEYBOARD_SETTLE_MS); back.bringIntoView() }
-    }
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val field: @Composable (Modifier) -> Unit = { fieldModifier ->
         PhoneField(
@@ -277,7 +271,7 @@ internal fun NoteEditor(
             Text("${PhoneCardWords.annotate} ${pick.note["kind"].text.orEmpty()}", style = PhoneFonts.headline, color = palette.text,
                 modifier = Modifier.semantics { heading() })
             excerpt(Modifier)
-            Column(Modifier.bringIntoViewRequester(acting), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+            Column(Modifier.onPlaced(onActing), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
                 field(Modifier)
                 hinted()
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End)) { buttons() }

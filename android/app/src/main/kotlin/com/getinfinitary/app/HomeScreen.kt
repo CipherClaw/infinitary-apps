@@ -646,6 +646,8 @@ private fun CardPage(
     val revealNote: suspend (JsonElement) -> CardBody.NoteReveal = { note -> turnOver(false); notes.reveal(note) }
 
     val keyboardUp = WindowInsets.isImeVisible
+    val configuration = LocalConfiguration.current
+    val onItsSide = configuration.screenHeightDp < PhoneLayout.REGULAR_HEIGHT && configuration.screenWidthDp > configuration.screenHeightDp
     var replyFocused by remember { mutableStateOf(false) }
     // The text box in the body that holds the page's focus, in the body's own dp from its top left, while the body holds
     // the window's focus.
@@ -678,13 +680,21 @@ private fun CardPage(
     val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
     var replyAt by remember { mutableStateOf<Rect?>(null) }
     var bodyAt by remember { mutableFloatStateOf(0f) }
+    // The note editor, and its comment with Cancel and Queue, as the content lays them out.
+    var noteAt by remember { mutableStateOf<Rect?>(null) }
+    var noteActingAt by remember { mutableStateOf<Rect?>(null) }
     val placedIn: (LayoutCoordinates) -> Rect? = { placed -> content[0]?.takeIf { it.isAttached && placed.isAttached }?.localBoundingBoxOf(placed, clipBounds = false) }
+    val margin = with(LocalDensity.current) { PhoneTheme.space4.roundToPx() }
     val typed: Rect? = when {
         !shown || !keyboardUp -> null
         replyFocused -> replyAt
+        // INF-3746: the note's comment rests with its whole editor in view, heading and quote included, or, on a card
+        // with no room for them, with the comment and its buttons; on a phone on its side they are the editor's one row.
+        notes.pick != null && notes.typing -> noteAt?.let { whole ->
+            noteActingAt?.takeIf { !onItsSide && whole.height + margin > scroll.viewportSize } ?: whole
+        }
         else -> bodyBox?.let { Rect(0f, bodyAt + it.top * density, 1f, bodyAt + it.bottom * density) }
     }
-    val margin = with(LocalDensity.current) { PhoneTheme.space4.roundToPx() }
     val resting by rememberUpdatedState(typed)
     LaunchedEffect(typed != null) {
         if (resting == null) return@LaunchedEffect
@@ -717,8 +727,6 @@ private fun CardPage(
         val shownNote = notes.revealed ?: return@LaunchedEffect
         showInBody(shownNote.top.toDouble(), maxOf(1f, shownNote.height).toDouble())
     }
-    val configuration = LocalConfiguration.current
-    val onItsSide = configuration.screenHeightDp < PhoneLayout.REGULAR_HEIGHT && configuration.screenWidthDp > configuration.screenHeightDp
 
     val inReach = session.reach.collectAsState().value == PhoneReach.InReach
     // Its sound clip stops when the card leaves the front, ends or goes.
@@ -1146,8 +1154,10 @@ private fun CardPage(
                         onComment = { words -> notes.pick?.let { notes.pick = it.copy(comment = words) } },
                         onCancel = { notes.pick = null },
                         onQueue = { andSend -> notes.queue(); if (andSend) send() },
-                        modifier = Modifier.padding(start = PhoneTheme.space3, end = PhoneTheme.space3, top = pick.box.bottom.dp + PhoneTheme.space2),
+                        modifier = Modifier.padding(start = PhoneTheme.space3, end = PhoneTheme.space3, top = pick.box.bottom.dp + PhoneTheme.space2)
+                            .onPlaced { placed -> placedIn(placed)?.let { noteAt = it } },
                         onFocus = { notes.typing = it },
+                        onActing = { placed -> placedIn(placed)?.let { noteActingAt = it } },
                     )
                 }
             } }
