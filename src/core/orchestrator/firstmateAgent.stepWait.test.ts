@@ -62,6 +62,11 @@ describe("a wait a step's thread reveals", () => {
     );
     expect(about).toContain("link_tasks blocks from the task that does or watches that work");
     expect(about).toContain("update_task hold with on_event");
+    // A run event never hears a run already going or a re-run (lookForRuns'
+    // cursor starts at its first look), so such a wait goes through a link.
+    expect(about).toContain(
+      "for a run not yet started; a run already going or to be re-run takes the link from a crew task watching it",
+    );
     expect(about).toContain("name it in the step's words with update_task revise_required_action");
     await closeFixture(f);
   });
@@ -78,7 +83,7 @@ describe("a wait a step's thread reveals", () => {
         actions: [{ id: "defer", label: "Not now", default: true }],
       } as never),
     ).toThrow(
-      "To change the step's words, such as naming a wait its thread revealed, use update_task revise_required_action; record that wait itself with link_tasks blocks from the task that does or watches the work, or update_task hold with on_event for an outside event.",
+      "To change the step's words, such as naming a wait its thread revealed, use update_task revise_required_action; record that wait itself with link_tasks blocks from the task that does or watches the work, or update_task hold with on_event for an outside event still to come.",
     );
     await closeFixture(f);
   });
