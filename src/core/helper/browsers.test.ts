@@ -616,10 +616,13 @@ describe("a work computer's browser under its own and its home's browser rules (
   it("holds a rule the home adds while a browser is open once the home says its policy changed", async () => {
     const home: Home = { changes: RULES, effective: NO_POLICY, answers: true };
     const there = await computerThere(home, NO_POLICY);
-    expect(await there.go("https://example.com/billing")).toContain("Opened");
-    home.effective = { ...NO_POLICY, browserBlockedUrls: ["example.com/billing"] };
+    expect(await there.go("https://example.com/")).toContain("Opened");
+    expect(there.computer.browsers.fact("t1")).toMatchObject({ state: "open" });
+    expect(there.computer.browsers.fact("t1")).not.toHaveProperty("httpLocked");
+    home.effective = { ...NO_POLICY, disableBrowserHttpOverride: true };
+    // Read off the open browser, with no new open that would ask the home on its own.
     await there.computer.answer("inf:task-browser:policy", [{ disabled: false }]);
     await flush();
-    expect(await there.go("https://example.com/billing")).toContain("Your organization");
+    expect(there.computer.browsers.fact("t1")).toMatchObject({ state: "open", httpLocked: true });
   });
 });
