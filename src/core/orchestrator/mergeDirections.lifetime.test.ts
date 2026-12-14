@@ -153,7 +153,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       h.tasks.timeline(task.id).find((e) => e.data?.mergeDecision === row && e.kind === "note");
     expect(activity(receipt?.row)?.text).toContain(head.slice(0, 12));
     expect(activity(receipt?.row)?.text).toContain("d:d-meter");
-    expect(owner.current(record())?.row).toBe(receipt?.row);
+    expect(owner.current(record())).toEqual(receipt);
     // The batch can retry this exact approval after excluding it. A tell to rebuild is not a new head.
     const competing = "fix/resumed-reading";
     git("switch", "-c", competing, "main");
@@ -201,7 +201,7 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
         rebuild: { head: result.head },
       },
     ]);
-    expect(owner.current(record(), undefined, head)?.row).toBe(receipt!.row);
+    expect(owner.current(record(), undefined, head)).toEqual(receipt);
     applicable = [];
     expect(owner.current(record())).toBeUndefined();
     const none = await owner.offer(record(), undefined, card);
@@ -229,15 +229,18 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
       body: "<p>Shows the initial reading.</p>",
     });
     expect(again?.choice).toBe("merge:d:d-meter");
+    const beforeRepeat = states.length;
+    expect((await owner.offer(record(), undefined, card))?.row).toBe(again!.row);
+    expect(states).toHaveLength(beforeRepeat);
     delayed = true;
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const pending = owner.offer(record(), undefined, {
       title: "Meter reading",
-      body: "<p>Shows the initial reading.</p>",
+      body: "<p>Also changes the displayed units.</p>",
     });
     await called.promise;
     await vi.advanceTimersByTimeAsync(19_999);
-    expect(owner.current(record())).toBeUndefined();
+    expect(owner.current(record())).toBe("checking");
     await vi.advanceTimersByTimeAsync(1);
     const expired = await pending;
     expect(expired).toMatchObject({ choice: "unsure", head });

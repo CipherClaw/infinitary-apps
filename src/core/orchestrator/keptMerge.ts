@@ -190,12 +190,15 @@ export class KeptMerge {
     // An approval the app kept from the merge card passes the one merge gate
     // again on every run (INF-2744): autonomy turned off, a crewmate's
     // asks-first or a hold ends it, and the merge is the captain's.
+    const reading = offerHead(authorization)
+      ? this.host.mergeDecision?.(record, authorization.review?.id, authorization.approvedHead)
+      : undefined;
+    if (reading === "checking") return true;
     if (
       authorization.issuer === "direction" &&
       (!authorization.direction ||
         authorization.approvedHead !== candidateHead(authorization) ||
-        this.host.mergeDecision?.(record, authorization.review?.id, authorization.approvedHead)
-          ?.row !== authorization.direction.row)
+        reading?.row !== authorization.direction.row)
     ) {
       this.approvals.endAuthorization(
         taskId,

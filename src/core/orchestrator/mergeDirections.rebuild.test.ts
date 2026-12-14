@@ -8,6 +8,8 @@ import {
   PARSER,
   REPO,
 } from "../../../tests/helpers/ownBatchesHome";
+import { HEAD, settleWorld, standingApproval, TASK } from "../../../tests/helpers/settleHarness";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { BatchesOptions } from "../batches/batches";
 import { renderWake } from "./wakes";
 
@@ -93,4 +95,43 @@ it("enqueues fresh-offer guidance for a rebuild and a sent-back project decision
     expect(words).toContain("new merge offer");
     expect(words).not.toContain("impact none");
   }
+});
+
+// The captain's re-offer choice keeps an approval waiting without spending it while the revised card is read.
+it("keeps a direction approval during the recheck and invalidates it once its grant is gone", async () => {
+  const direction = {
+    id: "d-meter",
+    revision: 1,
+    words: "Merge meter-only changes",
+    head: HEAD,
+    row: 2,
+    cardId: "card-done",
+  };
+  let checking = true;
+  const world = settleWorld({ mergeDecision: () => (checking ? "checking" : undefined) });
+  seedDelivery(world.tasks, TASK, {
+    mergeAuthorization: standingApproval({ issuer: "direction", direction }),
+  });
+  await world.kept.runMergeAuthorization(TASK);
+  expect(world.tasks.get(TASK)?.delivery?.mergeAuthorization?.status).toBe("standing");
+  checking = false;
+  await world.kept.runMergeAuthorization(TASK);
+  expect(world.tasks.get(TASK)?.delivery?.mergeAuthorization?.status).toBe("invalidated");
+  expect(world.log.filter((line) => line.startsWith("merge:"))).toEqual([]);
+});
+
+it("retains the green batch during a recheck and sends only after its answer", async () => {
+  let checking = false;
+  const at = home(undefined, { mergeDecision: () => (checking ? "checking" : undefined) });
+  at.approve(PARSER, approvalOf(PARSER, { issuer: "autonomy", questionHead: PARSER.head }));
+  await at.pass();
+  const head = at.record().open!.head;
+  checking = true;
+  at.forge.report([{ name: "integration", state: "success" }], "clean");
+  await at.pass();
+  expect(at.record().open?.head).toBe(head);
+  expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toEqual([]);
+  checking = false;
+  await at.pass();
+  expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
 });

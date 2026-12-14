@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import type { ChangeFileStat } from "@shared/changeFileStat";
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import type { KnowledgeDirectionRow } from "@shared/knowledge";
@@ -112,7 +112,6 @@ export async function readMergeQuestion(
   signal: AbortSignal,
 ) {
   const state = mergeState(input);
-  const fingerprint = createHash("sha256").update(JSON.stringify(input)).digest("hex");
   const answer = (
     await models.decide(
       { purpose: "merge", taskId, use: "merge" },
@@ -123,7 +122,6 @@ export async function readMergeQuestion(
   ).merge;
   return {
     choice: mergeChoice(answer, input.directions),
-    fingerprint,
     version: answer?.version ?? MERGE_QUESTION_VERSION,
     model: answer?.source,
   };

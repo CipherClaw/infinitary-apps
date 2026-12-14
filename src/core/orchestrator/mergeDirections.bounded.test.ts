@@ -31,7 +31,9 @@ it("checks both project modes across answer, provenance, exact version, card ask
     },
   };
   const bool = [false, true];
-  for (const project of bool)
+  for (const [project, checking] of bool.flatMap((project) =>
+    bool.map((checking) => [project, checking] as const),
+  ))
     for (const heard of bool)
       for (const captain of bool)
         for (const same of bool)
@@ -74,7 +76,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     cards: h.supervisor.cards,
                     taskDelivery: () => "direct-pr" as const,
                     taskAutonomy: () => project,
-                    mergeDecision: () => row,
+                    mergeDecision: () => (checking ? ("checking" as const) : row),
                   };
                   const record = withdrawn ? held : task;
                   const passes = !mergeGate(
@@ -90,6 +92,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     },
                   );
                   const expected =
+                    !checking &&
                     !withdrawn &&
                     !asks &&
                     !(same && answer === "ask:d:d-meter") &&
@@ -102,7 +105,17 @@ it("checks both project modes across answer, provenance, exact version, card ask
                         answer === "merge:d:d-meter");
                   expect(
                     passes,
-                    JSON.stringify({ project, heard, captain, same, asks, withdrawn, answer, pin }),
+                    JSON.stringify({
+                      checking,
+                      project,
+                      heard,
+                      captain,
+                      same,
+                      asks,
+                      withdrawn,
+                      answer,
+                      pin,
+                    }),
                   ).toBe(expected);
                 }
 });

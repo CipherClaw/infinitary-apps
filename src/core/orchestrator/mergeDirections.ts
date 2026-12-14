@@ -71,7 +71,7 @@ export class SupersededMergeOffer extends Error {}
 
 /** Only the ledger, at this target and with its current facts, can attest to the decision. */
 export class MergeDirections {
-  private readonly pending = new Map<string, symbol>();
+  private readonly pending = new Map<string, { head: string }>();
   constructor(
     private readonly host: Host,
     private readonly input: MergeDecisionInputs,
@@ -115,11 +115,11 @@ export class MergeDirections {
     return sha([facts, project?.origin, record.shape?.into ?? project?.workingBranch]);
   }
 
-  current(record: TaskRecord, review?: string, at?: string): MergeReceipt | undefined {
+  current(record: TaskRecord, review?: string, at?: string): MergeReceipt | "checking" | undefined {
     const t = target(record, review);
     if (!t || (at && t.head !== at) || !this.enabled()) return undefined;
     // A second offer can describe different work at the same head. Its predecessor cannot dispatch while the new question is open.
-    if (this.pending.has(`${record.id}:${t.key}`)) return undefined;
+    if (this.pending.get(`${record.id}:${t.key}`)?.head === t.head) return "checking";
     const receipt = this.input.ledger.merge(record.id, t.key);
     if (!receipt || receipt.head !== t.head) return undefined;
     let facts: ReturnType<MergeDirections["facts"]>;
@@ -152,14 +152,22 @@ export class MergeDirections {
     const contextSha = this.context(record, t.repo, facts);
     const mark = this.input.models.switchMark();
     const offeredCard = { title: card.title, text: cardWords(card.body) };
-    const token = Symbol(),
+    const token = { head: t.head },
       key = `${record.id}:${t.key}`;
+    const previous = this.input.ledger.merge(record.id, t.key);
     this.pending.set(key, token);
     const controller = new AbortController();
+    const reusable = (stateSha: string) =>
+      previous?.head === t.head &&
+      previous.version === MERGE_QUESTION_VERSION &&
+      previous.contextSha === contextSha &&
+      previous.stateSha === stateSha
+        ? previous
+        : undefined;
+    let stateSha = sha([t.head, contextSha, offeredCard]);
     const fallback = {
       choice: "unsure" as const,
       version: MERGE_QUESTION_VERSION,
-      fingerprint: sha([t.head, contextSha, offeredCard]),
       model: undefined,
     };
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -181,11 +189,12 @@ export class MergeDirections {
           .copiesOf?.(record.deviceId ?? null)
           .fileStats(record.id, t.head, branch, batchBases);
         if (!files || controller.signal.aborted) return fallback;
-        return readMergeQuestion(
-          this.input.models,
-          record.id,
-          { ...facts, card: offeredCard, files },
-          controller.signal,
+        const input = { ...facts, card: offeredCard, files };
+        // Compare the actual question inputs, never the random fence around the card.
+        stateSha = sha(input);
+        return (
+          reusable(stateSha) ??
+          readMergeQuestion(this.input.models, record.id, input, controller.signal)
         );
       };
       const result = await Promise.race([
@@ -214,6 +223,8 @@ export class MergeDirections {
         throw new SupersededMergeOffer(
           "The facts for this merge changed while its card was being checked. Show the current offer instead.",
         );
+      const cached = reusable(stateSha);
+      if (cached) return cached;
       const direction = facts.directions.find(
         (d) => result.choice === `merge:d:${d.id}` || result.choice === `ask:d:${d.id}`,
       );
@@ -224,7 +235,7 @@ export class MergeDirections {
         {
           head: t.head,
           version: result.version,
-          stateSha: result.fingerprint,
+          stateSha,
           contextSha,
           choice: result.choice,
           ...(direction
@@ -237,7 +248,7 @@ export class MergeDirections {
               }
             : {}),
         },
-        result.model,
+        "model" in result ? result.model : undefined,
       );
       const line = said("mergeDirectionAtVersion", {
         head: t.head.slice(0, 12),

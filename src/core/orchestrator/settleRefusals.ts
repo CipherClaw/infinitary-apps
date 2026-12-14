@@ -210,6 +210,15 @@ export function mergeGate(
     scope ? scope.review : currentReview(record),
     scope?.head,
   );
+  if (read === "checking")
+    return {
+      refused: "autonomy-off",
+      task: { id: record.id, key: record.key || record.id, title: record.title },
+      tasks: [],
+      ways: [],
+      // i18n-exempt: a merge-tool refusal, served to the caller
+      text: "The current merge offer is being checked. Wait for its decision before merging.",
+    };
   const at =
     scope?.head ??
     (scope?.review

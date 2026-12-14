@@ -119,11 +119,8 @@ export function startHomeChangeDelivery({
       comments: changeDelivery.comments,
       settling: later.supervisor().settling,
     }),
-    directionStands: (record, approval, head) =>
-      !!approval.direction &&
-      approval.direction.head === head &&
-      later.supervisor().mergeDirections?.current(record, approval.review?.id, head)?.row ===
-        approval.direction.row,
+    mergeDecision: (record, review, head) =>
+      later.supervisor().mergeDirections?.current(record, review, head),
     firstmate: () => later.firstmate(),
     note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     // The Batches panel reads the project again (docs/forge.md, "The Batches panel").

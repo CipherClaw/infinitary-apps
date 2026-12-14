@@ -594,12 +594,16 @@ export class KeptApproval {
     if (!offer || !offerId || !record.repoId || !record.branch) return undefined;
     const { baseline } = offer;
     if (declared.questionHead && declared.questionHead !== baseline.headSha) return undefined;
+    const reading =
+      declared.issuer === "direction"
+        ? this.host.mergeDecision?.(record, reviewId, baseline.headSha)
+        : undefined;
     if (
       declared.issuer === "direction" &&
       (!declared.direction ||
         declared.direction.head !== baseline.headSha ||
-        this.host.mergeDecision?.(record, reviewId, baseline.headSha)?.row !==
-          declared.direction.row)
+        reading === "checking" ||
+        reading?.row !== declared.direction.row)
     )
       return undefined;
     const stackBase =
@@ -950,14 +954,21 @@ export class KeptApproval {
         if (now?.id !== authorization.id || now.generation !== authorization.generation) {
           return `${approvalOwner(authorization.issuer)} merge approval ended`;
         }
-        if (now.questionHead && now.questionHead !== dispatchHead)
+        const reading =
+          now.questionHead || now.direction
+            ? this.host.mergeDecision?.(record, now.review?.id, dispatchHead)
+            : undefined;
+        if (
+          reading === "checking" ||
+          reading?.choice.startsWith("ask:") ||
+          (now.questionHead && now.questionHead !== dispatchHead)
+        )
           return englishOf(said("mergeDirectionStale"));
         if (
           now.issuer === "direction" &&
           (!now.direction ||
             now.direction.head !== dispatchHead ||
-            this.host.mergeDecision?.(record, now.review?.id, dispatchHead)?.row !==
-              now.direction.row)
+            reading?.row !== now.direction.row)
         )
           return englishOf(said("mergeDirectionStale"));
         const identity = this.authorizationIdentity(record, now);
