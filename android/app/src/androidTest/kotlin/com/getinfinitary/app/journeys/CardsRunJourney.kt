@@ -21,7 +21,8 @@ import org.junit.runner.RunWith
  * question; after each step every row shows, and the computer's draft holds, exactly that row's own pick; the second
  * row's pick stays on it once the first row has left; the last row's pick clears once its own card changed; and Send my
  * picks answers each remaining row's own card with its pick, which its task keeps as the captain's words and its
- * crewmate is told.
+ * crewmate is told. The journey presses only the body's choices, so no field takes focus and no keyboard opens, the
+ * first row's leave included, which draws the body again while it holds the focus the presses gave it (INF-13233).
  */
 @RunWith(AndroidJUnit4::class)
 class CardsRunJourney : Journey() {
@@ -50,11 +51,14 @@ class CardsRunJourney : Journey() {
         choose(ask, row = 2)
         picks(listOf(null, keep, ask), "501.crew_502.keep_503.ask")
         picture("run-card-picked")
+        keyboardDown("after the presses on two rows")
 
         home("run-card-leave")
         if (!waitUntil(15_000) { !drawn(questions[0]) }) fail("The first row is still drawn after its task closed\n${tree()}")
+        keyboardDown("as the first row left")
         picks(listOf(keep, ask), "502.keep_503.ask")
         picture("run-card-after-a-row-left")
+        keyboardDown("once the card settled after the first row left")
 
         home("run-card-revise")
         if (!waitUntil(15_000) { drawn(revised) }) fail("The last row never drew its card's new words\n${tree()}")
@@ -132,6 +136,14 @@ class CardsRunJourney : Journey() {
     }
 
     private fun drawn(words: String) = CardNodes.read(instrumentation).any { it.label == words }
+
+    /** No field holds focus and no keyboard shows `moment`, since the journey pressed no field. */
+    private fun keyboardDown(moment: String) {
+        CardNodes.focusedField(instrumentation)?.let { field ->
+            fail("The field ${field.id.ifEmpty { field.className }} took focus $moment with no field pressed\n${tree()}")
+        }
+        CardNodes.keyboard(instrumentation)?.let { fail("A keyboard opened $moment with no field pressed, at ${it.toShortString()}\n${tree()}") }
+    }
 
     private fun reveal(where: () -> Rect?): Rect? = CardNodes.reveal(device, where)
 
