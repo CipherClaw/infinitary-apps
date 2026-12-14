@@ -794,7 +794,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     failedUpdate: () => readWentBack(dataDir),
     systemPackage: updates.systemPackage,
     packageKind,
-    canKeepCopy,
+    canKeepCopy: updates.helloCanKeepCopy,
     updatesItself: updates.updatesItself,
     keepsOwnCopy: updates.keepsOwnCopy,
     // A home that reaches this computer through its own SSH connection is

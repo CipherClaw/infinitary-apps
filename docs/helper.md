@@ -461,7 +461,9 @@ Otherwise:
    Since launchd answers the bootout before the run it ends has exited, and refuses a bootstrap of that label until it has (`Bootstrap failed: 5: Input/output error`), a refused bootstrap is asked again once `launchctl print` no longer finds the label, asking every half second for at most 30 seconds (`reloadAgentCommand`, `src/core/helper/serviceLifecycle.ts`).
    Should that not happen, the agent starts the copy from the next login; every later update replaces the kept copy, and the installed app is left as it is.
    A home that sends an app the agent's label is not for changes nothing, and the order is refused.
-   A joined Linux package worker that passes `unshare -Ur true`, has FUSE 2 and has a running systemd user service with `systemd-run` also keeps its first copy from its home (`keepPackageCopy`).
+   A joined Linux package worker with a running systemd user service and `systemd-run` also keeps its first copy from its home (`keepPackageCopy`), where a transient unit of the user's systemd passes `unshare -Ur true` and finds FUSE 2 (`canKeepPackageCopy`).
+   The check runs as such a unit because the kept copy's unit does: the package's own process, and every program it starts, carries the package's AppArmor profile, which lets it make a user namespace that Ubuntu 24.04 and later refuse to a unit of the user's systemd (`docs/linux-packages.md`, "The sandbox").
+   Each answer goes to the folder's `work.log` with what decided it; a hello reuses an answer for up to an hour, since a hello goes before every dial, and the home's own check before it sends the copy and an update order ask again.
    It sets aside its unit and `installed.json` and keeps the AppImage in `app/`.
    It arms a transient user watcher before it rewrites the unit; the unit checks the sandbox again before running the AppImage, and systemd reads the new unit without stopping the current run.
    The switch reserves the trial’s claim until systemd has read the unit, so the watcher cannot restore while the installer still writes.
