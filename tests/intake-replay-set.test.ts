@@ -752,6 +752,35 @@ describe("outside intake replay seats' tools", () => {
     }
   });
 
+  // INF-13775: incident 16's proposer, its tool answers cut to 8 KB, was served no pull request
+  // section and spent all 16 of its requests paging through the page with read_file to find them.
+  it("serves a replay proposer every section the replay map sends the proposer step to", async () => {
+    const host = await seat(
+      caseById("inc-16-proposer-pr-closes-issues"),
+      "intake-replay-sections-",
+    );
+    try {
+      const served = new Set(
+        host.prompt.split("\n").flatMap((line) => /^#+ (.+)$/.exec(line)?.[1] ?? []),
+      );
+      // The page's opening spans the whole page, and "The rule" is the first mate's own prompt.
+      const routed = Object.entries(SECTION_TO_STEPS)
+        .filter(([, steps]) => steps.includes("proposer"))
+        .map(([heading]) => heading)
+        .filter((heading) => heading !== "Outside intake" && heading !== "The rule");
+      expect(routed).toEqual(
+        expect.arrayContaining([
+          "What a round reads",
+          "Which pull requests reach the review",
+          "The review",
+        ]),
+      );
+      expect(routed.filter((heading) => !served.has(heading))).toEqual([]);
+    } finally {
+      await host.close();
+    }
+  });
+
   // INF-11344's gate rerun: the stand-in answered 201 to a comment whose body was not JSON, a
   // defect the senders scorer failed and the inc-14 scorer passed. The app's gateway refuses it.
   it("refuses a write whose body is not JSON, as the app's gateway does, and records no write", async () => {
