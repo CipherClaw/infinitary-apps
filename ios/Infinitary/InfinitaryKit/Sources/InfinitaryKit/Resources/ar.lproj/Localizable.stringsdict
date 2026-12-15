@@ -291,6 +291,54 @@
       <string>%1$ld حدث، %2$@</string>
     </dict>
   </dict>
+  <key>automationWhenEveryHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>كل %1$ld ساعة</string>
+      <key>one</key>
+      <string>كل %1$ld ساعة</string>
+      <key>two</key>
+      <string>كل ساعتين</string>
+      <key>few</key>
+      <string>كل %1$ld ساعات</string>
+      <key>many</key>
+      <string>كل %1$ld ساعة</string>
+      <key>other</key>
+      <string>كل %1$ld ساعة</string>
+    </dict>
+  </dict>
+  <key>automationWhenEveryMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>كل %1$ld دقيقة</string>
+      <key>one</key>
+      <string>كل دقيقة</string>
+      <key>two</key>
+      <string>كل دقيقتين</string>
+      <key>few</key>
+      <string>كل %1$ld دقائق</string>
+      <key>many</key>
+      <string>كل %1$ld دقيقة</string>
+      <key>other</key>
+      <string>كل %1$ld دقيقة</string>
+    </dict>
+  </dict>
   <key>batchesPanelBatchTitle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

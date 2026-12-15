@@ -171,6 +171,34 @@
       <string>이벤트 %1$ld개, %2$@</string>
     </dict>
   </dict>
+  <key>automationWhenEveryHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld시간마다</string>
+    </dict>
+  </dict>
+  <key>automationWhenEveryMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld분마다</string>
+    </dict>
+  </dict>
   <key>batchesPanelBatchTitle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
