@@ -1,17 +1,8 @@
 package com.getinfinitary.app
 
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
 import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneGlanceSlots
 import java.io.File
-import java.security.KeyStore
-import java.security.UnrecoverableKeyException
-import javax.crypto.AEADBadTagException
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
 
 /**
  * The home screen widget's record (docs/android.md, "The home screen widget"): the app's slot and the push slot, each
@@ -70,47 +61,5 @@ class PhoneGlanceStore(private val folder: File, private val seal: Seal = Keysto
         const val ALIAS = "infinitary-glance"
         /** One lock for every store in the process: the app's writes and the widget's reads hold separate stores. */
         private val lock = Any()
-    }
-}
-
-/** AES-256-GCM under the Android Keystore key `alias`, made on the first seal; Keystore picks each 12-byte nonce. */
-class KeystoreSeal(private val alias: String) : PhoneGlanceStore.Seal {
-    override fun seal(plain: ByteArray): ByteArray {
-        val cipher = Cipher.getInstance(CIPHER).apply { init(Cipher.ENCRYPT_MODE, key()) }
-        return cipher.iv + cipher.doFinal(plain)
-    }
-
-    override fun open(sealed: ByteArray): ByteArray? {
-        val key = existingKey() ?: return null
-        if (sealed.size <= NONCE) return null
-        return try {
-            Cipher.getInstance(CIPHER).run {
-                init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, sealed, 0, NONCE))
-                doFinal(sealed, NONCE, sealed.size - NONCE)
-            }
-        } catch (_: AEADBadTagException) { null }
-    }
-
-    private fun store(): KeyStore = KeyStore.getInstance(KeystoreKey.STORE).apply { load(null) }
-
-    private fun existingKey(): SecretKey? = try {
-        (store().getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.secretKey
-    } catch (_: UnrecoverableKeyException) { null }
-
-    private fun key(): SecretKey = existingKey() ?: KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KeystoreKey.STORE).run {
-        init(
-            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .build(),
-        )
-        generateKey()
-    }
-
-    private companion object {
-        const val CIPHER = "AES/GCM/NoPadding"
-        const val NONCE = 12
-        const val TAG_BITS = 128
     }
 }
