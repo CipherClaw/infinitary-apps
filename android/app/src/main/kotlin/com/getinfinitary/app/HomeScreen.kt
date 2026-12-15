@@ -195,6 +195,8 @@ fun HomeStage(
      * above the keyboard holds no more than a three-line reply.
      */
     snug: Boolean = false,
+    /** Puts a greeting starter's words in the message box; without it the empty stage never greets. */
+    greetingDraft: ((String) -> Unit)? = null,
     inView: (PhoneCard?) -> Unit = {},
 ) {
     val view = LocalView.current
@@ -204,7 +206,12 @@ fun HomeStage(
         }
     }
     // An empty stage is the crew's: the scene draws under the whole window and this frame lines it up (`CrewStage`).
-    if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask) else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
+    val firstRun by session.firstRun.collectAsState()
+    val lastTurn by session.lastTurn.collectAsState()
+    // The iPhone's `showsStageGreeting`: once setup is done and before the first mate's first turn.
+    val greets = greetingDraft != null && firstRun?.showsStageGreeting == true && lastTurn == null
+    if (stage.isEmpty() && greets) StageGreeting(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask, greetingDraft!!)
+    else if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask) else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
 }
 
 /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */

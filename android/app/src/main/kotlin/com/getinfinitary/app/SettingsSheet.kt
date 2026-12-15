@@ -104,7 +104,7 @@ fun SettingsSheet(
             when {
                 opening == "appearance" && appearance != null -> SettingsPage.Appearance
                 opening == "integrations" && googleState?.read == true -> SettingsPage.Integrations
-                opening == "devices" && approves -> SettingsPage.Devices
+                opening == "devices" -> SettingsPage.Devices
                 else -> SettingsPage.List
             },
         )
@@ -161,12 +161,11 @@ fun SettingsSheet(
                                 PhoneIcons.plug, "settings-integrations",
                             ) { page = SettingsPage.Integrations }
                         }
-                        if (approves) {
-                            SettingsRow(
-                                PhoneMessages.`phoneSettingsDevices`(), PhoneMessages.`phoneSettingsSecretsApprovals`(),
-                                PhoneIcons.phone, "settings-devices",
-                            ) { page = SettingsPage.Devices }
-                        }
+                        // Devices is always listed, as on the iPhone: its page says what this phone may do.
+                        SettingsRow(
+                            PhoneMessages.`phoneSettingsDevices`(), PhoneMessages.`phoneSettingsThisPhone`(),
+                            PhoneIcons.phone, "settings-devices",
+                        ) { page = SettingsPage.Devices }
                     }
                     val pushes = home.pushes
                     if (pushes != null && !session.isSample) Group { CardAlertsSettings(pushes, session) }
@@ -200,7 +199,10 @@ fun SettingsSheet(
                 SettingsPage.Devices -> {
                     Heading(PhoneMessages.`phoneSettingsDevices`())
                     Text(PhoneMessages.`phoneSettingsThisPhone`(), style = PhoneFonts.headline, color = palette.text)
-                    if (secrets != null) ApprovalsSection(session, secrets)
+                    val changesOff by session.changesOff.collectAsState()
+                    Text(PhoneSession.capability(reach, changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+                    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
+                    if (secrets != null && approves) ApprovalsSection(session, secrets)
                 }
                 SettingsPage.Appearance -> if (appearance != null) {
                     Heading(PhoneMessages.`phoneSettingsAppearance`())

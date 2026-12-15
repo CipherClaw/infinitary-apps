@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -275,7 +274,7 @@ fun PhoneWorkspace(
     val homeStage = past?.let(::listOf) ?: stage
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->
-        draft.text.setTextAndPlaceCursorAtEnd(if (draft.text.text.isEmpty()) words else "$words ${draft.text.text}")
+        draft.put(words)
         record = null
         sceneRecord = null
         tab = PhoneTab.Home
@@ -520,7 +519,17 @@ fun PhoneWorkspace(
         // place has its back chevron in that band, so the pill waits for the record to close, as the iPhone's record sheet
         // covers its pill; the notice stays until then.
         val newCard = arrival
-        if (notice == null && newCard != null && shown != PhoneTab.Home && !recordOver(shown)) {
+        // A reply's notice also shows on Home, unless the stage already shows its card, and leaves on its own after five
+        // seconds unless TalkBack is reading, as on the iPhone; a new card's waits until it is read or swiped.
+        val context = LocalContext.current
+        LaunchedEffect(newCard) {
+            val reply = newCard?.takeIf { it.reply } ?: return@LaunchedEffect
+            if (context.getSystemService(android.view.accessibility.AccessibilityManager::class.java)?.isTouchExplorationEnabled == true) return@LaunchedEffect
+            delay(5_000)
+            session.dismissNotice(reply)
+        }
+        val noticeHere = if (shown == PhoneTab.Home) newCard?.reply == true && homeCard != newCard.cardId else !recordOver(shown)
+        if (notice == null && newCard != null && noticeHere) {
             NewCardNotice(
                 newCard, haze, frosted,
                 open = { focus.letThrough(newCard.cardId); session.show(newCard.cardId); session.dismissNotice(newCard) },
@@ -547,7 +556,8 @@ fun PhoneWorkspace(
 }
 
 /**
- * The iPhone's notice pill: a card that arrived while Tasks or Activity is shown, named by its title. A tap opens it on
+ * The iPhone's notice pill: a card that arrived while Tasks or Activity is shown, or a reply back on any tab, named by
+ * its title under its kind. A tap opens it on
  * Home, letting it through the project focus; a swipe up or to the side dismisses it.
  */
 @Composable
@@ -576,7 +586,7 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
         horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(PhoneMessages.`phoneNoticeNewCard`().uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
+        Text((if (notice.reply) PhoneMessages.`phoneNoticeReply`() else PhoneMessages.`phoneNoticeNewCard`()).uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
         Text(notice.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -625,7 +635,8 @@ private fun HomeColumn(
         Column(modifier.fillMaxHeight().imePadding()) {
             // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
             // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
-            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { card ->
+            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide,
+                greetingDraft = { words -> draft.put(words) }) { card ->
                 inView = card
                 onCardInView(card?.takeIf { it.panelEntryId == null }?.id)
             }

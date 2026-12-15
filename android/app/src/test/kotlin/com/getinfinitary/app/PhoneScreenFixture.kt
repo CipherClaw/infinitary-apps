@@ -66,6 +66,7 @@ abstract class PhoneScreenFixture {
         restoration: StateRestorationTester? = null,
         measures: (() -> Boolean)? = null,
         windows: () -> Int = { 0 },
+        access: String = "full",
     ): PhoneSession {
         val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
@@ -81,7 +82,7 @@ abstract class PhoneScreenFixture {
         if (restoration == null) compose.setContent(content) else restoration.setContent(content)
         session.start()
         until { computer.sent.isNotEmpty() }
-        computer.welcome(seq = 0, catchUp = "reload", changes = changes)
+        computer.welcome(seq = 0, catchUp = "reload", access = access, changes = changes)
         // The stand-in answers each first read as it arrives; the reach waits on all of them.
         until { computer.answer(cards); session.reach.value == PhoneReach.InReach }
         return session
