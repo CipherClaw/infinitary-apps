@@ -462,7 +462,10 @@ describe("the shell stand-in's files", () => {
   const CARD = `<p>It's $5 a month, "quoted", and \\ stays.</p>\n<pre>EOFs && a > b</pre>`;
   const write = (path: string, text: string) => `cat > ${path} <<'EOF'\n${text}\nEOF`;
 
-  async function inArm(arm: ToolArm, work: (run: (line: string) => Promise<ToolOutput>) => Promise<void>) {
+  async function inArm(
+    arm: ToolArm,
+    work: (run: (line: string) => Promise<ToolOutput>) => Promise<void>,
+  ) {
     const host = await hostIn(arm);
     try {
       const shell = host.spec.tools.find((tool) => tool.name === SHELL_STAND_IN)!;
