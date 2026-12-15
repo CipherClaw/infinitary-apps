@@ -3,7 +3,9 @@ package com.getinfinitary.app.pictures
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.FrameLayout
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -19,6 +21,7 @@ import com.getinfinitary.kit.PhoneBoard
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneJson
+import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSampleHome
 import com.getinfinitary.kit.PhoneWords
 import com.getinfinitary.kit.get
@@ -27,6 +30,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
@@ -84,6 +88,17 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
         val picture = ImageIO.read(file)
         assertEquals(size.width * PICTURE_DENSITY, picture.width)
         assertEquals(size.height * PICTURE_DENSITY, picture.height)
+
+        // The drawing holds the words its record gives this state: an empty or wrong layout leaves them out.
+        val words = texts(cell)
+        val expected = state.words(size)
+        assertTrue("The $size $state widget draws \"$expected\": $words", expected in words)
+    }
+
+    private fun texts(view: View): List<String> = when (view) {
+        is TextView -> listOf(view.text.toString())
+        is ViewGroup -> (0 until view.childCount).flatMap { texts(view.getChildAt(it)) }
+        else -> emptyList()
     }
 
     /** The widget drawn from one record at one moment. */
@@ -115,6 +130,18 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
         Join("join"),
         /** The widget picker's preview, from the sample. */
         Preview("preview");
+
+        /**
+         * The words this state's record puts on `size`: the first waiting card's title, the first working task's title
+         * beside the resting first mate (the small size says nothing waits instead), the join line, and the sample's first
+         * card in the preview.
+         */
+        fun words(size: WidgetSize): String = when (this) {
+            Waiting -> glance()!!.cards.first().title
+            Resting -> if (size == WidgetSize.Small) PhoneMessages.`cardOverlayNothing`() else glance()!!.tasks.first().title
+            Join -> PhoneMessages.`phoneWidgetJoin`()
+            Preview -> PhoneSampleHome().glance().cards.first().title
+        }
 
         fun glance(): PhoneGlance? {
             val home = PhoneJson.parse(File(System.getProperty("infinitary.iosFixtures"), "PhoneProjectFocus.generated.json").readText())
