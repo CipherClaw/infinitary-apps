@@ -57,8 +57,10 @@ import {
   expectBuildRowNotice,
   expectBuildRowShown,
   firstmateTurnWith,
+  READER_MARKS,
   READER_RUNTIMES,
   readerMarked,
+  savedReport,
 } from "./readerJourney";
 import { readSavedData } from "./savedData";
 import { continueChange } from "./scenarios/continueChange";
@@ -332,8 +334,10 @@ for (const runtime of READER_RUNTIMES) {
     expect(firstReport).toContain("Nothing was read");
     expect(firstReport).toContain("Not filed: kept as row");
     // Its report is kept between reader-data marks, and reaches the first
-    // mate's own turn that way, its ask of the first mate marked too.
-    expect(firstReport).toMatch(/\[\[reader-data fence=[0-9a-f]{16} /);
+    // mate's own turn that way, its ask of the first mate marked too; the
+    // record shows the person its words alone.
+    expect(savedReport(launched.userDataDir, id)).toMatch(/\[\[reader-data fence=[0-9a-f]{16} /);
+    expect(firstReport).not.toMatch(READER_MARKS);
     const firstmateRead = (words: string) =>
       (launched.mockProvider?.requestBodies() ?? []).some(
         (raw) => raw.includes("spawn_crewmate") && readerMarked(words).test(raw),

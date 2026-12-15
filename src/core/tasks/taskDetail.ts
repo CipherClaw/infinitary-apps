@@ -13,6 +13,7 @@ import { planOf } from "@shared/taskPlan";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { isUnstartedWork, type TaskDetail, type TaskEventView } from "@shared/tasks";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
+import { withoutReaderMarksIn } from "../orchestrator/readerData";
 import { sameFilesOf } from "../orchestrator/reviewCarry";
 import { askReceipt } from "../storage/askStore";
 import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
@@ -199,7 +200,8 @@ export function taskDetailOf(
   // Every pull request on the task, from the changes its record keeps,
   // listed only on the record's read (INF-2490).
   const pullRequests = taskPullRequestsOf(tasks.changesFor(id), finishingChange(options, record));
-  return {
+  // The record keeps a reader's words marked for the agents that read it; the person reads them bare.
+  return withoutReaderMarksIn({
     ...view,
     ...(view.delivery && pullRequests.length > 0
       ? { delivery: { ...view.delivery, pullRequests } }
@@ -275,7 +277,7 @@ export function taskDetailOf(
     ...(isUnstartedWork(record) ? { dropEffects: tasks.dropEffects(id) } : {}),
     ...(browser ? { browser } : {}),
     ...(options.browserDisabled?.(id) ? { browserDisabled: true as const } : {}),
-  };
+  });
 }
 
 /**
