@@ -7,6 +7,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -57,6 +60,8 @@ import com.getinfinitary.kit.PhoneGlanceLink
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSampleHome
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import android.icu.text.NumberFormat
 import kotlin.math.cos
@@ -74,8 +79,15 @@ class InfinitaryWidget : GlanceAppWidget() {
     override val previewSizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, LARGE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val glance = withContext(Dispatchers.IO) { PhoneGlanceStore(context.noBackupFilesDir).shown() }
-        provideContent { GlanceContent(glance, System.currentTimeMillis().toDouble()) }
+        val store = PhoneGlanceStore(context.noBackupFilesDir)
+        val first = withContext(Dispatchers.IO) { store.shown() }
+        provideContent {
+            // Glance keeps a session open for a while and `updateAll` only recomposes it, never calling provideGlance
+            // again, so the record is read again inside the composition each time the app writes it.
+            val writes by written.collectAsState()
+            val glance by produceState(first, writes) { value = withContext(Dispatchers.IO) { store.shown() } }
+            GlanceContent(glance, System.currentTimeMillis().toDouble())
+        }
     }
 
     /** The widget picker's preview, from the sample's made-up work, so it shows no title of the person's own. */
@@ -89,8 +101,14 @@ class InfinitaryWidget : GlanceAppWidget() {
         val MEDIUM = DpSize(250.dp, 110.dp)
         val LARGE = DpSize(250.dp, 250.dp)
 
+        /** Counts the app's writes, which an open session reads the record again on. */
+        private val written = MutableStateFlow(0)
+
         /** Draws every placed widget again from the record; the app calls it after each write. */
-        suspend fun redraw(context: Context) = InfinitaryWidget().updateAll(context)
+        suspend fun redraw(context: Context) {
+            written.update { it + 1 }
+            InfinitaryWidget().updateAll(context)
+        }
 
         /**
          * Hands the widget picker its preview on Android 15 and later, once per install of a version: Android limits how
@@ -145,8 +163,11 @@ class GlanceColors(colors: PhoneGlance.Colors?) {
     }
 }
 
-/** The record read for drawing: its counts, rows and links, and the time its facts were true. */
-private class GlanceFacts(val glance: PhoneGlance, val computer: PhoneGlance.Computer, now: Double) {
+/**
+ * The record read for drawing: its counts, rows and links, and the time its facts were true. `roomy` is false at Android's
+ * largest text sizes, where each size draws fewer rows and lines so every word it draws stays whole and the time stays.
+ */
+private class GlanceFacts(val glance: PhoneGlance, val computer: PhoneGlance.Computer, now: Double, val roomy: Boolean) {
     val time: String = PhoneFormats.since(glance.at, now)
     /** The large widget's corner: the computer's name and the time. */
     val place: String = if (computer.name.isEmpty()) time else "${computer.name} · $time"
@@ -177,6 +198,7 @@ private object GlanceType {
 fun GlanceContent(glance: PhoneGlance?, now: Double) {
     val colors = GlanceColors(glance?.colors)
     val size = LocalSize.current
+    val roomy = LocalContext.current.resources.configuration.fontScale < CROWDED_TEXT
     val computer = glance?.computer
     Box(
         GlanceModifier.fillMaxSize().appWidgetBackground().cornerRadius(20.dp).background(colors.background).padding(14.dp),
@@ -184,30 +206,34 @@ fun GlanceContent(glance: PhoneGlance?, now: Double) {
         when {
             glance == null || computer == null -> GlanceJoin(colors, large = size.height >= InfinitaryWidget.LARGE.height)
             size.width >= InfinitaryWidget.LARGE.width && size.height >= InfinitaryWidget.LARGE.height ->
-                GlanceLarge(GlanceFacts(glance, computer, now), colors)
-            size.width >= InfinitaryWidget.MEDIUM.width -> GlanceMedium(GlanceFacts(glance, computer, now), colors)
-            else -> GlanceSmall(GlanceFacts(glance, computer, now), colors)
+                GlanceLarge(GlanceFacts(glance, computer, now, roomy), colors)
+            size.width >= InfinitaryWidget.MEDIUM.width -> GlanceMedium(GlanceFacts(glance, computer, now, roomy), colors)
+            else -> GlanceSmall(GlanceFacts(glance, computer, now, roomy), colors)
         }
     }
 }
 
-/** Small: one tap target, the first waiting card or Home. */
+/** The text size from which the widget draws fewer rows: 130% and above, where Android 14 and later reach 200%. */
+internal const val CROWDED_TEXT = 1.3f
+
+/** Small: one tap target, the first waiting card or Home. At the largest text sizes the count stands alone above the time. */
 @Composable
 private fun GlanceSmall(facts: GlanceFacts, colors: GlanceColors) {
     val first = facts.glance.cards.firstOrNull()
     Column(GlanceModifier.fillMaxSize().clickable(opens(first?.let(facts::link) ?: PhoneGlanceLink.Home))) {
         if (facts.waiting) {
-            GlanceCount(facts.count, colors)
-            first?.let {
+            GlanceCount(facts.count, colors, labelLines = if (facts.roomy) 2 else 1)
+            first?.takeIf { facts.roomy }?.let {
                 Spacer(GlanceModifier.height(6.dp))
                 it.key?.let { key -> Text(key, style = micro(colors.muted), maxLines = 1) }
                 Text(it.title, style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = 3)
             }
         } else {
-            GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(64.dp))
+            GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 64.dp else 44.dp))
             Text(
                 PhoneMessages.`cardOverlayNothing`(), GlanceModifier.fillMaxWidth().padding(top = 4.dp),
-                style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center), maxLines = 2,
+                style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center),
+                maxLines = if (facts.roomy) 2 else 1,
             )
         }
         Spacer(GlanceModifier.defaultWeight())
@@ -218,15 +244,18 @@ private fun GlanceSmall(facts: GlanceFacts, colors: GlanceColors) {
     }
 }
 
-/** Medium: the count on the start side, up to two waiting cards beside it; with none waiting, the first mate beside the working tasks. */
+/**
+ * Medium: the count on the start side, up to two waiting cards beside it; with none waiting, the first mate beside the
+ * working tasks. At the largest text sizes one card of one line, and the count without the working line.
+ */
 @Composable
 private fun GlanceMedium(facts: GlanceFacts, colors: GlanceColors) {
     Row(GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home))) {
         Column(GlanceModifier.width(104.dp).fillMaxHeight()) {
-            if (facts.waiting) GlanceCount(facts.count, colors)
+            if (facts.waiting) GlanceCount(facts.count, colors, labelLines = if (facts.roomy) 2 else 1)
             else GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().defaultWeight())
             if (facts.waiting) Spacer(GlanceModifier.defaultWeight())
-            if (facts.waiting) GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(bottom = 4.dp))
+            if (facts.waiting && facts.roomy) GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(bottom = 4.dp))
             Text(facts.time, style = micro(colors.muted), maxLines = 1)
         }
         Spacer(GlanceModifier.width(12.dp))
@@ -234,8 +263,8 @@ private fun GlanceMedium(facts: GlanceFacts, colors: GlanceColors) {
         Spacer(GlanceModifier.width(12.dp))
         Column(GlanceModifier.defaultWeight().fillMaxHeight()) {
             if (facts.waiting) {
-                val (shown, more) = facts.cards(2)
-                shown.forEach { card -> GlanceCardRow(card, lines = 2, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
+                val (shown, more) = facts.cards(if (facts.roomy) 2 else 1)
+                shown.forEach { card -> GlanceCardRow(card, lines = if (facts.roomy) 2 else 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
                 if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
             } else {
                 Text(PhoneMessages.`cardOverlayNothing`(), style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = 1)
@@ -246,7 +275,7 @@ private fun GlanceMedium(facts: GlanceFacts, colors: GlanceColors) {
     }
 }
 
-/** Large: up to three waiting cards, the working tasks and the message box. */
+/** Large: up to three waiting cards, the working tasks and the message box; at the largest text sizes one card and one task while cards wait. */
 @Composable
 private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
     Column(GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home))) {
@@ -274,7 +303,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
         // Glance draws at most ten children in one row or column, so each group of rows is a column of its own.
         Column(GlanceModifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp)) {
             if (facts.waiting) {
-                val (shown, more) = facts.cards(3)
+                val (shown, more) = facts.cards(if (facts.roomy) 3 else 1)
                 shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
                 if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
             } else {
@@ -284,7 +313,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
         Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.line)) {}
         Column(GlanceModifier.fillMaxWidth()) {
             GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(vertical = 4.dp))
-            facts.glance.tasks.forEach { task -> GlanceTaskRow(task, colors, GlanceModifier.clickable(opens(facts.link(task)))) }
+            facts.glance.tasks.take(if (facts.roomy || !facts.waiting) PhoneGlance.TASK_LIMIT else 1).forEach { task -> GlanceTaskRow(task, colors, GlanceModifier.clickable(opens(facts.link(task)))) }
         }
         Spacer(GlanceModifier.defaultWeight())
         GlanceMessageBox(colors, GlanceModifier.clickable(opens(PhoneGlanceLink.Message)))
@@ -307,10 +336,10 @@ private fun GlanceJoin(colors: GlanceColors, large: Boolean) {
 }
 
 @Composable
-private fun GlanceCount(count: String, colors: GlanceColors) {
+private fun GlanceCount(count: String, colors: GlanceColors, labelLines: Int) {
     Column {
         Text(count, style = TextStyle(color = colors.text, fontSize = GlanceType.count, fontWeight = FontWeight.Normal), maxLines = 1)
-        Text(PhoneMessages.`phoneWorkStateWaitingOnYou`(), style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption), maxLines = 2)
+        Text(PhoneMessages.`phoneWorkStateWaitingOnYou`(), style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption), maxLines = labelLines)
     }
 }
 

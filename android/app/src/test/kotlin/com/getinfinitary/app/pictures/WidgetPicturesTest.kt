@@ -14,6 +14,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
 import androidx.test.core.app.ApplicationProvider
+import com.getinfinitary.app.CROWDED_TEXT
 import com.getinfinitary.app.GlanceContent
 import com.getinfinitary.app.InfinitaryWidget
 import com.getinfinitary.app.ResourceWords
@@ -91,7 +92,7 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
 
         // The drawing holds the words its record gives this state: an empty or wrong layout leaves them out.
         val words = texts(cell)
-        val expected = state.words(size)
+        val expected = state.words(size, crowded = variant.fontScale >= CROWDED_TEXT)
         assertTrue("The $size $state widget draws \"$expected\": $words", expected in words)
     }
 
@@ -134,10 +135,10 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
         /**
          * The words this state's record puts on `size`: the first waiting card's title, the first working task's title
          * beside the resting first mate (the small size says nothing waits instead), the join line, and the sample's first
-         * card in the preview.
+         * card in the preview. At the largest text sizes the small size has room for the count's label, not a card.
          */
-        fun words(size: WidgetSize): String = when (this) {
-            Waiting -> glance()!!.cards.first().title
+        fun words(size: WidgetSize, crowded: Boolean): String = when (this) {
+            Waiting -> if (size == WidgetSize.Small && crowded) PhoneMessages.`phoneWorkStateWaitingOnYou`() else glance()!!.cards.first().title
             Resting -> if (size == WidgetSize.Small) PhoneMessages.`cardOverlayNothing`() else glance()!!.tasks.first().title
             Join -> PhoneMessages.`phoneWidgetJoin`()
             Preview -> PhoneSampleHome().glance().cards.first().title
