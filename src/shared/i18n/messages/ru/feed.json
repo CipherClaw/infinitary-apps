@@ -167,6 +167,7 @@
   "feedRunsOnHere": "Проект {name} теперь переведён на {computer}. Его следующая задача запустится {here}.",
   "feedRunsOnThere": "Проект {name} теперь работает {where}. Его следующая задача запустится там; уже запущенная завершится там, где началась.",
   "feedServerReason": "{line} · Ответ сервера: {reason}",
+  "feedSignedOff": "Член экипажа завершил ответ, когда вы ответили под ним",
   "feedStarted": "Запущена",
   "feedStopped": "Остановлена",
   "feedTagCheckFinished": {
