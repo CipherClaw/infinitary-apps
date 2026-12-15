@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s is out of reach. Signing in starts when it is back.</string>
     <string name="accountsArrivalReconnecting">%1$s is reconnecting. Signing in starts when it is back.</string>
     <string name="accountsClaudeAlreadyConnected">This Claude account is already connected. To add another, sign in to a different Claude account.</string>
+    <string name="accountsClaudeChecking">Checking Claude Code...</string>
     <string name="accountsClaudeInstallFirst">install Claude Code first</string>
+    <string name="accountsClaudeLoginSilent">Claude Code didn\'t open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.</string>
     <string name="accountsClaudeLoginUnfinished">Claude failed to sign in. Check the internet connection on %1$s, then try again.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary couldn\'t read the Claude login on %1$s, so it didn\'t start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it from the Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary couldn\'t read the Claude login on %1$s, so it didn\'t start a new sign-in over it. Try again - if it keeps happening, quit Infinitary and open it again.</string>
@@ -418,6 +420,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary used a saved reset on %1$s so waiting work could continue. It is checking the allowance again.</string>
     <string name="accountsSavedResetUsedChecking">Used a saved reset on %1$s. Infinitary is checking its allowance again.</string>
+    <string name="accountsSignInNoAnswer">%1$s didn\'t answer within a minute, so its sign-in never started. Try again.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex is not signed in to %1$s yet, so Use saved resets on their own stays off. Turn it on from the account\'s row in Settings to sign Codex in.</string>
     <string name="activityMadeAPicture">Made a picture</string>
     <string name="activityMadePicture">Made a picture: %1$s</string>

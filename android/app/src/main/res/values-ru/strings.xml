@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">Компьютер %1$s вне досягаемости. Вход начнётся, когда он вернётся.</string>
     <string name="accountsArrivalReconnecting">Компьютер %1$s переподключается. Вход начнётся, когда он вернётся.</string>
     <string name="accountsClaudeAlreadyConnected">Этот аккаунт Claude уже подключён. Чтобы добавить ещё один, войдите в другой аккаунт Claude.</string>
+    <string name="accountsClaudeChecking">Проверка Claude Code...</string>
     <string name="accountsClaudeInstallFirst">сначала установите Claude Code</string>
+    <string name="accountsClaudeLoginSilent">Claude Code не открыл страницу входа за полминуты, поэтому вход остановлен. Обновите Claude Code, затем попробуйте снова.</string>
     <string name="accountsClaudeLoginUnfinished">Не удалось войти в Claude. Проверьте подключение к интернету на %1$s, затем попробуйте снова.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary не смог прочитать вход в Claude, который хранит %1$s, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его из Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary не смог прочитать вход в Claude, который хранит %1$s, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его снова.</string>
@@ -434,6 +436,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary использовал сохранённый сброс аккаунта %1$s, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.</string>
     <string name="accountsSavedResetUsedChecking">Использован сохранённый сброс аккаунта %1$s. Infinitary снова проверяет его лимит.</string>
+    <string name="accountsSignInNoAnswer">%1$s не ответил за минуту, поэтому вход так и не начался. Попробуйте снова.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ещё не вошёл в аккаунт %1$s, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.</string>
     <string name="activityMadeAPicture">Создал изображение</string>
     <string name="activityMadePicture">Создал изображение: %1$s</string>

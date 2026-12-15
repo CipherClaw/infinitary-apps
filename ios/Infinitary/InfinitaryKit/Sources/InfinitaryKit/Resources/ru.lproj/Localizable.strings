@@ -48,7 +48,9 @@
 "accountsArrivalAway" = "Компьютер %1$@ вне досягаемости. Вход начнётся, когда он вернётся.";
 "accountsArrivalReconnecting" = "Компьютер %1$@ переподключается. Вход начнётся, когда он вернётся.";
 "accountsClaudeAlreadyConnected" = "Этот аккаунт Claude уже подключён. Чтобы добавить ещё один, войдите в другой аккаунт Claude.";
+"accountsClaudeChecking" = "Проверка Claude Code...";
 "accountsClaudeInstallFirst" = "сначала установите Claude Code";
+"accountsClaudeLoginSilent" = "Claude Code не открыл страницу входа за полминуты, поэтому вход остановлен. Обновите Claude Code, затем попробуйте снова.";
 "accountsClaudeLoginUnfinished" = "Не удалось войти в Claude. Проверьте подключение к интернету на %1$@, затем попробуйте снова.";
 "accountsClaudeLoginUnreadable" = "Infinitary не смог прочитать вход в Claude, который хранит %1$@, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его из Dock.";
 "accountsClaudeLoginUnreadableReopen" = "Infinitary не смог прочитать вход в Claude, который хранит %1$@, поэтому не стал начинать поверх него новый вход. Попробуйте снова — если это повторяется, завершите работу Infinitary и откройте его снова.";
@@ -383,6 +385,7 @@
 "accountsSavedResetUnverified" = "Infinitary не смог подтвердить, что Codex вошёл в тот же аккаунт ChatGPT, что и %1$@, поэтому сброс не использован.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary использовал сохранённый сброс аккаунта %1$@, чтобы ожидающая работа могла продолжиться. Сейчас он снова проверяет лимит.";
 "accountsSavedResetUsedChecking" = "Использован сохранённый сброс аккаунта %1$@. Infinitary снова проверяет его лимит.";
+"accountsSignInNoAnswer" = "%1$@ не ответил за минуту, поэтому вход так и не начался. Попробуйте снова.";
 "accountsUseSavedResetsSignInFirst" = "Codex ещё не вошёл в аккаунт %1$@, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.";
 "activityMadeAPicture" = "Создал изображение";
 "activityMadePicture" = "Создал изображение: %1$@";

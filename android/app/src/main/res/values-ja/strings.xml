@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s と連絡がつきません。戻りしだいサインインを始めます。</string>
     <string name="accountsArrivalReconnecting">%1$s は再接続中です。戻りしだいサインインを始めます。</string>
     <string name="accountsClaudeAlreadyConnected">この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。</string>
+    <string name="accountsClaudeChecking">Claude Code を確認しています...</string>
     <string name="accountsClaudeInstallFirst">先に Claude Code をインストール</string>
+    <string name="accountsClaudeLoginSilent">Claude Code が 30 秒以内にサインインページを開かなかったため、サインインを中止しました。Claude Code を更新してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnfinished">Claude のサインインに失敗しました。%1$s のインターネット接続を確認してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary は %1$s の Claude のログインを読み取れなかったため、その上に新しいサインインを始めませんでした。もう一度お試しください。繰り返し起きる場合は、Infinitary を終了して Dock から開いてください。</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary は %1$s の Claude のログインを読み取れなかったため、その上に新しいサインインを始めませんでした。もう一度お試しください。繰り返し起きる場合は、Infinitary を終了してもう一度開いてください。</string>
@@ -410,6 +412,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">待っている作業を続けるため、Infinitary が %1$s の保存済みのリセットを使いました。利用枠を読み取り直しています。</string>
     <string name="accountsSavedResetUsedChecking">%1$s の保存済みのリセットを使いました。Infinitary が利用枠を読み取り直しています。</string>
+    <string name="accountsSignInNoAnswer">%1$s が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex はまだ %1$s にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。</string>
     <string name="activityMadeAPicture">画像を作成</string>
     <string name="activityMadePicture">画像を作成：%1$s</string>

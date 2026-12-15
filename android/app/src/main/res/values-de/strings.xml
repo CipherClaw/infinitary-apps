@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s ist außer Reichweite. Die Anmeldung beginnt, sobald es wieder da ist.</string>
     <string name="accountsArrivalReconnecting">%1$s verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.</string>
     <string name="accountsClaudeAlreadyConnected">Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.</string>
+    <string name="accountsClaudeChecking">Claude Code wird geprüft...</string>
     <string name="accountsClaudeInstallFirst">zuerst Claude Code installieren</string>
+    <string name="accountsClaudeLoginSilent">Claude Code hat seine Anmeldeseite nicht innerhalb einer halben Minute geöffnet, daher wurde die Anmeldung beendet. Aktualisiere Claude Code und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginUnfinished">Claude konnte sich nicht anmelden. Prüf die Internetverbindung auf %1$s und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary konnte die Claude-Anmeldung auf %1$s nicht lesen und hat deshalb keine neue Anmeldung darüber gestartet. Versuch es noch einmal – wenn es weiter passiert, beende Infinitary und öffne es über das Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary konnte die Claude-Anmeldung auf %1$s nicht lesen und hat deshalb keine neue Anmeldung darüber gestartet. Versuch es noch einmal – wenn es weiter passiert, beende Infinitary und öffne es erneut.</string>
@@ -418,6 +420,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary hat einen gespeicherten Reset von %1$s eingelöst, damit wartende Arbeit weitergeht. Es prüft das Kontingent erneut.</string>
     <string name="accountsSavedResetUsedChecking">Einen gespeicherten Reset von %1$s eingelöst. Infinitary prüft sein Kontingent erneut.</string>
+    <string name="accountsSignInNoAnswer">%1$s hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ist noch nicht bei %1$s angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.</string>
     <string name="activityMadeAPicture">Bild erstellt</string>
     <string name="activityMadePicture">Bild erstellt: %1$s</string>

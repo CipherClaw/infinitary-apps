@@ -139,6 +139,7 @@ export const integrationLines = {
       name: integrationMcpAddSchema.shape.name.optional(),
       runs: integrationMcpAddSchema.shape.runs.optional(),
     }),
+    waitsOnPerson: true,
     line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, inbox for the Infinitary command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's setup, or at the MCP form filled in. The sign-in is always theirs.",
     alwaysTrail: true,
     offer: (v, current) => {

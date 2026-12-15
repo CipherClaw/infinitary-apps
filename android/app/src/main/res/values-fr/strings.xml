@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s est hors de portée. La connexion commencera à son retour.</string>
     <string name="accountsArrivalReconnecting">%1$s se reconnecte. La connexion commencera à son retour.</string>
     <string name="accountsClaudeAlreadyConnected">Ce compte Claude est déjà connecté. Pour en ajouter un autre, connectez-vous à un autre compte Claude.</string>
+    <string name="accountsClaudeChecking">Vérification de Claude Code...</string>
     <string name="accountsClaudeInstallFirst">installez d’abord Claude Code</string>
+    <string name="accountsClaudeLoginSilent">Claude Code n’a pas ouvert sa page de connexion en moins d’une demi-minute, la connexion s’est donc arrêtée. Mettez à jour Claude Code, puis réessayez.</string>
     <string name="accountsClaudeLoginUnfinished">Claude n’a pas pu se connecter. Vérifiez la connexion Internet de %1$s, puis réessayez.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary n’a pas pu lire la connexion Claude sur %1$s et n’a donc pas lancé de nouvelle connexion par-dessus. Réessayez ; si cela continue, quittez Infinitary et rouvrez-le depuis le Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary n’a pas pu lire la connexion Claude sur %1$s et n’a donc pas lancé de nouvelle connexion par-dessus. Réessayez ; si cela continue, quittez Infinitary et rouvrez-le.</string>
@@ -426,6 +428,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">Infinitary a utilisé une réinitialisation enregistrée de %1$s pour que le travail en attente continue. Il revérifie l’allocation.</string>
     <string name="accountsSavedResetUsedChecking">Une réinitialisation enregistrée de %1$s a été utilisée. Infinitary revérifie son allocation.</string>
+    <string name="accountsSignInNoAnswer">%1$s n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex n’est pas encore connecté à %1$s, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.</string>
     <string name="activityMadeAPicture">A créé une image</string>
     <string name="activityMadePicture">A créé une image : %1$s</string>
