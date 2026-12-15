@@ -28,6 +28,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -861,6 +862,43 @@ class PhoneScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("filter-p-inf").performClick()
         until { compose.onAllNodesWithTag("focus-row").fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(hasTestTag("card-title") and hasText("Relight the lamp")).assertCountEquals(0)
+    }
+
+    /**
+     * INF-13587: a record opened from Tasks takes the list's place with its back chevron in the band where the new-card
+     * notice floats, so a card that arrives while the record is open raises no pill over it, as the iPhone's record sheet
+     * covers its pill. A tap on the chevron closes the record, and the pill then names the card over Tasks until it is
+     * opened. On the emulator's 320 dp window this card's title stretches the pill over the chevron.
+     */
+    @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun aCardThatArrivesOverARecordLeavesItsBackChevronUncovered() {
+        val read = projectFocus["cards"].list.filter { it["id"].text == "card-1" || it["id"].text == "card-fm" }
+        val arrived = projectFocus["cards"].list.single { it["id"].text == "card-7" }
+        val board = projectFocus["board"]!!
+        val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`notifications`.raw to JsonPrimitive(true),
+        ))
+        val session = inReach(computer, cards = JsonArray(read))
+        compose.onNodeWithTag("tab-tasks").performClick()
+        compose.onNodeWithTag("task-${task["id"].text}").performClick()
+        compose.onNodeWithTag("task-record").assertIsDisplayed()
+
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(read + arrived))
+        until { computer.answer(); session.notice.value?.cardId == "card-7" }
+        compose.waitForIdle()
+        picture("task-record-new-card")
+        compose.onNodeWithTag("phone-notice").assertDoesNotExist()
+
+        // A touch at the chevron's middle goes to whatever is drawn on top there, as a finger's does; its click action
+        // would reach the chevron under a pill.
+        compose.onNodeWithTag("record-back").performTouchInput { click() }
+        compose.onNodeWithTag("task-record").assertDoesNotExist()
+        compose.onNodeWithTag("tasks-list").assertIsDisplayed()
+        compose.onNodeWithTag("phone-notice").assertTextContains("Compress the hero images")
+        picture("tasks-new-card-after-record")
+
+        compose.onNodeWithTag("phone-notice").performClick()
+        until { compose.onAllNodes(hasTestTag("card-title") and hasText("Compress the hero images")).fetchSemanticsNodes().isNotEmpty() }
     }
 
     /**
