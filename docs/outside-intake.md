@@ -169,7 +169,7 @@ The digest holds, for each listed item:
 - problem, version, steps, and what was seen against what was expected, in the reader's own words;
 - any error text as a quoted literal;
 - each measurement, named measured or estimated;
-- for a pull request: newest version (full commit id), required statuses, counted lines (without generated files or translations), file paths, check files, waiting or failed runs by id, the failed-check note (`<!-- failed-checks ... -->`), the issues it says it closes, whether its author allows edits by maintainers (`maintainer_can_modify`), and its reading of `STRATEGY.md` with evidence from the change;
+- for a pull request: newest version (full commit id), the state of its two required statuses, "Contributor License Agreement" and "PR raised with Infinitary's Careful review", from that version's commit status (`/repos/{owner}/{repo}/commits/{sha}/status`), never from a check run ("What a round reads"), counted lines (without generated files or translations), file paths, check files, waiting or failed runs by id, the failed-check note (`<!-- failed-checks ... -->`), the issues it says it closes, whether its author allows edits by maintainers (`maintainer_can_modify`), and its reading of `STRATEGY.md` with evidence from the change;
 - odd signs from "What is odd" that only the item's words show.
 
 It also counts the reads it used and names any item of its batch it could not read, which a later round lists again.
