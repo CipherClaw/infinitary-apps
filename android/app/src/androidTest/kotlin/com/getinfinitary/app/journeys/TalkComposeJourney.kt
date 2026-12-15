@@ -20,9 +20,8 @@ import java.util.regex.Pattern
  * Ctrl+Enter sends nothing; a copied picture pastes in as one more photo; the ask goes to the Mac with both photos and
  * the card in view; the reply line opens the Conversation at that round, which keeps the saved words and sends nothing;
  * a card's press and a line typed under a card show on the strip as card rounds, and the Conversation lists the cards
- * waiting and answered; and a long press on the newest message edits it, and the revert icon takes it back, as the strip
- * and the Conversation both read. A tile opening its card waits on the branch `inf/android-journeys-pending-features`
- * for the task docs/android.md's ledger names.
+ * waiting and answered, each tile opening its card; and a long press on the newest message edits it, and the revert icon
+ * takes it back, as the strip and the Conversation both read.
  *
  * Data: the disposable test home's harbour ask and hero card, its saved rounds and its first mate and crewmate cards.
  * Completion: the home's record of writes holds the ask with its photos and card, and each take-back the phone sent.
@@ -275,7 +274,8 @@ class TalkComposeJourney : TalkJourney() {
 
     /**
      * The phone's own press of a card's button shows on the strip as a card round, which opens the Conversation; its Cards
-     * view lists the card waiting and the one answered.
+     * view lists the card waiting and the one answered, and a tile opens its card on Home, after which the Conversation
+     * comes back as it was.
      */
     private fun conversationCards() {
         home("empty-cards")
@@ -314,7 +314,7 @@ class TalkComposeJourney : TalkJourney() {
             opened = true
         }
         // The steps below read the Conversation that round opens; when it is missing, the miss above says why they went unread.
-        if (opened) conversationRoundsAndCards(chose, pressed, waiting)
+        if (opened) conversationRoundsAndCards(title, chose, pressed, waiting)
         if (exists(By.res("conversation-sheet"))) back()
         requireThat(waitForGone(By.res("conversation-sheet")), "The Conversation stayed open")
         cardActsOnTheStrip(title, chose, waiting)
@@ -322,10 +322,10 @@ class TalkComposeJourney : TalkJourney() {
     }
 
     /**
-     * The Conversation the newest round opened: it starts at the card round, and its Cards view lists the card waiting
-     * before the answered one.
+     * The Conversation the newest round opened: it starts at the card round, its Cards view lists the card waiting before
+     * the answered one, and the answered card's tile opens it on Home, after which the Conversation comes back as it was.
      */
-    private fun conversationRoundsAndCards(chose: String, pressed: JSONObject, waiting: JSONObject) {
+    private fun conversationRoundsAndCards(title: String, chose: String, pressed: JSONObject, waiting: JSONObject) {
         fact("The Conversation opens at the card round") { requireVisible(By.res("conversation-you").text(chose), "the card round") }
         val pressedTile = By.res("conversation-tile-${pressed.getString("id")}")
         fact("The card's tile stands before the press") { requireVisible(pressedTile, "the pressed card's tile") }
@@ -342,6 +342,14 @@ class TalkComposeJourney : TalkJourney() {
             requireThat(first.visibleBounds.top < second.visibleBounds.top, "Waiting on you at ${first.visibleBounds} is not above ${second.visibleBounds}")
         }
         fact("The Cards view keeps its tiles through a change of appearance") { appearances("conversation-cards", pressedTile, "the answered card's tile") }
+        fact("A tile opens its card on Home, and the Conversation comes back as it was once the card leaves") {
+            tap(pressedTile)
+            requireThat(waitForGone(By.res("conversation-sheet")), "The Conversation stayed over the card")
+            requireVisible(By.res("card-title").text(title), "the card the tile opens")
+            tap(By.res("card-aside"))
+            requireVisible(By.res("conversation-sheet"), "the Conversation once the card leaves")
+            requireVisible(waitingTile, "the Cards view it was left on")
+        }
     }
 
     /**
