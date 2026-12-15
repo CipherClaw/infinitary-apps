@@ -100,8 +100,7 @@ export function taskDetailOf(
   const moved = settlePartsStatus(under);
   const view = moved.get(id) ?? own;
   const parts = read.map((part) => moved.get(part.id) ?? part);
-  const settled = new Map([...under].map(([key, each]) => [key, moved.get(key) ?? each] as const));
-  const partsUnderFinished = openWorkUnderFinished(parts, settled);
+  const partsUnderFinished = openWorkUnderFinished(parts, under);
   const origin = crewFilingOrigin(record, graph);
   const timeline = tasks.timeline(id);
   const why = timeline.find((event) => typeof event.data?.why === "string")?.data?.why;

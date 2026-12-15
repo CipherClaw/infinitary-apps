@@ -952,6 +952,15 @@ try {
       ["a parent with three open parts", { ...unstarted, startPolicy: "on-request", children: { total: 4, closed: 1 },
         parts: [closedParts[0], openPart(3043, { status: "active", activity: "running", workPosture: { state: "active", reason: "turn" }, startedAt: now - 9 * min }),
           openPart(3044, {}), openPart(3045, {})] }, null],
+      // INF-13436: the open work under a finished part counts in the sentence after the open parts.
+      ["a parent with an open part and work under a finished part", { ...unstarted, startPolicy: "on-request", children: { total: 3, closed: 2 },
+        parts: [...closedParts, openPart(3043, {})],
+        partsUnderFinished: [part(3046, "Chart the reef", { parentId: "t-3041", status: "active", activity: "running",
+          workPosture: { state: "active", reason: "turn" }, startedAt: now - 9 * min }), part(3047, "Light the reef", { parentId: "t-3041" })] }, null],
+      ["a parent whose only open work is under a finished part", { ...unstarted, startPolicy: "on-request", children: { total: 2, closed: 2 },
+        parts: closedParts,
+        partsUnderFinished: [part(3046, "Chart the reef", { parentId: "t-3041", status: "active", activity: "running",
+          workPosture: { state: "active", reason: "turn" }, startedAt: now - 9 * min })] }, null],
       ["a running program with an open part", { ...unstarted, startPolicy: "on-request", program: true, children: { total: 3, closed: 2 },
         parts: [...closedParts, openPart(3043, {})] }, null],
       ["a parent that starts by itself when nothing holds it", { ...unstarted, startPolicy: "when-ready", children: { total: 3, closed: 2 },
@@ -1045,8 +1054,9 @@ try {
       lanes: TASK_TIME_LANES.map((lane) => [lane, laneWords(lane)]) };
     return { now, filesBound, timeline, cases: cases.map(([name, patch, live]) => {
       const given = { ...base, ...patch } as unknown as TaskDetail;
-      // The host's own fact on a parent: its open parts' most pressing word (`settlePartsStatus`).
-      const partsStatus = given.parts ? partsStatusOf(given, given.parts) : undefined;
+      // The host's own fact on a parent: the most pressing word of its open parts and of the open work under its
+      // finished parts (`settlePartsStatus`).
+      const partsStatus = given.parts ? partsStatusOf(given, [...given.parts, ...(given.partsUnderFinished ?? [])]) : undefined;
       const row = partsStatus ? { ...given, partsStatus } : given;
       const read = taskWaitStatus(row, taskStatusOf(row, now), now);
       const start = recordStartOf(row, now);
