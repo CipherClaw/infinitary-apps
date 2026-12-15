@@ -962,6 +962,41 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
+  // The same answer names every finished part, not only a parent's own: under an open part, a
+  // plan closed as answered still passes up its build, on the record as on the board.
+  it("reads a finished part under an open part on the record as its board row reads it", () => {
+    const f = taskProtocolFixture();
+    const unstarted = { status: "queued", startPolicy: "on-request" } as const;
+    seedTask(f.tasks, { id: "axi", title: "Agent tools to commands", ...unstarted });
+    seedTask(f.tasks, { id: "tools", title: "Move the tools", parentId: "axi", ...unstarted });
+    seedTask(f.tasks, { id: "plan", title: "Plan the move", parentId: "tools", ...unstarted });
+    seedTask(f.tasks, { id: "build", title: "Build the move", parentId: "plan", ...unstarted });
+    f.tasks.close("plan", { status: "done", reason: "answered", actor: "host" });
+    f.cards.push({
+      id: "card-build",
+      taskId: "build",
+      author: "crewmate",
+      priority: 1,
+      title: "Which command?",
+      meta: "",
+      body: "",
+      actions: [{ id: "yes", label: "Yes", default: true }],
+      status: "ready",
+      createdAt: f.clock(),
+    });
+    const row = (id: string) => f.protocol.board().tasks.find((task) => task.id === id);
+    expect(row("axi")?.partsStatus).toBe("waiting");
+    expect(row("tools")?.partsStatus).toBe("waiting");
+    const record = f.protocol.detail("axi");
+    expect(record.partsStatus).toBe(row("axi")?.partsStatus);
+    expect(record.parts?.map((part) => part.partsStatus)).toEqual([row("tools")?.partsStatus]);
+    expect(recordAttentionOf(record, f.clock())).toMatchObject({
+      title: "Its last part is waiting on you",
+    });
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   // INF-6805's plan, piece 2, the captain's answer status_word: "Follow its parts: Working while
   // a part works, Waiting on you while a part's card waits".
   it("reads a backlog parent's status from its open parts, following a part's card with no write of the parent", () => {

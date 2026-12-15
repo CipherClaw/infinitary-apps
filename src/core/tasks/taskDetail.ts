@@ -62,26 +62,22 @@ export function taskDetailOf(
   // reads it (INF-6805's plan, item 1).
   const partRows = tasks.graph.children(id);
   // Its status word, and each part's, follows the open work beneath it as
-  // its board row's does (INF-6805's plan, piece 2): an open part's own
-  // open parts are read too, down to the deepest, and a finished part's
-  // parts, since it passes up the open work under it (INF-13436's plan).
+  // its board row's does (INF-6805's plan, piece 2): every row beneath its
+  // parts is read, down to the deepest, since a finished one at any depth
+  // passes up the open work under it (INF-13436's plan).
   const deeper: TaskRecord[] = [];
   const seen = new Set([id, ...partRows.map((part) => part.id)]);
   const reach = [...partRows];
   for (let row = reach.pop(); row; row = reach.pop()) {
-    const under = TaskService.isClosed(row)
-      ? tasks.graph.children(row.id)
-      : tasks.graph.openChildren(row.id);
-    for (const part of under) {
+    for (const part of tasks.graph.children(row.id)) {
       if (seen.has(part.id)) continue;
       seen.add(part.id);
       deeper.push(part);
       reach.push(part);
     }
   }
-  // Of the rows under a finished part, only the open ones and the finished
-  // ones on the way to them are viewed: the rest of its finished history
-  // moves no word.
+  // Of those rows, only the open ones and the finished ones on the way to
+  // them are viewed: the rest of the finished history moves no word.
   const deeperById = new Map(deeper.map((row) => [row.id, row]));
   const onTheWay = new Set<string>();
   for (const row of deeper) {
