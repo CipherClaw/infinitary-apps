@@ -289,7 +289,7 @@ fun PhoneWorkspace(
         sheet = PhoneSheet.None
         when (val place = asked.place) {
             is PhoneHome.GlanceOpening.Place.Task -> { tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = place.id }
-            PhoneHome.GlanceOpening.Place.Message -> { record = null; tab = PhoneTab.Home; draft.focusAsks.intValue += 1 }
+            PhoneHome.GlanceOpening.Place.Message -> { record = null; tab = PhoneTab.Home; draft.focusAsked.value = true }
             PhoneHome.GlanceOpening.Place.Home -> { record = null; tab = PhoneTab.Home }
         }
     }
