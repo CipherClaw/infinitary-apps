@@ -1288,6 +1288,14 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       path === "src/core/homeMove/outgoingRecord.ts" || path === "src/core/homeMove/outgoingRun.ts",
     readers: ["src/core/homeMove/resume.test.ts"],
   },
+  // Retention tests drive the inventory through the integration service or its barrel.
+  {
+    owns: (path) => path === "src/core/integrations/outsideDataInventory.ts",
+    readers: [
+      "src/core/integrations/savedOutsideData.test.ts",
+      "src/core/orchestrator/holdRules.inbox.test.ts",
+    ],
+  },
   // The protected Secrets owner keeps its brokered uses and the archives it
   // seals for a backup, a copy or a move in owners behind its own methods, a
   // hub over TWO_HOP_IMPORTER_CAP, so the tests that drive them, through it or
