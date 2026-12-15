@@ -250,11 +250,13 @@ function StepBody({
   }
   // This computer's own sign-in waiting on the person's browser has no
   // other way out short of its code running out, which can take as long as
-  // the provider allows.
+  // the provider allows; one still opening it has none short of its limit.
   return (
     <NoticeLine
       notice={notice}
-      waiting={notice.kind === "auth_url" || notice.kind === "device_code"}
+      waiting={
+        notice.kind === "auth_url" || notice.kind === "device_code" || notice.kind === "progress"
+      }
       onCancel={onCancel}
     />
   );

@@ -53,7 +53,9 @@ public enum PhoneMessages {
     public static func `accountsArrivalAway`(`computer`: String) -> String { PhoneWords.format("accountsArrivalAway", [`computer`]) }
     public static func `accountsArrivalReconnecting`(`computer`: String) -> String { PhoneWords.format("accountsArrivalReconnecting", [`computer`]) }
     public static func `accountsClaudeAlreadyConnected`() -> String { PhoneWords.format("accountsClaudeAlreadyConnected", []) }
+    public static func `accountsClaudeChecking`() -> String { PhoneWords.format("accountsClaudeChecking", []) }
     public static func `accountsClaudeInstallFirst`() -> String { PhoneWords.format("accountsClaudeInstallFirst", []) }
+    public static func `accountsClaudeLoginSilent`() -> String { PhoneWords.format("accountsClaudeLoginSilent", []) }
     public static func `accountsClaudeLoginUnfinished`(`here`: String) -> String { PhoneWords.format("accountsClaudeLoginUnfinished", [`here`]) }
     public static func `accountsClaudeLoginUnreadable`(`here`: String) -> String { PhoneWords.format("accountsClaudeLoginUnreadable", [`here`]) }
     public static func `accountsClaudeLoginUnreadableReopen`(`here`: String) -> String { PhoneWords.format("accountsClaudeLoginUnreadableReopen", [`here`]) }
@@ -396,6 +398,7 @@ public enum PhoneMessages {
     public static func `accountsSavedResetUsedAuto`(`account`: String, `count`: Int) -> String { PhoneWords.format("accountsSavedResetUsedAuto", [`account`, `count`]) }
     public static func `accountsSavedResetUsedAutoChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedAutoChecking", [`account`]) }
     public static func `accountsSavedResetUsedChecking`(`account`: String) -> String { PhoneWords.format("accountsSavedResetUsedChecking", [`account`]) }
+    public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
     public static func `activityMadePicture`(`path`: String) -> String { PhoneWords.format("activityMadePicture", [`path`]) }
@@ -7647,7 +7650,9 @@ extension PhoneWords {
         "accountsArrivalAway": ["computer"],
         "accountsArrivalReconnecting": ["computer"],
         "accountsClaudeAlreadyConnected": [],
+        "accountsClaudeChecking": [],
         "accountsClaudeInstallFirst": [],
+        "accountsClaudeLoginSilent": [],
         "accountsClaudeLoginUnfinished": ["here"],
         "accountsClaudeLoginUnreadable": ["here"],
         "accountsClaudeLoginUnreadableReopen": ["here"],
@@ -7990,6 +7995,7 @@ extension PhoneWords {
         "accountsSavedResetUsedAuto": ["account", "count"],
         "accountsSavedResetUsedAutoChecking": ["account"],
         "accountsSavedResetUsedChecking": ["account"],
+        "accountsSignInNoAnswer": ["name"],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityMadeAPicture": [],
         "activityMadePicture": ["path"],

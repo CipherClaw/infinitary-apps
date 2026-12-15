@@ -1606,6 +1606,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       )
     )
       return dispatch(channel, rawArgs, actor);
+    // A sign-in waits on a person for minutes, and nothing in line may hold
+    // its first step: it runs at once, in no queue (`waitsOnPerson`).
+    if (
+      ACTION_NAMES.every(
+        (name) =>
+          ACTIONS[name].waitsOnPerson ||
+          (ACTIONS[name].change !== channel && !ACTIONS[name].channels?.includes(channel)),
+      )
+    )
+      return dispatch(channel, rawArgs, actor);
     if (channel === "inf:integrations:configure" && Array.isArray(rawArgs)) {
       const [id, patch] = rawArgs as unknown[];
       if (typeof id === "string" && patch && typeof patch === "object" && "runs" in patch) {

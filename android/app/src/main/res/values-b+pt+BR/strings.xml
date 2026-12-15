@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s está fora de alcance. O login começa quando ele voltar.</string>
     <string name="accountsArrivalReconnecting">%1$s está se reconectando. O login começa quando ele voltar.</string>
     <string name="accountsClaudeAlreadyConnected">Esta conta do Claude já está conectada. Para adicionar outra, entre em uma conta do Claude diferente.</string>
+    <string name="accountsClaudeChecking">Verificando o Claude Code...</string>
     <string name="accountsClaudeInstallFirst">instale o Claude Code primeiro</string>
+    <string name="accountsClaudeLoginSilent">O Claude Code não abriu a página de login em meio minuto, então o login foi interrompido. Atualize o Claude Code e tente de novo.</string>
     <string name="accountsClaudeLoginUnfinished">O Claude não conseguiu fazer login. Verifique se %1$s está conectado à internet e tente de novo.</string>
     <string name="accountsClaudeLoginUnreadable">O Infinitary não conseguiu ler o login do Claude em %1$s, então não iniciou um novo login por cima dele. Tente de novo; se continuar acontecendo, encerre o Infinitary e abra-o pelo Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">O Infinitary não conseguiu ler o login do Claude em %1$s, então não iniciou um novo login por cima dele. Tente de novo; se continuar acontecendo, encerre o Infinitary e abra-o novamente.</string>
@@ -426,6 +428,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">O Infinitary usou uma redefinição salva de %1$s para o trabalho em espera continuar. Ele está lendo a franquia de novo.</string>
     <string name="accountsSavedResetUsedChecking">Uma redefinição salva de %1$s foi usada. O Infinitary está lendo a franquia de novo.</string>
+    <string name="accountsSignInNoAnswer">%1$s não respondeu em um minuto, então o login nem começou. Tente de novo.</string>
     <string name="accountsUseSavedResetsSignInFirst">O Codex ainda não fez login em %1$s, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.</string>
     <string name="activityMadeAPicture">Criou uma imagem</string>
     <string name="activityMadePicture">Criou uma imagem: %1$s</string>

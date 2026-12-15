@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s 无法联系。它恢复后会开始登录。</string>
     <string name="accountsArrivalReconnecting">%1$s 正在重新连接。它恢复后会开始登录。</string>
     <string name="accountsClaudeAlreadyConnected">此 Claude 账户已连接。要添加另一个，请登录其他 Claude 账户。</string>
+    <string name="accountsClaudeChecking">正在检查 Claude Code...</string>
     <string name="accountsClaudeInstallFirst">请先安装 Claude Code</string>
+    <string name="accountsClaudeLoginSilent">Claude Code 在半分钟内没有打开登录页面，因此登录已停止。请更新 Claude Code，然后再试一次。</string>
     <string name="accountsClaudeLoginUnfinished">Claude 登录失败。请检查 %1$s 的网络连接，然后再试一次。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary 无法读取 %1$s 上的 Claude 登录，因此没有在它之上开始新的登录。请再试一次；如果仍然发生，请退出 Infinitary，然后从程序坞打开它。</string>
     <string name="accountsClaudeLoginUnreadableReopen">Infinitary 无法读取 %1$s 上的 Claude 登录，因此没有在它之上开始新的登录。请再试一次；如果仍然发生，请退出 Infinitary，然后重新打开它。</string>
@@ -410,6 +412,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">为让等待中的工作继续，Infinitary 使用了 %1$s 的一次已保存的重置。它正在重新检查额度。</string>
     <string name="accountsSavedResetUsedChecking">已使用 %1$s 的一次已保存的重置。Infinitary 正在重新检查它的额度。</string>
+    <string name="accountsSignInNoAnswer">%1$s 在一分钟内没有响应，因此登录没有开始。请再试一次。</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex 尚未登录 %1$s，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。</string>
     <string name="activityMadeAPicture">生成了图片</string>
     <string name="activityMadePicture">生成了图片：%1$s</string>

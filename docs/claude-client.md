@@ -49,6 +49,9 @@ The client passes the label on to every command it runs, and the account evaluat
 
 `runClaude` uses piped stdin, stdout and stderr, with no terminal or PTY.
 For sign-in, `claudeAuth.ts` lets the client open the browser.
+Its first step, "Checking Claude Code...", goes before the client check, the organization settings read and the store's lease, so the screen leaves Connecting at once and offers Cancel while they run; a Cancel pressed meanwhile starts no login.
+A `claude auth login` that prints no sign-in link within 30 seconds (`LOGIN_IDLE_MS`) is stopped and the person told to update Claude Code and try again, rather than waiting out the five-minute limit.
+Every run starts with `windowsHide`, so a status, sign-in or sign-out run opens no console window on Windows.
 The app does not open that page again on its own; the person can, and can paste a code the page shows or cancel.
 One Claude sign-in runs at a time.
 Connect never uses a login already there, on this computer or on a computer that runs work, where the code is pasted back: it signs in afresh into the account's own folder ("Each Claude account's own folder", below).
