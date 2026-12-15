@@ -46,7 +46,7 @@ describe("appToolCommandsOn", () => {
   it("turns on the runtimes the environment setting names, whatever the build", () => {
     const env = { INFINITARY_APP_TOOL_COMMANDS: "Claude, antigravity" };
     expect(appToolCommandsOn("claude", { version: RELEASE, env })).toBe(true);
-    expect(appToolCommandsOn("antigravity", { version: ALPHA, env })).toBe(true);
+    expect(appToolCommandsOn("antigravity", { version: RELEASE, env })).toBe(true);
     expect(appToolCommandsOn("pi", { version: RELEASE, env })).toBe(false);
     const all = { INFINITARY_APP_TOOL_COMMANDS: "all" };
     for (const runtime of ["claude", "pi", "antigravity"])

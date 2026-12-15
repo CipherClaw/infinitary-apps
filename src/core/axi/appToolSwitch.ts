@@ -15,9 +15,10 @@ import type { AppToolWordsMode } from "./appToolWords";
  * runtime has its own switch with an alpha setting and a release setting: an
  * alpha build is one whose version `isAlphaVersion` reads as an alpha, the
  * test the freeze recorder uses, and every other build reads the release
- * setting. Every alpha setting is on and every release setting off (part 9,
- * `switch-on`): commands passed the tools-or-commands evaluation gate, and a
- * day of alpha work decides release builds (part 10).
+ * setting. Every runtime goes on in alpha builds together, Antigravity too
+ * though the evaluation gate measured only Claude and Pi (part 9,
+ * `switch-on`); release builds stay off until a day of alpha work decides
+ * them (part 10).
  */
 
 /** The runtimes a crewmate runs on, each with its own switch. */
