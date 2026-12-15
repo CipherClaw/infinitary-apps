@@ -10,8 +10,9 @@ import org.junit.runner.RunWith
  * queued on a card's paragraph with a comment, and a library photo in the card's field, go with whichever choice is
  * pressed, which the footer names in the Mac's words; one tap on a choice takes the card away; the first mate's turn
  * reads the choice with the note's comment and the photo, carried as an image; the card's record keeps both; the card
- * opened again as a past card shows the note and the photo above its buttons; and a computer whose welcome leaves
- * `choice-attachments` out holds every choice while a photo waits, in the Mac's words.
+ * opens again as a past card; and a computer whose welcome leaves `choice-attachments` out holds every choice while a
+ * photo waits, in the Mac's words. The past card's note and photo above its buttons wait on the branch
+ * `inf/android-journeys-pending-features` for the task docs/android.md's ledger names.
  *
  * Data: a first mate card on the disposable test home with a paragraph and two choices, a note with a comment, and a
  * library photo. Completion: the home's record of the choice carries the note and the photo.
@@ -67,15 +68,11 @@ class CardsCarriedJourney : TalkJourney() {
         }
 
         home("carried-past")
-        fact("The card opened again as a past card names the note and shows the photo") {
+        fact("The card opens again as a past card") {
             requireVisible(By.res("card-title").text(title), "the past card on the stage")
-            requireWords(By.res("past-sent-words"), fixture.getString("sentLead"), "The past card's lead")
-            val photo = reveal(By.res("sent-picture-1"), "the sent photo")
-            requireThat(wordsIn(photo) == heard.optString("pictureName") || photo.contentDescription == heard.optString("pictureName"), "The photo is named ${photo.contentDescription}")
-            requireVisible(By.res("past-sent-notes").hasDescendant(By.textContains(part)), "the past card's note naming its paragraph")
-            requireVisible(By.text(said), "the note's comment on the past card")
+            requireVisible(By.res("past-ending"), "the past card's ending")
             requireWordsOnPage(part, "the past card's paragraph", 20_000)
-            picture("1-past-card-names-what-went")
+            picture("1-past-card")
             tap(By.res("card-aside"))
             requireThat(waitForGone(By.res("card-title").text(title)), "The past card stayed")
         }

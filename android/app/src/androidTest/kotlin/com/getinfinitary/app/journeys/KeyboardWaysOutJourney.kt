@@ -11,7 +11,8 @@ import kotlin.math.abs
  * The `keyboard-ways-out` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardWaysOut` checks for INF-3106,
  * the report: "replying to a card/thread, the keyboard could not be closed", and the captain's Approve and build of
  * direction B: a keyboard-down button inside the field beside the send arrow, a pull down anywhere on the card, its head
- * included, and a tap on the card's head.
+ * included, and a tap on the card's head. The card's back has neither the pull down nor the tap on its head yet; the
+ * task docs/android.md's ledger names builds them and adds their steps here.
  *
  * Data: the first mate card with two choices and a two-message thread (`flip-card`), with the first mate's reading note
  * beside it. Completion: while the keyboard is up for the card's reply, on its face and its thread, or for the message
@@ -48,17 +49,12 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
 
         revealForProbe("thread-cue")
         press("thread-cue")
-        waitForLook("the card's back with its title") { it.part("thread-title")?.shown?.isEmpty == false }
+        waitForLook("the card's back with its thread") { it.part("card-thread")?.shown?.isEmpty == false && it.part("thread-cue") == null }
         focus("card-reply")
         hideButtonBesideSend("thread", "card-send")
         picture("3-thread-reply")
         wayOut("thread, the keyboard-down button", "card-reply", "Hold the four builds") { pressHide() }
-        focus("card-reply")
-        wayOut("thread, a pull down from the head", "card-reply", "Hold the four builds", onHead = true) { at ->
-            drag(at.first, at.second, at.first, at.second + dp(160), millis = 400, holdMillis = 100, pressMillis = 100)
-        }
-        focus("card-reply")
-        wayOut("thread, a tap on the head", "card-reply", "Hold the four builds", onHead = true) { at -> device.click(at.first, at.second) }
+        headDown()
         press("thread-return")
         waitForLook("the card's face with its thread's latest line, back from the thread") { it.part("thread-cue") != null && it.part("card-back") == null }
 
@@ -123,15 +119,29 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
     }
 
     /**
-     * The card's head as it shows below the screen's bar: on the face, the card's own bar, which stays over the scrolled
-     * card on an upright phone, or its title where the bar scrolls with the card because the keyboard left it too little
-     * room; on the back, the card's title under Card and the minus, as the iPhone presses the thread's title.
+     * The card's head as it shows below the screen's bar: the card's own bar, which stays over the scrolled card on an
+     * upright phone, or its title where the bar scrolls with the card because the keyboard left it too little room.
      */
     private fun head(look: Look): Rect? =
         HEAD.firstNotNullOfOrNull { tag -> look.part(tag)?.shown?.takeIf { !it.isEmpty && it.bottom > look.barFoot } }
 
+    /**
+     * Brings the back's head, Card, the count and the minus over the card's title, into view. On a small phone under its
+     * last turn the room between the head and the foot is short of the thread's floor, so the head stands above the card's
+     * top edge and the back scrolls as a whole (CardBack.kt); a drag down the back's margin from its foot, under the
+     * thread's own scroller, brings it down.
+     */
+    private fun headDown() {
+        val look = waitForLook("the card's back with its thread") { it.part("card-back")?.shown?.isEmpty == false && it.part("card-thread")?.shown?.isEmpty == false }
+        if (look.part("thread-return")?.shown?.isEmpty == false) return
+        val back = look.part("card-back")!!.shown
+        val x = back.left + dp(6)
+        drag(x, look.part("card-thread")!!.shown.bottom + dp(8), x, back.bottom - dp(4), millis = 300, holdMillis = 100)
+        waitForLook("the back's head, dragged down") { it.part("thread-return")?.shown?.isEmpty == false }
+    }
+
     private companion object {
-        /** The card bar's kind and task key, then the title under it (CardBar.kt, HomeScreen.kt), or the back's title (CardBack.kt). */
-        val HEAD = listOf("card-kind", "card-task-key", "card-title", "thread-title")
+        /** The card bar's kind and task key, then the title under it (CardBar.kt, HomeScreen.kt). */
+        val HEAD = listOf("card-kind", "card-task-key", "card-title")
     }
 }

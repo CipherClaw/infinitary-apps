@@ -44,6 +44,7 @@ class CardsReviseJourney : Journey() {
         reveal(By.res("thread-cue"), "the thread's latest line on the card's face").click()
         requireVisible(By.res("card-back"), "the card's back")
         requireVisible(By.text(mate).hasAncestor(By.res("card-back")), "the first mate's handoff in the thread")
+        headDown()
         assertEquals("The back counts the thread\n${dump()}", "THREAD · 2", requireVisible(By.res("thread-count")).text)
         picture("1-thread-open-before-revision")
 
@@ -60,6 +61,7 @@ class CardsReviseJourney : Journey() {
         assertTrue("A revision turned the card to its face while its thread showed\n${dump()}", exists(By.res("card-back")))
         assertFalse("The face's latest line shows after the revision, so the card turned to its face\n${dump()}", exists(By.res("thread-cue")))
         requireVisible(By.text(ANSWER).hasAncestor(By.res("card-back")), "the revision's answer in the thread")
+        headDown()
         val cardButton = requireVisible(By.res("thread-return"), "the back's Card after the revision")
         assertEquals("Card carries no mark for the revision behind the thread\n${dump()}", "updated",
             cardButton.accessibilityNodeInfo.stateDescription?.toString())
@@ -70,6 +72,7 @@ class CardsReviseJourney : Journey() {
 
         reveal(By.res("thread-cue"), "the thread's latest line on the face").click()
         requireVisible(By.res("card-back"), "the card's back")
+        headDown()
         val threadAside = requireVisible(By.res("card-aside").hasAncestor(By.res("card-back")), "the minus on the card's back")
         assertEquals("The back's minus names what the face's does", asideWords, threadAside.contentDescription)
         picture("4-thread-minus")
@@ -81,6 +84,22 @@ class CardsReviseJourney : Journey() {
                 .firstOrNull { it.optString("title") == title }?.optBoolean("minimized") == true
         }
         picture("5-after-thread-minus")
+    }
+
+    /**
+     * Brings the back's head, Card, the count and the minus over the card's title, into view. On a small phone under its
+     * last turn the room between the head and the foot is short of the thread's floor, so the head stands above the card's
+     * top edge and the back scrolls as a whole (CardBack.kt); a drag down the back's margin from its foot, under the
+     * thread's own scroller, brings it down.
+     */
+    private fun headDown() {
+        if (device.hasObject(By.res("thread-count"))) return
+        val back = requireVisible(By.res("card-back"), "the card's back").visibleBounds
+        val thread = requireVisible(By.res("card-thread"), "the card's thread").visibleBounds
+        val x = back.left + dp(6)
+        device.swipe(x, thread.bottom + dp(8), x, back.bottom - dp(4), 40)
+        device.waitForIdle()
+        requireVisible(By.res("thread-count"), "the back's head, dragged down")
     }
 
     /**

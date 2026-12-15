@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -462,7 +463,17 @@ class CardsMergeJourney : Journey() {
         requireVisible(By.res("task-record-title"), "the task's record")
     }
 
+    /**
+     * Hides the record with its back chevron. A card that reached the stage while Home showed another raises the new-card
+     * notice, which floats over Tasks in the chevron's band until it is read, opened or swiped away (INF-13587); one over
+     * the chevron is swiped away first, since a tap there opens that card on Home.
+     */
     private fun closeRecord() {
+        val back = requireVisible(By.res("record-back"), "the record's back chevron").visibleBounds
+        device.findObject(By.res("phone-notice"))?.visibleBounds?.takeIf { Rect.intersects(it, back) }?.let { notice ->
+            device.swipe(notice.centerX(), notice.centerY(), notice.centerX(), notice.centerY() - dp(80), 20)
+            assertTrue("The new-card notice stayed after a swipe up\n${dump()}", waitForGone(By.res("phone-notice")))
+        }
         tap(By.res("record-back"))
         assertTrue("The record stayed open\n${dump()}", waitForGone(By.res("task-record-title")))
     }
