@@ -323,15 +323,21 @@ class TalkTasksJourney : TalkJourney() {
      * phone's strip stays in the bar; upright again, the notice comes back.
      */
     private fun noticeOpensItsCard() {
+        // A wide screen has no strip: the sidebar's picker stays put and the notice has nothing to sit under.
+        val wide = isWide()
         fact("A new card's notice shows on Tasks, under the bar") {
             val notice = requireVisible(By.res("phone-notice"), "the new card's notice")
-            val tabs = requireVisible(By.res("phone-tabs"), "the tab strip")
-            requireThat(notice.visibleBounds.top >= tabs.visibleBounds.bottom, "The notice at ${notice.visibleBounds} covers the strip at ${tabs.visibleBounds}")
+            if (!wide) {
+                val tabs = requireVisible(By.res("phone-tabs"), "the tab strip")
+                requireThat(notice.visibleBounds.top >= tabs.visibleBounds.bottom, "The notice at ${notice.visibleBounds} covers the strip at ${tabs.visibleBounds}")
+            }
             picture("foreground-notice")
         }
-        device.setOrientationLeft()
-        fact("On its side the strip stays in the bar") { requireVisible(By.res("tab-home"), "the strip on its side") }
-        picture("on-its-side")
+        if (!wide) {
+            device.setOrientationLeft()
+            fact("On its side the strip stays in the bar") { requireVisible(By.res("tab-home"), "the strip on its side") }
+            picture("on-its-side")
+        }
         device.setOrientationNatural()
         device.unfreezeRotation()
         fact("Upright, the unread notice returns and opens its own card") {

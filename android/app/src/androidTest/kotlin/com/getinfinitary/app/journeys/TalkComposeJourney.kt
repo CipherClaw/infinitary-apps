@@ -127,7 +127,8 @@ class TalkComposeJourney : TalkJourney() {
                     requireThat(count(By.res("message-box")) == 1, "One message box on Home")
                     composerBounds("after the tabs")
                 }
-            } else {
+            } else if (!isWide()) {
+                // Beside the sidebar the message box is Home's column, so a wide screen shows it on every tab.
                 fact("$name runs to the foot with no message box over it") { requireAbsent(By.res("message-box"), "a message box on $name") }
             }
         }

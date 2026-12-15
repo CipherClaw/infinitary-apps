@@ -234,14 +234,22 @@ abstract class KeyboardJourney : CardBodyJourney() {
         waitForLook("the keyboard went down") { it.keyTop == null }
     }
 
+    private val naturalIsWide: Boolean by lazy {
+        device.setOrientationNatural()
+        device.waitForIdle()
+        device.displayWidth > device.displayHeight
+    }
+
     /**
      * Turns the phone and waits until the window has turned with it and holds still. The window made again draws its bar,
      * except on its side with the keyboard up, where the bar steps aside for the field.
      */
     protected fun turn(onItsSide: Boolean) {
+        // A tablet's natural pose is the wide one, so turned on its side it is the taller window; read it before turning.
+        val wideWhenSide = !naturalIsWide
         if (onItsSide) device.setOrientationLeft() else device.setOrientationNatural()
         waitForLook(if (onItsSide) "the window turned on its side" else "the window turned upright") {
-            (it.window.width() > it.window.height()) == onItsSide && (it.part("settings-button") != null || it.keyTop != null)
+            (it.window.width() > it.window.height()) == (onItsSide == wideWhenSide) && (it.part("settings-button") != null || it.keyTop != null)
         }
         steadyLook { listOf(it.window, it.keyTop, it.scroller, it.part("card-reply")?.whole) }
         device.waitForIdle()
