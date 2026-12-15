@@ -89,7 +89,7 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
     private fun replyComesBack(): StandInComputer {
         val home = StandInComputer.home.list
         val waiting = JsonArray(home.map { if (it["id"].text == "c-buoys") JsonObject(it.jsonObject + ("awaiting" to JsonPrimitive("answer"))) else it })
-        val computer = StandInComputer(mapOf(PhoneRequest.`notifications`.raw to JsonPrimitive(true)))
+        val computer = StandInComputer()
         inReach(computer, cards = waiting)
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home))
         return computer
