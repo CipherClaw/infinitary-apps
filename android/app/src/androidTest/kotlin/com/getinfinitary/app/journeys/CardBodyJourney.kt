@@ -15,12 +15,12 @@ import java.util.regex.Pattern
  */
 abstract class CardBodyJourney : Journey() {
     /**
-     * The shown card's page: of the pages drawn, the widest one with more than half of itself on screen. The card row is
-     * narrower than half a tablet's screen, so the page's own width is the measure, not the screen's.
+     * The shown card's page: of the pages drawn, the widest on screen. A neighbour shows as a sliver of 16 pixels at the
+     * row's edge, and the row is narrower than half a tablet's screen, so no fraction of the screen's width tells them apart.
      */
     protected fun shownPage(): UiObject2? = runCatching {
         device.findObjects(By.res(PAGE).clazz("android.widget.ScrollView"))
-            .filter { it.visibleBounds.width() * 2 > it.bounds.width() }
+            .filter { it.visibleBounds.width() > MIN_PAGE_PX }
             .maxByOrNull { it.visibleBounds.width() }
     }.getOrNull()
 
@@ -46,6 +46,7 @@ abstract class CardBodyJourney : Journey() {
     }
 
     companion object {
+        private const val MIN_PAGE_PX = 200
         private val PAGE = Pattern.compile("card-.+")
         private val DRAWN = Pattern.compile(".*\\S.*", Pattern.DOTALL)
         const val WEB_VIEW = "android.webkit.WebView"

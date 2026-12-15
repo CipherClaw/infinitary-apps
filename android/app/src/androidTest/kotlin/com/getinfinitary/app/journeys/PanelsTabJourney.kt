@@ -39,14 +39,14 @@ class PanelsTabJourney : TalkJourney() {
     // One test: the join link works once, so every step reads the one home the first step joined.
     @Test fun panelsTab() {
         launchJoined()
-        requireAbsent(panelsTab(), "With no panel on the computer, the bar is as it was")
+        requireAbsent(panelsTabSelector(), "With no panel on the computer, the bar is as it was")
 
         // A library file that is not the one the build made is never run: the panel's place says so.
         home("panel-library-tamper")
         home("panel-seed")
-        requireVisible(panelsTab(), "the Panels tab", 20_000)
+        requireVisible(panelsTabSelector(), "the Panels tab", 20_000)
         pressCtrl(KeyEvent.KEYCODE_4)
-        requireSoon("Ctrl+4 opens Panels") { selected(panelsTab()) }
+        requireSoon("Ctrl+4 opens Panels") { selected(panelsTabSelector()) }
         requireVisible(header("phone-tally"), "the tally's title", 20_000)
         requireVisible(By.res("panel-failed-phone-tally"), "the could-not-open line", 30_000)
         requireThat(pageAt("Tally 0") == null, "The panel's code did not run")
@@ -110,37 +110,37 @@ class PanelsTabJourney : TalkJourney() {
         requireSoon("Retry lifted the stop on the computer: $retried") { retried = home("panel-state", method = "GET"); retried.isNull("stopped") }
 
         home("panel-remove")
-        requireThat(waitForGone(panelsTab(), 20_000), "The tab leaves with the last panel")
+        requireThat(waitForGone(panelsTabSelector(), 20_000), "The tab leaves with the last panel")
         requireSoon("Home shows once Panels leaves") { homeShows() }
 
         // A panel that decides for itself runs out of sight, and the tab counts it only once it says it shows.
         home("panel-shy-seed")
         home("panel-shy-said-hidden")
-        requireAbsent(panelsTab(), "A panel that has said it does not show opens no tab")
+        requireAbsent(panelsTabSelector(), "A panel that has said it does not show opens no tab")
         home("panel-shy-show")
-        requireVisible(panelsTab(), "the Panels tab for the shy panel", 30_000)
+        requireVisible(panelsTabSelector(), "the Panels tab for the shy panel", 30_000)
         pressCtrl(KeyEvent.KEYCODE_4)
         requireVisible(header("phone-shy"), "the shy panel's title", 20_000)
         requireWordsOnPage("Shy is showing", "The shy panel draws", 30_000)
         // The panel's frame tries the message bridge, the network, the parent page's origin and a socket: none answers.
         requireWordsOnPage("Reaches nothing outside", "The shy panel's frame reaches nothing outside its sandbox", 30_000)
         home("panel-shy-hide")
-        requireThat(waitForGone(panelsTab(), 30_000), "The tab leaves once its only panel says it does not show")
+        requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once its only panel says it does not show")
         home("panel-shy-remove")
 
         // A runbook of the captain's own that is on shows its panel here too, under the runbook's name.
         home("panel-runbook-on")
-        requireVisible(panelsTab(), "the Panels tab for the runbook", 30_000)
+        requireVisible(panelsTabSelector(), "the Panels tab for the runbook", 30_000)
         pressCtrl(KeyEvent.KEYCODE_4)
         requireVisible(header("phone-desk-reading"), "the runbook panel's title", 20_000)
         requireWordsOnPage("The calm interface", "The runbook panel draws", 60_000)
         picture("panels-runbook")
         home("panel-runbook-off")
-        requireThat(waitForGone(panelsTab(), 30_000), "The tab leaves once the runbook is off")
+        requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once the runbook is off")
 
         // The app's own panels the computer shows join the tab with no owner word; Tasks and Activity stay their own tabs.
         home("panel-automation-on")
-        requireVisible(panelsTab(), "the Panels tab for Automation", 30_000)
+        requireVisible(panelsTabSelector(), "the Panels tab for Automation", 30_000)
         pressCtrl(KeyEvent.KEYCODE_4)
         val automation = wordsIn(requireVisible(header("automation"), "the Automation panel's title", 20_000))
         requireThat(automation.contains("AUTOMATION"), "Its title: $automation")
@@ -150,7 +150,7 @@ class PanelsTabJourney : TalkJourney() {
         requireAbsent(header("activity"), "Activity stays its own tab")
         appearances("panels-app-automation", header("automation"), "the Automation panel's title")
         home("panel-automation-off")
-        requireThat(waitForGone(panelsTab(), 30_000), "The tab leaves once no rule is saved")
+        requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once no rule is saved")
         verifyPanelPresses()
     }
 
@@ -161,7 +161,7 @@ class PanelsTabJourney : TalkJourney() {
      */
     private fun verifyPanelPresses() {
         home("panel-desk-seed")
-        requireVisible(panelsTab(), "the Panels tab for the desk", 30_000)
+        requireVisible(panelsTabSelector(), "the Panels tab for the desk", 30_000)
         pressCtrl(KeyEvent.KEYCODE_4)
         requireVisible(header("phone-desk"), "the desk's title", 30_000)
         requireWordsOnPage("Settings granted", "The desk reads its granted settings", 60_000)
@@ -177,10 +177,10 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(queued.optString("startPolicy") == "when-ready", "The tap queued the task: $queued")
         requireThat(queued.optString("panel") == "Desk", "The task's record names the panel the tap came from: $queued")
         home("panel-desk-remove")
-        requireThat(waitForGone(panelsTab(), 30_000), "The tab leaves with the desk")
+        requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves with the desk")
 
         home("panel-batches-seed")
-        requireVisible(panelsTab(), "the Panels tab for Batches", 60_000)
+        requireVisible(panelsTabSelector(), "the Panels tab for Batches", 60_000)
         pressCtrl(KeyEvent.KEYCODE_4)
         requireVisible(header("batches-panel"), "the Batches panel's title", 30_000)
         requireWordsOnPage("Pause", "The Batches panel draws Pause", 60_000)
@@ -199,7 +199,7 @@ class PanelsTabJourney : TalkJourney() {
         val resumed = home("panel-batches-state", method = "GET")
         requireThat(resumed.isNull("paused"), "Resume cleared the pause: $resumed")
         home("panel-batches-remove")
-        requireThat(waitForGone(panelsTab(), 30_000), "The tab leaves once the Batches runbook is off")
+        requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once the Batches runbook is off")
     }
 
     /**
@@ -275,7 +275,7 @@ class PanelsTabJourney : TalkJourney() {
         pressCtrl(KeyEvent.KEYCODE_4)
         pressPage("Open Automation")
         requireThat(waitFor(By.res("settings-sheet"), 3_000) == null, "Open Automation opened Settings, which has no Automation page here")
-        requireThat(selected(panelsTab()), "Open Automation left the Panels tab")
+        requireThat(selected(panelsTabSelector()), "Open Automation left the Panels tab")
     }
 
     /**
@@ -297,7 +297,7 @@ class PanelsTabJourney : TalkJourney() {
     private fun header(id: String): BySelector = By.res("panel-header-$id")
 
     /** A tab or control reads as the bar's current choice. */
-    private fun panelsTab(): BySelector = By.res(tabRes("panels"))
+    private fun panelsTabSelector(): BySelector = By.res(tabRes("panels"))
 
     /** Home is the lit tab on the strip; beside the sidebar it is the always-present message box. */
     private fun homeShows(): Boolean = if (isWide()) device.findObject(By.res("message-box")) != null else selected(By.res("tab-home"))

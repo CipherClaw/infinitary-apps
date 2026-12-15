@@ -33,7 +33,7 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 | Phase | What it builds | Where people get it | Gate |
 | --- | --- | --- | --- |
 | 0 · Foundations | The desktop recognises an Android phone; the phone generators write the Android app's files; the Android lane in CI; these rules; an answer on issue #201 | Nowhere yet | A bare app builds, runs its logic tests and takes its pictures in CI |
-| 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every ledger part Phase 1 owns has a passing emulator journey, the emulator tiers hold their scene levels, Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
+| 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every ledger part Phase 1 owns has a passing emulator journey, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
 | 2 · Away from the computer | Card alerts through Firebase Cloud Messaging, sealed end to end; several computers; joining by address over SSH; Tailscale inside the app; panels, files on cards, take over and secrets approvals; Google in Settings; updating the computer | The closed test | Alerts arrive on an emulator held idle in Doze, and the relay sees only sealed bytes |
 | 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 11 languages | Google Play production, on the captain's ask | Every part in `PHONE_PARTS` has an Android journey and the parity ledger is empty; "The two phone apps stay equal" takes effect |
 
@@ -462,7 +462,7 @@ It steps down after 3 late frames in 2 seconds, or when the thermal headroom pas
 It steps up after 20 seconds with no late frame and headroom under 0.5, and each phone starts at the last level it held steady.
 A level that held 20 seconds is settled before that moment's step up can move it, so a phone that drops back from each try at the level above still settles at its own.
 A frame is late against the level's interval or the display's own current one, whichever is longer, so a fast display held at 60 Hz does not step Full down.
-These thresholds are starting values that the emulator tiers tune.
+The levels a phone is meant to hold are in "The emulator tiers"; the thresholds above are the app's own, and the tiers measure them without tuning them.
 
 ### Floating surfaces
 
@@ -482,9 +482,51 @@ No paid cloud phone lab runs; adding one waits for a new answer from the captain
 1. **Logic tests** run on the JVM and replay the iPhone kit's fixtures and the Android outputs of the phone generators, on every Android change.
 2. **Screen pictures** are taken with Roborazzi in light and dark, in Arabic, at 200% font size, and at compact, wide and folded sizes, on every Android change; they are the before and after pictures each changed view needs (`docs/testing.md`, "Capturing pictures of a change").
 3. **Emulator journeys** drive whole flows with Compose UI tests against a disposable desktop home launched through `tests/e2e/launch.ts`, on request, dealt into jobs by the parts a change reaches.
-4. **Emulator tiers** stand in for a low, mid, high, foldable and tablet phone by memory, screen size and refresh rate, and hold the scene to its level and frame budget; an emulator draws with neither a real phone's graphics driver nor its heat, so these budgets catch regressions, not every phone's behavior.
+4. **Emulator tiers** stand in for a low, mid, high, foldable and tablet phone by memory, screen size and refresh rate, run the tablet's journeys and fold the foldable, and hold the crew scene to a frame budget; an emulator draws with neither a real phone's graphics driver nor its heat, so a pass catches regressions, not every phone's behavior ("The emulator tiers").
 5. **Play's pre-launch report** installs every uploaded build on Google's own phones and reports crashes, ANRs, accessibility warnings and screenshots.
 6. **The closed test** brings people from issue #201 onto the app from Phase 1, and Android vitals report their crash and ANR rates.
+
+## The emulator tiers
+
+A request runs the journeys on one default 320 by 640 emulator, the `compact` shape, and on five more shapes made by `scripts/android-emulator.ts` from `ANDROID_SHAPE_SPECS` in `scripts/android-devices.ts`:
+
+| Shape | Memory | Screen | Meant to hold on a phone |
+| --- | --- | --- | --- |
+| `phone-low` | 4 GB | 720 by 1600 at 280 dpi | Lean or better |
+| `phone-mid` | 6 GB | 1080 by 2400 at 420 dpi | Light or better |
+| `phone-high` | 8 GB | 1440 by 3120 at 560 dpi | Full |
+| `foldable` | 8 GB | avdmanager's `7.6in Foldable`, 2208 by 1840 open | Full |
+| `tablet` | 8 GB | avdmanager's `pixel_tablet`, 2560 by 1600 | Full |
+
+The foldable's definition is the one the hosted image's avdmanager lists; it has no `pixel_fold`.
+Each shape's AVD lives in `ANDROID_AVD_HOME` so the emulator action starts it rather than making a default one beside it.
+Each shape sets `hw.ramSize` and `hw.lcd.vsync`, and the phones their screen by hand; `scene-tier` checks the guest's memory and width class against the shape before it judges the scene, so a mislabeled emulator fails instead of passing a level it never earned.
+
+`ANDROID_PARTS` gives a row a `devices` list and a `why` for each entry, as `PHONE_PARTS` does.
+The tablet runs the parts whose iPhone parts also run on an iPad (`tests/android-devices.test.ts` compares the lists); `scene-tier` runs on all five and `fold-control` on the foldable only, and neither runs on `compact`.
+A shape's parts go to jobs of their own, since a job boots one emulator, and `scripts/android-part-times.json` records each part's time per shape, falling back to the `compact` time for a part not yet recorded on a shape.
+The journeys job's name does not change; the shape is in the matrix and the job summary.
+
+`FoldControlJourney` folds, half folds and unfolds the foldable.
+The journey asks `scripts/android-device-control.ts`, which the runner forwards to the emulator, to run `adb emu fold`, `adb emu posture 2` and `adb emu unfold` on the host, and waits for the system's committed device state to change.
+The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator also lists 4 flipped and 5 tent, which the app does not treat differently.
+
+### What a pass proves
+
+`SceneTierJourney` joins, opens the 24-crewmate drift scene and watches the crew scene for 60 seconds, reading the `CrewScene` log: a window of frame counts and frame work every 5 seconds and each level the governor keeps.
+An emulator draws in software (SwiftShader) with two cores: a frame's work takes 140 to 550 ms where a phone's GPU takes a few, the scene starts at Light and steps down to Lean within four seconds on every shape, and the display reads 45 Hz where the shape asks for 90 and 60 Hz where it asks for 120.
+So a pass proves that:
+
+- the emulator is the memory and width class its shape names;
+- the scene runs for a minute on a screen of that size, steps down and settles at Lean or better with no crash;
+- the work of a frame stays within the shape's `workP95BudgetUs`, about twice the slowest steady window measured on that shape, so a change that makes a frame much dearer fails.
+
+A pass does not prove that a phone holds Full, Light or Lean, that a real GPU or its driver draws the scene correctly, how hot a phone gets, or a 90 or 120 Hz display.
+Those rest on the pen agreement tests, the scene levels' own JVM tests and Play's pre-launch report, and the Full, Light and Lean targets above wait for a real phone's reading from the closed test.
+
+### Phase 1's emulator tier gate
+
+The gate in "Phases" is met by a request that ran every shape: GATE_RUN.
 
 ## CI and releases
 
