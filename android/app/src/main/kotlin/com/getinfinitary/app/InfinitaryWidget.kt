@@ -214,7 +214,7 @@ fun GlanceContent(glance: PhoneGlance?, now: Double) {
 }
 
 /** The text size from which the widget draws fewer rows: 130% and above, where Android 14 and later reach 200%. */
-internal const val CROWDED_TEXT = 1.3f
+private const val CROWDED_TEXT = 1.3f
 
 /** Small: one tap target, the first waiting card or Home. At the largest text sizes the count stands alone above the time. */
 @Composable
@@ -275,7 +275,10 @@ private fun GlanceMedium(facts: GlanceFacts, colors: GlanceColors) {
     }
 }
 
-/** Large: up to three waiting cards, the working tasks and the message box; at the largest text sizes one card and one task while cards wait. */
+/**
+ * Large: up to three waiting cards, the working tasks and the message box; at the largest text sizes one card and one task
+ * while cards wait, and the computer and the time on a line under the count.
+ */
 @Composable
 private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
     Column(GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home))) {
@@ -293,13 +296,17 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
                     style = TextStyle(color = colors.text, fontSize = GlanceType.headline, fontWeight = FontWeight.Medium), maxLines = 1,
                 )
             }
-            Spacer(GlanceModifier.width(8.dp))
-            Text(
-                facts.place, GlanceModifier.defaultWeight().padding(bottom = 6.dp),
-                style = TextStyle(color = colors.muted, fontSize = GlanceType.micro, fontFamily = FontFamily.Monospace, textAlign = TextAlign.End),
-                maxLines = 1,
-            )
+            if (facts.roomy) {
+                Spacer(GlanceModifier.width(8.dp))
+                Text(
+                    facts.place, GlanceModifier.defaultWeight().padding(bottom = 6.dp),
+                    style = TextStyle(color = colors.muted, fontSize = GlanceType.micro, fontFamily = FontFamily.Monospace, textAlign = TextAlign.End),
+                    maxLines = 1,
+                )
+            }
         }
+        // At the largest text sizes the corner has no room beside the count, so the computer and the time take a line of their own.
+        if (!facts.roomy) Text(facts.place, style = micro(colors.muted), maxLines = 1)
         // Glance draws at most ten children in one row or column, so each group of rows is a column of its own.
         Column(GlanceModifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp)) {
             if (facts.waiting) {
@@ -307,7 +314,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
                 shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
                 if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
             } else {
-                GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(88.dp))
+                GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 88.dp else 64.dp))
             }
         }
         Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.line)) {}

@@ -14,7 +14,6 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
 import androidx.test.core.app.ApplicationProvider
-import com.getinfinitary.app.CROWDED_TEXT
 import com.getinfinitary.app.GlanceContent
 import com.getinfinitary.app.InfinitaryWidget
 import com.getinfinitary.app.ResourceWords
@@ -31,6 +30,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -64,7 +64,7 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
     }
 
     @Test
-    fun picture() = runBlocking {
+    fun picture(): Unit = runBlocking {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
         Locale.setDefault(Locale.forLanguageTag(variant.locale))
         // A phone's window, so the cell fits inside it.
@@ -92,8 +92,14 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
 
         // The drawing holds the words its record gives this state: an empty or wrong layout leaves them out.
         val words = texts(cell)
-        val expected = state.words(size, crowded = variant.fontScale >= CROWDED_TEXT)
+        val expected = state.words(size)
         assertTrue("The $size $state widget draws \"$expected\": $words", expected in words)
+        // At 200% text a waiting widget draws fewer cards (docs/android.md, "The home screen widget"): the card each size
+        // leaves out there is drawn at every other look.
+        state.crowdedOut(size)?.let { card ->
+            if (variant == PictureVariant.LargeText) assertFalse("The $size $state widget at 200% leaves out \"$card\": $words", card in words)
+            else assertTrue("The $size $state widget draws \"$card\": $words", card in words)
+        }
     }
 
     private fun texts(view: View): List<String> = when (view) {
@@ -135,13 +141,20 @@ class WidgetPicturesTest(private val size: WidgetSize, private val state: Widget
         /**
          * The words this state's record puts on `size`: the first waiting card's title, the first working task's title
          * beside the resting first mate (the small size says nothing waits instead), the join line, and the sample's first
-         * card in the preview. At the largest text sizes the small size has room for the count's label, not a card.
+         * card in the preview. The small size's words while cards wait are the count's label, drawn at every text size.
          */
-        fun words(size: WidgetSize, crowded: Boolean): String = when (this) {
-            Waiting -> if (size == WidgetSize.Small && crowded) PhoneMessages.`phoneWorkStateWaitingOnYou`() else glance()!!.cards.first().title
+        fun words(size: WidgetSize): String = when (this) {
+            Waiting -> if (size == WidgetSize.Small) PhoneMessages.`phoneWorkStateWaitingOnYou`() else glance()!!.cards.first().title
             Resting -> if (size == WidgetSize.Small) PhoneMessages.`cardOverlayNothing`() else glance()!!.tasks.first().title
             Join -> PhoneMessages.`phoneWidgetJoin`()
             Preview -> PhoneSampleHome().glance().cards.first().title
+        }
+
+        /** The waiting card a size draws only when the text has room: the small size's only card, the others' second. */
+        fun crowdedOut(size: WidgetSize): String? {
+            if (this != Waiting) return null
+            val cards = glance()!!.cards
+            return if (size == WidgetSize.Small) cards[0].title else cards[1].title
         }
 
         fun glance(): PhoneGlance? {
