@@ -101,7 +101,8 @@ export function generateForSchema(schema: JsonSchema, rng: () => number, depth =
 /**
  * Serializes a parameter object for `tool` into CLI `argv` tokens for
  * round-trip testing, writing each boolean in a form `rng` picks: bare or
- * `--no-<flag>`, or its value after a space or `=`.
+ * `--no-<flag>`, or its value after a space or `=`. A field that takes text
+ * or something else is written as the plain text, as a session writes it.
  */
 export function serializeAppToolCall(
   tool: BridgeToolSpec,
@@ -150,6 +151,18 @@ export function serializeAppToolCall(
           else argv.push(flag, str);
         }
       }
+      continue;
+    }
+    const members = (schema.anyOf ?? []) as JsonSchema[];
+    const takesText = members.some((member) => member.type === "string");
+    // One flag is the item by itself, so a list of one is written as JSON.
+    if (takesText && Array.isArray(value) && value.length < 2) {
+      argv.push(`${flag}-json`, JSON.stringify(value));
+      continue;
+    }
+    if (takesText && value !== null) {
+      for (const item of Array.isArray(value) ? value : [value])
+        argv.push(...(String(item).startsWith("--") ? [`${flag}=${item}`] : [flag, String(item)]));
       continue;
     }
     argv.push(flag, JSON.stringify(value));

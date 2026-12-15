@@ -71,6 +71,8 @@ type FieldDescriptor = {
   readonly jsonFlag?: string;
   readonly kind: FieldKind;
   readonly itemKind?: "string" | "integer" | "number" | "boolean";
+  /** A list field that also takes one item by itself, such as `string | string[]`. */
+  readonly oneOrMany?: boolean;
   readonly required: boolean;
   readonly schema: JsonSchema;
   readonly description?: string;
@@ -107,6 +109,7 @@ function scalarItemKind(
 function classifyField(schema: JsonSchema): {
   kind: FieldKind;
   itemKind?: "string" | "integer" | "number" | "boolean";
+  oneOrMany?: boolean;
 } {
   const type = schema.type;
   if (type === "boolean") return { kind: "boolean" };
@@ -119,7 +122,18 @@ function classifyField(schema: JsonSchema): {
     if (item) return { kind: "scalar-array", itemKind: item };
     return { kind: "json" };
   }
+  const members = unionMembers(schema);
+  if (members?.length === 2) {
+    const [one, many] = members.map(classifyField);
+    if (many?.kind === "scalar-array" && many.itemKind === one?.kind)
+      return { ...many, oneOrMany: true };
+  }
   return { kind: "json" };
+}
+
+/** Whether a JSON field may also be plain text, such as `'low' | 'high' | null`. */
+function takesPlainText(schema: JsonSchema): boolean {
+  return (unionMembers(schema) ?? []).some((member) => member.type === "string");
 }
 
 function literalText(value: unknown): string {
@@ -334,7 +348,7 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
   for (const [name, schema] of entries) {
     const kebab = fieldToKebab(name);
     const flag = fieldToFlag(name);
-    const { kind, itemKind } = classifyField(schema);
+    const { kind, itemKind, oneOrMany } = classifyField(schema);
     const description = typeof schema.description === "string" ? schema.description : undefined;
     const values = allowedValues(schema);
     let noFlag: string | undefined;
@@ -371,6 +385,7 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
       ...(jsonFlag ? { jsonFlag } : {}),
       kind,
       ...(itemKind ? { itemKind } : {}),
+      ...(oneOrMany ? { oneOrMany } : {}),
       required: requiredSet.has(name),
       schema,
       ...(description ? { description } : {}),
@@ -597,9 +612,10 @@ export function parseAppToolParams(
       if (hasMain) {
         const rawItems = args.flags[field.flag];
         const list = Array.isArray(rawItems) ? rawItems : [String(rawItems)];
-        params[field.name] = list.map((item) =>
+        const items = list.map((item) =>
           parseScalar(item, field.itemKind ?? "string", field, help),
         );
+        params[field.name] = field.oneOrMany && items.length === 1 ? items[0] : items;
       } else if (hasJson && field.jsonFlag) {
         const raw = String(args.flags[field.jsonFlag]);
         let parsed: unknown;
@@ -653,7 +669,8 @@ export function parseAppToolParams(
         parsed = JSON.parse(jsonText);
       } catch {
         // i18n-exempt: served to the crew in English
-        invalid(`Invalid JSON for ${field.flag}`, help);
+        if (!takesPlainText(field.schema)) invalid(`Invalid JSON for ${field.flag}`, help);
+        parsed = jsonText;
       }
       params[field.name] = parsed;
     } else if (hasFile && field.fileFlag) {
