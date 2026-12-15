@@ -243,6 +243,23 @@ class CardFieldTest {
         assertEquals(JsonArray(listOf(written)), lastValue(computer, PhoneCardRequest.`act`, before)!!["answers"])
     }
 
+    /**
+     * INF-13580: words sent with the field's Send are the reply's text alone, as the Mac and the iPhone send a reply, never
+     * also an `anything_else` answer, which the computer stores as a settings block repeating them under the words.
+     */
+    @Test fun aReplySendsItsTypedWordsAsItsTextAlone() {
+        val computer = StandInComputer()
+        stage(computer, CardFieldPhotos(), listOf(PhoneContract.choiceAttachments))
+        val typed = "Chart the south channel next."
+        compose.onNodeWithTag("card-reply").performTextInput(typed)
+        val before = computer.invokes.size
+        compose.onNodeWithTag("card-send").performScrollTo().performClick()
+        until { lastValue(computer, PhoneCardRequest.`reply`, before) != null }
+        val value = lastValue(computer, PhoneCardRequest.`reply`, before)!!
+        assertEquals(typed, value["text"].text)
+        assertEquals(JsonArray(emptyList()), value["answers"])
+    }
+
     // ---- The foot, in the Before picture's frame
 
     @Composable private fun Foot(dark: Boolean, content: @Composable ColumnScope.() -> Unit) = PhoneLook(dark = dark) {
