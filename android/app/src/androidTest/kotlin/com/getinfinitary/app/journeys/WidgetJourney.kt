@@ -18,7 +18,6 @@ import com.getinfinitary.app.PhoneGlanceStore
 import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneGlanceLink
 import com.getinfinitary.kit.PhoneMessages
-import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -42,8 +41,8 @@ import java.util.regex.Pattern
  * card and the totals. The task row and the message box live on the medium and large sizes, which a person reaches by
  * resizing; the journey opens their links (`PhoneGlanceLink`), the same explicit intent each tap sends.
  *
- * Data: the test home's reading note, a card `homes-card` adds and a task `task-list-seed` adds that `task-list-op` starts,
- * so its turn runs and it counts as working now. Completion: each
+ * Data: the test home's reading note, a card `homes-card` adds and a task `task-list-seed` adds, which the journey starts
+ * from its row: the stand-in model holds its crewmate's turn open, so it counts as working now. Completion: each
  * check below reads what the launcher draws or what the app keeps in its no-backup folder.
  */
 @RunWith(AndroidJUnit4::class)
@@ -85,8 +84,13 @@ class WidgetJourney : CardLayoutJourney() {
 
         // Joined: the widget draws the computer's newest waiting card and the totals from the sealed record.
         home("task-list-seed", body = JSONObject().put("prefix", "widget").put("backlog", 1).put("startable", true).toString())
-        home("task-list-op", body = JSONObject().put("ids", JSONArray().put(WORKING_ID)).put("op", "start").toString())
         join()
+        // Started from its row, as a person starts it, so its crewmate's turn runs on the computer and it works now.
+        tab("tasks")
+        requireVisible(By.res("group-backlog"), "the Backlog header", REACH_MS)
+        if (waitFor(By.res("task-$WORKING_ID"), 3_000) == null) tap(By.res("group-backlog"))
+        tap(By.res("row-start-$WORKING_ID"))
+        tab("home")
         val pin = JoinedStore(context.noBackupFilesDir).read().shown!!.pin
         val first = recordWhere("names the joined computer, its working task and a waiting card") { glance ->
             glance.computer?.pin == pin && glance.tasks.any { it.id == WORKING_ID } && glance.cards.isNotEmpty()
@@ -211,8 +215,9 @@ class WidgetJourney : CardLayoutJourney() {
 
     private companion object {
         /**
-         * `task-list-seed`'s backlog task (tests/helpers/phoneTaskFixtures.ts) for the prefix `widget`, which `task-list-op`
-         * starts: a seeded running task has no turn, so it rests idle and the widget, like Home's ember, leaves it out.
+         * `task-list-seed`'s startable backlog task (tests/helpers/phoneTaskFixtures.ts) for the prefix `widget`. Only a
+         * task whose turn runs works now (`PhoneProjectFocus.light`): a seeded running task, or one `task-list-op` marks
+         * running, has no turn, rests idle, and the widget, like Home's ember, leaves it out.
          */
         const val WORKING_ID = "task-list-widget-b-0"
         const val WORKING_TITLE = "Backlog task 0 maps the channel markers near the old pier"
