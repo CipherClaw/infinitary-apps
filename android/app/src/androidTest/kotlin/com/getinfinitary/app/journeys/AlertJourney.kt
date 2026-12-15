@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
+import androidx.test.uiautomator.By
 import com.getinfinitary.app.CardAlerts
 import org.junit.Assert.assertTrue
 
