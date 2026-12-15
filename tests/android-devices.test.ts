@@ -10,7 +10,7 @@ import {
   poseOfPath,
 } from "../scripts/android-devices.ts";
 import { shapeArguments } from "../scripts/android-journeys.ts";
-import { ANDROID_PARTS, TABLET_WAITING, partShapes } from "../scripts/android-test-plan.ts";
+import { ANDROID_PART_ROWS, partShapes, TABLET_WAITING } from "../scripts/android-test-plan.ts";
 import { PHONE_PARTS } from "../scripts/phone-test-plan.ts";
 
 // The approved Android plan's part android-device-tiers (INF-10381, the captain: "i don't have an android device myself.
@@ -23,17 +23,29 @@ describe("the emulator shapes", () => {
     expect(ANDROID_SHAPES[0]).toBe("compact");
     // docs/android.md, item 4: a low phone has 4 GB, and the refresh rate and memory rise by tier.
     expect(ANDROID_SHAPE_SPECS["phone-low"].memoryMb).toBe(4096);
-    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].refreshHz)).toEqual([60, 90, 120, 120, 60]);
+    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].refreshHz)).toEqual([
+      60, 90, 120, 120, 60,
+    ]);
   });
 
   it("hold the scene levels the captain's plan names: low Lean, mid Light, the rest Full", () => {
-    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].scene)).toEqual(["lean", "light", "full", "full", "full"]);
+    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].scene)).toEqual([
+      "lean",
+      "light",
+      "full",
+      "full",
+      "full",
+    ]);
     // Measured on the runner's software renderer (docs/android.md): no shape holds more than Lean there.
-    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].emulatorScene)).toEqual(Array(5).fill("lean"));
+    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].emulatorScene)).toEqual(
+      Array(5).fill("lean"),
+    );
   });
 
   it("count a level as holding its floor when it is the floor or finer", () => {
-    expect(holdsFloor("lean", "lean") && holdsFloor("light", "lean") && holdsFloor("full", "lean")).toBe(true);
+    expect(
+      holdsFloor("lean", "lean") && holdsFloor("light", "lean") && holdsFloor("full", "lean"),
+    ).toBe(true);
     expect(holdsFloor("lean", "light")).toBe(false);
     expect(holdsFloor("light", "full")).toBe(false);
     expect(holdsFloor("still", "lean")).toBe(false);
@@ -53,7 +65,10 @@ describe("the emulator shapes", () => {
   });
 
   it("tell a journey the shape, and the emulator scene floor and work budget only for a tier", () => {
-    expect(shapeArguments("compact", "http://127.0.0.1:1")).toEqual({ shape: "compact", deviceControl: "http://127.0.0.1:1" });
+    expect(shapeArguments("compact", "http://127.0.0.1:1")).toEqual({
+      shape: "compact",
+      deviceControl: "http://127.0.0.1:1",
+    });
     expect(shapeArguments("phone-low", "http://127.0.0.1:1")).toEqual({
       shape: "phone-low",
       deviceControl: "http://127.0.0.1:1",
@@ -67,7 +82,8 @@ describe("the emulator shapes", () => {
 });
 
 describe("an AVD's config.ini", () => {
-  const written = "AvdId=infinitary-phone-low\nhw.ramSize=2048\nskin.name=pixel_6\nskin.path=/sdk/skins/pixel_6\nhw.lcd.width=1080\n";
+  const written =
+    "AvdId=infinitary-phone-low\nhw.ramSize=2048\nskin.name=pixel_6\nskin.path=/sdk/skins/pixel_6\nhw.lcd.width=1080\n";
 
   it("takes each setting where the key stands and adds the missing ones once", () => {
     expect(patchConfig(written, avdSettings("phone-low"))).toBe(
@@ -85,7 +101,9 @@ describe("an AVD's config.ini", () => {
   });
 
   it("keeps a profile shape's skin and hinge lines", () => {
-    expect(patchConfig("skin.path=/sdk/skins/pixel_fold\nhw.sensor.hinge=yes\n", avdSettings("tablet"))).toBe(
+    expect(
+      patchConfig("skin.path=/sdk/skins/pixel_fold\nhw.sensor.hinge=yes\n", avdSettings("tablet")),
+    ).toBe(
       "skin.path=/sdk/skins/pixel_fold\nhw.sensor.hinge=yes\nhw.ramSize=8192\nhw.lcd.vsync=60\n",
     );
   });
@@ -106,20 +124,31 @@ describe("folding the emulator", () => {
 
 describe("which parts run on which shapes", () => {
   it("run on the tablet exactly the parts whose iPhone parts also run on an iPad", () => {
-    const iPad = new Set(PHONE_PARTS.filter((part) => part.devices?.includes("ipad" as never)).map((part) => part.name as string));
-    const onTablet = ANDROID_PARTS.filter((part) => part.iphone && (partShapes(part) as string[]).includes("tablet")).map((part) => part.iphone);
-    const owed = ANDROID_PARTS.filter((part) => part.iphone && iPad.has(part.iphone));
+    const iPad = new Set(
+      (PHONE_PARTS as readonly { name: string; devices?: readonly string[] }[])
+        .filter((part) => part.devices?.includes("ipad"))
+        .map((part) => part.name as string),
+    );
+    const onTablet = ANDROID_PART_ROWS.filter(
+      (part) => part.iphone && (partShapes(part) as string[]).includes("tablet"),
+    ).map((part) => part.iphone);
+    const owed = ANDROID_PART_ROWS.filter((part) => part.iphone && iPad.has(part.iphone));
     const wanted = owed.filter((part) => !(part.name in TABLET_WAITING)).map((part) => part.iphone);
     expect(onTablet.toSorted()).toEqual(wanted.toSorted());
     expect(wanted.length).toBeGreaterThan(5);
     // A part waiting for the tablet is an iPad part, so the list names no part the tablet was never owed.
-    expect(Object.keys(TABLET_WAITING).filter((name) => !owed.some((part) => part.name === name))).toEqual([]);
+    expect(
+      Object.keys(TABLET_WAITING).filter((name) => !owed.some((part) => part.name === name)),
+    ).toEqual([]);
   });
 
   it("give every shape beyond the base a reason, and the scene part every tier", () => {
-    for (const part of ANDROID_PARTS) if (part.devices) expect(part.why.length, part.name).toBeGreaterThan(20);
-    const scene = ANDROID_PARTS.find((part) => part.name === "scene-tier")!;
+    for (const part of ANDROID_PART_ROWS)
+      if (part.devices) expect(part.why.length, part.name).toBeGreaterThan(20);
+    const scene = ANDROID_PART_ROWS.find((part) => part.name === "scene-tier")!;
     expect(partShapes(scene)).toEqual([...ANDROID_TIERS]);
-    expect(ANDROID_PARTS.find((part) => part.name === "fold-control")?.devices).toEqual(["foldable"]);
+    expect(ANDROID_PART_ROWS.find((part) => part.name === "fold-control")?.devices).toEqual([
+      "foldable",
+    ]);
   });
 });

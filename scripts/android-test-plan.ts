@@ -147,6 +147,9 @@ export const ANDROID_PARTS = [
   { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample", devices: ["tablet"], why: "the sample's line under the bar and its Settings show in the tablet's wide layout too" },
 ] as const satisfies readonly AndroidPartRow[];
 
+/** The rows with every optional field in view, for code that reads a field only some rows carry. */
+export const ANDROID_PART_ROWS: readonly AndroidPartRow[] = ANDROID_PARTS;
+
 export type AndroidPart = (typeof ANDROID_PARTS)[number]["name"];
 
 /** Where a part's test class lives. */

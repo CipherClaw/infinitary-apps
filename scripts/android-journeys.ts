@@ -119,7 +119,7 @@ function runClass(testClass: string, link: string, control: string, extra: Recor
  */
 export function shapeArguments(shape: AndroidShape, deviceControl: string): Record<string, string | number> {
   const args: Record<string, string | number> = { shape, deviceControl };
-  if (shape === BASE_SHAPE) return args;
+  if (shape === "compact") return args;
   const spec = ANDROID_SHAPE_SPECS[shape];
   Object.assign(args, { memoryMb: spec.memoryMb, refreshHz: spec.refreshHz, wide: spec.wide });
   Object.assign(args, { sceneFloor: spec.emulatorScene, workP95BudgetUs: spec.workP95BudgetUs });

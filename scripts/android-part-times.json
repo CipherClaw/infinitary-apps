@@ -63,27 +63,27 @@
     "push-doze": 60000
   },
   "phone-low": {
-    "scene-tier": 120000
+    "scene-tier": 99000
   },
   "phone-mid": {
-    "scene-tier": 120000
+    "scene-tier": 103000
   },
   "phone-high": {
     "scene-tier": 120000
   },
   "foldable": {
-    "scene-tier": 120000,
-    "fold-control": 60000
+    "scene-tier": 124000,
+    "fold-control": 42000
   },
   "tablet": {
-    "join-read": 97750,
-    "cards-files": 69056,
-    "task-files": 157611,
-    "address": 80928,
-    "project-filter": 110937,
-    "tasks-rest": 41392,
-    "sample": 48035,
-    "talk-compose": 191533,
+    "join-read": 95000,
+    "cards-files": 78000,
+    "task-files": 168000,
+    "address": 79000,
+    "project-filter": 110000,
+    "tasks-rest": 47000,
+    "sample": 64000,
+    "talk-compose": 248000,
     "scene-tier": 120000
   }
 }
