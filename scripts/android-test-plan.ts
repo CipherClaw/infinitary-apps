@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { ANDROID_SHAPES, type AndroidShape, type AndroidTier, BASE_SHAPE } from "./android-devices.ts";
 
 /**
  * The Android check's emulator journeys (docs/testing.md, "The Android check on request"): each part is one
@@ -6,6 +7,11 @@ import { readFileSync } from "node:fs";
  * an iPhone part checks names it in `iphone`, and the parity ledger's row for that part then names the Android test
  * (docs/android.md, "The parity ledger"; tests/android-parity.test.ts). `owns` lists the path prefixes only that
  * part reads, so a change to them reaches it alone; any other change to the app reaches every part.
+ *
+ * Every part runs on the base emulator, `compact` (scripts/android-devices.ts); `devices` names the emulator shapes beyond
+ * it that the part runs on, each only because the part checks something that shape alone shows, said in `why`, as
+ * `PHONE_PARTS` does for the iPad. A part that needs a shape the base is not, such as a fold, sets `onlyOn` and runs there
+ * alone. A part whose iPhone part also runs on an iPad runs on `tablet` (tests/affected-android.test.ts).
  */
 export type AndroidPartRow = {
   name: string;
@@ -30,7 +36,10 @@ export type AndroidPartRow = {
    * stand-in relay, and the part runs only when a request names it: no default or affected request deals it.
    */
   live?: boolean;
-};
+} & (
+  | { devices?: undefined; onlyOn?: undefined }
+  | { devices: readonly AndroidTier[]; why: string; onlyOn?: true }
+);
 
 const TASK_LIST_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TaskListJourney.kt";
 const KEYBOARD_PROBE = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/KeyboardJourney.kt";
@@ -49,11 +58,11 @@ export const ANDROID_PARTS = [
   // The iPhone's join parts (docs/android.md, "The parity ledger"): each joins its own disposable test home through the
   // shared harness `Journey` (android/app/src/androidTest/.../journeys/Journey.kt), so a change to the harness reaches
   // every part and a change to the app reaches them all.
-  { name: "join-read", test: "com.getinfinitary.app.journeys.JoinAndReadJourney", iphone: "join-read" },
+  { name: "join-read", test: "com.getinfinitary.app.journeys.JoinAndReadJourney", iphone: "join-read", devices: ["tablet"], why: "its Settings and approvals name This tablet, and its wide layout shows the sidebar beside the stage" },
   { name: "join-activity", test: "com.getinfinitary.app.journeys.JoinActivityJourney", iphone: "join-activity" },
   { name: "join-away", test: "com.getinfinitary.app.journeys.JoinAwayJourney", iphone: "join-away" },
   { name: "homes", test: "com.getinfinitary.app.journeys.HomesJourney", iphone: "homes", secondHome: true },
-  { name: "address", test: "com.getinfinitary.app.journeys.AddressJourney", iphone: "address" },
+  { name: "address", test: "com.getinfinitary.app.journeys.AddressJourney", iphone: "address", devices: ["tablet"], why: "a tablet's keyboard opens in a window of its own that can take the next field's tap" },
   { name: "tailscale", test: "com.getinfinitary.app.journeys.TailscaleJourney", iphone: "tailscale" },
   // Card alerts: the app is handed the stand-in relay's FCM messages as FCM's service would hand them.
   { name: "push", test: "com.getinfinitary.app.journeys.PushJourney", iphone: "push" },
@@ -71,7 +80,7 @@ export const ANDROID_PARTS = [
   { name: "task-updates-finish-short", test: "com.getinfinitary.app.journeys.TaskListFamilyFinishesToFitJourney", iphone: "task-updates-finish-short", owns: [TASK_LIST_JOURNEY] },
   { name: "pick", test: "com.getinfinitary.app.journeys.PickJourney", iphone: "pick" },
   { name: "cards-form", test: "com.getinfinitary.app.journeys.CardsFormJourney", iphone: "cards-form" },
-  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks" },
+  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks", devices: ["tablet"], why: "Home's stage and Tasks sit beside the wide layout's sidebar" },
   { name: "cards-media", test: "com.getinfinitary.app.journeys.CardsMediaJourney", iphone: "cards-media" },
   { name: "cards-top-bar", test: "com.getinfinitary.app.journeys.CardsTopBarJourney", iphone: "cards-top-bar" },
   { name: "cards-revised-scroll", test: "com.getinfinitary.app.journeys.CardsRevisedScrollJourney", iphone: "cards-revised-scroll" },
@@ -91,11 +100,11 @@ export const ANDROID_PARTS = [
   { name: "cards-place", test: "com.getinfinitary.app.journeys.CardsPlaceJourney", iphone: "cards-place" },
   // The iPhone's file parts: they share `TalkJourney`, which stands the emulator's night mode, rotation and app language
   // in for the simulator controls, so a change to it reaches these parts alone.
-  { name: "cards-files", test: "com.getinfinitary.app.journeys.CardsFilesJourney", iphone: "cards-files", owns: [TALK_JOURNEY] },
-  { name: "task-files", test: "com.getinfinitary.app.journeys.TaskFilesJourney", iphone: "task-files", owns: [TALK_JOURNEY] },
+  { name: "cards-files", test: "com.getinfinitary.app.journeys.CardsFilesJourney", iphone: "cards-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet opens a card's file in the system viewer and its share sheet in layouts of their own" },
+  { name: "task-files", test: "com.getinfinitary.app.journeys.TaskFilesJourney", iphone: "task-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet presents the system viewer and the full-screen picture viewer in layouts of their own" },
   { name: "sent-rows", test: "com.getinfinitary.app.journeys.SentRowsJourney", iphone: "sent-rows", owns: [TALK_JOURNEY] },
-  { name: "panels", test: "com.getinfinitary.app.journeys.PanelsTabJourney", iphone: "panels", owns: [TALK_JOURNEY] },
-  { name: "panels-files", test: "com.getinfinitary.app.journeys.PanelFilesJourney", iphone: "panels-files", owns: [TALK_JOURNEY] },
+  { name: "panels", test: "com.getinfinitary.app.journeys.PanelsTabJourney", iphone: "panels", owns: [TALK_JOURNEY], devices: ["tablet"], why: "Panels is the wide layout sidebar's third choice beside the stage" },
+  { name: "panels-files", test: "com.getinfinitary.app.journeys.PanelFilesJourney", iphone: "panels-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet opens a panel's file in the system viewer and its share sheet in layouts of their own" },
   // The talk area's question stepper at a card's foot shares `TalkJourney` with them.
   { name: "card-questions", test: "com.getinfinitary.app.journeys.CardQuestionsJourney", iphone: "card-questions", owns: [TALK_JOURNEY] },
   // A card body read whole through accessibility each time a new body follows a closed one: an Android-only device
@@ -103,10 +112,10 @@ export const ANDROID_PARTS = [
   { name: "card-body-read", test: "com.getinfinitary.app.journeys.CardBodyReadJourney", owns: [TALK_JOURNEY] },
   // A choice carrying a note and a photo, and the message box's compose, send and take back, share `TalkJourney` too.
   { name: "cards-carried", test: "com.getinfinitary.app.journeys.CardsCarriedJourney", iphone: "cards-carried", owns: [TALK_JOURNEY] },
-  { name: "talk-compose", test: "com.getinfinitary.app.journeys.TalkComposeJourney", iphone: "talk-compose", owns: [TALK_JOURNEY] },
-  { name: "project-filter", test: "com.getinfinitary.app.journeys.ProjectFilterJourney", iphone: "project-filter" },
+  { name: "talk-compose", test: "com.getinfinitary.app.journeys.TalkComposeJourney", iphone: "talk-compose", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the composer sits beside the wide layout's sidebar, and the tablet has its own photo picker" },
+  { name: "project-filter", test: "com.getinfinitary.app.journeys.ProjectFilterJourney", iphone: "project-filter", devices: ["tablet"], why: "on a tablet Tasks narrow under the focus row beside the wide layout's sidebar" },
   { name: "project-filter-cards", test: "com.getinfinitary.app.journeys.ProjectFilterCardsJourney", iphone: "project-filter-cards" },
-  { name: "tasks-rest", test: "com.getinfinitary.app.journeys.TasksRestJourney", iphone: "tasks-rest" },
+  { name: "tasks-rest", test: "com.getinfinitary.app.journeys.TasksRestJourney", iphone: "tasks-rest", devices: ["tablet"], why: "a tablet's wider Tasks list lays out each sub-line and its rows at its own width" },
   { name: "talk-drafts", test: "com.getinfinitary.app.journeys.TalkDraftsJourney", iphone: "talk-drafts" },
   { name: "scene-drift", test: "com.getinfinitary.app.journeys.SceneDriftJourney", iphone: "scene-drift" },
   // Google in Settings (docs/android.md, "Google in Settings"): the sign-in's setup, notice, caught and pasted returns,
@@ -117,19 +126,25 @@ export const ANDROID_PARTS = [
   // answers the system's question where the simulator's Face ID does. The iPhone checks approvals in its rest part;
   // here they have a part of their own.
   { name: "cards-secret", test: "com.getinfinitary.app.journeys.CardsSecretJourney", iphone: "cards-secret" },
-  { name: "cards-secret-bring", test: "com.getinfinitary.app.journeys.CardsSecretBringJourney", iphone: "cards-secret-bring" },
+  { name: "cards-secret-bring", test: "com.getinfinitary.app.journeys.CardsSecretBringJourney", iphone: "cards-secret-bring", devices: ["tablet"], why: "a tablet with a keyboard reaches a bring card's tick rows by Tab, ticks with Space and brings with Enter" },
   { name: "secrets-approvals", test: "com.getinfinitary.app.journeys.SecretsApprovalsJourney" },
   { name: "take-over", test: "com.getinfinitary.app.journeys.TakeOverJourney", iphone: "take-over", standby: true },
   // A move's reach check asked of the phone, and Reach it at another address while the computer is out of reach.
-  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true },
+  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens in the tablet's wide layout, where Reach it at another address opens its field in the computer's row and is driven by keys" },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
-  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
+  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "a tablet's keyboard and its taller suggestion row sit over the message box and a reply" },
   { name: "keyboard-ways-out", test: "com.getinfinitary.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
-  { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY] },
+  { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "a card that scrolls on a phone fits whole above a tablet's keyboard" },
+  // The crew scene on every shape (docs/android.md, "Emulator tiers"): the busy scene runs for most of a minute on each
+  // tier's screen and refresh rate and must hold the level its tier names. An Android-only device check; it runs on
+  // the tiers alone, since the base emulator is no tier.
+  { name: "scene-tier", test: "com.getinfinitary.app.journeys.SceneTierJourney", devices: ["phone-low", "phone-mid", "phone-high", "foldable", "tablet"], why: "each tier's memory, screen size and refresh rate set the level the crew scene holds, and no other shape shows one", onlyOn: true },
+  // The emulator's fold, half fold and unfold, driven from a journey through the runner's device control.
+  { name: "fold-control", test: "com.getinfinitary.app.journeys.FoldControlJourney", devices: ["foldable"], why: "only the foldable folds, and the runner's device control must put it in each pose the fold parts later need", onlyOn: true },
   // The first screen's sample (docs/android.md, "The sample"): its made-up cards, tasks and Activity, and both ways out.
-  { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample" },
+  { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample", devices: ["tablet"], why: "the sample's line under the bar and its Settings show in the tablet's wide layout too" },
 ] as const satisfies readonly AndroidPartRow[];
 
 export type AndroidPart = (typeof ANDROID_PARTS)[number]["name"];
@@ -230,17 +245,31 @@ export const ANDROID_SLOW_RUNNER_FACTOR = 1.5;
 export const UNRECORDED_PART_MS = 5 * 60_000;
 
 /**
- * Each part's milliseconds on the emulator: the median of the times the runner prints (`journey time`, from
- * scripts/android-journeys.ts) in the Android check's passing runs, which hold the test home's start, Gradle's offline
- * pass and the class itself.
+ * Each part's milliseconds on each emulator shape: the median of the times the runner prints (`journey time`, from
+ * scripts/android-journeys.ts) in the Android check's passing runs on that shape, which hold the test home's start,
+ * Gradle's offline pass and the class itself. A tier boots a larger emulator, so its times are its own.
  */
-export type AndroidPartTimes = Record<string, number>;
+export type AndroidPartTimes = Partial<Record<AndroidShape, Record<string, number>>>;
 
 export function readAndroidPartTimes(path = new URL("./android-part-times.json", import.meta.url)): AndroidPartTimes {
   return JSON.parse(readFileSync(path, "utf8")) as AndroidPartTimes;
 }
 
+/** The shapes a part runs on, the base first unless the part runs on its own shapes alone. */
+export function partShapes(row: Pick<AndroidPartRow, "devices" | "onlyOn">): AndroidShape[] {
+  return [...(row.onlyOn ? [] : [BASE_SHAPE]), ...(row.devices ?? [])];
+}
+
+/**
+ * A shape's recorded times: its own where it has recorded them, and for a part it has not, the base's time for the same
+ * class, which is the closest guess until a passing run records one.
+ */
+export function timesOn(times: AndroidPartTimes, shape: AndroidShape): Record<string, number> {
+  return { ...times[BASE_SHAPE], ...times[shape] };
+}
+
 export type AndroidDealtJob = { number: number; parts: string[] };
+export type AndroidDeviceJob = AndroidDealtJob & { device: AndroidShape };
 
 /**
  * Deals parts into as few jobs of at most `budget` recorded milliseconds as the longest-first dealing fits: each part,
@@ -249,7 +278,7 @@ export type AndroidDealtJob = { number: number; parts: string[] };
  */
 export function dealAndroidParts(
   parts: readonly string[],
-  times: AndroidPartTimes,
+  times: Record<string, number>,
   budget = ANDROID_JOB_BUDGET_MS,
 ): AndroidDealtJob[] {
   if (parts.length === 0) return [];
@@ -273,4 +302,23 @@ export function dealAndroidParts(
     .map((job) => job.indices.toSorted((a, b) => a - b))
     .sort((a, b) => a[0]! - b[0]!)
     .map((indices, at) => ({ number: at + 1, parts: indices.map((index) => parts[index]!) }));
+}
+
+/**
+ * Deals each shape's parts into its own jobs, since a job boots one emulator: the parts that run on a shape, in plan
+ * order, dealt by `dealAndroidParts` against that shape's times, the shapes in `ANDROID_SHAPES` order and the jobs numbered
+ * across them. A shape no named part runs on has no job.
+ */
+export function dealAndroidJobs(
+  parts: readonly string[],
+  times: AndroidPartTimes,
+  budget = ANDROID_JOB_BUDGET_MS,
+  rows: readonly AndroidPartRow[] = ANDROID_PARTS,
+): AndroidDeviceJob[] {
+  const jobs: AndroidDeviceJob[] = [];
+  for (const device of ANDROID_SHAPES) {
+    const here = rows.filter((row) => parts.includes(row.name) && partShapes(row).includes(device)).map((row) => row.name);
+    for (const job of dealAndroidParts(here, timesOn(times, device), budget)) jobs.push({ number: jobs.length + 1, device, parts: job.parts });
+  }
+  return jobs;
 }

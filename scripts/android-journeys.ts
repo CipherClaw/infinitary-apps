@@ -3,7 +3,7 @@
  * test home (docs/testing.md, "The Android check on request"). A journey's join link works once and the cards a
  * control raises stay, so a class that shared a home with another would read the other's leftovers.
  *
- *   node scripts/android-journeys.ts <class>[,<class>...]
+ *   ANDROID_SHAPE=<shape> node scripts/android-journeys.ts <class>[,<class>...]
  *
  * First build once with `:app:fetchJourneyInputs`, which builds and downloads every file `connectedDebugAndroidTest`
  * reads. Then for each class: start `scripts/phone-test-home.ts`, ask it for a join link, `adb reverse` the link's port,
@@ -13,7 +13,9 @@
  * the test home start it first, so its link's and control's ports are forwarded too; the journey's own `second-home`
  * then answers with that same computer. A part that starts a computer that keeps a copy (`standby`) learns its port only
  * once the journey starts it, so while that class runs the runner reads `standby-state` each second and forwards each
- * port it lists. The last lines name the build's milliseconds and each class's; a class's are the times
+ * port it lists. `ANDROID_SHAPE` names the emulator shape the job runs on (scripts/android-devices.ts; the base `compact`
+ * when unset): each class is told what the shape is and the lowest scene level it must hold, and a device control
+ * (scripts/android-device-control.ts) is forwarded for the journeys that fold the emulator. The last lines name the build's milliseconds and each class's; a class's are the times
  * `scripts/android-part-times.json` keeps.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
@@ -21,6 +23,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { adb as consoleAdb, startDeviceControl } from "./android-device-control.ts";
+import { ANDROID_SHAPE_SPECS, type AndroidShape, BASE_SHAPE } from "./android-devices.ts";
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
@@ -96,7 +100,7 @@ function gradle(args: string[]): Promise<number> {
  * on a runner Maven Central refuses, that check waits out the job's seven tries, about five minutes, before Gradle goes
  * on with what it holds. The build before the first class fetched every file this reads, so offline it waits for none.
  */
-function runClass(testClass: string, link: string, control: string): Promise<number> {
+function runClass(testClass: string, link: string, control: string, extra: Record<string, string | number>): Promise<number> {
   const prefix = "-Pandroid.testInstrumentationRunnerArguments";
   return gradle([
     "--offline",
@@ -104,7 +108,22 @@ function runClass(testClass: string, link: string, control: string): Promise<num
     `${prefix}.class=${testClass}`,
     `${prefix}.joinLink=${link}`,
     `${prefix}.control=${control}`,
+    ...Object.entries(extra).map(([name, value]) => `${prefix}.${name}=${value}`),
   ]);
+}
+
+/**
+ * What a class is told about the emulator it runs on: the shape's name and, for a tier, the memory, refresh rate and width
+ * class the emulator was made with and the lowest scene level the run must hold, so a journey fails when the emulator is
+ * not the shape it was dealt (docs/android.md, "What a pass proves").
+ */
+export function shapeArguments(shape: AndroidShape, deviceControl: string): Record<string, string | number> {
+  const args: Record<string, string | number> = { shape, deviceControl };
+  if (shape === BASE_SHAPE) return args;
+  const spec = ANDROID_SHAPE_SPECS[shape];
+  Object.assign(args, { memoryMb: spec.memoryMb, refreshHz: spec.refreshHz, wide: spec.wide });
+  if (spec.scene) args.sceneFloor = spec.scene;
+  return args;
 }
 
 /**
@@ -139,6 +158,17 @@ async function main() {
     process.exit(1);
   }
   const buildMs = Date.now() - building;
+  // The emulator's own words about its postures, so a run's log shows what the installed emulator offers a foldable.
+  if (process.env.ANDROID_SHAPE === "foldable") {
+    try {
+      console.log(`emulator postures: ${consoleAdb("emu", "posture")}`);
+    } catch (error) {
+      console.log(`emulator postures unreadable: ${error}`);
+    }
+  }
+  const shape = (process.env.ANDROID_SHAPE ?? BASE_SHAPE) as AndroidShape;
+  if (shape !== BASE_SHAPE && !(shape in ANDROID_SHAPE_SPECS)) throw new Error(`No emulator shape is named ${shape}`);
+  const deviceControl = await startDeviceControl();
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   const times: Record<string, number> = {};
   const failed: string[] = [];
@@ -162,10 +192,11 @@ async function main() {
         const secondLink = (await (await fetch(`${second.control}/link`, { method: "POST" })).json()) as { link: string };
         ports.push(...portsOf(secondLink.link, second.control));
       }
+      ports.push(deviceControl.port);
       for (const port of new Set(ports)) adb("reverse", `tcp:${port}`, `tcp:${port}`);
       // An app still joined to an earlier home opens that home out of reach and never asks to join.
       spawnSync("adb", ["uninstall", PACKAGE], { encoding: "utf8" });
-      const running = runClass(testClass, link, control);
+      const running = runClass(testClass, link, control, shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`));
       const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
       await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
       if ((await running) !== 0) failed.push(testClass);
@@ -177,6 +208,8 @@ async function main() {
     times[testClass] = Date.now() - started;
   }
   rmSync(scratch, { recursive: true, force: true });
+  deviceControl.server.close();
+  console.log(`journey shape ${shape}`);
   console.log(`journey build ${buildMs} ms`);
   for (const [name, ms] of Object.entries(times)) console.log(`journey time ${name} ${ms} ms`);
   if (failed.length > 0) {

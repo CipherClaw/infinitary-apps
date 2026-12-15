@@ -277,7 +277,7 @@ jobs:
       # The fallback is read only where the chooser's outputs are absent, as before it ran; the job's condition
       # keeps it from running then.
       matrix:
-        include: ${{ fromJSON(needs.request.outputs.jobs || '[{"number":0,"parts":"","classes":""}]') }}
+        include: ${{ fromJSON(needs.request.outputs.jobs || '[{"number":0,"device":"compact","parts":"","classes":""}]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -314,14 +314,24 @@ jobs:
         if: ${{ contains(matrix.classes, 'AddressJourney') }}
         run: |
           [ -x /usr/sbin/sshd ] || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends openssh-server; }
+      # The base shape's emulator is the action's own default one. A tier's AVD is made here with its memory, screen and
+      # refresh rate (scripts/android-devices.ts), and the action keeps an AVD that exists.
+      - name: Make the emulator shape's AVD
+        if: ${{ matrix.device != 'compact' }}
+        env:
+          SHAPE: ${{ matrix.device }}
+        run: node scripts/android-emulator.ts "$SHAPE"
       - name: Run the dealt parts on an emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         env:
           CLASSES: ${{ matrix.classes }}
+          ANDROID_SHAPE: ${{ matrix.device }}
         with:
           api-level: 36
           target: google_apis
           arch: x86_64
+          avd-name: ${{ matrix.device == 'compact' && 'test' || format('infinitary-{0}', matrix.device) }}
+          force-avd-creation: ${{ matrix.device == 'compact' }}
           disable-animations: true
           script: node scripts/android-journeys.ts "$CLASSES"
       - name: Keep the failed journeys' reports
