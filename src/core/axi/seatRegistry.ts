@@ -36,7 +36,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "emit",
       tool: "emit_card",
-      does: "show or revise a card, or answer in its thread",
+      does: "show or revise a card that asks the one open question, each answer a button when there are two or three, or states one fact; or answer in its thread",
       shows: ["body", "actions", "id", "task_id", "reply"],
     },
     { verb: "close", tool: "close_card", does: "withdraw a card that no longer applies" },
@@ -83,7 +83,12 @@ export const SEAT_COMMANDS = [
       does: "query the task record",
       shows: ["key", "text", "project"],
     },
-    { verb: "create", tool: "create_task", does: "add a task to the record", shows: ["repo_id"] },
+    {
+      verb: "create",
+      tool: "create_task",
+      does: "add a task to the record; a repo id comes from context, never from a task key",
+      shows: ["repo_id"],
+    },
     { verb: "update", tool: "update_task", does: "change, start, hold or drop a task" },
     { verb: "link", tool: "link_tasks", does: "record a wait or relation between tasks" },
     { verb: "move", tool: "move_task", does: "move started work to another computer" },
