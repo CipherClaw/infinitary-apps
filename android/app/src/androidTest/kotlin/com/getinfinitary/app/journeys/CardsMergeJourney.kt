@@ -99,7 +99,8 @@ class CardsMergeJourney : Journey() {
         picture("merge-required-action-reason")
         reveal(By.text(fixture.getString("requiredLead")).hasAncestor(By.res(page)), "the lead of the steps only the person can take")
         reveal(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
-        // The risk: seven dots that open each dimension's words and the crewmate's why.
+        // The risk: seven dots at the card's head that open each dimension's words and the crewmate's why.
+        CardNodes.toTop(device)
         reveal(inCard(page, "card-risk"), "the card's risk dots").click()
         requireVisible(By.res("risk-blast").hasDescendant(By.textStartsWith(fixture.getString("blast"))), "the blast radius's words in the risk sheet")
         picture("merge-risk")
