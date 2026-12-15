@@ -3,6 +3,7 @@
 A code merge finishes the code task, not a captain-only contribution.
 Declare only a part the captain alone can give, following the fleet-work principle in `docs/principles.md`.
 Work the fleet can carry out after the merge is an after-merge step on the change's story instead, not a required captain action ("After-merge steps", `docs/task-graph.md`).
+Work an open task already does is not declared either: the author names that task's key in its report, so the first mate never meets a second card for the same work.
 A newly authored merge card declares `required_actions`, including `[]` when there are none.
 Old saved cards without the declaration remain historical unknowns.
 The declaration is display-only: it grants no execution permission.

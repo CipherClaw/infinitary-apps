@@ -272,6 +272,8 @@ A step's card comes only once the crew has finished the work the step needs.
 A step can also wait for a release: its card comes back once one of your project's tags holds that work, and names the tag.
 A plan can say this on its card, for a step or for a part that should start only once a release holds the work it needs, and the chart names that wait in its row.
 
+The crew lists only what it cannot do itself.
+Work it can do, such as setting something up on a website once you sign in there, starts as a task after the merge, and a step another task already does is left to that task.
 The offer and the step’s own card explain why the crew cannot do the step for you.
 After you merge the change or approve the plan, each of these comes back as a card of its own.
 Do what it says, then press its button to confirm.
