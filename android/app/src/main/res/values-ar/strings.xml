@@ -51,7 +51,9 @@
     <string name="accountsArrivalAway">%1$s خارج المتناول. يبدأ تسجيل الدخول عند عودته.</string>
     <string name="accountsArrivalReconnecting">%1$s يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.</string>
     <string name="accountsClaudeAlreadyConnected">حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.</string>
+    <string name="accountsClaudeChecking">جارٍ التحقق من Claude Code...</string>
     <string name="accountsClaudeInstallFirst">ثبّت Claude Code أولًا</string>
+    <string name="accountsClaudeLoginSilent">لم يفتح Claude Code صفحة تسجيل الدخول خلال نصف دقيقة، لذا توقّف تسجيل الدخول. حدّث Claude Code، ثم حاول مرة أخرى.</string>
     <string name="accountsClaudeLoginUnfinished">تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$s بالإنترنت، ثم حاول مرة أخرى.</string>
     <string name="accountsClaudeLoginUnreadable">تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$s، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$s، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من جديد.</string>
@@ -450,6 +452,7 @@
     </plurals>
     <string name="accountsSavedResetUsedAutoChecking">استخدم Infinitary إعادة تعيين محفوظة لـ %1$s كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.</string>
     <string name="accountsSavedResetUsedChecking">استُخدمت إعادة تعيين محفوظة لـ %1$s. يعيد Infinitary التحقق من رصيده.</string>
+    <string name="accountsSignInNoAnswer">لم يستجب %1$s خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>
     <string name="activityMadeAPicture">صنع صورة</string>
     <string name="activityMadePicture">صنع صورة: %1$s</string>

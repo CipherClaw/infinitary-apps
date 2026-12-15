@@ -48,7 +48,9 @@
 "accountsArrivalAway" = "%1$@ خارج المتناول. يبدأ تسجيل الدخول عند عودته.";
 "accountsArrivalReconnecting" = "%1$@ يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.";
 "accountsClaudeAlreadyConnected" = "حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.";
+"accountsClaudeChecking" = "جارٍ التحقق من Claude Code...";
 "accountsClaudeInstallFirst" = "ثبّت Claude Code أولًا";
+"accountsClaudeLoginSilent" = "لم يفتح Claude Code صفحة تسجيل الدخول خلال نصف دقيقة، لذا توقّف تسجيل الدخول. حدّث Claude Code، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnfinished" = "تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$@ بالإنترنت، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnreadable" = "تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$@، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.";
 "accountsClaudeLoginUnreadableReopen" = "تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$@، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من جديد.";
@@ -383,6 +385,7 @@
 "accountsSavedResetUnverified" = "تعذّر على Infinitary التأكد من أن Codex سجّل الدخول إلى حساب ChatGPT نفسه الخاص بـ %1$@، لذا لم تُستخدم أي إعادة تعيين.";
 "accountsSavedResetUsedAutoChecking" = "استخدم Infinitary إعادة تعيين محفوظة لـ %1$@ كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.";
 "accountsSavedResetUsedChecking" = "استُخدمت إعادة تعيين محفوظة لـ %1$@. يعيد Infinitary التحقق من رصيده.";
+"accountsSignInNoAnswer" = "لم يستجب %1$@ خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.";
 "accountsUseSavedResetsSignInFirst" = "لم يسجّل Codex الدخول إلى %1$@ بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.";
 "activityMadeAPicture" = "صنع صورة";
 "activityMadePicture" = "صنع صورة: %1$@";

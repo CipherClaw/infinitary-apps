@@ -48,7 +48,9 @@
 "accountsArrivalAway" = "%1$@ est hors de portée. La connexion commencera à son retour.";
 "accountsArrivalReconnecting" = "%1$@ se reconnecte. La connexion commencera à son retour.";
 "accountsClaudeAlreadyConnected" = "Ce compte Claude est déjà connecté. Pour en ajouter un autre, connectez-vous à un autre compte Claude.";
+"accountsClaudeChecking" = "Vérification de Claude Code...";
 "accountsClaudeInstallFirst" = "installez d’abord Claude Code";
+"accountsClaudeLoginSilent" = "Claude Code n’a pas ouvert sa page de connexion en moins d’une demi-minute, la connexion s’est donc arrêtée. Mettez à jour Claude Code, puis réessayez.";
 "accountsClaudeLoginUnfinished" = "Claude n’a pas pu se connecter. Vérifiez la connexion Internet de %1$@, puis réessayez.";
 "accountsClaudeLoginUnreadable" = "Infinitary n’a pas pu lire la connexion Claude sur %1$@ et n’a donc pas lancé de nouvelle connexion par-dessus. Réessayez ; si cela continue, quittez Infinitary et rouvrez-le depuis le Dock.";
 "accountsClaudeLoginUnreadableReopen" = "Infinitary n’a pas pu lire la connexion Claude sur %1$@ et n’a donc pas lancé de nouvelle connexion par-dessus. Réessayez ; si cela continue, quittez Infinitary et rouvrez-le.";
@@ -383,6 +385,7 @@
 "accountsSavedResetUnverified" = "Infinitary n’a pas pu confirmer que Codex est connecté au même compte ChatGPT que %1$@, donc aucune réinitialisation n’a été utilisée.";
 "accountsSavedResetUsedAutoChecking" = "Infinitary a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il revérifie l’allocation.";
 "accountsSavedResetUsedChecking" = "Une réinitialisation enregistrée de %1$@ a été utilisée. Infinitary revérifie son allocation.";
+"accountsSignInNoAnswer" = "%1$@ n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.";
 "accountsUseSavedResetsSignInFirst" = "Codex n’est pas encore connecté à %1$@, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.";
 "activityMadeAPicture" = "A créé une image";
 "activityMadePicture" = "A créé une image : %1$@";

@@ -852,14 +852,17 @@ const actionLines = {
     toRequest: () => [],
     readValue: (c) => ({ ready: (c as { modelReady: boolean }).modelReady }),
   },
-  "account-sign-in": guidance(
-    "intelligence",
-    "hands",
-    "Add or sign in again to an account in Settings → Intelligence.",
-    ["inf:accounts:add", "inf:accounts:sign-in"],
-    "subscriptions",
-    "account sign-in requested",
-  ),
+  "account-sign-in": {
+    ...guidance(
+      "intelligence",
+      "hands",
+      "Add or sign in again to an account in Settings → Intelligence.",
+      ["inf:accounts:add", "inf:accounts:sign-in"],
+      "subscriptions",
+      "account sign-in requested",
+    ),
+    waitsOnPerson: true,
+  },
   "custom-connection": guidance(
     "intelligence",
     "hands",

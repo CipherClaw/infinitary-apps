@@ -8280,6 +8280,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This Claude account is already connected. To add another, sign in to a different Claude account.`;
   }
+  function accountsClaudeChecking() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ التحقق من Claude Code...`;
+      case "de":
+        return `Claude Code wird geprüft...`;
+      case "es":
+        return `Comprobando Claude Code...`;
+      case "fr":
+        return `Vérification de Claude Code...`;
+      case "ja":
+        return `Claude Code を確認しています...`;
+      case "ko":
+        return `Claude Code를 확인하는 중...`;
+      case "pt-BR":
+        return `Verificando o Claude Code...`;
+      case "ru":
+        return `Проверка Claude Code...`;
+      case "vi":
+        return `Đang kiểm tra Claude Code...`;
+      case "zh-Hans":
+        return `正在检查 Claude Code...`;
+      case "zh-Hant":
+        return `正在檢查 Claude Code...`;
+      case "en-XA":
+        return `[Çĥéçķîñĝ Çļáûðé Çöðé... ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking Claude Code...‬`;
+    }
+    return `Checking Claude Code...`;
+  }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -8310,6 +8341,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮install Claude Code first‬`;
     }
     return `install Claude Code first`;
+  }
+  function accountsClaudeLoginSilent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يفتح Claude Code صفحة تسجيل الدخول خلال نصف دقيقة، لذا توقّف تسجيل الدخول. حدّث Claude Code، ثم حاول مرة أخرى.`;
+      case "de":
+        return `Claude Code hat seine Anmeldeseite nicht innerhalb einer halben Minute geöffnet, daher wurde die Anmeldung beendet. Aktualisiere Claude Code und versuch es dann noch einmal.`;
+      case "es":
+        return `Claude Code no abrió su página de inicio de sesión en medio minuto, así que el inicio de sesión se detuvo. Actualiza Claude Code y vuelve a intentarlo.`;
+      case "fr":
+        return `Claude Code n’a pas ouvert sa page de connexion en moins d’une demi-minute, la connexion s’est donc arrêtée. Mettez à jour Claude Code, puis réessayez.`;
+      case "ja":
+        return `Claude Code が 30 秒以内にサインインページを開かなかったため、サインインを中止しました。Claude Code を更新してから、もう一度お試しください。`;
+      case "ko":
+        return `Claude Code가 30초 안에 로그인 페이지를 열지 않아 로그인을 멈췄어요. Claude Code를 업데이트한 다음 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `O Claude Code não abriu a página de login em meio minuto, então o login foi interrompido. Atualize o Claude Code e tente de novo.`;
+      case "ru":
+        return `Claude Code не открыл страницу входа за полминуты, поэтому вход остановлен. Обновите Claude Code, затем попробуйте снова.`;
+      case "vi":
+        return `Claude Code không mở trang đăng nhập trong nửa phút, nên việc đăng nhập đã dừng. Hãy cập nhật Claude Code, rồi thử lại.`;
+      case "zh-Hans":
+        return `Claude Code 在半分钟内没有打开登录页面，因此登录已停止。请更新 Claude Code，然后再试一次。`;
+      case "zh-Hant":
+        return `Claude Code 在半分鐘內沒有開啟登入頁面，因此登入已停止。請更新 Claude Code，然後再試一次。`;
+      case "en-XA":
+        return `[Çļáûðé Çöðé ðîðñ'ţ öþéñ îţš šîĝñ-îñ þáĝé ŵîţĥîñ ĥáļƒ á ɱîñûţé, šö ţĥé šîĝñ-îñ šţöþþéð. Ûþðáţé Çļáûðé Çöðé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.‬`;
+    }
+    return `Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.`;
   }
   function accountsClaudeLoginUnfinished(input2) {
     const here = input2.here;
@@ -19675,6 +19737,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Used a saved reset on ‬${account}‮. Infinitary is checking its allowance again.‬`;
     }
     return `Used a saved reset on ${account}. Infinitary is checking its allowance again.`;
+  }
+  function accountsSignInNoAnswer(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستجب ${name} خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.`;
+      case "de":
+        return `${name} hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.`;
+      case "es":
+        return `${name} no respondió en un minuto, así que su inicio de sesión no llegó a empezar. Vuelve a intentarlo.`;
+      case "fr":
+        return `${name} n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.`;
+      case "ja":
+        return `${name} が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。`;
+      case "ko":
+        return `${name}이(가) 1분 안에 응답하지 않아 로그인이 시작되지 않았어요. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `${name} não respondeu em um minuto, então o login nem começou. Tente de novo.`;
+      case "ru":
+        return `${name} не ответил за минуту, поэтому вход так и не начался. Попробуйте снова.`;
+      case "vi":
+        return `${name} không phản hồi trong một phút, nên việc đăng nhập chưa bắt đầu. Hãy thử lại.`;
+      case "zh-Hans":
+        return `${name} 在一分钟内没有响应，因此登录没有开始。请再试一次。`;
+      case "zh-Hant":
+        return `${name} 在一分鐘內沒有回應，因此登入沒有開始。請再試一次。`;
+      case "en-XA":
+        return `[${name} ðîðñ'ţ áñšŵéŕ ŵîţĥîñ á ɱîñûţé, šö îţš šîĝñ-îñ ñéṽéŕ šţáŕţéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ didn't answer within a minute, so its sign-in never started. Try again.‬`;
+    }
+    return `${name} didn't answer within a minute, so its sign-in never started. Try again.`;
   }
   function accountsUseSavedResetsSignInFirst(input2) {
     const account = input2.account;
@@ -218113,7 +218207,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsArrivalAway,
     accountsArrivalReconnecting,
     accountsClaudeAlreadyConnected,
+    accountsClaudeChecking,
     accountsClaudeInstallFirst,
+    accountsClaudeLoginSilent,
     accountsClaudeLoginUnfinished,
     accountsClaudeLoginUnreadable,
     accountsClaudeLoginUnreadableReopen,
@@ -218456,6 +218552,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSavedResetUsedAuto,
     accountsSavedResetUsedAutoChecking,
     accountsSavedResetUsedChecking,
+    accountsSignInNoAnswer,
     accountsUseSavedResetsSignInFirst,
     activityMadeAPicture,
     activityMadePicture,
@@ -224387,7 +224484,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsArrivalAway": ["computer"],
     "accountsArrivalReconnecting": ["computer"],
     "accountsClaudeAlreadyConnected": [],
+    "accountsClaudeChecking": [],
     "accountsClaudeInstallFirst": [],
+    "accountsClaudeLoginSilent": [],
     "accountsClaudeLoginUnfinished": ["here"],
     "accountsClaudeLoginUnreadable": ["here"],
     "accountsClaudeLoginUnreadableReopen": ["here"],
@@ -224730,6 +224829,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSavedResetUsedAuto": ["account", "count"],
     "accountsSavedResetUsedAutoChecking": ["account"],
     "accountsSavedResetUsedChecking": ["account"],
+    "accountsSignInNoAnswer": ["name"],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "activityMadeAPicture": [],
     "activityMadePicture": ["path"],
