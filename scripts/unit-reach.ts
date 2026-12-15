@@ -82,6 +82,35 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
   },
+  // The tests that reach the completion card's checks gate through CrewmateCards, a hub over
+  // TWO_HOP_IMPORTER_CAP, keep reaching it from its own file.
+  {
+    owns: (path) => path === "src/core/orchestrator/crewmateCardChecks.ts",
+    readers: [
+      "src/core/claude/claudeSession.integration.test.ts",
+      "src/core/orchestrator/cardActions.merge.test.ts",
+      "src/core/orchestrator/crewCounts.reads.test.ts",
+      "src/core/orchestrator/crewTurns.crashHeld.test.ts",
+      "src/core/orchestrator/externalMerge.test.ts",
+      "src/core/orchestrator/firstmateAgent.lane.test.ts",
+      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/handedResult.test.ts",
+      "src/core/orchestrator/holdRules.test.ts",
+      "src/core/orchestrator/idleLadder.served.test.ts",
+      "src/core/orchestrator/idleLadder.waits.test.ts",
+      "src/core/orchestrator/modelSwitch.test.ts",
+      "src/core/orchestrator/restingBuilder.test.ts",
+      "src/core/orchestrator/settleOwners.autonomy.test.ts",
+      "src/core/orchestrator/spentStarts.rule.test.ts",
+      "src/core/orchestrator/useOnHold.approval.test.ts",
+      "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedClaudeCost.integration.test.ts",
+      "src/core/placed/placedCutOff.test.ts",
+      "tests/replay-claude-session.test.ts",
+      "tests/replay-synthetic-recordings.test.ts",
+      "tests/scale-check.test.ts",
+    ],
+  },
   {
     owns: (path) =>
       path === "src/core/helper/sessionHost.ts" || path === "src/core/helper/sessionHostOutbox.ts",
