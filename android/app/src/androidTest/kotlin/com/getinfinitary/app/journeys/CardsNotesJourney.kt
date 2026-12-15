@@ -103,6 +103,7 @@ class CardsNotesJourney : Journey() {
                 assertTrue("Turned, the app shows the layout read before the turn", device.displayWidth > device.displayHeight)
                 // The turn makes the window again, so the notes card is back on the pager before anything on it is read.
                 requireVisible(By.res(CARD_PAGE), "the notes card on its side", REACH_MS)
+                bodyDrawnAgain("on its side")
                 CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "point-at") }
                 tap(By.res("point-at"))
                 press(part)
@@ -126,6 +127,7 @@ class CardsNotesJourney : Journey() {
                 device.findObject(By.res(CARD_PAGE))?.visibleBounds?.let { it.height() > it.width() } == true
             }
             if (!upright) fail("The notes card never stood upright again after the turn back\n${dump()}")
+            bodyDrawnAgain("upright")
         }
 
         CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-send") }
@@ -163,6 +165,16 @@ class CardsNotesJourney : Journey() {
         assertTrue("The note did not turn the card to its face\n${dump()}", waitForGone(By.res("card-back")))
         if (!CardNodes.waitUntil(WAIT_MS) { textBounds(part) != null }) fail("The noted paragraph is not in view\n${dump()}")
         picture("5-note-revealed-on-the-face")
+    }
+
+    /**
+     * Waits until the card a turn made again draws its body at its whole height. Until its page says that height, the body
+     * holds a 48 dp place and the card's foot stands that much higher, so a control scrolled into view then leaves it as
+     * the body draws, and a tap finds nothing: it never scrolls. The body's last line lies past that place on both layouts.
+     */
+    private fun bodyDrawnAgain(layout: String) {
+        if (!CardNodes.waitUntil(REACH_MS) { CardNodes.reveal(device) { textBounds(LAST_LINE) } != null })
+            fail("The notes card never drew its body again $layout\n${CardNodes.tree(instrumentation)}")
     }
 
     /** Long-presses words in the body, so the page selects them, and chooses Annotate from the selection's menu. */
@@ -250,6 +262,8 @@ class CardsNotesJourney : Journey() {
     private companion object {
         /** The notes card's page alone: the lead card's page, `card-card-fm-phone-notes-lead`, peeks in at the screen's edge. */
         const val CARD_PAGE = "card-card-fm-phone-notes"
+        /** The last line of the body the test home's `note-card` gives the notes card. */
+        const val LAST_LINE = "Nothing else waits."
         /** About five milliseconds a step: a press held for a second and a half. */
         const val LONG_PRESS_STEPS = 300
         const val MORE_MENUS = 4
