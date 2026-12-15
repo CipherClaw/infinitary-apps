@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "29a5c99d0d2bd918"
+    "4044991c917bcb28"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -63,6 +63,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Bei Anmeldung starten** öffnet Infinitary, wenn du dich an deinem Computer anmeldest.
 - **Im Dock anzeigen** blendet auf einem Mac das Dock-Symbol aus, wenn es aus ist, während das Fenster bleibt.
 - **Benachrichtigen, wenn mein erster Offizier mich braucht** sendet eine leise Benachrichtigung bei Entscheidungen und Berichten, solange das Fenster im Hintergrund ist.
+  Er gilt nur für deine Computer: Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.
 - **Hooks** führt deine eigenen Claude-Code-Hooks vor und nach jedem Aufruf eines Crewmitglieds aus, auf Claude-, Pi- und Antigravity-Modellen gleichermaßen.
   Anfangs ist es aus; eingeschaltet listet es jeden Hook aus deinen Claude-Code-Benutzereinstellungen, den `.claude`-Einstellungen deiner Projekte und denen, die du dort hinzufügst, mit seinem genauen Befehl und den Dateien, die er ausführt.
   Keiner läuft, bevor du sein **Einschalten** drückst, und ein Hook kann einen Aufruf stoppen oder sein Ergebnis als fehlgeschlagen werten.

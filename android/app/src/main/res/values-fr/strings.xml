@@ -6253,7 +6253,7 @@
     <string name="settingsGeneralModelDescription">Le modèle avec lequel votre second répond lui-même. Auto essaie vos modèles pour les tâches difficiles, puis normales, Premium, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.</string>
     <string name="settingsGeneralModelStranded">%1$s – ne peut pas faire fonctionner votre second</string>
     <string name="settingsGeneralNotify">M’avertir quand mon second a besoin de moi</string>
-    <string name="settingsGeneralNotifyDescription">Une notification discrète pour les décisions et les rapports quand la fenêtre est en arrière-plan.</string>
+    <string name="settingsGeneralNotifyDescription">Une notification discrète sur vos ordinateurs pour les décisions et les rapports quand la fenêtre est en arrière-plan. Les téléphones et les tablettes suivent leurs propres réglages de notifications.</string>
     <string name="settingsGeneralPurge">Effacer les données des tâches</string>
     <string name="settingsGeneralPurgeButton">Effacer</string>
     <string name="settingsGeneralPurgeConfirm">Confirmer l’effacement</string>

@@ -1445,8 +1445,8 @@ class PhoneSession(
     /**
      * Raises the notice for the newest card that arrived since the last snapshot, as the iPhone's `observeCards` does.
      * The first snapshot after joining or a reload only learns the cards; a card put aside is not news; a card that comes
-     * back after waiting on its author is that author's answer, which this phone does not announce; and the computer's
-     * Notifications switch must be on, read when the card arrives.
+     * back after waiting on its author is that author's answer, which this phone does not announce. The computer's
+     * Notifications switch covers only computers, so this notice does not read it.
      */
     private fun observeCards(snapshot: List<PhoneCard>) {
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
@@ -1456,21 +1456,8 @@ class PhoneSession(
         notified = live.associate { it.id to (it.awaiting != null) }
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
         primed = true
-        if (newest == null || answer || contact != PhoneReach.InReach) return
-        val current = generation
-        scope.launch {
-            val enabled = try {
-                read(PhoneRequest.`notifications`.raw).bool
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Throwable) {
-                null
-            }
-            if (enabled != true || current != generation || contact != PhoneReach.InReach) return@launch
-            // The stage may have shown the card while the switch was read, which read it.
-            if (_cards.value.firstOrNull { it.id == newest.id }?.currentUpdateSeen == true) return@launch
-            _notice.value = PhoneNotice(newest.id, newest.title)
-        }
+        if (newest == null || answer || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
+        _notice.value = PhoneNotice(newest.id, newest.title)
     }
 
     private fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }

@@ -1596,7 +1596,6 @@ export async function createServices(
     },
     checkModels: (accountId) => antigravity.checkModels(accountId, checkAccount),
     settings,
-    notificationsSwitched: () => notifier.switched(),
     runbooks,
     preferences,
     sharing,

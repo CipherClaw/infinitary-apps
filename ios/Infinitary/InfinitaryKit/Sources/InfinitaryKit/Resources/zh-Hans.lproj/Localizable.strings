@@ -5210,7 +5210,7 @@
 "settingsGeneralModelDescription" = "你的大副自己回答时使用的模型。“自动”会在你的订阅中依次尝试用于困难任务的模型，然后是普通、顶级，最后是简单；更改会在下一次空闲时生效。";
 "settingsGeneralModelStranded" = "%1$@——无法运行你的大副";
 "settingsGeneralNotify" = "大副需要我时通知我";
-"settingsGeneralNotifyDescription" = "窗口在后台时，为决定和汇报发送一条安静的通知。";
+"settingsGeneralNotifyDescription" = "窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。";
 "settingsGeneralPurge" = "清除任务数据";
 "settingsGeneralPurgeButton" = "清除";
 "settingsGeneralPurgeConfirm" = "确认清除";

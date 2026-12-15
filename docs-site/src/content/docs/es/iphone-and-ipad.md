@@ -33,7 +33,7 @@ source:
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
-    "0e0f4206a38beb13"
+    "9b71f597f9a4f53e"
   "#tailscale-in-this-app":
     "92123e0341046ac6"
   "#leave-or-remove":
@@ -222,6 +222,7 @@ El teléfono guarda la dirección solo si tu computadora responde allí con su p
 Antes de que tu primer oficial se mude a otra computadora, tu teléfono también comprueba que puede alcanzarla, como tus otros dispositivos.
 
 Con las notificaciones activadas, tu teléfono muestra una notificación por cada tarjeta nueva, incluso mientras Infinitary está cerrado ahí.
+Tu teléfono sigue solo su propia configuración de notificaciones: **Avisarme cuando mi primer oficial me necesite** en la configuración de tu computadora cubre solo tus computadoras.
 Mientras estás en un computador que muestra a tu primer oficial, tu teléfono se queda en silencio; las tarjetas que llegaron entretanto le llegan en cuanto te vas, tras cinco minutos sin teclado ni ratón o en cuanto se bloquea la pantalla, y una tarjeta que ya viste ahí nunca le llega.
 Con más de una computadora conservada, cada una envía las suyas, y la notificación nombra la computadora de la que viene; al tocarla, se muestra esa computadora y se abre la tarjeta.
 Cada computadora sigue enviándolas mientras muestras otra: tu teléfono le deja una nota sellada a través del relé de Infinitary cada vez que se renueva su permiso de notificaciones, y solo esa computadora puede leerla.

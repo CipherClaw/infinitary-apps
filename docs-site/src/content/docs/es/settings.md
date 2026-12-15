@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "29a5c99d0d2bd918"
+    "4044991c917bcb28"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -63,6 +63,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Abrir al iniciar sesión** abre Infinitary cuando inicias sesión en tu computadora.
 - **Mostrar en el Dock**, en una Mac, oculta el icono del Dock cuando está desactivado, mientras la ventana se queda.
 - **Avisarme cuando mi primer oficial me necesite** envía una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.
+  Solo cubre tus computadoras: los teléfonos y las tabletas siguen su propia configuración de notificaciones.
 - **Hooks** ejecuta tus propios hooks de Claude Code antes y después de cada llamada de un tripulante, igual con modelos de Claude, Pi y Antigravity.
   Al principio está desactivado; activado, muestra cada hook de tu configuración de usuario de Claude Code, de la configuración `.claude` de tus proyectos y los que agregas allí, con su comando exacto y los archivos que ejecuta.
   Ninguno se ejecuta hasta que presionas su **Activar**, y un hook puede detener una llamada o dar su resultado por fallido.

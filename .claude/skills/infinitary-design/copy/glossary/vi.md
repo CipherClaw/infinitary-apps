@@ -230,6 +230,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | subscription | gói đăng ký | "Kết nối gói đăng ký để bắt đầu". |
 | switch (a setting's on/off control) | công tắc | |
 | tab | thẻ mục | Or "tab" in keyboard/search words; kept apart from "thẻ" (card) where needed. |
+| tablet | máy tính bảng | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it so it never collides with a task's "nhãn". |
 | tag (a project's name for a kind of task) | nhãn | "Nhãn", "Thêm nhãn", "Chưa gắn nhãn". |
 | Take control / Return control (browser) | Tiếp quản / Trả lại quyền điều khiển | |

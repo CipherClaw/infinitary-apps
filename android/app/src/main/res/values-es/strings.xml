@@ -6253,7 +6253,7 @@
     <string name="settingsGeneralModelDescription">El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.</string>
     <string name="settingsGeneralModelStranded">%1$s — no puede ejecutar a tu primer oficial</string>
     <string name="settingsGeneralNotify">Avisarme cuando mi primer oficial me necesite</string>
-    <string name="settingsGeneralNotifyDescription">Una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.</string>
+    <string name="settingsGeneralNotifyDescription">Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.</string>
     <string name="settingsGeneralPurge">Eliminar los datos de las tareas</string>
     <string name="settingsGeneralPurgeButton">Eliminar</string>
     <string name="settingsGeneralPurgeConfirm">Confirmar la eliminación</string>

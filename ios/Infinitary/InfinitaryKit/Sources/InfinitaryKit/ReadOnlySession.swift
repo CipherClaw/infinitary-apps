@@ -717,15 +717,10 @@ import Observation
         notified = Dictionary(uniqueKeysWithValues: live.map { ($0.id, $0.awaiting != nil) })
         awaited = Set(snapshot.filter { $0.awaiting == "answer" || ($0.awaiting != nil && awaited.contains($0.id)) }.map(\.id))
         primed = true
+        // The computer's Notifications switch covers only computers; this notice follows the phone alone.
         guard let newest = news.last, contact == "in-reach" else { return }
-        let current = generation
-        Task {
-            let enabled = try? await request(.notifications, as: Bool.self)
-            guard enabled == true, current == generation, contact == "in-reach" else { return }
-            // A new card the stage drew while this question was out is already read.
-            if let current = cards.first(where: { $0.id == newest.id }), (sharedCardSeen || !reply) && hasSeen(current) { return }
-            notice = PhoneNotice(cardID: newest.id, title: newest.title, reply: reply)
-        }
+        if (sharedCardSeen || !reply) && hasSeen(newest) { return }
+        notice = PhoneNotice(cardID: newest.id, title: newest.title, reply: reply)
     }
 
     /// A task record's own read, which also settles the intents it speaks about; the record draws `shown(_:)` of it.
