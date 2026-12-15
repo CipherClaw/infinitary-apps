@@ -72,6 +72,8 @@ export type OpenAskInput = {
   typedUnder?: AskTypedUnder;
   /** The message this one replaces: taken back in the same write that saves this one. */
   correctionOf?: string;
+  /** Spoken on a call with the first mate (docs/live-voice.md). */
+  spoken?: true;
 };
 
 /**
@@ -767,6 +769,7 @@ export class TaskCapture {
       crewmateAskedAt: null,
       // A message the captain's own command sent says so (INF-3898 piece 2).
       ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+      ...(input.spoken ? { spoken: true as const } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),
     };

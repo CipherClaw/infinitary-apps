@@ -1192,6 +1192,8 @@ commandBrowserControl
 commandBrowserControlWords		
 commandBrowserPage		
 commandBrowserPageWords		
+commandCallToggle		
+commandCallToggleWords		
 commandCancel		
 commandCancelWords		
 commandCardsChoice1		
@@ -4245,10 +4247,12 @@ recordValidationResult
 recordValidationScenario		
 recordValidationSupplementary	action	
 recordWaitingDelivery	words	
+refuseACallIsOn		
 refuseACardCoversTheComputers		
 refuseACardCoversTheProjects		
 refuseARecordingIsRunning		
 refuseBrowserTabCannotBeFound		
+refuseCallFailed		
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
@@ -4258,10 +4262,12 @@ refuseEveryProjectIsShown
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
+refuseLiveVoiceUnavailable		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
+refuseNoLiveVoiceModel		
 refuseNoMessageToRevert		
 refuseNoOtherCardIsNew		
 refuseNoPageToPointAt		
@@ -5747,6 +5753,44 @@ settingsLevelsTurnOff
 settingsLevelsTurnOffLabel	model	
 settingsLevelsUsedAt	levels	
 settingsLevelsUsedNone		
+settingsLiveVoiceActions		
+settingsLiveVoiceAddKey		
+settingsLiveVoiceCannotCall		
+settingsLiveVoiceCheckLimited	model	
+settingsLiveVoiceCheckNetwork	model	
+settingsLiveVoiceCheckNoAccount	model	
+settingsLiveVoiceCheckRefused	model	
+settingsLiveVoiceCheckSignIn	model	
+settingsLiveVoiceCheckTimeout	model	
+settingsLiveVoiceChecking	model	
+settingsLiveVoiceChoice		
+settingsLiveVoiceCostGemini		
+settingsLiveVoiceCostGrok		
+settingsLiveVoiceHeading		
+settingsLiveVoiceKeyLabel		
+settingsLiveVoiceKeyNotKept		
+settingsLiveVoiceKeyNote		
+settingsLiveVoiceKeyPlaceholder		
+settingsLiveVoiceKeyRejected		
+settingsLiveVoiceKeySave		
+settingsLiveVoiceKeyTitle		
+settingsLiveVoiceKeysFrom	url	
+settingsLiveVoiceLine	model,provider	
+settingsLiveVoiceModels		
+settingsLiveVoiceNoModels		
+settingsLiveVoiceOff		
+settingsLiveVoiceRemoveKey		
+settingsLiveVoiceReplaceKey		
+settingsLiveVoiceShared	model,provider	
+settingsLiveVoiceSubtitle		
+settingsLiveVoiceTalkThrough	model	
+settingsLiveVoiceTurnOff		
+settingsLiveVoiceTurnOn		
+settingsLiveVoiceTurnOnTitle	model	
+settingsLiveVoiceUnavailable	model	
+settingsLiveVoiceUseModels		
+settingsLiveVoiceUseResult		
+settingsLiveVoiceUseToken		
 settingsLocalSeatEndpoint		
 settingsLocalSeatEndpointDescription	url	
 settingsLocalSeatEndpointLabel		
@@ -6337,6 +6381,7 @@ settingsSecretsHistoryExported
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
 settingsSecretsKeptLeftOver		
+settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		
 settingsSecretsKeptUsageReport		
 settingsSecretsKeptWebSearch		
