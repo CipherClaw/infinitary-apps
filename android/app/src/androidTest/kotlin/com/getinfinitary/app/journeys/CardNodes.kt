@@ -177,14 +177,7 @@ object CardNodes {
             val scroller = scroller(device) ?: return where()?.takeUnless { it.isEmpty }
             val frame = scroller.visibleBounds
             val target = where()?.takeUnless { it.isEmpty }
-            if (target != null && target.top >= frame.top && target.bottom <= frame.bottom) {
-                // Right after a turn the window is made again and lays the card out more than once, so bounds read inside
-                // the scroller then can stand below its foot a moment later. Only bounds that read the same once the
-                // screen is idle answer; moved ones are read again on the next pass.
-                device.waitForIdle()
-                if (where() == target && scroller(device)?.visibleBounds == frame) return target
-                return@repeat
-            }
+            if (target != null && target.top >= frame.top && target.bottom <= frame.bottom) return target
             val step = when {
                 target == null -> if (downward) frame.height() / 2 else -frame.height() / 2
                 target.top < frame.top -> -(frame.top - target.top + REVEAL_PAD)
