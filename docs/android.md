@@ -598,4 +598,6 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
 | `rest` | `testCharacterAndPastChoices` | Phase 1 |
 
+`TalkComposeJourney` is back without two of its iPhone part's steps: a Conversation tile opening an answered card, owned by INF-13581, and the words of a line typed under a card on the strip, owned by INF-13580.
+
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests in Phase 3, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone.

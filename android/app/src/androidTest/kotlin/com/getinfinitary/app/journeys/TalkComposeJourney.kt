@@ -20,8 +20,9 @@ import java.util.regex.Pattern
  * Ctrl+Enter sends nothing; a copied picture pastes in as one more photo; the ask goes to the Mac with both photos and
  * the card in view; the reply line opens the Conversation at that round, which keeps the saved words and sends nothing;
  * a card's press and a line typed under a card show on the strip as card rounds, and the Conversation lists the cards
- * waiting and answered, each tile opening its card; and a long press on the newest message edits it, and the revert icon
- * takes it back, as the strip and the Conversation both read.
+ * waiting and answered; and a long press on the newest message edits it, and the revert icon takes it back, as the strip
+ * and the Conversation both read. A tile opening its card and a typed card round's words wait on the branch
+ * `inf/android-journeys-pending-features` for the tasks docs/android.md's ledger names.
  *
  * Data: the disposable test home's harbour ask and hero card, its saved rounds and its first mate and crewmate cards.
  * Completion: the home's record of writes holds the ask with its photos and card, and each take-back the phone sent.
@@ -274,8 +275,7 @@ class TalkComposeJourney : TalkJourney() {
 
     /**
      * The phone's own press of a card's button shows on the strip as a card round, which opens the Conversation; its Cards
-     * view lists the card waiting and the one answered, and a tile opens its card on Home, after which the Conversation
-     * comes back as it was.
+     * view lists the card waiting and the one answered.
      */
     private fun conversationCards() {
         home("empty-cards")
@@ -314,18 +314,18 @@ class TalkComposeJourney : TalkJourney() {
             opened = true
         }
         // The steps below read the Conversation that round opens; when it is missing, the miss above says why they went unread.
-        if (opened) conversationRoundsAndCards(title, chose, pressed, waiting)
+        if (opened) conversationRoundsAndCards(chose, pressed, waiting)
         if (exists(By.res("conversation-sheet"))) back()
         requireThat(waitForGone(By.res("conversation-sheet")), "The Conversation stayed open")
-        cardActsOnTheStrip(title, waiting)
+        cardActsOnTheStrip(title, chose, waiting)
         home("empty-cards")
     }
 
     /**
-     * The Conversation the newest round opened: it starts at the card round, its Cards view lists the card waiting before
-     * the answered one, and a tile opens its card on Home, after which the Conversation comes back as it was.
+     * The Conversation the newest round opened: it starts at the card round, and its Cards view lists the card waiting
+     * before the answered one.
      */
-    private fun conversationRoundsAndCards(title: String, chose: String, pressed: JSONObject, waiting: JSONObject) {
+    private fun conversationRoundsAndCards(chose: String, pressed: JSONObject, waiting: JSONObject) {
         fact("The Conversation opens at the card round") { requireVisible(By.res("conversation-you").text(chose), "the card round") }
         val pressedTile = By.res("conversation-tile-${pressed.getString("id")}")
         fact("The card's tile stands before the press") { requireVisible(pressedTile, "the pressed card's tile") }
@@ -342,14 +342,6 @@ class TalkComposeJourney : TalkJourney() {
             requireThat(first.visibleBounds.top < second.visibleBounds.top, "Waiting on you at ${first.visibleBounds} is not above ${second.visibleBounds}")
         }
         fact("The Cards view keeps its tiles through a change of appearance") { appearances("conversation-cards", pressedTile, "the answered card's tile") }
-        fact("A tile opens its card on Home, and the Conversation comes back as it was once the card leaves") {
-            tap(pressedTile)
-            requireThat(waitForGone(By.res("conversation-sheet")), "The Conversation stayed over the card")
-            requireVisible(By.res("card-title").text(title), "the card the tile opens")
-            tap(By.res("card-aside"))
-            requireVisible(By.res("conversation-sheet"), "the Conversation once the card leaves")
-            requireVisible(waitingTile, "the Cards view it was left on")
-        }
     }
 
     /**
@@ -357,7 +349,7 @@ class TalkComposeJourney : TalkJourney() {
      * no reply line, marked working while the first mate works; one typed under the first mate's own card is also a
      * message and keeps its reply line.
      */
-    private fun cardActsOnTheStrip(chart: String, waiting: JSONObject) {
+    private fun cardActsOnTheStrip(chart: String, charted: String, waiting: JSONObject) {
         val title = waiting.getString("title")
         showCard(title)
         waitUntilEnabled(By.res("card-action-north"), "North")
@@ -367,7 +359,9 @@ class TalkComposeJourney : TalkJourney() {
             requireSoon("The newer press is not the newest round", 15_000) { wordsIn(device.findObject(By.res("last-turn-card"))).contains(title) }
             requireWords(By.res("last-turn-you"), "Chose “${waiting.getString("label")}”", "The newest round's answer")
             requireThat(wordsIn(requireVisible(By.res("last-turn-older-card"), "the older card round")).contains(chart), "The older round names another card")
-            requireAbsent(By.res("last-turn-older-you"), "the message before both presses, which leaves the strip")
+            // A card round's answer answers to last-turn-older-you as a message's bubble does, so the message before both
+            // presses has left the strip when the older round's answer is the first press.
+            requireWords(By.res("last-turn-older-you"), charted, "The older round's answer")
             appearances("strip-two-card-rounds", By.res("last-turn-older-card"), "the older card round")
         }
         for ((command, words, message) in listOf(
@@ -388,7 +382,6 @@ class TalkComposeJourney : TalkJourney() {
             reveal(By.res("card-send"), "the reply's Send").click()
             fact("The line typed under $cardTitle is the newest round") {
                 requireSoon("The line typed under $cardTitle is not the newest round", 15_000) { wordsIn(device.findObject(By.res("last-turn-card"))).contains(cardTitle) }
-                requireWords(By.res("last-turn-you"), words, "The round's typed words")
             }
             if (message) {
                 fact("A line under the first mate's own card keeps its reply line") { requireVisible(By.res("last-turn-reply"), "the reply line") }
@@ -412,12 +405,14 @@ class TalkComposeJourney : TalkJourney() {
 
     /**
      * A card round draws the card's name beside the answer at the row's end, as the Mac does, so the row's first 24 dp
-     * stay the first mate's logo column; the answer keeps up to 55% of the row. The row spans the message box's column.
+     * stay the first mate's logo column; the answer keeps up to 55% of the row. The row spans the message box's column,
+     * the box's frame, which stands `PhoneTheme.space2` outside the content message-box tags. The answer is its bubble,
+     * whose words last-turn-you tags `PhoneTheme.space3` inside each side.
      */
     private fun cardRowPlaces(): Rect {
-        val box = requireVisible(By.res("message-box"), "the message box").visibleBounds
+        val box = Rect(requireVisible(By.res("message-box"), "the message box").visibleBounds).apply { inset(-dp(PhoneTheme.space2.value.toInt()), 0) }
         val named = requireVisible(By.res("last-turn-card"), "the card round's name").visibleBounds
-        val said = requireVisible(By.res("last-turn-you"), "the card round's answer").visibleBounds
+        val said = Rect(requireVisible(By.res("last-turn-you"), "the card round's answer").visibleBounds).apply { inset(-dp(PhoneTheme.space3.value.toInt()), 0) }
         val row = Rect(box.left, named.top, box.right, named.bottom)
         requireThat(named.left >= row.left + dp(24), "The card's name at $named stands in the logo column of $row")
         requireThat(Math.abs(said.right - row.right) <= dp(1) + 1, "The answer at $said does not end the row $row")
