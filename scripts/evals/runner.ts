@@ -965,7 +965,11 @@ export async function runEvaluation(
             const tools = host.spec.tools.map(
               (tool): BoundTool => ({
                 ...tool,
-                run: async (args) => {
+                run: async (sent) => {
+                  const args =
+                    sent && typeof sent === "object"
+                      ? (executeHost.files?.withCardBody(tool.name, sent as Record<string, unknown>) ?? sent)
+                      : sent;
                   let result: EvalCall["result"] = "success";
                   let text = "";
                   let images: ToolOutput["images"];
@@ -1039,9 +1043,10 @@ export async function runEvaluation(
                           );
                         result = reachedResults.find((each) => each !== "success") ?? "success";
                       }
-                      // A help read or a home view only reads; a line the bridge refused before
-                      // reaching any tool is answered in the shell with the bridge's own help.
-                      else result = shell.kind === "help" || shell.kind === "home" ? "success" : "invalid";
+                      // A help read or a home view only reads, and a file command keeps a file; a
+                      // line the bridge refused before reaching any tool is answered in the shell
+                      // with the bridge's own help.
+                      else result = ["help", "home", "file"].includes(shell.kind) ? "success" : "invalid";
                     }
                   } catch {
                     result = "failed";
