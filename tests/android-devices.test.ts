@@ -76,7 +76,7 @@ describe("the emulator shapes", () => {
       refreshHz: 60,
       wide: false,
       sceneFloor: "lean",
-      workP95BudgetUs: 800000,
+      workP95BudgetUs: 1500000,
     });
   });
 });

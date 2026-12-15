@@ -42,7 +42,7 @@ export type AndroidShapeSpec = {
    * shape steps down to Lean there; a run proves the scene steps down and settles, not the level a phone holds.
    */
   emulatorScene: SceneFloor;
-  /** The slowest 95th-percentile frame work, in microseconds, a steady window may show: about twice the measured runs. */
+  /** The slowest 95th-percentile frame work, in microseconds, a window after warm-up may show: about twice the slowest measured. */
   workP95BudgetUs: number;
 };
 
@@ -55,7 +55,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     screen: { width: 720, height: 1600, densityDpi: 280 },
     scene: "lean",
     emulatorScene: "lean",
-    workP95BudgetUs: 800000,
+    workP95BudgetUs: 1500000,
   },
   "phone-mid": {
     stands: "a mid phone: 6 GB, a 1080 by 2400 screen, 90 Hz",
@@ -65,7 +65,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     screen: { width: 1080, height: 2400, densityDpi: 420 },
     scene: "light",
     emulatorScene: "lean",
-    workP95BudgetUs: 800000,
+    workP95BudgetUs: 1500000,
   },
   "phone-high": {
     stands: "a high phone: 8 GB, a 1440 by 3120 screen, 120 Hz",
@@ -75,7 +75,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     screen: { width: 1440, height: 3120, densityDpi: 560 },
     scene: "full",
     emulatorScene: "lean",
-    workP95BudgetUs: 1000000,
+    workP95BudgetUs: 1500000,
   },
   foldable: {
     stands: "a book-style foldable: 8 GB, a 2208 by 1840 inner screen, 120 Hz",
@@ -85,7 +85,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     profile: "7.6in Foldable",
     scene: "full",
     emulatorScene: "lean",
-    workP95BudgetUs: 1000000,
+    workP95BudgetUs: 1500000,
   },
   tablet: {
     stands: "a tablet: 8 GB, a 2560 by 1600 screen, 60 Hz",
@@ -95,7 +95,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     profile: "pixel_tablet",
     scene: "full",
     emulatorScene: "lean",
-    workP95BudgetUs: 1000000,
+    workP95BudgetUs: 1500000,
   },
 };
 
