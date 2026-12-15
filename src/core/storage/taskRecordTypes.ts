@@ -674,7 +674,7 @@ export type TaskDelivery = {
    * cause for the crew's diagnosis and the merge card, never a merge
    * input: the merge boundary does not read it; the merge card's
    * checks hold does, letting the card up at once when that branch fails
-   * every failed check too (`CrewmateCards.pendingCiGate`).
+   * every failed check too (`pendingCiGate` in `crewmateCardChecks.ts`).
    */
   mainChecks?: MainCheckEvidence & { head: string };
   /** The newest watched run's state and host times, kept after its watch ends (INF-594). */
