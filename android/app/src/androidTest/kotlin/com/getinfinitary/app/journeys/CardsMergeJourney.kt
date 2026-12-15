@@ -89,13 +89,16 @@ class CardsMergeJourney : Journey() {
         picture("merge-card")
 
         // INF-3149, the person's steps before the crew's; INF-8391, both after the story, near the card's foot.
-        // The reason sits between the two leads, so with it in view the box shows both, read in one look.
+        // The reason ends the person's box and the crew's box follows it, so with the reason in view both boxes show, if
+        // only in part on a small screen; each lead is then read on its own.
         reveal(By.text("Why only you: The crew cannot reach the noticeboard inside the harbour office.").hasAncestor(By.res(page)),
             "why only the person can take the step")
-        val required = requireVisible(By.text(fixture.getString("requiredLead")).hasAncestor(By.res(page)), "the lead of the steps only the person can take")
-        val crew = requireVisible(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
+        val required = requireVisible(inCard(page, "card-required-actions"), "the steps only the person can take")
+        val crew = requireVisible(inCard(page, "card-after-merge"), "the crew's steps")
         assertTrue("The person's steps come first\n${dump()}", required.visibleBounds.top < crew.visibleBounds.top)
         picture("merge-required-action-reason")
+        reveal(By.text(fixture.getString("requiredLead")).hasAncestor(By.res(page)), "the lead of the steps only the person can take")
+        reveal(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
         // The risk: seven dots that open each dimension's words and the crewmate's why.
         reveal(inCard(page, "card-risk"), "the card's risk dots").click()
         requireVisible(By.res("risk-blast").hasDescendant(By.textStartsWith(fixture.getString("blast"))), "the blast radius's words in the risk sheet")

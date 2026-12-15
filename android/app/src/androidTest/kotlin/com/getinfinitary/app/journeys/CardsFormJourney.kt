@@ -53,7 +53,10 @@ class CardsFormJourney : Journey() {
         roomy(requireVisible(By.res("card-aside"), "the card's minus").visibleBounds, "The minus")
         val pager = requireVisible(By.res("card-pager"), "the pager")
         assertTrue("The pager is ${pager.visibleBounds.height()} px tall\n${dump()}", pager.visibleBounds.height() >= least)
-        val chevrons = pager.children.filter { it.isClickable }
+        // Between the chevrons the count opens the stack's menu (INF-13695), a press of its own.
+        val count = requireVisible(By.res("card-pager-count"), "the pager's count")
+        roomy(count.visibleBounds, "The count")
+        val chevrons = pager.children.filter { it.isClickable && it.resourceName != "card-pager-count" }
         assertEquals("The pager has its two chevrons\n${dump()}", 2, chevrons.size)
         chevrons.forEach { roomy(it.visibleBounds, "A chevron") }
         picture("card-form-before-answer")
