@@ -526,7 +526,7 @@ Those rest on the pen agreement tests, the scene levels' own JVM tests and Play'
 
 ### Phase 1's emulator tier gate
 
-The gate in "Phases" is met by a request that ran every shape: GATE_RUN.
+The gate in "Phases" is met by a request that ran every shape: [android run 49552709902](https://github.com/infinitary-labs/infinitary-apps/actions/runs/49552709902), whose 16 emulator jobs all passed.
 
 ## CI and releases
 
