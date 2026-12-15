@@ -10,7 +10,7 @@ import type { PanelComputerResourceReading, PanelComputerResources } from "./per
 export const RESOURCE_SAMPLE_MS = 250;
 export const RESOURCE_MAX_SAMPLE_MS = 5_000;
 export const RESOURCE_MAX_AGE_MS = 10_000;
-export const RESOURCE_READ_TIMEOUT_MS = 5_000;
+export { RESOURCE_READ_TIMEOUT_MS } from "./resourceReadTimeout";
 export const RESOURCE_OBSERVATIONS_SINCE = "6.3.0";
 export const DISK_ORDER = "inf:computer:disk";
 export const RESOURCE_ORDER = "inf:computer:resources";
