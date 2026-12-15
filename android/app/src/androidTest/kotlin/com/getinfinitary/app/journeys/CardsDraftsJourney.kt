@@ -53,6 +53,11 @@ class CardsDraftsJourney : Journey() {
             val before = home("draft-state", method = "GET").optJSONObject("draft")?.optInt("revision") ?: 0
             CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-reply") }
             tap(By.res("card-reply"))
+            // Type once the keyboard is up, as a person does. The tap moves the window's focus from the card's page to
+            // the field, so Android starts the field's input twice at once (CHECK_FOCUS, then Compose's restartInput),
+            // and a keyboard still busy with the first start can hand an early key to the connection the second replaced,
+            // which drops it: the field then read "ook the launch for Tuesday".
+            assertTrue("No keyboard came for the card's field\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) != null })
             device.executeShellCommand("input text ${typed.replace(" ", "%s")}")
             val typedIn = waitForDraft(JSONObject().put("words", typed))
             val changes = typedIn.getJSONArray("changes")
