@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CREWMATE_TOOLS, NOTE_PROGRESS_TOOL_DESCRIPTION } from "../pi/crewmateTaskTools";
 import {
-  APP_TOOL_COMMANDS_SWITCH,
   type AppToolSwitch,
   appCommandLines,
   appCommandsNote,
@@ -11,7 +10,7 @@ import {
 // Intent: INF-9584's approved plan, part 6 (`switch`): each runtime's switch
 // has an alpha setting and a release setting, an alpha being a build whose
 // version is an alpha; an environment setting turns it on for a test or
-// evaluation run; every setting starts off.
+// evaluation run.
 
 const ALPHA = "0.8.16-alpha.131";
 const RELEASE = "0.8.16";
@@ -35,15 +34,13 @@ describe("appToolCommandsOn", () => {
     );
   });
 
-  it("starts off for every runtime on every build", () => {
-    for (const runtime of ["claude", "pi", "antigravity"])
-      for (const version of [ALPHA, RELEASE])
-        expect(appToolCommandsOn(runtime, { version, env: NO_ENV })).toBe(false);
-    expect(APP_TOOL_COMMANDS_SWITCH).toEqual({
-      claude: { alpha: false, release: false },
-      pi: { alpha: false, release: false },
-      antigravity: { alpha: false, release: false },
-    });
+  // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
+  // everything in alpha, but off in release builds".
+  it("serves commands on every runtime in an alpha build and tools in a release build", () => {
+    for (const runtime of ["claude", "pi", "antigravity"]) {
+      expect(appToolCommandsOn(runtime, { version: ALPHA, env: NO_ENV }), runtime).toBe(true);
+      expect(appToolCommandsOn(runtime, { version: RELEASE, env: NO_ENV }), runtime).toBe(false);
+    }
   });
 
   it("turns on the runtimes the environment setting names, whatever the build", () => {
