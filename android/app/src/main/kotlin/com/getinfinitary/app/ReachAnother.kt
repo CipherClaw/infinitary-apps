@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -51,6 +52,8 @@ internal fun ReachAnother(session: PhoneSession, name: String) {
     var said by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     val field = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
+    // The words about the address sit above the field, which the keyboard would cover on a small screen.
+    val keyboard = LocalSoftwareKeyboardController.current
     // The words about an address typed before go once the text changes.
     LaunchedEffect(typed) { said = null }
     LaunchedEffect(open) { if (open) runCatching { field.requestFocus() } }
@@ -62,6 +65,7 @@ internal fun ReachAnother(session: PhoneSession, name: String) {
 
     fun tryIt() {
         if (trying || typed.isBlank()) return
+        keyboard?.hide()
         trying = true; said = null
         scope.launch {
             val outcome = session.reachAt(typed)
