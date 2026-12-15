@@ -344,7 +344,7 @@ fun MessageBox(
                         lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = if (short) 2 else 6),
                         // A computer that lets the phone only read takes words alone, so there a copied picture offers no Paste.
                         modifier = (if (canChange) Modifier.contentReceiver { takePictures(it) } else Modifier)
-                            .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input")
+                            .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").tabLeavesField()
                             .onFocusChanged { focused = it.isFocused }
                             .onPreviewKeyEvent { event ->
                                 if (event.type == KeyEventType.KeyDown && event.key == Key.Enter && (event.isCtrlPressed || event.isMetaPressed)) {

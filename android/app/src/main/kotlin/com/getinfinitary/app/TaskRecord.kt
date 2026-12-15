@@ -822,7 +822,7 @@ private fun SteerBox(
                 BasicTextField(
                     draft, { draft = it; problem = null }, maxLines = 4,
                     textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-                    modifier = Modifier.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }
+                    modifier = Modifier.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }.tabLeavesField()
                         .onFocusChanged { focused(it.isFocused) }
                         .onPreviewKeyEvent { event ->
                             if (event.type == KeyEventType.KeyDown && event.key == Key.Enter && (event.isCtrlPressed || event.isMetaPressed)) { steer(); true } else false

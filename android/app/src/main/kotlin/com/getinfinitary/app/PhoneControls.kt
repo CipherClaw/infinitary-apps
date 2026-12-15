@@ -123,7 +123,8 @@ fun PhoneField(
         keyboardActions = if (onDone != null) KeyboardActions(onAny = { onDone() }) else actions,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
         textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).then(if (tag != null) Modifier.testTag(tag) else Modifier)
+        modifier = modifier.then(if (singleLine) Modifier else Modifier.tabLeavesField()).fillMaxWidth().heightIn(min = 48.dp)
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier),
         decorationBox = { inner ->
             Box(

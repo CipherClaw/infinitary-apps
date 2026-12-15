@@ -99,10 +99,13 @@ abstract class PhoneScreenFixture {
         compose.waitForIdle()
     }
 
-    /** One hardware key pressed and let go in `window`, the way the system hands it to the focused window. */
-    protected fun press(window: android.view.View, code: Int) {
+    /**
+     * One hardware key pressed and let go in `window`, the way the system hands it to the focused window, with the
+     * modifiers `meta` holds down, such as `KeyEvent.META_SHIFT_ON`.
+     */
+    protected fun press(window: android.view.View, code: Int, meta: Int = 0) {
         for (action in listOf(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP))
-            window.dispatchKeyEvent(android.view.KeyEvent(action, code))
+            window.dispatchKeyEvent(android.view.KeyEvent(0, 0, action, code, 0, meta))
         compose.waitForIdle()
     }
 }
