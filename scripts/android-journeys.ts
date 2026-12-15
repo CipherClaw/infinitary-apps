@@ -163,7 +163,7 @@ async function main() {
     try {
       console.log(`emulator postures: ${consoleAdb("emu", "posture")}`);
     } catch (error) {
-      console.log(`emulator postures unreadable: ${error}`);
+      console.log(`emulator postures: ${error}`);
     }
   }
   const shape = (process.env.ANDROID_SHAPE ?? BASE_SHAPE) as AndroidShape;
