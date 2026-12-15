@@ -58,7 +58,7 @@ import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSampleHome
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.text.NumberFormat
+import android.icu.text.NumberFormat
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
@@ -264,21 +264,28 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
                     style = TextStyle(color = colors.text, fontSize = GlanceType.headline, fontWeight = FontWeight.Medium), maxLines = 1,
                 )
             }
-            Spacer(GlanceModifier.defaultWeight())
-            Text(facts.place, GlanceModifier.padding(bottom = 6.dp), style = micro(colors.muted), maxLines = 1)
+            Spacer(GlanceModifier.width(8.dp))
+            Text(
+                facts.place, GlanceModifier.defaultWeight().padding(bottom = 6.dp),
+                style = TextStyle(color = colors.muted, fontSize = GlanceType.micro, fontFamily = FontFamily.Monospace, textAlign = TextAlign.End),
+                maxLines = 1,
+            )
         }
-        Spacer(GlanceModifier.height(6.dp))
-        if (facts.waiting) {
-            val (shown, more) = facts.cards(3)
-            shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
-            if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
-        } else {
-            GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(88.dp))
+        // Glance draws at most ten children in one row or column, so each group of rows is a column of its own.
+        Column(GlanceModifier.fillMaxWidth().padding(top = 6.dp, bottom = 6.dp)) {
+            if (facts.waiting) {
+                val (shown, more) = facts.cards(3)
+                shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
+                if (more > 0) Text(PhoneMessages.`phoneWidgetMore`(more), style = micro(colors.muted), maxLines = 1)
+            } else {
+                GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(88.dp))
+            }
         }
-        Spacer(GlanceModifier.height(6.dp))
         Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.line)) {}
-        GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(vertical = 6.dp))
-        facts.glance.tasks.forEach { task -> GlanceTaskRow(task, colors, GlanceModifier.clickable(opens(facts.link(task)))) }
+        Column(GlanceModifier.fillMaxWidth()) {
+            GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(vertical = 6.dp))
+            facts.glance.tasks.forEach { task -> GlanceTaskRow(task, colors, GlanceModifier.clickable(opens(facts.link(task)))) }
+        }
         Spacer(GlanceModifier.defaultWeight())
         GlanceMessageBox(colors, GlanceModifier.clickable(opens(PhoneGlanceLink.Message)))
     }
@@ -321,10 +328,10 @@ private fun GlanceWorking(count: Int, colors: GlanceColors, modifier: GlanceModi
 @Composable
 private fun GlanceCardRow(card: PhoneGlance.Card, lines: Int, colors: GlanceColors, modifier: GlanceModifier) {
     Row(modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-        Image(
-            ImageProvider(R.drawable.glance_ring), null, GlanceModifier.size(7.dp).padding(top = 0.dp),
-            colorFilter = ColorFilter.tint(colors.accent),
-        )
+        // The ring sits beside the title's first line.
+        Box(GlanceModifier.padding(top = 6.dp)) {
+            Image(ImageProvider(R.drawable.glance_ring), null, GlanceModifier.size(7.dp), colorFilter = ColorFilter.tint(colors.accent))
+        }
         Spacer(GlanceModifier.width(6.dp))
         Column(GlanceModifier.defaultWeight()) {
             Text(card.title, style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = lines)
@@ -356,9 +363,10 @@ private fun GlanceTaskRow(task: PhoneGlance.Task, colors: GlanceColors, modifier
 /** The message box as Home draws it; a tap opens Home ready to type, and the widget itself takes no words. */
 @Composable
 private fun GlanceMessageBox(colors: GlanceColors, modifier: GlanceModifier) {
+    // Glance draws no outline, so the line color shows through a 1 dp gap around the box's own fill.
+    Box(modifier.fillMaxWidth().height(40.dp).cornerRadius(20.dp).background(colors.line).padding(1.dp)) {
     Row(
-        modifier.fillMaxWidth().height(40.dp).background(ImageProvider(R.drawable.glance_capsule), colorFilter = ColorFilter.tint(colors.line))
-            .padding(start = 14.dp, end = 6.dp),
+        GlanceModifier.fillMaxSize().cornerRadius(19.dp).background(colors.background).padding(start = 13.dp, end = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(PhoneMessages.`phoneComposerPlaceholder`(), GlanceModifier.defaultWeight(), style = TextStyle(color = colors.muted, fontSize = GlanceType.body), maxLines = 1)
@@ -368,6 +376,7 @@ private fun GlanceMessageBox(colors: GlanceColors, modifier: GlanceModifier) {
         ) {
             Image(ImageProvider(R.drawable.glance_send), null, GlanceModifier.size(12.dp), colorFilter = ColorFilter.tint(colors.secondary))
         }
+    }
     }
 }
 
@@ -392,6 +401,8 @@ private fun GlanceFirstMate(working: Int, colors: GlanceColors, modifier: Glance
 internal object GlanceTesseract {
     class Layers(val far: Bitmap, val near: Bitmap, val crew: Bitmap)
 
+    private const val FIT = 0.8
+
     /** The sixteen corners of the unit tesseract, each coordinate ±1; bit k of the index sets axis k (x, y, z, w). */
     private val vertices: List<DoubleArray> = (0 until 16).map { i -> DoubleArray(4) { k -> if ((i shr k) and 1 == 1) 1.0 else -1.0 } }
 
@@ -406,7 +417,9 @@ internal object GlanceTesseract {
 
     fun layers(side: Int, crew: Int): Layers {
         val center = side / 2.0
-        val points = vertices.map { project(it, center, center, side * 0.27) }
+        // Home draws the tesseract at 0.27 of its side in a frame that does not clip; a picture does, so the figure and
+        // its crew are drawn four fifths as large to stay whole inside it.
+        val points = vertices.map { project(it, center, center, side * 0.27 * FIT) }
         val unit = side / 88f
         fun edges(fourth: Boolean, width: Float): Bitmap {
             val bitmap = Bitmap.createBitmap(side, side, Bitmap.Config.ALPHA_8)
@@ -425,7 +438,7 @@ internal object GlanceTesseract {
         val canvas = Canvas(dots)
         for (n in 0 until min(crew, 6)) {
             val angle = -Math.PI / 2 + n * 2 * Math.PI / 6 + Math.PI / 6
-            canvas.drawCircle((center + cos(angle) * side * 0.46).toFloat(), (center + sin(angle) * side * 0.42).toFloat(), 2.5f * unit, fill)
+            canvas.drawCircle((center + cos(angle) * side * 0.46 * FIT).toFloat(), (center + sin(angle) * side * 0.42 * FIT).toFloat(), 2.5f * unit, fill)
         }
         return Layers(far = edges(fourth = true, width = 0.8f), near = edges(fourth = false, width = 1f), crew = dots)
     }
