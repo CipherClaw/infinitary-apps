@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "090029b6884db330"
+    "c5bd2015e84244b6"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Karten und Entscheidungen
@@ -314,7 +314,7 @@ Ein Schritt kann auch auf ein Release warten: Seine Karte kommt zurück, sobald 
 Ein Plan kann das schon auf seiner Karte sagen, für einen Schritt oder einen Teil, der erst starten soll, wenn ein Release die Arbeit enthält, die er braucht, und das Diagramm nennt diese Wartezeit in seiner Zeile.
 
 Die Crew listet nur auf, was sie nicht selbst tun kann.
-Arbeit, die sie erledigen kann, etwa etwas auf einer Website einzurichten, sobald du dich dort anmeldest, startet nach dem Zusammenführen als Aufgabe, und einen Schritt, den schon eine andere Aufgabe erledigt, überlässt sie dieser Aufgabe.
+Arbeit, die sie erledigen kann, etwa etwas auf einer Website einzurichten, sobald du dich dort anmeldest, startet nach dem Zusammenführen als Aufgabe, und Arbeit, die schon eine andere Aufgabe erledigt, überlässt sie dieser Aufgabe.
 Die Karte, die den Schritt ankündigt, und die Karte des Schritts selbst erklären, warum die Crew ihn nicht für dich erledigen kann.
 Nachdem du die Änderung zusammengeführt oder den Plan genehmigt hast, kommt jedes davon als eigene Karte zurück.
 Tu, was sie sagt, und drück dann ihre Schaltfläche zur Bestätigung.

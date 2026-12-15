@@ -6,14 +6,17 @@ The wording asked crewmates to keep crew work with the crew, but named neither w
 
 What the crew and the first mate are now told, in `emit_card`'s `required_actions` description (every role's emit_card and the card command's `--required-actions` carry it):
 
-- Declare only the captain's own part, such as a sign-in, a click only they can make or a device in hand, and ask for consent, not manual work, when consent is all you lack.
-- Crew work, website work a task's browser can do once the captain signs in there included, goes in the story's `afterMerge`.
-- For work an open task already does, name that task's key in your report instead of declaring it.
+- Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.
+- Crew work goes in the story's `afterMerge`, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared.
+- For crew work an open task already does, name that task's key in your report instead of declaring it; a captain step another task also needs is still declared, with that step's `sharedId`.
+
+The careful review narrowed the first draft twice: a sign-in was dropped as the example of a step to declare, since a browser task's hand-over already asks for it, and the open-task clause covers crew work only, so a captain step two changes need still reaches the captain through `sharedId`.
 
 Home: the `required_actions` description alone; `prepare_change`'s "keep crew work in afterMerge" points at it and is unchanged.
-The words cost about 55 more tokens on the `required_actions` description.
+The words cost about 80 more tokens on the `required_actions` description.
+The three new sentences are protected entries under "what reaches the captain" in both fixed-context tests.
 
 Served sentences altered (`node scripts/served-sentences.ts`):
 
-1. tool emit_card · required_actions: "Check available access and tools first, and whether the criterion already holds: declare no step already done; keep crew work with the crew and ask for consent, not manual work, when consent is all you lack." now ends at "declare no step already done." Mark: moved. "keep crew work with the crew" now reads "Crew work, website work a task's browser can do once the captain signs in there included, goes in the story's afterMerge", and "ask for consent, not manual work, when consent is all you lack" now ends the new sentence "Declare only the captain's own part, such as a sign-in, a click only they can make or a device in hand, and ask for consent, not manual work, when consent is all you lack."
+1. tool emit_card · required_actions: "Check available access and tools first, and whether the criterion already holds: declare no step already done; keep crew work with the crew and ask for consent, not manual work, when consent is all you lack." now ends at "declare no step already done." Mark: moved. "keep crew work with the crew" now reads "Crew work goes in the story's afterMerge, website work a task's browser can do included", and "ask for consent, not manual work, when consent is all you lack" now ends the new sentence "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack."
 2. command infinitary-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: moved, as 1.

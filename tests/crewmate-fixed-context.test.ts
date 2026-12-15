@@ -403,6 +403,23 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     rule: "discarding unmerged work is confirmed only when the card says what is lost",
     home: { command: CARD_AXI_COMMAND, verb: "emit" },
     says: "settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits",
+  },  {
+    intent: "what reaches the captain",
+    rule: "a merge card declares only the captain's own part as a step",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "browser work's sign-in rides with that task's hand-over, never a declared step",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "that task's browser asks for the sign-in it needs, so the sign-in is never declared.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "work another task does goes undeclared only when it is crew work; a shared captain step is still declared",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "For crew work an open task already does, name that task's key in your report instead of declaring it; a captain step another task also needs is still declared, with that step's sharedId.",
   },
 ];
 

@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "090029b6884db330"
+    "c5bd2015e84244b6"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -314,7 +314,7 @@ Un paso también puede esperar a una versión publicada: su tarjeta vuelve en cu
 Un plan puede indicarlo en su tarjeta, para un paso o para una parte que solo debe empezar cuando una versión publicada contenga el trabajo que necesita, y el diagrama nombra esa espera en su fila.
 
 La tripulación solo te pide lo que no puede hacer por sí misma.
-El trabajo que sí puede hacer, como configurar algo en un sitio web cuando inicias sesión allí, empieza como una tarea después de la fusión, y un paso que otra tarea ya hace se deja a esa tarea.
+El trabajo que sí puede hacer, como configurar algo en un sitio web cuando inicias sesión allí, empieza como una tarea después de la fusión, y el trabajo que otra tarea ya hace se deja a esa tarea.
 La tarjeta que anuncia el paso y la tarjeta del propio paso explican por qué la tripulación no puede hacerlo por ti.
 Después de fusionar el cambio o aprobar el plan, cada una de estas cosas vuelve como una tarjeta propia.
 Haz lo que dice y luego presiona su botón para confirmarlo.
