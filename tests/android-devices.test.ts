@@ -28,6 +28,8 @@ describe("the emulator shapes", () => {
 
   it("hold the scene levels the captain's plan names: low Lean, mid Light, the rest Full", () => {
     expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].scene)).toEqual(["lean", "light", "full", "full", "full"]);
+    // Measured on the runner's software renderer (docs/android.md): no shape holds more than Lean there.
+    expect(ANDROID_TIERS.map((shape) => ANDROID_SHAPE_SPECS[shape].emulatorScene)).toEqual(Array(5).fill("lean"));
   });
 
   it("count a level as holding its floor when it is the floor or finer", () => {
@@ -50,7 +52,7 @@ describe("the emulator shapes", () => {
     expect(ANDROID_SHAPE_SPECS.foldable.profile).toBe("7.6in Foldable");
   });
 
-  it("tell a journey the shape, and the scene floor only for a tier", () => {
+  it("tell a journey the shape, and the emulator scene floor and work budget only for a tier", () => {
     expect(shapeArguments("compact", "http://127.0.0.1:1")).toEqual({ shape: "compact", deviceControl: "http://127.0.0.1:1" });
     expect(shapeArguments("phone-low", "http://127.0.0.1:1")).toEqual({
       shape: "phone-low",
@@ -59,6 +61,7 @@ describe("the emulator shapes", () => {
       refreshHz: 60,
       wide: false,
       sceneFloor: "lean",
+      workP95BudgetUs: 800000,
     });
   });
 });

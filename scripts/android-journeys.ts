@@ -122,7 +122,7 @@ export function shapeArguments(shape: AndroidShape, deviceControl: string): Reco
   if (shape === BASE_SHAPE) return args;
   const spec = ANDROID_SHAPE_SPECS[shape];
   Object.assign(args, { memoryMb: spec.memoryMb, refreshHz: spec.refreshHz, wide: spec.wide });
-  if (spec.scene) args.sceneFloor = spec.scene;
+  Object.assign(args, { sceneFloor: spec.emulatorScene, workP95BudgetUs: spec.workP95BudgetUs });
   return args;
 }
 
