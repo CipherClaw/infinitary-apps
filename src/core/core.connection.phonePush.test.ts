@@ -874,20 +874,40 @@ describe("a phone's cards reach it sealed through the push relay", () => {
         { cardId: "card-switch-off", pushes: [expect.any(String)] },
       ]);
 
-      // Someone at a computer still holds the phone's push with the switch off.
+      // Someone at a computer still holds the phone's push with the switch off:
+      // a card seen there meanwhile never reaches the phone, so a push that
+      // went while they were there shows up in the list.
       await mac.invoke("inf:window:someone-here", [true]);
       await card("card-switch-off-held", "Held while someone is here");
-      expect(toIphone()).toHaveLength(2);
+      await card("card-switch-off-held-seen", "Seen while someone is here");
+      const heldSeen = shown.get("card-switch-off-held-seen");
+      if (!heldSeen?.lifecycleId || !heldSeen.currentUpdateId)
+        throw new Error("the card has an update");
+      await mac.invoke("inf:cards:seen-update", [
+        heldSeen.id,
+        heldSeen.lifecycleId,
+        heldSeen.currentUpdateId,
+      ]);
+      await waitFor(
+        () => shown.get("card-switch-off-held-seen")?.currentUpdateSeen === true,
+        10_000,
+      );
       await mac.invoke("inf:window:someone-here", [false]);
-      await waitFor(() => toIphone().length === 3, 10_000);
-      expect(toIphone().at(-1)).toBe("card-switch-off-held");
+      await waitFor(() => toIphone().length >= 3, 10_000);
+      expect(toIphone().slice(2)).toEqual(["card-switch-off-held"]);
       expect(tokens()).not.toContain(ipadPushes.token);
       expect(macShown).toEqual([]);
 
       // The switch on again: this computer shows its own notifications.
       await core.dispatch("inf:settings:notifications:set", [true]);
       await card("card-switch-on", "Shown here with the switch on");
-      await waitFor(() => toIphone().length === 4, 10_000);
+      await waitFor(() => toIphone().includes("card-switch-on"), 10_000);
+      expect(toIphone()).toEqual([
+        "card-switch-off",
+        "card-switch-off-next",
+        "card-switch-off-held",
+        "card-switch-on",
+      ]);
       expect(macShown).toEqual(["card-switch-on"]);
     } finally {
       macShows = false;
