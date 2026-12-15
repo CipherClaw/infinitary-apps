@@ -47,6 +47,7 @@ import {
   landingBranch,
   requireFolderTakesMerge,
 } from "./localLand";
+import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
@@ -144,6 +145,8 @@ export type WorkspacePaths = Pick<
 export type WorkspaceServiceOptions = {
   /** The pnpm executable; tests point it at a stub. */
   pnpm?: string;
+  /** The search path an install finds pnpm or corepack on and runs with; the host's unless a test names one. */
+  searchPath?: string;
   /** Bound on one install attempt. */
   installTimeoutMs?: number;
   /** Deletes a retired tree in the background; tests hold it to observe the order. */
@@ -319,35 +322,55 @@ export class WorkspaceService {
    * machine, so `--offline` usually links everything with no network; only
    * when the store is missing a package does the online attempt run. The
    * lockfile is frozen either way - installing never rewrites the branch.
+   * pnpm runs as the search path offers it, through corepack when only
+   * that is there (`pnpmCommand`).
    * Never throws: a failed install is an outcome the caller records.
    */
   async installDependencies(cwd: string): Promise<DependencyInstall> {
     if (!existsSync(join(cwd, "pnpm-lock.yaml"))) return { outcome: "skipped" };
     const started = Date.now();
+    const env: NodeJS.ProcessEnv = {
+      ...hostEnv({ CI: "true" }),
+      ...(this.options.searchPath ? { PATH: this.options.searchPath } : {}),
+      // Corepack 0.26 through 0.31 (Node 22.14 ships 0.31) writes
+      // `packageManager` into a package.json that lacks it, an edit to the
+      // task's branch; a corepack-enabled pnpm runs through corepack too.
+      COREPACK_ENABLE_AUTO_PIN: "0",
+    };
+    const pnpm: PnpmCommand | null = this.options.pnpm
+      ? [this.options.pnpm]
+      : await pnpmCommand(env);
+    if (!pnpm) return { outcome: "failed", ms: Date.now() - started, error: PNPM_NOT_FOUND };
     const base = ["install", "--frozen-lockfile"];
     try {
-      await this.pnpm(cwd, [...base, "--offline"]);
+      await this.pnpm(pnpm, cwd, [...base, "--offline"], env);
       return { outcome: "offline", ms: Date.now() - started };
     } catch {
       // The shared store lacks something: fetch it.
     }
     try {
-      await this.pnpm(cwd, base);
+      await this.pnpm(pnpm, cwd, base, env);
       return { outcome: "online", ms: Date.now() - started };
     } catch (caught) {
       return { outcome: "failed", ms: Date.now() - started, error: installError(caught) };
     }
   }
 
-  private async pnpm(cwd: string, args: string[]): Promise<void> {
+  private async pnpm(
+    pnpm: PnpmCommand,
+    cwd: string,
+    args: string[],
+    env: NodeJS.ProcessEnv,
+  ): Promise<void> {
+    const [file, ...words] = pnpm;
     // An install links thousands of files and may build native modules:
     // below the UI, with everything it starts (../utilityQos.ts).
-    const command = atUtilityQos(this.options.pnpm ?? "pnpm", args);
+    const command = atUtilityQos(file, [...words, ...args]);
     await execFileAsync(command.file, command.args, {
       cwd,
       timeout: this.options.installTimeoutMs ?? INSTALL_TIMEOUT_MS,
       maxBuffer: 16 * 1024 * 1024,
-      env: hostEnv({ CI: "true" }),
+      env,
     });
   }
 
