@@ -274,6 +274,7 @@
   "settingsAutomationTurnOn": "Включить",
   "settingsAutomationTurnOnLabel": "Включить эту автоматизацию",
   "settingsAutomationTurnOnQuestion": "Включить эту автоматизацию?",
+  "settingsAutomationUnreadable": "Сейчас не удаётся прочитать ваши автоматизации.",
   "settingsAutomationUpdateForTimes": "Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.",
   "settingsAutomationUpdateHomeForTimes": "Прежде чем задавать автоматизации несколько запусков в день, обновите Infinitary на компьютере, где живёт ваш старпом.",
   "settingsAutomationVersion": "версия {version}",

@@ -252,6 +252,11 @@ export const automationListSchema = z.discriminatedUnion("state", [
 ]);
 export type AutomationList = z.infer<typeof automationListSchema>;
 
+/**
+ * The reason an unreadable list carries, in English, since the first mate
+ * reads it too (`app_state`'s `automation.rule`). Settings words its own line
+ * in the person's language (`settingsAutomationUnreadable`).
+ */
 export const AUTOMATION_UNREADABLE = "Your automations cannot be read right now.";
 
 /**

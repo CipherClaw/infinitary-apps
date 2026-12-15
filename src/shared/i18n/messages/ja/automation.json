@@ -29,7 +29,11 @@
   },
   "automationRunSkippedState": "スキップ",
   "automationScreenedNote": "一等航海士には送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。",
+  "automationStateCompleted": "完了",
+  "automationStateDraft": "下書き",
+  "automationStateEnabled": "実行中",
   "automationStateFailing": "失敗中",
+  "automationStatePaused": "一時停止中",
   "automationWaitsFor": "条件",
   "automationWaitsForNote": "一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。",
   "automationWaitsForPlaceholder": "すべてのイベント"
