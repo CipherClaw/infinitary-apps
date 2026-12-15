@@ -397,6 +397,6 @@ export function seatCommandsNote(tools: readonly BoundTool[]): string {
     `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the command that runs it, and what it is for:`,
     ...lines,
     `An answer or message that gives a next call as a tool and its args means that tool's command with --input '<args>'.`,
-    "Before a verb's first call in a conversation, and again after a summary, read `<command> <verb> --help --full`: it holds the rules and flags this list leaves out. Join the help reads you need, or calls that need nothing from each other's answers, with `;` in one line.",
+    "Before a verb's first call in a conversation, and again after a summary, read `<command> <verb> --help --full`: it holds the rules and flags this list leaves out. Reading help commits you to no call: make one only when the facts and your instructions ask for it. Join the help reads you need, or calls that need nothing from each other's answers, with `;` in one line.",
   ].join("\n");
 }

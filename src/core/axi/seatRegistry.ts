@@ -56,7 +56,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "steer",
       tool: "steer_crewmate",
-      does: "give a running or idle crewmate guidance it must act on",
+      does: "give a running or idle crewmate work or a correction to act on, not news that asks nothing of it",
     },
     { verb: "interrupt", tool: "interrupt_crewmate", does: "stop a crewmate's turn" },
     {
@@ -90,7 +90,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "settle",
       tool: "settle_task",
-      does: "merge, land or discard a task as the user chose, or close one with nothing left for them to read or decide",
+      does: "merge, land or discard a task as the user chose, or close finished work; while its note is still on their screen, leave it open",
     },
     {
       verb: "open-work",
