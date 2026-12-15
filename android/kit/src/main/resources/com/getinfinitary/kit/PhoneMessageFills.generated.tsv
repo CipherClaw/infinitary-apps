@@ -7069,10 +7069,18 @@ shellProjectMoreCount	count	count
 shellProjectMoreMenu		
 shellProjectPillWords	idle,name,waiting,working	
 shellProjectShowAll		
+shellPromptCheckConnection		
+shellPromptConnectFirst		
+shellPromptFirstTask		
+shellPromptFirstTaskVoice	key	
+shellPromptFirstTaskVoiceShort	key	
 shellPromptMessageFirstMate		
 shellPromptReturnToMessage	key	
 shellPromptTranscribing		
 shellPromptTranscribingShort		
+shellPromptVoice	key	
+shellPromptVoiceShort	key	
+shellPromptVoiceShortest	key	
 shellReducedMotionChangeLinux		
 shellReducedMotionChangeMac		
 shellReducedMotionCrewSubject		

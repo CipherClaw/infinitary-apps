@@ -7075,10 +7075,18 @@ public enum PhoneMessages {
     public static func `shellProjectMoreMenu`() -> String { PhoneWords.format("shellProjectMoreMenu", []) }
     public static func `shellProjectPillWords`(`idle`: String, `name`: String, `waiting`: String, `working`: String) -> String { PhoneWords.format("shellProjectPillWords", [`idle`, `name`, `waiting`, `working`]) }
     public static func `shellProjectShowAll`() -> String { PhoneWords.format("shellProjectShowAll", []) }
+    public static func `shellPromptCheckConnection`() -> String { PhoneWords.format("shellPromptCheckConnection", []) }
+    public static func `shellPromptConnectFirst`() -> String { PhoneWords.format("shellPromptConnectFirst", []) }
+    public static func `shellPromptFirstTask`() -> String { PhoneWords.format("shellPromptFirstTask", []) }
+    public static func `shellPromptFirstTaskVoice`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoice", [`key`]) }
+    public static func `shellPromptFirstTaskVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoiceShort", [`key`]) }
     public static func `shellPromptMessageFirstMate`() -> String { PhoneWords.format("shellPromptMessageFirstMate", []) }
     public static func `shellPromptReturnToMessage`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessage", [`key`]) }
     public static func `shellPromptTranscribing`() -> String { PhoneWords.format("shellPromptTranscribing", []) }
     public static func `shellPromptTranscribingShort`() -> String { PhoneWords.format("shellPromptTranscribingShort", []) }
+    public static func `shellPromptVoice`(`key`: String) -> String { PhoneWords.format("shellPromptVoice", [`key`]) }
+    public static func `shellPromptVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShort", [`key`]) }
+    public static func `shellPromptVoiceShortest`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShortest", [`key`]) }
     public static func `shellReducedMotionChangeLinux`() -> String { PhoneWords.format("shellReducedMotionChangeLinux", []) }
     public static func `shellReducedMotionChangeMac`() -> String { PhoneWords.format("shellReducedMotionChangeMac", []) }
     public static func `shellReducedMotionCrewSubject`() -> String { PhoneWords.format("shellReducedMotionCrewSubject", []) }
@@ -14691,10 +14699,18 @@ extension PhoneWords {
         "shellProjectMoreMenu": [],
         "shellProjectPillWords": ["idle", "name", "waiting", "working"],
         "shellProjectShowAll": [],
+        "shellPromptCheckConnection": [],
+        "shellPromptConnectFirst": [],
+        "shellPromptFirstTask": [],
+        "shellPromptFirstTaskVoice": ["key"],
+        "shellPromptFirstTaskVoiceShort": ["key"],
         "shellPromptMessageFirstMate": [],
         "shellPromptReturnToMessage": ["key"],
         "shellPromptTranscribing": [],
         "shellPromptTranscribingShort": [],
+        "shellPromptVoice": ["key"],
+        "shellPromptVoiceShort": ["key"],
+        "shellPromptVoiceShortest": ["key"],
         "shellReducedMotionChangeLinux": [],
         "shellReducedMotionChangeMac": [],
         "shellReducedMotionCrewSubject": [],

@@ -200760,6 +200760,163 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show all projects`;
   }
+  function shellPromptCheckConnection() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افحص اتصالك أولًا`;
+      case "de":
+        return `prüf zuerst deine Verbindung`;
+      case "es":
+        return `comprueba primero tu conexión`;
+      case "fr":
+        return `vérifiez d’abord votre connexion`;
+      case "ja":
+        return `先に接続を確認`;
+      case "ko":
+        return `먼저 연결을 확인하세요`;
+      case "pt-BR":
+        return `verifique sua conexão primeiro`;
+      case "ru":
+        return `сначала проверьте подключение`;
+      case "vi":
+        return `hãy kiểm tra kết nối trước`;
+      case "zh-Hans":
+        return `请先检查你的连接`;
+      case "zh-Hant":
+        return `請先檢查你的連線`;
+      case "en-XA":
+        return `[çĥéçķ ýöûŕ çöññéçţîöñ ƒîŕšţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮check your connection first‬`;
+    }
+    return `check your connection first`;
+  }
+  function shellPromptConnectFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط اشتراكًا أولًا`;
+      case "de":
+        return `verbinde zuerst ein Abo`;
+      case "es":
+        return `conecta primero una suscripción`;
+      case "fr":
+        return `connectez d’abord un abonnement`;
+      case "ja":
+        return `先にサブスクリプションを接続`;
+      case "ko":
+        return `먼저 구독을 연결하세요`;
+      case "pt-BR":
+        return `conecte uma assinatura primeiro`;
+      case "ru":
+        return `сначала подключите подписку`;
+      case "vi":
+        return `hãy kết nối gói đăng ký trước`;
+      case "zh-Hans":
+        return `请先连接一个订阅`;
+      case "zh-Hant":
+        return `請先連結一個訂閱方案`;
+      case "en-XA":
+        return `[çöññéçţ á šûƀšçŕîþţîöñ ƒîŕšţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮connect a subscription first‬`;
+    }
+    return `connect a subscription first`;
+  }
+  function shellPromptFirstTask() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلّف نائب القبطان بمهمة`;
+      case "de":
+        return `gib deinem ersten Offizier eine Aufgabe`;
+      case "es":
+        return `dale una tarea a tu primer oficial`;
+      case "fr":
+        return `confiez une tâche à votre second`;
+      case "ja":
+        return `一等航海士にタスクを依頼`;
+      case "ko":
+        return `일등항해사에게 작업 맡기기`;
+      case "pt-BR":
+        return `dê uma tarefa ao seu imediato`;
+      case "ru":
+        return `дайте старпому задачу`;
+      case "vi":
+        return `giao tác vụ cho thuyền phó của bạn`;
+      case "zh-Hans":
+        return `给你的大副一个任务`;
+      case "zh-Hant":
+        return `交給你的大副一項任務`;
+      case "en-XA":
+        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮give your first mate a task‬`;
+    }
+    return `give your first mate a task`;
+  }
+  function shellPromptFirstTaskVoice(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلّف نائب القبطان بمهمة، أو اضغط على ${key} الأيمن أو استمر بالضغط للتحدث`;
+      case "de":
+        return `gib deinem ersten Offizier eine Aufgabe oder drück/halte rechte ${key} zum Sprechen`;
+      case "es":
+        return `dale una tarea a tu primer oficial, o presiona o mantén ${key} derecha para hablar`;
+      case "fr":
+        return `confiez une tâche à votre second, ou appuyez/maintenez ${key} droite pour parler`;
+      case "ja":
+        return `一等航海士にタスクを依頼するか、右 ${key} を押す/長押しして話す`;
+      case "ko":
+        return `일등항해사에게 작업을 맡기거나, 오른쪽 ${key} 키를 누르거나 누른 채로 말하기`;
+      case "pt-BR":
+        return `dê uma tarefa ao seu imediato, ou pressione/segure o ${key} direito para falar`;
+      case "ru":
+        return `дайте старпому задачу или нажмите/удерживайте правый ${key}, чтобы говорить`;
+      case "vi":
+        return `giao tác vụ cho thuyền phó của bạn, hoặc nhấn/giữ phím ${key} phải để nói`;
+      case "zh-Hans":
+        return `给你的大副一个任务，或按一下/按住右侧 ${key} 说话`;
+      case "zh-Hant":
+        return `交給你的大副一項任務，或按一下/按住右側 ${key} 說話`;
+      case "en-XA":
+        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ, öŕ þŕéšš/ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮give your first mate a task, or press/hold right ‬${key}‮ to talk‬`;
+    }
+    return `give your first mate a task, or press/hold right ${key} to talk`;
+  }
+  function shellPromptFirstTaskVoiceShort(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلّف نائب القبطان بمهمة، أو تحدث بالضغط على ${key} الأيمن`;
+      case "de":
+        return `gib eine Aufgabe oder halte rechte ${key} zum Sprechen`;
+      case "es":
+        return `dale una tarea, o mantén ${key} derecha para hablar`;
+      case "fr":
+        return `confiez une tâche, ou tenez ${key} droite pour parler`;
+      case "ja":
+        return `タスクを依頼するか、右 ${key} を長押しして話す`;
+      case "ko":
+        return `일등항해사에게 작업을 맡기거나, 오른쪽 ${key} 키 누른 채 말하기`;
+      case "pt-BR":
+        return `dê uma tarefa, ou segure o ${key} direito para falar`;
+      case "ru":
+        return `дайте задачу или держите правый ${key}, чтобы говорить`;
+      case "vi":
+        return `giao tác vụ, hoặc giữ phím ${key} phải để nói`;
+      case "zh-Hans":
+        return `给你的大副一个任务，或按住右侧 ${key} 说话`;
+      case "zh-Hant":
+        return `交給你的大副一項任務，或按住右側 ${key} 說話`;
+      case "en-XA":
+        return `[ĝîṽé ýöûŕ ƒîŕšţ ɱáţé á ţášķ, öŕ ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮give your first mate a task, or hold right ‬${key}‮ to talk‬`;
+    }
+    return `give your first mate a task, or hold right ${key} to talk`;
+  }
   function shellPromptMessageFirstMate() {
     switch (currentLanguage()) {
       case "ar":
@@ -200779,7 +200936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ru":
         return `напишите старпому`;
       case "vi":
-        return `nhắn cho thuyền phó của bạn`;
+        return `nhắn tin cho thuyền phó`;
       case "zh-Hans":
         return `给你的大副发消息`;
       case "zh-Hant":
@@ -200884,6 +201041,102 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮transcribing‬`;
     }
     return `transcribing`;
+  }
+  function shellPromptVoice(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتب، أو اضغط على ${key} الأيمن أو استمر بالضغط للتحدث`;
+      case "de":
+        return `tippen oder rechte ${key} drücken/halten zum Sprechen`;
+      case "es":
+        return `escribe, o presiona o mantén ${key} derecha para hablar`;
+      case "fr":
+        return `tapez, ou appuyez/maintenez ${key} droite pour parler`;
+      case "ja":
+        return `入力するか、右 ${key} を押す/長押しして話す`;
+      case "ko":
+        return `입력하거나, 오른쪽 ${key} 키를 누르거나 누른 채로 말하기`;
+      case "pt-BR":
+        return `digite, ou pressione/segure o ${key} direito para falar`;
+      case "ru":
+        return `введите текст или нажмите/удерживайте правый ${key}, чтобы говорить`;
+      case "vi":
+        return `nhập chữ, hoặc nhấn/giữ phím ${key} phải để nói`;
+      case "zh-Hans":
+        return `输入文字，或按一下/按住右侧 ${key} 说话`;
+      case "zh-Hant":
+        return `輸入文字，或按一下/按住右側 ${key} 說話`;
+      case "en-XA":
+        return `[ţýþé, öŕ þŕéšš/ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮type, or press/hold right ‬${key}‮ to talk‬`;
+    }
+    return `type, or press/hold right ${key} to talk`;
+  }
+  function shellPromptVoiceShort(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط على ${key} الأيمن أو استمر بالضغط للتحدث`;
+      case "de":
+        return `rechte ${key} drücken/halten zum Sprechen`;
+      case "es":
+        return `presiona o mantén ${key} derecha para hablar`;
+      case "fr":
+        return `appuyez/maintenez ${key} droite pour parler`;
+      case "ja":
+        return `右 ${key} を押す/長押しして話す`;
+      case "ko":
+        return `오른쪽 ${key} 키를 누르거나 누른 채로 말하기`;
+      case "pt-BR":
+        return `pressione/segure o ${key} direito para falar`;
+      case "ru":
+        return `нажмите/удерживайте правый ${key}, чтобы говорить`;
+      case "vi":
+        return `nhấn/giữ phím ${key} phải để nói`;
+      case "zh-Hans":
+        return `按一下/按住右侧 ${key} 说话`;
+      case "zh-Hant":
+        return `按一下/按住右側 ${key} 說話`;
+      case "en-XA":
+        return `[þŕéšš/ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮press/hold right ‬${key}‮ to talk‬`;
+    }
+    return `press/hold right ${key} to talk`;
+  }
+  function shellPromptVoiceShortest(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدث بالضغط على ${key} الأيمن`;
+      case "de":
+        return `halt rechte ${key}, sprich`;
+      case "es":
+        return `${key} derecha para hablar`;
+      case "fr":
+        return `${key} droite pour parler`;
+      case "ja":
+        return `右 ${key} を長押しして話す`;
+      case "ko":
+        return `오른쪽 ${key} 키 누른 채 말하기`;
+      case "pt-BR":
+        return `${key} direito para falar`;
+      case "ru":
+        return `правый ${key} — говорить`;
+      case "vi":
+        return `giữ phím ${key} phải để nói`;
+      case "zh-Hans":
+        return `按住右侧 ${key} 说话`;
+      case "zh-Hant":
+        return `按住右側 ${key} 說話`;
+      case "en-XA":
+        return `[ĥöļð ŕîĝĥţ ${key} ţö ţáļķ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮hold right ‬${key}‮ to talk‬`;
+    }
+    return `hold right ${key} to talk`;
   }
   function shellReducedMotionChangeLinux() {
     switch (currentLanguage()) {
@@ -224597,10 +224850,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellProjectMoreMenu,
     shellProjectPillWords,
     shellProjectShowAll,
+    shellPromptCheckConnection,
+    shellPromptConnectFirst,
+    shellPromptFirstTask,
+    shellPromptFirstTaskVoice,
+    shellPromptFirstTaskVoiceShort,
     shellPromptMessageFirstMate,
     shellPromptReturnToMessage,
     shellPromptTranscribing,
     shellPromptTranscribingShort,
+    shellPromptVoice,
+    shellPromptVoiceShort,
+    shellPromptVoiceShortest,
     shellReducedMotionChangeLinux,
     shellReducedMotionChangeMac,
     shellReducedMotionCrewSubject,
@@ -230893,10 +231154,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellProjectMoreMenu": [],
     "shellProjectPillWords": ["idle", "name", "waiting", "working"],
     "shellProjectShowAll": [],
+    "shellPromptCheckConnection": [],
+    "shellPromptConnectFirst": [],
+    "shellPromptFirstTask": [],
+    "shellPromptFirstTaskVoice": ["key"],
+    "shellPromptFirstTaskVoiceShort": ["key"],
     "shellPromptMessageFirstMate": [],
     "shellPromptReturnToMessage": ["key"],
     "shellPromptTranscribing": [],
     "shellPromptTranscribingShort": [],
+    "shellPromptVoice": ["key"],
+    "shellPromptVoiceShort": ["key"],
+    "shellPromptVoiceShortest": ["key"],
     "shellReducedMotionChangeLinux": [],
     "shellReducedMotionChangeMac": [],
     "shellReducedMotionCrewSubject": [],

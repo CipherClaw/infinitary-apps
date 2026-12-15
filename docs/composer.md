@@ -102,11 +102,14 @@ The Edit menu's Redo item reaches the page only when the platform has something 
   The room left is what its host's frame (`frame`, `frameMaxHeight`) holds beyond its other rows and the field's own padding.
   It measures when the text, width, line cap, room or font changes, not on an unrelated render.
   An empty field is one line whatever its placeholder would wrap to.
-  So each hint also has a shorter form (`src/shared/firstRun.ts`; transcribing's is in `inputPlaceholder`), and the field shows the fullest form that fits that line in its own font (`ComposerField`'s `placeholder` list, `fittingHint`).
+  So each hint also has a shorter form (`inputPlaceholder`), and the field shows the fullest form that fits that line in its own font (`ComposerField`'s `placeholder` list, `fittingHint`).
   A narrow input, such as the minimum window with both side panels docked, shows the shorter form rather than cutting the hint off mid-sentence.
   That window at 100% leaves the input 328px, the narrowest it is drawn: where a larger Size would leave it less between docked panels, the panels fold away instead (`docs/renderer.md`, "Docked rails and the input's room").
   The voice hint has a shortest form too, "hold right ⌥ to talk", for a key whose name is longer than a Mac's glyph: at that window Linux's "press/hold right Ctrl to talk" is a few pixels too wide, and "hold right Ctrl to talk" fits.
   The first-run hint has the same form before its frame, "give your first mate a task, or hold right ⌥ to talk": at the default window Linux's full first-run hint is too wide, and that one fits.
+  After its frame comes the typed-only line, "message your first mate", for a language whose frame is wider than the narrowest input, as German's is.
+  Every hint is a catalog message in the language the window speaks (`shellPrompt*`, `docs/i18n.md`), and one that names the dictation key takes its cap, such as ⌥ or Ctrl, so each language puts its own word for "right" where its grammar wants it.
+  Each language keeps these fits with Linux's longest key name, Super: its shortest voice hint and its typed-only line fit the narrowest input whole, its first-run hint before the frame fits the default window, and its gated lines fit the disabled input, which has no Add files button.
 - The room: the shell is at most `promptShellMax(innerHeight)` tall, which puts its top exactly at the first mate's frame bottom once the frame has lifted (8 lines at 800 px, about 6 at the 640 px minimum), less `LAST_TURN_RISE` while the last turn shows, and less what collapsed panel headers lift its foot by.
 - Multi-line means a line break, a wrap, or a chip.
   Then the foot row appears (hint, count, send).
