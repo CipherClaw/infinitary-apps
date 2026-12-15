@@ -320,7 +320,12 @@ jobs:
         if: ${{ matrix.device != 'compact' }}
         env:
           SHAPE: ${{ matrix.device }}
-        run: node scripts/android-emulator.ts "$SHAPE"
+        # The action looks for its AVD in ~/.android/avd; avdmanager would otherwise write to another folder and the action
+        # would make a default AVD beside it. Pinning ANDROID_AVD_HOME for this step and the next makes them one folder.
+        run: |
+          echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.android/avd"
+          ANDROID_AVD_HOME="$HOME/.android/avd" node scripts/android-emulator.ts "$SHAPE"
       - name: Run the dealt parts on an emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         env:
