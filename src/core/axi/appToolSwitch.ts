@@ -101,8 +101,9 @@ export const APP_COMMANDS_HELP_LINE =
 /**
  * Claude's commands note says this (`crewmateBackendNote`): its client's Bash call takes an
  * optional description, which a session wrote on most task command lines at about 150 output
- * tokens a trial (INF-13677). The action gate's pass and key and the crew transcript read the
- * command line, never that description.
+ * tokens a trial (INF-13677). The action gate leaves that description out of its pass and key;
+ * the crew transcript names a task command by its command and verb and shows a description as the
+ * line's reading only when one was written.
  */
 // i18n-exempt: served to the crew in English
 export const CLAUDE_TASK_COMMAND_DESCRIPTION_LINE =
