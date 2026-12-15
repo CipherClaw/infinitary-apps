@@ -55,6 +55,7 @@ import { eventShown, eventView } from "./eventViews";
 import { DENIED_TOOL_WORDS, heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
+import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { FIRSTMATE_READER } from "./outsideReads";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
@@ -1495,33 +1496,12 @@ Do not repeat this call; read ${name} to check what happened first.`
     return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
   }
 
-  /** Each fenced kind kept for a while, and for how long (`IntegrationBinding.kept`). */
   kept(): KeptOutsideData[] {
-    return this.options.bindings.flatMap(({ fence, kept }) =>
-      fence && kept ? [{ label: fence, days: kept.days, what: kept.what }] : [],
-    );
+    return keptOutsideKinds(this.options.bindings);
   }
 
-  /**
-   * The names a call reached each kept kind by before its words were
-   * fenced: its identity, its connections' ids and their names now
-   * (`LegacyCalls`).
-   */
   legacyCalls(): LegacyCalls[] {
-    const settings = this.options.store.read();
-    return this.options.bindings.flatMap((binding) => {
-      if (!binding.fence || !binding.kept) return [];
-      const ids = [
-        ...(binding.identity ? [binding.identity.id] : []),
-        ...binding.connections().map((connection) => connection.id),
-      ];
-      const names = new Set([
-        ...ids,
-        ...(binding.identity ? [binding.identity.name] : []),
-        ...ids.flatMap((id) => settings[id]?.name ?? []),
-      ]);
-      return [{ label: binding.fence, names: [...names] }];
-    });
+    return legacyOutsideCalls(this.options.bindings, this.options.store);
   }
 
   /** Stop whatever a binding started, as the app quits. */
