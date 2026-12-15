@@ -19361,8 +19361,20 @@ ${events}` : prompt;
       accountMode: "spread",
       // The app's own tool on the Codex backend's search (`createWebSearchTool`,
       // src/core/pi/codexSearch.ts; INF-10079's plan, part 2).
-      crewSearch: { tool: "web_search" }
+      crewSearch: { tool: "web_search" },
       // i18n-exempt: a tool's own name
+      speedOffer: {
+        speeds: ["fast", "ultrafast"],
+        tiers: { standard: "default", fast: "priority", ultrafast: "ultrafast" },
+        availability: "list",
+        refusal: "stream-code",
+        keepsCostEstimate: false,
+        // i18n-exempt: served to the first mate; the window reads settingsSpeedCostCodex.
+        costLine: "Codex Ultrafast uses 8× plan allowance or 6× purchased credits; Fast uses 2.5× allowance or 2× credits.",
+        costBrief: "Ultrafast 8× allowance/6× credits",
+        // i18n-exempt: served to the first mate
+        costMessage: "codex"
+      }
     },
     {
       id: "xai",
@@ -19371,7 +19383,23 @@ ${events}` : prompt;
       backend: "pi",
       roles: ["firstmate", "crewmate"],
       accountMode: "spread",
-      crewSearch: null
+      crewSearch: null,
+      // xAI priority processing on the same model (INF-13274's plan; measured
+      // on a Grok subscription in INF-13278): every listed model served it,
+      // the model list names no tiers, and each reply names the tier served.
+      speedOffer: {
+        speeds: ["fast"],
+        tiers: { standard: "default", fast: "priority" },
+        availability: "replies",
+        refusal: "http-body",
+        keepsCostEstimate: true,
+        // i18n-exempt: served to the first mate; the window reads settingsSpeedCostGrok.
+        costLine: "Grok Fast costs 2× the token rate; on a Grok subscription it can draw about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.",
+        costBrief: "2× token rate, about 6× subscription credits on Grok 4.5-4.7",
+        // i18n-exempt: served to the first mate
+        costMessage: "grok",
+        since: "grok-crew-speed"
+      }
     },
     {
       id: CLAUDE_PROVIDER_ID,
@@ -19525,6 +19553,12 @@ ${events}` : prompt;
     speed: crewSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */
     speeds: array(crewSpeedSchema).optional(),
+    /**
+     * The speed this model's newest reply to a faster crew request served, on
+     * any account, within the last 24 hours, for a provider whose replies are
+     * its speed availability (Grok). Absent: no such reply is fresh.
+     */
+    servedSpeed: crewSpeedSchema.optional(),
     reasoning: partialRecord(
       slotSchema,
       object({
@@ -23043,6 +23077,13 @@ ${events}` : prompt;
   const computerServedModelSchema = object({
     speeds: array(crewSpeedSchema).optional(),
     speedsUntil: number().int().nonnegative().optional(),
+    /**
+     * The speed a reply to a faster crew request last served on this account
+     * and model, and when, for a provider whose replies are its speed
+     * availability (Grok, `grok-crew-speed.md`). An older computer sends none.
+     */
+    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeedAt: number().int().nonnegative().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     provider: string().min(1).max(256),
     id: string().min(1).max(256),

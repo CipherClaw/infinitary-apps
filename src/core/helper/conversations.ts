@@ -414,6 +414,12 @@ export async function startConversations(options: {
           const accounts = await options.signedIn?.();
           return accountId ? accounts?.speedCapabilities?.(accountId, id) : undefined;
         },
+        onServedSpeed: (accountId, id, speed) =>
+          void options
+            .signedIn?.()
+            ?.then((accounts) => accounts?.noteServedSpeed?.(accountId, id, speed))
+            // A served speed is a display fact; losing one never fails the request.
+            .catch(() => undefined),
       }),
       claude: createClaudeSessionFactory({
         configDir: defaultClaudeConfigDir(),

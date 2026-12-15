@@ -230,6 +230,8 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
             reads: () => false,
             speeds: () => undefined,
             speedExpiresAt: () => undefined,
+            servedSpeed: () => undefined,
+            noteServedSpeed: () => {},
           },
           settings: {
             getRoutingSettings: () => ({ pins: [] }) as never,

@@ -1,5 +1,6 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
 import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
+import { SPEED_FRESH_MS } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { type QuotaProviderView, type QuotaWindowView, servedModelKey } from "@shared/quota";
@@ -139,10 +140,16 @@ export function computerBoardModels(
       const models = served.models
         .filter((model) => !offeredHere.has(servedModelKey(model)))
         .map((model) => {
-          const { speeds, speedsUntil, ...rest } = model;
+          const { speeds, speedsUntil, servedSpeed, servedSpeedAt, ...rest } = model;
           return {
             ...rest,
             ...(speeds && speedsUntil !== undefined && speedsUntil > Date.now() ? { speeds } : {}),
+            // The work computer sends only a fresh one; the home holds it to the same day.
+            ...(servedSpeed &&
+            servedSpeedAt !== undefined &&
+            Date.now() - servedSpeedAt < SPEED_FRESH_MS
+              ? { servedSpeed: { speed: servedSpeed, at: servedSpeedAt } }
+              : {}),
           };
         });
       if (models.length === 0) continue;

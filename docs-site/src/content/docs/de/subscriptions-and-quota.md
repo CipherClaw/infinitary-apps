@@ -20,6 +20,8 @@ source:
     "6a1e6a723f6a7bfc"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +225,19 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+
+## Crew-Tempo {#crew-speed}
+
+Codex- und Grok-Modelle können deine Crew gegen höhere Kosten schneller arbeiten lassen.
+Wähle in **Modelle** ein Codex- oder Grok-Modell und dann sein **Crew-Tempo**: **Standard**, die Voreinstellung, oder ein schnelleres Tempo.
+Du kannst deinen ersten Offizier auch bitten, das Tempo für eine einzelne Aufgabe zu ändern.
+Crew-Arbeit und ihre Gesprächszusammenfassungen nutzen die Wahl; dein erster Offizier und Entscheidungen bleiben bei **Standard**.
+
+- **Codex** bietet **Fast** und **Ultrafast**. Fast verbraucht das 2,5-Fache des Kontingents deines Tarifs oder das 2-Fache gekaufter Credits, Ultrafast das 8- oder 6-Fache.
+- **Grok** bietet **Fast**, das Grok um bevorzugte Bearbeitung auf demselben Modell bittet. Grok berechnet dafür das 2-Fache seines Tokenpreises, und mit einem Grok-Abo kann es auf Grok 4.5 bis 4.7 etwa das 6-Fache der wöchentlichen Credits von **Standard** verbrauchen, auf anderen Modellen das 2-Fache.
+
+Jede Antwort von Grok nennt das Tempo, mit dem sie bearbeitet wurde, und das Feld des Modells zeigt, welches Tempo Grok am letzten Tag zuletzt geliefert hat.
+Ist das gewählte Tempo nicht verfügbar, nutzt die Aufgabe **Standard** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

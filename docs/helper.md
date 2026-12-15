@@ -1939,6 +1939,8 @@ The home returns the task override or shared model default; no sign-in or entitl
 The executing computer reads its own account’s speed capabilities and explains Standard fallback through the task timeline.
 Its account catalogs refresh without holding up work, and its sign-in model rows advertise only fresh speed metadata with its original expiry, so a later sign-in update cannot extend old eligibility.
 A computer with a contract older than 5.2 keeps Standard and the home explains that it cannot use the faster choice.
+A provider whose offer came later names the contract change that brought it (`SPEED_SINCE` in `src/core/placed/placedSpecs.ts`): a computer that does not list `grok-crew-speed` keeps Grok at Standard with the same explanation, while Codex there keeps its speed.
+Its sign-in model rows carry the speed a Grok reply last served (`servedSpeed`, `servedSpeedAt`) while it is under 24 hours old, and the home shows it on the Models board.
 
 `src/core/pi/placedMigration.test.ts` checks recovered Pi turn order with and without newer turns, an unchanged recovery copy, a missing current copy, a mismatched conversation refused, and replay after a lost completion marker.
 

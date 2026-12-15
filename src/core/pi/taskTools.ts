@@ -5,6 +5,7 @@ import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from
 import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
 import type { PlanChange } from "@shared/planParts";
+import { speedOffersLine } from "@shared/providers";
 import type { RequiredActionRevisionInput } from "@shared/requiredActions";
 import { CLASSIFIABLE_KINDS, type WorkShapeAsk } from "@shared/routingPolicy";
 import type { TaskPolicyEdits } from "@shared/taskPolicies";
@@ -498,8 +499,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       program_bound: Type.Optional(Type.Integer()),
       crew_speed: Type.Optional(
         Type.Union([stringEnum(["standard", "fast", "ultrafast"]), Type.Null()], {
-          description:
-            "Captain-only crew/summary speed next request; null inherits Models. First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Ultrafast: 8× allowance/6× credits.",
+          description: `Captain-only crew/summary speed next request; null inherits Models. First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Offers: ${speedOffersLine(true)}.`,
         }),
       ),
       override_model_id: Type.Optional(

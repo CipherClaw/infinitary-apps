@@ -6,6 +6,7 @@ import {
   type HeldSpec,
   type OpenTakes,
   openOutcome,
+  providerSpeedThere,
   type ReopenProgress,
   reopenedSpec,
   routedSpec,
@@ -315,4 +316,15 @@ it("carries the policy's skill switches, and asks an older computer for no perso
   );
   expect(unset.personalResources).toBe(true);
   expect(unset).not.toHaveProperty("noRepositorySkills");
+});
+
+// INF-13274's approved plan, part 2, step 8: a computer that runs work on a
+// contract from before Grok's crew speed keeps Grok at Standard and its home
+// says why, while Codex there keeps the speed it took since 5.2.
+it("sends a provider's crew speed only on a computer that lists that provider's change", () => {
+  const listed = (names: string[]) => (change: string) => names.includes(change);
+  expect(providerSpeedThere("xai", listed([]))).toBe(false);
+  expect(providerSpeedThere("xai", listed(["grok-crew-speed"]))).toBe(true);
+  expect(providerSpeedThere("openai-codex", listed([]))).toBe(true);
+  expect(providerSpeedThere(undefined, listed([]))).toBe(true);
 });

@@ -20,6 +20,8 @@ source:
     "6a1e6a723f6a7bfc"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +225,19 @@ Une vérification n’envoie aucun prompt, elle ne consomme donc rien de votre a
 Les connexions Amazon Bedrock et d’API personnalisée ne sont pas vérifiées ainsi.
 Pour vérifier un compte tout de suite, ouvrez son menu **⋯** et choisissez **Rechercher de nouveaux modèles**.
 Cela n’utilise pas l’allocation, et la ligne indique ensuite **Vérifié à l’instant** ou pourquoi la vérification n’a pas pu se faire.
+
+## Vitesse de l’équipage {#crew-speed}
+
+Les modèles Codex et Grok peuvent faire travailler votre équipage plus vite, pour un coût plus élevé.
+Dans **Modèles**, choisissez un modèle Codex ou Grok, puis sa **Vitesse de l’équipage** : **Standard**, par défaut, ou une vitesse plus rapide.
+Vous pouvez aussi demander à votre second de changer la vitesse pour une seule tâche.
+Le travail de l’équipage et les résumés de ses conversations suivent ce choix ; votre second et les Décisions restent en **Standard**.
+
+- **Codex** propose **Fast** et **Ultrafast**. Fast consomme 2,5× l’allocation de votre abonnement ou 2× les crédits achetés, et Ultrafast 8× ou 6×.
+- **Grok** propose **Fast**, qui demande à Grok un service prioritaire sur le même modèle. Grok le facture au double de son tarif par jeton, et avec un abonnement Grok il peut consommer environ 6× les crédits hebdomadaires de **Standard** sur Grok 4.5 à 4.7, et 2× sur les autres modèles.
+
+Chaque réponse de Grok indique la vitesse à laquelle elle a été servie, et le panneau du modèle indique la vitesse que Grok a servie en dernier au cours de la dernière journée.
+Quand la vitesse choisie n’est pas disponible, la tâche utilise **Standard** sur le même modèle et le même compte, et en explique la raison dans son Activité.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

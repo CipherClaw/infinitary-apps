@@ -144,6 +144,7 @@ export function startHomeRouting(options: {
         return here || there.length ? [...new Set([...(here ?? []), ...there])] : undefined;
       };
     },
+    servedSpeed: (accountId, ref) => served.servedSpeed(accountId, ref.id),
     reasoningCapabilities: (ref) => {
       if (ref.provider === CLAUDE_PROVIDER_ID) return claudeReasoningCapabilities(ref.id);
       if (ref.provider === ANTIGRAVITY_PROVIDER_ID) return antigravityReasoningCapabilities();
