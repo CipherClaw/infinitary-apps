@@ -1,5 +1,6 @@
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { forgePlace } from "@shared/forge";
+import { englishOf, said } from "@shared/i18n/said";
 import type { ForgePull } from "../forge";
 import type { MergeAuthorization, MergeWait } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
@@ -17,7 +18,7 @@ import {
   standingAuthorization,
   wakesFirstmate,
 } from "./mergeAuthorization";
-import { approvalOwner } from "./mergeIssuerWords";
+import { approvalOwner, offerHead } from "./mergeIssuerWords";
 import { pinnedRequestRepo } from "./publicationRepo";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
 import type { SettleLocks } from "./settleLocks";
@@ -102,7 +103,7 @@ export class KeptMerge {
         const outcome = kept
           ? {
               ...result,
-              text: `${result.text}\n\n${keptNote(kept.issuer, kept.wait, kept.head, placeOf(this.host.repos, record), currentCheckStatus(this.host.tasks.get(taskId)?.delivery), this.approvals.batchWarning(taskId, kept.wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(this.host.tasks.get(taskId)?.delivery)))}`,
+              text: `${result.text}\n\n${keptNote(kept.issuer, kept.wait, kept.head, placeOf(this.host.repos, record), currentCheckStatus(this.host.tasks.get(taskId)?.delivery), this.approvals.batchWarning(taskId, kept.wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(this.host.tasks.get(taskId)?.delivery)), Boolean(approved?.questionHead))}`,
             }
           : result;
         if (kept?.changed && unattended)
@@ -123,7 +124,7 @@ export class KeptMerge {
         return outcome;
       }
       const then = declared ?? approved?.after ?? "continue";
-      const actor = approved?.issuer === "autonomy" ? "app" : "captain";
+      const actor = approved && approved.issuer !== "captain" ? "app" : "captain";
       return await this.settle.finishReviewMerge(taskId, review, result, then, actor);
     } finally {
       lease.release();
@@ -190,9 +191,29 @@ export class KeptMerge {
     // An approval the app kept from the merge card passes the one merge gate
     // again on every run (INF-2744): autonomy turned off, a crewmate's
     // asks-first or a hold ends it, and the merge is the captain's.
-    if (authorization.issuer === "autonomy") {
+    const reading = offerHead(authorization)
+      ? this.host.mergeDecision?.(record, authorization.review?.id, authorization.approvedHead)
+      : undefined;
+    if (reading === "checking") return true;
+    if (
+      authorization.issuer === "direction" &&
+      (!authorization.direction ||
+        authorization.approvedHead !== candidateHead(authorization) ||
+        reading?.row !== authorization.direction.row)
+    ) {
+      this.approvals.endAuthorization(
+        taskId,
+        "invalidated",
+        englishOf(said("mergeDirectionInvalidated")),
+      );
+      this.reportEnded(taskId, title);
+      return true;
+    }
+    if (authorization.issuer !== "captain") {
       const held = this.settle.mergeRefusal(record, "merge-pr", "app", undefined, {
         review: authorization.review?.id,
+        head: authorization.approvedHead,
+        decision: authorization.direction?.row,
       });
       if (held) {
         this.approvals.endAuthorization(taskId, "revoked", "this task no longer merges on its own");
@@ -247,10 +268,12 @@ export class KeptMerge {
         taskId,
         "merge-pr",
         undefined,
-        authorization.issuer === "autonomy" ? "app" : "captain",
+        authorization.issuer !== "captain" ? "app" : "captain",
         authorization.proceedWithOpen,
         this.approvals.guardOf(taskId, authorization, true),
         authorization.after,
+        authorization.direction,
+        authorization.questionHead,
       );
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
@@ -305,10 +328,19 @@ export class KeptMerge {
     const place = placeOf(this.host.repos, record);
     // Only a new version clears these stops: the task itself hears it, once per stop and version,
     // and the first mate hears that it did (INF-10951 part 2).
+    const exactOffer = Boolean(offerHead(standingAuthorization(record?.delivery)));
     const sent = isRepairStop(wait) && this.host.keptStopped !== undefined;
     if (sent)
       this.host.keptStopped?.(taskId, {
-        facts: { kind: "kept-merge-stopped", issuer, wait, head, place, text: result.text },
+        facts: {
+          kind: "kept-merge-stopped",
+          issuer,
+          ...(exactOffer ? { exactOffer: true as const } : {}),
+          wait,
+          head,
+          place,
+          text: result.text,
+        },
         once: `kept-merge-stopped:${wait}:${head}`,
       });
     this.settle.settleLine(
@@ -327,7 +359,7 @@ export class KeptMerge {
       {
         ...result,
         issuer,
-        text: `${result.text}\n\n${sent ? keptStopSentNote(head, issuer) : keptNote(issuer, wait, head, place, currentCheckStatus(record?.delivery), this.approvals.batchWarning(taskId, wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(record?.delivery)))}`,
+        text: `${result.text}\n\n${sent ? keptStopSentNote(head, issuer) : keptNote(issuer, wait, head, place, currentCheckStatus(record?.delivery), this.approvals.batchWarning(taskId, wait), result.skip, this.approvals.guidanceHoldOf(taskId, standingAuthorization(record?.delivery)), exactOffer)}`,
       },
       [],
       issuer === "captain",
@@ -474,7 +506,7 @@ export class KeptMerge {
             receipt: mergedReceipt(pull),
           },
           then,
-          authorization.issuer === "autonomy" ? "app" : "captain",
+          authorization.issuer !== "captain" ? "app" : "captain",
         );
         if (!result.continued)
           this.settle.reportOutcome(
@@ -516,7 +548,7 @@ export class KeptMerge {
       await this.closing.closeTask(taskId, {
         status: "done",
         reason: "merged",
-        actor: authorization?.issuer === "autonomy" ? "host" : "captain",
+        actor: authorization && authorization.issuer !== "captain" ? "host" : "captain",
         text,
         ...(other.line ? { data: { line: other.line.line, lineSaid: other.line.lineSaid } } : {}),
         delivery: { landedMode: "pr", ...(pull.mergedSha ? { mergedSha: pull.mergedSha } : {}) },

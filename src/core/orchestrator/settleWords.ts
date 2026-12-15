@@ -238,8 +238,11 @@ export function mergedWords(at: string, onItsOwn: boolean): string {
   return englishOf(said(onItsOwn ? "mergedOnItsOwnAt" : "mergedAt", { at }));
 }
 
-export function pendingMergeLine(source: keyof typeof MERGE_SETTING_WORDS): string {
-  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(MERGE_SETTING_SAID[source], "span", 'class="inf-muted"')}</p>`;
+export function pendingMergeLine(
+  source: keyof typeof MERGE_SETTING_WORDS,
+  direction?: { id: string; words: string },
+): string {
+  return `${MERGE_LINE_OPEN}${saidMark(said("mergesOnItsOwn"), "strong")} · ${saidMark(said("mergesNext"))}<br>${saidMark(direction ? said("mergeDirectionSource", { id: `d:${direction.id}`, words: direction.words }) : MERGE_SETTING_SAID[source], "span", 'class="inf-muted"')}</p>`;
 }
 
 /** The line after the merge; `change` is the pull request as the card names it ("PR #476"). */
@@ -250,6 +253,7 @@ export function mergedLine(input: {
   sentence?: string;
   /** The merge kept the task open (INF-2533): the line says it continues. */
   continues?: boolean;
+  direction?: { id: string; words: string };
 }): string {
   const at = { time: input.at };
   const change = input.change
@@ -261,7 +265,21 @@ export function mergedLine(input: {
     : "";
   const continues = input.continues ? `<br>${saidMark(said("mergeContinues"))}` : "";
   const lead = said(input.onItsOwn ? "mergedOnItsOwnAt" : "mergedAt", { at });
-  return `${MERGE_LINE_OPEN}${saidMark(lead, "strong")}${change}${continues}${firstMateSaid(input.sentence)}</p>`;
+  return `${MERGE_LINE_OPEN}${saidMark(lead, "strong")}${change}${input.direction ? `<br>${saidMark(said("mergeDirectionSource", { id: `d:${input.direction.id}`, words: input.direction.words }))}` : ""}${continues}${firstMateSaid(input.sentence)}</p>`;
+}
+
+export function mergedDirection(record: TaskRecord, head: string | undefined, cardId?: string) {
+  if (!head) return undefined;
+  const approval = record.delivery?.mergeAuthorization;
+  const direct = record.delivery?.mergedByDirection;
+  const source =
+    approval?.issuer === "direction" &&
+    approval.status === "consumed" &&
+    approval.receipt?.head === head &&
+    !approval.receipt.already
+      ? approval.direction
+      : direct;
+  return source?.head === head && (!cardId || source.cardId === cardId) ? source : undefined;
 }
 
 /**
@@ -271,8 +289,9 @@ export function mergedLine(input: {
  */
 export function receiptMergedLine(
   record: TaskRecord,
-  receipt: { at: number; by?: "captain" },
+  receipt: { at: number; head?: string; by?: "captain" },
   close: { actor?: string; sentence?: string } | undefined,
+  cardId: string,
 ): string {
   const delivery = record.delivery;
   const label =
@@ -281,6 +300,9 @@ export function receiptMergedLine(
       : delivery?.changeLabel;
   return mergedLine({
     at: receipt.at,
+    ...(receipt.by !== "captain" && close?.actor !== "captain"
+      ? { direction: mergedDirection(record, receipt.head, cardId) }
+      : {}),
     onItsOwn: receipt.by !== "captain" && close?.actor !== "captain",
     ...(label ? { change: { label, ...(delivery?.prUrl ? { url: delivery.prUrl } : {}) } } : {}),
     ...(close?.sentence ? { sentence: close.sentence } : {}),

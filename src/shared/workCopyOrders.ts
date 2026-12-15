@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { changeFileStatSchema } from "./changeFileStat";
 import {
   PROJECT_FILE_CHANGES_KEPT,
   PROJECT_FILE_SETTING_KEYS,
@@ -184,6 +185,7 @@ export const workingCopyOrders = {
          * computer never receives it.
          */
         since: commitSchema.optional(),
+        fileStats: z.literal(true).optional(),
       }),
     ]),
     response: z.object({
@@ -199,6 +201,7 @@ export const workingCopyOrders = {
        */
       base: z.string().min(1).max(512).optional(),
       changedFiles: z.array(z.string()),
+      fileStats: z.array(changeFileStatSchema).optional(),
       /** Host-measured text lines at headSha; absent when unavailable or on an older computer. */
       changeLines: z
         .object({

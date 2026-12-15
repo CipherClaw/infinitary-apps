@@ -245,12 +245,10 @@ export class BatchMerges {
       return held.record;
     }
     // The last look: every member is still approved at the version the batch carries.
-    if (
-      !(await stackReady(this.host.options, repo, open.members)) ||
-      open.members.some(
-        (member) => this.host.options.approved(member.taskId, member.head, repo) !== true,
-      )
-    )
+    const stack = await stackReady(this.host.options, repo, open.members);
+    const approvals = open.members.map((m) => this.host.options.approved(m.taskId, m.head, repo));
+    if (approvals.includes("checking")) return record;
+    if (!stack || approvals.some((approved) => approved !== true))
       return this.host.recombine(
         repo,
         this.host.save(repo.id, this.host.withCurrentApprovals(repo, record)),

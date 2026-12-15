@@ -2569,6 +2569,14 @@
 "mergeButtonSendForReview" = "Send for review";
 "mergeButtonWhenChecksPass" = "Merge when checks pass";
 "mergeContinues" = "The task continues after this merge.";
+"mergeDirectionAsk" = "Your direction %1$@ leaves this merge to you.";
+"mergeDirectionAtVersion" = "Version %2$@: %1$@";
+"mergeDirectionInvalidated" = "the direction no longer approves this version";
+"mergeDirectionNone" = "No standing direction covers this merge.";
+"mergeDirectionPermit" = "Your direction %1$@ permits this merge.";
+"mergeDirectionSource" = "Under your direction %1$@: “%2$@”";
+"mergeDirectionStale" = "This merge needs a new offer because the version or its approval changed.";
+"mergeDirectionUnsure" = "The decision model could not tell whether a direction covers this merge.";
 "mergeHeldCommitted" = "A newer commit was made on this task's branch after this card went up. Merge returns when this card shows the newer commit.";
 "mergeHeldEarlier" = "An earlier version of Infinitary showed this card. Merge returns when this card is shown again. The change itself did not move.";
 "mergeHeldOther" = "Another pull request became this task's current change after this card went up. Merge returns when this card shows it.";
@@ -4649,6 +4657,8 @@
 "settingsDecisionUseInsideJobShared" = "The lines and reason of a job you allowed a task, and the method, project and path of that task's new request, go to the model answering decisions. The new request's own reason does not.";
 "settingsDecisionUseKindName" = "Task classification";
 "settingsDecisionUseKindReads" = "Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.";
+"settingsDecisionUseMergeName" = "Merge under your directions";
+"settingsDecisionUseMergeReads" = "At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.";
 "settingsDecisionUseReplyChecksName" = "Propose standing direction";
 "settingsDecisionUseReplyChecksReads" = "When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.";
 "settingsDecisionUseReviewerName" = "Choose a model for reviews";

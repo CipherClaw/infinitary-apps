@@ -254,6 +254,7 @@ export type CrewmateRestart =
       from: string;
       changed: "repair";
       issuer?: MergeIssuer;
+      exactOffer?: true;
       level: "normal" | "builder";
       head?: string;
       at: number;
@@ -330,7 +331,9 @@ export function crewmateRestartText(input: {
   return [
     `Your conversation has restarted: ${why} Your earlier conversation is not in this one.`,
     `You are continuing your task, not starting it. What you committed and changed is in your working copy, and your reports, your last card and your brief are on your task's record: read it with ${appTool("tasks")} (key ${input.taskKey}) before you act, and do not redo work it shows done.${input.earlier ? ` If you need more, the transcript of your earlier conversation is saved at ${input.earlier}; read only the parts you need.` : ""}`,
-    ...(restart.changed === "repair" ? [repairRules(restart.head, restart.issuer)] : []),
+    ...(restart.changed === "repair"
+      ? [repairRules(restart.head, restart.issuer, restart.exactOffer)]
+      : []),
     ...(input.brief
       ? [
           input.reviewRest
@@ -347,11 +350,17 @@ export function crewmateRestartText(input: {
  * part 2): the version the captain approved, where the change's saved story
  * is, and the rules that keep or end that approval.
  */
-function repairRules(head: string | undefined, issuer: MergeIssuer | undefined): string {
+function repairRules(
+  head: string | undefined,
+  issuer: MergeIssuer | undefined,
+  exactOffer?: true,
+): string {
   // i18n-exempt: served to the crewmate, never shown to a person
   return [
     `${approvalOwner(issuer, true)} merge approval ${head ? `covers version ${head}` : "covers the version your task's record names"}, and the change's story is saved on your task's record as it was approved: keep its title and What changed unless the repair changes the work.`,
-    `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent crewmate assesses it. Compare behavior, never only the files or the line count.`,
+    issuer === "direction" || exactOffer
+      ? "Repair only what the message asks. A new commit needs a new merge decision. Bring checks to green and offer the new version for a fresh decision."
+      : `Repair only what the message below asks: bring the branch up to date, fix what failed, or answer what the host reports. Never redo the approved work. When you push a new version, declare it with ${appTool("check_change")} conflictRepair from the approved version (or the last accepted repair): impact none keeps ${approvalOwner(issuer)} approval, and the app merges once checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card under the task's current policy; unknown holds the merge until an independent crewmate assesses it. Compare behavior, never only the files or the line count.`,
     "Once the version waits to merge again, this conversation ends; the captain's words bring back the conversation that built the change.",
   ].join("\n\n");
 }

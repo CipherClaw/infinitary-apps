@@ -84032,6 +84032,260 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The task continues after this merge.`;
   }
+  function mergeDirectionAsk(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك توجيهك ${id2} قرار هذا الدمج لك.`;
+      case "de":
+        return `Deine Anweisung ${id2} überlässt dir diese Zusammenführung.`;
+      case "es":
+        return `Tu directriz ${id2} te reserva esta fusión.`;
+      case "fr":
+        return `Votre directive ${id2} vous réserve cette fusion.`;
+      case "ja":
+        return `指示 ${id2} により、このマージはあなたが判断します。`;
+      case "ko":
+        return `지침 ${id2}에 따라 이번 병합은 직접 결정합니다.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} deixa esta mesclagem a seu critério.`;
+      case "ru":
+        return `Согласно вашему указанию ${id2}, решение об этом слиянии принимаете вы.`;
+      case "vi":
+        return `Theo chỉ dẫn ${id2}, bạn quyết định lần hợp nhất này.`;
+      case "zh-Hans":
+        return `根据你的指示 ${id2}，此次合并由你决定。`;
+      case "zh-Hant":
+        return `根據你的指示 ${id2}，這次合併由你決定。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} ļéáṽéš ţĥîš ɱéŕĝé ţö ýöû. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ leaves this merge to you.‬`;
+    }
+    return `Your direction ${id2} leaves this merge to you.`;
+  }
+  function mergeDirectionAtVersion(input2) {
+    const answer = input2.answer;
+    const head2 = input2.head;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار ${head2}: ${answer}`;
+      case "de":
+        return `Version ${head2}: ${answer}`;
+      case "es":
+        return `Versión ${head2}: ${answer}`;
+      case "fr":
+        return `Version ${head2} : ${answer}`;
+      case "ja":
+        return `バージョン ${head2}：${answer}`;
+      case "ko":
+        return `버전 ${head2}: ${answer}`;
+      case "pt-BR":
+        return `Versão ${head2}: ${answer}`;
+      case "ru":
+        return `Версия ${head2}: ${answer}`;
+      case "vi":
+        return `Phiên bản ${head2}: ${answer}`;
+      case "zh-Hans":
+        return `版本 ${head2}：${answer}`;
+      case "zh-Hant":
+        return `版本 ${head2}：${answer}`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ${head2}: ${answer} ~~~~]`;
+      case "ar-XB":
+        return `‮Version ‬${head2}‮: ‬${answer}`;
+    }
+    return `Version ${head2}: ${answer}`;
+  }
+  function mergeDirectionInvalidated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد التوجيه يسمح بدمج هذا الإصدار`;
+      case "de":
+        return `die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr`;
+      case "es":
+        return `la directriz ya no permite fusionar esta versión`;
+      case "fr":
+        return `la directive n’autorise plus la fusion de cette version`;
+      case "ja":
+        return `このバージョンのマージは指示で許可されなくなりました`;
+      case "ko":
+        return `이 지침은 더 이상 이 버전의 병합을 허용하지 않습니다`;
+      case "pt-BR":
+        return `a diretriz não permite mais a mesclagem desta versão`;
+      case "ru":
+        return `указание больше не разрешает слияние этой версии`;
+      case "vi":
+        return `chỉ dẫn không còn cho phép hợp nhất phiên bản này`;
+      case "zh-Hans":
+        return `该指示不再允许合并此版本`;
+      case "zh-Hant":
+        return `這項指示不再允許合併此版本`;
+      case "en-XA":
+        return `[ţĥé ðîŕéçţîöñ ñö ļöñĝéŕ áþþŕöṽéš ţĥîš ṽéŕšîöñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the direction no longer approves this version‬`;
+    }
+    return `the direction no longer approves this version`;
+  }
+  function mergeDirectionNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا ينطبق أي توجيه دائم على هذا الدمج.`;
+      case "de":
+        return `Keine dauerhafte Anweisung gilt für diese Zusammenführung.`;
+      case "es":
+        return `Ninguna directriz permanente cubre esta fusión.`;
+      case "fr":
+        return `Aucune directive permanente ne couvre cette fusion.`;
+      case "ja":
+        return `このマージに該当する常設の指示はありません。`;
+      case "ko":
+        return `이 병합에 해당하는 상시 지침이 없습니다.`;
+      case "pt-BR":
+        return `Nenhuma diretriz permanente abrange esta mesclagem.`;
+      case "ru":
+        return `Ни одно постоянное указание не охватывает это слияние.`;
+      case "vi":
+        return `Không có chỉ dẫn thường trực nào áp dụng cho lần hợp nhất này.`;
+      case "zh-Hans":
+        return `没有适用于此次合并的长期指示。`;
+      case "zh-Hant":
+        return `沒有適用於這次合併的長期指示。`;
+      case "en-XA":
+        return `[Ñö šţáñðîñĝ ðîŕéçţîöñ çöṽéŕš ţĥîš ɱéŕĝé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No standing direction covers this merge.‬`;
+    }
+    return `No standing direction covers this merge.`;
+  }
+  function mergeDirectionPermit(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح توجيهك ${id2} بهذا الدمج.`;
+      case "de":
+        return `Deine Anweisung ${id2} erlaubt diese Zusammenführung.`;
+      case "es":
+        return `Tu directriz ${id2} permite esta fusión.`;
+      case "fr":
+        return `Votre directive ${id2} autorise cette fusion.`;
+      case "ja":
+        return `指示 ${id2} により、このマージは許可されています。`;
+      case "ko":
+        return `지침 ${id2}에 따라 이 병합이 허용됩니다.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} permite esta mesclagem.`;
+      case "ru":
+        return `Ваше указание ${id2} разрешает это слияние.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn cho phép hợp nhất thay đổi này.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 允许此次合并。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 允許此次合併。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} þéŕɱîţš ţĥîš ɱéŕĝé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ permits this merge.‬`;
+    }
+    return `Your direction ${id2} permits this merge.`;
+  }
+  function mergeDirectionSource(input2) {
+    const id2 = input2.id;
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وفق توجيهك ${id2}: «${words2}»`;
+      case "de":
+        return `Gemäß deiner Anweisung ${id2}: „${words2}“`;
+      case "es":
+        return `Según tu directriz ${id2}: «${words2}»`;
+      case "fr":
+        return `Selon votre directive ${id2} : « ${words2} »`;
+      case "ja":
+        return `あなたの指示 ${id2} に基づくマージ：「${words2}」`;
+      case "ko":
+        return `지침 ${id2}에 따름: “${words2}”`;
+      case "pt-BR":
+        return `Conforme sua diretriz ${id2}: “${words2}”`;
+      case "ru":
+        return `По вашему указанию ${id2}: «${words2}»`;
+      case "vi":
+        return `Theo chỉ dẫn ${id2} của bạn: “${words2}”`;
+      case "zh-Hans":
+        return `依据你的指示 ${id2}：“${words2}”`;
+      case "zh-Hant":
+        return `依據你的指示 ${id2}：「${words2}」`;
+      case "en-XA":
+        return `[Ûñðéŕ ýöûŕ ðîŕéçţîöñ ${id2}: “${words2}” ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Under your direction ‬${id2}‮: “‬${words2}‮”‬`;
+    }
+    return `Under your direction ${id2}: “${words2}”`;
+  }
+  function mergeDirectionStale() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.`;
+      case "de":
+        return `Für diesen Merge ist ein neues Angebot nötig, weil sich die Version oder ihre Freigabe geändert hat.`;
+      case "es":
+        return `Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.`;
+      case "fr":
+        return `Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.`;
+      case "ja":
+        return `バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。`;
+      case "ko":
+        return `버전이나 승인 상태가 변경되어 새 병합 제안이 필요합니다.`;
+      case "pt-BR":
+        return `Esta mesclagem precisa de uma nova proposta porque a versão ou a aprovação mudou.`;
+      case "ru":
+        return `Для этого слияния нужно новое предложение: версия или её одобрение изменились.`;
+      case "vi":
+        return `Việc hợp nhất này cần một đề xuất mới vì phiên bản hoặc quyết định phê duyệt đã thay đổi.`;
+      case "zh-Hans":
+        return `版本或批准状态已更改，需要重新提议合并。`;
+      case "zh-Hant":
+        return `版本或核准狀態已變更，需要重新提議合併。`;
+      case "en-XA":
+        return `[Ţĥîš ɱéŕĝé ñééðš á ñéŵ öƒƒéŕ ƀéçáûšé ţĥé ṽéŕšîöñ öŕ îţš áþþŕöṽáļ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This merge needs a new offer because the version or its approval changed.‬`;
+    }
+    return `This merge needs a new offer because the version or its approval changed.`;
+  }
+  function mergeDirectionUnsure() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.`;
+      case "de":
+        return `Das Entscheidungsmodell konnte nicht feststellen, ob eine Anweisung diese Zusammenführung abdeckt.`;
+      case "es":
+        return `El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.`;
+      case "fr":
+        return `Le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion.`;
+      case "ja":
+        return `判断モデルは、このマージに該当する指示があるか判断できませんでした。`;
+      case "ko":
+        return `결정 모델이 이 병합에 적용할 지침이 있는지 판단하지 못했습니다.`;
+      case "pt-BR":
+        return `O modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem.`;
+      case "ru":
+        return `Модель принятия решений не смогла определить, применимо ли какое-либо указание к этому слиянию.`;
+      case "vi":
+        return `Mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không.`;
+      case "zh-Hans":
+        return `决策模型无法确定是否有适用于此次合并的指示。`;
+      case "zh-Hant":
+        return `決策模型無法確定是否有適用於這次合併的指示。`;
+      case "en-XA":
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ţéļļ ŵĥéţĥéŕ á ðîŕéçţîöñ çöṽéŕš ţĥîš ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The decision model could not tell whether a direction covers this merge.‬`;
+    }
+    return `The decision model could not tell whether a direction covers this merge.`;
+  }
   function mergeHeldCommitted() {
     switch (currentLanguage()) {
       case "ar":
@@ -127203,6 +127457,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.‬`;
     }
     return `Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.`;
+  }
+  function settingsDecisionUseMergeName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدمج وفق توجيهاتك`;
+      case "de":
+        return `Nach deinen Anweisungen zusammenführen`;
+      case "es":
+        return `Fusionar según tus directrices`;
+      case "fr":
+        return `Fusionner selon vos directives`;
+      case "ja":
+        return `指示に従ってマージ`;
+      case "ko":
+        return `지침에 따라 병합`;
+      case "pt-BR":
+        return `Mesclar conforme suas diretrizes`;
+      case "ru":
+        return `Слияние по вашим указаниям`;
+      case "vi":
+        return `Hợp nhất theo chỉ dẫn của bạn`;
+      case "zh-Hans":
+        return `按你的指示合并`;
+      case "zh-Hant":
+        return `依照你的指示合併`;
+      case "en-XA":
+        return `[Ṁéŕĝé ûñðéŕ ýöûŕ ðîŕéçţîöñš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merge under your directions‬`;
+    }
+    return `Merge under your directions`;
+  }
+  function settingsDecisionUseMergeReads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند طلب الدمج، يقارن نموذج القرار البطاقة وأسماء الملفات المعدّلة وأعداد الأسطر ومصدر المهمة والمراجعة وكلماتك بتوجيهاتك الدائمة. لا يُرسل محتوى الفروق.`;
+      case "de":
+        return `Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.`;
+      case "es":
+        return `Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión y tus palabras con tus directrices permanentes. No se envía el diff.`;
+      case "fr":
+        return `À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.`;
+      case "ja":
+        return `マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。`;
+      case "ko":
+        return `병합을 요청하면 카드, 변경된 파일 이름과 줄 수, 작업의 시작 경위, 검토 결과 및 사용자의 말을 상시 지침과 비교합니다. 변경 내용은 보내지 않습니다.`;
+      case "pt-BR":
+        return `Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.`;
+      case "ru":
+        return `При запросе слияния модель сопоставляет карточку, имена изменённых файлов и число строк, источник задачи, результат проверки и ваши слова с постоянными указаниями. Текст изменений не отправляется.`;
+      case "vi":
+        return `Khi có yêu cầu hợp nhất, mô hình đối chiếu thẻ, tên tệp đã đổi và số dòng, nguồn gốc nhiệm vụ, kết quả đánh giá và lời bạn với các chỉ dẫn thường trực. Nội dung khác biệt không được gửi đi.`;
+      case "zh-Hans":
+        return `请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。`;
+      case "zh-Hant":
+        return `請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果及你的原話與長期指示比對。不會傳送差異內容。`;
+      case "en-XA":
+        return `[Åţ á ɱéŕĝé ŕéǫûéšţ, çöɱþáŕé ţĥé çáŕð, çĥáñĝéð ƒîļé ñáɱéš áñð çöûñţš, ţášķ öŕîĝîñ, ŕéṽîéŵ áñð ýöûŕ ŵöŕðš ŵîţĥ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. Ñö ðîƒƒ îš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.‬`;
+    }
+    return `At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.`;
   }
   function settingsDecisionUseReplyChecksName() {
     switch (currentLanguage()) {
@@ -220537,6 +220853,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeButtonSendForReview,
     mergeButtonWhenChecksPass,
     mergeContinues,
+    mergeDirectionAsk,
+    mergeDirectionAtVersion,
+    mergeDirectionInvalidated,
+    mergeDirectionNone,
+    mergeDirectionPermit,
+    mergeDirectionSource,
+    mergeDirectionStale,
+    mergeDirectionUnsure,
     mergeHeldCommitted,
     mergeHeldEarlier,
     mergeHeldOther,
@@ -221782,6 +222106,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseInsideJobShared,
     settingsDecisionUseKindName,
     settingsDecisionUseKindReads,
+    settingsDecisionUseMergeName,
+    settingsDecisionUseMergeReads,
     settingsDecisionUseReplyChecksName,
     settingsDecisionUseReplyChecksReads,
     settingsDecisionUseReviewerName,
@@ -226817,6 +227143,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeButtonSendForReview": [],
     "mergeButtonWhenChecksPass": [],
     "mergeContinues": [],
+    "mergeDirectionAsk": ["id"],
+    "mergeDirectionAtVersion": ["answer", "head"],
+    "mergeDirectionInvalidated": [],
+    "mergeDirectionNone": [],
+    "mergeDirectionPermit": ["id"],
+    "mergeDirectionSource": ["id", "words"],
+    "mergeDirectionStale": [],
+    "mergeDirectionUnsure": [],
     "mergeHeldCommitted": [],
     "mergeHeldEarlier": [],
     "mergeHeldOther": [],
@@ -228062,6 +228396,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseInsideJobShared": [],
     "settingsDecisionUseKindName": [],
     "settingsDecisionUseKindReads": [],
+    "settingsDecisionUseMergeName": [],
+    "settingsDecisionUseMergeReads": [],
     "settingsDecisionUseReplyChecksName": [],
     "settingsDecisionUseReplyChecksReads": [],
     "settingsDecisionUseReviewerName": [],

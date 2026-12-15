@@ -384,6 +384,8 @@
   "settingsDecisionUseInsideJobShared": "As linhas e o motivo de um trabalho que você permitiu para uma tarefa, e o método, o projeto e o caminho da nova solicitação dessa tarefa, vão para o modelo que responde às decisões. O motivo da própria nova solicitação, não.",
   "settingsDecisionUseKindName": "Classificação de tarefas",
   "settingsDecisionUseKindReads": "Cada tarefa nova roda em um modelo adequado ao trabalho, então tarefas simples gastam menos da franquia do seu plano. Para isso, lê o título e o objetivo da tarefa, suas palavras, o projeto dela e o trabalho relacionado.",
+  "settingsDecisionUseMergeName": "Mesclar conforme suas diretrizes",
+  "settingsDecisionUseMergeReads": "Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.",
   "settingsDecisionUseReplyChecksName": "Propor diretrizes permanentes",
   "settingsDecisionUseReplyChecksReads": "Quando você diz ao seu imediato como gosta que as coisas sejam feitas, ele se oferece para guardar isso como uma diretriz permanente do projeto, para você não precisar repetir. Para isso, lê suas novas respostas, a conversa em volta delas e o cartão que você respondeu.",
   "settingsDecisionUseReviewerName": "Escolher um modelo para as revisões",

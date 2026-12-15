@@ -84,7 +84,18 @@ export type TaskGate = {
 
 export type AppUpdateWait = { device: string | null; from?: string; version?: string };
 
+export type DirectionApproval = {
+  cardId: string;
+  id: string;
+  revision: number;
+  words: string;
+  head: string;
+  row: number;
+};
+
 export type PendingSettleIntent = {
+  questionHead?: string;
+  direction?: DirectionApproval;
   mode: "merge-pr" | "land";
   actor: "captain" | "firstmate" | "app";
   /** The merge card declared the task continues after this merge (INF-2744). */
@@ -280,11 +291,13 @@ export type MergeAuthorization = {
   id: string;
   generation: number;
   /**
-   * Who approved it: the captain's click, or the app from the merge card
-   * on a task whose autonomy is on (INF-2744). An app approval passes the
-   * merge gate again on every run, so turning autonomy off ends it.
+   * A captain click or the app using the task policy or a head-bound standing direction.
+   * An app approval must still pass the current gate at dispatch.
    */
-  issuer: "captain" | "autonomy";
+  issuer: "captain" | "autonomy" | "direction";
+  /** Even a project-policy fallback from the merge question covers only the offered version. */
+  questionHead?: string;
+  direction?: DirectionApproval;
   /**
    * Kept in the captain's name from the captain's words recorded as passing
    * asking first, never from a click (`SettleService.mergeOnCaptainWords`):
@@ -420,7 +433,7 @@ export type MergeAuthorization = {
     attempt: NonNullable<MergeAuthorization["attempt"]>;
   }[];
   /** The merge GitHub confirmed. */
-  receipt?: { head: string; sha?: string; at: number };
+  receipt?: { head: string; sha?: string; at: number; already?: true };
   /**
    * Approvals of the task's other pull requests, kept while this one
    * stands (INF-2746): a task may ask for many merges, and every merge
@@ -675,6 +688,8 @@ export type TaskDelivery = {
   landedHead?: string;
   /** The resulting merge, not the proposed branch head. */
   mergedSha?: string;
+  /** Receipt of a merge this app sent under a direction. Evidence only; never read by the merge gate. */
+  mergedByDirection?: DirectionApproval;
   /**
    * The independent review's latest verdict on a reviewed task (delivery
    * rigor phase 2), recorded on the BUILDER: the verdict, the head the

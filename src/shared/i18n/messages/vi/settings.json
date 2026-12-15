@@ -374,6 +374,8 @@
   "settingsDecisionUseInsideJobShared": "Các dòng lệnh và lý do của công việc bạn đã cho phép tác vụ, cùng phương thức, dự án và đường dẫn của yêu cầu mới từ tác vụ đó sẽ được gửi tới mô hình trả lời quyết định. Lý do riêng của yêu cầu mới không được gửi.",
   "settingsDecisionUseKindName": "Phân loại tác vụ",
   "settingsDecisionUseKindReads": "Mỗi tác vụ mới chạy trên một mô hình phù hợp với công việc, giúp các tác vụ dễ tốn ít hạn mức gói của bạn hơn. Nó đọc tiêu đề, mục tiêu và lời của bạn, cùng dự án và công việc liên quan.",
+  "settingsDecisionUseMergeName": "Hợp nhất theo chỉ dẫn của bạn",
+  "settingsDecisionUseMergeReads": "Khi có yêu cầu hợp nhất, mô hình đối chiếu thẻ, tên tệp đã đổi và số dòng, nguồn gốc nhiệm vụ, kết quả đánh giá và lời bạn với các chỉ dẫn thường trực. Nội dung khác biệt không được gửi đi.",
   "settingsDecisionUseReplyChecksName": "Đề xuất chỉ dẫn cố định",
   "settingsDecisionUseReplyChecksReads": "Khi bạn nói với thuyền phó cách bạn muốn mọi việc được làm, thuyền phó sẽ đề nghị lưu lại thành chỉ dẫn cho dự án để bạn không phải nhắc lại. Nó đọc các phản hồi mới của bạn, cuộc trò chuyện xung quanh và thẻ bạn vừa trả lời.",
   "settingsDecisionUseReviewerName": "Chọn mô hình để rà soát",

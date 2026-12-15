@@ -185534,6 +185534,10 @@
                 "since": {
                   "type": "string",
                   "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                },
+                "fileStats": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -185565,6 +185569,57 @@
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            },
+            "fileStats": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "D",
+                      "M",
+                      "T"
+                    ]
+                  },
+                  "added": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "deleted": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "path",
+                  "status",
+                  "added",
+                  "deleted"
+                ]
               }
             },
             "changeLines": {

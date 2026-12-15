@@ -35,6 +35,7 @@ import { accountLimits } from "../placed/accountLimits";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 import type { PlacedSessions } from "../placed/placedSessions";
+import { captainWords } from "../policy/actionGateService";
 import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
 import type { HomeQuota } from "../quota/homeQuota";
@@ -60,10 +61,10 @@ import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { UsageStore } from "../storage/usageStore";
+import type { startHomeCrewRecords } from "../tasks/homeCrewRecords";
 import type { LeftoverPrograms } from "../tasks/leftoverPrograms";
 import type { TaskService } from "../tasks/taskService";
 import { taskStopsCommand } from "../tasks/taskStops";
-import type { TaskTimeline } from "../tasks/taskTimeline";
 import { webReadNetwork } from "../web/publicPage";
 import { resolveCommitName, sessionCommitName } from "../workspace/commitName";
 import type { ProjectContributions } from "../workspace/projectContributions";
@@ -111,7 +112,7 @@ export function startHomeCrew({
   classifier,
   workspace,
   repos,
-  timeline,
+  crewRecords,
   taskTime,
   cardStore,
   knowledge,
@@ -189,7 +190,7 @@ export function startHomeCrew({
   classifier: DecisionKindClassifier;
   workspace: WorkspaceService;
   repos: RepoRegistry;
-  timeline: TaskTimeline;
+  crewRecords: Pick<ReturnType<typeof startHomeCrewRecords>, "timeline" | "crewTranscripts">;
   taskTime: (record: TaskRecord) => TaskTime;
   cardStore: CardStore;
   knowledge: KnowledgeService;
@@ -295,6 +296,16 @@ export function startHomeCrew({
         forgeSignIns.commitIdentity(host),
       );
     },
+    mergeDecision: {
+      models: decisions,
+      ledger,
+      words: (record) =>
+        captainWords(
+          record,
+          crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
+        ),
+      directions: (repo) => knowledge.directions.applying(repo),
+    },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),
     prepareContribution: (taskId) => later.projectContributions().prepareTask(taskId, tasks, false),
@@ -351,7 +362,7 @@ export function startHomeCrew({
     workspace,
     repos,
     tasks,
-    taskTimeline: timeline,
+    taskTimeline: crewRecords.timeline,
     taskTime,
     cardStore,
     knowledge,

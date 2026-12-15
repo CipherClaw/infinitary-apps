@@ -199,6 +199,20 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         const text = await (async () => {
           const record = resolve(input.task);
           about = record.id;
+          if (input.policies?.autonomy !== undefined && supervisor.mergeDirections?.enabled()) {
+            const cited = captainWordsIn(host.authority(), input.from, (from) =>
+              supervisor.overrides.citedCaptainWords(record.id, from, { partOf: true }),
+            );
+            if (
+              input.direction ||
+              (cited.ok
+                ? cited.direction || cited.mergeClick
+                : input.policies.autonomy !== false || input.from)
+            )
+              throw new TaskGraphRefusal(
+                "Not updated: the merge decision model applies standing directions at the merge offer. Enable autonomy only on the captain's explicit words for this task, from this turn or a cited task message.",
+              );
+          }
           // A task that combines others also waits for each listed task still
           // open or running (`mergeFromWaits`), as its filing does.
           const combining = mergeFromWaits(tasks, input.mergeFrom);

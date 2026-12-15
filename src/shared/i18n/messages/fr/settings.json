@@ -384,6 +384,8 @@
   "settingsDecisionUseInsideJobShared": "Les lignes et la raison d’un travail que vous avez autorisé pour une tâche, ainsi que la méthode, le projet et le chemin de la nouvelle demande de cette tâche, vont au modèle qui répond aux décisions. La raison propre à la nouvelle demande, non.",
   "settingsDecisionUseKindName": "Classement des tâches",
   "settingsDecisionUseKindReads": "Chaque nouvelle tâche s’exécute sur un modèle adapté au travail, pour que les tâches simples consomment moins de l’allocation de votre forfait. Pour cela, elle lit le titre et l’objectif de la tâche, vos mots, son projet et le travail lié.",
+  "settingsDecisionUseMergeName": "Fusionner selon vos directives",
+  "settingsDecisionUseMergeReads": "À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.",
   "settingsDecisionUseReplyChecksName": "Proposer des consignes permanentes",
   "settingsDecisionUseReplyChecksReads": "Quand vous dites à votre second comment vous aimez que les choses soient faites, il propose de le garder comme consigne permanente du projet, pour que vous n’ayez pas à le répéter. Pour cela, il lit vos nouvelles réponses, la conversation autour et la carte à laquelle vous avez répondu.",
   "settingsDecisionUseReviewerName": "Choisir un modèle pour les revues",

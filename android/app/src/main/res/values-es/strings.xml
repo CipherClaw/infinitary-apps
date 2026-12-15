@@ -3087,6 +3087,14 @@
     <string name="mergeButtonSendForReview">Enviar a revisión</string>
     <string name="mergeButtonWhenChecksPass">Fusionar cuando se superen las comprobaciones</string>
     <string name="mergeContinues">La tarea continúa después de esta fusión.</string>
+    <string name="mergeDirectionAsk">Tu directriz %1$s te reserva esta fusión.</string>
+    <string name="mergeDirectionAtVersion">Versión %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">la directriz ya no permite fusionar esta versión</string>
+    <string name="mergeDirectionNone">Ninguna directriz permanente cubre esta fusión.</string>
+    <string name="mergeDirectionPermit">Tu directriz %1$s permite esta fusión.</string>
+    <string name="mergeDirectionSource">Según tu directriz %1$s: «%2$s»</string>
+    <string name="mergeDirectionStale">Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.</string>
+    <string name="mergeDirectionUnsure">El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.</string>
     <string name="mergeHeldCommitted">Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre el commit más reciente.</string>
     <string name="mergeHeldEarlier">Una versión anterior de Infinitary mostró esta tarjeta. Fusionar vuelve cuando la tarjeta se muestre de nuevo. El cambio en sí no se movió.</string>
     <string name="mergeHeldOther">Otra solicitud de incorporación de cambios pasó a ser el cambio actual de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta la muestre.</string>
@@ -5627,6 +5635,8 @@
     <string name="settingsDecisionUseInsideJobShared">Las líneas y el motivo de un trabajo que permitiste a una tarea, y el método, el proyecto y la ruta de la nueva solicitud de esa tarea, van al modelo que responde las decisiones. El motivo propio de la nueva solicitud no.</string>
     <string name="settingsDecisionUseKindName">Clasificación de tareas</string>
     <string name="settingsDecisionUseKindReads">Cada tarea nueva se ejecuta con un modelo adecuado al trabajo, así que las tareas sencillas gastan menos de la asignación de tu plan. Para ello, lee el título y el objetivo de la tarea, tus palabras, su proyecto y el trabajo relacionado.</string>
+    <string name="settingsDecisionUseMergeName">Fusionar según tus directrices</string>
+    <string name="settingsDecisionUseMergeReads">Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión y tus palabras con tus directrices permanentes. No se envía el diff.</string>
     <string name="settingsDecisionUseReplyChecksName">Proponer directrices permanentes</string>
     <string name="settingsDecisionUseReplyChecksReads">Cuando le dices a tu primer oficial cómo te gusta que se hagan las cosas, te ofrece guardarlo como una directriz permanente del proyecto, para que no tengas que repetirlo. Para ello, lee tus respuestas nuevas, la conversación en torno a ellas y la tarjeta que respondiste.</string>
     <string name="settingsDecisionUseReviewerName">Elegir un modelo para las revisiones</string>

@@ -149,6 +149,7 @@ const WORKING_BRANCH_PREPARE = contractChange("working-branch-prepare");
 const WORKING_COPY_ADOPT_BRANCH = contractChange("working-copy-adopt-branch");
 /** A review handoff reads the commits and paths since the reviewer's last read there (`review-since-read.md`). */
 const REVIEW_SINCE_READ = contractChange("review-since-read");
+const MERGE_FILE_STATS = contractChange("merge-file-stats");
 /** A keep there saves always, a retire there discards, and files are checked there (`working-copy-shape.md`). */
 const WORKING_COPY_SHAPE = contractChange("working-copy-shape");
 
@@ -366,9 +367,24 @@ export class PlacedCopies {
     freshReading?: boolean,
     /** The version a reviewer conversation last read; a computer without the change is not asked. */
     since?: string,
+    fileStats?: true | { base: string },
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
     const repoId = this.options.tasks.get(taskId)?.repoId;
-    const working = repoId ? this.options.workingBranch?.(repoId, taskId)?.trim() : undefined;
+    const working =
+      typeof fileStats === "object"
+        ? fileStats.base
+        : repoId
+          ? this.options.workingBranch?.(repoId, taskId)?.trim()
+          : undefined;
+    if (
+      fileStats &&
+      !listsChange(this.options.devices.version(deviceId)?.changes, MERGE_FILE_STATS)
+    )
+      throw new ComputerBehindError(
+        "The computer cannot supply a metadata-only change reading.",
+        deviceId,
+        MERGE_FILE_STATS,
+      );
     if (working && !this.takesWorkingBranch(deviceId))
       throw new ComputerBehindError(
         m.projectsWorkingBranchUpdate({ name: this.options.deviceName(deviceId), branch: working }),
@@ -383,6 +399,7 @@ export class PlacedCopies {
         ...(batchBases?.length ? { batchBases: [...batchBases] } : {}),
         ...(freshReading ? { freshReading } : {}),
         ...(working ? { workingBranch: working } : {}),
+        ...(fileStats ? { fileStats: true as const } : {}),
         ...(since && listsChange(this.options.devices.version(deviceId)?.changes, REVIEW_SINCE_READ)
           ? { since }
           : {}),
@@ -754,6 +771,19 @@ export class PlacedCopies {
       };
     };
     return {
+      fileStats: async (taskId, head, base, batchBases) => {
+        const reading = await this.revision(
+          deviceId,
+          taskId,
+          head,
+          undefined,
+          batchBases,
+          false,
+          undefined,
+          base ? { base } : true,
+        );
+        return reading.headSha === head ? reading.fileStats : undefined;
+      },
       list: async () => (await this.options.heldThere?.(deviceId)) ?? [],
       status,
       shape: (taskId) =>
