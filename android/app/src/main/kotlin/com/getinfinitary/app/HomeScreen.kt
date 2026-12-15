@@ -768,10 +768,10 @@ private fun CardPage(
         snapshotFlow { front }.first { it }
         snapshotFlow { window.isWindowFocused }.first { it }
         if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
-        for (frame in 0 until 120) {
+        for (frame in 0 until 120 step 20) {
             if (frame > 0 && (keyboardShows || !replyFocused)) return@LaunchedEffect
-            if (frame % 20 == 0) softKeyboard?.show()
-            withFrameNanos {}
+            softKeyboard?.show()
+            repeat(20) { withFrameNanos {} }
         }
     }
     // The card's content as its scroller lays it out, which the reply's and the body's places are read against.
