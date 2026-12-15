@@ -72,6 +72,8 @@ export const ANDROID_PARTS = [
   { name: "tailscale", test: "com.getinfinitary.app.journeys.TailscaleJourney", iphone: "tailscale" },
   // Card alerts: the app is handed the stand-in relay's FCM messages as FCM's service would hand them.
   { name: "push", test: "com.getinfinitary.app.journeys.PushJourney", iphone: "push" },
+  // The home screen widget on the emulator's own launcher: an Android-only part, as the iPhone's widget has no journey.
+  { name: "widget", test: "com.getinfinitary.app.journeys.WidgetJourney", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/InfinitaryWidget.kt", "android/app/src/main/res/xml/glance_widget.xml", "android/app/src/main/res/xml-v36/glance_widget.xml"] },
   // The Phase 2 gate (docs/android.md, "The Phase 2 gate"): alerts through the live relay and Firebase to an emulator
   // held idle in Doze. It has no iPhone part, and a request that names it runs it.
   { name: "push-doze", test: "com.getinfinitary.app.journeys.PushDozeJourney", live: true },
