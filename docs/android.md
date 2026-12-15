@@ -472,6 +472,7 @@ The strip, the message box and the notices blur the screen under them with Haze;
 A view cannot blur a `SurfaceView`'s pixels, so over the crew scene the scene's own pen blurs and tints the region under each floating surface, which then draws only its border.
 Home and Panels also draw the solid panel while they keep a card body or a panel's page taller than the GPU's largest texture (`PhoneGpu`): the frost draws the screen under it in an offscreen layer, where Android cannot fit such a WebView and ends the app.
 Both looks are pictured in the checks.
+A sheet that opens half way goes whole once the software keyboard comes up for a field in it (`PhoneSheet`), since the keyboard would otherwise cover its lower half; it stays whole when the keyboard leaves.
 The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
 
 ## Quality without a phone of our own

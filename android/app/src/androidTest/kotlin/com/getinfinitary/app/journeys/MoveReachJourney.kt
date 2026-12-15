@@ -62,6 +62,12 @@ class MoveReachJourney : SecretsJourney() {
         picture("reach-another-link")
         tap(By.res("reach-another-open"))
         requireVisible(By.res("reach-another-address"), "the address field")
+        // The field takes the keyboard as it opens and must stay in sight above it, so a person sees what they type.
+        eventually("No keyboard came for the address field") { CardNodes.keyboard(instrumentation) != null }
+        eventually("The keyboard covers the address field") {
+            val keyboard = CardNodes.keyboard(instrumentation)
+            keyboard != null && device.findObject(By.res("reach-another-address")).visibleBounds.bottom <= keyboard.top
+        }
         picture("reach-another-offer")
 
         // Another computer's key answers there, then nothing does: neither is kept, and the words say which.
@@ -87,12 +93,14 @@ class MoveReachJourney : SecretsJourney() {
         requireVisible(By.res("computer-row").hasDescendant(By.text(PhoneMessages.`phoneReachLive`())), "the Your computer sheet saying Live", REACH_MS + 10_000)
     }
 
-    /** Replaces the field's words with `address` and presses Try it. */
+    /** Replaces the field's words with `address` and presses Try it, which puts the keyboard down to show the answer. */
     private fun typeAddress(address: String) {
         requireVisible(By.res("reach-another-address"), "the address field").text = address
         val deadline = SystemClock.uptimeMillis() + WAIT_MS
         while (SystemClock.uptimeMillis() < deadline && device.findObject(By.res("reach-another-try"))?.isEnabled != true) SystemClock.sleep(100)
         tap(By.res("reach-another-try"))
+        // The sheet moves as the keyboard leaves it, and the next address is typed and tried where it comes to rest.
+        eventually("The keyboard stayed up after Try it") { CardNodes.keyboard(instrumentation) == null }
     }
 
     /** The line above the field says `words`, once the try ends. */
