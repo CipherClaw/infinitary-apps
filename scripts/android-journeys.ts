@@ -45,12 +45,13 @@ function adb(...args: string[]) {
   return result.stdout;
 }
 
-async function startHome(scratch: string): Promise<{ child: ChildProcess; control: string }> {
+async function startHome(scratch: string, live: boolean): Promise<{ child: ChildProcess; control: string }> {
   const output = join(scratch, "home.json");
   rmSync(output, { force: true });
   const child = spawn(process.execPath, ["scripts/phone-test-home.ts", output], {
     cwd: REPO,
     stdio: ["ignore", "inherit", "inherit"],
+    env: live ? { ...process.env, INFINITARY_LIVE_PUSH_RELAY: "1" } : process.env,
   });
   for (let waited = 0; waited < 180_000; waited += 500) {
     if (child.exitCode !== null) throw new Error(`The test home ended with ${child.exitCode} before it was ready`);
@@ -143,7 +144,8 @@ async function main() {
   const failed: string[] = [];
   for (const testClass of classes) {
     const started = Date.now();
-    const { child, control } = await startHome(scratch);
+    const row: AndroidPartRow | undefined = ANDROID_PARTS.find((part) => part.test === testClass);
+    const { child, control } = await startHome(scratch, row?.live === true);
     try {
       const answer = await fetch(`${control}/link`, { method: "POST" });
       const { link } = (await answer.json()) as { link: string };
@@ -154,7 +156,7 @@ async function main() {
       // The push journey's app posts to the home's stand-in relay as it would to Infinitary's.
       const { relay } = (await (await fetch(`${control}/push-state`)).json()) as { relay: string };
       ports.push(Number(new URL(relay).port));
-      const row: AndroidPartRow | undefined = ANDROID_PARTS.find((part) => part.test === testClass);
+      if (row?.live) adb("push", join(REPO, "scripts/android-doze-post.sh"), "/data/local/tmp/doze-post.sh");
       if (row?.secondHome) {
         const second = (await (await fetch(`${control}/second-home`, { method: "POST" })).json()) as { control: string };
         const secondLink = (await (await fetch(`${second.control}/link`, { method: "POST" })).json()) as { link: string };

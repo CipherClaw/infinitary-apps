@@ -360,6 +360,17 @@ The config's API key is restricted to the app's package with the committed debug
 Settings' Notifications says whether alerts are on for the computer shown, offers Turn on or Android's own notification settings for the app, and names a computer whose hello lacks `phone-push-fcm` for an update.
 The `push` part (`PushJourney`) joins the test home, turns alerts on, reads the kept record back through a fresh `CardAlertStore`, hands the app the stand-in relay's FCM messages as FCM's service would, sees no alert while Home shows that computer, sees a withdrawal cancel only the seen card's alert, opens the other alert's card and relaunches with no second ask; every other journey leaves alerts out (`CardAlerts.isolated`), as the iPhone's isolated checks do, and the benchmarks' join answers Not now; `PhonePushesTest` checks opening, withdrawing, the registration, letters and the resync against the computer's own sealed fixtures.
 
+#### The Phase 2 gate
+
+The gate is the `push-doze` part (`PushDozeJourney`), which proves what the stand-in relay cannot: an alert reaches a phone held idle, through Infinitary's live relay and Firebase.
+The journey joins a test home whose phone sender keeps the relay's own address (the runner sets `INFINITARY_LIVE_PUSH_RELAY`, which leaves out the stand-in relay's address), turns alerts on with no stand-in (`CardAlerts.isolated` off), and waits for the home to keep the phone's registration.
+With the app in the background it runs `dumpsys battery unplug` and `dumpsys deviceidle force-idle`, has the computer send a card, and expects an alert holding the card's title within 30 seconds; then it marks the card seen, steps Doze's maintenance windows while it waits, and expects the withdrawal to remove the alert within 70 seconds.
+When the app's own socket to the test home is refused while idle, the shell user posts the card with `scripts/android-doze-post.sh`, which the runner pushes to the emulator.
+A debuggable build writes each message FCM hands `CardAlertService` to `fcm-raw.jsonl` in the no-backup folder (`RawFcm`; a release build writes nothing), and the journey fails unless every message holds only `sealed` or `grant` beside `v` set to `1`, and none holds the card's words.
+Its `@After` runs `dumpsys deviceidle unforce` and `dumpsys battery reset`.
+The part is marked `live` in `scripts/android-test-plan.ts`: no request that names no part, and no affected request, deals it, so it runs only when a request names it (`parts: push-doze` on the Android check, a manual request that never runs on a pull request), because it sends through the live relay and Firebase on a Google APIs image.
+The gate passes once three such runs pass with no retries and every Phase 2 row of the ledger names a passing journey.
+
 ### Secrets approvals
 
 The phone approves secret uses as the iPhone does (`docs/secrets.md`, "Remote decisions"; `docs/ios.md`, "Settings").

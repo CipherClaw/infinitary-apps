@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import {
   ANDROID_JOB_BUDGET_MS,
   ANDROID_PARTS,
+  onDefault,
   androidPath,
   dealAndroidParts,
   journeyReach,
@@ -85,7 +86,7 @@ function main(): void {
     parts = reach.parts;
     summary.push(parts.length ? `The change reaches ${parts.join(", ")}.` : "The change reaches no journey part.", ...reach.why);
   } else {
-    parts = ANDROID_PARTS.map((part) => part.name);
+    parts = onDefault().map((part) => part.name);
     summary.push("The request runs every journey part.");
   }
   const jobs = dealAndroidParts(parts, readAndroidPartTimes()).map((job) => ({

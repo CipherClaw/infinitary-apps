@@ -25,6 +25,11 @@ export type AndroidPartRow = {
    * forwards each port `reach-listens` names while the class runs and tells the home once it has.
    */
   reach?: boolean;
+  /**
+   * The part's journey sends through Infinitary's live push relay and Firebase, so the runner starts its home without the
+   * stand-in relay, and the part runs only when a request names it: no default or affected request deals it.
+   */
+  live?: boolean;
 };
 
 const TASK_LIST_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TaskListJourney.kt";
@@ -52,6 +57,9 @@ export const ANDROID_PARTS = [
   { name: "tailscale", test: "com.getinfinitary.app.journeys.TailscaleJourney", iphone: "tailscale" },
   // Card alerts: the app is handed the stand-in relay's FCM messages as FCM's service would hand them.
   { name: "push", test: "com.getinfinitary.app.journeys.PushJourney", iphone: "push" },
+  // The Phase 2 gate (docs/android.md, "The Phase 2 gate"): alerts through the live relay and Firebase to an emulator
+  // held idle in Doze. It has no iPhone part, and a request that names it runs it.
+  { name: "push-doze", test: "com.getinfinitary.app.journeys.PushDozeJourney", live: true },
   // The iPhone's task-list parts (issue #46): each sizes its own board through `TaskListJourney`, which only they read.
   { name: "task-updates-bottom", test: "com.getinfinitary.app.journeys.TaskListStartAtBottomJourney", iphone: "task-updates-bottom", owns: [TASK_LIST_JOURNEY] },
   { name: "task-updates-middle", test: "com.getinfinitary.app.journeys.TaskListStartInMiddleJourney", iphone: "task-updates-middle", owns: [TASK_LIST_JOURNEY] },
@@ -166,6 +174,9 @@ export function androidPath(path: string): boolean {
 /** A JVM test's file, which the check's JVM tests and pictures run and no emulator journey reads. */
 const jvmTest = (path: string) => /^android\/[^/]+\/src\/test\//.test(path);
 
+/** The parts a request that names none deals: a live part runs only when named. */
+export const onDefault = (parts: readonly AndroidPartRow[] = ANDROID_PARTS) => parts.filter((part) => !part.live);
+
 export type JourneyReach = { parts: string[]; why: string[] };
 
 /**
@@ -177,7 +188,7 @@ export function journeyReach(
   paths: readonly string[] | undefined,
   parts: readonly AndroidPartRow[] = ANDROID_PARTS,
 ): JourneyReach {
-  const every = (why: string): JourneyReach => ({ parts: parts.map((part) => part.name), why: [why] });
+  const every = (why: string): JourneyReach => ({ parts: onDefault(parts).map((part) => part.name), why: [why] });
   if (paths === undefined) return every("The change could not be read, so every part runs.");
   const reached = new Set<string>();
   const why: string[] = [];
@@ -197,7 +208,7 @@ export function journeyReach(
     }
     return every(`${path} reaches every part.`);
   }
-  return { parts: parts.filter((part) => reached.has(part.name)).map((part) => part.name), why };
+  return { parts: onDefault(parts).filter((part) => reached.has(part.name)).map((part) => part.name), why };
 }
 
 /**

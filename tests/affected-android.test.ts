@@ -8,6 +8,7 @@ import {
   type AndroidPartRow,
   dealAndroidParts,
   journeyReach,
+  onDefault,
   readAndroidPartTimes,
   UNRECORDED_PART_MS,
 } from "../scripts/android-test-plan.ts";
@@ -72,6 +73,28 @@ describe("which Android journeys a change reaches", () => {
     expect(journeyReach(["scripts/generate-phone-theme.ts"], parts).parts).toEqual(every);
     expect(journeyReach(["android/app/build.gradle.kts"], parts).parts).toEqual(every);
     expect(journeyReach(undefined, parts).parts).toEqual(every);
+  });
+});
+
+// The Phase 2 gate (INF-11636): its journey sends through Infinitary's live relay, so only a request naming it runs it.
+describe("the live-relay Android part", () => {
+  const live: AndroidPartRow[] = [
+    ...parts,
+    { name: "push-doze", test: "com.getinfinitary.app.journeys.PushDozeJourney", live: true },
+  ];
+
+  it("is dealt by no request that names no part, even one that reaches every part", () => {
+    expect(
+      journeyReach(["android/app/src/main/kotlin/com/getinfinitary/app/MainActivity.kt"], live)
+        .parts,
+    ).toEqual(["words", "join-read"]);
+    expect(journeyReach(undefined, live).parts).toEqual(["words", "join-read"]);
+    expect(onDefault(live).map((part) => part.name)).toEqual(["words", "join-read"]);
+  });
+
+  it("runs when a request names it", () => {
+    expect(namedParts("push-doze")).toEqual(["push-doze"]);
+    expect(ANDROID_PARTS.find((part) => part.name === "push-doze")?.live).toBe(true);
   });
 });
 

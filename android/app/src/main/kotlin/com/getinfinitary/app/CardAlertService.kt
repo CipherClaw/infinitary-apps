@@ -25,6 +25,7 @@ class CardAlertService : FirebaseMessagingService() {
         // FCM lowers a high-priority message for an app that sends many of them without showing an alert; the app
         // still posts it, and the line says why it may have come late.
         if (card && message.priority != RemoteMessage.PRIORITY_HIGH) Log.w(TAG, "FCM delivered a card push at normal priority")
+        RawFcm.record(applicationContext, message.data, card)
         runBlocking { withContext(Dispatchers.Main) { alerts.arrived(message.data, card) } }
     }
 

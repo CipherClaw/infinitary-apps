@@ -41,7 +41,7 @@ abstract class Journey {
     private val arguments = InstrumentationRegistry.getArguments()
 
     private val joinLink: String get() = requireNotNull(arguments.getString("joinLink")) { "joinLink names the test home's link" }
-    private val control: String get() = requireNotNull(arguments.getString("control")) { "control names the test home" }
+    protected val control: String get() = requireNotNull(arguments.getString("control")) { "control names the test home" }
 
     // The journey runs inside the app's own process, so it never force-stops the app: a stop would end the test too.
     // A "relaunch" is a new activity from the launcher with the old task cleared.
