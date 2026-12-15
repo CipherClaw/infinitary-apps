@@ -521,7 +521,7 @@ export class FirstmateContext {
       .map(([provider, count]) => `${count} on ${provider}`)
       .join(", ");
     // i18n-exempt: the model list's line, served only to the first mate's model
-    const read = `${seatTool("app_state")} read models.offered lists their keys and names`;
+    const read = `${seatWords("app_state read models.offered")} lists their keys and names`;
     const rung = this.options.routingRung?.() ?? "placed";
     // i18n-exempt: the model list's line, served only to the first mate's model
     if (rung === "placed") return `off, run only when named: ${counts} - ${read}`;

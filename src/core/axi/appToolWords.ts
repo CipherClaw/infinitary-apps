@@ -104,12 +104,27 @@ const NAMED_SEAT_TOOL = new RegExp(
   "g",
 );
 
-/** Fixed app text, such as a prompt or a tool's description, with each first mate tool it names as its command. */
+/** A read the app's text names in words, such as `app_state read models.offered, args {"id": "..."}`. */
+// i18n-exempt: matches wording served to the first mate in English
+const NAMED_APP_READ =
+  /(?<![\w{:.-])app_state read (?<read>[\w-]+(?:\.[\w-]+)+)(?:, args (?<args>\{[^{}\n]*\}))?/g;
+
+/**
+ * Fixed app text, such as a prompt or a tool's description, with each first
+ * mate tool it names as its command. A read named in words becomes the flags
+ * that run it: copied as words it is a line the command refuses.
+ */
 export function inSeatCommands(text: string): string {
-  return text.replace(
-    NAMED_SEAT_TOOL,
-    (mention, named?: string) => seatCommandWords(named ?? mention) ?? mention,
-  );
+  return text
+    .replace(NAMED_APP_READ, (_mention, read: string, args?: string) =>
+      [seatCommandWords("app_state"), "--read", read, ...(args ? [`--args '${args}'`] : [])].join(
+        " ",
+      ),
+    )
+    .replace(
+      NAMED_SEAT_TOOL,
+      (mention, named?: string) => seatCommandWords(named ?? mention) ?? mention,
+    );
 }
 
 /**

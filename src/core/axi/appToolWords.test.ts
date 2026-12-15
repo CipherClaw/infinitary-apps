@@ -127,6 +127,9 @@ describe("fixed text in the first mate's commands", () => {
       "Read the result through tasks/crew_status.":
         "Read the result through infinitary-task-axi tasks/infinitary-crew-axi status.",
       "Use personalize to remove a panel.": "Use infinitary-app-axi personalize to remove a panel.",
+      "Keys come from app_state read models.offered, provider-qualified.":
+        "Keys come from infinitary-app-axi state --read models.offered, provider-qualified.",
+      'Read it with app_state read firstmate.guide, args {"name": "<guide>"}, and follow it.': `Read it with infinitary-app-axi state --read firstmate.guide --args '{"name": "<guide>"}', and follow it.`,
     };
     for (const [tools, commands] of Object.entries(REWORDED)) {
       expect(inSeatCommands(tools)).toBe(commands);

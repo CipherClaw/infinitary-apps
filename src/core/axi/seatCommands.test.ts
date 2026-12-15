@@ -59,6 +59,32 @@ describe("the first mate's commands", () => {
     expect(new Set(VERBS.map(({ words }) => words)).size).toBe(VERBS.length);
   });
 
+  // A typed tool's field may point at another tool's, which the first mate reads beside it; a
+  // command's help is read alone.
+  it("give a field's whole rule in their help, not a pointer to another command's", async () => {
+    const { run } = await recording();
+    const helps = new Map<string, string>();
+    for (const { words } of VERBS)
+      helps.set(words, (await run(`${words} --help --full`)).text.replaceAll("\\n", "\n"));
+    expect(helps.get("infinitary-crew-axi spawn")).toMatch(
+      /--short-title".*at most 3 words and 24/,
+    );
+    expect(helps.get("infinitary-crew-axi spawn")).toMatch(/^runs_on_ask: Before start, for task/m);
+    expect(helps.get("infinitary-task-axi update")).toMatch(
+      /--short-title".*A new title without one drops the old.*at most 3 words and 24/,
+    );
+    expect(helps.get("infinitary-task-axi create")).toMatch(
+      /--internal-step".*True when the captain did not ask for this work/,
+    );
+    const pointers = [...helps].flatMap(([words, help]) =>
+      help
+        .split("\n")
+        .filter((line) => /\bAs infinitary-/.test(line) && !line.includes("That field: "))
+        .map((line) => `${words}: ${line}`),
+    );
+    expect(pointers).toEqual([]);
+  });
+
   it("run the call a line was written from, as flags, --input and both", async () => {
     const { held, ran, run } = await recording();
     const rng = mulberry32(0x1009_9001);

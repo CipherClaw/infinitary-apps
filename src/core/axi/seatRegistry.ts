@@ -53,7 +53,11 @@ export const SEAT_COMMANDS = [
       does: "start a crewmate on work",
       shows: ["user_words", "repo_id"],
     },
-    { verb: "steer", tool: "steer_crewmate", does: "message a crewmate" },
+    {
+      verb: "steer",
+      tool: "steer_crewmate",
+      does: "give a running or idle crewmate guidance it must act on",
+    },
     { verb: "interrupt", tool: "interrupt_crewmate", does: "stop a crewmate's turn" },
     {
       verb: "status",
@@ -83,7 +87,11 @@ export const SEAT_COMMANDS = [
     { verb: "update", tool: "update_task", does: "change, start, hold or drop a task" },
     { verb: "link", tool: "link_tasks", does: "record a wait or relation between tasks" },
     { verb: "move", tool: "move_task", does: "move started work to another computer" },
-    { verb: "settle", tool: "settle_task", does: "merge, land, discard or close a task" },
+    {
+      verb: "settle",
+      tool: "settle_task",
+      does: "merge, land or discard a task as the user chose, or close one with nothing left for them to read or decide",
+    },
     {
       verb: "open-work",
       tool: "open_work",

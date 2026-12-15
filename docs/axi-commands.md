@@ -324,7 +324,10 @@ A well-formed line runs in order, one after `&&` only when the one before it was
 The answers are the tools' own, pictures included, and are not reshaped as a crewmate's shell answers are.
 
 The prompt lists each held verb once: the tool's name, its call template and what it is for (`seatCommandsNote`), then asks for `<command> <verb> --help --full` before a verb's first call in a conversation and again after a summary, since that help holds the rules a typed tool's description gave.
+A verb's line there says when to call it as well as what it does, because it is read before the help.
+A typed tool's field may point at another tool's ("As create_task's short_title."), which a model reads beside it; a help is read alone, so it writes the rule out (`seatToolSpec`).
 Everything the first mate reads names its commands: the prompt and the tools' descriptions through `inSeatCommands`, and wakes, context and refusals through `seatTool` and `seatWords` (`src/core/axi/appToolWords.ts`), asked at each mention because a wake can be written before the conversation opens.
+Text that names a read in words, such as `app_state read models.offered`, goes through `inSeatCommands` or `seatWords` whole, which write the flags that run it.
 Prose also uses `tasks`, `knowledge` and `integrations` as ordinary words, so `inSeatCommands` rewords those only in wording that can mean nothing but the tool, such as "the tasks tool" or "tasks by key"; text naming one any other way calls `seatTool`.
 A steer's refusal answers its sender, so it is worded in the sender's words, never in those of the task it was meant for.
 A saved direction, an older message or a wake kept from before the switch may still name a tool; the prompt's list gives its command.

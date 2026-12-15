@@ -77,8 +77,57 @@ type Planned =
       params: Record<string, unknown>;
     };
 
-/** A tool's description and every description inside its parameters, naming commands. */
-export function seatToolSpec(tool: Pick<BoundTool, "name" | "description" | "parameters">) {
+/** "As create_task's short_title.", "As spawn_crewmate's shape.basis.": one field's rule, kept on another's. */
+const FIELD_REFERENCE =
+  /^(?<label>[a-z_]+: )?As (?<tool>[a-z_]+)(?:'s |\.| )(?<path>[a-z_]+(?:\.[a-z_]+)*)(?<rest>.*)$/gm;
+
+/** The rule of the field at `path` of `tool`: its own description, or its line in its group's. */
+function fieldRule(tool: DescribedTool | undefined, path: string): string | undefined {
+  type Described = { description?: string; properties?: Record<string, Described> };
+  let group: Described | undefined;
+  let field = tool?.parameters as Described | undefined;
+  for (const key of path.split(".")) {
+    group = field;
+    field = field?.properties?.[key];
+  }
+  const label = `${path.split(".").at(-1)}: `;
+  return (
+    field?.description ??
+    group?.description
+      ?.split("\n")
+      .find((line) => line.startsWith(label))
+      ?.slice(label.length)
+  );
+}
+
+/**
+ * A description with the rules it points at written out. Typed tools sit in
+ * one list, so one may point at another's field; a command's help is read
+ * alone, where a pointer hides the rule.
+ */
+function wholeRules(
+  description: string,
+  held: ReadonlyMap<string, DescribedTool>,
+  seen: readonly string[] = [],
+): string {
+  return description.replace(FIELD_REFERENCE, (line: string, ...match) => {
+    const { label = "", tool, path, rest } = match.at(-1) as Record<string, string>;
+    const at = `${tool}.${path}`;
+    const found = seen.includes(at) ? undefined : fieldRule(held.get(tool ?? ""), path ?? "");
+    if (!found) return line;
+    const rule = wholeRules(found, held, [...seen, at]);
+    // i18n-exempt: served to the first mate in English
+    return rest === "." ? `${label}${rule}` : `${line} That field: ${rule}`;
+  });
+}
+
+type DescribedTool = Pick<BoundTool, "name" | "description" | "parameters">;
+
+/**
+ * A tool's description and every description inside its parameters, naming
+ * commands and, for a field that points at another tool's in `held`, whole.
+ */
+export function seatToolSpec(tool: DescribedTool, held: ReadonlyMap<string, DescribedTool>) {
   const reworded = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(reworded);
     if (value === null || typeof value !== "object") return value;
@@ -86,7 +135,7 @@ export function seatToolSpec(tool: Pick<BoundTool, "name" | "description" | "par
       Object.entries(value).map(([key, child]) => [
         key,
         key === "description" && typeof child === "string"
-          ? inSeatCommands(child)
+          ? inSeatCommands(wholeRules(child, held))
           : reworded(child),
       ]),
     );
@@ -145,7 +194,7 @@ function planned(tools: ReadonlyMap<string, BoundTool>, { words }: PlainCommand)
   const held = def.verbs.flatMap((entry) => tools.get(entry.tool) ?? []);
   const cli = appToolAxi(
     def.command,
-    held.map(seatToolSpec),
+    held.map((tool) => seatToolSpec(tool, tools)),
     "",
     // Help and parsing connect to nothing, and a call goes straight to its tool below.
     () => Promise.reject(new Error("The first mate's commands open no channel")),
@@ -169,7 +218,7 @@ function planned(tools: ReadonlyMap<string, BoundTool>, { words }: PlainCommand)
   const params = parseAppToolParams(
     def.command,
     verb,
-    seatToolSpec(tool),
+    seatToolSpec(tool, tools),
     parseAxiArguments(argv, spec.flags, spec.flagHelp, spec.parse),
     "",
     SEAT_COMMAND_TABLE.files,
