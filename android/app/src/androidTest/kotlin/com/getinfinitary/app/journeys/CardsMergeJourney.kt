@@ -596,7 +596,8 @@ class CardsMergeJourney : Journey() {
     }
 
     private fun chevron(next: Boolean) {
-        val chevrons = requireVisible(By.res("card-pager"), "the pager").children.filter { it.isClickable }
+        // The count between them opens the stack's menu, a press of its own.
+        val chevrons = requireVisible(By.res("card-pager"), "the pager").children.filter { it.isClickable && it.resourceName != "card-pager-count" }
         assertEquals("The pager has its two chevrons\n${dump()}", 2, chevrons.size)
         (if (next) chevrons.last() else chevrons.first()).click()
     }

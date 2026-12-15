@@ -222,7 +222,7 @@ abstract class Journey {
 
     /** The row's place as its pager names it, such as 2 of 3; null while the pager is not drawn. */
     private fun rowPlace(): String? =
-        runCatching { device.findObject(By.res("card-pager"))?.children?.firstOrNull { !it.isClickable }?.text }.getOrNull()
+        runCatching { device.findObject(By.res("card-pager-count"))?.text }.getOrNull()
 
     /** The shown card's title, or null. */
     protected fun card(): UiObject2? = waitFor(By.res("card-title"), 5_000)
