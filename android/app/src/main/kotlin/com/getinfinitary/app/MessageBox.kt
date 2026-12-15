@@ -231,6 +231,12 @@ fun MessageBox(
         }
     }
     val input = remember { FocusRequester() }
+    val focusAsks by draft.focusAsks
+    LaunchedEffect(focusAsks) {
+        if (focusAsks == 0) return@LaunchedEffect
+        withFrameNanos { }
+        input.requestFocus()
+    }
     var edits by remember { mutableIntStateOf(0) }
     // Words put in from outside, such as a greeting starter, leave the box focused with its keyboard up, as on the iPhone.
     val puts = draft.puts.intValue
@@ -620,6 +626,9 @@ class MessageDraft(val text: TextFieldState, val replacing: MutableState<String?
         text.setTextAndPlaceCursorAtEnd(if (text.text.isEmpty()) words else "$words ${text.text}")
         puts.intValue++
     }
+
+    /** Counts asks for the box to take focus, such as the widget's message box's tap; the box answers each new one. */
+    val focusAsks = mutableIntStateOf(0)
 }
 
 @Composable

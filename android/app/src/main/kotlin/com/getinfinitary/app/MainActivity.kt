@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.getinfinitary.kit.PhoneGlanceLink
 import kotlinx.coroutines.CompletableDeferred
 
 /** The one window: joining, Home or the removed screen, as PhoneHome says. */
@@ -120,8 +121,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * An infinitary://join link opened from outside the app waits for the person's Join like a scanned one, and an
-     * alert's tap opens its card on its computer.
+     * An infinitary://join link opened from outside the app waits for the person's Join like a scanned one, an alert's
+     * tap opens its card on its computer, and a widget's tap opens the place its infinitary://open link names.
      */
     private fun read(intent: Intent) {
         if (intent.action == CardAlerts.OPEN) {
@@ -130,7 +131,8 @@ class MainActivity : ComponentActivity() {
             return
         }
         val link = intent.data ?: return
-        if (intent.action == Intent.ACTION_VIEW && link.scheme == "infinitary") home.offer(link.toString())
+        if (intent.action != Intent.ACTION_VIEW || link.scheme != "infinitary") return
+        PhoneGlanceLink.parse(link.toString())?.let(home::open) ?: home.offer(link.toString())
     }
 
     override fun onStart() {

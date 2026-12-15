@@ -35,6 +35,8 @@ sshd = "2.20.1"
 firebase-bom = "35.3.0"
 # The system's own fingerprint, face or screen lock question before each Secrets approval is signed.
 biometric = "1.4.0"
+# The home screen widget (docs/android.md, "The home screen widget"), drawn as RemoteViews by Jetpack Glance.
+glance = "1.2.0"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
@@ -76,6 +78,8 @@ sshd-core = { module = "org.apache.sshd:sshd-core", version.ref = "sshd" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+glance-appwidget-testing = { module = "androidx.glance:glance-appwidget-testing", version.ref = "glance" }
 
 [plugins]
 android-test = { id = "com.android.test", version.ref = "agp" }
