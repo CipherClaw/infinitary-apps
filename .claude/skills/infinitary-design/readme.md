@@ -331,6 +331,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
   Its lines are bold so it holds at 16–24 px beside other apps: the outer ring is 60 and the inner 42 of the 1024 base, and the outer ring spans 75% of the tile; the tile is lifted navy so its edge shows on black.
   The source is a square 1024 base; `scripts/render-app-icon.mjs` scales it into an 824px rounded body (185px radius) with a 100px transparent margin for macOS packaging. macOS 12–15 draw the supplied shape; macOS 26 normalizes it with the system squircle.
   Do not depend on the system mask to shape the legacy icon.
+  Android's adaptive icon keeps the same proportions with the tile filling the 72 dp a mask shows, so the mark stays whole in every launcher's shape; a themed icon is the mark alone in the launcher's one color, its two rings and dots alike.
   No logo was provided; this mark derives from the character itself.
 - The first mate and crewmate structures are canvas-rendered, never SVG icons.
 - **No logo exists** (none provided; none invented).
