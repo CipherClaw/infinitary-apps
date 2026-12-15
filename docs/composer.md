@@ -94,7 +94,8 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 
 ## Growth and reflow
 
-- The field is a `<textarea rows=1>` named `task-prompt`, labelled "Task prompt" (the role stays `textbox`; `tests/e2e/prompt.ts` finds it by name).
+- The field is a `<textarea rows=1>` named `task-prompt`, labelled "Task prompt" in the app's language (the role stays `textbox`).
+  The window's own code (where focus lands, F6's parts of the window) and the tests (`tests/e2e/prompt.ts`) find it by that name, never by its label, which is "Aufgabentext" in German.
   A layout effect sets its height from `scrollHeight` less the field's vertical padding, one line at a time, up to 8 lines or the room left, then it scrolls.
   After every edit the field makes itself (`asOwnEdit`: a new line, a rewritten paste, Ctrl+Y, a shell key's removal, undo and redo), it scrolls the caret's line into view on the next frame, after its height is set (`composerCaret.ts`).
   Chromium scrolls a textarea to its caret after a typed key, but never after `execCommand` run by script, so without this Shift+Enter at the end of a draft past the cap left the new line below the field.
