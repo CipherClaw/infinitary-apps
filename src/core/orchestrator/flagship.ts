@@ -572,9 +572,7 @@ export class Flagship {
     const row = this.snapshotRow(accountId);
     if (!row) return undefined;
     const bounding = [...row.windows]
-      .filter(
-        (window) => typeof window.percentRemaining === "number" && !boundsNothing(window.id),
-      )
+      .filter((window) => typeof window.percentRemaining === "number" && !boundsNothing(window.id))
       .sort((a, b) => (a.percentRemaining ?? 0) - (b.percentRemaining ?? 0))[0];
     return bounding?.resetText;
   }
