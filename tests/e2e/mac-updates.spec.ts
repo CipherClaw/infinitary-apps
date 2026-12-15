@@ -546,17 +546,19 @@ test("a download the network ended says it stopped, keeps its error in the updat
     const record = new UpdateFailureRecord(
       appPathsFor(launched.userDataDir).updateFailureRecordPath,
     );
-    await expect.poll(() => record.read()).toEqual([
-      expect.objectContaining({
-        from: "0.5.0-alpha.9",
-        version: "0.5.1-alpha.11",
-        update: "own",
-        step: "download",
-        kind: "stopped",
-        code: "net::ERR_CONNECTION_RESET",
-        error: "net::ERR_CONNECTION_RESET",
-      }),
-    ]);
+    await expect
+      .poll(() => record.read())
+      .toEqual([
+        expect.objectContaining({
+          from: "0.5.0-alpha.9",
+          version: "0.5.1-alpha.11",
+          update: "own",
+          step: "download",
+          kind: "stopped",
+          code: "net::ERR_CONNECTION_RESET",
+          error: "net::ERR_CONNECTION_RESET",
+        }),
+      ]);
     await pressKey(panel.getByRole("button", { name: UPDATE_WORDS.retry }), "Enter");
     await expect.poll(() => app.evaluate(() => globalThis.__macUpdateFixture.downloads)).toBe(2);
   } finally {

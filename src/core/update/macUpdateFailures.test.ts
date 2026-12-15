@@ -131,9 +131,7 @@ describe("a followed version whose try failed", () => {
 
   it("keeps why its version's manifest could not be read, still saying only that", async () => {
     const f = checker();
-    f.driver.checkVersion.mockRejectedValueOnce(
-      new Error("net::ERR_NAME_NOT_RESOLVED"),
-    );
+    f.driver.checkVersion.mockRejectedValueOnce(new Error("net::ERR_NAME_NOT_RESOLVED"));
     expect(await f.follow("0.8.4")).toEqual({ ok: false, failed: UPDATE_PROBLEMS.checkFailed });
     expect(await f.record()).toMatchObject([
       { step: "read", kind: "unreachable", code: "net::ERR_NAME_NOT_RESOLVED" },

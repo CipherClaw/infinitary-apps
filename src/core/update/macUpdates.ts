@@ -107,7 +107,8 @@ export function createMacUpdateChecker(options: {
 }): UpdateChecker {
   const now = options.now ?? Date.now;
   const failures =
-    options.failures ?? updateFailureRecordAt(appPathsFor(options.dataRoot).updateFailureRecordPath);
+    options.failures ??
+    updateFailureRecordAt(appPathsFor(options.dataRoot).updateFailureRecordPath);
   const saving = options.saving ?? createUpdateSaving(undefined);
   // Adopting an existing subscription is independent of which app a person just copied.
   let channel =
