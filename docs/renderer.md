@@ -532,6 +532,7 @@ At 100% it never folds, since the smallest window leaves exactly 328px; with bot
 With no card up there is nothing to give up for the room, so no Show panels edge tab shows.
 Whenever it folds, any card would have folded the rails too, since no card is narrower than 480px, so a card coming up or going changes nothing.
 A folded rail's panels are out of sight, so they are out of reach too: the rail turns `visibility: hidden` once its slide ends, so F6 and Tab skip them (`docs/keyboard.md`, "Parts of the window"), and shows them again at once as it opens.
+A panel command that asks a panel first has the shown card give up what folds the rails, where it can (`docs/keyboard.md`, "A panel's commands"), so the focus it gives the panel is not taken back to the main message when the rail hides.
 `window-size.spec.ts` ("keeps the main message usable between two expanded side panels") checks at every Size from 100% up (a smaller Size only gives the page more room), in the smallest, a 1080 × 720 and a 1200 × 800 window, with both panels expanded and no card up, that the input lies in the window, Add files is whole inside it, the hint its empty field shows fits that field's one line, and no drawn side panel shares area with it.
 
 ### Expanded panels beside the input

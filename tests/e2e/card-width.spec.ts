@@ -4,16 +4,17 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, overflows, type Rect, resizeWindow, settled, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
-import { expandDock } from "./rails";
+import { dockBody, dockTitle, expandDock } from "./rails";
 import { CARD_WIDTH_PROMPT_MARKER, cardWidths, WIDTH_CARD_TITLES } from "./scenarios/cardWidths";
 import { pager, showCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * Real crewmate emits through the mock provider and the host's width rule:
  * wide content stays reachable whole, and a card that folds the docks gives
  * them back on the edge tab, with the Tasks dock's own frame putting it on
- * its rail. The captain's drag is `tests/browser/card-width.test.tsx`'s; the
+ * its rail; a panel asked into sight, such as Find a task's Tasks search,
+ * comes back the same way. The captain's drag is `tests/browser/card-width.test.tsx`'s; the
  * widths themselves are `cardGeometry.test.ts`'s.
  */
 
@@ -86,4 +87,46 @@ test("a wide card's table is reachable whole at the smallest window, and the rai
   await page.keyboard.press("Enter");
   await expect(page.locator('[data-rail="left"]')).toBeVisible();
   await expect(page.locator('[data-rail="right"]')).toBeVisible();
+});
+
+// INF-3707: Find a task opens the Tasks dock, and in the default window a
+// wide card folded it away, taking the search's caret with it; the keyboard
+// page promises the search in sight with the caret in it.
+test("Find a task beside a wide card in the default window shows the Tasks search with its caret", async () => {
+  const { app, page } = launched;
+  const original = await resizeWindow(app, page, { width: 1200, height: 800 });
+  const layer = page.locator("[data-card-layer]");
+  const railsFolded = page.locator("[data-rails-folded]");
+  const query = dockBody(page, "now").locator("[data-now-query]");
+  const findTask = async () => {
+    await pressWindowKey(app, "f", ["meta", "shift"]);
+    await expect(query).toBeFocused();
+    await expect(railsFolded).toHaveCount(0);
+    await expect(page.locator('[data-rail="right"]')).toBeVisible();
+    // The card gave up its width, as the edge tab would, and nothing more.
+    await expect(layer).toHaveAttribute("data-card-size", "regular");
+    await typeInto(query, "w");
+    await expect(query).toHaveValue("w");
+    await query.fill("");
+  };
+  try {
+    await showCard(page, WIDTH_CARD_TITLES.regular);
+    for (const dock of ["activity", "now"] as const) {
+      const panel = page.locator(`[data-side-panel="${dock}"]`);
+      await panel.getByRole("button", { name: `Collapse ${dockTitle(dock)}` }).click();
+      await expect(panel).toHaveAttribute("data-side-panel-collapsed", "");
+    }
+    await showCard(page, WIDTH_CARD_TITLES.wide);
+    await expect(layer).toHaveAttribute("data-card-size", "wide");
+    await expect(railsFolded).toHaveCount(0);
+    await findTask();
+
+    // Back at its own width the card folds the open dock; asking again brings it back.
+    await page.locator('[data-card-edge="left"]').dblclick();
+    await expect(layer).toHaveAttribute("data-card-size", "wide");
+    await expect(railsFolded).toHaveCount(1);
+    await findTask();
+  } finally {
+    await resizeWindow(app, page, original);
+  }
 });
