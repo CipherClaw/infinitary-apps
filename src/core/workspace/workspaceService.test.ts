@@ -154,6 +154,48 @@ describe("dependency install at commission (interaction P0, WI-7)", () => {
     }
   });
 
+  // The bug fixed: a Node with corepack and no pnpm on the path failed every
+  // install with `taskpolicy: posix_spawn: No such file or directory`.
+  it("installs through corepack when the search path holds corepack and no pnpm, leaving package.json alone", async () => {
+    const dir = scratchDir("infinitary-corepack-");
+    const stub = stubPnpm(dir, 0, 0);
+    const node = join(dir, "node", "bin");
+    mkdirSync(node, { recursive: true });
+    // corepack passes on what it was asked, and whether it may pin `packageManager`.
+    writeFileSync(
+      join(node, "corepack"),
+      `#!/bin/sh\necho "$COREPACK_ENABLE_AUTO_PIN" > '${join(dir, "auto-pin")}'\nexec '${stub.bin}' "$@"\n`,
+    );
+    chmodSync(join(node, "corepack"), 0o755);
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-")), {
+      searchPath: node,
+    });
+    const cwd = scratchDir("infinitary-install-corepack-");
+    writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+    // The app's own environment says nothing about pinning, as a Dock launch's does not.
+    const saved = process.env.COREPACK_ENABLE_AUTO_PIN;
+    delete process.env.COREPACK_ENABLE_AUTO_PIN;
+    try {
+      expect(await workspace.installDependencies(cwd)).toMatchObject({ outcome: "offline" });
+    } finally {
+      if (saved !== undefined) process.env.COREPACK_ENABLE_AUTO_PIN = saved;
+    }
+    expect(stub.calls()).toEqual([[realpathSync(cwd), "pnpm install --frozen-lockfile --offline"]]);
+    expect(readFileSync(join(dir, "auto-pin"), "utf8")).toBe("0\n");
+  });
+
+  it("says pnpm is not found when the search path holds neither pnpm nor corepack", async () => {
+    const workspace = new WorkspaceService(appPathsFor(scratchDir("infinitary-ws-")), {
+      searchPath: scratchDir("infinitary-empty-bin-"),
+    });
+    const cwd = scratchDir("infinitary-install-none-");
+    writeFileSync(join(cwd, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+    expect(await workspace.installDependencies(cwd)).toMatchObject({
+      outcome: "failed",
+      error: "pnpm not found",
+    });
+  });
+
   it("skips a directory with no pnpm lockfile without running anything", async () => {
     const stub = stubPnpm(scratchDir("infinitary-pnpm-"), 0, 0);
     const userData = scratchDir("infinitary-ws-");
