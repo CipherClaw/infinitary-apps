@@ -29,6 +29,7 @@ This operation is not a card-only row, a crewmate or a child that holds the code
 The successful `merged` or `landed` close creates it in the same transaction, with a source/offer/action receipt that prevents duplicate activation.
 Local merges, direct changes, automatic merges and recognition of an outside merge share that close.
 A merge the app makes whose task continues creates it at the merge too, and the crewmate's merge-continued wake names each action's task, so the crewmate asks the captain for none of them again.
+The merge's settled wake to the first mate, and the first mate's own `settle_task` result, name each still-open action the merge raised by its task's key, and say to drop one another task already does with `replaced_by` naming that task; a merge that raised one wakes the first mate even when it filed no after-merge step (`TaskDeliveries.raisedRequiredActions`).
 Refused or unknown merges leave declarations pending; discard creates no actionable obligation.
 The first mate can declare immediately required actions on an attached or standalone card using the same primitive.
 

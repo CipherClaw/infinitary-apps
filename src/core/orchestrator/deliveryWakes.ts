@@ -11,6 +11,7 @@ import type {
   AfterMergeShown,
   FiledAfterMergeStep,
   FirstmateAfterMergeStep,
+  RaisedRequiredAction,
 } from "@shared/afterMerge";
 import { INTEGRATION_APPROVAL_WORDS } from "@shared/integrations";
 import { formatDurationShort } from "@shared/quotaSignals";
@@ -68,6 +69,8 @@ export type DeliveryFacts =
       afterMerge?: FiledAfterMergeStep[];
       /** The steps its story left to the first mate, a change in the app (INF-3060's finding 4). */
       firstmateSteps?: FirstmateAfterMergeStep[];
+      /** The open required actions the merge raised on the app's own cards (INF-6496 part 2). */
+      raisedActions?: RaisedRequiredAction[];
       /**
        * The after-merge steps the clicked merge card showed when the merge
        * filed none of them (`SettleService.unfiledShownSteps`).
@@ -1234,11 +1237,14 @@ export const UNSEEN_STOP_WORDS =
  * The after-merge steps a merge filed, as its settled wake names them: each
  * starts on its own, so the first mate reads them only to drop a repeat.
  * The steps the story left to the first mate, a change in the app, file no
- * task: the wake hands them over to be done (finding 4 of INF-3060).
+ * task: the wake hands them over to be done (finding 4 of INF-3060). The
+ * required actions it raised wait on the captain's own cards, so the first
+ * mate reads them to drop one another task already does (INF-6496 part 2).
  */
 export function afterMergeWords(
   steps: readonly FiledAfterMergeStep[],
   firstmate: readonly FirstmateAfterMergeStep[] = [],
+  raised: readonly RaisedRequiredAction[] = [],
 ): string {
   const named = (list: readonly FiledAfterMergeStep[]) =>
     list
@@ -1263,6 +1269,14 @@ export function afterMergeWords(
               `${step.key ? `${step.key} ` : ""}"${step.title}": ${step.goal}${step.why ? ` (why: ${step.why})` : ""}`,
           )
           .join("; ")}. For each: ${FIRSTMATE_TASK_CLOSE_WORDS}`
+      : "",
+    // i18n-exempt: served to the first mate's model, stays English
+    raised.length
+      ? `Its merge raised these required actions, each asking the captain on the app's own card: ${raised
+          .map((action) => `${action.key} "${action.title}"`)
+          .join(
+            ", ",
+          )}. If another task already does one, drop it with update_task drop and replaced_by naming that task.`
       : "",
   ]
     .filter(Boolean)
@@ -1350,7 +1364,7 @@ export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
   "secrets-bring-ended": (facts) => secretsBringEndedWords(facts.ended),
   // i18n-exempt: the settlement wake served to the first mate
   settled: (facts) =>
-    `[fm-op] ${facts.issuer ? `${mergeApprover(facts.issuer)} chose` : "the host processed"} ${facts.chose} for task ${facts.task.id} "${facts.task.title}"; the host settled it and the outcome was: ${facts.outcome}${facts.unseen ? ` ${UNSEEN_STOP_WORDS}` : ""}${facts.afterMerge?.length || facts.firstmateSteps?.length ? ` ${afterMergeWords(facts.afterMerge ?? [], facts.firstmateSteps)}` : ""}${facts.unfiledSteps?.length ? ` ${unfiledStepsWords(facts.unfiledSteps)}` : ""}${facts.refusal ? `\n\`\`\`json\n${JSON.stringify(facts.refusal, null, 2)}\n\`\`\`` : ""}`,
+    `[fm-op] ${facts.issuer ? `${mergeApprover(facts.issuer)} chose` : "the host processed"} ${facts.chose} for task ${facts.task.id} "${facts.task.title}"; the host settled it and the outcome was: ${facts.outcome}${facts.unseen ? ` ${UNSEEN_STOP_WORDS}` : ""}${facts.afterMerge?.length || facts.firstmateSteps?.length || facts.raisedActions?.length ? ` ${afterMergeWords(facts.afterMerge ?? [], facts.firstmateSteps, facts.raisedActions)}` : ""}${facts.unfiledSteps?.length ? ` ${unfiledStepsWords(facts.unfiledSteps)}` : ""}${facts.refusal ? `\n\`\`\`json\n${JSON.stringify(facts.refusal, null, 2)}\n\`\`\`` : ""}`,
   "contribution-updated": (facts) =>
     `The host reports new activity on ${facts.change}; it is ${facts.state}. Read the maintainers' review and comments, apply requested fixes on the same fork branch, and update its contribution note. Never offer a merge or mark their queue. If it merged or closed, report that confirmed outcome and any remaining work.`,
   "pull-comments": (facts) =>

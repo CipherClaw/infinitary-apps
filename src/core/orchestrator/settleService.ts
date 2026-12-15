@@ -3,6 +3,7 @@ import type {
   AfterMergeShown,
   FiledAfterMergeStep,
   FirstmateAfterMergeStep,
+  RaisedRequiredAction,
 } from "@shared/afterMerge";
 import { isRoutineMergeCard, isStoryNote, keepsTaskOpen } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
@@ -1065,10 +1066,11 @@ export class SettleService {
     const merged = result.ok && mode !== "discard";
     const afterMerge = merged ? this.host.tasks.delivery.filedAfterMergeSteps(taskId) : [];
     const firstmateSteps = merged ? this.host.tasks.delivery.firstmateAfterMergeSteps(taskId) : [];
+    const raised = merged ? this.host.tasks.delivery.raisedRequiredActions(taskId) : [];
     return {
       text:
-        afterMerge.length || firstmateSteps.length
-          ? `${result.text} ${afterMergeWords(afterMerge, firstmateSteps)}`
+        afterMerge.length || firstmateSteps.length || raised.length
+          ? `${result.text} ${afterMergeWords(afterMerge, firstmateSteps, raised)}`
           : result.text,
       ok: result.ok,
       ...(result.refusal ? { refusal: result.refusal } : {}),
@@ -1567,12 +1569,15 @@ export class SettleService {
     // It also wakes once when the merge filed its story's after-merge steps
     // (INF-2796), so the first mate can drop one another task already covers.
     // A step its story left to the first mate, a change in the app, wakes it
-    // too, naming the row the merge filed for it.
+    // too, naming the row the merge filed for it. So does a required action
+    // the merge raised, so the first mate can drop one another task already
+    // does (INF-6496 part 2).
     const wentThrough = result.ok && mode !== "discard";
     const afterMerge = wentThrough ? this.host.tasks.delivery.filedAfterMergeSteps(taskId) : [];
     const firstmateSteps = wentThrough
       ? this.host.tasks.delivery.firstmateAfterMergeSteps(taskId)
       : [];
+    const raised = wentThrough ? this.host.tasks.delivery.raisedRequiredActions(taskId) : [];
     // A clicked card's steps the merge filed none of wake it too, naming them.
     const unfiled =
       wentThrough && afterMerge.length === 0 && firstmateSteps.length === 0
@@ -1582,6 +1587,7 @@ export class SettleService {
       wentThrough &&
       afterMerge.length === 0 &&
       firstmateSteps.length === 0 &&
+      raised.length === 0 &&
       unfiled.length === 0 &&
       !this.freesWorkAwaitingStart(taskId)
     )
@@ -1595,6 +1601,7 @@ export class SettleService {
       clicked,
       firstmateSteps,
       unfiled,
+      raised,
     );
   }
 
@@ -1700,6 +1707,7 @@ export class SettleService {
     clicked = true,
     firstmateSteps: FirstmateAfterMergeStep[] = [],
     unfiledSteps: AfterMergeShown[] = [],
+    raisedActions: RaisedRequiredAction[] = [],
   ): void {
     if (result.contention) return;
     this.host.notifyOp(
@@ -1719,6 +1727,7 @@ export class SettleService {
           ...(afterMerge.length ? { afterMerge } : {}),
           ...(firstmateSteps.length ? { firstmateSteps } : {}),
           ...(unfiledSteps.length ? { unfiledSteps } : {}),
+          ...(raisedActions.length ? { raisedActions } : {}),
         },
       },
       "agent",

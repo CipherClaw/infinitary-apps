@@ -5,6 +5,7 @@ import type {
   AfterMergeStep,
   FiledAfterMergeStep,
   FirstmateAfterMergeStep,
+  RaisedRequiredAction,
 } from "@shared/afterMerge";
 import {
   type AllowanceOffer,
@@ -1015,6 +1016,30 @@ export class TaskDeliveries {
         feed: false,
       });
     }
+  }
+
+  /**
+   * The open required actions the source's kept declaration raised, one per
+   * row, as its merge's settled wake names them. A row shared with another
+   * source counts once it holds this source's requirement.
+   */
+  raisedRequiredActions(sourceId: string): RaisedRequiredAction[] {
+    const offer = this.tasks.get(sourceId)?.delivery?.requiredActionOffer;
+    if (!offer?.actions.length) return [];
+    const ids = new Set(offer.actions.map((action) => action.id));
+    return this.tasks
+      .listWithRequirementFrom(sourceId, [])
+      .filter(
+        (row) =>
+          row.status === "open" &&
+          row.delivery?.captainAction?.requirements.some(
+            (requirement) =>
+              requirement.source === sourceId &&
+              requirement.offer === offer.offerId &&
+              ids.has(requirement.action.id),
+          ),
+      )
+      .map((row) => ({ key: keyOrId(row), title: row.title }));
   }
 
   // The story's after-merge steps (afterMergeSteps.ts).
