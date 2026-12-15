@@ -817,6 +817,11 @@ class PhoneSession(
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
                 // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
                 PhoneMoveReach.ASK_CHANNEL -> PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)?.let(::answerReach)
+                // The first mate moved: keep where the new home answers, then end this connection so the next round dials there.
+                PhoneHomeMove.MOVED_CHANNEL -> PhoneHomeMove.followed(_mac.value, frame["payload"])?.let { followed ->
+                    updateMac(followed)
+                    throw PhoneError.Unavailable
+                }
             }
             "unpaired" -> {
                 // The computer waits for the phone to close: a close that arrives while a read is being sent is lost.
@@ -834,14 +839,13 @@ class PhoneSession(
         val catchUp = frame["catchUp"].text
         if (epoch.isNullOrEmpty() || seq == null || seq < 0 || catchUp !in setOf("replay", "reload")) throw PhoneError.InvalidReply
         // A home a move left behind is never this phone's home again.
-        val number = frame["homeNumber"].whole
-        val known = _mac.value.homeNumber
-        if (known != null && (number == null || number < known)) throw PhoneError.WrongMac
+        val number = PhoneHomeMove.number(frame)
+        if (!PhoneHomeMove.accepts(number, _mac.value.homeNumber)) throw PhoneError.WrongMac
         // A second first mate that says the same number after another takeover is refused too.
         if (PhoneTakeOver.secondHome(frame, _mac.value)) throw PhoneError.WrongMac
         hear(); framed = now()
         PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
-        if (number != null && number != known) updateMac(_mac.value.copy(homeNumber = number))
+        PhoneHomeMove.kept(_mac.value, number)?.let(::updateMac)
         if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); unprime() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
