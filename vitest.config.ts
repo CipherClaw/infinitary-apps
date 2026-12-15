@@ -65,6 +65,7 @@ const isolatedUnit = [
   // Holds the record open as a Windows program may by mocking node:fs, which
   // a shared worker may already hold through identity's other importers.
   "src/core/helper/workRecordHeld.test.ts",
+  "src/main/view/viewRecordHeld.test.ts",
   // Writes half a step-log line and fails, as on a full disk, by mocking node:fs.
   "src/core/homeMove/handOverJournal.test.ts",
   // Builds every catalog line's request from any value by mocking ../pi/appTools,

@@ -611,12 +611,30 @@ export class ViewBackend {
             ...(options.find ? { find: options.find } : {}),
             ...(options.dialTailscale ? { dialTailscale: options.dialTailscale } : {}),
           })),
-      // Every address that Mac offers, kept for the next time this Mac starts.
+      // Where a move, or that Mac between welcomes, says it listens now, kept
+      // for the next time this Mac starts.
       onRoutes: (routes) => {
         try {
           this.joined.routes(routes.at, routes.also);
         } catch (error) {
           console.warn(`[view] could not keep where the other computer listens: ${String(error)}`);
+        }
+      },
+      // What each welcome said - every address that Mac offers, and its name -
+      // kept for the next time this Mac starts, in one write: Windows refuses
+      // to replace a file another program opened right after the write before
+      // (docs/windows.md, "Joining another computer"). Every welcome tells all
+      // of it again, so one that cannot be kept is kept at the next.
+      onWelcome: (said) => {
+        try {
+          this.joined.heard({
+            ...(said.routes ? { routes: said.routes } : {}),
+            ...(said.name ? { name: said.name } : {}),
+          });
+        } catch (error) {
+          console.warn(
+            `[view] could not keep what the other computer said when it answered: ${String(error)}`,
+          );
         }
       },
       // A home a move left behind is never this Mac's again; a move is followed.
@@ -1626,13 +1644,6 @@ export class ViewBackend {
   }
 
   private followed(state: HomeLinkState): void {
-    if (state.name) {
-      try {
-        this.joined.name(state.name);
-      } catch {
-        // Said again at the next welcome.
-      }
-    }
     if (state.removed) {
       this.options.onRemoved();
       return;
