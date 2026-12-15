@@ -116,7 +116,10 @@ class WidgetJourney : CardLayoutJourney() {
         // A new card while the app shows reaches the widget at once, with no wait for the refresh.
         val added = home("homes-card").getString("title")
         val second = recordWhere("holds the card added") { glance -> glance.cards.any { it.title == added } }
-        assertEquals("The waiting total counts the card added", first.waiting + 1, second.waiting)
+        // The card is the first mate's, with no task, so it adds to the cards Home holds open while the headline, the
+        // total of tasks waiting on you, stays as it was.
+        assertEquals("The record counts the card added among the open cards", first.open + 1, second.open)
+        assertEquals("The total of tasks waiting on you holds", first.waiting, second.waiting)
         device.pressHome()
         onHome(By.text(count(second.waiting)), "the waiting total ${second.waiting} after the card was added")
         if (second.cards.first().title == added) onHome(By.text(added), "the card added on the widget")
