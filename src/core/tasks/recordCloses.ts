@@ -135,7 +135,9 @@ export class RecordCloses {
           ? {
               data: {
                 ...(closingSentence ? { closingSentence } : {}),
-                ...(replacement ? { replacedBy: replacement.id } : {}),
+                ...(replacement
+                  ? { replacedBy: replacement.id, carriedBy: keyOrId(replacement) }
+                  : {}),
               },
             }
           : {}),
@@ -221,6 +223,7 @@ export class RecordCloses {
           state: "cancelled",
           completedAt: at,
           cancelledReason: input.text ?? input.reason,
+          ...(typeof input.data?.carriedBy === "string" ? { carriedBy: input.data.carriedBy } : {}),
         };
       }
       // A closed task never runs, so the room its start set aside ends with

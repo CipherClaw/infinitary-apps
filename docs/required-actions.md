@@ -209,6 +209,7 @@ The first mate uses `emit_card` with the same id, `task_id` and `reply` for help
 An answer does not complete the action or run the captain's instructions.
 When the captain asks to take a step card down, or another task does its work, the first mate uses `update_task` with `drop` and a reason.
 With `replaced_by`, the step closes as dropped and superseded, its action is cancelled, its card comes down, and live waits move to the replacement.
+The cancelled action keeps the replacement's key as `carriedBy`, so the step's result reads “Carried on by KEY” where a plain drop reads “Cancelled”.
 Without a replacement, a drop cancels the step without completing it or releasing its dependents.
 `settle_task` done cannot confirm a required action, even on the captain’s words.
 `update_task correct_required_action` reopens a mistaken confirmation while preserving its history; it does not reverse work already continued.

@@ -230885,6 +230885,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     completedAt: number().optional(),
     cancelledReason: string().optional(),
     /**
+     * The key of the task that carries on a cancelled step's work: a drop that named it with
+     * `replaced_by` (docs/required-actions.md). The step stays cancelled, never confirmed.
+     */
+    carriedBy: string().optional(),
+    /**
      * The tag found holding the work a step waited for, kept when its card went up, with the
      * expression and merges it answered for (`TaskGraph.tagInputs`; docs/required-actions.md,
      * "A step's waits").
