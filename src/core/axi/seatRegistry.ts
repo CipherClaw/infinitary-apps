@@ -56,7 +56,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "steer",
       tool: "steer_crewmate",
-      does: "give a running or idle crewmate work or a correction to act on, not news that asks nothing of it",
+      does: "give a running or idle crewmate work or a correction to act on, not news that asks nothing of it, nor a choice made on its own card, which already reaches it; origin only picks one of several sources this turn read",
     },
     { verb: "interrupt", tool: "interrupt_crewmate", does: "stop a crewmate's turn" },
     {
