@@ -36,7 +36,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "emit",
       tool: "emit_card",
-      does: "show or revise a card that asks only the question still open or states one fact, or answer in its thread",
+      does: "show or revise a card that asks only the question still open or states one fact, or answer in its thread; the app adds Decline to a choice itself",
       shows: ["body", "actions", "id", "task_id", "reply"],
     },
     { verb: "close", tool: "close_card", does: "withdraw a card that no longer applies" },
@@ -86,7 +86,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "create",
       tool: "create_task",
-      does: "add a task to the record; a repo id comes from context, never from a task key",
+      does: "add a task to the record; a repo id comes from context, never from a task key, and its short title is three words at most, counting a, the and to",
       shows: ["repo_id"],
     },
     { verb: "update", tool: "update_task", does: "change, start, hold or drop a task" },
