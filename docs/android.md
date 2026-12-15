@@ -181,7 +181,7 @@ Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sen
 Replies keep their drafts per card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
 A card's field takes photos from the library through Android's Photo Picker, its Add photos button inside the field's leading end, within the pictures the computer takes; they wait as chips above the field, kept per card while the app runs.
 On a phone with a camera, Add photos opens a menu of Choose photos and Take photo, which asks for the camera once and adds the photo it takes (`rememberTakePhoto`); a picture pasted into a card's reply or a task's steer joins its photos as one pasted into the message box does.
-A reply longer than the computer takes (`PhoneLimits.reply`) says so over the field, and its Send waits.
+A reply longer than the computer takes (`PhoneLimits.reply`) says so under the field, and its Send waits.
 A reply sends its words, photos and queued notes together, and a photo or note alone is a reply.
 A footer choice or a note's button carries the field's photos and queued notes in its value beside its answers (`choice-attachments`), and a line over the buttons names what goes in the Mac's words, such as "1 picture and 1 note go with your choice"; the field lets them go once the computer accepts.
 On a computer whose welcome leaves `choice-attachments` out, every button waits while a photo or note does, and the line says in the Mac's words to send it as a reply first (`PhoneChoiceCarry`, as the iPhone's).

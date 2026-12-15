@@ -11,7 +11,7 @@ import kotlinx.serialization.json.JsonElement
  * writes it (tests/helpers/phoneHome.ts): its task's key and place, its risk, the harbour office step only the captain can
  * take and the crew's step after the merge, the revision, the captain's message it answers and a browser its crewmate
  * holds. Its thread holds the captain's question with the settings they sent, the crewmate's answer naming an address,
- * and a line another task's crewmate wrote. Times are in UTC on 2026-11-30.
+ * and a line another task's crewmate wrote. Times are in UTC on 2025-11-30.
  */
 internal object MergeCardFixture {
     const val TASK_ID = "phone-merge"
