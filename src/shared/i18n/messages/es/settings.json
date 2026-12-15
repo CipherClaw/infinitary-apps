@@ -1015,7 +1015,7 @@
   "settingsGeneralModelDescription": "El modelo con el que responde tu primer oficial. Automático prueba tus modelos para tareas difíciles, luego normales, Premium y luego simples, en tus suscripciones; un cambio se aplica en el siguiente momento de reposo.",
   "settingsGeneralModelStranded": "{model} — no puede ejecutar a tu primer oficial",
   "settingsGeneralNotify": "Avisarme cuando mi primer oficial me necesite",
-  "settingsGeneralNotifyDescription": "Una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.",
+  "settingsGeneralNotifyDescription": "Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.",
   "settingsGeneralPurge": "Eliminar los datos de las tareas",
   "settingsGeneralPurgeButton": "Eliminar",
   "settingsGeneralPurgeConfirm": "Confirmar la eliminación",

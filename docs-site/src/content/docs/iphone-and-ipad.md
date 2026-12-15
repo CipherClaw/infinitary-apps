@@ -183,6 +183,7 @@ The phone keeps the address only if your computer answers there with its own key
 Before your first mate moves to another computer, your phone also checks that it can reach that computer, as your other devices do.
 
 With notifications on, your phone shows a notification for each new card, even while Infinitary is closed there.
+Your phone follows only its own notification setting: **Notify me when my first mate needs me** in your computer's Settings covers your computers alone.
 While you are at a computer that shows your first mate, your phone stays quiet; the cards that came meanwhile reach it once you leave, after five minutes without the keyboard or mouse or as soon as the screen locks, and a card you already saw there never does.
 With more than one computer kept, each one sends its own, and the notification names the computer it came from; tapping it shows that computer and opens the card.
 Each computer keeps sending them while you show another one: your phone leaves it a sealed note through Infinitary's relay whenever its notification permission renews, which only that computer can read.

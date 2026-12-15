@@ -1015,7 +1015,7 @@
   "settingsGeneralModelDescription": "O modelo com que o próprio imediato responde. Automático tenta seus modelos para tarefas difíceis, depois normais, Premium e depois simples, nas suas assinaturas; uma mudança vale no próximo momento ocioso.",
   "settingsGeneralModelStranded": "{model} — não consegue rodar seu imediato",
   "settingsGeneralNotify": "Avisar quando meu imediato precisar de mim",
-  "settingsGeneralNotifyDescription": "Uma notificação discreta para decisões e relatórios enquanto a janela está em segundo plano.",
+  "settingsGeneralNotifyDescription": "Uma notificação discreta nos seus computadores para decisões e relatórios enquanto a janela está em segundo plano. Celulares e tablets seguem os próprios ajustes de notificação.",
   "settingsGeneralPurge": "Excluir dados das tarefas",
   "settingsGeneralPurgeButton": "Excluir",
   "settingsGeneralPurgeConfirm": "Confirmar exclusão",

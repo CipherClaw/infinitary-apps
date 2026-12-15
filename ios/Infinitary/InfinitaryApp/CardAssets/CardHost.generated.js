@@ -146048,33 +146048,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralNotifyDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `إشعار هادئ للقرارات والتقارير عندما تكون النافذة في الخلفية.`;
+        return `إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.`;
       case "de":
-        return `Eine leise Mitteilung für Entscheidungen und Berichte, während das Fenster im Hintergrund ist.`;
+        return `Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.`;
       case "es":
-        return `Una notificación discreta para decisiones e informes mientras la ventana está en segundo plano.`;
+        return `Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.`;
       case "fr":
-        return `Une notification discrète pour les décisions et les rapports quand la fenêtre est en arrière-plan.`;
+        return `Une notification discrète sur vos ordinateurs pour les décisions et les rapports quand la fenêtre est en arrière-plan. Les téléphones et les tablettes suivent leurs propres réglages de notifications.`;
       case "ja":
-        return `ウインドウがバックグラウンドにあるとき、判断と報告を控えめな通知で知らせます。`;
+        return `ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。`;
       case "ko":
-        return `창이 뒤에 있을 때 결정과 보고를 조용히 알려 줘요.`;
+        return `창이 뒤에 있을 때 결정과 보고를 컴퓨터에서 조용히 알려 줘요. 휴대폰과 태블릿은 각자의 알림 설정을 따라요.`;
       case "pt-BR":
-        return `Uma notificação discreta para decisões e relatórios enquanto a janela está em segundo plano.`;
+        return `Uma notificação discreta nos seus computadores para decisões e relatórios enquanto a janela está em segundo plano. Celulares e tablets seguem os próprios ajustes de notificação.`;
       case "ru":
-        return `Тихое уведомление о решениях и отчётах, пока окно в фоне.`;
+        return `Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.`;
       case "vi":
-        return `Thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở nền.`;
+        return `Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.`;
       case "zh-Hans":
-        return `窗口在后台时，为决定和汇报发送一条安静的通知。`;
+        return `窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。`;
       case "zh-Hant":
-        return `視窗在背景時，以安靜的通知告訴你有決定和回報。`;
+        return `視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。`;
       case "en-XA":
-        return `[Å ǫûîéţ ñöţîƒîçáţîöñ ƒöŕ ðéçîšîöñš áñð ŕéþöŕţš ŵĥîļé ţĥé ŵîñðöŵ îš îñ ţĥé ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å ǫûîéţ ñöţîƒîçáţîöñ öñ ýöûŕ çöɱþûţéŕš ƒöŕ ðéçîšîöñš áñð ŕéþöŕţš ŵĥîļé ţĥé ŵîñðöŵ îš îñ ţĥé ƀáçķĝŕöûñð. Þĥöñéš áñð ţáƀļéţš ƒöļļöŵ ţĥéîŕ öŵñ ñöţîƒîçáţîöñ šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A quiet notification for decisions and reports while the window is in the background.‬`;
+        return `‮A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.‬`;
     }
-    return `A quiet notification for decisions and reports while the window is in the background.`;
+    return `A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.`;
   }
   function settingsGeneralPurge() {
     switch (currentLanguage()) {

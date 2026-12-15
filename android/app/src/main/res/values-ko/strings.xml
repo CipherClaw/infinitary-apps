@@ -5837,7 +5837,7 @@
     <string name="settingsGeneralModelDescription">일등항해사가 직접 답할 때 쓰는 모델이에요. 자동은 구독 전체에서 어려운 작업용 모델부터 보통, 프리미엄, 간단 순으로 시도해요. 변경은 다음에 한가해질 때 적용돼요.</string>
     <string name="settingsGeneralModelStranded">%1$s — 일등항해사를 실행할 수 없어요</string>
     <string name="settingsGeneralNotify">일등항해사가 나를 필요로 할 때 알림</string>
-    <string name="settingsGeneralNotifyDescription">창이 뒤에 있을 때 결정과 보고를 조용히 알려 줘요.</string>
+    <string name="settingsGeneralNotifyDescription">창이 뒤에 있을 때 결정과 보고를 컴퓨터에서 조용히 알려 줘요. 휴대폰과 태블릿은 각자의 알림 설정을 따라요.</string>
     <string name="settingsGeneralPurge">작업 데이터 완전 삭제</string>
     <string name="settingsGeneralPurgeButton">완전 삭제</string>
     <string name="settingsGeneralPurgeConfirm">삭제 확인</string>

@@ -5210,7 +5210,7 @@
 "settingsGeneralModelDescription" = "The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment.";
 "settingsGeneralModelStranded" = "%1$@ — cannot run your first mate";
 "settingsGeneralNotify" = "Notify me when my first mate needs me";
-"settingsGeneralNotifyDescription" = "A quiet notification for decisions and reports while the window is in the background.";
+"settingsGeneralNotifyDescription" = "A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.";
 "settingsGeneralPurge" = "Purge task data";
 "settingsGeneralPurgeButton" = "Purge";
 "settingsGeneralPurgeConfirm" = "Confirm purge";

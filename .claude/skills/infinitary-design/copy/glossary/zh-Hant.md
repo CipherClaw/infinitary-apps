@@ -223,6 +223,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | story (a change's) | 變更說明 | |
 | subscription | 訂閱方案 | Used on the first-run screen. |
 | tab | 分頁 | Taiwan writes 分頁, not 標籤頁. |
+| tablet | 平板電腦 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 標籤 | Git's word in GitHub's Traditional Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 標籤 | The catalog's word, as in 新增標籤 and 依標籤; Taiwan's everyday word for a label. A tab stays 分頁. Counter 個. |
 | take over (another computer's first mate) | 接手 | The Devices button and its confirm say the same. |

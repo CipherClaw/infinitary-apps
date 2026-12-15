@@ -5210,7 +5210,7 @@
 "settingsGeneralModelDescription" = "Das Modell, mit dem dein erster Offizier selbst antwortet. Automatisch versucht deine Modelle für schwere Aufgaben, dann normale, Premium und dann einfache, über deine Abos hinweg; eine Änderung gilt ab dem nächsten ruhigen Moment.";
 "settingsGeneralModelStranded" = "%1$@ – kann deinen ersten Offizier nicht ausführen";
 "settingsGeneralNotify" = "Benachrichtigen, wenn mein erster Offizier mich braucht";
-"settingsGeneralNotifyDescription" = "Eine leise Mitteilung für Entscheidungen und Berichte, während das Fenster im Hintergrund ist.";
+"settingsGeneralNotifyDescription" = "Eine leise Mitteilung auf deinen Computern für Entscheidungen und Berichte, während das Fenster im Hintergrund ist. Telefone und Tablets folgen ihren eigenen Mitteilungseinstellungen.";
 "settingsGeneralPurge" = "Aufgabendaten endgültig löschen";
 "settingsGeneralPurgeButton" = "Endgültig löschen";
 "settingsGeneralPurgeConfirm" = "Löschen bestätigen";

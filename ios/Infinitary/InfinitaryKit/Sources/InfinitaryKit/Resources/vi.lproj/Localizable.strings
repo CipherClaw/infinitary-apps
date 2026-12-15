@@ -5210,7 +5210,7 @@
 "settingsGeneralModelDescription" = "Mô hình mà thuyền phó trực tiếp dùng để trả lời. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, cao cấp, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.";
 "settingsGeneralModelStranded" = "%1$@ — không thể chạy thuyền phó của bạn";
 "settingsGeneralNotify" = "Thông báo khi thuyền phó cần tôi";
-"settingsGeneralNotifyDescription" = "Thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở nền.";
+"settingsGeneralNotifyDescription" = "Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.";
 "settingsGeneralPurge" = "Xóa sạch dữ liệu tác vụ";
 "settingsGeneralPurgeButton" = "Xóa sạch";
 "settingsGeneralPurgeConfirm" = "Xác nhận xóa sạch";

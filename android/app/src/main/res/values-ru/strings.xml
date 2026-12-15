@@ -6461,7 +6461,7 @@
     <string name="settingsGeneralModelDescription">Модель, которой отвечает сам ваш старпом. «Авто» пробует ваши модели для сложных задач, затем для обычных, затем премиум-модели, затем модели для простых задач — во всех ваших подписках; изменение вступит в силу, как только старпом освободится.</string>
     <string name="settingsGeneralModelStranded">%1$s — не подходит для вашего старпома</string>
     <string name="settingsGeneralNotify">Уведомлять, когда я нужен моему старпому</string>
-    <string name="settingsGeneralNotifyDescription">Тихое уведомление о решениях и отчётах, пока окно в фоне.</string>
+    <string name="settingsGeneralNotifyDescription">Тихое уведомление на ваших компьютерах о решениях и отчётах, пока окно в фоне. Телефоны и планшеты следуют своим настройкам уведомлений.</string>
     <string name="settingsGeneralPurge">Безвозвратно удалить данные задач</string>
     <string name="settingsGeneralPurgeButton">Удалить безвозвратно</string>
     <string name="settingsGeneralPurgeConfirm">Подтвердить удаление</string>

@@ -5837,7 +5837,7 @@
     <string name="settingsGeneralModelDescription">Mô hình mà thuyền phó trực tiếp dùng để trả lời. Tự động sẽ thử các mô hình của bạn cho tác vụ khó, rồi thường, cao cấp, rồi đơn giản trên các gói đăng ký của bạn; thay đổi có hiệu lực ở lần nghỉ tiếp theo.</string>
     <string name="settingsGeneralModelStranded">%1$s — không thể chạy thuyền phó của bạn</string>
     <string name="settingsGeneralNotify">Thông báo khi thuyền phó cần tôi</string>
-    <string name="settingsGeneralNotifyDescription">Thông báo nhẹ nhàng cho các quyết định và báo cáo khi cửa sổ đang ở nền.</string>
+    <string name="settingsGeneralNotifyDescription">Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.</string>
     <string name="settingsGeneralPurge">Xóa sạch dữ liệu tác vụ</string>
     <string name="settingsGeneralPurgeButton">Xóa sạch</string>
     <string name="settingsGeneralPurgeConfirm">Xác nhận xóa sạch</string>

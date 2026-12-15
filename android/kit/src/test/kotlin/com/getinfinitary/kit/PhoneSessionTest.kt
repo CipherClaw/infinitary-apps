@@ -360,12 +360,13 @@ class PhoneSessionTest {
 
     /**
      * INF-11856, the iPhone's new-card notice (`docs/ios.md`, "Notifications"): the cards of the first read are learned,
-     * not announced; a card that arrives later is named by the notice once the computer's Notifications switch reads on,
-     * and reading that card takes the notice down.
+     * not announced; a card that arrives later is named by the notice, and reading that card takes the notice down.
+     * The captain's answer on why their phone went quiet: the computer's Notifications switch covers computers only, so
+     * the notice rises with it off and the phone never asks for it.
      */
     @Test fun aCardThatArrivesAfterTheFirstReadRaisesTheNoticeUntilItIsRead() = runTest {
         val h = harness()
-        val computer = h.switched(on = true)
+        val computer = h.switched(on = false)
         h.session.start()
         runCurrent()
         h.welcome(computer, 0, "reload")
@@ -374,28 +375,11 @@ class PhoneSessionTest {
 
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
         runCurrent()
-        assertTrue("The arrival reads the Notifications switch", computer.invokes.any { it["channel"].text == PhoneRequest.`notifications`.raw })
-        h.answer(computer)
         assertEquals(PhoneNotice("c-lights", "Three buoys need new lights"), h.session.notice.value)
+        assertTrue("The phone does not ask for the computer's switch", computer.invokes.none { it["channel"].text == PhoneRequest.`notifications`.raw })
 
         h.session.markSeen(h.session.cards.value.first { it.id == "c-lights" })
         assertNull("Reading the card takes its notice down", h.session.notice.value)
-    }
-
-    /** The iPhone's rule: with the computer's Notifications switch off, a card that arrives raises no notice. */
-    @Test fun aCardThatArrivesWhileNotificationsAreOffRaisesNoNotice() = runTest {
-        val h = harness()
-        val computer = h.switched(on = false)
-        h.session.start()
-        runCurrent()
-        h.welcome(computer, 0, "reload")
-        h.answer(computer)
-
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
-        runCurrent()
-        h.answer(computer)
-        assertTrue("The arrival reads the Notifications switch", computer.invokes.any { it["channel"].text == PhoneRequest.`notifications`.raw })
-        assertNull(h.session.notice.value)
     }
 
     /**

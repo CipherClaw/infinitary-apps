@@ -1069,7 +1069,7 @@
   "settingsGeneralModelDescription": "النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.",
   "settingsGeneralModelStranded": "{model} — لا يمكنه تشغيل نائب القبطان",
   "settingsGeneralNotify": "إشعاري عندما يحتاج إليّ نائب القبطان",
-  "settingsGeneralNotifyDescription": "إشعار هادئ للقرارات والتقارير عندما تكون النافذة في الخلفية.",
+  "settingsGeneralNotifyDescription": "إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.",
   "settingsGeneralPurge": "محو بيانات المهام",
   "settingsGeneralPurgeButton": "محو",
   "settingsGeneralPurgeConfirm": "تأكيد المحو",
