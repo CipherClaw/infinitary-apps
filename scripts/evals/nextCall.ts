@@ -9,7 +9,7 @@ import {
   renderAppToolReply,
 } from "../../src/core/axi/appToolCommands.ts";
 import { appCommandForTool, isBridgedAppTool } from "../../src/core/axi/appToolRegistry.ts";
-import { appCommandsNote, type HeldAppTool } from "../../src/core/axi/appToolSwitch.ts";
+import { appCommandsNote, CLAUDE_TASK_COMMAND_DESCRIPTION_LINE, type HeldAppTool } from "../../src/core/axi/appToolSwitch.ts";
 import { appTool, BRIDGED_APP_TOOL_NAMES, type BridgedAppToolName } from "../../src/core/axi/appToolWords.ts";
 import { parseAxiArguments } from "../../src/core/axi/cli.ts";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools.ts";
@@ -559,15 +559,30 @@ const TOOL_NAMES_RULE = new RegExp(
   "g",
 );
 
+/** The sentence the Claude note's outputs sentence ends with, after which its commands form adds a line. */
+const OUTPUTS_END = "a turn's final text is read as a report only when you made none.";
+
 /**
- * The recorded prompt as the switch serves it: the Claude note's outputs named as commands and its
- * rule for full tool names gone, the tools named in {@link inForkCommandWords}, and the command
- * lines the switch serves.
+ * The Claude note as the switch serves it: its outputs named as commands, followed by the line that
+ * a task command needs no description, and its rule for full tool names gone.
+ */
+function commandsNote(text: string): string {
+  const start = text.indexOf(TOOLS_OUTPUTS);
+  const end = start < 0 ? -1 : text.indexOf(OUTPUTS_END, start) + OUTPUTS_END.length;
+  const described =
+    start < 0 || end < OUTPUTS_END.length
+      ? text
+      : `${text.slice(0, end)} ${CLAUDE_TASK_COMMAND_DESCRIPTION_LINE}${text.slice(end)}`;
+  return described.replaceAll(TOOLS_OUTPUTS, COMMANDS_OUTPUTS).replace(TOOL_NAMES_RULE, "");
+}
+
+/**
+ * The recorded prompt as the switch serves it: the Claude note in its commands form
+ * ({@link commandsNote}), the tools named in {@link inForkCommandWords}, and the command lines the
+ * switch serves.
  */
 export function commandsSystem(system: string, held: readonly HeldAppTool[]): string {
-  const text = inForkCommandWords(
-    system.replaceAll(TOOLS_OUTPUTS, COMMANDS_OUTPUTS).replace(TOOL_NAMES_RULE, ""),
-  );
+  const text = inForkCommandWords(commandsNote(system));
   const note = appCommandsNote(held);
   return note ? `${text}\n\n${note}` : text;
 }
@@ -585,7 +600,7 @@ export function commandsSnapshot(entry: Entry, held: readonly HeldAppTool[]): Pi
   const parts = snapshot.systemPrompt ?? [];
   const note = appCommandsNote(held);
   const systemPrompt = parts.map((part, index) => {
-    const text = inForkCommandWords(part.replaceAll(TOOLS_OUTPUTS, COMMANDS_OUTPUTS).replace(TOOL_NAMES_RULE, ""));
+    const text = inForkCommandWords(commandsNote(part));
     return index === parts.length - 1 && note ? `${text}\n\n${note}` : text;
   });
   const tools = snapshot.tools?.filter(

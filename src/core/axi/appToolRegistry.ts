@@ -29,6 +29,11 @@ export type AppToolVerbDef = {
    */
   readonly shows?: readonly string[];
   /**
+   * Optional fields its call template shows in brackets, passed only when they apply: a field a
+   * session otherwise sent with no value, though it takes one.
+   */
+  readonly showsWhenNeeded?: readonly string[];
+  /**
    * Its tool's description sits whole under its call template in the prompt, because it says when
    * to call the verb, which a template cannot show and a help read comes too late to tell.
    */
@@ -49,7 +54,13 @@ export const APP_TOOL_COMMANDS = [
       "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "report", tool: "report", does: "report finished work", shows: ["summary"] },
+      {
+        verb: "report",
+        tool: "report",
+        does: "report finished work",
+        shows: ["summary"],
+        showsWhenNeeded: ["needs_firstmate"],
+      },
       {
         verb: "progress",
         tool: "note_progress",

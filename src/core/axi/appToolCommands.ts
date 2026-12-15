@@ -788,8 +788,9 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[]): string 
 /**
  * A verb's call template for the prompt: the command, the verb and each
  * required flag with a placeholder, then each optional field the verb's entry
- * `shows`, the form a first call is written in without a help read. A text
- * placeholder sits in double quotes, as the shell needs for words with spaces;
+ * `shows`, the form a first call is written in without a help read, and in
+ * brackets each it `showsWhenNeeded`. A text placeholder sits in double quotes,
+ * as the shell needs for words with spaces (`templatePlaceholder`);
  * a field with allowed values names them. A shown JSON field gives its JSON
  * flag and its shape as help writes it, and a shown list its flag twice, since
  * a session that copies the template has no help read to learn either form
@@ -800,34 +801,58 @@ export function verbCallTemplate(
   verb: string,
   parameters: JsonSchema,
   shows: readonly string[] = [],
+  showsWhenNeeded: readonly string[] = [],
 ): string {
   const parts = [commandName, verb];
   // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
   // version of each tool, which may predate the field.
   for (const field of buildFieldDescriptors(parameters)) {
-    const shown = !field.required && shows.includes(field.name);
+    const needed = !field.required && showsWhenNeeded.includes(field.name);
+    const shown = !field.required && (needed || shows.includes(field.name));
     if (!field.required && !shown) continue;
+    const flags: string[] = [];
     if (shown && field.kind === "json") {
-      parts.push(`${field.jsonFlag ?? field.flag} <${shapeText(field.schema)}>`);
-      continue;
+      flags.push(`${field.jsonFlag ?? field.flag} <${shapeText(field.schema)}>`);
+    } else {
+      const placeholder = templatePlaceholder(field);
+      flags.push(`${field.flag} ${placeholder}`);
+      // A shown list gives its flag twice, as help's flag forms say to repeat it once per item, so a
+      // session copying the template sends two items as two flags, not as one joined value.
+      if (shown && field.kind === "scalar-array") flags.push(`${field.flag} ${placeholder}`);
     }
-    const values = field.kind !== "json" ? field.values?.join("|") : undefined;
-    const placeholder =
-      field.kind === "boolean"
-        ? "<true|false>"
-        : values
-          ? `<${values}>`
-          : field.kind === "json"
-            ? "<json|@file>"
-            : field.kind === "string" || field.kind === "scalar-array"
-              ? `"<${field.name}>"`
-              : `<${field.name}>`;
-    parts.push(`${field.flag} ${placeholder}`);
-    // A shown list gives its flag twice, as help's flag forms say to repeat it once per item, so a
-    // session copying the template sends two items as two flags, not as one joined value.
-    if (shown && field.kind === "scalar-array") parts.push(`${field.flag} ${placeholder}`);
+    // Brackets mark a flag passed only when it applies: shown bare, a session sent report's
+    // needs_firstmate as a switch with no value and sent the whole report again (INF-13677).
+    parts.push(needed ? `[${flags.join(" ")}]` : flags.join(" "));
   }
   return parts.join(" ");
+}
+
+/**
+ * The longest field description a template shows as its placeholder; a longer one is the field's
+ * name, so a template stays one short line (INF-13677).
+ */
+export const TEMPLATE_PLACEHOLDER_MAX = 64;
+
+/**
+ * A flag's placeholder in a call template. A text or number placeholder is the field's own
+ * description, word for word, when it fits in `TEMPLATE_PLACEHOLDER_MAX` characters and has no
+ * character the double-quoted shell word or the angle brackets around it would change; otherwise
+ * the field's name. A tools session reads that description in the schema, and a commands session
+ * shown only `<text>` wrote progress's first note at three times the tools length (INF-13677).
+ */
+function templatePlaceholder(field: FieldDescriptor): string {
+  if (field.kind === "boolean") return "<true|false>";
+  const values = field.kind !== "json" ? field.values?.join("|") : undefined;
+  if (values) return `<${values}>`;
+  if (field.kind === "json") return "<json|@file>";
+  const description = field.description?.trim();
+  const words =
+    description &&
+    description.length <= TEMPLATE_PLACEHOLDER_MAX &&
+    !/["<>$`\\\n\r]/.test(description)
+      ? description
+      : field.name;
+  return field.kind === "string" || field.kind === "scalar-array" ? `"<${words}>"` : `<${words}>`;
 }
 
 /** How each kind of flag is written, said once in a verb's help answer. */

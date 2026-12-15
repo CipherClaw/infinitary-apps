@@ -109,7 +109,7 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
         expect(spec.instructions.base).toContain(`  - \`${def.command} ${verb}`);
     }
     expect(spec.instructions.base).toContain(
-      '  - `infinitary-task-axi report --text "<text>" --summary "<summary>"`',
+      '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--needs-firstmate "<needs_firstmate>"]`',
     );
     expect(spec.instructions.base).not.toContain("before first use");
     expect(mentions(spec.instructions.base)).toEqual([]);

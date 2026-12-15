@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CREWMATE_TOOLS, NOTE_PROGRESS_TOOL_DESCRIPTION } from "../pi/crewmateTaskTools";
+import { verbCallTemplate } from "./appToolCommands";
 import {
   type AppToolSwitch,
   appCommandLines,
@@ -83,6 +84,11 @@ describe("appToolCommandsOn", () => {
 // forge read --fields on 62 of 62 and report --summary on 50 of 51; so those templates show that
 // flag, a list's flag twice as help says to repeat it. Every other verb keeps its required flags
 // only and no description.
+// INF-13677's approved plan, part `commands-words-less-output`: a template's placeholder is its
+// field's own description, word for word, when it fits in 64 characters, else the field's name,
+// since commands sessions shown "<text>" wrote progress's first note at three times the tools
+// length; and report shows --needs-firstmate with its value, in brackets as passed only when it
+// applies, since Claude sent it as a bare switch and then sent each whole report again.
 describe("appCommandLines", () => {
   const holding = (...names: string[]) =>
     CREWMATE_TOOLS.filter((tool) => names.includes(tool.name));
@@ -93,15 +99,15 @@ describe("appCommandLines", () => {
     ).toEqual([
       [
         "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
-        '  - `infinitary-task-axi report --text "<text>" --summary "<summary>"`',
-        "  - `infinitary-task-axi progress --text \"<text>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
+        '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--needs-firstmate "<needs_firstmate>"]`',
+        "  - `infinitary-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `infinitary-task-axi program`",
-        '  - `infinitary-task-axi tasks --key "<key>"`',
+        '  - `infinitary-task-axi tasks --key "<One task by key or id>"`',
       ].join("\n"),
       [
         "- `infinitary-card-axi`: Show cards to the captain.",
-        '  - `infinitary-card-axi emit --title "<title>"`',
+        '  - `infinitary-card-axi emit --title "<Short sentence-case title>"`',
       ].join("\n"),
     ]);
   });
@@ -123,11 +129,35 @@ describe("appCommandLines", () => {
     ]);
   });
 
+  it("shows a field's description as its placeholder only when it fits in 64 characters and the shell keeps it", () => {
+    const at64 = "x".repeat(63) + ".";
+    const parameters = {
+      type: "object",
+      properties: {
+        fits: { type: "string", description: at64 },
+        long: { type: "string", description: `${at64}y` },
+        quoted: { type: "string", description: 'Say "done"' },
+        bare: { type: "string" },
+        count: { type: "integer", description: "How many" },
+        listed: { type: "array", items: { type: "string" }, description: "One name" },
+      },
+      required: ["fits", "long", "quoted", "bare", "count"],
+    };
+    expect(verbCallTemplate("cmd", "go", parameters, ["listed"])).toBe(
+      `cmd go --fits "<${at64}>" --long "<long>" --quoted "<quoted>" --bare "<bare>" --count <How many> --listed "<One name>" --listed "<One name>"`,
+    );
+    expect(verbCallTemplate("cmd", "go", parameters, [], ["listed"])).toContain(
+      '[--listed "<One name>" --listed "<One name>"]',
+    );
+  });
+
+  // INF-13683's baseline: 58 of Claude's 81 failed commands lines were `tasks --key <key> --full`,
+  // under a line saying to "add `--full`" with no verb beside it; it now names --full with --help.
   it("orders no help read and says when to read a verb's help", () => {
     const note = appCommandsNote(holding("report")) ?? "";
     expect(note).not.toContain("before first use");
     expect(note).toContain(
-      "Call a verb from its template. Read `<command> <verb> --help` when you need a flag the template does not show, and add `--full` for a field's whole rule.",
+      "Call a verb from its template. Read `<command> <verb> --help` when you need a flag the template does not show, and `<command> <verb> --help --full` for a field's whole rule.",
     );
   });
 });
