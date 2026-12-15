@@ -374,6 +374,8 @@
   "settingsDecisionUseInsideJobShared": "작업에 허용한 일의 줄과 이유, 그리고 그 작업의 새 요청의 메서드, 프로젝트, 경로가 결정에 답하는 모델로 가요. 새 요청 자체의 이유는 가지 않아요.",
   "settingsDecisionUseKindName": "작업 분류",
   "settingsDecisionUseKindReads": "새 작업마다 작업에 맞는 모델로 실행돼서, 쉬운 작업은 사용 한도를 덜 써요. 작업의 제목과 목표, 직접 쓴 말, 프로젝트와 관련 작업을 읽어요.",
+  "settingsDecisionUseMergeName": "지침에 따라 병합",
+  "settingsDecisionUseMergeReads": "병합을 요청하면 카드, 변경된 파일 이름과 줄 수, 작업의 시작 경위, 검토 결과 및 사용자의 말을 상시 지침과 비교합니다. 변경 내용은 보내지 않습니다.",
   "settingsDecisionUseReplyChecksName": "지침 제안하기",
   "settingsDecisionUseReplyChecksReads": "일등항해사에게 일을 어떻게 하면 좋을지 말하면, 그걸 프로젝트의 지침으로 보관하자고 제안해서 같은 말을 다시 하지 않아도 돼요. 새 답장과 그 앞뒤 대화, 답한 카드를 읽어요.",
   "settingsDecisionUseReviewerName": "검토할 모델 고르기",

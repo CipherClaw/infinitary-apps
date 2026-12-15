@@ -3087,6 +3087,14 @@
     <string name="mergeButtonSendForReview">Envoyer en revue</string>
     <string name="mergeButtonWhenChecksPass">Fusionner une fois les vérifications réussies</string>
     <string name="mergeContinues">La tâche se poursuit après cette fusion.</string>
+    <string name="mergeDirectionAsk">Votre directive %1$s vous réserve cette fusion.</string>
+    <string name="mergeDirectionAtVersion">Version %2$s : %1$s</string>
+    <string name="mergeDirectionInvalidated">la directive n’autorise plus la fusion de cette version</string>
+    <string name="mergeDirectionNone">Aucune directive permanente ne couvre cette fusion.</string>
+    <string name="mergeDirectionPermit">Votre directive %1$s autorise cette fusion.</string>
+    <string name="mergeDirectionSource">Selon votre directive %1$s : « %2$s »</string>
+    <string name="mergeDirectionStale">Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.</string>
+    <string name="mergeDirectionUnsure">Le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion.</string>
     <string name="mergeHeldCommitted">Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte affiche le commit plus récent.</string>
     <string name="mergeHeldEarlier">Une version antérieure d’Infinitary a affiché cette carte. Fusionner revient quand la carte est affichée à nouveau. Le changement lui-même n’a pas bougé.</string>
     <string name="mergeHeldOther">Une autre demande de tirage est devenue le changement actuel de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte l’affiche.</string>
@@ -5627,6 +5635,8 @@
     <string name="settingsDecisionUseInsideJobShared">Les lignes et la raison d’un travail que vous avez autorisé pour une tâche, ainsi que la méthode, le projet et le chemin de la nouvelle demande de cette tâche, vont au modèle qui répond aux décisions. La raison propre à la nouvelle demande, non.</string>
     <string name="settingsDecisionUseKindName">Classement des tâches</string>
     <string name="settingsDecisionUseKindReads">Chaque nouvelle tâche s’exécute sur un modèle adapté au travail, pour que les tâches simples consomment moins de l’allocation de votre forfait. Pour cela, elle lit le titre et l’objectif de la tâche, vos mots, son projet et le travail lié.</string>
+    <string name="settingsDecisionUseMergeName">Fusionner selon vos directives</string>
+    <string name="settingsDecisionUseMergeReads">À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.</string>
     <string name="settingsDecisionUseReplyChecksName">Proposer des consignes permanentes</string>
     <string name="settingsDecisionUseReplyChecksReads">Quand vous dites à votre second comment vous aimez que les choses soient faites, il propose de le garder comme consigne permanente du projet, pour que vous n’ayez pas à le répéter. Pour cela, il lit vos nouvelles réponses, la conversation autour et la carte à laquelle vous avez répondu.</string>
     <string name="settingsDecisionUseReviewerName">Choisir un modèle pour les revues</string>

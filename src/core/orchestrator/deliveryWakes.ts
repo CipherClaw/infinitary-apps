@@ -23,7 +23,12 @@ import type { SecretBringEnded } from "../secrets/bring";
 import type { EndedUseReceipt } from "../secrets/requests";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
 import type { SettleRefusal } from "../tasks/taskGraph";
-import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
+import {
+  approvalOwner,
+  type MergeIssuer,
+  mergeApprover,
+  NEW_MERGE_OFFER,
+} from "./mergeIssuerWords";
 import type { KindWords, TypedWake, WakeFacts, WakeTask } from "./wakes";
 
 export type DeliveryFacts =
@@ -37,6 +42,7 @@ export type DeliveryFacts =
        * the first mate hears it once and steers nothing.
        */
       kind: "kept-merge-stopped";
+      exactOffer?: true;
       issuer?: MergeIssuer;
       wait: "conflict" | "repair" | "host-removed";
       /** The version the approval covers. */
@@ -307,6 +313,7 @@ export type DeliveryFacts =
        * where the captain's approval still covers that version (INF-5097).
        */
       kind: "batch-sent-back";
+      exactOffer?: true;
       /**
        * The change is an outside pull request the task reviewed: its author
        * repairs it, after a reply the captain's click sends (docs/forge.md,
@@ -431,6 +438,7 @@ export type DeliveryFacts =
        * "A change rebuilt on an open batch").
        */
       kind: "batch-rebuild";
+      exactOffer?: true;
       cancelled?: true;
       /** The approved version the rebuild was meant to carry. */
       head: string;
@@ -546,7 +554,10 @@ export const BATCH_SENT_BACK_WORDS = {
 } as const;
 
 function renderKeptMergeStopped(facts: Extract<WakeFacts, { kind: "kept-merge-stopped" }>): string {
-  const declare = `When you push a new version, declare it with ${appTool("check_change")} conflictRepair from ${facts.head}: impact none keeps ${approvalOwner(facts.issuer)} approval and the app merges once its checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card.`;
+  const declare =
+    facts.exactOffer || facts.issuer === "direction"
+      ? NEW_MERGE_OFFER
+      : `When you push a new version, declare it with ${appTool("check_change")} conflictRepair from ${facts.head}: impact none keeps ${approvalOwner(facts.issuer)} approval and the app merges once its checks pass, with no new merge card; changed-work ends the approval and you put up a new merge card.`;
   // i18n-exempt: served to the crewmate, never shown to a person
   const ask =
     facts.wait === "conflict"
@@ -582,8 +593,13 @@ function renderBatchSentBack(facts: Extract<WakeFacts, { kind: "batch-sent-back"
   // A change that left the line for a moved project address carries no batch checks:
   // there is nothing of the batch's to re-prove. An outside pull request's author repairs it,
   // and its next version takes a new review, so no repair of the crew's rejoins the batch.
+  // i18n-exempt: checks the crewmate must run before its next offer
   const reproof =
-    facts.failed === undefined || facts.outside ? "" : ` ${BATCH_SENT_BACK_WORDS.reproof}`;
+    facts.failed === undefined || facts.outside
+      ? ""
+      : facts.exactOffer
+        ? " Run the required repair checks and the checks that never ran on this change before offering it again."
+        : ` ${BATCH_SENT_BACK_WORDS.reproof}`;
   const next = facts.outside
     ? ` ${BATCH_SENT_BACK_WORDS.outside}`
     : facts.approval
@@ -707,6 +723,9 @@ function renderBatchRebuild(facts: Extract<WakeFacts, { kind: "batch-rebuild" }>
     // i18n-exempt: this wake is served to the crewmate, not shown to a person
     return `Stop the rebuild on ${facts.on}: your approved version ${facts.head} now fits the changed batch. Do not push or declare that rebuild. The kept merge will check its ordinary holds before returning the approved version to the line.`;
   const reason = facts.reason.trim().replace(/[.]+$/, "");
+  // i18n-exempt: repair guidance served to the crewmate
+  if (facts.exactOffer)
+    return `Your change at ${facts.head} needs rebuilding: ${reason}. Fetch ${facts.branch}, rebuild your own commits on ${facts.on}, validate and push. ${NEW_MERGE_OFFER}`;
   if (facts.waiting) return renderWaitingRebuild(facts, reason);
   const batch = facts.change ? `${facts.change}${facts.url ? ` (${facts.url})` : ""}` : "";
   const members = facts.members.map((member) => `${member.task} "${member.title}"`).join(", ");

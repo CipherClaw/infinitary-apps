@@ -9,9 +9,8 @@ import ts from "typescript";
  *
  * Tuned by replay (INF-9787's fix 6): over 197 branch-check heads, middle modules with 26 to 40
  * test importers added about 4% of the selected tests' measured seconds and no known catch.
- * The widest catch two-hop reach owns, src/shared/providers.ts reaching the Claude classifier
- * test, goes through a middle module with 20 test importers; 25 leaves room for a few more.
- * A catch whose middle module grows past this cap needs a contract row below.
+ * The widest known catch in that replay went through a module with 20 test importers.
+ * A catch whose middle module grows past the cap needs a contract row below.
  */
 export const TWO_HOP_IMPORTER_CAP = 25;
 
@@ -169,12 +168,14 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/pi/roomCutHold.test.ts",
     ],
   },
-  // The Claude session contract runs the co-released client through
-  // tests/e2e/mockClaudeClient.ts, which loads the provider catalog: a hub
-  // over TWO_HOP_IMPORTER_CAP (28 test importers).
+  // These Claude tests load the provider catalog through mockClaudeClient.ts and
+  // shared/decisions.ts. Both middle modules exceed TWO_HOP_IMPORTER_CAP.
   {
     owns: (path) => path === "src/shared/providers.ts",
-    readers: ["src/core/claude/claudeSession.contract.integration.test.ts"],
+    readers: [
+      "src/core/claude/claudeClassifierSession.integration.test.ts",
+      "src/core/claude/claudeSession.contract.integration.test.ts",
+    ],
   },
   // The publication tests pin putIn's exact arguments, through the forge
   // barrel (a hub over TWO_HOP_IMPORTER_CAP) and tests/helpers/prCiHarness.ts.

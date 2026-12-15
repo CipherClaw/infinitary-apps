@@ -65,6 +65,8 @@ export const decisionQuestionSchema = z.object({
   /** option id -> what that option means. Insertion order is serving order. */
   criteria: z.record(z.string().min(1), z.string().min(1)),
   abstain: z.string().min(1).optional(),
+  /** Include the abstention in native choices when inconsistent evidence is itself a confident finding. */
+  explicitAbstention: z.literal(true).optional(),
   /** The consumer's contract number for this question, e.g. `kc1`. */
   version: z.string().min(1),
   /**

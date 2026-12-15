@@ -3087,6 +3087,14 @@
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
     <string name="mergeButtonWhenChecksPass">Mesclar quando as verificações passarem</string>
     <string name="mergeContinues">A tarefa continua depois desta mesclagem.</string>
+    <string name="mergeDirectionAsk">Sua diretriz %1$s deixa esta mesclagem a seu critério.</string>
+    <string name="mergeDirectionAtVersion">Versão %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">a diretriz não permite mais a mesclagem desta versão</string>
+    <string name="mergeDirectionNone">Nenhuma diretriz permanente abrange esta mesclagem.</string>
+    <string name="mergeDirectionPermit">Sua diretriz %1$s permite esta mesclagem.</string>
+    <string name="mergeDirectionSource">Conforme sua diretriz %1$s: “%2$s”</string>
+    <string name="mergeDirectionStale">Esta mesclagem precisa de uma nova proposta porque a versão ou a aprovação mudou.</string>
+    <string name="mergeDirectionUnsure">O modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem.</string>
     <string name="mergeHeldCommitted">Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrar o commit mais recente.</string>
     <string name="mergeHeldEarlier">Uma versão anterior do Infinitary mostrou este cartão. Mesclar volta quando o cartão for mostrado de novo. A mudança em si continua igual.</string>
     <string name="mergeHeldOther">Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.</string>
@@ -5627,6 +5635,8 @@
     <string name="settingsDecisionUseInsideJobShared">As linhas e o motivo de um trabalho que você permitiu para uma tarefa, e o método, o projeto e o caminho da nova solicitação dessa tarefa, vão para o modelo que responde às decisões. O motivo da própria nova solicitação, não.</string>
     <string name="settingsDecisionUseKindName">Classificação de tarefas</string>
     <string name="settingsDecisionUseKindReads">Cada tarefa nova roda em um modelo adequado ao trabalho, então tarefas simples gastam menos da franquia do seu plano. Para isso, lê o título e o objetivo da tarefa, suas palavras, o projeto dela e o trabalho relacionado.</string>
+    <string name="settingsDecisionUseMergeName">Mesclar conforme suas diretrizes</string>
+    <string name="settingsDecisionUseMergeReads">Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.</string>
     <string name="settingsDecisionUseReplyChecksName">Propor diretrizes permanentes</string>
     <string name="settingsDecisionUseReplyChecksReads">Quando você diz ao seu imediato como gosta que as coisas sejam feitas, ele se oferece para guardar isso como uma diretriz permanente do projeto, para você não precisar repetir. Para isso, lê suas novas respostas, a conversa em volta delas e o cartão que você respondeu.</string>
     <string name="settingsDecisionUseReviewerName">Escolher um modelo para as revisões</string>

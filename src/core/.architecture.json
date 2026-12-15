@@ -506,7 +506,7 @@
     {
       "from": "orchestrator",
       "to": "computers",
-      "why": "retires a closed task's copy"
+      "why": "reads committed file metadata for a merge offer and retires a closed task's copy"
     },
     {
       "from": "placed",
@@ -626,7 +626,7 @@
     {
       "from": "orchestrator",
       "to": "decisions",
-      "why": "screens automation events and reads crewmates' cards"
+      "why": "screens automation events, reads cards and judges offered merges against standing directions"
     },
     {
       "from": "decisions",

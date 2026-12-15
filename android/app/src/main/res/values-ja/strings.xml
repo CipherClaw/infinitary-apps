@@ -2881,6 +2881,14 @@
     <string name="mergeButtonSendForReview">レビューに送る</string>
     <string name="mergeButtonWhenChecksPass">チェックに合格したらマージ</string>
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
+    <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
+    <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
+    <string name="mergeDirectionInvalidated">このバージョンのマージは指示で許可されなくなりました</string>
+    <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
+    <string name="mergeDirectionPermit">指示 %1$s により、このマージは許可されています。</string>
+    <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>
+    <string name="mergeDirectionStale">バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。</string>
+    <string name="mergeDirectionUnsure">判断モデルは、このマージに該当する指示があるか判断できませんでした。</string>
     <string name="mergeHeldCommitted">このカードの表示後に、このタスクのブランチで新しいコミットが作られました。カードが新しいコミットを表示すると、マージが戻ります。</string>
     <string name="mergeHeldEarlier">以前のバージョンの Infinitary がこのカードを表示しました。カードがもう一度表示されると、マージが戻ります。変更そのものは動いていません。</string>
     <string name="mergeHeldOther">このカードの表示後に、別のプルリクエストがこのタスクの現在の変更になりました。カードがそれを表示すると、マージが戻ります。</string>
@@ -5237,6 +5245,8 @@
     <string name="settingsDecisionUseInsideJobShared">タスクに許可した作業の各行と理由、そしてそのタスクの新しいリクエストのメソッド、プロジェクト、パスが、判断に答えるモデルに送られます。新しいリクエスト自体の理由は送られません。</string>
     <string name="settingsDecisionUseKindName">タスクの分類</string>
     <string name="settingsDecisionUseKindReads">新しいタスクはそれぞれ作業に合ったモデルで実行されるため、簡単なタスクではプランの利用枠の消費が少なくなります。タスクのタイトル、ゴール、あなたの言葉、そのプロジェクトと関連する作業を読み取ります。</string>
+    <string name="settingsDecisionUseMergeName">指示に従ってマージ</string>
+    <string name="settingsDecisionUseMergeReads">マージの依頼時に、カード、変更ファイル名と行数、タスクの開始元、レビュー、あなたの言葉を常設の指示と照合します。差分の内容は送信しません。</string>
     <string name="settingsDecisionUseReplyChecksName">方針を提案する</string>
     <string name="settingsDecisionUseReplyChecksReads">物事のやり方の好みを一等航海士に伝えると、それをプロジェクトの方針として保持することを提案するので、同じことを繰り返し言う必要がなくなります。あなたの新しい返信、その前後の会話、返信したカードを読み取ります。</string>
     <string name="settingsDecisionUseReviewerName">レビューのモデルを選ぶ</string>

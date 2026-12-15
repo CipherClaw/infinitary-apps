@@ -220,7 +220,15 @@ export function buildFirstmateTools(
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),
     ...(host.options.markBatchRepair ? { markBatchRepair: host.options.markBatchRepair } : {}),
-    commission: async (input) => {
+    commission: async ({ direction, ...input }) => {
+      if (
+        input.shape?.autonomy_ask !== undefined &&
+        supervisor.mergeDirections?.enabled() &&
+        (direction || !host.authority().asked.some((words) => words.trim() !== ""))
+      )
+        throw new Error(
+          "Nothing spawned: while the merge decision use is on, autonomy_ask is only for the captain's own words for this task. Omit it: the app reads standing directions at the merge offer.",
+        );
       // The message's pictures ride the brief, which goes out before the
       // message attaches to the new task below.
       const attachments = host.asks.currentPictures();

@@ -2569,6 +2569,14 @@
 "mergeButtonSendForReview" = "Enviar a revisión";
 "mergeButtonWhenChecksPass" = "Fusionar cuando se superen las comprobaciones";
 "mergeContinues" = "La tarea continúa después de esta fusión.";
+"mergeDirectionAsk" = "Tu directriz %1$@ te reserva esta fusión.";
+"mergeDirectionAtVersion" = "Versión %2$@: %1$@";
+"mergeDirectionInvalidated" = "la directriz ya no permite fusionar esta versión";
+"mergeDirectionNone" = "Ninguna directriz permanente cubre esta fusión.";
+"mergeDirectionPermit" = "Tu directriz %1$@ permite esta fusión.";
+"mergeDirectionSource" = "Según tu directriz %1$@: «%2$@»";
+"mergeDirectionStale" = "Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.";
+"mergeDirectionUnsure" = "El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.";
 "mergeHeldCommitted" = "Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre el commit más reciente.";
 "mergeHeldEarlier" = "Una versión anterior de Infinitary mostró esta tarjeta. Fusionar vuelve cuando la tarjeta se muestre de nuevo. El cambio en sí no se movió.";
 "mergeHeldOther" = "Otra solicitud de incorporación de cambios pasó a ser el cambio actual de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta la muestre.";
@@ -4649,6 +4657,8 @@
 "settingsDecisionUseInsideJobShared" = "Las líneas y el motivo de un trabajo que permitiste a una tarea, y el método, el proyecto y la ruta de la nueva solicitud de esa tarea, van al modelo que responde las decisiones. El motivo propio de la nueva solicitud no.";
 "settingsDecisionUseKindName" = "Clasificación de tareas";
 "settingsDecisionUseKindReads" = "Cada tarea nueva se ejecuta con un modelo adecuado al trabajo, así que las tareas sencillas gastan menos de la asignación de tu plan. Para ello, lee el título y el objetivo de la tarea, tus palabras, su proyecto y el trabajo relacionado.";
+"settingsDecisionUseMergeName" = "Fusionar según tus directrices";
+"settingsDecisionUseMergeReads" = "Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión y tus palabras con tus directrices permanentes. No se envía el diff.";
 "settingsDecisionUseReplyChecksName" = "Proponer directrices permanentes";
 "settingsDecisionUseReplyChecksReads" = "Cuando le dices a tu primer oficial cómo te gusta que se hagan las cosas, te ofrece guardarlo como una directriz permanente del proyecto, para que no tengas que repetirlo. Para ello, lee tus respuestas nuevas, la conversación en torno a ellas y la tarjeta que respondiste.";
 "settingsDecisionUseReviewerName" = "Elegir un modelo para las revisiones";
