@@ -265,25 +265,23 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
         is PhoneRecord.BrowserLine.Stopped -> shown.site to (PhoneCardWords.stopLineWords[shown.reason] ?: "")
         is PhoneRecord.BrowserLine.Driven -> shown.site to (PhoneCardWords.driverWords[shown.driver] ?: "")
     }
-    // The words keep room for a few words of their own: where the button leaves less, as at large text sizes, the button
-    // goes under them.
+    // The line keeps room for a few words of its own beside the BROWSER label: where the button leaves it less, as at
+    // larger text sizes, the button goes under the label and the line.
     val gap = PhoneTheme.space3
     Layout(
         content = {
-            Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
-                Text(PhoneMessages.`phoneCardBrowser`().uppercase(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1)
-                Text(
-                    buildAnnotatedString {
-                        if (site != null) {
-                            withStyle(SpanStyle(fontFamily = PhoneFonts.mono.fontFamily, color = palette.text)) { append(site) }
-                            append(" · ")
-                        }
-                        append(words)
-                    },
-                    style = PhoneFonts.caption, color = palette.secondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f).testTag("card-browser-line"),
-                )
-            }
+            Text(PhoneMessages.`phoneCardBrowser`().uppercase(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1)
+            Text(
+                buildAnnotatedString {
+                    if (site != null) {
+                        withStyle(SpanStyle(fontFamily = PhoneFonts.mono.fontFamily, color = palette.text)) { append(site) }
+                        append(" · ")
+                    }
+                    append(words)
+                },
+                style = PhoneFonts.caption, color = palette.secondary, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("card-browser-line"),
+            )
             if (!attachment["handoff"].flag) {
                 PhoneButton(attachment["label"].text ?: PhoneMessages.`phoneCardOpenBrowser`(), tag = "card-browser") {
                     session.say(PhoneMessages.`phoneCardsDoThisOn`(computer = computer), card.id)
@@ -293,22 +291,26 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
         modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2).testTag("card-browser-strip"),
     ) { parts, room ->
         val width = room.maxWidth
-        val button = parts.getOrNull(1)?.measure(room.copy(minWidth = 0, minHeight = 0))
         val spacing = gap.roundToPx()
-        val beside = button == null || width - button.width - spacing >= BROWSER_WORDS_ROOM.roundToPx()
-        val wordsWidth = if (beside && button != null) width - button.width - spacing else width
-        val words = parts[0].measure(Constraints(minWidth = wordsWidth, maxWidth = wordsWidth))
-        val height = if (beside) maxOf(words.height, button?.height ?: 0) else words.height + PhoneTheme.space2.roundToPx() + button!!.height
+        val loose = room.copy(minWidth = 0, minHeight = 0)
+        val label = parts[0].measure(loose)
+        val button = parts.getOrNull(2)?.measure(loose)
+        val besideLabel = width - label.width - spacing
+        val beside = button == null || besideLabel - button.width - spacing >= BROWSER_LINE_ROOM.roundToPx()
+        val lineWidth = (if (beside && button != null) besideLabel - button.width - spacing else besideLabel).coerceAtLeast(0)
+        val line = parts[1].measure(Constraints(minWidth = lineWidth, maxWidth = lineWidth))
+        val words = maxOf(label.height, line.height)
+        val under = PhoneTheme.space2.roundToPx()
+        val height = if (beside) maxOf(words, button?.height ?: 0) else words + under + button!!.height
         layout(width, height) {
-            if (beside) {
-                words.placeRelative(0, (height - words.height) / 2)
-                button?.placeRelative(width - button.width, (height - button.height) / 2)
-            } else {
-                words.placeRelative(0, 0)
-                button.placeRelative(0, words.height + PhoneTheme.space2.roundToPx())
-            }
+            val top = if (beside) (height - words) / 2 else 0
+            label.placeRelative(0, top + (words - label.height) / 2)
+            line.placeRelative(label.width + spacing, top + (words - line.height) / 2)
+            if (beside) button?.placeRelative(width - button.width, (height - button.height) / 2)
+            else button.placeRelative(0, words + under)
         }
     }
 }
 
-private val BROWSER_WORDS_ROOM = 160.dp
+// The line's own room, past the label: the default text size leaves it about 140dp beside the button.
+private val BROWSER_LINE_ROOM = 120.dp

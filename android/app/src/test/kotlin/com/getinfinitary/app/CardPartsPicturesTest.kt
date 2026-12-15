@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTextReplacement
 import com.getinfinitary.kit.PhoneLimits
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.After
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -46,6 +47,7 @@ class CardPartsPicturesTest(private val look: Look) : PhoneScreenFixture() {
         Light("light", "w411dp-h891dp-xhdpi"),
         Dark("dark", "w411dp-h891dp-night-xhdpi", dark = true),
         Arabic("arabic", "ar-w411dp-h891dp-xhdpi"),
+        MiddleText("font-130", "w411dp-h891dp-xhdpi", fontScale = 1.3f),
         LargeText("font-200", "w411dp-h891dp-xhdpi", fontScale = 2f),
     }
 
@@ -90,6 +92,10 @@ class CardPartsPicturesTest(private val look: Look) : PhoneScreenFixture() {
         // The shown card reads its thread and its task's record once it is in reach.
         until { computer.answer(MergeCardFixture.cards); cardShows("card-title") && cardShows("thread-cue") && cardShows("card-browser-strip") }
         until { wordsOf("card-browser-line").contains("charts.example.org") }
+        // In every look the site and who drives it read whole, the button beside them or under them.
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        inCard("card-browser-line").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertTrue("the browser line is cut in ${look.label}", !layouts.single().hasVisualOverflow)
         assertTrue(cardShows("card-risk"))
         assertTrue(cardShows("card-revised"))
         assertTrue(cardShows("card-asked"))
