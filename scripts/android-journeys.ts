@@ -5,14 +5,16 @@
  *
  *   node scripts/android-journeys.ts <class>[,<class>...]
  *
- * For each class: start `scripts/phone-test-home.ts`, ask it for a join link, `adb reverse` the link's port, the
- * control's port and its stand-in push relay's port so the emulator reaches them at 127.0.0.1, uninstall the app so no
- * earlier join survives, run the class through Gradle with `joinLink` and `control` as instrumentation arguments, and
- * stop the home. A part that joins a second computer (`secondHome` in scripts/android-test-plan.ts) has the test home
- * start it first, so its link's and control's ports are forwarded too; the journey's own `second-home` then answers
- * with that same computer. A part that starts a computer that keeps a copy (`standby`) learns its port only once the
- * journey starts it, so while that class runs the runner reads `standby-state` each second and forwards each port it
- * lists. The last lines name each class's milliseconds, the recorded times `scripts/android-part-times.json` keeps.
+ * First build once with `:app:fetchJourneyInputs`, which builds and downloads every file `connectedDebugAndroidTest`
+ * reads. Then for each class: start `scripts/phone-test-home.ts`, ask it for a join link, `adb reverse` the link's port,
+ * the control's port and its stand-in push relay's port so the emulator reaches them at 127.0.0.1, uninstall the app so
+ * no earlier join survives, run the class through Gradle offline with `joinLink` and `control` as instrumentation
+ * arguments, and stop the home. A part that joins a second computer (`secondHome` in scripts/android-test-plan.ts) has
+ * the test home start it first, so its link's and control's ports are forwarded too; the journey's own `second-home`
+ * then answers with that same computer. A part that starts a computer that keeps a copy (`standby`) learns its port only
+ * once the journey starts it, so while that class runs the runner reads `standby-state` each second and forwards each
+ * port it lists. The last lines name the build's milliseconds and each class's; a class's are the times
+ * `scripts/android-part-times.json` keeps.
  */
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -80,17 +82,28 @@ function keepResults(testClass: string) {
     if (existsSync(join(build, folder))) cpSync(join(build, folder), join(kept, folder), { recursive: true });
 }
 
-function gradle(testClass: string, link: string, control: string): Promise<number> {
-  const prefix = "-Pandroid.testInstrumentationRunnerArguments";
-  const child = spawn(
-    "./gradlew",
-    ["--stacktrace", ":app:connectedDebugAndroidTest", `${prefix}.class=${testClass}`, `${prefix}.joinLink=${link}`, `${prefix}.control=${control}`],
-    { cwd: join(REPO, "android"), stdio: "inherit" },
-  );
+function gradle(args: string[]): Promise<number> {
+  const child = spawn("./gradlew", ["--stacktrace", ...args], { cwd: join(REPO, "android"), stdio: "inherit" });
   return new Promise((done) => {
     child.once("error", () => done(1));
     child.once("exit", (code) => done(code ?? 1));
   });
+}
+
+/**
+ * A class's run is offline: an online Gradle run checks again for each file it recorded missing a day or more ago, and
+ * on a runner Maven Central refuses, that check waits out the job's seven tries, about five minutes, before Gradle goes
+ * on with what it holds. The build before the first class fetched every file this reads, so offline it waits for none.
+ */
+function runClass(testClass: string, link: string, control: string): Promise<number> {
+  const prefix = "-Pandroid.testInstrumentationRunnerArguments";
+  return gradle([
+    "--offline",
+    ":app:connectedDebugAndroidTest",
+    `${prefix}.class=${testClass}`,
+    `${prefix}.joinLink=${link}`,
+    `${prefix}.control=${control}`,
+  ]);
 }
 
 /**
@@ -116,6 +129,12 @@ async function forwardStandby(control: string, running: Promise<number>) {
 async function main() {
   const classes = (process.argv[2] ?? "").split(",").filter(Boolean);
   if (classes.length === 0) throw new Error("usage: node scripts/android-journeys.ts <class>[,<class>...]");
+  const building = Date.now();
+  if ((await gradle([":app:fetchJourneyInputs"])) !== 0) {
+    console.error("The journeys' build failed, so no journey ran");
+    process.exit(1);
+  }
+  const buildMs = Date.now() - building;
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   const times: Record<string, number> = {};
   const failed: string[] = [];
@@ -141,7 +160,7 @@ async function main() {
       for (const port of new Set(ports)) adb("reverse", `tcp:${port}`, `tcp:${port}`);
       // An app still joined to an earlier home opens that home out of reach and never asks to join.
       spawnSync("adb", ["uninstall", PACKAGE], { encoding: "utf8" });
-      const running = gradle(testClass, link, control);
+      const running = runClass(testClass, link, control);
       if (row?.standby) await forwardStandby(control, running);
       if ((await running) !== 0) failed.push(testClass);
       keepResults(testClass);
@@ -152,6 +171,7 @@ async function main() {
     times[testClass] = Date.now() - started;
   }
   rmSync(scratch, { recursive: true, force: true });
+  console.log(`journey build ${buildMs} ms`);
   for (const [name, ms] of Object.entries(times)) console.log(`journey time ${name} ${ms} ms`);
   if (failed.length > 0) {
     console.error(`Failed journeys: ${failed.join(", ")}`);

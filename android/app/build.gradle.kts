@@ -92,7 +92,8 @@ android {
 // The emulator journeys' connectedDebugAndroidTest reads more than the build and JVM tests fetch: the instrumented test
 // APK's libraries, and the test platform AGP runs it with, a configuration AGP adds only while it configures that task.
 // This task takes every file that one reads, so it builds and downloads all of them with no device; android.yml runs it
-// on main, whose Gradle cache every emulator job restores (docs/testing.md, "The Android check on request").
+// on main, whose Gradle cache every emulator job restores, and scripts/android-journeys.ts runs it once before a job's
+// classes, which then run offline (docs/testing.md, "The Android check on request").
 tasks.register("fetchJourneyInputs") {
     description = "Builds and downloads every file connectedDebugAndroidTest reads, with no device."
     val journeyInputs = tasks.named("connectedDebugAndroidTest").get().inputs.files

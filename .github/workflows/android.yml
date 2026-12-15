@@ -7,8 +7,9 @@ name: android
 # Like phone.yml, it runs on request and from releases, never on a pull request (INF-2139, the captain: "let's pull
 # journeys and phone checks off PRs now"). A request runs the Gradle build, the JVM tests of android/kit and
 # android/app (Robolectric) and the screen pictures in one job, and the emulator journeys its chooser deals into jobs
-# of about 20 recorded minutes (scripts/affected-android.ts). A call, the swept batch's or a release's, names its
-# version and whether journeys run; the batch's runs none (batch-checks.yml).
+# of about 10 recorded minutes (scripts/affected-android.ts). A call, the swept batch's or a release's, names its
+# version and whether journeys run; the batch's runs none (batch-checks.yml). A journeys job's start and its dealt
+# parts fit its timeout-minutes on a slow runner (tests/affected-android.test.ts).
 #
 # Gradle's cache, Robolectric's framework and the Tailscale library are saved only by android-cache.yml's fill on main,
 # which calls the checks job with fill set, so a branch, a batch or a release reads main's and never fills its own.

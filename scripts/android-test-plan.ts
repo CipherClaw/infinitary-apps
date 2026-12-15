@@ -193,13 +193,29 @@ export function journeyReach(
   return { parts: parts.filter((part) => reached.has(part.name)).map((part) => part.name), why };
 }
 
-/** A dealt job's recorded budget: about 20 minutes of journeys beside its emulator's start. */
-export const ANDROID_JOB_BUDGET_MS = 20 * 60_000;
+/**
+ * A dealt job's budget of recorded part minutes. Jobs on GitHub's hosted runners start together and cost nothing a
+ * minute, so a run of every part takes about as long as one job's start and budget.
+ */
+export const ANDROID_JOB_BUDGET_MS = 10 * 60_000;
+
+/**
+ * The longest a journeys job takes before its first part: the checkout and installs, the SDK and the emulator's boot,
+ * and the one build, which waits about five minutes more on a runner Maven Central refuses.
+ */
+export const ANDROID_JOB_START_MS = 13 * 60_000;
+
+/** How much longer than its parts' recorded times a slow runner takes to run them, as the times are medians. */
+export const ANDROID_SLOW_RUNNER_FACTOR = 1.5;
 
 /** A part with no recorded time yet counts as this long until a run records one. */
 export const UNRECORDED_PART_MS = 5 * 60_000;
 
-/** Each part's recorded milliseconds on the emulator, from the Android check's own runs. */
+/**
+ * Each part's milliseconds on the emulator: the median of the times the runner prints (`journey time`, from
+ * scripts/android-journeys.ts) in the Android check's passing runs, which hold the test home's start, Gradle's offline
+ * pass and the class itself.
+ */
 export type AndroidPartTimes = Record<string, number>;
 
 export function readAndroidPartTimes(path = new URL("./android-part-times.json", import.meta.url)): AndroidPartTimes {

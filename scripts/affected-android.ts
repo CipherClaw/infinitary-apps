@@ -16,7 +16,7 @@ import {
  *
  *   node scripts/affected-android.ts --base <ref> [--affected] [--parts "<part> ..."]   (android.yml's request job)
  *     Chooses the emulator journey parts, every part unless --affected or --parts narrows them, and deals them into
- *     jobs of about 20 recorded minutes; writes `jobs=<JSON>` to $GITHUB_OUTPUT and the choice to the step summary.
+ *     jobs of about 10 recorded minutes; writes `jobs=<JSON>` to $GITHUB_OUTPUT and the choice to the step summary.
  *   node scripts/affected-android.ts --batch --base <ref>   (batch-checks.yml's android-paths job)
  *     Writes `android=true|false`: whether the batch changes the Android app, a phone generator or the check itself.
  */

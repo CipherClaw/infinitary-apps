@@ -2,15 +2,20 @@ import { describe, expect, it } from "vitest";
 import { batchRunsAndroid, namedParts } from "../scripts/affected-android.ts";
 import {
   ANDROID_JOB_BUDGET_MS,
+  ANDROID_JOB_START_MS,
+  ANDROID_PARTS,
+  ANDROID_SLOW_RUNNER_FACTOR,
   type AndroidPartRow,
   dealAndroidParts,
   journeyReach,
+  readAndroidPartTimes,
   UNRECORDED_PART_MS,
 } from "../scripts/android-test-plan.ts";
+import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 // The approved Android plan (INF-10335), part android-ci: the Android check's
 // emulator journeys are chosen by the parts a change reaches and dealt into
-// jobs of about 20 recorded minutes, and the swept batch runs the Android
+// jobs of about 10 recorded minutes, and the swept batch runs the Android
 // JVM tests and pictures when a member changes android/ or a phone generator.
 
 const minutes = (count: number) => count * 60_000;
@@ -71,19 +76,19 @@ describe("which Android journeys a change reaches", () => {
 });
 
 describe("dealing the Android journeys into jobs", () => {
-  it("keeps parts within one 20-minute job together", () => {
-    expect(ANDROID_JOB_BUDGET_MS).toBe(minutes(20));
+  it("keeps parts within one 10-minute job together", () => {
+    expect(ANDROID_JOB_BUDGET_MS).toBe(minutes(10));
     expect(
-      dealAndroidParts(["a", "b", "c"], { a: minutes(6), b: minutes(7), c: minutes(5) }),
+      dealAndroidParts(["a", "b", "c"], { a: minutes(3), b: minutes(4), c: minutes(2.5) }),
     ).toEqual([{ number: 1, parts: ["a", "b", "c"] }]);
   });
 
-  it("opens another job once the recorded minutes pass 20, each part once", () => {
+  it("opens another job once the recorded minutes pass 10, each part once", () => {
     const jobs = dealAndroidParts(["a", "b", "c", "d"], {
-      a: minutes(12),
-      b: minutes(11),
-      c: minutes(9),
-      d: minutes(8),
+      a: minutes(6),
+      b: minutes(5.5),
+      c: minutes(4.5),
+      d: minutes(4),
     });
     expect(jobs).toEqual([
       { number: 1, parts: ["a", "d"] },
@@ -93,11 +98,45 @@ describe("dealing the Android journeys into jobs", () => {
 
   it("runs a part longer than a job alone and counts an unrecorded part as five minutes", () => {
     expect(UNRECORDED_PART_MS).toBe(minutes(5));
-    expect(dealAndroidParts(["long", "new1", "new2"], { long: minutes(25) })).toEqual([
+    expect(dealAndroidParts(["long", "new1", "new2"], { long: minutes(25) }, minutes(20))).toEqual([
       { number: 1, parts: ["long"] },
       { number: 2, parts: ["new1", "new2"] },
     ]);
     expect(dealAndroidParts([], {})).toEqual([]);
+  });
+});
+
+describe("the recorded Android part times", () => {
+  const times = readAndroidPartTimes();
+
+  it("hold a time for every part and for no other", () => {
+    expect(Object.keys(times).toSorted()).toEqual(
+      ANDROID_PARTS.map((part) => part.name).toSorted(),
+    );
+    // Each time the runner prints holds its test home's start, which alone takes longer, so a shorter time is
+    // a test's own duration from a report instead.
+    for (const [part, ms] of Object.entries(times)) expect(ms, part).toBeGreaterThanOrEqual(10_000);
+  });
+
+  it("deal every part into jobs that end within the journeys job's limit on a slow runner", () => {
+    const { jobs } = loadYamlFile(".github/workflows/android.yml") as {
+      jobs: { journeys: { "timeout-minutes": number } };
+    };
+    const limit = minutes(jobs.journeys["timeout-minutes"]);
+    const slowest = (recorded: number) =>
+      ANDROID_JOB_START_MS + recorded * ANDROID_SLOW_RUNNER_FACTOR;
+    expect(slowest(ANDROID_JOB_BUDGET_MS)).toBeLessThanOrEqual(limit);
+    const every = dealAndroidParts(
+      ANDROID_PARTS.map((part) => part.name),
+      times,
+    );
+    for (const job of every) {
+      const recorded = job.parts.reduce(
+        (sum, part) => sum + (times[part] ?? UNRECORDED_PART_MS),
+        0,
+      );
+      expect(slowest(recorded), job.parts.join(" ")).toBeLessThanOrEqual(limit);
+    }
   });
 });
 
