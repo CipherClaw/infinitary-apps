@@ -179,14 +179,31 @@ fun PhoneField(
  * A `TextFieldState` kept in step with words held elsewhere, both ways: `value` changed from outside, such as a draft
  * another screen typed or a send that emptied it, replaces the field's words, and words typed here reach `onValue`.
  * Compose hands a paste's pictures (`contentReceiver`) only to a field that keeps its words in such a state.
+ *
+ * `value` comes back a frame or more after the field produced it, by when a fast typist has typed on: a `value` the field
+ * sent itself is its own echo, never words from outside, so it replaces nothing, or it would undo those keystrokes and
+ * move the caret to the end. The echoes come back in the order they were sent.
  */
 @Composable
 fun rememberFieldState(value: String, onValue: (String) -> Unit): TextFieldState {
     val state = remember { TextFieldState(value) }
+    val sent = remember { ArrayDeque<String>() }
     val shown by rememberUpdatedState(value)
     val typed by rememberUpdatedState(onValue)
-    LaunchedEffect(value) { if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value) }
-    LaunchedEffect(state) { snapshotFlow { state.text.toString() }.collect { if (it != shown) typed(it) } }
+    LaunchedEffect(value) {
+        val echo = sent.indexOf(value)
+        if (echo >= 0) {
+            repeat(echo + 1) { sent.removeFirst() }
+            return@LaunchedEffect
+        }
+        sent.clear()
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.collect { words ->
+            if (words != shown || sent.isNotEmpty()) { sent.addLast(words); typed(words) }
+        }
+    }
     return state
 }
 
