@@ -249,6 +249,7 @@ The project filter (`PhoneProjectFocus`) narrows Tasks, Activity and Home's card
 A card that arrives while the app is open raises the iPhone's new-card notice once the computer's Notifications switch reads on (`PhoneSession.notice`): a pill at the top of a compact window's Tasks and Activity, under the reach line and the focus row, with New card and the card's title.
 Its tap, or Enter once Tab reaches it, opens the card on Home, letting a card the project filter holds back through until the focus changes, as a Tasks row's card does, and a swipe up or to the side dismisses it.
 The first read after joining or a reload learns the cards without announcing them, a card put aside is not news, and the notice stays until its card is read on Home, the pill is tapped or swiped, or the connection stops; Home and a wide window show no pill.
+A task's record open over Tasks or Activity shows no pill either, since its back chevron sits where the pill would: the pill shows once the record closes, as the iPhone's record sheet covers its pill until it is put away.
 
 ### The message box and the Conversation
 

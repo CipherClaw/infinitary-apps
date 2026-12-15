@@ -148,7 +148,7 @@ enum class PhoneSheet { None, Settings, Computer, Filter, Conversation }
  * A compact window shows one tab at a time, picked in the bar's strip; a wide one (`PhoneLayout.wide`) keeps Tasks or
  * Activity in a sidebar beside Home. The reach line and the project's focus row sit under the bar on every tab, and the
  * change notice floats under it; on a compact window's Tasks and Activity a new card's notice floats at the top of the
- * list. A task's record opens over the list it was opened from, and back closes it first.
+ * list while no record is open there. A task's record opens over the list it was opened from, and back closes it first.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -399,10 +399,13 @@ fun PhoneWorkspace(
         // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
         fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id } else sceneRecord = id }
 
+        // On a wide window a record takes the whole sidebar's place, whichever list opened it.
+        fun recordOver(which: PhoneTab) = record != null && (wide || which == PhoneTab.Tasks || which == PhoneTab.Activity)
+
         @Composable
         fun side(which: PhoneTab, modifier: Modifier) {
-            val open = record
-            if (open != null && (wide || which == PhoneTab.Tasks || which == PhoneTab.Activity)) {
+            val open = record?.takeIf { recordOver(which) }
+            if (open != null) {
                 RecordPane(session, open, focus, onClose = { record = null }, shows = { recordTask = it }, modifier)
             } else when (which) {
                 PhoneTab.Tasks -> panes.SaveableStateProvider(PhoneTab.Tasks.name) {
@@ -507,9 +510,11 @@ fun PhoneWorkspace(
         }
         // As on the iPhone, the change notice comes first, since it is about what the captain just did; Home counts a
         // new card beside its pager instead, so the pill shows only over Tasks and Activity on a compact window, at the
-        // top of the list under the reach line and the focus row, which it would otherwise cover.
+        // top of the list under the reach line and the focus row, which it would otherwise cover. A record in the list's
+        // place has its back chevron in that band, so the pill waits for the record to close, as the iPhone's record sheet
+        // covers its pill; the notice stays until then.
         val newCard = arrival
-        if (notice == null && newCard != null && shown != PhoneTab.Home) {
+        if (notice == null && newCard != null && shown != PhoneTab.Home && !recordOver(shown)) {
             NewCardNotice(
                 newCard, haze, frosted,
                 open = { focus.letThrough(newCard.cardId); session.show(newCard.cardId); session.dismissNotice(newCard) },
