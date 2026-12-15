@@ -4399,11 +4399,15 @@
 "settingsAutomationEventSlackThreadReplied" = "يرد أحدهم في سلسلة";
 "settingsAutomationEventTaskClosed" = "تُغلق مهمة";
 "settingsAutomationEventTaskTagged" = "يصل العمل إلى وسم";
+"settingsAutomationEventWorkflowRunFailed" = "يفشل تشغيل سير عمل";
+"settingsAutomationEventWorkflowRunFinished" = "ينتهي تشغيل سير عمل";
 "settingsAutomationEventWorkflowRunSucceeded" = "ينجح تشغيل سير عمل";
 "settingsAutomationEventsPreview" = "- (ملخص لكل حدث وصل)";
 "settingsAutomationFilterGmailSearch" = "كلمات البحث (بصيغة Gmail، مثل from:ada@example.com؛ اتركها فارغة لكل رسالة)";
 "settingsAutomationFilterReleaseAtLeast" = "أدنى إصدار (اتركه فارغًا لأي إصدار جديد)";
-"settingsAutomationFilterReleaseRepository" = "المستودع (المالك/الاسم)";
+"settingsAutomationFilterRepository" = "المستودع (المالك/الاسم)";
+"settingsAutomationFilterRunBranch" = "الفرع (اتركه فارغًا لكل الفروع)";
+"settingsAutomationFilterRunWorkflow" = "سير العمل (الاسم أو الملف؛ اتركه فارغًا لكل سير عمل)";
 "settingsAutomationFilterSlackChannel" = "المحادثة (معرّفها، مثل C0123ABCD، أو رابط Slack إليها)";
 "settingsAutomationFilterSlackFrom" = "من (معرّف عضو Slack لشخص، فارغ لأي شخص)";
 "settingsAutomationFilterSlackMentionChannel" = "المحادثة (اتركه فارغًا لكل المحادثات)";

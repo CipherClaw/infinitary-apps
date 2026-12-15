@@ -252,6 +252,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Waiting on you (board lane) | بانتظارك | |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
+| workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |
 | working copy | نسخة العمل | |
 | workspace (the personal workspace) | مساحة العمل | The usual Arabic interface word; it builds in place ("بناء في المكان"). |
 | worktree (never said) | نسخة العمل | |

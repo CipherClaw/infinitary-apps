@@ -5362,11 +5362,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">Quelqu’un répond dans un fil</string>
     <string name="settingsAutomationEventTaskClosed">Une tâche se termine</string>
     <string name="settingsAutomationEventTaskTagged">Le travail atteint un tag</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">Une exécution de workflow échoue</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">Une exécution de workflow se termine</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Une exécution de workflow réussit</string>
     <string name="settingsAutomationEventsPreview">- (un résumé de chaque événement arrivé)</string>
     <string name="settingsAutomationFilterGmailSearch">Mots de recherche (au format de Gmail, comme from:ada@example.com ; vide pour chaque message)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Version minimale (vide pour toute nouvelle version)</string>
-    <string name="settingsAutomationFilterReleaseRepository">Dépôt (propriétaire/nom)</string>
+    <string name="settingsAutomationFilterRepository">Dépôt (propriétaire/nom)</string>
+    <string name="settingsAutomationFilterRunBranch">Branche (vide pour toutes)</string>
+    <string name="settingsAutomationFilterRunWorkflow">Workflow (nom ou fichier ; vide pour tous)</string>
     <string name="settingsAutomationFilterSlackChannel">Conversation (son identifiant, comme C0123ABCD, ou un lien Slack vers elle)</string>
     <string name="settingsAutomationFilterSlackFrom">De (l’identifiant de membre Slack d’une personne, vide pour tout le monde)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">Conversation (vide pour toutes)</string>

@@ -238,6 +238,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Waiting on you (board lane) | Wartet auf dich | |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
+| workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |
 | working copy | Arbeitskopie | Replaces worktree. |
 | workspace (the personal one) | Arbeitsbereich | Kept apart from "Arbeitskopie". |
 | Wrapped (the Usage view) | Wrapped | The feature's name, never translated. |

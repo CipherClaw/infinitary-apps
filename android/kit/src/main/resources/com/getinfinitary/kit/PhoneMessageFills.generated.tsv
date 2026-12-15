@@ -4590,11 +4590,15 @@ settingsAutomationEventSlackMessagePosted
 settingsAutomationEventSlackThreadReplied		
 settingsAutomationEventTaskClosed		
 settingsAutomationEventTaskTagged		
+settingsAutomationEventWorkflowRunFailed		
+settingsAutomationEventWorkflowRunFinished		
 settingsAutomationEventWorkflowRunSucceeded		
 settingsAutomationEventsPreview		
 settingsAutomationFilterGmailSearch		
 settingsAutomationFilterReleaseAtLeast		
-settingsAutomationFilterReleaseRepository		
+settingsAutomationFilterRepository		
+settingsAutomationFilterRunBranch		
+settingsAutomationFilterRunWorkflow		
 settingsAutomationFilterSlackChannel		
 settingsAutomationFilterSlackFrom		
 settingsAutomationFilterSlackMentionChannel		

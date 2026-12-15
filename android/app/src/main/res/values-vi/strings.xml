@@ -4978,11 +4978,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">Có người trả lời trong một chuỗi</string>
     <string name="settingsAutomationEventTaskClosed">Một tác vụ đóng lại</string>
     <string name="settingsAutomationEventTaskTagged">Công việc đạt tới một tag</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">Một lần chạy workflow thất bại</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">Một lần chạy workflow kết thúc</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Một lần chạy workflow thành công</string>
     <string name="settingsAutomationEventsPreview">- (tóm tắt từng sự kiện đã đến)</string>
     <string name="settingsAutomationFilterGmailSearch">Từ khóa tìm kiếm (theo cú pháp của Gmail, ví dụ from:ada@example.com; để trống để nhận mọi thư)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Phiên bản thấp nhất (để trống cho mọi bản phát hành mới)</string>
-    <string name="settingsAutomationFilterReleaseRepository">Kho lưu trữ (chủ sở hữu/tên)</string>
+    <string name="settingsAutomationFilterRepository">Kho lưu trữ (chủ sở hữu/tên)</string>
+    <string name="settingsAutomationFilterRunBranch">Nhánh (để trống cho mọi nhánh)</string>
+    <string name="settingsAutomationFilterRunWorkflow">Workflow (tên hoặc tệp; để trống cho mọi workflow)</string>
     <string name="settingsAutomationFilterSlackChannel">Cuộc trò chuyện (ID của nó, như C0123ABCD, hoặc liên kết Slack đến nó)</string>
     <string name="settingsAutomationFilterSlackFrom">Từ (ID thành viên Slack của một người, để trống cho bất kỳ ai)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">Cuộc trò chuyện (để trống cho mọi cuộc)</string>

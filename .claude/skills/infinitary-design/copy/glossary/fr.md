@@ -234,6 +234,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |
+| workflow run (GitHub Actions) | exécution de workflow | "Une exécution de workflow échoue"; the workflow itself stays "workflow" (masculine). |
 | working copy | copie de travail | |
 | workspace (the personal one) | espace de travail | It "construit sur place", with no "copie de travail". |
 | worktree (never said) | copie de travail | |

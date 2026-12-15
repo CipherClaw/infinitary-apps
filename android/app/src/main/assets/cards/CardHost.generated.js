@@ -118807,6 +118807,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Work reaches a tag`;
   }
+  function settingsAutomationEventWorkflowRunFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفشل تشغيل سير عمل`;
+      case "de":
+        return `Ein Workflow-Lauf schlägt fehl`;
+      case "es":
+        return `Falla una ejecución de un flujo de trabajo`;
+      case "fr":
+        return `Une exécution de workflow échoue`;
+      case "ja":
+        return `ワークフローの実行が失敗`;
+      case "ko":
+        return `워크플로 실행이 실패함`;
+      case "pt-BR":
+        return `Uma execução de workflow falha`;
+      case "ru":
+        return `Выполнение рабочего процесса завершилось сбоем`;
+      case "vi":
+        return `Một lần chạy workflow thất bại`;
+      case "zh-Hans":
+        return `工作流运行失败`;
+      case "zh-Hant":
+        return `工作流程執行失敗`;
+      case "en-XA":
+        return `[Å ŵöŕķƒļöŵ ŕûñ ƒáîļš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A workflow run fails‬`;
+    }
+    return `A workflow run fails`;
+  }
+  function settingsAutomationEventWorkflowRunFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتهي تشغيل سير عمل`;
+      case "de":
+        return `Ein Workflow-Lauf endet`;
+      case "es":
+        return `Termina una ejecución de un flujo de trabajo`;
+      case "fr":
+        return `Une exécution de workflow se termine`;
+      case "ja":
+        return `ワークフローの実行が完了`;
+      case "ko":
+        return `워크플로 실행이 끝남`;
+      case "pt-BR":
+        return `Uma execução de workflow termina`;
+      case "ru":
+        return `Выполнение рабочего процесса завершено`;
+      case "vi":
+        return `Một lần chạy workflow kết thúc`;
+      case "zh-Hans":
+        return `工作流运行结束`;
+      case "zh-Hant":
+        return `工作流程執行完成`;
+      case "en-XA":
+        return `[Å ŵöŕķƒļöŵ ŕûñ ƒîñîšĥéš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A workflow run finishes‬`;
+    }
+    return `A workflow run finishes`;
+  }
   function settingsAutomationEventWorkflowRunSucceeded() {
     switch (currentLanguage()) {
       case "ar":
@@ -118931,7 +118993,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Lowest version (empty for any new release)`;
   }
-  function settingsAutomationFilterReleaseRepository() {
+  function settingsAutomationFilterRepository() {
     switch (currentLanguage()) {
       case "ar":
         return `المستودع (المالك/الاسم)`;
@@ -118961,6 +119023,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Repository (owner/name)‬`;
     }
     return `Repository (owner/name)`;
+  }
+  function settingsAutomationFilterRunBranch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع (اتركه فارغًا لكل الفروع)`;
+      case "de":
+        return `Branch (leer für alle)`;
+      case "es":
+        return `Rama (vacío para todas)`;
+      case "fr":
+        return `Branche (vide pour toutes)`;
+      case "ja":
+        return `ブランチ（空欄ならすべて）`;
+      case "ko":
+        return `분기(비워 두면 모든 분기)`;
+      case "pt-BR":
+        return `Branch (vazio para todos)`;
+      case "ru":
+        return `Ветка (пусто — любая)`;
+      case "vi":
+        return `Nhánh (để trống cho mọi nhánh)`;
+      case "zh-Hans":
+        return `分支（留空则为所有分支）`;
+      case "zh-Hant":
+        return `分支（留空則為所有分支）`;
+      case "en-XA":
+        return `[Ɓŕáñçĥ (éɱþţý ƒöŕ éṽéŕý öñé) ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Branch (empty for every one)‬`;
+    }
+    return `Branch (empty for every one)`;
+  }
+  function settingsAutomationFilterRunWorkflow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سير العمل (الاسم أو الملف؛ اتركه فارغًا لكل سير عمل)`;
+      case "de":
+        return `Workflow (Name oder Datei; leer für alle)`;
+      case "es":
+        return `Flujo de trabajo (nombre o archivo; vacío para todos)`;
+      case "fr":
+        return `Workflow (nom ou fichier ; vide pour tous)`;
+      case "ja":
+        return `ワークフロー（名前またはファイル。空欄ならすべて）`;
+      case "ko":
+        return `워크플로(이름 또는 파일. 비워 두면 모든 워크플로)`;
+      case "pt-BR":
+        return `Workflow (nome ou arquivo; vazio para todos)`;
+      case "ru":
+        return `Рабочий процесс (название или файл; пусто — любой)`;
+      case "vi":
+        return `Workflow (tên hoặc tệp; để trống cho mọi workflow)`;
+      case "zh-Hans":
+        return `工作流（名称或文件；留空则为所有工作流）`;
+      case "zh-Hant":
+        return `工作流程（名稱或檔案；留空則為所有工作流程）`;
+      case "en-XA":
+        return `[Ŵöŕķƒļöŵ (ñáɱé öŕ ƒîļé; éɱþţý ƒöŕ éṽéŕý öñé) ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Workflow (name or file; empty for every one)‬`;
+    }
+    return `Workflow (name or file; empty for every one)`;
   }
   function settingsAutomationFilterSlackChannel() {
     switch (currentLanguage()) {
@@ -220979,11 +221103,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationEventSlackThreadReplied,
     settingsAutomationEventTaskClosed,
     settingsAutomationEventTaskTagged,
+    settingsAutomationEventWorkflowRunFailed,
+    settingsAutomationEventWorkflowRunFinished,
     settingsAutomationEventWorkflowRunSucceeded,
     settingsAutomationEventsPreview,
     settingsAutomationFilterGmailSearch,
     settingsAutomationFilterReleaseAtLeast,
-    settingsAutomationFilterReleaseRepository,
+    settingsAutomationFilterRepository,
+    settingsAutomationFilterRunBranch,
+    settingsAutomationFilterRunWorkflow,
     settingsAutomationFilterSlackChannel,
     settingsAutomationFilterSlackFrom,
     settingsAutomationFilterSlackMentionChannel,
@@ -227249,11 +227377,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationEventSlackThreadReplied": [],
     "settingsAutomationEventTaskClosed": [],
     "settingsAutomationEventTaskTagged": [],
+    "settingsAutomationEventWorkflowRunFailed": [],
+    "settingsAutomationEventWorkflowRunFinished": [],
     "settingsAutomationEventWorkflowRunSucceeded": [],
     "settingsAutomationEventsPreview": [],
     "settingsAutomationFilterGmailSearch": [],
     "settingsAutomationFilterReleaseAtLeast": [],
-    "settingsAutomationFilterReleaseRepository": [],
+    "settingsAutomationFilterRepository": [],
+    "settingsAutomationFilterRunBranch": [],
+    "settingsAutomationFilterRunWorkflow": [],
     "settingsAutomationFilterSlackChannel": [],
     "settingsAutomationFilterSlackFrom": [],
     "settingsAutomationFilterSlackMentionChannel": [],

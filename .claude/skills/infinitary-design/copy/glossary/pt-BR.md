@@ -234,6 +234,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
 | window wash | véu da janela | The theme color laid over the blurred background. |
+| workflow run (GitHub Actions) | execução de workflow | "Uma execução de workflow falha"; the workflow itself stays "workflow" (masculine). |
 | working copy | cópia de trabalho | |
 | workspace (the personal one) | espaço de trabalho | Never "área de trabalho", which is the desktop. |
 | worktree (avoided) | cópia de trabalho | |

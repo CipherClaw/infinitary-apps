@@ -4399,11 +4399,15 @@
 "settingsAutomationEventSlackThreadReplied" = "Someone replies in a thread";
 "settingsAutomationEventTaskClosed" = "A task closes";
 "settingsAutomationEventTaskTagged" = "Work reaches a tag";
+"settingsAutomationEventWorkflowRunFailed" = "A workflow run fails";
+"settingsAutomationEventWorkflowRunFinished" = "A workflow run finishes";
 "settingsAutomationEventWorkflowRunSucceeded" = "A workflow run succeeds";
 "settingsAutomationEventsPreview" = "- (a summary of each event that arrived)";
 "settingsAutomationFilterGmailSearch" = "Search words (Gmail's own, such as from:ada@example.com; empty for every message)";
 "settingsAutomationFilterReleaseAtLeast" = "Lowest version (empty for any new release)";
-"settingsAutomationFilterReleaseRepository" = "Repository (owner/name)";
+"settingsAutomationFilterRepository" = "Repository (owner/name)";
+"settingsAutomationFilterRunBranch" = "Branch (empty for every one)";
+"settingsAutomationFilterRunWorkflow" = "Workflow (name or file; empty for every one)";
 "settingsAutomationFilterSlackChannel" = "Conversation (its ID, such as C0123ABCD, or a Slack link to it)";
 "settingsAutomationFilterSlackFrom" = "From (a person's Slack member ID, empty for anyone)";
 "settingsAutomationFilterSlackMentionChannel" = "Conversation (empty for every one)";

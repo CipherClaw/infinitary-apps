@@ -4399,11 +4399,15 @@
 "settingsAutomationEventSlackThreadReplied" = "Кто-то отвечает в ветке";
 "settingsAutomationEventTaskClosed" = "Задача закрыта";
 "settingsAutomationEventTaskTagged" = "Работа достигает тега";
+"settingsAutomationEventWorkflowRunFailed" = "Выполнение рабочего процесса завершилось сбоем";
+"settingsAutomationEventWorkflowRunFinished" = "Выполнение рабочего процесса завершено";
 "settingsAutomationEventWorkflowRunSucceeded" = "Выполнение рабочего процесса завершилось успешно";
 "settingsAutomationEventsPreview" = "- (сводка по каждому пришедшему событию)";
 "settingsAutomationFilterGmailSearch" = "Слова для поиска (в синтаксисе Gmail, например from:ada@example.com; пусто — все письма)";
 "settingsAutomationFilterReleaseAtLeast" = "Наименьшая версия (пусто — любой новый релиз)";
-"settingsAutomationFilterReleaseRepository" = "Репозиторий (владелец/название)";
+"settingsAutomationFilterRepository" = "Репозиторий (владелец/название)";
+"settingsAutomationFilterRunBranch" = "Ветка (пусто — любая)";
+"settingsAutomationFilterRunWorkflow" = "Рабочий процесс (название или файл; пусто — любой)";
 "settingsAutomationFilterSlackChannel" = "Разговор (его ID, например C0123ABCD, или ссылка Slack на него)";
 "settingsAutomationFilterSlackFrom" = "От кого (ID участника Slack, пусто — от любого)";
 "settingsAutomationFilterSlackMentionChannel" = "Разговор (пусто — любой)";

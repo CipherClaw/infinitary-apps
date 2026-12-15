@@ -5170,11 +5170,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">Jemand antwortet in einem Thread</string>
     <string name="settingsAutomationEventTaskClosed">Eine Aufgabe wird geschlossen</string>
     <string name="settingsAutomationEventTaskTagged">Arbeit erreicht ein Tag</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">Ein Workflow-Lauf schlägt fehl</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">Ein Workflow-Lauf endet</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Ein Workflow-Lauf ist erfolgreich</string>
     <string name="settingsAutomationEventsPreview">- (eine Zusammenfassung jedes eingetroffenen Ereignisses)</string>
     <string name="settingsAutomationFilterGmailSearch">Suchbegriffe (in Gmails Form, etwa from:ada@example.com; leer für jede Nachricht)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Niedrigste Version (leer für jedes neue Release)</string>
-    <string name="settingsAutomationFilterReleaseRepository">Repository (Besitzer/Name)</string>
+    <string name="settingsAutomationFilterRepository">Repository (Besitzer/Name)</string>
+    <string name="settingsAutomationFilterRunBranch">Branch (leer für alle)</string>
+    <string name="settingsAutomationFilterRunWorkflow">Workflow (Name oder Datei; leer für alle)</string>
     <string name="settingsAutomationFilterSlackChannel">Unterhaltung (ihre ID, etwa C0123ABCD, oder ein Slack-Link dorthin)</string>
     <string name="settingsAutomationFilterSlackFrom">Von (die Slack-Mitglieds-ID einer Person, leer für alle)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">Unterhaltung (leer für alle)</string>

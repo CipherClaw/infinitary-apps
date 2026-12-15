@@ -5938,11 +5938,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">يرد أحدهم في سلسلة</string>
     <string name="settingsAutomationEventTaskClosed">تُغلق مهمة</string>
     <string name="settingsAutomationEventTaskTagged">يصل العمل إلى وسم</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">يفشل تشغيل سير عمل</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">ينتهي تشغيل سير عمل</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">ينجح تشغيل سير عمل</string>
     <string name="settingsAutomationEventsPreview">- (ملخص لكل حدث وصل)</string>
     <string name="settingsAutomationFilterGmailSearch">كلمات البحث (بصيغة Gmail، مثل from:ada@example.com؛ اتركها فارغة لكل رسالة)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">أدنى إصدار (اتركه فارغًا لأي إصدار جديد)</string>
-    <string name="settingsAutomationFilterReleaseRepository">المستودع (المالك/الاسم)</string>
+    <string name="settingsAutomationFilterRepository">المستودع (المالك/الاسم)</string>
+    <string name="settingsAutomationFilterRunBranch">الفرع (اتركه فارغًا لكل الفروع)</string>
+    <string name="settingsAutomationFilterRunWorkflow">سير العمل (الاسم أو الملف؛ اتركه فارغًا لكل سير عمل)</string>
     <string name="settingsAutomationFilterSlackChannel">المحادثة (معرّفها، مثل C0123ABCD، أو رابط Slack إليها)</string>
     <string name="settingsAutomationFilterSlackFrom">من (معرّف عضو Slack لشخص، فارغ لأي شخص)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">المحادثة (اتركه فارغًا لكل المحادثات)</string>

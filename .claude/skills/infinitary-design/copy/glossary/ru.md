@@ -269,6 +269,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |
+| workflow run (GitHub Actions) | выполнение рабочего процесса | "Выполнение рабочего процесса завершилось сбоем"; the workflow itself is "рабочий процесс" (masculine). |
 | working copy | рабочая копия | Replaces worktree. |
 | workspace (the personal one) | рабочее пространство | Kept apart from "рабочая копия". |
 | Wrapped (Usage's shareable picture) | Wrapped | A feature name kept in Latin letters: «Открыть Wrapped». |

@@ -13,6 +13,7 @@ export const WORKFLOW_RUN_FAILED = "workflow_run_failed";
 export const WORKFLOW_RUN_FINISHED = "workflow_run_finished";
 export const WORKFLOW_RUN_SUCCEEDED = "workflow_run_succeeded";
 
+// i18n-exempt: the agents' names for the filters; Settings shows the catalog's words
 const FILTERS = [
   { name: "repository", label: "Repository (owner/name)", required: true },
   { name: "workflow", label: "Workflow (name or file; empty for every one)" },
@@ -22,6 +23,7 @@ const FILTERS = [
 export const GITHUB_RUN_EVENTS: readonly IntegrationEventSpec[] = [
   {
     name: WORKFLOW_RUN_FAILED,
+    // i18n-exempt: the agents' name for the event; Settings shows the catalog's words
     label: "A workflow run fails",
     description:
       "A GitHub Actions run in the repository fails: told once per run, at its first failed job while it still runs, or when it ends failed, timed out or unable to start, or cancelled after a job failed. Filter by workflow (its name, its file such as build.yml, or the file without .yml) and branch. The summary carries the run's id, workflow, branch, event, attempt, version, each failed job with its failed step, the newest passing run of that workflow on that branch and its version, and the run's page. Runs from a fork are left out. Only runs created after the rule starts listening are told, and a re-run keeps its run's creation time, so a run already going then, or a later re-run of one, may never be told.",
@@ -30,6 +32,7 @@ export const GITHUB_RUN_EVENTS: readonly IntegrationEventSpec[] = [
   },
   {
     name: WORKFLOW_RUN_FINISHED,
+    // i18n-exempt: the agents' name for the event; Settings shows the catalog's words
     label: "A workflow run finishes",
     description:
       "A GitHub Actions run in the repository ends, whatever its conclusion: told once per run. Filter by workflow (its name, its file such as build.yml, or the file without .yml) and branch. The summary carries the run's id, workflow, branch, event, attempt, version and conclusion, each failed job with its failed step, the newest passing run of that workflow on that branch when this one did not pass, and the run's page. Runs from a fork are left out. Only runs created after the rule starts listening are told, and a re-run keeps its run's creation time, so a run already going then, or a later re-run of one, may never be told.",

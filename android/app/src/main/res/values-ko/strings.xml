@@ -4978,11 +4978,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">누군가 스레드에 답글을 남김</string>
     <string name="settingsAutomationEventTaskClosed">작업이 닫힘</string>
     <string name="settingsAutomationEventTaskTagged">작업이 태그에 포함됨</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">워크플로 실행이 실패함</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">워크플로 실행이 끝남</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">워크플로 실행이 성공함</string>
     <string name="settingsAutomationEventsPreview">- (도착한 각 이벤트의 요약)</string>
     <string name="settingsAutomationFilterGmailSearch">검색어(Gmail 형식, 예: from:ada@example.com. 비워 두면 모든 메시지)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">최저 버전(비워 두면 모든 새 릴리스)</string>
-    <string name="settingsAutomationFilterReleaseRepository">저장소(소유자/이름)</string>
+    <string name="settingsAutomationFilterRepository">저장소(소유자/이름)</string>
+    <string name="settingsAutomationFilterRunBranch">분기(비워 두면 모든 분기)</string>
+    <string name="settingsAutomationFilterRunWorkflow">워크플로(이름 또는 파일. 비워 두면 모든 워크플로)</string>
     <string name="settingsAutomationFilterSlackChannel">대화(C0123ABCD 같은 ID 또는 해당 Slack 링크)</string>
     <string name="settingsAutomationFilterSlackFrom">보낸 사람(Slack 멤버 ID, 비우면 누구나)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">대화(비워 두면 모든 대화)</string>

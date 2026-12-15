@@ -5554,11 +5554,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">Кто-то отвечает в ветке</string>
     <string name="settingsAutomationEventTaskClosed">Задача закрыта</string>
     <string name="settingsAutomationEventTaskTagged">Работа достигает тега</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">Выполнение рабочего процесса завершилось сбоем</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">Выполнение рабочего процесса завершено</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Выполнение рабочего процесса завершилось успешно</string>
     <string name="settingsAutomationEventsPreview">- (сводка по каждому пришедшему событию)</string>
     <string name="settingsAutomationFilterGmailSearch">Слова для поиска (в синтаксисе Gmail, например from:ada@example.com; пусто — все письма)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Наименьшая версия (пусто — любой новый релиз)</string>
-    <string name="settingsAutomationFilterReleaseRepository">Репозиторий (владелец/название)</string>
+    <string name="settingsAutomationFilterRepository">Репозиторий (владелец/название)</string>
+    <string name="settingsAutomationFilterRunBranch">Ветка (пусто — любая)</string>
+    <string name="settingsAutomationFilterRunWorkflow">Рабочий процесс (название или файл; пусто — любой)</string>
     <string name="settingsAutomationFilterSlackChannel">Разговор (его ID, например C0123ABCD, или ссылка Slack на него)</string>
     <string name="settingsAutomationFilterSlackFrom">От кого (ID участника Slack, пусто — от любого)</string>
     <string name="settingsAutomationFilterSlackMentionChannel">Разговор (пусто — любой)</string>

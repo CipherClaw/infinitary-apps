@@ -4978,11 +4978,15 @@
     <string name="settingsAutomationEventSlackThreadReplied">有人在帖子中回复</string>
     <string name="settingsAutomationEventTaskClosed">任务关闭</string>
     <string name="settingsAutomationEventTaskTagged">工作进入标签</string>
+    <string name="settingsAutomationEventWorkflowRunFailed">工作流运行失败</string>
+    <string name="settingsAutomationEventWorkflowRunFinished">工作流运行结束</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">工作流运行成功</string>
     <string name="settingsAutomationEventsPreview">- （每个到达事件的摘要）</string>
     <string name="settingsAutomationFilterGmailSearch">搜索词（Gmail 自己的格式，例如 from:ada@example.com；留空则接收每封邮件）</string>
     <string name="settingsAutomationFilterReleaseAtLeast">最低版本（留空则接收任何新版本）</string>
-    <string name="settingsAutomationFilterReleaseRepository">仓库（所有者/名称）</string>
+    <string name="settingsAutomationFilterRepository">仓库（所有者/名称）</string>
+    <string name="settingsAutomationFilterRunBranch">分支（留空则为所有分支）</string>
+    <string name="settingsAutomationFilterRunWorkflow">工作流（名称或文件；留空则为所有工作流）</string>
     <string name="settingsAutomationFilterSlackChannel">对话（其 ID，例如 C0123ABCD，或指向它的 Slack 链接）</string>
     <string name="settingsAutomationFilterSlackFrom">来自（某人的 Slack 成员 ID，留空表示任何人）</string>
     <string name="settingsAutomationFilterSlackMentionChannel">对话（留空则为所有对话）</string>
