@@ -272,7 +272,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
             )
         }
         // Glance draws at most ten children in one row or column, so each group of rows is a column of its own.
-        Column(GlanceModifier.fillMaxWidth().padding(top = 6.dp, bottom = 6.dp)) {
+        Column(GlanceModifier.fillMaxWidth().padding(top = 4.dp, bottom = 4.dp)) {
             if (facts.waiting) {
                 val (shown, more) = facts.cards(3)
                 shown.forEach { card -> GlanceCardRow(card, lines = 1, colors, GlanceModifier.clickable(opens(facts.link(card)))) }
@@ -283,7 +283,7 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
         }
         Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.line)) {}
         Column(GlanceModifier.fillMaxWidth()) {
-            GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(vertical = 6.dp))
+            GlanceWorking(facts.glance.working, colors, GlanceModifier.padding(vertical = 4.dp))
             facts.glance.tasks.forEach { task -> GlanceTaskRow(task, colors, GlanceModifier.clickable(opens(facts.link(task)))) }
         }
         Spacer(GlanceModifier.defaultWeight())
@@ -327,7 +327,7 @@ private fun GlanceWorking(count: Int, colors: GlanceColors, modifier: GlanceModi
 /** A waiting card: its accent ring, its title, and its key, what it asks and its project on the line below. */
 @Composable
 private fun GlanceCardRow(card: PhoneGlance.Card, lines: Int, colors: GlanceColors, modifier: GlanceModifier) {
-    Row(modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+    Row(modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         // The ring sits beside the title's first line.
         Box(GlanceModifier.padding(top = 6.dp)) {
             Image(ImageProvider(R.drawable.glance_ring), null, GlanceModifier.size(7.dp), colorFilter = ColorFilter.tint(colors.accent))
@@ -351,7 +351,7 @@ private fun asked(card: PhoneGlance.Card): String {
 
 @Composable
 private fun GlanceTaskRow(task: PhoneGlance.Task, colors: GlanceColors, modifier: GlanceModifier) {
-    Row(modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().padding(vertical = 1.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(ImageProvider(R.drawable.glance_dot), null, GlanceModifier.size(6.dp), colorFilter = ColorFilter.tint(colors.hot))
         Spacer(GlanceModifier.width(6.dp))
         Text(task.key, style = micro(colors.muted), maxLines = 1)
