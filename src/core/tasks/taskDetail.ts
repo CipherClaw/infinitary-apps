@@ -19,7 +19,7 @@ import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { standingDependencyWaits } from "./dependencyWaits";
-import { settlePartsStatus } from "./partsStatus";
+import { openWorkUnderFinished, settlePartsStatus } from "./partsStatus";
 import { type ConcernedEventView, condenseActivity } from "./recordActivity";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
@@ -104,6 +104,8 @@ export function taskDetailOf(
   const moved = settlePartsStatus(under);
   const view = moved.get(id) ?? own;
   const parts = read.map((part) => moved.get(part.id) ?? part);
+  const settled = new Map([...under].map(([key, each]) => [key, moved.get(key) ?? each] as const));
+  const partsUnderFinished = openWorkUnderFinished(parts, settled);
   const origin = crewFilingOrigin(record, graph);
   const timeline = tasks.timeline(id);
   const why = timeline.find((event) => typeof event.data?.why === "string")?.data?.why;
@@ -218,6 +220,7 @@ export function taskDetailOf(
       : {}),
     ...(cost ? { cost } : {}),
     ...(parts.length > 0 ? { parts } : {}),
+    ...(partsUnderFinished.length > 0 ? { partsUnderFinished } : {}),
     intent: record.intent,
     liveValidation: proof,
     // The rigor the host derived at dispatch (delivery rigor phase 2), off

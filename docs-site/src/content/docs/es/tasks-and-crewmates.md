@@ -11,7 +11,7 @@ source:
   "#a-tasks-card":
     "4364e2928c2d27d5"
   "#a-task-split-into-parts":
-    "c785bee0ef72aedb"
+    "9be64c333b17ce3a"
   "#tags":
     "6bed00f97966b8f6"
   "#steering-a-crewmate":
@@ -158,6 +158,7 @@ Para abrir la tarjeta de una parte, haz clic en ella, o llega a ella con el tecl
 
 Una tarea de tus pendientes cuyas partes hacen el trabajo nunca te pide su propio **Iniciar**.
 En su lugar, lo alto de su pestaña **Info** dice qué esperan sus partes, como «Su última parte espera que presiones Iniciar», y la tarea se cierra sola cuando se cierran sus partes.
+También cuenta el trabajo abierto bajo una parte terminada, como las compilaciones de un plan que se cerró como respondido.
 
 Cuando apruebas un plan de dos o más partes que no está bajo ninguna otra tarea, sus partes se archivan bajo el propio plan.
 El plan sigue cerrado como respondido, y al fijarlo sus partes abiertas quedan juntas debajo de él en **Fijadas**.

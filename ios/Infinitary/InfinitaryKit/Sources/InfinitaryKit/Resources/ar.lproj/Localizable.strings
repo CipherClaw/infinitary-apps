@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "لدى %1$@ بطاقة لك. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.";
 "recordPartsLastWorking" = "%1$@ قيد العمل. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.";
 "recordPartsOpenGuidance" = "%1$@. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. تحت أجزائها المنتهية: %2$@. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.";
+"recordPartsUnderFinished" = "بانتظار العمل تحت أجزائها المنتهية";
+"recordPartsUnderFinishedGuidance" = "تحت أجزائها المنتهية: %1$@.";
 "recordPersonalNone" = "لا شيء، على %1$@";
 "recordPersonalVersion" = "النسخة %2$@ من %3$@، على %1$@";
 "recordPolicyParentTask" = "المهمة الأم";

@@ -4678,6 +4678,9 @@
         <item quantity="other">Wartet auf %1$s von ihren %2$s Teilen</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. Unter ihren fertigen Teilen: %2$s. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.</string>
+    <string name="recordPartsUnderFinished">Wartet auf die Arbeit unter ihren fertigen Teilen</string>
+    <string name="recordPartsUnderFinishedGuidance">Unter ihren fertigen Teilen: %1$s.</string>
     <string name="recordPersonalNone">Keine, auf %1$s</string>
     <string name="recordPersonalVersion">Version %2$s vom %3$s, auf %1$s</string>
     <string name="recordPolicyParentTask">Übergeordnete Aufgabe</string>

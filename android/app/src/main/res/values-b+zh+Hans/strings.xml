@@ -4502,6 +4502,9 @@
         <item quantity="other">正在等待它 %2$s 个部分中的 %1$s 个</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s。它的部分全部关闭后，此任务会自动关闭。</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s。已完成部分之下：%2$s。它的部分全部关闭后，此任务会自动关闭。</string>
+    <string name="recordPartsUnderFinished">正在等待它已完成部分之下的工作</string>
+    <string name="recordPartsUnderFinishedGuidance">已完成部分之下：%1$s。</string>
     <string name="recordPersonalNone">无，%1$s</string>
     <string name="recordPersonalVersion">%3$s 的版本 %2$s，%1$s</string>
     <string name="recordPolicyParentTask">上级任务</string>

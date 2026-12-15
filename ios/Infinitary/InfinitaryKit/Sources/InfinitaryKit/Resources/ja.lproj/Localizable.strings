@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@ にあなた宛てのカードがあります。パートがすべて終了すると、このタスクは自動で終了します。";
 "recordPartsLastWorking" = "%1$@ は作業中です。パートがすべて終了すると、このタスクは自動で終了します。";
 "recordPartsOpenGuidance" = "%1$@。パートがすべて終了すると、このタスクは自動で終了します。";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@。完了したパートの下：%2$@。パートがすべて終了すると、このタスクは自動で終了します。";
+"recordPartsUnderFinished" = "完了したパートの下の作業を待っています";
+"recordPartsUnderFinishedGuidance" = "完了したパートの下：%1$@。";
 "recordPersonalNone" = "なし（%1$@）";
 "recordPersonalVersion" = "%3$@ のバージョン %2$@（%1$@）";
 "recordPolicyParentTask" = "親タスク";

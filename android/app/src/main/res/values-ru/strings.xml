@@ -5030,6 +5030,9 @@
         <item quantity="other">Ждёт %1$s из %2$s частей</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. Эта задача закроется сама, когда закроются её части.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. Под завершёнными частями: %2$s. Эта задача закроется сама, когда закроются её части.</string>
+    <string name="recordPartsUnderFinished">Ждёт работу под завершёнными частями</string>
+    <string name="recordPartsUnderFinishedGuidance">Под завершёнными частями: %1$s.</string>
     <string name="recordPersonalNone">Нет, на компьютере %1$s</string>
     <string name="recordPersonalVersion">Версия %2$s от %3$s, на компьютере %1$s</string>
     <string name="recordPolicyParentTask">Родительская задача</string>

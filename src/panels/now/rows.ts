@@ -918,7 +918,11 @@ export type PartSegment = {
   id: string | null;
 };
 
-/** The closed tasks the board holds under each task, by parent: the parents of live work. */
+/**
+ * The closed tasks the board holds under each task, by parent: the parents
+ * of live work, each list in the order they closed, as the host's
+ * `closedIds` lists them.
+ */
 const closedPartsByBoard = new WeakMap<PanelTaskBoard, ReadonlyMap<string, PanelTaskRow[]>>();
 
 function closedPartsOf(board: PanelTaskBoard): ReadonlyMap<string, PanelTaskRow[]> {
@@ -931,6 +935,8 @@ function closedPartsOf(board: PanelTaskBoard): ReadonlyMap<string, PanelTaskRow[
       list.push(task);
       next.set(task.parentId, list);
     }
+    for (const list of next.values())
+      list.sort((a, b) => (a.closedAt ?? 0) - (b.closedAt ?? 0) || a.createdAt - b.createdAt);
     parts = next;
     closedPartsByBoard.set(board, parts);
   }
@@ -947,16 +953,11 @@ function closedPartsOf(board: PanelTaskBoard): ReadonlyMap<string, PanelTaskRow[
 function openTreeOf(board: PanelTaskBoard, task: PanelTaskRow): PanelTaskRow[] {
   const open = openPartsOf(board);
   const closed = closedPartsOf(board);
-  const byId = new Map(board.tasks.map((row) => [row.id, row]));
   const listed: PanelTaskRow[] = [];
   // A row met twice would be a loop of parents, which the graph refuses to write.
   const seen = new Set<string>([task.id]);
   const walk = (id: string) => {
-    const closedOrder = byId.get(id)?.children.closedIds ?? [];
-    const finished = [...(closed.get(id) ?? [])].sort(
-      (a, b) => rank(closedOrder, a.id) - rank(closedOrder, b.id) || a.createdAt - b.createdAt,
-    );
-    for (const part of [...(open.get(id) ?? []), ...finished]) {
+    for (const part of [...(open.get(id) ?? []), ...(closed.get(id) ?? [])]) {
       if (seen.has(part.id)) continue;
       seen.add(part.id);
       if (part.status !== "done" && part.status !== "dropped") listed.push(part);
@@ -965,11 +966,6 @@ function openTreeOf(board: PanelTaskBoard, task: PanelTaskRow): PanelTaskRow[] {
   };
   walk(task.id);
   return listed;
-}
-
-function rank(order: readonly string[], id: string): number {
-  const at = order.indexOf(id);
-  return at === -1 ? order.length : at;
 }
 
 /**

@@ -5382,6 +5382,9 @@
         <item quantity="other">بانتظار %1$s من أجزائها الـ %2$s</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. تحت أجزائها المنتهية: %2$s. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.</string>
+    <string name="recordPartsUnderFinished">بانتظار العمل تحت أجزائها المنتهية</string>
+    <string name="recordPartsUnderFinishedGuidance">تحت أجزائها المنتهية: %1$s.</string>
     <string name="recordPersonalNone">لا شيء، على %1$s</string>
     <string name="recordPersonalVersion">النسخة %2$s من %3$s، على %1$s</string>
     <string name="recordPolicyParentTask">المهمة الأم</string>

@@ -4502,6 +4502,9 @@
         <item quantity="other">Đang chờ %1$s trên tổng số %2$s phần</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. Dưới các phần đã xong của nó: %2$s. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.</string>
+    <string name="recordPartsUnderFinished">Đang chờ công việc dưới các phần đã xong của nó</string>
+    <string name="recordPartsUnderFinishedGuidance">Dưới các phần đã xong của nó: %1$s.</string>
     <string name="recordPersonalNone">Không có, trên %1$s</string>
     <string name="recordPersonalVersion">Phiên bản %2$s từ %3$s, trên %1$s</string>
     <string name="recordPolicyParentTask">Tác vụ cha</string>

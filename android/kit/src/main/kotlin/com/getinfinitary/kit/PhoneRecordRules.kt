@@ -353,12 +353,12 @@ object PhoneRecord {
             task.blockedBy.isNotEmpty() || task.flags?.blocked == true) return null
         val parts = task.parts.orEmpty()
         val open = parts.filter { it.status == "open" || it.status == "active" }
-        if (open.isEmpty()) return null
-        val marks = open.map { PhoneTaskFacts.status(it).mark }
-        if (open.size == 1) {
+        val deeper = task.partsUnderFinished.orEmpty()
+        if (open.isEmpty() && deeper.isEmpty()) return null
+        if (open.size == 1 && deeper.isEmpty()) {
             val part = open.first()
             val key = part.key.ifEmpty { part.id }
-            return when (marks.first()) {
+            return when (PhoneTaskFacts.status(part).mark) {
                 "backlog" -> PhoneMessages.recordPartsLastBacklog() to PhoneMessages.recordPartsLastBacklogGuidance(key = key)
                 "waiting" -> PhoneMessages.recordPartsLastWaiting() to PhoneMessages.recordPartsLastWaitingGuidance(key = key)
                 "interrupted" -> PhoneMessages.recordPartsLast() to PhoneMessages.recordPartsLastInterrupted(key = key)
@@ -378,12 +378,20 @@ object PhoneRecord {
             "queued" to { count -> PhoneMessages.recordPartsCountQueued(count = count) },
             "backlog" to { count -> PhoneMessages.recordPartsCountBacklog(count = count) },
         )
-        val counts = said.mapNotNull { (mark, words) ->
-            val count = marks.count { it == mark }
-            if (count > 0) words(count) else null
+        val countsOf = { tasks: List<PhoneTask> ->
+            val marks = tasks.map { PhoneTaskFacts.status(it).mark }
+            PhoneFormats.list(said.mapNotNull { (mark, words) ->
+                val count = marks.count { it == mark }
+                if (count > 0) words(count) else null
+            })
         }
+        if (open.isEmpty()) {
+            return PhoneMessages.recordPartsUnderFinished() to PhoneMessages.recordPartsUnderFinishedGuidance(under = countsOf(deeper))
+        }
+        val guidance = if (deeper.isEmpty()) PhoneMessages.recordPartsOpenGuidance(counts = countsOf(open))
+        else PhoneMessages.recordPartsOpenUnderFinishedGuidance(counts = countsOf(open), under = countsOf(deeper))
         return PhoneMessages.recordPartsOpen(open = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(open.size), total = parts.size) to
-            PhoneMessages.recordPartsOpenGuidance(counts = PhoneFormats.list(counts))
+            guidance
     }
 
     internal val closeWords: Map<String, String>

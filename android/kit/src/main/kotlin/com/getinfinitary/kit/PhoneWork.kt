@@ -216,6 +216,11 @@ data class PhoneTask(
      */
     val parts: List<PhoneTask>? = null,
     /**
+     * The open work under its finished parts, each as its Tasks row reads it (`taskDetailSchema.partsUnderFinished`);
+     * absent when there is none, and from an older Mac. The attention sentence counts it beside the open parts.
+     */
+    val partsUnderFinished: List<PhoneTask>? = null,
+    /**
      * Where the task's time went, worked out by the computer at this read (`taskDetailSchema.time`), kept as sent so a
      * shape the phone cannot read leaves out only the Timeline tab; absent from a computer on an older app.
      */
@@ -622,6 +627,7 @@ data class PhoneTask(
                 browser = f.objOr("browser") { val b = PhoneFields.of(it); Browser(b.string("state"), b.stringOr("control")) },
                 deliverable = f.stringOr("deliverable"),
                 parts = f.listOr("parts") { read(it, home) },
+                partsUnderFinished = f.listOr("partsUnderFinished") { read(it, home) },
                 time = f.raw("time"),
             )
         }

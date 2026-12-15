@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@ 有一張給你的卡片。它的部分全部關閉後，此任務會自動關閉。";
 "recordPartsLastWorking" = "%1$@ 正在工作。它的部分全部關閉後，此任務會自動關閉。";
 "recordPartsOpenGuidance" = "%1$@。它的部分全部關閉後，此任務會自動關閉。";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@。已完成部分之下：%2$@。它的部分全部關閉後，此任務會自動關閉。";
+"recordPartsUnderFinished" = "正在等待它已完成部分之下的工作";
+"recordPartsUnderFinishedGuidance" = "已完成部分之下：%1$@。";
 "recordPersonalNone" = "無，%1$@";
 "recordPersonalVersion" = "%3$@ 的版本 %2$@，%1$@";
 "recordPolicyParentTask" = "上層任務";

@@ -4854,6 +4854,9 @@
         <item quantity="other">Aguardando %1$s das %2$s partes dela</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. Sob as partes concluídas dela: %2$s. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.</string>
+    <string name="recordPartsUnderFinished">Aguardando o trabalho sob as partes concluídas dela</string>
+    <string name="recordPartsUnderFinishedGuidance">Sob as partes concluídas dela: %1$s.</string>
     <string name="recordPersonalNone">Nenhuma, em %1$s</string>
     <string name="recordPersonalVersion">Versão %2$s de %3$s, em %1$s</string>
     <string name="recordPolicyParentTask">Tarefa principal</string>

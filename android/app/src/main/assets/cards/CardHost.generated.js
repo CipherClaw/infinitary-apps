@@ -103645,6 +103645,102 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${counts}. This task closes by itself once its parts close.`;
   }
+  function recordPartsOpenUnderFinishedGuidance(input2) {
+    const counts = input2.counts;
+    const under = input2.under;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${counts}. تحت أجزائها المنتهية: ${under}. تُغلق هذه المهمة من تلقاء نفسها عند إغلاق أجزائها.`;
+      case "de":
+        return `${counts}. Unter ihren fertigen Teilen: ${under}. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.`;
+      case "es":
+        return `${counts}. Bajo sus partes terminadas: ${under}. Esta tarea se cierra sola cuando se cierran sus partes.`;
+      case "fr":
+        return `${counts}. Sous ses parties terminées : ${under}. Cette tâche se ferme d’elle-même une fois ses parties closes.`;
+      case "ja":
+        return `${counts}。完了したパートの下：${under}。パートがすべて終了すると、このタスクは自動で終了します。`;
+      case "ko":
+        return `${counts}. 끝난 부분 아래: ${under}. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.`;
+      case "pt-BR":
+        return `${counts}. Sob as partes concluídas dela: ${under}. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.`;
+      case "ru":
+        return `${counts}. Под завершёнными частями: ${under}. Эта задача закроется сама, когда закроются её части.`;
+      case "vi":
+        return `${counts}. Dưới các phần đã xong của nó: ${under}. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.`;
+      case "zh-Hans":
+        return `${counts}。已完成部分之下：${under}。它的部分全部关闭后，此任务会自动关闭。`;
+      case "zh-Hant":
+        return `${counts}。已完成部分之下：${under}。它的部分全部關閉後，此任務會自動關閉。`;
+      case "en-XA":
+        return `[${counts}. Ûñðéŕ îţš ƒîñîšĥéð þáŕţš: ${under}. Ţĥîš ţášķ çļöšéš ƀý îţšéļƒ öñçé îţš þáŕţš çļöšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${counts}‮. Under its finished parts: ‬${under}‮. This task closes by itself once its parts close.‬`;
+    }
+    return `${counts}. Under its finished parts: ${under}. This task closes by itself once its parts close.`;
+  }
+  function recordPartsUnderFinished() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار العمل تحت أجزائها المنتهية`;
+      case "de":
+        return `Wartet auf die Arbeit unter ihren fertigen Teilen`;
+      case "es":
+        return `Esperando el trabajo bajo sus partes terminadas`;
+      case "fr":
+        return `En attente du travail sous ses parties terminées`;
+      case "ja":
+        return `完了したパートの下の作業を待っています`;
+      case "ko":
+        return `끝난 부분 아래의 작업을 기다리는 중`;
+      case "pt-BR":
+        return `Aguardando o trabalho sob as partes concluídas dela`;
+      case "ru":
+        return `Ждёт работу под завершёнными частями`;
+      case "vi":
+        return `Đang chờ công việc dưới các phần đã xong của nó`;
+      case "zh-Hans":
+        return `正在等待它已完成部分之下的工作`;
+      case "zh-Hant":
+        return `正在等待它已完成部分之下的工作`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ŵöŕķ ûñðéŕ îţš ƒîñîšĥéð þáŕţš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the work under its finished parts‬`;
+    }
+    return `Waiting for the work under its finished parts`;
+  }
+  function recordPartsUnderFinishedGuidance(input2) {
+    const under = input2.under;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحت أجزائها المنتهية: ${under}.`;
+      case "de":
+        return `Unter ihren fertigen Teilen: ${under}.`;
+      case "es":
+        return `Bajo sus partes terminadas: ${under}.`;
+      case "fr":
+        return `Sous ses parties terminées : ${under}.`;
+      case "ja":
+        return `完了したパートの下：${under}。`;
+      case "ko":
+        return `끝난 부분 아래: ${under}.`;
+      case "pt-BR":
+        return `Sob as partes concluídas dela: ${under}.`;
+      case "ru":
+        return `Под завершёнными частями: ${under}.`;
+      case "vi":
+        return `Dưới các phần đã xong của nó: ${under}.`;
+      case "zh-Hans":
+        return `已完成部分之下：${under}。`;
+      case "zh-Hant":
+        return `已完成部分之下：${under}。`;
+      case "en-XA":
+        return `[Ûñðéŕ îţš ƒîñîšĥéð þáŕţš: ${under}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Under its finished parts: ‬${under}‮.‬`;
+    }
+    return `Under its finished parts: ${under}.`;
+  }
   function recordPersonalNone(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -220032,6 +220128,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordPartsLastWorking,
     recordPartsOpen,
     recordPartsOpenGuidance,
+    recordPartsOpenUnderFinishedGuidance,
+    recordPartsUnderFinished,
+    recordPartsUnderFinishedGuidance,
     recordPersonalNone,
     recordPersonalVersion,
     recordPolicyParentTask,
@@ -226286,6 +226385,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordPartsLastWorking": ["key"],
     "recordPartsOpen": ["open", "total"],
     "recordPartsOpenGuidance": ["counts"],
+    "recordPartsOpenUnderFinishedGuidance": ["counts", "under"],
+    "recordPartsUnderFinished": [],
+    "recordPartsUnderFinishedGuidance": ["under"],
     "recordPersonalNone": ["computer"],
     "recordPersonalVersion": ["computer", "version", "when"],
     "recordPolicyParentTask": [],
@@ -252655,6 +252757,14 @@ ${startersHtml()}`;
      * older home.
      */
     parts: array(taskViewSchema).optional(),
+    /**
+     * The open work under its finished parts, each as its Tasks row reads it:
+     * down each line from a finished part, the nearest open task. Its parts
+     * sentence counts these beside its open parts, as its status word reads
+     * them (INF-13436's plan). Absent when there is none, and from an older
+     * home.
+     */
+    partsUnderFinished: array(taskViewSchema).optional(),
     liveValidation: liveValidationSummarySchema.optional(),
     /** Current policies, separate from dispatch and published delivery history. */
     policies: effectiveTaskPoliciesSchema.nullable().optional(),

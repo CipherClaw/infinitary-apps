@@ -4146,6 +4146,9 @@ recordPartsLastWaitingGuidance	key
 recordPartsLastWorking	key	
 recordPartsOpen	open,total	total
 recordPartsOpenGuidance	counts	
+recordPartsOpenUnderFinishedGuidance	counts,under	
+recordPartsUnderFinished		
+recordPartsUnderFinishedGuidance	under	
 recordPersonalNone	computer	
 recordPersonalVersion	computer,version,when	
 recordPolicyParentTask		

@@ -4502,6 +4502,9 @@
         <item quantity="other">%2$s件のパートのうち%1$s件を待っています</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s。パートがすべて終了すると、このタスクは自動で終了します。</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s。完了したパートの下：%2$s。パートがすべて終了すると、このタスクは自動で終了します。</string>
+    <string name="recordPartsUnderFinished">完了したパートの下の作業を待っています</string>
+    <string name="recordPartsUnderFinishedGuidance">完了したパートの下：%1$s。</string>
     <string name="recordPersonalNone">なし（%1$s）</string>
     <string name="recordPersonalVersion">%3$s のバージョン %2$s（%1$s）</string>
     <string name="recordPolicyParentTask">親タスク</string>

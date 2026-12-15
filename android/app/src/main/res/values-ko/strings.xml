@@ -4502,6 +4502,9 @@
         <item quantity="other">부분 %2$s개 중 %1$s개를 기다리는 중</item>
     </plurals>
     <string name="recordPartsOpenGuidance">%1$s. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.</string>
+    <string name="recordPartsOpenUnderFinishedGuidance">%1$s. 끝난 부분 아래: %2$s. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.</string>
+    <string name="recordPartsUnderFinished">끝난 부분 아래의 작업을 기다리는 중</string>
+    <string name="recordPartsUnderFinishedGuidance">끝난 부분 아래: %1$s.</string>
     <string name="recordPersonalNone">없음, %1$s</string>
     <string name="recordPersonalVersion">%3$s 버전 %2$s, %1$s</string>
     <string name="recordPolicyParentTask">상위 작업</string>

@@ -1,3 +1,4 @@
+import { recordAttentionOf } from "@shared/recordAttention";
 import { type TaskPlace, taskDetailSchema } from "@shared/tasks";
 import type { WorkPosture } from "@shared/workPosture";
 import { describe, expect, it, vi } from "vitest";
@@ -948,6 +949,15 @@ describe("the task protocol (task-system P3)", () => {
     });
     expect(row("axi")?.partsStatus).toBe("waiting");
     expect(f.protocol.detail("axi").partsStatus).toBe("waiting");
+    // Its record's parts sentence counts the same work (the captain's answer "Count the work
+    // under finished parts in the sentence too"): the open build two finished levels down,
+    // never the finished packet beside it.
+    const record = f.protocol.detail("axi");
+    expect(record.partsUnderFinished?.map((each) => each.id)).toEqual(["flag"]);
+    expect(recordAttentionOf(record, f.clock())).toMatchObject({
+      title: "Waiting for the work under its finished parts",
+      guidance: "Under its finished parts: 1 waiting on you.",
+    });
     f.protocol.dispose();
     f.db.close();
   });

@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@ có một thẻ dành cho bạn. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.";
 "recordPartsLastWorking" = "%1$@ đang làm việc. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.";
 "recordPartsOpenGuidance" = "%1$@. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. Dưới các phần đã xong của nó: %2$@. Tác vụ này sẽ tự đóng khi các phần của nó đóng hết.";
+"recordPartsUnderFinished" = "Đang chờ công việc dưới các phần đã xong của nó";
+"recordPartsUnderFinishedGuidance" = "Dưới các phần đã xong của nó: %1$@.";
 "recordPersonalNone" = "Không có, trên %1$@";
 "recordPersonalVersion" = "Phiên bản %2$@ từ %3$@, trên %1$@";
 "recordPolicyParentTask" = "Tác vụ cha";

@@ -54,3 +54,37 @@ export function settlePartsStatus(views: ReadonlyMap<string, TaskView>): Map<str
   for (const id of views.keys()) settle(id);
   return moved;
 }
+
+/**
+ * The open work under a parent's finished parts, as `settlePartsStatus`
+ * passes it up: down each line from a finished part, the nearest open task,
+ * through finished parts of their own. The record's parts sentence counts
+ * these beside the open parts, so it names the work its status word reads
+ * (INF-13436's plan; the captain's answer "Count the work under finished
+ * parts in the sentence too"). `views` are the settled views; a task they
+ * leave out is not counted.
+ */
+export function openWorkUnderFinished(
+  parts: readonly TaskView[],
+  views: ReadonlyMap<string, TaskView>,
+): TaskView[] {
+  const partIds = new Map<string, string[]>();
+  for (const view of views.values()) {
+    if (!view.parentId) continue;
+    const ids = partIds.get(view.parentId);
+    if (ids) ids.push(view.id);
+    else partIds.set(view.parentId, [view.id]);
+  }
+  const closed = (view: TaskView) => view.status === "done" || view.status === "dropped";
+  const seen = new Set<string>();
+  const under = (id: string, depth: number): TaskView[] => {
+    if (depth >= 64) return [];
+    return (partIds.get(id) ?? []).flatMap((child) => {
+      const view = views.get(child) as TaskView;
+      if (seen.has(child)) return [];
+      seen.add(child);
+      return closed(view) ? under(child, depth + 1) : [view];
+    });
+  };
+  return parts.filter(closed).flatMap((part) => under(part.id, 0));
+}

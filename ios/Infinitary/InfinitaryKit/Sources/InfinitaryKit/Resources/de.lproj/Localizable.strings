@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@ hat eine Karte für dich. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.";
 "recordPartsLastWorking" = "%1$@ arbeitet. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.";
 "recordPartsOpenGuidance" = "%1$@. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. Unter ihren fertigen Teilen: %2$@. Diese Aufgabe schließt sich von selbst, sobald ihre Teile geschlossen sind.";
+"recordPartsUnderFinished" = "Wartet auf die Arbeit unter ihren fertigen Teilen";
+"recordPartsUnderFinishedGuidance" = "Unter ihren fertigen Teilen: %1$@.";
 "recordPersonalNone" = "Keine, auf %1$@";
 "recordPersonalVersion" = "Version %2$@ vom %3$@, auf %1$@";
 "recordPolicyParentTask" = "Übergeordnete Aufgabe";

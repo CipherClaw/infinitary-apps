@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@ tem um cartão para você. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.";
 "recordPartsLastWorking" = "%1$@ está trabalhando. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.";
 "recordPartsOpenGuidance" = "%1$@. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. Sob as partes concluídas dela: %2$@. Esta tarefa se encerra sozinha quando as partes dela se encerrarem.";
+"recordPartsUnderFinished" = "Aguardando o trabalho sob as partes concluídas dela";
+"recordPartsUnderFinishedGuidance" = "Sob as partes concluídas dela: %1$@.";
 "recordPersonalNone" = "Nenhuma, em %1$@";
 "recordPersonalVersion" = "Versão %2$@ de %3$@, em %1$@";
 "recordPolicyParentTask" = "Tarefa principal";

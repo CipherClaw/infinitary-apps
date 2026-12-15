@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "У задачи %1$@ есть карточка для вас. Эта задача закроется сама, когда закроются её части.";
 "recordPartsLastWorking" = "Задача %1$@ в работе. Эта задача закроется сама, когда закроются её части.";
 "recordPartsOpenGuidance" = "%1$@. Эта задача закроется сама, когда закроются её части.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. Под завершёнными частями: %2$@. Эта задача закроется сама, когда закроются её части.";
+"recordPartsUnderFinished" = "Ждёт работу под завершёнными частями";
+"recordPartsUnderFinishedGuidance" = "Под завершёнными частями: %1$@.";
 "recordPersonalNone" = "Нет, на компьютере %1$@";
 "recordPersonalVersion" = "Версия %2$@ от %3$@, на компьютере %1$@";
 "recordPolicyParentTask" = "Родительская задача";

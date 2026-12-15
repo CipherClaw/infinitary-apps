@@ -4152,6 +4152,9 @@ public enum PhoneMessages {
     public static func `recordPartsLastWorking`(`key`: String) -> String { PhoneWords.format("recordPartsLastWorking", [`key`]) }
     public static func `recordPartsOpen`(`open`: String, `total`: Int) -> String { PhoneWords.format("recordPartsOpen", [`open`, `total`]) }
     public static func `recordPartsOpenGuidance`(`counts`: String) -> String { PhoneWords.format("recordPartsOpenGuidance", [`counts`]) }
+    public static func `recordPartsOpenUnderFinishedGuidance`(`counts`: String, `under`: String) -> String { PhoneWords.format("recordPartsOpenUnderFinishedGuidance", [`counts`, `under`]) }
+    public static func `recordPartsUnderFinished`() -> String { PhoneWords.format("recordPartsUnderFinished", []) }
+    public static func `recordPartsUnderFinishedGuidance`(`under`: String) -> String { PhoneWords.format("recordPartsUnderFinishedGuidance", [`under`]) }
     public static func `recordPersonalNone`(`computer`: String) -> String { PhoneWords.format("recordPersonalNone", [`computer`]) }
     public static func `recordPersonalVersion`(`computer`: String, `version`: String, `when`: String) -> String { PhoneWords.format("recordPersonalVersion", [`computer`, `version`, `when`]) }
     public static func `recordPolicyParentTask`() -> String { PhoneWords.format("recordPolicyParentTask", []) }
@@ -11726,6 +11729,9 @@ extension PhoneWords {
         "recordPartsLastWorking": ["key"],
         "recordPartsOpen": ["open", "total"],
         "recordPartsOpenGuidance": ["counts"],
+        "recordPartsOpenUnderFinishedGuidance": ["counts", "under"],
+        "recordPartsUnderFinished": [],
+        "recordPartsUnderFinishedGuidance": ["under"],
         "recordPersonalNone": ["computer"],
         "recordPersonalVersion": ["computer", "version", "when"],
         "recordPolicyParentTask": [],

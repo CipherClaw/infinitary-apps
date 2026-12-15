@@ -3971,6 +3971,9 @@
 "recordPartsLastWaitingGuidance" = "%1$@에 나를 위한 카드가 있어요. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.";
 "recordPartsLastWorking" = "%1$@이(가) 작업 중이에요. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.";
 "recordPartsOpenGuidance" = "%1$@. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.";
+"recordPartsOpenUnderFinishedGuidance" = "%1$@. 끝난 부분 아래: %2$@. 부분이 모두 닫히면 이 작업은 저절로 닫혀요.";
+"recordPartsUnderFinished" = "끝난 부분 아래의 작업을 기다리는 중";
+"recordPartsUnderFinishedGuidance" = "끝난 부분 아래: %1$@.";
 "recordPersonalNone" = "없음, %1$@";
 "recordPersonalVersion" = "%3$@ 버전 %2$@, %1$@";
 "recordPolicyParentTask" = "상위 작업";
