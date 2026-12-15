@@ -2349,7 +2349,6 @@ object PhoneMessages {
     fun `integrationsSlackSetupStepCopy`(): String = PhoneWords.format("integrationsSlackSetupStepCopy", listOf())
     fun `integrationsSlackSetupStepPage`(): String = PhoneWords.format("integrationsSlackSetupStepPage", listOf())
     fun `integrationsSlackSetupTitle`(): String = PhoneWords.format("integrationsSlackSetupTitle", listOf())
-    fun `keptCap`(): String = PhoneWords.format("keptCap", listOf())
     fun `keptChecks`(): String = PhoneWords.format("keptChecks", listOf())
     fun `keptChecksFailed`(): String = PhoneWords.format("keptChecksFailed", listOf())
     fun `keptConflict`(): String = PhoneWords.format("keptConflict", listOf())

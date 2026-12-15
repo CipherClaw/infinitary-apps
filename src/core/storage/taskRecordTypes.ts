@@ -245,8 +245,6 @@ export type MergeWait =
   | "evidence"
   /** The checks on the candidate head have not all passed. */
   | "checks"
-  /** A round cap on the task holds it until the captain answers. */
-  | "cap"
   /** GitHub holds the merge: a required review or another rule on the branch. */
   | "protected"
   /** The host holds the merge for a person's review: an approval not yet given, or changes asked for. */
@@ -885,10 +883,12 @@ export type CaptainWait = { at: number; reason: string; cardId?: string };
 export type FirstmateAsk = { at: number; request: string };
 
 /**
- * Why the host refused a merge card: its checks had not passed, the
- * CI cap holds it, its review has not passed, its shape failed the card
- * lint, or anything else the emit refused (its size, id or pictures) -
- * `why` carries the host's own words for each.
+ * Why the host refused a merge card: its checks had not passed, its review
+ * has not passed, its shape failed the card lint, or anything else the emit
+ * refused (its size, id or pictures) - `why` carries the host's own words
+ * for each. `ci-cap` is the retired CI round cap's: no build since gives
+ * it, but a refusal an older build saved may carry it, and the published
+ * contract lists it until its next major (`cardRefusalReasonSchema`).
  */
 export type CardRefusalReason = "checks" | "ci-cap" | "review" | "shape" | "other";
 

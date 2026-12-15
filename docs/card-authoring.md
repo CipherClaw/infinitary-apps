@@ -400,7 +400,8 @@ The crewmate reads the refusal as the tool's error text, and the card never reac
 FI3-401 is why that is not enough: on PR #549 the gate refused a card a second after the crewmate asked, the crewmate still reported "Merge card emitted", and the first mate relayed the card and later explained its absence with a mechanism that does not exist.
 
 So the host keeps the refusal as a fact.
-The card tool hands every refusal of such a card to `CrewmateToolDelegate.onCardRefused`, whichever step made it, and the supervisor records it on the task (`TaskService.delivery.recordCardRefusal`): `delivery.cardRefusal` holds the card's title, when, a typed `reason` (`checks`, `ci-cap`, `review`, `shape` or `other`) and `why`, the host's own words, and the timeline gets a host note.
+The card tool hands every refusal of such a card to `CrewmateToolDelegate.onCardRefused`, whichever step made it, and the supervisor records it on the task (`TaskService.delivery.recordCardRefusal`): `delivery.cardRefusal` holds the card's title, when, a typed `reason` (`checks`, `review`, `shape` or `other`) and `why`, the host's own words, and the timeline gets a host note.
+A refusal an older build saved may carry `ci-cap`, the retired CI round cap's reason, which no build gives any more; the contract lists it until its next major.
 It stands until a merge card goes up, which clears it.
 While it stands, the crewmate's report wake names it after the report - the card, when, why, that it did not reach the captain, and that none of the crewmate's cards is on the screen when none is - and `crew_status` carries it as `cardRefused`.
 Nothing reads the report's words; the fact sits beside them.

@@ -2949,7 +2949,6 @@
     <string name="integrationsSlackSetupStepCopy">في صفحة Basic Information للتطبيق، انسخ الـ Client ID والـ Client Secret هنا.</string>
     <string name="integrationsSlackSetupStepPage">اضغط فتح صفحة Slack، واختر مساحة عملك، ثم اضغط Create. اترك ما ملأه Infinitary كما هو.</string>
     <string name="integrationsSlackSetupTitle">ربط Slack عبر تطبيق فريقك الخاص</string>
-    <string name="keptCap">تعذّر الدمج حاليًا: ينتظر إجابتك عن محاولات الإصلاح. قرار الدمج محفوظ لما بعد ذلك.</string>
     <string name="keptChecks">قرار الدمج ينتظر: لم تنجح كل الفحوصات بعد. موافقتك محفوظة. إذا غيّر إصلاحٌ العمل، يسألك فرد الطاقم مجددًا، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج عند نجاح فحوصاته.</string>
     <string name="keptChecksFailed">قرار الدمج ينتظر إصلاحًا: فشلت فحوصاته. يأتي الإصلاح بنسخة جديدة وفحوصات جديدة: إذا غيّر العمل، يسألك فرد الطاقم مجددًا في بطاقة جديدة، إلا إذا كانت المهمة تدمج تلقائيًا؛ وإلا يُنفَّذ الدمج بعد نجاحها.</string>
     <string name="keptConflict">تعذّر الدمج حاليًا: يتعارض مع عمل أحدث في المشروع. قرار الدمج محفوظ، ويُنفَّذ بعد أن يحدّثه فرد الطاقم بآخر التغييرات وتنجح فحوصاته.</string>

@@ -81009,37 +81009,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connect Slack through your team's own app`;
   }
-  function keptCap() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّر الدمج حاليًا: ينتظر إجابتك عن محاولات الإصلاح. قرار الدمج محفوظ لما بعد ذلك.`;
-      case "de":
-        return `Noch kein Zusammenführen möglich: Es wartet auf deine Antwort zu seinen Reparaturversuchen. Dein Zusammenführen bleibt für danach vorgemerkt.`;
-      case "es":
-        return `Todavía no se puede fusionar: espera tu respuesta sobre sus intentos de reparación. Tu fusión queda pendiente para después.`;
-      case "fr":
-        return `Fusion impossible pour l’instant : elle attend votre réponse au sujet de ses tentatives de réparation. Votre fusion est conservée pour après.`;
-      case "ja":
-        return `まだマージできません：修正の試行について、あなたの回答を待っています。マージの承認はその後のために残ります。`;
-      case "ko":
-        return `아직 병합할 수 없어요: 수정 시도에 대한 답을 기다리고 있어요. 병합 승인은 그 뒤를 위해 유지돼요.`;
-      case "pt-BR":
-        return `Ainda não é possível mesclar: ela aguarda sua resposta sobre as tentativas de correção. Sua mesclagem fica guardada para depois disso.`;
-      case "ru":
-        return `Пока нельзя слить: изменение ждёт вашего ответа о попытках исправления. Ваше слияние сохранено на потом.`;
-      case "vi":
-        return `Chưa thể gộp: đang chờ câu trả lời của bạn về các lần thử sửa chữa. Lệnh gộp của bạn được giữ lại để chạy sau đó.`;
-      case "zh-Hans":
-        return `暂时无法合并：它在等你对修复尝试作出答复。你的合并会保留到那之后。`;
-      case "zh-Hant":
-        return `還不能合併：它正在等你回覆修正次數的問題。你的合併會保留到那之後。`;
-      case "en-XA":
-        return `[Çáññöţ ɱéŕĝé ýéţ: îţ îš ŵáîţîñĝ ƒöŕ ýöûŕ áñšŵéŕ áƀöûţ îţš ŕéþáîŕ áţţéɱþţš. Ýöûŕ ɱéŕĝé îš ķéþţ ƒöŕ áƒţéŕ ţĥáţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Cannot merge yet: it is waiting for your answer about its repair attempts. Your merge is kept for after that.‬`;
-    }
-    return `Cannot merge yet: it is waiting for your answer about its repair attempts. Your merge is kept for after that.`;
-  }
   function keptChecks() {
     switch (currentLanguage()) {
       case "ar":
@@ -220792,7 +220761,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsSlackSetupStepCopy,
     integrationsSlackSetupStepPage,
     integrationsSlackSetupTitle,
-    keptCap,
     keptChecks,
     keptChecksFailed,
     keptConflict,
@@ -227083,7 +227051,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsSlackSetupStepCopy": [],
     "integrationsSlackSetupStepPage": [],
     "integrationsSlackSetupTitle": [],
-    "keptCap": [],
     "keptChecks": [],
     "keptChecksFailed": [],
     "keptConflict": [],

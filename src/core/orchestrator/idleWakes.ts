@@ -154,16 +154,21 @@ export type IdleFacts =
       stop?: CrewStop;
     }
   | {
-      /** Rung 2 (and its repeat) on a task a captain gate holds with no card up. */
+      /**
+       * Rung 2 (and its repeat) on a task a captain gate holds with no card up.
+       * `ci-cap` and `review-cap` are on rows an older build queued for a
+       * round cap; they read as a retired count hold.
+       */
       kind: "idle-owed";
       held: "ci-cap" | "review-cap" | "captain-gate";
       task: WakeTask;
-      /** What holds it: the gate's reason, or the standing cap's. */
+      /** What holds it: the gate's reason. */
       reason?: string;
       idleMs: number;
       wakes: number;
     }
   | {
+      /** A retired CI round cap, only on a row an older build queued. */
       kind: "ci-cap";
       task: WakeTask;
       rounds: number;
@@ -171,7 +176,10 @@ export type IdleFacts =
       head: string;
     }
   | {
-      /** The review round cap was reached: it rides the findings wake that reached it. */
+      /**
+       * A retired review round cap, only on a row an older build queued: it
+       * rode the findings wake that reached it.
+       */
       kind: "review-cap";
       /** Missing on queued legacy wakes means captain. */
       owner?: "firstmate" | "captain";
