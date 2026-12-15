@@ -14,6 +14,7 @@ import android.text.format.DateFormat
 import android.text.format.DateUtils
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -754,20 +755,23 @@ private fun CardPage(
     }
     KeepCardPlace(scroll, typingHere) { bodySpan }
     // Turning the phone makes the activity again, which drops the focus: a reply that held the keyboard as the window went
-    // takes it back. The focus comes before the new window holds the window's focus: a window that gains it with no text
-    // field focused has the system put the keyboard down, and a show asked before the field's input reaches the system
-    // is dropped, so the keyboard is asked for a frame after the window holds the focus.
+    // takes it back. A show asked before the field's input reaches the system is dropped, and a reply that also takes
+    // pasted pictures opens its input only once the window holds the focus, some frames later, so the keyboard is asked
+    // for once the system has the reply's input, or after two seconds of frames at the latest.
     var replyHeld by rememberSaveable { mutableStateOf(false) }
     val replyResumes = remember { replyHeld }
     SideEffect { replyHeld = replyFocused && keyboardUp }
     val window = LocalWindowInfo.current
     val softKeyboard = LocalSoftwareKeyboardController.current
+    val view = LocalView.current
+    val inputs = remember(view) { view.context.getSystemService(InputMethodManager::class.java) }
     LaunchedEffect(Unit) {
         if (!replyResumes) return@LaunchedEffect
         snapshotFlow { front }.first { it }
         if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
         snapshotFlow { window.isWindowFocused }.first { it }
-        withFrameNanos {}
+        var frames = 0
+        do withFrameNanos {} while (!(inputs.isActive(view) && inputs.isAcceptingText) && ++frames < 120)
         softKeyboard?.show()
     }
     // The card's content as its scroller lays it out, which the reply's and the body's places are read against.
