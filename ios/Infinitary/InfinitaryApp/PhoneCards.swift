@@ -1084,12 +1084,16 @@ struct PhoneCardPane: View {
         .onChange(of: shown && (replyFocus != nil || noteFocus || host.typing), initial: shown) { was, focused in
             if shown || was { messageContext.replyFocused = focused }
         }
+        .onChange(of: shown && host.typing, initial: shown) { was, typing in
+            if shown || was { messageContext.bodyTyping = typing }
+        }
         // Another screen's words wait while this card's field is typed in, so they never move the caret.
         .onChange(of: replyFocus != nil) { _, typing in if !card.isPast { session.cardDrafts.typing(card.id, typing) } }
         .onChange(of: shown) { _, shown in connectHost(); if !shown { replyFocus = nil; pointAt = false; pick = nil } }
         .onDisappear {
             atRest.visible = false
             if shown && (replyFocus != nil || noteFocus || host.typing) { messageContext.replyFocused = false }
+            if shown && host.typing { messageContext.bodyTyping = false }
             if replyFocus != nil && !card.isPast { session.cardDrafts.typing(card.id, false) }
         }
         // INF-3460: a body the row kept loaded beside the shown card has drawn already, so a card opened from the count's
