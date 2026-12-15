@@ -76,7 +76,7 @@ class JoinAndReadJourney : Journey() {
         requireVisible(By.res("settings-version"), "The version is on the list")
         back()
         assertTrue("Settings closes", waitForGone(By.res("settings-sheet")))
-        assertTrue("Home is the lit tab", waitFor(By.res("tab-home")) != null)
+        assertTrue("Home is the lit tab", waitFor(By.res(if (isWide()) "message-box" else "tab-home")) != null)
     }
 
     private fun keepOneConnectionWhenIdleOrStreamedTo() {

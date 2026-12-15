@@ -179,6 +179,12 @@ abstract class Journey {
         device.waitForIdle()
     }
 
+    /** Whether the screen is wide enough for the sidebar, where the strip's tabs are the sidebar picker's and Home is always shown. */
+    protected fun isWide(): Boolean = device.findObject(By.res("phone-sidebar")) != null
+
+    /** The resource of a tab's button: the strip's, or on a wide screen the sidebar picker's. */
+    protected fun tabRes(name: String): String = if (isWide()) "sidebar-tab-$name" else "tab-$name"
+
     /** The card whose title is on the stage, reached through the pager's chevrons the way a person pages. */
     protected fun showCard(title: String) {
         repeat(MOST_CARDS) {
