@@ -32,9 +32,10 @@ Where a control sits says how far it reaches (captain's pick from the three-way 
 - **The model panel changes the model as a whole.**
   It is absent until a pill's name is clicked, then opens beside the lanes (296 px, sticky; stacked under them in a narrow column) and closes with its × or a second click on the name.
   It carries provider and label, one line on where the model is used, all four levels as checkboxes drawn with the `SlotBadge`, "Try first ✱" as a `Switch` (a pin Infinitary tries after any model named for the task), and "Remove from all levels" naming the levels it leaves.
-  A Codex model also carries a native Crew speed menu, initially Standard, shared across accounts that support the chosen speed.
-  Fast and Ultrafast appear only as selectable choices when fresh account metadata advertises them; an unavailable saved choice remains visible and can be cleared to Standard.
-  Muted text beside the menu explains that Ultrafast uses 8× included allowance or 6× purchased credits, and that the first mate and Decisions stay Standard.
+  A model whose provider offers a faster speed (Codex, Grok) also carries a native Crew speed menu, initially Standard, with Standard and the speeds its provider offers, shared across accounts that support the chosen speed.
+  For Codex, Fast and Ultrafast appear only as selectable choices when fresh account metadata advertises them; an unavailable saved choice remains visible and can be cleared to Standard.
+  Grok offers Fast on every model, and a muted line says which speed Grok last served on that model in the past day, or that no reply to a faster request came yet.
+  Muted text beside the menu gives the provider's own cost line and says that the first mate and Decisions stay Standard.
   A refused save keeps the previous choice, shows an inline explanation, and returns keyboard focus to the menu.
   Existing level controls do not need a scope label; the panel is their scope.
 - **A pinned model** puts one banner above the lanes, with the first two pins named in order and a ghost "Unpin" for the first.

@@ -159,8 +159,7 @@ A model whose provider has no offer shows no speed control, and saving a speed f
 - **Codex** offers Fast and Ultrafast.
   Ultrafast consumes 8× included allowance or 6× purchased credits, and Fast consumes 2.5× allowance or 2× credits.
 - **Grok** offers Fast only, xAI's `priority` service tier on the same model.
-  Grok charges it at 2× the token rate; on a Grok subscription it measured about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on Grok 4.3 and 4.20.
-  It brought no measurable speed gain off-peak.
+  Grok charges it at 2× the token rate; on a Grok subscription it uses about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.
 
 Standard is the default.
 `ModelSlots` keeps the offering’s choice beside its levels and reasoning, independently of either.

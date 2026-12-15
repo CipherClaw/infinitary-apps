@@ -3,7 +3,6 @@ import { z } from "zod";
 /** Speed is separate from intelligence, reasoning, account choice and care. */
 export const crewSpeedSchema = z.enum(["standard", "fast", "ultrafast"]);
 export type CrewSpeed = z.infer<typeof crewSpeedSchema>;
-export const CREW_SPEEDS: readonly CrewSpeed[] = ["standard", "fast", "ultrafast"];
 export const SPEED_NAMES: Record<CrewSpeed, string> = {
   standard: "Standard",
   fast: "Fast",
