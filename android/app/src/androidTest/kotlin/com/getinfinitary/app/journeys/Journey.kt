@@ -60,6 +60,12 @@ abstract class Journey {
     @Before fun startFromTheHomeScreen() {
         CardAlerts.isolated = true
         device.pressHome()
+        // A class run before this one can leave the soft keyboard up, which squeezes a bottom sheet to a few pixels and
+        // hides its fields from the next class; Back closes the keyboard first.
+        if (device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")) {
+            device.pressBack()
+            device.waitForIdle()
+        }
     }
 
     /**
