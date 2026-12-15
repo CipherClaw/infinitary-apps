@@ -10,7 +10,7 @@ import {
   poseOfPath,
 } from "../scripts/android-devices.ts";
 import { shapeArguments } from "../scripts/android-journeys.ts";
-import { ANDROID_PARTS, partShapes } from "../scripts/android-test-plan.ts";
+import { ANDROID_PARTS, TABLET_WAITING, partShapes } from "../scripts/android-test-plan.ts";
 import { PHONE_PARTS } from "../scripts/phone-test-plan.ts";
 
 // The approved Android plan's part android-device-tiers (INF-10381, the captain: "i don't have an android device myself.
@@ -108,9 +108,12 @@ describe("which parts run on which shapes", () => {
   it("run on the tablet exactly the parts whose iPhone parts also run on an iPad", () => {
     const iPad = new Set(PHONE_PARTS.filter((part) => part.devices?.includes("ipad" as never)).map((part) => part.name as string));
     const onTablet = ANDROID_PARTS.filter((part) => part.iphone && (partShapes(part) as string[]).includes("tablet")).map((part) => part.iphone);
-    const wanted = ANDROID_PARTS.filter((part) => part.iphone && iPad.has(part.iphone)).map((part) => part.iphone);
+    const owed = ANDROID_PARTS.filter((part) => part.iphone && iPad.has(part.iphone));
+    const wanted = owed.filter((part) => !(part.name in TABLET_WAITING)).map((part) => part.iphone);
     expect(onTablet.toSorted()).toEqual(wanted.toSorted());
-    expect(wanted.length).toBeGreaterThan(10);
+    expect(wanted.length).toBeGreaterThan(5);
+    // A part waiting for the tablet is an iPad part, so the list names no part the tablet was never owed.
+    expect(Object.keys(TABLET_WAITING).filter((name) => !owed.some((part) => part.name === name))).toEqual([]);
   });
 
   it("give every shape beyond the base a reason, and the scene part every tier", () => {

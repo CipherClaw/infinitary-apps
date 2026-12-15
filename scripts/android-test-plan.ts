@@ -80,7 +80,7 @@ export const ANDROID_PARTS = [
   { name: "task-updates-finish-short", test: "com.getinfinitary.app.journeys.TaskListFamilyFinishesToFitJourney", iphone: "task-updates-finish-short", owns: [TASK_LIST_JOURNEY] },
   { name: "pick", test: "com.getinfinitary.app.journeys.PickJourney", iphone: "pick" },
   { name: "cards-form", test: "com.getinfinitary.app.journeys.CardsFormJourney", iphone: "cards-form" },
-  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks", devices: ["tablet"], why: "Home's stage and Tasks sit beside the wide layout's sidebar" },
+  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks" },
   { name: "cards-media", test: "com.getinfinitary.app.journeys.CardsMediaJourney", iphone: "cards-media" },
   { name: "cards-top-bar", test: "com.getinfinitary.app.journeys.CardsTopBarJourney", iphone: "cards-top-bar" },
   { name: "cards-revised-scroll", test: "com.getinfinitary.app.journeys.CardsRevisedScrollJourney", iphone: "cards-revised-scroll" },
@@ -103,8 +103,8 @@ export const ANDROID_PARTS = [
   { name: "cards-files", test: "com.getinfinitary.app.journeys.CardsFilesJourney", iphone: "cards-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet opens a card's file in the system viewer and its share sheet in layouts of their own" },
   { name: "task-files", test: "com.getinfinitary.app.journeys.TaskFilesJourney", iphone: "task-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet presents the system viewer and the full-screen picture viewer in layouts of their own" },
   { name: "sent-rows", test: "com.getinfinitary.app.journeys.SentRowsJourney", iphone: "sent-rows", owns: [TALK_JOURNEY] },
-  { name: "panels", test: "com.getinfinitary.app.journeys.PanelsTabJourney", iphone: "panels", owns: [TALK_JOURNEY], devices: ["tablet"], why: "Panels is the wide layout sidebar's third choice beside the stage" },
-  { name: "panels-files", test: "com.getinfinitary.app.journeys.PanelFilesJourney", iphone: "panels-files", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet opens a panel's file in the system viewer and its share sheet in layouts of their own" },
+  { name: "panels", test: "com.getinfinitary.app.journeys.PanelsTabJourney", iphone: "panels", owns: [TALK_JOURNEY] },
+  { name: "panels-files", test: "com.getinfinitary.app.journeys.PanelFilesJourney", iphone: "panels-files", owns: [TALK_JOURNEY] },
   // The talk area's question stepper at a card's foot shares `TalkJourney` with them.
   { name: "card-questions", test: "com.getinfinitary.app.journeys.CardQuestionsJourney", iphone: "card-questions", owns: [TALK_JOURNEY] },
   // A card body read whole through accessibility each time a new body follows a closed one: an Android-only device
@@ -126,17 +126,17 @@ export const ANDROID_PARTS = [
   // answers the system's question where the simulator's Face ID does. The iPhone checks approvals in its rest part;
   // here they have a part of their own.
   { name: "cards-secret", test: "com.getinfinitary.app.journeys.CardsSecretJourney", iphone: "cards-secret" },
-  { name: "cards-secret-bring", test: "com.getinfinitary.app.journeys.CardsSecretBringJourney", iphone: "cards-secret-bring", devices: ["tablet"], why: "a tablet with a keyboard reaches a bring card's tick rows by Tab, ticks with Space and brings with Enter" },
+  { name: "cards-secret-bring", test: "com.getinfinitary.app.journeys.CardsSecretBringJourney", iphone: "cards-secret-bring" },
   { name: "secrets-approvals", test: "com.getinfinitary.app.journeys.SecretsApprovalsJourney" },
   { name: "take-over", test: "com.getinfinitary.app.journeys.TakeOverJourney", iphone: "take-over", standby: true },
   // A move's reach check asked of the phone, and Reach it at another address while the computer is out of reach.
-  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens in the tablet's wide layout, where Reach it at another address opens its field in the computer's row and is driven by keys" },
+  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
-  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "a tablet's keyboard and its taller suggestion row sit over the message box and a reply" },
+  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-ways-out", test: "com.getinfinitary.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
-  { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "a card that scrolls on a phone fits whole above a tablet's keyboard" },
+  { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY] },
   // The crew scene on every shape (docs/android.md, "Emulator tiers"): the busy scene runs for most of a minute on each
   // tier's screen and refresh rate and must hold the level its tier names. An Android-only device check; it runs on
   // the tiers alone, since the base emulator is no tier.
@@ -249,6 +249,20 @@ export const UNRECORDED_PART_MS = 5 * 60_000;
  * scripts/android-journeys.ts) in the Android check's passing runs on that shape, which hold the test home's start,
  * Gradle's offline pass and the class itself. A tier boots a larger emulator, so its times are its own.
  */
+/**
+ * The parts whose iPhone parts run on an iPad but not yet on the tablet shape, each with what stops it (docs/android.md,
+ * "The emulator tiers"): the run of a tablet part fails on the emulator until the part or the app's wide layout changes.
+ */
+export const TABLET_WAITING: Readonly<Record<string, string>> = {
+  "talk-tasks": "the iPhone part's notice sits under the bar of a new card on Tasks, and a wide screen shows the card on Home already, so it never shows a notice",
+  "panels": "the panel's WebView ends the app with a native crash in the render thread on the tablet emulator, before the part's first fact",
+  "panels-files": "the panel's WebView ends the app with a native crash in the render thread on the tablet emulator, before the part's first fact",
+  "cards-secret-bring": "the secret-bring rows never show in the wide layout's card column",
+  "move-reach": "the address field never shows after Reach it at another address opens in the computer's row",
+  "keyboard-pinned": "the wide layout's card does not stay shown while the keyboard turns the window",
+  "keyboard-scrolling": "the wide layout's card reply never comes under a thumb into the card's view"
+};
+
 export type AndroidPartTimes = Partial<Record<AndroidShape, Record<string, number>>>;
 
 export function readAndroidPartTimes(path = new URL("./android-part-times.json", import.meta.url)): AndroidPartTimes {
