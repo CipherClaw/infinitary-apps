@@ -38,9 +38,12 @@ class CardsCarriedJourney : TalkJourney() {
         }
         fact("The card's field takes a library photo") { choosePhoto(By.res("reply-photos"), "reply-photo-chip") }
         fact("The footer names what goes with the choice, in the Mac's words") {
+            reveal(By.res("carried-line"), "the carried line over the choices")
             requireWords(By.res("carried-line"), fixture.getString("line"), "The carried line")
             requireAbsent(By.res("carried-hold"), "A computer that takes attachments holds no choice")
         }
+        // The queued note and the photo's chip push the choices below the card's view, where UiAutomator reads nothing.
+        reveal(By.res("card-action-hold"), "the hold choice")
         waitUntilEnabled(By.res("card-action-hold"), "The hold choice")
         picture("0-photo-and-note-go-with-the-choice")
         reveal(By.res("card-action-hold"), "the hold choice").click()
@@ -86,6 +89,7 @@ class CardsCarriedJourney : TalkJourney() {
         requireWordsOnPage(part, "the card's paragraph", 20_000)
         fact("A photo waiting holds every choice on a computer without the change, in the Mac's words") {
             choosePhoto(By.res("reply-photos"), "reply-photo-chip")
+            reveal(By.res("carried-hold"), "the held line over the choices")
             requireWords(By.res("carried-hold"), older.getString("held"), "The held line")
             requireAbsent(By.res("carried-line"), "The carried line beside the held one")
             requireThat(!control(reveal(By.res("card-action-hold"), "the hold choice")).isEnabled, "A choice on a computer without the change waits while a photo does")

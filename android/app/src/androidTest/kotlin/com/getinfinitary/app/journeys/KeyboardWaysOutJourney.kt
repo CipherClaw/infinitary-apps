@@ -14,11 +14,9 @@ import kotlin.math.abs
  * included, and a tap on the card's head.
  *
  * Data: the first mate card with two choices and a two-message thread (`flip-card`), with the first mate's reading note
- * beside it. Completion: while the keyboard is up for the card's reply or the message box, the button shows before send
- * on send's center line, at one line and two; each way out closes the keyboard and the typed words stay; the button is
- * gone once the keyboard is down, and the pager and message box are back (INF-3468). Android draws a card's thread under
- * its reply on the card's face (docs/android.md, "Home"), so the reply the iPhone reads on the thread's side is the
- * face's reply here.
+ * beside it. Completion: while the keyboard is up for the card's reply, on its face and its thread, or for the message
+ * box, the button shows before send on send's center line, at one line and two; each way out closes the keyboard and
+ * the typed words stay; the button is gone once the keyboard is down, and the pager and message box are back (INF-3468).
  */
 @RunWith(AndroidJUnit4::class)
 class KeyboardWaysOutJourney : KeyboardJourney() {
@@ -47,6 +45,22 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         }
         focus("card-reply")
         wayOut("face, a tap on the head", "card-reply", "Hold the four builds", onHead = true) { at -> device.click(at.first, at.second) }
+
+        revealForProbe("thread-cue")
+        press("thread-cue")
+        waitForLook("the card's back with its title") { it.part("thread-title")?.shown?.isEmpty == false }
+        focus("card-reply")
+        hideButtonBesideSend("thread", "card-send")
+        picture("3-thread-reply")
+        wayOut("thread, the keyboard-down button", "card-reply", "Hold the four builds") { pressHide() }
+        focus("card-reply")
+        wayOut("thread, a pull down from the head", "card-reply", "Hold the four builds", onHead = true) { at ->
+            drag(at.first, at.second, at.first, at.second + dp(160), millis = 400, holdMillis = 100, pressMillis = 100)
+        }
+        focus("card-reply")
+        wayOut("thread, a tap on the head", "card-reply", "Hold the four builds", onHead = true) { at -> device.click(at.first, at.second) }
+        press("thread-return")
+        waitForLook("the card's face with its thread's latest line, back from the thread") { it.part("thread-cue") != null && it.part("card-back") == null }
 
         focus("message-input")
         typeInto("message-input", "Check the north buoy")
@@ -109,14 +123,15 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
     }
 
     /**
-     * The card's head as it shows below the screen's bar: the card's own bar, which stays over the scrolled card on an
-     * upright phone, or its title where the bar scrolls with the card because the keyboard left it too little room.
+     * The card's head as it shows below the screen's bar: on the face, the card's own bar, which stays over the scrolled
+     * card on an upright phone, or its title where the bar scrolls with the card because the keyboard left it too little
+     * room; on the back, the card's title under Card and the minus, as the iPhone presses the thread's title.
      */
     private fun head(look: Look): Rect? =
         HEAD.firstNotNullOfOrNull { tag -> look.part(tag)?.shown?.takeIf { !it.isEmpty && it.bottom > look.barFoot } }
 
     private companion object {
-        /** The card bar's kind and task key, then the title under it (CardBar.kt, HomeScreen.kt). */
-        val HEAD = listOf("card-kind", "card-task-key", "card-title")
+        /** The card bar's kind and task key, then the title under it (CardBar.kt, HomeScreen.kt), or the back's title (CardBack.kt). */
+        val HEAD = listOf("card-kind", "card-task-key", "card-title", "thread-title")
     }
 }

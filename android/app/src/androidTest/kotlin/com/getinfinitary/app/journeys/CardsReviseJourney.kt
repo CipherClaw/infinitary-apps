@@ -6,21 +6,26 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
 
 /**
  * The `cards-revise` part (scripts/android-test-plan.ts), what the iPhone's `testRevisionKeepsTheThreadShowing`
- * checks: a revision that reaches a card while its thread is read leaves the thread where the reader is, with the
- * revision's answer in it and the revised body drawn, and the card read at its thread still offers its minus, which
- * puts the card aside on the computer. Android draws the thread under the card rather than on its back, so "keeps the
- * thread showing" is the thread staying on the screen through the revision, with no scroll of the reader's.
+ * checks for INF-2565, the captain: "when the card content gets updated, it will automatically flip to the card side,
+ * which is disruptive when the user is reading the chat thread. i don't think we should auto flip. at most we should
+ * show an indicator near the "< card" button to show there's an update". Then the captain's ask that a card showing its
+ * thread still offers its minus: the back's head carries the face's minus, with its words, and a press of it there puts
+ * the card aside.
  *
  * Data: a first mate card with two choices and a two-message thread, then the first mate's revision of its body,
- * which carries its answer to the captain's question. Completion: the answer and the revised body reach the phone
- * while the thread stays in view, and the minus there minimizes the card on the computer.
+ * which carries its answer to the captain's question. Completion: the revision's thread line and its answer reach the
+ * back while it shows, Card carries the update's mark and turns to a face that draws the revised body, and the back's
+ * minus minimizes the card on the computer.
  */
 @RunWith(AndroidJUnit4::class)
 class CardsReviseJourney : Journey() {
@@ -32,40 +37,50 @@ class CardsReviseJourney : Journey() {
         val title = fixture.getString("title")
         val mate = fixture.getString("mate")
         cardTitle(title)
-        // The card is told by its own page, `card-<id>`, which keeps its name while the card scrolls.
-        val card = shownCard()?.resourceName ?: throw AssertionError("The card has no page of its own\n${dump()}")
         seeText(BODY)
-        // The reader turns to the thread: the captain's question and the first mate's handoff.
-        reveal(By.text(QUESTION), "the captain's question in the thread")
-        reveal(By.text(mate), "the first mate's handoff in the thread")
-        requireVisible(By.res("card-thread"), "the card's thread")
+        val card = shownCard()?.resourceName ?: throw AssertionError("The card has no page of its own\n${dump()}")
+        val asideWords = requireVisible(By.res("card-aside").hasAncestor(By.res(card)), "the face's minus").contentDescription
+        // The thread is on the card's back: the latest line at the face's foot turns the card over.
+        reveal(By.res("thread-cue"), "the thread's latest line on the card's face").click()
+        requireVisible(By.res("card-back"), "the card's back")
+        requireVisible(By.text(mate).hasAncestor(By.res("card-back")), "the first mate's handoff in the thread")
+        assertEquals("The back counts the thread\n${dump()}", "THREAD · 2", requireVisible(By.res("thread-count")).text)
         picture("1-thread-open-before-revision")
 
         val revised = home("flip-card-revise")
         val added = revised.getString("added")
         assertNotEquals("The revision kept its offer", fixture.optString("offerId"), revised.optString("offerId"))
-        // While the revision arrives, the thread the reader is on stays on the screen, with no scroll of theirs, until
-        // its answer or the revised body shows there.
-        val deadline = SystemClock.uptimeMillis() + 20_000
-        while (SystemClock.uptimeMillis() < deadline && !exists(By.text(ANSWER)) && !exists(By.text(added))) {
-            if (!exists(By.text(mate))) throw AssertionError("The revision took the reader away from the thread\n${dump()}")
-            SystemClock.sleep(250)
+        // The revision has reached the phone once the thread counts its "revised:" line and the answer after it, on
+        // whichever side shows.
+        eventually("The revision's thread lines never reached the phone", REVISION_MS) {
+            device.findObject(By.res("thread-count"))?.text == "THREAD · 4" ||
+                device.findObject(By.res("thread-cue"))?.contentDescription?.endsWith("4") == true
         }
         picture("2-after-revision")
-        reveal(By.text(added), "the revised body")
-        reveal(By.text(ANSWER), "the revision's answer in the thread")
-        picture("3-thread-after-revision")
+        assertTrue("A revision turned the card to its face while its thread showed\n${dump()}", exists(By.res("card-back")))
+        assertFalse("The face's latest line shows after the revision, so the card turned to its face\n${dump()}", exists(By.res("thread-cue")))
+        requireVisible(By.text(ANSWER).hasAncestor(By.res("card-back")), "the revision's answer in the thread")
+        val cardButton = requireVisible(By.res("thread-return"), "the back's Card after the revision")
+        assertEquals("Card carries no mark for the revision behind the thread\n${dump()}", "updated",
+            cardButton.accessibilityNodeInfo.stateDescription?.toString())
+        cardButton.click()
+        reveal(By.text(added), "the revised body on the face")
+        reveal(By.res("thread-cue"), "the thread's latest line on the face")
+        picture("3-face-after-revision")
 
-        // The card read at its thread still offers its minus, in the bar that stays over the scrolled card, which puts it
-        // aside on the computer.
-        requireVisible(By.res("card-aside").hasAncestor(By.res(card)), "the minus while the thread shows").click()
-        if (!waitForGone(By.res(card))) throw AssertionError("The minus left the card on Home\n${dump()}")
-        eventually("The minus did not minimize the card on the computer") {
+        reveal(By.res("thread-cue"), "the thread's latest line on the face").click()
+        requireVisible(By.res("card-back"), "the card's back")
+        val threadAside = requireVisible(By.res("card-aside").hasAncestor(By.res("card-back")), "the minus on the card's back")
+        assertEquals("The back's minus names what the face's does", asideWords, threadAside.contentDescription)
+        picture("4-thread-minus")
+        threadAside.click()
+        if (!waitForGone(By.res("thread-title").text(title))) throw AssertionError("The back's minus left the card on Home\n${dump()}")
+        eventually("The back's minus did not minimize the card on the computer") {
             val cards = home("card-state", method = "GET").getJSONArray("cards")
             (0 until cards.length()).map { cards.getJSONObject(it) }
                 .firstOrNull { it.optString("title") == title }?.optBoolean("minimized") == true
         }
-        picture("4-after-minus")
+        picture("5-after-thread-minus")
     }
 
     /**
@@ -129,7 +144,8 @@ class CardsReviseJourney : Journey() {
 
     private companion object {
         const val BODY = "Four builds wait in the Mac mini's test line behind one long check."
-        const val QUESTION = "but is the mini indeed running out of ram?"
         const val ANSWER = "No: it has memory to spare. I added that to the card."
+        /** The iPhone's 20 seconds for the revision to reach the phone. */
+        const val REVISION_MS = 20_000L
     }
 }

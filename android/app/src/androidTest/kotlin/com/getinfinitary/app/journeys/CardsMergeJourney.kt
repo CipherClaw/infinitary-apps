@@ -19,7 +19,7 @@ import java.util.regex.Pattern
 /**
  * The `cards-merge` part (scripts/android-test-plan.ts), what the iPhone's `testMergeCard` checks: a press on a task
  * whose card waits shows that card on Home; a crewmate's revised merge card opens with its summary since the version
- * the captain saw, above the story, shows its task key, its thread and its Merge, keeps typed words through Put aside,
+ * the captain saw, above the story, shows its task key, its thread on its back and its Merge, keeps typed words through Put aside,
  * which minimizes it on the computer, and sends the words with a choice; putting an answer aside never answers it,
  * while the record's Done and the note's own Done, shown at the tap, do; hiding a question's record never ends it and
  * Decline ends it as answered, shown at the tap; a held card is never a page until it is released, and a reply under it
@@ -83,10 +83,15 @@ class CardsMergeJourney : Journey() {
         pressable(page, "card-action-merge", "Merge")
         picture("merge-card")
 
-        reveal(inCard(page, "card-thread"), "the card's thread")
-        reveal(By.text(CREW_ANSWER).hasAncestor(By.res(page)), "the crewmate's answer on the thread")
-        reveal(By.text(SURVEY_LINE).hasAncestor(By.res(page)), "the line another task's crewmate wrote on the thread")
+        // The thread is on the card's back: the latest line at the face's foot turns the card over, and Card turns it
+        // back to the face, which leaves the back undrawn.
+        reveal(inCard(page, "thread-cue"), "the thread's latest line on the card's face").click()
+        requireVisible(By.res("card-back"), "the card's back")
+        onTheBack(CREW_ANSWER, "the crewmate's answer on the thread")
+        onTheBack(SURVEY_LINE, "the line another task's crewmate wrote on the thread")
         picture("merge-thread")
+        tap(By.res("thread-return"))
+        assertTrue("Card left the card's back drawn\n${dump()}", waitForGone(By.res("card-back")))
 
         reveal(inCard(page, "card-reply"), "the reply field").text = words
         requireVisible(inCard(page, "card-reply").text(words), "the typed words in the reply")
@@ -367,6 +372,23 @@ class CardsMergeJourney : Journey() {
     }
 
     private fun inCard(page: String, tag: String): BySelector = By.res(tag).hasAncestor(By.res(page))
+
+    /**
+     * Finds the line on the card's back, scrolling its thread up from the foot it opens at and then down: UiAutomator
+     * reads only what is on the screen.
+     */
+    private fun onTheBack(words: String, why: String): UiObject2 {
+        val line = By.text(words).hasAncestor(By.res("card-back"))
+        waitFor(line, 2_000)?.let { return it }
+        for (direction in listOf(Direction.UP, Direction.DOWN)) {
+            for (step in 0 until MOST_SCROLLS) {
+                device.findObject(line)?.let { return it }
+                val thread = device.findObject(By.res("card-thread")) ?: break
+                if (!thread.scroll(direction, 0.5f)) break
+            }
+        }
+        return requireVisible(line, why, 2_000)
+    }
 
     /**
      * Finds what matches, scrolling the shown card down and then up until it shows: UiAutomator reads only what is on
