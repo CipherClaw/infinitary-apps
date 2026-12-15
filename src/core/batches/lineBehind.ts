@@ -50,8 +50,6 @@ const BEHIND_WAIT_WORDS: Record<MergeWait, string> = {
   // i18n-exempt: a batch check's status words are served to models, which read English.
   checks: "its checks have not all passed",
   // i18n-exempt: a batch check's status words are served to models, which read English.
-  cap: "a round cap holds it for the captain",
-  // i18n-exempt: a batch check's status words are served to models, which read English.
   protected: "a rule where the project lives holds its merge",
   // i18n-exempt: a batch check's status words are served to models, which read English.
   review: "it waits for a required review",
@@ -96,11 +94,14 @@ export function behindNotePlain(behind: LineBehind): string {
 
 /** Why a kept merge waits, as "its checks have not all passed": "it"/"its" is the approved change. */
 export function mergeWaitWords(wait: MergeWait): string {
-  return BEHIND_WAIT_WORDS[wait];
+  // A standing approval an older build saved can still wait on one no build gives any more,
+  // such as the retired round caps' `cap`, which has no words here: it reads as that saved wait.
+  // i18n-exempt: a batch check's status words are served to models, which read English.
+  return BEHIND_WAIT_WORDS[wait] ?? `its saved wait "${wait}" is one this version no longer gives`;
 }
 
 function behindChain(behind: LineBehind): string {
-  const why = behind.wait ? `: ${BEHIND_WAIT_WORDS[behind.wait]}` : "";
+  const why = behind.wait ? `: ${mergeWaitWords(behind.wait)}` : "";
   // i18n-exempt: a batch check's status words are served to models, which read English.
   const out = `${behind.taskId}, which is not in line${why}`;
   const [first, ...rest] = behind.via ?? [];

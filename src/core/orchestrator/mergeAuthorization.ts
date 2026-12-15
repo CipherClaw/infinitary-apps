@@ -1419,8 +1419,6 @@ export function keptFeedSaid(
       return said("keptEvidence");
     case "checks":
       return checks === "red" ? said("keptChecksFailed") : said("keptChecks");
-    case "cap":
-      return said("keptCap");
     case "protected":
       return said("keptProtected", where);
     case "review": {
@@ -1521,8 +1519,6 @@ export function keptNote(
       return checks === "red"
         ? `${kept} For ${head}, the checks failed and the merge waits for a fix. The crewmate reads failed logs and fixes the cause; a changed version is declared as a repair.${batchNote ? ` ${batchNote}` : ""} ${declare}`
         : `${kept} For ${head}, ${MERGE_CHECKS_HOLD_REASON}. The crewmate reads missing results; the merge runs when its checks pass. ${declare}`;
-    case "cap":
-      return `${kept} A round cap holds the task: the captain's answer to the cap comes first, then the host merges.`;
     case "protected":
       if (skip?.may)
         return `${kept} ${place}'s rules on the main branch hold the merge, and ${place} says the captain's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. Steer the crewmate to prepare check_change skipRules at ${head} and put up its merge card, naming the rule ${place}'s refusal names: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the captain's click on it sends the merge past the rules. Never ask the captain to get an approval or change the rule, and never merge another way, such as from a shell. If someone approves first, the host merges by itself and the crewmate's card finds nothing to skip.`;
@@ -1633,8 +1629,7 @@ export function retryAfter(wait: MergeWait, retries: number, now: number): numbe
  * Waits that need someone to move whom nothing else wakes, so the Firstmate
  * hears of each once per head: not the checks (the check watch wakes the
  * crewmate), not an unknown impact (the host's independent assessment
- * decides it), not a hiccup or a cap (the tick and the cap's own wake
- * handle those).
+ * decides it), not a hiccup (the tick handles those).
  */
 export function wakesFirstmate(wait: MergeWait): boolean {
   return (

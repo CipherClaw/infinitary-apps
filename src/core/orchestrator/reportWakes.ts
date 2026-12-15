@@ -218,7 +218,7 @@ export type WakeBuiltOn = {
 /** Work a task waits on that only a start begins (FI3-671), and whether it was dropped. */
 export type WakeWait = { key: string; title: string; state: "not-started" | "dropped" };
 
-/** A reviewer's findings or blocked verdict, the wake the review cap rides. */
+/** A reviewer's findings or blocked verdict; a saved review cap row rode one. */
 export type ReviewVerdictFacts = {
   kind: "review-verdict";
   /** The review task. */
@@ -366,8 +366,8 @@ function finishedText(facts: { finished?: true; answerUp?: "saved" | "card" | "a
 }
 
 /**
- * A reviewer's findings or blocked verdict, with what it asks next. The
- * review cap rides a findings one without them: its own words name the way.
+ * A reviewer's findings or blocked verdict, with what it asks next. A saved
+ * review cap row serves the one it rode without them.
  */
 export function renderReviewVerdict(facts: ReviewVerdictFacts, next = true): string {
   return `[fm-op] ${facts.crewmate} reported on review task ${facts.task.id} "${facts.task.title}" - the review of task ${facts.builder.id} "${facts.builder.title}" - with verdict ${facts.verdict}: ${facts.excerpt}${facts.findings?.length ? `\nFindings:\n${facts.findings.map((line) => `- ${line}`).join("\n")}` : ""}${facts.history?.length ? `\n${renderReviewHistory(facts.history)}\n` : ""}${cardsText(facts.cards)}${next ? ` ${reviewFindingsNext()}` : ""}`;

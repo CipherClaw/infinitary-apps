@@ -32,6 +32,7 @@ import { tableRowsRead } from "../../../tests/helpers/tableRowsRead";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { initOverflowDir } from "../overflow";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import type { MergeWait } from "../storage/taskRecords";
 import { TaskProtocol } from "../tasks/taskProtocol";
 import { TIMELINE_CAP } from "../tasks/timelineCompaction";
 import { SUPERVISOR_STEER } from "./crewRuntime";
@@ -1232,6 +1233,35 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     expect(nudge).toContain(`it stopped at ${head} because its checks have not all passed`);
     expect(nudge).toContain('these checks red: "lint"');
     expect(nudge).not.toContain("emit your merge card");
+  });
+
+  // A standing approval an older build saved can still wait on the retired round caps' `cap`,
+  // which no build gives any more; the nudge names that saved wait instead of a missing word.
+  it("names a kept merge's saved wait no build gives any more in plain words", async () => {
+    const { crewmate, ledgerFacts, tasks, taskId, at } = await stopped();
+    const head = "4be7c1d".padEnd(40, "0");
+    const saved = "cap" as string as MergeWait;
+    seedDelivery(tasks, taskId, {
+      mode: "queue-pr",
+      headSha: head,
+      mergeAuthorization: standingApproval({
+        approvedHead: head,
+        waiting: { on: saved, head, at: 1 },
+      }),
+    });
+
+    await at(minutes(10));
+    expect(ledgerFacts.at(-1)).toEqual({
+      kind: "idle-nudge",
+      thread: false,
+      stop: { on: "cap", head, red: [] },
+    });
+    const nudge = crewmate.promptCalls.at(-1);
+    expect(nudge).toContain(
+      `it stopped at ${head} because its saved wait "cap" is one this version no longer gives.`,
+    );
+    expect(nudge).not.toContain("undefined");
+    expect(nudge).not.toContain("round cap");
   });
 
   // INF-12323 review: a kept merge waiting in its batch line has not stopped. The ladder still

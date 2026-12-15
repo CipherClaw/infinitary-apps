@@ -270,7 +270,7 @@ export type DeliveryFacts =
       branch?: true;
       /** timed-out on a version waiting in the project's batch: what the app knows of that batch. */
       batch?: string;
-      /** failed at the CI cap: the rounds spent and the cap. */
+      /** failed at the retired CI round cap, on a row an older build queued: its rounds and cap. */
       cap?: { rounds: number; cap: number };
       /** unreadable: why, in words the crewmate can act on. */
       problem?: string;

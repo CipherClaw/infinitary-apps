@@ -1303,7 +1303,7 @@ export class TaskGraph {
       // rather than look free until the merge refuses. A dropped blocker does
       // not hold a close (`blockerHoldsClose`), so it is no dead wait here. A
       // gate holds an active row the way it holds an open one: a card up
-      // for the captain, a round cap, or a timed wait (docs/task-graph.md).
+      // for the captain, or a timed wait (docs/task-graph.md).
       // The captain's words pass the wait (the recorded override), so a
       // released row reads free, as its Blocked by and the close gate do.
       return {
