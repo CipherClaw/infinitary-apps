@@ -204,7 +204,7 @@ fun GlanceContent(glance: PhoneGlance?, now: Double) {
         GlanceModifier.fillMaxSize().appWidgetBackground().cornerRadius(20.dp).background(colors.background).padding(14.dp),
     ) {
         when {
-            glance == null || computer == null -> GlanceJoin(colors, large = size.height >= InfinitaryWidget.LARGE.height)
+            glance == null || computer == null -> GlanceJoin(colors, large = size.height >= InfinitaryWidget.LARGE.height, roomy)
             size.width >= InfinitaryWidget.LARGE.width && size.height >= InfinitaryWidget.LARGE.height ->
                 GlanceLarge(GlanceFacts(glance, computer, now, roomy), colors)
             size.width >= InfinitaryWidget.MEDIUM.width -> GlanceMedium(GlanceFacts(glance, computer, now, roomy), colors)
@@ -225,8 +225,10 @@ private fun GlanceSmall(facts: GlanceFacts, colors: GlanceColors) {
             GlanceCount(facts.count, colors, labelLines = if (facts.roomy) 2 else 1)
             first?.takeIf { facts.roomy }?.let {
                 Spacer(GlanceModifier.height(6.dp))
-                it.key?.let { key -> Text(key, style = micro(colors.muted), maxLines = 1) }
-                Text(it.title, style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = 3)
+                // Glance text takes one style, so the key cannot run into the title as it does on iOS. A key line of its
+                // own, or a third title line, pushes the working row past the bottom edge in Arabic's taller lines; the
+                // medium and large sizes show the key.
+                Text(it.title, style = TextStyle(color = colors.text, fontSize = GlanceType.body), maxLines = 2)
             }
         } else {
             GlanceFirstMate(facts.glance.working, colors, GlanceModifier.fillMaxWidth().height(if (facts.roomy) 64.dp else 44.dp))
@@ -329,15 +331,17 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
 
 /** No computer shown: the first mate and a line saying to open Infinitary. */
 @Composable
-private fun GlanceJoin(colors: GlanceColors, large: Boolean) {
+private fun GlanceJoin(colors: GlanceColors, large: Boolean, roomy: Boolean) {
     Column(
         GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home)),
         verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        GlanceFirstMate(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
+        // At the largest text sizes the join line takes four lines and alone fills the small and medium sizes, so the
+        // first mate steps aside.
+        if (large || roomy) GlanceFirstMate(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
         Text(
             PhoneMessages.`phoneWidgetJoin`(), GlanceModifier.fillMaxWidth().padding(top = 6.dp),
-            style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center), maxLines = 3,
+            style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center), maxLines = if (roomy) 3 else 4,
         )
     }
 }
