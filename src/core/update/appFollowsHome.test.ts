@@ -38,6 +38,8 @@ function app(
     locked?: boolean;
     hearsPolicy?: boolean;
     hearsHomeFirst?: boolean;
+    /** A Windows window whose work keeps no copy of its own yet: `whenFollowable` answers once it does. */
+    copyLater?: boolean;
   } = {},
 ) {
   // Someone at it: a window in front, or words typed there and not sent.
@@ -54,6 +56,14 @@ function app(
     () => new Promise<UpdateInstallResult>(() => {}),
   );
   const unfollow = vi.fn();
+  let copyKept: (() => void) | null = null;
+  const stopLook = vi.fn(() => {
+    copyKept = null;
+  });
+  const whenFollowable = vi.fn((ready: () => void) => {
+    copyKept = ready;
+    return stopLook;
+  });
   const own = () => status(options.own ?? "0.8.3", options.locked ? STABLE_LOCK : {});
   const updates: UpdateChecker = {
     getStatus: async () => own(),
@@ -66,6 +76,7 @@ function app(
     follow,
     installFollowed: install,
     unfollow,
+    ...(options.copyLater ? { whenFollowable } : {}),
   };
   const follows = new AppFollowsHome({
     updates,
@@ -108,6 +119,15 @@ function app(
     },
     homeRuns: (version: string) => {
       home = version;
+    },
+    whenFollowable,
+    stopLook,
+    /** The work here kept its copy: the look `whenFollowable` keeps calls back, as the real one does once. */
+    keepCopy: async () => {
+      const ready = copyKept;
+      copyKept = null;
+      ready?.();
+      await settle();
     },
   };
 }
@@ -410,6 +430,57 @@ describe("an app following the version of the computer it controls", () => {
     await a.settle();
     await a.ready({ ok: true });
     expect(a.told.map((report) => report.step)).toEqual(["getting", "restarting", "waiting"]);
+  });
+});
+
+// INF-12178's review, finding F3: the captain chose "Check again once the work keeps its copy,
+// then follow when idle" for a Windows window that could not follow at its first update.
+describe("a Windows window whose work keeps its first copy after the window could not follow", () => {
+  it("catches up again once the copy is kept, then starts again once nobody uses it", async () => {
+    const a = app({ copyLater: true });
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, reason: "installation" });
+    expect(a.told.at(-1)).toEqual({
+      version: "0.8.4-alpha.649",
+      step: "cannot",
+      reason: "installation",
+    });
+    expect(a.whenFollowable).toHaveBeenCalledTimes(1);
+    expect(a.follow).toHaveBeenCalledTimes(1);
+    await a.keepCopy();
+    expect(a.follow).toHaveBeenCalledTimes(2);
+    await a.ready({ ok: true });
+    // Someone still has a window in front: it waits, as at a connection, with no press.
+    expect(a.install).not.toHaveBeenCalled();
+    expect(a.told.at(-1)).toEqual({ version: "0.8.4-alpha.649", step: "waiting" });
+    a.leave();
+    a.follows.noticed();
+    await a.settle();
+    expect(a.install).toHaveBeenCalledTimes(1);
+    expect(a.install.mock.calls[0]?.[0]).toBe("0.8.4-alpha.649");
+  });
+
+  it("stops looking when the connection goes, and a copy kept after that starts nothing", async () => {
+    const a = app({ copyLater: true });
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, reason: "installation" });
+    const ready = a.whenFollowable.mock.calls[0]?.[0];
+    a.follows.lost();
+    expect(a.stopLook).toHaveBeenCalledTimes(1);
+    // A look that answered as it was stopped belongs to the connection that went.
+    ready?.();
+    await a.settle();
+    expect(a.follow).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps no look for another reason it cannot follow", async () => {
+    const a = app({ copyLater: true });
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, reason: "unpublished" });
+    expect(a.whenFollowable).not.toHaveBeenCalled();
   });
 });
 

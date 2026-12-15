@@ -2034,6 +2034,9 @@
     <string name="devicesUpdateSaving">Đang lưu công việc trên %1$s.</string>
     <string name="devicesUpdateSavingUntil">Nếu công việc vẫn đang chạy vào lúc %1$s, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.</string>
     <string name="devicesUpdateWaitingFor">Đang chờ %1$s hoàn tất phần đang chạy.</string>
+    <string name="devicesWindowsInstallThere">Hãy cập nhật %1$s lại sau, khi có thể tải Infinitary %2$s cho Windows.</string>
+    <string name="devicesWindowsNoZip">Chưa có bản sao Windows nào của Infinitary %1$s được phát hành, nên ở đó không có gì thay đổi.</string>
+    <string name="devicesWindowsZipUnreachable">Không thể truy cập các bản tải xuống của Infinitary %1$s, nên ở đó không có gì thay đổi.</string>
     <string name="devicesWorkCopyGone">%1$s không còn bản sao Infinitary mà công việc của máy bắt đầu từ đó, nên công việc hiện sẽ khởi chạy từ bản Infinitary đã cài đặt ở đó.</string>
     <string name="devicesWorkJoinHeldMessage">Infinitary đã bắt đầu nhập công việc của máy tính này vào thuyền phó của bạn và không thể khôi phục mọi thứ sau khi dừng giữa chừng. Infinitary thử lại mỗi lần được mở.</string>
     <string name="devicesWorkJoinHeldNext">Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.</string>

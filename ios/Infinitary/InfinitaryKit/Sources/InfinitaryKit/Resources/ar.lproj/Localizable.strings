@@ -1806,6 +1806,9 @@
 "devicesUpdateSaving" = "جارٍ حفظ العمل على %1$@.";
 "devicesUpdateSavingUntil" = "إن بقي عمل يعمل عند %1$@، يُوقَف حينها ويُكمل بعد التحديث.";
 "devicesUpdateWaitingFor" = "في انتظار أن تُنهي %1$@ ما يعمل الآن.";
+"devicesWindowsInstallThere" = "حدّث %1$@ مرة أخرى لاحقًا، عندما يصبح تنزيل Infinitary %2$@ لنظام Windows ممكنًا.";
+"devicesWindowsNoZip" = "لم تُنشر نسخة Windows من Infinitary %1$@، لذا لم يتغير شيء هناك.";
+"devicesWindowsZipUnreachable" = "تعذّر الوصول إلى تنزيلات Infinitary %1$@، لذا لم يتغير شيء هناك.";
 "devicesWorkCopyGone" = "لم تعد نسخة Infinitary التي كان عمل %1$@ يبدأ منها موجودة، لذا يبدأ عمله الآن من Infinitary المثبّت هناك.";
 "devicesWorkJoinHeldMessage" = "بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.";
 "devicesWorkJoinHeldNext" = "أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.";

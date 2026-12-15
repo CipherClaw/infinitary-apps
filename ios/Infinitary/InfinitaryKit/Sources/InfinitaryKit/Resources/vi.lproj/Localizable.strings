@@ -1806,6 +1806,9 @@
 "devicesUpdateSaving" = "Đang lưu công việc trên %1$@.";
 "devicesUpdateSavingUntil" = "Nếu công việc vẫn đang chạy vào lúc %1$@, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.";
 "devicesUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
+"devicesWindowsInstallThere" = "Hãy cập nhật %1$@ lại sau, khi có thể tải Infinitary %2$@ cho Windows.";
+"devicesWindowsNoZip" = "Chưa có bản sao Windows nào của Infinitary %1$@ được phát hành, nên ở đó không có gì thay đổi.";
+"devicesWindowsZipUnreachable" = "Không thể truy cập các bản tải xuống của Infinitary %1$@, nên ở đó không có gì thay đổi.";
 "devicesWorkCopyGone" = "%1$@ không còn bản sao Infinitary mà công việc của máy bắt đầu từ đó, nên công việc hiện sẽ khởi chạy từ bản Infinitary đã cài đặt ở đó.";
 "devicesWorkJoinHeldMessage" = "Infinitary đã bắt đầu nhập công việc của máy tính này vào thuyền phó của bạn và không thể khôi phục mọi thứ sau khi dừng giữa chừng. Infinitary thử lại mỗi lần được mở.";
 "devicesWorkJoinHeldNext" = "Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.";

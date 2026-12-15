@@ -2109,6 +2109,9 @@
     <string name="devicesUpdateSaving">Arbeit auf %1$s wird gesichert.</string>
     <string name="devicesUpdateSavingUntil">Läuft um %1$s noch Arbeit, wird sie dann gestoppt und nach dem Update fortgesetzt.</string>
     <string name="devicesUpdateWaitingFor">Warte darauf, dass %1$s beendet, was gerade läuft.</string>
+    <string name="devicesWindowsInstallThere">Aktualisiere %1$s später erneut, sobald Infinitary %2$s für Windows heruntergeladen werden kann.</string>
+    <string name="devicesWindowsNoZip">Für Infinitary %1$s ist keine Windows-Kopie veröffentlicht, daher hat sich dort nichts geändert.</string>
+    <string name="devicesWindowsZipUnreachable">Die Downloads von Infinitary %1$s waren nicht erreichbar, daher hat sich dort nichts geändert.</string>
     <string name="devicesWorkCopyGone">%1$s hatte die Infinitary-Kopie, von der seine Arbeit startete, nicht mehr, daher startet seine Arbeit jetzt von dem dort installierten Infinitary.</string>
     <string name="devicesWorkJoinHeldMessage">Infinitary hat begonnen, die Arbeit dieses Computers deinem ersten Offizier zuzuführen, und konnte nach einem Abbruch mittendrin nicht alles zurücksetzen. Infinitary versucht es bei jedem Öffnen erneut.</string>
     <string name="devicesWorkJoinHeldNext">Schließe alle anderen Programme, die Dateien im Ordner von Infinitary verwenden, und öffne Infinitary dann erneut.</string>

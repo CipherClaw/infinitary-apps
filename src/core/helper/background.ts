@@ -34,6 +34,7 @@ import {
   wantedBy,
 } from "./serviceLifecycle";
 import { trialPathOf } from "./updateTrial";
+import type { WindowsCopies } from "./windowsCopy";
 import {
   createTask,
   requestRunStop,
@@ -75,7 +76,16 @@ import {
 export type ServiceManager =
   | { launchctl: Launchctl }
   | { systemctl: Systemctl; configHome: string; runtime?: () => SystemdRuntime }
-  | { schtasks: Schtasks; account: string };
+  | {
+      schtasks: Schtasks;
+      account: string;
+      /**
+       * Where the work keeps copies of its own, apart from the installed app
+       * (docs/helper.md, "A Windows PC's own copy"); none where they cannot be
+       * kept, and then the work goes on starting the installed app.
+       */
+      copies?: WindowsCopies;
+    };
 
 export type BackgroundContext = {
   flavor: BuildFlavor;
@@ -142,9 +152,14 @@ export function serviceLabel(flavor: BuildFlavor, spelling: Spelling = OWN_IDENT
 
 /** What Firstmate set up outside its data folder here, or nothing when it set up nothing. */
 export function readInstalled(dataDir: string): Installed {
+  return readInstalledAt(join(dataDir, INSTALLED_FILE));
+}
+
+/** `readInstalled` of a record kept elsewhere, such as one an update set aside. */
+export function readInstalledAt(path: string): Installed {
   try {
     const { version: _version, ...installed } = installedSchema.parse(
-      JSON.parse(readFileSync(join(dataDir, INSTALLED_FILE), "utf8")),
+      JSON.parse(readFileSync(path, "utf8")),
     );
     return installed;
   } catch {

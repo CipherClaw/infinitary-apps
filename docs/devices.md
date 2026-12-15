@@ -683,7 +683,7 @@ The card below asks the captain instead when this Mac cannot do it alone:
 - **It did not go through.**
   The update was refused or failed, and its card carries what it said.
 - **Not this Mac's to do.**
-  The computer is too old to take the update order, so it needs a new command run there, or it is a Windows PC, where a newer Infinitary is installed there.
+  The computer is too old to take the update order, so it needs a new command run there, or it is a Windows PC from before it kept a copy of its own (below, "Updating a Windows PC"), where a newer Infinitary is installed there.
 - **The captain said Not now.**
   A Not now for that gap leaves the computer on its version: nothing updates it by itself until either version changes.
 
@@ -755,7 +755,7 @@ The package route refuses a worker already running a kept AppImage, even if an U
 This Mac waits for a welcome on its own version before saying that the updated copy is running.
 When Remote Login or administrator approval is unavailable, the address form gives local update and restart instructions.
 Other computers not added by address are updated over the connection (below, "Another version, and updating").
-A Windows PC that runs work for another computer takes no update yet, and its window there installs none (`docs/windows.md`); this Mac sends it no copy: its row says it has another version and "Install the newer Infinitary on that computer.", with no Match button, and asking to update it says the same (`installedThere`, `installItThereWords`, `src/shared/devices.ts`).
+A Windows PC that runs work for another computer is updated over the connection once its hello lists `windows-work-copy` (below, "Updating a Windows PC"); one from before that change is sent no copy: its row says it has another version and "Install the newer Infinitary on that computer.", with no Match button, and asking to update it says the same (`installedThere`, `installItThereWords`, `src/shared/devices.ts`).
 
 ### Removing it there
 
@@ -1644,6 +1644,7 @@ A computer whose administrator policy, as it said it, keeps it on stable release
   Every update over the connection reads the worker's version again right after its work is saved, after this Mac's release is looked up for a Mac that downloads it, and after its copy is prepared; the package route a click takes, which counts it as on this Mac's version only once it runs this Mac's release (its hello names this Mac's app version and it is not a run from source), reads it before its work is saved, again after, before its package is sent, before it is installed and before its work restarts there, and before it says a refusal or asks a question until its installer or restart starts there, whose own answer is said as a warning while the update still ends as one on this Mac's version, with no address form and no password asked again; a save whose connection dropped, or whose older connection answered with an error, ends without asking again or refusing once the computer runs this Mac's version; and any late answer from an older connection gives way to a newer one already on this Mac's version; so a worker brought to this Mac's version meanwhile is neither saved again, sent a package or an order, refused, asked nor restarted, while a warning about an install that already ran there is still said.
   Devices can try a saved address or an eligible direct peer before asking for one, without changing the pairing.
   The worker stays selected while its update sends a request or needs an answer, including an update started from a card.
+- **Joined Windows PC**: updated over the connection, by itself or by a click, once its hello lists `windows-work-copy`; one from before that is refused, its Infinitary installed there (below, "Updating a Windows PC").
 - **Any other computer that takes the update order** (`takesUpdate`, a contract from `WORK_UPDATE_SINCE` on, whatever its major): over the connection, below.
 - **One too old to take it**: refused as `not-updatable`; Devices' Match makes the command for it instead, which run there once finds this Mac again and keeps this Mac's version (above, "Finding the home again").
 
@@ -1782,6 +1783,19 @@ The installed package and its `infinitary` command stay on their installed versi
 If the probe fails, the computer keeps the existing package route below.
 A kept copy that later cannot start its sandbox, such as once Ubuntu restricts user namespaces again, goes back to the package by itself, and the computer keeps no copy of its own again (`docs/helper.md`, "A kept copy that loses its sandbox").
 
+### Updating a Windows PC
+
+A Windows PC that runs work for another computer and whose hello lists `windows-work-copy` (`WINDOWS_WORK_COPY_CHANGE`, `src/shared/workUpdate.ts`) keeps a copy of Infinitary of its own, apart from the app installed there, and this computer updates it over the connection as it does a Mac added by a command (`docs/helper.md`, "A Windows PC's own copy"):
+
+1. Before its crew's work is saved, this computer looks up its version's Windows zip, `Infinitary-<version>-windows-x64.zip`, among the release's downloads (`HomeDevices.download`, `windowsDownload`, `src/core/devices/farBuilds.ts`).
+   No zip published says "No Windows copy of Infinitary 0.1.29 is published, so nothing changed there.", downloads it cannot reach say "The downloads of Infinitary 0.1.29 could not be reached, so nothing changed there.", and either says "Update Mac mini again later, once Infinitary 0.1.29 for Windows can be downloaded." under it, with nothing paused or sent.
+2. It asks the download order with the zip's address and SHA-256 (below, "Downloading over the connection"): the PC downloads it itself, checks it and keeps it as a new copy, with the feed counting its download.
+3. A download that failed or did not match falls back to the update order, which sends the same published zip, checked against its SHA-256 here before it is sent (`windowsZip`, `prepare`).
+4. Its run ends, Task Scheduler starts the new copy, and the update reads its return as for any other computer; a copy that does not reach this computer in time goes back by itself (below, "A copy that does not start").
+
+The PC's first update keeps its first copy in place of the installed app its work started, and the app open there follows this computer's version by its own installer from then on (`docs/view.md`, "Following the home's version"), which leaves the copy running.
+A PC whose hello lacks the change stays as before: its row says to install the newer Infinitary there, and it is never asked an update.
+
 ### Updating a package over the connection
 
 A joined Linux computer that cannot keep its own copy may still run work from Infinitary's Ubuntu package, and an SSH server may not reach it, such as Ubuntu under WSL on a Windows PC behind its network address translation.
@@ -1860,6 +1874,7 @@ How the computer builds and starts it is in `docs/helper.md`, "Building the home
 ### Downloading over the connection
 
 A Mac a command added - a Mac elsewhere that keeps its own copy - on a contract from `WORK_DOWNLOAD_SINCE` on, whatever its major (`takesDownload`), downloads this Mac's published version itself before it is sent anything; its entry's `otherVersion` says so with `downloads`.
+A Windows PC whose hello lists `windows-work-copy` downloads too, its version's published Windows zip, which it checks against the SHA-256 and unpacks with Windows' own `tar.exe` instead of curl, ditto and codesign (above, "Updating a Windows PC").
 One on an older contract keeps the update order alone, now counted, and takes the download order only from the update after (captain's direction B on INF-322: every work computer).
 
 1. After "Updating Infinitary on Mac mini.", this Mac looks up its version in the published builds without downloading it here, with the five-second lookup a Mac reached by its address uses (`FarBuilds.downloadFor`); a development, unpublished or offline version is sent at once, as above.

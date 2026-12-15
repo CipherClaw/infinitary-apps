@@ -149,7 +149,7 @@ import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
-import { workContext } from "./workContext";
+import { workContext, workEntryStart, workKeepsOwnCopy } from "./workContext";
 
 /**
  * The Electron host (daemon study D1): the window, the security lockdown,
@@ -1247,6 +1247,19 @@ export async function startApp(
           ...(host.macUpdates ? { macDriver: host.macUpdates } : {}),
           openExternal: (url) => host.openExternal(url),
           ...(host.relaunch ? { relaunch: host.relaunch } : {}),
+          // A Windows window follows its home's version by its installer once
+          // the work here keeps its own copy, which the installer never ends
+          // (docs/view.md, "Following the home's version").
+          ...(hostPlatform() === "win32" && host.endForInstaller
+            ? {
+                followWindows: {
+                  end: host.endForInstaller,
+                  keepsOwnCopy: () => workKeepsOwnCopy(work),
+                  workDataDir: work.place.dataDir,
+                  startWork: () => workEntryStart(work),
+                },
+              }
+            : {}),
           // Beside a command's first mate, an update this window installs waits for
           // that first mate to save its crew's work, and holds it saved meanwhile.
           ...(besideRun && host.macUpdates

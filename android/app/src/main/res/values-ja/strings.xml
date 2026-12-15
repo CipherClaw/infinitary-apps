@@ -2034,6 +2034,9 @@
     <string name="devicesUpdateSaving">%1$s で作業を保存しています。</string>
     <string name="devicesUpdateSavingUntil">%1$s になっても作業が実行中なら、その時点で止められ、アップデート後に続きます。</string>
     <string name="devicesUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
+    <string name="devicesWindowsInstallThere">Windows 用の Infinitary %2$s をダウンロードできるようになったら、後でもう一度 %1$s を更新してください。</string>
+    <string name="devicesWindowsNoZip">Infinitary %1$s の Windows 用コピーは公開されていないため、そこでは何も変わっていません。</string>
+    <string name="devicesWindowsZipUnreachable">Infinitary %1$s のダウンロードに接続できなかったため、そこでは何も変わっていません。</string>
     <string name="devicesWorkCopyGone">%1$s には作業の起動元だった Infinitary のコピーがもうないため、作業はそこにインストールされた Infinitary から起動するようになりました。</string>
     <string name="devicesWorkJoinHeldMessage">Infinitary はこのコンピュータの作業を一等航海士に統合し始めましたが、途中で止まった後にすべてを元に戻せませんでした。Infinitary は開くたびにもう一度試します。</string>
     <string name="devicesWorkJoinHeldNext">Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。</string>

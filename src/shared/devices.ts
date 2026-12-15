@@ -130,12 +130,16 @@ export function systemRunsWork(system: DeviceSystem | undefined): boolean {
 
 /**
  * Whether a computer that runs work gets a newer Infinitary only by an
- * install there (docs/devices.md, "Updating"): a Windows PC, which no home
- * sends a build and which has no updater of its own yet. Its home says to
- * install the newer Infinitary on that PC rather than offer Update.
+ * install there (docs/devices.md, "Updating"): a Windows PC whose work keeps
+ * no copy of its own its home updates, as one on a version from before
+ * `windows-work-copy` does not (`downloads` on its other version). Its home
+ * says to install the newer Infinitary on that PC rather than offer Update.
  */
-export function installedThere(device: { system?: DeviceSystem | undefined }): boolean {
-  return device.system === "windows";
+export function installedThere(
+  device: { system?: DeviceSystem | undefined },
+  other: { downloads?: true | undefined } | undefined,
+): boolean {
+  return device.system === "windows" && other?.downloads !== true;
 }
 
 /** What a home says of a computer it cannot update, on another version. */

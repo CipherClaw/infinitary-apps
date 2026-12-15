@@ -321,7 +321,26 @@ Before the work mode does anything, it gives its data folder the owner-only acce
 Electron's main process on Windows ends its standard input at once, so the work mode reads what a person types or pipes, such as the join's typed yes, from the input handle itself (`windowsStdin`, `src/main/windowsStdin.ts`): off the main thread and only while a reader asks for more, since a read at a console waits for the person's next Enter.
 The installed app has a window, and its read of a PowerShell window's typing ended at once, so the Devices line for another Windows account has PowerShell read the person's line and pipe it in (`docs/devices.md`).
 A working copy's `current` link is a folder junction, which needs no administrator, where a Mac and Linux keep a symbolic link (`folderLinkType`).
-A Windows PC that runs work for another computer takes no update yet, and its window there installs none (`docs/windows.md`); the home sends it no copy and asks it for no update; its Devices row says to install the newer Infinitary on that PC (`installedThere`, `src/shared/devices.ts`).
+A Windows PC that runs work for another computer keeps a copy of Infinitary of its own once its home first updates it (below, "A Windows PC's own copy").
+A run from before the `windows-work-copy` change takes no update over the connection: its Devices row says to install the newer Infinitary on that PC (`installedThere`, `src/shared/devices.ts`).
+
+### A Windows PC's own copy
+
+From `windows-work-copy` (`WINDOWS_WORK_COPY_CHANGE`, `src/shared/workUpdate.ts`), the work on a Windows PC answers its home's download and update orders as a separate Mac does, with a copy of Infinitary kept apart from the app installed there (`src/core/helper/windowsCopy.ts`; `docs/devices.md`, "Updating a Windows PC"):
+
+1. The copies live in one short owner-only folder under `%LOCALAPPDATA%` (`InfinitaryWork`, `InfinitaryWorkDev` for the development flavor), never in the roaming data folder and never inside `%LOCALAPPDATA%\Programs\Infinitary`: the installer stops every process whose path starts with its own folder's, so the installed app's own update never ends the work.
+   A folder whose access list cannot be made this user's alone keeps nothing.
+2. Each version unpacks from its published zip, with Windows' own `tar.exe`, into a new folder of its own there, named with a short mark of the work folder that keeps it; a zip with no `Infinitary.exe` at its top leaves nothing.
+   Nothing renames a copy that may be running.
+3. The update sets aside the work's Task Scheduler entry (its XML file) and `installed.json`, rewrites both to start the new copy, and registers the entry again (`schtasks /Create /XML /F`), which leaves the run going; the run then ends as `updated`, and Task Scheduler starts the new copy (`keepWindows`, `src/core/helper/update.ts`).
+   A copy that did not unpack whole, or an entry Task Scheduler did not take, puts both files back and changes nothing.
+4. The first update replaces the installed app the entry started with the first copy, on trial as every later one is (below, "A copy that does not start"); the entry never points back at the installed app afterward.
+5. The download order downloads the zip itself over HTTPS, checks its SHA-256 and unpacks it as in step 2; a download that fails or does not match answers `fallback` or `mismatch`, and the home relays the same zip by the update order, which gets it at `/firstmate` as `application/zip` naming Windows and x64.
+
+Each start of the run, and its first reach of the home, settles its copies (`settleWindowsCopies`): with no trial open, every other copy of this work folder goes, never another work folder's; with a trial still open for the copy this run is, it starts the watcher anew, since a sign-out during the trial's wait ends the watcher with the person's session.
+A copy that a sign-out stopped before it ever ran again stays on trial until the next sign-in starts it, and the watcher its run starts then decides.
+A copy that ends before it settles its copies starts no watcher, so after a sign-out ended the first watcher nothing goes back: its trial stays open, the PC stays offline, and Task Scheduler starts the same copy each minute until a person installs Infinitary there and joins it again.
+A development run keeps no copies unless a test names a stand-in folder for `%LOCALAPPDATA%` with `INFINITARY_WINDOWS_COPIES`; an installed app never reads it.
 
 A development run may stand in its own service manager with `INFINITARY_LAUNCHCTL` on a Mac, `INFINITARY_SYSTEMCTL` on Linux or `INFINITARY_SCHTASKS` on Windows, and carries its stand-ins (`INFINITARY_HELPER_DATA_DIR`, `INFINITARY_FOLDER_SPELLING`, `INFINITARY_DEVICE_NAME`, `INFINITARY_LAUNCHCTL`, `INFINITARY_SYSTEMCTL`, `INFINITARY_SCHTASKS`, `INFINITARY_CLAUDE_CLI`, `INFINITARY_SYSTEM_GIT`, `PI_OFFLINE`) into the agent; one whose data a test isolated with `INFINITARY_HELPER_DATA_DIR` and no stand-in sets up nothing in the background, so no test ever loads an agent.
 The work mode's caller names this user's home folder (`CliContext.homeDir`, `src/core/helper/cli.ts`), and the agent's file goes under it, so a unit test that runs the command against a stand-in service manager writes that file into a scratch folder, never the real account's `~/Library/LaunchAgents`.
@@ -574,7 +593,7 @@ A computer on an older major takes no new work and no move at all, so an order t
 
 An update over the connection keeps the copy it replaces until the new one has reached the home once, and goes back to it by itself otherwise (`src/core/helper/updateTrial.ts`).
 It applies where the update keeps the home's copy in place of one of the same name, the answer says the background starts the run again (`restarts`), and that background can be started again from outside its run: a Mac's agent, through launchd's own `launchctl`, or a Linux service, through the `systemd-run` beside the user's own `systemctl`.
-Three more routes keep a trial (below); anywhere else the replaced copy goes at once, as before.
+Four more routes keep a trial (below); anywhere else the replaced copy goes at once, as before.
 
 1. Keeping the new copy, the update moves the one it replaces beside it (`<app>.previous`) and writes a trial (`app/trial.json`) naming both.
 2. Once the run let the folder go, it leaves a watcher behind in the system's own shell, outside the run: in a session of its own on a Mac, and as a transient service of the user's own systemd on Linux, since the service's stop takes every process it started with it; the run waits until `systemd-run` started that service.
@@ -599,7 +618,9 @@ Three other routes keep a trial the same way, each setting aside what it replace
 
 A copy under the other name whose work moves into the other spelling's data folder keeps no trial: the move retires the older folder, which the copy before it cannot open again.
 A route whose background starts only at the next login, or not at all, keeps no trial either: the new copy could not reach the home within the wait, so the trial and what was set aside go and the new copy stays.
-A Windows PC keeps no trial, since a newer Infinitary reaches it only by an install there.
+A Windows PC's own copy keeps a trial as the other routes do, with its Task Scheduler entry's XML file and `installed.json` set aside (above, "A Windows PC's own copy").
+Task Scheduler gives no session of its own to a program its task started, so its watcher is a Windows PowerShell script started through `Win32_Process.Create`, outside the task, after the old run ended (`startOutsideTask`, `windowsWatcherScript`).
+Going back turns the entry off, asks the new run to stop (`run-stop.json`), stops what still runs from the new copy's folder, puts the XML file and `installed.json` back, registers and runs the entry again (`schtasks /Create /XML /F`, then `/Run`), and takes the new copy's folder away; the run started then says `failedUpdate`.
 
 ### A kept copy that loses its sandbox
 

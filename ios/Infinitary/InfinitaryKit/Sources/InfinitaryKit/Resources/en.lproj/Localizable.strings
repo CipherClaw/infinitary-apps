@@ -1806,6 +1806,9 @@
 "devicesUpdateSaving" = "Saving work on %1$@.";
 "devicesUpdateSavingUntil" = "If work still runs at %1$@, it is stopped then and carries on after the update.";
 "devicesUpdateWaitingFor" = "Waiting for %1$@ to finish what is running.";
+"devicesWindowsInstallThere" = "Update %1$@ again later, once Infinitary %2$@ for Windows can be downloaded.";
+"devicesWindowsNoZip" = "No Windows copy of Infinitary %1$@ is published, so nothing changed there.";
+"devicesWindowsZipUnreachable" = "The downloads of Infinitary %1$@ could not be reached, so nothing changed there.";
 "devicesWorkCopyGone" = "%1$@ no longer had the copy of Infinitary its work started from, so its work now starts from the Infinitary installed there.";
 "devicesWorkJoinHeldMessage" = "Infinitary started joining this computer's work into your first mate and could not put everything back after it stopped part way. Infinitary tries again each time it opens.";
 "devicesWorkJoinHeldNext" = "Close any other program using files in Infinitary's folder, then open Infinitary again.";

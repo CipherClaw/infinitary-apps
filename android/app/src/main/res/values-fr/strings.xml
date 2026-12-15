@@ -2184,6 +2184,9 @@
     <string name="devicesUpdateSaving">Enregistrement du travail sur %1$s.</string>
     <string name="devicesUpdateSavingUntil">Si du travail tourne encore à %1$s, il est alors arrêté et reprend après la mise à jour.</string>
     <string name="devicesUpdateWaitingFor">En attente que %1$s termine ce qui est en cours.</string>
+    <string name="devicesWindowsInstallThere">Mets à jour %1$s plus tard, quand Infinitary %2$s pour Windows pourra être téléchargé.</string>
+    <string name="devicesWindowsNoZip">Aucune copie Windows d’Infinitary %1$s n’est publiée, donc rien n’a changé là-bas.</string>
+    <string name="devicesWindowsZipUnreachable">Les téléchargements d’Infinitary %1$s sont injoignables, donc rien n’a changé là-bas.</string>
     <string name="devicesWorkCopyGone">%1$s n’avait plus la copie d’Infinitary à partir de laquelle son travail démarrait, donc son travail démarre maintenant depuis l’Infinitary installé là-bas.</string>
     <string name="devicesWorkJoinHeldMessage">Infinitary a commencé à rattacher le travail de cet ordinateur à votre second et n\'a pas pu tout remettre en place après s\'être arrêté en cours de route. Infinitary réessaie à chaque ouverture.</string>
     <string name="devicesWorkJoinHeldNext">Fermez tout autre programme qui utilise des fichiers du dossier d\'Infinitary, puis rouvrez Infinitary.</string>

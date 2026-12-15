@@ -74,6 +74,12 @@ export class AppFollowsHome {
   private connection = 0;
   /** A connection came while an attempt ran: read the home's version again once it ends. */
   private again = false;
+  /**
+   * Stops the look `whenFollowable` keeps after a `cannot` with
+   * `installation` that may clear here - a Windows PC's work keeping its
+   * first copy - which catches up again once it clears.
+   */
+  private stopLook: (() => void) | null = null;
 
   constructor(private readonly options: AppFollowsHomeOptions) {}
 
@@ -91,6 +97,8 @@ export class AppFollowsHome {
   /** The connection to the home went: what it started ends, and the next connection reads again. */
   lost(): void {
     this.connection++;
+    this.stopLook?.();
+    this.stopLook = null;
     this.told = null;
     this.waiting = null;
     this.now = false;
@@ -188,6 +196,9 @@ export class AppFollowsHome {
 
   private async catchUp(connection: number): Promise<void> {
     const { updates } = this.options;
+    // This catching up answers anew whether it may follow.
+    this.stopLook?.();
+    this.stopLook = null;
     const home = await this.options.homeVersion().catch(() => null);
     if (!home || !this.current(connection)) return;
     const status = await updates.getStatus();
@@ -231,6 +242,19 @@ export class AppFollowsHome {
     });
     const ready = await updates.follow(home).finally(stop);
     if (!this.current(connection)) return;
+    if (
+      !ready.ok &&
+      "reason" in ready &&
+      ready.reason === "installation" &&
+      updates.whenFollowable
+    ) {
+      // Once it may, it catches up again and waits for nobody to use it, as at a connection
+      // (the captain's "Check again once the work keeps its copy, then follow when idle").
+      this.stopLook = updates.whenFollowable(() => {
+        this.stopLook = null;
+        if (this.current(connection)) this.resume();
+      });
+    }
     if (!ready.ok) {
       this.tell(
         "reason" in ready

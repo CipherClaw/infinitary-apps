@@ -2409,6 +2409,9 @@
     <string name="devicesUpdateSaving">جارٍ حفظ العمل على %1$s.</string>
     <string name="devicesUpdateSavingUntil">إن بقي عمل يعمل عند %1$s، يُوقَف حينها ويُكمل بعد التحديث.</string>
     <string name="devicesUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
+    <string name="devicesWindowsInstallThere">حدّث %1$s مرة أخرى لاحقًا، عندما يصبح تنزيل Infinitary %2$s لنظام Windows ممكنًا.</string>
+    <string name="devicesWindowsNoZip">لم تُنشر نسخة Windows من Infinitary %1$s، لذا لم يتغير شيء هناك.</string>
+    <string name="devicesWindowsZipUnreachable">تعذّر الوصول إلى تنزيلات Infinitary %1$s، لذا لم يتغير شيء هناك.</string>
     <string name="devicesWorkCopyGone">لم تعد نسخة Infinitary التي كان عمل %1$s يبدأ منها موجودة، لذا يبدأ عمله الآن من Infinitary المثبّت هناك.</string>
     <string name="devicesWorkJoinHeldMessage">بدأ Infinitary ضم عمل هذا الحاسوب إلى نائب القبطان، وتعذّر عليه إعادة كل شيء كما كان بعد أن توقف في منتصف الطريق. يحاول Infinitary مجددًا في كل مرة يُفتح فيها.</string>
     <string name="devicesWorkJoinHeldNext">أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.</string>

@@ -134,6 +134,7 @@ import {
 } from "./runOptions";
 import { startHelperUpdates } from "./runUpdates";
 import type { HeldSignIns } from "./signIns";
+import { settleWindowsCopies } from "./update";
 import { endTrial, forgetWentBack, readWentBack } from "./updateTrial";
 import { helperWords, homeLabel } from "./words";
 import { startWorkLocalYes } from "./workLocalYes";
@@ -217,6 +218,17 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     void retireStrays(options.background.context).catch((error) =>
       log(`could not take away what a move left: ${String(error)}`),
     );
+  // A Windows PC's own copies: the ones an update replaced go, or a trial
+  // whose watcher a sign-out ended is watched again.
+  const settleCopies = () =>
+    settleWindowsCopies(dataDir, options.background ?? null, {
+      log,
+      ...(options.trialSeconds !== undefined ? { trialSeconds: options.trialSeconds } : {}),
+    }).catch((error) =>
+      // i18n-exempt: a line in this computer's own log, read in English like its others
+      log(`could not settle this PC's own copies: ${String(error)}`),
+    );
+  void settleCopies();
   let place = homePlace(joined.grant, options.interfaces);
   const updates = startHelperUpdates({
     options,
@@ -1026,8 +1038,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       ) {
         try {
           // A package restarted before its unit switched cannot accept the AppImage's trial.
-          if (!packageKind() && endTrial(dataDir))
+          if (!packageKind() && endTrial(dataDir)) {
             log("this copy reached the home, so the previous copy went");
+            void settleCopies();
+          }
           // The home heard, at this hello, any copy this one went back from.
           forgetWentBack(dataDir);
         } catch (error) {

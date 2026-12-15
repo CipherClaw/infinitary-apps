@@ -1806,6 +1806,9 @@
 "devicesUpdateSaving" = "Сохранение работы на компьютере %1$@.";
 "devicesUpdateSavingUntil" = "Если в %1$@ работа ещё будет идти, она будет остановлена и продолжится после обновления.";
 "devicesUpdateWaitingFor" = "Ждём, пока задачи %1$@ закончат то, что выполняется.";
+"devicesWindowsInstallThere" = "Обновите %1$@ позже, когда Infinitary %2$@ для Windows можно будет скачать.";
+"devicesWindowsNoZip" = "Копия Infinitary %1$@ для Windows не опубликована, поэтому там ничего не изменилось.";
+"devicesWindowsZipUnreachable" = "Не удалось получить доступ к загрузкам Infinitary %1$@, поэтому там ничего не изменилось.";
 "devicesWorkCopyGone" = "На компьютере %1$@ больше не было копии Infinitary, с которой начиналась его работа, поэтому теперь работа запускается с установленного там Infinitary.";
 "devicesWorkJoinHeldMessage" = "Infinitary начал передавать работу этого компьютера вашему старпому и не смог всё вернуть, когда остановился на полпути. Infinitary пробует снова при каждом запуске.";
 "devicesWorkJoinHeldNext" = "Закройте другие программы, которые используют файлы в папке Infinitary, и снова откройте Infinitary.";
