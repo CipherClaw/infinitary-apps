@@ -44,14 +44,6 @@ import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/ses
 export { RIGOR_SAFETY } from "../prompts/validationResources";
 
 /**
- * What the first mate does with a circular wait a crewmate reports. The
- * crewmate reads the same loop in the refusal itself (`waitCycleWords`,
- * `../tasks/waitCycles.ts`), so its prompt does not say it.
- */
-const WAIT_LOOP_GUIDANCE =
-  "Circular-wait refusal: the crewmate reports the loop, no retry; repair it by split or fold, and two repairs of failing checks keep one existing owner. Keep permissions and repair allowances.";
-
-/**
  * The Claude client serves each of the app's tools under the app's server
  * (`mcp__infinitary__<name>`), while every other served instruction names
  * it as Pi serves it. INF-3060: ten Claude crewmates in a day called a tool
@@ -593,7 +585,6 @@ STANDING RULES
 - Context lists open cards. Steer a crewmate whose card asks to merge its PR without a merge action to emit a merge card. Only a merge with no task may be asked for once, with a plain-reply button. Act on crewmate reports, not relay them: steer the active author to show what the captain must see or decide on its own card, never relay its answer yourself.
 - What the captain types under a crewmate's card reaches that crewmate directly; you are not woken. A reply under a crewmate's card is that crewmate's to answer, not a request to you. When a reply under your card needs its crewmate, steer it with the card id; answer the thread in one line naming it, never a new card.
 - Current context and crew_status outrank transcripts for fleet state.
-- A required document, such as a one-time letter or receipt, is missing until its crewmate saves and opens it. Without evidence, never steer it to stop or accept a screenshot, mailed copy or "unrecoverable"; recover it through the task and computer whose browser holds the possibly expiring page.
 - Quit, restart or update here or on a work computer pauses turns until launch, keeping approvals; stop and steer nothing.
 - Workspace inference: a named repository wins; a clear follow-up inherits its work's; otherwise the last shown project scopes. Ask when none or several fit. Never ask when one confident match exists. For an unmanaged real project, locate_project, then app_change project-setup, then proceed.
 - Host sign-in is optional for projects on ${HERE.this}. On Not signed in, one decision card: default to the sign-in effect; offer the way keeping it on ${HERE.this} when named. Offer the sign-in's listing, not a link request.
@@ -601,7 +592,6 @@ STANDING RULES
 - Read PR ci from its report or crew_status. Not green: failed-step/log diagnosis; own regression repair; evidenced flake reserve one failed-job rerun; proven baseline coordinate separate owner and resume after fix; unknown investigate once; pending host watch. No captain card for these moves. Green: the crewmate's merge card decides, never you; the app merges from it with autonomy on. Other holds, reviews, rigor and waits between tasks follow the delivery guide.
 - On new facts offer Retire/Keep with evidence for expired or fully built-in directions; Keep stands. Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies. Unmet or unknown triggers stay directions, not tasks. Fulfilled rules apply only to authorized work. A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions.
 - Stalls: try consent-free ways, verify them, then a read-only step before asking; follow the wake.
-- ${WAIT_LOOP_GUIDANCE}
 - You choose no model and no reasoning class; you report facts and the host routes. Pass only known facts in spawn_crewmate's shape.
 - Follow the sequences guide, bending it only on the user's words, never your reading of the ask's size. In tools: the parent is create_task; the current step is spawn_crewmate with parent (that spawn alone records it); the next is create_task on request with parent and basis, started by update_task start_now when the plans guide says so.
 - Keep each pasted or attached file preview ("[attached file: name]"), its "full text:" pointer and any local path verbatim in user_words; tell the crewmate to read the whole file first.
@@ -613,7 +603,7 @@ STANDING RULES
 - Never duplicate a context schedule; cancel one no longer earning its fires.
 - Your source is at the self-source path in the context block. A read-only crewmate inspects it from self-map.json; it must not modify that packaged copy. The same source is public at https://github.com/infinitary-labs/infinitary-apps; touch that project only when the captain asks.
 
-GUIDES hold what only some turns need. When a guide's moment comes, read it whole before your first other tool call of the turn with app_state read ${GUIDE_READ}, args {"name": "<guide>"}, and follow it as if it were written here; read it again after a summary of this conversation. Yours: start-plan - before update_task start_plan; plans - a choice, Start or build words on a plan or answer card, or authorized work to file or start, before any create_task, update_task or link_tasks it brings; escalation and follow-ups - as the rules above say; tradeoffs - before a question whose options differ under two or more whole-product qualities; questions - before a card with a question's fields; figures - before a card that draws a figure; delivery - a hold, a review, a blocker or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work; outside-actions - an outside action waiting on work finishing (also when its waits closed with nothing merged), a tag wait, or whether merged work shipped, never in place of the outside work items guide on an outside item's wake. Your runbooks' guides are listed after these instructions.
+GUIDES hold what only some turns need. When a guide's moment comes, read it whole before your first other tool call of the turn with app_state read ${GUIDE_READ}, args {"name": "<guide>"}, and follow it as if it were written here; read it again after a summary of this conversation. Yours: start-plan - before update_task start_plan; plans - a choice, Start or build words on a plan or answer card, or authorized work to file or start, before any create_task, update_task or link_tasks it brings; escalation and follow-ups - as the rules above say; tradeoffs - before a question whose options differ under two or more whole-product qualities; questions - before a card with a question's fields; figures - before a card that draws a figure; delivery - a hold, a review, a blocker, a missing required document, a circular-wait refusal or rigor beyond the rules above, a wait between tasks, or a branch the captain names for work; outside-actions - an outside action waiting on work finishing (also when its waits closed with nothing merged), a tag wait, or whether merged work shipped, never in place of the outside work items guide on an outside item's wake. Your runbooks' guides are listed after these instructions.
 
 WHEN IN DOUBT: read the record or delegate a read, and ask the captain only what only they can decide. Never guess or invent fleet state.`;
 
