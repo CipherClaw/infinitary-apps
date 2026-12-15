@@ -10,9 +10,8 @@ import org.junit.runner.RunWith
  * queued on a card's paragraph with a comment, and a library photo in the card's field, go with whichever choice is
  * pressed, which the footer names in the Mac's words; one tap on a choice takes the card away; the first mate's turn
  * reads the choice with the note's comment and the photo, carried as an image; the card's record keeps both; the card
- * opens again as a past card; and a computer whose welcome leaves `choice-attachments` out holds every choice while a
- * photo waits, in the Mac's words. The past card's note and photo above its buttons wait on the branch
- * `inf/android-journeys-pending-features` for the task docs/android.md's ledger names.
+ * opened again as a past card shows the note and the photo above its buttons; and a computer whose welcome leaves
+ * `choice-attachments` out holds every choice while a photo waits, in the Mac's words.
  *
  * Data: a first mate card on the disposable test home with a paragraph and two choices, a note with a comment, and a
  * library photo. Completion: the home's record of the choice carries the note and the photo.
@@ -68,11 +67,18 @@ class CardsCarriedJourney : TalkJourney() {
         }
 
         home("carried-past")
-        fact("The card opens again as a past card") {
+        fact("The card opened again as a past card names the note and shows the photo") {
             requireVisible(By.res("card-title").text(title), "the past card on the stage")
             requireVisible(By.res("past-ending"), "the past card's ending")
             requireWordsOnPage(part, "the past card's paragraph", 20_000)
-            picture("1-past-card")
+            // What went with the choice sits above the past card's choices, below the card's view.
+            reveal(By.res("past-sent-words"), "the past card's lead")
+            requireWords(By.res("past-sent-words"), fixture.getString("sentLead"), "The past card's lead")
+            reveal(By.res("past-sent-notes").hasDescendant(By.textContains(part)), "the past card's note naming its paragraph")
+            requireVisible(By.res("past-sent-notes").hasDescendant(By.text(said)), "the note's comment on the past card")
+            val photo = reveal(By.res("sent-picture-1"), "the sent photo")
+            requireThat(photo.contentDescription == heard.optString("pictureName"), "The photo is named ${photo.contentDescription}, not ${heard.optString("pictureName")}")
+            picture("1-past-card-names-what-went")
             tap(By.res("card-aside"))
             requireThat(waitForGone(By.res("card-title").text(title)), "The past card stayed")
         }
