@@ -32,7 +32,7 @@ export type CardChecksDeps = {
 export function pendingCiGate(
   deps: CardChecksDeps,
   taskId: string,
-  cardId: string,
+  cardId: string | undefined,
   requested: MergeEffect | undefined,
 ): Promise<"checked" | "running"> | undefined {
   if (requested?.review) {

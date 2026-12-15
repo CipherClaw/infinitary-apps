@@ -385,12 +385,7 @@ export class CrewmateCards {
       const waiting = this.options.tasks.graph.blockerRefusal(task.id);
       if (waiting) {
         try {
-          const reading = await pendingCiGate(
-            this.checksDeps,
-            task.id,
-            id,
-            mergeOf([{ ...merge, label: merge.label ?? "" }]),
-          );
+          const reading = await pendingCiGate(this.checksDeps, task.id, id, mergeOf([merge]));
           if (reading === "running")
             return stop("checks", "The pull request's checks are still running.", "checks");
         } catch (caught) {
