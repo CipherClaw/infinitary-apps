@@ -21,8 +21,8 @@ import java.util.regex.Pattern
  * the card in view; the reply line opens the Conversation at that round, which keeps the saved words and sends nothing;
  * a card's press and a line typed under a card show on the strip as card rounds, and the Conversation lists the cards
  * waiting and answered; and a long press on the newest message edits it, and the revert icon takes it back, as the strip
- * and the Conversation both read. A tile opening its card and a typed card round's words wait on the branch
- * `inf/android-journeys-pending-features` for the tasks docs/android.md's ledger names.
+ * and the Conversation both read. A tile opening its card waits on the branch `inf/android-journeys-pending-features`
+ * for the task docs/android.md's ledger names.
  *
  * Data: the disposable test home's harbour ask and hero card, its saved rounds and its first mate and crewmate cards.
  * Completion: the home's record of writes holds the ask with its photos and card, and each take-back the phone sent.
@@ -382,6 +382,7 @@ class TalkComposeJourney : TalkJourney() {
             reveal(By.res("card-send"), "the reply's Send").click()
             fact("The line typed under $cardTitle is the newest round") {
                 requireSoon("The line typed under $cardTitle is not the newest round", 15_000) { wordsIn(device.findObject(By.res("last-turn-card"))).contains(cardTitle) }
+                requireWords(By.res("last-turn-you"), words, "The round's typed words")
             }
             if (message) {
                 fact("A line under the first mate's own card keeps its reply line") { requireVisible(By.res("last-turn-reply"), "the reply line") }

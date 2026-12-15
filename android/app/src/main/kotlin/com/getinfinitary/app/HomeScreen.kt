@@ -812,9 +812,13 @@ private fun CardPage(
         drafts.note(card.id, held.notesBack(drafts.notes.value[card.id].orEmpty()))
     }
 
+    /** The body's answers as the home reads them; a body control named as the field's answer gives way to the field. */
+    fun bodyAnswers(): List<JsonElement> = reading?.get("answers").list.filter { it["name"].text != PhoneCardWords.anythingElse }
+        .map { if (session.homeReadsSkips || it !is JsonObject) it else JsonObject(it - "skipped") }
+
+    /** What a choice carries: the body's answers, and the field's words as the `anything_else` answer the Mac's footer sends. */
     fun answers(): List<JsonElement> {
-        val read = reading?.get("answers").list.filter { it["name"].text != PhoneCardWords.anythingElse }
-            .map { if (session.homeReadsSkips || it !is JsonObject) it else JsonObject(it - "skipped") }
+        val read = bodyAnswers()
         val written = replyNow()
         return if (written.isEmpty()) read else read + PhoneJson.obj(
             "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
@@ -934,8 +938,10 @@ private fun CardPage(
         val held = fieldNow()
         if (!PhoneCard.canSendReply(text, !held.isEmpty) || addingPhotos || unread()) return
         val before = PhoneIntentLedger.captainMessages(threads[card.id])
+        // The field's words are the reply itself, never an answer beside it, as the Mac and the iPhone send a reply: the
+        // computer stores a reply's answers as a settings block under its words, which would echo them.
         val payload = JsonObject(buildMap {
-            put("text", JsonPrimitive(text)); put("answers", JsonArray(answers())); held.addTo(this)
+            put("text", JsonPrimitive(text)); put("answers", JsonArray(bodyAnswers())); held.addTo(this)
         })
         drafts.type(card.id, "")
         letGo(held)
