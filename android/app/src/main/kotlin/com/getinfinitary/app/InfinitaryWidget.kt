@@ -204,7 +204,7 @@ fun GlanceContent(glance: PhoneGlance?, now: Double) {
         GlanceModifier.fillMaxSize().appWidgetBackground().cornerRadius(20.dp).background(colors.background).padding(14.dp),
     ) {
         when {
-            glance == null || computer == null -> GlanceJoin(colors, large = size.height >= InfinitaryWidget.LARGE.height, roomy)
+            glance == null || computer == null -> GlanceJoin(colors, large = size.height >= InfinitaryWidget.LARGE.height, small = size.width < InfinitaryWidget.MEDIUM.width, roomy)
             size.width >= InfinitaryWidget.LARGE.width && size.height >= InfinitaryWidget.LARGE.height ->
                 GlanceLarge(GlanceFacts(glance, computer, now, roomy), colors)
             size.width >= InfinitaryWidget.MEDIUM.width -> GlanceMedium(GlanceFacts(glance, computer, now, roomy), colors)
@@ -329,16 +329,18 @@ private fun GlanceLarge(facts: GlanceFacts, colors: GlanceColors) {
     }
 }
 
-/** No computer shown: the first mate and a line saying to open Infinitary. */
+/**
+ * No computer shown: the first mate and a line saying to open Infinitary. At the largest text sizes the line may take
+ * four lines, and the small size draws it without the first mate.
+ */
 @Composable
-private fun GlanceJoin(colors: GlanceColors, large: Boolean, roomy: Boolean) {
+private fun GlanceJoin(colors: GlanceColors, large: Boolean, small: Boolean, roomy: Boolean) {
     Column(
         GlanceModifier.fillMaxSize().clickable(opens(PhoneGlanceLink.Home)),
         verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // At the largest text sizes the join line takes four lines and alone fills the small and medium sizes, so the
-        // first mate steps aside.
-        if (large || roomy) GlanceFirstMate(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
+        // At the largest text sizes the small size's join line runs to four lines, which leave no room for the first mate.
+        if (roomy || !small) GlanceFirstMate(0, colors, GlanceModifier.fillMaxWidth().height(if (large) 140.dp else 64.dp))
         Text(
             PhoneMessages.`phoneWidgetJoin`(), GlanceModifier.fillMaxWidth().padding(top = 6.dp),
             style = TextStyle(color = colors.secondary, fontSize = GlanceType.caption, textAlign = TextAlign.Center), maxLines = if (roomy) 3 else 4,
