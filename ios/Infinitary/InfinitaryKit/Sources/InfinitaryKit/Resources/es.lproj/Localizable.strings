@@ -2569,6 +2569,7 @@
 "mergeDirectionAsk" = "Tu directriz %1$@ te reserva esta fusión.";
 "mergeDirectionAtVersion" = "Versión %2$@: %1$@";
 "mergeDirectionNone" = "Ninguna directriz permanente cubre esta fusión.";
+"mergeDirectionPermit" = "Tu directriz %1$@ permite esta fusión.";
 "mergeDirectionSource" = "Según tu directriz %1$@: «%2$@»";
 "mergeDirectionStale" = "Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.";
 "mergeDirectionUnsure" = "El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.";

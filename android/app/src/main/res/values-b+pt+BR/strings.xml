@@ -3087,6 +3087,7 @@
     <string name="mergeDirectionAsk">Sua diretriz %1$s deixa esta mesclagem a seu critério.</string>
     <string name="mergeDirectionAtVersion">Versão %2$s: %1$s</string>
     <string name="mergeDirectionNone">Nenhuma diretriz permanente abrange esta mesclagem.</string>
+    <string name="mergeDirectionPermit">Sua diretriz %1$s permite esta mesclagem.</string>
     <string name="mergeDirectionSource">Conforme sua diretriz %1$s: “%2$s”</string>
     <string name="mergeDirectionStale">Esta mesclagem precisa de uma nova proposta porque a versão ou a aprovação mudou.</string>
     <string name="mergeDirectionUnsure">O modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem.</string>

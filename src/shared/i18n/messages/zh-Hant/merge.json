@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "根據你的指示 {id}，這次合併由你決定。",
   "mergeDirectionAtVersion": "版本 {head}：{answer}",
   "mergeDirectionNone": "沒有適用於這次合併的長期指示。",
+  "mergeDirectionPermit": "你的指示 {id} 允許此次合併。",
   "mergeDirectionSource": "依據你的指示 {id}：「{words}」",
   "mergeDirectionStale": "版本或核准狀態已變更，需要重新提議合併。",
   "mergeDirectionUnsure": "決策模型無法確定是否有適用於這次合併的指示。",

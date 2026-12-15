@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "Deine Anweisung {id} überlässt dir diese Zusammenführung.",
   "mergeDirectionAtVersion": "Version {head}: {answer}",
   "mergeDirectionNone": "Keine dauerhafte Anweisung gilt für diese Zusammenführung.",
+  "mergeDirectionPermit": "Deine Anweisung {id} erlaubt diese Zusammenführung.",
   "mergeDirectionSource": "Gemäß deiner Anweisung {id}: „{words}“",
   "mergeDirectionStale": "Für diesen Merge ist ein neues Angebot nötig, weil sich die Version oder ihre Freigabe geändert hat.",
   "mergeDirectionUnsure": "Das Entscheidungsmodell konnte nicht feststellen, ob eine Anweisung diese Zusammenführung abdeckt.",

@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "Tu directriz {id} te reserva esta fusión.",
   "mergeDirectionAtVersion": "Versión {head}: {answer}",
   "mergeDirectionNone": "Ninguna directriz permanente cubre esta fusión.",
+  "mergeDirectionPermit": "Tu directriz {id} permite esta fusión.",
   "mergeDirectionSource": "Según tu directriz {id}: «{words}»",
   "mergeDirectionStale": "Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.",
   "mergeDirectionUnsure": "El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.",

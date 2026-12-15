@@ -2569,6 +2569,7 @@
 "mergeDirectionAsk" = "يترك توجيهك %1$@ قرار هذا الدمج لك.";
 "mergeDirectionAtVersion" = "الإصدار %2$@: %1$@";
 "mergeDirectionNone" = "لا ينطبق أي توجيه دائم على هذا الدمج.";
+"mergeDirectionPermit" = "يسمح توجيهك %1$@ بهذا الدمج.";
 "mergeDirectionSource" = "وفق توجيهك %1$@: «%2$@»";
 "mergeDirectionStale" = "يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.";
 "mergeDirectionUnsure" = "لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.";

@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "يترك توجيهك {id} قرار هذا الدمج لك.",
   "mergeDirectionAtVersion": "الإصدار {head}: {answer}",
   "mergeDirectionNone": "لا ينطبق أي توجيه دائم على هذا الدمج.",
+  "mergeDirectionPermit": "يسمح توجيهك {id} بهذا الدمج.",
   "mergeDirectionSource": "وفق توجيهك {id}: «{words}»",
   "mergeDirectionStale": "يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.",
   "mergeDirectionUnsure": "لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.",

@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "Theo chỉ dẫn {id}, bạn quyết định lần hợp nhất này.",
   "mergeDirectionAtVersion": "Phiên bản {head}: {answer}",
   "mergeDirectionNone": "Không có chỉ dẫn thường trực nào áp dụng cho lần hợp nhất này.",
+  "mergeDirectionPermit": "Chỉ dẫn {id} của bạn cho phép hợp nhất thay đổi này.",
   "mergeDirectionSource": "Theo chỉ dẫn {id} của bạn: “{words}”",
   "mergeDirectionStale": "Việc hợp nhất này cần một đề xuất mới vì phiên bản hoặc quyết định phê duyệt đã thay đổi.",
   "mergeDirectionUnsure": "Mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không.",

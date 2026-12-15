@@ -83798,6 +83798,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No standing direction covers this merge.`;
   }
+  function mergeDirectionPermit(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسمح توجيهك ${id2} بهذا الدمج.`;
+      case "de":
+        return `Deine Anweisung ${id2} erlaubt diese Zusammenführung.`;
+      case "es":
+        return `Tu directriz ${id2} permite esta fusión.`;
+      case "fr":
+        return `Votre directive ${id2} autorise cette fusion.`;
+      case "ja":
+        return `指示 ${id2} により、このマージは許可されています。`;
+      case "ko":
+        return `지침 ${id2}에 따라 이 병합이 허용됩니다.`;
+      case "pt-BR":
+        return `Sua diretriz ${id2} permite esta mesclagem.`;
+      case "ru":
+        return `Ваше указание ${id2} разрешает это слияние.`;
+      case "vi":
+        return `Chỉ dẫn ${id2} của bạn cho phép hợp nhất thay đổi này.`;
+      case "zh-Hans":
+        return `你的指示 ${id2} 允许此次合并。`;
+      case "zh-Hant":
+        return `你的指示 ${id2} 允許此次合併。`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ${id2} þéŕɱîţš ţĥîš ɱéŕĝé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction ‬${id2}‮ permits this merge.‬`;
+    }
+    return `Your direction ${id2} permits this merge.`;
+  }
   function mergeDirectionSource(input2) {
     const id2 = input2.id;
     const words2 = input2.words;
@@ -220364,6 +220396,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeDirectionAsk,
     mergeDirectionAtVersion,
     mergeDirectionNone,
+    mergeDirectionPermit,
     mergeDirectionSource,
     mergeDirectionStale,
     mergeDirectionUnsure,
@@ -226646,6 +226679,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeDirectionAsk": ["id"],
     "mergeDirectionAtVersion": ["answer", "head"],
     "mergeDirectionNone": [],
+    "mergeDirectionPermit": ["id"],
     "mergeDirectionSource": ["id", "words"],
     "mergeDirectionStale": [],
     "mergeDirectionUnsure": [],

@@ -3396,6 +3396,7 @@
     <string name="mergeDirectionAsk">يترك توجيهك %1$s قرار هذا الدمج لك.</string>
     <string name="mergeDirectionAtVersion">الإصدار %2$s: %1$s</string>
     <string name="mergeDirectionNone">لا ينطبق أي توجيه دائم على هذا الدمج.</string>
+    <string name="mergeDirectionPermit">يسمح توجيهك %1$s بهذا الدمج.</string>
     <string name="mergeDirectionSource">وفق توجيهك %1$s: «%2$s»</string>
     <string name="mergeDirectionStale">يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.</string>
     <string name="mergeDirectionUnsure">لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.</string>

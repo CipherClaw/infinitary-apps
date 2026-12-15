@@ -2881,6 +2881,7 @@
     <string name="mergeDirectionAsk">根據你的指示 %1$s，這次合併由你決定。</string>
     <string name="mergeDirectionAtVersion">版本 %2$s：%1$s</string>
     <string name="mergeDirectionNone">沒有適用於這次合併的長期指示。</string>
+    <string name="mergeDirectionPermit">你的指示 %1$s 允許此次合併。</string>
     <string name="mergeDirectionSource">依據你的指示 %1$s：「%2$s」</string>
     <string name="mergeDirectionStale">版本或核准狀態已變更，需要重新提議合併。</string>
     <string name="mergeDirectionUnsure">決策模型無法確定是否有適用於這次合併的指示。</string>

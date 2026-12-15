@@ -2677,6 +2677,7 @@ public enum PhoneMessages {
     public static func `mergeDirectionAsk`(`id`: String) -> String { PhoneWords.format("mergeDirectionAsk", [`id`]) }
     public static func `mergeDirectionAtVersion`(`answer`: String, `head`: String) -> String { PhoneWords.format("mergeDirectionAtVersion", [`answer`, `head`]) }
     public static func `mergeDirectionNone`() -> String { PhoneWords.format("mergeDirectionNone", []) }
+    public static func `mergeDirectionPermit`(`id`: String) -> String { PhoneWords.format("mergeDirectionPermit", [`id`]) }
     public static func `mergeDirectionSource`(`id`: String, `words`: String) -> String { PhoneWords.format("mergeDirectionSource", [`id`, `words`]) }
     public static func `mergeDirectionStale`() -> String { PhoneWords.format("mergeDirectionStale", []) }
     public static func `mergeDirectionUnsure`() -> String { PhoneWords.format("mergeDirectionUnsure", []) }
@@ -10279,6 +10280,7 @@ extension PhoneWords {
         "mergeDirectionAsk": ["id"],
         "mergeDirectionAtVersion": ["answer", "head"],
         "mergeDirectionNone": [],
+        "mergeDirectionPermit": ["id"],
         "mergeDirectionSource": ["id", "words"],
         "mergeDirectionStale": [],
         "mergeDirectionUnsure": [],

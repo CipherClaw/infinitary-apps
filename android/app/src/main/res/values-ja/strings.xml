@@ -2881,6 +2881,7 @@
     <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
     <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
+    <string name="mergeDirectionPermit">指示 %1$s により、このマージは許可されています。</string>
     <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>
     <string name="mergeDirectionStale">バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。</string>
     <string name="mergeDirectionUnsure">判断モデルは、このマージに該当する指示があるか判断できませんでした。</string>

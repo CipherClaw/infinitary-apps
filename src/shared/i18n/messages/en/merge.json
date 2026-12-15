@@ -10,6 +10,7 @@
   "mergeDirectionAsk": "Your direction {id} leaves this merge to you.",
   "mergeDirectionAtVersion": "Version {head}: {answer}",
   "mergeDirectionNone": "No standing direction covers this merge.",
+  "mergeDirectionPermit": "Your direction {id} permits this merge.",
   "mergeDirectionSource": "Under your direction {id}: “{words}”",
   "mergeDirectionStale": "This merge needs a new offer because the version or its approval changed.",
   "mergeDirectionUnsure": "The decision model could not tell whether a direction covers this merge.",

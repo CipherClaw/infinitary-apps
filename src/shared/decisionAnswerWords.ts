@@ -53,6 +53,15 @@ function tagWords(answers: readonly Answer[]): (string | null)[] {
  */
 const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string | null)[]> = {
   kind: byQuestion({ kind: workKindWord }),
+  merge: byQuestion({
+    merge: (value) => {
+      if (value === "none") return m.mergeDirectionNone();
+      if (value === "unsure") return m.mergeDirectionUnsure();
+      if (value.startsWith("merge:d:")) return m.mergeDirectionPermit({ id: value.slice(6) });
+      if (value.startsWith("ask:d:")) return m.mergeDirectionAsk({ id: value.slice(4) });
+      return null;
+    },
+  }),
   "reply-checks": byQuestion({
     correction: options({
       review: m.settingsDecisionsAnswerProposeWorth,

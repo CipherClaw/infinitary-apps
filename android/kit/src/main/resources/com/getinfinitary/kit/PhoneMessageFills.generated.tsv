@@ -2671,6 +2671,7 @@ mergeContinues
 mergeDirectionAsk	id	
 mergeDirectionAtVersion	answer,head	
 mergeDirectionNone		
+mergeDirectionPermit	id	
 mergeDirectionSource	id,words	
 mergeDirectionStale		
 mergeDirectionUnsure		

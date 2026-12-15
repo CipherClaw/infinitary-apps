@@ -3087,6 +3087,7 @@
     <string name="mergeDirectionAsk">Tu directriz %1$s te reserva esta fusión.</string>
     <string name="mergeDirectionAtVersion">Versión %2$s: %1$s</string>
     <string name="mergeDirectionNone">Ninguna directriz permanente cubre esta fusión.</string>
+    <string name="mergeDirectionPermit">Tu directriz %1$s permite esta fusión.</string>
     <string name="mergeDirectionSource">Según tu directriz %1$s: «%2$s»</string>
     <string name="mergeDirectionStale">Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.</string>
     <string name="mergeDirectionUnsure">El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.</string>
