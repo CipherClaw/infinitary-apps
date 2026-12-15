@@ -8,6 +8,7 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
@@ -304,6 +305,29 @@ abstract class Journey {
         )
     }
 
+    /**
+     * A row of the open Filter sheet, scrolled to as a person scrolls down it. Only downward: a swipe down at the
+     * sheet's top would drag the sheet closed.
+     */
+    protected fun sheetRow(selector: BySelector, why: String): UiObject2 {
+        repeat(SHEET_SCROLLS) {
+            waitFor(selector, 1_000)?.let { return it }
+            scrollSheet()
+        }
+        return requireVisible(selector, why)
+    }
+
+    /**
+     * Moves the open Filter sheet a step down its rows, as a person's quick swipe up does: it first raises a half-open
+     * sheet, then scrolls its rows. A fling, since Material's half-open sheet settles back after a drag that stops
+     * short of halfway before it lets go, and UiAutomator's scroll is such a drag. The swipe starts a quarter of the
+     * sheet above its bottom edge: from UiAutomator's default tenth, a small screen's sheet starts it in the system's
+     * gesture strip, which sends the app to the launcher.
+     */
+    protected fun scrollSheet() {
+        waitFor(By.res("filter-sheet"), 1_000)?.apply { setGestureMarginPercentage(0.25f) }?.fling(Direction.DOWN)
+    }
+
     companion object {
         const val PACKAGE = "com.getinfinitary.app"
         const val WAIT_MS = 10_000L
@@ -314,6 +338,7 @@ abstract class Journey {
         private const val MOST_CARDS = 12
         /** Narrower than any card page the stage shows, on the smallest emulator turned upright, and wider than a neighbour's sliver. */
         private const val MIN_PAGE_PX = 200
+        const val SHEET_SCROLLS = 6
         /** The longest a turn of the row is waited for; on a busy emulator a turn takes about a second. */
         private const val TURN_MS = 5_000L
         private const val CONTROL_BUDGET_MS = 60_000
