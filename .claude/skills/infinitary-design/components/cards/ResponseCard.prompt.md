@@ -306,6 +306,7 @@ The focused body drops the fade so its inset ring draws whole.
 The body keeps 12 px of air under its last line.
 A card too short even for those scrolls as a whole rather than cutting them.
 Inside the body, prose (paragraphs, lists, headings, captions, summaries) keeps a 66-character measure in any width while tables, code, picture groups and figures take the room, and a `width="100%"` drawing is capped at its own viewBox units, so a 750-unit figure draws 1:1 in a wide card rather than growing with it.
+The body never scrolls sideways: a code line wraps, and a table wider than the body scrolls sideways inside its own box, its columns kept whole, while a table that fits spans the body as before (`docs/card-authoring.md`, "Styling").
 The body's document carries `data-width` (`regular`, `wide`, `full`) for the size it is shown at.
 
 **Point at.**
@@ -332,7 +333,7 @@ Maximized, the card takes the window's height and the room between the open side
 The panels stay beside it while that room keeps a Full card's 1,040 px; under it they fold, as for a wide card on the stage, and the card takes the window's width less 16 px at each side, as it does with no panel open.
 Its surface fills that room however short its body; the window and its top bar do not change.
 The main message steps aside, hidden and out of the keyboard's reach, with its words kept; the stack's peeks and the edge grips go too, the pager stays in its lane, and with no panel expanded the rails fold away with their collapsed headers.
-The head, title, body, attachment, facts strip, action row and reply keep their places, and the body scrolls inside as ever; nothing scales, and in a window wider than the card the body reads in a centered column of the 66-character measure, drawings in the reading flow centered at their own width and tables, code and pictures there centered up to 2,400 px, while each in a folded section, panel or other box keeps to that box; a preview stays at the Full card's 1,040 px, centered.
+The head, title, body, attachment, facts strip, action row and reply keep their places, and the body scrolls inside as ever; nothing scales, and in a window wider than the card the body reads in a centered column of the 66-character measure, drawings in the reading flow centered at their own width and tables, code and pictures there centered up to 2,400 px, a wider table scrolling in its box, while each in a folded section, panel or other box keeps to that box; a preview stays at the Full card's 1,040 px, centered.
 A thread already open beside the card stays its right column at its own width and the card takes the rest (`CardThread.prompt.md`); maximizing opens no thread.
 It is the same card, never a copy: its page, answers, open details, script and reply stay as they were through any number of changes of size, and the reading place in its body holds.
 Restore, or an Escape nothing in the card used, gives it back its usual width, or the width the captain dragged, and any folded panels as they were; the card's own controls, the picture viewer and command search use their Escape first, and a record or a panel's card restores on Escape before a later Escape hides it.
