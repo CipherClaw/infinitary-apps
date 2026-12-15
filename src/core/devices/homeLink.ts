@@ -276,8 +276,9 @@ export type HomeLinkOptions = {
   /**
    * The addresses the home offered and the one that answered, once a welcome
    * makes them differ from the grant's (docs/devices.md, "Finding the home
-   * again"), or a move's: the next dial tries them, and the device keeps them
-   * on its grant. A device with `onWelcome` hears a welcome's there instead.
+   * again"), or a move's, or the home's own between welcomes: the next dial
+   * tries them, and the device keeps them on its grant. A device with
+   * `onWelcome` hears a welcome's there instead.
    */
   onRoutes?: (routes: { at: string; also: string[] }) => void;
   /**
@@ -286,7 +287,8 @@ export type HomeLinkOptions = {
    * so a device keeps them with the home's name and where it runs in one
    * write: Windows refuses to replace a file another program holds open, as
    * one may right after the write before (docs/windows.md, "Joining another
-   * computer"). A move's routes still come to `onRoutes`.
+   * computer"). A move's routes, and those the home says between welcomes,
+   * still come to `onRoutes`.
    */
   onWelcome?: (said: WelcomeSaid) => void;
   /**
@@ -976,13 +978,32 @@ export class HomeLink {
   }
 
   /**
-   * Keeps every address the home offers in this welcome, after the one that
-   * answered, so the next dial finds it wherever it is still listening, and
-   * tells the device what the welcome said that it keeps.
+   * Keeps every address the home offers, after the one that answered, so
+   * the next dial finds it wherever it is still listening: the routes, when
+   * they changed.
    */
-  private followWelcome(frame: Extract<HomeFrame, { t: "welcome" }>): void {
-    const routes = grantRoutes(this.grant, this.reachedAt, frame.addresses);
+  private takeRoutes(
+    offered: readonly string[] | undefined,
+  ): { at: string; also: string[] } | null {
+    const routes = grantRoutes(this.grant, this.reachedAt, offered);
     if (routes) this.grant = { ...this.grant, at: routes.at, also: routes.also };
+    return routes;
+  }
+
+  /** The home's addresses, said between welcomes, told to the device when they changed. */
+  private followRoutes(offered: readonly string[] | undefined): void {
+    const routes = this.takeRoutes(offered);
+    if (!routes) return;
+    try {
+      this.options.onRoutes?.(routes);
+    } catch {
+      // Kept for this run all the same; the next welcome tells it again.
+    }
+  }
+
+  /** A welcome's addresses taken, and what it said that the device keeps told to it. */
+  private followWelcome(frame: Extract<HomeFrame, { t: "welcome" }>): void {
+    const routes = this.takeRoutes(frame.addresses);
     try {
       if (this.options.onWelcome)
         this.options.onWelcome({

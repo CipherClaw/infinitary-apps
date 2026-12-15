@@ -65558,6 +65558,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on.`;
   }
+  function devicesWorkWelcomeNotSaved(input2) {
+    const here = input2.here;
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على ${here} حفظ ما قاله ${home} عندما ردّ. يستمر عمله، ويحاول مجددًا عندما يردّ ${home} في المرة التالية.`;
+      case "de":
+        return `${here} konnte nicht speichern, was ${home} bei seiner Antwort gesagt hat. Die Arbeit läuft weiter, und es versucht es erneut, wenn ${home} das nächste Mal antwortet.`;
+      case "es":
+        return `${here} no pudo guardar lo que ${home} dijo al responder. Su trabajo sigue, y lo intenta de nuevo cuando ${home} vuelva a responder.`;
+      case "fr":
+        return `${here} n’a pas pu enregistrer ce que ${home} a dit en répondant. Son travail continue, et il réessaie quand ${home} répondra de nouveau.`;
+      case "ja":
+        return `${here} は ${home} が応答時に伝えた内容を保存できませんでした。作業は続き、次に ${home} が応答したときにもう一度試します。`;
+      case "ko":
+        return `${here}은(는) ${home}이(가) 응답할 때 알려 준 내용을 저장하지 못했어요. 작업은 계속되고, ${home}이(가) 다음에 응답할 때 다시 시도해요.`;
+      case "pt-BR":
+        return `${here} não conseguiu salvar o que ${home} disse ao responder. O trabalho continua, e ele tenta de novo quando ${home} responder outra vez.`;
+      case "ru":
+        return `${here}: не удалось сохранить то, что ${home} сообщил при ответе. Работа продолжается, и попытка повторится, когда ${home} ответит снова.`;
+      case "vi":
+        return `${here} không thể lưu những gì ${home} cho biết khi phản hồi. Công việc vẫn tiếp tục, và sẽ thử lại khi ${home} phản hồi lần sau.`;
+      case "zh-Hans":
+        return `${here} 无法保存 ${home} 应答时告知的内容。工作照常进行，${home} 下次应答时会再试一次。`;
+      case "zh-Hant":
+        return `${here} 無法儲存 ${home} 回應時告知的內容。工作照常進行，${home} 下次回應時會再試一次。`;
+      case "en-XA":
+        return `[${here} çöûļð ñöţ šáṽé ŵĥáţ ${home} šáîð ŵĥéñ îţ áñšŵéŕéð. Îţš ŵöŕķ ĝöéš öñ, áñð îţ ţŕîéš áĝáîñ ŵĥéñ ${home} ñéẋţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${here}‮ could not save what ‬${home}‮ said when it answered. Its work goes on, and it tries again when ‬${home}‮ next answers.‬`;
+    }
+    return `${here} could not save what ${home} said when it answered. Its work goes on, and it tries again when ${home} next answers.`;
+  }
   function dialogAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -220072,6 +220105,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesWorkJoinHeldTitle,
     devicesWorkJoined,
     devicesWorkSavedByNewer,
+    devicesWorkWelcomeNotSaved,
     dialogAdd,
     dialogAttach,
     dialogCancel,
@@ -226362,6 +226396,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesWorkJoinHeldTitle": [],
     "devicesWorkJoined": [],
     "devicesWorkSavedByNewer": [],
+    "devicesWorkWelcomeNotSaved": ["here", "home"],
     "dialogAdd": [],
     "dialogAttach": [],
     "dialogCancel": [],

@@ -842,7 +842,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
               : {}),
           },
         )),
-    // Where a move says the home listens now, kept for this computer's next run.
+    // Where a move, or the home between welcomes, says it listens now, kept
+    // for this computer's next run.
     onRoutes: (routes) => {
       const kept = joinedHome.read()?.grant;
       if (!kept || !routesFor(kept)) return;
