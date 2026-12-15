@@ -242,14 +242,21 @@ abstract class KeyboardJourney : CardBodyJourney() {
     /**
      * Turns the phone and waits until the window has turned with it and holds still. The window made again draws its bar,
      * except on its side with the keyboard up, where the bar steps aside for the field.
+     *
+     * The window made again holds the shown card's body at a 48 dp place until its page reports its height, which can
+     * take seconds while everything else holds still; the reply under the body then moves down by the difference, so a
+     * press read before that lands where the reply was. A body drawn taller than that place before the turn is waited
+     * for until it is again; one drawn at that place gives no sign of drawing again and is not waited for.
      */
     protected fun turn(onItsSide: Boolean) {
         // A tablet's natural pose is the wide one, so turned on its side it is the taller window; read it before turning.
         val wideWhenSide = !naturalIsWide
+        val bodyDrawn = (look()?.part("card-body")?.whole?.height() ?: 0) > dp(BODY_PLACE_DP)
         if (onItsSide) device.setOrientationLeft() else device.setOrientationNatural()
         waitForLook(if (onItsSide) "the window turned on its side" else "the window turned upright") {
             (it.window.width() > it.window.height()) == (onItsSide == wideWhenSide) && (it.part("settings-button") != null || it.keyTop != null)
         }
+        if (bodyDrawn) waitForLook("the shown card's body drew again after the turn") { (it.part("card-body")?.whole?.height() ?: 0) > dp(BODY_PLACE_DP) }
         steadyLook { listOf(it.window, it.keyTop, it.scroller, it.part("card-reply")?.whole) }
         device.waitForIdle()
     }
@@ -430,5 +437,10 @@ abstract class KeyboardJourney : CardBodyJourney() {
             SystemClock.sleep(100)
         }
         return null
+    }
+
+    private companion object {
+        /** The height Home gives a card's body until its page reports its own; a turn makes the window, and the body, again. */
+        const val BODY_PLACE_DP = 48
     }
 }
