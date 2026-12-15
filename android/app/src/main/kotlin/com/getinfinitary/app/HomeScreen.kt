@@ -755,9 +755,10 @@ private fun CardPage(
     }
     KeepCardPlace(scroll, typingHere) { bodySpan }
     // Turning the phone makes the activity again, which drops the focus: a reply that held the keyboard as the window went
-    // takes it back. A show asked before the field's input reaches the system is dropped, and a reply that also takes
-    // pasted pictures opens its input only once the window holds the focus, some frames later, so the keyboard is asked
-    // for once the system has the reply's input, or after 120 frames at the latest.
+    // takes it back. The reply is focused only once the new window holds the focus: a reply that also takes pasted
+    // pictures opens its input when both hold, and one focused earlier opens it twice, the second time after the system has
+    // put the keyboard down for a window that gained the focus. A show asked before the field's input reaches the system is
+    // dropped, so the keyboard is asked for once the system has the reply's input, or after 120 frames at the latest.
     var replyHeld by rememberSaveable { mutableStateOf(false) }
     val replyResumes = remember { replyHeld }
     SideEffect { replyHeld = replyFocused && keyboardUp }
@@ -768,8 +769,8 @@ private fun CardPage(
     LaunchedEffect(Unit) {
         if (!replyResumes) return@LaunchedEffect
         snapshotFlow { front }.first { it }
-        if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
         snapshotFlow { window.isWindowFocused }.first { it }
+        if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
         var frames = 0
         do withFrameNanos {} while (!(inputs.isActive(view) && inputs.isAcceptingText) && ++frames < 120)
         softKeyboard?.show()
