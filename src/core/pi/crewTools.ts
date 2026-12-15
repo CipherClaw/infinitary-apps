@@ -549,7 +549,7 @@ export const RESULT_SCHEMA_PARAM = Type.Unsafe<Record<string, unknown>>({ type: 
  */
 export const BRANCH_PARAM = Type.String({
   description:
-    "The final branch name. Use the destination base's naming instructions and applicable standing directions; runbook words fill gaps. Use the plan or a crewmate's read of that base if needed. Omit for a title slug and task code.",
+    "The final branch name. Use the destination base's naming instructions and applicable standing directions; runbook words fill gaps. Omit for a title slug and task code.",
 });
 
 /**
@@ -1010,7 +1010,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id from crew_status or spawn" }),
+      task_id: Type.String({ description: "Task id" }),
       mode: stringEnum(["merge-pr", "land", "discard", "done"]),
       why: Type.Optional(stringEnum([...DONE_WHYS])),
       carried_by: Type.Optional(
