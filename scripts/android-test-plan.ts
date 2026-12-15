@@ -3,10 +3,11 @@ import { ANDROID_SHAPES, type AndroidShape, type AndroidTier, BASE_SHAPE } from 
 
 /**
  * The Android check's emulator journeys (docs/testing.md, "The Android check on request"): each part is one
- * instrumented test class under `android/app/src/androidTest/`, run alone on an emulator. A part that checks what
- * an iPhone part checks names it in `iphone`, and the parity ledger's row for that part then names the Android test
- * (docs/android.md, "The parity ledger"; tests/android-parity.test.ts). `owns` lists the path prefixes only that
- * part reads, so a change to them reaches it alone; any other change to the app reaches every part.
+ * instrumented test class under `android/app/src/androidTest/`, run alone on an emulator, or one kit test class run
+ * beside a test home of its own (`kit`). A part that checks what an iPhone part checks names it in `iphone`, and the
+ * parity ledger's row for that part then names the Android test (docs/android.md, "The parity ledger";
+ * tests/android-parity.test.ts). `owns` lists the path prefixes only that part reads, so a change to them reaches it
+ * alone; any other change to the app reaches every part.
  *
  * Every part runs on the base emulator, `compact` (scripts/android-devices.ts); `devices` names the emulator shapes beyond
  * it that the part runs on, each only because the part checks something that shape alone shows, said in `why`, as
@@ -15,8 +16,13 @@ import { ANDROID_SHAPES, type AndroidShape, type AndroidTier, BASE_SHAPE } from 
  */
 export type AndroidPartRow = {
   name: string;
-  /** The instrumented test class, by its full name. */
+  /** The test class, by its full name: an instrumented one, or a kit test with `kit`. */
   test: string;
+  /**
+   * The class is one of the kit's JVM tests (`android/kit/src/test/`), which drives no screen and reads its own test
+   * home's address from `PHONE_TEST_HOME`: the check's plain JVM tests give it none, so it skips there.
+   */
+  kit?: boolean;
   iphone?: string;
   owns?: readonly string[];
   /** The part joins a second computer too (`tests/helpers/phoneSecondHome.ts`), whose ports the runner forwards first. */
@@ -120,6 +126,8 @@ export const ANDROID_PARTS = [
   { name: "scene-drift", test: "com.getinfinitary.app.journeys.SceneDriftJourney", iphone: "scene-drift" },
   { name: "languages", test: "com.getinfinitary.app.journeys.LanguagesJourney", iphone: "languages", owns: [TALK_JOURNEY] },
   { name: "rest", test: "com.getinfinitary.app.journeys.CharacterAndPastChoicesJourney", iphone: "rest", owns: [TALK_JOURNEY] },
+  // The session and its socket on real slow links, outages and silences: minutes of waiting, so a part of its own.
+  { name: "weak-link", test: "com.getinfinitary.kit.PhoneWeakLinkTest", iphone: "weak-link", kit: true },
   // Google in Settings (docs/android.md, "Google in Settings"): the sign-in's setup, notice, caught and pasted returns,
   // Google Cloud's return checks and Sign out, against the test home's stand-in Google; then the computer's own update
   // under the message box, which the iPhone checks in talk-drafts.
@@ -155,8 +163,8 @@ export const ANDROID_PART_ROWS: readonly AndroidPartRow[] = ANDROID_PARTS;
 export type AndroidPart = (typeof ANDROID_PARTS)[number]["name"];
 
 /** Where a part's test class lives. */
-export const journeyFile = (row: Pick<AndroidPartRow, "test">) =>
-  `android/app/src/androidTest/kotlin/${row.test.replaceAll(".", "/")}.kt`;
+export const journeyFile = (row: Pick<AndroidPartRow, "test" | "kit">) =>
+  `android/${row.kit ? "kit/src/test" : "app/src/androidTest"}/kotlin/${row.test.replaceAll(".", "/")}.kt`;
 
 /** The phone generators, each of which writes Android files (docs/android-build.md, "Generated files"). */
 export const PHONE_GENERATORS = [
@@ -191,7 +199,7 @@ export function androidPath(path: string): boolean {
   );
 }
 
-/** A JVM test's file, which the check's JVM tests and pictures run and no emulator journey reads. */
+/** A JVM test's file, which the check's JVM tests and pictures run and no part reads but the kit part it is. */
 const jvmTest = (path: string) => /^android\/[^/]+\/src\/test\//.test(path);
 
 /** The parts a request that names none deals: a live part runs only when named. */
@@ -201,7 +209,7 @@ export type JourneyReach = { parts: string[]; why: string[] };
 
 /**
  * The journey parts a change reaches, in `parts` order: a part's own test file reaches that part, a path a part owns
- * reaches the parts that own it, a JVM test reaches none, and any other path `androidPath` reads, such as the app's
+ * reaches the parts that own it, any other JVM test reaches none, and any other path `androidPath` reads, such as the app's
  * code, a shared journey helper, the build or a generator, reaches every part. An unreadable change reaches every part.
  */
 export function journeyReach(
@@ -213,13 +221,14 @@ export function journeyReach(
   const reached = new Set<string>();
   const why: string[] = [];
   for (const path of paths) {
-    if (!androidPath(path) || jvmTest(path)) continue;
+    if (!androidPath(path)) continue;
     const own = parts.find((part) => journeyFile(part) === path);
     if (own) {
       reached.add(own.name);
       why.push(`${path} is the ${own.name} part's test.`);
       continue;
     }
+    if (jvmTest(path)) continue;
     const owners = parts.filter((part) => part.owns?.some((prefix) => path.startsWith(prefix)));
     if (owners.length > 0) {
       for (const owner of owners) reached.add(owner.name);
