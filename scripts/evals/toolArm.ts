@@ -14,6 +14,7 @@ import {
 import type { BoundTool } from "../../src/core/session/tools.ts";
 import { SETTING_PREFIXES } from "../../src/shared/envSettings.ts";
 import { commandShell, SHELL_STAND_IN } from "./commandShell.ts";
+import { ShellFiles } from "./shellFiles.ts";
 
 /**
  * Which way an evaluated crewmate reaches the app's tools (docs/account-evaluation.md, "Tools or
@@ -116,10 +117,19 @@ export function shellInArm(text: string, fixture: string, words: { tools: string
 
 /** What `servedInArm` reads and rewrites of a prepared case host. */
 type ArmSeat = {
-  spec: { tools: readonly BoundTool[]; instructions: { base: string }; builtins?: string };
+  spec: {
+    tools: readonly BoundTool[];
+    instructions: { base: string };
+    builtins?: string;
+    binding?: { backend: string };
+  };
   prompt: string;
   fenced?: boolean;
   commands?: { home?: AppToolGrant["appHome"] | undefined; note?: string | undefined } | undefined;
+  /** A real folder the module's own tools read card body files from, which keeps the shell's too. */
+  cardBodiesDir?: string | undefined;
+  /** The files the seat's shell stand-in keeps, once served in its arm. */
+  files?: ShellFiles | undefined;
 };
 
 /**
@@ -170,21 +180,28 @@ export async function commandHelpBytes(
  * arm it keeps every tool and gains the shell stand-in, which runs no program; in the commands arm
  * every bridged tool the seat holds, the shared host's and the module's alike, moves into the
  * stand-in, the commands note names exactly those, and the module's own words name them as commands.
+ * Either stand-in keeps the files the seat writes, which the seat carries so the runner reads a typed
+ * card call's body file from them.
  * A first mate and a fenced reader pass unchanged in both arms.
  */
 export function servedInArm<H extends ArmSeat>(arm: ToolArm, role: "firstmate" | "builder", host: H): H {
   if (role === "firstmate" || host.fenced) return host;
   const held = host.spec.tools.filter((tool) => isBridgedAppTool(tool.name));
   if (held.length === 0) return host;
-  // The tools arm's stand-in holds no tool, so every line it is handed answers as a shell without
-  // that program would: a builder that spends requests trying git or npm spends them in both arms.
+  const files = new ShellFiles(host.cardBodiesDir);
+  const seat = { files, claude: host.spec.binding?.backend === "claude" };
+  // The tools arm's stand-in holds no tool, so any program but its file commands answers as a shell
+  // without that program would: a builder that spends requests trying git or npm spends them in both arms.
   // A seat with the client's own coding tools already has a real shell.
   if (arm === "tools") {
     if (host.spec.builtins === "coding") return host;
-    return { ...host, spec: { ...host.spec, tools: [...host.spec.tools, commandShell({ appTools: [] })] } };
+    return { ...host, spec: { ...host.spec, tools: [...host.spec.tools, commandShell({ appTools: [] }, seat)] }, files };
   }
   const kept = host.spec.tools.filter((tool) => !isBridgedAppTool(tool.name));
-  const shell = commandShell({ appTools: held, ...(host.commands?.home ? { appHome: host.commands.home } : {}) });
+  const shell = commandShell(
+    { appTools: held, ...(host.commands?.home ? { appHome: host.commands.home } : {}) },
+    seat,
+  );
   const note = appCommandsNote(held) ?? "";
   const rendered = (text: string) => inCommandWords(text);
   const instructions = Object.fromEntries(
@@ -204,5 +221,6 @@ export function servedInArm<H extends ArmSeat>(arm: ToolArm, role: "firstmate" |
     ...host,
     spec: { ...host.spec, instructions, tools: [...kept, shell] },
     prompt: rendered(host.prompt),
+    files,
   };
 }
