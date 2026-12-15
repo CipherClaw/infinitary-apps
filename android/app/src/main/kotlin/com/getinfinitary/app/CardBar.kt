@@ -2,6 +2,8 @@ package com.getinfinitary.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,8 +73,15 @@ internal fun CardBar(session: PhoneSession, card: PhoneCard, enabled: Boolean, o
                     modifier = Modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-quick"),
                 )
             }
+            // The key of a task on the board opens its record, as the iPhone's does; a key the board does not hold reads as words.
+            val openTask = LocalCardOpeners.current?.task
             (key ?: card.value["taskKey"].text)?.let {
-                Text(it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, modifier = Modifier.testTag("card-task-key"))
+                val opens = key != null && taskId != null && openTask != null
+                val hint = PhoneMessages.`phoneCardsTaskKeyHint`()
+                Text(it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, modifier = Modifier
+                    .then(if (opens) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = hint) { openTask(taskId) }
+                        .wrapContentHeight() else Modifier)
+                    .testTag("card-task-key"))
             }
             card.value["place"].text?.let {
                 Text(

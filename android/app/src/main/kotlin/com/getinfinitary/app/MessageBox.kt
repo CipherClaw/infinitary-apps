@@ -9,11 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.content.MediaType
-import androidx.compose.foundation.content.TransferableContent
-import androidx.compose.foundation.content.consume
 import androidx.compose.foundation.content.contentReceiver
-import androidx.compose.foundation.content.hasMediaType
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -194,18 +190,6 @@ fun MessageBox(
         if (picked.isNotEmpty()) addPhotos(picked)
     }
 
-    /**
-     * What the box's field is handed by Paste, from its menu or Ctrl+V, by a drop or by the keyboard: each item of a clip
-     * that names a picture and holds no words joins the photos as the Photos button's do, weighed by the same budget, and
-     * the rest pastes as words, as the iPhone's box takes a paste.
-     */
-    fun takePictures(content: TransferableContent): TransferableContent? {
-        if (!content.hasMediaType(MediaType.Image)) return content
-        val pictures = mutableListOf<Uri>()
-        val rest = content.consume { item -> item.text == null && item.uri?.also(pictures::add) != null }
-        if (pictures.isNotEmpty()) addPhotos(pictures, grant = content)
-        return rest
-    }
 
     val canChange = changesOff == null
     // The revert icon and Edit stand beside the newest message the computer named, not one still sending, for the minute
@@ -351,7 +335,7 @@ fun MessageBox(
                         textStyle = PhoneFonts.body.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
                         lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = if (short) 2 else 6),
                         // A computer that lets the phone only read takes words alone, so there a copied picture offers no Paste.
-                        modifier = (if (canChange) Modifier.contentReceiver { takePictures(it) } else Modifier)
+                        modifier = (if (canChange) Modifier.contentReceiver { takePictures(it, ::addPhotos) } else Modifier)
                             .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").tabLeavesField()
                             .onFocusChanged { focused = it.isFocused }
                             .onPreviewKeyEvent { event ->

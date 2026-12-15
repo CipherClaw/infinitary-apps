@@ -81,6 +81,44 @@ class PhoneCard private constructor(val value: JsonObject) {
     /** A copy with one field the intent layer folded in, never one the computer sent. */
     fun with(key: String, field: JsonElement): PhoneCard = PhoneCard(JsonObject(value + (key to field)))
 
+    /**
+     * Whether the card's steps wait for a merge, as the Mac's `stepsWaitForMerge` and the iPhone read it: a merge button,
+     * or the risk only a merge card carries, which it keeps once its buttons go (the app merging on its own, a past card).
+     */
+    val merges: Boolean
+        get() = !value["risk"].isNull || actions.any { action ->
+            val effect = action["effect"]
+            val kind = effect["kind"].text
+            kind == "merge" || kind == "request_merge" || (kind == "settle" && effect["mode"].text == "merge")
+        }
+
+    /**
+     * The person's own steps the card draws beside its body, as the Mac's `afterMergeStrip` and the iPhone's
+     * `captainSteps`: none on a card that merges nothing whose body the host drew them in, beside when each part of its
+     * plan starts (the Mac's `planStepsInBody`). A card shown before the host drew them there keeps them.
+     */
+    fun captainSteps(merges: Boolean): List<JsonElement> {
+        val steps = value["requiredActions"].list
+        return if (!merges && PLAN_STEPS_IN_BODY.containsMatchIn(body)) emptyList() else steps
+    }
+
+    /** The steps the crew starts on its own once the card's change merges. */
+    val afterMerge: List<JsonElement> get() = value["afterMerge"].list
+
+    /** INF-1610: the message the card is about, which the Mac read from the saved message, never the body; INF-2326: or the click, automation or task it came from. */
+    val asked: PhoneAsked?
+        get() {
+            val line = value["asked"]
+            val at = line["at"].numeric ?: return null
+            val text = line["text"].text ?: return null
+            return PhoneAsked(
+                at = at, text = text,
+                kind = line["kind"].text?.let { kind -> PhoneAskedKind.entries.firstOrNull { it.name == kind } } ?: PhoneAskedKind.asked,
+                choice = line["choice"].text, card = line["card"].text, cardId = line["cardId"].text, key = line["key"].text,
+                through = line["through"].numeric?.toInt(),
+            )
+        }
+
     /** The answer a press sends with a card's button, as the iPhone's `submission`: which reading of the body it carries. */
     fun submission(reading: JsonElement? = null, fresh: Boolean = true): JsonObject {
         val fields = mutableMapOf<String, JsonElement>(
@@ -140,6 +178,8 @@ class PhoneCard private constructor(val value: JsonObject) {
     override fun hashCode(): Int = value.hashCode()
 
     companion object {
+        private val PLAN_STEPS_IN_BODY = Regex("""<section\b[^>]*\sdata-inf-plan-steps[\s=>]""")
+
         /** A card as the computer sent it; refuses one missing the fields every card has. */
         fun read(value: JsonElement): PhoneCard {
             val card = value as? JsonObject ?: throw PhoneError.InvalidReply
