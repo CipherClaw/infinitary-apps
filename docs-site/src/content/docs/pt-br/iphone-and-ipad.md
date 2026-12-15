@@ -33,7 +33,7 @@ source:
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
-    "0e0f4206a38beb13"
+    "9b71f597f9a4f53e"
   "#tailscale-in-this-app":
     "92123e0341046ac6"
   "#leave-or-remove":
@@ -222,6 +222,7 @@ O celular guarda o endereço só se o seu computador responder lá com a própri
 Antes que seu imediato se mude para outro computador, seu celular também verifica se consegue alcançar esse computador, como seus outros dispositivos.
 
 Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Infinitary fechado nele.
+Seu celular segue só o próprio ajuste de notificação: **Avisar quando meu imediato precisar de mim** nos ajustes do seu computador vale só para seus computadores.
 Enquanto você está em um computador que mostra seu imediato, seu celular fica em silêncio; os cartões que chegaram nesse meio-tempo chegam a ele assim que você sai, depois de cinco minutos sem teclado ou mouse ou assim que a tela bloqueia, e um cartão que você já viu lá nunca chega.
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.
 Cada computador continua enviando as notificações enquanto você mostra outro: seu celular deixa para ele um bilhete lacrado pelo retransmissor do Infinitary sempre que a permissão de notificações dele é renovada, e só esse computador consegue ler.

@@ -210,6 +210,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | stop | stoppen | |
 | story (a change's) | Geschichte | |
 | subscription | Abo | The short everyday word. |
+| tablet | Tablet | Neuter ("das Tablet"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | Tag | Git's own word, kept as in German developer tools; neuter, "das Tag". "Ein Tag erreicht" for work a tag holds. |
 | tag (a project's name for a kind of task) | Tag | The loanword the app's catalog already uses and German software commonly says; neuter ("das Tag", "ein Tag"), plural "Tags". Tagging a task is "taggen" ("getaggt"), and a task "trägt" its tags. |
 | task | Aufgabe | Feminine. |

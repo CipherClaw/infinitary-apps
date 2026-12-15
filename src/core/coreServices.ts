@@ -471,12 +471,6 @@ export type CoreServices = {
    */
   checkModels?: (accountId: string) => Promise<ModelCheckOutcome>;
   settings: SettingsStore;
-  /**
-   * The Notifications switch changed (Settings -> General): a phone
-   * withdrawal held while it was off goes (docs/phone-push.md, "Withdrawals").
-   * Absent in a helper or test.
-   */
-  notificationsSwitched?: () => void;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */

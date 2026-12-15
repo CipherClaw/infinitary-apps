@@ -33,7 +33,7 @@ source:
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
-    "0e0f4206a38beb13"
+    "9b71f597f9a4f53e"
   "#tailscale-in-this-app":
     "92123e0341046ac6"
   "#leave-or-remove":
@@ -222,6 +222,7 @@ Nếu máy tính của bạn giờ trả lời ở một địa chỉ khác, ch�
 Trước khi thuyền phó của bạn chuyển sang máy tính khác, điện thoại cũng kiểm tra xem nó có liên lạc được với máy tính đó không, như các thiết bị khác của bạn.
 
 Khi bật thông báo, điện thoại hiển thị một thông báo cho mỗi thẻ mới, ngay cả khi Infinitary đang đóng trên điện thoại.
+Điện thoại của bạn chỉ theo cài đặt thông báo của riêng nó: **Thông báo khi thuyền phó cần tôi** trong cài đặt của máy tính chỉ áp dụng cho máy tính của bạn.
 Khi bạn đang ở một máy tính hiển thị thuyền phó, điện thoại giữ im lặng; các thẻ đến trong lúc đó sẽ tới điện thoại khi bạn rời đi, sau năm phút không dùng bàn phím hay chuột hoặc ngay khi màn hình khóa, còn thẻ bạn đã xem ở đó sẽ không bao giờ tới.
 Khi lưu nhiều hơn một máy tính, mỗi máy gửi thông báo riêng, và thông báo ghi tên máy tính đã gửi nó; chạm vào thông báo sẽ hiển thị máy tính đó và mở thẻ.
 Mỗi máy tính vẫn tiếp tục gửi thông báo trong khi bạn hiển thị máy khác: điện thoại để lại cho máy đó một ghi chú niêm phong qua trạm chuyển tiếp của Infinitary mỗi khi quyền thông báo được gia hạn, và chỉ máy tính đó mới đọc được.

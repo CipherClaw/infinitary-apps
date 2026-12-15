@@ -6877,7 +6877,7 @@
     <string name="settingsGeneralModelDescription">النموذج الذي يجيب به نائب القبطان نفسه. يجرّب الوضع التلقائي نماذجك للمهام الصعبة ثم العادية ثم الممتازة ثم البسيطة عبر اشتراكاتك؛ ويسري التغيير في لحظة الخمول التالية.</string>
     <string name="settingsGeneralModelStranded">%1$s — لا يمكنه تشغيل نائب القبطان</string>
     <string name="settingsGeneralNotify">إشعاري عندما يحتاج إليّ نائب القبطان</string>
-    <string name="settingsGeneralNotifyDescription">إشعار هادئ للقرارات والتقارير عندما تكون النافذة في الخلفية.</string>
+    <string name="settingsGeneralNotifyDescription">إشعار هادئ على حواسيبك للقرارات والتقارير عندما تكون النافذة في الخلفية. تتبع الهواتف والأجهزة اللوحية إعدادات الإشعارات الخاصة بها.</string>
     <string name="settingsGeneralPurge">محو بيانات المهام</string>
     <string name="settingsGeneralPurgeButton">محو</string>
     <string name="settingsGeneralPurgeConfirm">تأكيد المحو</string>

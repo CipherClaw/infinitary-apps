@@ -4500,7 +4500,7 @@
   {"said":{"m":"settingsGeneralModelDescription"},"words":"The model your first mate itself answers with. Auto tries your models for hard tasks, then normal, premium, then simple, across your subscriptions; a change applies at the next idle moment."},
   {"said":{"m":"settingsGeneralModelStranded","a":{"model":"‹model›"}},"words":"‹model› — cannot run your first mate"},
   {"said":{"m":"settingsGeneralNotify"},"words":"Notify me when my first mate needs me"},
-  {"said":{"m":"settingsGeneralNotifyDescription"},"words":"A quiet notification for decisions and reports while the window is in the background."},
+  {"said":{"m":"settingsGeneralNotifyDescription"},"words":"A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings."},
   {"said":{"m":"settingsGeneralPurge"},"words":"Purge task data"},
   {"said":{"m":"settingsGeneralPurgeButton"},"words":"Purge"},
   {"said":{"m":"settingsGeneralPurgeConfirm"},"words":"Confirm purge"},

@@ -5837,7 +5837,7 @@
     <string name="settingsGeneralModelDescription">你的大副自己回覆時使用的模型。「自動」會在你的訂閱方案中依序嘗試用於困難任務的模型，接著是普通、頂級，最後是簡單；變更會在下一次閒置時生效。</string>
     <string name="settingsGeneralModelStranded">%1$s：無法執行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我時通知我</string>
-    <string name="settingsGeneralNotifyDescription">視窗在背景時，以安靜的通知告訴你有決定和回報。</string>
+    <string name="settingsGeneralNotifyDescription">視窗在背景時，在你的電腦上以安靜的通知告訴你有決定和回報。手機和平板電腦依各自的通知設定提醒。</string>
     <string name="settingsGeneralPurge">清除任務資料</string>
     <string name="settingsGeneralPurgeButton">清除</string>
     <string name="settingsGeneralPurgeConfirm">確認清除</string>

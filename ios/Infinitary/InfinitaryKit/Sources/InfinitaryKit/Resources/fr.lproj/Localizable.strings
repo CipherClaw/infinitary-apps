@@ -5210,7 +5210,7 @@
 "settingsGeneralModelDescription" = "Le modèle avec lequel votre second répond lui-même. Auto essaie vos modèles pour les tâches difficiles, puis normales, Premium, puis simples, parmi vos abonnements ; un changement s’applique au prochain moment de repos.";
 "settingsGeneralModelStranded" = "%1$@ – ne peut pas faire fonctionner votre second";
 "settingsGeneralNotify" = "M’avertir quand mon second a besoin de moi";
-"settingsGeneralNotifyDescription" = "Une notification discrète pour les décisions et les rapports quand la fenêtre est en arrière-plan.";
+"settingsGeneralNotifyDescription" = "Une notification discrète sur vos ordinateurs pour les décisions et les rapports quand la fenêtre est en arrière-plan. Les téléphones et les tablettes suivent leurs propres réglages de notifications.";
 "settingsGeneralPurge" = "Effacer les données des tâches";
 "settingsGeneralPurgeButton" = "Effacer";
 "settingsGeneralPurgeConfirm" = "Confirmer l’effacement";
