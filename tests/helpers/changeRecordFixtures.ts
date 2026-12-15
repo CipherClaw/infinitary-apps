@@ -17,7 +17,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "./scratchDirs";
 import { seedDelivery } from "./taskDelivery";
 
-export function setup(db = openInMemoryDatabase()) {
+export function setup(db: AppDatabase = openInMemoryDatabase()) {
   let now = 10_000;
   const tasks = new TaskService({ db, strict: true, now: () => (now += 1_000) });
   return { db, tasks };
