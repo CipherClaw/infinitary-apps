@@ -159,13 +159,36 @@ it("fails the stopped batch with one error line naming the code checks' failed s
   ) as Parameters<typeof codeChecksFailure>[0];
   const [step, ...rest] = batchJobs.stopped!.steps;
   expect(rest).toEqual([]);
-  const failed = workflowValue(step!.env!.FAILED!, {
-    needs: { watch: { outputs: { failed: codeChecksFailure(sizeCheckRun) } } },
-  }) as string;
-  const ran = runStep(step!, { FAILED: failed });
+  // The step's environment from the watch's outputs. That run's stops
+  // cancelled nineteen checks, each still running when the watch stopped.
+  const stepEnv = (running: string) =>
+    Object.fromEntries(
+      Object.entries(step!.env!).map(([key, value]) => [
+        key,
+        String(
+          workflowValue(value, {
+            needs: {
+              watch: {
+                outputs: { stop: "code-checks", failed: codeChecksFailure(sizeCheckRun), running },
+              },
+            },
+          }),
+        ),
+      ]),
+    );
+  const cancelled = sizeCheckRun.filter((job) => job.conclusion === "cancelled");
+  expect(cancelled).toHaveLength(19);
+  const ran = runStep(step!, stepEnv(String(cancelled.length)));
   expect(ran.status).toBe(1);
   expect(ran.stdout).toBe(
     '::error title=The code checks failed::Code checks and build (Linux) failed at "Run pnpm check". Their own error lines say why; the batch stopped its other checks, which show as cancelled.\n',
+  );
+  // INF-6177: with no check left running for the stops, nothing shows as
+  // cancelled, and the line says so.
+  const idle = runStep(step!, stepEnv("0"));
+  expect(idle.status).toBe(1);
+  expect(idle.stdout).toBe(
+    '::error title=The code checks failed::Code checks and build (Linux) failed at "Run pnpm check". Their own error lines say why; no other check was left running to stop.\n',
   );
   // A watch that named nothing still leaves a reason.
   expect(runStep(step!, { FAILED: "" }).stdout).toMatch(
@@ -174,16 +197,22 @@ it("fails the stopped batch with one error line naming the code checks' failed s
 });
 
 it("fails the batch a confirm stopped with one error line naming the confirm and its files", () => {
-  // PR #1790's batch: the watch's words for its first confirm that failed again.
+  // PR #1790's batch: the watch's words for its first confirm that failed
+  // again, when its Mac desktop journeys and Windows build still ran.
   const [step] = batchJobs.stopped!.steps;
-  const ran = runStep(step!, {
-    STOP: "confirm",
-    FAILED:
-      "Confirm failed Integration tests (Linux; group 1/2) failed again on tests/gitlabMergeReview.test.ts src/core/core.projects.test.ts src/core/placed/placedSignIns.test.ts",
-  });
+  const FAILED =
+    "Confirm failed Integration tests (Linux; group 1/2) failed again on tests/gitlabMergeReview.test.ts src/core/core.projects.test.ts src/core/placed/placedSignIns.test.ts";
+  const ran = runStep(step!, { STOP: "confirm", FAILED, RUNNING: "2" });
   expect(ran.status).toBe(1);
   expect(ran.stdout).toBe(
     "::error title=A confirm failed again::Confirm failed Integration tests (Linux; group 1/2) failed again on tests/gitlabMergeReview.test.ts src/core/core.projects.test.ts src/core/placed/placedSignIns.test.ts. Its own error lines say why; the batch stopped its Mac and Windows checks, which show as cancelled, while the Linux lanes finish.\n",
+  );
+  // INF-6177: once every Mac and Windows check ended, nothing shows as
+  // cancelled, and the line says so.
+  const idle = runStep(step!, { STOP: "confirm", FAILED, RUNNING: "0" });
+  expect(idle.status).toBe(1);
+  expect(idle.stdout).toBe(
+    "::error title=A confirm failed again::Confirm failed Integration tests (Linux; group 1/2) failed again on tests/gitlabMergeReview.test.ts src/core/core.projects.test.ts src/core/placed/placedSignIns.test.ts. Its own error lines say why; no Mac or Windows check was left running to stop.\n",
   );
   expect(runStep(step!, { STOP: "confirm", FAILED: "" }).stdout).toMatch(
     /^::error title=A confirm failed again::A confirm failed again\. /,

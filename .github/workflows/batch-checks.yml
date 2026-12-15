@@ -428,6 +428,7 @@ jobs:
     outputs:
       stop: ${{ steps.watch.outputs.stop }}
       failed: ${{ steps.watch.outputs.failed }}
+      running: ${{ steps.watch.outputs.running }}
       attempt: ${{ steps.watch.outputs.attempt }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -484,7 +485,8 @@ jobs:
 
   # After the stops: one failed job that names what failed - the code
   # checks, or the confirm and the test files that failed again - the
-  # batch's own verdict. A cancelled job is no verdict on the batch, so
+  # batch's own verdict, and says the stopped checks show as cancelled only
+  # when the watch's reading left one running for the stops to cancel. A cancelled job is no verdict on the batch, so
   # without a failed job of its own the batch would read only as its failed
   # check among the jobs the stops cancelled; this one says which check
   # failed and where its reason is. Only on this attempt's watch, so a rerun
@@ -499,11 +501,16 @@ jobs:
       - env:
           FAILED: ${{ needs.watch.outputs.failed }}
           STOP: ${{ needs.watch.outputs.stop }}
+          RUNNING: ${{ needs.watch.outputs.running }}
         run: |
           if [ "$STOP" = confirm ]; then
-            echo "::error title=A confirm failed again::${FAILED:-A confirm failed again}. Its own error lines say why; the batch stopped its Mac and Windows checks, which show as cancelled, while the Linux lanes finish."
+            STOPPED="the batch stopped its Mac and Windows checks, which show as cancelled, while the Linux lanes finish"
+            [ "$RUNNING" != 0 ] || STOPPED="no Mac or Windows check was left running to stop"
+            echo "::error title=A confirm failed again::${FAILED:-A confirm failed again}. Its own error lines say why; $STOPPED."
           else
-            echo "::error title=The code checks failed::${FAILED:-The code checks failed}. Their own error lines say why; the batch stopped its other checks, which show as cancelled."
+            STOPPED="the batch stopped its other checks, which show as cancelled"
+            [ "$RUNNING" != 0 ] || STOPPED="no other check was left running to stop"
+            echo "::error title=The code checks failed::${FAILED:-The code checks failed}. Their own error lines say why; $STOPPED."
           fi
           exit 1
 

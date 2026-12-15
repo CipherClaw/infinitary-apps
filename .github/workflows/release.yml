@@ -1750,7 +1750,8 @@ jobs:
   # every half minute with the cut's rule (scripts/batch-stop.mjs) until the
   # upload job is listed or nothing else runs. On a failed or timed-out job
   # it says which, the stop jobs cancel every job still queued or running,
-  # and the watch then fails itself naming that job, so the cut's red lines
+  # and the watch then fails itself naming that job and saying whether any
+  # job was left running to stop, so the cut's red lines
   # are the failed job and this one, and GitHub's Re-run failed jobs re-runs
   # the watch beside the jobs it re-runs. A watch that cannot read the run,
   # or its own script, passes and leaves the cut to run on: only a stop
@@ -1807,8 +1808,11 @@ jobs:
         if: ${{ steps.watch.outputs.stop == 'failed' }}
         env:
           FAILED: ${{ steps.watch.outputs.failed }}
+          RUNNING: ${{ steps.watch.outputs.running }}
         run: |
-          echo "::error title=Stopped the cut::Stopped the cut after ${FAILED:-a job} failed. Its own error lines say why; the cut stopped its other jobs, which show as cancelled."
+          STOPPED="the cut stopped its other jobs, which show as cancelled"
+          [ "$RUNNING" != 0 ] || STOPPED="no other job was left running to stop"
+          echo "::error title=Stopped the cut::Stopped the cut after ${FAILED:-a job} failed. Its own error lines say why; $STOPPED."
           exit 1
 
   # After a failed job: each job of the cut that can still be running enters
