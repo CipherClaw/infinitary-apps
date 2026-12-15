@@ -9,6 +9,7 @@
   "mergeContinues": "La tâche se poursuit après cette fusion.",
   "mergeDirectionAsk": "Votre directive {id} vous réserve cette fusion.",
   "mergeDirectionAtVersion": "Version {head} : {answer}",
+  "mergeDirectionInvalidated": "la directive n’autorise plus la fusion de cette version",
   "mergeDirectionNone": "Aucune directive permanente ne couvre cette fusion.",
   "mergeDirectionPermit": "Votre directive {id} autorise cette fusion.",
   "mergeDirectionSource": "Selon votre directive {id} : « {words} »",

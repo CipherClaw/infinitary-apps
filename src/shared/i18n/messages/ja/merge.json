@@ -9,6 +9,7 @@
   "mergeContinues": "このマージの後もタスクは続きます。",
   "mergeDirectionAsk": "指示 {id} により、このマージはあなたが判断します。",
   "mergeDirectionAtVersion": "バージョン {head}：{answer}",
+  "mergeDirectionInvalidated": "このバージョンのマージは指示で許可されなくなりました",
   "mergeDirectionNone": "このマージに該当する常設の指示はありません。",
   "mergeDirectionPermit": "指示 {id} により、このマージは許可されています。",
   "mergeDirectionSource": "あなたの指示 {id} に基づくマージ：「{words}」",

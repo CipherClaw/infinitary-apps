@@ -2568,6 +2568,7 @@
 "mergeContinues" = "이 병합 뒤에도 작업은 계속돼요.";
 "mergeDirectionAsk" = "지침 %1$@에 따라 이번 병합은 직접 결정합니다.";
 "mergeDirectionAtVersion" = "버전 %2$@: %1$@";
+"mergeDirectionInvalidated" = "이 지침은 더 이상 이 버전의 병합을 허용하지 않습니다";
 "mergeDirectionNone" = "이 병합에 해당하는 상시 지침이 없습니다.";
 "mergeDirectionPermit" = "지침 %1$@에 따라 이 병합이 허용됩니다.";
 "mergeDirectionSource" = "지침 %1$@에 따름: “%2$@”";

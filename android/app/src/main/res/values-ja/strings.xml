@@ -2880,6 +2880,7 @@
     <string name="mergeContinues">このマージの後もタスクは続きます。</string>
     <string name="mergeDirectionAsk">指示 %1$s により、このマージはあなたが判断します。</string>
     <string name="mergeDirectionAtVersion">バージョン %2$s：%1$s</string>
+    <string name="mergeDirectionInvalidated">このバージョンのマージは指示で許可されなくなりました</string>
     <string name="mergeDirectionNone">このマージに該当する常設の指示はありません。</string>
     <string name="mergeDirectionPermit">指示 %1$s により、このマージは許可されています。</string>
     <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>

@@ -84003,6 +84003,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Version ${head2}: ${answer}`;
   }
+  function mergeDirectionInvalidated() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد التوجيه يسمح بدمج هذا الإصدار`;
+      case "de":
+        return `die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr`;
+      case "es":
+        return `la directriz ya no permite fusionar esta versión`;
+      case "fr":
+        return `la directive n’autorise plus la fusion de cette version`;
+      case "ja":
+        return `このバージョンのマージは指示で許可されなくなりました`;
+      case "ko":
+        return `이 지침은 더 이상 이 버전의 병합을 허용하지 않습니다`;
+      case "pt-BR":
+        return `a diretriz não permite mais a mesclagem desta versão`;
+      case "ru":
+        return `указание больше не разрешает слияние этой версии`;
+      case "vi":
+        return `chỉ dẫn không còn cho phép hợp nhất phiên bản này`;
+      case "zh-Hans":
+        return `该指示不再允许合并此版本`;
+      case "zh-Hant":
+        return `這項指示不再允許合併此版本`;
+      case "en-XA":
+        return `[ţĥé ðîŕéçţîöñ ñö ļöñĝéŕ áþþŕöṽéš ţĥîš ṽéŕšîöñ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the direction no longer approves this version‬`;
+    }
+    return `the direction no longer approves this version`;
+  }
   function mergeDirectionNone() {
     switch (currentLanguage()) {
       case "ar":
@@ -220631,6 +220662,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeContinues,
     mergeDirectionAsk,
     mergeDirectionAtVersion,
+    mergeDirectionInvalidated,
     mergeDirectionNone,
     mergeDirectionPermit,
     mergeDirectionSource,
@@ -226914,6 +226946,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeContinues": [],
     "mergeDirectionAsk": ["id"],
     "mergeDirectionAtVersion": ["answer", "head"],
+    "mergeDirectionInvalidated": [],
     "mergeDirectionNone": [],
     "mergeDirectionPermit": ["id"],
     "mergeDirectionSource": ["id", "words"],

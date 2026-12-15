@@ -3395,6 +3395,7 @@
     <string name="mergeContinues">تستمر المهمة بعد هذا الدمج.</string>
     <string name="mergeDirectionAsk">يترك توجيهك %1$s قرار هذا الدمج لك.</string>
     <string name="mergeDirectionAtVersion">الإصدار %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">لم يعد التوجيه يسمح بدمج هذا الإصدار</string>
     <string name="mergeDirectionNone">لا ينطبق أي توجيه دائم على هذا الدمج.</string>
     <string name="mergeDirectionPermit">يسمح توجيهك %1$s بهذا الدمج.</string>
     <string name="mergeDirectionSource">وفق توجيهك %1$s: «%2$s»</string>

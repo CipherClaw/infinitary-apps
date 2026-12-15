@@ -1,5 +1,6 @@
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { forgePlace } from "@shared/forge";
+import { englishOf, said } from "@shared/i18n/said";
 import type { ForgePull } from "../forge";
 import type { MergeAuthorization, MergeWait } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
@@ -203,7 +204,7 @@ export class KeptMerge {
       this.approvals.endAuthorization(
         taskId,
         "invalidated",
-        "the direction no longer approves this version",
+        englishOf(said("mergeDirectionInvalidated")),
       );
       this.reportEnded(taskId, title);
       return true;

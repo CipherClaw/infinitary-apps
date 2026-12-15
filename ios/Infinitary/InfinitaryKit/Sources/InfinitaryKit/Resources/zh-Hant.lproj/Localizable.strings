@@ -2568,6 +2568,7 @@
 "mergeContinues" = "這次合併後，任務會繼續進行。";
 "mergeDirectionAsk" = "根據你的指示 %1$@，這次合併由你決定。";
 "mergeDirectionAtVersion" = "版本 %2$@：%1$@";
+"mergeDirectionInvalidated" = "這項指示不再允許合併此版本";
 "mergeDirectionNone" = "沒有適用於這次合併的長期指示。";
 "mergeDirectionPermit" = "你的指示 %1$@ 允許此次合併。";
 "mergeDirectionSource" = "依據你的指示 %1$@：「%2$@」";

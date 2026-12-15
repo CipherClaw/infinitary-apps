@@ -3086,6 +3086,7 @@
     <string name="mergeContinues">La tâche se poursuit après cette fusion.</string>
     <string name="mergeDirectionAsk">Votre directive %1$s vous réserve cette fusion.</string>
     <string name="mergeDirectionAtVersion">Version %2$s : %1$s</string>
+    <string name="mergeDirectionInvalidated">la directive n’autorise plus la fusion de cette version</string>
     <string name="mergeDirectionNone">Aucune directive permanente ne couvre cette fusion.</string>
     <string name="mergeDirectionPermit">Votre directive %1$s autorise cette fusion.</string>
     <string name="mergeDirectionSource">Selon votre directive %1$s : « %2$s »</string>

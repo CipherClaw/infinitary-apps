@@ -9,6 +9,7 @@
   "mergeContinues": "The task continues after this merge.",
   "mergeDirectionAsk": "Your direction {id} leaves this merge to you.",
   "mergeDirectionAtVersion": "Version {head}: {answer}",
+  "mergeDirectionInvalidated": "the direction no longer approves this version",
   "mergeDirectionNone": "No standing direction covers this merge.",
   "mergeDirectionPermit": "Your direction {id} permits this merge.",
   "mergeDirectionSource": "Under your direction {id}: “{words}”",

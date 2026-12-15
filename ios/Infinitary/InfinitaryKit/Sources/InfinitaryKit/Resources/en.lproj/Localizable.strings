@@ -2568,6 +2568,7 @@
 "mergeContinues" = "The task continues after this merge.";
 "mergeDirectionAsk" = "Your direction %1$@ leaves this merge to you.";
 "mergeDirectionAtVersion" = "Version %2$@: %1$@";
+"mergeDirectionInvalidated" = "the direction no longer approves this version";
 "mergeDirectionNone" = "No standing direction covers this merge.";
 "mergeDirectionPermit" = "Your direction %1$@ permits this merge.";
 "mergeDirectionSource" = "Under your direction %1$@: “%2$@”";

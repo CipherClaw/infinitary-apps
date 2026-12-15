@@ -9,6 +9,7 @@
   "mergeContinues": "A tarefa continua depois desta mesclagem.",
   "mergeDirectionAsk": "Sua diretriz {id} deixa esta mesclagem a seu critério.",
   "mergeDirectionAtVersion": "Versão {head}: {answer}",
+  "mergeDirectionInvalidated": "a diretriz não permite mais a mesclagem desta versão",
   "mergeDirectionNone": "Nenhuma diretriz permanente abrange esta mesclagem.",
   "mergeDirectionPermit": "Sua diretriz {id} permite esta mesclagem.",
   "mergeDirectionSource": "Conforme sua diretriz {id}: “{words}”",

@@ -2568,6 +2568,7 @@
 "mergeContinues" = "Die Aufgabe geht nach diesem Zusammenführen weiter.";
 "mergeDirectionAsk" = "Deine Anweisung %1$@ überlässt dir diese Zusammenführung.";
 "mergeDirectionAtVersion" = "Version %2$@: %1$@";
+"mergeDirectionInvalidated" = "die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr";
 "mergeDirectionNone" = "Keine dauerhafte Anweisung gilt für diese Zusammenführung.";
 "mergeDirectionPermit" = "Deine Anweisung %1$@ erlaubt diese Zusammenführung.";
 "mergeDirectionSource" = "Gemäß deiner Anweisung %1$@: „%2$@“";

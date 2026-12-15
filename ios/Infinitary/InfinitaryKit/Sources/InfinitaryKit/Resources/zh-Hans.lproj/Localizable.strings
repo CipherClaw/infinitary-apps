@@ -2568,6 +2568,7 @@
 "mergeContinues" = "这次合并之后，任务还会继续。";
 "mergeDirectionAsk" = "根据你的指示 %1$@，此次合并由你决定。";
 "mergeDirectionAtVersion" = "版本 %2$@：%1$@";
+"mergeDirectionInvalidated" = "该指示不再允许合并此版本";
 "mergeDirectionNone" = "没有适用于此次合并的长期指示。";
 "mergeDirectionPermit" = "你的指示 %1$@ 允许此次合并。";
 "mergeDirectionSource" = "依据你的指示 %1$@：“%2$@”";

@@ -2485,6 +2485,7 @@
   {"said":{"m":"mergeContinues"},"words":"The task continues after this merge."},
   {"said":{"m":"mergeDirectionAsk","a":{"id":"‹id›"}},"words":"Your direction ‹id› leaves this merge to you."},
   {"said":{"m":"mergeDirectionAtVersion","a":{"answer":"‹answer›","head":"‹head›"}},"words":"Version ‹head›: ‹answer›"},
+  {"said":{"m":"mergeDirectionInvalidated"},"words":"the direction no longer approves this version"},
   {"said":{"m":"mergeDirectionNone"},"words":"No standing direction covers this merge."},
   {"said":{"m":"mergeDirectionPermit","a":{"id":"‹id›"}},"words":"Your direction ‹id› permits this merge."},
   {"said":{"m":"mergeDirectionSource","a":{"id":"‹id›","words":"‹words›"}},"words":"Under your direction ‹id›: “‹words›”"},

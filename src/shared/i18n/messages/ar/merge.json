@@ -9,6 +9,7 @@
   "mergeContinues": "تستمر المهمة بعد هذا الدمج.",
   "mergeDirectionAsk": "يترك توجيهك {id} قرار هذا الدمج لك.",
   "mergeDirectionAtVersion": "الإصدار {head}: {answer}",
+  "mergeDirectionInvalidated": "لم يعد التوجيه يسمح بدمج هذا الإصدار",
   "mergeDirectionNone": "لا ينطبق أي توجيه دائم على هذا الدمج.",
   "mergeDirectionPermit": "يسمح توجيهك {id} بهذا الدمج.",
   "mergeDirectionSource": "وفق توجيهك {id}: «{words}»",

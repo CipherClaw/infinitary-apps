@@ -2670,6 +2670,7 @@ mergeButtonWhenChecksPass
 mergeContinues		
 mergeDirectionAsk	id	
 mergeDirectionAtVersion	answer,head	
+mergeDirectionInvalidated		
 mergeDirectionNone		
 mergeDirectionPermit	id	
 mergeDirectionSource	id,words	

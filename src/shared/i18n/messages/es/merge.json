@@ -9,6 +9,7 @@
   "mergeContinues": "La tarea continúa después de esta fusión.",
   "mergeDirectionAsk": "Tu directriz {id} te reserva esta fusión.",
   "mergeDirectionAtVersion": "Versión {head}: {answer}",
+  "mergeDirectionInvalidated": "la directriz ya no permite fusionar esta versión",
   "mergeDirectionNone": "Ninguna directriz permanente cubre esta fusión.",
   "mergeDirectionPermit": "Tu directriz {id} permite esta fusión.",
   "mergeDirectionSource": "Según tu directriz {id}: «{words}»",

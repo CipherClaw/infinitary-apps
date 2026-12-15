@@ -9,6 +9,7 @@
   "mergeContinues": "После этого слияния задача продолжится.",
   "mergeDirectionAsk": "Согласно вашему указанию {id}, решение об этом слиянии принимаете вы.",
   "mergeDirectionAtVersion": "Версия {head}: {answer}",
+  "mergeDirectionInvalidated": "указание больше не разрешает слияние этой версии",
   "mergeDirectionNone": "Ни одно постоянное указание не охватывает это слияние.",
   "mergeDirectionPermit": "Ваше указание {id} разрешает это слияние.",
   "mergeDirectionSource": "По вашему указанию {id}: «{words}»",

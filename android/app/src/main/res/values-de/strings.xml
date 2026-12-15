@@ -2983,6 +2983,7 @@
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
     <string name="mergeDirectionAsk">Deine Anweisung %1$s überlässt dir diese Zusammenführung.</string>
     <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">die Anweisung erlaubt die Zusammenführung dieser Version nicht mehr</string>
     <string name="mergeDirectionNone">Keine dauerhafte Anweisung gilt für diese Zusammenführung.</string>
     <string name="mergeDirectionPermit">Deine Anweisung %1$s erlaubt diese Zusammenführung.</string>
     <string name="mergeDirectionSource">Gemäß deiner Anweisung %1$s: „%2$s“</string>

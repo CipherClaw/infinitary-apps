@@ -2676,6 +2676,7 @@ object PhoneMessages {
     fun `mergeContinues`(): String = PhoneWords.format("mergeContinues", listOf())
     fun `mergeDirectionAsk`(`id`: String): String = PhoneWords.format("mergeDirectionAsk", listOf(`id`))
     fun `mergeDirectionAtVersion`(`answer`: String, `head`: String): String = PhoneWords.format("mergeDirectionAtVersion", listOf(`answer`, `head`))
+    fun `mergeDirectionInvalidated`(): String = PhoneWords.format("mergeDirectionInvalidated", listOf())
     fun `mergeDirectionNone`(): String = PhoneWords.format("mergeDirectionNone", listOf())
     fun `mergeDirectionPermit`(`id`: String): String = PhoneWords.format("mergeDirectionPermit", listOf(`id`))
     fun `mergeDirectionSource`(`id`: String, `words`: String): String = PhoneWords.format("mergeDirectionSource", listOf(`id`, `words`))

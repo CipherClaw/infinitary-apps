@@ -3189,6 +3189,7 @@
     <string name="mergeContinues">После этого слияния задача продолжится.</string>
     <string name="mergeDirectionAsk">Согласно вашему указанию %1$s, решение об этом слиянии принимаете вы.</string>
     <string name="mergeDirectionAtVersion">Версия %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">указание больше не разрешает слияние этой версии</string>
     <string name="mergeDirectionNone">Ни одно постоянное указание не охватывает это слияние.</string>
     <string name="mergeDirectionPermit">Ваше указание %1$s разрешает это слияние.</string>
     <string name="mergeDirectionSource">По вашему указанию %1$s: «%2$s»</string>
