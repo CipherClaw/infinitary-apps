@@ -57,12 +57,11 @@ abstract class SecretsJourney : Journey() {
     protected fun answerScreenLock() {
         device.wait(Until.findObject(SYSTEM_FIELD), WAIT_MS) ?: fail("The system never asked for the screen lock\n${dump()}")
         // The question focuses its own field and asks for the keyboard, which then pushes the question up above it. At
-        // times its ask is lost: the emulator's SystemUI starts the field's input twice as the question opens, never asks
-        // for the keyboard, and leaves the field focused with no keyboard until a person taps it. A tap where the field
-        // stood before the keyboard showed lands on a key and types a digit of its own, and the wrong PIN keeps the
-        // question up. So the journey clicks the field through accessibility, which raises the keyboard wherever the
-        // field stands and presses no key, until the field holds input focus with the keyboard up; keys sent before
-        // then reach the app instead.
+        // times the emulator's SystemUI starts the field's input but never asks for the keyboard, and the field waits,
+        // focused, with no keyboard until a person taps it. A tap where the field stood before the keyboard showed lands
+        // on a key and types a digit of its own, and the wrong PIN keeps the question up. So the journey clicks the field
+        // through accessibility, which raises the keyboard wherever the field stands and presses no key, until the field
+        // holds input focus with the keyboard up; keys sent before then reach the app instead.
         var clicks = 0
         eventually("The system's field never held input focus with the keyboard up") {
             focusedSystemField() != null || false.also { if (clickSystemField()) clicks += 1 }
