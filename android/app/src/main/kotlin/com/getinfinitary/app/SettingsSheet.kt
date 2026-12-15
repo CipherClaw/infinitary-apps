@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneContract
+import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.PhoneLook as LookChoice
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneGoogle
@@ -78,8 +79,8 @@ private enum class SettingsPage { List, Computer, Appearance, Integrations, Devi
 /**
  * Settings, the iPhone's `PhoneSettingsSheet` with what this phone does: Your computer (Leave and Forget), Appearance
  * (the computer's crew grouping, theme, text size, language), Integrations (Google's sign-in on the computer), Devices
- * while the computer offers Secrets approvals, Notifications, and General: the version, the computer's own update and
- * the privacy policy. A page opens over the list and back, Escape or its Back returns to it.
+ * (This phone, what it may do, and Secrets approvals while the computer offers them), Notifications, and General: the
+ * version, the computer's own update and the privacy policy. A page opens over the list and back, Escape or its Back returns to it.
  */
 @Composable
 fun SettingsSheet(
@@ -104,7 +105,7 @@ fun SettingsSheet(
             when {
                 opening == "appearance" && appearance != null -> SettingsPage.Appearance
                 opening == "integrations" && googleState?.read == true -> SettingsPage.Integrations
-                opening == "devices" && approves -> SettingsPage.Devices
+                opening == "devices" -> SettingsPage.Devices
                 else -> SettingsPage.List
             },
         )
@@ -161,12 +162,11 @@ fun SettingsSheet(
                                 PhoneIcons.plug, "settings-integrations",
                             ) { page = SettingsPage.Integrations }
                         }
-                        if (approves) {
-                            SettingsRow(
-                                PhoneMessages.`phoneSettingsDevices`(), PhoneMessages.`phoneSettingsSecretsApprovals`(),
-                                PhoneIcons.phone, "settings-devices",
-                            ) { page = SettingsPage.Devices }
-                        }
+                        // Devices is always listed, as on the iPhone: its page says what this phone may do.
+                        SettingsRow(
+                            PhoneMessages.`phoneSettingsDevices`(), PhoneMessages.`phoneSettingsThisPhone`(),
+                            PhoneIcons.phone, "settings-devices",
+                        ) { page = SettingsPage.Devices }
                     }
                     val pushes = home.pushes
                     if (pushes != null && !session.isSample) Group { CardAlertsSettings(pushes, session) }
@@ -200,7 +200,10 @@ fun SettingsSheet(
                 SettingsPage.Devices -> {
                     Heading(PhoneMessages.`phoneSettingsDevices`())
                     Text(PhoneMessages.`phoneSettingsThisPhone`(), style = PhoneFonts.headline, color = palette.text)
-                    if (secrets != null) ApprovalsSection(session, secrets)
+                    val changesOff by session.changesOff.collectAsState()
+                    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+                    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
+                    if (secrets != null && approves) ApprovalsSection(session, secrets)
                 }
                 SettingsPage.Appearance -> if (appearance != null) {
                     Heading(PhoneMessages.`phoneSettingsAppearance`())

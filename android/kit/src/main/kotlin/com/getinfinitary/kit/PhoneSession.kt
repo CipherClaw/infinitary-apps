@@ -159,6 +159,9 @@ class PhoneSession(
     /** The computer's last turn, with each message this phone is taking back marked taken back at the tap. */
     val lastTurn: StateFlow<JsonElement?> = _lastTurn.asStateFlow()
     private var syncedTurn: JsonElement? = null
+    private val _firstRun = MutableStateFlow<PhoneFirstRun?>(null)
+    /** The computer's first-run state, which says whether Home's empty stage greets with its starters. */
+    val firstRun: StateFlow<PhoneFirstRun?> = _firstRun.asStateFlow()
     private val _pastCards = MutableStateFlow<List<PhoneCard>>(emptyList())
     /** Closed cards the computer opened again, newest first, each as its last read gave it (the iPhone's `pastCards`). */
     val pastCards: StateFlow<List<PhoneCard>> = _pastCards.asStateFlow()
@@ -817,6 +820,11 @@ class PhoneSession(
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
                 // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
                 PhoneMoveReach.ASK_CHANNEL -> PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)?.let(::answerReach)
+                // The first mate moved: keep where the new home answers, then end this connection so the next round dials there.
+                PhoneHomeMove.MOVED_CHANNEL -> PhoneHomeMove.followed(_mac.value, frame["payload"])?.let { followed ->
+                    updateMac(followed)
+                    throw PhoneError.Unavailable
+                }
             }
             "unpaired" -> {
                 // The computer waits for the phone to close: a close that arrives while a read is being sent is lost.
@@ -834,14 +842,13 @@ class PhoneSession(
         val catchUp = frame["catchUp"].text
         if (epoch.isNullOrEmpty() || seq == null || seq < 0 || catchUp !in setOf("replay", "reload")) throw PhoneError.InvalidReply
         // A home a move left behind is never this phone's home again.
-        val number = frame["homeNumber"].whole
-        val known = _mac.value.homeNumber
-        if (known != null && (number == null || number < known)) throw PhoneError.WrongMac
+        val number = PhoneHomeMove.number(frame)
+        if (!PhoneHomeMove.accepts(number, _mac.value.homeNumber)) throw PhoneError.WrongMac
         // A second first mate that says the same number after another takeover is refused too.
         if (PhoneTakeOver.secondHome(frame, _mac.value)) throw PhoneError.WrongMac
         hear(); framed = now()
         PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
-        if (number != null && number != known) updateMac(_mac.value.copy(homeNumber = number))
+        PhoneHomeMove.kept(_mac.value, number)?.let(::updateMac)
         if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); unprime() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
@@ -1055,6 +1062,7 @@ class PhoneSession(
             PhoneRequest.`conversationState`.raw -> value["busy"].bool?.let { _firstmateBusy.value = it; _firstmateObserved.value = true }
             PhoneRequest.`computers`.raw -> PhoneComputerPresence.list(value)?.let { _computers.value = it }
             PhoneRequest.`lastTurn`.raw -> { syncedTurn = value.takeUnless { it is JsonNull }; saw(PhoneSnapshot.Turn(syncedTurn)) }
+            PhoneRequest.`firstRun`.raw -> _firstRun.value = PhoneFirstRun.read(value)
         }
         markReady(channel)
         if (dirty.remove(channel)) refresh(channel, socket)
@@ -1466,19 +1474,20 @@ class PhoneSession(
     /**
      * Raises the notice for the newest card that arrived since the last snapshot, as the iPhone's `observeCards` does.
      * The first snapshot after joining or a reload only learns the cards; a card put aside is not news; a card that comes
-     * back after waiting on its author is that author's answer, which this phone does not announce. The computer's
+     * back after waiting on its author is that author's answer, which the notice names as a reply. The computer's
      * Notifications switch covers only computers, so this notice does not read it.
      */
     private fun observeCards(snapshot: List<PhoneCard>) {
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
         val news = live.filter { !it.minimized && primed && (notified[it.id] == null || (notified[it.id] == true && it.awaiting == null)) }
         val newest = news.lastOrNull()
-        val answer = newest != null && (notified[newest.id] == true || newest.id in awaited)
+        // A card back from waiting on its author after the captain's reply, kept on the stage or awaited off it, is a reply.
+        val reply = newest != null && (notified[newest.id] == true || newest.id in awaited)
         notified = live.associate { it.id to (it.awaiting != null) }
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
         primed = true
-        if (newest == null || answer || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
-        _notice.value = PhoneNotice(newest.id, newest.title)
+        if (newest == null || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
+        _notice.value = PhoneNotice(newest.id, newest.title, reply)
     }
 
     private fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }
@@ -1620,7 +1629,7 @@ class PhoneSession(
         syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear(); owedSightings.clear()
         syncedBoard = null
         _notice.value = null; unprime()
-        _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null
+        _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null; _firstRun.value = null
         strip.clear()
     }
 
@@ -1663,7 +1672,7 @@ class PhoneSession(
         val value = read(PhoneRequest.`crew`.raw, args)
         val answer = try { PhoneCrewRead.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
         val standing = answer.standing(held)
-        // This phone names no tail in its hello, so a tail it cannot apply is read again whole.
+        // A tail that does not follow the lines held is read again whole.
         if (answer is PhoneCrewRead.tail && standing == null) return readCrew(id)
         standing?.let { saw(PhoneSnapshot.Crew(it)) }
         return if (answer is PhoneCrewRead.unchanged) null else standing
@@ -1733,6 +1742,7 @@ class PhoneSession(
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
             PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
             PhoneContract.secretsAsk, PhoneContract.secretsBring,
+            PhoneContract.crewmateTranscriptTails, // A read naming the revision it holds gets only the lines after it.
             // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
             // leaves out for a phone that does not list it.
             PhoneContract.choiceAttachments,
@@ -1772,5 +1782,5 @@ class PhoneSession(
 /** A card a screen or the computer showed; `id` tells two shows of the same card apart. */
 data class PhoneShown(val card: String, val id: Long)
 
-/** A new card's arrival, which the in-app notice names by the card's title. */
-data class PhoneNotice(val cardId: String, val title: String)
+/** A card's arrival, which the in-app notice names by the card's title: a new card, or with `reply` one back from its author. */
+data class PhoneNotice(val cardId: String, val title: String, val reply: Boolean)

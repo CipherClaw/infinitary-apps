@@ -11,6 +11,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -375,11 +376,48 @@ class PhoneSessionTest {
 
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(home.list + lights))
         runCurrent()
-        assertEquals(PhoneNotice("c-lights", "Three buoys need new lights"), h.session.notice.value)
+        assertEquals(PhoneNotice("c-lights", "Three buoys need new lights", reply = false), h.session.notice.value)
         assertTrue("The phone does not ask for the computer's switch", computer.invokes.none { it["channel"].text == PhoneRequest.`notifications`.raw })
 
         h.session.markSeen(h.session.cards.value.first { it.id == "c-lights" })
         assertNull("Reading the card takes its notice down", h.session.notice.value)
+    }
+
+    /**
+     * docs/ios.md, "Talk and tasks": a card that waited on its author after the captain's answer comes back as a reply,
+     * which the notice names as one, while a card new to the phone is named as new.
+     */
+    @Test fun aCardBackFromItsAuthorRaisesAReplyNotice() = runTest {
+        val h = harness()
+        val computer = h.switched(on = true)
+        h.session.start()
+        runCurrent()
+        h.welcome(computer, 0, "reload")
+        val waiting = JsonArray(home.list.map { if (it["id"].text == "c-buoys") JsonObject(it as JsonObject + ("awaiting" to JsonPrimitive("answer"))) else it })
+        h.answer(computer, waiting)
+        assertNull(h.session.notice.value)
+
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to home)
+        runCurrent()
+        h.answer(computer)
+        val buoys = home.list.single { it["id"].text == "c-buoys" }
+        assertEquals(PhoneNotice("c-buoys", buoys["title"].text!!, reply = true), h.session.notice.value)
+    }
+
+    /** The first-run read's answer says whether Home greets; the hello asks for transcript tails, as the iPhone's does. */
+    @Test fun theHelloAsksForTailsAndTheFirstRunReadSaysWhetherHomeGreets() = runTest {
+        val h = harness()
+        val computer = Computer(mapOf(PhoneRequest.`firstRun`.raw to PhoneJson.obj(
+            "gateOpen" to JsonPrimitive(false), "greetingState" to JsonPrimitive("stage"), "firstTurnAt" to JsonNull,
+        ))).also { h.computers += it; h.dials += { it } }
+        h.session.start()
+        runCurrent()
+        val hello = computer.sent.first { it["t"].text == "hello" }
+        assertTrue(hello["changes"].list.any { it.text == PhoneContract.crewmateTranscriptTails })
+        h.welcome(computer, 0, "reload")
+        h.answer(computer)
+        assertEquals(PhoneFirstRun(gateOpen = false, greetingState = "stage", firstTurnAt = null), h.session.firstRun.value)
+        assertTrue(h.session.firstRun.value!!.showsStageGreeting)
     }
 
     /**
@@ -487,6 +525,26 @@ class PhoneSessionTest {
         assertTrue("The box gets its message back", restored)
         assertEquals(PhoneMessages.`phoneComposerTooLong`(), h.session.changeNotice.value?.words)
         assertEquals(PhoneReach.InReach, h.session.reach.value)
+    }
+
+    /**
+     * The iPhone's Devices page: a phone the computer lets only read says so, naming the side to update, while in
+     * contact, and once contact is lost says all of it, though the reach words still say In reach for the patience.
+     */
+    @Test fun thisPhoneSaysReadOnlyFromTheConnectionNotTheReachWords() = runTest {
+        val h = harness()
+        val first = h.computer()
+        h.session.start()
+        runCurrent()
+        h.welcome(first, 0, "reload", access = "read")
+        h.answer(first)
+        assertEquals(PhoneMessages.`phoneSettingsCapabilityRead`(`update` = PhoneMessages.`phoneSessionUpdatePhone`()), h.session.capability(h.session.changesOff.value))
+
+        // The connection drops; the words stay In reach until the computer was last heard the patience ago.
+        first.cancel(1001)
+        runCurrent()
+        assertEquals(PhoneReach.InReach, h.session.reach.value)
+        assertEquals(PhoneMessages.`phoneSettingsCapabilityFull`(), h.session.capability(h.session.changesOff.value))
     }
 
     @Test fun aChangeWhileOutOfReachIsRefusedWithTheReachWords() = runTest {

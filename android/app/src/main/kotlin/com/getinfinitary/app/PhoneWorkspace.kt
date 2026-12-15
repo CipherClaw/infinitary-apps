@@ -27,9 +27,9 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -97,7 +97,6 @@ import com.getinfinitary.kit.PhoneNotice
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
-import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
@@ -275,7 +274,7 @@ fun PhoneWorkspace(
     val homeStage = past?.let(::listOf) ?: stage
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->
-        draft.text.setTextAndPlaceCursorAtEnd(if (draft.text.text.isEmpty()) words else "$words ${draft.text.text}")
+        draft.put(words)
         record = null
         sceneRecord = null
         tab = PhoneTab.Home
@@ -283,14 +282,12 @@ fun PhoneWorkspace(
     panels.onTask = { id -> tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = id; sceneRecord = null }
     // Android's Settings has its list, Appearance, Integrations and Devices among the desktop's sections; any other, or a
     // page whose row is hidden, opens nothing.
-    val secrets = LocalSecrets.current
     panels.onSettings = { section ->
         when {
             section == "general" -> { settingsAt = null; sheet = PhoneSheet.Settings; true }
             section == "appearance" && appearance != null -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
             section == "integrations" && google?.state?.value?.read == true -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
-            section == "devices" && secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable ->
-                { settingsAt = section; sheet = PhoneSheet.Settings; true }
+            section == "devices" -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
             else -> false
         }
     }
@@ -432,7 +429,7 @@ fun PhoneWorkspace(
             }
             if (wide) {
                 Row(Modifier.weight(1f).fillMaxWidth()) {
-                    Column(Modifier.width(380.dp).fillMaxHeight().background(palette.panel).testTag("phone-sidebar")) {
+                    Column(Modifier.width(SIDEBAR_WIDTH).fillMaxHeight().background(palette.panel).testTag("phone-sidebar")) {
                         if (record == null) {
                             SingleChoiceSegmentedButtonRow(
                                 Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2)
@@ -514,18 +511,29 @@ fun PhoneWorkspace(
                 Text(change.words, style = PhoneFonts.callout, color = palette.text)
             }
         }
-        // As on the iPhone, the change notice comes first, since it is about what the captain just did; Home counts a
-        // new card beside its pager instead, so the pill shows only over Tasks and Activity on a compact window, at the
-        // top of the list under the reach line and the focus row, which it would otherwise cover. A record in the list's
-        // place has its back chevron in that band, so the pill waits for the record to close, as the iPhone's record sheet
-        // covers its pill; the notice stays until then.
+        // As on the iPhone, the change notice comes first, since it is about what the captain just did. Home counts a new
+        // card beside its pager instead, so a new card's pill shows only over Tasks and Activity on a compact window, at
+        // the top of the list under the reach line and the focus row, which it would otherwise cover. A record in the
+        // list's place has its back chevron in that band, so that pill waits for the record to close, as the iPhone's
+        // record sheet covers its pill, and stays until its card is read or swiped.
+        // A reply's pill also shows on Home, unless the stage already shows its card, and on a wide window over the Home
+        // column beside the sidebar, as on the iPad; it leaves on its own after five seconds unless TalkBack is reading.
         val newCard = arrival
-        if (notice == null && newCard != null && shown != PhoneTab.Home && !recordOver(shown)) {
+        val context = LocalContext.current
+        LaunchedEffect(newCard) {
+            val reply = newCard?.takeIf { it.reply } ?: return@LaunchedEffect
+            if (context.getSystemService(android.view.accessibility.AccessibilityManager::class.java)?.isTouchExplorationEnabled == true) return@LaunchedEffect
+            delay(5_000)
+            session.dismissNotice(reply)
+        }
+        val noticeHere = if (shown == PhoneTab.Home) newCard?.reply == true && homeCard != newCard.cardId else !recordOver(shown)
+        if (notice == null && newCard != null && noticeHere) {
             NewCardNotice(
                 newCard, haze, frosted,
                 open = { focus.letThrough(newCard.cardId); session.show(newCard.cardId); session.dismissNotice(newCard) },
                 dismiss = { session.dismissNotice(newCard) },
-                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2).align(Alignment.TopCenter),
+                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2, start = if (wide) SIDEBAR_WIDTH else 0.dp)
+                    .fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally),
             )
         }
         overScene?.let { id ->
@@ -547,7 +555,8 @@ fun PhoneWorkspace(
 }
 
 /**
- * The iPhone's notice pill: a card that arrived while Tasks or Activity is shown, named by its title. A tap opens it on
+ * The iPhone's notice pill: a card that arrived while Tasks or Activity is shown, or a reply back on any tab, named by
+ * its title under its kind. A tap opens it on
  * Home, letting it through the project focus; a swipe up or to the side dismisses it.
  */
 @Composable
@@ -576,7 +585,7 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
         horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(PhoneMessages.`phoneNoticeNewCard`().uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
+        Text((if (notice.reply) PhoneMessages.`phoneNoticeReply`() else PhoneMessages.`phoneNoticeNewCard`()).uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
         Text(notice.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -625,7 +634,8 @@ private fun HomeColumn(
         Column(modifier.fillMaxHeight().imePadding()) {
             // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
             // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
-            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { card ->
+            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide,
+                greetingDraft = { words -> draft.put(words) }) { card ->
                 inView = card
                 onCardInView(card?.takeIf { it.panelEntryId == null }?.id)
             }

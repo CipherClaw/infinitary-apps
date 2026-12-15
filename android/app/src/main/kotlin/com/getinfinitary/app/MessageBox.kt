@@ -232,6 +232,14 @@ fun MessageBox(
     }
     val input = remember { FocusRequester() }
     var edits by remember { mutableIntStateOf(0) }
+    // Words put in from outside, such as a greeting starter, leave the box focused with its keyboard up, as on the iPhone.
+    val puts = draft.puts.intValue
+    LaunchedEffect(puts) {
+        if (puts <= draft.focusedFor) return@LaunchedEffect
+        draft.focusedFor = puts
+        withFrameNanos { }
+        input.requestFocus()
+    }
     LaunchedEffect(edits) {
         if (edits == 0) return@LaunchedEffect
         // The menu is a window of its own: the box takes focus once it has closed.
@@ -601,7 +609,18 @@ private fun TakeBackMenu(open: Boolean, close: () -> Unit, moves: TakeBackMoves)
  * message they replace, go in the activity's saved state; a photo can pass the size Android lets that state hold, so the
  * photos are retained in memory instead and go with the process.
  */
-class MessageDraft(val text: TextFieldState, val replacing: MutableState<String?>, val photos: SnapshotStateList<PhonePhoto>)
+class MessageDraft(val text: TextFieldState, val replacing: MutableState<String?>, val photos: SnapshotStateList<PhonePhoto>) {
+    /** Counts the words put in from outside the box, each of which the box answers by taking the focus. */
+    internal val puts = mutableIntStateOf(0)
+    /** The last put the box took the focus for, so a box composed again later does not take it again. */
+    internal var focusedFor = 0
+
+    /** Words a starter or a panel points with go in front of what is typed, as the iPhone's composer puts a draft. */
+    fun put(words: String) {
+        text.setTextAndPlaceCursorAtEnd(if (text.text.isEmpty()) words else "$words ${text.text}")
+        puts.intValue++
+    }
+}
 
 @Composable
 fun rememberMessageDraft(): MessageDraft {

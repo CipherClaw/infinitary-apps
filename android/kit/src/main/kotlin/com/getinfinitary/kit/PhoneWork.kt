@@ -2,6 +2,8 @@ package com.getinfinitary.kit
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
 
 // The computer's task board and record, read as the iPhone kit's PhoneWork.swift reads them. Each type reads from the
 // JSON the computer sent with `read`, refusing a value missing what the iPhone requires (PhoneError.InvalidReply), and
@@ -1045,6 +1047,13 @@ data class PhoneResultText(val text: String, val cut: Int) {
             return PhoneResultText(f.string("text"), f.int("cut"))
         }
     }
+}
+
+/** A tool call's whole result, which the Crewmate tab opens from its line; null when the computer holds none. */
+suspend fun PhoneSession.readResult(taskId: String, ref: String): PhoneResultText? {
+    val value = read(PhoneRequest.`result`.raw, listOf(JsonPrimitive(taskId), JsonPrimitive(ref)))
+    if (value is JsonNull) return null
+    return try { PhoneResultText.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
 }
 
 data class PhoneAnswer(val ok: Boolean, val text: String?) {
