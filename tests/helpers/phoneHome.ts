@@ -85,7 +85,7 @@ import { phoneMoveReachControls } from "./phoneMoveReach";
 import { phoneNewCards } from "./phoneNewCards";
 import { phonePanelControls } from "./phonePanels";
 import { projectFilterCommand } from "./phoneProjectFilter";
-import { startPhonePushRelay } from "./phonePushRelay";
+import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
 import { removeEveryDevice } from "./phoneRemove";
 import { raiseRevisedCard, reviseRevisedCard } from "./phoneRevisedCard";
@@ -194,10 +194,7 @@ export async function startPhoneHome(
       ),
     };
   };
-  // The Android Phase 2 gate's journey sends through Infinitary's live relay, so the runner asks the home to leave the
-  // relay's own address alone (docs/android.md, "The Phase 2 gate").
-  if (process.env.INFINITARY_LIVE_PUSH_RELAY !== "1")
-    process.env.INFINITARY_PUSH_RELAY_URL = pushRelay.url;
+  pointSenderAtRelay(pushRelay.url);
   const userData = join(root, "app");
   const paths = appPathsFor(userData);
   mkdirSync(paths.authDir, { recursive: true });
