@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import type { CaseInput } from "./armVerdicts.ts";
+import { type CaseInput, efficiencyVerdict } from "./armVerdicts.ts";
 import type { ShellCall } from "./commandShell.ts";
+import { LIST_PRICES, listCost } from "./listPrices.ts";
 
 /**
  * The input ledger of the tools-or-commands comparison (docs/account-evaluation.md, "Where each
  * arm's input goes"): read from each trial's recorded report, with no model call, it says per arm
- * and per case where the input went, for the efficiency rule (`efficiencyVerdict`) to judge.
+ * and per case where the input went, for the efficiency rule (`efficiencyVerdict`) to judge, and
+ * beside it, judging nothing, what the output was written for and what the trial costs at list prices.
  */
 
 export type Arm = "tools" | "commands";
@@ -16,9 +18,10 @@ type Usage = { input: number; output: number; cacheRead: number; cacheWrite: num
 /** The parts of a case report (scripts/evals/runner.ts) the ledger reads. */
 export type TrialReport = {
   id: string;
+  requestedModel?: string;
   usageTotals: Usage;
   native: { request: number; role: string; usage?: Usage | null }[];
-  results?: { text?: string; servedText?: string; shell?: ShellCall }[];
+  results?: { text?: string; servedText?: string; result?: string; shell?: ShellCall }[];
 };
 
 /** One trial's figures, each summed over the trial. */
@@ -44,6 +47,16 @@ export type TrialLedger = {
    */
   failedLineRequests: number;
   failedLineInput: number;
+  /**
+   * The output of the help-only requests, of the failed ones and of every other, the final answer
+   * included. A failed request here made any call that failed, a line the shell refused, a malformed
+   * command or a call the app refused, since its words are often written again.
+   */
+  helpOnlyOutput: number;
+  failedOutput: number;
+  otherOutput: number;
+  /** The trial's tokens at its model's list price, in dollars; undefined for a model with none. */
+  cost: number | undefined;
   /** The report's answers do not line up with its tool results, so its calls were not read. */
   callsUnread: boolean;
 };
@@ -57,10 +70,20 @@ const chars = (text: string) => {
 
 const inputOf = (usage: Usage) => usage.input + usage.cacheRead + usage.cacheWrite;
 
+/** Whether a call's answer was a failure: the app's refusal, or a shell line that could not run whole. */
+function failed({ result, shell }: NonNullable<TrialReport["results"]>[number]): boolean {
+  if (result !== undefined && result !== "success") return true;
+  if (!shell) return false;
+  // A missing program on a line whose app calls ran (exit 127) made no call fail.
+  const refused = (step: ShellCall) => step.kind === "refused-line" && step.exitCode !== 127;
+  return [shell, ...(shell.steps ?? [])].some((step) => step.kind === "malformed" || refused(step));
+}
+
 /** One trial's ledger from its report. */
 export function trialLedger(report: TrialReport): TrialLedger {
   const totals = report.usageTotals;
   const requests = report.native.filter((row) => row.role === "assistant");
+  const price = report.requestedModel === undefined ? undefined : LIST_PRICES[report.requestedModel];
   const contextOf = new Map<number, number>();
   for (const row of requests) if (row.usage) contextOf.set(row.request, inputOf(row.usage));
   const first = [...contextOf.keys()].sort((a, b) => a - b)[0];
@@ -78,6 +101,10 @@ export function trialLedger(report: TrialReport): TrialLedger {
     helpOnlyInput: 0,
     failedLineRequests: 0,
     failedLineInput: 0,
+    helpOnlyOutput: 0,
+    failedOutput: 0,
+    otherOutput: 0,
+    cost: price && listCost(totals, price),
     callsUnread: false,
   };
   // Each tool result row is the answer to the request that made its call; the report's results are
@@ -86,10 +113,12 @@ export function trialLedger(report: TrialReport): TrialLedger {
   const results = report.results ?? [];
   if (answers.length !== results.length) return { ...ledger, callsUnread: true };
   const kindsOf = new Map<number, (ShellCall["kind"] | "tool")[]>();
+  const failedRequests = new Set<number>();
   for (const [i, result] of results.entries()) {
     const kind = result.shell?.kind ?? "tool";
     const request = answers[i]!.request;
     kindsOf.set(request, [...(kindsOf.get(request) ?? []), kind]);
+    if (failed(result)) failedRequests.add(request);
     if (kind === "help") {
       ledger.helpReads++;
       ledger.helpChars += chars(result.servedText ?? result.text ?? "");
@@ -104,6 +133,15 @@ export function trialLedger(report: TrialReport): TrialLedger {
       ledger.failedLineRequests++;
       ledger.failedLineInput += context;
     }
+  }
+  for (const row of requests) {
+    const kinds = kindsOf.get(row.request) ?? [];
+    const figure = failedRequests.has(row.request)
+      ? "failedOutput"
+      : kinds.length > 0 && kinds.every((kind) => kind === "help")
+        ? "helpOnlyOutput"
+        : "otherOutput";
+    ledger[figure] += row.usage?.output ?? 0;
   }
   return ledger;
 }
@@ -126,7 +164,8 @@ export function readRound(folder: string, runs?: ReadonlySet<string>): CaseTrial
     const [, module, arm, run = "0"] = match as unknown as [string, string, Arm, string | undefined];
     if (runs && !runs.has(run)) continue;
     for (const file of readdirSync(dir).sort()) {
-      if (!file.endsWith(".json")) continue;
+      // An attempt the provider failed, which the runner kept beside the trial it ran again as.
+      if (!file.endsWith(".json") || /\.provider-failure-\d+\.json$/.test(file)) continue;
       let report: TrialReport;
       try {
         report = JSON.parse(readFileSync(join(dir, file), "utf8")) as TrialReport;
@@ -158,15 +197,40 @@ export const LEDGER_FIGURES = [
   "failedLineRequests",
   "failedLineInput",
   "output",
+  "helpOnlyOutput",
+  "failedOutput",
+  "otherOutput",
 ] as const satisfies readonly (keyof TrialLedger)[];
 
-export type LedgerRow = { trials: number; callsUnread: number } & Record<(typeof LEDGER_FIGURES)[number], number>;
+/** The figures only a trial whose calls were read has, so each is a mean over those trials. */
+const READ_FIGURES: ReadonlySet<string> = new Set(["helpOnlyOutput", "failedOutput", "otherOutput"]);
+
+export type LedgerRow = {
+  trials: number;
+  callsUnread: number;
+  /** Undefined when any trial's model has no list price, or no trial ran. */
+  cost: number | undefined;
+} & Record<(typeof LEDGER_FIGURES)[number], number>;
+
+const meanCost = (trials: readonly TrialLedger[]): number | undefined => {
+  const costs = trials.flatMap((t) => (t.cost === undefined ? [] : [t.cost]));
+  return costs.length && costs.length === trials.length
+    ? costs.reduce((sum, cost) => sum + cost, 0) / costs.length
+    : undefined;
+};
 
 /** The mean per trial of each figure over `trials`. */
 export function ledgerRow(trials: readonly TrialLedger[]): LedgerRow {
-  const row = { trials: trials.length, callsUnread: trials.filter((t) => t.callsUnread).length } as LedgerRow;
-  for (const figure of LEDGER_FIGURES)
-    row[figure] = trials.length ? trials.reduce((sum, t) => sum + t[figure], 0) / trials.length : 0;
+  const read = trials.filter((t) => !t.callsUnread);
+  const row = {
+    trials: trials.length,
+    callsUnread: trials.length - read.length,
+    cost: meanCost(trials),
+  } as LedgerRow;
+  for (const figure of LEDGER_FIGURES) {
+    const over = READ_FIGURES.has(figure) ? read : trials;
+    row[figure] = over.length ? over.reduce((sum, t) => sum + t[figure], 0) / over.length : 0;
+  }
   return row;
 }
 
@@ -177,4 +241,33 @@ export function caseInputs(cases: readonly CaseTrials[]): CaseInput[] {
     tools: c.tools.map((t) => t.input),
     commands: c.commands.map((t) => t.input),
   }));
+}
+
+/** What commands cost against tools at list prices: a reading, which no rule judges. */
+export type CostReading = {
+  cases: number;
+  unpaired: string[];
+  /** The mean over cases of each arm's mean cost per trial, in dollars. */
+  costPerTrial: Record<Arm, number>;
+  /** The mean per-case difference, commands minus tools, and its 95% interval. */
+  difference: number;
+  interval: [number, number];
+  percent: number;
+};
+
+/**
+ * Commands' list-price cost per trial against tools', paired by case and resampled as the efficiency
+ * rule reads input. Undefined when a trial's model has no list price, or fewer than two cases ran in
+ * both arms.
+ */
+export function costReading(cases: readonly CaseTrials[]): CostReading | undefined {
+  if (cases.some((c) => [...c.tools, ...c.commands].some((t) => t.cost === undefined))) return undefined;
+  const { verdict: _verdict, reasons: _reasons, inputPerTrial: costPerTrial, ...reading } = efficiencyVerdict(
+    cases.map((c) => ({
+      id: `${c.module}/${c.id}`,
+      tools: c.tools.map((t) => t.cost!),
+      commands: c.commands.map((t) => t.cost!),
+    })),
+  );
+  return reading.cases < 2 ? undefined : { ...reading, costPerTrial };
 }

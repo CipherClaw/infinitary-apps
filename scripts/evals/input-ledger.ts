@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { efficiencyVerdict } from "./armVerdicts.ts";
-import { caseInputs, LEDGER_FIGURES, type LedgerRow, ledgerRow, readRound } from "./inputLedger.ts";
+import { caseInputs, costReading, LEDGER_FIGURES, type LedgerRow, ledgerRow, readRound } from "./inputLedger.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -37,9 +37,14 @@ const LABELS: Record<(typeof LEDGER_FIGURES)[number], string> = {
   failedLineRequests: "failed-line requests",
   failedLineInput: "  their input",
   output: "output tokens",
+  helpOnlyOutput: "  help-only requests",
+  failedOutput: "  failed requests",
+  otherOutput: "  other requests",
 };
 const figure = (value: number) =>
   Math.abs(value) >= 100 || Number.isInteger(value) ? Math.round(value).toLocaleString("en-US") : value.toFixed(2);
+const dollars = (value: number | undefined) => (value === undefined ? "no price" : `$${value.toFixed(4)}`);
+const signedDollars = (value: number) => `${value < 0 ? "-" : "+"}${dollars(Math.abs(value))}`;
 const signed = (value: number) => `${value < 0 ? "-" : "+"}${figure(Math.abs(value))}`;
 
 const readings = positionals.map((folder) => {
@@ -53,20 +58,22 @@ const readings = positionals.map((folder) => {
     tools: ledgerRow(c.tools),
     commands: ledgerRow(c.commands),
   }));
-  return { folder, arms, cases: perCase, efficiency: efficiencyVerdict(caseInputs(cases)) };
+  return { folder, arms, cases: perCase, efficiency: efficiencyVerdict(caseInputs(cases)), cost: costReading(cases) };
 });
 
 if (values.json) {
   console.log(JSON.stringify(readings, null, 2));
 } else {
   for (const reading of readings) {
-    const { arms, efficiency } = reading;
+    const { arms, efficiency, cost } = reading;
     console.log(`\n${reading.folder}`);
     console.log(`${"per trial".padEnd(24)}${"tools".padStart(12)}${"commands".padStart(12)}`);
-    const line = (label: string, tools: LedgerRow, commands: LedgerRow, key: keyof LedgerRow) =>
+    const line = (label: string, tools: LedgerRow, commands: LedgerRow, key: Exclude<keyof LedgerRow, "cost">) =>
       console.log(`${label.padEnd(24)}${figure(tools[key]).padStart(12)}${figure(commands[key]).padStart(12)}`);
     line("trials", arms.tools, arms.commands, "trials");
     for (const key of LEDGER_FIGURES) line(LABELS[key], arms.tools, arms.commands, key);
+    const costCell = (row: LedgerRow) => (row.trials ? dollars(row.cost) : "-").padStart(12);
+    console.log(`${"cost at list prices".padEnd(24)}${costCell(arms.tools)}${costCell(arms.commands)}`);
     if (arms.tools.callsUnread || arms.commands.callsUnread)
       line("trials whose calls were unread", arms.tools, arms.commands, "callsUnread");
     console.log(`\n${"case".padEnd(56)}${"trials".padStart(8)}${"tools in".padStart(11)}${"commands in".padStart(13)}${"help".padStart(7)}${"help-only".padStart(10)}${"failed".padStart(8)}`);
@@ -78,6 +85,10 @@ if (values.json) {
     else console.log(
       `\nEfficiency: ${efficiency.verdict}. Commands minus tools ${signed(efficiency.difference)} input per trial (95% interval ${signed(efficiency.interval[0])} to ${signed(efficiency.interval[1])}), ${efficiency.percent >= 0 ? "+" : ""}${efficiency.percent.toFixed(1)}%, over ${efficiency.cases} cases.`,
     );
+    if (cost)
+      console.log(
+        `List-price cost, judged by no rule: commands minus tools ${signedDollars(cost.difference)} per trial (95% interval ${signedDollars(cost.interval[0])} to ${signedDollars(cost.interval[1])}), ${cost.percent >= 0 ? "+" : ""}${cost.percent.toFixed(1)}%, over ${cost.cases} cases.`,
+      );
     if (efficiency.unpaired.length) console.log(`Left out, no trial in one arm: ${efficiency.unpaired.join(", ")}`);
   }
 }
