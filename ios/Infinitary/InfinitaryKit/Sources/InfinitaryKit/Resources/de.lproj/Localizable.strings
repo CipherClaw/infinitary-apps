@@ -1818,6 +1818,7 @@
 "devicesWorkJoinHeldTitle" = "Infinitary konnte deine gespeicherte Arbeit noch nicht öffnen";
 "devicesWorkJoined" = "Die Arbeit dieses Computers gehört jetzt zu deinem ersten Offizier: seine Abos, Anmeldungen und Aufgaben sind jetzt die deines ersten Offiziers, und Einstellungen → Geräte zeigt einen Computer";
 "devicesWorkSavedByNewer" = "Eine neuere Infinitary-Version hat diese Arbeit gespeichert, daher lässt diese Version sie unverändert. Installiere hier diese neuere Infinitary-Version, um weiterzumachen.";
+"devicesWorkWelcomeNotSaved" = "%1$@ konnte nicht speichern, was %2$@ bei seiner Antwort gesagt hat. Die Arbeit läuft weiter, und es versucht es erneut, wenn %2$@ das nächste Mal antwortet.";
 "dialogAdd" = "Hinzufügen";
 "dialogAttach" = "Anhängen";
 "dialogCancel" = "Abbrechen";

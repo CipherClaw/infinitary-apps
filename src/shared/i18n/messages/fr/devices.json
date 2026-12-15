@@ -385,5 +385,6 @@
   "devicesWorkJoinHeldNext": "Fermez tout autre programme qui utilise des fichiers du dossier d'Infinitary, puis rouvrez Infinitary.",
   "devicesWorkJoinHeldTitle": "Infinitary n'a pas encore pu ouvrir votre travail enregistré",
   "devicesWorkJoined": "Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur",
-  "devicesWorkSavedByNewer": "Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer."
+  "devicesWorkSavedByNewer": "Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer.",
+  "devicesWorkWelcomeNotSaved": "{here} n’a pas pu enregistrer ce que {home} a dit en répondant. Son travail continue, et il réessaie quand {home} répondra de nouveau."
 }

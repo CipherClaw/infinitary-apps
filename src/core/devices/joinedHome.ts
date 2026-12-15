@@ -177,6 +177,16 @@ const joinedSchema = z.strictObject({
 });
 export type Joined = Omit<z.infer<typeof joinedSchema>, "grant"> & { grant: DeviceGrant };
 
+/** What the home said that the record keeps (`JoinedHome.heard`); each part absent when unsaid. */
+export type HomeSaid = {
+  /** Where it answered, and the other addresses it offered. */
+  routes?: { at: string; also: readonly string[] };
+  /** Its own name. */
+  name?: string;
+  /** Whether this computer runs on its Mac. */
+  onHomeMac?: boolean;
+};
+
 const addressesSchema = z.strictObject({
   version: z.literal(1),
   /** The grant these addresses lead to; another grant's are none. */
@@ -386,16 +396,7 @@ export class JoinedHome {
    * only through the home's SSH keeps no address of its own to try.
    */
   routes(at: string, also: readonly string[]): void {
-    const joined = this.read();
-    if (!joined || joined.grant.via === "ssh") return;
-    const kept = joined.grant.also ?? [];
-    if (
-      joined.grant.at === at &&
-      kept.length === also.length &&
-      kept.every((each, index) => also[index] === each)
-    )
-      return;
-    this.writeHome({ ...joined, grant: { ...joined.grant, at, also: [...also] } });
+    this.heard({ routes: { at, also } });
   }
 
   /** The other Mac said its own name; kept so it is said while that Mac is out of reach. */
@@ -438,21 +439,37 @@ export class JoinedHome {
   }
 
   /**
-   * What the home said at once, its own name and whether this computer runs
-   * on its Mac, kept in one write (`name`, `onHomeMac`): a second write right
+   * What the home said at once - where it answered and the other addresses
+   * it offered, its own name and whether this computer runs on its Mac -
+   * kept in one write (`routes`, `name`, `onHomeMac`): a second write right
    * after the first could find the file held open by another program, which
-   * Windows refuses to replace. What was not said, or is kept already, stays.
+   * Windows refuses to replace. What was not said, or is kept already, stays,
+   * and a grant that reaches its home only through the home's SSH keeps no
+   * address of its own to try.
    */
-  heard(said: { name?: string; onHomeMac?: boolean }): void {
+  heard(said: HomeSaid): void {
     const joined = this.read();
     if (!joined) return;
+    const kept = joined.grant.also ?? [];
+    const routes =
+      said.routes &&
+      joined.grant.via !== "ssh" &&
+      (said.routes.at !== joined.grant.at ||
+        said.routes.also.length !== kept.length ||
+        said.routes.also.some((each, index) => kept[index] !== each))
+        ? said.routes
+        : null;
     const name = said.name ?? joined.name;
     const onHomeMac = said.onHomeMac ?? joined.grant.onHomeMac;
-    if (name === joined.name && onHomeMac === joined.grant.onHomeMac) return;
+    if (!routes && name === joined.name && onHomeMac === joined.grant.onHomeMac) return;
     this.writeHome({
       ...joined,
       name,
-      grant: onHomeMac === undefined ? joined.grant : { ...joined.grant, onHomeMac },
+      grant: {
+        ...joined.grant,
+        ...(routes ? { at: routes.at, also: [...routes.also] } : {}),
+        ...(onHomeMac === undefined ? {} : { onHomeMac }),
+      },
     });
   }
 

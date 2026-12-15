@@ -403,5 +403,6 @@
   "devicesWorkJoinHeldNext": "أغلق أي برنامج آخر يستخدم ملفات في مجلد Infinitary، ثم افتح Infinitary مجددًا.",
   "devicesWorkJoinHeldTitle": "تعذّر على Infinitary فتح عملك المحفوظ بعد",
   "devicesWorkJoined": "انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا",
-  "devicesWorkSavedByNewer": "حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة."
+  "devicesWorkSavedByNewer": "حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة.",
+  "devicesWorkWelcomeNotSaved": "تعذّر على {here} حفظ ما قاله {home} عندما ردّ. يستمر عمله، ويحاول مجددًا عندما يردّ {home} في المرة التالية."
 }

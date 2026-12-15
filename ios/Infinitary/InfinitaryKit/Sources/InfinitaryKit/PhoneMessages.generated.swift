@@ -1898,6 +1898,7 @@ public enum PhoneMessages {
     public static func `devicesWorkJoinHeldTitle`() -> String { PhoneWords.format("devicesWorkJoinHeldTitle", []) }
     public static func `devicesWorkJoined`() -> String { PhoneWords.format("devicesWorkJoined", []) }
     public static func `devicesWorkSavedByNewer`() -> String { PhoneWords.format("devicesWorkSavedByNewer", []) }
+    public static func `devicesWorkWelcomeNotSaved`(`here`: String, `home`: String) -> String { PhoneWords.format("devicesWorkWelcomeNotSaved", [`here`, `home`]) }
     public static func `dialogAdd`() -> String { PhoneWords.format("dialogAdd", []) }
     public static func `dialogAttach`() -> String { PhoneWords.format("dialogAttach", []) }
     public static func `dialogCancel`() -> String { PhoneWords.format("dialogCancel", []) }
@@ -9508,6 +9509,7 @@ extension PhoneWords {
         "devicesWorkJoinHeldTitle": [],
         "devicesWorkJoined": [],
         "devicesWorkSavedByNewer": [],
+        "devicesWorkWelcomeNotSaved": ["here", "home"],
         "dialogAdd": [],
         "dialogAttach": [],
         "dialogCancel": [],

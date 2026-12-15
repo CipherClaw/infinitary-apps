@@ -2046,6 +2046,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary 暫時無法開啟你儲存的工作</string>
     <string name="devicesWorkJoined">這台電腦的工作已併入你的大副：它的訂閱、登入和任務現在都歸你的大副所有，設定 → 裝置中只顯示一台電腦</string>
     <string name="devicesWorkSavedByNewer">這份工作由較新版本的 Infinitary 儲存，所以這個版本不會更動它。請在這裡安裝那個較新的 Infinitary 以繼續。</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s 無法儲存 %2$s 回應時告知的內容。工作照常進行，%2$s 下次回應時會再試一次。</string>
     <string name="dialogAdd">加入</string>
     <string name="dialogAttach">附加</string>
     <string name="dialogCancel">取消</string>

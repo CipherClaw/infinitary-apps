@@ -2196,6 +2196,7 @@
     <string name="devicesWorkJoinHeldTitle">O Infinitary ainda não conseguiu abrir seu trabalho salvo</string>
     <string name="devicesWorkJoined">O trabalho deste computador passou para o seu imediato: as assinaturas, os logins e as tarefas dele agora são do seu imediato, e Ajustes → Dispositivos mostra um só computador</string>
     <string name="devicesWorkSavedByNewer">Uma versão mais nova do Infinitary salvou este trabalho, então esta versão o deixa como está. Instale aqui essa versão mais nova do Infinitary para continuar.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s não conseguiu salvar o que %2$s disse ao responder. O trabalho continua, e ele tenta de novo quando %2$s responder outra vez.</string>
     <string name="dialogAdd">Adicionar</string>
     <string name="dialogAttach">Anexar</string>
     <string name="dialogCancel">Cancelar</string>

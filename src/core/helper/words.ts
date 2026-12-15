@@ -302,6 +302,18 @@ export const helperWords = {
     `Infinitary on ${place.thisMac ? HERE.this : (name ?? there(place))} quit. ${self(place)} keeps trying.`,
   ],
 
+  /**
+   * What a welcome said - where the home answers, its name, where this
+   * computer runs - could not be saved; `reason` is the system's own.
+   */
+  welcomeNotSaved: (place: HomePlace, name: string | null, reason: string) => [
+    m.devicesWorkWelcomeNotSaved({
+      here: self(place),
+      home: place.thisMac ? homeLabel(place, name) : (name ?? there(place)),
+    }),
+    reason,
+  ],
+
   noNewWork: (place: HomePlace, name: string | null) => [
     `${homeLabel(place, name)} has another version of Infinitary, so ${self(place).toLowerCase()} takes no new work.`,
     `It takes work again once it is updated from ${place.thisMac ? `Infinitary on ${HERE.this}` : homeLabel(place, name)}.`,

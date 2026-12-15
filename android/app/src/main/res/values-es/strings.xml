@@ -2196,6 +2196,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary aún no pudo abrir tu trabajo guardado</string>
     <string name="devicesWorkJoined">El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador</string>
     <string name="devicesWorkSavedByNewer">Una versión más nueva de Infinitary guardó este trabajo, así que esta versión lo deja como está. Instala aquí esa versión más nueva de Infinitary para continuar.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s no pudo guardar lo que %2$s dijo al responder. Su trabajo sigue, y lo intenta de nuevo cuando %2$s vuelva a responder.</string>
     <string name="dialogAdd">Agregar</string>
     <string name="dialogAttach">Adjuntar</string>
     <string name="dialogCancel">Cancelar</string>

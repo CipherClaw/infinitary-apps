@@ -373,5 +373,6 @@
   "devicesWorkJoinHeldNext": "Infinitary のフォルダ内のファイルを使っている他のプログラムを閉じてから、Infinitary をもう一度開いてください。",
   "devicesWorkJoinHeldTitle": "Infinitary は保存された作業をまだ開けませんでした",
   "devicesWorkJoined": "このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます",
-  "devicesWorkSavedByNewer": "この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。"
+  "devicesWorkSavedByNewer": "この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。",
+  "devicesWorkWelcomeNotSaved": "{here} は {home} が応答時に伝えた内容を保存できませんでした。作業は続き、次に {home} が応答したときにもう一度試します。"
 }

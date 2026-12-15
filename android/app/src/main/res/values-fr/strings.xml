@@ -2196,6 +2196,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary n\'a pas encore pu ouvrir votre travail enregistré</string>
     <string name="devicesWorkJoined">Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur</string>
     <string name="devicesWorkSavedByNewer">Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s n’a pas pu enregistrer ce que %2$s a dit en répondant. Son travail continue, et il réessaie quand %2$s répondra de nouveau.</string>
     <string name="dialogAdd">Ajouter</string>
     <string name="dialogAttach">Joindre</string>
     <string name="dialogCancel">Annuler</string>

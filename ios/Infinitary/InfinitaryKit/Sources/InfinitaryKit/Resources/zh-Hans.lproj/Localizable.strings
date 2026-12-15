@@ -1818,6 +1818,7 @@
 "devicesWorkJoinHeldTitle" = "Infinitary 暂时无法打开你保存的工作";
 "devicesWorkJoined" = "这台电脑的工作已并入你的大副：它的订阅、登录和任务现在都归你的大副所有，设置 → 设备中只显示一台电脑";
 "devicesWorkSavedByNewer" = "这份工作由更新版本的 Infinitary 保存，所以这个版本不会改动它。请在这里安装那个更新的 Infinitary 以继续。";
+"devicesWorkWelcomeNotSaved" = "%1$@ 无法保存 %2$@ 应答时告知的内容。工作照常进行，%2$@ 下次应答时会再试一次。";
 "dialogAdd" = "添加";
 "dialogAttach" = "附加";
 "dialogCancel" = "取消";

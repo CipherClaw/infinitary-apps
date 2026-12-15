@@ -379,5 +379,6 @@
   "devicesWorkJoinHeldNext": "Close any other program using files in Infinitary's folder, then open Infinitary again.",
   "devicesWorkJoinHeldTitle": "Infinitary could not open your saved work yet",
   "devicesWorkJoined": "This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer",
-  "devicesWorkSavedByNewer": "A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on."
+  "devicesWorkSavedByNewer": "A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on.",
+  "devicesWorkWelcomeNotSaved": "{here} could not save what {home} said when it answered. Its work goes on, and it tries again when {home} next answers."
 }
