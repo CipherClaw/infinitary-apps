@@ -130,7 +130,7 @@ export const ANDROID_PARTS = [
   { name: "secrets-approvals", test: "com.getinfinitary.app.journeys.SecretsApprovalsJourney" },
   { name: "take-over", test: "com.getinfinitary.app.journeys.TakeOverJourney", iphone: "take-over", standby: true },
   // A move's reach check asked of the phone, and Reach it at another address while the computer is out of reach.
-  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens as a sheet half the tablet's height, whose address field the keyboard covers until the sheet is pulled open" },
+  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens as a sheet half the tablet's height, which must open whole as the keyboard comes up for its address field" },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
   { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
