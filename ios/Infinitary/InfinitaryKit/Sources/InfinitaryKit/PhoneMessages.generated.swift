@@ -7436,6 +7436,7 @@ public enum PhoneMessages {
     public static func `updateDownloadUnreachable`() -> String { PhoneWords.format("updateDownloadUnreachable", []) }
     public static func `updateInstallerNoStart`() -> String { PhoneWords.format("updateInstallerNoStart", []) }
     public static func `updateLinuxInstallerNeeds`(`needs`: String) -> String { PhoneWords.format("updateLinuxInstallerNeeds", [`needs`]) }
+    public static func `updateMacNotStaged`() -> String { PhoneWords.format("updateMacNotStaged", []) }
     public static func `updateNotFollowed`() -> String { PhoneWords.format("updateNotFollowed", []) }
     public static func `updateNotInstalled`() -> String { PhoneWords.format("updateNotInstalled", []) }
     public static func `updatePasswordFreeAsk`() -> String { PhoneWords.format("updatePasswordFreeAsk", []) }
@@ -15047,6 +15048,7 @@ extension PhoneWords {
         "updateDownloadUnreachable": [],
         "updateInstallerNoStart": [],
         "updateLinuxInstallerNeeds": ["needs"],
+        "updateMacNotStaged": [],
         "updateNotFollowed": [],
         "updateNotInstalled": [],
         "updatePasswordFreeAsk": [],

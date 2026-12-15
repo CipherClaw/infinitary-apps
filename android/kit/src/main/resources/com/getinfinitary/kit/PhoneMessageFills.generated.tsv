@@ -7430,6 +7430,7 @@ updateDownloadStopped
 updateDownloadUnreachable		
 updateInstallerNoStart		
 updateLinuxInstallerNeeds	needs	
+updateMacNotStaged		
 updateNotFollowed		
 updateNotInstalled		
 updatePasswordFreeAsk		
