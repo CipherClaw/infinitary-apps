@@ -5,7 +5,6 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
 import org.junit.Assert.fail
 import java.util.regex.Pattern
-import kotlin.math.abs
 
 /**
  * What the parts reading a card's body share (`cards-reads` and the keyboard parts): the shown card's body, read as the
@@ -15,12 +14,14 @@ import kotlin.math.abs
  * card's page, with the page's own elements beside it. So the shown body is the WebView inside the shown card's page.
  */
 abstract class CardBodyJourney : Journey() {
-    /** The shown card's page: of the pages drawn, the one more than half on screen nearest the row's middle. */
+    /**
+     * The shown card's page: of the pages drawn, the widest one with more than half of itself on screen. The card row is
+     * narrower than half a tablet's screen, so the page's own width is the measure, not the screen's.
+     */
     protected fun shownPage(): UiObject2? = runCatching {
-        val middle = device.displayWidth / 2
         device.findObjects(By.res(PAGE).clazz("android.widget.ScrollView"))
-            .filter { it.visibleBounds.width() > device.displayWidth / 2 }
-            .minByOrNull { abs(it.visibleBounds.centerX() - middle) }
+            .filter { it.visibleBounds.width() * 2 > it.bounds.width() }
+            .maxByOrNull { it.visibleBounds.width() }
     }.getOrNull()
 
     /** The shown card's body. A neighbour's body draws the same lines, so only the shown page's is read. */

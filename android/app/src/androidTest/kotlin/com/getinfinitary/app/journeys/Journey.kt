@@ -170,7 +170,12 @@ abstract class Journey {
 
     /** Presses a tab of the bar's strip: `home`, `tasks` or `activity`. */
     protected fun tab(name: String) {
-        tap(By.res("tab-$name"))
+        // A wide screen has no strip: the sidebar's picker holds Tasks, Activity and Panels, and Home is always beside it.
+        if (waitFor(By.res("phone-sidebar"), 1_500) != null) {
+            if (name != "home") tap(By.res("sidebar-tab-$name"))
+        } else {
+            tap(By.res("tab-$name"))
+        }
         device.waitForIdle()
     }
 
