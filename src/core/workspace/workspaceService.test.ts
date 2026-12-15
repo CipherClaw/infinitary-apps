@@ -577,7 +577,9 @@ describe("WorkspaceService", () => {
       `${base.replace("line 1\n", "line 1 main\n").replace("line 20\n", "line 20 changed and main\n")}`,
     );
     await git(repo, ["add", "a.txt"]);
-    await git(repo, ["-c", "core.editor=true", "rebase", "--continue"]);
+    // GIT_EDITOR outranks core.editor, so a shell that sets GIT_EDITOR=false
+    // would fail the commit message step `rebase --continue` opens.
+    await git(repo, ["rebase", "--continue"], { env: { GIT_EDITOR: "true" } });
     const edited = await git(repo, ["rev-parse", "HEAD"]);
     expect(await workspace.reviewChangeReading(repo, edited)).not.toBe(reviewedReading);
   });
