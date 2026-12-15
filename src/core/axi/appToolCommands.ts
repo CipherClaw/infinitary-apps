@@ -1022,7 +1022,8 @@ function telling(field: FieldDescriptor): boolean {
 /**
  * Two or three calls built from the verb's schema: its one required text as
  * the bare argument where it takes one, its required flags with one optional
- * flag (a list or JSON one first, whose form differs), and, where those
+ * flag (a list or JSON one first, whose form differs; none for the seat
+ * without files when a flag is required), and, where those
  * make one call, the call as one `--input` object, from a file when long.
  */
 function verbExamples(
@@ -1037,12 +1038,17 @@ function verbExamples(
   const optional = fields.filter((field) => !field.required);
   const lead = positionalField(fields);
   const flagged = [head, ...required.map(flagOf)].join(" ");
+  // The seat without files gets no optional flag in an example where required ones make a call:
+  // its optional fields are routing facts, such as the card and message a steer answers, which a
+  // copied example would assert without holding.
   const extra =
-    optional.find(
-      (field) => (field.kind === "json" || field.kind === "scalar-array") && telling(field),
-    ) ??
-    optional.find((field) => field.kind === "boolean") ??
-    optional[0];
+    !files && required.length > 0
+      ? undefined
+      : (optional.find(
+          (field) => (field.kind === "json" || field.kind === "scalar-array") && telling(field),
+        ) ??
+        optional.find((field) => field.kind === "boolean") ??
+        optional[0]);
   const examples = [
     lead ? `${head} ${exampleArgument(exampleValue(lead.schema, lead.name))}` : flagged,
     ...(extra ? [`${flagged} ${flagOf(extra)}`] : lead ? [flagged] : []),

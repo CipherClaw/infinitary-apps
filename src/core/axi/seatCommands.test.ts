@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import {
@@ -83,6 +84,35 @@ describe("the first mate's commands", () => {
         .map((line) => `${words}: ${line}`),
     );
     expect(pointers).toEqual([]);
+  });
+
+  // Intent: the live evaluations of these commands, where first mates copied a steer example's
+  // --response-context with a made-up message id and the host refused it; the first mate's optional
+  // fields are routing facts it holds only sometimes.
+  it("give examples that send only required fields wherever a verb has one", async () => {
+    const { held, ran, run } = await recording();
+    let checked = 0;
+    for (const { words, tool: name } of VERBS) {
+      const tool = held.find((candidate) => candidate.name === name) as BoundTool;
+      const required = new Set((tool.parameters as { required?: string[] }).required ?? []);
+      if (required.size === 0) continue;
+      const help = decode((await run(`${words} --help`)).text) as { examples?: string[] };
+      for (const example of help.examples ?? []) {
+        ran.length = 0;
+        await run(example);
+        expect(
+          ran.map((call) => call.tool),
+          example,
+        ).toEqual([name]);
+        const sent = Object.keys(ran[0]?.params as Record<string, unknown>);
+        expect(
+          sent.filter((field) => !required.has(field)),
+          example,
+        ).toEqual([]);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(40);
   });
 
   it("run the call a line was written from, as flags, --<flag>-json, --input and both", async () => {
