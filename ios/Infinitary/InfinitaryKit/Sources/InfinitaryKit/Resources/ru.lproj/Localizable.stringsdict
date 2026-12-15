@@ -4243,6 +4243,46 @@
       <string>Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$@ через эти входы.</string>
     </dict>
   </dict>
+  <key>settingsPhoneAutomationActive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld активная</string>
+      <key>few</key>
+      <string>%1$ld активные</string>
+      <key>many</key>
+      <string>%1$ld активных</string>
+      <key>other</key>
+      <string>%1$ld активные</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneAutomationPaused</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@ · %2$ld на паузе</string>
+      <key>few</key>
+      <string>%1$@ · %2$ld на паузе</string>
+      <key>many</key>
+      <string>%1$@ · %2$ld на паузе</string>
+      <key>other</key>
+      <string>%1$@ · %2$ld на паузе</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4261,6 +4301,46 @@
       <string>Поставить на паузу все %1$ld действующих автоматизаций?</string>
       <key>other</key>
       <string>Поставить на паузу все %1$ld действующие автоматизации?</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOff</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · выключено: %1$ld</string>
+      <key>few</key>
+      <string>%2$@ · выключено: %1$ld</string>
+      <key>many</key>
+      <string>%2$@ · выключено: %1$ld</string>
+      <key>other</key>
+      <string>%2$@ · выключено: %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOn</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>включено: %1$ld</string>
+      <key>few</key>
+      <string>включено: %1$ld</string>
+      <key>many</key>
+      <string>включено: %1$ld</string>
+      <key>other</key>
+      <string>включено: %1$ld</string>
     </dict>
   </dict>
   <key>settingsProjectsBatchGapHours</key>

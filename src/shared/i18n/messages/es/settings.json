@@ -1391,7 +1391,20 @@
   "settingsPanelsWaitsForRule": "Aparece cuando se guarda una regla",
   "settingsPersonalResourcesPolicyRefused": "La política de tu organización desactiva las instrucciones y habilidades globales en esta computadora, así que siguen desactivadas.",
   "settingsPhoneAccountsThere": "Los inicios de sesión se quedan en {home}. Agrega, pausa o quita una cuenta allí.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "one": "activas: {count}",
+    "many": "activas: {count}",
+    "other": "activas: {count}"
+  },
   "settingsPhoneAutomationLead": "Indicaciones que tu primer oficial recibe según una programación.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "one": "{active} · en pausa: {count}",
+    "many": "{active} · en pausa: {count}",
+    "other": "{active} · en pausa: {count}"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · no se puede leer",
   "settingsPhoneAutomationsThere": "Para crear, cambiar o eliminar una automatización, abre Configuración → Automatización en {home}.",
   "settingsPhoneByFirstMate": "La configuró tu primer oficial",
   "settingsPhoneLastRan": "Última ejecución",
@@ -1407,6 +1420,18 @@
   },
   "settingsPhoneProjectsThere": "Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Proyectos en {home}.",
   "settingsPhoneRunbooksLead": "Guía que siguen tu primer oficial y tu tripulación. Desactiva un manual para trabajar sin él.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "one": "{on} · desactivados: {count}",
+    "many": "{on} · desactivados: {count}",
+    "other": "{on} · desactivados: {count}"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "one": "activados: {count}",
+    "many": "activados: {count}",
+    "other": "activados: {count}"
+  },
   "settingsPhoneSave": "Guardar",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Inicia sesión",

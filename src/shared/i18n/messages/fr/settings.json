@@ -1391,7 +1391,20 @@
   "settingsPanelsWaitsForRule": "S’affiche quand une règle est enregistrée",
   "settingsPersonalResourcesPolicyRefused": "La politique de votre organisation désactive les instructions et compétences globales sur cet ordinateur : elles restent désactivées.",
   "settingsPhoneAccountsThere": "Les connexions restent sur {home}. C’est là que vous ajoutez, mettez en pause ou retirez un compte.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "one": "{count} active",
+    "many": "{count} actives",
+    "other": "{count} actives"
+  },
   "settingsPhoneAutomationLead": "Des consignes que votre second reçoit selon une planification.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "one": "{active} · {count} en pause",
+    "many": "{active} · {count} en pause",
+    "other": "{active} · {count} en pause"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · illisible",
   "settingsPhoneAutomationsThere": "Pour créer, modifier ou supprimer une automatisation, ouvrez Réglages → Automatisation sur {home}.",
   "settingsPhoneByFirstMate": "Configurée par votre second",
   "settingsPhoneLastRan": "Dernière exécution",
@@ -1407,6 +1420,18 @@
   },
   "settingsPhoneProjectsThere": "Pour ajouter ou retirer un projet, ou changer son dossier, ouvrez Réglages → Projets sur {home}.",
   "settingsPhoneRunbooksLead": "Les instructions que suivent votre second et l’équipage. Désactivez-en une pour travailler sans elle.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "one": "{on} · {count} désactivée",
+    "many": "{on} · {count} désactivées",
+    "other": "{on} · {count} désactivées"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "one": "{count} activée",
+    "many": "{count} activées",
+    "other": "{count} activées"
+  },
   "settingsPhoneSave": "Enregistrer",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Connectez-vous",

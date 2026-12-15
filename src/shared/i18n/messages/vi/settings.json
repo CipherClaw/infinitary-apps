@@ -1347,7 +1347,16 @@
   "settingsPanelsWaitsForRule": "Hiện ra khi có quy tắc được lưu",
   "settingsPersonalResourcesPolicyRefused": "Chính sách của tổ chức bạn tắt chỉ dẫn và kỹ năng chung trên máy tính này, nên chúng vẫn tắt.",
   "settingsPhoneAccountsThere": "Thông tin đăng nhập được giữ trên {home}. Hãy thêm, tạm dừng hoặc gỡ tài khoản tại đó.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "other": "{count} đang hoạt động"
+  },
   "settingsPhoneAutomationLead": "Các yêu cầu thuyền phó nhận theo lịch.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "other": "{active} · {count} đang tạm dừng"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · không thể đọc",
   "settingsPhoneAutomationsThere": "Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → Tự động hóa trên {home}.",
   "settingsPhoneByFirstMate": "Do thuyền phó thiết lập",
   "settingsPhoneLastRan": "Lần chạy gần nhất",
@@ -1361,6 +1370,14 @@
   },
   "settingsPhoneProjectsThere": "Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Dự án trên {home}.",
   "settingsPhoneRunbooksLead": "Hướng dẫn mà thuyền phó và thủy thủ đoàn làm theo. Tắt một mục để làm việc không dùng đến nó.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "other": "{on} · {count} đang tắt"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "other": "{count} đang bật"
+  },
   "settingsPhoneSave": "Lưu",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Đăng nhập",

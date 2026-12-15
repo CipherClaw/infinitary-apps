@@ -1457,7 +1457,26 @@
   "settingsPanelsWaitsForRule": "تظهر عند حفظ قاعدة",
   "settingsPersonalResourcesPolicyRefused": "تُوقف سياسة مؤسستك التعليمات والمهارات العامة على هذا الحاسوب، لذا تبقى متوقفة.",
   "settingsPhoneAccountsThere": "تبقى عمليات تسجيل الدخول على {home}. أضف حسابًا أو أوقفه مؤقتًا أو أزله هناك.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "zero": "نشطة: {count}",
+    "one": "نشطة: {count}",
+    "two": "نشطة: {count}",
+    "few": "نشطة: {count}",
+    "many": "نشطة: {count}",
+    "other": "نشطة: {count}"
+  },
   "settingsPhoneAutomationLead": "رسائل يتلقاها نائب القبطان وفق جدول.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "zero": "{active} · موقوفة مؤقتًا: {count}",
+    "one": "{active} · موقوفة مؤقتًا: {count}",
+    "two": "{active} · موقوفة مؤقتًا: {count}",
+    "few": "{active} · موقوفة مؤقتًا: {count}",
+    "many": "{active} · موقوفة مؤقتًا: {count}",
+    "other": "{active} · موقوفة مؤقتًا: {count}"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · تتعذّر قراءتها",
   "settingsPhoneAutomationsThere": "لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← الأتمتة على {home}.",
   "settingsPhoneByFirstMate": "من إعداد نائب القبطان",
   "settingsPhoneLastRan": "آخر تشغيل",
@@ -1476,6 +1495,24 @@
   },
   "settingsPhoneProjectsThere": "لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← المشاريع على {home}.",
   "settingsPhoneRunbooksLead": "إرشادات يتبعها نائب القبطان والطاقم. أوقف أحدها للعمل من دونه.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "zero": "{on} · معطّلة: {count}",
+    "one": "{on} · معطّلة: {count}",
+    "two": "{on} · معطّلة: {count}",
+    "few": "{on} · معطّلة: {count}",
+    "many": "{on} · معطّلة: {count}",
+    "other": "{on} · معطّلة: {count}"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "zero": "مفعّلة: {count}",
+    "one": "مفعّلة: {count}",
+    "two": "مفعّلة: {count}",
+    "few": "مفعّلة: {count}",
+    "many": "مفعّلة: {count}",
+    "other": "مفعّلة: {count}"
+  },
   "settingsPhoneSave": "حفظ",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "سجّل الدخول",

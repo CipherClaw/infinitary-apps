@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "Your organization's policy turns off global instructions and skills on this computer, so they stay off.";
 "settingsPhoneAccountsThere" = "Sign-ins stay on %1$@. Add, pause or remove an account there.";
 "settingsPhoneAutomationLead" = "Prompts your first mate gets on a schedule.";
+"settingsPhoneAutomationUnreadable" = "%1$@ · cannot be read";
 "settingsPhoneAutomationsThere" = "To make, change or delete an automation, open Settings → Automation on %1$@.";
 "settingsPhoneByFirstMate" = "Set up by your first mate";
 "settingsPhoneLastRan" = "Last ran";

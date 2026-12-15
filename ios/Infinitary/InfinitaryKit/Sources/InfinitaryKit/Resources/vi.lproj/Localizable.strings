@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "Chính sách của tổ chức bạn tắt chỉ dẫn và kỹ năng chung trên máy tính này, nên chúng vẫn tắt.";
 "settingsPhoneAccountsThere" = "Thông tin đăng nhập được giữ trên %1$@. Hãy thêm, tạm dừng hoặc gỡ tài khoản tại đó.";
 "settingsPhoneAutomationLead" = "Các yêu cầu thuyền phó nhận theo lịch.";
+"settingsPhoneAutomationUnreadable" = "%1$@ · không thể đọc";
 "settingsPhoneAutomationsThere" = "Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → Tự động hóa trên %1$@.";
 "settingsPhoneByFirstMate" = "Do thuyền phó thiết lập";
 "settingsPhoneLastRan" = "Lần chạy gần nhất";

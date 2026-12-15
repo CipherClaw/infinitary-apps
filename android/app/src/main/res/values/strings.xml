@@ -6414,7 +6414,16 @@
     <string name="settingsPanelsWaitsForRule">Shows when a rule is saved</string>
     <string name="settingsPersonalResourcesPolicyRefused">Your organization\'s policy turns off global instructions and skills on this computer, so they stay off.</string>
     <string name="settingsPhoneAccountsThere">Sign-ins stay on %1$s. Add, pause or remove an account there.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="one">%1$s active</item>
+        <item quantity="other">%1$s active</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Prompts your first mate gets on a schedule.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="one">%1$s · %2$s paused</item>
+        <item quantity="other">%1$s · %2$s paused</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · cannot be read</string>
     <string name="settingsPhoneAutomationsThere">To make, change or delete an automation, open Settings → Automation on %1$s.</string>
     <string name="settingsPhoneByFirstMate">Set up by your first mate</string>
     <string name="settingsPhoneLastRan">Last ran</string>
@@ -6428,6 +6437,14 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">To add or remove a project, or change its folder, open Settings → Projects on %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Guidance your first mate and crew follow. Turn one off to work without it.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="one">%2$s · %1$s off</item>
+        <item quantity="other">%2$s · %1$s off</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="one">%1$s on</item>
+        <item quantity="other">%1$s on</item>
+    </plurals>
     <string name="settingsPhoneSave">Save</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Sign in</string>

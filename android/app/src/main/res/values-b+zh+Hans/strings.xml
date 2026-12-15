@@ -6202,7 +6202,14 @@
     <string name="settingsPanelsWaitsForRule">保存规则后显示</string>
     <string name="settingsPersonalResourcesPolicyRefused">你的组织的策略在这台电脑上关闭了全局说明和技能，所以它们保持关闭。</string>
     <string name="settingsPhoneAccountsThere">登录保留在 %1$s 上。请在那里添加、暂停或移除账户。</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="other">%1$s 个启用中</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">按计划发给你的大副的提示。</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="other">%1$s · %2$s 个已暂停</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · 无法读取</string>
     <string name="settingsPhoneAutomationsThere">要创建、更改或删除自动化，请在 %1$s 上打开“设置” → “自动化”。</string>
     <string name="settingsPhoneByFirstMate">由你的大副设置</string>
     <string name="settingsPhoneLastRan">上次运行</string>
@@ -6215,6 +6222,12 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">要添加或移除项目，或更改它的文件夹，请在 %1$s 上打开“设置” → “项目”。</string>
     <string name="settingsPhoneRunbooksLead">你的大副和船员们遵循的指南。关闭其中一份，工作时就不再使用它。</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="other">%2$s · %1$s 个关闭</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="other">%1$s 个开启</item>
+    </plurals>
     <string name="settingsPhoneSave">保存</string>
     <string name="settingsPhoneSignIn">%2$s%1$s。</string>
     <string name="settingsPhoneSignInAction">登录</string>

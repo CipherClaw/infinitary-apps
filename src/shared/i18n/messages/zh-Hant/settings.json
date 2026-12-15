@@ -1347,7 +1347,16 @@
   "settingsPanelsWaitsForRule": "儲存規則後顯示",
   "settingsPersonalResourcesPolicyRefused": "你的組織的政策在這台電腦上關閉了全域指示和技能，所以它們保持關閉。",
   "settingsPhoneAccountsThere": "登入保存在 {home} 上。請在那裡加入、暫停或移除帳號。",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "other": "{count} 個啟用中"
+  },
   "settingsPhoneAutomationLead": "依排程傳給你的大副的提示。",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "other": "{active} · {count} 個已暫停"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · 無法讀取",
   "settingsPhoneAutomationsThere": "若要建立、變更或刪除自動化，請在 {home} 上開啟「設定 → 自動化」。",
   "settingsPhoneByFirstMate": "由你的大副設定",
   "settingsPhoneLastRan": "上次執行",
@@ -1361,6 +1370,14 @@
   },
   "settingsPhoneProjectsThere": "若要加入或移除專案，或變更它的資料夾，請在 {home} 上開啟「設定 → 專案」。",
   "settingsPhoneRunbooksLead": "你的大副和船員遵循的指引。關閉其中一項，工作時就不會用到它。",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "other": "{on} · {count} 個關閉"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "other": "{count} 個開啟"
+  },
   "settingsPhoneSave": "儲存",
   "settingsPhoneSignIn": "{where}{action}。",
   "settingsPhoneSignInAction": "登入",

@@ -5091,6 +5091,54 @@
       <string>حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$@ عبر تسجيلات الدخول هذه.</string>
     </dict>
   </dict>
+  <key>settingsPhoneAutomationActive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>نشطة: %1$ld</string>
+      <key>one</key>
+      <string>نشطة: %1$ld</string>
+      <key>two</key>
+      <string>نشطة: %1$ld</string>
+      <key>few</key>
+      <string>نشطة: %1$ld</string>
+      <key>many</key>
+      <string>نشطة: %1$ld</string>
+      <key>other</key>
+      <string>نشطة: %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneAutomationPaused</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+      <key>one</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+      <key>two</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+      <key>few</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+      <key>many</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+      <key>other</key>
+      <string>%1$@ · موقوفة مؤقتًا: %2$ld</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5113,6 +5161,54 @@
       <string>هل تريد إيقاف كل عمليات الأتمتة العاملة (%1$ld) مؤقتًا؟</string>
       <key>other</key>
       <string>هل تريد إيقاف كل عمليات الأتمتة العاملة (%1$ld) مؤقتًا؟</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOff</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+      <key>one</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+      <key>two</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+      <key>few</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+      <key>many</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+      <key>other</key>
+      <string>%2$@ · معطّلة: %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOn</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>مفعّلة: %1$ld</string>
+      <key>one</key>
+      <string>مفعّلة: %1$ld</string>
+      <key>two</key>
+      <string>مفعّلة: %1$ld</string>
+      <key>few</key>
+      <string>مفعّلة: %1$ld</string>
+      <key>many</key>
+      <string>مفعّلة: %1$ld</string>
+      <key>other</key>
+      <string>مفعّلة: %1$ld</string>
     </dict>
   </dict>
   <key>settingsProjectsBatchGapHours</key>

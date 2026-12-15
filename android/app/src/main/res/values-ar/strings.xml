@@ -7262,7 +7262,24 @@
     <string name="settingsPanelsWaitsForRule">تظهر عند حفظ قاعدة</string>
     <string name="settingsPersonalResourcesPolicyRefused">تُوقف سياسة مؤسستك التعليمات والمهارات العامة على هذا الحاسوب، لذا تبقى متوقفة.</string>
     <string name="settingsPhoneAccountsThere">تبقى عمليات تسجيل الدخول على %1$s. أضف حسابًا أو أوقفه مؤقتًا أو أزله هناك.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="zero">نشطة: %1$s</item>
+        <item quantity="one">نشطة: %1$s</item>
+        <item quantity="two">نشطة: %1$s</item>
+        <item quantity="few">نشطة: %1$s</item>
+        <item quantity="many">نشطة: %1$s</item>
+        <item quantity="other">نشطة: %1$s</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">رسائل يتلقاها نائب القبطان وفق جدول.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="zero">%1$s · موقوفة مؤقتًا: %2$s</item>
+        <item quantity="one">%1$s · موقوفة مؤقتًا: %2$s</item>
+        <item quantity="two">%1$s · موقوفة مؤقتًا: %2$s</item>
+        <item quantity="few">%1$s · موقوفة مؤقتًا: %2$s</item>
+        <item quantity="many">%1$s · موقوفة مؤقتًا: %2$s</item>
+        <item quantity="other">%1$s · موقوفة مؤقتًا: %2$s</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · تتعذّر قراءتها</string>
     <string name="settingsPhoneAutomationsThere">لإنشاء أتمتة أو تغييرها أو حذفها، افتح الإعدادات ← الأتمتة على %1$s.</string>
     <string name="settingsPhoneByFirstMate">من إعداد نائب القبطان</string>
     <string name="settingsPhoneLastRan">آخر تشغيل</string>
@@ -7280,6 +7297,22 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">لإضافة مشروع أو إزالته، أو تغيير مجلده، افتح الإعدادات ← المشاريع على %1$s.</string>
     <string name="settingsPhoneRunbooksLead">إرشادات يتبعها نائب القبطان والطاقم. أوقف أحدها للعمل من دونه.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="zero">%2$s · معطّلة: %1$s</item>
+        <item quantity="one">%2$s · معطّلة: %1$s</item>
+        <item quantity="two">%2$s · معطّلة: %1$s</item>
+        <item quantity="few">%2$s · معطّلة: %1$s</item>
+        <item quantity="many">%2$s · معطّلة: %1$s</item>
+        <item quantity="other">%2$s · معطّلة: %1$s</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="zero">مفعّلة: %1$s</item>
+        <item quantity="one">مفعّلة: %1$s</item>
+        <item quantity="two">مفعّلة: %1$s</item>
+        <item quantity="few">مفعّلة: %1$s</item>
+        <item quantity="many">مفعّلة: %1$s</item>
+        <item quantity="other">مفعّلة: %1$s</item>
+    </plurals>
     <string name="settingsPhoneSave">حفظ</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">سجّل الدخول</string>

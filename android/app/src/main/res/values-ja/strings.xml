@@ -6202,7 +6202,14 @@
     <string name="settingsPanelsWaitsForRule">ルールが保存されると表示されます</string>
     <string name="settingsPersonalResourcesPolicyRefused">組織のポリシーにより、このコンピューターでは全体の指示とスキルがオフになっているため、オフのままです。</string>
     <string name="settingsPhoneAccountsThere">サインインは %1$s に保管されます。アカウントの追加、一時停止、削除はそちらで行ってください。</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="other">%1$s件が有効</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">スケジュールに沿って一等航海士に届くプロンプトです。</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="other">%1$s · %2$s件が一時停止中</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · 読み取れません</string>
     <string name="settingsPhoneAutomationsThere">自動化を作成、変更、削除するには、%1$s で「設定 → 自動化」を開いてください。</string>
     <string name="settingsPhoneByFirstMate">一等航海士が設定</string>
     <string name="settingsPhoneLastRan">前回の実行</string>
@@ -6215,6 +6222,12 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">プロジェクトの追加や削除、フォルダの変更をするには、%1$s で「設定 → プロジェクト」を開いてください。</string>
     <string name="settingsPhoneRunbooksLead">一等航海士と乗組員が従う手引きです。オフにすると、その手引きなしで作業します。</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="other">%2$s · %1$s件がオフ</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="other">%1$s件がオン</item>
+    </plurals>
     <string name="settingsPhoneSave">保存</string>
     <string name="settingsPhoneSignIn">%1$sは%2$s行ってください。</string>
     <string name="settingsPhoneSignInAction">サインイン</string>

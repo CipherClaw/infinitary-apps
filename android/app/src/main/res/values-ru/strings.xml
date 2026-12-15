@@ -6838,7 +6838,20 @@
     <string name="settingsPanelsWaitsForRule">Появится, когда будет сохранено правило</string>
     <string name="settingsPersonalResourcesPolicyRefused">Политика вашей организации отключает глобальные инструкции и навыки на этом компьютере, поэтому они остаются отключёнными.</string>
     <string name="settingsPhoneAccountsThere">Входы хранятся на компьютере %1$s. Добавить аккаунт, поставить его на паузу или удалить можно там.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="one">%1$s активная</item>
+        <item quantity="few">%1$s активные</item>
+        <item quantity="many">%1$s активных</item>
+        <item quantity="other">%1$s активные</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Сообщения, которые ваш старпом получает по расписанию.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="one">%1$s · %2$s на паузе</item>
+        <item quantity="few">%1$s · %2$s на паузе</item>
+        <item quantity="many">%1$s · %2$s на паузе</item>
+        <item quantity="other">%1$s · %2$s на паузе</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · не удаётся прочитать</string>
     <string name="settingsPhoneAutomationsThere">Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → Автоматизация» на компьютере %1$s.</string>
     <string name="settingsPhoneByFirstMate">Настроил ваш старпом</string>
     <string name="settingsPhoneLastRan">Последний запуск</string>
@@ -6854,6 +6867,18 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">Чтобы добавить или удалить проект либо сменить его папку, откройте «Настройки → Проекты» на компьютере %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Руководства, которым следуют ваш старпом и экипаж. Выключите любое из них, чтобы работать без него.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="one">%2$s · выключено: %1$s</item>
+        <item quantity="few">%2$s · выключено: %1$s</item>
+        <item quantity="many">%2$s · выключено: %1$s</item>
+        <item quantity="other">%2$s · выключено: %1$s</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="one">включено: %1$s</item>
+        <item quantity="few">включено: %1$s</item>
+        <item quantity="many">включено: %1$s</item>
+        <item quantity="other">включено: %1$s</item>
+    </plurals>
     <string name="settingsPhoneSave">Сохранить</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Войдите</string>

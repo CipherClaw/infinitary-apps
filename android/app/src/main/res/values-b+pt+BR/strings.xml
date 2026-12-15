@@ -6626,7 +6626,18 @@
     <string name="settingsPanelsWaitsForRule">Aparece quando uma regra é salva</string>
     <string name="settingsPersonalResourcesPolicyRefused">A política da sua organização desativa as instruções e habilidades globais neste computador, então elas continuam desativadas.</string>
     <string name="settingsPhoneAccountsThere">Os logins ficam em %1$s. Adicione, pause ou remova uma conta lá.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="one">%1$s ativa</item>
+        <item quantity="many">%1$s ativas</item>
+        <item quantity="other">%1$s ativas</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Pedidos que seu imediato recebe em horários agendados.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="one">%1$s · %2$s pausada</item>
+        <item quantity="many">%1$s · %2$s pausadas</item>
+        <item quantity="other">%1$s · %2$s pausadas</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · não pode ser lida</string>
     <string name="settingsPhoneAutomationsThere">Para criar, alterar ou apagar uma automação, abra Ajustes → Automação em %1$s.</string>
     <string name="settingsPhoneByFirstMate">Configurada pelo seu imediato</string>
     <string name="settingsPhoneLastRan">Última execução</string>
@@ -6641,6 +6652,16 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Projetos em %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Orientações que seu imediato e a tripulação seguem. Desative uma para trabalhar sem ela.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="one">%2$s · %1$s desativado</item>
+        <item quantity="many">%2$s · %1$s desativados</item>
+        <item quantity="other">%2$s · %1$s desativados</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="one">%1$s ativado</item>
+        <item quantity="many">%1$s ativados</item>
+        <item quantity="other">%1$s ativados</item>
+    </plurals>
     <string name="settingsPhoneSave">Salvar</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Faça login</string>

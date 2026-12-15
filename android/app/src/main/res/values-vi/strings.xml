@@ -6202,7 +6202,14 @@
     <string name="settingsPanelsWaitsForRule">Hiện ra khi có quy tắc được lưu</string>
     <string name="settingsPersonalResourcesPolicyRefused">Chính sách của tổ chức bạn tắt chỉ dẫn và kỹ năng chung trên máy tính này, nên chúng vẫn tắt.</string>
     <string name="settingsPhoneAccountsThere">Thông tin đăng nhập được giữ trên %1$s. Hãy thêm, tạm dừng hoặc gỡ tài khoản tại đó.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="other">%1$s đang hoạt động</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Các yêu cầu thuyền phó nhận theo lịch.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="other">%1$s · %2$s đang tạm dừng</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · không thể đọc</string>
     <string name="settingsPhoneAutomationsThere">Để tạo, thay đổi hoặc xóa một tự động hóa, hãy mở Cài đặt → Tự động hóa trên %1$s.</string>
     <string name="settingsPhoneByFirstMate">Do thuyền phó thiết lập</string>
     <string name="settingsPhoneLastRan">Lần chạy gần nhất</string>
@@ -6215,6 +6222,12 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">Để thêm, gỡ dự án hoặc đổi thư mục của dự án, hãy mở Cài đặt → Dự án trên %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Hướng dẫn mà thuyền phó và thủy thủ đoàn làm theo. Tắt một mục để làm việc không dùng đến nó.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="other">%2$s · %1$s đang tắt</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="other">%1$s đang bật</item>
+    </plurals>
     <string name="settingsPhoneSave">Lưu</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Đăng nhập</string>

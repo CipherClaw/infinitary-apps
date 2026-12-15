@@ -5780,7 +5780,10 @@ public enum PhoneMessages {
     public static func `settingsPanelsWaitsForRule`() -> String { PhoneWords.format("settingsPanelsWaitsForRule", []) }
     public static func `settingsPersonalResourcesPolicyRefused`() -> String { PhoneWords.format("settingsPersonalResourcesPolicyRefused", []) }
     public static func `settingsPhoneAccountsThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneAccountsThere", [`home`]) }
+    public static func `settingsPhoneAutomationActive`(`count`: Int) -> String { PhoneWords.format("settingsPhoneAutomationActive", [`count`]) }
     public static func `settingsPhoneAutomationLead`() -> String { PhoneWords.format("settingsPhoneAutomationLead", []) }
+    public static func `settingsPhoneAutomationPaused`(`active`: String, `count`: Int) -> String { PhoneWords.format("settingsPhoneAutomationPaused", [`active`, `count`]) }
+    public static func `settingsPhoneAutomationUnreadable`(`summary`: String) -> String { PhoneWords.format("settingsPhoneAutomationUnreadable", [`summary`]) }
     public static func `settingsPhoneAutomationsThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneAutomationsThere", [`home`]) }
     public static func `settingsPhoneByFirstMate`() -> String { PhoneWords.format("settingsPhoneByFirstMate", []) }
     public static func `settingsPhoneLastRan`() -> String { PhoneWords.format("settingsPhoneLastRan", []) }
@@ -5791,6 +5794,8 @@ public enum PhoneMessages {
     public static func `settingsPhonePauseAllAsk`(`count`: Int) -> String { PhoneWords.format("settingsPhonePauseAllAsk", [`count`]) }
     public static func `settingsPhoneProjectsThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneProjectsThere", [`home`]) }
     public static func `settingsPhoneRunbooksLead`() -> String { PhoneWords.format("settingsPhoneRunbooksLead", []) }
+    public static func `settingsPhoneRunbooksOff`(`count`: Int, `on`: String) -> String { PhoneWords.format("settingsPhoneRunbooksOff", [`count`, `on`]) }
+    public static func `settingsPhoneRunbooksOn`(`count`: Int) -> String { PhoneWords.format("settingsPhoneRunbooksOn", [`count`]) }
     public static func `settingsPhoneSave`() -> String { PhoneWords.format("settingsPhoneSave", []) }
     public static func `settingsPhoneSignIn`(`action`: String, `where`: String) -> String { PhoneWords.format("settingsPhoneSignIn", [`action`, `where`]) }
     public static func `settingsPhoneSignInAction`() -> String { PhoneWords.format("settingsPhoneSignInAction", []) }
@@ -13391,7 +13396,10 @@ extension PhoneWords {
         "settingsPanelsWaitsForRule": [],
         "settingsPersonalResourcesPolicyRefused": [],
         "settingsPhoneAccountsThere": ["home"],
+        "settingsPhoneAutomationActive": ["count"],
         "settingsPhoneAutomationLead": [],
+        "settingsPhoneAutomationPaused": ["active", "count"],
+        "settingsPhoneAutomationUnreadable": ["summary"],
         "settingsPhoneAutomationsThere": ["home"],
         "settingsPhoneByFirstMate": [],
         "settingsPhoneLastRan": [],
@@ -13402,6 +13410,8 @@ extension PhoneWords {
         "settingsPhonePauseAllAsk": ["count"],
         "settingsPhoneProjectsThere": ["home"],
         "settingsPhoneRunbooksLead": [],
+        "settingsPhoneRunbooksOff": ["count", "on"],
+        "settingsPhoneRunbooksOn": ["count"],
         "settingsPhoneSave": [],
         "settingsPhoneSignIn": ["action", "where"],
         "settingsPhoneSignInAction": [],
@@ -15437,7 +15447,11 @@ extension PhoneWords {
         "settingsGeneralTasksPurged": "count",
         "settingsIntegrationsActionCount": "count",
         "settingsIntegrationsHomeLine": "count",
+        "settingsPhoneAutomationActive": "count",
+        "settingsPhoneAutomationPaused": "count",
         "settingsPhonePauseAllAsk": "count",
+        "settingsPhoneRunbooksOff": "count",
+        "settingsPhoneRunbooksOn": "count",
         "settingsProjectsBatchGapHours": "count",
         "settingsProjectsBatchGapMinutes": "count",
         "settingsProjectsBatchHeldChecks": "count",

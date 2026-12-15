@@ -3819,6 +3819,42 @@
       <string>La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$@ con estos inicios de sesión.</string>
     </dict>
   </dict>
+  <key>settingsPhoneAutomationActive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>activas: %1$ld</string>
+      <key>many</key>
+      <string>activas: %1$ld</string>
+      <key>other</key>
+      <string>activas: %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneAutomationPaused</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@ · en pausa: %2$ld</string>
+      <key>many</key>
+      <string>%1$@ · en pausa: %2$ld</string>
+      <key>other</key>
+      <string>%1$@ · en pausa: %2$ld</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3835,6 +3871,42 @@
       <string>¿Pausar los %1$ld de automatizaciones que se ejecutan?</string>
       <key>other</key>
       <string>¿Pausar las %1$ld automatizaciones que se ejecutan?</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOff</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · desactivados: %1$ld</string>
+      <key>many</key>
+      <string>%2$@ · desactivados: %1$ld</string>
+      <key>other</key>
+      <string>%2$@ · desactivados: %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOn</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>activados: %1$ld</string>
+      <key>many</key>
+      <string>activados: %1$ld</string>
+      <key>other</key>
+      <string>activados: %1$ld</string>
     </dict>
   </dict>
   <key>settingsProjectsBatchGapHours</key>

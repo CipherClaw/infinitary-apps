@@ -1347,7 +1347,16 @@
   "settingsPanelsWaitsForRule": "ルールが保存されると表示されます",
   "settingsPersonalResourcesPolicyRefused": "組織のポリシーにより、このコンピューターでは全体の指示とスキルがオフになっているため、オフのままです。",
   "settingsPhoneAccountsThere": "サインインは {home} に保管されます。アカウントの追加、一時停止、削除はそちらで行ってください。",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "other": "{count}件が有効"
+  },
   "settingsPhoneAutomationLead": "スケジュールに沿って一等航海士に届くプロンプトです。",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "other": "{active} · {count}件が一時停止中"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · 読み取れません",
   "settingsPhoneAutomationsThere": "自動化を作成、変更、削除するには、{home} で「設定 → 自動化」を開いてください。",
   "settingsPhoneByFirstMate": "一等航海士が設定",
   "settingsPhoneLastRan": "前回の実行",
@@ -1361,6 +1370,14 @@
   },
   "settingsPhoneProjectsThere": "プロジェクトの追加や削除、フォルダの変更をするには、{home} で「設定 → プロジェクト」を開いてください。",
   "settingsPhoneRunbooksLead": "一等航海士と乗組員が従う手引きです。オフにすると、その手引きなしで作業します。",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "other": "{on} · {count}件がオフ"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "other": "{count}件がオン"
+  },
   "settingsPhoneSave": "保存",
   "settingsPhoneSignIn": "{action}は{where}行ってください。",
   "settingsPhoneSignInAction": "サインイン",

@@ -6202,7 +6202,14 @@
     <string name="settingsPanelsWaitsForRule">규칙을 저장하면 나타나요</string>
     <string name="settingsPersonalResourcesPolicyRefused">조직의 정책이 이 컴퓨터에서 전역 지침과 스킬을 꺼서, 꺼진 채로 있어요.</string>
     <string name="settingsPhoneAccountsThere">로그인은 %1$s에 보관돼요. 계정 추가, 일시 정지, 제거는 그곳에서 하세요.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="other">%1$s개 실행 중</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">일정에 따라 일등항해사가 받는 메시지예요.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="other">%1$s · %2$s개 일시 정지됨</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · 읽을 수 없음</string>
     <string name="settingsPhoneAutomationsThere">자동화를 만들거나 바꾸거나 삭제하려면 %1$s에서 설정 → 자동화를 여세요.</string>
     <string name="settingsPhoneByFirstMate">일등항해사가 설정함</string>
     <string name="settingsPhoneLastRan">마지막 실행</string>
@@ -6215,6 +6222,12 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">프로젝트를 추가하거나 제거하거나 폴더를 바꾸려면 %1$s에서 설정 → 프로젝트를 여세요.</string>
     <string name="settingsPhoneRunbooksLead">일등항해사와 선원들이 따르는 안내예요. 하나를 끄면 그 안내 없이 일해요.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="other">%2$s · %1$s개 꺼짐</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="other">%1$s개 켜짐</item>
+    </plurals>
     <string name="settingsPhoneSave">저장</string>
     <string name="settingsPhoneSignIn">%2$s %1$s.</string>
     <string name="settingsPhoneSignInAction">로그인하세요</string>
