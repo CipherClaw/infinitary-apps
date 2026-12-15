@@ -70,7 +70,7 @@ extension PhoneJourney {
         }
         let gone = NSPredicate { _, _ in !self.cardHeading(title).exists }
         XCTAssertEqual(waitForPhonePredicate(gone, object: nil, timeout: 20), .completed, app.debugDescription)
-        let brought = try await bringEnded("bring")
+        let brought = try await home("secrets-bring-state", method: "GET")
         XCTAssertEqual((brought["bring"] as? [String: Any])?["state"] as? String, "kept", "\(brought)")
         let entries = try XCTUnwrap(brought["entries"] as? [[String: Any]])
         XCTAssertTrue(entries.contains { $0["label"] as? String == "Staging token" && $0["environment"] as? String == "Staging"
@@ -102,24 +102,18 @@ extension PhoneJourney {
         let readGone = NSPredicate { _, _ in !self.cardHeading(found).exists }
         XCTAssertEqual(waitForPhonePredicate(readGone, object: nil, timeout: 20), .completed, app.debugDescription)
 
-        let state = try await bringEnded("read")
+        // Don't bring leaves at the tap as every choice does, before the computer has ended the read, so the state is read
+        // until the read has left "waiting" or 20 seconds on the load clock have passed; the assertions below name a read
+        // that never ended.
+        var deadline = PhoneWaitDeadline(20)
+        var state = try await home("secrets-bring-state", method: "GET")
+        while (state["read"] as? [String: Any])?["state"] as? String == "waiting", !deadline.expired() {
+            try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+            state = try await home("secrets-bring-state", method: "GET")
+        }
         XCTAssertEqual((state["read"] as? [String: Any])?["state"] as? String, "not-brought", "\(state)")
         XCTAssertFalse(try XCTUnwrap(state["entries"] as? [[String: Any]]).contains { $0["label"] as? String == "API_KEY" }, "\(state)")
         XCTAssertEqual((state["cards"] as? [Any])?.count, 0, "\(state)")
         XCTAssertEqual(state["framesWithValue"] as? Int, 0, "A frame the phone received held an invented value")
-    }
-
-    /// The computer's bring state once the bring named `which` has left "waiting", or as it stands after 20 seconds on
-    /// the load clock. A choice leaves the phone at the tap while its answer still travels to the computer, so the card
-    /// leaving the phone says nothing yet about the bring; the caller's assertion on the returned state names a bring
-    /// that never ended.
-    private func bringEnded(_ which: String) async throws -> [String: Any] {
-        var deadline = PhoneWaitDeadline(20)
-        var state = try await home("secrets-bring-state", method: "GET")
-        while (state[which] as? [String: Any])?["state"] as? String == "waiting", !deadline.expired() {
-            try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
-            state = try await home("secrets-bring-state", method: "GET")
-        }
-        return state
     }
 }

@@ -90,9 +90,10 @@ class CardsSecretBringJourney : SecretsJourney() {
     }
 
     /**
-     * The computer's bring state once the bring named [which] has left "waiting", or as it stands after [timeout]. A
-     * choice leaves the phone at the tap while its answer still travels to the computer, so the card leaving the phone
-     * says nothing yet about the bring; the caller's assertion on the returned state names a bring that never ended.
+     * The computer's bring state once the bring named [which] has left "waiting", or as it stands after [timeout]. The
+     * card going from the screen does not show that the computer has recorded the choice: Don't bring leaves at the tap,
+     * and the wait for a bring card's title can pass while the computer is still keeping what Bring into Secrets sent.
+     * The caller's assertion on the returned state names a bring that never ended.
      */
     private fun bringEnded(which: String, timeout: Long = 20_000): JSONObject {
         val deadline = SystemClock.uptimeMillis() + timeout
