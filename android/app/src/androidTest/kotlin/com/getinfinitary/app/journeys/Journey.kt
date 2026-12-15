@@ -191,6 +191,13 @@ abstract class Journey {
     /** The resource of a tab's button: the strip's, or on a wide screen the sidebar picker's. */
     protected fun tabRes(name: String): String = if (isWide()) "sidebar-tab-$name" else "tab-$name"
 
+    /**
+     * Of the card pages the row draws, the one the stage shows: the widest on screen, by `width`. A neighbour peeks in as
+     * a sliver of 16 pixels at the row's edge, and a wide window's row is narrower than half its screen, so no fraction of
+     * the screen's width tells them apart.
+     */
+    protected fun <T> shownOf(pages: Iterable<T>, width: (T) -> Int): T? = pages.filter { width(it) > MIN_PAGE_PX }.maxByOrNull(width)
+
     /** The card whose title is on the stage, reached through the pager's chevrons the way a person pages. */
     protected fun showCard(title: String) {
         repeat(MOST_CARDS) {
@@ -305,6 +312,8 @@ abstract class Journey {
         const val OUT_OF_REACH_MS = 35_000L
         const val LAUNCH_MS = 20_000L
         private const val MOST_CARDS = 12
+        /** Narrower than any card page the stage shows, on the smallest emulator turned upright, and wider than a neighbour's sliver. */
+        private const val MIN_PAGE_PX = 200
         /** The longest a turn of the row is waited for; on a busy emulator a turn takes about a second. */
         private const val TURN_MS = 5_000L
         private const val CONTROL_BUDGET_MS = 60_000

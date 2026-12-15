@@ -48,8 +48,8 @@ abstract class KeyboardJourney : CardBodyJourney() {
     protected class Part(val tag: String, val whole: Rect, val shown: Rect, val focused: Boolean, val text: String?, val card: String?, val scroll: Float?)
 
     /**
-     * One reading of the screen. `card` is the shown card's id, the page nearest the row's middle; `keyTop` the keyboard's
-     * drawn top, null while it is down; `barFoot` the floating bar's foot; `lines` the words drawn in the shown card.
+     * One reading of the screen. `card` is the shown card's id (`shownOf`); `keyTop` the keyboard's drawn top, null while it
+     * is down; `barFoot` the floating bar's foot; `lines` the words drawn in the shown card.
      */
     protected class Look(val window: Rect, val keyTop: Int?, val barFoot: Int, val card: String?, val parts: List<Part>, val lines: List<String>) {
         /** The part with this tag in the shown card, or outside every card. */
@@ -121,8 +121,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
             }
             roots.forEach { visit(it.semanticsOwner.unmergedRootSemanticsNode, null) }
             val pages = parts.filter { part -> part.tag.startsWith("card-") && parts.any { it.card == part.tag.removePrefix("card-") } }
-            val shownCard = pages.filter { it.shown.width() > window.width() / 2 }
-                .minByOrNull { abs(it.whole.centerX() - window.centerX()) }?.tag?.removePrefix("card-")
+            val shownCard = shownOf(pages) { it.shown.width() }?.tag?.removePrefix("card-")
             // The bar floats over the content, TOP_BAR (56 dp) tall around its 48 dp buttons.
             val barFoot = parts.firstOrNull { it.tag == "settings-button" }?.whole?.let { it.centerY() + (28 * density).roundToInt() } ?: window.top
             reading = Look(window, keyTop, barFoot, shownCard, parts, shownCard?.let { lines[it] }.orEmpty())
@@ -243,14 +242,21 @@ abstract class KeyboardJourney : CardBodyJourney() {
     /**
      * Turns the phone and waits until the window has turned with it and holds still. The window made again draws its bar,
      * except on its side with the keyboard up, where the bar steps aside for the field.
+     *
+     * The window made again holds the shown card's body at a 48 dp place until its page reports its height, which can
+     * take seconds while everything else holds still; the reply under the body then moves down by the difference, so a
+     * press read before that lands where the reply was. A body drawn taller than that place before the turn is waited
+     * for until it is again; one drawn at that place gives no sign of drawing again and is not waited for.
      */
     protected fun turn(onItsSide: Boolean) {
         // A tablet's natural pose is the wide one, so turned on its side it is the taller window; read it before turning.
         val wideWhenSide = !naturalIsWide
+        val bodyDrawn = (look()?.part("card-body")?.whole?.height() ?: 0) > dp(BODY_PLACE_DP)
         if (onItsSide) device.setOrientationLeft() else device.setOrientationNatural()
         waitForLook(if (onItsSide) "the window turned on its side" else "the window turned upright") {
             (it.window.width() > it.window.height()) == (onItsSide == wideWhenSide) && (it.part("settings-button") != null || it.keyTop != null)
         }
+        if (bodyDrawn) waitForLook("the shown card's body drew again after the turn") { (it.part("card-body")?.whole?.height() ?: 0) > dp(BODY_PLACE_DP) }
         steadyLook { listOf(it.window, it.keyTop, it.scroller, it.part("card-reply")?.whole) }
         device.waitForIdle()
     }
@@ -431,5 +437,10 @@ abstract class KeyboardJourney : CardBodyJourney() {
             SystemClock.sleep(100)
         }
         return null
+    }
+
+    private companion object {
+        /** The height Home gives a card's body until its page reports its own; a turn makes the window, and the body, again. */
+        const val BODY_PLACE_DP = 48
     }
 }
