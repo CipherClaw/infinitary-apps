@@ -49,11 +49,17 @@ data class PhonePushHeld(
     val letterAt: Long? = null,
 )
 
-/** What one sealed card push says once opened (`phonePushCardSchema`). */
-data class PhonePushCard(val kind: String, val cardId: String, val title: String, val body: String, val push: String?)
+/**
+ * What one sealed card push says once opened (`phonePushCardSchema`); `glance` is what the home screen widget shows of its
+ * computer as it went, absent from an older computer's push.
+ */
+data class PhonePushCard(
+    val kind: String, val cardId: String, val title: String, val body: String, val push: String?,
+    val glance: PhoneGlance.Pushed? = null,
+)
 
 /** What one sealed withdrawal says once opened (`phonePushWithdrawalSchema`): each card with the pushes of it that go. */
-data class PhonePushWithdrawal(val cards: List<Card>) {
+data class PhonePushWithdrawal(val cards: List<Card>, val glance: PhoneGlance.Pushed? = null) {
     data class Card(val cardId: String, val pushes: List<String>)
 
     /** Whether it names this push of this card. A notification that names no push is never withdrawn. */
@@ -82,6 +88,8 @@ data class PhonePushNotice(
     val computer: String,
     /** The computer's name, shown while the phone keeps more than one. */
     val subtitle: String?,
+    /** The widget's facts of that computer as the push went, for the push slot; null when the push carries none. */
+    val glance: PhoneGlance? = null,
 )
 
 /** What an FCM data message from the relay carries, once opened with the kept keys. */
@@ -89,7 +97,7 @@ sealed interface PhonePushArrival {
     /** The relay's grant for this phone's token. */
     data class Grant(val grant: String) : PhonePushArrival
     data class Card(val notice: PhonePushNotice) : PhonePushArrival
-    data class Withdraw(val withdrawal: PhonePushWithdrawal, val computer: String) : PhonePushArrival
+    data class Withdraw(val withdrawal: PhonePushWithdrawal, val computer: String, val glance: PhoneGlance? = null) : PhonePushArrival
     /** Sealed text no kept key opens: from a computer this phone forgot, or one it never joined. */
     data object Unopened : PhonePushArrival
     /** Nothing this build reads. */
@@ -139,7 +147,10 @@ object PhonePushSeal {
         val kind = value["kind"].text
         val cardId = value["cardId"].text
         if (value["v"].whole != 1 || kind !in setOf("card", "reply") || cardId.isNullOrEmpty()) return null
-        return PhonePushCard(kind!!, cardId, value["title"].text ?: return null, value["body"].text ?: return null, value["push"].text)
+        return PhonePushCard(
+            kind!!, cardId, value["title"].text ?: return null, value["body"].text ?: return null, value["push"].text,
+            PhoneGlance.Pushed.read(value["glance"]),
+        )
     }
 
     /** One sealed withdrawal opened with `key`, or null for anything else. */
@@ -150,7 +161,7 @@ object PhonePushSeal {
             val id = card["cardId"].text ?: return@mapNotNull null
             PhonePushWithdrawal.Card(id, card["pushes"].list.mapNotNull { it.text })
         }
-        return PhonePushWithdrawal(cards)
+        return PhonePushWithdrawal(cards, PhoneGlance.Pushed.read(value["glance"]))
     }
 
     private fun openJson(sealed: String, key: String): JsonObject? =
@@ -166,12 +177,13 @@ object PhonePushSeal {
         val sealed = data["sealed"] ?: return PhonePushArrival.Unknown
         val several = computers.size > 1
         for (computer in computers) {
+            val named = PhoneGlance.Computer(computer.pin, computer.name)
             openCard(sealed, computer.key)?.let { card ->
                 return PhonePushArrival.Card(
-                    PhonePushNotice(card.title, card.body, card.cardId, card.push, computer.pin, computer.name.takeIf { several }),
+                    PhonePushNotice(card.title, card.body, card.cardId, card.push, computer.pin, computer.name.takeIf { several }, card.glance?.record(named)),
                 )
             }
-            openWithdrawal(sealed, computer.key)?.let { return PhonePushArrival.Withdraw(it, computer.pin) }
+            openWithdrawal(sealed, computer.key)?.let { return PhonePushArrival.Withdraw(it, computer.pin, it.glance?.record(named)) }
         }
         return PhonePushArrival.Unopened
     }
