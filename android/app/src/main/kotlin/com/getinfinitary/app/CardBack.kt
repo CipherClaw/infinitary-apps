@@ -47,6 +47,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -153,9 +154,14 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
 /**
  * INF-1919, the card's back: Card turns it over again, then the thread's count and the face's own minus, the card's title in
  * one muted line, the thread, and the same field and choices at its foot ([foot]). When the room left between the head and
- * the foot is shorter than [threadFloor], as on a small phone under its last turn or with the keyboard up, the foot, with
- * the field, stays in view and the head goes above the card's top edge, as INF-2568 keeps it on the iPhone; here the back
- * then scrolls as a whole, so the head comes back down.
+ * the foot is shorter than [threadFloor], as on a small phone under its last turn, the foot, with the field, stays in view
+ * and the head goes above the card's top edge, as INF-2568 keeps it on the iPhone; here the back then scrolls as a whole, so
+ * the head comes back down.
+ *
+ * While the back's own reply holds the keyboard ([typing]), the head instead stays at the back's top, as the face's bar
+ * does, and the thread and foot scroll under it: INF-3106 direction B puts the keyboard down at a tap on the head, as the
+ * iPhone's thread head does, and a head above the edge could take no tap. Like the face's bar, it stays only while the back
+ * holds it and as much again, so the field keeps its room.
  */
 @Composable
 internal fun CardBack(
@@ -165,6 +171,7 @@ internal fun CardBack(
     working: Boolean,
     updated: Boolean,
     asideEnabled: Boolean,
+    typing: Boolean,
     onReturn: () -> Unit,
     onAside: () -> Unit,
     onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?,
@@ -176,65 +183,81 @@ internal fun CardBack(
     val floor = with(LocalDensity.current) { threadFloor.roundToPx() }
     // Read from its end, so the foot stays in view however the room or the content changes.
     val whole = rememberScrollState()
-    BoxWithConstraints(
+    val keyboardNow = rememberKeyboardUp()
+    val keyboardDown = rememberKeyboardDown()
+    // The back's height never depends on where the head sits, so the two cannot trade places.
+    var backHeight by remember { mutableIntStateOf(0) }
+    var headHeight by remember { mutableIntStateOf(0) }
+    val headStays = typing && headHeight > 0 && backHeight >= headHeight * 2
+    val head: @Composable () -> Unit = {
+        // A tap on the head puts the keyboard down, as on the face's bar; Card and the minus keep their own taps.
+        Column(Modifier.fillMaxWidth().onSizeChanged { headHeight = it.height }.tapPutsKeyboardDown(keyboardNow, keyboardDown)) {
+            Box(Modifier.fillMaxWidth().height(PhoneTheme.cardEdgeHeight(dark)).background(PhoneTheme.cardEdge(dark)))
+            Row(Modifier.fillMaxWidth().padding(start = PhoneTheme.space2, end = PhoneTheme.space2, top = PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
+                        .clickable(role = Role.Button, onClick = onReturn)
+                        .semantics { if (updated) stateDescription = PhoneCardWords.threadCardUpdated }
+                        .padding(horizontal = PhoneTheme.space2).testTag("thread-return"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // The latest line's own mark: a dot on the chevron, here for a revision behind the thread.
+                    Box {
+                        Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
+                        if (updated) Box(Modifier.align(Alignment.TopEnd).offset(3.dp, (-3).dp).size(6.dp).background(palette.accent, CircleShape))
+                    }
+                    Text(PhoneCardWords.threadCard, style = PhoneFonts.callout, color = palette.secondary)
+                }
+                Spacer(Modifier.weight(1f))
+                Text(PhoneCardWords.threadCount(messages.size).uppercase(), style = PhoneFonts.micro, color = palette.muted,
+                    modifier = Modifier.testTag("thread-count"))
+                // A tap the back's scroll or the row took still puts the card aside, as on the face (`tapThroughScroll`).
+                IconButton(onClick = onAside, enabled = asideEnabled, modifier = Modifier.size(48.dp)
+                    .tapThroughScroll(enabled = asideEnabled, onTap = onAside).testTag("card-aside")
+                    .semantics { contentDescription = PhoneMessages.`phoneRecordCardAside`() }) {
+                    Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
+                }
+            }
+            Text(title, style = PhoneFonts.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2).testTag("thread-title"))
+        }
+    }
+    Column(
         modifier
             // A press on the back never reaches the face turned away under it.
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+            // A flick or pull down anywhere on the back puts the keyboard down, as on the face (INF-3106 direction B).
+            .dragPutsKeyboardDown(keyboardNow, keyboardDown)
+            .onSizeChanged { backHeight = it.height }
             .testTag("card-back"),
     ) {
-        val room = if (constraints.hasBoundedHeight) constraints.maxHeight else 0
-        Layout(
-            modifier = Modifier.fillMaxWidth().verticalScroll(whole, reverseScrolling = true),
-            content = {
-                Column(Modifier.fillMaxWidth()) {
-                    Box(Modifier.fillMaxWidth().height(PhoneTheme.cardEdgeHeight(dark)).background(PhoneTheme.cardEdge(dark)))
-                    Row(Modifier.fillMaxWidth().padding(start = PhoneTheme.space2, end = PhoneTheme.space2, top = PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-                        Row(
-                            Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(PhoneTheme.controlRadius))
-                                .clickable(role = Role.Button, onClick = onReturn)
-                                .semantics { if (updated) stateDescription = PhoneCardWords.threadCardUpdated }
-                                .padding(horizontal = PhoneTheme.space2).testTag("thread-return"),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            // The latest line's own mark: a dot on the chevron, here for a revision behind the thread.
-                            Box {
-                                Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
-                                if (updated) Box(Modifier.align(Alignment.TopEnd).offset(3.dp, (-3).dp).size(6.dp).background(palette.accent, CircleShape))
-                            }
-                            Text(PhoneCardWords.threadCard, style = PhoneFonts.callout, color = palette.secondary)
-                        }
-                        Spacer(Modifier.weight(1f))
-                        Text(PhoneCardWords.threadCount(messages.size).uppercase(), style = PhoneFonts.micro, color = palette.muted,
-                            modifier = Modifier.testTag("thread-count"))
-                        // A tap the back's scroll or the row took still puts the card aside, as on the face (`tapThroughScroll`).
-                        IconButton(onClick = onAside, enabled = asideEnabled, modifier = Modifier.size(48.dp)
-                            .tapThroughScroll(enabled = asideEnabled, onTap = onAside).testTag("card-aside")
-                            .semantics { contentDescription = PhoneMessages.`phoneRecordCardAside`() }) {
-                            Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-                        }
-                    }
-                    Text(title, style = PhoneFonts.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2).testTag("thread-title"))
+        if (headStays) head()
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val room = if (constraints.hasBoundedHeight) constraints.maxHeight else 0
+            Layout(
+                modifier = Modifier.fillMaxWidth().verticalScroll(whole, reverseScrolling = true),
+                content = {
+                    if (headStays) Box(Modifier) else head()
+                    ThreadScroller(session, messages, working, onNote)
+                    Column(
+                        Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
+                            .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
+                        verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
+                    ) { foot() }
+                },
+            ) { (top, thread, footer), limits ->
+                val loose = limits.copy(minHeight = 0, maxHeight = Constraints.Infinity)
+                val footPlaced = footer.measure(loose)
+                val headPlaced = top.measure(loose)
+                val between = room - headPlaced.height - footPlaced.height
+                // Short of the floor the head yields wholly, never a cut sliver of it, and the thread takes its place.
+                val height = if (between >= floor) between else maxOf(room - footPlaced.height, floor)
+                val threadPlaced = thread.measure(limits.copy(minHeight = height, maxHeight = height))
+                layout(limits.maxWidth, headPlaced.height + height + footPlaced.height) {
+                    headPlaced.place(0, 0)
+                    threadPlaced.place(0, headPlaced.height)
+                    footPlaced.place(0, headPlaced.height + height)
                 }
-                ThreadScroller(session, messages, working, onNote)
-                Column(
-                    Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
-                        .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
-                    verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
-                ) { foot() }
-            },
-        ) { (head, thread, footer), limits ->
-            val loose = limits.copy(minHeight = 0, maxHeight = Constraints.Infinity)
-            val footPlaced = footer.measure(loose)
-            val headPlaced = head.measure(loose)
-            val between = room - headPlaced.height - footPlaced.height
-            // Short of the floor the head yields wholly, never a cut sliver of it, and the thread takes its place.
-            val height = if (between >= floor) between else maxOf(room - footPlaced.height, floor)
-            val threadPlaced = thread.measure(limits.copy(minHeight = height, maxHeight = height))
-            layout(limits.maxWidth, headPlaced.height + height + footPlaced.height) {
-                headPlaced.place(0, 0)
-                threadPlaced.place(0, headPlaced.height)
-                footPlaced.place(0, headPlaced.height + height)
             }
         }
     }

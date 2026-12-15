@@ -686,12 +686,14 @@ private fun CardPage(
     val configuration = LocalConfiguration.current
     val onItsSide = configuration.screenHeightDp < PhoneLayout.REGULAR_HEIGHT && configuration.screenWidthDp > configuration.screenHeightDp
     var replyFocused by remember { mutableStateOf(false) }
+    var backReplyFocused by remember { mutableStateOf(false) }
     // The text box in the body that holds the page's focus, in the body's own dp from its top left, while the body holds
     // the window's focus.
     var bodyBox by remember { mutableStateOf<RectF?>(null) }
     val bodyFocused: (RectF?) -> Unit = { bodyBox = it }
-    // INF-3746: the note editor's comment counts too, so the pager and the message box step aside for it.
-    val typingHere = shown && (replyFocused || bodyBox != null || (notes.pick != null && notes.typing))
+    // INF-3746: the note editor's comment counts too, so the pager and the message box step aside for it, and so does the
+    // back's reply, as the iPhone's reply on either side does (INF-3468).
+    val typingHere = shown && (replyFocused || backReplyFocused || bodyBox != null || (notes.pick != null && notes.typing))
     if (typing != null) DisposableEffect(typingHere) {
         if (typingHere) typing.card = card.id
         onDispose { if (typing.card == card.id) typing.card = null }
@@ -1240,6 +1242,7 @@ private fun CardPage(
         }
         if (showsBack || angle > 0f) CardBack(
             session, card.title, messages, working, updated, asideEnabled = refusal == null || card.isPast,
+            typing = shown && backReplyFocused && keyboardUp,
             onReturn = { turnOver(false) }, onAside = ::putAside,
             onNote = if (CardBody.supported) revealNote else null,
             modifier = Modifier.fillMaxSize().zIndex(if (faceUp) 0f else 1f)
@@ -1253,11 +1256,11 @@ private fun CardPage(
                     modifier = Modifier.padding(horizontal = PhoneTheme.space4).testTag("card-error"))
             }
             if (!card.isPast) {
-                Field(face = false, focus = backReply, onFocus = { focused.back.field = it }, onPlaced = {}, room = Dp.Infinity)
+                Field(face = false, focus = backReply, onFocus = { focused.back.field = it; backReplyFocused = it }, onPlaced = {}, room = Dp.Infinity)
                 if (focusTo == true) LaunchedEffect(Unit) { backReply.requestFocus(); focusTo = null }
             }
             // The back leaves whole once the face has turned in, its own focus listener with it.
-            DisposableEffect(Unit) { onDispose { focused.back.any = false } }
+            DisposableEffect(Unit) { onDispose { focused.back.any = false; backReplyFocused = false } }
             Choices(back = true)
         }
     }

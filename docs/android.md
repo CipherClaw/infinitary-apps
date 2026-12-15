@@ -169,11 +169,12 @@ Each line of the thread names who wrote it in their color and the time it came, 
 A card its author ended carries the computer's own line saying so among its thread's lines by when it ended (`PhoneCard.messages`), so a line written after it reads under it.
 A live ask to keep a secret has a back from the start: its face holds no plain field beside the masked ones, and Chat leads its choices and turns it to its back with the caret in the back's field, as Chat opens the Mac's thread.
 A caret in the reply field of the side turning away goes on to the other side's field, and so does a hardware keyboard's focus anywhere on that side; a touch turn with nothing focused leaves the keyboard down.
-When the room between the back's head and foot is shorter than a floor of a few lines, as on a small phone under its last turn or with the keyboard up, the head goes above the card's top edge as on the iPhone, the thread takes its place, and the back scrolls as a whole to bring the head down.
+When the room between the back's head and foot is shorter than a floor of a few lines, as on a small phone under its last turn, the head goes above the card's top edge as on the iPhone, the thread takes its place, and the back scrolls as a whole to bring the head down.
+While the back's own reply holds the keyboard, the head instead stays at the back's top, as the face's bar does, and the thread and foot scroll under it, so a tap on it can put the keyboard down; like the bar, it scrolls with them once the back shows less than twice its height.
 A reply sent from either side turns the card to its back with the keyboard down.
 The back's thread keeps the reader's place by the rule of `docs/card-threads.md`, "Keeping your place" (`ThreadPlace`): it opens at its foot and follows there, new lines taller than the view open at their first line, the reader's own reply goes to the foot, and once the reader scrolls up nothing else moves it, while the jump down over its foot counts the lines that came below.
 Lines that come while the reader's own scroll is under way, a finger still dragging the thread up from its foot included, are counted too and the view stays under the finger; the scroll ends once the finger is up and the view has come to rest, in either order.
-While the reply on a card's face or a text box in its body holds the on-screen keyboard, the pager and the message box step aside, the box keeping its draft and photos, and the card grows down to the keyboard; they come back as the keyboard closes.
+While the reply on a card's face or its back, or a text box in its body, holds the on-screen keyboard, the pager and the message box step aside, the box keeping its draft and photos, and the card grows down to the keyboard; they come back as the keyboard closes.
 The card's scroller keeps the field wholly in view with 16 dp under it wherever its shown height holds both (`PhoneTyping.rest`), and a person's own scroll while typing stays where they put it; the reply sits above the card's choices, so it always has room to rest by that margin.
 A reply holding the keyboard grows no taller than the card shows, scrolling its own lines past that.
 While a field types in a card that runs past its scroller, the card runs 16 dp further at its end, so a field at the foot can rest with that margin too.
@@ -181,7 +182,7 @@ The body's focused text box comes from a script WebView starts in every frame of
 On a phone on its side the keyboard leaves Home about two lines, so while it is up there the status bar, the bar, the reach line and the focus row step aside too, as an iPhone on its side shows no status bar, the pager steps aside, the card drops the 8 dp above and under it, and the message box drops its update controls and grows to two lines at most; a swipe from the screen's edge shows the status bar for a moment.
 Turning the phone makes the window again, and a reply that held the keyboard as it turned takes it back in the new window.
 While a card's reply or the message box holds the software keyboard, a keyboard-down button sits inside the field just before send, on send's center line, as the iPhone's does (`PhoneHideKeyboard.swift`, INF-3106).
-That button, a flick or pull down anywhere on the card, a tap on the card's head and Back each put the keyboard down and keep the typed words; only a finger's drag counts, never the card following the caret, and a press held for text selection or a sideways swipe to the next card is no pull (`KeyboardDown.kt`).
+That button, a flick or pull down anywhere on the card's face or back, a tap on the head of either side and Back each put the keyboard down and keep the typed words; only a finger's drag counts, never the card following the caret, and a press held for text selection or a sideways swipe to the next card is no pull (`KeyboardDown.kt`).
 The focus then returns to the workspace, so its keys keep working.
 A card that takes replies, from a computer that takes notes (`card-annotations`), takes notes on its body as the iPhone does (`CardNotes.kt`): Point at sits inside the face's field before Add photos and steps aside while the field types, and the back's field, whose body has turned away, has none, and words selected in the body offer Annotate right after Copy in their menu.
 The field's hint keeps one line, so the empty field keeps one height however much room its controls leave.
@@ -600,7 +601,6 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
 | `rest` | `testCharacterAndPastChoices` | Phase 1 |
 
-`KeyboardWaysOutJourney` is back without two of its iPhone part's steps: a pull down from the thread's head and a tap on that head, which close the keyboard, owned by INF-13588.
 `TalkComposeJourney` is back without one of its iPhone part's steps: a Conversation tile opening an answered card, owned by INF-13581.
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests in Phase 3, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone.

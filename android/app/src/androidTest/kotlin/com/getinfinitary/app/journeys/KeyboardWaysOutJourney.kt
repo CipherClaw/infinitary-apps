@@ -11,8 +11,7 @@ import kotlin.math.abs
  * The `keyboard-ways-out` part (scripts/android-test-plan.ts), what the iPhone's `testKeyboardWaysOut` checks for INF-3106,
  * the report: "replying to a card/thread, the keyboard could not be closed", and the captain's Approve and build of
  * direction B: a keyboard-down button inside the field beside the send arrow, a pull down anywhere on the card, its head
- * included, and a tap on the card's head. The card's back has neither the pull down nor the tap on its head yet; the
- * task docs/android.md's ledger names builds them and adds their steps here.
+ * included, and a tap on the card's head, on its face and on its back.
  *
  * Data: the first mate card with two choices and a two-message thread (`flip-card`), with the first mate's reading note
  * beside it. Completion: while the keyboard is up for the card's reply, on its face and its thread, or for the message
@@ -41,19 +40,30 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         wayOut("face, the keyboard-down button", "card-reply", "Hold the four builds") { pressHide() }
         if (!waitForGone(By.res("hide-keyboard"), 5_000)) failed("KEYBOARD BUTTON the keyboard-down button stays with the keyboard down")
         focus("card-reply")
-        wayOut("face, a pull down from the head", "card-reply", "Hold the four builds", onHead = true) { at ->
+        wayOut("face, a pull down from the head", "card-reply", "Hold the four builds", heads = HEAD) { at ->
             drag(at.first, at.second, at.first, at.second + dp(160), millis = 400, holdMillis = 100, pressMillis = 100)
         }
         focus("card-reply")
-        wayOut("face, a tap on the head", "card-reply", "Hold the four builds", onHead = true) { at -> device.click(at.first, at.second) }
+        wayOut("face, a tap on the head", "card-reply", "Hold the four builds", heads = HEAD) { at -> device.click(at.first, at.second) }
 
         revealForProbe("thread-cue")
         press("thread-cue")
         waitForLook("the card's back with its thread") { it.part("card-thread")?.shown?.isEmpty == false && it.part("thread-cue") == null }
         focus("card-reply")
         hideButtonBesideSend("thread", "card-send")
+        // INF-3468, the captain: "hide pager and everything below the card"; the back's reply steps them aside as the
+        // face's does, which leaves its head room to stay at its top.
+        if (waitForLookOrNull { it.part("message-box") == null && it.part("card-pager") == null } == null) {
+            failed("KEYBOARD ASIDE thread: the pager or the message box stayed in view while the back's reply typed")
+        }
         picture("3-thread-reply")
         wayOut("thread, the keyboard-down button", "card-reply", "Hold the four builds") { pressHide() }
+        focus("card-reply")
+        wayOut("thread, a pull down from the head", "card-reply", "Hold the four builds", heads = BACK_HEAD) { at ->
+            drag(at.first, at.second, at.first, at.second + dp(160), millis = 400, holdMillis = 100, pressMillis = 100)
+        }
+        focus("card-reply")
+        wayOut("thread, a tap on the head", "card-reply", "Hold the four builds", heads = BACK_HEAD) { at -> device.click(at.first, at.second) }
         headDown()
         press("thread-return")
         waitForLook("the card's face with its thread's latest line, back from the thread") { it.part("thread-cue") != null && it.part("card-back") == null }
@@ -88,18 +98,22 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
 
     /**
      * Takes one way out while the keyboard is up and records whether it closed the keyboard, kept the words and brought the
-     * pager and the message box back. A way out `onHead` gets the point a thumb presses on the card's head: the part of
-     * the head still showing, near its foot, as the iPhone's `shownPart(of:)` presses.
+     * pager and the message box back. A way out given the `heads` it presses gets the point a thumb presses on that head:
+     * the first of them still showing, near its foot, as the iPhone's `shownPart(of:)` presses.
      */
-    private fun wayOut(situation: String, tag: String, keeps: String, onHead: Boolean = false, close: (Pair<Int, Int>) -> Unit) {
+    private fun wayOut(
+        situation: String, tag: String, keeps: String, heads: List<String>? = null,
+        close: (Pair<Int, Int>) -> Unit,
+    ) {
+        val tags = heads.orEmpty()
         // After the tap the keyboard rises and the card scrolls its field into view, moving the head: the way out acts on a
         // look that held still with the keyboard-down button showing, as a thumb presses what it sees.
         val (settled, steady) = steadyLook { look ->
-            if (look.keyTop == null || look.part("hide-keyboard")?.shown?.isEmpty != false) null else look.keyTop to head(look)
+            if (look.keyTop == null || look.part("hide-keyboard")?.shown?.isEmpty != false) null else look.keyTop to head(look, tags)
         }
         val look = settled?.takeIf { steady } ?: throw AssertionError("$situation: the keyboard never held still before the way out\n${dump()}")
-        val head = head(look)
-        if (onHead && head == null) {
+        val head = head(look, tags)
+        if (heads != null && head == null) {
             failed("KEYBOARD WAY OUT $situation: no part of the card's head showed to press")
             dismissKeyboard()
             return
@@ -119,11 +133,12 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
     }
 
     /**
-     * The card's head as it shows below the screen's bar: the card's own bar, which stays over the scrolled card on an
-     * upright phone, or its title where the bar scrolls with the card because the keyboard left it too little room.
+     * The card's head as it shows below the screen's bar: on the face, the card's own bar, which stays over the scrolled
+     * card on an upright phone, or its title where the bar scrolls with the card because the keyboard left it too little
+     * room; on the back, its head's parts that take no tap of their own.
      */
-    private fun head(look: Look): Rect? =
-        HEAD.firstNotNullOfOrNull { tag -> look.part(tag)?.shown?.takeIf { !it.isEmpty && it.bottom > look.barFoot } }
+    private fun head(look: Look, tags: List<String>): Rect? =
+        tags.firstNotNullOfOrNull { tag -> look.part(tag)?.shown?.takeIf { !it.isEmpty && it.bottom > look.barFoot } }
 
     /**
      * Brings the back's head, Card, the count and the minus over the card's title, into view. On a small phone under its
@@ -143,5 +158,11 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
     private companion object {
         /** The card bar's kind and task key, then the title under it (CardBar.kt, HomeScreen.kt). */
         val HEAD = listOf("card-kind", "card-task-key", "card-title")
+
+        /**
+         * The back's title, then the thread's count, as the iPhone presses its `thread-title`; Card and the minus beside
+         * them take taps of their own (CardBack.kt).
+         */
+        val BACK_HEAD = listOf("thread-title", "thread-count")
     }
 }
