@@ -132,7 +132,7 @@ Not now, an unanswered offer, or rewording a waiting reply after `skip`, `welcom
 
 The first step of each round is an ordinary read-only crewmate with a shell titled "Outside intake list" (`internal_step` true, "The rule").
 It decides which items the round owes a look from GitHub's metadata alone, numbers, times, logins, author associations, labels and comment counts, and never reads an item's words.
-It reads only through `infinitary-forge-axi read` in its shell, each read naming its `fields` and saved straight to a file in its temporary folder (`> FILE`), and never prints a saved file; `scripts/intake/owed-items.mjs` reads the files and prints only item numbers and counts.
+It reads GitHub only through `infinitary-forge-axi read` in its shell, each read naming its `fields` and saved straight to a file in its temporary folder (`> FILE`), and never prints a saved file; `scripts/intake/owed-items.mjs` reads the files and prints only item numbers and counts.
 It saves these, each read writing its page's path on this project's own `/repos` path, never the next-page path GitHub gives, which names the repository by its number:
 
 | File | Read | Fields |
@@ -148,8 +148,11 @@ SINCE is the brief's "Previous round started:" time; on "none today", the day's 
 `check-file-flag.yml` runs once on each push to a pull request, so its runs date each version.
 `owed-items.mjs logins --dir DIR` names each login whose author association could hold write access and whose permission is not yet saved, and `batches` refuses while any is missing, so whether an account can write is always GitHub's collaborator permission ("What a round lists").
 
-It then reads the open "Outside intake drafts to send" and "Outside intake asks" follow-ups, "Outside intake picks" task and "Send outside intake drafts" task with `tasks`, and takes from each goal's first line, `Items:` and their numbers, the items already in flight, which this round leaves alone.
-It runs `node scripts/intake/owed-items.mjs batches --dir DIR --since "PREVIOUS ROUND STARTED" --in-flight NUMBERS`, which applies "What a round lists" and prints the owed items in batches of at most 20, items with no crew reply first, oldest filed first, then the rest, with how many it left out and why.
+It then saves the task record's answers that name the items already in flight, which this round leaves alone.
+They are the live tasks titled exactly "Outside intake drafts to send" or "Outside intake asks", the drafts and asks follow-ups, whose goal's first line, `Items:`, gives their numbers, and "Outside intake picks" or "Send outside intake drafts", whose goal names by key the follow-ups it took; those follow-ups' `Items:` lines stay in flight while that task is live, though the follow-ups closed.
+`node scripts/intake/owed-items.mjs in-flight --dir DIR` prints each `infinitary-task-axi tasks` read still to save, with its file: each title's list with `--status live`, since an idle task is live but not `open`, the next pages a list names, and each of those tasks' goals.
+The list step saves each read straight to its file, as it saves GitHub's, and runs `in-flight` again until it prints how many items are in flight; a live task it names as holding no `Items:` line the list step reads itself, and passes the item numbers that goal names with `--in-flight`.
+It runs `node scripts/intake/owed-items.mjs batches --dir DIR --since "PREVIOUS ROUND STARTED"`, with `--in-flight NUMBERS` for any it read by hand, which refuses while a task record read is missing, leaves out the items in flight, applies "What a round lists" and prints the owed items in batches of at most 20, items with no crew reply first, oldest filed first, then the rest, with how many it left out and why.
 It also runs `node scripts/intake/rule-text.mjs --check --saved "SAVED RULE"` with the brief's "Saved rule:" line, and when it answers a mismatch its report says that the saved rule differs from main's.
 Its report gives the batches by their numbers alone, each on one line, the counts the script printed and the reads it used; a refusing script or a failed read is named in its report, and it reports no batch rather than a guess.
 

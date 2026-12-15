@@ -246,6 +246,19 @@ async function runCommand(
   };
 }
 
+/**
+ * One bridged task command, run as the stand-in runs it, for a seat whose own shell also runs
+ * other programs (the intake list seat's, scripts/evals/intakeScripts.ts): what it printed and
+ * its exit code.
+ */
+export async function runTaskCommand(
+  grant: AppToolGrant & { appTools: readonly BoundTool[] },
+  words: string[],
+): Promise<{ stdout: string; exitCode: number }> {
+  const ran = await runCommand(grant, words);
+  return { stdout: ran.stdout, exitCode: ran.shell.exitCode };
+}
+
 function answer(text: string, shell: ShellCall, reached: ReachedTool[]): ToolOutput {
   return {
     text: shell.exitCode === 0 ? text : `${text}\nCommand exited with code ${shell.exitCode}`,
