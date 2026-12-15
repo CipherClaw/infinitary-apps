@@ -7,10 +7,9 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { join, relative } from "node:path";
 import { HOME_ARRIVE_ORDER } from "@shared/homeMove";
 import { describe, expect, it, vi } from "vitest";
-import { z } from "zod";
 import { listensEverywhere, VERSION } from "../../../tests/helpers/homeMoveHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
@@ -23,12 +22,13 @@ import {
   world,
   writeJson,
 } from "../../../tests/helpers/workTakeoverWorld";
-import { IncomingHomeMove } from "./arriving";
+import { HAND_OVER_STEPS_FILE, IncomingHomeMove } from "./arriving";
 import { handOverWork, madeSinceOf } from "./handOver";
 import {
   HandOverJournal,
+  type HandOverSave,
   type HandOverStep,
-  handOverStepSchema,
+  HandOverStepLog,
   undoHandOver,
 } from "./handOverJournal";
 import { handOverAccounts, handOverForges, REGISTRY_FILE } from "./handOverSignIns";
@@ -40,7 +40,7 @@ import { RECORD_ROOTS, removePlaced, restoreAside, setAsideRecord } from "./reco
  *
  * 1. Undo: a hand-over cut short at any step, or finished and then refused
  *    because the first mate did not start, is taken back by the arrive's own
- *    undo from its journal alone, as a restart reads it from `arriving.json`,
+ *    undo from its journal alone, as a restart reads it from its step log,
  *    leaving every file of the work service and the first mate's data folder
  *    as it was before the arrive.
  * 2. No sign-in lost or doubled: after a hand-over each login appears once
@@ -112,13 +112,19 @@ describe("a hand-over taken back", () => {
     async (way) => {
       const at = await world(way.world);
       const before = listing(at.root);
-      const journalFile = join(scratchDir("infinitary-work-takeover-journal-"), "arriving.json");
-      const save = (steps: readonly unknown[]) => writeFileSync(journalFile, JSON.stringify(steps));
+      const journalFile = join(
+        scratchDir("infinitary-work-takeover-journal-"),
+        HAND_OVER_STEPS_FILE,
+      );
+      /** A step log of its own for each hand-over, as the arrive starts one. */
+      const save = () => {
+        rmSync(journalFile, { force: true });
+        return new HandOverStepLog(journalFile);
+      };
       /** The arrive's undo from what a restart reads, in `IncomingHomeMove.undo`'s order. */
       const undoFromFile = () => {
-        const steps = z
-          .array(handOverStepSchema)
-          .parse(existsSync(journalFile) ? JSON.parse(readFileSync(journalFile, "utf8")) : []);
+        const steps = new HandOverStepLog(journalFile).read();
+        if (!steps) throw new Error("the step log could not be read");
         undoHandOver(steps, madeSinceOf(at.homeData, MOVE), (line) => {
           throw new Error(line);
         });
@@ -129,7 +135,7 @@ describe("a hand-over taken back", () => {
 
       // Finished, then refused: the first mate did not start.
       placeRecord(at.homeData);
-      const done = await handOver(at, undefined, save);
+      const done = await handOver(at, undefined, save());
       expect(done.result.tasks).toEqual([{ id: "t1", copy: way.copy }]);
       const total = done.journal.steps.length;
       undoFromFile();
@@ -143,7 +149,7 @@ describe("a hand-over taken back", () => {
           (index) => {
             if (index === step) throw cut;
           },
-          save,
+          save(),
         ).catch((caught: unknown) => {
           if (caught !== cut) throw caught;
         });
@@ -176,34 +182,53 @@ function kept(at: World) {
 }
 
 /**
+ * Where a hand-over's steps are noted: the move's step log, as the arrive
+ * notes them, or `arriving.json`, as an earlier version noted them, which a
+ * move under way across an update still holds.
+ */
+const NOTED = ["step log", "arriving.json"] as const;
+
+/**
  * The hand-over inside an arrive whose record was placed: every step noted
- * in the move's `arriving.json` before it is taken, as the arrive notes it.
+ * where `noted` says before it is taken.
  */
 async function handOverArriving(
   at: World,
   arrivingDir: string,
   hooks: {
     beforeStep?: (index: number, step: HandOverStep) => void;
-    /** Before each save of the steps; a throw stands in for the app ending there, the save not made. */
+    /** Before each step or mark is noted; a throw stands in for the app ending there, before it is. */
     beforeSave?: () => void;
   } = {},
+  noted: (typeof NOTED)[number] = "step log",
 ) {
-  const file = join(arrivingDir, ARRIVE, "arriving.json");
-  const journal = new HandOverJournal(
-    [],
-    (steps) => {
-      hooks.beforeSave?.();
-      writeJson(file, {
-        aside: true,
-        homeNumber: null,
-        clones: [],
-        addresses: ["192.168.1.30:47213"],
-        handOver: { steps },
-      });
-    },
-    madeSinceOf(at.homeData, ARRIVE),
-    hooks.beforeStep,
-  );
+  const arriving = (steps: readonly HandOverStep[]) =>
+    writeJson(join(arrivingDir, ARRIVE, "arriving.json"), {
+      aside: true,
+      homeNumber: null,
+      clones: [],
+      addresses: ["192.168.1.30:47213"],
+      handOver: { steps },
+    });
+  let save: HandOverSave = (steps) => {
+    hooks.beforeSave?.();
+    arriving(steps);
+  };
+  if (noted === "step log") {
+    arriving([]);
+    const log = new HandOverStepLog(join(arrivingDir, ARRIVE, HAND_OVER_STEPS_FILE));
+    save = {
+      append: (step) => {
+        hooks.beforeSave?.();
+        log.append(step);
+      },
+      undone: (step) => {
+        hooks.beforeSave?.();
+        log.undone(step);
+      },
+    };
+  }
+  const journal = new HandOverJournal([], save, madeSinceOf(at.homeData, ARRIVE), hooks.beforeStep);
   const handed = await handOverWork({
     workDir: at.workDir,
     homeData: at.homeData,
@@ -260,25 +285,27 @@ async function startAndAskAgain(at: World, arrivingDir: string): Promise<void> {
 }
 
 describe("a hand-over's undo run again", () => {
-  it.each(WAYS)(
-    "leaves every file as it was, ended at any step of the undo or right after it, with a copy $copy",
+  it.each(WAYS.flatMap((way) => NOTED.map((noted) => ({ ...way, noted }))))(
+    "leaves every file as it was, ended at any step of the undo or right after it, with a copy $copy and its steps in $noted",
     async (way) => {
       const at = await world(way.world);
       const before = listing(at.root);
       const arrivingDir = scratchDir("infinitary-work-takeover-arriving-");
-      const journal = join(arrivingDir, ARRIVE, "arriving.json");
+      const moveDir = join(arrivingDir, ARRIVE);
       placeRecord(at.homeData, ARRIVE);
-      const done = await handOverArriving(at, arrivingDir);
+      const done = await handOverArriving(at, arrivingDir, {}, way.noted);
       expect(done.tasks).toEqual([{ id: "t1", copy: way.copy }]);
       const handedOver = kept(at);
-      const noted = readFileSync(journal);
+      const noted = readdirSync(moveDir).map(
+        (name) => [name, readFileSync(join(moveDir, name))] as const,
+      );
       const ended = new Error("ended here");
       // Ended before each step it takes back, and once more right after the last, as it resumes the service.
       for (let end = 0; end <= done.steps; end++) {
         handedOver.restore();
-        rmSync(join(arrivingDir, ARRIVE), { recursive: true, force: true });
-        mkdirSync(dirname(journal), { recursive: true });
-        writeFileSync(journal, noted);
+        rmSync(moveDir, { recursive: true, force: true });
+        mkdirSync(moveDir, { recursive: true });
+        for (const [name, bytes] of noted) writeFileSync(join(moveDir, name), bytes);
         let taken = 0;
         const first = destinationOf(at, arrivingDir, {
           beforeUndo: () => {

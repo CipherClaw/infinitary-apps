@@ -12,7 +12,11 @@ import {
 } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { handOverWork, madeSinceOf } from "../../src/core/homeMove/handOver";
-import { HandOverJournal, type HandOverStep } from "../../src/core/homeMove/handOverJournal";
+import {
+  HandOverJournal,
+  type HandOverSave,
+  type HandOverStep,
+} from "../../src/core/homeMove/handOverJournal";
 import { MOVED_AWAY_DIR } from "../../src/core/homeMove/record";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -162,7 +166,7 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
 export async function handOver(
   at: Awaited<ReturnType<typeof world>>,
   beforeStep?: (index: number, step: HandOverStep) => void,
-  save: (steps: readonly HandOverStep[]) => void = () => {},
+  save: HandOverSave = () => {},
 ) {
   const journal = new HandOverJournal([], save, madeSinceOf(at.homeData, MOVE), beforeStep);
   const lines: string[] = [];

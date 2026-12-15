@@ -7,6 +7,7 @@ import {
   readFileSync,
   realpathSync,
   renameSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -43,9 +44,14 @@ import {
   writeTakeOverAsk,
 } from "../standby/takeOver";
 import { git } from "../workspace/git";
-import { type HandOverHost, HOME_ARRIVING_DIR, IncomingHomeMove } from "./arriving";
+import {
+  HAND_OVER_STEPS_FILE,
+  type HandOverHost,
+  HOME_ARRIVING_DIR,
+  IncomingHomeMove,
+} from "./arriving";
 import { HANDED_OVER_FILE, HANDED_OVER_OUTBOX } from "./handOver";
-import type { HandOverStep } from "./handOverJournal";
+import { type HandOverSave, type HandOverStep, HandOverStepLog } from "./handOverJournal";
 import { hashFile, listRecord } from "./record";
 import { HOME_MOVE_WORDS } from "./words";
 
@@ -275,6 +281,50 @@ describe("the hand-over inside the arrive", () => {
   );
 
   it(
+    "notes each step of the hand-over as one more line of the move's step log, never rewriting the steps before it",
+    async () => {
+      // A service that ran over 10,000 tasks hands over more than 100,000 steps; noted by rewriting
+      // every step before it in arriving.json, the arrive held the move for hours.
+      const sizes = new Set<number>();
+      const lines: [number, number][] = [];
+      // A rewrite through a new file and a rename gives the log a new inode; appending keeps its one.
+      const inodes = new Set<number>();
+      let dir = "";
+      let atStart: unknown;
+      const startHome = async () => {
+        atStart = (
+          JSON.parse(readFileSync(join(dir, "arriving.json"), "utf8")) as { handOver?: unknown }
+        ).handOver;
+        return true;
+      };
+      const to = destination(startHome, undefined, undefined, (homeData) => ({
+        ...serviceHost([])(homeData),
+        beforeStep: (index) => {
+          const arriving = join(homeData, "work", HOME_ARRIVING_DIR);
+          dir ||= join(arriving, readdirSync(arriving)[0] as string);
+          sizes.add(statSync(join(dir, "arriving.json")).size);
+          const log = join(dir, HAND_OVER_STEPS_FILE);
+          const text = existsSync(log) ? readFileSync(log, "utf8") : "";
+          lines.push([index, text.split("\n").length - 1]);
+          if (existsSync(log)) inodes.add(statSync(log).ino);
+        },
+      }));
+      serviceFolder(join(to.homeData, "work"));
+      const { outgoing, progress } = move(oldHome(), to);
+      await outgoing.start("mini");
+      expect(await finished(progress)).toMatchObject({ stage: "moved" });
+      expect(lines.length).toBeGreaterThan(5);
+      expect(lines.filter(([index, count]) => index !== count)).toEqual([]);
+      expect(sizes.size).toBe(1);
+      expect(inodes.size).toBe(1);
+      // Written again as the first mate starts, arriving.json still holds none of the steps.
+      expect(atStart).toEqual({ steps: [] });
+      expect(existsSync(join(dir, HAND_OVER_STEPS_FILE))).toBe(false);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
     "keeps a step it could not take back, and the record it placed, while the old home asks again, then takes it all back",
     async () => {
       const calls: string[] = [];
@@ -427,19 +477,27 @@ describe("the hand-over inside the arrive", () => {
     TIMEOUT_MS,
   );
 
-  it(
-    "takes back at the service's start a hand-over a restart cut short, or holds the service's work once the first mate began to start",
-    async () => {
+  it.each([
+    "its step log, as the arrive notes them",
+    "arriving.json, as an earlier version noted them",
+  ])(
+    "takes back at the service's start a hand-over a restart cut short, or holds the service's work once the first mate began to start, with its steps in %s",
+    async (noted) => {
       const at = await world();
       const arrivingFile = join(at.workDir, HOME_ARRIVING_DIR, MOVE, "arriving.json");
+      const stepLog = join(dirname(arrivingFile), HAND_OVER_STEPS_FILE);
       const state: Record<string, unknown> = {
         aside: true,
         homeNumber: null,
         clones: [],
         addresses: ["192.168.1.30:47213"],
       };
-      const save = (steps: readonly HandOverStep[]) =>
+      let save: HandOverSave = (steps) =>
         writeJson(arrivingFile, { ...state, handOver: { steps } });
+      if (noted.startsWith("its step log")) {
+        writeJson(arrivingFile, { ...state, handOver: { steps: [] } });
+        save = new HandOverStepLog(stepLog);
+      }
       const cut = new Error("restarted here");
       await handOver(
         at,
@@ -502,6 +560,7 @@ describe("the hand-over inside the arrive", () => {
         accounts: [{ id: "svc-claude" }, { id: "svc-codex" }],
       });
       expect(JSON.parse(readFileSync(arrivingFile, "utf8"))).toEqual(state);
+      expect(existsSync(stepLog)).toBe(false);
       expect(incoming().holdsHandOver()).toBe(false);
     },
     TIMEOUT_MS,

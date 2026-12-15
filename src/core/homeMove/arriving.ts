@@ -95,13 +95,20 @@ export function arriveUnderWay(workDir: string): boolean {
 }
 
 /**
- * The hand-over's steps while an undo takes them back (`HandOverStepLog`):
- * started from those `arriving.json` keeps, with a line marking each step
- * once it is back, so an undo a stop cut short, or one that finished before
- * `arriving.json` said so, run again takes back only what is left. Taking a
- * step back twice could remove a working copy the first undo put back.
+ * The hand-over's step log (`HandOverStepLog`): a line for each step before
+ * it is taken, then one marking each step an undo took back, so an undo a
+ * stop cut short, or one that finished before `arriving.json` said so, run
+ * again takes back only what is left; taking a step back twice could remove
+ * a working copy the first undo put back. A hand-over of thousands of tasks
+ * notes over a hundred thousand steps, which rewritten whole in
+ * `arriving.json` for each held the move for hours. While the log is there it
+ * holds every step; without it the steps are those `arriving.json` keeps, as
+ * an earlier version or an undo that left some noted them, and an undo starts
+ * the log from those. Earlier versions gave this name to the log only their
+ * undo kept, and read it before `arriving.json`, so they take back a
+ * hand-over noted here too.
  */
-const HAND_OVER_UNDO_FILE = "hand-over-undo.jsonl";
+export const HAND_OVER_STEPS_FILE = "hand-over-undo.jsonl";
 /** The lock this computer made for the move, which the move's abandon removes: its public half. */
 const LOCK_MADE_FILE = "lock-made.json";
 /** How many files of one pack are written at once. */
@@ -121,7 +128,11 @@ type Arriving = {
   starting?: boolean;
   addresses?: string[];
   addingAddress?: true;
-  /** What the hand-over of this computer's own work changed, noted before each change (`HandOverJournal`). */
+  /**
+   * The hand-over of this computer's own work began: what it changed is noted
+   * before each change in `HAND_OVER_STEPS_FILE` (`HandOverJournal`), and
+   * `steps` holds only what an earlier version noted here, or an undo left.
+   */
   handOver?: { steps: HandOverStep[] };
 };
 
@@ -491,7 +502,7 @@ export class IncomingHomeMove {
     if (handedOver) writePrivate(join(dir, HANDED_OVER_FILE), "{}\n");
     writePrivate(join(dir, ARRIVED_FILE), `${JSON.stringify(arrived)}\n`);
     rmSync(join(dir, ARRIVING_FILE), { force: true });
-    rmSync(join(dir, HAND_OVER_UNDO_FILE), { force: true });
+    rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
     rmSync(join(dir, "files"), { recursive: true, force: true });
     this.closeReceived(move);
     this.closeEarlier(move);
@@ -507,20 +518,22 @@ export class IncomingHomeMove {
    * The work service this arrive runs in hands its work to the first mate
    * (docs/devices.md, "The work already there"): its conversations stop
    * first, then its sign-ins, tasks and working copies move over, each step
-   * noted in `arriving.json` before it is taken.
+   * noted in its step log (`HAND_OVER_STEPS_FILE`) before it is taken.
    */
   private async handOver(move: string, state: Arriving, keep: () => void): Promise<void> {
     const host = this.options.handOver;
     const deviceId = host?.deviceId();
     if (!host || !deviceId) return;
-    // An undo's log no hand-over names is left from one already settled.
-    rmSync(join(this.dirOf(move), HAND_OVER_UNDO_FILE), { force: true });
+    const stepLog = new HandOverStepLog(join(this.dirOf(move), HAND_OVER_STEPS_FILE));
+    // A step log no hand-over names is left from one already settled.
+    rmSync(stepLog.path, { force: true });
     state.handOver = { steps: [] };
     keep();
     await host.stop();
+    // The steps stay out of `state`: each later `keep` rewrites `arriving.json` whole.
     const journal = new HandOverJournal(
-      state.handOver.steps,
-      keep,
+      [],
+      stepLog,
       madeSinceOf(this.options.homeData, move),
       host.beforeStep,
     );
@@ -600,7 +613,7 @@ export class IncomingHomeMove {
         holds = true;
       } else delete state.handOver;
       writePrivate(arrivingFile, `${JSON.stringify(state)}\n`);
-      rmSync(join(dir, HAND_OVER_UNDO_FILE), { force: true });
+      rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
       // i18n-exempt: a line of the work log, never shown
       this.options.log(
         left.length
@@ -612,13 +625,13 @@ export class IncomingHomeMove {
   }
 
   /**
-   * Takes the hand-over's steps back, newest first, each marked in the undo's
-   * log once it is back (`HAND_OVER_UNDO_FILE`), which starts from `steps`
-   * unless an undo cut short left it. Answers the steps it could not take
-   * back, or null, taking nothing back, when the log cannot be read.
+   * Takes the hand-over's steps back, newest first, each marked in its step
+   * log once it is back (`HAND_OVER_STEPS_FILE`), which starts from `steps`
+   * when there is none. Answers the steps it could not take back, or null,
+   * taking nothing back, when the log cannot be read.
    */
   private takeBackHandOver(move: string, steps: HandOverStep[]): HandOverStep[] | null {
-    const log = new HandOverStepLog(join(this.dirOf(move), HAND_OVER_UNDO_FILE));
+    const log = new HandOverStepLog(join(this.dirOf(move), HAND_OVER_STEPS_FILE));
     if (!existsSync(log.path)) log.start(steps);
     const left = log.read();
     if (!left) {
@@ -813,7 +826,7 @@ export class IncomingHomeMove {
         // moved, sessions included: they stay, with the steps, for the next undo.
         state.handOver = { ...state.handOver, steps: left };
         writePrivate(arrivingFile, `${JSON.stringify(state)}\n`);
-        rmSync(join(dir, HAND_OVER_UNDO_FILE), { force: true });
+        rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
         // i18n-exempt: a line of the work log, never shown
         this.options.log(
           `could not take back ${left.length} step(s) of a move's hand-over: ${move}`,
@@ -839,7 +852,7 @@ export class IncomingHomeMove {
     }
     restoreAside(homeData, move, [...ALSO_ASIDE, ADDED_ADDRESS_PATH]);
     rmSync(arrivingFile, { force: true });
-    rmSync(join(dir, HAND_OVER_UNDO_FILE), { force: true });
+    rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
     this.options.log(`undid a move that did not finish: ${move}`);
     return true;
   }
