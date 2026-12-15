@@ -115,7 +115,7 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         val head = head(look, tags)
         if (heads != null && head == null) {
             failed("KEYBOARD WAY OUT $situation: no part of the card's head showed to press")
-            dismissKeyboard()
+            putKeyboardDown()
             return
         }
         close(head?.let { it.centerX() to it.bottom - minOf((it.bottom - maxOf(it.top, look.barFoot)) / 2, dp(8)) } ?: (0 to 0))
@@ -129,7 +129,18 @@ class KeyboardWaysOutJourney : KeyboardJourney() {
         note(line)
         if (!closed || !kept || !back) failed(line)
         // The next way out starts from the keyboard down, as the iPhone's does once each way closed it.
-        if (!closed) dismissKeyboard()
+        if (!closed) putKeyboardDown()
+    }
+
+    /**
+     * Puts the keyboard down after a way out that could not, with the keyboard-down button where it shows. The button
+     * takes the focus off the field as each way out does (`rememberKeyboardDown`), where Back leaves the caret in it for
+     * the card's turn to carry to the other side's field (`turnOver`): the steps after a failed way out then start where
+     * they would after one that closed it, and the test names every failed situation, not a later step that never held.
+     */
+    private fun putKeyboardDown() {
+        if (pressHide() && waitForLookOrNull(5_000) { it.keyTop == null } != null) return
+        dismissKeyboard()
     }
 
     /**
