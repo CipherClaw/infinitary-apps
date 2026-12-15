@@ -60,6 +60,13 @@ class MoveReachJourney : SecretsJourney() {
         val add = device.findObject(By.res("add-computer")).visibleBounds
         assertTrue("The link sits above Add another computer\n${dump()}", section.visibleBounds.bottom <= add.top + 1)
         picture("reach-another-link")
+        // The field takes the keyboard, which leaves a half-open sheet a few pixels above it on a 320 by 640 screen: pull the
+        // sheet fully open first, as a person with a small phone does.
+        device.findObject(By.desc("Drag handle"))?.let { handle ->
+            val top = handle.visibleBounds
+            device.swipe(top.centerX(), top.centerY(), top.centerX(), 0, 12)
+            device.waitForIdle()
+        }
         tap(By.res("reach-another-open"))
         requireVisible(By.res("reach-another-address"), "the address field")
         picture("reach-another-offer")
