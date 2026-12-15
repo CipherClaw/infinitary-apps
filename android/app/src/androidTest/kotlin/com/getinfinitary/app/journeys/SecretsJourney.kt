@@ -2,6 +2,7 @@ package com.getinfinitary.app.journeys
 
 import android.graphics.Rect
 import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
@@ -55,11 +56,18 @@ abstract class SecretsJourney : Journey() {
      */
     protected fun answerScreenLock() {
         device.wait(Until.findObject(SYSTEM_FIELD), WAIT_MS) ?: fail("The system never asked for the screen lock\n${dump()}")
-        // The question focuses its own field and raises the keyboard, which then pushes the question up above it. A tap
-        // on the field where it stood before the keyboard showed lands on a key and types a digit of its own, and the
-        // wrong PIN keeps the question up; keys sent before the field holds input focus reach the app instead. So nothing
-        // taps the field, and the PIN goes in once the field holds input focus with the keyboard up.
-        eventually("The system's field never held input focus with the keyboard up") { focusedSystemField() != null }
+        // The question focuses its own field and asks for the keyboard, which then pushes the question up above it. At
+        // times its ask is lost: the emulator's SystemUI starts the field's input twice as the question opens, never asks
+        // for the keyboard, and leaves the field focused with no keyboard until a person taps it. A tap where the field
+        // stood before the keyboard showed lands on a key and types a digit of its own, and the wrong PIN keeps the
+        // question up. So the journey clicks the field through accessibility, which raises the keyboard wherever the
+        // field stands and presses no key, until the field holds input focus with the keyboard up; keys sent before
+        // then reach the app instead.
+        var clicks = 0
+        eventually("The system's field never held input focus with the keyboard up") {
+            focusedSystemField() != null || false.also { if (clickSystemField()) clicks += 1 }
+        }
+        Log.i(TAG, "The system's field held input focus with the keyboard up after $clicks accessibility clicks")
         device.executeShellCommand("input text $PIN")
         var held = -1
         eventually("The system's field never held the PIN's ${PIN.length} digits", 5_000) {
@@ -77,6 +85,18 @@ abstract class SecretsJourney : Journey() {
         if (automation.windows.none { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }) return null
         return automation.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
             ?.takeIf { it.className?.toString() == "android.widget.EditText" && it.packageName?.toString() != PACKAGE }
+    }
+
+    /**
+     * Clicks the system's field through accessibility, in whichever window holds it, and says whether the field took the
+     * click. A focused text field's accessibility click asks for the keyboard (TextView calls showSoftInput), as a tap does.
+     */
+    private fun clickSystemField(): Boolean {
+        val automation = instrumentation.getUiAutomation(Configurator.getInstance().uiAutomationFlags)
+        val field = automation.windows.firstNotNullOfOrNull { window ->
+            window.root?.let { root -> first(root) { it.className?.toString() == "android.widget.EditText" && it.packageName?.toString() != PACKAGE } }
+        }
+        return field?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
     }
 
     /** How many characters the system's field holds: a password field reads as one dot a character, or as its hint when empty. */
@@ -179,6 +199,36 @@ abstract class SecretsJourney : Journey() {
             shown(selector) != null || CardNodes.reveal(device) { shown(selector)?.visibleBounds } != null
         }
         return reveal(selector, why)
+    }
+
+    /**
+     * Brings the card titled `title` to the stage, as [showCard] does, and waits until its body has drawn. A card lays its
+     * foot out under the body's placeholder until the body draws, and the drawn body then pushes the foot down: a choice
+     * found before that move is pressed where it stood, on the body's own words, and its press does nothing. The body's
+     * words can reach the accessibility tree a moment before the body tells the card its height, so the body's laid-out
+     * place must also hold still for a while after they show.
+     */
+    protected fun showDrawnCard(title: String) {
+        showCard(title)
+        if (laidOut("card-body") == null) return
+        eventually("The card \"$title\" never drew its body") { bodyWords() }
+        var place = laidOut("card-body")
+        var since = SystemClock.uptimeMillis()
+        eventually("The card \"$title\" body never held its place") {
+            val now = laidOut("card-body")
+            if (now != place) {
+                place = now
+                since = SystemClock.uptimeMillis()
+            }
+            SystemClock.uptimeMillis() - since >= STILL_MS
+        }
+    }
+
+    /** Whether the shown card's body publishes any words, which the page holding it shows only once the body mounted. */
+    private fun bodyWords(): Boolean {
+        val page = stagePage() ?: return false
+        val body = first(page) { it.className?.toString() == "android.webkit.WebView" } ?: return false
+        return first(body) { !it.text.isNullOrBlank() } != null
     }
 
     /**
@@ -319,6 +369,9 @@ abstract class SecretsJourney : Journey() {
 
     companion object {
         const val PIN = "1234"
+        private const val TAG = "SecretsJourney"
+        /** How long a drawn card's body holds its place before a choice on it is pressed. */
+        private const val STILL_MS = 1_000L
         private const val MOST_PAGINGS = 3
         private const val MOST_CARDS = 12
         /** The fewest pixels of a node's height that count as showing it, rather than a sliver the card's edge clips. */
