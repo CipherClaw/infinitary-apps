@@ -31,6 +31,8 @@ object PhoneContract {
     const val phonePushWithdraw = "phone-push-withdraw"
     const val phonePushFcm = "phone-push-fcm"
     const val phoneTailscale = "phone-tailscale"
+    const val homeMoveReachPhone = "home-move-reach-phone"
+    const val homeAddedAddresses = "home-added-addresses"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"
     const val privacyPolicyPage = "https://getinfinitary.com/privacy/"
     const val downloadsPage = "https://getinfinitary.com/downloads/"
@@ -38,6 +40,7 @@ object PhoneContract {
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
     const val homeUpdateFolded = 17
+    const val connectionPort = 47623
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
     const val crewGrouping = "crew-grouping"

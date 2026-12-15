@@ -20,6 +20,11 @@ export type AndroidPartRow = {
    * journey starts it, so the runner forwards each port `standby-state` names while the class runs.
    */
   standby?: boolean;
+  /**
+   * The part's journey has the computers a move could go to listen (`tests/helpers/phoneMoveReach.ts`), so the runner
+   * forwards each port `reach-listens` names while the class runs and tells the home once it has.
+   */
+  reach?: boolean;
 };
 
 const TASK_LIST_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TaskListJourney.kt";
@@ -107,6 +112,8 @@ export const ANDROID_PARTS = [
   { name: "cards-secret-bring", test: "com.getinfinitary.app.journeys.CardsSecretBringJourney", iphone: "cards-secret-bring" },
   { name: "secrets-approvals", test: "com.getinfinitary.app.journeys.SecretsApprovalsJourney" },
   { name: "take-over", test: "com.getinfinitary.app.journeys.TakeOverJourney", iphone: "take-over", standby: true },
+  // A move's reach check asked of the phone, and Reach it at another address while the computer is out of reach.
+  { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
   { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },

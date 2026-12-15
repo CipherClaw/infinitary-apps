@@ -444,12 +444,13 @@ try {
     ktConst("draftQuietMs", DRAFT_QUIET_MS),
     ...Object.entries({
       phonePush: phonePushChange, phonePushWithdraw: phonePushWithdrawChange, phonePushFcm: phonePushFcmChange,
-      phoneTailscale: PHONE_TAILSCALE_CHANGE,
+      phoneTailscale: PHONE_TAILSCALE_CHANGE, homeMoveReachPhone: homeMoveReachPhoneChange, homeAddedAddresses: homeAddedAddressesChange,
       pushRelay: PHONE_PUSH_RELAY,
       privacyPolicyPage: PRIVACY_POLICY_PAGE, downloadsPage: DOWNLOADS_PAGE, appStorePage: APP_STORE_PAGE,
       messagesWhileReading: MESSAGES_WHILE_READING, homeUpdate: HOME_UPDATE,
     }).map(([name, value]) => ktConst(name, value)),
     ktConst("homeUpdateFolded", HOME_UPDATE_FOLDED),
+    ktConst("connectionPort", CONNECTION_PORT),
     ...Object.entries({
       takeBackMessage: takeBackChange, ownThemesWorked: ownThemesChange, crewGrouping: crewGroupingChange,
       automationSeveralTimes: automationSeveralTimesChange, automationPreviewRule: automationPreviewRuleChange,

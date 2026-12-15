@@ -19,6 +19,14 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okhttp3.TlsVersion
 import java.io.IOException
+import java.net.ConnectException
+import java.net.InetSocketAddress
+import java.net.NoRouteToHostException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLSocket
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.net.Proxy
 import java.net.Socket
 import java.security.Principal
@@ -45,8 +53,8 @@ class PinnedTransport(
     private val pin: String,
     private val phone: PhoneIdentity,
     purpose: Purpose,
-    sockets: SocketFactory = SocketFactory.getDefault(),
-    tailscale: PhoneTailscaleProxy? = null,
+    private val sockets: SocketFactory = SocketFactory.getDefault(),
+    private val tailscale: PhoneTailscaleProxy? = null,
 ) {
     enum class Purpose { Pairing, Connection }
 
@@ -88,8 +96,9 @@ class PinnedTransport(
         override fun chooseServerAlias(keyType: String?, issuers: Array<out Principal>?, socket: Socket?): String? = null
     }
 
+    private val context = SSLContext.getInstance("TLSv1.3").apply { init(arrayOf(keys), arrayOf(trust), null) }
+
     val client: OkHttpClient = run {
-        val context = SSLContext.getInstance("TLSv1.3").apply { init(arrayOf(keys), arrayOf(trust), null) }
         val pairing = purpose == Purpose.Pairing
         OkHttpClient.Builder()
             .sslSocketFactory(context.socketFactory, trust)
@@ -111,6 +120,33 @@ class PinnedTransport(
             .callTimeout(if (pairing) 15 else 0, TimeUnit.SECONDS)
             .pingInterval(if (pairing) 0 else PING_EVERY_MS, TimeUnit.MILLISECONDS)
             .build()
+    }
+
+    /**
+     * One TLS 1.3 handshake to a computer, pinned to its key, the phone's own key offered as the computer asks. A
+     * computer's reach listener ends each connection once its handshake is done, so the finished handshake is the answer:
+     * the leaf key's pin is compared while it runs, which TLS 1.3's CertificateVerify then proves the computer holds.
+     */
+    suspend fun dial(address: String, millis: Int = PhoneMoveReach.DIAL_MS): PhoneMoveReach.Why? = withContext(Dispatchers.IO) {
+        val (host, port) = PhoneMoveReach.split(address) ?: return@withContext PhoneMoveReach.Why.Refused
+        val plain = (tailscale?.let(::PhoneSocks5Sockets) ?: sockets).createSocket()
+        try {
+            // A tailnet name resolves on the device, so it is sent unresolved.
+            plain.connect(if (tailscale != null) InetSocketAddress.createUnresolved(host, port) else InetSocketAddress(host, port), millis)
+            plain.soTimeout = millis
+            (context.socketFactory.createSocket(plain, host, port, true) as SSLSocket).startHandshake()
+            null
+        } catch (error: Exception) {
+            if (error is kotlinx.coroutines.CancellationException) throw error
+            when {
+                rejectedPin.get() -> PhoneMoveReach.Why.OtherKey
+                error is SocketTimeoutException || error is UnknownHostException || error is NoRouteToHostException -> PhoneMoveReach.Why.NoAnswer
+                error is ConnectException -> if (error.message?.contains("timed out", ignoreCase = true) == true) PhoneMoveReach.Why.NoAnswer else PhoneMoveReach.Why.Refused
+                else -> PhoneMoveReach.Why.Refused
+            }
+        } finally {
+            runCatching { plain.close() }
+        }
     }
 
     fun close() {

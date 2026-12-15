@@ -380,6 +380,16 @@ Out of reach, Your computer offers Take over with each computer that keeps a cop
 Take over asks once in place, then the fingerprint, face or screen lock, and sends `inf:standby:take-over`; the phone then finds the home on that computer with no new code.
 The `take-over` part (`TakeOverJourney`) starts a standby with `tests/helpers/phoneTakeOver.ts`, stops the home, takes over and checks the phone is live at the new home while the old one and a second new one are refused; the journey runner forwards each port the standby lists in `standby-state` while the class runs.
 
+### Reaching a computer at another address
+
+The phone checks the computer a move goes to, as every other device does (`docs/ios.md`, "Moving the first mate"): its hello lists `home-move-reach-phone`, so the old home asks it `inf:devices:reach` by `inf:view:ask` and the phone answers by `inf:view:answer` (`PhoneMoveReach`).
+Each address is dialed at once, as one TLS 1.3 handshake pinned to the pin the ask carries, for 5 seconds (`PinnedTransport.dial`), and through the phone's Tailscale device too for a tailnet address while it is on.
+Another key reads as `other-key`, a refused or dropped connection as `refused` and no answer as `no-answer`.
+Out of reach, the computer's row on Your computer offers Reach <name> at another address under the out-of-reach line (`ReachAnother.kt`): the link opens a field, Cancel and Try it, where a host alone takes port 47623.
+Try it dials that address once and keeps it first in the saved addresses only where the computer answered with its own key, then dials again at once; another key, no answer or text that names no address keeps nothing, and the line above the field says which.
+Once in reach there, the phone gives the computer the address by `inf:devices:added-address:add` when its welcome lists `home-added-addresses`.
+The `move-reach` part (`MoveReachJourney`) has the test home's computers a move could go to listen; the journey runner forwards each port `reach-listens` names and tells the home with `reach-forwarded-<port>`, since the first ask dials them at once.
+
 ### Keyboard
 
 | Keys | Does |
@@ -588,7 +598,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `panels` | `testPanelsTab` | `PanelsTabJourney` |
 | `fold` | `testLayoutFollowsTheFold` | Phase 3 |
 | `take-over` | `testTakeOverFromThePhone` | `TakeOverJourney` |
-| `move-reach` | `testMoveReachFromThePhone` | Phase 2 |
+| `move-reach` | `testMoveReachFromThePhone` | `MoveReachJourney` |
 | `push` | `testCardPushes` | `PushJourney` |
 | `homes` | `testSeveralComputers` | `HomesJourney` |
 | `weak-link` | `PhoneWeakLinkTests` (kit tests) | Phase 1, as JVM kit tests |

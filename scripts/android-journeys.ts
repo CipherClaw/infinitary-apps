@@ -107,22 +107,25 @@ function runClass(testClass: string, link: string, control: string): Promise<num
 }
 
 /**
- * Forwards each port the standby computer listens on as soon as `standby-state` names it, until `running` settles: the
- * journey starts that computer mid-run, and the phone dials it at 127.0.0.1.
+ * Forwards each port the home names at `path` (`standby-state` for the computer that keeps a copy, `reach-listens` for
+ * the computers a move could go to) as soon as it names it, until `running` settles: the journey starts those mid-run,
+ * and the phone dials them at 127.0.0.1. The home is told each port once it is forwarded (`reach-forwarded-<port>`), so
+ * a journey that dials at once waits for it.
  */
-async function forwardStandby(control: string, running: Promise<number>) {
+async function forwardListening(control: string, path: string, running: Promise<number>) {
   let ended = false;
   void running.then(() => (ended = true));
   const forwarded = new Set<number>();
   while (!ended) {
-    const answer = await fetch(`${control}/standby-state`).catch(() => null);
+    const answer = await fetch(`${control}/${path}`).catch(() => null);
     const listens = answer?.ok ? (((await answer.json()) as { listens?: string[] }).listens ?? []) : [];
     for (const port of listens.map((address) => Number(address.split(":").at(-1)))) {
       if (!Number.isInteger(port) || port <= 0 || forwarded.has(port)) continue;
       adb("reverse", `tcp:${port}`, `tcp:${port}`);
       forwarded.add(port);
+      if (path === "reach-listens") await fetch(`${control}/reach-forwarded-${port}`, { method: "POST" }).catch(() => null);
     }
-    await sleep(1_000);
+    await sleep(500);
   }
 }
 
@@ -161,7 +164,8 @@ async function main() {
       // An app still joined to an earlier home opens that home out of reach and never asks to join.
       spawnSync("adb", ["uninstall", PACKAGE], { encoding: "utf8" });
       const running = runClass(testClass, link, control);
-      if (row?.standby) await forwardStandby(control, running);
+      const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
+      await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
       if ((await running) !== 0) failed.push(testClass);
       keepResults(testClass);
     } finally {

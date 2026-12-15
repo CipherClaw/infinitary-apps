@@ -1451,6 +1451,7 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
                 ) { asking = true }
             }
             refused?.let { Text(it, style = PhoneFonts.callout, color = palette.warning) }
+            if (!inReach) ReachAnother(session, mac.name)
             others.forEachIndexed { index, other ->
                 val words = when (answering[other.pin]) {
                     true -> PhoneMessages.`phoneComputerAnswers`()

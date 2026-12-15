@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -41,6 +43,9 @@ fun interface PhoneDialer {
 
     /** Opens one through the phone's own Tailscale device; a dialer that cannot has nothing there. */
     suspend fun open(address: String, tailscale: PhoneTailscaleProxy): PhoneSocket = throw PhoneError.Unavailable
+
+    /** One pinned handshake to a computer holding `pin`, directly or through the phone's Tailscale device (`PhoneMoveReach`). */
+    suspend fun reach(address: String, pin: String, tailscale: PhoneTailscaleProxy?, millis: Int): PhoneMoveReach.Why? = PhoneMoveReach.Why.NoAnswer
 }
 
 /** Whether a dial round may reach the computer through the phone's own Tailscale device, and its proxy then. */
@@ -56,6 +61,11 @@ class PinnedDialer(private val pin: () -> String, private val phone: PhoneIdenti
     override suspend fun open(address: String): PhoneSocket = through(address, null)
 
     override suspend fun open(address: String, tailscale: PhoneTailscaleProxy): PhoneSocket = through(address, tailscale)
+
+    override suspend fun reach(address: String, pin: String, tailscale: PhoneTailscaleProxy?, millis: Int): PhoneMoveReach.Why? {
+        val transport = PinnedTransport(pin, phone, PinnedTransport.Purpose.Connection, tailscale = tailscale)
+        return try { transport.dial(address, millis) } finally { transport.close() }
+    }
 
     private suspend fun through(address: String, tailscale: PhoneTailscaleProxy?): PhoneSocket {
         val transport = PinnedTransport(pin(), phone, PinnedTransport.Purpose.Connection, tailscale = tailscale)
@@ -788,6 +798,8 @@ class PhoneSession(
                 "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
+                // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
+                PhoneMoveReach.ASK_CHANNEL -> PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)?.let(::answerReach)
             }
             "unpaired" -> {
                 // The computer waits for the phone to close: a close that arrives while a read is being sent is lost.
@@ -846,6 +858,7 @@ class PhoneSession(
         _homeGroupsCrew.value = PhoneContract.crewGrouping in changes
         if (!_homeGroupsCrew.value) _crewGrouping.value = "computer"
         _homeTakesTailscale.value = PhoneContract.phoneTailscale in changes
+        homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
@@ -1058,6 +1071,7 @@ class PhoneSession(
                 for ((_, resync) in readPages.values.toList()) resync()
             }
             onReached?.invoke()
+            giveAddress()
             serving?.let { address ->
                 val preferred = PhoneAddresses.preferred(_mac.value.addresses + address).take(25)
                 if (preferred != _mac.value.addresses) updateMac(_mac.value.copy(addresses = preferred))
@@ -1134,6 +1148,69 @@ class PhoneSession(
         val socket = socket ?: return
         if (syncedBoard?.closedLeftOut == null || contact != PhoneReach.InReach) return
         scope.launch { runCatching { refresh(PhoneRequest.`board`.raw, socket) }.onFailure { if (it is CancellationException) throw it } }
+    }
+
+    /** The address Try it kept, given to the computer once a connection there is in reach (`giveAddress`). */
+    private var giving: String? = null
+    private var homeKeepsGivenAddresses = false
+
+    /**
+     * The pinned dial a move's reach check and Try it share: direct, and through this app's Tailscale too for a tailnet
+     * address while it is on, as the phone itself would reach that computer.
+     */
+    private val reachDial = PhoneMoveReach.Dial { address, pin ->
+        val route = tailscale?.takeIf { it.enabled && PhoneTailscaleRoutePolicy.isTailscaleAddress(address) }
+        coroutineScope {
+            val direct = async { dialer.reach(address, pin, null, PhoneMoveReach.DIAL_MS) }
+            if (route == null) return@coroutineScope direct.await()
+            // The device's start counts against the address's own 5 seconds, which the home's whole wait is twice of.
+            val started = now()
+            val proxy = route.proxy(PhoneMoveReach.DIAL_MS.toLong())
+            val left = PhoneMoveReach.DIAL_MS - (now() - started).toInt()
+            val proxied = if (proxy != null && left > 0) dialer.reach(address, pin, proxy, left) else PhoneMoveReach.Why.NoAnswer
+            val first = direct.await()
+            when {
+                first == null || proxied == null -> null
+                first == PhoneMoveReach.Why.OtherKey || proxied == PhoneMoveReach.Why.OtherKey -> PhoneMoveReach.Why.OtherKey
+                else -> first
+            }
+        }
+    }
+
+    /** Answers the home's reach check; a lost answer is not sent again, and the home reads this phone as not checked. */
+    private fun answerReach(ask: PhoneMoveReach.Ask) {
+        scope.launch {
+            val args = PhoneMoveReach.answer(ask, reachDial)
+            runCatching { read(PhoneRequest.`viewAnswer`.raw, args) }.onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
+    /**
+     * Reach it at another address, while the computer is out of reach: the typed address is dialed once, pinned to the
+     * kept key, and only an address that answered with it is kept, first in the saved addresses; the phone then dials
+     * again at once. The address joins the record as it is after the dial, and only while it still keeps the key the dial
+     * was pinned to.
+     */
+    suspend fun reachAt(text: String): PhoneMoveReach.Outcome {
+        val pinned = _mac.value.pin
+        val (outcome, next) = PhoneMoveReach.tryAddress(text, _mac.value, reachDial)
+        if (next == null || outcome !is PhoneMoveReach.Outcome.Reached || removed || _mac.value.pin != pinned) return outcome
+        updateMac(PhoneMoveReach.kept(_mac.value, outcome.address))
+        giving = outcome.address
+        start()
+        return outcome
+    }
+
+    /**
+     * Gives the computer the address Try it kept, once, as a computer's window does: only when the connection now in
+     * reach was dialed there, which the dial pinned to the computer's key, and only to a computer that keeps one. A lost
+     * answer is not sent again.
+     */
+    private fun giveAddress() {
+        val at = giving ?: return
+        giving = null
+        if (serving != at || !homeKeepsGivenAddresses || _access.value != "full") return
+        scope.launch { runCatching { change(PhoneRequest.`devicesAddedAddressAdd`, listOf(JsonPrimitive(at))) }.onFailure { if (it is CancellationException) throw it } }
     }
 
     private fun updateMac(next: JoinedMac) {
@@ -1655,6 +1732,8 @@ class PhoneSession(
             PhoneGoogleWords.signInReturn,
             // The look's crew grouping, which a computer leaves out of the look for a phone that does not list it.
             PhoneContract.crewGrouping,
+            // A phone that lists it is asked to dial a move's addresses before the move.
+            PhoneContract.homeMoveReachPhone,
         )
 
         /**
