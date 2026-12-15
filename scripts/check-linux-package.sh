@@ -20,8 +20,9 @@
 #                to; then, with git installed, it runs the crew turn. The
 #                container's own xdotool and ImageMagick work the question,
 #                so the runner needs only Xvfb
-#   nix          the Nix package built with nix-build against NIXPKGS and run
-#                from the Nix store on this runner
+#   nix          the Nix package built against NIXPKGS with the command its
+#                recipe names, which passes nothing, and run from the Nix
+#                store on this runner
 #
 # A container stands in for a clean copy of its system. It runs privileged,
 # so Chromium can make its sandbox's namespaces there, and the runner lifts
@@ -560,12 +561,19 @@ case "$SYSTEM" in
   nix)
     sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 >/dev/null
     mkdir -p "$RUNNER_TEMP/nix"
-    cp "$PACKAGES/nix/package.nix" "$DEB" "$RUNNER_TEMP/nix/"
+    cp "$PACKAGES/nix/package.nix" "$RUNNER_TEMP/nix/"
     # Resolve once: the package and its native-module check need the same libc,
     # not this Ubuntu runner's Node with libraries from a newer Nix system.
     NIX_SOURCE="$(nix-instantiate --find-file nixpkgs -I "nixpkgs=$NIXPKGS")"
+    # A release publishes the recipe's download only after this check. Added
+    # under its own name and checksum, the Ubuntu package already is that
+    # download's store path, so the build fetches nothing; a package whose
+    # bytes differ from the recipe's checksum is not, and the build then
+    # fails at the unpublished address.
+    nix-store --add-fixed sha256 "$DEB" >/dev/null
+    # As a person builds it: callPackage fills every argument from nixpkgs.
     (cd "$RUNNER_TEMP/nix" && nix-build --out-link result -I "nixpkgs=$NIX_SOURCE" \
-      -E "with import <nixpkgs> {}; callPackage ./package.nix { src = ./$(basename "$DEB"); }")
+      -E "with import <nixpkgs> {}; callPackage ./package.nix {}")
     NATIVE_NODE="$(nix-build --no-out-link -I "nixpkgs=$NIX_SOURCE" '<nixpkgs>' -A nodejs)/bin/node"
     printf '%s\n' "$NIX_SOURCE" "$NATIVE_NODE" > "$EVIDENCE/nix-native-runtime.txt"
     APP="$(readlink -f "$RUNNER_TEMP/nix/result")/bin/infinitary"

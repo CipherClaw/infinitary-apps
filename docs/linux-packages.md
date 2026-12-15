@@ -75,6 +75,8 @@ A Claude crewmate's crew shell also looks in NixOS's system profile and on the s
 Nix has no way to say that one package replaces another: `nix-env` refuses to install the Infinitary package beside Firstmate 3000's, whose `firstmate-3000` command it shares, until `nix-env -e` takes the older one away.
 Omarchy is Arch with its own desktop, so it takes the Arch recipe.
 The Nix package builds against nixpkgs' own libraries with `autoPatchelfHook`, and its wrapper puts its own git on the search path.
+Its recipe takes only nixpkgs' own names as arguments and fixes its download inside the derivation: `callPackage` fills every argument nixpkgs has a name for, a defaulted one too, and nixpkgs' `src` is an alias that fails when read.
+A package file on the computer replaces the download through `overrideAttrs`, as the recipe's header shows.
 Never edit a rendered copy by hand.
 
 ## Git
@@ -200,7 +202,7 @@ They take the action and its script from the workflow's own commit, as they take
 - the Fedora package with zypper in clean `opensuse/tumbleweed:latest` and `opensuse/leap:16.0` containers, allowing its missing signature as a person must;
 - the Arch recipe, built with `makepkg` and installed with `pacman`, in a clean `archlinux:latest` container;
 - the AppImage in a clean `fedora:latest` container with a desktop's libraries and no git, where it must ask for git and quit when told to, and then, with git installed, the journey below; the check finds, photographs and answers that question with xdotool and ImageMagick from the same container's packages;
-- the Nix package, built with `nix-build` against nixos-26.05 and run from the Nix store on the runner.
+- the Nix package, built against nixos-26.05 with the command its recipe names, which passes nothing, and run from the Nix store on the runner; the Ubuntu package goes into the store first under the recipe's own name and checksum, so the build takes it as the recipe's download, which is not published yet.
 
 On arm64 (`build-arm64` and `check-arm64`, always on GitHub's hosted `ubuntu-24.04-arm`), the same journey runs on the Ubuntu 24.04 machine with AppArmor's restriction on, `ubuntu:24.04` and `ubuntu:26.04` containers, a `fedora:latest` container, an `opensuse/tumbleweed:latest` container, a `menci/archlinuxarm:latest` container (since Arch's official image is x64 only), the AppImage in a `fedora:latest` container, and Nix on the runner.
 
