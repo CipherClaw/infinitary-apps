@@ -36,7 +36,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "emit",
       tool: "emit_card",
-      does: "show or revise a card that asks only the question still open or states one fact, or answer in its thread; the app adds Decline to a choice itself",
+      does: "show or revise a card that asks only the question still open or states one fact, or answer in its thread; the app adds Decline to a choice itself; an id is lowercase words joined by single hyphens, with no dot or colon",
       shows: ["body", "actions", "id", "task_id", "reply"],
     },
     { verb: "close", tool: "close_card", does: "withdraw a card that no longer applies" },

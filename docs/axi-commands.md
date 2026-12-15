@@ -318,7 +318,7 @@ A new first mate tool adds its verb there.
 It splits the line as a POSIX shell does (`src/core/axi/commandLine.ts`), quotes and a quoted heredoc included, into commands joined by `;` or `&&`, and refuses a pipe, a redirection, a variable, a substitution that is not a quoted heredoc, or any other program.
 Each verb then goes through the crew commands' generated flags, help and argument check to the typed tool's own `run` (`answerAppToolOp`), so every refusal and consent stays in the tool.
 A flag takes no file: `@<file>` and `--<flag>-file` are left out of the help and refused.
-A field named `input` is the flag `--input-json`, since `--input` takes the whole call.
+A field named `input` is the flag `--input-json`, since `--input` takes the whole call, and every other JSON field takes `--<flag>-json` as well as `--<flag>`, an object too.
 The line is read whole first: one part that is not a plain, known and well-formed command means nothing on the line runs.
 A well-formed line runs in order, one after `&&` only when the one before it was not refused, and each answer comes under its command's name; a line whose every command was refused is an error.
 The answers are the tools' own, pictures included, and are not reshaped as a crewmate's shell answers are.

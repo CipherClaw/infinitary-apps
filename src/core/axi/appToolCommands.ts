@@ -368,7 +368,8 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
       }
       // Every list takes --<flag>-json, a list of objects too: help's forms
       // note names that form for any list (T[]), and crewmates reach for it.
-      if (kind === "scalar-array" || schema.type === "array") {
+      // The first mate, the seat without files, writes it for an object too.
+      if (kind === "scalar-array" || (kind === "json" && (schema.type === "array" || !files))) {
         const candidateJson = `--${kebab}-json`;
         if (!takenFlags.has(candidateJson)) {
           takenFlags.add(candidateJson);
@@ -393,6 +394,11 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
     });
   }
   return fields;
+}
+
+/** The flag help and examples write a JSON field with: a list's is --<flag>-json. */
+function shownJsonFlag(field: FieldDescriptor): string {
+  return (field.schema.type === "array" ? field.jsonFlag : undefined) ?? field.flag;
 }
 
 function invalid(message: string, help: string[]): never {
@@ -642,7 +648,7 @@ export function parseAppToolParams(
     }
 
     // Object or array-of-objects: accepts inline JSON, @file and --<flag>-file
-    // where the seat has files, and for a list --<flag>-json.
+    // where the seat has files, and --<flag>-json where it takes one.
     if (Number(hasMain) + Number(hasJson) + Number(hasFile) > 1) {
       // i18n-exempt: served to the crew in English
       invalid(
@@ -847,7 +853,7 @@ export function verbCallTemplate(
     const leaf = leaves.includes(field.name);
     const flags: string[] = [];
     if (shown && field.kind === "json") {
-      flags.push(`${field.jsonFlag ?? field.flag} <${leaf ? "json" : shapeText(field.schema)}>`);
+      flags.push(`${shownJsonFlag(field)} <${leaf ? "json" : shapeText(field.schema)}>`);
     } else {
       const placeholder = templatePlaceholder(field, files, leaf);
       flags.push(`${field.flag} ${placeholder}`);
@@ -948,7 +954,7 @@ function verbForms(
   const used = new Set<FlagForm>(full ? ["input"] : []);
   for (const field of fields) {
     if (field.kind === "boolean") used.add("boolean");
-    if (field.jsonFlag) used.add("list");
+    if (field.kind === "scalar-array" || field.schema.type === "array") used.add("list");
     if (field.kind === "json") used.add("json");
     if (field.kind === "json" && full) used.add("shape");
   }
@@ -1003,7 +1009,7 @@ function exampleFlag(field: FieldDescriptor, files: boolean): string {
   const value = exampleValue(field.schema, field.name);
   if (field.kind === "json") {
     if (files && depth(value) > 2) return `${field.flag} @${field.kebab}.json`;
-    return `${field.jsonFlag ?? field.flag} ${exampleArgument(value)}`;
+    return `${shownJsonFlag(field)} ${exampleArgument(value)}`;
   }
   return `${field.flag} ${exampleArgument(Array.isArray(value) ? value[0] : value)}`;
 }
@@ -1145,7 +1151,10 @@ function buildVerbCommand(
     if (field.jsonFlag) {
       flags[field.jsonFlag] = "value";
       // i18n-exempt: served to the crew in English
-      flagHelp[field.jsonFlag] = `Supply ${field.name} as a JSON array.`;
+      flagHelp[field.jsonFlag] =
+        field.kind === "json" && field.schema.type !== "array"
+          ? `Supply ${field.name} as JSON.`
+          : `Supply ${field.name} as a JSON array.`;
     }
   }
 

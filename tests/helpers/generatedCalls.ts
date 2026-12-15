@@ -103,11 +103,13 @@ export function generateForSchema(schema: JsonSchema, rng: () => number, depth =
  * round-trip testing, writing each boolean in a form `rng` picks: bare or
  * `--no-<flag>`, or its value after a space or `=`. A field that takes text
  * or something else is written as the plain text, as a session writes it.
+ * `objectFlag` `"json"` writes an object as `--<flag>-json`, which only a seat without files takes.
  */
 export function serializeAppToolCall(
   tool: BridgeToolSpec,
   params: Record<string, unknown>,
   rng: () => number,
+  objectFlag: "plain" | "json" = "plain",
 ): string[] {
   const props = (tool.parameters.properties ?? {}) as Record<string, JsonSchema>;
   const argv: string[] = [];
@@ -165,7 +167,7 @@ export function serializeAppToolCall(
         argv.push(...(String(item).startsWith("--") ? [`${flag}=${item}`] : [flag, String(item)]));
       continue;
     }
-    argv.push(flag, JSON.stringify(value));
+    argv.push(objectFlag === "json" ? `--${kebab}-json` : flag, JSON.stringify(value));
   }
   return argv;
 }

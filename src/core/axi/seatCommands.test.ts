@@ -85,7 +85,7 @@ describe("the first mate's commands", () => {
     expect(pointers).toEqual([]);
   });
 
-  it("run the call a line was written from, as flags, --input and both", async () => {
+  it("run the call a line was written from, as flags, --<flag>-json, --input and both", async () => {
     const { held, ran, run } = await recording();
     const rng = mulberry32(0x1009_9001);
     const CASES_PER_TOOL = 12;
@@ -103,6 +103,7 @@ describe("the first mate's commands", () => {
           Object.fromEntries(keys.slice(from, to).map((key) => [key, call[key]]));
         const forms = [
           serializeAppToolCall(spec, call, rng),
+          serializeAppToolCall(spec, call, rng, "json"),
           ["--input", JSON.stringify(call)],
           [
             "--input",
