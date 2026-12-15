@@ -1299,7 +1299,7 @@ A merge of a Bitbucket pull request the queue took and no flag shows yet, such a
 Bitbucket's queue is offered only on paid plans, so the stand-in journey holds it, not a live run.
 
 A queued answer is no merge.
-The kept approval then waits on `host-queue` (`hostQueued`, `src/core/orchestrator/changeMerge.ts`) and records on itself the version GitHub took and when (`MergeAuthorization.handed`), apart from the wait, which any later stop replaces.
+The kept approval then waits on `host-queue` (`hostQueued`, `src/core/orchestrator/mergeHostState.ts`) and records on itself the version GitHub took and when (`MergeAuthorization.handed`), apart from the wait, which any later stop replaces.
 Activity says "Waiting for the merge queue" in the kept merge's words (`keptHostQueue`); no card goes up, the first mate takes no turn and the crewmate is not woken, because nothing is needed from any of them, and the crewmate's conversation ends at its next idle boundary, until a removal opens a repair conversation or anyone's words open one of the task's own ("A repair of an approved change"; `docs/report-sort.md`, "The idle ladder").
 The app reads the queue again one minute later, then twice as long each time up to five minutes apart (`TIMED_WAITS`, `READ_ONLY_WAITS`, `src/core/orchestrator/mergeAuthorization.ts`), and at every crewmate idle boundary and at start, like any kept approval.
 Five minutes bounds how long a task stays open after GitHub merged it; a read sends nothing, so it costs one question to GitHub.
