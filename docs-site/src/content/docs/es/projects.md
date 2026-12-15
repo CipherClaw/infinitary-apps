@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "5d43118fa2735990"
+    "62de0ab6e1da3899"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -230,7 +230,11 @@ Cuando las comprobaciones de tu proyecto vuelven a escribir sus archivos generad
 Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la descripción de la solicitud de incorporación de cambios del lote los nombra.
 
 **Preguntar antes de fusionar** decide quién fusiona.
-Está activado para un proyecto nuevo, así que el trabajo terminado espera tu palabra.
+Esta opción está activada en los proyectos nuevos.
+Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archivos modificados con tus directrices permanentes, sin leer el contenido del diff.
+Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
+Si pediste decidir tú, la tarjeta espera tu clic.
+Si ninguna directriz decide, se aplica el ajuste del proyecto.
 Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin preguntarte.
 
 **Las fusiones necesitan revisión** se activa sola cuando las reglas del proyecto, o su primera solicitud de incorporación de cambios, muestran que una fusión espera la revisión de una persona, y también puedes activarla o desactivarla tú.

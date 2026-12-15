@@ -786,6 +786,7 @@ const USE_WORDS: Record<
       m.settingsDecisionUseInsideJobCost(),
     ],
   },
+  merge: { name: m.settingsDecisionUseMergeName, reads: m.settingsDecisionUseMergeReads },
   "action-review": {
     name: m.settingsDecisionUseActionReviewName,
     reads: m.settingsDecisionUseActionReviewReads,

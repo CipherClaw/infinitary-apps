@@ -19,6 +19,7 @@ import { ACTION_REVIEW_QUESTION } from "./actionReview";
 import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
+import { mergeQuestion } from "./mergeQuestion";
 import { tagQuestions } from "./tagQuestion";
 
 /**
@@ -71,6 +72,20 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   "event-screen": [{ screen: EVENT_SCREEN_QUESTION }],
   "card-reader": [CARD_READINGS],
   "saved-reset": [{ reset: SAVED_RESET_QUESTION }],
+  merge: [
+    {
+      merge: mergeQuestion([
+        {
+          id: "d-fixture",
+          origin: "captain-turn",
+          heard: { from: "turn" },
+          revision: 1,
+          scope: "everywhere",
+          text: "Merge changes limited to the README and its release note.",
+        },
+      ]),
+    },
+  ],
   tags: [
     tagQuestions([
       { name: "frontend", description: "Work on the window's screens." },

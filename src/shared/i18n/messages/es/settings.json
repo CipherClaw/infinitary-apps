@@ -384,6 +384,8 @@
   "settingsDecisionUseInsideJobShared": "Las líneas y el motivo de un trabajo que permitiste a una tarea, y el método, el proyecto y la ruta de la nueva solicitud de esa tarea, van al modelo que responde las decisiones. El motivo propio de la nueva solicitud no.",
   "settingsDecisionUseKindName": "Clasificación de tareas",
   "settingsDecisionUseKindReads": "Cada tarea nueva se ejecuta con un modelo adecuado al trabajo, así que las tareas sencillas gastan menos de la asignación de tu plan. Para ello, lee el título y el objetivo de la tarea, tus palabras, su proyecto y el trabajo relacionado.",
+  "settingsDecisionUseMergeName": "Fusionar según tus directrices",
+  "settingsDecisionUseMergeReads": "Al solicitar una fusión, se comparan la tarjeta, los nombres de archivos y recuentos de líneas, el origen de la tarea, la revisión y tus palabras con tus directrices permanentes. No se envía el diff.",
   "settingsDecisionUseReplyChecksName": "Proponer directrices permanentes",
   "settingsDecisionUseReplyChecksReads": "Cuando le dices a tu primer oficial cómo te gusta que se hagan las cosas, te ofrece guardarlo como una directriz permanente del proyecto, para que no tengas que repetirlo. Para ello, lee tus respuestas nuevas, la conversación en torno a ellas y la tarjeta que respondiste.",
   "settingsDecisionUseReviewerName": "Elegir un modelo para las revisiones",

@@ -203,7 +203,11 @@ When your project's checks write its generated files again on a batch (the files
 Those files keep the batch's copy, the batch writes them again, and the batch pull request's description names them.
 
 **Ask before merging** decides who merges.
-It is on for a new project, so finished work waits for your word.
+It is on for a new project.
+When a crewmate offers a merge, the decision model checks your standing directions against the card and the list of changed files, not the diff.
+If one of your directions permits this change, the app merges the offered version and shows you which direction it followed.
+If your directions say to ask, the merge waits for your click.
+When no direction decides, the project setting applies.
 Turn it off, and work that passes the checks may merge without asking you.
 
 **Merges need a review** turns on by itself when the project's rules, or its first pull request, show that a merge waits for a person's review, and you can turn it on or off yourself.

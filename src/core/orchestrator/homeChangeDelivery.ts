@@ -77,7 +77,7 @@ export function startHomeChangeDelivery({
   boardRows: () => readonly BatchHoldRow[];
   /** Owners built after this one, read when a callback runs. */
   later: {
-    supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake">;
+    supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake" | "mergeDirections">;
     firstmate: () => FirstmateAgent | undefined;
     projectContributions: () => Pick<ProjectContributions, "prepareTask">;
   };
@@ -119,6 +119,8 @@ export function startHomeChangeDelivery({
       comments: changeDelivery.comments,
       settling: later.supervisor().settling,
     }),
+    mergeDecision: (record, review, head) =>
+      later.supervisor().mergeDirections?.current(record, review, head),
     firstmate: () => later.firstmate(),
     note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     // The Batches panel reads the project again (docs/forge.md, "The Batches panel").

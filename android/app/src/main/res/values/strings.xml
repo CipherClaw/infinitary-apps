@@ -2984,6 +2984,14 @@
     <string name="mergeButtonSendForReview">Send for review</string>
     <string name="mergeButtonWhenChecksPass">Merge when checks pass</string>
     <string name="mergeContinues">The task continues after this merge.</string>
+    <string name="mergeDirectionAsk">Your direction %1$s leaves this merge to you.</string>
+    <string name="mergeDirectionAtVersion">Version %2$s: %1$s</string>
+    <string name="mergeDirectionInvalidated">the direction no longer approves this version</string>
+    <string name="mergeDirectionNone">No standing direction covers this merge.</string>
+    <string name="mergeDirectionPermit">Your direction %1$s permits this merge.</string>
+    <string name="mergeDirectionSource">Under your direction %1$s: “%2$s”</string>
+    <string name="mergeDirectionStale">This merge needs a new offer because the version or its approval changed.</string>
+    <string name="mergeDirectionUnsure">The decision model could not tell whether a direction covers this merge.</string>
     <string name="mergeHeldCommitted">A newer commit was made on this task\'s branch after this card went up. Merge returns when this card shows the newer commit.</string>
     <string name="mergeHeldEarlier">An earlier version of Infinitary showed this card. Merge returns when this card is shown again. The change itself did not move.</string>
     <string name="mergeHeldOther">Another pull request became this task\'s current change after this card went up. Merge returns when this card shows it.</string>
@@ -5432,6 +5440,8 @@
     <string name="settingsDecisionUseInsideJobShared">The lines and reason of a job you allowed a task, and the method, project and path of that task\'s new request, go to the model answering decisions. The new request\'s own reason does not.</string>
     <string name="settingsDecisionUseKindName">Task classification</string>
     <string name="settingsDecisionUseKindReads">Each new task runs on a model that fits the work, so easy tasks spend less of your plan\'s allowance. It reads the task\'s title, goal and your words, its project and related work.</string>
+    <string name="settingsDecisionUseMergeName">Merge under your directions</string>
+    <string name="settingsDecisionUseMergeReads">At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.</string>
     <string name="settingsDecisionUseReplyChecksName">Propose standing direction</string>
     <string name="settingsDecisionUseReplyChecksReads">When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don\'t have to say it again. It reads your new replies, the conversation around them and the card you answered.</string>
     <string name="settingsDecisionUseReviewerName">Choose a model for reviews</string>

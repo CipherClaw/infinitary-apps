@@ -62,6 +62,7 @@ import { TaskIntake } from "./intake";
 import { IntegrationAsks } from "./integrationAsks";
 import { oldestBoundJob } from "./jobWakes";
 import { mergeHold, standingAuthorization } from "./mergeAuthorization";
+import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import {
   type PlanStartHost,
@@ -179,6 +180,7 @@ export class CrewSupervisor {
   readonly hostOps: HostOps;
   /** The crew's facts: crew status, the crew counts and the lane facts. */
   readonly facts: CrewFacts;
+  readonly mergeDirections?: MergeDirections;
   /** What a crewmate's session calls back into: its tools' hooks and its session events. */
   readonly toolHooks: CrewToolHooks;
   /** Every background job's end the crew waits on, and each Claude client's background tasks. */
@@ -211,6 +213,9 @@ export class CrewSupervisor {
   private ruleNotes: RuleNotes | undefined;
 
   constructor(private readonly options: CrewSupervisorOptions) {
+    this.mergeDirections = options.mergeDecision
+      ? new MergeDirections(options, options.mergeDecision)
+      : undefined;
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
     this.reviewReads = new ReviewReads({
@@ -606,6 +611,7 @@ export class CrewSupervisor {
       deliverableOf,
       taskDelivery: (taskId) => this.facts.taskDelivery(taskId),
       taskAutonomy: (taskId) => this.facts.taskAutonomy(taskId),
+      mergeDecision: (record, review, head) => this.mergeDirections?.current(record, review, head),
       resolveTaskRef: (ref, param) => this.intake.resolveTaskRef(ref, param),
       notifyOp: (wake, origin, ref) => this.hooks.notifyOp(wake, origin, ref),
       pokeInbox: () => this.hooks.pokeInbox?.(),
@@ -687,6 +693,7 @@ export class CrewSupervisor {
       heldModel: (deviceId, bucket) => this.starts.spent.held(deviceId, bucket),
     });
     this.crewmateCards = new CrewmateCards(options, {
+      mergeDirections: this.mergeDirections,
       now: this.now,
       cards: this.cards,
       settling: this.settling,

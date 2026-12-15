@@ -283,11 +283,8 @@ describe("local direct unit reach", () => {
       expect(directUnitReach([owner], readers, root)).toEqual(readers);
       expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(contracts));
     }
-    // PR 1589 gave the provider catalog an import that plain Node could not
-    // load; both integration tests reach providers.ts in two hops. The classifier's narrowest
-    // middle module has 20 test importers, the widest catch two-hop reach owns, which INF-9787's
-    // replay set the cap above; the contract test's, tests/e2e/mockClaudeClient.ts, has more,
-    // so it keeps a contract row.
+    // PR 1589 gave the provider catalog an import that plain Node could not load.
+    // Both integration tests must run even when their middle modules outgrow the two-hop cap.
     expect(directUnitReach(["src/shared/providers.ts"], readers, root)).toEqual([
       classifier,
       "src/core/claude/claudeSession.contract.integration.test.ts",

@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "5d43118fa2735990"
+    "62de0ab6e1da3899"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -230,7 +230,11 @@ Wenn die Überprüfungen deines Projekts seine generierten Dateien in einem Bün
 Diese Dateien behalten die Fassung des Bündels, das Bündel schreibt sie neu, und die Beschreibung des Pull Requests des Bündels nennt sie.
 
 **Vor dem Zusammenführen fragen** entscheidet, wer zusammenführt.
-Bei einem neuen Projekt ist es an, damit fertige Arbeit auf dein Wort wartet.
+In neuen Projekten ist die Einstellung aktiviert.
+Bei einem Merge-Angebot vergleicht das Entscheidungsmodell die Karte und die Liste geänderter Dateien mit deinen dauerhaften Anweisungen, ohne den Diff zu lesen.
+Erlaubt eine deiner Anweisungen die Änderung, führt die App die angebotene Version zusammen und nennt die Anweisung.
+Hast du die Entscheidung dir selbst vorbehalten, wartet die Karte auf deinen Klick.
+Entscheidet keine Anweisung, gilt die Projekteinstellung.
 Schalte es aus, und Arbeit, die die Überprüfungen besteht, darf ohne Rückfrage zusammengeführt werden.
 
 **Zusammenführen braucht ein Review** schaltet sich von selbst ein, wenn die Regeln des Projekts oder sein erster Pull Request zeigen, dass ein Zusammenführen auf das Review einer Person wartet, und du kannst es auch selbst ein- oder ausschalten.

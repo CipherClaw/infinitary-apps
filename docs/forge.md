@@ -1196,7 +1196,11 @@ It merges as its own pull request at the captain's click, whatever that project'
 Discarding the task closes only the task's own change; the change in the other project stays open.
 Evidence: `changePublication.test.ts` (INF-2510) opens, reads and merges a change in a second project through that project's host, and refuses a project the app does not manage.
 The merge card's `review` names that id.
-With autonomy off, only the captain's button authorizes the merge; with it on, the app authorizes it from the card itself once its checks pass, unless the crewmate declared `asksFirst`, a standing direction's reason for the captain to decide this one (`SettleService.mergeRefusal` is the one reader of autonomy).
+At a merge offer, the default-on `merge` decision use reads the card as untrusted evidence and compares it with changed-file metadata, not patch content (`docs/decision-models.md`).
+In an ask-first project a heard captain-origin direction may approve only the offered head; in a project that merges on its own, a direction to ask leaves the card for the person.
+The project setting decides when no direction answers within 20 seconds, and explicit per-task merging takes precedence without a model call.
+The app checks the offered version and any approving direction again before sending a merge; its own approval never counts as a click or passes a hold.
+A repair at a new commit needs a new offer even when the project setting decided the previous one.
 A task may have several merge cards up at once, one per pull request.
 A merge card names one change, and the host writes on it whether its click closes the task (`mergeClosesLine`, `src/shared/cards.ts`): "Merging closes this task" for `after: close`, "The task continues after this merge" for `after: continue`, and for `after: close` too while a question or another pull request on the task is open.
 A continuing merge, on the task's own branch or any other, keeps the task and its working copy and wakes the crewmate once.
@@ -1634,8 +1638,9 @@ A later part built on another part's version that its crewmate rebuilt on the op
 The app keeps what it told on the project's batch record (`BatchRebuild`, `toldRebuild`, `src/core/batches/line.ts`): the change's version, the batch's branch and version, and the changes that version carries, in order.
 Its crewmate hears it once for each approved version, batch branch and ordered set of member versions.
 For an excluded candidate with an exact approval, a rewrite that keeps those members preserves a target still fetchable through the batch branch and replaces a target that branch no longer contains once.
-The `batch-rebuild` wake names the batch's pull request, branch and version, the changes it carries with their tasks, and asks the crewmate to bring only its own commits onto that version, run its validation again and declare the push with `conflictRepair`, giving the batch's version as `newBase` (`deliveryWakes.ts`).
-It is sent only while the captain's merge approval is kept; otherwise the task's line and its merge card say what follows.
+The `batch-rebuild` wake tells the crewmate which version to rebuild its own commits on and asks it to validate the result.
+When the approval is bound to its offer, the rebuilt commit needs a new merge offer after its checks pass.
+For an approval that can carry to a repair, the wake names the batch and its members and asks for `conflictRepair` with the batch's version as `newBase` (`deliveryWakes.ts`).
 A left-out change that was told reads `rebuild` in its place while its instruction stands, so its merge waits quietly on `queue` and names the version to build on.
 When the members of that open batch change and it is neither held nor stale, the app tries the exact approved change against the new tip, applying the same base and carrier rules as a combine.
 The exclusion keeps the candidate and its original approval in optional saved fields; an older exclusion without that information cannot be admitted by guessing it from the branch or the exclusion time.
@@ -1868,11 +1873,12 @@ A batch GitHub removed from its own merge queue holds the same way, with GitHub'
 
 A send-back, from a repair, Settings or the first mate, keeps the captain's approval, as a failed batch of one does (INF-5097, the captain's answer Keep).
 The version sent back stands as `sent-back` (`standing`, `src/core/batches/line.ts`): its merge waits on the checks, its batch check reads failed with the reason, and no Merge anyway is offered.
-Its crewmate repairs it in a new version and declares that with `conflictRepair`: impact none goes in line once the branch's own checks pass, with no new card; changed-work ends the approval and goes up on a new merge card, which the app approves once its checks pass when the task merges on its own and the captain decides otherwise ("A kept merge approval" in [delivery rigor](delivery-rigor.md)).
+An approval tied to the offered version cannot carry to a new commit, even for the same work: its crewmate offers the repaired version for a fresh decision.
+For an approval that can carry, the crewmate declares the repair with `conflictRepair`: impact `none` returns it to the line without a new card once its checks pass; `changed-work` requires a new merge card ("A kept merge approval" in [delivery rigor](delivery-rigor.md)).
 Either way, the checks its project's rules name for a sent-back change finish at the repaired version before the declaration, or before the new card.
 Where no approval covers that version, the crewmate shows a new merge card.
 Each approval that covers the version sent back keeps the send-back (`MergeAuthorization.sentBack`, `recordSentBack`), and its kept merge does not rest ("A requested merge") until a repair it accepts after the send-back.
-Where the approval already covered a newer version when the send-back came, as when a held batch still carried the older one, the crewmate's wake says so; once the sent-back checks pass there, the crewmate declares that newer version with `conflictRepair` from it to itself, impact none, which answers the send-back and puts it back in line with no card (`declareMergeRepair`).
+Where a transferable approval already covered a newer version when the send-back came, as when a held batch still carried the older one, the crewmate's wake says so; once the sent-back checks pass there, the crewmate declares that newer version with `conflictRepair` from it to itself, impact none, which answers the send-back and puts it back in line with no card (`declareMergeRepair`).
 Evidence: `sendBackRest.bounded.test.ts` (every sequence of up to four repairs, send-backs and answers through the host's own record writes and declaration) and `ownBatches.test.ts` (a send-back of a version the approval already moved past).
 The app keeps every send-back of an open task's change on the project's batch record (`BatchSendBack`, `sentBack`): the version, the reason, the batch's pull request, the batch's failed checks, and the checks that never ran to an end there - cancelled, skipped or unfinished, as the hold last read them (`BatchHold.notRun`).
 The hold reads those from the host's own facts: a manual job nobody started and a job allowed to fail that was cancelled count, while one allowed to fail that failed ran, and GitHub's row for a whole unfinished workflow run names no check.
@@ -1881,7 +1887,8 @@ Closing the task drops them.
 A send-back made before the project moved to a new address still stands at its version there: the change comes back in a new version, approved at the new address.
 A change that leaves the line because its approval or its batch belongs to the project's former address is not sent back: its approval ends, no send-back is kept, and its crewmate hears it needs fresh approval (`addressMoved`).
 The app judges nothing from them and counts nothing: it carries them to the agents who judge.
-The crewmate's `batch-sent-back` wake names the reason, every earlier send-back or that this is the first, the failed checks and the checks that never ran, and asks for the checks its project's rules name for a change sent back from its batch, finished at the repaired version before the repair is declared with `conflictRepair` or shown on a new merge card, since a repair declared with impact none rejoins with no card (`deliveryWakes.ts`).
+The crewmate's `batch-sent-back` wake names the reason, every earlier send-back or that this is the first, the failed checks and the checks that never ran, and asks for the checks its project's rules name for a change sent back from its batch, finished at the repaired version before the repair is declared with `conflictRepair` or shown on a new merge card.
+Only a repair whose approval can carry to its version rejoins without a fresh offer (`deliveryWakes.ts`).
 The `batch-held` wake lists each member's earlier send-backs, so the repair's brief carries them.
 The change's merge card says in its Batch check state how many times it was sent back, with each batch, reason and never-run checks in a list under the status line, also on a repaired version that is not in line yet (`BatchCheckFact.sentBack`, `settleCardFacts.ts`).
 

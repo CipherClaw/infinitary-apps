@@ -2569,6 +2569,14 @@
 "mergeButtonSendForReview" = "送去审查";
 "mergeButtonWhenChecksPass" = "检查通过后合并";
 "mergeContinues" = "这次合并之后，任务还会继续。";
+"mergeDirectionAsk" = "根据你的指示 %1$@，此次合并由你决定。";
+"mergeDirectionAtVersion" = "版本 %2$@：%1$@";
+"mergeDirectionInvalidated" = "该指示不再允许合并此版本";
+"mergeDirectionNone" = "没有适用于此次合并的长期指示。";
+"mergeDirectionPermit" = "你的指示 %1$@ 允许此次合并。";
+"mergeDirectionSource" = "依据你的指示 %1$@：“%2$@”";
+"mergeDirectionStale" = "版本或批准状态已更改，需要重新提议合并。";
+"mergeDirectionUnsure" = "决策模型无法确定是否有适用于此次合并的指示。";
 "mergeHeldCommitted" = "这张卡片出现后，这个任务的分支上又有了一个更新的提交。卡片显示新提交后，合并按钮会回来。";
 "mergeHeldEarlier" = "这张卡片是由较早版本的 Infinitary 显示的。卡片重新显示后，合并按钮会回来。更改本身没有变化。";
 "mergeHeldOther" = "这张卡片出现后，另一个拉取请求成了这个任务的当前更改。卡片显示它之后，合并按钮会回来。";
@@ -4649,6 +4657,8 @@
 "settingsDecisionUseInsideJobShared" = "你允许某个任务做的工作的各行和理由，以及该任务新请求的方法、项目和路径，会发送给回答判断的模型。新请求自己的理由不会发送。";
 "settingsDecisionUseKindName" = "任务分类";
 "settingsDecisionUseKindReads" = "每个新任务都会用适合这项工作的模型来运行，简单的任务因此更省你的套餐额度。它会读取任务的标题、目标和你的原话，以及所属项目和相关工作。";
+"settingsDecisionUseMergeName" = "按你的指示合并";
+"settingsDecisionUseMergeReads" = "请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。";
 "settingsDecisionUseReplyChecksName" = "提议长期指引";
 "settingsDecisionUseReplyChecksReads" = "当你告诉大副你希望事情怎么做时，它会提议把这一点保留为项目的长期指引，这样你就不必再说一遍。它会读取你的新回复、回复前后的对话以及你回复的卡片。";
 "settingsDecisionUseReviewerName" = "为审查选择模型";

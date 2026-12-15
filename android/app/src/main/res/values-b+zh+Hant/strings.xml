@@ -2881,6 +2881,14 @@
     <string name="mergeButtonSendForReview">送交審查</string>
     <string name="mergeButtonWhenChecksPass">檢查通過後合併</string>
     <string name="mergeContinues">這次合併後，任務會繼續進行。</string>
+    <string name="mergeDirectionAsk">根據你的指示 %1$s，這次合併由你決定。</string>
+    <string name="mergeDirectionAtVersion">版本 %2$s：%1$s</string>
+    <string name="mergeDirectionInvalidated">這項指示不再允許合併此版本</string>
+    <string name="mergeDirectionNone">沒有適用於這次合併的長期指示。</string>
+    <string name="mergeDirectionPermit">你的指示 %1$s 允許此次合併。</string>
+    <string name="mergeDirectionSource">依據你的指示 %1$s：「%2$s」</string>
+    <string name="mergeDirectionStale">版本或核准狀態已變更，需要重新提議合併。</string>
+    <string name="mergeDirectionUnsure">決策模型無法確定是否有適用於這次合併的指示。</string>
     <string name="mergeHeldCommitted">這張卡片出現後，這個任務的分支上又有了一個較新的提交。卡片顯示新提交後，合併按鈕會回來。</string>
     <string name="mergeHeldEarlier">這張卡片是由較早版本的 Infinitary 顯示的。卡片重新顯示後，合併按鈕會回來。變更本身沒有變化。</string>
     <string name="mergeHeldOther">這張卡片出現後，另一個 pull request 成了這個任務目前的變更。卡片顯示它之後，合併按鈕會回來。</string>
@@ -5237,6 +5245,8 @@
     <string name="settingsDecisionUseInsideJobShared">你允許某項任務做的工作的各行和理由，以及該任務新請求的方法、專案和路徑，會傳送給回答判斷的模型。新請求本身的理由不會傳送。</string>
     <string name="settingsDecisionUseKindName">任務分類</string>
     <string name="settingsDecisionUseKindReads">每項新任務都會用適合這項工作的模型執行，簡單的任務因此更省方案額度。它會讀取任務的標題、目標和你的原話，以及所屬專案和相關工作。</string>
+    <string name="settingsDecisionUseMergeName">依照你的指示合併</string>
+    <string name="settingsDecisionUseMergeReads">請求合併時，決策模型會將卡片、變更檔案名稱和行數、任務來源、審查結果及你的原話與長期指示比對。不會傳送差異內容。</string>
     <string name="settingsDecisionUseReplyChecksName">提議長期指引</string>
     <string name="settingsDecisionUseReplyChecksReads">當你告訴大副你希望事情怎麼做時，它會提議把這一點保留為專案的長期指引，這樣你就不必再說一遍。它會讀取你的新回覆、回覆前後的對話以及你回覆的卡片。</string>
     <string name="settingsDecisionUseReviewerName">為審查選擇模型</string>

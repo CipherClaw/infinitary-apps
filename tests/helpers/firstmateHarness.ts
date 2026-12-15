@@ -330,6 +330,7 @@ export function setup(
     selfSourceFacts?: ConstructorParameters<typeof FirstmateAgent>[0]["selfSourceFacts"];
     selfSourceFactsAsync?: ConstructorParameters<typeof FirstmateAgent>[0]["selfSourceFactsAsync"];
     checkCi?: ConstructorParameters<typeof CrewSupervisor>[0]["checkCi"];
+    mergeDecision?: ConstructorParameters<typeof CrewSupervisor>[0]["mergeDecision"];
     completionPresentation?: ConstructorParameters<
       typeof CrewSupervisor
     >[0]["completionPresentation"];
@@ -422,6 +423,7 @@ export function setup(
   const supervisor = new CrewSupervisor({
     sessions: { pi: crew },
     checkCi: options.checkCi,
+    mergeDecision: options.mergeDecision,
     completionPresentation: options.completionPresentation,
     ...(options.crewSource ? { source: options.crewSource } : {}),
     ...(options.captainPlaces ? { captainPlaces: options.captainPlaces } : {}),

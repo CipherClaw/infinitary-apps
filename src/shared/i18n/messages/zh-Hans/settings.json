@@ -374,6 +374,8 @@
   "settingsDecisionUseInsideJobShared": "你允许某个任务做的工作的各行和理由，以及该任务新请求的方法、项目和路径，会发送给回答判断的模型。新请求自己的理由不会发送。",
   "settingsDecisionUseKindName": "任务分类",
   "settingsDecisionUseKindReads": "每个新任务都会用适合这项工作的模型来运行，简单的任务因此更省你的套餐额度。它会读取任务的标题、目标和你的原话，以及所属项目和相关工作。",
+  "settingsDecisionUseMergeName": "按你的指示合并",
+  "settingsDecisionUseMergeReads": "请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。",
   "settingsDecisionUseReplyChecksName": "提议长期指引",
   "settingsDecisionUseReplyChecksReads": "当你告诉大副你希望事情怎么做时，它会提议把这一点保留为项目的长期指引，这样你就不必再说一遍。它会读取你的新回复、回复前后的对话以及你回复的卡片。",
   "settingsDecisionUseReviewerName": "为审查选择模型",
