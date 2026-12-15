@@ -200,6 +200,7 @@ Each press shows the first new card in the stack's order that it has not shown o
 The walk starts over, as the row's place does, when Home's row is built again, such as after another tab showed on a compact window.
 When the shown card leaves the row, an unread card comes up first, else the card after it, else the one before it, by the Mac's rule (`PhoneCardDeparture`).
 A closed card the computer opens again (`inf:cards:show-past`, heard as `past_card_shown`), or one a task record opens ("Tasks, Activity and the record"), is read with `inf:cards:past` into `PhoneSession.pastCards` and then shown, standing alone on Home, read-only, as the iPhone's past card does (`PastCard.kt`): the Past mark, how it ended and when, the answers and the words its closing choice sent, its thread as it closed, and its choices with no press, the one chosen drawn with an accent edge.
+Above its choices it shows what went with its closing choice from the card's field (`PastCarried`): "Sent with your choice:" with the words, each note naming its part with its comment, the pictures small and the files; the computer sends that `carried` only to a phone whose hello lists `choice-attachments`, as this one's does.
 It has no reply field and is not marked seen; its minus is Hide, which gives the row back on the card it covered, and it also goes once another card is shown or the stack holds it again.
 A window made again, as for a new appearance or language, keeps it, or keeps it hidden.
 A message sent while it stands names it as `pastCardId`.
@@ -600,7 +601,6 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `rest` | `testCharacterAndPastChoices` | Phase 1 |
 
 `KeyboardWaysOutJourney` is back without two of its iPhone part's steps: a pull down from the thread's head and a tap on that head, which close the keyboard, owned by INF-13588.
-`CardsCarriedJourney` is back without its iPhone part's past card naming the note and showing the photo that went with the choice, owned by INF-13589.
 `TalkComposeJourney` is back without two of its iPhone part's steps: a Conversation tile opening an answered card, owned by INF-13581, and the words of a line typed under a card on the strip, owned by INF-13580.
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests in Phase 3, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone.
