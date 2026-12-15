@@ -142,6 +142,8 @@ In the body's place the stopped card says it stopped responding, says its choice
 A stopped card keeps no page while another tab shows on a compact window, so its body is built again when Home comes back.
 A choice or reply on a stopped card carries the body's last answers as a fallback reading with the gap `no-fresh-reading`, and a stopped body that gave none says the card is not ready and sends nothing until Retry.
 While an accessibility service such as TalkBack is on, a body starts its WebView's accessibility before its page loads: Android System WebView 133 remembers which nodes it shows as leaves by their memory address and forgets them only when a node's children change in a WebView whose accessibility has started, so a body started later could take a closed body's answers and read as its title alone (`CardBody`; the Android check's `card-body-read` part).
+A card keeps one 48 dp bar in place, as the iPhone does (INF-6136, `CardBar`): its kind, a review finding, the quick mark, its task's key, where its crewmate runs and the minus that puts it aside, all centred on one line.
+The title, body, sound, files, the thread's latest line, secret fields, reply row and choices scroll under the bar in the card's one scroller (`card-scroll`), in the iPhone's foot order with the choices last; on a phone on its side, a window shorter than 480 dp, or while the keyboard leaves the card less than twice the bar's height, the bar scrolls with them so the card's words and its reply's Send keep the room, and it comes back as the keyboard closes.
 A card's choices sit at its foot in the iPhone's footer order, quiet ones such as the app's Decline first and the default last at the trailing edge, wrapping onto another line when they do not fit, and a label wider than the row wraps inside its button; a live note has only its one button, Done or Got it.
 While a required question in the body has no answer, the default is drawn muted, a faint hairline with muted words, and a press on it says to answer each required question first.
 A decision whose body asks questions starts its choices' first line with the count of its answers, in the iPhone's words (`CardAnswersCount`): the questions still to answer, then the picks once every required one has one, with the changed answers and those left to their default after them.
@@ -153,6 +155,7 @@ One tapped while the computer is out of reach comes back with the session's chan
 A scroll still in progress takes the next press to stop itself, and a swipe that moves nothing leaves one behind for a frame or two: the card's fling at its edge, then the row's pager settling the leftover speed.
 The minus hears a press its card or the row took that way as its own tap once the finger lifts where it pressed (`tapThroughScroll`), so a tap on it right after a swipe still puts the card aside or shows the refusal.
 A change runs on the session's own scope, so a card that leaves at the tap still hears its outcome.
+A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's scroll under the card's id and opening, so a revision in place, a refusal bringing a card back and a turn of the phone keep its place.
 Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sends the choice with no intent (`PhoneSession.pressInPlace`), so the card stays on the row and the computer redraws it in place, and a refusal shows in the change notice.
 Replies keep their drafts per card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
 A card's field takes photos from the library through Android's Photo Picker, its Add photos button inside the field's leading end, within the pictures the computer takes; they wait as chips above the field, kept per card while the app runs.
@@ -171,7 +174,7 @@ A reply sent from either side turns the card to its back with the keyboard down.
 The back's thread keeps the reader's place by the rule of `docs/card-threads.md`, "Keeping your place" (`ThreadPlace`): it opens at its foot and follows there, new lines taller than the view open at their first line, the reader's own reply goes to the foot, and once the reader scrolls up nothing else moves it, while the jump down over its foot counts the lines that came below.
 Lines that come while the reader's own scroll is under way, a finger still dragging the thread up from its foot included, are counted too and the view stays under the finger; the scroll ends once the finger is up and the view has come to rest, in either order.
 While the reply on a card's face or a text box in its body holds the on-screen keyboard, the pager and the message box step aside, the box keeping its draft and photos, and the card grows down to the keyboard; they come back as the keyboard closes.
-The card's scroller keeps the field wholly in view with 16 dp under it wherever its shown height holds both (`PhoneTyping.rest`), and a person's own scroll while typing stays where they put it; the reply sits under the card's choices, so it always rests by that margin.
+The card's scroller keeps the field wholly in view with 16 dp under it wherever its shown height holds both (`PhoneTyping.rest`), and a person's own scroll while typing stays where they put it; the reply sits above the card's choices, so it always has room to rest by that margin.
 A reply holding the keyboard grows no taller than the card shows, scrolling its own lines past that.
 While a field types in a card that runs past its scroller, the card runs 16 dp further at its end, so a field at the foot can rest with that margin too.
 The body's focused text box comes from a script WebView starts in every frame of the card's page, as the iPhone's `CardFocus` reads it (`CardBody.FOCUS`); the trusted page adds where the frame sits and passes it to native code.
@@ -553,7 +556,7 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `address` | `testJoinByAddress` | `AddressJourney` |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | `PickJourney` |
 | `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1, pending INF-11812 |
-| `cards-top-bar` | `testCardTopBar` | Phase 1, pending INF-11812 |
+| `cards-top-bar` | `testCardTopBar` | `CardsTopBarJourney` |
 | `cards-revised-scroll` | `testRevisedCardScrollsToItsChoices` | `CardsRevisedScrollJourney` |
 | `project-filter` | `testProjectFilter` | `ProjectFilterJourney` |
 | `project-filter-cards` | `testProjectFilterCards` | Phase 1, pending INF-11856 |

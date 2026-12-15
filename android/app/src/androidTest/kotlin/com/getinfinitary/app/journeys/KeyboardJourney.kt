@@ -32,8 +32,9 @@ import kotlin.math.roundToInt
  * names each situation that leaves the room.
  *
  * The iPhone's names map to Android's tags: its `message-box` field is `message-input` inside the `message-box`
- * composer, `send-reply` is `card-send`, `send-message` is `send-button` and `card-scroll` is the shown card's own
- * `card-<id>` scroller. The bar's Done the iPhone closes the keyboard with is Android's Back.
+ * composer, `send-reply` is `card-send` and `send-message` is `send-button`; `card-scroll` keeps its name, the shown card's
+ * own scroller under the card's bar, inside the card's `card-<id>` page. The bar's Done the iPhone closes the keyboard
+ * with is Android's Back.
  */
 abstract class KeyboardJourney : CardBodyJourney() {
     private val density = instrumentation.targetContext.resources.displayMetrics.density
@@ -55,10 +56,10 @@ abstract class KeyboardJourney : CardBodyJourney() {
         fun part(tag: String): Part? = parts.firstOrNull { it.tag == tag && (it.card == null || it.card == card) }
         fun all(match: (String) -> Boolean): List<Part> = parts.filter { match(it.tag) && (it.card == null || it.card == card) }
         /** The shown card's scroller, as far as its page shows it. */
-        val scroller: Rect? get() = page?.shown
+        val scroller: Rect? get() = scrollPart?.shown
         /** How far the shown card has scrolled. */
-        val scrolled: Float? get() = page?.scroll
-        private val page: Part? get() = card?.let { id -> parts.firstOrNull { it.tag == "card-$id" } }
+        val scrolled: Float? get() = scrollPart?.scroll
+        private val scrollPart: Part? get() = card?.let { id -> parts.firstOrNull { it.tag == "card-scroll" && it.card == id } }
     }
 
     protected fun dp(value: Int): Int = (value * density).roundToInt()
@@ -84,12 +85,15 @@ abstract class KeyboardJourney : CardBodyJourney() {
             val parts = mutableListOf<Part>()
             val lines = mutableMapOf<String, MutableList<String>>()
             fun tagOf(node: SemanticsNode) = node.config.getOrNull(SemanticsProperties.TestTag)
-            fun holdsTitle(node: SemanticsNode): Boolean = node.children.any { tagOf(it) == "card-title" || holdsTitle(it) }
+            fun holdsScroller(node: SemanticsNode): Boolean = node.children.any {
+                (tagOf(it) == "card-scroll" && SemanticsProperties.VerticalScrollAxisRange in it.config) || holdsScroller(it)
+            }
             fun visit(node: SemanticsNode, card: String?) {
                 val tag = tagOf(node)
-                // A card's page is its own vertical scroller, tagged card-<id> around the card's title. The row of pages around
-                // them (`card-row`) holds titles too but scrolls sideways; every other card- tag names a part of one card.
-                val page = if (tag != null && tag.startsWith("card-") && SemanticsProperties.VerticalScrollAxisRange in node.config && holdsTitle(node)) {
+                // A card's page, tagged card-<id>, holds the card's bar and its own vertical scroller, `card-scroll`, which
+                // holds the rest. The row of pages around them (`card-row`) holds scrollers too; every other card- tag names a
+                // part of one card.
+                val page = if (tag != null && tag.startsWith("card-") && tag != "card-row" && tag != "card-scroll" && holdsScroller(node)) {
                     tag.removePrefix("card-")
                 } else null
                 val inCard = page ?: card

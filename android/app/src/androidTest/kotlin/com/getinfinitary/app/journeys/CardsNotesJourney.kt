@@ -120,6 +120,12 @@ class CardsNotesJourney : Journey() {
                 device.setOrientationNatural()
                 device.unfreezeRotation()
             }
+            // The turn back makes the window again too, and while it does the screen has no root to read, so a scroll
+            // asked for then finds no card and moves nothing. The upright card stands taller than it is wide.
+            val upright = CardNodes.waitUntil(REACH_MS) {
+                device.findObject(By.res(CARD_PAGE))?.visibleBounds?.let { it.height() > it.width() } == true
+            }
+            if (!upright) fail("The notes card never stood upright again after the turn back\n${dump()}")
         }
 
         CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-send") }

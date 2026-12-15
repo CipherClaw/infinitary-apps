@@ -171,11 +171,11 @@ class CardsMediaJourney : Journey() {
             device.findObject(By.res("card-sound-time"))?.text?.takeIf { !it.startsWith("0:00") }
         }
         assertTrue("The strip reads the clip's own length: $time", time.endsWith(" / 0:20"))
-        assertEquals("The strip carries the clip's caption", SOUND_CAPTION, requireVisible(By.res("card-sound-caption"), "the strip's caption").text)
+        assertEquals("The strip carries the clip's caption", SOUND_CAPTION, reveal("the strip's caption", By.res("card-sound-caption")).text)
         picture("card-sound-playing")
-        requireVisible(soundToggle(), "the strip's toggle").click()
+        reveal("the strip's toggle", soundToggle()).click()
         toggleReads(PLAY, "Pause holds the clip")
-        requireVisible(soundToggle(), "the strip's toggle").click()
+        reveal("the strip's toggle", soundToggle()).click()
         toggleReads(PAUSE, "Play goes on with the clip")
         device.pressHome()
         waitForStop()
@@ -486,6 +486,10 @@ class CardsMediaJourney : Journey() {
         val high = bounds.top + bounds.height() / 4
         if (direction == Direction.DOWN) device.swipe(x, low, x, high, SCROLL_STEPS) else device.swipe(x, high, x, low, SCROLL_STEPS)
         device.waitForIdle()
+        // A swipe that moved nothing sends no accessibility event, so waitForIdle returns at the lift, while the row's pager
+        // still settles the swipe's leftover fling (34 to 51 ms measured): a press in that window goes to the pager, which
+        // drags it along its own axis and leaves the card where it was. The next swipe starts after that settle.
+        SystemClock.sleep(SETTLE_MS)
         return shownWords(shownColumn() ?: return false) != before
     }
 
@@ -601,6 +605,8 @@ class CardsMediaJourney : Journey() {
         const val TAP_GAP_MS = 100L
         const val FLING_STEPS = 8
         const val SCROLL_STEPS = 60
+        /** About four times the row pager's longest measured settle after a vertical swipe's lift. */
+        const val SETTLE_MS = 200L
         const val MOST_SCROLLS = 16
         const val INK_GAP = 0.5
 
