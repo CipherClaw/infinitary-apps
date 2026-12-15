@@ -472,7 +472,9 @@ The iPhone draws Liquid Glass on four surfaces: the top strip, the floating mess
 On Android those four are frosted, blurred and tinted, on Android 12 and later while the scene holds Full or Light; everywhere else, and whenever Android turns window blur off, they draw the solid panel the iPhone draws before iOS 26 (the captain's glass answer on INF-10335).
 The strip, the message box and the notices blur the screen under them with Haze; a sheet blurs what lies behind its window with Android's window blur.
 A view cannot blur a `SurfaceView`'s pixels, so over the crew scene the scene's own pen blurs and tints the region under each floating surface, which then draws only its border.
-Home and Panels also draw the solid panel while they keep a card body or a panel's page taller than the GPU's largest texture (`PhoneGpu`): the frost draws the screen under it in an offscreen layer, where Android cannot fit such a WebView and ends the app.
+The frost draws the screen under it in an offscreen layer, where Android's GL renderer ends the app when it draws a WebView there itself through a scratch surface it cannot get: none when the WebView's part inside that layer is empty or taller than the GPU's largest texture.
+So every WebView reaches the frost from a layer of its own, which the frost copies: a card body from its card's rounded corners, a panel's page from the hardware layer `PanelPage` gives it.
+A WebView taller than the GPU's largest texture fits no layer, so Home and Panels draw the solid panel while they keep a card body or a panel's page that tall (`PhoneGpu`).
 Both looks are pictured in the checks.
 A sheet that opens half way goes whole once the software keyboard comes up for a field in it (`PhoneSheet`), since the keyboard would otherwise cover its lower half; it stays whole when the keyboard leaves.
 The app keeps Infinitary's own tokens, fonts and color themes and does not use Dynamic Color; the design skill's `components/devices/PhoneView.prompt.md` gains an Android section before the first screen is built.
