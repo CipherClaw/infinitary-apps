@@ -351,7 +351,8 @@ private fun CardRow(
     LaunchedEffect(alone) {
         if (alone) return@LaunchedEffect
         rowCards.indexOfFirst { it.id == covered[0] }.takeIf { it >= 0 }?.let { pager.scrollToPage(it) }
-        snapshotFlow { pager.currentPage }.collect { covered[0] = rowCards.getOrNull(it)?.id }
+        // Read after the row has become the past card alone, the page names the past card, which covers nothing.
+        snapshotFlow { pager.currentPage }.collect { page -> rowCards.getOrNull(page)?.takeIf { !it.isPast }?.let { covered[0] = it.id } }
     }
     // Only the shown panel card runs a page; one paged away from is born again from its kept place when it shows again.
     LaunchedEffect(pager.currentPage, stage) { panels?.shownCard = stage.getOrNull(pager.currentPage)?.panelEntryId }
@@ -364,12 +365,14 @@ private fun CardRow(
     val ids = stage.map { it.id }
     val before = remember { RowBefore() }
     var departing = false
+    // A past card standing alone leaves for the card it covered, in this same scroll, so the rule cannot pass it over.
     before.shown?.takeIf { it !in ids }?.let { left ->
-        val up = PhoneCardDeparture.comesUp(left, before.ids, ids) { id -> stage.firstOrNull { it.id == id }?.let(isNew) == true }
+        val up = covered[0]?.takeIf { before.alone && it in ids }
+            ?: PhoneCardDeparture.comesUp(left, before.ids, ids) { id -> stage.firstOrNull { it.id == id }?.let(isNew) == true }
         val index = up?.let(ids::indexOf) ?: -1
         if (index >= 0 && index != pager.currentPage) { pager.requestScrollToPage(index); departing = true }
     }
-    SideEffect { before.ids = ids; before.shown = stage.getOrNull(pager.currentPage)?.id }
+    SideEffect { before.ids = ids; before.shown = stage.getOrNull(pager.currentPage)?.id; before.alone = alone }
     val current = stage.getOrNull(pager.currentPage)
     fun showNew() {
         val press = walk.press(stage, current, isNew) ?: return
@@ -494,6 +497,7 @@ private suspend fun PagerState.measured(row: () -> List<String>, keys: () -> Lis
 private class RowBefore {
     var ids: List<String> = emptyList()
     var shown: String? = null
+    var alone = false
 }
 
 /**

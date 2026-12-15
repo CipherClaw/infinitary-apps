@@ -287,8 +287,7 @@ class CardsMergeJourney : Journey() {
         requireVisible(By.res("past-ending"), "the closed source card standing alone as a past card")
         picture("card-asked-chose-opened-past")
         tap(By.res("card-aside"))
-        // Putting the opened card aside can leave another card in front, so the journey pages back to the one chosen on.
-        pageTo(choseTitle)
+        cardTitle(choseTitle)
         putAside(pageOf(choseTitle), choseTitle)
     }
 

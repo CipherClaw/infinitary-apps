@@ -1215,6 +1215,29 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
+     * INF-13695, as the iPhone returns to it (`PhoneJourney+CardsMerge.swift`): a past card covers the card being read, and
+     * hiding it turns the row back to that card, not to the row's first.
+     */
+    @Test fun hidingAPastCardTurnsBackToTheCardItCovered() {
+        val computer = StandInComputer(mapOf(PhoneCardRequest.`past`.raw to closedChart()))
+        // After the buoys card comes an unread merge card, the card the Mac's departure rule brings up when the shown one leaves.
+        val read = MergeCardFixture.card + mapOf("id" to "harbour-read", "currentUpdateSeen" to true)
+        inReach(computer, cards = StandInComputer.json(listOf(read, StandInComputer.home.list.first { it["id"].text == "c-buoys" }, MergeCardFixture.card)))
+        fun place() = compose.onAllNodesWithTag("card-pager-count").fetchSemanticsNodes().firstOrNull()?.config?.getOrNull(SemanticsProperties.Text)?.joinToString()
+        until { place() != null }
+        compose.onNodeWithTag("card-pager-count").performClick()
+        compose.onNodeWithTag("card-pager-pick-c-buoys").performClick()
+        until { place() == "2 of 3" }
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
+        until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("card-aside").assertContentDescriptionEquals("Hide").performClick()
+        until { compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isEmpty() && place() != null }
+        compose.waitForIdle()
+        assertEquals("2 of 3", place())
+        compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
+    }
+
+    /**
      * INF-11895, as the iPhone's talk-compose part takes a paste: a picture copied to the clipboard pastes into the
      * message box as one more photo, the words already typed stay as they are, and the message carries both.
      */
