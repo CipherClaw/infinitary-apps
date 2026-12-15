@@ -842,7 +842,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
               : {}),
           },
         )),
-    // Every address the home offers, kept for this computer's next run.
+    // Where a move, or the home between welcomes, says it listens now, kept
+    // for this computer's next run.
     onRoutes: (routes) => {
       const kept = joinedHome.read()?.grant;
       if (!kept || !routesFor(kept)) return;
@@ -851,6 +852,34 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         joinedHome.routes(routes.at, routes.also);
       } catch (error) {
         log(`could not keep where the home listens: ${String(error)}`);
+      }
+    },
+    // What each welcome said - every address the home offers, its name, and
+    // where the home says this computer runs - kept for the next run and for
+    // the next time its agent is set up, in one write (docs/windows.md,
+    // "Joining another computer"). One that cannot be kept is said with the
+    // system's reason; this run goes on with what it heard, and the next
+    // welcome, which tells all of it again, tries again.
+    onWelcome: (said) => {
+      const kept = joinedHome.read()?.grant;
+      const routes = said.routes && kept && routesFor(kept) ? said.routes : null;
+      if (routes) dialing = { ...dialing, at: routes.at, also: routes.also };
+      if (said.name) name = said.name;
+      if (said.onHomeMac !== null) onHomeMac = said.onHomeMac;
+      try {
+        joinedHome.heard({
+          ...(routes ? { routes } : {}),
+          ...(said.name ? { name: said.name } : {}),
+          ...(said.onHomeMac === null ? {} : { onHomeMac: said.onHomeMac }),
+        });
+      } catch (error) {
+        say(
+          helperWords.welcomeNotSaved(
+            place,
+            name,
+            error instanceof Error ? error.message : String(error),
+          ),
+        );
       }
     },
     ...(options.retryMs ? { retryMs: options.retryMs } : {}),
@@ -981,20 +1010,6 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       return (await holding()).host.answer(channel, args);
     },
     onState: (state) => {
-      if (state.name && state.name !== name) {
-        name = state.name;
-        joinedHome.name(state.name);
-      }
-      // Where the home says this computer runs, kept on the grant for the
-      // next time its agent is set up and its run starts.
-      if (state.onHomeMac !== null && state.onHomeMac !== onHomeMac) {
-        onHomeMac = state.onHomeMac;
-        try {
-          joinedHome.onHomeMac(state.onHomeMac);
-        } catch (error) {
-          log(`could not keep where the home says this computer runs: ${String(error)}`);
-        }
-      }
       // What the home allows this computer, kept for the window beside it.
       if (state.abilities) {
         try {

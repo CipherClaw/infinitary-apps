@@ -2121,6 +2121,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary could not open your saved work yet</string>
     <string name="devicesWorkJoined">This computer\'s work joined your first mate: its subscriptions, sign-ins and tasks are your first mate\'s own now, and Settings → Devices shows one computer</string>
     <string name="devicesWorkSavedByNewer">A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s could not save what %2$s said when it answered. Its work goes on, and it tries again when %2$s next answers.</string>
     <string name="dialogAdd">Add</string>
     <string name="dialogAttach">Attach</string>
     <string name="dialogCancel">Cancel</string>

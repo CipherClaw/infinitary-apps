@@ -2046,6 +2046,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary chưa mở được công việc đã lưu của bạn</string>
     <string name="devicesWorkJoined">Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính</string>
     <string name="devicesWorkSavedByNewer">Một phiên bản Infinitary mới hơn đã lưu công việc này, nên phiên bản này giữ nguyên như vậy. Hãy cài đặt phiên bản Infinitary mới hơn đó tại đây để tiếp tục.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s không thể lưu những gì %2$s cho biết khi phản hồi. Công việc vẫn tiếp tục, và sẽ thử lại khi %2$s phản hồi lần sau.</string>
     <string name="dialogAdd">Thêm</string>
     <string name="dialogAttach">Đính kèm</string>
     <string name="dialogCancel">Hủy</string>

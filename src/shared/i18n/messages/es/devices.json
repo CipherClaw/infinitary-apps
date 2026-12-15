@@ -385,5 +385,6 @@
   "devicesWorkJoinHeldNext": "Cierra cualquier otro programa que use archivos de la carpeta de Infinitary y vuelve a abrir Infinitary.",
   "devicesWorkJoinHeldTitle": "Infinitary aún no pudo abrir tu trabajo guardado",
   "devicesWorkJoined": "El trabajo de este ordenador se unió a tu primer oficial: sus suscripciones, inicios de sesión y tareas ahora son de tu primer oficial, y Ajustes → Dispositivos muestra un solo ordenador",
-  "devicesWorkSavedByNewer": "Una versión más nueva de Infinitary guardó este trabajo, así que esta versión lo deja como está. Instala aquí esa versión más nueva de Infinitary para continuar."
+  "devicesWorkSavedByNewer": "Una versión más nueva de Infinitary guardó este trabajo, así que esta versión lo deja como está. Instala aquí esa versión más nueva de Infinitary para continuar.",
+  "devicesWorkWelcomeNotSaved": "{here} no pudo guardar lo que {home} dijo al responder. Su trabajo sigue, y lo intenta de nuevo cuando {home} vuelva a responder."
 }

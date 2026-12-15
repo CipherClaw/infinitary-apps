@@ -1,12 +1,17 @@
 import { join } from "node:path";
 import type { DeviceGrant } from "@shared/devices";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { WebSocket } from "ws";
+import { home as homeAt } from "../../../tests/helpers/connectionHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { dialHome } from "../devices/dial";
 import { createKeyIdentity } from "../devices/identity";
 import { JoinedHome } from "../devices/joinedHome";
 import { adoptWindowGrant } from "./fromWindow";
 import { keepHeard } from "./join";
 import { lockFolder } from "./lock";
+import { type HelperRun, startHelper } from "./run";
+import { helperWords } from "./words";
 import { setUpWork } from "./workSetup";
 
 /**
@@ -42,9 +47,16 @@ function holdAsItAppears(): void {
   holder.holding = true;
 }
 
-afterEach(() => {
+/** The other program lets every record it holds go, and holds no more. */
+function letGo(): void {
   holder.holding = false;
   holder.held.clear();
+}
+
+const runs: HelperRun[] = [];
+afterEach(() => {
+  for (const run of runs.splice(0)) run.stop();
+  letGo();
 });
 
 const home = createKeyIdentity("The home").pin;
@@ -110,4 +122,91 @@ describe("the work folder's record, held open by another program from the moment
       name: "MacBook Pro",
     });
   });
+
+  it("keeps the address a run's home answers at, its name and where this computer runs, heard in one welcome, in one write", async () => {
+    const at = await homeAt({ name: () => "MacBook Pro" });
+    const dataDir = join(scratchDir("infinitary-held-run-"), "work");
+    const grant = await keptEarlier(at, dataDir);
+    holdAsItAppears();
+    const { run, said } = runFor(dataDir, at.at, []);
+    await expect.poll(() => run.state().contact).toBe("in-reach");
+    expect(new JoinedHome(dataDir).read()).toMatchObject({
+      name: "MacBook Pro",
+      grant: {
+        at: ANSWERED_AT,
+        onHomeMac: at.pairing.onThisMac(grant.deviceId),
+      },
+    });
+    expect(said).toEqual(helperWords.inReach(AWAY, "MacBook Pro"));
+  });
+
+  it("says why a run could not save what a welcome said, stays in reach, and saves it when the home next answers", async () => {
+    const at = await homeAt({ name: () => "MacBook Pro" });
+    const dataDir = join(scratchDir("infinitary-held-run-unsaved-"), "work");
+    // Held from the moment the earlier record is put in place, and still held.
+    holdAsItAppears();
+    const grant = await keptEarlier(at, dataDir);
+    const kept = new JoinedHome(dataDir).read();
+    const sockets: WebSocket[] = [];
+    const { run, said } = runFor(dataDir, at.at, sockets);
+    await expect.poll(() => run.state().contact).toBe("in-reach");
+    expect(said).toEqual([
+      helperWords.welcomeNotSaved(AWAY, "MacBook Pro", "")[0],
+      expect.stringMatching(/^EPERM: operation not permitted, rename .*home\.json'$/),
+      ...helperWords.inReach(AWAY, "MacBook Pro"),
+    ]);
+    expect(new JoinedHome(dataDir).read()).toEqual(kept);
+
+    letGo();
+    sockets.at(-1)?.terminate();
+    await expect.poll(() => new JoinedHome(dataDir).read()?.name).toBe("MacBook Pro");
+    expect(new JoinedHome(dataDir).read()?.grant).toMatchObject({
+      at: ANSWERED_AT,
+      onHomeMac: at.pairing.onThisMac(grant.deviceId),
+    });
+  });
 });
+
+/** Where an earlier run reached its home, on another computer, and where the home answers now. */
+const EARLIER_AT = "192.168.1.20:47623";
+const ANSWERED_AT = "192.168.1.30:47623";
+/** That home, as the run names it before it says its name. */
+const AWAY = { thisMac: false, host: "192.168.1.20" };
+
+/**
+ * The record an earlier run kept for a computer that runs work for `at`:
+ * the grant, at the address the home answered at then, before the home said
+ * its name or where this computer runs.
+ */
+async function keptEarlier(
+  at: Awaited<ReturnType<typeof homeAt>>,
+  dataDir: string,
+): Promise<DeviceGrant> {
+  const { onHomeMac: _unsaid, ...grant } = await at.join("work");
+  new JoinedHome(dataDir).join({ ...grant, at: EARLIER_AT }, 1_000);
+  return grant;
+}
+
+/**
+ * The run of the work in `dataDir`, whose home answers at `ANSWERED_AT`
+ * from now on: really at `there`, on this Mac. Each socket it opens goes in
+ * `sockets`.
+ */
+function runFor(dataDir: string, there: string, sockets: WebSocket[]) {
+  const said: string[] = [];
+  const started = startHelper({
+    dataDir,
+    say: (lines) => said.push(...lines),
+    retryMs: [20],
+    interfaces: () => ({}),
+    dial: async (grant, reached) => {
+      const socket = await dialHome({ ...grant, at: there, also: [] });
+      reached(ANSWERED_AT);
+      sockets.push(socket);
+      return socket;
+    },
+  });
+  if (!started.ok) throw new Error(started.reason);
+  runs.push(started.run);
+  return { run: started.run, said };
+}

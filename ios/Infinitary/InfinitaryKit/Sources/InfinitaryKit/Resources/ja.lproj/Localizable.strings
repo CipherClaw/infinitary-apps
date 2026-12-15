@@ -1818,6 +1818,7 @@
 "devicesWorkJoinHeldTitle" = "Infinitary は保存された作業をまだ開けませんでした";
 "devicesWorkJoined" = "このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます";
 "devicesWorkSavedByNewer" = "この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。";
+"devicesWorkWelcomeNotSaved" = "%1$@ は %2$@ が応答時に伝えた内容を保存できませんでした。作業は続き、次に %2$@ が応答したときにもう一度試します。";
 "dialogAdd" = "追加";
 "dialogAttach" = "添付";
 "dialogCancel" = "キャンセル";

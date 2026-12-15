@@ -2271,6 +2271,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary пока не удалось открыть вашу сохранённую работу</string>
     <string name="devicesWorkJoined">Работа этого компьютера перешла к вашему старпому: его подписки, входы и задачи теперь принадлежат старпому, а в «Настройки → Устройства» показан один компьютер</string>
     <string name="devicesWorkSavedByNewer">Эту работу сохранил более новый Infinitary, поэтому эта версия оставляет её как есть. Чтобы продолжить, установите здесь эту более новую версию Infinitary.</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s: не удалось сохранить то, что %2$s сообщил при ответе. Работа продолжается, и попытка повторится, когда %2$s ответит снова.</string>
     <string name="dialogAdd">Добавить</string>
     <string name="dialogAttach">Прикрепить</string>
     <string name="dialogCancel">Отменить</string>

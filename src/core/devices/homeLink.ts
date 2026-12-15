@@ -153,6 +153,21 @@ export type HomeLinkState = {
   readonly twoHomes?: { readonly name: string | null };
 };
 
+/** What one welcome said that a device keeps on its grant (`HomeLinkOptions.onWelcome`). */
+export type WelcomeSaid = {
+  /**
+   * Where the home answered and the other addresses it offered, as the link
+   * dials them from now on (`onRoutes`): told at every welcome, changed or
+   * not, so a device whose earlier write failed keeps them now. Null for a
+   * grant that reaches its home only through the home's SSH.
+   */
+  readonly routes: { at: string; also: string[] } | null;
+  /** The home's own name; null when this welcome did not say it. */
+  readonly name: string | null;
+  /** Whether the device runs on the home's own Mac; null when this welcome did not say it. */
+  readonly onHomeMac: boolean | null;
+};
+
 /** A request the device could not put to the home: it is out of reach, or it went mid-request. */
 export class HomeOutOfReachError extends Error {
   constructor(
@@ -261,9 +276,21 @@ export type HomeLinkOptions = {
   /**
    * The addresses the home offered and the one that answered, once a welcome
    * makes them differ from the grant's (docs/devices.md, "Finding the home
-   * again"): the next dial tries them, and the device keeps them on its grant.
+   * again"), or a move's, or the home's own between welcomes: the next dial
+   * tries them, and the device keeps them on its grant. A device with
+   * `onWelcome` hears a welcome's there instead.
    */
   onRoutes?: (routes: { at: string; also: string[] }) => void;
+  /**
+   * What each welcome said that the device keeps, told once per welcome
+   * before the state it changes. Given, a welcome's routes come only here,
+   * so a device keeps them with the home's name and where it runs in one
+   * write: Windows refuses to replace a file another program holds open, as
+   * one may right after the write before (docs/windows.md, "Joining another
+   * computer"). A move's routes, and those the home says between welcomes,
+   * still come to `onRoutes`.
+   */
+  onWelcome?: (said: WelcomeSaid) => void;
   /**
    * Every push the home numbers, in order, replayed ones included:
    * `replayed` for one a welcome sent again because the device missed it.
@@ -896,7 +923,7 @@ export class HomeLink {
     this.welcomes += 1;
     this.heardNumber(frame.homeNumber ?? FIRST_HOME_NUMBER);
     this.heardTakeOverOf(frame);
-    this.followRoutes(frame.addresses);
+    this.followWelcome(frame);
     const second = this.secondToTell;
     if (second && (frame.changes ?? []).includes(STANDBY_TAKE_OVER_CHANGE)) {
       this.secondToTell = null;
@@ -951,15 +978,43 @@ export class HomeLink {
   }
 
   /**
-   * Keeps every address the home offers in this welcome, after the one that
-   * answered, so the next dial finds it wherever it is still listening.
+   * Keeps every address the home offers, after the one that answered, so
+   * the next dial finds it wherever it is still listening: the routes, when
+   * they changed.
    */
-  private followRoutes(offered: readonly string[] | undefined): void {
+  private takeRoutes(
+    offered: readonly string[] | undefined,
+  ): { at: string; also: string[] } | null {
     const routes = grantRoutes(this.grant, this.reachedAt, offered);
+    if (routes) this.grant = { ...this.grant, at: routes.at, also: routes.also };
+    return routes;
+  }
+
+  /** The home's addresses, said between welcomes, told to the device when they changed. */
+  private followRoutes(offered: readonly string[] | undefined): void {
+    const routes = this.takeRoutes(offered);
     if (!routes) return;
-    this.grant = { ...this.grant, at: routes.at, also: routes.also };
     try {
       this.options.onRoutes?.(routes);
+    } catch {
+      // Kept for this run all the same; the next welcome tells it again.
+    }
+  }
+
+  /** A welcome's addresses taken, and what it said that the device keeps told to it. */
+  private followWelcome(frame: Extract<HomeFrame, { t: "welcome" }>): void {
+    const routes = this.takeRoutes(frame.addresses);
+    try {
+      if (this.options.onWelcome)
+        this.options.onWelcome({
+          routes:
+            this.grant.via === "ssh"
+              ? null
+              : { at: this.grant.at, also: [...(this.grant.also ?? [])] },
+          name: frame.name ?? null,
+          onHomeMac: frame.onHomeMac ?? null,
+        });
+      else if (routes) this.options.onRoutes?.(routes);
     } catch {
       // Kept for this run all the same; the next welcome tells it again.
     }

@@ -1818,6 +1818,7 @@
 "devicesWorkJoinHeldTitle" = "Infinitary n'a pas encore pu ouvrir votre travail enregistré";
 "devicesWorkJoined" = "Le travail de cet ordinateur a rejoint votre second : ses abonnements, connexions et tâches sont désormais ceux de votre second, et Réglages → Appareils affiche un seul ordinateur";
 "devicesWorkSavedByNewer" = "Une version plus récente d’Infinitary a enregistré ce travail, donc cette version le laisse tel quel. Installez ici cette version plus récente d’Infinitary pour continuer.";
+"devicesWorkWelcomeNotSaved" = "%1$@ n’a pas pu enregistrer ce que %2$@ a dit en répondant. Son travail continue, et il réessaie quand %2$@ répondra de nouveau.";
 "dialogAdd" = "Ajouter";
 "dialogAttach" = "Joindre";
 "dialogCancel" = "Annuler";

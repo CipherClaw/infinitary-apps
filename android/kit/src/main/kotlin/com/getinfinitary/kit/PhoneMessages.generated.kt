@@ -1898,6 +1898,7 @@ object PhoneMessages {
     fun `devicesWorkJoinHeldTitle`(): String = PhoneWords.format("devicesWorkJoinHeldTitle", listOf())
     fun `devicesWorkJoined`(): String = PhoneWords.format("devicesWorkJoined", listOf())
     fun `devicesWorkSavedByNewer`(): String = PhoneWords.format("devicesWorkSavedByNewer", listOf())
+    fun `devicesWorkWelcomeNotSaved`(`here`: String, `home`: String): String = PhoneWords.format("devicesWorkWelcomeNotSaved", listOf(`here`, `home`))
     fun `dialogAdd`(): String = PhoneWords.format("dialogAdd", listOf())
     fun `dialogAttach`(): String = PhoneWords.format("dialogAttach", listOf())
     fun `dialogCancel`(): String = PhoneWords.format("dialogCancel", listOf())

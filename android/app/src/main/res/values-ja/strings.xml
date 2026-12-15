@@ -2046,6 +2046,7 @@
     <string name="devicesWorkJoinHeldTitle">Infinitary は保存された作業をまだ開けませんでした</string>
     <string name="devicesWorkJoined">このコンピュータの作業が一等航海士に統合されました。サブスクリプション、サインイン、タスクは一等航海士のものになり、設定 → デバイスには 1 台のコンピュータとして表示されます</string>
     <string name="devicesWorkSavedByNewer">この作業は新しいバージョンの Infinitary が保存したため、このバージョンはそのままにします。続けるには、その新しい Infinitary をここにインストールしてください。</string>
+    <string name="devicesWorkWelcomeNotSaved">%1$s は %2$s が応答時に伝えた内容を保存できませんでした。作業は続き、次に %2$s が応答したときにもう一度試します。</string>
     <string name="dialogAdd">追加</string>
     <string name="dialogAttach">添付</string>
     <string name="dialogCancel">キャンセル</string>

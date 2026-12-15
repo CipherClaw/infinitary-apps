@@ -373,5 +373,6 @@
   "devicesWorkJoinHeldNext": "Infinitary 폴더의 파일을 사용하는 다른 프로그램을 모두 닫은 다음 Infinitary를 다시 여세요.",
   "devicesWorkJoinHeldTitle": "Infinitary가 저장된 작업을 아직 열지 못했습니다",
   "devicesWorkJoined": "이 컴퓨터의 작업이 일등항해사에게 합쳐졌습니다. 구독, 로그인, 작업은 이제 일등항해사의 것이며, 설정 → 기기에 컴퓨터 한 대로 표시됩니다",
-  "devicesWorkSavedByNewer": "이 작업은 더 새로운 Infinitary가 저장했기 때문에 이 버전은 그대로 둬요. 계속하려면 여기에 그 새로운 Infinitary를 설치하세요."
+  "devicesWorkSavedByNewer": "이 작업은 더 새로운 Infinitary가 저장했기 때문에 이 버전은 그대로 둬요. 계속하려면 여기에 그 새로운 Infinitary를 설치하세요.",
+  "devicesWorkWelcomeNotSaved": "{here}은(는) {home}이(가) 응답할 때 알려 준 내용을 저장하지 못했어요. 작업은 계속되고, {home}이(가) 다음에 응답할 때 다시 시도해요."
 }

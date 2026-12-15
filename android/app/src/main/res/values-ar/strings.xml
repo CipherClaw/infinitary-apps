@@ -2421,6 +2421,7 @@
     <string name="devicesWorkJoinHeldTitle">تعذّر على Infinitary فتح عملك المحفوظ بعد</string>
     <string name="devicesWorkJoined">انضم عمل هذا الحاسوب إلى نائب القبطان: صارت اشتراكاته وتسجيلات دخوله ومهامه لنائب القبطان، وتعرض الإعدادات ← الأجهزة حاسوبًا واحدًا</string>
     <string name="devicesWorkSavedByNewer">حفظ إصدار أحدث من Infinitary هذا العمل، لذا يتركه هذا الإصدار كما هو. ثبّت هنا ذلك الإصدار الأحدث من Infinitary للمتابعة.</string>
+    <string name="devicesWorkWelcomeNotSaved">تعذّر على %1$s حفظ ما قاله %2$s عندما ردّ. يستمر عمله، ويحاول مجددًا عندما يردّ %2$s في المرة التالية.</string>
     <string name="dialogAdd">إضافة</string>
     <string name="dialogAttach">إرفاق</string>
     <string name="dialogCancel">إلغاء</string>

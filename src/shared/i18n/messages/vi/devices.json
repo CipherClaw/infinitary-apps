@@ -373,5 +373,6 @@
   "devicesWorkJoinHeldNext": "Đóng mọi chương trình khác đang dùng tệp trong thư mục của Infinitary, rồi mở lại Infinitary.",
   "devicesWorkJoinHeldTitle": "Infinitary chưa mở được công việc đã lưu của bạn",
   "devicesWorkJoined": "Công việc của máy tính này đã nhập vào thuyền phó của bạn: các gói đăng ký, đăng nhập và tác vụ của nó giờ thuộc về thuyền phó, và Cài đặt → Thiết bị chỉ hiện một máy tính",
-  "devicesWorkSavedByNewer": "Một phiên bản Infinitary mới hơn đã lưu công việc này, nên phiên bản này giữ nguyên như vậy. Hãy cài đặt phiên bản Infinitary mới hơn đó tại đây để tiếp tục."
+  "devicesWorkSavedByNewer": "Một phiên bản Infinitary mới hơn đã lưu công việc này, nên phiên bản này giữ nguyên như vậy. Hãy cài đặt phiên bản Infinitary mới hơn đó tại đây để tiếp tục.",
+  "devicesWorkWelcomeNotSaved": "{here} không thể lưu những gì {home} cho biết khi phản hồi. Công việc vẫn tiếp tục, và sẽ thử lại khi {home} phản hồi lần sau."
 }

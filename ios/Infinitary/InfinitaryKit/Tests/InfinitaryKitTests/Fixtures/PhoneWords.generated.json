@@ -1905,6 +1905,7 @@
   {"said":{"m":"devicesWorkJoinHeldTitle"},"words":"Infinitary could not open your saved work yet"},
   {"said":{"m":"devicesWorkJoined"},"words":"This computer's work joined your first mate: its subscriptions, sign-ins and tasks are your first mate's own now, and Settings → Devices shows one computer"},
   {"said":{"m":"devicesWorkSavedByNewer"},"words":"A newer Infinitary saved this work, so this version leaves it as it is. Install that newer Infinitary here to carry on."},
+  {"said":{"m":"devicesWorkWelcomeNotSaved","a":{"here":"‹here›","home":"‹home›"}},"words":"‹here› could not save what ‹home› said when it answered. Its work goes on, and it tries again when ‹home› next answers."},
   {"said":{"m":"dialogAdd"},"words":"Add"},
   {"said":{"m":"dialogAttach"},"words":"Attach"},
   {"said":{"m":"dialogCancel"},"words":"Cancel"},
