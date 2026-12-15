@@ -1352,6 +1352,7 @@ A submission is confirmed from the submit job's Apple API readback and its journ
 4. **submit** submits it for Apple's review, then records `submission_completed` in its public journal to arm the watch.
 
 Every mode first opens or resumes the submission's journal, a public issue the tool keeps, so a stopped run resumes where it stopped.
+The tool finds the journal, and the watch's review issues, among issues labelled `automation`, which it sets on each one it opens, so the search holds however many issues and pull requests the repository has; removing that label by hand hides the journal, and the next run opens a new one.
 Both jobs run in the `ios-release` environment, which only main reaches.
 After checkout, both jobs drop any old monitor variable credential setting from the run's settings copies without changing the approved checkout.
 Each tool checkout uses `APP_REVIEW_SUBMIT_DEPLOY_KEY`, a read-only key of the tool's repository, without keeping checkout credentials.
