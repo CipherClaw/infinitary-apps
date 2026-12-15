@@ -365,11 +365,11 @@ export class JoinedHome {
    * the home again"): the grant dials there from now on, with the same key,
    * name and joining time. With `via`, it reaches that Mac only through that
    * Mac's own SSH connection until a confirmed move brings the home here.
+   * With `said`, what that Mac's welcome said goes in the same write
+   * (`heard`).
    */
-  dialAt(at: string, via?: DeviceGrant["via"]): void {
-    const joined = this.read();
-    if (!joined || (joined.grant.at === at && (!via || joined.grant.via === via))) return;
-    this.writeHome({ ...joined, grant: { ...joined.grant, at, ...(via ? { via } : {}) } });
+  dialAt(at: string, via?: DeviceGrant["via"], said: Omit<HomeSaid, "routes"> = {}): void {
+    this.keep({ ...said, at, ...(via ? { via } : {}) });
   }
 
   /** Only the confirmed destination replaces its tunnel, and only with loopback, never an advertised address. */
@@ -448,26 +448,42 @@ export class JoinedHome {
    * address of its own to try.
    */
   heard(said: HomeSaid): void {
+    this.keep(said);
+  }
+
+  /** One write of whatever `change` moves; none when nothing is joined or nothing kept moves. */
+  private keep(change: HomeSaid & { at?: string; via?: DeviceGrant["via"] }): void {
     const joined = this.read();
     if (!joined) return;
     const kept = joined.grant.also ?? [];
     const routes =
-      said.routes &&
+      change.routes &&
       joined.grant.via !== "ssh" &&
-      (said.routes.at !== joined.grant.at ||
-        said.routes.also.length !== kept.length ||
-        said.routes.also.some((each, index) => kept[index] !== each))
-        ? said.routes
+      (change.routes.at !== joined.grant.at ||
+        change.routes.also.length !== kept.length ||
+        change.routes.also.some((each, index) => kept[index] !== each))
+        ? change.routes
         : null;
-    const name = said.name ?? joined.name;
-    const onHomeMac = said.onHomeMac ?? joined.grant.onHomeMac;
-    if (!routes && name === joined.name && onHomeMac === joined.grant.onHomeMac) return;
+    const name = change.name ?? joined.name;
+    const at = routes?.at ?? change.at ?? joined.grant.at;
+    const via = change.via ?? joined.grant.via;
+    const onHomeMac = change.onHomeMac ?? joined.grant.onHomeMac;
+    if (
+      !routes &&
+      name === joined.name &&
+      at === joined.grant.at &&
+      via === joined.grant.via &&
+      onHomeMac === joined.grant.onHomeMac
+    )
+      return;
     this.writeHome({
       ...joined,
       name,
       grant: {
         ...joined.grant,
-        ...(routes ? { at: routes.at, also: [...routes.also] } : {}),
+        at,
+        ...(routes ? { also: [...routes.also] } : {}),
+        ...(via ? { via } : {}),
         ...(onHomeMac === undefined ? {} : { onHomeMac }),
       },
     });
