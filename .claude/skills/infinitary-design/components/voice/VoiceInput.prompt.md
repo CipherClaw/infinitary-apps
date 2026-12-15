@@ -20,6 +20,8 @@ The empty field is one line, so an input too narrow for a hint shows its shorter
 Each shorter form keeps what the empty box does not already say: "press/hold right ⌥ to talk", "give your first mate a task" and "transcribing"; "message your first mate" (dictation off) fits whole.
 A key whose name is longer than a Mac's glyph, such as Linux's right Ctrl, can overflow even the shorter form, so the voice hint has a shortest one: "hold right Ctrl to talk".
 The first-run hint keeps its key the same way, before its frame: "give your first mate a task, or hold right Ctrl to talk".
+In a language whose frame is wider than the narrowest input, as German's is, the typed-only line "message your first mate" follows the frame.
+Every hint reads in the person's language, and each language's shortest form fits the narrowest input whole.
 The gated line fits the disabled input whole.
 
 Shape: one line is exactly the pill - `--prompt-height` tall, `--prompt-radius` (half of it), the send control inline on the right.

@@ -50,7 +50,7 @@ When the gate is up only because the custom connection the first mate was chosen
 That happens after an upgrade whose check profile is new, which makes every saved check an earlier version's (`docs/custom-api.md`, "Protocol and storage profile").
 The core says so as `freshCheck` on `inf:app:first-run`: the enabled connection holding the first mate's chosen model, and its models whose saved check no longer counts.
 The caption names the connection ("Check Operator gateway again to begin"), then one sentence on the models the check covers and that checking may use billable tokens, then a primary **Check again**.
-The words live in `src/renderer/src/app/firstRunGateWords.ts`, and the input reads "check your connection first" (`GATED_CHECK_PLACEHOLDER`).
+The words live in `src/renderer/src/app/firstRunGateWords.ts`, and the input reads "check your connection first" (`shellPromptCheckConnection`).
 **Check again** runs the check right there (`inf:accounts:custom:recheck`); a failure takes the sentence's place above the button, and a passing check closes the gate without a restart.
 A short window keeps that sentence, since it says what the check may cost before it is pressed, and the band scrolls.
 The provider chips stay below it for a person who would rather connect a subscription, and a Mac that controls another's first mate runs the same check there.
@@ -178,7 +178,7 @@ Reconciliation never overwrites authored changes.
 Obsolete typed welcome inbox requests are retired before draining; unrelated work and legacy cards remain intact.
 
 The input's hint follows the record: the gated line while the gate is up; “give your first mate a task, or press/hold right ⌥ to talk” from creation until the captain's first accepted turn; then the standard hint.
-`src/shared/firstRun.ts` is the one home of the unchanged strings and hint rule.
+`src/shared/firstRun.ts` holds the record and when the first-run hint shows (`isFirstRunHint`); the hints themselves are catalog messages in the captain's language, picked by `inputPlaceholder` (`docs/composer.md`, "Growth and reflow").
 
 ## The first turn
 

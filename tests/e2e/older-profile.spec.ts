@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import type { Card } from "@shared/cards";
-import { GATED_CHECK_PLACEHOLDER } from "@shared/firstRun";
+import * as m from "@shared/i18n/messages.generated";
 import type { Slot } from "@shared/modelSlots";
 import { PLACEMENT_DEMANDS, placementSnapshotSchema } from "@shared/placement";
 import { timelineEventIdentity } from "../../src/core/storage/taskEventStore";
@@ -224,7 +224,10 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
       const { title, ask } = freshCheckAsk(page, account.id);
       await expect(ask).toBeVisible();
       await expect(title).toHaveText(freshCheckTitle(label));
-      await expect(promptInput(page)).toHaveAttribute("placeholder", GATED_CHECK_PLACEHOLDER);
+      await expect(promptInput(page)).toHaveAttribute(
+        "placeholder",
+        m.shellPromptCheckConnection(),
+      );
       await page.screenshot({ path: test.info().outputPath(`${protocol}-upgraded.png`) });
     });
 
