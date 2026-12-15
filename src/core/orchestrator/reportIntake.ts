@@ -21,7 +21,7 @@ import {
 import { fencedListReminder } from "@shared/outsideData";
 import { keptRecoveryWaySchema, workWaitSchema } from "@shared/recovery";
 import { deliveryFor } from "@shared/repos";
-import { type PlanItem, planOf, readPlanItems } from "@shared/taskPlan";
+import { type PlanItem, planCounts, planOf, readPlanItems } from "@shared/taskPlan";
 import type { CrewStop } from "@shared/tasks";
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
@@ -1082,7 +1082,13 @@ export class ReportIntake {
       items,
     );
     this.host.noteTaskActivity(task);
-    if (items) return "Noted on your task's timeline, with your plan.";
+    if (items) {
+      const { done, total, current } = planCounts(items);
+      // i18n-exempt: an answer served to the crewmate's model, never shown to a person
+      return current
+        ? `Noted on your task's timeline, with your plan: ${done} of ${total} · ${current.label}. When ${current.label} finishes, send the whole list again in the same message as your next call.`
+        : "Noted on your task's timeline, with your plan.";
+    }
     // i18n-exempt: an answer served to the crewmate's model, never shown to a person
     return saved
       ? `Noted on your task's timeline; your ${savedPlanText(saved, this.options.now?.() ?? Date.now())}. If an item has moved, send the whole list with your next note.`
