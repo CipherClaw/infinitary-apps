@@ -135,6 +135,9 @@ class CardPartsPicturesTest(private val look: Look) : PhoneScreenFixture() {
         if (english) inCard("reply-line").assertTextEquals("Keep your reply within 4,000 characters.")
         else assertTrue(cardShows("reply-line"))
         inCard("card-send").assertIsNotEnabled()
+        // The line sits under the field, which a reply this long has grown past the card's foot.
+        inCard("reply-line").performScrollTo()
+        compose.waitForIdle()
         shot("reply-too-long")
         inCard("card-reply").performTextReplacement("")
         compose.waitForIdle()
