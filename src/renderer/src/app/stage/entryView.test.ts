@@ -97,7 +97,12 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
   it("an ended card keeps its thread, so it gives up nothing", () => {
     const reason = "The costs moved to the settings screen."; // i18n-exempt: not shown, test data
     const ended = crewCard("regular", {
-      ended: { by: "crewmate", reason, at: 1_765_000_120_000, line: endedLineWords("crewmate", reason) },
+      ended: {
+        by: "crewmate",
+        reason,
+        at: 1_765_000_120_000,
+        line: endedLineWords("crewmate", reason),
+      },
     });
     expect(givenUp(ended, tasksDocked(1200), true)).toBeNull();
   });
