@@ -159,6 +159,9 @@ class PhoneSession(
     /** The computer's last turn, with each message this phone is taking back marked taken back at the tap. */
     val lastTurn: StateFlow<JsonElement?> = _lastTurn.asStateFlow()
     private var syncedTurn: JsonElement? = null
+    private val _firstRun = MutableStateFlow<PhoneFirstRun?>(null)
+    /** The computer's first-run state, which says whether Home's empty stage greets with its starters. */
+    val firstRun: StateFlow<PhoneFirstRun?> = _firstRun.asStateFlow()
     private val _pastCards = MutableStateFlow<List<PhoneCard>>(emptyList())
     /** Closed cards the computer opened again, newest first, each as its last read gave it (the iPhone's `pastCards`). */
     val pastCards: StateFlow<List<PhoneCard>> = _pastCards.asStateFlow()
@@ -1059,6 +1062,7 @@ class PhoneSession(
             PhoneRequest.`conversationState`.raw -> value["busy"].bool?.let { _firstmateBusy.value = it; _firstmateObserved.value = true }
             PhoneRequest.`computers`.raw -> PhoneComputerPresence.list(value)?.let { _computers.value = it }
             PhoneRequest.`lastTurn`.raw -> { syncedTurn = value.takeUnless { it is JsonNull }; saw(PhoneSnapshot.Turn(syncedTurn)) }
+            PhoneRequest.`firstRun`.raw -> _firstRun.value = PhoneFirstRun.read(value)
         }
         markReady(channel)
         if (dirty.remove(channel)) refresh(channel, socket)
@@ -1470,19 +1474,21 @@ class PhoneSession(
     /**
      * Raises the notice for the newest card that arrived since the last snapshot, as the iPhone's `observeCards` does.
      * The first snapshot after joining or a reload only learns the cards; a card put aside is not news; a card that comes
-     * back after waiting on its author is that author's answer, which this phone does not announce. The computer's
+     * back after waiting on its author is that author's answer, which the notice names as a reply. The computer's
      * Notifications switch covers only computers, so this notice does not read it.
      */
     private fun observeCards(snapshot: List<PhoneCard>) {
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
         val news = live.filter { !it.minimized && primed && (notified[it.id] == null || (notified[it.id] == true && it.awaiting == null)) }
         val newest = news.lastOrNull()
-        val answer = newest != null && (notified[newest.id] == true || newest.id in awaited)
+        // A card that waited on its author after the captain's reply returns as a reply: one the stage kept while it
+        // waited, or one that left the stage and was awaiting the answer.
+        val reply = newest != null && (notified[newest.id] == true || newest.id in awaited)
         notified = live.associate { it.id to (it.awaiting != null) }
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
         primed = true
-        if (newest == null || answer || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
-        _notice.value = PhoneNotice(newest.id, newest.title)
+        if (newest == null || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
+        _notice.value = PhoneNotice(newest.id, newest.title, reply)
     }
 
     private fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }
@@ -1624,7 +1630,7 @@ class PhoneSession(
         syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear(); owedSightings.clear()
         syncedBoard = null
         _notice.value = null; unprime()
-        _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null
+        _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null; _firstRun.value = null
         strip.clear()
     }
 
@@ -1660,6 +1666,13 @@ class PhoneSession(
      * the record already draws, still stands. Only a computer that lists `crewmate-transcript-held` is told its
      * revision, since an older one refuses a second argument.
      */
+    /** A tool call's whole result, which the Crewmate tab opens from its line; null when the computer holds none. */
+    suspend fun readResult(taskId: String, ref: String): PhoneResultText? {
+        val value = read(PhoneRequest.`result`.raw, listOf(JsonPrimitive(taskId), JsonPrimitive(ref)))
+        if (value is JsonNull) return null
+        return try { PhoneResultText.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
+    }
+
     suspend fun readCrew(id: String, holding: PhoneCrew? = null): PhoneCrew? {
         val held = holding?.takeIf { it.taskId == id }
         val revision = held?.revision
@@ -1667,7 +1680,7 @@ class PhoneSession(
         val value = read(PhoneRequest.`crew`.raw, args)
         val answer = try { PhoneCrewRead.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
         val standing = answer.standing(held)
-        // This phone names no tail in its hello, so a tail it cannot apply is read again whole.
+        // A tail that does not follow the lines held is read again whole.
         if (answer is PhoneCrewRead.tail && standing == null) return readCrew(id)
         standing?.let { saw(PhoneSnapshot.Crew(it)) }
         return if (answer is PhoneCrewRead.unchanged) null else standing
@@ -1736,6 +1749,8 @@ class PhoneSession(
             PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
             PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
+            // A transcript read that names the revision it holds is answered with only the lines after it.
+            PhoneContract.crewmateTranscriptTails,
             PhoneContract.secretsAsk, PhoneContract.secretsBring,
             // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
             // leaves out for a phone that does not list it.
@@ -1755,6 +1770,14 @@ class PhoneSession(
          * Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
          * sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
          */
+        /**
+         * What Settings' This phone says the phone may do on the computer, as the iPhone's Devices page words it: from
+         * `changesOff` while `reach` is In reach, which then names the side to update, and all of it otherwise.
+         */
+        fun capability(reach: PhoneReach, changesOff: String?): String =
+            changesOff?.takeIf { reach == PhoneReach.InReach }?.let { PhoneMessages.`phoneSettingsCapabilityRead`(`update` = it) }
+                ?: PhoneMessages.`phoneSettingsCapabilityFull`()
+
         internal fun homeUpdateAsk(channel: String, args: List<JsonElement>): Boolean =
             args.isEmpty() && (channel == PhoneRequest.`homeUpdateInstall`.raw || channel == PhoneRequest.`homeUpdateLater`.raw)
 
@@ -1776,5 +1799,5 @@ class PhoneSession(
 /** A card a screen or the computer showed; `id` tells two shows of the same card apart. */
 data class PhoneShown(val card: String, val id: Long)
 
-/** A new card's arrival, which the in-app notice names by the card's title. */
-data class PhoneNotice(val cardId: String, val title: String)
+/** A card's arrival, which the in-app notice names by the card's title: a new card, or with `reply` one back from its author. */
+data class PhoneNotice(val cardId: String, val title: String, val reply: Boolean)
