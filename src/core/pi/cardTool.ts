@@ -593,12 +593,16 @@ function crewActionParam<Effect extends TSchema>(effect: Effect) {
 }
 
 /**
- * The fields every emit_card carries, whichever role calls it. Only the
- * top-level ones are described: an action's rules ride `actions` and the
- * tool's own description (`CARD_PARAMS`).
+ * The first mate's card declares no plan parts, and the host refuses a step's
+ * `when`, `waits_for` and `moment` there and reads no `now`, so its copy leaves
+ * those two passages out (docs/orchestrator-contract.md, "The fixed-context
+ * budget"). Every other word is the crewmate's.
  */
-const REQUIRED_ACTIONS_DESCRIPTION =
-  "Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the crew lacks), criterion, prerequisites (task IDs), completion (manual with label, device-version with deviceId and minVersion, or terminal), optional terminal {command: the exact text to run, newlines allowed; on: ids of the computers where it may open, this-mac for the first mate's own; folder?: absolute; version?: the full commit the folder must be at}, which the card shows whole with Copy and Run in Terminal and which exit status 0 completes for completion terminal, optional site (the host of the website a step is done on, such as example.com, so the captain can hand it to a task's browser), and on a plan card's step only, when? {question, values}, waits_for? and moment? tag with moment_tag? as a part's. Merge never performs them; only the captain can. Each step later shows on a card of its own with only its own fields and the declaring card's files, so its instructions carry every value, command and file name verbatim (a terminal command in terminal) and never point at this or another card. Check available access and tools first, and whether the criterion already holds: declare no step already done. Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Crew work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId. A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval. The first mate may declare immediately required actions on a non-merge card.";
+function requiredActionsDescription(role: EmitCardRole): string {
+  const crewmate = role === "crewmate";
+  // i18n-exempt: a tool description served to the first mate and its crew
+  return `Required on merge cards, [] when none. Display-only obligations: id (stable kebab-case), optional sharedId (explicitly shared outstanding action), target, title (imperative), consequence, instructions (list), whyOnlyYou (one line, at most 100 characters, naming what the crew lacks), criterion, prerequisites (task IDs), completion (manual with label, device-version with deviceId and minVersion, or terminal), optional terminal {command: the exact text to run, newlines allowed; on: ids of the computers where it may open, this-mac for the first mate's own; folder?: absolute; version?: the full commit the folder must be at}, which the card shows whole with Copy and Run in Terminal and which exit status 0 completes for completion terminal, ${crewmate ? "" : "and "}optional site (the host of the website a step is done on, such as example.com, so the captain can hand it to a task's browser)${crewmate ? ", and on a plan card's step only, when? {question, values}, waits_for? and moment? tag with moment_tag? as a part's" : ""}. Merge never performs them; only the captain can. Each step later shows on a card of its own with only its own fields and the declaring card's files, so its instructions carry every value, command and file name verbatim (a terminal command in terminal) and never point at this or another card. Check available access and tools first, and whether the criterion already holds: declare no step already done. Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack. Crew work goes in the story's afterMerge, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared. For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.${crewmate ? " A plan card declares its steps only the captain can give the same way, which wait for approval, not a merge; a crewmate's step with now: true on a card without a merge goes up on its own card at once instead, such as an administrator command a look needs before any approval." : ""} The first mate may declare immediately required actions on a non-merge card.`;
+}
 
 /**
  * The ids of a crewmate's steps marked `now: true`, read before the step
@@ -614,17 +618,25 @@ function stepsNowOf(steps: unknown): string[] {
   );
 }
 
-const sharedCardParams = {
-  required_actions: Type.Optional(
+const requiredActionsParam = (role: EmitCardRole) =>
+  Type.Optional(
     // The description names every field and the host parses each entry
     // (`declaredRequiredActionsSchema`), so the served schema stays open rather than
     // repeating that shape.
     Type.Unsafe<RequiredAction[]>({
       type: "array",
       items: { type: "object", additionalProperties: true },
-      description: REQUIRED_ACTIONS_DESCRIPTION,
+      description: requiredActionsDescription(role),
     }),
-  ),
+  );
+
+/**
+ * The fields every emit_card carries, whichever role calls it. Only the
+ * top-level ones are described: an action's rules ride `actions` and the
+ * tool's own description (`CARD_PARAMS`).
+ */
+const sharedCardParams = {
+  required_actions: requiredActionsParam("crewmate"),
   title: Type.String({ description: CARD_PARAMS.title }),
   body: Type.String({ description: CARD_PARAMS.body }),
   id: Type.Optional(Type.String({ description: CARD_PARAMS.id })),
@@ -670,6 +682,7 @@ const riskParam = Type.Object({}, { additionalProperties: true, description: CAR
 
 /** The Firstmate's attribution and attach-first fields (task-system P1); no crewmate schema carries them. */
 const firstmateCardParams = {
+  required_actions: requiredActionsParam("firstmate"),
   // The first mate's fixed context is held to its boundary
   // (tests/firstmate-fixed-context.test.ts), and its descriptor already says
   // what body and id are (`CARD_MECHANICS`: a raw HTML fragment; reuse an open

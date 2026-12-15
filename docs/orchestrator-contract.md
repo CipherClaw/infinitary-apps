@@ -186,6 +186,8 @@ A rule that the core, a tool description and a parameter each stated is said onc
   A rule the host enforces is said once, as its refusal's text, and neither the core nor a tool's text repeats it: a note with no task, a second card beside a crewmate's, a merge card the crewmate owes, a merge with autonomy off.
   A rule a wake carries leaves the core: what the captain's Start asks, what a queued task's first start asks (`ready-start`), and what a capped task holds until the steer.
   A sentence kept to compensate for today's model stays and is marked as a ceiling in a comment beside it (`docs/principles.md`, "Build the agent's reach, never its verdicts").
+- **A seat is not served a field it can never use.**
+  The first mate's `required_actions` leaves out a plan card's step fields and a crewmate's `now: true` (`requiredActionsDescription`, `src/core/pi/cardTool.ts`), since its cards declare no plan parts and the host takes neither there.
 - **A fixed choice is one string with an enum** (`stringEnum`, `src/core/session/tools.ts`), not a union of literals.
   The values and the validation are the same on both runtimes; `claudeTaskTools.ts` reads the form.
 - **A shape a zod schema owns is one `zodParameter`** (`src/core/session/tools.ts`), never a spread of `z.toJSONSchema`.

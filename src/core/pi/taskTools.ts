@@ -289,7 +289,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       doer: Type.Optional(
         stringEnum(["firstmate"], {
           description:
-            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start (start_now, the captain's Start, or blocked_by closing for when-ready) hands it to you and no crewmate starts on it; close it with settle_task done, why finished, with evidence, or update_task drop with a reason. Omit for crew work.",
+            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start (start_now, the captain's Start, or blocked_by closing for when-ready) hands it to you and no crewmate starts on it. Omit for crew work.",
         }),
       ),
       // Their rule is said once, in the served sequences guide (INF-799).
@@ -520,7 +520,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.String({
           maxLength: 2000,
           description:
-            "With unstick move, on any started task whose report you read as its provider refusing the account (a suspension, a disabled service): the provider's words, quoted. Holds that account, so no new crew work starts there and crew work already on it waits, until the captain resumes it on the card that quotes them, except the account you run on; never pauses a sign-in.",
+            "With unstick move, on any started task whose report you read as its provider refusing the account (a suspension, a disabled service): the provider's words, quoted. What it holds: the delivery guide.",
         }),
       ),
       reasoning: Type.Optional(
