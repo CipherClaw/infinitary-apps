@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
@@ -458,35 +457,6 @@ describe("release.yml stops the cut at its first failed job", () => {
       failed: "App journeys (Linux; serial group 2/3)",
       running: "4",
     });
-  });
-
-  // INF-6177: the cut from main run 30 failed at its last running job, and
-  // the watch's error line still said its other jobs showed as cancelled.
-  it("says the other jobs show as cancelled only when the watch's reading left one for the stops", async () => {
-    const [, fail] = release.watch!.steps!;
-    const named = async (run: RecordedJob[], from: string) => {
-      const { outputs } = await watchCut(run, from);
-      const env = Object.fromEntries(
-        Object.entries(fail!.env!).map(([key, value]) => [
-          key,
-          workflowString(value, { steps: { watch: { outputs } } }),
-        ]),
-      );
-      return spawnSync("bash", ["-e", "-c", fail!.run!], {
-        encoding: "utf8",
-        env: { PATH: process.env.PATH, ...env },
-      });
-    };
-    const run19Line = await named(run19, "2026-11-21T12:13:00Z");
-    expect(run19Line.status).toBe(1);
-    expect(run19Line.stdout).toBe(
-      "::error title=Stopped the cut::Stopped the cut after App journeys (Linux; serial group 2/3) failed. Its own error lines say why; the cut stopped its other jobs, which show as cancelled.\n",
-    );
-    const run30Line = await named(run30, "2026-11-23T00:19:58Z");
-    expect(run30Line.status).toBe(1);
-    expect(run30Line.stdout).toBe(
-      "::error title=Stopped the cut::Stopped the cut after Install and run the Windows app (fresh Windows 11) failed. Its own error lines say why; no other job was left running to stop.\n",
-    );
   });
 
   // The captain's careful pick: the signing on the real Mac holds the signing

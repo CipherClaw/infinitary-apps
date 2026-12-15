@@ -564,7 +564,9 @@ describe("batch-checks.yml stops at a failed code check", () => {
           },
         },
         true,
-      ).filter((each) => !/ · (Watch for a stop|Stop after |Batch stopped because )/.test(each.name));
+      ).filter(
+        (each) => !/ · (Watch for a stop|Stop after |Batch stopped because )/.test(each.name),
+      );
       for (const kind of ["code-checks", "confirm"]) {
         const groups = new Set(stoppedFor(kind));
         const counted = listed.map((each) => {

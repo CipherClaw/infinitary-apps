@@ -2,8 +2,8 @@ import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, it, vi } from "vitest";
-import { codeChecksFailure } from "../scripts/batch-stop.mjs";
-import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows.ts";
+import { codeChecksFailure, cut, watch } from "../scripts/batch-stop.mjs";
+import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -216,5 +216,79 @@ it("fails the batch a confirm stopped with one error line naming the confirm and
   );
   expect(runStep(step!, { STOP: "confirm", FAILED: "" }).stdout).toMatch(
     /^::error title=A confirm failed again::A confirm failed again\. /,
+  );
+});
+
+// INF-6177: the alpha cut from main run 30 failed at its last running job,
+// and the watch's error line still said its other jobs showed as cancelled.
+// Each case runs the watch with the cut's rule on the reading that found a
+// cut's failure, as GitHub listed the run's jobs (tests/cut-stop.test.ts
+// owns when that reading comes), then the watch's own naming step on what
+// it wrote.
+it("says a stopped cut's other jobs show as cancelled only when the watch's reading left one for the stops", async () => {
+  type RecordedJob = {
+    name: string;
+    created_at: string;
+    started_at: string;
+    completed_at: string | null;
+    conclusion: string | null;
+  };
+  const watcher = (
+    loadYamlFile(".github/workflows/release.yml") as { jobs: Record<string, { steps: Step[] }> }
+  ).jobs.watch!;
+  const [, fail] = watcher.steps;
+  const named = async (file: string, time: string) => {
+    const run = JSON.parse(
+      readFileSync(new URL(`./fixtures/batch-stop/${file}`, import.meta.url), "utf8"),
+    ) as RecordedJob[];
+    const reading = run
+      .filter((job) => job.created_at <= time)
+      .map((job) => {
+        const ended = job.completed_at !== null && job.completed_at <= time;
+        return {
+          name: job.name,
+          status: ended ? "completed" : job.started_at <= time ? "in_progress" : "queued",
+          conclusion: ended ? job.conclusion : null,
+          completed_at: ended ? job.completed_at : null,
+        };
+      });
+    const outputs: Record<string, string> = {};
+    await watch({
+      github: {
+        rest: { actions: { listJobsForWorkflowRun: "jobs" } },
+        paginate: async () => reading,
+      },
+      context: { repo: { owner: "infinitary-labs", repo: "infinitary-apps" }, runId: 1 },
+      core: {
+        setOutput: (name: string, value: string) => {
+          outputs[name] = value;
+        },
+        notice: () => {},
+        warning: () => {},
+      },
+      everySeconds: 0,
+      rule: cut,
+    });
+    return runStep(
+      fail!,
+      Object.fromEntries(
+        Object.entries(fail!.env!).map(([key, value]) => [
+          key,
+          workflowString(value, { steps: { watch: { outputs } } }),
+        ]),
+      ),
+    );
+  };
+  // Run 19's Linux journey group failed with its signing and Mac journeys still running.
+  const run19 = await named("alpha-run-19.json", "2026-11-21T12:13:30Z");
+  expect(run19.status).toBe(1);
+  expect(run19.stdout).toBe(
+    "::error title=Stopped the cut::Stopped the cut after App journeys (Linux; serial group 2/3) failed. Its own error lines say why; the cut stopped its other jobs, which show as cancelled.\n",
+  );
+  // Run 30's Windows check failed after every other job had ended.
+  const run30 = await named("alpha-run-30.json", "2026-11-23T00:20:28Z");
+  expect(run30.status).toBe(1);
+  expect(run30.stdout).toBe(
+    "::error title=Stopped the cut::Stopped the cut after Install and run the Windows app (fresh Windows 11) failed. Its own error lines say why; no other job was left running to stop.\n",
   );
 });
