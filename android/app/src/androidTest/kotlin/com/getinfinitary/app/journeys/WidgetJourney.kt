@@ -120,9 +120,12 @@ class WidgetJourney : CardLayoutJourney() {
         // total of tasks waiting on you, stays as it was.
         assertEquals("The record counts the card added among the open cards", first.open + 1, second.open)
         assertEquals("The total of tasks waiting on you holds", first.waiting, second.waiting)
+        // The waiting total reads the same before and after, so the added card's title, first as Home's newest, is the
+        // drawn proof that the widget redrew.
+        assertEquals("The record lists the card added first, as Home's newest", added, second.cards.first().title)
         device.pressHome()
         onHome(By.text(count(second.waiting)), "the waiting total ${second.waiting} after the card was added")
-        if (second.cards.first().title == added) onHome(By.text(added), "the card added on the widget")
+        onHome(By.text(added), "the card added on the widget")
         picture("widget-follows")
 
         // A link opens only on the computer it names: one naming a computer the phone does not keep leaves the stage
