@@ -403,7 +403,8 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     rule: "discarding unmerged work is confirmed only when the card says what is lost",
     home: { command: CARD_AXI_COMMAND, verb: "emit" },
     says: "settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits",
-  },  {
+  },
+  {
     intent: "what reaches the captain",
     rule: "a merge card declares only the captain's own part as a step",
     home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
