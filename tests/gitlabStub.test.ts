@@ -376,6 +376,78 @@ describe("pipelines read as checks on the merge request's head", () => {
     expect(states(earlier.items)).toEqual(["pipeline #101 (branch): success", "test: success"]);
   });
 
+  // A person who cancels a pipeline and runs it again at the same head (Run pipeline, the
+  // API, a push of the same commit) is answered by the new one, as a rerun is on GitHub.
+  it("lets the newest pipeline on a ref for the head stand for that ref, and for no other", async () => {
+    const rerun = await readingOf([
+      { status: "canceled", jobs: [{ name: "test", status: "canceled" }] },
+      { status: "success", source: "web" },
+    ]);
+
+    expect(states(rerun.items)).toEqual(["pipeline #102 (branch): success", "test: success"]);
+    const failedLater = await readingOf([
+      { status: "success" },
+      { status: "failed", source: "api", jobs: [{ name: "test", status: "failed" }] },
+    ]);
+
+    expect(states(failedLater.items)).toEqual(["pipeline #102 (branch): failure", "test: failure"]);
+    const mergedAgain = await readingOf([
+      { kind: "merge", status: "failed", jobs: [{ name: "test", status: "failed" }] },
+      { kind: "merge", status: "success" },
+    ]);
+
+    expect(states(mergedAgain.items)).toEqual([
+      "pipeline #102 (merged result): success",
+      "test: success",
+    ]);
+    const otherRef = await readingOf([
+      { status: "canceled", jobs: [{ name: "test", status: "canceled" }] },
+      { kind: "head", status: "success" },
+    ]);
+
+    expect(states(otherRef.items)).toEqual([
+      "pipeline #101 (branch): cancelled",
+      "test [branch]: cancelled",
+      "pipeline #102 (merge request): success",
+      "test [merge request]: success",
+    ]);
+  });
+
+  // GitLab leaves a scan pipeline out of its ref's status, so it neither answers for the
+  // ref's own pipeline nor is answered by it: each counts, whichever ran later.
+  it("counts a scan pipeline on the ref beside the ref's own pipeline", async () => {
+    const scannedLater = await readingOf([
+      { status: "failed", jobs: [{ name: "test", status: "failed" }] },
+      {
+        status: "success",
+        source: "security_orchestration_policy",
+        jobs: [{ name: "secret-detection", status: "success" }],
+      },
+    ]);
+
+    expect(states(scannedLater.items)).toEqual([
+      "pipeline #101 (branch): failure",
+      "test [branch]: failure",
+      "pipeline #102 (branch): success",
+      "secret-detection [branch]: success",
+    ]);
+    const scannedEarlier = await readingOf([
+      {
+        status: "failed",
+        source: "security_orchestration_policy",
+        jobs: [{ name: "secret-detection", status: "failed" }],
+      },
+      { status: "success" },
+    ]);
+
+    expect(states(scannedEarlier.items)).toEqual([
+      "pipeline #101 (branch): failure",
+      "secret-detection [branch]: failure",
+      "pipeline #102 (branch): success",
+      "test [branch]: success",
+    ]);
+  });
+
   it("relays an empty pipeline list without inventing a pending check (INF-1177)", async () => {
     expect(await readingOf([])).toMatchObject({ items: [], complete: true });
   });
