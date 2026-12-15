@@ -391,6 +391,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a renewal keeps the client's newest refresh lines; the earlier ones of that run drop",
     ),
   },
+  "src/core/update/macUpdateFailures.ts": {
+    UPDATE_FAILURE_RECORD_MAX: physical(
+      "the oldest failed update tries drop so the local file stays small; the newest 200 are kept",
+    ),
+  },
   "src/core/claude/claudeSessionOptions.ts": {
     CLAUDE_THINKING_FLOOR_TOKENS: outside("thinking turns off when the output cap is at or under it"),
     // The captain chose 3 days (2026-11-04), a policy value, not a measured need.

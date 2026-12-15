@@ -145,6 +145,7 @@ const ADDRESS_QUERY = /\b(https?:\/\/[^\s?#"'<>]+)\?[^\s"'<>]*/gi;
  */
 export function cleanUpdateError(text: string, home = homedir()): string {
   let out = text
+    // i18n-exempt: a placeholder in a local log line, in English like the error it stands in
     .replace(LOOPBACK_URL, "[loopback address]")
     .replace(ADDRESS_SIGN_IN, "$1")
     .replace(ADDRESS_QUERY, "$1?[query]");

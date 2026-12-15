@@ -175,9 +175,10 @@ describe("this copy's own update whose try failed", () => {
   it("keeps the general words for an error that names nothing typed, and the record keeps the error", async () => {
     const f = checker();
     f.driver.download.mockRejectedValueOnce(new Error("The update offer changed."));
-    const answer = await f.updates.install();
-    expect(answer.ok).toBe(false);
-    expect(answer.problem).toContain("The update could not be installed.");
+    expect(await f.updates.install()).toEqual({
+      ok: false,
+      problem: expect.stringContaining("The update could not be installed."),
+    });
     expect(await f.record()).toMatchObject([
       { kind: "other", step: "download", error: "The update offer changed." },
     ]);
