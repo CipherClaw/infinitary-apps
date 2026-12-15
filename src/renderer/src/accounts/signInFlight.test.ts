@@ -4,9 +4,9 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { abandonAccountAdd, FIRST_STEP_MS, runAccountAdd, SignInNoAnswer } from "./signInFlight";
 
-// INF-13579: a Windows welcome screen said "Connecting Claude" for hours,
-// because the home never sent the sign-in's first step. The captain's ask:
-// "we should not get stuck... if anything, we need to show clear errors".
+// The bug: a Windows welcome screen said "Connecting Claude" for hours, because
+// the home never sent the sign-in's first step. The ask: never stay stuck, and
+// end in a clear error instead.
 
 const noticeListeners: ((notice: AuthNotice) => void)[] = [];
 const cancel = vi.fn(async () => ({ ok: true as const }));
@@ -42,15 +42,10 @@ const unanswered = () => new Promise<never>(() => {});
 describe("an add whose sign-in sends no first step", () => {
   it("ends after the limit in words naming the provider, and asks the home to stop", async () => {
     const add = runAccountAdd(CLAUDE_PROVIDER_ID, unanswered);
-    const ended = expect(add).rejects.toThrow(
-      new SignInNoAnswer(CLAUDE_PROVIDER_ID).message,
-    );
+    const ended = expect(add).rejects.toThrow(m.accountsSignInNoAnswer({ name: "Claude" }));
     await vi.advanceTimersByTimeAsync(FIRST_STEP_MS);
     await ended;
     await expect(add).rejects.toBeInstanceOf(SignInNoAnswer);
-    expect(new SignInNoAnswer(CLAUDE_PROVIDER_ID).message).toBe(
-      m.accountsSignInNoAnswer({ name: "Claude" }),
-    );
     expect(cancel).toHaveBeenCalledTimes(1);
   });
 
