@@ -36,7 +36,7 @@ export const SEAT_COMMANDS = [
     {
       verb: "emit",
       tool: "emit_card",
-      does: "show or revise a card that asks the one open question, each answer a button when there are two or three, or states one fact; or answer in its thread",
+      does: "show or revise a card that asks only the question still open or states one fact, or answer in its thread",
       shows: ["body", "actions", "id", "task_id", "reply"],
     },
     { verb: "close", tool: "close_card", does: "withdraw a card that no longer applies" },
