@@ -84,6 +84,11 @@
     "tasks-rest": 47000,
     "sample": 64000,
     "talk-compose": 248000,
-    "scene-tier": 120000
+    "scene-tier": 120000,
+    "talk-tasks": 111862,
+    "cards-secret-bring": 79388,
+    "move-reach": 60000,
+    "keyboard-pinned": 69496,
+    "keyboard-scrolling": 66485
   }
 }

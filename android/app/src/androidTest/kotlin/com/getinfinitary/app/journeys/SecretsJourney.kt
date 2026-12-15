@@ -295,11 +295,8 @@ abstract class SecretsJourney : Journey() {
     private fun stagePage(): AccessibilityNodeInfo? {
         // UiDevice's own flags: asking for the automation with others connects it again, and UiDevice then reads one window.
         val root = instrumentation.getUiAutomation(Configurator.getInstance().uiAutomationFlags).rootInActiveWindow ?: return null
-        val bounds = Rect()
-        val page = first(root) { node ->
-            node.getBoundsInScreen(bounds)
-            node.viewIdResourceName?.startsWith("card-card-") == true && bounds.width() > device.displayWidth / 2
-        } ?: return null
+        val pages = outermost(root) { it.viewIdResourceName?.startsWith("card-card-") == true }
+        val page = shownOf(pages) { node -> Rect().also(node::getBoundsInScreen).width() } ?: return null
         return first(page) { it.viewIdResourceName == "card-scroll" } ?: page
     }
 
@@ -314,11 +311,27 @@ abstract class SecretsJourney : Journey() {
         return null
     }
 
+    /**
+     * Every node under `root` that `matches` with no match above it, read breadth first. A card's page holds its body's
+     * whole web tree, so the read stops at each page rather than walking every card's body.
+     */
+    private fun outermost(root: AccessibilityNodeInfo, matches: (AccessibilityNodeInfo) -> Boolean): List<AccessibilityNodeInfo> {
+        val found = mutableListOf<AccessibilityNodeInfo>()
+        val nodes = ArrayDeque(listOf(root))
+        while (nodes.isNotEmpty()) {
+            val node = nodes.removeFirst()
+            if (matches(node)) found += node else for (index in 0 until node.childCount) node.getChild(index)?.let(nodes::addLast)
+        }
+        return found
+    }
+
     /** Whether the node sits outside every card page, or inside the one the stage shows. */
     private fun onStage(node: UiObject2): Boolean {
         var page: UiObject2? = node
         while (page != null && page.resourceName?.startsWith("card-card-") != true) page = page.parent
-        return page == null || page.visibleBounds.width() > device.displayWidth / 2
+        if (page == null) return true
+        // Each card's page carries its own card's id, so the shown page is the one of that name.
+        return shownOf(device.findObjects(By.res(CARD_PAGE))) { it.visibleBounds.width() }?.resourceName == page.resourceName
     }
 
     /** The first match on screen on the shown card; a node a redraw replaced reads as stale and counts as none. */
@@ -380,5 +393,6 @@ abstract class SecretsJourney : Journey() {
         /** The system's own password field, in whatever package shows it on this Android version. */
         private val SYSTEM_FIELD: BySelector = By.clazz("android.widget.EditText").pkg(Pattern.compile("^(?!com\\.getinfinitary\\.app$).+"))
         private val ANY_WORDS: Pattern = Pattern.compile(".+")
+        private val CARD_PAGE: Pattern = Pattern.compile("card-card-.+")
     }
 }

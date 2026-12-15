@@ -48,8 +48,8 @@ abstract class KeyboardJourney : CardBodyJourney() {
     protected class Part(val tag: String, val whole: Rect, val shown: Rect, val focused: Boolean, val text: String?, val card: String?, val scroll: Float?)
 
     /**
-     * One reading of the screen. `card` is the shown card's id, the page nearest the row's middle; `keyTop` the keyboard's
-     * drawn top, null while it is down; `barFoot` the floating bar's foot; `lines` the words drawn in the shown card.
+     * One reading of the screen. `card` is the shown card's id (`shownOf`); `keyTop` the keyboard's drawn top, null while it
+     * is down; `barFoot` the floating bar's foot; `lines` the words drawn in the shown card.
      */
     protected class Look(val window: Rect, val keyTop: Int?, val barFoot: Int, val card: String?, val parts: List<Part>, val lines: List<String>) {
         /** The part with this tag in the shown card, or outside every card. */
@@ -121,8 +121,7 @@ abstract class KeyboardJourney : CardBodyJourney() {
             }
             roots.forEach { visit(it.semanticsOwner.unmergedRootSemanticsNode, null) }
             val pages = parts.filter { part -> part.tag.startsWith("card-") && parts.any { it.card == part.tag.removePrefix("card-") } }
-            val shownCard = pages.filter { it.shown.width() > window.width() / 2 }
-                .minByOrNull { abs(it.whole.centerX() - window.centerX()) }?.tag?.removePrefix("card-")
+            val shownCard = shownOf(pages) { it.shown.width() }?.tag?.removePrefix("card-")
             // The bar floats over the content, TOP_BAR (56 dp) tall around its 48 dp buttons.
             val barFoot = parts.firstOrNull { it.tag == "settings-button" }?.whole?.let { it.centerY() + (28 * density).roundToInt() } ?: window.top
             reading = Look(window, keyTop, barFoot, shownCard, parts, shownCard?.let { lines[it] }.orEmpty())

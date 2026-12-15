@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
  * opens by its button and by Ctrl+Shift+F, keeps the groups, and shows the project's tag row, whose tag narrows the list
  * and lets go when the search closes; the record names the task's tags; Start reads Starting at the tap; Stop interrupts
  * the turn and Continue runs it again; a steer with a library photo shows at the tap and reaches the Mac with its photo;
- * and the notice of a new card opens that card.
+ * and the notice of a new card opens that card, where a wide window counts the card beside Home's pager instead.
  *
  * Data: the disposable test home's harbour task and the row moves fixture's tasks. Completion: each move reached the Mac
  * as the home's record of writes shows it, and the crewmate's report came back after the steer.
@@ -319,29 +319,45 @@ class TalkTasksJourney : TalkJourney() {
     }
 
     /**
-     * The notice of a new card is a quiet pill under the bar on any tab, and a tap opens its card. Turned on its side, a
-     * phone's strip stays in the bar; upright again, the notice comes back.
+     * The notice of a new card is a quiet pill under the bar on a compact window's Tasks, and a tap opens its card. Turned
+     * on its side, a phone's strip stays in the bar; upright again, the notice comes back.
+     *
+     * A tablet's natural pose is the wide layout, the iPad's turned one: Home stands beside the sidebar and counts the new
+     * card beside its pager, with no pill. Turned on its side the tablet is compact, and the strip comes back from nowhere
+     * with the notice under it on Tasks.
      */
     private fun noticeOpensItsCard() {
-        // A wide screen has no strip: the sidebar's picker stays put and the notice has nothing to sit under.
-        val wide = isWide()
+        val startsWide = isWide()
+        if (startsWide) {
+            fact("A wide window counts the new card beside Home's pager instead of a pill") {
+                val fresh = requireVisible(By.res("card-new"), "N new beside the pager")
+                val count = fresh.contentDescription.orEmpty()
+                requireThat(Regex("[1-9][0-9]* new").matches(count), "N new reads \"$count\"")
+                requireAbsent(By.res("phone-notice"), "A pill shows beside N new")
+                val sidebar = requireVisible(By.res("phone-sidebar"), "the sidebar")
+                requireThat(fresh.visibleBounds.left >= sidebar.visibleBounds.right, "N new at ${fresh.visibleBounds} is not beside the sidebar at ${sidebar.visibleBounds}")
+                picture("notice-wide")
+            }
+            device.setOrientationLeft()
+            requireVisible(By.res("phone-tabs"), "the strip once the tablet is on its side")
+            // The sidebar's picker chose Tasks beside Home; the compact window shows the tab its strip last chose, Home.
+            tab("tasks")
+        }
         fact("A new card's notice shows on Tasks, under the bar") {
             val notice = requireVisible(By.res("phone-notice"), "the new card's notice")
-            if (!wide) {
-                val tabs = requireVisible(By.res("phone-tabs"), "the tab strip")
-                requireThat(notice.visibleBounds.top >= tabs.visibleBounds.bottom, "The notice at ${notice.visibleBounds} covers the strip at ${tabs.visibleBounds}")
-            }
+            val tabs = requireVisible(By.res("phone-tabs"), "the tab strip")
+            requireThat(notice.visibleBounds.top >= tabs.visibleBounds.bottom, "The notice at ${notice.visibleBounds} covers the strip at ${tabs.visibleBounds}")
             picture("foreground-notice")
         }
-        if (!wide) {
+        if (!startsWide) {
             device.setOrientationLeft()
             fact("On its side the strip stays in the bar") { requireVisible(By.res("tab-home"), "the strip on its side") }
             picture("on-its-side")
+            device.setOrientationNatural()
+            device.unfreezeRotation()
         }
-        device.setOrientationNatural()
-        device.unfreezeRotation()
-        fact("Upright, the unread notice returns and opens its own card") {
-            val notice = requireVisible(By.res("phone-notice"), "the notice, upright again")
+        fact(if (startsWide) "On its side, the unread notice opens its own card" else "Upright, the unread notice returns and opens its own card") {
+            val notice = requireVisible(By.res("phone-notice"), "the unread notice")
             val noticed = wordsIn(notice)
             notice.click()
             requireThat(waitForGone(By.res("phone-notice")), "The notice stayed after its tap")
