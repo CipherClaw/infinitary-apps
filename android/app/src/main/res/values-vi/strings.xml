@@ -3418,6 +3418,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s không thể xác nhận đó là bạn, nên hãy cho phép lần này trên %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Máy tính của bạn chưa chấp nhận quyết định này. Yêu cầu sử dụng vẫn đang chờ.</string>
     <string name="phoneCardsApprovalTurnOn">Để cho phép tại đây, hãy bật Duyệt việc dùng bí mật trong Cài đặt. Bạn cũng có thể cho phép trên %1$s.</string>
+    <string name="phoneCardsCameraNotAllowed">Cho phép quyền Máy ảnh cho Infinitary trong Cài đặt để chụp ảnh.</string>
     <string name="phoneCardsChooseFallback">Chọn</string>
     <string name="phoneCardsChoosePhotos">Chọn ảnh</string>
     <string name="phoneCardsChosen">Đã chọn</string>

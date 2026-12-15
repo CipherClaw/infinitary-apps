@@ -93,6 +93,7 @@
   "phoneCardsApprovalOnDevices": "{computer} ne peut pas confirmer que c’est vous : autorisez donc cette fois sur {devices}.",
   "phoneCardsApprovalStillWaiting": "Votre ordinateur n’a pas accepté cette décision. L’utilisation est toujours en attente.",
   "phoneCardsApprovalTurnOn": "Pour autoriser ici, activez « Approuve l’utilisation des secrets » dans Réglages. Vous pouvez aussi autoriser sur {computer}.",
+  "phoneCardsCameraNotAllowed": "Autorisez Appareil photo pour Infinitary dans Réglages pour prendre une photo.",
   "phoneCardsChooseFallback": "Choisir",
   "phoneCardsChoosePhotos": "Choisir des photos",
   "phoneCardsChosen": "Choisi",

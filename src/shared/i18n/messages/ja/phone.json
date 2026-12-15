@@ -89,6 +89,7 @@
   "phoneCardsApprovalOnDevices": "{computer} ではご本人の確認ができません。{devices} で、今回だけ許可してください。",
   "phoneCardsApprovalStillWaiting": "コンピューターはこの判断を受け付けませんでした。使用はまだ待機しています。",
   "phoneCardsApprovalTurnOn": "ここで許可するには、「設定」で「シークレットの使用を承認」をオンにしてください。{computer} で許可することもできます。",
+  "phoneCardsCameraNotAllowed": "写真を撮るには、「設定」で Infinitary の「カメラ」を許可してください。",
   "phoneCardsChooseFallback": "選択",
   "phoneCardsChoosePhotos": "写真を選択",
   "phoneCardsChosen": "選択済み",

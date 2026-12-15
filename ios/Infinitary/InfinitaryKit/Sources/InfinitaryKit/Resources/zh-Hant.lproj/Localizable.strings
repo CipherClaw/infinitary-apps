@@ -3058,6 +3058,7 @@
 "phoneCardsApprovalOnDevices" = "%1$@ 無法確認是你本人，請在 %2$@ 上允許這一次。";
 "phoneCardsApprovalStillWaiting" = "你的電腦沒有接受這個決定。這次使用仍在等待中。";
 "phoneCardsApprovalTurnOn" = "若要在這裡允許，請到「設定」開啟「核准使用機密」。你也可以在 %1$@ 上允許。";
+"phoneCardsCameraNotAllowed" = "請到「設定」允許 Infinitary 使用「相機」以拍照。";
 "phoneCardsChooseFallback" = "選擇";
 "phoneCardsChoosePhotos" = "選擇照片";
 "phoneCardsChosen" = "已選擇";

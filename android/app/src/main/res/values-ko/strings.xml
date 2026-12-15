@@ -3418,6 +3418,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s은(는) 본인인지 확인할 수 없어요. %2$s에서 이번 한 번만 허용하세요.</string>
     <string name="phoneCardsApprovalStillWaiting">컴퓨터가 이 결정을 받아들이지 않았어요. 사용은 아직 기다리고 있어요.</string>
     <string name="phoneCardsApprovalTurnOn">여기에서 허용하려면 설정에서 비밀 정보 사용 승인을 켜세요. %1$s에서 허용할 수도 있어요.</string>
+    <string name="phoneCardsCameraNotAllowed">사진을 찍으려면 설정에서 Infinitary의 카메라를 허용하세요.</string>
     <string name="phoneCardsChooseFallback">선택</string>
     <string name="phoneCardsChoosePhotos">사진 선택</string>
     <string name="phoneCardsChosen">선택됨</string>

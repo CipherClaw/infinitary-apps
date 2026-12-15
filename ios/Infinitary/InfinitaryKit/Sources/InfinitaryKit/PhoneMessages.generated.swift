@@ -3182,6 +3182,7 @@ public enum PhoneMessages {
     public static func `phoneCardsApprovalOnDevices`(`computer`: String, `devices`: String) -> String { PhoneWords.format("phoneCardsApprovalOnDevices", [`computer`, `devices`]) }
     public static func `phoneCardsApprovalStillWaiting`() -> String { PhoneWords.format("phoneCardsApprovalStillWaiting", []) }
     public static func `phoneCardsApprovalTurnOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsApprovalTurnOn", [`computer`]) }
+    public static func `phoneCardsCameraNotAllowed`() -> String { PhoneWords.format("phoneCardsCameraNotAllowed", []) }
     public static func `phoneCardsChooseFallback`() -> String { PhoneWords.format("phoneCardsChooseFallback", []) }
     public static func `phoneCardsChoosePhotos`() -> String { PhoneWords.format("phoneCardsChoosePhotos", []) }
     public static func `phoneCardsChosen`() -> String { PhoneWords.format("phoneCardsChosen", []) }
@@ -10806,6 +10807,7 @@ extension PhoneWords {
         "phoneCardsApprovalOnDevices": ["computer", "devices"],
         "phoneCardsApprovalStillWaiting": [],
         "phoneCardsApprovalTurnOn": ["computer"],
+        "phoneCardsCameraNotAllowed": [],
         "phoneCardsChooseFallback": [],
         "phoneCardsChoosePhotos": [],
         "phoneCardsChosen": [],

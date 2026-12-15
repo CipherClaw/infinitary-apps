@@ -191,10 +191,11 @@ fun PhotoChips(photos: List<PhonePhoto>, tag: String, remove: (PhonePhoto) -> Un
  * Take photo, as the iPhone's camera in Add photos: the system camera writes one picture into a copy this app lends it
  * through its file provider, and `taken` reads that copy, which is deleted once read. Returns null on a phone with no
  * camera, so the menu offers only Choose photos. The app declares the camera for joining by code, so Android lends the
- * camera to another app's capture only once this app holds that permission: the first press asks for it.
+ * camera to another app's capture only once this app holds that permission: the first press asks for it, and `refused`
+ * runs when the person turns it down, or Android no longer asks because they did before.
  */
 @Composable
-fun rememberTakePhoto(taken: suspend (Uri) -> Unit): (() -> Unit)? {
+fun rememberTakePhoto(refused: () -> Unit, taken: suspend (Uri) -> Unit): (() -> Unit)? {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val hasCamera = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
@@ -214,7 +215,7 @@ fun rememberTakePhoto(taken: suspend (Uri) -> Unit): (() -> Unit)? {
             file.delete()
         }
     }
-    val allow = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) open() }
+    val allow = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) open() else refused() }
     if (!hasCamera) return null
     return {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) open()

@@ -3182,6 +3182,7 @@ object PhoneMessages {
     fun `phoneCardsApprovalOnDevices`(`computer`: String, `devices`: String): String = PhoneWords.format("phoneCardsApprovalOnDevices", listOf(`computer`, `devices`))
     fun `phoneCardsApprovalStillWaiting`(): String = PhoneWords.format("phoneCardsApprovalStillWaiting", listOf())
     fun `phoneCardsApprovalTurnOn`(`computer`: String): String = PhoneWords.format("phoneCardsApprovalTurnOn", listOf(`computer`))
+    fun `phoneCardsCameraNotAllowed`(): String = PhoneWords.format("phoneCardsCameraNotAllowed", listOf())
     fun `phoneCardsChooseFallback`(): String = PhoneWords.format("phoneCardsChooseFallback", listOf())
     fun `phoneCardsChoosePhotos`(): String = PhoneWords.format("phoneCardsChoosePhotos", listOf())
     fun `phoneCardsChosen`(): String = PhoneWords.format("phoneCardsChosen", listOf())
