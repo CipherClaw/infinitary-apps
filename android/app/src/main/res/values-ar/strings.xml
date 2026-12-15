@@ -5938,6 +5938,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">يرد أحدهم في سلسلة</string>
     <string name="settingsAutomationEventTaskClosed">تُغلق مهمة</string>
     <string name="settingsAutomationEventTaskTagged">يصل العمل إلى وسم</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">ينجح تشغيل سير عمل</string>
     <string name="settingsAutomationEventsPreview">- (ملخص لكل حدث وصل)</string>
     <string name="settingsAutomationFilterGmailSearch">كلمات البحث (بصيغة Gmail، مثل from:ada@example.com؛ اتركها فارغة لكل رسالة)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">أدنى إصدار (اتركه فارغًا لأي إصدار جديد)</string>

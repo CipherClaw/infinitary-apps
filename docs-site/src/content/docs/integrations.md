@@ -305,7 +305,7 @@ Any other address waits as a row on the card, "Open web pages?", showing the who
 Some connections tell when something happens, and an automation can wait for it.
 An open row lists these marked **tells**.
 
-- GitHub: **A workflow run fails** and **A workflow run finishes**, in a repository you name, and **A release is published** there, from a version you name or any new one.
+- GitHub: **A workflow run fails**, **A workflow run finishes** and **A workflow run succeeds**, in a repository you name, and **A release is published** there, from a version you name or any new one.
 - Gmail: **A message arrives**.
 - Calendar: **A calendar event changes**.
 - An MCP server that offers it: **A resource changed**.

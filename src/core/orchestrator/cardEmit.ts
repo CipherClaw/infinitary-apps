@@ -448,7 +448,11 @@ export class CardEmits {
         return existing.id;
       }
       throw new Error(
-        `This required-action card keeps its app-owned instructions and confirmation. To answer here, ${appTool("emit_card")} with this same id and reply; the host keeps the body and controls unchanged. Use update_task drop with a reason to cancel, or revise the declaration on its source card.`,
+        `This required-action card keeps its app-owned instructions and confirmation. To answer here, ${appTool("emit_card")} with this same id and reply; the host keeps the body and controls unchanged. ${
+          context.author === "firstmate"
+            ? "To change the step's words, such as naming a wait its thread revealed, use update_task revise_required_action; record that wait itself with link_tasks blocks from the task that does or watches the work, or update_task hold with on_event for an outside event still to come. Use update_task drop with a reason to cancel."
+            : `To change the step's words, use ${appTool("revise_required_action")}; a wait it needs goes in your report.`
+        }`,
       );
     }
     if (!existing && resolved) this.refuseAnsweredRevision(resolved, input);

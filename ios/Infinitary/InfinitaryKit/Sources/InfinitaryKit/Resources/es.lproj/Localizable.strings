@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "Alguien responde en un hilo";
 "settingsAutomationEventTaskClosed" = "Una tarea se cierra";
 "settingsAutomationEventTaskTagged" = "El trabajo llega a un tag";
+"settingsAutomationEventWorkflowRunSucceeded" = "Una ejecución de un flujo de trabajo tiene éxito";
 "settingsAutomationEventsPreview" = "- (un resumen de cada evento que llegó)";
 "settingsAutomationFilterGmailSearch" = "Palabras de búsqueda (con el formato de Gmail, como from:ada@example.com; vacío para cada mensaje)";
 "settingsAutomationFilterReleaseAtLeast" = "Versión mínima (vacío para cualquier versión nueva)";

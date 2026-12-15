@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "有人在討論串中回覆";
 "settingsAutomationEventTaskClosed" = "任務關閉";
 "settingsAutomationEventTaskTagged" = "工作進入標籤";
+"settingsAutomationEventWorkflowRunSucceeded" = "工作流程執行成功";
 "settingsAutomationEventsPreview" = "- （每個到達事件的摘要）";
 "settingsAutomationFilterGmailSearch" = "搜尋字詞（Gmail 自己的格式，例如 from:ada@example.com；留空則接收每封郵件）";
 "settingsAutomationFilterReleaseAtLeast" = "最低版本（留空則接收任何新版本）";

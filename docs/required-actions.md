@@ -207,6 +207,8 @@ Chat still sends a reply without choosing an action.
 While the thread awaits the first mate's answer, manual confirmation is paused; the action stays outstanding and Not now remains available.
 The first mate uses `emit_card` with the same id, `task_id` and `reply` for help or status; the host writes only the thread line, keeping the app-owned instructions and confirmation controls intact.
 An answer does not complete the action or run the captain's instructions.
+When the thread shows the step must wait for something first, the served step-reply guidance (`requiredActionGuide`, `src/core/orchestrator/firstmateContext.ts`) tells the first mate to record that wait in the same turn, as a `link_tasks` blocks link from the task that does or watches the work or an `update_task` `hold` with `on_event` naming an event that tells only the outcome the step needs, such as GitHub's "A workflow run succeeds" (`docs/integrations.md`, "GitHub's events"), for a run not yet started, since a run event never hears a run already going or a re-run, which takes the link from a crew task watching it instead, and to name the wait in the step's words with `update_task` `revise_required_action` when the captain should read it on the card.
+A first mate's `emit_card` that would rewrite the step's card is refused with the same two ways.
 When the captain asks to take a step card down, or another task does its work, the first mate uses `update_task` with `drop` and a reason.
 With `replaced_by`, the step closes as dropped and superseded, its action is cancelled, its card comes down, and live waits move to the replacement.
 Without a replacement, a drop cancels the step without completing it or releasing its dependents.

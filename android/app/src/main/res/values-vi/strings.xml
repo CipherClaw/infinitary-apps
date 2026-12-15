@@ -4978,6 +4978,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">Có người trả lời trong một chuỗi</string>
     <string name="settingsAutomationEventTaskClosed">Một tác vụ đóng lại</string>
     <string name="settingsAutomationEventTaskTagged">Công việc đạt tới một tag</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">Một lần chạy workflow thành công</string>
     <string name="settingsAutomationEventsPreview">- (tóm tắt từng sự kiện đã đến)</string>
     <string name="settingsAutomationFilterGmailSearch">Từ khóa tìm kiếm (theo cú pháp của Gmail, ví dụ from:ada@example.com; để trống để nhận mọi thư)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Phiên bản thấp nhất (để trống cho mọi bản phát hành mới)</string>

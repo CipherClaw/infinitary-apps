@@ -4978,6 +4978,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">有人在討論串中回覆</string>
     <string name="settingsAutomationEventTaskClosed">任務關閉</string>
     <string name="settingsAutomationEventTaskTagged">工作進入標籤</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">工作流程執行成功</string>
     <string name="settingsAutomationEventsPreview">- （每個到達事件的摘要）</string>
     <string name="settingsAutomationFilterGmailSearch">搜尋字詞（Gmail 自己的格式，例如 from:ada@example.com；留空則接收每封郵件）</string>
     <string name="settingsAutomationFilterReleaseAtLeast">最低版本（留空則接收任何新版本）</string>

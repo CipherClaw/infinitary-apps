@@ -118807,6 +118807,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Work reaches a tag`;
   }
+  function settingsAutomationEventWorkflowRunSucceeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينجح تشغيل سير عمل`;
+      case "de":
+        return `Ein Workflow-Lauf ist erfolgreich`;
+      case "es":
+        return `Una ejecución de un flujo de trabajo tiene éxito`;
+      case "fr":
+        return `Une exécution de workflow réussit`;
+      case "ja":
+        return `ワークフローの実行が成功`;
+      case "ko":
+        return `워크플로 실행이 성공함`;
+      case "pt-BR":
+        return `Uma execução de workflow é bem-sucedida`;
+      case "ru":
+        return `Выполнение рабочего процесса завершилось успешно`;
+      case "vi":
+        return `Một lần chạy workflow thành công`;
+      case "zh-Hans":
+        return `工作流运行成功`;
+      case "zh-Hant":
+        return `工作流程執行成功`;
+      case "en-XA":
+        return `[Å ŵöŕķƒļöŵ ŕûñ šûççééðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A workflow run succeeds‬`;
+    }
+    return `A workflow run succeeds`;
+  }
   function settingsAutomationEventsPreview() {
     switch (currentLanguage()) {
       case "ar":
@@ -220790,6 +220821,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationEventSlackThreadReplied,
     settingsAutomationEventTaskClosed,
     settingsAutomationEventTaskTagged,
+    settingsAutomationEventWorkflowRunSucceeded,
     settingsAutomationEventsPreview,
     settingsAutomationFilterGmailSearch,
     settingsAutomationFilterReleaseAtLeast,
@@ -227054,6 +227086,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationEventSlackThreadReplied": [],
     "settingsAutomationEventTaskClosed": [],
     "settingsAutomationEventTaskTagged": [],
+    "settingsAutomationEventWorkflowRunSucceeded": [],
     "settingsAutomationEventsPreview": [],
     "settingsAutomationFilterGmailSearch": [],
     "settingsAutomationFilterReleaseAtLeast": [],

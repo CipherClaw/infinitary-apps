@@ -23,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
+    "6291c4b87bb99d59"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#private-sites":
@@ -336,7 +336,7 @@ Mọi địa chỉ khác sẽ chờ dưới dạng một hàng trên thẻ “M�
 Một số kết nối báo khi có điều gì đó xảy ra, và một tự động hóa có thể chờ điều đó.
 Một hàng đang mở liệt kê những mục này, được đánh dấu **báo**.
 
-- GitHub: **Một lần chạy workflow thất bại** và **Một lần chạy workflow kết thúc**, trong một kho lưu trữ bạn nêu tên, và **Có bản phát hành mới** ở đó, từ một phiên bản bạn nêu tên hoặc bất kỳ phiên bản mới nào.
+- GitHub: **Một lần chạy workflow thất bại**, **Một lần chạy workflow kết thúc** và **Một lần chạy workflow thành công**, trong một kho lưu trữ bạn nêu tên, và **Có bản phát hành mới** ở đó, từ một phiên bản bạn nêu tên hoặc bất kỳ phiên bản mới nào.
 - Gmail: **Có thư mới**.
 - Lịch: **Một sự kiện lịch thay đổi**.
 - Máy chủ MCP có hỗ trợ: **Một tài nguyên đã thay đổi**.

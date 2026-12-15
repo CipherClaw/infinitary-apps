@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "Someone replies in a thread";
 "settingsAutomationEventTaskClosed" = "A task closes";
 "settingsAutomationEventTaskTagged" = "Work reaches a tag";
+"settingsAutomationEventWorkflowRunSucceeded" = "A workflow run succeeds";
 "settingsAutomationEventsPreview" = "- (a summary of each event that arrived)";
 "settingsAutomationFilterGmailSearch" = "Search words (Gmail's own, such as from:ada@example.com; empty for every message)";
 "settingsAutomationFilterReleaseAtLeast" = "Lowest version (empty for any new release)";

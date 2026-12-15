@@ -23,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
+    "6291c4b87bb99d59"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#private-sites":
@@ -336,7 +336,7 @@ Infinitary 把应用的密钥保存在[机密](/zh-hans/secrets/)中，“**重�
 有些连接会在某件事发生时发出通知，自动化可以等待这类通知。
 打开的一行会列出这些通知，并标记为“**通知**”。
 
-- GitHub：在你指定的仓库中，“**工作流运行失败**”和“**工作流运行结束**”，以及该仓库中“**发布了新版本**”（从你指定的版本起，或任何新版本）。
+- GitHub：在你指定的仓库中，“**工作流运行失败**”、“**工作流运行结束**”和“**工作流运行成功**”，以及该仓库中“**发布了新版本**”（从你指定的版本起，或任何新版本）。
 - Gmail：“**收到邮件**”。
 - Calendar：“**日历日程有变化**”。
 - 提供此功能的 MCP 服务器：“**资源已更改**”。

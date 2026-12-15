@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "Có người trả lời trong một chuỗi";
 "settingsAutomationEventTaskClosed" = "Một tác vụ đóng lại";
 "settingsAutomationEventTaskTagged" = "Công việc đạt tới một tag";
+"settingsAutomationEventWorkflowRunSucceeded" = "Một lần chạy workflow thành công";
 "settingsAutomationEventsPreview" = "- (tóm tắt từng sự kiện đã đến)";
 "settingsAutomationFilterGmailSearch" = "Từ khóa tìm kiếm (theo cú pháp của Gmail, ví dụ from:ada@example.com; để trống để nhận mọi thư)";
 "settingsAutomationFilterReleaseAtLeast" = "Phiên bản thấp nhất (để trống cho mọi bản phát hành mới)";

@@ -4596,6 +4596,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationEventSlackThreadReplied`() -> String { PhoneWords.format("settingsAutomationEventSlackThreadReplied", []) }
     public static func `settingsAutomationEventTaskClosed`() -> String { PhoneWords.format("settingsAutomationEventTaskClosed", []) }
     public static func `settingsAutomationEventTaskTagged`() -> String { PhoneWords.format("settingsAutomationEventTaskTagged", []) }
+    public static func `settingsAutomationEventWorkflowRunSucceeded`() -> String { PhoneWords.format("settingsAutomationEventWorkflowRunSucceeded", []) }
     public static func `settingsAutomationEventsPreview`() -> String { PhoneWords.format("settingsAutomationEventsPreview", []) }
     public static func `settingsAutomationFilterGmailSearch`() -> String { PhoneWords.format("settingsAutomationFilterGmailSearch", []) }
     public static func `settingsAutomationFilterReleaseAtLeast`() -> String { PhoneWords.format("settingsAutomationFilterReleaseAtLeast", []) }
@@ -12180,6 +12181,7 @@ extension PhoneWords {
         "settingsAutomationEventSlackThreadReplied": [],
         "settingsAutomationEventTaskClosed": [],
         "settingsAutomationEventTaskTagged": [],
+        "settingsAutomationEventWorkflowRunSucceeded": [],
         "settingsAutomationEventsPreview": [],
         "settingsAutomationFilterGmailSearch": [],
         "settingsAutomationFilterReleaseAtLeast": [],

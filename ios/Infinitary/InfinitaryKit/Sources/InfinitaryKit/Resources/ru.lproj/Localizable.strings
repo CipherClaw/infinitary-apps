@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "Кто-то отвечает в ветке";
 "settingsAutomationEventTaskClosed" = "Задача закрыта";
 "settingsAutomationEventTaskTagged" = "Работа достигает тега";
+"settingsAutomationEventWorkflowRunSucceeded" = "Выполнение рабочего процесса завершилось успешно";
 "settingsAutomationEventsPreview" = "- (сводка по каждому пришедшему событию)";
 "settingsAutomationFilterGmailSearch" = "Слова для поиска (в синтаксисе Gmail, например from:ada@example.com; пусто — все письма)";
 "settingsAutomationFilterReleaseAtLeast" = "Наименьшая версия (пусто — любой новый релиз)";

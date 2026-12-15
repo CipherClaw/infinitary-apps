@@ -141,6 +141,7 @@ export function integrationEventLabel(
 const APP_EVENT_LABELS: Record<string, (() => string) | undefined> = {
   "tasks/task_closed": m.settingsAutomationEventTaskClosed,
   "github/release_published": m.settingsAutomationEventReleasePublished,
+  "github/workflow_run_succeeded": m.settingsAutomationEventWorkflowRunSucceeded,
   "tasks/task_tagged": m.settingsAutomationEventTaskTagged,
   "mcp/thread_replied": m.settingsAutomationEventSlackThreadReplied,
   "mcp/message_posted": m.settingsAutomationEventSlackMessagePosted,

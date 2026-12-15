@@ -4978,6 +4978,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">誰かがスレッドに返信する</string>
     <string name="settingsAutomationEventTaskClosed">タスクが終了する</string>
     <string name="settingsAutomationEventTaskTagged">作業がタグに含まれる</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">ワークフローの実行が成功</string>
     <string name="settingsAutomationEventsPreview">-（届いた各イベントの要約）</string>
     <string name="settingsAutomationFilterGmailSearch">検索語（Gmail の形式。例：from:ada@example.com。空欄ならすべてのメッセージ）</string>
     <string name="settingsAutomationFilterReleaseAtLeast">最低バージョン（空欄なら新しいリリースすべて）</string>

@@ -118,6 +118,7 @@
   "settingsAutomationEventSlackThreadReplied": "누군가 스레드에 답글을 남김",
   "settingsAutomationEventTaskClosed": "작업이 닫힘",
   "settingsAutomationEventTaskTagged": "작업이 태그에 포함됨",
+  "settingsAutomationEventWorkflowRunSucceeded": "워크플로 실행이 성공함",
   "settingsAutomationEventsPreview": "- (도착한 각 이벤트의 요약)",
   "settingsAutomationFilterGmailSearch": "검색어(Gmail 형식, 예: from:ada@example.com. 비워 두면 모든 메시지)",
   "settingsAutomationFilterReleaseAtLeast": "최저 버전(비워 두면 모든 새 릴리스)",

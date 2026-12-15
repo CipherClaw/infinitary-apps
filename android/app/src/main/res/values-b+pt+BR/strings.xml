@@ -5362,6 +5362,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">Alguém responde em uma conversa encadeada</string>
     <string name="settingsAutomationEventTaskClosed">Uma tarefa é fechada</string>
     <string name="settingsAutomationEventTaskTagged">O trabalho chega a uma tag</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">Uma execução de workflow é bem-sucedida</string>
     <string name="settingsAutomationEventsPreview">- (um resumo de cada evento que chegou)</string>
     <string name="settingsAutomationFilterGmailSearch">Palavras de busca (no formato do Gmail, como from:ada@example.com; vazio para toda mensagem)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Versão mínima (vazio para qualquer versão nova)</string>

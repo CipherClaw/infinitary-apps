@@ -23,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
+    "6291c4b87bb99d59"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#private-sites":
@@ -336,7 +336,7 @@ Qualquer outro endereço espera em uma linha do cartão, “Abrir páginas da we
 Algumas conexões avisam quando algo acontece, e uma automação pode esperar por isso.
 Uma linha aberta lista esses avisos marcados com **avisa**.
 
-- GitHub: **Uma execução de workflow falha** e **Uma execução de workflow termina**, em um repositório que você indicar, e **Uma versão é publicada** nele, a partir de uma versão que você indicar ou qualquer nova.
+- GitHub: **Uma execução de workflow falha**, **Uma execução de workflow termina** e **Uma execução de workflow é bem-sucedida**, em um repositório que você indicar, e **Uma versão é publicada** nele, a partir de uma versão que você indicar ou qualquer nova.
 - Gmail: **Chega uma mensagem**.
 - Agenda: **Um evento da agenda muda**.
 - Um servidor MCP que ofereça isso: **Um recurso mudou**.

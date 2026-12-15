@@ -118,6 +118,7 @@
   "settingsAutomationEventSlackThreadReplied": "誰かがスレッドに返信する",
   "settingsAutomationEventTaskClosed": "タスクが終了する",
   "settingsAutomationEventTaskTagged": "作業がタグに含まれる",
+  "settingsAutomationEventWorkflowRunSucceeded": "ワークフローの実行が成功",
   "settingsAutomationEventsPreview": "-（届いた各イベントの要約）",
   "settingsAutomationFilterGmailSearch": "検索語（Gmail の形式。例：from:ada@example.com。空欄ならすべてのメッセージ）",
   "settingsAutomationFilterReleaseAtLeast": "最低バージョン（空欄なら新しいリリースすべて）",

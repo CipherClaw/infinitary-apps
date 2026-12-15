@@ -23,7 +23,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "f9bc5aa28ccae671"
+    "6291c4b87bb99d59"
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#private-sites":
@@ -336,7 +336,7 @@ Infinitary 會把 App 的用戶端密碼保存在 [機密](/zh-hant/secrets/) �
 有些連線會在某件事發生時發出通知，自動化可以等待這個通知。
 打開的一列會把這些列出來，並標示 **通知**。
 
-- GitHub：在你指定的存放庫中，**工作流程執行失敗** 和 **工作流程執行完成**，以及該存放庫中 **發布了新版本**（從你指定的版本起，或任何新版本）。
+- GitHub：在你指定的存放庫中，**工作流程執行失敗**、**工作流程執行完成** 和 **工作流程執行成功**，以及該存放庫中 **發布了新版本**（從你指定的版本起，或任何新版本）。
 - Gmail：**收到郵件**。
 - 日曆：**日曆活動有變更**。
 - 有提供這項功能的 MCP 伺服器：**資源有變更**。

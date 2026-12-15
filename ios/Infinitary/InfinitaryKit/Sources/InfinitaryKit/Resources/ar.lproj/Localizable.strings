@@ -4399,6 +4399,7 @@
 "settingsAutomationEventSlackThreadReplied" = "يرد أحدهم في سلسلة";
 "settingsAutomationEventTaskClosed" = "تُغلق مهمة";
 "settingsAutomationEventTaskTagged" = "يصل العمل إلى وسم";
+"settingsAutomationEventWorkflowRunSucceeded" = "ينجح تشغيل سير عمل";
 "settingsAutomationEventsPreview" = "- (ملخص لكل حدث وصل)";
 "settingsAutomationFilterGmailSearch" = "كلمات البحث (بصيغة Gmail، مثل from:ada@example.com؛ اتركها فارغة لكل رسالة)";
 "settingsAutomationFilterReleaseAtLeast" = "أدنى إصدار (اتركه فارغًا لأي إصدار جديد)";

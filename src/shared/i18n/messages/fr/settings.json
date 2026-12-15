@@ -122,6 +122,7 @@
   "settingsAutomationEventSlackThreadReplied": "Quelqu’un répond dans un fil",
   "settingsAutomationEventTaskClosed": "Une tâche se termine",
   "settingsAutomationEventTaskTagged": "Le travail atteint un tag",
+  "settingsAutomationEventWorkflowRunSucceeded": "Une exécution de workflow réussit",
   "settingsAutomationEventsPreview": "- (un résumé de chaque événement arrivé)",
   "settingsAutomationFilterGmailSearch": "Mots de recherche (au format de Gmail, comme from:ada@example.com ; vide pour chaque message)",
   "settingsAutomationFilterReleaseAtLeast": "Version minimale (vide pour toute nouvelle version)",

@@ -4596,6 +4596,7 @@ object PhoneMessages {
     fun `settingsAutomationEventSlackThreadReplied`(): String = PhoneWords.format("settingsAutomationEventSlackThreadReplied", listOf())
     fun `settingsAutomationEventTaskClosed`(): String = PhoneWords.format("settingsAutomationEventTaskClosed", listOf())
     fun `settingsAutomationEventTaskTagged`(): String = PhoneWords.format("settingsAutomationEventTaskTagged", listOf())
+    fun `settingsAutomationEventWorkflowRunSucceeded`(): String = PhoneWords.format("settingsAutomationEventWorkflowRunSucceeded", listOf())
     fun `settingsAutomationEventsPreview`(): String = PhoneWords.format("settingsAutomationEventsPreview", listOf())
     fun `settingsAutomationFilterGmailSearch`(): String = PhoneWords.format("settingsAutomationFilterGmailSearch", listOf())
     fun `settingsAutomationFilterReleaseAtLeast`(): String = PhoneWords.format("settingsAutomationFilterReleaseAtLeast", listOf())

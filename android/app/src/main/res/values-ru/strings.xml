@@ -5554,6 +5554,7 @@
     <string name="settingsAutomationEventSlackThreadReplied">Кто-то отвечает в ветке</string>
     <string name="settingsAutomationEventTaskClosed">Задача закрыта</string>
     <string name="settingsAutomationEventTaskTagged">Работа достигает тега</string>
+    <string name="settingsAutomationEventWorkflowRunSucceeded">Выполнение рабочего процесса завершилось успешно</string>
     <string name="settingsAutomationEventsPreview">- (сводка по каждому пришедшему событию)</string>
     <string name="settingsAutomationFilterGmailSearch">Слова для поиска (в синтаксисе Gmail, например from:ada@example.com; пусто — все письма)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Наименьшая версия (пусто — любой новый релиз)</string>
