@@ -564,9 +564,9 @@ export class Flagship {
 
   /**
    * When the flagship's quota resets, for user-facing ladder copy: the reset
-   * of the plan window with the least left. Overage and extra usage are left
-   * out: spent, they read 0% with no reset and would name none while the
-   * plan's own window says when it comes back.
+   * of the plan window with the least left. Overage and extra usage bound
+   * none of the plan's allowance and are left out: spent extra usage reads 0%
+   * with no reset, so it would hide the reset of a spent plan window.
    */
   resetText(accountId: string): string | undefined {
     const row = this.snapshotRow(accountId);
