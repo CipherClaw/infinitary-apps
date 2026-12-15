@@ -37,8 +37,8 @@ import java.util.regex.Pattern
  * card without waiting for its half-hourly refresh, opens the card a tap names, and says to join once the phone shows no
  * computer. The sample writes nothing.
  *
- * Android places a pinned widget at its default size, two cells by two, which draws the small layout: the newest waiting
- * card and the totals. The task row and the message box live on the medium and large sizes, which a person reaches by
+ * Android places a pinned widget at its default size, two cells by two, which draws the small layout: the first waiting
+ * card in Home's order and the totals. The task row and the message box live on the medium and large sizes, which a person reaches by
  * resizing; the journey opens their links (`PhoneGlanceLink`), the same explicit intent each tap sends.
  *
  * Data: the test home's reading note, a card `homes-card` adds and a task `task-list-seed` adds, which the journey starts
@@ -82,7 +82,7 @@ class WidgetJourney : CardLayoutJourney() {
         tap(By.res("leave-sample"))
         requireVisible(By.res("join-paste"), "the first screen after leaving the sample")
 
-        // Joined: the widget draws the computer's newest waiting card and the totals from the sealed record.
+        // Joined: the widget draws the first waiting card in Home's order and the totals from the sealed record.
         home("task-list-seed", body = JSONObject().put("prefix", "widget").put("backlog", 1).put("startable", true).toString())
         join()
         // Started from its row, as a person starts it, so its crewmate's turn runs on the computer and it works now.
@@ -97,20 +97,20 @@ class WidgetJourney : CardLayoutJourney() {
         }
         assertEquals("The record names the computer shown", "Test Mac mini", first.computer!!.name)
         assertTrue("The record counts the working task", first.working >= 1)
-        val newest = first.cards.first()
+        val front = first.cards.first()
         val sealedBytes = sealed(PhoneGlance.Slot.App)
         assertTrue("The record is in the no-backup folder", sealedBytes.parentFile == context.noBackupFilesDir)
-        assertFalse("The record holds no card title in plain bytes", contains(sealedBytes.readBytes(), newest.title.toByteArray()))
+        assertFalse("The record holds no card title in plain bytes", contains(sealedBytes.readBytes(), front.title.toByteArray()))
         assertFalse("The record holds no task title in plain bytes", contains(sealedBytes.readBytes(), WORKING_TITLE.toByteArray()))
 
         device.pressHome()
-        val drawn = onHome(By.text(newest.title), "the newest waiting card on the widget")
+        val drawn = onHome(By.text(front.title), "the first waiting card on the widget")
         onHome(By.text(count(first.waiting)), "the waiting total ${first.waiting} on the widget")
         picture("widget-placed")
 
         // A tap on the card opens the app on Home with that card on the stage.
         drawn.click()
-        assertTrue("The widget's card opened on the stage\n${dump()}", restsOn(newest.title, REACH_MS))
+        assertTrue("The widget's card opened on the stage\n${dump()}", restsOn(front.title, REACH_MS))
         picture("widget-opened-card")
 
         // A new card while the app shows reaches the widget at once, with no wait for the refresh.
@@ -120,9 +120,10 @@ class WidgetJourney : CardLayoutJourney() {
         // total of tasks waiting on you, stays as it was.
         assertEquals("The record counts the card added among the open cards", first.open + 1, second.open)
         assertEquals("The total of tasks waiting on you holds", first.waiting, second.waiting)
-        // The waiting total reads the same before and after, so the added card's title, first as Home's newest, is the
-        // drawn proof that the widget redrew.
-        assertEquals("The record lists the card added first, as Home's newest", added, second.cards.first().title)
+        // The waiting total reads the same before and after, so the added card's title is the drawn proof that the widget
+        // redrew. Home orders cards by priority, then task rank, then oldest first; the added card is first because it is
+        // the one open card with a button, which ranks it over the notes.
+        assertEquals("The record lists the card added first, as the one open card with a button", added, second.cards.first().title)
         device.pressHome()
         onHome(By.text(count(second.waiting)), "the waiting total ${second.waiting} after the card was added")
         onHome(By.text(added), "the card added on the widget")
@@ -131,11 +132,11 @@ class WidgetJourney : CardLayoutJourney() {
         // A link opens only on the computer it names: one naming a computer the phone does not keep leaves the stage
         // as it was, and the same card on the kept computer comes forward.
         bringBack()
-        val other = second.cards.first { it.title != newest.title }
-        showCard(newest.title)
+        val other = second.cards.first { it.title != front.title }
+        showCard(front.title)
         opens(PhoneGlanceLink.Card(other.id, UNKNOWN_PIN))
         SystemClock.sleep(SETTLE_MS)
-        assertTrue("A card link naming an unknown computer opened nothing\n${dump()}", restsOn(newest.title))
+        assertTrue("A card link naming an unknown computer opened nothing\n${dump()}", restsOn(front.title))
         opens(PhoneGlanceLink.Card(other.id, pin))
         assertTrue("The card link opened its card\n${dump()}", restsOn(other.title, REACH_MS))
 
@@ -155,10 +156,10 @@ class WidgetJourney : CardLayoutJourney() {
         val left = recordWhere("names no computer after Leave") { it.computer == null }
         assertTrue("The record after Leave holds no card", left.cards.isEmpty() && left.tasks.isEmpty())
         assertNull("Leave empties the pushed record", store.read(PhoneGlance.Slot.Push))
-        assertFalse("The record after Leave holds no card title", contains(sealed(PhoneGlance.Slot.App).readBytes(), newest.title.toByteArray()))
+        assertFalse("The record after Leave holds no card title", contains(sealed(PhoneGlance.Slot.App).readBytes(), front.title.toByteArray()))
         device.pressHome()
         onHome(By.text(PhoneMessages.`phoneWidgetJoin`()), "the widget's join line after Leave")
-        requireAbsentOnHome(By.text(newest.title), "The widget keeps no card of the computer left")
+        requireAbsentOnHome(By.text(front.title), "The widget keeps no card of the computer left")
         picture("widget-left")
     }
 
