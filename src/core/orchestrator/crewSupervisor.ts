@@ -7,6 +7,7 @@ import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
 import { hasChangeRequests } from "@shared/forge";
 import type { PlanChange } from "@shared/planParts";
+import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import {
@@ -1359,12 +1360,14 @@ export class CrewSupervisor {
 
   noteUnsupportedSpeed(taskId: string, requested: CrewSpeed): void {
     const model = this.tasks.get(taskId)?.session?.modelRef();
-    if (requested !== "standard" && model && model.provider !== "openai-codex")
-      this.toolHooks.noteSpeed(taskId, model, {
-        requested,
-        sent: "standard",
-        reason: "this is not a Codex model",
-      });
+    if (requested === "standard" || !model) return;
+    const offer = speedOfferFor(model.provider);
+    if (offer?.speeds.includes(requested)) return;
+    this.toolHooks.noteSpeed(taskId, model, {
+      requested,
+      sent: "standard",
+      reason: "this model's provider does not offer that speed",
+    });
   }
 
   /**

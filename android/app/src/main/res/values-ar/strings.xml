@@ -7991,10 +7991,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">أصوات تدندن وبيانو إبهام وطبل بطيء فوق أمواج هادئة.</string>
     <string name="settingsSoundVolume">مستوى الصوت</string>
     <string name="settingsSoundVolumeDescription">مدى ارتفاع صوت الموسيقى الهادئة.</string>
+    <string name="settingsSpeedCostCodex">تستهلك Ultrafast ‏8 أضعاف رصيد باقتك أو 6 أضعاف الاعتمادات المشتراة. وتستهلك Fast ‏2.5 ضعف الرصيد أو ضعفَي الاعتمادات.</string>
+    <string name="settingsSpeedCostGrok">تحتسب Grok سرعة Fast بضعفَي سعر الرمز. وفي اشتراك Grok قد تستهلك Fast نحو 6 أضعاف الاعتمادات الأسبوعية للسرعة القياسية على Grok 4.5 إلى 4.7، وضعفَيها على النماذج الأخرى.</string>
     <string name="settingsSpeedCrewSpeed">سرعة الطاقم</string>
     <string name="settingsSpeedLabel">سرعة الطاقم لـ %1$s</string>
+    <string name="settingsSpeedLastServed">آخر ما خدمت به %1$s هذا النموذج خلال اليوم الماضي هو %2$s.</string>
+    <string name="settingsSpeedRepliesUnknown">تذكر %1$s في كل رد السرعة التي خدمت بها. لا يوجد بعد رد على طلب أسرع خلال اليوم الماضي.</string>
     <string name="settingsSpeedSaveFailed">تعذّر حفظ سرعة الطاقم. لا يزال اختيارك السابق معروضًا. أعِد المحاولة.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · محفوظة، غير متاحة</string>
+    <string name="settingsSpeedScope">عمل الطاقم وملخصات محادثاته فقط. يبقى نائب القبطان والقرارات على السرعة القياسية.</string>
     <string name="settingsSpeedShared">تُشارَك بين الحسابات التي توفّر هذه السرعة. وإلا يستخدم العمل السرعة القياسية على النموذج والحساب نفسيهما.</string>
     <string name="settingsSpeedUnavailable">%1$s · غير متاحة</string>
     <string name="settingsSpeedUnknown">التوفّر غير معروف. يستخدم العمل السرعة القياسية حتى يؤكد حساب أنه يدعمها.</string>

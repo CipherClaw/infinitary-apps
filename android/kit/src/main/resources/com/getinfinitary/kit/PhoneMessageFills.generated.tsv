@@ -6398,10 +6398,15 @@ settingsSoundStyleWayfinderNight
 settingsSoundStyleWayfinderNightDescription		
 settingsSoundVolume		
 settingsSoundVolumeDescription		
+settingsSpeedCostCodex		
+settingsSpeedCostGrok		
 settingsSpeedCrewSpeed		
 settingsSpeedLabel	model	
+settingsSpeedLastServed	provider,speed	
+settingsSpeedRepliesUnknown	provider	
 settingsSpeedSaveFailed		
 settingsSpeedSavedUnavailable	speed	
+settingsSpeedScope		
 settingsSpeedShared		
 settingsSpeedUnavailable	speed	
 settingsSpeedUnknown		

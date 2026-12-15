@@ -144,6 +144,8 @@ export type PiSessionDeps = {
     accountId: string | undefined,
     modelId: string,
   ) => readonly CrewSpeed[] | undefined | Promise<readonly CrewSpeed[] | undefined>;
+  /** Keeps what a reply to a faster crew request served, where replies are the provider's availability. */
+  onServedSpeed?: (accountId: string, modelId: string, speed: CrewSpeed) => void;
   /**
    * The event-driven bash runner (R2), keyed by the spec's owner. Present,
    * the coding set's bash shadows Pi's blocking builtin: long commands
@@ -1696,6 +1698,7 @@ export function createPiSessionFactory(deps: PiSessionDeps): SessionFactory {
               originalBinding.runtime,
               spec,
               deps.speedCapabilities ?? (() => undefined),
+              deps.onServedSpeed,
             ),
           },
         };

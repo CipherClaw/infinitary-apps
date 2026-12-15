@@ -7310,10 +7310,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Voces que tararean, una kalimba y un tambor lento sobre olas suaves.</string>
     <string name="settingsSoundVolume">Volumen</string>
     <string name="settingsSoundVolumeDescription">A qué volumen suena la música ambiental.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast usa 8× la asignación de tu plan o 6× los créditos comprados. Fast usa 2,5× la asignación o 2× los créditos.</string>
+    <string name="settingsSpeedCostGrok">Grok cobra Fast a 2× su tarifa por token. Con una suscripción de Grok, Fast puede usar unas 6× los créditos semanales de Estándar en Grok 4.5 a 4.7, y 2× en los demás modelos.</string>
     <string name="settingsSpeedCrewSpeed">Velocidad de la tripulación</string>
     <string name="settingsSpeedLabel">Velocidad de la tripulación con %1$s</string>
+    <string name="settingsSpeedLastServed">%1$s sirvió %2$s por última vez en este modelo durante el último día.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s indica en cada respuesta la velocidad que sirvió. Aún no hay respuestas a una petición más rápida en el último día.</string>
     <string name="settingsSpeedSaveFailed">No se pudo guardar la velocidad de la tripulación. Se sigue mostrando tu elección anterior. Inténtalo de nuevo.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · guardada, no disponible</string>
+    <string name="settingsSpeedScope">Solo el trabajo de la tripulación y los resúmenes de sus conversaciones. Tu primer oficial y Decisiones siguen en Estándar.</string>
     <string name="settingsSpeedShared">Se comparte entre las cuentas que ofrecen esta velocidad. Si no, el trabajo usa Estándar en el mismo modelo y la misma cuenta.</string>
     <string name="settingsSpeedUnavailable">%1$s · no disponible</string>
     <string name="settingsSpeedUnknown">Se desconoce la disponibilidad. El trabajo usa Estándar hasta que una cuenta confirme que la admite.</string>

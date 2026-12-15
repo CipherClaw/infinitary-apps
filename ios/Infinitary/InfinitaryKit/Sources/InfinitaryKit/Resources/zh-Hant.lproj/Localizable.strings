@@ -6172,10 +6172,15 @@
 "settingsSoundStyleWayfinderNightDescription" = "哼唱的人聲、拇指琴和緩慢的鼓點，伴著輕柔的海浪聲。";
 "settingsSoundVolume" = "音量";
 "settingsSoundVolumeDescription" = "環境音樂播放的音量。";
+"settingsSpeedCostCodex" = "Ultrafast 會用掉 8 倍的方案額度或 6 倍的已購點數。Fast 會用掉 2.5 倍額度或 2 倍點數。";
+"settingsSpeedCostGrok" = "Grok 對 Fast 以 2 倍的 token 價格計費。在 Grok 訂閱中，Fast 在 Grok 4.5 到 4.7 上可能用掉約為標準速度 6 倍的每週點數，在其他模型上為 2 倍。";
 "settingsSpeedCrewSpeed" = "船員速度";
 "settingsSpeedLabel" = "%1$@ 船員速度";
+"settingsSpeedLastServed" = "過去一天內，%1$@ 最近一次以 %2$@ 為這個模型回覆。";
+"settingsSpeedRepliesUnknown" = "%1$@ 會在每次回覆中說明所用的速度。過去一天內還沒有對更快請求的回覆。";
 "settingsSpeedSaveFailed" = "無法儲存船員速度。仍顯示你先前的選擇。請再試一次。";
 "settingsSpeedSavedUnavailable" = "%1$@ · 已儲存，無法使用";
+"settingsSpeedScope" = "僅限船員的工作及其對話摘要。大副和決策維持標準速度。";
 "settingsSpeedShared" = "在提供這個速度的帳號之間共用。否則，工作會在同一個模型和帳號上使用標準速度。";
 "settingsSpeedUnavailable" = "%1$@ · 無法使用";
 "settingsSpeedUnknown" = "目前不確定能否使用。在有帳號確認支援之前，工作會使用標準速度。";

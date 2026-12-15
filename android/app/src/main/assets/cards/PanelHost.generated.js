@@ -178474,6 +178474,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How loud the ambient music plays.`;
   }
+  function settingsSpeedCostCodex() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستهلك Ultrafast ‏8 أضعاف رصيد باقتك أو 6 أضعاف الاعتمادات المشتراة. وتستهلك Fast ‏2.5 ضعف الرصيد أو ضعفَي الاعتمادات.`;
+      case "de":
+        return `Ultrafast verbraucht das 8-Fache des Kontingents deines Tarifs oder das 6-Fache gekauften Guthabens. Fast verbraucht das 2,5-Fache des Kontingents oder das 2-Fache des Guthabens.`;
+      case "es":
+        return `Ultrafast usa 8× la asignación de tu plan o 6× los créditos comprados. Fast usa 2,5× la asignación o 2× los créditos.`;
+      case "fr":
+        return `Ultrafast utilise 8× l’allocation de votre forfait ou 6× les crédits achetés. Fast utilise 2,5× l’allocation ou 2× les crédits.`;
+      case "ja":
+        return `Ultrafast はプランの利用枠を 8 倍、または購入したクレジットを 6 倍使います。Fast は利用枠を 2.5 倍、またはクレジットを 2 倍使います。`;
+      case "ko":
+        return `Ultrafast는 사용 한도를 8배, 또는 구매한 크레딧을 6배 써요. Fast는 한도를 2.5배, 또는 크레딧을 2배 써요.`;
+      case "pt-BR":
+        return `Ultrafast usa 8× a franquia do seu plano ou 6× os créditos comprados. Fast usa 2,5× a franquia ou 2× os créditos.`;
+      case "ru":
+        return `Ultrafast расходует в 8 раз больше лимита вашего тарифа или в 6 раз больше купленных кредитов. Fast расходует в 2,5 раза больше лимита или в 2 раза больше кредитов.`;
+      case "vi":
+        return `Ultrafast dùng gấp 8 lần hạn mức gói của bạn hoặc gấp 6 lần tín dụng đã mua. Fast dùng gấp 2,5 lần hạn mức hoặc gấp 2 lần tín dụng.`;
+      case "zh-Hans":
+        return `Ultrafast 会用掉 8 倍的套餐额度或 6 倍的已购点数。Fast 会用掉 2.5 倍额度或 2 倍点数。`;
+      case "zh-Hant":
+        return `Ultrafast 會用掉 8 倍的方案額度或 6 倍的已購點數。Fast 會用掉 2.5 倍額度或 2 倍點數。`;
+      case "en-XA":
+        return `[Ûļţŕáƒášţ ûšéš 8× ýöûŕ þļáñ’š áļļöŵáñçé öŕ 6× þûŕçĥášéð çŕéðîţš. Ƒášţ ûšéš 2.5× áļļöŵáñçé öŕ 2× çŕéðîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ultrafast uses 8× your plan’s allowance or 6× purchased credits. Fast uses 2.5× allowance or 2× credits.‬`;
+    }
+    return `Ultrafast uses 8× your plan’s allowance or 6× purchased credits. Fast uses 2.5× allowance or 2× credits.`;
+  }
+  function settingsSpeedCostGrok() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتسب Grok سرعة Fast بضعفَي سعر الرمز. وفي اشتراك Grok قد تستهلك Fast نحو 6 أضعاف الاعتمادات الأسبوعية للسرعة القياسية على Grok 4.5 إلى 4.7، وضعفَيها على النماذج الأخرى.`;
+      case "de":
+        return `Grok berechnet für Fast das 2-Fache seines Token-Preises. Mit einem Grok-Abo kann Fast bei Grok 4.5 bis 4.7 etwa das 6-Fache des wöchentlichen Guthabens von Standard verbrauchen, bei anderen Modellen das 2-Fache.`;
+      case "es":
+        return `Grok cobra Fast a 2× su tarifa por token. Con una suscripción de Grok, Fast puede usar unas 6× los créditos semanales de Estándar en Grok 4.5 a 4.7, y 2× en los demás modelos.`;
+      case "fr":
+        return `Grok facture Fast à 2× son tarif par token. Avec un abonnement Grok, Fast peut utiliser environ 6× les crédits hebdomadaires de Standard sur Grok 4.5 à 4.7, et 2× sur les autres modèles.`;
+      case "ja":
+        return `Grok は Fast をトークン料金の 2 倍で課金します。Grok のサブスクリプションでは、Grok 4.5〜4.7 で Fast が標準の速度の約 6 倍、その他のモデルで 2 倍の週間クレジットを使うことがあります。`;
+      case "ko":
+        return `Grok은 Fast에 토큰 요금의 2배를 청구해요. Grok 구독에서는 Grok 4.5~4.7에서 Fast가 표준 속도보다 주간 크레딧을 약 6배, 다른 모델에서는 2배 쓸 수 있어요.`;
+      case "pt-BR":
+        return `A Grok cobra Fast a 2× a tarifa por token. Numa assinatura da Grok, Fast pode usar cerca de 6× os créditos semanais de Padrão no Grok 4.5 a 4.7, e 2× nos outros modelos.`;
+      case "ru":
+        return `Grok берёт за Fast двойную цену токенов. В подписке Grok скорость Fast может расходовать примерно в 6 раз больше недельных кредитов, чем стандартная, на Grok 4.5–4.7 и в 2 раза больше на других моделях.`;
+      case "vi":
+        return `Grok tính phí Fast gấp 2 lần giá token. Với gói Grok, Fast có thể dùng khoảng gấp 6 lần tín dụng hằng tuần so với mức Chuẩn trên Grok 4.5 đến 4.7, và gấp 2 lần trên các mô hình khác.`;
+      case "zh-Hans":
+        return `Grok 对 Fast 按 2 倍的 token 价格计费。在 Grok 订阅中，Fast 在 Grok 4.5 到 4.7 上可能用掉约为标准速度 6 倍的每周点数，在其他模型上为 2 倍。`;
+      case "zh-Hant":
+        return `Grok 對 Fast 以 2 倍的 token 價格計費。在 Grok 訂閱中，Fast 在 Grok 4.5 到 4.7 上可能用掉約為標準速度 6 倍的每週點數，在其他模型上為 2 倍。`;
+      case "en-XA":
+        return `[Ĝŕöķ çĥáŕĝéš Ƒášţ áţ 2× îţš ţöķéñ ŕáţé. Öñ á Ĝŕöķ šûƀšçŕîþţîöñ, Ƒášţ çáñ ûšé áƀöûţ 6× ţĥé ŵééķļý çŕéðîţš öƒ Šţáñðáŕð öñ Ĝŕöķ 4.5 ţö 4.7, áñð 2× öñ öţĥéŕ ɱöðéļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.‬`;
+    }
+    return `Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.`;
+  }
   function settingsSpeedCrewSpeed() {
     switch (currentLanguage()) {
       case "ar":
@@ -178537,6 +178599,71 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} crew speed`;
   }
+  function settingsSpeedLastServed(input2) {
+    const provider = input2.provider;
+    const speed = input2.speed;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر ما خدمت به ${provider} هذا النموذج خلال اليوم الماضي هو ${speed}.`;
+      case "de":
+        return `${provider} hat dieses Modell zuletzt am vergangenen Tag mit ${speed} bedient.`;
+      case "es":
+        return `${provider} sirvió ${speed} por última vez en este modelo durante el último día.`;
+      case "fr":
+        return `${provider} a servi ${speed} pour la dernière fois sur ce modèle au cours de la dernière journée.`;
+      case "ja":
+        return `${provider} はこの 1 日以内に、このモデルで最後に ${speed} で応答しました。`;
+      case "ko":
+        return `${provider}이(가) 지난 하루 동안 이 모델에서 마지막으로 ${speed} 속도로 응답했어요.`;
+      case "pt-BR":
+        return `${provider} serviu ${speed} pela última vez neste modelo no último dia.`;
+      case "ru":
+        return `За последние сутки ${provider} последний раз ответил этой модели на скорости ${speed}.`;
+      case "vi":
+        return `${provider} đã phản hồi mô hình này lần gần nhất ở mức ${speed} trong ngày qua.`;
+      case "zh-Hans":
+        return `过去一天内，${provider} 最近一次以 ${speed} 为此模型作答。`;
+      case "zh-Hant":
+        return `過去一天內，${provider} 最近一次以 ${speed} 為這個模型回覆。`;
+      case "en-XA":
+        return `[${provider} ļášţ šéŕṽéð ${speed} öñ ţĥîš ɱöðéļ îñ ţĥé þášţ ðáý. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ last served ‬${speed}‮ on this model in the past day.‬`;
+    }
+    return `${provider} last served ${speed} on this model in the past day.`;
+  }
+  function settingsSpeedRepliesUnknown(input2) {
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تذكر ${provider} في كل رد السرعة التي خدمت بها. لا يوجد بعد رد على طلب أسرع خلال اليوم الماضي.`;
+      case "de":
+        return `${provider} nennt in jeder Antwort das Tempo, mit dem es geantwortet hat. Am vergangenen Tag gab es noch keine Antwort auf eine schnellere Anfrage.`;
+      case "es":
+        return `${provider} indica en cada respuesta la velocidad que sirvió. Aún no hay respuestas a una petición más rápida en el último día.`;
+      case "fr":
+        return `${provider} indique dans chaque réponse la vitesse servie. Aucune réponse à une demande plus rapide au cours de la dernière journée pour l’instant.`;
+      case "ja":
+        return `${provider} は応答ごとに使った速度を伝えます。この 1 日、速い速度の依頼への応答はまだありません。`;
+      case "ko":
+        return `${provider}은(는) 응답마다 사용한 속도를 알려 줘요. 지난 하루 동안 더 빠른 요청에 대한 응답이 아직 없어요.`;
+      case "pt-BR":
+        return `${provider} informa em cada resposta a velocidade que serviu. Ainda não houve resposta a um pedido mais rápido no último dia.`;
+      case "ru":
+        return `${provider} называет в каждом ответе скорость, на которой ответил. За последние сутки ответов на более быстрый запрос пока нет.`;
+      case "vi":
+        return `${provider} cho biết tốc độ đã dùng trong mỗi phản hồi. Chưa có phản hồi nào cho yêu cầu nhanh hơn trong ngày qua.`;
+      case "zh-Hans":
+        return `${provider} 会在每次回复中说明所用的速度。过去一天内还没有对更快请求的回复。`;
+      case "zh-Hant":
+        return `${provider} 會在每次回覆中說明所用的速度。過去一天內還沒有對更快請求的回覆。`;
+      case "en-XA":
+        return `[${provider} ñáɱéš ţĥé šþééð îţ šéŕṽéð öñ éáçĥ ŕéþļý. Ñö ŕéþļý ţö á ƒášţéŕ ŕéǫûéšţ îñ ţĥé þášţ ðáý ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ names the speed it served on each reply. No reply to a faster request in the past day yet.‬`;
+    }
+    return `${provider} names the speed it served on each reply. No reply to a faster request in the past day yet.`;
+  }
   function settingsSpeedSaveFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -178599,6 +178726,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${speed}‮ · saved, unavailable‬`;
     }
     return `${speed} · saved, unavailable`;
+  }
+  function settingsSpeedScope() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمل الطاقم وملخصات محادثاته فقط. يبقى نائب القبطان والقرارات على السرعة القياسية.`;
+      case "de":
+        return `Nur Crew-Arbeit und ihre Gesprächszusammenfassungen. Dein erster Offizier und Entscheidungen bleiben bei Standard.`;
+      case "es":
+        return `Solo el trabajo de la tripulación y los resúmenes de sus conversaciones. Tu primer oficial y Decisiones siguen en Estándar.`;
+      case "fr":
+        return `Uniquement le travail de l’équipage et les résumés de ses conversations. Votre second et les Décisions restent en Standard.`;
+      case "ja":
+        return `乗組員の作業とその会話の要約のみが対象です。一等航海士と意思決定は標準の速度のままです。`;
+      case "ko":
+        return `선원들의 작업과 대화 요약에만 적용돼요. 일등항해사와 결정은 표준 속도를 유지해요.`;
+      case "pt-BR":
+        return `Só o trabalho da tripulação e os resumos das conversas dela. Seu imediato e Decisões continuam em Padrão.`;
+      case "ru":
+        return `Только работа экипажа и сводки её разговоров. Старпом и решения остаются на стандартной скорости.`;
+      case "vi":
+        return `Chỉ công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyện của họ. Thuyền phó của bạn và Quyết định vẫn dùng mức Chuẩn.`;
+      case "zh-Hans":
+        return `仅限船员的工作及其对话摘要。大副和决策保持标准速度。`;
+      case "zh-Hant":
+        return `僅限船員的工作及其對話摘要。大副和決策維持標準速度。`;
+      case "en-XA":
+        return `[Çŕéŵ ŵöŕķ áñð îţš çöñṽéŕšáţîöñ šûɱɱáŕîéš öñļý. Ýöûŕ ƒîŕšţ ɱáţé áñð Ðéçîšîöñš šţáý Šţáñðáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.‬`;
+    }
+    return `Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.`;
   }
   function settingsSpeedShared() {
     switch (currentLanguage()) {
@@ -222865,10 +223023,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSoundStyleWayfinderNightDescription,
     settingsSoundVolume,
     settingsSoundVolumeDescription,
+    settingsSpeedCostCodex,
+    settingsSpeedCostGrok,
     settingsSpeedCrewSpeed,
     settingsSpeedLabel,
+    settingsSpeedLastServed,
+    settingsSpeedRepliesUnknown,
     settingsSpeedSaveFailed,
     settingsSpeedSavedUnavailable,
+    settingsSpeedScope,
     settingsSpeedShared,
     settingsSpeedUnavailable,
     settingsSpeedUnknown,
@@ -229130,10 +229293,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSoundStyleWayfinderNightDescription": [],
     "settingsSoundVolume": [],
     "settingsSoundVolumeDescription": [],
+    "settingsSpeedCostCodex": [],
+    "settingsSpeedCostGrok": [],
     "settingsSpeedCrewSpeed": [],
     "settingsSpeedLabel": ["model"],
+    "settingsSpeedLastServed": ["provider", "speed"],
+    "settingsSpeedRepliesUnknown": ["provider"],
     "settingsSpeedSaveFailed": [],
     "settingsSpeedSavedUnavailable": ["speed"],
+    "settingsSpeedScope": [],
     "settingsSpeedShared": [],
     "settingsSpeedUnavailable": ["speed"],
     "settingsSpeedUnknown": [],
@@ -239631,6 +239799,14 @@ ${FRAME_KEYBOARD_SCRIPT}
   const HERE = {
     this: "this computer"
   };
+  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  object({
+    requested: crewSpeedSchema,
+    sent: crewSpeedSchema,
+    /** Only a provider reply can confirm service. */
+    confirmed: string().optional(),
+    reason: string().optional()
+  });
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -240956,14 +241132,6 @@ ${FRAME_KEYBOARD_SCRIPT}
   lastRoundSchema.extend({
     previous: lastRoundSchema.nullable().optional()
   });
-  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
-  object({
-    requested: crewSpeedSchema,
-    sent: crewSpeedSchema,
-    /** Only a provider reply can confirm service. */
-    confirmed: string().optional(),
-    reason: string().optional()
-  });
   const slotSchema = _enum(["premium", "high", "medium", "low"]);
   const slotMembershipSchema = union([slotSchema, array(slotSchema)]).transform((value) => Array.isArray(value) ? value : [value]);
   const reasoningChoiceSchema = _enum(["low", "medium", "high", "xhigh", "max"]);
@@ -241013,6 +241181,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     speed: crewSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */
     speeds: array(crewSpeedSchema).optional(),
+    /**
+     * The speed this model's newest reply to a faster crew request served, on
+     * any account, within the last 24 hours, for a provider whose replies are
+     * its speed availability (Grok). Absent: no such reply is fresh.
+     */
+    servedSpeed: crewSpeedSchema.optional(),
     reasoning: partialRecord(
       slotSchema,
       object({
@@ -243394,6 +243568,13 @@ ${FRAME_KEYBOARD_SCRIPT}
   const computerServedModelSchema = object({
     speeds: array(crewSpeedSchema).optional(),
     speedsUntil: number().int().nonnegative().optional(),
+    /**
+     * The speed a reply to a faster crew request last served on this account
+     * and model, and when, for a provider whose replies are its speed
+     * availability (Grok, `grok-crew-speed.md`). An older computer sends none.
+     */
+    servedSpeed: crewSpeedSchema.optional(),
+    servedSpeedAt: number().int().nonnegative().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     provider: string().min(1).max(256),
     id: string().min(1).max(256),

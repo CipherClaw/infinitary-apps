@@ -6172,10 +6172,15 @@
 "settingsSoundStyleWayfinderNightDescription" = "ハミングの声、親指ピアノ、ゆっくりした太鼓に、やさしい波の音が重なります。";
 "settingsSoundVolume" = "音量";
 "settingsSoundVolumeDescription" = "アンビエント音楽を再生する音量です。";
+"settingsSpeedCostCodex" = "Ultrafast はプランの利用枠を 8 倍、または購入したクレジットを 6 倍使います。Fast は利用枠を 2.5 倍、またはクレジットを 2 倍使います。";
+"settingsSpeedCostGrok" = "Grok は Fast をトークン料金の 2 倍で課金します。Grok のサブスクリプションでは、Grok 4.5〜4.7 で Fast が標準の速度の約 6 倍、その他のモデルで 2 倍の週間クレジットを使うことがあります。";
 "settingsSpeedCrewSpeed" = "乗組員の速度";
 "settingsSpeedLabel" = "%1$@ の乗組員の速度";
+"settingsSpeedLastServed" = "%1$@ はこの 1 日以内に、このモデルで最後に %2$@ で応答しました。";
+"settingsSpeedRepliesUnknown" = "%1$@ は応答ごとに使った速度を伝えます。この 1 日、速い速度の依頼への応答はまだありません。";
 "settingsSpeedSaveFailed" = "乗組員の速度を保存できませんでした。以前の選択が表示されたままです。もう一度お試しください。";
 "settingsSpeedSavedUnavailable" = "%1$@ · 保存済み、利用不可";
+"settingsSpeedScope" = "乗組員の作業とその会話の要約のみが対象です。一等航海士と意思決定は標準の速度のままです。";
 "settingsSpeedShared" = "この速度を提供するアカウント間で共通です。それ以外の場合、作業は同じモデルとアカウントで標準の速度を使います。";
 "settingsSpeedUnavailable" = "%1$@ · 利用不可";
 "settingsSpeedUnknown" = "利用できるかどうかは不明です。アカウントが対応を確認するまで、作業は標準の速度を使います。";

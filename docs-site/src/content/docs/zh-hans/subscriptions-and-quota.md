@@ -20,6 +20,8 @@ source:
     "6a1e6a723f6a7bfc"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +225,19 @@ Infinitary 会在启动时、大约每四小时、你的方案变更后不久，
 Amazon Bedrock 和自定义 API 连接不会这样检查。
 要立即检查某个账户，打开它的 **⋯** 菜单并选择 **检查新模型**。
 这不占用额度，之后该行会显示 **刚刚已检查**，或说明无法检查的原因。
+
+## 船员速度 {#crew-speed}
+
+Codex 和 Grok 模型可以让船员以更高的花费更快地工作。
+在 **模型** 中选择一个 Codex 或 Grok 模型，再选择它的 **船员速度**：默认的 **Standard**，或更快的速度。
+你也可以让大副只为某一个任务更改速度。
+船员的工作及其对话摘要使用这个选择；大副和决策保持 **Standard**。
+
+- **Codex** 提供 **Fast** 和 **Ultrafast**。Fast 消耗套餐额度的 2.5 倍或购买积分的 2 倍，Ultrafast 为 8 倍或 6 倍。
+- **Grok** 提供 **Fast**，它请 Grok 在同一模型上优先处理。Grok 按 2 倍的 token 单价收费；使用 Grok 订阅时，在 Grok 4.5 到 4.7 上可能消耗约 **Standard** 6 倍的每周积分，在其他模型上为 2 倍。
+
+Grok 的每条回复都会说明处理时用的速度，模型面板会显示过去一天里 Grok 最近一次处理的速度。
+所选速度不可用时，任务会在同一模型和账号上使用 **Standard**，并在活动中说明原因。
 
 ## 额度用完时 {#when-an-allowance-runs-out}
 

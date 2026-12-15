@@ -28567,6 +28567,19 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "servedSpeed": {
+                                  "type": "string",
+                                  "enum": [
+                                    "standard",
+                                    "fast",
+                                    "ultrafast"
+                                  ]
+                                },
+                                "servedSpeedAt": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -66077,6 +66090,14 @@
                     ]
                   }
                 },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
                 "reasoning": {
                   "type": "object",
                   "propertyNames": {
@@ -66226,6 +66247,14 @@
                       "ultrafast"
                     ]
                   }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
                 },
                 "reasoning": {
                   "type": "object",
@@ -66416,6 +66445,14 @@
                     ]
                   }
                 },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
                 "reasoning": {
                   "type": "object",
                   "propertyNames": {
@@ -66565,6 +66602,14 @@
                       "ultrafast"
                     ]
                   }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
                 },
                 "reasoning": {
                   "type": "object",
@@ -66751,6 +66796,14 @@
                     ]
                   }
                 },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
                 "reasoning": {
                   "type": "object",
                   "propertyNames": {
@@ -66900,6 +66953,14 @@
                       "ultrafast"
                     ]
                   }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
                 },
                 "reasoning": {
                   "type": "object",
@@ -67104,6 +67165,14 @@
                     ]
                   }
                 },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
                 "reasoning": {
                   "type": "object",
                   "propertyNames": {
@@ -67253,6 +67322,14 @@
                       "ultrafast"
                     ]
                   }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
                 },
                 "reasoning": {
                   "type": "object",
@@ -67440,6 +67517,14 @@
                     ]
                   }
                 },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
                 "reasoning": {
                   "type": "object",
                   "propertyNames": {
@@ -67589,6 +67674,14 @@
                       "ultrafast"
                     ]
                   }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
                 },
                 "reasoning": {
                   "type": "object",
@@ -156454,6 +156547,19 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "servedSpeed": {
+                            "type": "string",
+                            "enum": [
+                              "standard",
+                              "fast",
+                              "ultrafast"
+                            ]
+                          },
+                          "servedSpeedAt": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
                           "reasoningCapabilities": {
                             "type": "object",
                             "properties": {
@@ -177304,6 +177410,19 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "servedSpeed": {
+                                  "type": "string",
+                                  "enum": [
+                                    "standard",
+                                    "fast",
+                                    "ultrafast"
+                                  ]
+                                },
+                                "servedSpeedAt": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -179774,6 +179893,19 @@
                                   }
                                 },
                                 "speedsUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "servedSpeed": {
+                                  "type": "string",
+                                  "enum": [
+                                    "standard",
+                                    "fast",
+                                    "ultrafast"
+                                  ]
+                                },
+                                "servedSpeedAt": {
                                   "type": "integer",
                                   "minimum": 0,
                                   "maximum": 9007199254740991
@@ -185483,6 +185615,19 @@
                           }
                         },
                         "speedsUntil": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "servedSpeed": {
+                          "type": "string",
+                          "enum": [
+                            "standard",
+                            "fast",
+                            "ultrafast"
+                          ]
+                        },
+                        "servedSpeedAt": {
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 9007199254740991

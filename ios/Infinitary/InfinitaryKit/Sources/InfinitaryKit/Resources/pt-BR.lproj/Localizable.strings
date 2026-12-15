@@ -6172,10 +6172,15 @@
 "settingsSoundStyleWayfinderNightDescription" = "Vozes cantarolando, uma kalimba e um tambor lento sobre ondas suaves.";
 "settingsSoundVolume" = "Volume";
 "settingsSoundVolumeDescription" = "O volume da música ambiente.";
+"settingsSpeedCostCodex" = "Ultrafast usa 8× a franquia do seu plano ou 6× os créditos comprados. Fast usa 2,5× a franquia ou 2× os créditos.";
+"settingsSpeedCostGrok" = "A Grok cobra Fast a 2× a tarifa por token. Numa assinatura da Grok, Fast pode usar cerca de 6× os créditos semanais de Padrão no Grok 4.5 a 4.7, e 2× nos outros modelos.";
 "settingsSpeedCrewSpeed" = "Velocidade da tripulação";
 "settingsSpeedLabel" = "Velocidade da tripulação com %1$@";
+"settingsSpeedLastServed" = "%1$@ serviu %2$@ pela última vez neste modelo no último dia.";
+"settingsSpeedRepliesUnknown" = "%1$@ informa em cada resposta a velocidade que serviu. Ainda não houve resposta a um pedido mais rápido no último dia.";
 "settingsSpeedSaveFailed" = "Não foi possível salvar a velocidade da tripulação. Sua escolha anterior continua aparecendo. Tente de novo.";
 "settingsSpeedSavedUnavailable" = "%1$@ · salva, indisponível";
+"settingsSpeedScope" = "Só o trabalho da tripulação e os resumos das conversas dela. Seu imediato e Decisões continuam em Padrão.";
 "settingsSpeedShared" = "Compartilhada entre as contas que oferecem esta velocidade. Caso contrário, o trabalho usa Padrão no mesmo modelo e na mesma conta.";
 "settingsSpeedUnavailable" = "%1$@ · indisponível";
 "settingsSpeedUnknown" = "A disponibilidade é desconhecida. O trabalho usa Padrão até uma conta confirmar o suporte.";

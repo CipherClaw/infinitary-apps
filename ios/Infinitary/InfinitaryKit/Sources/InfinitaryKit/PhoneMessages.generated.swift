@@ -6404,10 +6404,15 @@ public enum PhoneMessages {
     public static func `settingsSoundStyleWayfinderNightDescription`() -> String { PhoneWords.format("settingsSoundStyleWayfinderNightDescription", []) }
     public static func `settingsSoundVolume`() -> String { PhoneWords.format("settingsSoundVolume", []) }
     public static func `settingsSoundVolumeDescription`() -> String { PhoneWords.format("settingsSoundVolumeDescription", []) }
+    public static func `settingsSpeedCostCodex`() -> String { PhoneWords.format("settingsSpeedCostCodex", []) }
+    public static func `settingsSpeedCostGrok`() -> String { PhoneWords.format("settingsSpeedCostGrok", []) }
     public static func `settingsSpeedCrewSpeed`() -> String { PhoneWords.format("settingsSpeedCrewSpeed", []) }
     public static func `settingsSpeedLabel`(`model`: String) -> String { PhoneWords.format("settingsSpeedLabel", [`model`]) }
+    public static func `settingsSpeedLastServed`(`provider`: String, `speed`: String) -> String { PhoneWords.format("settingsSpeedLastServed", [`provider`, `speed`]) }
+    public static func `settingsSpeedRepliesUnknown`(`provider`: String) -> String { PhoneWords.format("settingsSpeedRepliesUnknown", [`provider`]) }
     public static func `settingsSpeedSaveFailed`() -> String { PhoneWords.format("settingsSpeedSaveFailed", []) }
     public static func `settingsSpeedSavedUnavailable`(`speed`: String) -> String { PhoneWords.format("settingsSpeedSavedUnavailable", [`speed`]) }
+    public static func `settingsSpeedScope`() -> String { PhoneWords.format("settingsSpeedScope", []) }
     public static func `settingsSpeedShared`() -> String { PhoneWords.format("settingsSpeedShared", []) }
     public static func `settingsSpeedUnavailable`(`speed`: String) -> String { PhoneWords.format("settingsSpeedUnavailable", [`speed`]) }
     public static func `settingsSpeedUnknown`() -> String { PhoneWords.format("settingsSpeedUnknown", []) }
@@ -13989,10 +13994,15 @@ extension PhoneWords {
         "settingsSoundStyleWayfinderNightDescription": [],
         "settingsSoundVolume": [],
         "settingsSoundVolumeDescription": [],
+        "settingsSpeedCostCodex": [],
+        "settingsSpeedCostGrok": [],
         "settingsSpeedCrewSpeed": [],
         "settingsSpeedLabel": ["model"],
+        "settingsSpeedLastServed": ["provider", "speed"],
+        "settingsSpeedRepliesUnknown": ["provider"],
         "settingsSpeedSaveFailed": [],
         "settingsSpeedSavedUnavailable": ["speed"],
+        "settingsSpeedScope": [],
         "settingsSpeedShared": [],
         "settingsSpeedUnavailable": ["speed"],
         "settingsSpeedUnknown": [],

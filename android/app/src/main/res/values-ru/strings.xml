@@ -7537,10 +7537,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Напевающие голоса, калимба и медленный барабан поверх тихих волн.</string>
     <string name="settingsSoundVolume">Громкость</string>
     <string name="settingsSoundVolumeDescription">Насколько громко звучит фоновая музыка.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast расходует в 8 раз больше лимита вашего тарифа или в 6 раз больше купленных кредитов. Fast расходует в 2,5 раза больше лимита или в 2 раза больше кредитов.</string>
+    <string name="settingsSpeedCostGrok">Grok берёт за Fast двойную цену токенов. В подписке Grok скорость Fast может расходовать примерно в 6 раз больше недельных кредитов, чем стандартная, на Grok 4.5–4.7 и в 2 раза больше на других моделях.</string>
     <string name="settingsSpeedCrewSpeed">Скорость экипажа</string>
     <string name="settingsSpeedLabel">Скорость экипажа для модели %1$s</string>
+    <string name="settingsSpeedLastServed">За последние сутки %1$s последний раз ответил этой модели на скорости %2$s.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s называет в каждом ответе скорость, на которой ответил. За последние сутки ответов на более быстрый запрос пока нет.</string>
     <string name="settingsSpeedSaveFailed">Не удалось сохранить скорость экипажа. Показан ваш прежний выбор. Попробуйте ещё раз.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · сохранено, недоступно</string>
+    <string name="settingsSpeedScope">Только работа экипажа и сводки её разговоров. Старпом и решения остаются на стандартной скорости.</string>
     <string name="settingsSpeedShared">Действует во всех аккаунтах, которые предлагают эту скорость. В остальных работа идёт на стандартной скорости с той же моделью и в том же аккаунте.</string>
     <string name="settingsSpeedUnavailable">%1$s · недоступно</string>
     <string name="settingsSpeedUnknown">Доступность неизвестна. Работа идёт на стандартной скорости, пока аккаунт не подтвердит поддержку.</string>

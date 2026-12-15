@@ -7083,10 +7083,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Humming voices, a thumb piano and a slow drum over soft waves.</string>
     <string name="settingsSoundVolume">Volume</string>
     <string name="settingsSoundVolumeDescription">How loud the ambient music plays.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast uses 8× your plan’s allowance or 6× purchased credits. Fast uses 2.5× allowance or 2× credits.</string>
+    <string name="settingsSpeedCostGrok">Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.</string>
     <string name="settingsSpeedCrewSpeed">Crew speed</string>
     <string name="settingsSpeedLabel">%1$s crew speed</string>
+    <string name="settingsSpeedLastServed">%1$s last served %2$s on this model in the past day.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s names the speed it served on each reply. No reply to a faster request in the past day yet.</string>
     <string name="settingsSpeedSaveFailed">Could not save crew speed. Your previous choice is still shown. Try again.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · saved, unavailable</string>
+    <string name="settingsSpeedScope">Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.</string>
     <string name="settingsSpeedShared">Shared across accounts that offer this speed. Otherwise, work uses Standard on the same model and account.</string>
     <string name="settingsSpeedUnavailable">%1$s · unavailable</string>
     <string name="settingsSpeedUnknown">Availability is unknown. Work uses Standard until an account confirms support.</string>

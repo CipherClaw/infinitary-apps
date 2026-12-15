@@ -7310,10 +7310,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Vozes cantarolando, uma kalimba e um tambor lento sobre ondas suaves.</string>
     <string name="settingsSoundVolume">Volume</string>
     <string name="settingsSoundVolumeDescription">O volume da música ambiente.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast usa 8× a franquia do seu plano ou 6× os créditos comprados. Fast usa 2,5× a franquia ou 2× os créditos.</string>
+    <string name="settingsSpeedCostGrok">A Grok cobra Fast a 2× a tarifa por token. Numa assinatura da Grok, Fast pode usar cerca de 6× os créditos semanais de Padrão no Grok 4.5 a 4.7, e 2× nos outros modelos.</string>
     <string name="settingsSpeedCrewSpeed">Velocidade da tripulação</string>
     <string name="settingsSpeedLabel">Velocidade da tripulação com %1$s</string>
+    <string name="settingsSpeedLastServed">%1$s serviu %2$s pela última vez neste modelo no último dia.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s informa em cada resposta a velocidade que serviu. Ainda não houve resposta a um pedido mais rápido no último dia.</string>
     <string name="settingsSpeedSaveFailed">Não foi possível salvar a velocidade da tripulação. Sua escolha anterior continua aparecendo. Tente de novo.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · salva, indisponível</string>
+    <string name="settingsSpeedScope">Só o trabalho da tripulação e os resumos das conversas dela. Seu imediato e Decisões continuam em Padrão.</string>
     <string name="settingsSpeedShared">Compartilhada entre as contas que oferecem esta velocidade. Caso contrário, o trabalho usa Padrão no mesmo modelo e na mesma conta.</string>
     <string name="settingsSpeedUnavailable">%1$s · indisponível</string>
     <string name="settingsSpeedUnknown">A disponibilidade é desconhecida. O trabalho usa Padrão até uma conta confirmar o suporte.</string>

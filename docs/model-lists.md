@@ -153,24 +153,37 @@ It is the asked catalog line `models-check` (`src/shared/settingsActs.ts`), an a
 
 ## Crew speed
 
-Each Codex model’s panel in Models saves Standard, Fast or Ultrafast across the accounts that support it.
-Standard is the default; Ultrafast consumes 8× included allowance or 6× purchased credits, and Fast consumes 2.5× allowance or 2× credits.
+Each provider's catalog entry may carry a typed speed offer (`speedOffer` in `src/shared/providers.ts`): the faster speeds it offers, the tier each speed sends, where availability comes from, how a refusal of the tier looks, whether Pi's cost estimate stays and the cost line the Models panel and the first mate read.
+A model whose provider has no offer shows no speed control, and saving a speed for it is refused.
+
+- **Codex** offers Fast and Ultrafast.
+  Ultrafast consumes 8× included allowance or 6× purchased credits, and Fast consumes 2.5× allowance or 2× credits.
+- **Grok** offers Fast only, xAI's `priority` service tier on the same model.
+  Grok charges it at 2× the token rate; on a Grok subscription it uses about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.
+
+Standard is the default.
 `ModelSlots` keeps the offering’s choice beside its levels and reasoning, independently of either.
 `spawn_crewmate.shape.override_speed` or `update_task.crew_speed` overrides only that task; a null update restores the model default.
 The override may change on unfinished work and applies to subsequent requests without interrupting an in-flight request.
 
-`ServedModels.speeds` reads the account’s advertised `service_tiers` independently of the model-list safety rail.
+An offer's availability is `list` or `replies`.
+Under `list` (Codex), `ServedModels.speeds` reads the account’s advertised `service_tiers` independently of the model-list safety rail.
 Missing metadata, a failed read or metadata at least 24 hours old grants no faster speed.
-The board offers the union of fresh supporting accounts, retaining an unavailable saved choice; execution checks only the actual account and model on the computer running the work.
+The board offers the union of fresh supporting accounts, retaining an unavailable saved choice.
+Under `replies` (Grok), the provider lists no tiers, so every model of the provider offers the faster speeds, and each reply names the tier it served.
+The computer running the work keeps the tier the last reply to a faster request served for each account and model (`ServedModels.servedSpeed`), fresh for 24 hours, and the Models panel says which speed the provider last served there, newest across accounts.
+Execution checks only the actual account and model on the computer running the work.
 A request that cannot use the saved speed uses Standard on that same account and model and explains why in the feed and the task’s Activity.
 Requested, sent and provider-confirmed speeds are separate facts; an absent provider confirmation is not success evidence.
 
 Only the crewmate preset carries a speed policy, including its compaction and branch summaries.
-The Pi adapter composes the existing payload hook on a per-session runtime facade, because Pi’s simple Codex stream drops a bare `serviceTier` option.
+The Pi adapter composes the existing payload hook on a per-session runtime facade (`src/core/pi/crewSpeed.ts`), because Pi’s simple Codex stream drops a bare `serviceTier` option.
 The first mate and Decisions explicitly request Standard, and sharing an account runtime never shares the crew policy.
-A structured tier refusal before any output may retry once at Standard; a network failure, unknown error or response with output never automatically replays work.
-Accelerated responses retain token counts but omit Pi’s ordinary listed-price estimates, which do not price subscription acceleration.
+A tier refusal before any output retries once at Standard: Codex's is a structured stream error code, and Grok's is an HTTP 4xx whose body names `service_tier`.
+A network failure, any other error or a response with output never automatically replays work.
+Codex's accelerated responses retain token counts but omit Pi’s ordinary listed-price estimates, which do not price subscription acceleration; Grok's keep Pi's estimate, which already doubles the list price for `priority`.
 Provider-reported allowance meters are unchanged.
+`src/core/pi/crewSpeed.test.ts` holds Pi's real Responses client to the tier sent, the confirmation, the one retry and the estimate.
 
 ## Codex instructions
 

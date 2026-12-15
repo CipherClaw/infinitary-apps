@@ -6856,10 +6856,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">哼唱的人声、拇指琴和缓慢的鼓点，伴着轻柔的海浪声。</string>
     <string name="settingsSoundVolume">音量</string>
     <string name="settingsSoundVolumeDescription">环境音乐播放的音量。</string>
+    <string name="settingsSpeedCostCodex">Ultrafast 会用掉 8 倍的套餐额度或 6 倍的已购点数。Fast 会用掉 2.5 倍额度或 2 倍点数。</string>
+    <string name="settingsSpeedCostGrok">Grok 对 Fast 按 2 倍的 token 价格计费。在 Grok 订阅中，Fast 在 Grok 4.5 到 4.7 上可能用掉约为标准速度 6 倍的每周点数，在其他模型上为 2 倍。</string>
     <string name="settingsSpeedCrewSpeed">船员速度</string>
     <string name="settingsSpeedLabel">%1$s 船员速度</string>
+    <string name="settingsSpeedLastServed">过去一天内，%1$s 最近一次以 %2$s 为此模型作答。</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s 会在每次回复中说明所用的速度。过去一天内还没有对更快请求的回复。</string>
     <string name="settingsSpeedSaveFailed">无法保存船员速度。仍显示你之前的选择。请重试。</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · 已保存，不可用</string>
+    <string name="settingsSpeedScope">仅限船员的工作及其对话摘要。大副和决策保持标准速度。</string>
     <string name="settingsSpeedShared">在提供此速度的账户之间共享。否则，工作会在同一模型和账户上使用标准速度。</string>
     <string name="settingsSpeedUnavailable">%1$s · 不可用</string>
     <string name="settingsSpeedUnknown">可用性未知。在有账户确认支持之前，工作会使用标准速度。</string>

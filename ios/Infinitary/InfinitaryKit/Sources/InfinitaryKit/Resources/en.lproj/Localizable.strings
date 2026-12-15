@@ -6172,10 +6172,15 @@
 "settingsSoundStyleWayfinderNightDescription" = "Humming voices, a thumb piano and a slow drum over soft waves.";
 "settingsSoundVolume" = "Volume";
 "settingsSoundVolumeDescription" = "How loud the ambient music plays.";
+"settingsSpeedCostCodex" = "Ultrafast uses 8× your plan’s allowance or 6× purchased credits. Fast uses 2.5× allowance or 2× credits.";
+"settingsSpeedCostGrok" = "Grok charges Fast at 2× its token rate. On a Grok subscription, Fast can use about 6× the weekly credits of Standard on Grok 4.5 to 4.7, and 2× on other models.";
 "settingsSpeedCrewSpeed" = "Crew speed";
 "settingsSpeedLabel" = "%1$@ crew speed";
+"settingsSpeedLastServed" = "%1$@ last served %2$@ on this model in the past day.";
+"settingsSpeedRepliesUnknown" = "%1$@ names the speed it served on each reply. No reply to a faster request in the past day yet.";
 "settingsSpeedSaveFailed" = "Could not save crew speed. Your previous choice is still shown. Try again.";
 "settingsSpeedSavedUnavailable" = "%1$@ · saved, unavailable";
+"settingsSpeedScope" = "Crew work and its conversation summaries only. Your first mate and Decisions stay Standard.";
 "settingsSpeedShared" = "Shared across accounts that offer this speed. Otherwise, work uses Standard on the same model and account.";
 "settingsSpeedUnavailable" = "%1$@ · unavailable";
 "settingsSpeedUnknown" = "Availability is unknown. Work uses Standard until an account confirms support.";

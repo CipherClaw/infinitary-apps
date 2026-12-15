@@ -6856,10 +6856,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Tiếng ngân nga, đàn kalimba và nhịp trống chậm trên nền sóng nhẹ.</string>
     <string name="settingsSoundVolume">Âm lượng</string>
     <string name="settingsSoundVolumeDescription">Độ lớn khi phát nhạc nền.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast dùng gấp 8 lần hạn mức gói của bạn hoặc gấp 6 lần tín dụng đã mua. Fast dùng gấp 2,5 lần hạn mức hoặc gấp 2 lần tín dụng.</string>
+    <string name="settingsSpeedCostGrok">Grok tính phí Fast gấp 2 lần giá token. Với gói Grok, Fast có thể dùng khoảng gấp 6 lần tín dụng hằng tuần so với mức Chuẩn trên Grok 4.5 đến 4.7, và gấp 2 lần trên các mô hình khác.</string>
     <string name="settingsSpeedCrewSpeed">Tốc độ thủy thủ đoàn</string>
     <string name="settingsSpeedLabel">Tốc độ thủy thủ đoàn %1$s</string>
+    <string name="settingsSpeedLastServed">%1$s đã phản hồi mô hình này lần gần nhất ở mức %2$s trong ngày qua.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s cho biết tốc độ đã dùng trong mỗi phản hồi. Chưa có phản hồi nào cho yêu cầu nhanh hơn trong ngày qua.</string>
     <string name="settingsSpeedSaveFailed">Không thể lưu tốc độ thủy thủ đoàn. Lựa chọn trước đó của bạn vẫn được giữ. Hãy thử lại.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · đã lưu, không khả dụng</string>
+    <string name="settingsSpeedScope">Chỉ công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyện của họ. Thuyền phó của bạn và Quyết định vẫn dùng mức Chuẩn.</string>
     <string name="settingsSpeedShared">Dùng chung giữa các tài khoản hỗ trợ tốc độ này. Nếu không, công việc sẽ dùng mức Chuẩn trên cùng mô hình và tài khoản.</string>
     <string name="settingsSpeedUnavailable">%1$s · không khả dụng</string>
     <string name="settingsSpeedUnknown">Chưa rõ tình trạng khả dụng. Công việc dùng mức Chuẩn cho đến khi có tài khoản xác nhận hỗ trợ.</string>

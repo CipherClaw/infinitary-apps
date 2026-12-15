@@ -175,6 +175,19 @@ Amazon Bedrock and custom API connections are not checked this way.
 To check one account right away, open its **⋯** menu and choose **Check for new models**.
 It uses no allowance, and the row then says **Checked just now** or why the check could not run.
 
+## Crew speed
+
+Codex and Grok models can run your crew faster for a higher cost.
+In **Models**, choose a Codex or Grok model, then pick its **Crew speed**: **Standard**, the default, or a faster speed.
+You can also ask your first mate to change the speed for one task.
+Crew work and its conversation summaries use the choice; your first mate and Decisions stay **Standard**.
+
+- **Codex** offers **Fast** and **Ultrafast**. Fast uses 2.5× your plan's allowance or 2× purchased credits, and Ultrafast 8× or 6×.
+- **Grok** offers **Fast**, which asks Grok for priority service on the same model. Grok charges it at 2× its token rate, and on a Grok subscription it can use about 6× the weekly credits of **Standard** on Grok 4.5 to 4.7, and 2× on other models.
+
+Each Grok reply names the speed it served, and the model's panel says which speed Grok last served in the past day.
+When the chosen speed is unavailable, the task uses **Standard** on the same model and account and says why in its Activity.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

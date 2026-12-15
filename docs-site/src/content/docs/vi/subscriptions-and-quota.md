@@ -20,6 +20,8 @@ source:
     "6a1e6a723f6a7bfc"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -223,6 +225,19 @@ Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút h�
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
+
+## Tốc độ thủy thủ đoàn {#crew-speed}
+
+Các mô hình Codex và Grok có thể giúp thủy thủ đoàn làm việc nhanh hơn với chi phí cao hơn.
+Trong **Mô hình**, chọn một mô hình Codex hoặc Grok, rồi chọn **Tốc độ thủy thủ đoàn** của nó: **Standard**, mặc định, hoặc một tốc độ nhanh hơn.
+Bạn cũng có thể nhờ thuyền phó đổi tốc độ cho một nhiệm vụ.
+Công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyện của họ dùng lựa chọn này; thuyền phó và Quyết định vẫn dùng **Standard**.
+
+- **Codex** có **Fast** và **Ultrafast**. Fast dùng gấp 2,5 lần hạn mức của gói hoặc gấp 2 lần tín dụng đã mua, còn Ultrafast gấp 8 hoặc 6 lần.
+- **Grok** có **Fast**, yêu cầu Grok phục vụ ưu tiên trên cùng mô hình. Grok tính gấp đôi giá mỗi token, và với gói đăng ký Grok, nó có thể dùng khoảng gấp 6 lần tín dụng hằng tuần của **Standard** trên Grok 4.5 đến 4.7, và gấp 2 lần trên các mô hình khác.
+
+Mỗi câu trả lời của Grok cho biết tốc độ đã phục vụ, và bảng của mô hình cho biết tốc độ Grok phục vụ gần nhất trong một ngày qua.
+Khi tốc độ đã chọn không có sẵn, nhiệm vụ dùng **Standard** trên cùng mô hình và tài khoản, và giải thích lý do trong Hoạt động của nó.
 
 ## Khi một hạn mức hết {#when-an-allowance-runs-out}
 

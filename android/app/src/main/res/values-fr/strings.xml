@@ -7310,10 +7310,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Des voix fredonnées, un piano à pouces et un tambour lent sur des vagues douces.</string>
     <string name="settingsSoundVolume">Volume</string>
     <string name="settingsSoundVolumeDescription">Le volume de la musique d’ambiance.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast utilise 8× l’allocation de votre forfait ou 6× les crédits achetés. Fast utilise 2,5× l’allocation ou 2× les crédits.</string>
+    <string name="settingsSpeedCostGrok">Grok facture Fast à 2× son tarif par token. Avec un abonnement Grok, Fast peut utiliser environ 6× les crédits hebdomadaires de Standard sur Grok 4.5 à 4.7, et 2× sur les autres modèles.</string>
     <string name="settingsSpeedCrewSpeed">Vitesse de l’équipage</string>
     <string name="settingsSpeedLabel">Vitesse de l’équipage pour %1$s</string>
+    <string name="settingsSpeedLastServed">%1$s a servi %2$s pour la dernière fois sur ce modèle au cours de la dernière journée.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s indique dans chaque réponse la vitesse servie. Aucune réponse à une demande plus rapide au cours de la dernière journée pour l’instant.</string>
     <string name="settingsSpeedSaveFailed">Impossible d’enregistrer la vitesse de l’équipage. Votre choix précédent reste affiché. Réessayez.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · enregistrée, indisponible</string>
+    <string name="settingsSpeedScope">Uniquement le travail de l’équipage et les résumés de ses conversations. Votre second et les Décisions restent en Standard.</string>
     <string name="settingsSpeedShared">Partagée entre les comptes qui proposent cette vitesse. Sinon, le travail utilise Standard sur le même modèle et le même compte.</string>
     <string name="settingsSpeedUnavailable">%1$s · indisponible</string>
     <string name="settingsSpeedUnknown">La disponibilité est inconnue. Le travail utilise Standard jusqu’à ce qu’un compte confirme sa prise en charge.</string>

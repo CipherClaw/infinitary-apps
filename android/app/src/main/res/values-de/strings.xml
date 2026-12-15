@@ -7083,10 +7083,15 @@
     <string name="settingsSoundStyleWayfinderNightDescription">Summende Stimmen, ein Daumenklavier und eine langsame Trommel über sanften Wellen.</string>
     <string name="settingsSoundVolume">Lautstärke</string>
     <string name="settingsSoundVolumeDescription">Wie laut die Ambient-Musik spielt.</string>
+    <string name="settingsSpeedCostCodex">Ultrafast verbraucht das 8-Fache des Kontingents deines Tarifs oder das 6-Fache gekauften Guthabens. Fast verbraucht das 2,5-Fache des Kontingents oder das 2-Fache des Guthabens.</string>
+    <string name="settingsSpeedCostGrok">Grok berechnet für Fast das 2-Fache seines Token-Preises. Mit einem Grok-Abo kann Fast bei Grok 4.5 bis 4.7 etwa das 6-Fache des wöchentlichen Guthabens von Standard verbrauchen, bei anderen Modellen das 2-Fache.</string>
     <string name="settingsSpeedCrewSpeed">Crew-Tempo</string>
     <string name="settingsSpeedLabel">Crew-Tempo für %1$s</string>
+    <string name="settingsSpeedLastServed">%1$s hat dieses Modell zuletzt am vergangenen Tag mit %2$s bedient.</string>
+    <string name="settingsSpeedRepliesUnknown">%1$s nennt in jeder Antwort das Tempo, mit dem es geantwortet hat. Am vergangenen Tag gab es noch keine Antwort auf eine schnellere Anfrage.</string>
     <string name="settingsSpeedSaveFailed">Das Crew-Tempo konnte nicht gespeichert werden. Deine vorherige Wahl wird weiter angezeigt. Versuch es noch einmal.</string>
     <string name="settingsSpeedSavedUnavailable">%1$s · gespeichert, nicht verfügbar</string>
+    <string name="settingsSpeedScope">Nur Crew-Arbeit und ihre Gesprächszusammenfassungen. Dein erster Offizier und Entscheidungen bleiben bei Standard.</string>
     <string name="settingsSpeedShared">Gilt für alle Konten, die dieses Tempo anbieten. Sonst nutzt die Arbeit Standard mit demselben Modell und Konto.</string>
     <string name="settingsSpeedUnavailable">%1$s · nicht verfügbar</string>
     <string name="settingsSpeedUnknown">Die Verfügbarkeit ist unbekannt. Die Arbeit nutzt Standard, bis ein Konto die Unterstützung bestätigt.</string>
