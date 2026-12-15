@@ -1388,10 +1388,13 @@ class PhoneScreensTest : PhoneScreenFixture() {
             if (round["kind"].text != "choice") round
             else JsonObject(round.jsonObject + mapOf("card" to chart, "label" to JsonPrimitive("Publish the chart")))
         }
+        // The card ended at the round that chose it, so the past card and its tile name the same moment.
+        val chose = rounds.first { it["kind"].text == "choice" }
+        val closed = closedChart().let { past -> JsonObject(past + ("ending" to JsonObject(past["ending"]!!.jsonObject + ("at" to chose["at"]!!)))) }
         val computer = StandInComputer(mapOf(
             PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!,
             PhoneRequest.`conversation`.raw to JsonObject(recorded.jsonObject + ("rounds" to JsonArray(rounds))),
-            PhoneCardRequest.`past`.raw to closedChart(),
+            PhoneCardRequest.`past`.raw to closed,
         ))
         inReach(computer, cards = JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
         fun pastReads() = computer.invokes.filter { it["channel"].text == PhoneCardRequest.`past`.raw }.map { it["args"].list[0].text }
