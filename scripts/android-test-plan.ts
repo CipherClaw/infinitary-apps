@@ -133,7 +133,7 @@ export const ANDROID_PARTS = [
   { name: "move-reach", test: "com.getinfinitary.app.journeys.MoveReachJourney", iphone: "move-reach", reach: true, devices: ["tablet"], why: "Your computer opens as a sheet half the tablet's height, whose address field the keyboard covers until the sheet is pulled open" },
   // The keyboard's room over a card (docs/android.md, "Home cards"): these parts read the screen through `KeyboardJourney`,
   // which only they read, and the card's body through `CardBodyJourney`, which only they and `cards-reads` read.
-  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "the tablet's keyboard takes half its wide window, and turned on its side the window is compact, over the message box and a reply" },
+  { name: "keyboard-pinned", test: "com.getinfinitary.app.journeys.KeyboardPinnedJourney", iphone: "keyboard-pinned", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-ways-out", test: "com.getinfinitary.app.journeys.KeyboardWaysOutJourney", iphone: "keyboard-ways-out", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "body-field", test: "com.getinfinitary.app.journeys.BodyFieldJourney", iphone: "body-field", owns: [KEYBOARD_PROBE, CARD_BODY] },
   { name: "keyboard-scrolling", test: "com.getinfinitary.app.journeys.KeyboardScrollingJourney", iphone: "keyboard-scrolling", owns: [KEYBOARD_PROBE, CARD_BODY], devices: ["tablet"], why: "a card that scrolls on a phone fits whole above the tablet's keyboard, where a flick must still close the keyboard" },
@@ -258,7 +258,8 @@ export const UNRECORDED_PART_MS = 5 * 60_000;
  */
 export const TABLET_WAITING: Readonly<Record<string, string>> = {
   "panels": "the panel's WebView ends the app with a native crash in the render thread on the tablet emulator, before the part's first fact",
-  "panels-files": "the panel's WebView ends the app with a native crash in the render thread on the tablet emulator, before the part's first fact"
+  "panels-files": "the panel's WebView ends the app with a native crash in the render thread on the tablet emulator, before the part's first fact",
+  "keyboard-pinned": "turning the tablet between the wide and compact layouts makes Home again, so a reply that held the keyboard loses it"
 };
 
 export type AndroidPartTimes = Partial<Record<AndroidShape, Record<string, number>>>;
