@@ -52,6 +52,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -190,6 +191,12 @@ fun PhoneWorkspace(
     // Only a send reads it, so a record opening or closing recomposes nothing here.
     var recordTask by remember { mutableStateOf<String?>(null) }
     var sheet by rememberSaveable { mutableStateOf(PhoneSheet.None) }
+    // The Conversation's view and the card one of its tiles opened, kept while it is away so it comes back as it was left.
+    val conversation = rememberSaveable(saver = ConversationKept.Saver) { ConversationKept() }
+    // The computer's card in view on Home, null with none or a panel's own; a tile's card leaving it brings the
+    // Conversation back.
+    var homeCard by rememberSaveable { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     // The Settings page a panel's pointing opened Settings at.
     var settingsAt by remember { mutableStateOf<String?>(null) }
     // Whether the window is wide, as the layout below last measured it: on a compact phone a record stays set while
@@ -365,6 +372,10 @@ fun PhoneWorkspace(
     ) {
         val wide = PhoneLayout.wide(maxWidth.value.toInt(), maxHeight.value.toInt())
         val shown = if (wide) PhoneTab.Home else tab
+        val onHome = shown == PhoneTab.Home
+        LaunchedEffect(homeCard, onHome, conversation.opened) {
+            if (conversation.homeShows(homeCard, onHome) && sheet == PhoneSheet.None) sheet = PhoneSheet.Conversation
+        }
         // A phone on its side leaves Home about two lines above the keyboard, so while the keyboard is up there the bar,
         // and the reach line and the focus row under it, step aside for the field and come back as it closes.
         val onItsSide = maxHeight < PhoneLayout.REGULAR_HEIGHT.dp
@@ -398,6 +409,7 @@ fun PhoneWorkspace(
         LaunchedEffect(holdsFocus, recordShown) { if (!holdsFocus && !recordShown) runCatching { keys.requestFocus() } }
         // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
         fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id } else sceneRecord = id }
+        fun openConversation() { conversation.afresh(); sheet = PhoneSheet.Conversation }
 
         // On a wide window a record takes the whole sidebar's place, whichever list opened it.
         fun recordOver(which: PhoneTab) = record != null && (wide || which == PhoneTab.Tasks || which == PhoneTab.Activity)
@@ -450,10 +462,10 @@ fun PhoneWorkspace(
                         }
                         side(rail, Modifier.weight(1f).fillMaxWidth())
                     }
-                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
                 }
             } else when (shown) {
-                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, { sheet = PhoneSheet.Conversation }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
                 else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
         }
@@ -532,7 +544,11 @@ fun PhoneWorkspace(
         PhoneSheet.Settings -> SettingsSheet(home, session, appearance, google, frosted, opening = settingsAt, onClose = { sheet = PhoneSheet.None; settingsAt = null })
         PhoneSheet.Computer -> ComputerSheet(home, session, frosted, onClose = { sheet = PhoneSheet.None })
         PhoneSheet.Filter -> FilterSheet(session, focus, frosted, filterFromKeys, onClose = { sheet = PhoneSheet.None })
-        PhoneSheet.Conversation -> ConversationSheet(session, focus, frosted, onClose = { sheet = PhoneSheet.None })
+        PhoneSheet.Conversation -> ConversationSheet(
+            session, focus, frosted, conversation,
+            openCard = { id -> conversation.openOnHome(id, session, focus, scope) { sheet = PhoneSheet.None } },
+            onClose = { sheet = PhoneSheet.None },
+        )
     }
 }
 
@@ -599,6 +615,8 @@ private fun HomeColumn(
     over: OverScene?,
     pagerKeys: PagerKeys,
     openConversation: () -> Unit,
+    /** The computer's card in view, or null with none or a panel's own card. */
+    onCardInView: (String?) -> Unit,
     openTask: (String) -> Unit,
     typing: CardTyping,
     onItsSide: Boolean,
@@ -613,7 +631,10 @@ private fun HomeColumn(
         Column(modifier.fillMaxHeight().imePadding()) {
             // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
             // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
-            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { inView = it }
+            HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide) { card ->
+                inView = card
+                onCardInView(card?.takeIf { it.panelEntryId == null }?.id)
+            }
             Box(Modifier.stepAside(cardTyping)) {
                 MessageBox(session, draft, focus, cardUp = stage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask()) }, haze, frosted, over, openConversation, pastCard = past, onItsSide = onItsSide, short = keyboardUp && onItsSide, aside = cardTyping)
             }

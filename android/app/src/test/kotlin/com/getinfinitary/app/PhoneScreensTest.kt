@@ -1373,6 +1373,52 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
+     * INF-13581, as the iPhone's tile does (`MessageComposer.openCard`; docs/ios.md, "Talk and tasks"): a tile in the
+     * Conversation's Cards view opens its card on Home, an answered card read again first so it stands alone as a past
+     * card, and once that card leaves Home the Conversation comes back on Cards, the view it was left on. Data: the
+     * recorded first conversation page, its answered round naming the fixture's chart card, which the computer keeps as it
+     * closed, and Home's other cards.
+     */
+    @Test fun aConversationTileOpensAnAnsweredCardAndTheConversationComesBackOnItsView() {
+        val recorded = conversation["pages"].list[0]
+        val chart = PhoneJson.obj(
+            "id" to JsonPrimitive("c-chart"), "title" to JsonPrimitive("Chart the northern entrance"), "presentation" to JsonPrimitive("decision"),
+        )
+        val rounds = recorded["rounds"].list.map { round ->
+            if (round["kind"].text != "choice") round
+            else JsonObject(round.jsonObject + mapOf("card" to chart, "label" to JsonPrimitive("Publish the chart")))
+        }
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!,
+            PhoneRequest.`conversation`.raw to JsonObject(recorded.jsonObject + ("rounds" to JsonArray(rounds))),
+            PhoneCardRequest.`past`.raw to closedChart(),
+        ))
+        inReach(computer, cards = JsonArray(StandInComputer.home.list.filter { it["id"].text != "c-chart" }))
+        fun pastReads() = computer.invokes.filter { it["channel"].text == PhoneCardRequest.`past`.raw }.map { it["args"].list[0].text }
+        compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
+        compose.onNodeWithTag("last-turn").performClick()
+        until { compose.onAllNodesWithTag("conversation-show-cards").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("conversation-show-cards").performClick()
+        until { computer.answer(); compose.onAllNodesWithTag("conversation-tile-c-chart").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("conversation-section-answered").assertExists()
+        compose.onNodeWithTag("conversation-tile-c-chart").performClick()
+
+        until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("conversation-sheet").assertDoesNotExist()
+        compose.onNodeWithTag("card-c-buoys").assertDoesNotExist()
+        compose.onNodeWithTag("card-kind").assertTextEquals("Past")
+        assertEquals(listOf("c-chart"), pastReads())
+        picture("home-past-card-from-conversation")
+
+        compose.onNodeWithTag("card-aside").performClick()
+        until { compose.onAllNodesWithTag("conversation-sheet").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("card-c-buoys").assertExists()
+        compose.onNodeWithTag("conversation-cards").assertExists()
+        until { computer.answer(); compose.onAllNodesWithTag("conversation-tile-c-chart").fetchSemanticsNodes().isNotEmpty() }
+        picture("conversation-back-on-cards")
+    }
+
+    /**
      * The conversation-sheet scenario's adverse case: a computer from before the Conversation refuses its read, and the
      * sheet says only part of the conversation shows, with the last turn's rounds, as the iPhone's sheet does.
      */
