@@ -15,9 +15,9 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Following the first mate to another computer (docs/devices.md, "Every device follows"; docs/android.md, "Following a
- * move"), as the iPhone's `PhoneHomeMoveTests` holds it: the phone follows the move to its new computer with no new link
- * or code, keeps the key it joined, and refuses the home the move left behind.
+ * Following the first mate to another computer (docs/devices.md, "Every device follows"; docs/android.md, "Several
+ * computers"), as the iPhone's `PhoneHomeMoveTests` holds it: the phone follows the move to its new computer with no new
+ * link or code, keeps the key it joined, and refuses the home the move left behind.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class PhoneHomeMoveTest {

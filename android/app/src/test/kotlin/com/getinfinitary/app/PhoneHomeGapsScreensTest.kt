@@ -21,10 +21,13 @@ import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
+import com.getinfinitary.kit.whole
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onRoot
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -111,6 +114,19 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
             .performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("phone-notice").assertDoesNotExist()
+    }
+
+    // docs/ios.md, the notice: on a wide window the pill sits at the top of the Home column beside the sidebar, as on the
+    // iPad, not across the sidebar.
+    @Test @Config(qualifiers = WIDE) fun aReplyOnAWideWindowIsNamedOverTheHomeColumn() {
+        val computer = replyComesBack()
+        until { computer.answer(); compose.onAllNodesWithTag("phone-notice").fetchSemanticsNodes().isNotEmpty() }
+        picture("wide-reply-notice")
+        val sidebar = compose.onNodeWithTag("phone-sidebar").getUnclippedBoundsInRoot()
+        val pill = compose.onNodeWithTag("phone-notice").getUnclippedBoundsInRoot()
+        val window = compose.onRoot().getUnclippedBoundsInRoot()
+        val homeMiddle = (sidebar.right + window.right) / 2
+        assertEquals("the pill is centered over the Home column", homeMiddle.value, ((pill.left + pill.right) / 2).value, 1f)
     }
 
     // docs/ios.md, Settings: Devices always holds This phone, saying what the phone may do on the computer and that the
@@ -265,6 +281,27 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         assertEquals(listOf(task["id"].text, "s1.jsonl#r2"),
             computer.invokes.last { it["channel"].text == PhoneRequest.`result`.raw }["args"].list.map { it.text })
         picture("task-record-crew-result-open")
+    }
+
+    // A result the computer could not read says why while open, and the next open asks again instead of keeping the error.
+    @Test fun aToolsResultThatFailedToReadIsReadAgainOnTheNextOpen() {
+        val computer = recordComputer()
+        openRecord(computer)
+        tab(computer, "crewmate")
+        until { computer.answer(); compose.onAllNodesWithTag("crew-line-tool").fetchSemanticsNodes().isNotEmpty() }
+        fun reads() = computer.invokes.filter { it["channel"].text == PhoneRequest.`result`.raw }
+        val row = compose.onNodeWithTag("crew-result-s1.jsonl#r2")
+        row.performClick()
+        until { reads().size == 1 }
+        computer.frame("t" to "result", "id" to reads()[0]["id"].whole, "ok" to false, "error" to "The session file is busy")
+        until { compose.onAllNodesWithText("The session file is busy").fetchSemanticsNodes().isNotEmpty() }
+        row.performClick()
+        row.performClick()
+        until { reads().size == 2 }
+        computer.frame("t" to "result", "id" to reads()[1]["id"].whole, "ok" to true,
+            "value" to mapOf("text" to "north.txt\neast.txt\nwest.txt\nsouth.txt", "cut" to 0))
+        until { compose.onAllNodesWithText("south.txt", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("The session file is busy").assertDoesNotExist()
     }
 
     // AGENTS.md: every feature works from the keyboard. Tab reaches each new control and Enter presses it.

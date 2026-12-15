@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonGroupDefaults
@@ -96,7 +97,6 @@ import com.getinfinitary.kit.PhoneNotice
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
-import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
@@ -282,14 +282,12 @@ fun PhoneWorkspace(
     panels.onTask = { id -> tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = id; sceneRecord = null }
     // Android's Settings has its list, Appearance, Integrations and Devices among the desktop's sections; any other, or a
     // page whose row is hidden, opens nothing.
-    val secrets = LocalSecrets.current
     panels.onSettings = { section ->
         when {
             section == "general" -> { settingsAt = null; sheet = PhoneSheet.Settings; true }
             section == "appearance" && appearance != null -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
             section == "integrations" && google?.state?.value?.read == true -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
-            section == "devices" && secrets != null && secrets.standing != PhoneSecrets.Standing.Unavailable ->
-                { settingsAt = section; sheet = PhoneSheet.Settings; true }
+            section == "devices" -> { settingsAt = section; sheet = PhoneSheet.Settings; true }
             else -> false
         }
     }
@@ -431,7 +429,7 @@ fun PhoneWorkspace(
             }
             if (wide) {
                 Row(Modifier.weight(1f).fillMaxWidth()) {
-                    Column(Modifier.width(380.dp).fillMaxHeight().background(palette.panel).testTag("phone-sidebar")) {
+                    Column(Modifier.width(SIDEBAR_WIDTH).fillMaxHeight().background(palette.panel).testTag("phone-sidebar")) {
                         if (record == null) {
                             SingleChoiceSegmentedButtonRow(
                                 Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2)
@@ -513,14 +511,14 @@ fun PhoneWorkspace(
                 Text(change.words, style = PhoneFonts.callout, color = palette.text)
             }
         }
-        // As on the iPhone, the change notice comes first, since it is about what the captain just did; Home counts a
-        // new card beside its pager instead, so the pill shows only over Tasks and Activity on a compact window, at the
-        // top of the list under the reach line and the focus row, which it would otherwise cover. A record in the list's
-        // place has its back chevron in that band, so the pill waits for the record to close, as the iPhone's record sheet
-        // covers its pill; the notice stays until then.
+        // As on the iPhone, the change notice comes first, since it is about what the captain just did. Home counts a new
+        // card beside its pager instead, so a new card's pill shows only over Tasks and Activity on a compact window, at
+        // the top of the list under the reach line and the focus row, which it would otherwise cover. A record in the
+        // list's place has its back chevron in that band, so that pill waits for the record to close, as the iPhone's
+        // record sheet covers its pill, and stays until its card is read or swiped.
+        // A reply's pill also shows on Home, unless the stage already shows its card, and on a wide window over the Home
+        // column beside the sidebar, as on the iPad; it leaves on its own after five seconds unless TalkBack is reading.
         val newCard = arrival
-        // A reply's notice also shows on Home, unless the stage already shows its card, and leaves on its own after five
-        // seconds unless TalkBack is reading, as on the iPhone; a new card's waits until it is read or swiped.
         val context = LocalContext.current
         LaunchedEffect(newCard) {
             val reply = newCard?.takeIf { it.reply } ?: return@LaunchedEffect
@@ -534,7 +532,8 @@ fun PhoneWorkspace(
                 newCard, haze, frosted,
                 open = { focus.letThrough(newCard.cardId); session.show(newCard.cardId); session.dismissNotice(newCard) },
                 dismiss = { session.dismissNotice(newCard) },
-                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2).align(Alignment.TopCenter),
+                modifier = Modifier.safeDrawingPadding().padding(top = TOP_BAR + underBar + PhoneTheme.space2, start = if (wide) SIDEBAR_WIDTH else 0.dp)
+                    .fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally),
             )
         }
         overScene?.let { id ->

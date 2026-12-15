@@ -814,16 +814,19 @@ private fun CrewContent(session: PhoneSession, taskId: String, crew: PhoneCrew?,
 private fun CrewResult(session: PhoneSession, taskId: String, result: PhoneCrew.Line.Result) {
     val palette = LocalPalette.current
     var open by rememberSaveable(result.ref) { mutableStateOf(false) }
+    // Only an answer is kept: a read that failed says why while open and is tried again the next time it opens.
     var text by remember(result.ref) { mutableStateOf<String?>(null) }
+    var failure by remember(result.ref) { mutableStateOf<String?>(null) }
     LaunchedEffect(open) {
+        failure = null
         if (!open || text != null) return@LaunchedEffect
-        text = try {
-            session.readResult(taskId, result.ref)?.let { read -> read.text + if (read.cut > 0) "\n" + PhoneMessages.`phoneRecordResultCut`(`count` = read.cut) else "" }
+        try {
+            text = session.readResult(taskId, result.ref)?.let { read -> read.text + if (read.cut > 0) "\n" + PhoneMessages.`phoneRecordResultCut`(`count` = read.cut) else "" }
                 ?: PhoneMessages.`phoneRecordNoResult`()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Throwable) {
-            error.message ?: PhoneMessages.`phoneRecordNoResult`()
+            failure = error.message ?: PhoneMessages.`phoneRecordNoResult`()
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
@@ -838,7 +841,7 @@ private fun CrewResult(session: PhoneSession, taskId: String, result: PhoneCrew.
             Text(PhoneMessages.`phoneRecordResultLines`(`count` = result.lines, `preview` = result.preview), style = PhoneFonts.caption,
                 color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         }
-        if (open) SelectionContainer { Text(text ?: PhoneMessages.`phoneRecordReading`(), style = PhoneFonts.mono, color = palette.text) }
+        if (open) SelectionContainer { Text(text ?: failure ?: PhoneMessages.`phoneRecordReading`(), style = PhoneFonts.mono, color = palette.text) }
     }
 }
 

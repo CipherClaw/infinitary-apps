@@ -17,9 +17,6 @@ object PhoneHomeMove {
     /** A home that never moved, and the number a home from before the change is read as. */
     const val FIRST_HOME_NUMBER = 1
 
-    /** The most addresses a joined record keeps, as a welcome's refresh keeps them. */
-    const val MOST_ADDRESSES = 25
-
     /** The number a welcome says, or the first home's when it says none. */
     fun number(welcome: JsonElement?): Int = welcome["homeNumber"].whole ?: FIRST_HOME_NUMBER
 
@@ -48,7 +45,7 @@ object PhoneHomeMove {
             homeNumber = number,
             // A move made the new home, never a takeover.
             takeOver = null,
-            addresses = (routes + mac.addresses.filter { it !in routes }).take(MOST_ADDRESSES),
+            addresses = (routes + mac.addresses.filter { it !in routes }).take(25),
             name = moved["name"].text?.takeIf { it.isNotEmpty() } ?: mac.name,
         )
     }

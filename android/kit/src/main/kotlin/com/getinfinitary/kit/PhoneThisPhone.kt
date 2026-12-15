@@ -1,19 +1,11 @@
 package com.getinfinitary.kit
 
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonPrimitive
-
 /**
- * What Settings' This phone says the phone may do on the computer, as the iPhone's Devices page words it: from
- * `changesOff` while `reach` is In reach, which then names the side to update, and all of it otherwise.
+ * What Settings' This phone says the phone may do on the computer, as the iPhone's Devices page words it: read only,
+ * naming the side to update, while the computer is in contact and lets this phone only read, and all of it otherwise.
+ * It follows the connection, not the reach words, which stay In reach a while after contact is lost; `changesOff` is
+ * the state the page redraws on.
  */
-fun PhoneSession.Companion.capability(reach: PhoneReach, changesOff: String?): String =
-    changesOff?.takeIf { reach == PhoneReach.InReach }?.let { PhoneMessages.`phoneSettingsCapabilityRead`(`update` = it) }
+fun PhoneSession.capability(changesOff: String?): String =
+    changesOff?.takeIf { contact == PhoneReach.InReach && access.value != "full" }?.let { PhoneMessages.`phoneSettingsCapabilityRead`(`update` = it) }
         ?: PhoneMessages.`phoneSettingsCapabilityFull`()
-
-/** A tool call's whole result, which the Crewmate tab opens from its line; null when the computer holds none. */
-suspend fun PhoneSession.readResult(taskId: String, ref: String): PhoneResultText? {
-    val value = read(PhoneRequest.`result`.raw, listOf(JsonPrimitive(taskId), JsonPrimitive(ref)))
-    if (value is JsonNull) return null
-    return try { PhoneResultText.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
-}

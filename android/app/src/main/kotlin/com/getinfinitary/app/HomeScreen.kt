@@ -219,6 +219,8 @@ fun onStage(cards: List<PhoneCard>): List<PhoneCard> =
     cards.filter { (it.awaiting == null || it.sentBackAt != null) && !it.minimized && !it.isPast }
 
 internal val TOP_BAR = 56.dp
+/** A wide window's sidebar of Tasks, Activity and Panels, beside the Home column. */
+internal val SIDEBAR_WIDTH = 380.dp
 
 /** Frosted surfaces need Android 12 and window blur on; Battery Saver and the developer option turn it off. */
 @Composable

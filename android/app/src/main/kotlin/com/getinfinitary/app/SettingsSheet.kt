@@ -79,8 +79,8 @@ private enum class SettingsPage { List, Computer, Appearance, Integrations, Devi
 /**
  * Settings, the iPhone's `PhoneSettingsSheet` with what this phone does: Your computer (Leave and Forget), Appearance
  * (the computer's crew grouping, theme, text size, language), Integrations (Google's sign-in on the computer), Devices
- * while the computer offers Secrets approvals, Notifications, and General: the version, the computer's own update and
- * the privacy policy. A page opens over the list and back, Escape or its Back returns to it.
+ * (This phone, what it may do, and Secrets approvals while the computer offers them), Notifications, and General: the
+ * version, the computer's own update and the privacy policy. A page opens over the list and back, Escape or its Back returns to it.
  */
 @Composable
 fun SettingsSheet(
@@ -201,7 +201,7 @@ fun SettingsSheet(
                     Heading(PhoneMessages.`phoneSettingsDevices`())
                     Text(PhoneMessages.`phoneSettingsThisPhone`(), style = PhoneFonts.headline, color = palette.text)
                     val changesOff by session.changesOff.collectAsState()
-                    Text(PhoneSession.capability(reach, changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+                    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
                     Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
                     if (secrets != null && approves) ApprovalsSection(session, secrets)
                 }

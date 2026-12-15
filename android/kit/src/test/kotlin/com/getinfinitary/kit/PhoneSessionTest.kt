@@ -527,6 +527,26 @@ class PhoneSessionTest {
         assertEquals(PhoneReach.InReach, h.session.reach.value)
     }
 
+    /**
+     * The iPhone's Devices page: a phone the computer lets only read says so, naming the side to update, while in
+     * contact, and once contact is lost says all of it, though the reach words still say In reach for the patience.
+     */
+    @Test fun thisPhoneSaysReadOnlyFromTheConnectionNotTheReachWords() = runTest {
+        val h = harness()
+        val first = h.computer()
+        h.session.start()
+        runCurrent()
+        h.welcome(first, 0, "reload", access = "read")
+        h.answer(first)
+        assertEquals(PhoneMessages.`phoneSettingsCapabilityRead`(`update` = PhoneMessages.`phoneSessionUpdatePhone`()), h.session.capability(h.session.changesOff.value))
+
+        // The connection drops; the words stay In reach until the computer was last heard the patience ago.
+        first.cancel(1001)
+        runCurrent()
+        assertEquals(PhoneReach.InReach, h.session.reach.value)
+        assertEquals(PhoneMessages.`phoneSettingsCapabilityFull`(), h.session.capability(h.session.changesOff.value))
+    }
+
     @Test fun aChangeWhileOutOfReachIsRefusedWithTheReachWords() = runTest {
         val h = harness()
         h.session.start()
