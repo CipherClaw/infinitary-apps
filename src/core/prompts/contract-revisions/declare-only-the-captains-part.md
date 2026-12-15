@@ -8,9 +8,10 @@ What the crew and the first mate are now told, in `emit_card`'s `required_action
 
 - Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.
 - Crew work goes in the story's `afterMerge`, website work a task's browser can do included: that task's browser asks for the sign-in it needs, so the sign-in is never declared.
-- For crew work an open task already does, name that task's key in your report instead of declaring it; a captain step another task also needs is still declared, with that step's `sharedId`.
+- For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's `sharedId`.
 
-The careful review narrowed the first draft twice: a sign-in was dropped as the example of a step to declare, since a browser task's hand-over already asks for it, and the open-task clause covers crew work only, so a captain step two changes need still reaches the captain through `sharedId`.
+A sign-in is not an example of a step to declare, since a browser task's hand-over already asks for it.
+The open-task clause covers crew work only, so a captain step two changes need still reaches the captain through `sharedId`, and it keeps that task out of `afterMerge`, which starts only a task that has not started.
 
 Home: the `required_actions` description alone; `prepare_change`'s "keep crew work in afterMerge" points at it and is unchanged.
 The words cost about 80 more tokens on the `required_actions` description.

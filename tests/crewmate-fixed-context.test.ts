@@ -420,7 +420,7 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     intent: "what reaches the captain",
     rule: "work another task does goes undeclared only when it is crew work; a shared captain step is still declared",
     home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
-    says: "For crew work an open task already does, name that task's key in your report instead of declaring it; a captain step another task also needs is still declared, with that step's sharedId.",
+    says: "For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.",
   },
 ];
 
