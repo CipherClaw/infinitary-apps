@@ -1093,6 +1093,13 @@ export async function runEvaluation(
             );
             session = await watcher.factory(connect.factory).open({
               ...host.spec,
+              // Claude's client keeps its own scratch, which it never removes, in
+              // /tmp/claude-<uid> unless its session names a folder. A host that names none gets
+              // the case's folder, which goes with the case; it is named on the spec, since a
+              // spec's folder replaces the environment's.
+              ...(role.backend === "claude" && host.spec.scratch === undefined
+                ? { scratch: join(dir, "claude-code-tmp") }
+                : {}),
               binding: connect.binding,
               model: {
                 provider: options.roles[test.role].provider,
@@ -1444,10 +1451,7 @@ async function productionFactory(
     throw new Error("Account no longer matches the approved run sheet");
   if (role.backend === "claude") {
     if (folder === undefined) throw new Error("A Claude role opens only in its account's folder");
-    // The client keeps its own scratch, which it never removes, in /tmp/claude-<uid> unless
-    // CLAUDE_CODE_TMPDIR names a folder; this one goes with the case's folder.
-    const clientTmp = join(dir, "claude-code-tmp");
-    return claudeConnection(role, folder, clock, () => ({ ...env(), CLAUDE_CODE_TMPDIR: clientTmp }));
+    return claudeConnection(role, folder, clock, env);
   }
   if (role.backend === "antigravity") {
     const binding = vault.binding(role.accountId);

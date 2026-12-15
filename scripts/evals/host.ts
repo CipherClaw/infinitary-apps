@@ -377,7 +377,7 @@ export async function approvalHost(
       sessionSpec: (spec) => {
         // Task folders sit under the scratch directory, which differs per
         // preparation; fixed stand-ins keep the instructions' hash stable.
-        reviewSpec = crewmateSessionSpec(
+        const served = crewmateSessionSpec(
           paths,
           {
             ...spec,
@@ -389,6 +389,11 @@ export async function approvalHost(
           },
           presetBinding,
         );
+        // The stand-in temporary folder exists nowhere, and Claude's client exits before its
+        // first request when it cannot make its own scratch there: with none named here, the
+        // runner names the case's own folder (`runEvaluation`).
+        const { scratch: _standIn, ...withoutStandIn } = served;
+        reviewSpec = test.crewFolders ? served : withoutStandIn;
         return reviewSpec;
       },
       workspace,
