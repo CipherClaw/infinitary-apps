@@ -332,7 +332,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/axi/appToolCommands.ts": {
     // The 64 characters are the approved plan's (INF-13677, part commands-words-less-output).
     TEMPLATE_PLACEHOLDER_MAX: record(
-      "a longer description shows the field's name in the call template; <command> <verb> --help reads the description whole",
+      "a longer description shows the field's name in the call template; <command> <verb> --help --full reads the description whole",
     ),
   },
   "src/core/axi/cli.ts": {
