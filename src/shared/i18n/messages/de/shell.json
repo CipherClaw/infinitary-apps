@@ -117,6 +117,8 @@
   "shellPromptFirstTaskVoiceShort": "gib eine Aufgabe oder halte rechte {key} zum Sprechen",
   "shellPromptMessageFirstMate": "an deinen ersten Offizier",
   "shellPromptReturnToMessage": "drück {key}, um eine Nachricht zu schreiben",
+  "shellPromptReturnToMessageShort": "drück {key} zum Schreiben",
+  "shellPromptReturnToMessageShortest": "{key} zum Schreiben",
   "shellPromptTranscribing": "wandle um, was du gesagt hast",
   "shellPromptTranscribingShort": "wandle um",
   "shellPromptVoice": "tippen oder rechte {key} drücken/halten zum Sprechen",

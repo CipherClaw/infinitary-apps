@@ -119,6 +119,8 @@
   "shellPromptFirstTaskVoiceShort": "confiez une tâche, ou tenez {key} droite pour parler",
   "shellPromptMessageFirstMate": "écrivez à votre second",
   "shellPromptReturnToMessage": "appuyez sur {key} pour écrire un message",
+  "shellPromptReturnToMessageShort": "appuyez sur {key} pour écrire",
+  "shellPromptReturnToMessageShortest": "{key} pour écrire",
   "shellPromptTranscribing": "transcription de ce que vous avez dit",
   "shellPromptTranscribingShort": "transcription",
   "shellPromptVoice": "tapez, ou appuyez/maintenez {key} droite pour parler",

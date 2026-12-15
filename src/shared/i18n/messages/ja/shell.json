@@ -115,6 +115,8 @@
   "shellPromptFirstTaskVoiceShort": "タスクを依頼するか、右 {key} を長押しして話す",
   "shellPromptMessageFirstMate": "一等航海士にメッセージ",
   "shellPromptReturnToMessage": "{key} を押してメッセージを書く",
+  "shellPromptReturnToMessageShort": "{key} を押して書く",
+  "shellPromptReturnToMessageShortest": "{key} で書く",
   "shellPromptTranscribing": "話した内容を文字に起こしています",
   "shellPromptTranscribingShort": "文字起こし中",
   "shellPromptVoice": "入力するか、右 {key} を押す/長押しして話す",

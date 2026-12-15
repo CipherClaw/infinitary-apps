@@ -121,6 +121,8 @@
   "shellPromptFirstTaskVoiceShort": "дайте задачу или держите правый {key}, чтобы говорить",
   "shellPromptMessageFirstMate": "напишите старпому",
   "shellPromptReturnToMessage": "нажмите {key}, чтобы написать сообщение",
+  "shellPromptReturnToMessageShort": "нажмите {key} для ввода",
+  "shellPromptReturnToMessageShortest": "{key} — написать",
   "shellPromptTranscribing": "распознавание речи",
   "shellPromptTranscribingShort": "распознавание",
   "shellPromptVoice": "введите текст или нажмите/удерживайте правый {key}, чтобы говорить",

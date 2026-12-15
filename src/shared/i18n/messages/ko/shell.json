@@ -115,6 +115,8 @@
   "shellPromptFirstTaskVoiceShort": "일등항해사에게 작업을 맡기거나, 오른쪽 {key} 키 누른 채 말하기",
   "shellPromptMessageFirstMate": "일등항해사에게 메시지 보내기",
   "shellPromptReturnToMessage": "{key} 키를 눌러 메시지 쓰기",
+  "shellPromptReturnToMessageShort": "{key} 키를 눌러 쓰기",
+  "shellPromptReturnToMessageShortest": "{key} 키로 쓰기",
   "shellPromptTranscribing": "말한 내용을 받아쓰는 중",
   "shellPromptTranscribingShort": "받아쓰는 중",
   "shellPromptVoice": "입력하거나, 오른쪽 {key} 키를 누르거나 누른 채로 말하기",

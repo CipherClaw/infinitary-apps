@@ -125,6 +125,8 @@
   "shellPromptFirstTaskVoiceShort": "كلّف نائب القبطان بمهمة، أو تحدث بالضغط على {key} الأيمن",
   "shellPromptMessageFirstMate": "راسل نائب القبطان",
   "shellPromptReturnToMessage": "اضغط {key} لكتابة رسالة",
+  "shellPromptReturnToMessageShort": "اضغط {key} للكتابة",
+  "shellPromptReturnToMessageShortest": "{key} للكتابة",
   "shellPromptTranscribing": "جارٍ تحويل ما قلته إلى نص",
   "shellPromptTranscribingShort": "جارٍ التحويل إلى نص",
   "shellPromptVoice": "اكتب، أو اضغط على {key} الأيمن أو استمر بالضغط للتحدث",
