@@ -62,9 +62,13 @@ object PhoneLinkedWords {
         if (address.length > PhoneAddressRule.openMax) return false
         val schemeEnd = address.indexOf("://").takeIf { it > 0 } ?: return false
         val scheme = address.substring(0, schemeEnd).lowercase()
-        val authority = address.substring(schemeEnd + 3).takeWhile { it != '/' && it != '?' && it != '#' }.substringAfterLast('@')
+        // A web address's authority ends where its path starts, and the computer's URL parser starts a path at a backslash
+        // too, so `http://evil.example\@localhost` reaches evil.example, never localhost.
+        val authority = address.substring(schemeEnd + 3).takeWhile { it != '/' && it != '\\' && it != '?' && it != '#' }.substringAfterLast('@')
+        // A bracket that never closes is no address at all, which the computer refuses to open.
+        if (authority.startsWith("[") && !authority.contains(']')) return false
         val host = (if (authority.startsWith("[")) authority.substringBefore(']') + "]" else authority.substringBefore(':')).lowercase()
-        if (host.isEmpty() || host == "]") return false
+        if (host.isEmpty() || host == "[]") return false
         if (scheme == "https") return true
         return scheme == "http" && (host in PhoneAddressRule.loopbackHosts || host.endsWith(PhoneAddressRule.localhostSuffix))
     }

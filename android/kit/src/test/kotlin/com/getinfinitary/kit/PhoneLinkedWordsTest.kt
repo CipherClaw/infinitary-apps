@@ -1,6 +1,7 @@
 package com.getinfinitary.kit
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -21,5 +22,18 @@ class PhoneLinkedWordsTest {
             }
             assertEquals(text, expected, PhoneLinkedWords.parts(text))
         }
+    }
+
+    /**
+     * The safe opener's own rule on addresses the split's readings hold none of, each with what the computer's URL parser
+     * (`isSafeCardHref`) makes of it: a backslash ends the host, so the first is plain http to evil.example; an unclosed
+     * bracket is no address; a closed one and localhost with a port are this device's own.
+     */
+    @Test fun opensOnlyWhatTheComputersParserReadsAsSafe() {
+        assertFalse(PhoneLinkedWords.opens("http://evil.example\\@localhost"))
+        assertFalse(PhoneLinkedWords.opens("http://[::1"))
+        assertFalse(PhoneLinkedWords.opens("https://[::1"))
+        assertTrue(PhoneLinkedWords.opens("http://[::1]:8080/x"))
+        assertTrue(PhoneLinkedWords.opens("http://localhost:3000/a"))
     }
 }
