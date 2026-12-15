@@ -119,3 +119,13 @@ Pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the Contrib
 ## License
 
 Infinitary Labs, Inc. licenses its own code and documentation under the [MIT License](LICENSE). [NOTICE](NOTICE) identifies separately licensed components and credits.
+
+## Star history
+
+<a href="https://www.star-history.com/?repos=infinitary-labs%2Finfinitary-apps&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=infinitary-labs/infinitary-apps&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=infinitary-labs/infinitary-apps&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=infinitary-labs/infinitary-apps&type=date&legend=top-left" />
+ </picture>
+</a>
