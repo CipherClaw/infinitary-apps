@@ -58,7 +58,10 @@ class CardsDraftsJourney : Journey() {
             val changes = typedIn.getJSONArray("changes")
             val worded = (0 until changes.length()).map { changes.getJSONObject(it) }.filter { it.has("words") }
             val after = typedIn.getJSONObject("draft").getInt("revision")
-            if (CardNodes.keyboard(instrumentation) != null) back()
+            // Point at steps aside while the field holds the focus, which Back would leave there as it hides the keyboard,
+            // so the keyboard-down button puts both away, as the iPhone's dismissKeyboardForProbe presses its own.
+            tap(By.res("hide-keyboard"))
+            assertTrue("The keyboard stayed up after its keyboard-down button\n${dump()}", CardNodes.waitUntil(WAIT_MS) { CardNodes.keyboard(instrumentation) == null })
             assertTrue("${typed.length} keys sent no change\n${dump()}", worded.isNotEmpty())
             assertTrue("${typed.length} keys sent ${worded.size} changes: $worded\n${dump()}", worded.size <= 2)
             assertEquals("Each change the phone sent moved the draft's revision once\n${dump()}", worded.size, after - before)
