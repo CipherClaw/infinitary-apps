@@ -76,7 +76,8 @@ const crew = (number: number, created: string) =>
 /** The four task record list reads, each as the command prints a search that matched nothing. */
 function saveNoneInFlight(dir: string): void {
   const none = "matching: 0\ntasks: 0 matching tasks\n";
-  for (const kind of ["drafts", "asks", "picks", "send"]) writeFileSync(join(dir, `tasks-${kind}-1`), none);
+  for (const kind of ["drafts", "asks", "picks", "send"])
+    writeFileSync(join(dir, `tasks-${kind}-1`), none);
 }
 
 describe("owed-items.mjs, what a round lists", () => {
@@ -357,7 +358,9 @@ describe("owed-items.mjs, what a round lists", () => {
     );
     expect(refused.status).toBe(2);
     expect(refused.stderr).toContain("4 task record reads are not saved, such as tasks-drafts-1");
-    const reads = execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" });
+    const reads = execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], {
+      encoding: "utf8",
+    });
     expect(reads.split("\n")[1]).toBe(
       `infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100 > ${join(dir, "tasks-asks-1")}`,
     );
@@ -371,16 +374,18 @@ describe("owed-items.mjs, what a round lists", () => {
         '  INF-13649,open,Outside intake asks,"Waits for your Start · since Dec 14, 8:59 PM"',
       ].join("\n"),
     );
-    expect(execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" })).toBe(
+    expect(
+      execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" }),
+    ).toBe(
       `infinitary-task-axi tasks --key INF-13649 --field goal > ${join(dir, "goal-INF-13649")}\n`,
     );
     writeFileSync(
       join(dir, "goal-INF-13649"),
       'field: goal\nas: text\noffset: 1\nlength: 61\nvalue: "Items: 1540, 1553\\n\\nAsks from the outside intake round INF-13629."',
     );
-    expect(execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" })).toBe(
-      "In flight: 2 items from 1 live tasks.\n",
-    );
+    expect(
+      execFileSync(process.execPath, [OWED_CLI, "in-flight", "--dir", dir], { encoding: "utf8" }),
+    ).toBe("In flight: 2 items from 1 live tasks.\n");
     const out = execFileSync(
       process.execPath,
       [OWED_CLI, "batches", "--dir", dir, "--since", "none today", "--in-flight", "#1542"],

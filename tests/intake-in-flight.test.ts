@@ -12,7 +12,9 @@ import { describe, expect, it } from "vitest";
 import { inFlightFrom, parseTaskAnswer } from "../scripts/intake/in-flight.mjs";
 
 const answers = (files: Record<string, string>) =>
-  Object.fromEntries(Object.entries(files).map(([name, text]) => [name, parseTaskAnswer(text, name)]));
+  Object.fromEntries(
+    Object.entries(files).map(([name, text]) => [name, parseTaskAnswer(text, name)]),
+  );
 
 const NONE = [
   "matching: 0",
@@ -100,13 +102,22 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     expect(inFlightFrom({}).reads).toEqual([
       {
         file: "tasks-drafts-1",
-        command: 'infinitary-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100',
+        command:
+          'infinitary-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100',
       },
-      { file: "tasks-asks-1", command: 'infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100' },
-      { file: "tasks-picks-1", command: 'infinitary-task-axi tasks --status live --text "Outside intake picks" --limit 100' },
+      {
+        file: "tasks-asks-1",
+        command: 'infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100',
+      },
+      {
+        file: "tasks-picks-1",
+        command:
+          'infinitary-task-axi tasks --status live --text "Outside intake picks" --limit 100',
+      },
       {
         file: "tasks-send-1",
-        command: 'infinitary-task-axi tasks --status live --text "Send outside intake drafts" --limit 100',
+        command:
+          'infinitary-task-axi tasks --status live --text "Send outside intake drafts" --limit 100',
       },
     ]);
   });
@@ -121,9 +132,18 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
     const after = inFlightFrom(
       answers({
         ...LISTS,
-        "goal-INF-13648": goal("INF-13648", "Items: 1539, 1540, 1541\n\nDrafts from the outside intake round INF-13629."),
-        "goal-INF-13513": goal("INF-13513", "Items: 1488\n\nDrafts from the outside intake round INF-13490."),
-        "goal-INF-13649": goal("INF-13649", "Items: 1540, 1541, 1553\n\nAsks from the outside intake round INF-13629."),
+        "goal-INF-13648": goal(
+          "INF-13648",
+          "Items: 1539, 1540, 1541\n\nDrafts from the outside intake round INF-13629.",
+        ),
+        "goal-INF-13513": goal(
+          "INF-13513",
+          "Items: 1488\n\nDrafts from the outside intake round INF-13490.",
+        ),
+        "goal-INF-13649": goal(
+          "INF-13649",
+          "Items: 1540, 1541, 1553\n\nAsks from the outside intake round INF-13629.",
+        ),
       }),
     );
     expect(after.reads).toEqual([]);
@@ -154,9 +174,18 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
         "goal-INF-13513": goal("INF-13513", "Items: 1488"),
         "goal-INF-13649": goal("INF-13649", "Items: 1553"),
         "goal-INF-12293": picks,
-        "goal-INF-12159": goal("INF-12159", "Items: 803, 804\n\nAsks from the outside intake round INF-12110."),
-        "goal-INF-12128": goal("INF-12128", "Items: 768\n\nAsks from the outside intake round INF-12066."),
-        "goal-INF-12121": goal("INF-12121", "Items: 655, 656\n\nAsks from the outside intake round INF-12060."),
+        "goal-INF-12159": goal(
+          "INF-12159",
+          "Items: 803, 804\n\nAsks from the outside intake round INF-12110.",
+        ),
+        "goal-INF-12128": goal(
+          "INF-12128",
+          "Items: 768\n\nAsks from the outside intake round INF-12066.",
+        ),
+        "goal-INF-12121": goal(
+          "INF-12121",
+          "Items: 655, 656\n\nAsks from the outside intake round INF-12060.",
+        ),
       }),
     );
     expect(read.tasks.find((task) => task.key === "INF-12293")).toEqual({
@@ -172,7 +201,7 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
   it("asks for a hand check of a live task whose goal and named follow-ups hold no Items line", () => {
     const send = goal(
       "INF-12470",
-      "Post the reporter question from INF-12408's report on issue #994 (it did not reproduce on 0.8.16), by docs/outside-intake.md, \"The send task\", following d:d-2jfx2p.",
+      'Post the reporter question from INF-12408\'s report on issue #994 (it did not reproduce on 0.8.16), by docs/outside-intake.md, "The send task", following d:d-2jfx2p.',
     );
     const result = inFlightFrom(
       answers({
@@ -185,9 +214,15 @@ describe("in-flight.mjs, the items live intake tasks already hold", () => {
         "tasks-asks-1": NONE,
         "tasks-picks-1": NONE,
         "tasks-send-1": SEND_TABLE,
-        "goal-INF-13186": goal("INF-13186", "Draft and send, by docs/outside-intake.md, a needs-info reply on issue #1319."),
+        "goal-INF-13186": goal(
+          "INF-13186",
+          "Draft and send, by docs/outside-intake.md, a needs-info reply on issue #1319.",
+        ),
         "goal-INF-12470": send,
-        "goal-INF-12408": goal("INF-12408", "Outside request (#994): a dropped task's row keeps spinning in Tasks."),
+        "goal-INF-12408": goal(
+          "INF-12408",
+          "Outside request (#994): a dropped task's row keeps spinning in Tasks.",
+        ),
       }),
     );
     expect(result.reads).toEqual([]);
