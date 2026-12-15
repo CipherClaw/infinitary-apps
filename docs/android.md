@@ -504,7 +504,10 @@ Each shape's AVD lives in `ANDROID_AVD_HOME` so the emulator action starts it ra
 Each shape sets `hw.ramSize` and `hw.lcd.vsync`, and the phones their screen by hand; `scene-tier` checks the guest's memory and width class against the shape before it judges the scene, so a mislabeled emulator fails instead of passing a level it never earned.
 
 `ANDROID_PARTS` gives a row a `devices` list and a `why` for each entry, as `PHONE_PARTS` does.
-The tablet runs the parts whose iPhone parts also run on an iPad, except the ones `TABLET_WAITING` in `scripts/android-test-plan.ts` names with what stops each (`tests/android-devices.test.ts` compares the lists); a wide screen has a sidebar picker and a card row narrower than half the screen, so the shared journeys read the tab, the card page and the window's orientation through `tabRes`, `isWide` and `shownPage` rather than the phone's strip; `scene-tier` runs on all five and `fold-control` on the foldable only, and neither runs on `compact`.
+The tablet runs the parts whose iPhone parts also run on an iPad, except the ones `TABLET_WAITING` in `scripts/android-test-plan.ts` names with what stops each (`tests/android-devices.test.ts` compares the lists).
+A wide screen has a sidebar picker and a card row narrower than half the screen, so the shared journeys read the tab, the window's orientation and the card page the stage shows through `tabRes`, `isWide` and `shownOf`, the widest card page on screen, rather than the phone's strip or a share of the screen's width.
+A tablet's natural pose is wide and on its side it is compact, so a part that checks both layouts, such as `talk-tasks`, turns it.
+`scene-tier` runs on all five and `fold-control` on the foldable only, and neither runs on `compact`.
 A shape's parts go to jobs of their own, since a job boots one emulator, and `scripts/android-part-times.json` records each part's time per shape, falling back to the `compact` time for a part not yet recorded on a shape.
 The journeys job's name does not change; the shape is in the matrix and the job summary.
 
