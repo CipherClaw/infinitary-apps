@@ -6414,7 +6414,16 @@
     <string name="settingsPanelsWaitsForRule">Erscheint, sobald eine Regel gespeichert ist</string>
     <string name="settingsPersonalResourcesPolicyRefused">Die Richtlinie deiner Organisation schaltet globale Anweisungen und Skills auf diesem Computer aus, deshalb bleiben sie aus.</string>
     <string name="settingsPhoneAccountsThere">Anmeldungen bleiben auf %1$s. Dort kannst du ein Konto hinzufügen, pausieren oder entfernen.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="one">%1$s aktiv</item>
+        <item quantity="other">%1$s aktiv</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Nachrichten, die dein erster Offizier nach Zeitplan bekommt.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="one">%1$s · %2$s pausiert</item>
+        <item quantity="other">%1$s · %2$s pausiert</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · nicht lesbar</string>
     <string name="settingsPhoneAutomationsThere">Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → Automatisierung auf %1$s.</string>
     <string name="settingsPhoneByFirstMate">Von deinem ersten Offizier eingerichtet</string>
     <string name="settingsPhoneLastRan">Zuletzt gelaufen</string>
@@ -6428,6 +6437,14 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Projekte auf %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Anleitungen, denen dein erster Offizier und deine Crew folgen. Schalte eine aus, um ohne sie zu arbeiten.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="one">%2$s · %1$s aus</item>
+        <item quantity="other">%2$s · %1$s aus</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="one">%1$s an</item>
+        <item quantity="other">%1$s an</item>
+    </plurals>
     <string name="settingsPhoneSave">Speichern</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Anmelden</string>

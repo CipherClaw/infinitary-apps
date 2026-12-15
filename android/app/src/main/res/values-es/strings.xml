@@ -6626,7 +6626,18 @@
     <string name="settingsPanelsWaitsForRule">Aparece cuando se guarda una regla</string>
     <string name="settingsPersonalResourcesPolicyRefused">La política de tu organización desactiva las instrucciones y habilidades globales en esta computadora, así que siguen desactivadas.</string>
     <string name="settingsPhoneAccountsThere">Los inicios de sesión se quedan en %1$s. Agrega, pausa o quita una cuenta allí.</string>
+    <plurals name="settingsPhoneAutomationActive">
+        <item quantity="one">activas: %1$s</item>
+        <item quantity="many">activas: %1$s</item>
+        <item quantity="other">activas: %1$s</item>
+    </plurals>
     <string name="settingsPhoneAutomationLead">Indicaciones que tu primer oficial recibe según una programación.</string>
+    <plurals name="settingsPhoneAutomationPaused">
+        <item quantity="one">%1$s · en pausa: %2$s</item>
+        <item quantity="many">%1$s · en pausa: %2$s</item>
+        <item quantity="other">%1$s · en pausa: %2$s</item>
+    </plurals>
+    <string name="settingsPhoneAutomationUnreadable">%1$s · no se puede leer</string>
     <string name="settingsPhoneAutomationsThere">Para crear, cambiar o eliminar una automatización, abre Configuración → Automatización en %1$s.</string>
     <string name="settingsPhoneByFirstMate">La configuró tu primer oficial</string>
     <string name="settingsPhoneLastRan">Última ejecución</string>
@@ -6641,6 +6652,16 @@
     </plurals>
     <string name="settingsPhoneProjectsThere">Para agregar o quitar un proyecto, o cambiar su carpeta, abre Configuración → Proyectos en %1$s.</string>
     <string name="settingsPhoneRunbooksLead">Guía que siguen tu primer oficial y tu tripulación. Desactiva un manual para trabajar sin él.</string>
+    <plurals name="settingsPhoneRunbooksOff">
+        <item quantity="one">%2$s · desactivados: %1$s</item>
+        <item quantity="many">%2$s · desactivados: %1$s</item>
+        <item quantity="other">%2$s · desactivados: %1$s</item>
+    </plurals>
+    <plurals name="settingsPhoneRunbooksOn">
+        <item quantity="one">activados: %1$s</item>
+        <item quantity="many">activados: %1$s</item>
+        <item quantity="other">activados: %1$s</item>
+    </plurals>
     <string name="settingsPhoneSave">Guardar</string>
     <string name="settingsPhoneSignIn">%1$s %2$s.</string>
     <string name="settingsPhoneSignInAction">Inicia sesión</string>

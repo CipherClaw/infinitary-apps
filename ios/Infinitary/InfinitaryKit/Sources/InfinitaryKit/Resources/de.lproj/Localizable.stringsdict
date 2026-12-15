@@ -3395,6 +3395,38 @@
       <string>Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$@ über diese Anmeldungen.</string>
     </dict>
   </dict>
+  <key>settingsPhoneAutomationActive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld aktiv</string>
+      <key>other</key>
+      <string>%1$ld aktiv</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneAutomationPaused</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@ · %2$ld pausiert</string>
+      <key>other</key>
+      <string>%1$@ · %2$ld pausiert</string>
+    </dict>
+  </dict>
   <key>settingsPhonePauseAllAsk</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3409,6 +3441,38 @@
       <string>Die %1$ld laufende Automatisierung pausieren?</string>
       <key>other</key>
       <string>Alle %1$ld laufenden Automatisierungen pausieren?</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOff</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · %1$ld aus</string>
+      <key>other</key>
+      <string>%2$@ · %1$ld aus</string>
+    </dict>
+  </dict>
+  <key>settingsPhoneRunbooksOn</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld an</string>
+      <key>other</key>
+      <string>%1$ld an</string>
     </dict>
   </dict>
   <key>settingsProjectsBatchGapHours</key>

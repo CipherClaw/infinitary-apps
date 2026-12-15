@@ -1369,7 +1369,18 @@
   "settingsPanelsWaitsForRule": "Erscheint, sobald eine Regel gespeichert ist",
   "settingsPersonalResourcesPolicyRefused": "Die Richtlinie deiner Organisation schaltet globale Anweisungen und Skills auf diesem Computer aus, deshalb bleiben sie aus.",
   "settingsPhoneAccountsThere": "Anmeldungen bleiben auf {home}. Dort kannst du ein Konto hinzufügen, pausieren oder entfernen.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "one": "{count} aktiv",
+    "other": "{count} aktiv"
+  },
   "settingsPhoneAutomationLead": "Nachrichten, die dein erster Offizier nach Zeitplan bekommt.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "one": "{active} · {count} pausiert",
+    "other": "{active} · {count} pausiert"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · nicht lesbar",
   "settingsPhoneAutomationsThere": "Um eine Automatisierung zu erstellen, zu ändern oder zu löschen, öffne Einstellungen → Automatisierung auf {home}.",
   "settingsPhoneByFirstMate": "Von deinem ersten Offizier eingerichtet",
   "settingsPhoneLastRan": "Zuletzt gelaufen",
@@ -1384,6 +1395,16 @@
   },
   "settingsPhoneProjectsThere": "Um ein Projekt hinzuzufügen oder zu entfernen oder seinen Ordner zu ändern, öffne Einstellungen → Projekte auf {home}.",
   "settingsPhoneRunbooksLead": "Anleitungen, denen dein erster Offizier und deine Crew folgen. Schalte eine aus, um ohne sie zu arbeiten.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "one": "{on} · {count} aus",
+    "other": "{on} · {count} aus"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "one": "{count} an",
+    "other": "{count} an"
+  },
   "settingsPhoneSave": "Speichern",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Anmelden",

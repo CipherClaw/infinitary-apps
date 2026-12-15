@@ -1369,7 +1369,18 @@
   "settingsPanelsWaitsForRule": "Shows when a rule is saved",
   "settingsPersonalResourcesPolicyRefused": "Your organization's policy turns off global instructions and skills on this computer, so they stay off.",
   "settingsPhoneAccountsThere": "Sign-ins stay on {home}. Add, pause or remove an account there.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "one": "{count} active",
+    "other": "{count} active"
+  },
   "settingsPhoneAutomationLead": "Prompts your first mate gets on a schedule.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "one": "{active} · {count} paused",
+    "other": "{active} · {count} paused"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · cannot be read",
   "settingsPhoneAutomationsThere": "To make, change or delete an automation, open Settings → Automation on {home}.",
   "settingsPhoneByFirstMate": "Set up by your first mate",
   "settingsPhoneLastRan": "Last ran",
@@ -1384,6 +1395,16 @@
   },
   "settingsPhoneProjectsThere": "To add or remove a project, or change its folder, open Settings → Projects on {home}.",
   "settingsPhoneRunbooksLead": "Guidance your first mate and crew follow. Turn one off to work without it.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "one": "{on} · {count} off",
+    "other": "{on} · {count} off"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "one": "{count} on",
+    "other": "{count} on"
+  },
   "settingsPhoneSave": "Save",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Sign in",

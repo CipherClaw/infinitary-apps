@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "La política de tu organización desactiva las instrucciones y habilidades globales en esta computadora, así que siguen desactivadas.";
 "settingsPhoneAccountsThere" = "Los inicios de sesión se quedan en %1$@. Agrega, pausa o quita una cuenta allí.";
 "settingsPhoneAutomationLead" = "Indicaciones que tu primer oficial recibe según una programación.";
+"settingsPhoneAutomationUnreadable" = "%1$@ · no se puede leer";
 "settingsPhoneAutomationsThere" = "Para crear, cambiar o eliminar una automatización, abre Configuración → Automatización en %1$@.";
 "settingsPhoneByFirstMate" = "La configuró tu primer oficial";
 "settingsPhoneLastRan" = "Última ejecución";

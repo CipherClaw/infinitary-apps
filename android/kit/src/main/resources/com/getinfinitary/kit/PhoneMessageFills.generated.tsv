@@ -5774,7 +5774,10 @@ settingsPanelsWaitsForKnowledge
 settingsPanelsWaitsForRule		
 settingsPersonalResourcesPolicyRefused		
 settingsPhoneAccountsThere	home	
+settingsPhoneAutomationActive	count	count
 settingsPhoneAutomationLead		
+settingsPhoneAutomationPaused	active,count	count
+settingsPhoneAutomationUnreadable	summary	
 settingsPhoneAutomationsThere	home	
 settingsPhoneByFirstMate		
 settingsPhoneLastRan		
@@ -5785,6 +5788,8 @@ settingsPhoneNoProjects	home
 settingsPhonePauseAllAsk	count	count
 settingsPhoneProjectsThere	home	
 settingsPhoneRunbooksLead		
+settingsPhoneRunbooksOff	count,on	count
+settingsPhoneRunbooksOn	count	count
 settingsPhoneSave		
 settingsPhoneSignIn	action,where	
 settingsPhoneSignInAction		

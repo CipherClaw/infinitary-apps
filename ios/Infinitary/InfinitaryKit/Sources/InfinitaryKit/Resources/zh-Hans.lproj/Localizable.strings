@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "你的组织的策略在这台电脑上关闭了全局说明和技能，所以它们保持关闭。";
 "settingsPhoneAccountsThere" = "登录保留在 %1$@ 上。请在那里添加、暂停或移除账户。";
 "settingsPhoneAutomationLead" = "按计划发给你的大副的提示。";
+"settingsPhoneAutomationUnreadable" = "%1$@ · 无法读取";
 "settingsPhoneAutomationsThere" = "要创建、更改或删除自动化，请在 %1$@ 上打开“设置” → “自动化”。";
 "settingsPhoneByFirstMate" = "由你的大副设置";
 "settingsPhoneLastRan" = "上次运行";

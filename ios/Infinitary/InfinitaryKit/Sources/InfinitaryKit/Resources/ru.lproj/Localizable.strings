@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "Политика вашей организации отключает глобальные инструкции и навыки на этом компьютере, поэтому они остаются отключёнными.";
 "settingsPhoneAccountsThere" = "Входы хранятся на компьютере %1$@. Добавить аккаунт, поставить его на паузу или удалить можно там.";
 "settingsPhoneAutomationLead" = "Сообщения, которые ваш старпом получает по расписанию.";
+"settingsPhoneAutomationUnreadable" = "%1$@ · не удаётся прочитать";
 "settingsPhoneAutomationsThere" = "Чтобы создать, изменить или удалить автоматизацию, откройте «Настройки → Автоматизация» на компьютере %1$@.";
 "settingsPhoneByFirstMate" = "Настроил ваш старпом";
 "settingsPhoneLastRan" = "Последний запуск";

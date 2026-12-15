@@ -1347,7 +1347,16 @@
   "settingsPanelsWaitsForRule": "保存规则后显示",
   "settingsPersonalResourcesPolicyRefused": "你的组织的策略在这台电脑上关闭了全局说明和技能，所以它们保持关闭。",
   "settingsPhoneAccountsThere": "登录保留在 {home} 上。请在那里添加、暂停或移除账户。",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "other": "{count} 个启用中"
+  },
   "settingsPhoneAutomationLead": "按计划发给你的大副的提示。",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "other": "{active} · {count} 个已暂停"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · 无法读取",
   "settingsPhoneAutomationsThere": "要创建、更改或删除自动化，请在 {home} 上打开“设置” → “自动化”。",
   "settingsPhoneByFirstMate": "由你的大副设置",
   "settingsPhoneLastRan": "上次运行",
@@ -1361,6 +1370,14 @@
   },
   "settingsPhoneProjectsThere": "要添加或移除项目，或更改它的文件夹，请在 {home} 上打开“设置” → “项目”。",
   "settingsPhoneRunbooksLead": "你的大副和船员们遵循的指南。关闭其中一份，工作时就不再使用它。",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "other": "{on} · {count} 个关闭"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "other": "{count} 个开启"
+  },
   "settingsPhoneSave": "保存",
   "settingsPhoneSignIn": "{where}{action}。",
   "settingsPhoneSignInAction": "登录",

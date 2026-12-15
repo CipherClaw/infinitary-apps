@@ -5564,6 +5564,7 @@
 "settingsPersonalResourcesPolicyRefused" = "조직의 정책이 이 컴퓨터에서 전역 지침과 스킬을 꺼서, 꺼진 채로 있어요.";
 "settingsPhoneAccountsThere" = "로그인은 %1$@에 보관돼요. 계정 추가, 일시 정지, 제거는 그곳에서 하세요.";
 "settingsPhoneAutomationLead" = "일정에 따라 일등항해사가 받는 메시지예요.";
+"settingsPhoneAutomationUnreadable" = "%1$@ · 읽을 수 없음";
 "settingsPhoneAutomationsThere" = "자동화를 만들거나 바꾸거나 삭제하려면 %1$@에서 설정 → 자동화를 여세요.";
 "settingsPhoneByFirstMate" = "일등항해사가 설정함";
 "settingsPhoneLastRan" = "마지막 실행";

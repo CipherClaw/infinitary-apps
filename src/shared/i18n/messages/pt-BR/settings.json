@@ -1391,7 +1391,20 @@
   "settingsPanelsWaitsForRule": "Aparece quando uma regra é salva",
   "settingsPersonalResourcesPolicyRefused": "A política da sua organização desativa as instruções e habilidades globais neste computador, então elas continuam desativadas.",
   "settingsPhoneAccountsThere": "Os logins ficam em {home}. Adicione, pause ou remova uma conta lá.",
+  "settingsPhoneAutomationActive": {
+    "plural": "count",
+    "one": "{count} ativa",
+    "many": "{count} ativas",
+    "other": "{count} ativas"
+  },
   "settingsPhoneAutomationLead": "Pedidos que seu imediato recebe em horários agendados.",
+  "settingsPhoneAutomationPaused": {
+    "plural": "count",
+    "one": "{active} · {count} pausada",
+    "many": "{active} · {count} pausadas",
+    "other": "{active} · {count} pausadas"
+  },
+  "settingsPhoneAutomationUnreadable": "{summary} · não pode ser lida",
   "settingsPhoneAutomationsThere": "Para criar, alterar ou apagar uma automação, abra Ajustes → Automação em {home}.",
   "settingsPhoneByFirstMate": "Configurada pelo seu imediato",
   "settingsPhoneLastRan": "Última execução",
@@ -1407,6 +1420,18 @@
   },
   "settingsPhoneProjectsThere": "Para adicionar ou remover um projeto, ou mudar a pasta dele, abra Ajustes → Projetos em {home}.",
   "settingsPhoneRunbooksLead": "Orientações que seu imediato e a tripulação seguem. Desative uma para trabalhar sem ela.",
+  "settingsPhoneRunbooksOff": {
+    "plural": "count",
+    "one": "{on} · {count} desativado",
+    "many": "{on} · {count} desativados",
+    "other": "{on} · {count} desativados"
+  },
+  "settingsPhoneRunbooksOn": {
+    "plural": "count",
+    "one": "{count} ativado",
+    "many": "{count} ativados",
+    "other": "{count} ativados"
+  },
   "settingsPhoneSave": "Salvar",
   "settingsPhoneSignIn": "{action} {where}.",
   "settingsPhoneSignInAction": "Faça login",

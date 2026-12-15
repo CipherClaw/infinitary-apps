@@ -10369,6 +10369,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sign-ins stay on ${home}. Add, pause or remove an account there.`;
   }
+  function settingsPhoneAutomationActive(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `نشطة: ${count}`;
+          case "one":
+            return `نشطة: ${count}`;
+          case "two":
+            return `نشطة: ${count}`;
+          case "few":
+            return `نشطة: ${count}`;
+          case "many":
+            return `نشطة: ${count}`;
+          default:
+            return `نشطة: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} aktiv`;
+          default:
+            return `${count} aktiv`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `activas: ${count}`;
+          case "many":
+            return `activas: ${count}`;
+          default:
+            return `activas: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} active`;
+          case "many":
+            return `${count} actives`;
+          default:
+            return `${count} actives`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}件が有効`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}개 실행 중`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} ativa`;
+          case "many":
+            return `${count} ativas`;
+          default:
+            return `${count} ativas`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} активная`;
+          case "few":
+            return `${count} активные`;
+          case "many":
+            return `${count} активных`;
+          default:
+            return `${count} активные`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} đang hoạt động`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个启用中`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個啟用中`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} áçţîṽé ~~~]`;
+          default:
+            return `[${count} áçţîṽé ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ active‬`;
+          default:
+            return `${count}‮ active‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} active`;
+      default:
+        return `${count} active`;
+    }
+  }
   function settingsPhoneAutomationLead() {
     switch (currentLanguage()) {
       case "ar":
@@ -10399,6 +10509,149 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Prompts your first mate gets on a schedule.‬`;
     }
     return `Prompts your first mate gets on a schedule.`;
+  }
+  function settingsPhoneAutomationPaused(input) {
+    const active = input.active;
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+          case "one":
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+          case "two":
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+          case "few":
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+          case "many":
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+          default:
+            return `${active} · موقوفة مؤقتًا: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${active} · ${count} pausiert`;
+          default:
+            return `${active} · ${count} pausiert`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${active} · en pausa: ${count}`;
+          case "many":
+            return `${active} · en pausa: ${count}`;
+          default:
+            return `${active} · en pausa: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${active} · ${count} en pause`;
+          case "many":
+            return `${active} · ${count} en pause`;
+          default:
+            return `${active} · ${count} en pause`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${active} · ${count}件が一時停止中`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${active} · ${count}개 일시 정지됨`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${active} · ${count} pausada`;
+          case "many":
+            return `${active} · ${count} pausadas`;
+          default:
+            return `${active} · ${count} pausadas`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${active} · ${count} на паузе`;
+          case "few":
+            return `${active} · ${count} на паузе`;
+          case "many":
+            return `${active} · ${count} на паузе`;
+          default:
+            return `${active} · ${count} на паузе`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${active} · ${count} đang tạm dừng`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${active} · ${count} 个已暂停`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${active} · ${count} 個已暫停`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${active} · ${count} þáûšéð ~~~~]`;
+          default:
+            return `[${active} · ${count} þáûšéð ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${active}‮ · ‬${count}‮ paused‬`;
+          default:
+            return `${active}‮ · ‬${count}‮ paused‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${active} · ${count} paused`;
+      default:
+        return `${active} · ${count} paused`;
+    }
+  }
+  function settingsPhoneAutomationUnreadable(input) {
+    const summary = input.summary;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${summary} · تتعذّر قراءتها`;
+      case "de":
+        return `${summary} · nicht lesbar`;
+      case "es":
+        return `${summary} · no se puede leer`;
+      case "fr":
+        return `${summary} · illisible`;
+      case "ja":
+        return `${summary} · 読み取れません`;
+      case "ko":
+        return `${summary} · 읽을 수 없음`;
+      case "pt-BR":
+        return `${summary} · não pode ser lida`;
+      case "ru":
+        return `${summary} · не удаётся прочитать`;
+      case "vi":
+        return `${summary} · không thể đọc`;
+      case "zh-Hans":
+        return `${summary} · 无法读取`;
+      case "zh-Hant":
+        return `${summary} · 無法讀取`;
+      case "en-XA":
+        return `[${summary} · çáññöţ ƀé ŕéáð ~~~~~~]`;
+      case "ar-XB":
+        return `${summary}‮ · cannot be read‬`;
+    }
+    return `${summary} · cannot be read`;
   }
   function settingsPhoneAutomationsThere(input) {
     const home = input.home;
@@ -10792,6 +11045,227 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Guidance your first mate and crew follow. Turn one off to work without it.‬`;
     }
     return `Guidance your first mate and crew follow. Turn one off to work without it.`;
+  }
+  function settingsPhoneRunbooksOff(input) {
+    const count = formatNumber(input.count);
+    const on = input.on;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `${on} · معطّلة: ${count}`;
+          case "one":
+            return `${on} · معطّلة: ${count}`;
+          case "two":
+            return `${on} · معطّلة: ${count}`;
+          case "few":
+            return `${on} · معطّلة: ${count}`;
+          case "many":
+            return `${on} · معطّلة: ${count}`;
+          default:
+            return `${on} · معطّلة: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${on} · ${count} aus`;
+          default:
+            return `${on} · ${count} aus`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${on} · desactivados: ${count}`;
+          case "many":
+            return `${on} · desactivados: ${count}`;
+          default:
+            return `${on} · desactivados: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${on} · ${count} désactivée`;
+          case "many":
+            return `${on} · ${count} désactivées`;
+          default:
+            return `${on} · ${count} désactivées`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${on} · ${count}件がオフ`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${on} · ${count}개 꺼짐`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${on} · ${count} desativado`;
+          case "many":
+            return `${on} · ${count} desativados`;
+          default:
+            return `${on} · ${count} desativados`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${on} · выключено: ${count}`;
+          case "few":
+            return `${on} · выключено: ${count}`;
+          case "many":
+            return `${on} · выключено: ${count}`;
+          default:
+            return `${on} · выключено: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${on} · ${count} đang tắt`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${on} · ${count} 个关闭`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${on} · ${count} 個關閉`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${on} · ${count} öƒƒ ~~~]`;
+          default:
+            return `[${on} · ${count} öƒƒ ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${on}‮ · ‬${count}‮ off‬`;
+          default:
+            return `${on}‮ · ‬${count}‮ off‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${on} · ${count} off`;
+      default:
+        return `${on} · ${count} off`;
+    }
+  }
+  function settingsPhoneRunbooksOn(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `مفعّلة: ${count}`;
+          case "one":
+            return `مفعّلة: ${count}`;
+          case "two":
+            return `مفعّلة: ${count}`;
+          case "few":
+            return `مفعّلة: ${count}`;
+          case "many":
+            return `مفعّلة: ${count}`;
+          default:
+            return `مفعّلة: ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} an`;
+          default:
+            return `${count} an`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `activados: ${count}`;
+          case "many":
+            return `activados: ${count}`;
+          default:
+            return `activados: ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} activée`;
+          case "many":
+            return `${count} activées`;
+          default:
+            return `${count} activées`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}件がオン`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}개 켜짐`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `${count} ativado`;
+          case "many":
+            return `${count} ativados`;
+          default:
+            return `${count} ativados`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `включено: ${count}`;
+          case "few":
+            return `включено: ${count}`;
+          case "many":
+            return `включено: ${count}`;
+          default:
+            return `включено: ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} đang bật`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 个开启`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count} 個開啟`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[${count} öñ ~]`;
+          default:
+            return `[${count} öñ ~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `${count}‮ on‬`;
+          default:
+            return `${count}‮ on‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `${count} on`;
+      default:
+        return `${count} on`;
+    }
   }
   function settingsPhoneSave() {
     switch (currentLanguage()) {
@@ -19145,15 +19619,12 @@ ${events}` : prompt;
     }
     return automationStateWords(rule);
   }
-  const AUTOMATION_UNREADABLE_SUMMARY = "cannot be read";
   function automationSummary(rules, unreadable = false) {
     const active = rules.filter((rule) => rule.state === "enabled").length;
     const paused = rules.filter((rule) => rule.state === "paused").length;
-    return [
-      `${active} active`,
-      ...paused > 0 ? [`${paused} paused`] : [],
-      ...unreadable ? [AUTOMATION_UNREADABLE_SUMMARY] : []
-    ];
+    const activeWords = settingsPhoneAutomationActive({ count: active });
+    const counts = paused > 0 ? settingsPhoneAutomationPaused({ active: activeWords, count: paused }) : activeWords;
+    return unreadable ? settingsPhoneAutomationUnreadable({ summary: counts }) : counts;
   }
   const COST_LIMIT_DEFAULT_USD = 50;
   const costLimitSchema = union([
@@ -24145,7 +24616,8 @@ ${events}` : prompt;
     const usable = books.filter((book) => !book.error);
     const on = usable.filter((book) => book.enabled).length;
     const off = usable.length - on;
-    return off > 0 ? `${on} on · ${off} off` : `${on} on`;
+    const onWords = settingsPhoneRunbooksOn({ count: on });
+    return off > 0 ? settingsPhoneRunbooksOff({ on: onWords, count: off }) : onWords;
   }
   const REFERENCED_FILE_MAX_BYTES = 1024 * 1024 * 1024;
   const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
@@ -26860,7 +27332,7 @@ ${events}` : prompt;
     const unreadable = list.state === "unavailable";
     const running = list.rules.filter((rule) => rule.state === "enabled").length;
     return {
-      summary: automationSummary(list.rules, unreadable).join(" · "),
+      summary: automationSummary(list.rules, unreadable),
       lead: settingsPhoneAutomationLead(),
       ...unreadable ? { unreadable: AUTOMATION_UNREADABLE } : {},
       rules: list.rules.map((rule) => {
