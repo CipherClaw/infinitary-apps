@@ -55,6 +55,11 @@ The app is native Kotlin with Jetpack Compose screens and Material 3 components 
 - **Cards and panels.**
   Card and panel bodies run the generated card runtime in a sandboxed Android System WebView, with a page for the card shown and its neighbours, capped by the phone's memory class.
 - **The crew scene** is described below.
+- **The app icon.**
+  `res/mipmap-anydpi/ic_launcher.xml` is an adaptive icon in two vector layers drawn from the design skill's `assets/app-icon.svg`: the navy tile with its glow behind, the rings and dots in front.
+  The front layer is also the one Android tints for themed icons, so every part of it stays opaque.
+  Every Android version the app supports draws adaptive icons in its own shape, so there is no PNG and no separate round icon.
+  After the art changes, edit both layers to match; `AppIconTest` reads the icon the installed app names, as a launcher does, and holds it to the iPhone's.
 - **The device system.**
   The desktop knows an Android phone as its own device system in the connection contract, through a named contract change that keeps older views reading a phone (`docs/contract.md`).
 

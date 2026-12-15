@@ -85,6 +85,10 @@ android {
             it.systemProperty("infinitary.catalog", rootDir.resolve("../src/shared/i18n/messages").absolutePath)
             // The screen tests' stand-in computer holds the iPhone kit's own Home fixture, as the kit's tests do.
             it.systemProperty("infinitary.iosFixtures", rootDir.resolve("../ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures").absolutePath)
+            // The launcher icon's test holds it to the iPhone's, the app icon drawn flat.
+            val appIcon = rootDir.resolve("../ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+            it.inputs.file(appIcon)
+            it.systemProperty("infinitary.appIcon", appIcon.absolutePath)
         }
     }
 }
