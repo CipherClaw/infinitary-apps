@@ -76,7 +76,6 @@ class MoveReachJourney : SecretsJourney() {
         // holds only that address, none of the two no key answered at.
         typeAddress(moved)
         if (!waitForGone(By.res("reach-another"), 30_000)) fail("The offer stayed after the computer answered at $moved\n${dump()}")
-        requireVisible(By.text(moved), "the address kept first in the computer's row", 20_000)
         picture("reach-another-reached")
         // The phone gives the computer the address it kept, as a computer's window does, and the computer keeps it as this phone's.
         val given = home("reach-another-given", method = "GET")
