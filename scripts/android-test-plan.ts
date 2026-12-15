@@ -125,7 +125,7 @@ export const ANDROID_PARTS = [
   { name: "talk-drafts", test: "com.getinfinitary.app.journeys.TalkDraftsJourney", iphone: "talk-drafts" },
   { name: "scene-drift", test: "com.getinfinitary.app.journeys.SceneDriftJourney", iphone: "scene-drift" },
   { name: "languages", test: "com.getinfinitary.app.journeys.LanguagesJourney", iphone: "languages", owns: [TALK_JOURNEY] },
-  { name: "rest", test: "com.getinfinitary.app.journeys.CharacterAndPastChoicesJourney", iphone: "rest", owns: [TALK_JOURNEY] },
+  { name: "rest", test: "com.getinfinitary.app.journeys.CharacterAndPastChoicesJourney", iphone: "rest", owns: [TALK_JOURNEY], devices: ["tablet"], why: "the tablet's own photo picker, and the crew scene, its crewmates and Appearance drawn beside the wide layout's sidebar" },
   // The session and its socket on real slow links, outages and silences: minutes of waiting, so a part of its own.
   { name: "weak-link", test: "com.getinfinitary.kit.PhoneWeakLinkTest", iphone: "weak-link", kit: true },
   // Google in Settings (docs/android.md, "Google in Settings"): the sign-in's setup, notice, caught and pasted returns,
