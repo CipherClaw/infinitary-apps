@@ -218,6 +218,8 @@ export function automationSummary(
   const paused = rules.filter((rule) => rule.state === "paused").length;
   const activeWords = m.settingsPhoneAutomationActive({ count: active });
   const counts =
-    paused > 0 ? m.settingsPhoneAutomationPaused({ active: activeWords, count: paused }) : activeWords;
+    paused > 0
+      ? m.settingsPhoneAutomationPaused({ active: activeWords, count: paused })
+      : activeWords;
   return unreadable ? m.settingsPhoneAutomationUnreadable({ summary: counts }) : counts;
 }
