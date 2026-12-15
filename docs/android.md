@@ -548,18 +548,18 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `task-updates-short` | `testTaskListShortListKeepsPosition` | `TaskListShortListKeepsPositionJourney` |
 | `task-updates-finish-short` | `testTaskListFamilyFinishesToFit` | `TaskListFamilyFinishesToFitJourney` |
 | `talk-drafts` | `testDraftsAcrossHomes` | `TalkDraftsJourney` |
-| `cards-merge` | `testMergeCard` | Phase 1, pending INF-11812 |
+| `cards-merge` | `testMergeCard` | `CardsMergeJourney` |
 | `cards-files` | `testCardFiles` | `CardsFilesJourney` |
 | `task-files` | `testTaskFiles` | `TaskFilesJourney` |
 | `cards-form` | `testCardForm` | `CardsFormJourney` |
 | `cards-media` | `testCardMediaAndBody` | `CardsMediaJourney` |
 | `address` | `testJoinByAddress` | `AddressJourney` |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | `PickJourney` |
-| `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1, pending INF-11812 |
+| `cards-revise` | `testRevisionKeepsTheThreadShowing` | `CardsReviseJourney` |
 | `cards-top-bar` | `testCardTopBar` | `CardsTopBarJourney` |
 | `cards-revised-scroll` | `testRevisedCardScrollsToItsChoices` | `CardsRevisedScrollJourney` |
 | `project-filter` | `testProjectFilter` | `ProjectFilterJourney` |
-| `project-filter-cards` | `testProjectFilterCards` | Phase 1, pending INF-11856 |
+| `project-filter-cards` | `testProjectFilterCards` | `ProjectFilterCardsJourney` |
 | `tasks-rest` | `testTasksRestAtWorkingsEnd` | `TasksRestJourney` |
 | `scene-drift` | `testFirstMateStaysWhereDraggedAfterCards` | `SceneDriftJourney` |
 | `cards-new` | `testNewCardsWalk` | `CardsNewJourney` |
@@ -571,12 +571,12 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
 | `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
 | `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |
-| `cards-drafts` | `testCardDrafts` | Phase 1, pending INF-11845 |
+| `cards-drafts` | `testCardDrafts` | `CardsDraftsJourney` |
 | `cards-run` | `testRunCard` | `CardsRunJourney` |
 | `cards-reads` | `testCardLiveReads` | `CardsReadsJourney` |
 | `keyboard-pinned` | `testKeyboardOverPinnedCard` | `KeyboardPinnedJourney` |
 | `keyboard-scrolling` | `testKeyboardOverScrollingCard` | `KeyboardScrollingJourney` |
-| `keyboard-ways-out` | `testKeyboardWaysOut` | Phase 1, pending INF-11812 |
+| `keyboard-ways-out` | `testKeyboardWaysOut` | `KeyboardWaysOutJourney` |
 | `body-field` | `testCardBodyFieldKeyboard` | `BodyFieldJourney` |
 | `card-questions` | `testCardQuestionSteps` | `CardQuestionsJourney` |
 | `google` | `testGoogleSignInAndOut` | `GoogleJourney` |
@@ -594,8 +594,12 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `sent-rows` | `testSentPicturesAndFiles` | `SentRowsJourney` |
 | `tailscale` | `testTailscaleInApp` | `TailscaleJourney` |
 | `talk-tasks` | `testTasksAndSteer` | `TalkTasksJourney` |
-| `cards-carried` | `testCardChoiceCarries` | Phase 1, pending INF-11845 |
-| `talk-compose` | `testComposeAndSend` | Phase 1, pending INF-11857 |
+| `cards-carried` | `testCardChoiceCarries` | `CardsCarriedJourney` |
+| `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
 | `rest` | `testCharacterAndPastChoices` | Phase 1 |
+
+`KeyboardWaysOutJourney` is back without two of its iPhone part's steps: a pull down from the thread's head and a tap on that head, which close the keyboard, owned by INF-13588.
+`CardsCarriedJourney` is back without its iPhone part's past card naming the note and showing the photo that went with the choice, owned by INF-13589.
+`TalkComposeJourney` is back without two of its iPhone part's steps: a Conversation tile opening an answered card, owned by INF-13581, and the words of a line typed under a card on the strip, owned by INF-13580.
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests in Phase 3, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone.
