@@ -1481,8 +1481,7 @@ class PhoneSession(
         val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
         val news = live.filter { !it.minimized && primed && (notified[it.id] == null || (notified[it.id] == true && it.awaiting == null)) }
         val newest = news.lastOrNull()
-        // A card that waited on its author after the captain's reply returns as a reply: one the stage kept while it
-        // waited, or one that left the stage and was awaiting the answer.
+        // A card back from waiting on its author after the captain's reply, kept on the stage or awaited off it, is a reply.
         val reply = newest != null && (notified[newest.id] == true || newest.id in awaited)
         notified = live.associate { it.id to (it.awaiting != null) }
         awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
@@ -1666,13 +1665,6 @@ class PhoneSession(
      * the record already draws, still stands. Only a computer that lists `crewmate-transcript-held` is told its
      * revision, since an older one refuses a second argument.
      */
-    /** A tool call's whole result, which the Crewmate tab opens from its line; null when the computer holds none. */
-    suspend fun readResult(taskId: String, ref: String): PhoneResultText? {
-        val value = read(PhoneRequest.`result`.raw, listOf(JsonPrimitive(taskId), JsonPrimitive(ref)))
-        if (value is JsonNull) return null
-        return try { PhoneResultText.read(value) } catch (_: Exception) { throw PhoneError.InvalidReply }
-    }
-
     suspend fun readCrew(id: String, holding: PhoneCrew? = null): PhoneCrew? {
         val held = holding?.takeIf { it.taskId == id }
         val revision = held?.revision
@@ -1749,9 +1741,8 @@ class PhoneSession(
             PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
             PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
-            // A transcript read that names the revision it holds is answered with only the lines after it.
-            PhoneContract.crewmateTranscriptTails,
             PhoneContract.secretsAsk, PhoneContract.secretsBring,
+            PhoneContract.crewmateTranscriptTails, // A read naming the revision it holds gets only the lines after it.
             // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
             // leaves out for a phone that does not list it.
             PhoneContract.choiceAttachments,
@@ -1770,14 +1761,6 @@ class PhoneSession(
          * Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
          * sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
          */
-        /**
-         * What Settings' This phone says the phone may do on the computer, as the iPhone's Devices page words it: from
-         * `changesOff` while `reach` is In reach, which then names the side to update, and all of it otherwise.
-         */
-        fun capability(reach: PhoneReach, changesOff: String?): String =
-            changesOff?.takeIf { reach == PhoneReach.InReach }?.let { PhoneMessages.`phoneSettingsCapabilityRead`(`update` = it) }
-                ?: PhoneMessages.`phoneSettingsCapabilityFull`()
-
         internal fun homeUpdateAsk(channel: String, args: List<JsonElement>): Boolean =
             args.isEmpty() && (channel == PhoneRequest.`homeUpdateInstall`.raw || channel == PhoneRequest.`homeUpdateLater`.raw)
 

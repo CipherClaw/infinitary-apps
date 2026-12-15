@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneContract
+import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.PhoneLook as LookChoice
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneGoogle

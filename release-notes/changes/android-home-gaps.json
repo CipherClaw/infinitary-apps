@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "android-home-gaps",
-      "reason": "On Android, the phone follows its first mate to the computer it moved to, Home greets a new computer with its starters, a card's author answering a reply raises a Reply notice, Settings' Devices says what this phone may do, and a task's record adds its plan count, Show earlier, ages, card states, folded activity and tool results, as the iPhone's do; no Android build is released to anyone until the Play setup's first upload, so nobody using Infinitary can see it yet."
+      "reason": "On Android, the phone follows a moved first mate, Home greets a new computer, replies raise a Reply notice, Settings says what this phone may do, and a task's record gains the iPhone's plan, card, activity and tool result details; no Android build reaches anyone until the Play setup's first upload, so nobody sees it yet."
     }
   ]
 }
