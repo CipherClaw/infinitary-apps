@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "404d3a06cbbda400"
+    "090029b6884db330"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -313,6 +313,8 @@ Thẻ của một bước chỉ đến khi thủy thủ đoàn đã làm xong c�
 Một bước cũng có thể chờ một bản phát hành: thẻ của nó quay lại ngay khi một tag của dự án chứa công việc đó, và nêu tên tag.
 Một kế hoạch có thể ghi điều này ngay trên thẻ của nó, cho một bước hoặc một phần chỉ nên bắt đầu khi một bản phát hành chứa công việc nó cần, và biểu đồ nêu sự chờ đó trong hàng của nó.
 
+Thủy thủ đoàn chỉ liệt kê những gì họ không tự làm được.
+Việc họ làm được, như thiết lập gì đó trên một trang web sau khi bạn đăng nhập ở đó, bắt đầu thành một tác vụ sau khi gộp, còn bước mà một tác vụ khác đã làm thì để cho tác vụ đó.
 Lời đề xuất và thẻ riêng của bước giải thích vì sao thủy thủ đoàn không thể làm bước đó thay bạn.
 Sau khi bạn gộp thay đổi hoặc phê duyệt kế hoạch, mỗi việc như vậy trở lại thành một thẻ riêng.
 Hãy làm theo những gì thẻ nói, rồi nhấn nút của thẻ để xác nhận.

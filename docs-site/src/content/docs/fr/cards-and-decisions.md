@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "404d3a06cbbda400"
+    "090029b6884db330"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartes et décisions
@@ -313,6 +313,8 @@ La carte d’une étape n’arrive qu’une fois que l’équipage a fini le tra
 Une étape peut aussi attendre une version publiée : sa carte revient dès qu’un des tags de votre projet contient ce travail, et nomme le tag.
 Un plan peut l’indiquer sur sa carte, pour une étape ou pour une partie qui ne doit démarrer qu’une fois qu’une version publiée contient le travail dont elle a besoin, et le diagramme nomme cette attente dans sa ligne.
 
+L’équipage ne liste que ce qu’il ne peut pas faire lui-même.
+Le travail qu’il peut faire, comme configurer quelque chose sur un site web une fois que vous vous y êtes connecté, démarre comme une tâche après la fusion, et une étape qu’une autre tâche fait déjà est laissée à cette tâche.
 La carte qui annonce l’étape et la carte de l’étape elle-même expliquent pourquoi l’équipage ne peut pas la faire à votre place.
 Après la fusion du changement ou l’approbation du plan, chacune de ces actions revient sous forme de carte à part.
 Faites ce qu’elle dit, puis appuyez sur son bouton pour confirmer.

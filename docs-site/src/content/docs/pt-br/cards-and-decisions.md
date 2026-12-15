@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "404d3a06cbbda400"
+    "090029b6884db330"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartões e decisões
@@ -313,6 +313,8 @@ O cartão de uma etapa só chega depois que a tripulação termina o trabalho de
 Uma etapa também pode esperar uma versão publicada: o cartão dela volta assim que uma das tags do seu projeto contém esse trabalho, e diz o nome da tag.
 Um plano pode dizer isso no próprio cartão, para uma etapa ou para uma parte que só deve começar quando uma versão publicada contiver o trabalho de que precisa, e o gráfico mostra essa espera na linha dela.
 
+A tripulação lista só o que ela não consegue fazer sozinha.
+O trabalho que ela consegue fazer, como configurar algo em um site depois que você entra nele, começa como uma tarefa após a mesclagem, e uma etapa que outra tarefa já faz fica com essa tarefa.
 O cartão que anuncia a etapa e o cartão da própria etapa explicam por que a tripulação não pode realizá-la por você.
 Depois que você mescla a mudança ou aprova o plano, cada um desses itens volta como um cartão próprio.
 Faça o que ele diz e depois pressione o botão dele para confirmar.
