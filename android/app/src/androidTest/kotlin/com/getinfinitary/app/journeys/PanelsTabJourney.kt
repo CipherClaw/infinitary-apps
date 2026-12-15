@@ -30,8 +30,9 @@ import kotlin.math.abs
  * nothing and its tap queues the task naming the panel; Batches' Pause and Resume change the computer's record.
  *
  * Where Android departs from the iPhone (docs/android.md, "Panels"): Android's Settings has no Automation page, so the
- * panel's Open Automation answers false and nothing opens, where the iPhone opens Settings at Automation; the iPad's
- * sidebar steps have no Android layout to run in; and the typing probe of a panel card's text box stays with the keyboard
+ * panel's Open Automation answers false and nothing opens, where the iPhone opens Settings at Automation; a tablet opens
+ * in the wide layout and stays there, so on it every step reads the sidebar's Panels choice (`tabRes`), where the iPad
+ * turns to its side for two sidebar steps; and the typing probe of a panel card's text box stays with the keyboard
  * parts, which own where a field sits against the keyboard.
  */
 @RunWith(AndroidJUnit4::class)
