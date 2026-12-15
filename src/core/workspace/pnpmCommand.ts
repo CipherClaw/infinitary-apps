@@ -26,4 +26,5 @@ export async function pnpmCommand(
 export type PnpmCommand = readonly [program: string, ...words: string[]];
 
 /** Why an install did not start, when the search path holds no pnpm and no corepack. */
+// i18n-exempt: a failure reason in the tool's own words, in the place pnpm's own error lines fill (installText.ts)
 export const PNPM_NOT_FOUND = "pnpm not found";

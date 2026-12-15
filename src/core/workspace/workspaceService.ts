@@ -41,13 +41,13 @@ import {
   taskRemoteName,
 } from "./git";
 import { countChangeLines, type LineTotals } from "./lineCount";
-import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import {
   headLandedIn,
   landBesideFolder,
   landingBranch,
   requireFolderTakesMerge,
 } from "./localLand";
+import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
