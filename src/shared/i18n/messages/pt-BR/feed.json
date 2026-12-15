@@ -44,6 +44,7 @@
   "feedBatchQueuedHost": "{project}: o host do projeto colocou {label} na fila de mesclagem do branch principal. Ele é mesclado lá assim que as verificações da fila passarem.",
   "feedBatchRetried": "{project}: {label} foi combinado de novo e as verificações rodam outra vez.",
   "feedBatchSentBack": "{project}: “{title}” foi devolvida do lote: {reason}",
+  "feedBatchStoryTooLong": "{project}: {label} está aberto sem a história de {titles}: ela é mais longa do que cabe em uma descrição ou um comentário onde o projeto fica, então o lote não pode levá-la.",
   "feedBatchTrial": "{project}: {label} roda as verificações com a correção declarada antes de a correção ser aprovada. Quando a correção for aprovada nesta versão e estas verificações passarem, o lote é mesclado como está.",
   "feedBatchTrialFailed": "{project}: {label} continua retido porque estas verificações falharam com a correção declarada: {checks}. O tripulante da correção a repara em uma nova versão.",
   "feedBatchTrialFailedUnnamed": "{project}: {label} continua retido porque as verificações falharam com a correção declarada. O tripulante da correção a repara em uma nova versão.",

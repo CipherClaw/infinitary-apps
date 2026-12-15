@@ -112,6 +112,13 @@ export const BATCH_WORDS = {
       label,
       titles: formatList(titles.map((title) => `"${title}"`)),
     }),
+  /** A story longer than the host keeps in one description or comment: the batch cannot carry it at that version. */
+  storyTooLong: (project: string, label: string, titles: readonly string[]): Said =>
+    said("feedBatchStoryTooLong", {
+      project,
+      label,
+      titles: formatList(titles.map((title) => `"${title}"`)),
+    }),
   /** A merged change's landed commit lost people its batch's commit credited. */
   creditMissing: (project: string, title: string, people: readonly string[]): Said =>
     said("feedBatchCreditMissing", { project, title, people: formatList(people) }),

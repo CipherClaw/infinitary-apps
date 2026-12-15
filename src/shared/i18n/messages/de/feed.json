@@ -42,6 +42,7 @@
   "feedBatchQueuedHost": "{project}: Der Host des Projekts hat {label} in die Merge-Warteschlange des Hauptbranchs aufgenommen. Er wird dort zusammengeführt, sobald die Überprüfungen der Warteschlange erfolgreich sind.",
   "feedBatchRetried": "{project}: {label} wurde neu zusammengestellt, und seine Überprüfungen laufen erneut.",
   "feedBatchSentBack": "{project}: „{title}“ wurde aus seinem Bündel zurückgeschickt: {reason}",
+  "feedBatchStoryTooLong": "{project}: {label} ist ohne die Geschichte von {titles} offen: Sie ist länger, als eine Beschreibung oder ein Kommentar dort fasst, wo das Projekt liegt, daher kann das Bündel sie nicht mitnehmen.",
   "feedBatchTrial": "{project}: {label} führt seine Überprüfungen mit der angekündigten Korrektur aus, bevor die Korrektur bestätigt ist. Wird die Korrektur in dieser Version bestätigt und bestehen diese Überprüfungen, wird der Stapel so zusammengeführt, wie er ist.",
   "feedBatchTrialFailed": "{project}: {label} bleibt angehalten, weil diese Überprüfungen mit der angekündigten Korrektur fehlgeschlagen sind: {checks}. Das Crewmitglied der Korrektur repariert sie in einer neuen Version.",
   "feedBatchTrialFailedUnnamed": "{project}: {label} bleibt angehalten, weil seine Überprüfungen mit der angekündigten Korrektur fehlgeschlagen sind. Das Crewmitglied der Korrektur repariert sie in einer neuen Version.",
