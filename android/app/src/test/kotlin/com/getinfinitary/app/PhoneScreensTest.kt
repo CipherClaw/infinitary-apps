@@ -21,6 +21,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
@@ -1216,25 +1217,27 @@ class PhoneScreensTest : PhoneScreenFixture() {
 
     /**
      * INF-13695, as the iPhone returns to it (`PhoneJourney+CardsMerge.swift`): a past card covers the card being read, and
-     * hiding it turns the row back to that card, not to the row's first.
+     * hiding it turns the row back to that card. The card being read slid into the place of the card put aside before it.
      */
     @Test fun hidingAPastCardTurnsBackToTheCardItCovered() {
         val computer = StandInComputer(mapOf(PhoneCardRequest.`past`.raw to closedChart()))
-        // After the buoys card comes an unread merge card, the card the Mac's departure rule brings up when the shown one leaves.
-        val read = MergeCardFixture.card + mapOf("id" to "harbour-read", "currentUpdateSeen" to true)
-        inReach(computer, cards = StandInComputer.json(listOf(read, StandInComputer.home.list.first { it["id"].text == "c-buoys" }, MergeCardFixture.card)))
+        val first = MergeCardFixture.card + mapOf("id" to "harbour-read", "currentUpdateSeen" to true)
+        val last = MergeCardFixture.card + mapOf("currentUpdateSeen" to true)
+        inReach(computer, cards = StandInComputer.json(listOf(first, StandInComputer.home.list.first { it["id"].text == "c-buoys" }, last)))
         fun place() = compose.onAllNodesWithTag("card-pager-count").fetchSemanticsNodes().firstOrNull()?.config?.getOrNull(SemanticsProperties.Text)?.joinToString()
         until { place() != null }
         compose.onNodeWithTag("card-pager-count").performClick()
         compose.onNodeWithTag("card-pager-pick-c-buoys").performClick()
         until { place() == "2 of 3" }
+        compose.onAllNodes(hasTestTag("card-aside") and hasAnyAncestor(hasTestTag("card-c-buoys"))).onFirst().performClick()
+        until { compose.onAllNodesWithTag("card-c-buoys").fetchSemanticsNodes().isEmpty() && place() == "2 of 2" }
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:event", "payload" to mapOf("type" to "past_card_shown", "cardId" to "c-chart"))
         until { computer.answer(); compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("card-aside").assertContentDescriptionEquals("Hide").performClick()
         until { compose.onAllNodesWithTag("card-c-chart").fetchSemanticsNodes().isEmpty() && place() != null }
         compose.waitForIdle()
-        assertEquals("2 of 3", place())
-        compose.onNodeWithTag("card-c-buoys").assertIsDisplayed()
+        assertEquals("2 of 2", place())
+        compose.onNodeWithTag("card-${MergeCardFixture.CARD_ID}").assertIsDisplayed()
     }
 
     /**

@@ -351,8 +351,9 @@ private fun CardRow(
     LaunchedEffect(alone) {
         if (alone) return@LaunchedEffect
         rowCards.indexOfFirst { it.id == covered[0] }.takeIf { it >= 0 }?.let { pager.scrollToPage(it) }
-        // Read after the row has become the past card alone, the page names the past card, which covers nothing.
-        snapshotFlow { pager.currentPage }.collect { page -> rowCards.getOrNull(page)?.takeIf { !it.isPast }?.let { covered[0] = it.id } }
+        // The card is read with the page, so a card that slides into the page a departed one held is the one covered. Read
+        // after the row has become the past card alone, the page names the past card, which covers nothing.
+        snapshotFlow { rowCards.getOrNull(pager.currentPage) }.collect { card -> card?.takeIf { !it.isPast }?.let { covered[0] = it.id } }
     }
     // Only the shown panel card runs a page; one paged away from is born again from its kept place when it shows again.
     LaunchedEffect(pager.currentPage, stage) { panels?.shownCard = stage.getOrNull(pager.currentPage)?.panelEntryId }
