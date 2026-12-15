@@ -98,7 +98,16 @@ class MoveReachJourney : SecretsJourney() {
     private fun typeAddress(address: String) {
         requireVisible(By.res("reach-another-address"), "the address field").text = address
         val deadline = SystemClock.uptimeMillis() + WAIT_MS
-        while (SystemClock.uptimeMillis() < deadline && device.findObject(By.res("reach-another-try"))?.isEnabled != true) SystemClock.sleep(100)
+        // The sheet re-lays out as the keyboard and the previous answer's line come and go, and a tap at a button's old place
+        // lands on Add another computer below it: tap once the button has held its place for a moment.
+        var held: android.graphics.Rect? = null
+        while (SystemClock.uptimeMillis() < deadline) {
+            val button = device.findObject(By.res("reach-another-try"))
+            val now = if (button?.isEnabled == true) button.visibleBounds else null
+            if (now != null && now == held) break
+            held = now
+            SystemClock.sleep(300)
+        }
         tap(By.res("reach-another-try"))
     }
 
