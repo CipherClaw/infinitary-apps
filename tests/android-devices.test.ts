@@ -47,7 +47,7 @@ describe("the emulator shapes", () => {
       "skin.name": "1080x2400",
     });
     expect(avdSettings("foldable")).toEqual({ "hw.ramSize": 8192, "hw.lcd.vsync": 120 });
-    expect(ANDROID_SHAPE_SPECS.foldable.profile).toBe("pixel_fold");
+    expect(ANDROID_SHAPE_SPECS.foldable.profile).toBe("7.6in Foldable");
   });
 
   it("tell a journey the shape, and the scene floor only for a tier", () => {

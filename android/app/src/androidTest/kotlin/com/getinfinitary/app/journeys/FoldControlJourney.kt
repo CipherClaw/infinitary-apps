@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
  * parts that follow (`fold` on the iPhone) will fold the foldable. It checks the control, not a layout: after each pose the
  * system reports a device state of its own, the app stays in front and its first screen still shows.
  *
- * Fixture: the foldable shape's emulator (`pixel_fold`, scripts/android-devices.ts), the app on its join screen.
+ * Fixture: the foldable shape's emulator (`7.6in Foldable`, scripts/android-devices.ts), the app on its join screen.
  * Completion: closed, half open and open each commit a different device state, the open state returns after unfolding, and
  * the join screen shows after every move.
  */

@@ -69,7 +69,7 @@ export const ANDROID_SHAPE_SPECS: Record<Exclude<AndroidShape, "compact">, Andro
     memoryMb: 8192,
     refreshHz: 120,
     wide: true,
-    profile: "pixel_fold",
+    profile: "7.6in Foldable",
     scene: "full",
   },
   tablet: {

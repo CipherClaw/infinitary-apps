@@ -13,7 +13,6 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import {
   ANDROID_SHAPE_SPECS,
@@ -47,8 +46,11 @@ function main() {
   if (spec.profile && !known.includes(spec.profile)) throw new Error(`avdmanager has no device definition ${spec.profile}`);
   const name = avdName(shape);
   run(sdkTool("avdmanager"), ["create", "avd", "--force", "-n", name, "-k", SYSTEM_IMAGE, ...(spec.profile ? ["-d", spec.profile] : [])], "no\n");
-  const home = process.env.ANDROID_AVD_HOME ?? join(homedir(), ".android/avd");
-  const path = join(home, `${name}.avd`, "config.ini");
+  // avdmanager says where it wrote the AVD; the folder depends on ANDROID_AVD_HOME, ANDROID_USER_HOME and the runner's HOME.
+  const listed = run(sdkTool("avdmanager"), ["list", "avd"]);
+  const where = new RegExp(`Name: ${name}\\s+Path: (\\S[^\\n]*)`).exec(listed)?.[1]?.trim();
+  if (!where) throw new Error(`avdmanager lists no AVD named ${name}:\n${listed}`);
+  const path = join(where, "config.ini");
   writeFileSync(path, patchConfig(readFileSync(path, "utf8"), avdSettings(shape)));
   console.log(`${path}:\n${readFileSync(path, "utf8")}`);
 }
