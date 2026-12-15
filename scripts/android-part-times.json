@@ -58,6 +58,6 @@
   "body-field": 122435,
   "keyboard-scrolling": 66485,
   "sample": 36950,
-  "move-reach": 90000,
-  "push-doze": 240000
+  "move-reach": 60000,
+  "push-doze": 60000
 }
