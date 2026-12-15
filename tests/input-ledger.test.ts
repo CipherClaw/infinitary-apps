@@ -1,8 +1,16 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { type CaseInput, efficiencyVerdict } from "../scripts/evals/armVerdicts.ts";
-import { ledgerRow, readRound } from "../scripts/evals/inputLedger.ts";
+import {
+  caseInputs,
+  costReading,
+  ledgerRow,
+  readRound,
+  type TrialReport,
+  trialLedger,
+} from "../scripts/evals/inputLedger.ts";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: INF-13056's approved plan, part efficiency-ledger - the tools-or-commands comparison says
 // where each arm's input goes and judges efficiency by a fixed rule: commands pass on a runtime only
@@ -104,6 +112,10 @@ describe("the input ledger", () => {
       helpOnlyInput: 14_960,
       failedLineRequests: 1,
       failedLineInput: 33_881,
+      helpOnlyOutput: 170,
+      failedOutput: 3_735,
+      otherOutput: 6_744,
+      cost: undefined,
       callsUnread: false,
     });
     expect(ledgerRow(cases[0]!.commands)).toMatchObject({
@@ -129,5 +141,87 @@ describe("the input ledger", () => {
     const [only] = readRound(join(fixtures, "round"), new Set(["2"]));
     expect(only!.tools).toEqual([]);
     expect(only!.commands.map((t) => t.input)).toEqual([224_604]);
+  });
+});
+
+// Intent: INF-13677's approved plan, part gate-counts-real-cost - the ledger also says what each
+// trial's output was written for and what the trial costs at list prices, and neither is judged. The
+// fixture is the recorded case above, with the model its round ran on and, where a test says so, one
+// answer's outcome.
+describe("what the ledger says of output and cost", () => {
+  const report = (run: string, change: Partial<TrialReport> = {}): TrialReport => ({
+    ...(JSON.parse(
+      readFileSync(join(fixtures, "round", run, "fit-already-built.json"), "utf8"),
+    ) as TrialReport),
+    requestedModel: "claude-opus-5-5",
+    ...change,
+  });
+  const COMMANDS = ["planFit-commands-1", "planFit-commands-2"];
+
+  it("counts a request whose call the app refused as failed output", () => {
+    const { results } = report("planFit-commands-2");
+    // The eighth answer belongs to the third request, which wrote 285 tokens.
+    const refused = results!.map((result, i) =>
+      i === 7 ? { ...result, result: "invalid" } : result,
+    );
+    const ledger = trialLedger(report("planFit-commands-2", { results: refused }));
+    expect(ledger).toMatchObject({
+      output: 6_563,
+      helpOnlyOutput: 155,
+      failedOutput: 285,
+      otherOutput: 6_123,
+      failedLineRequests: 0,
+    });
+  });
+
+  it("splits output over only the trials whose calls were read", () => {
+    const row = ledgerRow([
+      trialLedger(report("planFit-commands-1")),
+      trialLedger(report("planFit-tools")),
+    ]);
+    expect(row).toMatchObject({ trials: 2, callsUnread: 1, output: (10_649 + 13_768) / 2 });
+    expect(row).toMatchObject({ helpOnlyOutput: 170, failedOutput: 3_735, otherOutput: 6_744 });
+  });
+
+  it("costs a trial at its model's list price, and none for a model with no price", () => {
+    // $4 input, $20 output, $0.20 cache reads and $5 cache writes a million: 20, 10,649, 293,687
+    // and 31,410 tokens.
+    expect(trialLedger(report("planFit-commands-1")).cost).toBeCloseTo(0.4288474, 9);
+    // GPT-6.2 Sol: $2, $10, $0.10 and $2.50.
+    const codex = report("planFit-commands-1", { requestedModel: "gpt-6.2-sol" });
+    expect(trialLedger(codex).cost).toBeCloseTo(0.2144237, 9);
+    const unpriced = trialLedger(report("planFit-commands-1", { requestedModel: "mock-1" }));
+    expect(unpriced.cost).toBeUndefined();
+    expect(ledgerRow([trialLedger(codex), unpriced]).cost).toBeUndefined();
+  });
+
+  it("reads the cost difference by case, and the same input verdict beside it", () => {
+    const tools = trialLedger(report("planFit-tools"));
+    const commands = COMMANDS.map((run) => trialLedger(report(run)));
+    const cases = ["a", "b"].map((id) => ({ module: "planFit", id, tools: [tools], commands }));
+    const cost = costReading(cases)!;
+    // Tools cost $0.4238698; the two commands trials $0.4288474 and $0.2864448.
+    expect(cost.costPerTrial.tools).toBeCloseTo(0.4238698, 7);
+    expect(cost.difference).toBeCloseTo((0.4288474 + 0.2864448) / 2 - 0.4238698, 7);
+    expect(cost.interval[0]).toBeCloseTo(cost.difference, 9);
+    expect(cost).not.toHaveProperty("verdict");
+    const unpriced = { ...tools, cost: undefined };
+    expect(costReading([cases[0]!, { ...cases[1]!, tools: [unpriced] }])).toBeUndefined();
+    expect(efficiencyVerdict(caseInputs(cases)).verdict).toBe("fail");
+  });
+
+  it("leaves out an attempt the provider failed, which the runner ran again", () => {
+    const round = scratchDir("input-ledger-round-");
+    const folder = join(round, "planFit-commands-1");
+    mkdirSync(folder);
+    const whole = report("planFit-commands-1");
+    writeFileSync(join(folder, "fit-already-built.json"), JSON.stringify(whole));
+    const none = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+    writeFileSync(
+      join(folder, "fit-already-built.provider-failure-1.json"),
+      JSON.stringify({ ...whole, usageTotals: none, native: [], results: [] }),
+    );
+    const [only] = readRound(round);
+    expect(only!.commands.map((trial) => trial.input)).toEqual([325_117]);
   });
 });

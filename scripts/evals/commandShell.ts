@@ -5,7 +5,8 @@ import { appToolCommandSpec } from "../../src/core/axi/appToolRegistry.ts";
 import { withAppToolWords } from "../../src/core/axi/appToolWords.ts";
 import { runTaskAxiCli } from "../../src/core/axi/cli.ts";
 import type { BoundTool, ToolOutput } from "../../src/core/session/tools.ts";
-import { bridgedCommandOf, type Joiner, NotPlainCommand, shellCommands } from "./commandCalls.ts";
+import { bridgedCommandOf, NotPlainCommand, type PlainCommand, shellCommands } from "./commandCalls.ts";
+import { ShellFiles } from "./shellFiles.ts";
 
 /**
  * The shell stand-in (docs/account-evaluation.md, "Tools or commands"): a seat that serves only
@@ -14,7 +15,9 @@ import { bridgedCommandOf, type Joiner, NotPlainCommand, shellCommands } from ".
  * through the real bridge - the command's own parser
  * and help (`appToolAxi`), the launcher's answer path (`runTaskAxiCli`) and the channel's dispatch
  * to the granted tool (`answerAppToolOp`), in commands words. Only the HTTP hop between the shell
- * and the app is left out. The tools arm grants it no tool, so there it runs nothing.
+ * and the app is left out. The tools arm grants it no tool. In both arms `mkdir` and `cat` keep
+ * files in the folders the seat's instructions name (`ShellFiles`), where real sessions write card
+ * bodies.
  */
 
 export const SHELL_STAND_IN = "bash";
@@ -22,8 +25,11 @@ export const SHELL_STAND_IN = "bash";
 /** What one stand-in call was, on its answer's `details.shell`, for the runner and the scorers. */
 export type ShellCall = {
   exitCode: number;
-  /** A bridged verb ran (`call`), a command's help or home view was read, or nothing could run. */
-  kind: "call" | "help" | "home" | "malformed" | "refused-line";
+  /**
+   * A bridged verb ran (`call`), a command's help or home view was read, `cat` or `mkdir` ran on the
+   * shell's files (`file`), or nothing could run.
+   */
+  kind: "call" | "help" | "home" | "file" | "malformed" | "refused-line";
   command?: string;
   verb?: string;
   /** The app tool the verb reached, with the parameters it was handed. */
@@ -38,36 +44,93 @@ export type ReachedTool = { tool: string; params: Record<string, unknown>; outpu
 
 // i18n-exempt: served to the evaluated crew in English
 const DESCRIPTION =
-  "Run a command line in this task's shell. In this evaluation the shell runs only the task commands your instructions name, several on one line joined by ; or && as a shell runs them: it has no files, pipes, redirection, variables or other programs. Pass long text inline in quotes, or as \"$(cat <<'EOF' ... EOF)\".";
+  "Run a command line in this task's shell. In this evaluation the shell runs only the task commands your instructions name, several on one line joined by ; or && as a shell runs them: it has no pipes, variables or other programs. Its only files are those you write in the folders your instructions name, with mkdir -p and cat > FILE <<'EOF' ... EOF; cat FILE prints one back. Pass other long text inline in quotes, or as \"$(cat <<'EOF' ... EOF)\".";
 
-/** The stand-in for a seat whose `tools` are the session's granted bridged app tools. */
-export function commandShell(grant: AppToolGrant & { appTools: readonly BoundTool[] }): BoundTool {
+/** The stand-in's input on a seat whose own client brings no shell tool to copy. */
+const PLAIN_INPUT = Type.Object({
+  command: Type.String({ description: "The command line to run" }),
+  timeout: Type.Optional(Type.Number({ description: "Timeout in seconds" })),
+});
+
+/**
+ * The input of the Bash tool Claude's own client serves a crewmate (2.1.346), in its words, so a
+ * stand-in call costs what a real one does: crew sessions fill in `description` on every call. The
+ * stand-in reads `command` alone.
+ */
+const CLAUDE_BASH_INPUT = Type.Object({
+  command: Type.String({ description: "The command to execute" }),
+  timeout: Type.Optional(
+    Type.Number({
+      description: "Optional timeout in milliseconds (max 259200000 for a foreground command)",
+    }),
+  ),
+  description: Type.Optional(
+    Type.String({
+      description: `Clear, concise description of what this command does in active voice. Never use words like "complex" or "risk" in the description - just describe what it does.
+
+Say what the command does in plain words: do not echo the command's text, its flags, or file paths - the user reads this description, often without seeing the command.
+
+For simple commands (git, npm, standard CLI tools), keep it brief (5-10 words):
+- ls → "List files in current directory"
+- git status → "Show working tree status"
+- npm install → "Install package dependencies"
+
+For commands that are harder to parse at a glance (piped commands, obscure flags, etc.), add enough context to clarify what it does:
+- find . -name "*.tmp" -exec rm {} \\; → "Find and delete all .tmp files recursively"
+- git reset --hard origin/main → "Discard all local changes and match remote main"
+- curl -s url | jq '.data[]' → "Fetch JSON from URL and extract data array elements"`,
+    }),
+  ),
+  run_in_background: Type.Optional(
+    Type.Boolean({
+      description:
+        "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 259200000 ms). If a command needs longer, split it or first tell the user, who can raise the max with BASH_MAX_TIMEOUT_MS.",
+    }),
+  ),
+  dangerouslyDisableSandbox: Type.Optional(
+    Type.Boolean({
+      description:
+        "Set this to true to dangerously override sandbox mode and run commands without sandboxing.",
+    }),
+  ),
+});
+
+type ShellGrant = AppToolGrant & { appTools: readonly BoundTool[] };
+
+/**
+ * The stand-in for a seat whose `tools` are the session's granted bridged app tools, its files kept
+ * in `files`, its input Claude's own Bash input on a seat Claude's client runs.
+ */
+export function commandShell(
+  grant: ShellGrant,
+  { files = new ShellFiles(), claude = false }: { files?: ShellFiles; claude?: boolean } = {},
+): BoundTool {
   return {
     name: SHELL_STAND_IN,
     label: SHELL_STAND_IN,
     description: DESCRIPTION,
-    parameters: Type.Object({
-      command: Type.String({ description: "The command line to run" }),
-      timeout: Type.Optional(Type.Number({ description: "Timeout in seconds" })),
-    }),
-    run: async (raw) => runLine(grant, String((raw as { command?: unknown }).command ?? "")),
+    parameters: claude ? CLAUDE_BASH_INPUT : PLAIN_INPUT,
+    run: async (raw) => runLine(grant, files, String((raw as { command?: unknown }).command ?? "")),
   };
 }
 
-async function runLine(grant: AppToolGrant & { appTools: readonly BoundTool[] }, line: string): Promise<ToolOutput> {
-  let commands: { words: string[]; after?: Joiner }[];
+async function runLine(grant: ShellGrant, files: ShellFiles, line: string): Promise<ToolOutput> {
+  let commands: PlainCommand[];
   try {
-    commands = shellCommands(line);
+    commands = shellCommands(line, { files: true });
+    // Only a file command reads a here-document or redirects: the line is refused before any of it runs.
+    if (commands.some(({ words, files: given }) => given && words[0] !== "cat" && words[0] !== "mkdir"))
+      throw new NotPlainCommand("a shell operator or expansion");
   } catch (error) {
     if (!(error instanceof NotPlainCommand)) throw error;
     return answer(
-      `This shell runs only task commands, several on one line joined by ; or &&; this line has ${error.message}.`,
+      `This shell runs only task commands, several on one line joined by ; or &&, and cat and mkdir on your files; this line has ${error.message}.`,
       { exitCode: 2, kind: "refused-line" },
       [],
     );
   }
   if (commands.length <= 1) {
-    const ran = await runCommand(grant, commands[0]?.words ?? []);
+    const ran = await runCommand(grant, files, commands[0] ?? { words: [] });
     return answer(ran.stdout, ran.shell, ran.reached ? [ran.reached] : []);
   }
   // As a shell runs a list: each command in order, one after `&&` only when the status so far is 0,
@@ -78,9 +141,9 @@ async function runLine(grant: AppToolGrant & { appTools: readonly BoundTool[] },
   let status = 0;
   for (const command of commands) {
     if (command.after === "&&" && status !== 0) continue;
-    const ran = await runCommand(grant, command.words);
+    const ran = await runCommand(grant, files, command);
     steps.push(ran.shell);
-    printed.push(ran.stdout.replace(/\n$/, ""));
+    if (ran.stdout || ran.shell.kind !== "file") printed.push(ran.stdout.replace(/\n$/, ""));
     if (ran.reached) reached.push(ran.reached);
     status = ran.shell.exitCode;
   }
@@ -90,20 +153,35 @@ async function runLine(grant: AppToolGrant & { appTools: readonly BoundTool[] },
 /**
  * What a line of several commands was, for the runner and the ledger: a call when any command
  * reached a tool, a help read when every one read help, a home view when every one read help or a
- * home view, and otherwise the first command that failed before reaching a tool.
+ * home view, otherwise the first command that failed before reaching a tool, and a file command when
+ * none failed. A `mkdir` beside other commands says nothing of what the line was for, so a help read
+ * after one is still a help read.
  */
-function lineKind(steps: readonly ShellCall[]): ShellCall["kind"] {
+function lineKind(all: readonly ShellCall[]): ShellCall["kind"] {
+  const others = all.filter((step) => !(step.kind === "file" && step.command === "mkdir"));
+  const steps = others.length ? others : all;
   if (steps.some((step) => step.kind === "call")) return "call";
   if (steps.every((step) => step.kind === "help")) return "help";
   if (steps.every((step) => step.kind === "help" || step.kind === "home")) return "home";
-  return steps.find((step) => step.kind === "malformed" || step.kind === "refused-line")!.kind;
+  return steps.find((step) => step.kind === "malformed" || step.kind === "refused-line")?.kind ?? "file";
 }
 
 /** One plain command of a line: what it printed, its record, and the tool it reached. */
 async function runCommand(
-  grant: AppToolGrant & { appTools: readonly BoundTool[] },
-  words: string[],
+  grant: ShellGrant,
+  files: ShellFiles,
+  { words, files: given }: PlainCommand,
 ): Promise<{ stdout: string; shell: ShellCall; reached?: ReachedTool }> {
+  const onFiles = files.run(words, given ?? {});
+  if (onFiles)
+    return {
+      stdout: onFiles.stdout,
+      shell: {
+        exitCode: onFiles.exitCode,
+        kind: onFiles.exitCode === 0 ? "file" : "refused-line",
+        command: words[0]!,
+      },
+    };
   const named = bridgedCommandOf(words);
   const def = named ? appToolCommandSpec(named.command) : undefined;
   const held = def ? grant.appTools.filter((tool) => def.verbs.some((entry) => entry.tool === tool.name)) : [];
@@ -112,8 +190,9 @@ async function runCommand(
   let reached: ReachedTool | undefined;
   const tools = held.map((tool) => ({
     ...tool,
-    run: async (params: unknown, signal?: AbortSignal) => {
-      reached = { tool: tool.name, params: params as Record<string, unknown> };
+    run: async (sent: unknown, signal?: AbortSignal) => {
+      const params = files.withCardBody(tool.name, sent as Record<string, unknown>);
+      reached = { tool: tool.name, params };
       try {
         reached.output = await tool.run(params, signal);
         return reached.output;
@@ -139,7 +218,11 @@ async function runCommand(
     "evaluation",
     async () => connection,
   );
-  const argv = words.slice(1);
+  const verbTool = def!.verbs.find((entry) => entry.verb === named.verb)?.tool;
+  const fields = held.find((tool) => tool.name === verbTool)?.parameters as
+    | { properties?: Record<string, { type?: unknown }> }
+    | undefined;
+  const argv = files.inline(words.slice(1), fields?.properties ?? {});
   const { stdout, exitCode } = await withAppToolWords("commands", () => runCli(cli, argv));
   const help = argv.includes("--help") || argv.includes("-h");
   const verb = named.verb && Object.hasOwn(cli.commands, named.verb) ? named.verb : undefined;
