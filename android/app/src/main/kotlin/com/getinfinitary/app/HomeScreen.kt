@@ -426,7 +426,7 @@ private fun CardRow(
                             modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { pagerMenu = true }
                                 .wrapContentHeight().padding(horizontal = PhoneTheme.space2).testTag("card-pager-count"),
                         )
-                        DropdownMenu(pagerMenu, onDismissRequest = { pagerMenu = false }, containerColor = palette.panel) {
+                        DropdownMenu(pagerMenu, onDismissRequest = { pagerMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                             stage.forEachIndexed { index, card ->
                                 DropdownMenuItem(
                                     text = { Text(card.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },

@@ -39,6 +39,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneCardNotes
@@ -207,7 +208,7 @@ internal fun CardField(
                             .semantics { contentDescription = PhoneMessages.`phoneCardsAddPhotos`() },
                     ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp)) }
                     // The iPhone's Add photos menu: Choose photos, and Take photo where the phone has a camera.
-                    if (onTakePhoto != null) DropdownMenu(photoMenu, onDismissRequest = { photoMenu = false }, containerColor = palette.panel) {
+                    if (onTakePhoto != null) DropdownMenu(photoMenu, onDismissRequest = { photoMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                         DropdownMenuItem(
                             text = { Text(PhoneMessages.`phoneCardsChoosePhotos`(), style = PhoneFonts.callout, color = palette.text) },
                             onClick = { photoMenu = false; onAddPhotos() }, modifier = Modifier.testTag("choose-photos"),
