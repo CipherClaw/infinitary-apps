@@ -5,7 +5,8 @@ import { appToolCommandSpec } from "../../src/core/axi/appToolRegistry.ts";
 import { withAppToolWords } from "../../src/core/axi/appToolWords.ts";
 import { runTaskAxiCli } from "../../src/core/axi/cli.ts";
 import type { BoundTool, ToolOutput } from "../../src/core/session/tools.ts";
-import { bridgedCommandOf, NotPlainCommand, type PlainCommand, shellCommands } from "./commandCalls.ts";
+import { NotPlainCommand, type PlainCommand, shellCommands } from "../../src/core/axi/commandLine.ts";
+import { bridgedCommandOf } from "./commandCalls.ts";
 import { ShellFiles } from "./shellFiles.ts";
 
 /**
