@@ -34,6 +34,10 @@ class SceneTierJourney : Journey() {
         val floor = requireNotNull(argument("sceneFloor")) { "$shape names no scene floor; this part runs on the tiers only" }
         val problems = emulatorIsTheShape(shape)
 
+        // The emulator action turns animations off for steady journeys; the scene draws nothing then, so give them back.
+        for (scale in listOf("animator_duration_scale", "transition_animation_scale", "window_animation_scale")) {
+            device.executeShellCommand("settings put global $scale 1")
+        }
         device.executeShellCommand("logcat -c")
         launchFresh()
         join()
