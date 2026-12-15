@@ -31,10 +31,13 @@ object PhoneLinkedWords {
         return parts
     }
 
-    // JavaScript's `\s` is Unicode whitespace; Java's is ASCII unless the pattern reads Unicode classes.
+    // JavaScript's `\s` is Unicode whitespace and Java's is ASCII. Android refuses Java's UNICODE_CHARACTER_CLASS flag,
+    // so the rule's `\s`, which stands only inside a bracketed class, becomes JavaScript's own whitespace spelled out.
     private val pattern = java.util.regex.Pattern.compile(
-        PhoneAddressRule.pattern, java.util.regex.Pattern.CASE_INSENSITIVE or java.util.regex.Pattern.UNICODE_CHARACTER_CLASS,
+        PhoneAddressRule.pattern.replace("\\s", JS_SPACE), java.util.regex.Pattern.CASE_INSENSITIVE,
     )
+
+    private const val JS_SPACE = "\\t\\n\\x0B\\f\\r \\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff"
 
     /** The address without the sentence's punctuation after it, and without a closing bracket it never opened. */
     internal fun trimmed(raw: String): String {

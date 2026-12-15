@@ -36,4 +36,19 @@ class PhoneLinkedWordsTest {
         assertTrue(PhoneLinkedWords.opens("http://[::1]:8080/x"))
         assertTrue(PhoneLinkedWords.opens("http://localhost:3000/a"))
     }
+
+    /**
+     * JavaScript's `\s`, which the computer's rule reads, is Unicode whitespace: a no-break space ends an address there,
+     * and on Android, whose regular expressions refuse Java's Unicode-classes flag.
+     */
+    @Test fun endsAnAddressAtANoBreakSpaceAsTheComputerDoes() {
+        assertEquals(
+            listOf(
+                PhoneLinkedWords.Part.Text("see "),
+                PhoneLinkedWords.Part.Address("https://charts.example.org/north"),
+                PhoneLinkedWords.Part.Text("\u00a0now"),
+            ),
+            PhoneLinkedWords.parts("see https://charts.example.org/north\u00a0now"),
+        )
+    }
 }
