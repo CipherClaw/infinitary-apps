@@ -71,9 +71,9 @@ class MoveReachJourney : SecretsJourney() {
         typeAddress(closed)
         said(PhoneMessages.`phoneReachNoAnswer`(`address` = closed))
         picture("reach-another-no-answer")
-        assertTrue("An address no key answered at was kept\n${dump()}", !exists(By.text(otherKey)) && !exists(By.text(closed)))
 
-        // The computer's own key answers at the address it was given: the phone keeps it and is Live there.
+        // The computer's own key answers at the address it was given: the phone keeps it and is Live there, and the computer
+        // holds only that address, none of the two no key answered at.
         typeAddress(moved)
         if (!waitForGone(By.res("reach-another"), 30_000)) fail("The offer stayed after the computer answered at $moved\n${dump()}")
         requireVisible(By.text(moved), "the address kept first in the computer's row", 20_000)
