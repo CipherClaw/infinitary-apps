@@ -329,6 +329,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "summarizes passing steps by state and always lists every non-success step; full steps remain on the direct read_workflow tool",
     ),
   },
+  "src/core/axi/appToolCommands.ts": {
+    // The 64 characters are the approved plan's (INF-13677, part commands-words-less-output).
+    TEMPLATE_PLACEHOLDER_MAX: record(
+      "a longer description shows the field's name in the call template; <command> <verb> --help reads the description whole",
+    ),
+  },
   "src/core/axi/cli.ts": {
     // axi.md's truncation principle, in the plan the captain approved and docs/axi-commands.md records.
     REFUSAL_QUOTE_MAX_CHARACTERS: record(
