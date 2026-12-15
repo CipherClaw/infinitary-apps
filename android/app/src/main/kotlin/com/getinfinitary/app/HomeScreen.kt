@@ -14,7 +14,6 @@ import android.text.format.DateFormat
 import android.text.format.DateUtils
 import android.view.HapticFeedbackConstants
 import android.view.View
-import android.view.inputmethod.InputMethodManager
 import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -755,25 +754,25 @@ private fun CardPage(
     }
     KeepCardPlace(scroll, typingHere) { bodySpan }
     // Turning the phone makes the activity again, which drops the focus: a reply that held the keyboard as the window went
-    // takes it back. The reply is focused only once the new window holds the focus: a reply that also takes pasted
-    // pictures opens its input when both hold, and one focused earlier opens it twice, the second time after the system has
-    // put the keyboard down for a window that gained the focus. A show asked before the field's input reaches the system is
-    // dropped, so the keyboard is asked for once the system has the reply's input, or after 120 frames at the latest.
+    // takes it back once the new window holds the focus. After a turn the system opens the reply's input more than once,
+    // and drops a show asked while it does, at moments the app cannot see; so the keyboard is asked for again every 20
+    // frames until it shows, the reply loses the focus, or 120 frames have passed.
     var replyHeld by rememberSaveable { mutableStateOf(false) }
     val replyResumes = remember { replyHeld }
     SideEffect { replyHeld = replyFocused && keyboardUp }
     val window = LocalWindowInfo.current
     val softKeyboard = LocalSoftwareKeyboardController.current
-    val view = LocalView.current
-    val inputs = remember(view) { view.context.getSystemService(InputMethodManager::class.java) }
+    val keyboardShows by rememberUpdatedState(keyboardUp)
     LaunchedEffect(Unit) {
         if (!replyResumes) return@LaunchedEffect
         snapshotFlow { front }.first { it }
         snapshotFlow { window.isWindowFocused }.first { it }
         if (runCatching { faceReply.requestFocus() }.isFailure) return@LaunchedEffect
-        var frames = 0
-        do withFrameNanos {} while (!(inputs.isActive(view) && inputs.isAcceptingText) && ++frames < 120)
-        softKeyboard?.show()
+        for (frame in 0 until 120) {
+            if (frame > 0 && (keyboardShows || !replyFocused)) return@LaunchedEffect
+            if (frame % 20 == 0) softKeyboard?.show()
+            withFrameNanos {}
+        }
     }
     // The card's content as its scroller lays it out, which the reply's and the body's places are read against.
     val content = remember { arrayOfNulls<LayoutCoordinates>(1) }
