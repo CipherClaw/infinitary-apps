@@ -804,6 +804,21 @@ describe("following the version of the computer this copy controls", () => {
     expect(f.driver.install).toHaveBeenCalledTimes(2);
   });
 
+  // The captain's "why would it not go through by itself?": the app tries a failed update again,
+  // and a try after an install that staged nothing must not reinstall an archive that may be gone.
+  it("downloads the version again when followed after an install that failed with nothing staged", async () => {
+    const f = following("0.8.3");
+    f.driver.install.mockRejectedValueOnce(
+      new Error("The operation couldn’t be completed. (SQRLZipArchiverErrorDomain error -1.)"),
+    );
+    expect(await f.follow("0.8.4")).toEqual({ ok: true });
+    expect((await f.installFollowed("0.8.4", () => true)).ok).toBe(false);
+    expect(await f.follow("0.8.4")).toEqual({ ok: true });
+    expect(f.driver.download.mock.calls.map((call) => call[0].version)).toEqual(["0.8.4", "0.8.4"]);
+    expect(await f.installFollowed("0.8.4", () => true)).toEqual({ ok: true });
+    expect(f.driver.install).toHaveBeenCalledTimes(2);
+  });
+
   it("offers the channel's own newest again once it stops following", async () => {
     const f = following("0.8.3");
     expect(await f.follow("0.8.4-alpha.649")).toEqual({ ok: true });
