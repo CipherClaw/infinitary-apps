@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -53,11 +54,35 @@ abstract class SecretsJourney : Journey() {
      * question closes once the PIN is entered.
      */
     protected fun answerScreenLock() {
-        val field = device.wait(Until.findObject(SYSTEM_FIELD), WAIT_MS) ?: fail("The system never asked for the screen lock\n${dump()}").let { error("unreachable") }
-        field.click()
+        device.wait(Until.findObject(SYSTEM_FIELD), WAIT_MS) ?: fail("The system never asked for the screen lock\n${dump()}")
+        // The question focuses its own field and raises the keyboard, which then pushes the question up above it. A tap
+        // on the field where it stood before the keyboard showed lands on a key and types a digit of its own, and the
+        // wrong PIN keeps the question up; keys sent before the field holds input focus reach the app instead. So nothing
+        // taps the field, and the PIN goes in once the field holds input focus with the keyboard up.
+        eventually("The system's field never held input focus with the keyboard up") { focusedSystemField() != null }
         device.executeShellCommand("input text $PIN")
+        var held = -1
+        eventually("The system's field never held the PIN's ${PIN.length} digits", 5_000) {
+            held = heldCharacters()
+            held >= PIN.length
+        }
+        if (held != PIN.length) fail("The system's field held $held characters for the PIN's ${PIN.length}\n${dump()}")
         device.executeShellCommand("input keyevent 66")
         if (!device.wait(Until.gone(SYSTEM_FIELD), WAIT_MS)) fail("The system's question stayed after the PIN\n${dump()}")
+    }
+
+    /** The system's field when it holds input focus and the keyboard shows, or null. */
+    private fun focusedSystemField(): AccessibilityNodeInfo? {
+        val automation = instrumentation.getUiAutomation(Configurator.getInstance().uiAutomationFlags)
+        if (automation.windows.none { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }) return null
+        return automation.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+            ?.takeIf { it.className?.toString() == "android.widget.EditText" && it.packageName?.toString() != PACKAGE }
+    }
+
+    /** How many characters the system's field holds: a password field reads as one dot a character, or as its hint when empty. */
+    private fun heldCharacters(): Int {
+        val field = focusedSystemField() ?: return -1
+        return if (field.isShowingHintText) 0 else field.text?.length ?: 0
     }
 
     /** Waits until the system's question shows, then backs out of it as a person who changes their mind would. */
