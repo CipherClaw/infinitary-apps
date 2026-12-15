@@ -93,14 +93,15 @@ class MoveReachJourney : SecretsJourney() {
         requireVisible(By.res("computer-row").hasDescendant(By.text(PhoneMessages.`phoneReachLive`())), "the Your computer sheet saying Live", REACH_MS + 10_000)
     }
 
-    /** Replaces the field's words with `address` and presses Try it, which puts the keyboard down to show the answer. */
+    /** Replaces the field's words with `address` and presses Try it. */
     private fun typeAddress(address: String) {
         requireVisible(By.res("reach-another-address"), "the address field").text = address
+        // The words about the last address leave as the text changes, and what is under them moves up: a press placed
+        // before then lands on Add another computer, which takes Try it's place.
+        if (!waitForGone(By.res("reach-another-said"))) fail("The words about the last address stayed after the text changed\n${dump()}")
         val deadline = SystemClock.uptimeMillis() + WAIT_MS
         while (SystemClock.uptimeMillis() < deadline && device.findObject(By.res("reach-another-try"))?.isEnabled != true) SystemClock.sleep(100)
         tap(By.res("reach-another-try"))
-        // The sheet moves as the keyboard leaves it, and the next address is typed and tried where it comes to rest.
-        eventually("The keyboard stayed up after Try it") { CardNodes.keyboard(instrumentation) == null }
     }
 
     /** The line above the field says `words`, once the try ends. */
