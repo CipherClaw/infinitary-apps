@@ -48,7 +48,7 @@ function main() {
   run(sdkTool("avdmanager"), ["create", "avd", "--force", "-n", name, "-k", SYSTEM_IMAGE, ...(spec.profile ? ["-d", spec.profile] : [])], "no\n");
   // avdmanager says where it wrote the AVD; the folder depends on ANDROID_AVD_HOME, ANDROID_USER_HOME and the runner's HOME.
   const listed = run(sdkTool("avdmanager"), ["list", "avd"]);
-  const where = new RegExp(`Name: ${name}\\s+Path: (\\S[^\\n]*)`).exec(listed)?.[1]?.trim();
+  const where = new RegExp(`Name: ${name}\\n(?:[^\\n]*\\n)*?\\s+Path: ([^\\n]+)`).exec(listed)?.[1]?.trim();
   if (!where) throw new Error(`avdmanager lists no AVD named ${name}:\n${listed}`);
   const path = join(where, "config.ini");
   writeFileSync(path, patchConfig(readFileSync(path, "utf8"), avdSettings(shape)));
