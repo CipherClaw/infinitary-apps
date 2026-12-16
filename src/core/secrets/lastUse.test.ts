@@ -18,7 +18,7 @@ import type { UseState } from "./requests";
 // reading of the lines the owner writes.
 // Intent: INF-14396 - after a restore from a recovery backup, the row names
 // the newest use by date, live or recovered, never an older recovered one
-// over a newer live one, though history lists recovered uses last.
+// over a newer live one, whatever order history lists them in.
 // Rule: whatever order the history lists them in, the row names the use with
 // the newest date among those that gave the secret out; on the same date a
 // live use over a recovered copy, and otherwise the later listed.
@@ -90,9 +90,10 @@ async function usesByState(): Promise<Record<UseState, HistoryItem>> {
 
 /**
  * One use ending each way, as the journal reads it back, and the settled ones
- * as a restore lists them once a recovery backup carried them: the restore
- * turns a waiting or running use into invalidated or unknown
- * (`recoveryStage.ts`), so a recovered use is never either.
+ * as a restore lists them once a recovery backup carried them to a home that
+ * does not hold them, as on another computer: the restore turns a waiting or
+ * running use into invalidated or unknown (`recoveryStage.ts`), so a
+ * recovered use is never either.
  */
 async function liveAndRecovered(): Promise<{
   live: Record<UseState, HistoryItem>;
@@ -111,12 +112,17 @@ async function liveAndRecovered(): Promise<{
     }),
   ) as Record<UseState, HistoryItem>;
   const restoredDir = scratchDir("secrets-last-use-restored-");
-  await UseJournal.restore(restoredDir, root, await journal.snapshot(), {
-    id: randomUUID(),
-    home: "home-before-restore",
-    at: 0,
-    uses: SETTLED.map((state) => live[state]),
-  });
+  await UseJournal.restore(
+    restoredDir,
+    root,
+    { entries: [], recovered: [] },
+    {
+      id: randomUUID(),
+      home: "home-before-restore",
+      at: 0,
+      uses: SETTLED.map((state) => live[state]),
+    },
+  );
   const restored = (await UseJournal.open(restoredDir, root)).history();
   const recovered = Object.fromEntries(
     SETTLED.map((state) => {

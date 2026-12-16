@@ -39,6 +39,42 @@ const SH = basename(realpathSync("/bin/sh"));
 // Native custody/authentication are explicit stand-ins; this proves controller
 // behavior, never a platform store or a person's live system confirmation.
 
+/**
+ * A Settings controller whose recovery backup is kept in memory and restored
+ * from there, and a calendar use by a task, approved once.
+ */
+function withBackups() {
+  const f = fixture();
+  let backup: RecoveryFiles | undefined;
+  const settings = f.make(true, {
+    chooseSave: async () => async (files) => {
+      backup = { archive: Buffer.from(files.archive), key: Buffer.from(files.key) };
+      return "saved";
+    },
+    chooseRestore: async () => {
+      if (!backup) throw new Error("No fixture backup.");
+      return { archive: Buffer.from(backup.archive), key: Buffer.from(backup.key) };
+    },
+  });
+  const use = async (id: string, task: string) => {
+    const asked = await settings.broker(
+      { id, reason: "Read my next planning meeting", broker: "calendar", input: {} },
+      task,
+    );
+    await f.click(SECRETS_WORDS.once, f.cards.at(-1), settings);
+    await settings.takeBrokerResult(asked.request);
+    return asked.request;
+  };
+  /** Use history as the controller lists it: request, when asked, and whether recovered. */
+  const listed = async () =>
+    (await settings.view()).history.map(({ request, requestedAt, recoveredFrom }) => [
+      request,
+      requestedAt,
+      !!recoveredFrom,
+    ]);
+  return { f, settings, use, listed };
+}
+
 describe("trusted Secrets settings", () => {
   it("a delayed refresh cannot bring deleted history back into the current view", async () => {
     // INF-1109: the displayed result of an explicit deletion must stay deleted.
@@ -957,33 +993,16 @@ describe("trusted Secrets settings", () => {
     ]);
   });
 
-  it("after a restore from a recovery backup, names the newest use by date, never an older recovered one", async () => {
+  it("after a restore on the same computer, lists each use once, newest last, and the row names the newest", async () => {
     // INF-14396: a backup carries this home's history, and a restore here
-    // keeps the local journal and each secret's reference, listing the
-    // backup's uses as recovered after the live ones. The row read the last
-    // listed, so a use that ran after the restore lost to an older recovered
+    // keeps the local journal and each secret's reference. The row read the
+    // last listed use, and history listed the backup's copies after the live
+    // ones, so a use that ran after the restore lost to an older recovered
     // copy (docs/secrets.md, "Trusted controller").
-    const f = fixture();
-    let backup: RecoveryFiles | undefined;
-    const settings = f.make(true, {
-      chooseSave: async () => async (files) => {
-        backup = { archive: Buffer.from(files.archive), key: Buffer.from(files.key) };
-        return "saved";
-      },
-      chooseRestore: async () => {
-        if (!backup) throw new Error("No fixture backup.");
-        return { archive: Buffer.from(backup.archive), key: Buffer.from(backup.key) };
-      },
-    });
-    const use = async (id: string, task: string) => {
-      const asked = await settings.broker(
-        { id, reason: "Read my next planning meeting", broker: "calendar", input: {} },
-        task,
-      );
-      await f.click(SECRETS_WORDS.once, f.cards.at(-1), settings);
-      await settings.takeBrokerResult(asked.request);
-      return asked.request;
-    };
+    // INF-14407: Use history listed each earlier use twice, the recovered
+    // copy last, which the page shows first; it lists each use once, by the
+    // request it was asked under, in date order (docs/secrets.md, "History").
+    const { f, settings, use, listed } = withBackups();
     const row = async () => (await settings.view()).entries[0];
     await settings.put(INPUT);
     const earlier = await use("planning-before-backup", "task-a");
@@ -995,23 +1014,46 @@ describe("trusted Secrets settings", () => {
     expect((await settings.action({ kind: "restore-recovery" })).message).toBe(
       SECRETS_RECOVERY_WORDS.restore.restored,
     );
-    const restored = (await settings.view()).history;
-    expect(
-      restored.map(({ requestedAt, recoveredFrom }) => [requestedAt, !!recoveredFrom]),
-    ).toEqual([
-      [1000, false],
-      [1000, true],
-    ]);
-    expect(restored[0]?.request).toBe(earlier);
-    expect(restored[1]?.secrets).toEqual([INPUT.ref]);
-    // The recovered copy is the same use: the row names it as it did before the restore.
+    // The backup's copy is the use this home's journal holds: listed once, as this home's own.
+    expect(await listed()).toEqual([[earlier, 1000, false]]);
     expect(await row()).toMatchObject({ lastRequest: 1000, lastTask: TASK_TITLES["task-a"] });
 
     f.advance(1000);
-    await use("planning-after-restore", "task-b");
+    const later = await use("planning-after-restore", "task-b");
     expect(await row()).toMatchObject({ lastRequest: 3000, lastTask: TASK_TITLES["task-b"] });
-    // History still lists the older recovered copy last, the place the row used to read.
-    expect((await settings.view()).history.at(-1)).toMatchObject({ requestedAt: 1000 });
+    expect(await listed()).toEqual([
+      [earlier, 1000, false],
+      [later, 3000, false],
+    ]);
+  });
+
+  it("after a restore of a backup whose uses this home deleted, lists the recovered use among its own by date", async () => {
+    // INF-14407: history listed recovered uses after this home's own
+    // whatever their dates, so the page showed an older recovered use above
+    // a newer one. A recovered use the home no longer holds stays, labeled
+    // recovered, in date order (docs/secrets.md, "History").
+    const { f, settings, use, listed } = withBackups();
+    await settings.put(INPUT);
+    const earlier = await use("planning-before-backup", "task-a");
+    expect((await settings.action({ kind: "backup-recovery" })).message).toBe(
+      SECRETS_RECOVERY_WORDS.save.saved,
+    );
+    await f.answer(
+      SECRET_QUESTION_WORDS.deleteHistory,
+      (await settings.action({ kind: "delete-history" })).question,
+      settings,
+    );
+    expect(await listed()).toEqual([]);
+    f.advance(1000);
+    expect((await settings.action({ kind: "restore-recovery" })).message).toBe(
+      SECRETS_RECOVERY_WORDS.restore.restored,
+    );
+    f.advance(1000);
+    const later = await use("planning-after-restore", "task-b");
+    expect(await listed()).toEqual([
+      [expect.stringMatching(new RegExp(`^recovered:.+:${earlier}$`)), 1000, true],
+      [later, 3000, false],
+    ]);
   });
 
   it("delivers one terminal receipt to each waiting requester, never the broker's value or result", async () => {

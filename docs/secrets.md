@@ -223,7 +223,7 @@ A waiting request shows as one line naming its secrets, with Review request, whi
 While confirmation is in progress, Review request does not open another card.
 Searchable rows lead with each secret's name and its place (the optional environment) in quiet text, and say which task last used it and when, or that it is waiting, in use or not used yet.
 A use counts once the secret left for its program (`lastUseOf` in `journal.ts`): it ran, runs now, or may have run, as one whose outcome is unknown may have; an app sign-in's counted line counts when any use it counts did.
-The row names the newest such use by when it was asked, not by its place in history, which lists the uses a restore recovered after this home's own ones whatever their dates; a restore on the same computer lists each earlier use twice, so on the same date the row names this home's own copy, which keeps the task that asked.
+The row names the newest such use by when it was asked, not by its place in history; on the same date it names this home's own use over one a restore recovered, since only this home's own keeps the task that asked.
 A request refused, cancelled, left to expire or stopped before its program started leaves the row as it was, so the row never says a secret was given out when it was not; Use history still lists that request with how it ended.
 The view's `lastTask` carries that use's task title: the controller reads it from the task its own coordinator saw, or from the task a crewmate's intent names in the history (`taskIntent`), so it survives a restart; a use no task made, or by a task the home no longer knows, names only when.
 A reference appears only when another secret has the same name and place.
@@ -901,6 +901,7 @@ Linux windows do not approve: the Secret Service hands a key to any program runn
 ## History
 
 History is the journal read as metadata: what was asked, which secrets, the bound program, the requester's reason shown as theirs, how it was approved and how it ended.
+It lists each use once, in the order the uses were asked, and Use history shows the newest first: a use a restore recovered sits among this home's own by when it was asked, labeled recovered, and one this home's journal or an earlier restore already holds under the request it was asked under is not listed again ("Recovery boundary").
 A run a task's allowance covered (`forTask`) says so in place of an approval.
 A copy (`copied`) is the person's own and carries no program or reason.
 It never holds a value, an environment or a full request body.
@@ -1015,6 +1016,8 @@ Temporary permissions end before staging, while saved permissions change only on
 A failed stage never replaces the selected home, and an unused encrypted stage may remain if cleanup fails.
 
 The journal re-keys authenticated local history with its original timestamps and stores imported archive history separately with authenticated source and recovery-time metadata.
+It imports only the archive's uses the home does not already hold: a use is the request it was asked under, through the `recovered:` name each restore gives it, so a backup restored on the computer that made it adds none of the uses its journal still holds, and the same backup restored twice adds its uses once (`UseJournal.restore`).
+History leaves such copies out as it reads too (`UseJournal.history`), for a home an earlier build restored, and the restore leaves them out of the file so that a fold, which counts an app sign-in's uses on a line that names no request, never brings a copy back.
 Damaged authority does not discard history that the readable root still authenticates; recovery opens that journal independently of the unusable authority.
 Imported request identifiers are namespaced, pending imports become invalidated or unknown, and imported records never become receipts or live approvals.
 Earlier history files remain across generations, including records that cannot be authenticated after root loss, until explicit history deletion.

@@ -144,11 +144,10 @@ function gaveOut(item: HistoryItem): boolean {
  * row on the Secrets page names (docs/secrets.md, "Trusted controller"): a
  * request refused, cancelled, left to expire or stopped before its program
  * started is passed over, though Use history keeps it. It goes by
- * `requestedAt`, never by place: `history()` lists recovered uses after the
- * live ones whatever their dates. On the same date a live use wins over a
- * recovered one, since a restore on the same computer lists each earlier use
- * twice and only the live copy keeps the request its asking task is known by;
- * among live uses, or among recovered ones, the later listed wins.
+ * `requestedAt`, never by place, so a list in any order names the same use.
+ * On the same date a live use wins over a recovered one, since only the live
+ * copy keeps the request its asking task is known by; among live uses, or
+ * among recovered ones, the later listed wins.
  */
 export function lastUseOf(history: readonly HistoryItem[], ref: string): HistoryItem | undefined {
   let last: HistoryItem | undefined;
@@ -177,6 +176,32 @@ export type JournalSnapshot = {
   entries: Pick<Line, "at" | "entry">[];
   recovered: RecoveredHistory[];
 };
+
+/**
+ * `history()` names a recovered use `recovered:<collection>:<request>`, and a
+ * backup made after a restore carries that name, so a use each restore
+ * carried on holds one such prefix per restore.
+ */
+const RECOVERED_NAMES = /^(?:recovered:[0-9a-f-]{36}:)+/i;
+
+/**
+ * The uses among `uses` that no use in `held` already is, by the request each
+ * was asked under, whichever restores carried it (docs/secrets.md, "Recovery
+ * boundary"); each one kept joins `held`. A backup restored on the computer
+ * that made it carries the uses its journal still holds, and the same backup
+ * restored twice carries its uses twice.
+ */
+function unheld(
+  uses: readonly RecoveredHistory["uses"][number][],
+  held: Set<string>,
+): RecoveredHistory["uses"] {
+  return uses.filter((use) => {
+    const asked = use.request.replace(RECOVERED_NAMES, "");
+    if (held.has(asked)) return false;
+    held.add(asked);
+    return true;
+  });
+}
 
 /**
  * The durable use journal (docs/secrets.md, "Journal and reconciliation").
@@ -259,8 +284,15 @@ export class UseJournal {
       at: Number.POSITIVE_INFINITY,
     });
     for (const { at, entry } of snapshot.entries) await journal.appendAt(entry, at);
+    // A use this home already holds is left out here, not only when read: a
+    // fold may later count an app sign-in's live copy, which names no request.
+    const held = new Set(
+      snapshot.entries.flatMap(({ entry }) => (entry.kind === "requested" ? [entry.request] : [])),
+    );
+    for (const collection of snapshot.recovered) unheld(collection.uses, held);
+    const added = recovered && { ...recovered, uses: unheld(recovered.uses, held) };
     const collections = recoveredSchema.parse(
-      recovered ? [...snapshot.recovered, recovered] : snapshot.recovered,
+      added && added.uses.length > 0 ? [...snapshot.recovered, added] : snapshot.recovered,
     );
     if (collections.length === 0) return;
     await writePrivateFile(
@@ -357,19 +389,31 @@ export class UseJournal {
     await syncDirectory(dirname(this.path)).catch(() => {});
   }
 
+  /**
+   * Use history oldest first, which the page shows newest first: each use
+   * once, this home's own copy over a recovered one and an earlier restore's
+   * over a later one, and the recovered uses among this home's own by when
+   * they were asked (docs/secrets.md, "History"). It leaves copies out as it
+   * reads, too, since a home an earlier build restored keeps them on disk.
+   */
   history(): HistoryItem[] {
     const { whole, counted } = this.read();
-    return [
-      ...countedHistory(whole, counted, this.counting),
-      ...this.recovered.flatMap((collection) =>
-        collection.uses.map((item) => ({
+    const held = new Set(whole.map((use) => use.request));
+    const recovered = this.recovered
+      .flatMap((collection) =>
+        unheld(collection.uses, held).map((item) => ({
           ...item,
           request: `recovered:${collection.id}:${item.request}`,
           recoveredFrom: item.recoveredFrom ?? collection.home,
           recoveredAt: item.recoveredAt ?? collection.at,
         })),
-      ),
-    ];
+      )
+      .sort((a, b) => a.requestedAt - b.requestedAt);
+    return amongKept<HistoryItem>(
+      countedHistory(whole, counted, this.counting),
+      recovered,
+      (use) => use.requestedAt,
+    );
   }
 
   private liveHistory(): HistoryItem[] {
