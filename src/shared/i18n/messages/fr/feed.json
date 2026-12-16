@@ -163,6 +163,7 @@
   "feedRunsOnHere": "{name} s’exécute désormais sur {computer}. Sa prochaine tâche démarre {here}.",
   "feedRunsOnThere": "{name} s’exécute désormais {where}. Sa prochaine tâche y démarre ; une tâche déjà en cours se termine là où elle a commencé.",
   "feedServerReason": "{line} · Le serveur a répondu : {reason}",
+  "feedSignedOff": "Son équipier a clos la réponse quand vous y avez répondu",
   "feedStarted": "Démarrée",
   "feedStopped": "Arrêtée",
   "feedTagCheckFinished": {

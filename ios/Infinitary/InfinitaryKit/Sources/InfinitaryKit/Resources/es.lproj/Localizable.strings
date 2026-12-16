@@ -1996,6 +1996,7 @@
 "feedRunsOnHere" = "%3$@ ahora se ejecuta en %1$@. Su próxima tarea empieza %2$@.";
 "feedRunsOnThere" = "%1$@ ahora se ejecuta %2$@. Su próxima tarea empieza allí; una que ya se esté ejecutando termina donde empezó.";
 "feedServerReason" = "%1$@ · El servidor dijo: %2$@";
+"feedSignedOff" = "Su tripulante dio por cerrada la respuesta cuando contestaste debajo";
 "feedStarted" = "Iniciada";
 "feedStopped" = "Detenida";
 "feedUndelivered" = "Mensaje no entregado: %1$@";

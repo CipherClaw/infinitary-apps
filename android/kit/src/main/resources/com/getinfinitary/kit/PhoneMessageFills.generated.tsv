@@ -2076,6 +2076,7 @@ feedRunsOnFromHere	here,name,where
 feedRunsOnHere	computer,here,name	
 feedRunsOnThere	name,where	
 feedServerReason	line,reason	
+feedSignedOff		
 feedStarted		
 feedStopped		
 feedTagCheckFinished	count,project	count

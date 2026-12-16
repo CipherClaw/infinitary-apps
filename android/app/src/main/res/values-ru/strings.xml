@@ -2485,6 +2485,7 @@
     <string name="feedRunsOnHere">Проект %3$s теперь переведён на %1$s. Его следующая задача запустится %2$s.</string>
     <string name="feedRunsOnThere">Проект %1$s теперь работает %2$s. Его следующая задача запустится там; уже запущенная завершится там, где началась.</string>
     <string name="feedServerReason">%1$s · Ответ сервера: %2$s</string>
+    <string name="feedSignedOff">Член экипажа завершил ответ, когда вы ответили под ним</string>
     <string name="feedStarted">Запущена</string>
     <string name="feedStopped">Остановлена</string>
     <plurals name="feedTagCheckFinished">

@@ -156,6 +156,9 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       } else if (reason === "answered" && choice) {
         // The captain's own choice on the answer's card (INF-1845).
         fact = said("feedYouChose", { choice });
+      } else if (reason === "answered" && data.signedOff === true) {
+        // Its crewmate's sign-off under the captain's reply, never their click (INF-5563).
+        fact = said("feedSignedOff");
       } else if (
         reason === "answered" &&
         (typeof data.basisOf === "string" ||

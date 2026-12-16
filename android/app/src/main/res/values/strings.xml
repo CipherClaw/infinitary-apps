@@ -2323,6 +2323,7 @@
     <string name="feedRunsOnHere">%3$s runs on %1$s now. Its next task starts %2$s.</string>
     <string name="feedRunsOnThere">%1$s runs %2$s now. Its next task starts there; one already running finishes where it started.</string>
     <string name="feedServerReason">%1$s · The server said: %2$s</string>
+    <string name="feedSignedOff">Its crewmate signed the answer off under your reply</string>
     <string name="feedStarted">Started</string>
     <string name="feedStopped">Stopped</string>
     <plurals name="feedTagCheckFinished">

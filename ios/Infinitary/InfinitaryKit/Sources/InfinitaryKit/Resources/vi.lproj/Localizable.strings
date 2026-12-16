@@ -1996,6 +1996,7 @@
 "feedRunsOnHere" = "%3$@ hiện chạy trên %1$@. Tác vụ tiếp theo sẽ bắt đầu %2$@.";
 "feedRunsOnThere" = "%1$@ hiện chạy %2$@. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.";
 "feedServerReason" = "%1$@ · Máy chủ cho biết: %2$@";
+"feedSignedOff" = "Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới";
 "feedStarted" = "Đã khởi chạy";
 "feedStopped" = "Đã dừng";
 "feedUndelivered" = "Không gửi được tin nhắn: %1$@";
