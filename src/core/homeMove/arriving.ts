@@ -1193,13 +1193,17 @@ export class IncomingHomeMove {
     if (project.bundle) {
       const bundle = join(files, ...project.bundle.split("/"));
       await git(dirname(to), ["clone", bundle, to], { timeoutMs: 30 * 60_000 });
-      // Every branch and tag as the old home kept it, not only the one checked out.
+      // Every branch and tag as the old home kept it, not only the one checked out, and every
+      // ref the app keeps under its own names: a closed task's saved work is only there, so a
+      // task built on it could not start here without it.
       await git(to, [
         "fetch",
         "--update-head-ok",
         bundle,
         "+refs/heads/*:refs/heads/*",
         "+refs/tags/*:refs/tags/*",
+        "+refs/infinitary/*:refs/infinitary/*",
+        "+refs/fm3000/*:refs/fm3000/*", // Firstmate 3000's names, still read
       ]);
       await git(to, ["remote", "remove", "origin"]).catch(() => "");
     } else if (fromRemotes && project.remotes[0] && (await cloned(project.remotes[0], to))) {
