@@ -93,9 +93,13 @@ class PlayListingCapture {
     }
 
     private fun shown(tag: String) = if (tag == "activity-text") {
-        val rows = compose.onAllNodesWithTag(tag)
-        compose.waitUntil(15_000) { rows.fetchSemanticsNodes().isNotEmpty() && rows[0].isDisplayed() }
-        rows[0]
+        val rows = compose.onAllNodesWithTag(tag, useUnmergedTree = true)
+        var visible = -1
+        compose.waitUntil(15_000) {
+            visible = rows.fetchSemanticsNodes().indices.firstOrNull { rows[it].isDisplayed() } ?: -1
+            visible >= 0
+        }
+        rows[visible]
     } else {
         compose.onNodeWithTag(tag).also { node ->
             compose.waitUntil(15_000) { node.isDisplayed() }
@@ -142,7 +146,12 @@ class PlayListingCapture {
             // Only recover the hosted emulator's own System UI dialog, never an ANR from the app being photographed.
             val waiting = device.findObject(By.res("android", "aerr_wait"))
             if (waiting != null) {
-                check(device.hasObject(By.text("System UI isn't responding"))) { "An unexpected app is not responding" }
+                // Android's window title identifies the process regardless of the dialog's language or accessibility text.
+                val focus = device.executeShellCommand("dumpsys window displays").lineSequence()
+                    .filter { "mCurrentFocus=" in it }.toList()
+                check(focus.any { it.trimEnd().endsWith(" Application Not Responding: com.android.systemui}") }) {
+                    "An unexpected ANR dialog is in front: $focus"
+                }
                 println("Dismissed the hosted emulator's System UI dialog before capture")
                 waiting.click()
                 false
