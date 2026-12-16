@@ -214,8 +214,13 @@ abstract class Journey {
             if (shown == null && CardNodes.toTop(device) && runCatching { card()?.text }.getOrNull() == title) return
             val pager = waitFor(By.res("card-pager"), 2_000) ?: return@repeat
             val before = rowPlace()
-            val chevrons = pager.children.filter { it.isClickable }
-            chevrons.lastOrNull()?.click()
+            // The pager is drawn again as the row of cards changes, and a node gone by then throws before any touch is
+            // sent (UiObject2.getAccessibilityNodeInfo), so the next turn of the loop finds the pager again.
+            try {
+                pager.children.filter { it.isClickable }.lastOrNull()?.click()
+            } catch (_: StaleObjectException) {
+                return@repeat
+            }
             // The chevron turns the row in an animation waitForIdle does not wait for. While it runs both cards' titles
             // show, and the first found is the card being left, which then slides away; read then, it names the wrong
             // card and the next press turns the row back. So the title is read once the pager names the row's new place
