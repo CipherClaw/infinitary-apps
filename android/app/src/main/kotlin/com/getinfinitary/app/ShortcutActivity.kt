@@ -79,7 +79,7 @@ class ShortcutActivity : ComponentActivity() {
      */
     private var held = false
 
-    /** Message's panel, which a start of the same shortcut keeps while it asks for words or sends them. */
+    /** Message's panel, which its send moves from asking to sending to its answer. */
     private var messagePanel by mutableStateOf<ShortcutPanel>(ShortcutPanel.Asking)
 
     /** The panel's own wait: for the send's answer, the computer's facts or the record. */
@@ -98,25 +98,6 @@ class ShortcutActivity : ComponentActivity() {
             OPEN -> open()
             else -> finish()
         }
-    }
-
-    /**
-     * A shortcut started while this panel exists: Message's panel stays while it asks for words or sends them, so typed
-     * words and a send under way stay, and Open's own start over Home keeps its answer; any other start begins again, so
-     * Check tries the computer again and Open reads the record again rather than showing an answer from before.
-     */
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        val same = intent.action == this.intent?.action
-        val asking = intent.action == MESSAGE && (messagePanel == ShortcutPanel.Asking || messagePanel == ShortcutPanel.Sending)
-        if (same && (asking || intent.getBooleanExtra(OVER_HOME, false))) return
-        // The send itself runs in the app's scope; only this panel's wait for it stops.
-        work?.cancel(); work = null
-        release()
-        session = null
-        problem = null
-        setIntent(intent)
-        start()
     }
 
     override fun onStart() {
@@ -231,12 +212,11 @@ class ShortcutActivity : ComponentActivity() {
                         }
                     }
                     startActivity(link(this@ShortcutActivity, PhoneGlanceLink.Home))
-                    // Home opens in the app's own task, in front of this one; starting this panel again brings its task
-                    // back in front, where `OVER_HOME` keeps the panel as it is (`onNewIntent`), so it says no card waits
-                    // over Home, as the iPhone's dialog does.
+                    // Home opens in the app's own task, in front of this one. Starting this panel again without the
+                    // shortcut's cleared task brings its task back in front with the panel as it is, so it says no card
+                    // waits over Home, as the iPhone's dialog does.
                     startActivity(
-                        Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(OPEN).putExtra(OVER_HOME, true)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(OPEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 }
                 is PhoneShortcut.Opening.Card -> {
@@ -254,8 +234,6 @@ class ShortcutActivity : ComponentActivity() {
         const val CHECK = "com.getinfinitary.app.shortcut.CHECK"
         // i18n-exempt: the shortcuts' intent actions, never shown
         const val OPEN = "com.getinfinitary.app.shortcut.OPEN"
-        // i18n-exempt: an intent extra, never shown
-        private const val OVER_HOME = "over-home"
 
         /** How long Sent shows before the panel closes by itself; any other answer waits for Close. */
         const val SENT_SHOWN_MS = 1_500L
