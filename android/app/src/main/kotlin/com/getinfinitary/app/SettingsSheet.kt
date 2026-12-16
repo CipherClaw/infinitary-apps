@@ -256,7 +256,7 @@ fun SettingsSheet(
     val keys = { event: KeyEvent, itself: Boolean ->
         when {
             PhoneKeyCommand.Back.matches(event) -> (page != SettingsPage.List).also { if (it) back() }
-            PhoneKeyCommand.Settings.matches(event) -> { page = SettingsPage.List; true }
+            PhoneKeyCommand.Settings.matches(event) -> { openPage(SettingsPage.List); true }
             page == SettingsPage.List && (event.key == Key.DirectionDown || event.key == Key.DirectionUp) && !event.isCtrlPressed &&
                 !event.isMetaPressed && !event.isAltPressed && !event.isShiftPressed -> when {
                 itself -> runCatching { firstRow.requestFocus() }.isSuccess
