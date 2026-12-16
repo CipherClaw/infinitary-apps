@@ -37,10 +37,12 @@ capture() {
             -e listingShape "$shape" -e catalogLanguage "$catalog" -e captureDisplay "${display:-none}" \
             "$package.test/androidx.test.runner.AndroidJUnitRunner")"
         printf '%s %s\n%s\n' "$locale" "$shape" "$result"
-        grep -q '^OK (1 test)' <<< "$result"
         target="$output/listings/$locale/graphics/$folder"
         mkdir -p "$target"
-        adb exec-out run-as "$package" tar -C files/play-listing -cf - . | tar -xf - -C "$target"
+        if adb shell run-as "$package" test -d files/play-listing; then
+            adb exec-out run-as "$package" tar -C files/play-listing -cf - . | tar -xf - -C "$target"
+        fi
+        grep -q '^OK (1 test)' <<< "$result"
     done <<< "$languages"
 }
 

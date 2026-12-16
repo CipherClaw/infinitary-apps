@@ -6,8 +6,6 @@ import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -15,6 +13,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import com.getinfinitary.app.MainActivity
 import com.getinfinitary.app.R
 import com.getinfinitary.kit.PhoneMessages as Words
@@ -31,10 +32,12 @@ class PlayListingCapture {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val args = InstrumentationRegistry.getArguments()
+    private val device = UiDevice.getInstance(instrumentation)
 
     @Test fun capture() {
         assertEquals(args.getString("catalogLanguage"), compose.activity.getString(R.string.catalog_language))
         val shape = requireNotNull(args.getString("listingShape"))
+        front()
         shown("open-sample").performClick()
         shown("card-sample-photo")
         when (shape) {
@@ -48,7 +51,7 @@ class PlayListingCapture {
                 photo("04-tasks", "task-sample-3", Words.`phoneTabTasks`())
                 shown("task-sample-3").performClick()
                 photo("05-task-record", "record-tabs", Words.`phoneSampleTaskNewsletter`())
-                key(KeyEvent.KEYCODE_3)
+                openActivity("tab-activity")
                 photo("06-activity", "activity-text", Words.`phoneTabActivity`())
                 key(KeyEvent.KEYCODE_I)
                 photo("07-computer", "home-name", Words.`phoneAppYourComputer`())
@@ -62,7 +65,7 @@ class PlayListingCapture {
                 photo("02-tasks", "task-sample-3", Words.`phoneTabTasks`())
                 shown("task-sample-3").performClick()
                 photo("03-task-record", "record-tabs", Words.`phoneSampleTaskNewsletter`())
-                key(KeyEvent.KEYCODE_3)
+                openActivity("sidebar-tab-activity")
                 photo("04-activity", "activity-text", Words.`phoneTabActivity`())
             }
             "square-inner", "wide-inner" -> {
@@ -73,6 +76,12 @@ class PlayListingCapture {
             "wide-outer" -> photo("03-wide-outer", "card-sample-photo", Words.`phoneSampleCardPhotoTitle`())
             else -> error("No screenshot set for $shape")
         }
+    }
+
+    private fun openActivity(tab: String) {
+        front()
+        shown("record-back").performClick()
+        shown(tab).performClick()
     }
 
     private fun showTasksWithCard() {
@@ -96,13 +105,19 @@ class PlayListingCapture {
 
     private fun photo(name: String, tag: String, caption: String) {
         shown(tag)
-        if (tag.startsWith("card-sample-")) {
-            val body = compose.onAllNodes(hasTestTag("card-body") and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
-            // The WebView stays at its 48 dp placeholder until its first body layout reaches Compose.
-            val placeholder = 48 * compose.activity.resources.displayMetrics.density
-            compose.waitUntil(15_000) { body.fetchSemanticsNodes().any { it.boundsInRoot.height > placeholder } }
+        front()
+        val body = when (tag) {
+            "card-sample-photo" -> Words.`phoneSampleCardPhotoBody`()
+            "card-sample-friday" -> Words.`phoneSampleCardFridayBody`()
+            "card-sample-swap" -> Words.`phoneSampleCardSwapBody`()
+            else -> null
+        }
+        if (body != null) {
+            // A short translated body can be smaller than the WebView's initial placeholder.
+            assertTrue("The sample card body is visible: $name", device.wait(Until.hasObject(By.text(body)), 15_000))
         }
         instrumentation.uiAutomation.waitForIdle(250, 5_000)
+        front()
         val display = args.getString("captureDisplay")?.takeUnless { it == "none" }?.let {
             require(it.all(Char::isDigit) && it.isNotEmpty())
             " -d $it"
@@ -121,9 +136,26 @@ class PlayListingCapture {
         }
     }
 
+    private fun front() {
+        val app = instrumentation.targetContext.packageName
+        compose.waitUntil(15_000) {
+            // Only recover the hosted emulator's own System UI dialog, never an ANR from the app being photographed.
+            val waiting = device.findObject(By.res("android", "aerr_wait"))
+            if (waiting != null) {
+                check(device.hasObject(By.text("System UI isn't responding"))) { "An unexpected app is not responding" }
+                println("Dismissed the hosted emulator's System UI dialog before capture")
+                waiting.click()
+                false
+            } else {
+                device.currentPackageName == app
+            }
+        }
+    }
+
     private fun nextCard() = key(KeyEvent.KEYCODE_RIGHT_BRACKET, KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
 
     private fun key(code: Int, meta: Int = KeyEvent.META_CTRL_ON) {
+        front()
         val now = SystemClock.uptimeMillis()
         for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
             instrumentation.sendKeySync(KeyEvent(now, SystemClock.uptimeMillis(), action, code, 0, meta))
