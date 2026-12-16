@@ -514,122 +514,114 @@ export function PictureViewer({
 
   // The keys, while it is open. Captured at the window so they reach the
   // viewer wherever focus stands and never the stack's paging or the
-  // shell's own Escape underneath.
-  useEffect(() => {
-    if (leaving) return;
-    const onKey = (event: KeyboardEvent) => {
-      // The picture's menu takes the keys while it is open: its Esc closes it alone.
-      if (menuAt) return;
-      // A dialog of its own over the viewer, the note popover, keeps its keys.
-      const over =
-        event.target instanceof HTMLElement ? event.target.closest('[role="dialog"]') : null;
-      if (over && over !== dialogRef.current) return;
-      const onControl =
-        event.target instanceof HTMLElement &&
-        event.target.closest("button") !== null &&
-        dialogRef.current?.contains(event.target);
-      // Shift+F10 or the menu key opens the picture's menu, on a demo too.
-      if (event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
-        openMenuByKey();
+  // shell's own Escape underneath. The listener stays put while the viewer
+  // is open and reads the newest handler: a listener swapped while a key is
+  // being dispatched, as an earlier window listener's state change can make
+  // React do, never hears that key.
+  const keyHandler = useRef<(event: KeyboardEvent) => void>(() => {});
+  keyHandler.current = (event: KeyboardEvent) => {
+    // The picture's menu takes the keys while it is open: its Esc closes it alone.
+    if (menuAt) return;
+    // A dialog of its own over the viewer, the note popover, keeps its keys.
+    const over =
+      event.target instanceof HTMLElement ? event.target.closest('[role="dialog"]') : null;
+    if (over && over !== dialogRef.current) return;
+    const onControl =
+      event.target instanceof HTMLElement &&
+      event.target.closest("button") !== null &&
+      dialogRef.current?.contains(event.target);
+    // Shift+F10 or the menu key opens the picture's menu, on a demo too.
+    if (event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) {
+      openMenuByKey();
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    // A demo's keys are its controls' own; only Esc and the Tab ring are the viewer's.
+    if (demo && event.key !== "Escape" && event.key !== "Tab") return;
+    let handled = true;
+    // Point at on: the arrows move a box, Shift with them sizes it, Enter
+    // writes its note and Esc turns Point at off, leaving the viewer open.
+    if (point?.on && size) {
+      const arrow = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+      }[event.key];
+      if (arrow) {
+        const step = keyStep(size);
+        const from = keyBox ?? middleBox(size);
+        const [dx, dy] = arrow as [number, number];
+        if (point.tool !== "box") point.setTool("box");
+        setKeyBox(
+          !keyBox
+            ? from
+            : event.shiftKey
+              ? sizedBox(from, dx * step, dy * step)
+              : movedBox(from, dx * step, dy * step),
+        );
         event.preventDefault();
         event.stopPropagation();
         return;
       }
-      // A demo's keys are its controls' own; only Esc and the Tab ring are the viewer's.
-      if (demo && event.key !== "Escape" && event.key !== "Tab") return;
-      let handled = true;
-      // Point at on: the arrows move a box, Shift with them sizes it, Enter
-      // writes its note and Esc turns Point at off, leaving the viewer open.
-      if (point?.on && size) {
-        const arrow = {
-          ArrowLeft: [-1, 0],
-          ArrowRight: [1, 0],
-          ArrowUp: [0, -1],
-          ArrowDown: [0, 1],
-        }[event.key];
-        if (arrow) {
-          const step = keyStep(size);
-          const from = keyBox ?? middleBox(size);
-          const [dx, dy] = arrow as [number, number];
-          if (point.tool !== "box") point.setTool("box");
-          setKeyBox(
-            !keyBox
-              ? from
-              : event.shiftKey
-                ? sizedBox(from, dx * step, dy * step)
-                : movedBox(from, dx * step, dy * step),
-          );
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
-        if (event.key === "Escape") {
-          point.toggle();
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
-        if (event.key === "Enter" && !onControl && marksLayer.current) {
-          const place = keyBox ?? middleBox(size);
-          setKeyBox(null);
-          point.mark(place, placeClientBox(place, marksLayer.current.getBoundingClientRect()));
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
+      if (event.key === "Escape") {
+        point.toggle();
+        event.preventDefault();
+        event.stopPropagation();
+        return;
       }
-      switch (event.key) {
-        case "Escape":
-          close();
-          break;
-        case "ArrowLeft":
-          go(index - 1);
-          break;
-        case "ArrowRight":
-          go(index + 1);
-          break;
-        case "Home":
-          go(0);
-          break;
-        case "End":
-          go(pictures.length - 1);
-          break;
-        case "z":
-        case "Z":
-          toggle();
-          break;
-        case "Enter":
-        case " ":
-          // A focused control is pressed by the key itself.
-          if (onControl) return;
-          toggle();
-          break;
-        case "Tab":
-          if (!tabRing(event, dialogRef.current)) return;
-          break;
-        default:
-          handled = false;
+      if (event.key === "Enter" && !onControl && marksLayer.current) {
+        const place = keyBox ?? middleBox(size);
+        setKeyBox(null);
+        point.mark(place, placeClientBox(place, marksLayer.current.getBoundingClientRect()));
+        event.preventDefault();
+        event.stopPropagation();
+        return;
       }
-      if (!handled) return;
-      event.preventDefault();
-      event.stopPropagation();
-    };
+    }
+    switch (event.key) {
+      case "Escape":
+        close();
+        break;
+      case "ArrowLeft":
+        go(index - 1);
+        break;
+      case "ArrowRight":
+        go(index + 1);
+        break;
+      case "Home":
+        go(0);
+        break;
+      case "End":
+        go(pictures.length - 1);
+        break;
+      case "z":
+      case "Z":
+        toggle();
+        break;
+      case "Enter":
+      case " ":
+        // A focused control is pressed by the key itself.
+        if (onControl) return;
+        toggle();
+        break;
+      case "Tab":
+        if (!tabRing(event, dialogRef.current)) return;
+        break;
+      default:
+        handled = false;
+    }
+    if (!handled) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  useEffect(() => {
+    if (leaving) return;
+    const onKey = (event: KeyboardEvent) => keyHandler.current(event);
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [
-    leaving,
-    close,
-    go,
-    toggle,
-    index,
-    pictures.length,
-    demo,
-    point,
-    size,
-    keyBox,
-    menuAt,
-    openMenuByKey,
-  ]);
+  }, [leaving]);
 
   // A queued mark opened from its note is written again where it is drawn, once it is drawn.
   const again = point?.again;

@@ -120,8 +120,8 @@ export function WaitingPictures({
   onRemove,
 }: WaitingPicturesProps) {
   const [peek, setPeek] = useState<Peek | null>(null);
+  // The peek as last set, read by the window's key listener before React draws it.
   const peekRef = useRef<Peek | null>(null);
-  peekRef.current = peek;
   const [open, setOpen] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const goneAt = useRef(Number.NEGATIVE_INFINITY);
@@ -133,12 +133,19 @@ export function WaitingPictures({
   // The thumbnail that opened the viewer, which its close gives the focus back to.
   const opener = useRef<string | null>(null);
 
+  const show = useCallback((next: Peek) => {
+    peekRef.current = next;
+    setPeek(next);
+  }, []);
+  // Every key passes through here, so it sets state only when a peek shows: a state change
+  // during a key's dispatch draws the picture viewer again mid-dispatch, which swaps its window
+  // key listener and so misses that very key.
   const hide = useCallback(() => {
     window.clearTimeout(timer.current);
-    setPeek((was) => {
-      if (was) goneAt.current = performance.now();
-      return null;
-    });
+    if (!peekRef.current) return;
+    peekRef.current = null;
+    goneAt.current = performance.now();
+    setPeek(null);
   }, []);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -175,11 +182,11 @@ export function WaitingPictures({
     // Resting on a neighbour while one shows, or just after it went, moves it there at once.
     const arrival = labelArrival(peek !== null, performance.now() - goneAt.current);
     if (arrival !== "wait") {
-      setPeek({ id, thumb });
+      show({ id, thumb });
       return;
     }
     timer.current = window.setTimeout(
-      () => setPeek({ id, thumb }),
+      () => show({ id, thumb }),
       motionToken(thumb, "--delay-label"),
     );
   };
@@ -220,7 +227,7 @@ export function WaitingPictures({
                 // closing do not.
                 if (returning.current) returning.current = false;
                 else if (event.currentTarget.matches(":focus-visible"))
-                  setPeek({ id: image.id, thumb: event.currentTarget });
+                  show({ id: image.id, thumb: event.currentTarget });
               }}
               onBlur={hide}
               onClick={() => {
