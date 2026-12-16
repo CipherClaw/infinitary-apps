@@ -37,7 +37,11 @@ class PhoneApp : Application() {
         appearance = PhoneAppearance(PreferencesSaved(this))
         alerts = CardAlerts(this)
         val scope = MainScope()
-        glance = PhoneGlanceWriter(PhoneGlanceStore(noBackupFilesDir)) { scope.launch { InfinitaryWidget.redraw(this@PhoneApp) } }
+        // Each write of the widget's record redraws the widget and offers its waiting cards as app shortcuts.
+        glance = PhoneGlanceWriter(PhoneGlanceStore(noBackupFilesDir)) {
+            scope.launch { InfinitaryWidget.redraw(this@PhoneApp) }
+            scope.launch { CardShortcuts.follow(this@PhoneApp) }
+        }
         alerts.glanced = glance::pushed
         val colors = combine(appearance.look, appearance.ownThemes) { look, _ -> PhoneGlanceWriter.colors(appearance, look) }
             .stateIn(scope, SharingStarted.Eagerly, PhoneGlanceWriter.colors(appearance, appearance.look.value))

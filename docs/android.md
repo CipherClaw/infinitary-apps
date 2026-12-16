@@ -440,6 +440,29 @@ Glance draws at most ten children in a row or column and leaves the rest out wit
 The `widget` part (`WidgetJourney`) reads Android's record of the provider, places the widget through the emulator's own launcher, sees it say to join before a join and with the sample open, reads a waiting card's title and the waiting total from it once joined, opens that card with a tap, sees a new card reach it with no refresh, opens the card, task and message links, refuses a card link naming an unknown computer, checks that the sealed file holds no title, and sees Leave empty it.
 The launcher places the widget at its small size, so the journey opens the task and message links the medium and large sizes carry rather than tapping their rows.
 
+### App shortcuts
+
+A press and hold on the app's icon offers three app shortcuts, the iPhone's Shortcuts in Android's form (`docs/ios.md`, "Shortcuts"): Message your first mate, Check what's waiting and Open a waiting card, declared in `res/xml/shortcuts.xml` with the same words.
+An app shortcut opens an activity, so Message and Check open `ShortcutActivity`, a small panel in the app's look over a dimmed screen, in a task of its own that stays out of Recents, so the app in use stays under it and comes back when it closes.
+A tap outside the panel, Back or Escape closes it, and Ctrl or Meta with Enter sends, as in the message box.
+
+Message asks for the words, then sends them once through the message box's own send to the computer shown, through the kept session, which Tailscale and the connection start for as Home does.
+`PhoneShortcut.send` waits at most 15 seconds: it says Sent only after the computer accepted the message, then closes after a moment; that nothing was sent when the computer stayed out of reach or contact went before the message left; the computer's own reason when it turned the message away; and to check before sending again when the answer was lost or came too late.
+It never queues or retries, and the limit ends only the wait, never a send already made.
+Check tries the computer for up to 8 seconds; once its board is read it writes the widget's record (`PhoneGlanceWriter`) and answers from it, and otherwise it answers from the kept record, saying the computer is out of reach and the time of its facts (`PhoneShortcut.said`).
+Open a waiting card opens the record's first card through the widget's card link, as a widget tap does; with no card waiting it opens Home and says so.
+With no computer joined, as with the sample open or after Leave, each says to open Infinitary and join a computer, and opens nothing.
+None answers a card or changes work beyond the one message, and none runs on a locked phone: Android starts app shortcuts only from an unlocked launcher, and the panel does not show over the lock screen.
+
+Beside the three, the record's waiting cards are offered as dynamic shortcuts in Home's order (`CardShortcuts`), each opening its card through the widget's link; they follow every write of the record, so after Leave none is offered.
+A card shortcut placed on the home screen cannot be taken off it by the app, so once its card no longer waits it takes the words Open a waiting card and turns off, and no card's title stays outside the app; it turns on again if the card waits again.
+Android's App Functions are left out.
+
+`PhoneShortcutTest` ports the iPhone's `PhoneShortcutTests`: the live and kept answers, the join line, the words for each end of a send, where Open leads and the cards offered.
+`PhoneShortcutSendRulesTest` runs every order of the computer coming in reach, the answer arriving, being lost or never coming, and the 15-second limit, over a set of moments around the limit on virtual time, and checks that each send answers by the limit, sends at most once, says Sent only when accepted, and says nothing was sent only when nothing left.
+The pictures draw Message asking, sending and its answer, and Check while it tries the computer.
+The `shortcuts` part (`ShortcutsJourney`) reads Android's record of the three shortcuts, starts each from the emulator's own launcher before a join and sees the join line, then once joined sends a message that is kept once, loses its answer, holds it past the limit, and sends with the computer away, checks live and from the record, opens the first card and another through its card shortcut, sees a placed card shortcut turn off once its card closes, opens Home with no card waiting, and sees Leave take the card shortcuts away.
+
 ### Secrets approvals
 
 The phone approves secret uses as the iPhone does (`docs/secrets.md`, "Remote decisions"; `docs/ios.md`, "Settings").
@@ -738,4 +761,4 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
 | `rest` | `testCharacterAndPastChoices` | `CharacterAndPastChoicesJourney` |
 
-The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts come in Phase 3.
+The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts have `PhoneShortcutTest`, `PhoneShortcutSendRulesTest` and the `shortcuts` part ("App shortcuts").
