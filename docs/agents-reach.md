@@ -159,6 +159,10 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
 - A card's saved words are marked the same way on every read: the fence is a keyed digest under a secret the process draws once (`readerSavedAnswer`), so the context, which sends only what changed, leaves an unchanged reader card out, and the by-key read still shows a body its newest card and closing choice share once.
 - Its report refuses `recovery_ways`, `work_wait`, `result` and `check_back`, and a reader takes no `result_schema`: each is free text the host would pass on unmarked, so what it would say goes in the report's own words.
 
+The marks and their reminders speak to agents, so the captain's screens show the reader's words alone.
+Every read the home serves them - the board and its pushes, a key lookup, a search and the record with its Activity and timeline, which the Mac, both phones, other computers and the captain's `infinitary-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`, `withoutFences` in `src/shared/outsideData.ts`), while the saved record and every agent read keep them.
+The timeline takes them out before it cuts a summary to its first line, so a follow-up's filing line names why rather than the first reminder.
+
 ### A reader's offer rows
 
 A reader proposes work on an open issue of its own project with `file_followup`'s `issue` and `offer`, the id of an offer a runbook that is on declares for the project (`docs/runbooks.md`, "Reader offers"); Outside work items declares `reproduce` for a bug and `plan` for an idea, and its reader part says when to propose each.
