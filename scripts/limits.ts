@@ -980,9 +980,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MAX_REFUSED: physical(
       "a project whose folder git cannot write, such as on a full disk, is tried again at the next launch",
     ),
-    CLEANUP_LOCK_LEFT_MS: physical(
-      "git's own age for a cleanup's lock left by one that died; a project with a newer one is tried again at the next launch",
-    ),
   },
   "src/core/workspace/taskBranches.ts": {
     // The captain's approved branch-naming plan chose 48 for a title's slug.
