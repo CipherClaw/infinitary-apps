@@ -735,9 +735,11 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
   // optional description on every Bash call, and real Claude sessions wrote one on each task
   // command line at about 150 output tokens a trial; only a Claude seat served commands is told
   // it needs none, since a tools seat runs no task command and Pi's bash takes no description.
-  it("tells only a Claude crewmate served commands that a task command needs no description", () => {
+  // The line names only the app's tool commands, so a load run or browser line keeps the
+  // description the Crewmate tab shows as its reading.
+  it("tells only a Claude crewmate served commands that an app tool command needs no description", () => {
     const line =
-      "A task command's bash call needs no description: its command line says what it does.";
+      "A bash call running only commands listed as the app's tools needs no description: its command line says what it does.";
     expect(withAppToolWords("commands", () => crewmateBackendNote("claude"))).toContain(line);
     expect(withAppToolWords("tools", () => crewmateBackendNote("claude"))).not.toContain(line);
     for (const backend of ["pi", "antigravity"] as const)
