@@ -1,5 +1,6 @@
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
+import { estimateTokens } from "../routing/capability";
 import { type JsonSchema, verbCallTemplate } from "./appToolCommands";
 import {
   APP_TOOL_COMMANDS,
@@ -154,4 +155,28 @@ export function appCommandsNote(held: readonly HeldAppTool[]): string | undefine
     APP_COMMANDS_HELP_LINE,
     "Several of these commands may share one shell line joined by `;`, and each answers in turn.",
   ].join("\n");
+}
+
+/**
+ * The tokens a session served commands carries fewer than one served the same
+ * tools as tools: each bridged tool's name, description and schema as a
+ * provider is sent them, less the command lines served in their place. Counted
+ * at the app's own four characters a token (`estimateTokens`), which counts a
+ * schema's dense JSON as fewer tokens than a provider does, so the summary
+ * point this lowers never falls below where a tools session would summarize.
+ */
+export function unservedToolTokens(held: readonly HeldAppTool[], note: string | undefined): number {
+  const tools = held.reduce(
+    (sum, tool) =>
+      sum +
+      estimateTokens(
+        JSON.stringify({
+          name: tool.name,
+          description: tool.description,
+          input_schema: tool.parameters,
+        }),
+      ),
+    0,
+  );
+  return Math.max(0, tools - (note ? estimateTokens(note) : 0));
 }

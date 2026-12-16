@@ -17,7 +17,7 @@ import { parseAccountKey } from "../placed/placedAccounts";
 import { sameModel } from "../placed/placedSpecs";
 import { runbooksUnder, sessionPolicy } from "../policy/sessionPolicy";
 import { crewRunbookText, crewServing } from "../runbooks/runbooks";
-import { summaryCompaction } from "../session/compaction";
+import { compactionNow, SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import {
   type ConversationFacts,
   conversationWorking,
@@ -262,7 +262,11 @@ export class CrewSessions {
     spec.personalResources = !spec.fenced && !policy.disablePersonalResources && optedIn;
     if (policy.disableClaudePluginSkills) spec.noClaudePluginSkills = true;
     const summaryPoint = this.core.options.summaryPoint;
-    if (summaryPoint) spec.compaction = () => summaryCompaction(summaryPoint());
+    if (summaryPoint) {
+      // Automatic stays the spec's own rule, read from what it was served.
+      const automatic = compactionNow(spec.compaction) ?? SESSION_COMPACTION;
+      spec.compaction = () => summaryCompaction(summaryPoint(), automatic);
+    }
     const crewApproval = this.core.options.crewApproval;
     if (crewApproval)
       spec.approval = () =>
