@@ -58,12 +58,33 @@ on:
 permissions:
   contents: read
 
-# A request on a branch cancels the same branch's older request of the same selection; a call runs in its own group.
-concurrency:
-  group: ${{ github.workflow == 'android' && format('android-{0}-{1}-{2}-{3}', github.ref, inputs.affected, inputs.parts, inputs.journeys) || format('android-{0}', github.run_id) }}
-  cancel-in-progress: ${{ github.workflow == 'android' && github.ref != 'refs/heads/main' }}
+# A first-attempt request on a task branch replaces the branch's older request of the same selection, every input
+# the same, as phone.yml's does; main, a rerun and a call are never replaced. The run carries no concurrency group: a
+# group named for the selection grew with its parts and failed a request at creation, with no job, once the name
+# reached 400 characters (docs/testing.md, "What a task branch requests").
 
 jobs:
+  replace-older-request:
+    name: Manual request · Replace an older request of the same Android check
+    if: github.workflow == 'android' && github.ref != 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Replacing is housekeeping: it never decides whether the requested parts passed.
+    continue-on-error: true
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions/replace-older-request
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/replace-older-request
+        with:
+          check: android
+          selection: ${{ toJSON(inputs) }}
+
   checks:
     name: ${{ format('{0} · Android build, JVM tests and pictures (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04

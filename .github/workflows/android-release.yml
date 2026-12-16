@@ -66,8 +66,11 @@ jobs:
     # Every part of the Android lane, journeys included, at the resolved source; the upload waits for all of it.
     name: Requested Play upload · Android checks
     uses: ./.github/workflows/android.yml
+    # GitHub starts no job of a called workflow that asks for more than this grant, even one its condition skips:
+    # android.yml's replace-older-request job, which a call skips, asks for actions: write.
     permissions:
       contents: read
+      actions: write
     with:
       trigger: Requested Play upload
       ref: ${{ needs.resolve.outputs.source_commit }}

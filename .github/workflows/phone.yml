@@ -135,17 +135,40 @@ permissions:
   contents: read
 
 # INF-3380 (the captain's direction A, "the workflow files cancel the older run themselves"):
-# a first-attempt request on a task branch shares a group with the branch's requests of the
-# same selection, so the next one cancels the older run, waiting or running. Another selection,
-# such as INF-3205's one-device replacement proof or a request with another site_visit, runs beside it. Main, a rerun and every call
-# (github.workflow is then the caller's name; the phone release's two device calls among them)
-# keep a group of their own run, attempt and device. Cancelling, never queueing, keeps INF-487's
-# fix: no run waits behind another run in the group, only for a free phone guest.
-concurrency:
-  group: ${{ github.workflow == 'phone' && github.ref != 'refs/heads/main' && github.run_attempt == '1' && format('phone-request-{0}-device={1}-affected={2}-base={3}-parts={4}-waits={5}-starve={6}-perf={7}-recording={8}-observer={9}-evidence={10}-since={11}-tools={12}-visit={13}', github.ref, inputs.device, inputs.affected, inputs.base, inputs.parts, inputs.waits, inputs.starve, inputs.perf, inputs.recording, inputs.guest_observer, inputs.evidence_run, inputs.last_pass, inputs.tools, inputs.site_visit && '1' || '0') || format('phone-run-{0}-{1}-{2}', github.run_id, github.run_attempt, inputs.device) }}
-  cancel-in-progress: ${{ github.workflow == 'phone' }}
+# a first-attempt request on a task branch replaces the branch's older request of the same
+# selection, waiting or running. Another selection, such as INF-3205's one-device replacement
+# proof or a request with another site_visit, runs beside it. Main, a rerun and every call
+# (github.workflow is then the caller's name; the phone release's calls among them) are never
+# replaced. The run carries no concurrency group: a group named for the selection grew with its
+# parts, and GitHub failed a request of fifteen parts at creation with no job (run 49831634718)
+# once the name reached 400 characters, which no expression can shorten. The
+# replace-older-request job below does the replacing with the selection's hash instead, as
+# journeys.yml's does (INF-3635). Cancelling, never queueing, keeps INF-487's fix: no run waits
+# behind another run, only for a free phone guest.
 
 jobs:
+  # Every input but task and reason chooses what the request checks.
+  replace-older-request:
+    name: Manual request · Replace an older request of the same phone check
+    if: github.workflow == 'phone' && github.ref != 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').light_gate || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    # Replacing is housekeeping: it never decides whether the requested parts passed.
+    continue-on-error: true
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions/replace-older-request
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/replace-older-request
+        with:
+          check: phone
+          selection: ${{ toJSON(inputs) }}
+          leave-out: task reason
+
   # INF-2576 (the captain's choice "A, write the rules and add the phone workflow guard"): a
   # request on a branch that would run every part names its task and reason, as a full Linux
   # sweep does, and is refused on a light Linux machine before it waits for a phone guest
