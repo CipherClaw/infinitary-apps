@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { access, mkdir, readdir, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, win32 } from "node:path";
 import { hostEnv } from "../hostEnv";
 
 /**
@@ -399,6 +399,33 @@ export function windowsPowerShell(env: NodeJS.ProcessEnv = process.env): string 
   return join(root, "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 }
 
+/** `env` with no `PSModulePath`, in any of the spellings Windows reads as one name. */
+export function withoutModulePath(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const kept: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(env))
+    if (name.toUpperCase() !== "PSMODULEPATH") kept[name] = value;
+  return kept;
+}
+
+/**
+ * The environment Windows' own PowerShell runs the app's own scripts in: `env` with its module
+ * path pinned to that PowerShell's own modules folder. PowerShell 7 puts its own module folders
+ * ahead of Windows' on `PSModulePath`, and every program it starts hands them on, the app
+ * included; Windows PowerShell then finds PowerShell 7's copy of a module both ship first - such
+ * as Microsoft.PowerShell.Security, which holds `Get-Acl` - and cannot load it. The app's scripts
+ * use only modules Windows ships, so they need no other folder.
+ */
+export function windowsPowerShellEnv(
+  env: NodeJS.ProcessEnv,
+  powershell: string = windowsPowerShell(env),
+): NodeJS.ProcessEnv {
+  return {
+    ...withoutModulePath(env),
+    // i18n-exempt: a folder name Windows gives, never words shown to a person
+    PSModulePath: win32.join(win32.dirname(powershell), "Modules"),
+  };
+}
+
 /** PowerShell's `-EncodedCommand`: the script in UTF-16LE, base64. */
 export function encodedCommand(script: string): string {
   return Buffer.from(script, "utf16le").toString("base64");
@@ -431,7 +458,7 @@ export const powerShellAccess: AccessRun = (ask) =>
         encodedCommand(ACCESS_SCRIPT),
       ],
       {
-        env: { ...hostEnv(), INFINITARY_ACCESS_ASK: JSON.stringify(ask) },
+        env: { ...windowsPowerShellEnv(hostEnv()), INFINITARY_ACCESS_ASK: JSON.stringify(ask) },
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
       },

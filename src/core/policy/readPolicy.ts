@@ -36,6 +36,7 @@ import {
 import { z } from "zod";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
+import { windowsPowerShellEnv } from "../storage/ownerOnly";
 
 /**
  * Where an administrator's policy is read from (docs/managed-policy.md,
@@ -158,13 +159,10 @@ export function powershellEnv(env: NodeJS.ProcessEnv, powershell: string): NodeJ
   const kept: NodeJS.ProcessEnv = {};
   for (const [name, value] of Object.entries(env)) {
     const upper = name.toUpperCase();
-    if (upper.startsWith("COR_") || upper.startsWith("COMPLUS_") || upper === "PSMODULEPATH")
-      continue;
+    if (upper.startsWith("COR_") || upper.startsWith("COMPLUS_")) continue;
     kept[name] = value;
   }
-  // i18n-exempt: a folder name Windows gives, never words shown to a person
-  kept.PSModulePath = win32.join(win32.dirname(powershell), "Modules");
-  return kept;
+  return windowsPowerShellEnv(kept, powershell);
 }
 
 export function systemPolicyIo(): PolicyIo {
