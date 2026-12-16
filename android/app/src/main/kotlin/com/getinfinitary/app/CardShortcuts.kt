@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
  * shortcuts"): the widget's record's cards in Home's order, each opening its card through the widget's link. They follow
  * each change of the record's waiting cards, so once the phone shows no computer, as after Leave, none is offered. A card
  * shortcut a person placed on the home screen cannot be taken off it by the app, so once its card no longer waits it
- * loses its title and turns off, and no title stays outside the app.
+ * loses its title and then turns off, and a title stays outside the app only until Android takes that retitle.
  */
 object CardShortcuts {
     /**
@@ -27,7 +27,11 @@ object CardShortcuts {
     private var offeredLast: List<PhoneShortcut.CardShortcut>? = null
     private val one = Mutex()
 
-    /** Offers the cards of the record the widget draws now. A refusal by Android, such as its rate limit, waits for the next write. */
+    /**
+     * Offers the cards of the record the widget draws now. Android's rate limit refuses an update by answering false
+     * rather than throwing, so `offer` turns that answer into a failure, and a refused offer is tried again at the next
+     * write.
+     */
     suspend fun follow(context: Context) {
         withContext(Dispatchers.IO) {
             one.withLock {
@@ -41,14 +45,16 @@ object CardShortcuts {
         val shortcuts = context.getSystemService(ShortcutManager::class.java) ?: return
         val ids = offered.map { it.id }.toSet()
         val pinned = shortcuts.pinnedShortcuts.filter { PhoneShortcut.isCardShortcut(it.id) }
-        val gone = pinned.filter { it.id !in ids && it.isEnabled }
-        if (gone.isNotEmpty()) {
-            shortcuts.updateShortcuts(gone.map { untitled(context, it.id) })
-            shortcuts.disableShortcuts(gone.map { it.id }, PhoneMessages.`cardOverlayNothing`())
-        }
+        val gone = pinned.filter { it.id !in ids }
+        // A placed card shortcut still showing a closed card's title loses it before it turns off, since a turned-off
+        // shortcut whose retitle Android refused would keep that title.
+        val titled = gone.filter { it.shortLabel?.toString() != PhoneMessages.`phoneShortcutOpenTitle`() }
+        if (titled.isNotEmpty()) check(shortcuts.updateShortcuts(titled.map { untitled(context, it.id) }))
+        gone.filter { it.isEnabled }.map { it.id }.takeIf { it.isNotEmpty() }
+            ?.let { shortcuts.disableShortcuts(it, PhoneMessages.`cardOverlayNothing`()) }
         // A placed card shortcut whose card waits again is offered again.
         pinned.filter { it.id in ids && !it.isEnabled }.map { it.id }.takeIf { it.isNotEmpty() }?.let(shortcuts::enableShortcuts)
-        shortcuts.setDynamicShortcuts(offered.mapIndexed { rank, card -> shortcut(context, card, rank) })
+        check(shortcuts.setDynamicShortcuts(offered.mapIndexed { rank, card -> shortcut(context, card, rank) }))
     }
 
     private fun shortcut(context: Context, card: PhoneShortcut.CardShortcut, rank: Int): ShortcutInfo =
