@@ -2513,9 +2513,9 @@
     <string name="integrationsMcpOwnAppCopy">Sao chép</string>
     <string name="integrationsMcpOwnAppHint">Dành cho máy chủ không cho ứng dụng nào tự đăng ký. Hãy đăng ký một ứng dụng ở đó với địa chỉ quay lại này, rồi nhập ID của nó, và mã bí mật nếu có. Infinitary giữ mã bí mật trong Bí mật.</string>
     <string name="integrationsMcpOwnAppId">ID ứng dụng</string>
-    <string name="integrationsMcpOwnAppOtherSite">Trang đăng nhập của %1$s ở %2$s, nhưng tài liệu của nó gửi mã và bí mật của ứng dụng bạn tới %3$s, một trang khác. Infinitary không dùng ứng dụng của riêng bạn với một lần đăng nhập trải trên nhiều trang.</string>
     <string name="integrationsMcpOwnAppReturn">Địa chỉ quay lại</string>
     <string name="integrationsMcpOwnAppSecret">Mã bí mật của ứng dụng, nếu có</string>
+    <string name="integrationsMcpOwnAppTokenAt">Mã và bí mật của ứng dụng bạn được gửi tới %1$s.</string>
     <string name="integrationsMcpPolicyNone">Chính sách của tổ chức bạn không cho phép máy chủ MCP nào.</string>
     <string name="integrationsMcpPolicyOnly">Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP này: %1$s.</string>
     <string name="integrationsMcpPolicySetting">Chính sách của tổ chức bạn chỉ cho phép các máy chủ MCP có trong danh sách, nên dòng chương trình không được đặt %1$s.</string>

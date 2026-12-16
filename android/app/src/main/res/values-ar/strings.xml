@@ -2958,9 +2958,9 @@
     <string name="integrationsMcpOwnAppCopy">نسخ</string>
     <string name="integrationsMcpOwnAppHint">لخادم لا يسمح لأي تطبيق بتسجيل نفسه. سجّل تطبيقًا هناك بعنوان العودة هذا، ثم أدخل معرّفه، وسرّه إن كان له سر. يحفظ Infinitary السر في الأسرار.</string>
     <string name="integrationsMcpOwnAppId">معرّف التطبيق</string>
-    <string name="integrationsMcpOwnAppOtherSite">صفحة تسجيل الدخول لـ %1$s على %2$s، لكن مستنداته ترسل رمز تطبيقك وسرّه إلى %3$s، وهو موقع آخر. لا يستخدم Infinitary تطبيقًا خاصًا بك مع تسجيل دخول موزّع على أكثر من موقع.</string>
     <string name="integrationsMcpOwnAppReturn">عنوان العودة</string>
     <string name="integrationsMcpOwnAppSecret">سر التطبيق، إن كان له سر</string>
+    <string name="integrationsMcpOwnAppTokenAt">يذهب رمز تطبيقك وسرّه إلى %1$s.</string>
     <string name="integrationsMcpPolicyNone">لا تسمح سياسة مؤسستك بأي خادم MCP.</string>
     <string name="integrationsMcpPolicyOnly">لا تسمح سياسة مؤسستك إلا بخوادم MCP هذه: %1$s.</string>
     <string name="integrationsMcpPolicySetting">لا تسمح سياسة مؤسستك إلا بخوادم MCP المدرجة، لذا لا يمكن لسطر البرنامج ضبط %1$s.</string>

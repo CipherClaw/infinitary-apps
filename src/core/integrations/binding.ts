@@ -289,8 +289,16 @@ export type IntegrationConfirmed = { state: string; choice: string };
  */
 export class IntegrationOutcomeUnknown extends Error {}
 
-/** A sign-in page opened in the person's browser: its address, and a way to open it again. */
-export type IntegrationSignInPage = { page: string; again: () => Promise<void> };
+/**
+ * A sign-in page opened in the person's browser: its address, the host the
+ * person's own app's code and secret go to when it is not the page's, and a
+ * way to open it again.
+ */
+export type IntegrationSignInPage = {
+  page: string;
+  tokenHost?: string;
+  again: () => Promise<void>;
+};
 
 /** A sign-in the person makes in their browser while Settings waits: it ends when `signal` aborts. */
 export type IntegrationSignInHandle = {

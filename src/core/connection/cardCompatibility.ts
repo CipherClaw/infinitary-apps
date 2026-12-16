@@ -97,6 +97,11 @@ export const SIGN_IN_ATTEMPTS = contractChange("integration-sign-in-attempts");
 export const INTEGRATION_RUNS_AT = contractChange("integration-runs-at");
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
+/**
+ * A view that reads the host an own app's code and secret go to in the
+ * integrations view's `signingIn`, which an older view reads strictly.
+ */
+export const MCP_OWN_APP_TOKEN_HOST = contractChange("mcp-own-app-token-host");
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");
@@ -401,8 +406,12 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
               integrations: listed.integrations.map((row) => without(row, rowFields)),
             }
           : listed;
-      return unread.includes("signInAttempt") && listed.signingIn
-        ? { ...rows, signingIn: without(listed.signingIn, ["attempt"]) }
+      const signInFields = [
+        ...(unread.includes("signInAttempt") ? ["attempt"] : []),
+        ...(unread.includes("signInTokenHost") ? ["tokenHost"] : []),
+      ];
+      return signInFields.length > 0 && listed.signingIn
+        ? { ...rows, signingIn: without(listed.signingIn, signInFields) }
         : rows;
     };
     if (Array.isArray(view.integrations)) return strip(view as Listed);
@@ -476,7 +485,8 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
-      unread.includes("signInAttempt"))
+      unread.includes("signInAttempt") ||
+      unread.includes("signInTokenHost"))
   );
 }
 

@@ -2243,9 +2243,9 @@
 "integrationsMcpOwnAppCopy" = "拷貝";
 "integrationsMcpOwnAppHint" = "適用於不允許 App 自行註冊的伺服器。在那裡用這個返回位址註冊一個 App，然後輸入它的 ID，有用戶端密碼的話也一併輸入。Infinitary 會把用戶端密碼保存在機密中。";
 "integrationsMcpOwnAppId" = "App ID";
-"integrationsMcpOwnAppOtherSite" = "%1$@ 的登入頁面在 %2$@，但它的文件會把你 App 的代碼和用戶端密碼傳送到另一個網站 %3$@。對於跨網站的登入，Infinitary 不使用你自己的 App。";
 "integrationsMcpOwnAppReturn" = "返回位址";
 "integrationsMcpOwnAppSecret" = "App 的用戶端密碼（如有）";
+"integrationsMcpOwnAppTokenAt" = "你 App 的代碼和用戶端密碼會傳送到 %1$@。";
 "integrationsMcpPolicyNone" = "你的組織的政策不允許任何 MCP 伺服器。";
 "integrationsMcpPolicyOnly" = "你的組織的政策只允許這些 MCP 伺服器：%1$@。";
 "integrationsMcpPolicySetting" = "你的組織的政策只允許列出的 MCP 伺服器，所以程式行不能設定 %1$@。";
