@@ -270,23 +270,34 @@ abstract class Journey {
     }
 
     /**
+     * What `use` reads from or does to the node `find` answers, found again whenever the app replaced that node first, as
+     * a card the computer sends again or a body that draws in does. A found node is a reference to what the screen held
+     * at the find: UiAutomator waits for the app to settle before each read of it, and a node gone by then throws
+     * StaleObjectException before anything is read or any touch is sent (`UiObject2.getAccessibilityNodeInfo`), so a
+     * second find never presses anything twice. `find` fails on its own when nothing shows; a node replaced each time it
+     * is found fails once `timeout` is spent.
+     */
+    protected fun <T> withLatest(why: String, timeout: Long = WAIT_MS, find: () -> UiObject2, use: (UiObject2) -> T): T {
+        val deadline = SystemClock.uptimeMillis() + timeout
+        while (true) {
+            try {
+                return use(find())
+            } catch (gone: StaleObjectException) {
+                if (SystemClock.uptimeMillis() >= deadline) throw AssertionError("$why left the window each time it was found\n${dump()}", gone)
+            }
+        }
+    }
+
+    /**
      * Taps a control the app may draw again between its find and the tap, such as the message area's newest round, which
-     * the conversation page read at each reach replaces with the page's own round. UiAutomator throws
-     * StaleObjectException before it sends any touch to a node gone by the tap, so finding it again taps once; a control
-     * still gone each time fails once the wait is spent.
+     * the conversation page read at each reach replaces with the page's own round.
      */
     protected fun tapRedrawn(selector: BySelector, timeout: Long = WAIT_MS) {
         val deadline = SystemClock.uptimeMillis() + timeout
-        while (true) {
-            val target = waitFor(selector, maxOf(0L, deadline - SystemClock.uptimeMillis()))
+        withLatest("$selector", timeout, find = {
+            waitFor(selector, maxOf(0L, deadline - SystemClock.uptimeMillis()))
                 ?: fail("Nothing to tap: $selector\n${dump()}").let { error("unreachable") }
-            try {
-                target.click()
-                return
-            } catch (gone: StaleObjectException) {
-                if (SystemClock.uptimeMillis() >= deadline) throw AssertionError("$selector left the window each time it was found\n${dump()}", gone)
-            }
-        }
+        }) { it.click() }
     }
 
     /**

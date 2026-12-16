@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journeys-stale-reads",
+      "reason": "The Android emulator journeys gain one shared way to read or press a control the app draws again between its find and its use, the Secrets journeys find a redrawn card's control again, and the shortcuts journey waits for a closed panel to go before starting the next shortcut; it changes only how the Android app is checked."
+    }
+  ]
+}
