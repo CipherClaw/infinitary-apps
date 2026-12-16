@@ -175,6 +175,7 @@ The opener writes a fixed wrapper, the command embedded as data, into a fresh pr
   A computer that runs work opens it on the display and key file it started with, never on the hidden display it draws its own windows on (`terminalEnv`).
 - A Windows PC opens the PowerShell wrapper in Windows Terminal, or in a console window of its own when Windows Terminal is missing.
   A command that needs elevation carries it in its own text, such as `Start-Process -Verb RunAs`.
+  The terminal gets no module path, so Windows PowerShell builds its own, the person's own module folders included, as when they open it themselves; one handed down from PowerShell 7 would name PowerShell 7's own copies of the modules both ship, and Windows PowerShell cannot load its Security module from there (`docs/windows.md`, "Windows PowerShell").
   The wrapper starts with a UTF-8 byte-order mark, sets its console to UTF-8 and appends the output as UTF-8, since Windows PowerShell 5.1 reads a script without the mark in the system's code page.
 
 The wrapper is one function called on its last line, so the shell has read all of it before anything runs (`posixWrapper`, `powershellWrapper`).

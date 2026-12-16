@@ -647,6 +647,13 @@ jobs:
       # throwaway folders under the runner account's temporary folder.
       - name: Keep a Windows PC's own copy under the real Windows
         run: pnpm exec vitest run src/core/helper/updateTrial.windows.integration.test.ts
+      # The app's own Windows PowerShell calls with the module path PowerShell
+      # 7 hands the programs it starts (docs/windows.md, "Windows
+      # PowerShell"): each loads the modules it needs, as from the Start
+      # menu. It reads that path from this job's own PowerShell 7 and writes
+      # only throwaway files under the runner account's temporary folder.
+      - name: Run the app's Windows PowerShell calls from PowerShell 7
+        run: pnpm exec vitest run src/main/windowsPowerShell.integration.test.ts
 
   check:
     name: ${{ format('{0} · {1} (fresh Windows 11{2})', (inputs.trigger || 'Manual request'), (matrix.journey == 'card-overlay-windows' && 'Show the card overlay over a game' || 'Install and run the Windows app'), (needs.build.outputs.round_count != '1' && format('; round {0} of {1}', matrix.round, needs.build.outputs.round_count) || '')) }}

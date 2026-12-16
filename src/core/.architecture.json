@@ -701,7 +701,7 @@
     {
       "from": "devices",
       "to": "storage",
-      "why": "reads a retired data folder's mark"
+      "why": "reads a retired data folder's mark and starts Windows' own PowerShell with its own modules"
     },
     {
       "from": "devices",
@@ -856,7 +856,7 @@
     {
       "from": "helper",
       "to": "storage",
-      "why": "checks the data folder's lock"
+      "why": "checks the data folder's lock and starts Windows' own PowerShell with its own modules"
     },
     {
       "from": "helper",
@@ -2116,7 +2116,7 @@
     {
       "from": "update",
       "to": "storage",
-      "why": "finds Windows' own PowerShell"
+      "why": "starts Windows' own PowerShell with its own modules"
     },
     {
       "from": "devices",
@@ -2626,7 +2626,7 @@
     {
       "from": "policy",
       "to": "storage",
-      "why": "names the Claude seat's tool server"
+      "why": "names the Claude seat's tool server and starts Windows' own PowerShell with its own modules"
     },
     {
       "from": "policy",

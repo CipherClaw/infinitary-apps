@@ -1,6 +1,7 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { POWERSHELL_7_MODULE_PATH } from "../../../tests/fixtures/powershell7ModulePath";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   dataFolderRefusal,
@@ -21,6 +22,7 @@ import {
   ownerOnlyVerdict,
   PRIVATE_TEMP_DIR,
   readAccessList,
+  windowsPowerShellEnv,
 } from "./ownerOnly";
 
 // The piece of the Windows plan this serves: every private folder the app
@@ -502,5 +504,26 @@ describe("the data folder on Windows", () => {
     });
     expect(privacy).toEqual({ refused: null, temp: null });
     expect(asks).toEqual([]);
+  });
+});
+
+describe("the environment the app's own Windows PowerShell runs in", () => {
+  // An app started from a PowerShell 7 terminal inherits PowerShell 7's module path, with which
+  // Windows PowerShell cannot load Get-Acl (docs/windows.md, "Windows PowerShell").
+  it("pins the module path to that PowerShell's own modules folder and keeps the rest", () => {
+    expect(
+      windowsPowerShellEnv(
+        {
+          Path: "C:\\Windows\\System32",
+          SystemRoot: "C:\\Windows",
+          PSModulePath: POWERSHELL_7_MODULE_PATH,
+        },
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      ),
+    ).toEqual({
+      Path: "C:\\Windows\\System32",
+      SystemRoot: "C:\\Windows",
+      PSModulePath: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules",
+    });
   });
 });

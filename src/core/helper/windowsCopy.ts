@@ -10,6 +10,7 @@ import {
   encodedCommand,
   keepOwnerOnly,
   windowsPowerShell,
+  windowsPowerShellEnv,
 } from "../storage/ownerOnly";
 
 /**
@@ -181,7 +182,10 @@ export function startOutsideTask(powerShell: string, script: string): Promise<bo
     let child: ReturnType<typeof spawn>;
     try {
       child = spawn(powerShell, ["-NoProfile", "-NonInteractive", "-Command", START_OUTSIDE_TASK], {
-        env: { ...hostEnv(), INFINITARY_OUTSIDE_TASK: encodedCommand(script) },
+        env: {
+          ...windowsPowerShellEnv(hostEnv(), powerShell),
+          INFINITARY_OUTSIDE_TASK: encodedCommand(script),
+        },
         stdio: "ignore",
         windowsHide: true,
       });

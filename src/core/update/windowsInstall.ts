@@ -6,7 +6,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { UpdateChannel } from "@shared/update";
 import { WINDOWS_HAND_OVER_WORDS } from "@shared/updateWords";
 import { powerShellWord } from "../devices/joinCommand";
-import { windowsPowerShell } from "../storage/ownerOnly";
+import { windowsPowerShell, windowsPowerShellEnv } from "../storage/ownerOnly";
 import type { BuildDownload } from "./releaseBuilds";
 import { UPDATE_CHANNEL_MARKER } from "./updateChannels";
 import {
@@ -387,7 +387,7 @@ export function createWindowsInstaller(
           ["-NoProfile", "-NonInteractive", "-Command", RUN_INSTALLER_SCRIPT],
           {
             env: {
-              ...env,
+              ...windowsPowerShellEnv(env),
               INFINITARY_UPDATE_HAND_OVER: Buffer.from(
                 windowsHandOverScript({
                   pid: options.pid ?? process.pid,
