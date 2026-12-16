@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createProjectReadTools } from "../pi/projectReadTools";
 import {
@@ -93,8 +93,7 @@ describe("reading a project's file", () => {
     expect(rest.total).toBe(count);
   });
 
-  // A review of this change found a read that stops before the end kept its file open for the
-  // life of the app; fifty such reads, each a page of a long file, leave none open.
+  // Fifty reads that stop before a file's end leave no file open.
   it("leaves no file open after reads that stop before the end", async () => {
     const { project } = layout();
     const before = readdirSync("/dev/fd").length;
@@ -153,25 +152,35 @@ describe("searching a project", () => {
     expect(found.stopped).toBe("results");
   });
 
-  // A review of this change found an expression whose time grows with a line's length squared
-  // held the whole app; it runs on a thread of its own and the search stops when its time is up.
-  it("stops a slow expression on its time limit while the app's own thread keeps running", async () => {
+  // The expression's time grows with the line's length exponentially, so its thread is still
+  // matching when the clock reaches the limit: the search answers only at the limit, and its
+  // answering at all shows this thread was never held.
+  it("answers a slow expression's search when its time is up, not before", async () => {
     const { project } = layout();
-    writeFileSync(join(project, "src", "bundle.js"), `${"a".repeat(40)}!\n`);
-    let ticks = 0;
-    const ticker = setInterval(() => {
-      ticks += 1;
-    }, 100);
+    mkdirSync(join(project, "slow"));
+    writeFileSync(join(project, "slow", "bundle.js"), `${"a".repeat(64)}!\n`);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
     try {
-      const found = await searchProject(project, { text: "^(a|aa)+$", under: "src" });
-      expect(found.stopped).toBe("time");
-      expect(found.matches).toEqual([]);
+      let answer: Awaited<ReturnType<typeof searchProject>> | undefined;
+      void searchProject(project, { text: "^(a|aa)+$", under: "slow" }).then((found) => {
+        answer = found;
+      });
+      const turns = async () => {
+        for (let turn = 0; answer === undefined && turn < 10_000; turn += 1)
+          await new Promise((next) => setImmediate(next));
+      };
+      while (vi.getTimerCount() === 0) await new Promise((next) => setImmediate(next));
+      vi.advanceTimersByTime(SEARCH_MATCH_MS - 1);
+      await turns();
+      expect(answer).toBeUndefined();
+      vi.advanceTimersByTime(1);
+      await turns();
+      expect(answer?.stopped).toBe("time");
+      expect(answer?.matches).toEqual([]);
     } finally {
-      clearInterval(ticker);
+      vi.useRealTimers();
     }
-    // One tick a 100 ms over most of the limit shows the search never held this thread.
-    expect(ticks).toBeGreaterThanOrEqual(Math.floor(SEARCH_MATCH_MS / 100) - 5);
-  }, 15_000);
+  });
 
   it("refuses an expression that does not parse, and a search with nothing to find", async () => {
     const { project } = layout();
