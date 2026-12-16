@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import android.util.Log
 import androidx.compose.ui.geometry.Rect
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
@@ -36,6 +37,8 @@ fun rememberFolds(activity: ComponentActivity, prefs: PhoneFoldPrefs): List<Wind
         WindowFold(Rect(box.left.toFloat(), box.top.toFloat(), box.right.toFloat(), box.bottom.toFloat()), feature.state == FoldingFeature.State.HALF_OPENED)
     }
     LaunchedEffect(folds.isNotEmpty()) { if (folds.isNotEmpty()) prefs.sawFold() }
+    // What the window reports, so a device or emulator that lays out unlike its fold shows why in its log.
+    LaunchedEffect(info) { Log.i("PhoneFolds", "display features ${info.displayFeatures.map { "${it.javaClass.simpleName} ${it.bounds}" + ((it as? FoldingFeature)?.let { f -> " ${f.state} ${f.orientation}" } ?: "") }}") }
     return folds
 }
 
