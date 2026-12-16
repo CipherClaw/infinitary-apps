@@ -150,9 +150,11 @@ class StylusJourney {
 
     /**
      * The input flags of the system's handwriting window, read from the input dispatcher's window list, or null while the
-     * list holds no such window. Between sessions the window only watches stylus strokes, flagged SPY; a session takes that
-     * flag away so the window takes the strokes, and the session's end makes a new watching window (Android's
-     * HandwritingEventReceiverSurface and HandwritingModeController). No public call tells an app whether a session is on.
+     * list holds no such window. Between sessions the window only watches stylus strokes, flagged SPY; once the keyboard
+     * takes a stroke the window loses that flag and passes to the keyboard's process, and the session's end makes a new
+     * watching window (Android's HandwritingEventReceiverSurface and HandwritingModeController). The keyboard's own
+     * onStartStylusHandwriting is no sign of a session: it runs before the system checks the stroke is still under way.
+     * No public call tells an app whether a session is on.
      */
     private fun handwritingWindowFlags(): Set<String>? =
         UiDevice.getInstance(instrumentation).executeShellCommand("dumpsys input").lineSequence()
