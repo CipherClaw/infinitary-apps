@@ -8,10 +8,12 @@ let migrated: Buffer | undefined;
  * A fresh real SQLite connection for non-migration integration tests. Only the
  * empty migrated image is shared, never a connection or a test's writes.
  * Migration/backfill tests must continue to call openInMemoryDatabase directly.
+ * A test that mocks openInMemoryDatabase with this passes the real one as
+ * `open`, since the mocked one would call back here for its image.
  */
-export function freshDatabase(): Database.Database {
+export function freshDatabase(open = openInMemoryDatabase): Database.Database {
   if (!migrated) {
-    const template = openInMemoryDatabase();
+    const template = open();
     try {
       migrated = template.serialize();
     } finally {
