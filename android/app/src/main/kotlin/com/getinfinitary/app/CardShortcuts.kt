@@ -4,32 +4,44 @@ import android.content.Context
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
-import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneShortcut
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
  * The waiting cards a press and hold on the app's icon offers beside the three fixed shortcuts (docs/android.md, "App
  * shortcuts"): the widget's record's cards in Home's order, each opening its card through the widget's link. They follow
- * every write of the record, so once the phone shows no computer, as after Leave, none is offered. A card shortcut a
- * person placed on the home screen cannot be taken off it by the app, so once its card no longer waits it loses its title
- * and turns off, and no title stays outside the app.
+ * each change of the record's waiting cards, so once the phone shows no computer, as after Leave, none is offered. A card
+ * shortcut a person placed on the home screen cannot be taken off it by the app, so once its card no longer waits it
+ * loses its title and turns off, and no title stays outside the app.
  */
 object CardShortcuts {
+    /**
+     * The cards last offered, so a write of the record with the same waiting cards asks nothing of Android: out of the
+     * foreground Android allows an app about ten shortcut updates a day, which a write at each board change would spend
+     * before a card that closes needs one.
+     */
+    private var offeredLast: List<PhoneShortcut.CardShortcut>? = null
+    private val one = Mutex()
+
     /** Offers the cards of the record the widget draws now. A refusal by Android, such as its rate limit, waits for the next write. */
     suspend fun follow(context: Context) {
-        val glance = withContext(Dispatchers.IO) { ShortcutActivity.record(context) }
-        runCatching { offer(context, glance) }
+        withContext(Dispatchers.IO) {
+            one.withLock {
+                val offered = PhoneShortcut.cardShortcuts(ShortcutActivity.record(context))
+                if (offered != offeredLast && runCatching { offer(context, offered) }.isSuccess) offeredLast = offered
+            }
+        }
     }
 
-    private fun offer(context: Context, glance: PhoneGlance?) {
+    private fun offer(context: Context, offered: List<PhoneShortcut.CardShortcut>) {
         val shortcuts = context.getSystemService(ShortcutManager::class.java) ?: return
-        val offered = PhoneShortcut.cardShortcuts(glance)
         val ids = offered.map { it.id }.toSet()
         val pinned = shortcuts.pinnedShortcuts.filter { PhoneShortcut.isCardShortcut(it.id) }
-        val gone = pinned.filter { it.id !in ids }
+        val gone = pinned.filter { it.id !in ids && it.isEnabled }
         if (gone.isNotEmpty()) {
             shortcuts.updateShortcuts(gone.map { untitled(context, it.id) })
             shortcuts.disableShortcuts(gone.map { it.id }, PhoneMessages.`cardOverlayNothing`())

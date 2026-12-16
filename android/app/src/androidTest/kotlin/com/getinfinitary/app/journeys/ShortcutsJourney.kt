@@ -171,8 +171,15 @@ class ShortcutsJourney : CardLayoutJourney() {
         start(fixed.first { it.id == "open" })
         assertEquals(PhoneMessages.`cardOverlayNothing`(), answer(WAIT_MS).text)
         picture("shortcut-open-none")
-        tap(By.res("shortcut-close"))
-        requireVisible(By.res("settings-button"), "Home under the panel", REACH_MS)
+
+        // Left with Home rather than Close, the same shortcut started again reads the record again: a card that waits
+        // since then opens, where a kept panel would still say none waits.
+        device.pressHome()
+        val newTitle = home("homes-card").getString("title")
+        recordWhere("holds the new card") { it.cards.any { card -> card.title == newTitle } }
+        start(fixed.first { it.id == "open" })
+        assertTrue("Open a waiting card started again opened the new card\n${dump()}", restsOn(newTitle, REACH_MS))
+        requireVisible(By.res("settings-button"), "Home", REACH_MS)
 
         // Leave: the record names no computer, and the shortcuts say to join again.
         tap(By.res("settings-button"))

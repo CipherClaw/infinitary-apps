@@ -738,11 +738,13 @@ class PhoneHome(
     /**
      * The session an app shortcut uses (docs/android.md, "App shortcuts"): the kept computer shown, which it starts when
      * no window of the app shows, as the iPhone's `shortcutSession` does; null when the phone keeps none. Each call is
-     * paired with `shortcutDone`.
+     * paired with `shortcutDone`. While a window shows, that window's own start and stop own the connection, so a
+     * shortcut over the first screen starts none it could leave running.
      */
     fun shortcutSession(): PhoneSession? {
         val mac = _kept.value.shown ?: return null
         val session = sessions[mac.pin] ?: return null
+        if (onScreen.shown) return session
         tailscaleAway?.cancel(); tailscaleAway = null
         tailscale.activate()
         session.start()

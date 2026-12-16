@@ -29,5 +29,7 @@ val PICTURED_SCREENS: List<PicturedScreen> = listOf(
     PicturedScreen("shortcut-message") { ShortcutMessagePicture() },
     PicturedScreen("shortcut-sending") { ShortcutSendingPicture() },
     PicturedScreen("shortcut-sent") { ShortcutSentPicture() },
+    PicturedScreen("shortcut-problem") { ShortcutProblemPicture() },
     PicturedScreen("shortcut-checking") { ShortcutCheckingPicture() },
+    PicturedScreen("shortcut-check-answer") { ShortcutCheckAnswerPicture() },
 )

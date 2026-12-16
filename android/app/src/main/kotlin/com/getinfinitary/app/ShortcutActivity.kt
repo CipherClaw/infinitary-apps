@@ -11,6 +11,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,8 +70,17 @@ import kotlinx.coroutines.withContext
 class ShortcutActivity : ComponentActivity() {
     private val app get() = application as PhoneApp
 
-    /** The session this panel started (`PhoneHome.shortcutSession`), handed back once when it closes. */
+    /** The session this panel uses (`PhoneHome.shortcutSession`). */
     private var session: PhoneSession? = null
+
+    /**
+     * Whether this panel holds `session` now: from its start until it stops showing, as when Home, another app or the
+     * screen turning off leaves it, and again once it shows; each hold is handed back once with `shortcutDone`.
+     */
+    private var held = false
+
+    /** Message's panel, which a start of the same shortcut keeps while it asks for words or sends them. */
+    private var messagePanel by mutableStateOf<ShortcutPanel>(ShortcutPanel.Asking)
 
     /** The panel's own wait: for the send's answer, the computer's facts or the record. */
     private var work: Job? = null
@@ -90,46 +101,69 @@ class ShortcutActivity : ComponentActivity() {
     }
 
     /**
-     * A shortcut started while a panel shows: the same one keeps the panel as it is, so typed words and a send under way
-     * stay; another closes it and opens its own.
+     * A shortcut started while this panel exists: Message's panel stays while it asks for words or sends them, so typed
+     * words and a send under way stay, and Open's own start over Home keeps its answer; any other start begins again, so
+     * Check tries the computer again and Open reads the record again rather than showing an answer from before.
      */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.action == this.intent?.action) return
+        val same = intent.action == this.intent?.action
+        val asking = intent.action == MESSAGE && (messagePanel == ShortcutPanel.Asking || messagePanel == ShortcutPanel.Sending)
+        if (same && (asking || intent.getBooleanExtra(OVER_HOME, false))) return
         // The send itself runs in the app's scope; only this panel's wait for it stops.
         work?.cancel(); work = null
-        session?.let(app.home::shortcutDone); session = null
+        release()
+        session = null
         problem = null
         setIntent(intent)
         start()
     }
 
+    override fun onStart() {
+        super.onStart()
+        val kept = session ?: return
+        if (held) return
+        val again = app.home.shortcutSession()
+        if (again === kept) held = true else again?.let(app.home::shortcutDone)
+    }
+
+    override fun onStop() {
+        release()
+        super.onStop()
+    }
+
     override fun onDestroy() {
-        if (isFinishing) session?.let(app.home::shortcutDone)
+        release()
         session = null
         super.onDestroy()
     }
 
+    private fun hold(): PhoneSession? = app.home.shortcutSession().also { session = it; held = it != null }
+
+    private fun release() {
+        if (held) session?.let(app.home::shortcutDone)
+        held = false
+    }
+
     /** Message your first mate: one text, sent once through the message box's send, answered within the send limit. */
     private fun message() {
-        val shown = app.home.shortcutSession()
-        session = shown
-        var state by mutableStateOf<ShortcutPanel>(if (shown == null) ShortcutPanel.Answered(PhoneMessages.`phoneWidgetJoin`()) else ShortcutPanel.Asking)
+        val shown = hold()
+        messagePanel = if (shown == null) ShortcutPanel.Answered(PhoneMessages.`phoneWidgetJoin`()) else ShortcutPanel.Asking
         var words by mutableStateOf("")
         val send = send@{
             val on = shown ?: return@send
-            if (state != ShortcutPanel.Asking) return@send
+            if (messagePanel != ShortcutPanel.Asking) return@send
             val typed = words
-            state = ShortcutPanel.Sending
+            messagePanel = ShortcutPanel.Sending
             work = lifecycleScope.launch {
                 val sent = PhoneShortcut.send(typed, app.home.shortcutSender(on))
                 // Words the computer could never take stay in the field, as the message box keeps them.
                 if (sent == PhoneShortcut.Sent.NoWords || sent == PhoneShortcut.Sent.TooLong) {
-                    state = ShortcutPanel.Asking
+                    messagePanel = ShortcutPanel.Asking
                     problem = PhoneShortcut.said(sent, on.mac.value.name)
                     return@launch
                 }
-                state = ShortcutPanel.Answered(PhoneShortcut.said(sent, on.mac.value.name))
+                messagePanel = ShortcutPanel.Answered(PhoneShortcut.said(sent, on.mac.value.name))
                 if (sent == PhoneShortcut.Sent.Accepted) {
                     delay(SENT_SHOWN_MS)
                     finish()
@@ -140,7 +174,7 @@ class ShortcutActivity : ComponentActivity() {
             PhoneLook(appearance = app.appearance) {
                 ShortcutPanel(
                     title = PhoneMessages.`phoneShortcutMessageTitle`(),
-                    state = state,
+                    state = messagePanel,
                     words = words,
                     problem = problem,
                     onWords = { words = it; problem = null },
@@ -155,8 +189,7 @@ class ShortcutActivity : ComponentActivity() {
 
     /** Check what's waiting: the computer's facts now when it answers in time, else the widget's record with its time. */
     private fun check() {
-        val shown = app.home.shortcutSession()
-        session = shown
+        val shown = hold()
         var state by mutableStateOf<ShortcutPanel>(ShortcutPanel.Checking)
         work = lifecycleScope.launch {
             val fresh = shown?.let { app.home.shortcutGlance(it) }
@@ -199,9 +232,12 @@ class ShortcutActivity : ComponentActivity() {
                     }
                     startActivity(link(this@ShortcutActivity, PhoneGlanceLink.Home))
                     // Home opens in the app's own task, in front of this one; starting this panel again brings its task
-                    // back in front, where the same action keeps the panel as it is (`onNewIntent`), so it says no card
-                    // waits over Home, as the iPhone's dialog does.
-                    startActivity(Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(OPEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    // back in front, where `OVER_HOME` keeps the panel as it is (`onNewIntent`), so it says no card waits
+                    // over Home, as the iPhone's dialog does.
+                    startActivity(
+                        Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(OPEN).putExtra(OVER_HOME, true)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
                 }
                 is PhoneShortcut.Opening.Card -> {
                     startActivity(link(this@ShortcutActivity, opening.link))
@@ -218,6 +254,8 @@ class ShortcutActivity : ComponentActivity() {
         const val CHECK = "com.getinfinitary.app.shortcut.CHECK"
         // i18n-exempt: the shortcuts' intent actions, never shown
         const val OPEN = "com.getinfinitary.app.shortcut.OPEN"
+        // i18n-exempt: an intent extra, never shown
+        private const val OVER_HOME = "over-home"
 
         /** How long Sent shows before the panel closes by itself; any other answer waits for Close. */
         const val SENT_SHOWN_MS = 1_500L
@@ -282,6 +320,8 @@ fun ShortcutPanel(
                 .background(palette.panel, shape).border(1.dp, palette.line, shape)
                 // A press on the panel itself is not a press outside it.
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+                // A long answer at large text on a short or sideways screen scrolls rather than push out its buttons.
+                .verticalScroll(rememberScrollState())
                 .padding(PhoneTheme.space4)
                 .testTag("shortcut-panel"),
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
