@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#talk-on-a-call":
+    "049fb7ff4f90ba92"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,21 @@ Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.
 Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Infinitary vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
 Để đổi phím, hoặc tắt đọc chính tả, hãy dùng **Đọc chính tả** trong [Cài đặt → Chung](/vi/settings/#general).
+
+### Nói chuyện qua cuộc gọi {#talk-on-a-call}
+
+Bạn cũng có thể trò chuyện bằng giọng nói với thuyền phó, như một cuộc gọi điện thoại.
+Trước tiên hãy chọn giọng mà thuyền phó dùng để nói, trong **Giọng nói trực tiếp** ở [Cài đặt → Trí tuệ](/vi/subscriptions-and-quota/#live-voice).
+Sau đó nhấn biểu tượng điện thoại ở cuối ô tin nhắn, hoặc ⌥⌘C, để gọi; nhấn **Kết thúc cuộc gọi**, hoặc ⌥⌘C lần nữa, để gác máy.
+**Gọi thuyền phó hoặc kết thúc cuộc gọi** trong tìm kiếm lệnh cũng làm như vậy.
+Thuyền phó nghe bạn, trả lời thành tiếng và biết thẻ nào đang ở trước mặt bạn.
+Những gì bạn nói và những gì thuyền phó trả lời hiện thành chữ phía trên ô tin nhắn, và bạn vẫn có thể gõ.
+**Tắt tiếng** ngừng gửi giọng của bạn, và nhấn nhanh phím đọc chính tả cũng làm như vậy. Khi đang tắt tiếng, giữ phím đó để nói cho đến khi bạn thả ra.
+Khi Cài đặt hoặc một thẻ đang phóng to che ô tin nhắn, thanh trên cùng vẫn giữ thời lượng cuộc gọi, **Tắt tiếng** và **Kết thúc cuộc gọi**.
+Khi bạn nhờ làm việc gì, thuyền phó làm như với một tin nhắn gõ, và báo cho bạn khi xong.
+Mọi thứ dài, và mọi lựa chọn, thuyền phó đặt lên một thẻ để bạn đọc.
+Một hành động chờ chính cú nhấp của bạn, chẳng hạn một lần gộp, vẫn chờ cú nhấp đó trên thẻ của nó.
+Lời bạn nói trong cuộc gọi đi vào cuộc trò chuyện dưới dạng văn bản. Bản thân âm thanh không bao giờ được giữ lại.
 
 ### Trả lời trên thẻ {#answer-it-on-a-card}
 

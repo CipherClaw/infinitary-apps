@@ -776,6 +776,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
           you: event.text,
           reply: null,
           ...(event.through ? { through: event.through } : {}),
+          ...(event.spoken ? { spoken: true as const } : {}),
           ...(event.askId !== undefined ? { askId: event.askId } : {}),
           ...(event.sentAt !== undefined ? { sentAt: event.sentAt } : {}),
           ...(event.files && event.words !== undefined

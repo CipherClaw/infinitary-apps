@@ -1,4 +1,4 @@
-import type { ConversationCard, StripRound } from "@shared/conversation";
+import type { ConversationCard } from "@shared/conversation";
 import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboard";
 import type { LastRound } from "@shared/lastTurn";
@@ -13,10 +13,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { useCallStore } from "../call/callController";
 import { prefersReducedMotion } from "../character/reducedMotion";
 import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
+import { SpokenMark } from "../design/voice/CallControls";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,
@@ -32,7 +34,7 @@ import { LAST_TURN_GAP, lastTurnLane } from "./promptGeometry";
 import { type ConversationEntry, conversationShown, stackOf } from "./stack";
 import { conversationOnScreen } from "./stage/viewColumns";
 import { useShellStore } from "./store";
-import { shownStrip, stripRoundHeight } from "./strip";
+import { type ShownRound, shownStrip, stripRoundHeight } from "./strip";
 import { replyText, revertControlFor, revertibleFor } from "./takeBack";
 import "./lastTurn.css";
 
@@ -59,7 +61,10 @@ import "./lastTurn.css";
  * conversation"), as a press on the round anywhere does unless it selected
  * words, so no press on the strip opens a card; the captain's words
  * are plain text. While the conversation is the shown entry, or stands in its own column, the strip is
- * not drawn: the conversation holds the same rounds whole. A line too long for its row ends on its last whole word
+ * not drawn: the conversation holds the same rounds whole. During a call the
+ * words heard and said stand as the newest round until a recorded one takes
+ * their place (../call/callCaption, docs/live-voice.md "The words"); the
+ * conversation does not hold them, so they are drawn beside it too. A line too long for its row ends on its last whole word
  * and an ellipsis, never part way through a word (../design/core/wholeWords);
  * resting on a cut line shows its whole text and pauses the count.
  *
@@ -460,6 +465,7 @@ export function LastTurnRound({
   announce = true,
   card,
   act,
+  caption,
   opens = {},
   onRevert,
 }: {
@@ -485,6 +491,8 @@ export function LastTurnRound({
    * choice in INF-6365's review).
    */
   act?: "choice" | "reply";
+  /** Said on a call and not recorded yet: the first mate's words so far, or empty before it speaks. */
+  caption?: string;
   /**
    * Where a press on the round opens the conversation; null where it opens
    * nothing, as in the card overlay's message box (docs/card-overlay.md).
@@ -545,19 +553,28 @@ export function LastTurnRound({
             {m.shellLastTurnReverted()}
           </span>
         ) : null}
-        <span
-          data-last-turn-bubble="you"
-          data-choice={act === "choice" ? "" : undefined}
-          title={youFit.title}
-        >
-          <span className="words" data-last-turn-words="" ref={youRef}>
-            {you}
+        {caption !== undefined && !said ? null : (
+          <span
+            data-last-turn-bubble="you"
+            data-choice={act === "choice" ? "" : undefined}
+            title={youFit.title}
+          >
+            {round.spoken ? <SpokenMark /> : null}
+            <span className="words" data-last-turn-words="" ref={youRef}>
+              {you}
+            </span>
           </span>
-        </span>
+        )}
       </div>
       {act ? null : (
         <MateLine
-          target={mateOf(busy && !older, round, writing)}
+          target={
+            caption === undefined
+              ? mateOf(busy && !older, round, writing)
+              : caption
+                ? { kind: "writing", text: caption }
+                : null
+          }
           busy={busy && !older}
           announce={announce && !older}
           older={older}
@@ -589,17 +606,17 @@ function useConversationShown(): boolean {
   return useShellStore(conversationOnScreen);
 }
 
-type Shown = { strip: StripRound; older: boolean };
+type Shown = { strip: ShownRound; older: boolean };
 /** A round leaving, drawn where it stood. */
 type Outgoing = Shown & { top: number };
 
 /** The rounds to draw, oldest first, the last of them the newest. */
-function shownOf(strip: readonly StripRound[]): Shown[] {
+function shownOf(strip: readonly ShownRound[]): Shown[] {
   return strip.map((round, index) => ({ strip: round, older: index < strip.length - 1 }));
 }
 
 /** Where a press on a round opens the conversation: at its id, or the older message on a home that gives none. */
-function opensAt(strip: StripRound, older: boolean): ConversationEntry {
+function opensAt(strip: ShownRound, older: boolean): ConversationEntry {
   if (strip.id !== undefined) return { round: strip.id };
   return older ? { at: "older" } : {};
 }
@@ -626,8 +643,17 @@ function StripRoundView({
     fading,
     announce,
     opens: opensAt(strip, older),
-    ...(strip.card ? { card: strip.card } : {}),
+    ...(strip.kind !== "caption" && strip.card ? { card: strip.card } : {}),
   };
+  if (strip.kind === "caption")
+    return (
+      <LastTurnRound
+        round={{ you: strip.you, reply: null, spoken: true }}
+        busy={busy}
+        caption={strip.mate}
+        {...common}
+      />
+    );
   if (strip.kind === "message")
     return (
       <LastTurnRound
@@ -656,6 +682,7 @@ export function LastTurn() {
   const seq = useShellStore((s) => s.lastTurnSeq);
   const replySeq = useShellStore((s) => s.lastTurnReplySeq);
   const page = useShellStore((s) => s.stripPage);
+  const caption = useCallStore((s) => s.caption);
   const cards = useShellStore((s) => s.cards);
   const threads = useShellStore((s) => s.threads);
   const busy = useShellStore((s) => s.firstmateBusy);
@@ -690,8 +717,8 @@ export function LastTurn() {
   const spoken = useRef<string | null>(null);
   // Behind a card the strip shows only the newest round, so the clock reads the whole strip.
   const fullStrip = useMemo(
-    () => shownStrip({ lastTurn: turn, lastTurnSeq: seq, stripPage: page }, false),
-    [turn, seq, page],
+    () => shownStrip({ lastTurn: turn, lastTurnSeq: seq, stripPage: page }, false, caption),
+    [turn, seq, page, caption],
   );
   const strip = useMemo(() => (cardUp ? fullStrip.slice(-1) : fullStrip), [fullStrip, cardUp]);
   const key = fadeKey(fullStrip);
@@ -809,7 +836,7 @@ export function LastTurn() {
     tops.current = next;
   });
 
-  if (rounds.length === 0 || conversationShown) return null;
+  if (rounds.length === 0 || (conversationShown && !caption)) return null;
   return (
     <div
       data-last-turn=""

@@ -1,6 +1,7 @@
 import { dictationKeyHoldsShortcuts } from "@shared/dictation";
 import { flushSync } from "react-dom";
-import { useCallStore } from "../call/callController";
+import { callOn, useCallStore } from "../call/callController";
+import { CallKey } from "../call/callKey";
 import { useShellStore } from "./store";
 
 /** A press released sooner is a tap; one held this long is a hold. */
@@ -54,9 +55,13 @@ export function dictationKeyTakenByPointer(): void {
  * which drops it itself (App.tsx). A key the window takes before the page
  * (`onTaken`) is another key too, and so is the window losing focus: the
  * page hears neither, nor the dictation key coming up after them.
+ *
+ * During a call the key is the call's (../call/callKey): a press begun on
+ * the call never starts a recording, even one the call ends under.
  */
 export function followDictationKey(): () => void {
   let press: Press | null = null;
+  const callKey = new CallKey(HOLD_MS);
   const forget = () => {
     if (press?.untilHold) clearTimeout(press.untilHold);
     // A press that ends, however it ends, was the stop the guard waited for.
@@ -81,8 +86,12 @@ export function followDictationKey(): () => void {
     }
     if (event.code !== store.dictation.key) return;
     event.preventDefault();
-    // A call listens already: the key is left to the call's own controls.
-    if (useCallStore.getState().state !== "idle") return forget();
+    if (callOn(useCallStore.getState())) {
+      forget();
+      if (!event.repeat) callKey.down(dictationKeyHoldsShortcuts(store.dictation.key));
+      return;
+    }
+    if (callKey.pressed) return;
     if (event.repeat || press !== null) return;
     press = {
       at: performance.now(),
@@ -103,17 +112,23 @@ export function followDictationKey(): () => void {
   };
   // Before any field hears the other key, so it finds no recording there.
   const another = (event: KeyboardEvent) => {
-    if (press && event.code !== useShellStore.getState().dictation?.key)
-      withAnotherKey(event.key !== "Escape");
+    if (event.code === useShellStore.getState().dictation?.key) return;
+    callKey.drop();
+    if (press) withAnotherKey(event.key !== "Escape");
   };
   const up = (event: KeyboardEvent) => {
     const store = useShellStore.getState();
     if (!store.dictation?.enabled || store.pickingDictationKey) {
+      callKey.drop();
       forget();
       return;
     }
     if (event.code !== store.dictation.key) return;
     event.preventDefault();
+    if (callKey.pressed) {
+      callKey.up();
+      return;
+    }
     const ended = press;
     press = null;
     if (ended) store.endVoiceLimitStop();
@@ -124,8 +139,12 @@ export function followDictationKey(): () => void {
       store.startRecording();
     } else if (performance.now() - ended.at >= HOLD_MS) store.acceptRecording(true);
   };
-  const elsewhere = () => withAnotherKey(true);
+  const elsewhere = () => {
+    callKey.drop();
+    withAnotherKey(true);
+  };
   takenByPointer = () => {
+    callKey.drop();
     if (!press) return;
     const { untilHold, stoppingToggle } = press;
     forget();
@@ -137,6 +156,7 @@ export function followDictationKey(): () => void {
   window.addEventListener("blur", elsewhere);
   const stopTaken = window.infinitary.keyboard.onTaken(elsewhere);
   return () => {
+    callKey.drop();
     forget();
     takenByPointer = null;
     window.removeEventListener("keydown", down);

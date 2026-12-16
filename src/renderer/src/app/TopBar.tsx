@@ -8,6 +8,7 @@ import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
+import { CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
@@ -280,6 +281,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         <WrappedDoor style={noDrag} hidden={view === "settings"} />
         <UpdateIndicator />
         {view !== "settings" && <ReducedMotionIndicator />}
+        {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
+        <CoveredCall style={noDrag} covered={view === "settings"} />
         {view !== "settings" && <AmbientSoundControl />}
         {view !== "settings" && (
           <IconButton

@@ -5,10 +5,12 @@ import { hasNotTypingKeys } from "@shared/keyboard";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { mainDestination } from "../attachments/destinations";
 import { useFileIntake } from "../attachments/useFileIntake";
+import { callOn, useCallStore } from "../call/callController";
 import { CARD_SIZES } from "../cards/cardGeometry";
 import { VoiceInput } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { CallNotice } from "./CallNotice";
 import { ComposerNotice } from "./ComposerNotice";
 import { ControlOffNotice } from "./ControlOffNotice";
 import { scrollShownCard } from "./cardStage";
@@ -24,6 +26,7 @@ import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
 import { useTypingMark } from "./typingMarkState";
+import { useMessageBoxCall } from "./useCallFace";
 import { VoiceNotice } from "./VoiceNotice";
 import { WorkSetupNotice } from "./WorkSetupNotice";
 
@@ -62,12 +65,14 @@ export function inputPlaceholder(input: {
   dictation?: DictationSettings | null;
   transcribing: boolean;
   returnToMessageKey?: string;
+  onCall?: boolean;
 }): readonly string[] {
   if (input.transcribing) return [m.shellPromptTranscribing(), m.shellPromptTranscribingShort()];
   if (input.firstRun?.gateOpen)
     return [
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
+  if (input.onCall) return [m.shellPromptOnCall()];
   const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.returnToMessageKey) {
     const key = typedKeys(input.returnToMessageKey);
@@ -171,8 +176,11 @@ export const HomePrompt = memo(function HomePrompt() {
   // rounds, or only the newest while a card is up (./LastTurn).
   const cardUp = useCardUp();
   // The rounds' heights as one value, so the lane reads again only when they change.
+  const caption = useCallStore((s) => s.caption);
+  const onCall = useCallStore(callOn);
+  const call = useMessageBoxCall();
   const lastTurnHeights = useShellStore((s) =>
-    shownStrip(s, cardUp).map(stripRoundHeight).join(","),
+    shownStrip(s, cardUp, caption).map(stripRoundHeight).join(","),
   );
   const heights = lastTurnHeights ? lastTurnHeights.split(",").map(Number) : [];
   const laneRise = lastTurnRise(heights);
@@ -342,7 +350,9 @@ export const HomePrompt = memo(function HomePrompt() {
             dictation,
             transcribing,
             returnToMessageKey,
+            onCall,
           })}
+          call={call}
           attachments={attachments}
           onAttach={attachImages}
           onPictureTooBig={() => showComposerNotice("picture-too-big")}
@@ -384,6 +394,7 @@ export const HomePrompt = memo(function HomePrompt() {
         }}
       >
         <ComposerNotice width={PROMPT_WIDTH} />
+        <CallNotice width={PROMPT_WIDTH} />
         <VoiceNotice width={PROMPT_WIDTH} />
         <DiagnosticsNotice width={PROMPT_WIDTH} />
         <WorkSetupNotice width={PROMPT_WIDTH} />

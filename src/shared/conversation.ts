@@ -211,6 +211,7 @@ export function stripRounds(input: StripInput): StripRound[] {
         ...(said.files ? { files: said.files } : {}),
         ...(said.words !== undefined ? { words: said.words } : {}),
         ...(said.through ? { through: said.through } : {}),
+        ...(said.spoken ? { spoken: true as const } : {}),
         ...(said.askId ? { askId: said.askId } : {}),
         ...(said.sentAt !== undefined ? { sentAt: said.sentAt } : {}),
         ...(said.takenBack || savedTakenBack ? { takenBack: true as const } : {}),
@@ -255,6 +256,7 @@ export function stripRounds(input: StripInput): StripRound[] {
         ...(read.files ? { files: read.files } : {}),
         ...(read.words !== undefined ? { words: read.words } : {}),
         ...(read.kind === "message" && read.through ? { through: read.through } : {}),
+        ...(read.kind === "message" && read.spoken ? { spoken: true as const } : {}),
         ...(read.kind === "message" && read.takenBack ? { takenBack: true as const } : {}),
       },
     });

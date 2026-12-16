@@ -51,6 +51,24 @@ export interface VoiceInputProps {
   onScrollCard?: ((dir: 1 | -1) => boolean) | undefined;
   /** The draft replaces the newest message: "Replaces your last message" over the field, and the hint names Enter and Esc. */
   replacing?: boolean;
+  /** Calls with the first mate ("On a call"): the Call button at the end of the empty pill and, while `face` is on, the row the pill grows by. Absent, the input offers no call. */
+  call?: {
+    onCall: () => void;
+    keys?: { keys?: string; "aria-keyshortcuts"?: string };
+    /** Null while no call is on. */
+    face: {
+      state: "connecting" | "live";
+      liveAt: number | null;
+      muted: boolean;
+      /** The dictation key is held while muted, so the microphone is open. */
+      heldOpen: boolean;
+      working: boolean;
+      onEnd: () => void;
+      onMute: () => void;
+    } | null;
+    /** What the row says while muted, naming the key that opens the microphone. */
+    mutedWords: string;
+  };
   /** Dropping and choosing files: the host's intake (drop handler, "Add files" picker, files being prepared with Cancel, and a status line a screen reader hears). Absent, the input takes none. */
   files?: {
     onFiles: (files: File[]) => void;
