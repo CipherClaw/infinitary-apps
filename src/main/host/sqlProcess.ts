@@ -1,5 +1,6 @@
 import type { HostChildProcess, HostChildSpawner } from "@core/host";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * The query process behind the `sql` read, as a utility process: a real
@@ -11,10 +12,12 @@ import { utilityProcess } from "electron";
 export function createSqlProcessSpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
-      const child = utilityProcess.fork(entryPath, [], {
-        serviceName: "Infinitary Records",
-        stdio: "inherit",
-      });
+      const child = stopsWithoutWaiting(
+        utilityProcess.fork(entryPath, [], {
+          serviceName: "Infinitary Records",
+          stdio: "inherit",
+        }),
+      );
       let exited = false;
       const exitListeners: ((code: number | null) => void)[] = [];
       child.once("exit", (code) => {

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "stuck-helper-stop-never-freezes",
+      "kind": "fix",
+      "area": "other",
+      "title": "A folder that stops answering no longer freezes the app on a Mac",
+      "body": "When a folder the app reads, such as one on a network or external disk, stops answering, the app no longer freezes for 2 seconds or more every 30 seconds while it gives up on that read. Stopping any of the app's background helpers now returns at once on a Mac.",
+      "noPicture": "No screen changes: the window keeps responding while a folder's read is stuck.",
+      "noDocsSite": "No docs site page describes how the app reads free disk space or stops its helpers; the fix restores the behavior people already expect.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
