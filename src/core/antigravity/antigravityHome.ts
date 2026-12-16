@@ -146,9 +146,14 @@ export class AntigravityHome {
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
       record: (accountId, window) => pushed.record(accountId, window),
-      onReading: (accountId, windows) => {
+      onReading: (accountId, windows, limits) => {
+        // Every Gemini limit counts, the five-hour one the meter does not
+        // show too: a hold on it must not end on the weekly window's room.
         let lowest: number | undefined;
-        for (const window of windows) {
+        for (const limit of limits ?? []) {
+          if (lowest === undefined || limit.leftPercent < lowest) lowest = limit.leftPercent;
+        }
+        for (const window of limits ? [] : windows) {
           if (window.utilization === undefined) continue;
           const left = Math.max(0, Math.min(100, 100 * (1 - window.utilization)));
           if (lowest === undefined || left < lowest) lowest = left;
@@ -187,6 +192,7 @@ export class AntigravityHome {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
       },
       onTurn: (running) => this.allowance?.onTurn(running),
+      spentUntil: async (accountId) => this.allowance?.spentUntil(accountId),
       onCutOff: (accountId, cutOff) => this.noteCutOff?.(accountId, cutOff),
     });
   }
