@@ -2,12 +2,18 @@ package com.getinfinitary.app
 
 import android.app.Application
 import android.os.SystemClock
+import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.DpRect
+import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.StandInComputer
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,6 +37,8 @@ class PhoneStylusScreensTest(private val pose: Pose) : PhoneScreenFixture() {
 
     private fun top(tag: String): Float = compose.onNode(hasTestTag(tag), useUnmergedTree = true).getBoundsInRoot().top.value
     private fun card() = compose.onNode(hasTestTag("card-title") and hasText(HERO), useUnmergedTree = true).getBoundsInRoot()
+    private fun bounds(tag: String) = compose.onNode(hasTestTag(tag), useUnmergedTree = true).getBoundsInRoot()
+    private val DpRect.middle get() = ((top + bottom) / 2).value
 
     /** A stylus pressed and lifted at `x`, `y` dp in the window, as the system hands a pen's touch to it. */
     private fun stylusTap(window: android.view.View, x: Float, y: Float) {
@@ -64,6 +72,44 @@ class PhoneStylusScreensTest(private val pose: Pose) : PhoneScreenFixture() {
         compose.onNode(hasTestTag("message-input"), useUnmergedTree = true).performClick()
         compose.waitForIdle()
         assertTrue("a finger's focus puts the box back at the foot", top("message-box") > card().bottom.value)
+    }
+
+    /**
+     * INF-14290: at the top, Photos and Send stand beside the box's first line, so the hint's line, and a typed first line
+     * in its place, have their middle on the buttons' middle. The line's middle stood 5 dp above Photos' and 3 dp above
+     * Send's.
+     */
+    @Test fun atTheTopTheFirstLineCentersOnPhotosAndSend() {
+        RuntimeEnvironment.setQualifiers("w${pose.widthDp}dp-h${pose.heightDp}dp-xhdpi")
+        inReach(StandInComputer(), foldPrefs = PhoneFoldPrefs(MemorySaved()))
+        compose.waitForIdle()
+        val window = (compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView
+        val toTop = { stylusTap(window, (card().left.value + card().right.value) / 2, top("message-box") - 120f) }
+        toTop()
+        assertTrue("the message box stands over the card", top("message-box") < card().top.value)
+        val words = PhoneMessages.`phoneComposerPlaceholder`()
+        val hint = compose.onNode(hasText(words), useUnmergedTree = true).getBoundsInRoot()
+        val buttons = listOf("photos-button", "send-button").associateWith { bounds(it).middle }
+        val shown = FieldPixels.of(compose, "message-input")
+        // The hint's first half, clear of a cursor after typed words.
+        val columns = shown.inkColumns().let { it.first..(it.first + it.last) / 2 }
+        val hintRows = shown.inkRows(columns)
+
+        // Words go in by a finger, which puts the box at the foot, and Tab leaves the field, so the stylus moves it back.
+        compose.onNode(hasTestTag("message-input"), useUnmergedTree = true).performClick()
+        compose.onNode(hasTestTag("message-input"), useUnmergedTree = true).performTextInput(words)
+        leaveTouchMode(window)
+        compose.onNode(hasTestTag("message-input"), useUnmergedTree = true).requestFocus()
+        press(window, KeyEvent.KEYCODE_TAB)
+        toTop()
+        assertTrue("the message box with words stands over the card", top("message-box") < card().top.value)
+        picture("stylus-${pose.name.lowercase()}-top-typed")
+        val typed = FieldPixels.of(compose, "message-input").inkRows(columns)
+        val px = context.resources.displayMetrics.density
+
+        for ((button, middle) in buttons) assertEquals("the first line's middle is $button's, in dp", middle, hint.middle, 1f)
+        assertEquals("a typed first line's top is the hint's, in pixels", hintRows.first.toFloat(), typed.first.toFloat(), px)
+        assertEquals("a typed first line's foot is the hint's, in pixels", hintRows.last.toFloat(), typed.last.toFloat(), px)
     }
 
     companion object {
