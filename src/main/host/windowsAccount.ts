@@ -23,7 +23,7 @@ export type WindowsAccountApi = {
    * Entra's account: the lock that counts there is not this PC's to read.
    */
   localAccount(): Promise<LocalAccount | undefined>;
-  /** Windows' error for signing this user in with no password typed, 0 where it let them in. */
+  /** Windows' error for signing this user in with no password typed, 0 where it let them in, -1 where it named none. */
   signInWithoutPassword(): Promise<number>;
 };
 
@@ -185,9 +185,11 @@ export function bindAccount(): WindowsAccountApi {
     },
     signInWithoutPassword: () =>
       new Promise((resolve, reject) => {
+        const name = localName();
+        if (!name) return resolve(-1);
         const token = Buffer.alloc(8);
         logon.async(
-          localName(),
+          name,
           ".",
           Buffer.alloc(2),
           LOGON32_LOGON_INTERACTIVE,

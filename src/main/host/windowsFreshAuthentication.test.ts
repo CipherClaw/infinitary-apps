@@ -11,13 +11,34 @@ import {
 // and Take over confirmed "with Windows Hello on that PC, or your Windows
 // password when Hello is off". A dismissed Hello approves nothing and never
 // falls back to the password (docs/secrets.md, "Trusted approvals").
+// Outside report #1491: a PC whose account has an empty password, with Hello
+// not set up, offered Allows no press could carry out, since Windows refuses an
+// empty password. Such a PC answers that it cannot confirm.
+
+/** Windows' errors for a sign-in with no password typed, as a Windows Server 2025 machine answered. */
+const WRONG_PASSWORD = 1326;
+const EMPTY_PASSWORD_REFUSED = 1327;
+
+const CANNOT_ASK_HELLO = [
+  HELLO_AVAILABILITY.notConfiguredForUser,
+  HELLO_AVAILABILITY.disabledByPolicy,
+  HELLO_AVAILABILITY.deviceNotPresent,
+  undefined,
+];
 
 function windows(answers: {
   availability: number | undefined;
   hello?: number | "unstarted";
   password?: boolean;
+  /** What a sign-in with no password typed answers; the account has a password unless named. */
+  signIn?: number;
+  /** A domain's account, which this PC does not keep. */
+  domain?: boolean;
 }) {
   const asked: string[] = [];
+  let passwordSet = 1_000_000;
+  let signIn = answers.signIn ?? WRONG_PASSWORD;
+  let signIns = 0;
   const api: WindowsAuthenticationApi = {
     helloAvailability: async () => answers.availability,
     helloVerify: async (reason, window) => {
@@ -28,8 +49,22 @@ function windows(answers: {
       asked.push(`password:${reason}`);
       return answers.password ?? false;
     },
+    localAccount: async () =>
+      answers.domain ? undefined : { passwordSet, failedSignIns: 0, lockedAfter: 10 },
+    signInWithoutPassword: async () => {
+      signIns += 1;
+      return signIn;
+    },
   };
-  return { api, asked };
+  return {
+    api,
+    asked,
+    signIns: () => signIns,
+    changePassword: (next: number) => {
+      passwordSet += 60_000;
+      signIn = next;
+    },
+  };
 }
 
 const VERIFIED = 0;
@@ -55,17 +90,63 @@ describe("Windows fresh authentication", () => {
     expect(asked).toEqual(["hello:Allow:alone"]);
   });
 
-  it.each([
-    HELLO_AVAILABILITY.notConfiguredForUser,
-    HELLO_AVAILABILITY.disabledByPolicy,
-    HELLO_AVAILABILITY.deviceNotPresent,
-    undefined,
-  ])("asks for the Windows password where Hello answers %s", async (availability) => {
-    const { api, asked } = windows({ availability, password: true });
-    expect(await createWindowsFreshAuthentication({}, api)?.confirm("Allow")).toBe(true);
-    expect(asked).toEqual(["password:Allow"]);
-    const refused = windows({ availability, password: false });
-    expect(await createWindowsFreshAuthentication({}, refused.api)?.confirm("Allow")).toBe(false);
+  it.each(CANNOT_ASK_HELLO)(
+    "asks for the Windows password where Hello answers %s",
+    async (availability) => {
+      const { api, asked } = windows({ availability, password: true });
+      const authentication = createWindowsFreshAuthentication({}, api);
+      expect(await authentication?.available()).toBe(true);
+      expect(await authentication?.confirm("Allow")).toBe(true);
+      expect(asked).toEqual(["password:Allow"]);
+      const refused = windows({ availability, password: false });
+      expect(await createWindowsFreshAuthentication({}, refused.api)?.confirm("Allow")).toBe(false);
+    },
+  );
+
+  it.each(CANNOT_ASK_HELLO)(
+    "cannot confirm an account with an empty password where Hello answers %s",
+    async (availability) => {
+      // Windows lets the empty password in (0) only where its policy on them was turned off.
+      for (const signIn of [EMPTY_PASSWORD_REFUSED, 0]) {
+        const { api } = windows({ availability, signIn });
+        const authentication = createWindowsFreshAuthentication({}, api);
+        expect(await authentication?.available()).toBe(false);
+        expect(await authentication?.lacksPassword?.()).toBe(true);
+      }
+    },
+  );
+
+  it.each([HELLO_AVAILABILITY.available, HELLO_AVAILABILITY.deviceBusy])(
+    "can confirm with Hello answering %s, without trying the password",
+    async (availability) => {
+      const { api, signIns } = windows({ availability, signIn: EMPTY_PASSWORD_REFUSED });
+      expect(await createWindowsFreshAuthentication({}, api)?.available()).toBe(true);
+      expect(signIns()).toBe(0);
+    },
+  );
+
+  it("can confirm once the person sets a password, and tries each password once however often it is asked", async () => {
+    const { api, signIns, changePassword } = windows({
+      availability: HELLO_AVAILABILITY.notConfiguredForUser,
+      signIn: EMPTY_PASSWORD_REFUSED,
+    });
+    // Secrets, a copy's lock and a reset each make their own over the PC's one set of bindings.
+    const owners = [1, 2, 3].map(() => createWindowsFreshAuthentication({}, api));
+    const read = () => Promise.all(owners.map((owner) => owner?.available()));
+    expect([...(await read()), ...(await read())]).toEqual(Array(6).fill(false));
+    expect(signIns()).toBe(1);
+    changePassword(WRONG_PASSWORD);
+    expect([...(await read()), ...(await read())]).toEqual(Array(6).fill(true));
+    expect(signIns()).toBe(2);
+  });
+
+  it("never tries a password on an account this PC does not keep, and counts it as able", async () => {
+    const { api, signIns } = windows({
+      availability: HELLO_AVAILABILITY.notConfiguredForUser,
+      domain: true,
+    });
+    expect(await createWindowsFreshAuthentication({}, api)?.available()).toBe(true);
+    expect(signIns()).toBe(0);
   });
 
   it("asks for the password when Windows could not show Hello at all, and refuses while it is busy", async () => {
@@ -86,7 +167,7 @@ describe("Windows fresh authentication", () => {
     const order: string[] = [];
     let release: () => void = () => undefined;
     const api: WindowsAuthenticationApi = {
-      helloAvailability: async () => HELLO_AVAILABILITY.available,
+      ...windows({ availability: HELLO_AVAILABILITY.available }).api,
       helloVerify: async (reason) => {
         order.push(`start:${reason}`);
         if (reason === "first") await new Promise<void>((resolve) => (release = resolve));
@@ -94,7 +175,6 @@ describe("Windows fresh authentication", () => {
         order.push(`end:${reason}`);
         return VERIFIED;
       },
-      passwordConfirm: async () => false,
     };
     const confirm = createWindowsFreshAuthentication({}, api);
     const first = confirm?.confirm("first");
