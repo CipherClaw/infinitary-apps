@@ -482,6 +482,15 @@ jobs:
           fi
       - if: matrix.system == 'nix'
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086
+      # Docker Hub can refuse every runner at once, so the system's image may
+      # come from another registry that serves the same image; the check's
+      # own docker run then finds it here (.github/actions/linux-check-image).
+      - name: Fetch the system's image
+        if: matrix.image
+        timeout-minutes: 20
+        uses: ./.release-tooling/.github/actions/linux-check-image
+        with:
+          image: ${{ matrix.image }}
       # Xvfb writes its display's number to -displayfd once it takes clients,
       # so the wait for it needs no X client of its own.
       - name: Install, open and run a crew turn
@@ -710,6 +719,15 @@ jobs:
           fi
       - if: matrix.system == 'nix'
         uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086
+      # Docker Hub can refuse every runner at once, so the system's image may
+      # come from another registry that serves the same image; the check's
+      # own docker run then finds it here (.github/actions/linux-check-image).
+      - name: Fetch the system's image
+        if: matrix.image
+        timeout-minutes: 20
+        uses: ./.release-tooling/.github/actions/linux-check-image
+        with:
+          image: ${{ matrix.image }}
       - name: Install, open and run a crew turn
         timeout-minutes: 30
         run: |
