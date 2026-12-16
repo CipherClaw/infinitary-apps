@@ -13,7 +13,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
-import type { JsonSchema } from "./appToolCommands";
+import { fieldToFlag, fieldToKebab, type JsonSchema } from "./appToolCommands";
 import {
   SeatCommandRefusal,
   type SeatCommandStep,
@@ -68,7 +68,13 @@ describe("the first mate's commands", () => {
   // Intent: the captain's ask, after four rounds of rules written for commands alone, for a fix
   // "in a robust and fundamental way": what a tool is for and when to call it is written once, in
   // the tool's own description, so a first mate on commands decides from the words one on typed
-  // tools reads. A line worded here a second time would be heard in one mode only.
+  // tools reads. A line worded here a second time would be heard in one mode only. The one sentence
+  // a command adds is the captain's later ruling, after a round where a first mate on commands
+  // closed a finished answer's task with its note still up: that sentence goes back.
+  const ADDED: Record<string, string> = {
+    settle_task: " While a task's note is still on the captain's screen, leave the task open.",
+  };
+
   it("say of each tool, in the list a first mate is served, that tool's own description whole", async () => {
     const { held, run } = await recording();
     const names = held.map((tool) => tool.name);
@@ -82,9 +88,14 @@ describe("the first mate's commands", () => {
       const opening = `- ${name}: \`${words}\` - `;
       const line = listed.find((candidate) => candidate.startsWith(opening));
       expect(line, words).toBeDefined();
-      const said = (line as string).slice(opening.length);
+      const whole = (line as string).slice(opening.length);
       const help = decode((await run(`${words} --help --full`)).text) as { description: string };
-      expect(said, words).toBe(help.description);
+      expect(whole, words).toBe(help.description);
+      const added = ADDED[name] ?? "";
+      expect(whole.endsWith(added), words).toBe(true);
+      const said = whole.slice(0, whole.length - added.length);
+      // Every sentence of the typed description is there, in order, whatever names it writes as commands.
+      expect(said.split(". "), words).toHaveLength(tool.description.split(". ").length);
       // A description that names no tool has no name to write as a command, so it is served as typed.
       if (names.some((other) => tool.description.includes(other))) continue;
       expect(said, words).toBe(tool.description);
@@ -148,7 +159,9 @@ describe("the first mate's commands", () => {
     expect(checked).toBeGreaterThan(40);
   });
 
-  it("run the call a line was written from, as flags, --<flag>-json, --input and both", async () => {
+  // --input's keys by field name or as a flag spells them: a first mate that has read a verb's
+  // flags writes a whole call in their spelling.
+  it("run the call a line was written from, as flags, --<flag>-json, --input in either spelling and both", async () => {
     const { held, ran, run } = await recording();
     const rng = mulberry32(0x1009_9001);
     const CASES_PER_TOOL = 12;
@@ -164,10 +177,16 @@ describe("the first mate's commands", () => {
         const split = Math.floor(rng() * (keys.length + 1));
         const part = (from: number, to?: number) =>
           Object.fromEntries(keys.slice(from, to).map((key) => [key, call[key]]));
+        const spelled = (key: string) =>
+          pick(rng, [key, fieldToKebab(key), fieldToFlag(key).slice(2)]);
         const forms = [
           serializeAppToolCall(spec, call, rng),
           serializeAppToolCall(spec, call, rng, "json"),
           ["--input", JSON.stringify(call)],
+          [
+            "--input",
+            JSON.stringify(Object.fromEntries(keys.map((key) => [spelled(key), call[key]]))),
+          ],
           [
             "--input",
             JSON.stringify(part(0, split)),
@@ -191,6 +210,52 @@ describe("the first mate's commands", () => {
     if (!arg.split("\n").includes("EOF")) forms.push(`"$(cat <<'EOF'\n${arg}\nEOF\n)"`);
     return pick(rng, forms);
   }
+
+  // Intent: a defect the live evaluations of these commands showed. A first mate wrote this call,
+  // with three fields in their flags' spelling, and the lesson's task started without the
+  // captain's words or its personal workspace mark: the argument check drops a key it does not
+  // know. The call below is the one it wrote.
+  const WRITTEN = {
+    title: "Teach how the rook moves in chess",
+    "short-title": "Chess rook lesson",
+    goal: "Run a lesson teaching the captain how the rook moves in chess.",
+    "user-words": "Teach me how the rook moves in chess.",
+    "personal-ui": true,
+    shape: { ongoing: true, intelligence: "high" },
+  };
+
+  it("read a field written in --input as its flag spells it as that field", async () => {
+    const { ran, run } = await recording();
+    await run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(WRITTEN))}`);
+    expect(ran).toEqual([
+      {
+        tool: "spawn_crewmate",
+        params: {
+          title: "Teach how the rook moves in chess",
+          short_title: "Chess rook lesson",
+          goal: "Run a lesson teaching the captain how the rook moves in chess.",
+          user_words: "Teach me how the rook moves in chess.",
+          personal_ui: true,
+          shape: { ongoing: true, intelligence: "high" },
+        },
+      },
+    ]);
+  });
+
+  it("run nothing for an --input that names no field of the verb, or one field twice", async () => {
+    const { ran, run } = await recording();
+    const unknown = { ...WRITTEN, "captains-words": "Teach me how the rook moves in chess." };
+    await expect(
+      run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(unknown))}`),
+    ).rejects.toThrow(
+      /--input names "captains-words", which is no field of spawn\n.*\n--user-words string/s,
+    );
+    const twice = { ...WRITTEN, short_title: "Rook lesson" };
+    await expect(
+      run(`infinitary-crew-axi spawn --input ${bashQuote(JSON.stringify(twice))}`),
+    ).rejects.toThrow('--input gives short_title twice, as "short-title" and "short_title"');
+    expect(ran).toEqual([]);
+  });
 });
 
 describe("a line", () => {
@@ -205,6 +270,7 @@ describe("a line", () => {
     missingField: { text: "infinitary-card-axi close" },
     unknownVerb: { text: "infinitary-card-axi open --card-id c1" },
     program: { text: "ls" },
+    unknownField: { text: `infinitary-card-axi close --input '{"card_id":"c1","now":true}'` },
     inputFile: { text: `infinitary-card-axi close --input ${bashQuote(`@${file}`)}` },
     inputPath: { text: `infinitary-card-axi close --input ${bashQuote(file)}` },
     flagFile: { text: `infinitary-card-axi close --card-id-file ${bashQuote(file)}` },
@@ -227,7 +293,7 @@ describe("a line", () => {
               lines.push({ kinds: [a, b, c], joins: [first, second] });
         }
     }
-    expect(lines).toHaveLength(13 + 2 * 13 ** 2 + 4 * 13 ** 3);
+    expect(lines).toHaveLength(14 + 2 * 14 ** 2 + 4 * 14 ** 3);
     for (const { kinds: held, joins } of lines) {
       const line = held.reduce(
         (text, kind, i) => `${text}${i ? ` ${joins[i - 1]} ` : ""}${KINDS[kind]?.text}`,

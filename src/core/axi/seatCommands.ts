@@ -123,6 +123,26 @@ function wholeRules(
 type DescribedTool = Pick<BoundTool, "name" | "description" | "parameters">;
 
 /**
+ * Words a tool's description carries only as a command. A first mate on
+ * commands reads the close command's help at the moment it would close, and
+ * without this sentence it closes a finished answer's task while its note is
+ * still up, which one on typed tools, served the same wake, does not.
+ */
+// i18n-exempt: served to the first mate in English
+const COMMAND_ONLY_WORDS: Readonly<Record<string, string>> = {
+  settle_task: "While a task's note is still on the captain's screen, leave the task open.",
+};
+
+/** A tool's description as its command gives it, in the list and in its help alike. */
+function seatDescription(tool: Pick<BoundTool, "name" | "description">): string {
+  const described = inSeatCommands(tool.description);
+  const added = Object.hasOwn(COMMAND_ONLY_WORDS, tool.name)
+    ? COMMAND_ONLY_WORDS[tool.name]
+    : undefined;
+  return added ? `${described} ${added}` : described;
+}
+
+/**
  * A tool's description and every description inside its parameters, naming
  * commands and, for a field that points at another tool's in `held`, whole.
  */
@@ -141,7 +161,7 @@ export function seatToolSpec(tool: DescribedTool, held: ReadonlyMap<string, Desc
   };
   return {
     name: tool.name,
-    description: inSeatCommands(tool.description),
+    description: seatDescription(tool),
     parameters: reworded(tool.parameters) as JsonSchema,
   } satisfies BridgeToolSpec;
 }
@@ -221,6 +241,7 @@ function planned(tools: ReadonlyMap<string, BoundTool>, { words }: PlainCommand)
     parseAxiArguments(argv, spec.flags, spec.flagHelp, spec.parse),
     "",
     SEAT_COMMAND_TABLE.files,
+    true,
   );
   const checked = validateToolArgs(tool, params);
   if (!checked.ok)
@@ -374,17 +395,16 @@ export function seatServing(
  * name, which a saved direction or an older message may still use, the command
  * that runs it and the tool's own description, whole and as its help gives it.
  * A first mate decides whether to call from the same words a typed tool
- * shows it, so nothing here is written a second time or for commands alone;
- * the words around the list say only how a command is run.
+ * shows it, so nothing here is written a second time, and only
+ * `COMMAND_ONLY_WORDS` is written for commands alone; the words around the
+ * list say only how a command is run.
  */
 export function seatCommandsNote(tools: readonly BoundTool[]): string {
   const lines = SEAT_COMMAND_TABLE.commands.flatMap((def) =>
     def.verbs.flatMap((entry) => {
       const tool = tools.find((held) => held.name === entry.tool);
       if (!tool) return [];
-      return [
-        `- ${entry.tool}: \`${def.command} ${entry.verb}\` - ${inSeatCommands(tool.description)}`,
-      ];
+      return [`- ${entry.tool}: \`${def.command} ${entry.verb}\` - ${seatDescription(tool)}`];
     }),
   );
   // i18n-exempt: served to the first mate in English

@@ -320,6 +320,8 @@ It splits the line as a POSIX shell does (`src/core/axi/commandLine.ts`), quotes
 Each verb then goes through the crew commands' generated flags, help and argument check to the typed tool's own `run` (`answerAppToolOp`), so every refusal and consent stays in the tool.
 A flag takes no file: `@<file>` and `--<flag>-file` are left out of the help and refused.
 A field named `input` is the flag `--input-json`, since `--input` takes the whole call, and every other JSON field takes `--<flag>-json` as well as `--<flag>`, an object too.
+A key of `--input` is one of the verb's fields, by its name or as its flag spells it (`user-words` for `user_words`), since a model that has read the flags writes a whole call in their spelling; any other key, or one field given under both spellings, refuses the call (`parseAppToolParams`, `fieldsOnly`).
+The argument check drops a key it does not know, so without this a call would run with those fields missing; the crew's commands still copy every key.
 The line is read whole first: one part that is not a plain, known and well-formed command means nothing on the line runs.
 A well-formed line runs in order, one after `&&` only when the one before it was not refused, and each answer comes under its command's name; a line whose every command was refused is an error.
 The answers are the tools' own, pictures included, and are not reshaped as a crewmate's shell answers are.
@@ -327,7 +329,9 @@ The answers are the tools' own, pictures included, and are not reshaped as a cre
 The prompt lists each held tool once: its name, the command that runs it and the tool's own description, whole (`seatCommandsNote`), then asks for `<command> <verb> --help --full` before a verb's first call in a conversation and again after a summary, since that help holds each field's rule.
 A description says when to call a tool as well as what it does, so it is read in the list, before the first mate decides, as a typed tool's is; a field's rule is needed only once the call is being written, so it waits in the help.
 Each rule is written once, in the tool's own description or field, and both modes are served it from there.
-`SEAT_COMMANDS` holds a verb's name and its tool and no other words, and the sentences around the list say only how a command is run, so nothing is worded for commands alone: a rule said a second time for one mode is heard by that mode only, and drifts from its source.
+`SEAT_COMMANDS` holds a verb's name and its tool and no other words, and the sentences around the list say only how a command is run: a rule said a second time for one mode is heard by that mode only, and drifts from its source.
+One sentence is worded for commands alone (`COMMAND_ONLY_WORDS`): the close command's description, in the list and in its help, ends "While a task's note is still on the captain's screen, leave the task open."
+A first mate on commands reads that help at the moment it would close, and without the sentence it closes a finished answer's task with its note still up, which one on typed tools, served the same wake, does not.
 A typed tool's field may point at another tool's ("As create_task's short_title."), which a model reads beside it; a help is read alone, so it writes the rule out (`seatToolSpec`).
 Everything the first mate reads names its commands: the prompt and the tools' descriptions through `inSeatCommands`, and wakes, context and refusals through `seatTool` and `seatWords` (`src/core/axi/appToolWords.ts`), asked at each mention because a wake can be written before the conversation opens.
 Text that names a read in words, such as `app_state read models.offered`, goes through `inSeatCommands` or `seatWords` whole, which write the flags that run it.

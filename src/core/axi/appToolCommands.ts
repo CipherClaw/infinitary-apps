@@ -500,6 +500,12 @@ function parseScalar(
 /**
  * Parses CLI `AxiArguments` into the parameter object handed to the host,
  * where `validateToolArgs` runs the same schema check every runtime runs.
+ *
+ * That check drops a key it does not know, so with `fieldsOnly` a key of
+ * `--input` must be one of the verb's fields, by its name or as its flag
+ * spells it (`user-words` for `user_words`), and any other key refuses the
+ * call. A model that has read a verb's flags writes a whole call in their
+ * spelling, and without this the call runs with those fields missing.
  */
 export function parseAppToolParams(
   _commandName: string,
@@ -508,6 +514,7 @@ export function parseAppToolParams(
   args: AxiArguments,
   cwd: string,
   files = true,
+  fieldsOnly = false,
 ): Record<string, unknown> {
   const fields = buildFieldDescriptors(tool.parameters, files);
   const flagLines = verbFlagLines(fields, files);
@@ -554,8 +561,33 @@ export function parseAppToolParams(
       // i18n-exempt: served to the crew in English
       invalid(`${source} must be one JSON object`, shapeHelp);
     }
+    const writtenAs = new Map<string, string>();
     for (const [k, v] of Object.entries(parsed)) {
-      if (v !== undefined) params[k] = v;
+      if (v === undefined) continue;
+      if (!fieldsOnly) {
+        params[k] = v;
+        continue;
+      }
+      const field =
+        fields.find((entry) => entry.name === k) ??
+        fields.find((entry) => entry.kebab === k || entry.flag === `--${k}`);
+      if (!field) {
+        // i18n-exempt: served to the first mate in English
+        invalid(`${source} names ${quoteArgument(k)}, which is no field of ${verb}`, [
+          "Name each field of --input as its flag below, without the leading dashes",
+          ...flagLines,
+        ]);
+      }
+      const first = writtenAs.get(field.name);
+      if (first !== undefined) {
+        invalid(
+          // i18n-exempt: served to the first mate in English
+          `${source} gives ${field.name} twice, as ${quoteArgument(first)} and ${quoteArgument(k)}`,
+          shapeHelp,
+        );
+      }
+      writtenAs.set(field.name, k);
+      params[field.name] = v;
     }
   }
 
