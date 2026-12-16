@@ -139,7 +139,7 @@ class LanguagesJourney : TalkJourney() {
     /** Appearance, opened at its top, where Theme and Back are. */
     private fun openAppearance() {
         tap(By.res("settings-button"))
-        tap(By.res("settings-appearance"))
+        tapSettingsRow("settings-appearance")
         requireVisible(By.res("phone-theme"), "Appearance's Theme")
     }
 
@@ -159,7 +159,7 @@ class LanguagesJourney : TalkJourney() {
                 requireThat(words.startsWith("["), "$row reads \"$words\"")
             }
         }
-        tap(By.res("settings-appearance"))
+        tapSettingsRow("settings-appearance")
         revealLanguage()
         fact("Words on Appearance come from the catalog and fit the screen") {
             // The iPhone reads Appearance's headings and lines; the theme tiles carry the themes' own names, which no

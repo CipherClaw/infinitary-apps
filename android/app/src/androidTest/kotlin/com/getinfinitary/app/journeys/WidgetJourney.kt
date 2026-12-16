@@ -149,7 +149,7 @@ class WidgetJourney : CardLayoutJourney() {
 
         // Leaving the computer empties the record, and the widget says to join again.
         tap(By.res("settings-button"))
-        tap(By.res("settings-computer"))
+        tapSettingsRow("settings-computer")
         tap(By.res("computer-leave"))
         tap(By.res("computer-leave-confirm"))
         requireVisible(By.res("join-paste"), "Leaving returns to the join screen", REACH_MS)

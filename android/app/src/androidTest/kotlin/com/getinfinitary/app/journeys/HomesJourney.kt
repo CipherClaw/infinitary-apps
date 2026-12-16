@@ -52,7 +52,7 @@ class HomesJourney : Journey() {
         // Add another computer opens the first screen's ways in, with Cancel back to the computer shown, which reaches
         // its computer again.
         tap(By.res("settings-button"))
-        tap(By.res("settings-computer"))
+        tapSettingsRow("settings-computer")
         tap(By.res("add-computer"))
         requireVisible(By.res("join-cancel"), "Add another computer offers Cancel")
         requireAbsent(By.res("open-sample"), "Adding offers no sample")
@@ -61,7 +61,7 @@ class HomesJourney : Journey() {
         cardTitle("Your phone is reading your Mac")
         shows(firstName)
         tap(By.res("settings-button"))
-        tap(By.res("settings-computer"))
+        tapSettingsRow("settings-computer")
         tap(By.res("add-computer"))
         submitLink(home("link", at = secondControl).getString("link"))
         reach()
@@ -137,7 +137,7 @@ class HomesJourney : Journey() {
         showCard("Review the phone connection finding")
         shows(secondName)
         tap(By.res("settings-button"))
-        tap(By.res("settings-computer"))
+        tapSettingsRow("settings-computer")
         requireAbsent(By.res("kept-computer"), "The computer left is no longer kept")
         tap(By.res("computer-leave"))
         tap(By.res("computer-leave-confirm"))
@@ -160,7 +160,7 @@ class HomesJourney : Journey() {
     /** Picks the first computer's own theme under Yours in Appearance. */
     private fun wearOwnTheme() {
         tap(By.res("settings-button"))
-        tap(By.res("settings-appearance"))
+        tapSettingsRow("settings-appearance")
         val tile = By.res(Pattern.compile("phone-theme-own-.*"))
         // Yours sits below the built-in themes, off a small screen, and a node scrolled off screen is not listed, so the
         // heading is looked for at each step of the scroll down to the tile.

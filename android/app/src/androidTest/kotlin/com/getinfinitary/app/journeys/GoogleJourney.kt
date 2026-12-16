@@ -51,7 +51,7 @@ class GoogleJourney : Journey() {
         join()
         press(By.res("settings-button"))
         reveal(By.res("settings-integrations").hasDescendant(By.text("Google: Not signed in")), "Integrations names Google", 20_000)
-        press(By.res("settings-integrations"))
+        tapSettingsRow("settings-integrations")
         val setUp = By.res("google-set-up").hasDescendant(By.text("Set up"))
         reveal(setUp, "With no client kept, Sign in is Set up", 20_000)
         picture("google-signed-out")
@@ -398,7 +398,8 @@ class GoogleJourney : Journey() {
 
     private fun openIntegrations() {
         press(By.res("settings-button"))
-        press(By.res("settings-integrations"), 20_000)
+        reveal(By.res("settings-integrations"), "Integrations on Settings' list", 20_000)
+        tapSettingsRow("settings-integrations")
     }
 
     private fun lineSays(words: String) {

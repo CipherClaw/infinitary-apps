@@ -343,7 +343,7 @@ class CardsSwipeJourney : CardBodyJourney() {
 
     private fun openTheSwitch(): UiObject2 {
         tap(By.res("settings-button"))
-        tap(By.res("settings-appearance"))
+        tapSettingsRow("settings-appearance")
         repeat(MOST_SCROLLS) {
             switch()?.let { return it }
             device.findObject(By.res("settings-sheet"))?.scroll(Direction.DOWN, 0.6f)
