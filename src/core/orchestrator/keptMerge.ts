@@ -201,10 +201,30 @@ export class KeptMerge {
         authorization.approvedHead !== candidateHead(authorization) ||
         reading?.row !== authorization.direction.row)
     ) {
+      // A changed direction list, or other facts the answer read, asks the
+      // question again at the same version before anything ends (INF-14302).
+      const recheck =
+        authorization.direction && authorization.approvedHead === candidateHead(authorization)
+          ? await this.host.recheckMergeDecision?.(
+              record,
+              authorization.review?.id,
+              authorization.direction,
+            )
+          : undefined;
+      const now = standingAuthorization(this.host.tasks.get(taskId)?.delivery);
+      // The approval moved on while the question was out: the next pass reads it afresh.
+      if (now?.id !== authorization.id || now.generation !== authorization.generation) return true;
+      if (recheck === "again" || (recheck && "stands" in recheck)) {
+        if (recheck !== "again")
+          this.approvals.patchStanding(taskId, { direction: recheck.stands });
+        // A new pass runs it under every gate, as the turn or settle that started during the question may hold it.
+        this.locks.retryWhenFree(taskId);
+        return false;
+      }
       this.approvals.endAuthorization(
         taskId,
         "invalidated",
-        englishOf(said("mergeDirectionInvalidated")),
+        recheck?.ends ?? englishOf(said("mergeDirectionInvalidated")),
       );
       this.reportEnded(taskId, title);
       return true;
@@ -706,6 +726,27 @@ export class KeptMerge {
       mergeAuthorization: { ...top, unsettled: rest.length > 0 ? rest : undefined },
     });
     return true;
+  }
+
+  /**
+   * A standing direction was recorded, revised or retired: each approval a
+   * direction issued whose answer no longer matches runs now, so its
+   * question is asked again before its batch or a tick reads it.
+   */
+  directionsChanged(): void {
+    for (const record of this.host.tasks.listLive()) {
+      const front = standingAuthorization(record.delivery);
+      if (!front) continue;
+      const stale = [front, ...(front.queued ?? [])].some((entry) => {
+        if (entry.issuer !== "direction" || !entry.direction) return false;
+        const reading = this.host.mergeDecision?.(record, entry.review?.id, entry.approvedHead);
+        return reading !== "checking" && reading?.row !== entry.direction.row;
+      });
+      if (stale)
+        void this.runMergeAuthorization(record.id).catch((caught: unknown) => {
+          console.warn("[settle] a kept merge approval could not run:", caught);
+        });
+    }
   }
 
   /**

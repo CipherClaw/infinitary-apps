@@ -1771,6 +1771,13 @@ A version already told to bring it up to date with the default branch (`mainTold
 
 Evidence: `src/core/orchestrator/ownBatches.test.ts` ("an approval that ends while its change waits": a stop in a batch, a pass finding a revoked approval in line, no notice for a change with no place or a guidance hold, two approvals ending at one version, an outside pull request, and a stop of a left-out change whose rebuilt version was approved but not yet in line, followed by the merge of the change ahead after its batch lost a member), `mergeReviews.outside.test.ts` (the removal of a left-out outside pull request, an approval for another pull request, source or project at the same version, and a left-out record an older build saved without its pull request), `batches.test.ts` ("an approval withdrawn": a removal whose place no longer answers, and a left-out outside pull request keeping its number and source), `firstmateAgent.actions.test.ts` (the first mate's stop answer) and `wakes.words.batches.test.ts` (both wakes' words).
 
+### A direction approval asked again
+
+When the answer an approval the app took under a direction rests on no longer matches the merge question's current reading at its version, as after a direction is added, revised or retired, the batch neither carries the change nor leaves it out: it reads the change as still checking, and starts that approval's kept merge once for that answer, which asks the question again ([delivery rigor](delivery-rigor.md), "Changing policy on open work").
+An approval that stands on the new answer carries the change again at the same version, and one that ends takes it out of the line as above, its ended words naming what changed (`covers` in `src/core/orchestrator/ownBatches.ts`).
+
+Evidence: `src/core/orchestrator/mergeDirections.rebuild.test.ts` ("keeps a direction-approved change in its batch while its question is asked again, starting that run once").
+
 ### A held batch
 
 A batch holds when one of its checks fails, when the project allows no merge that keeps its commits, or when the host refuses the merge (`BatchHold`, reasons `checks` and `merge-way`).

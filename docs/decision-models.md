@@ -226,6 +226,8 @@ The listed uses are:
   Showing the same version with unchanged card words and facts reuses the recorded answer without another model call or Activity line.
   An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
   Changing the words or facts asks again; a kept approval waits without sending until that check finishes.
+  Each answer keeps the card's words it read and a hash of each fact apart, so an approval the app took under a direction is asked again at the same version, with those words, once a direction is added, revised or retired or another fact changes, rather than ended (`MergeDirections.recheck`).
+  The approval stands on an answer naming a current, heard direction; any other answer, a timeout or a failed call ends it, so the project setting decides, in words naming each direction added, changed or no longer applying and each other fact that changed (`docs/delivery-rigor.md`, "Changing policy on open work").
   Activity records each new answer with the offered version and any direction it names.
   A merge card the app does not merge from itself opens with the answer when a direction leaves the merge to the person or none covers it; an unsure answer, a timeout or a failed call adds nothing to the card.
   A contributor’s fork review stays with the maintainer and asks no merge question.

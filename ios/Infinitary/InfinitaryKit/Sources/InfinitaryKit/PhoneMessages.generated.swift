@@ -2721,11 +2721,24 @@ public enum PhoneMessages {
     public static func `mergeDirectionSource`(`id`: String, `words`: String) -> String { PhoneWords.format("mergeDirectionSource", [`id`, `words`]) }
     public static func `mergeDirectionStale`() -> String { PhoneWords.format("mergeDirectionStale", []) }
     public static func `mergeDirectionUnsure`() -> String { PhoneWords.format("mergeDirectionUnsure", []) }
+    public static func `mergeDirectionUseOff`() -> String { PhoneWords.format("mergeDirectionUseOff", []) }
     public static func `mergeHeldCommitted`() -> String { PhoneWords.format("mergeHeldCommitted", []) }
     public static func `mergeHeldEarlier`() -> String { PhoneWords.format("mergeHeldEarlier", []) }
     public static func `mergeHeldOther`() -> String { PhoneWords.format("mergeHeldOther", []) }
     public static func `mergeHeldPushed`() -> String { PhoneWords.format("mergeHeldPushed", []) }
     public static func `mergeHeldUnpushed`() -> String { PhoneWords.format("mergeHeldUnpushed", []) }
+    public static func `mergeRecheckAsk`(`changes`: String, `id`: String) -> String { PhoneWords.format("mergeRecheckAsk", [`changes`, `id`]) }
+    public static func `mergeRecheckDirectionAdded`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionAdded", [`id`]) }
+    public static func `mergeRecheckDirectionChanged`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionChanged", [`id`]) }
+    public static func `mergeRecheckDirectionGone`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionGone", [`id`]) }
+    public static func `mergeRecheckFacts`() -> String { PhoneWords.format("mergeRecheckFacts", []) }
+    public static func `mergeRecheckNone`(`changes`: String) -> String { PhoneWords.format("mergeRecheckNone", [`changes`]) }
+    public static func `mergeRecheckOther`() -> String { PhoneWords.format("mergeRecheckOther", []) }
+    public static func `mergeRecheckReview`() -> String { PhoneWords.format("mergeRecheckReview", []) }
+    public static func `mergeRecheckRigor`() -> String { PhoneWords.format("mergeRecheckRigor", []) }
+    public static func `mergeRecheckUnasked`(`changes`: String) -> String { PhoneWords.format("mergeRecheckUnasked", [`changes`]) }
+    public static func `mergeRecheckUnsure`(`changes`: String) -> String { PhoneWords.format("mergeRecheckUnsure", [`changes`]) }
+    public static func `mergeRecheckWords`() -> String { PhoneWords.format("mergeRecheckWords", []) }
     public static func `mergeRefusedCommitted`() -> String { PhoneWords.format("mergeRefusedCommitted", []) }
     public static func `mergeRefusedEarlier`() -> String { PhoneWords.format("mergeRefusedEarlier", []) }
     public static func `mergeRefusedUnpushed`() -> String { PhoneWords.format("mergeRefusedUnpushed", []) }
@@ -10439,11 +10452,24 @@ extension PhoneWords {
         "mergeDirectionSource": ["id", "words"],
         "mergeDirectionStale": [],
         "mergeDirectionUnsure": [],
+        "mergeDirectionUseOff": [],
         "mergeHeldCommitted": [],
         "mergeHeldEarlier": [],
         "mergeHeldOther": [],
         "mergeHeldPushed": [],
         "mergeHeldUnpushed": [],
+        "mergeRecheckAsk": ["changes", "id"],
+        "mergeRecheckDirectionAdded": ["id"],
+        "mergeRecheckDirectionChanged": ["id"],
+        "mergeRecheckDirectionGone": ["id"],
+        "mergeRecheckFacts": [],
+        "mergeRecheckNone": ["changes"],
+        "mergeRecheckOther": [],
+        "mergeRecheckReview": [],
+        "mergeRecheckRigor": [],
+        "mergeRecheckUnasked": ["changes"],
+        "mergeRecheckUnsure": ["changes"],
+        "mergeRecheckWords": [],
         "mergeRefusedCommitted": [],
         "mergeRefusedEarlier": [],
         "mergeRefusedUnpushed": [],

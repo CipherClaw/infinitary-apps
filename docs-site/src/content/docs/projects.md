@@ -208,6 +208,7 @@ When a crewmate offers a merge, the decision model checks your standing directio
 If one of your directions permits this change, the app merges the offered version and shows you which direction it followed.
 If your directions say to ask, the merge waits for your click.
 When no direction decides, the project setting applies.
+When you add or change a direction while a merge one of them approved still waits, the decision model reads that same version again: the merge goes on if a direction still permits it, and otherwise waits for you, with the task saying which direction changed.
 Turn it off, and work that passes the checks may merge without asking you.
 
 **Merges need a review** turns on by itself when the project's rules, or its first pull request, show that a merge waits for a person's review, and you can turn it on or off yourself.

@@ -1161,3 +1161,10 @@ Every row saved before it, and every row added while no policy limited install s
 `PluginRecords` is the column's only writer.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 No published view reads the column; undoing it drops the column and removes the migration's history row.
+
+## A merge answer's card words and facts
+
+A merge question's answer row in `decisions.facts_json` may carry an optional `card`, the merge card's title and words it was asked with, and `digest`, a short hash of each fact it read: the person's words, the task's rigor, the review, the project's other merge facts and each applicable direction's words beside its id and revision (`mergeReceiptSchema`, `docs/decision-models.md`, "merge").
+Both are optional keys in JSON the column already holds, so no migration adds them, and an answer saved before them asks again with nothing to compare: an approval the app took under a direction on such an answer ends when its facts change, in words saying its directions could not be read again (`MergeDirections.recheck`).
+An older build's receipt schema strips both on read and reads the row as before; the hash over all the facts that decides whether an answer is current is unchanged, so neither build asks again for an answer the other recorded at the same facts.
+The format revision stays at 1.

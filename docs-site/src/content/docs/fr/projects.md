@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "62de0ab6e1da3899"
+    "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -235,6 +235,7 @@ Lors d’une proposition de fusion, le modèle compare la carte et la liste des 
 Si une directive autorise ce changement, l’application fusionne la version proposée et indique la directive suivie.
 Si vous avez demandé à décider, la carte attend votre clic.
 Si aucune directive ne tranche, le réglage du projet s’applique.
+Si vous ajoutez ou modifiez une directive pendant qu’une fusion approuvée par l’une d’elles attend encore, le modèle relit cette même version : la fusion continue si une directive l’autorise toujours, sinon elle vous attend, et la tâche indique quelle directive a changé.
 Désactivez-le, et le travail qui réussit les vérifications peut fusionner sans vous demander.
 
 **Les fusions demandent une revue** s’active d’elle-même quand les règles du projet, ou sa première demande de tirage, montrent qu’une fusion attend la revue d’une personne, et vous pouvez aussi l’activer ou la désactiver vous-même.

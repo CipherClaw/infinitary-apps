@@ -85392,6 +85392,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The decision model could not tell whether a direction covers this merge.`;
   }
+  function mergeDirectionUseOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم إيقاف «الدمج وفق توجيهاتك»`;
+      case "de":
+        return `„Nach deinen Anweisungen zusammenführen“ wurde ausgeschaltet`;
+      case "es":
+        return `se desactivó «Fusionar según tus directrices»`;
+      case "fr":
+        return `« Fusionner selon vos directives » a été désactivé`;
+      case "ja":
+        return `「指示に従ってマージ」がオフになりました`;
+      case "ko":
+        return `'지침에 따라 병합'이 꺼졌습니다`;
+      case "pt-BR":
+        return `“Mesclar conforme suas diretrizes” foi desativado`;
+      case "ru":
+        return `«Слияние по вашим указаниям» выключено`;
+      case "vi":
+        return `“Hợp nhất theo chỉ dẫn của bạn” đã bị tắt`;
+      case "zh-Hans":
+        return `“按你的指示合并”已关闭`;
+      case "zh-Hant":
+        return `「依照你的指示合併」已關閉`;
+      case "en-XA":
+        return `[Ṁéŕĝé ûñðéŕ ýöûŕ ðîŕéçţîöñš ŵáš ţûŕñéð öƒƒ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merge under your directions was turned off‬`;
+    }
+    return `Merge under your directions was turned off`;
+  }
   function mergeHeldCommitted() {
     switch (currentLanguage()) {
       case "ar":
@@ -85546,6 +85577,386 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.‬`;
     }
     return `This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.`;
+  }
+  function mergeRecheckAsk(input2) {
+    const changes = input2.changes;
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${changes}، وعند إعادة قراءتها لهذا الإصدار يترك توجيهك ${id2} قرار هذا الدمج لك`;
+      case "de":
+        return `${changes}, und bei erneutem Lesen dieser Version überlässt dir Anweisung ${id2} diese Zusammenführung`;
+      case "es":
+        return `${changes}, y al volver a leerlas en esta versión, la directriz ${id2} te reserva esta fusión`;
+      case "fr":
+        return `${changes}, et à la relecture de cette version, votre directive ${id2} vous réserve cette fusion`;
+      case "ja":
+        return `${changes}。このバージョンで読み直したところ、指示 ${id2} により、このマージはあなたが判断します`;
+      case "ko":
+        return `${changes}. 이 버전에서 다시 읽은 결과, 지침 ${id2}에 따라 이번 병합은 직접 결정합니다`;
+      case "pt-BR":
+        return `${changes}, e ao relê-las nesta versão, sua diretriz ${id2} deixa esta mesclagem a seu critério`;
+      case "ru":
+        return `${changes}, и при повторном прочтении для этой версии, согласно указанию ${id2}, решение об этом слиянии принимаете вы`;
+      case "vi":
+        return `${changes}, và khi đọc lại ở phiên bản này, theo chỉ dẫn ${id2}, bạn quyết định lần hợp nhất này`;
+      case "zh-Hans":
+        return `${changes}，在此版本重新读取后，根据你的指示 ${id2}，此次合并由你决定`;
+      case "zh-Hant":
+        return `${changes}，在此版本重新讀取後，根據你的指示 ${id2}，這次合併由你決定`;
+      case "en-XA":
+        return `[${changes}, áñð ŕéáð áĝáîñ áţ ţĥîš ṽéŕšîöñ, ðîŕéçţîöñ ${id2} ļéáṽéš ţĥîš ɱéŕĝé ţö ýöû ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${changes}‮, and read again at this version, direction ‬${id2}‮ leaves this merge to you‬`;
+    }
+    return `${changes}, and read again at this version, direction ${id2} leaves this merge to you`;
+  }
+  function mergeRecheckDirectionAdded(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُضيف التوجيه ${id2}`;
+      case "de":
+        return `Anweisung ${id2} wurde hinzugefügt`;
+      case "es":
+        return `se añadió la directriz ${id2}`;
+      case "fr":
+        return `la directive ${id2} a été ajoutée`;
+      case "ja":
+        return `指示 ${id2} が追加されました`;
+      case "ko":
+        return `지침 ${id2}이(가) 추가되었습니다`;
+      case "pt-BR":
+        return `a diretriz ${id2} foi adicionada`;
+      case "ru":
+        return `добавлено указание ${id2}`;
+      case "vi":
+        return `chỉ dẫn ${id2} đã được thêm`;
+      case "zh-Hans":
+        return `新增了指示 ${id2}`;
+      case "zh-Hant":
+        return `新增了指示 ${id2}`;
+      case "en-XA":
+        return `[ðîŕéçţîöñ ${id2} ŵáš áððéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮direction ‬${id2}‮ was added‬`;
+    }
+    return `direction ${id2} was added`;
+  }
+  function mergeRecheckDirectionChanged(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر التوجيه ${id2}`;
+      case "de":
+        return `Anweisung ${id2} wurde geändert`;
+      case "es":
+        return `cambió la directriz ${id2}`;
+      case "fr":
+        return `la directive ${id2} a changé`;
+      case "ja":
+        return `指示 ${id2} が変更されました`;
+      case "ko":
+        return `지침 ${id2}이(가) 변경되었습니다`;
+      case "pt-BR":
+        return `a diretriz ${id2} mudou`;
+      case "ru":
+        return `указание ${id2} изменилось`;
+      case "vi":
+        return `chỉ dẫn ${id2} đã thay đổi`;
+      case "zh-Hans":
+        return `指示 ${id2} 已更改`;
+      case "zh-Hant":
+        return `指示 ${id2} 已變更`;
+      case "en-XA":
+        return `[ðîŕéçţîöñ ${id2} çĥáñĝéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮direction ‬${id2}‮ changed‬`;
+    }
+    return `direction ${id2} changed`;
+  }
+  function mergeRecheckDirectionGone(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد التوجيه ${id2} ينطبق`;
+      case "de":
+        return `Anweisung ${id2} gilt nicht mehr`;
+      case "es":
+        return `la directriz ${id2} ya no se aplica`;
+      case "fr":
+        return `la directive ${id2} ne s’applique plus`;
+      case "ja":
+        return `指示 ${id2} が適用されなくなりました`;
+      case "ko":
+        return `지침 ${id2}이(가) 더 이상 적용되지 않습니다`;
+      case "pt-BR":
+        return `a diretriz ${id2} não se aplica mais`;
+      case "ru":
+        return `указание ${id2} больше не применяется`;
+      case "vi":
+        return `chỉ dẫn ${id2} không còn áp dụng`;
+      case "zh-Hans":
+        return `指示 ${id2} 不再适用`;
+      case "zh-Hant":
+        return `指示 ${id2} 不再適用`;
+      case "en-XA":
+        return `[ðîŕéçţîöñ ${id2} ñö ļöñĝéŕ áþþļîéš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮direction ‬${id2}‮ no longer applies‬`;
+    }
+    return `direction ${id2} no longer applies`;
+  }
+  function mergeRecheckFacts() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت المعطيات التي قُرئت توجيهاتك على أساسها`;
+      case "de":
+        return `die Angaben, an denen deine Anweisungen gelesen wurden, haben sich geändert`;
+      case "es":
+        return `cambiaron los datos con los que se leyeron tus directrices`;
+      case "fr":
+        return `les éléments au regard desquels vos directives ont été lues ont changé`;
+      case "ja":
+        return `指示と照らし合わせた情報が変わりました`;
+      case "ko":
+        return `지침을 대조한 정보가 바뀌었습니다`;
+      case "pt-BR":
+        return `os dados com que suas diretrizes foram lidas mudaram`;
+      case "ru":
+        return `изменились сведения, по которым читались ваши указания`;
+      case "vi":
+        return `các thông tin dùng để đọc chỉ dẫn của bạn đã thay đổi`;
+      case "zh-Hans":
+        return `用来对照你的指示的信息已更改`;
+      case "zh-Hant":
+        return `用來對照你的指示的資訊已變更`;
+      case "en-XA":
+        return `[ţĥé ƒáçţš ýöûŕ ðîŕéçţîöñš ŵéŕé ŕéáð áĝáîñšţ çĥáñĝéð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the facts your directions were read against changed‬`;
+    }
+    return `the facts your directions were read against changed`;
+  }
+  function mergeRecheckNone(input2) {
+    const changes = input2.changes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${changes}، وعند إعادة قراءتها لهذا الإصدار لم تعد توجيهاتك تشمل هذا الدمج`;
+      case "de":
+        return `${changes}, und bei erneutem Lesen dieser Version decken deine Anweisungen diese Zusammenführung nicht mehr ab`;
+      case "es":
+        return `${changes}, y al volver a leerlas en esta versión, tus directrices ya no cubren esta fusión`;
+      case "fr":
+        return `${changes}, et à la relecture de cette version, vos directives ne couvrent plus cette fusion`;
+      case "ja":
+        return `${changes}。このバージョンで読み直したところ、このマージに該当する指示はなくなりました`;
+      case "ko":
+        return `${changes}. 이 버전에서 다시 읽은 결과, 이 병합에 해당하는 지침이 더 이상 없습니다`;
+      case "pt-BR":
+        return `${changes}, e ao relê-las nesta versão, suas diretrizes não abrangem mais esta mesclagem`;
+      case "ru":
+        return `${changes}, и при повторном прочтении для этой версии ваши указания больше не охватывают это слияние`;
+      case "vi":
+        return `${changes}, và khi đọc lại ở phiên bản này, chỉ dẫn của bạn không còn áp dụng cho lần hợp nhất này`;
+      case "zh-Hans":
+        return `${changes}，在此版本重新读取后，你的指示不再适用于此次合并`;
+      case "zh-Hant":
+        return `${changes}，在此版本重新讀取後，你的指示不再適用於這次合併`;
+      case "en-XA":
+        return `[${changes}, áñð ŕéáð áĝáîñ áţ ţĥîš ṽéŕšîöñ, ýöûŕ ðîŕéçţîöñš ñö ļöñĝéŕ çöṽéŕ ţĥîš ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${changes}‮, and read again at this version, your directions no longer cover this merge‬`;
+    }
+    return `${changes}, and read again at this version, your directions no longer cover this merge`;
+  }
+  function mergeRecheckOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر إعداد الدمج في المشروع أو دفعة التغيير أو ما بدأ المهمة`;
+      case "de":
+        return `die Zusammenführungseinstellung des Projekts, das Bündel der Änderung oder der Anlass der Aufgabe hat sich geändert`;
+      case "es":
+        return `cambió el ajuste de fusión del proyecto, el lote del cambio o lo que inició la tarea`;
+      case "fr":
+        return `le réglage de fusion du projet, le lot de la modification ou ce qui a lancé la tâche a changé`;
+      case "ja":
+        return `プロジェクトのマージ設定、変更の一括プルリクエスト、またはタスクを始めたものが変わりました`;
+      case "ko":
+        return `프로젝트의 병합 설정, 변경의 일괄 끌어오기 요청 또는 작업을 시작한 계기가 바뀌었습니다`;
+      case "pt-BR":
+        return `a configuração de mesclagem do projeto, o lote da mudança ou o que iniciou a tarefa mudou`;
+      case "ru":
+        return `изменились настройка слияния проекта, пакет изменения или то, что запустило задачу`;
+      case "vi":
+        return `thiết lập hợp nhất của dự án, lô của thay đổi hoặc điều đã khởi động tác vụ đã thay đổi`;
+      case "zh-Hans":
+        return `项目的合并设置、这批改动或任务的来源已更改`;
+      case "zh-Hant":
+        return `專案的合併設定、變更所在的批次或任務的來源已變更`;
+      case "en-XA":
+        return `[ţĥé þŕöĵéçţ'š ɱéŕĝé šéţţîñĝ, ţĥé çĥáñĝé'š ƀáţçĥ öŕ ŵĥáţ šţáŕţéð ţĥé ţášķ çĥáñĝéð ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the project's merge setting, the change's batch or what started the task changed‬`;
+    }
+    return `the project's merge setting, the change's batch or what started the task changed`;
+  }
+  function mergeRecheckReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت المراجعة في هذا الإصدار`;
+      case "de":
+        return `das Review dieser Version hat sich geändert`;
+      case "es":
+        return `cambió la revisión de esta versión`;
+      case "fr":
+        return `la revue de cette version a changé`;
+      case "ja":
+        return `このバージョンのレビューが変わりました`;
+      case "ko":
+        return `이 버전의 검토가 바뀌었습니다`;
+      case "pt-BR":
+        return `a revisão desta versão mudou`;
+      case "ru":
+        return `изменилось ревью этой версии`;
+      case "vi":
+        return `lần rà soát ở phiên bản này đã thay đổi`;
+      case "zh-Hans":
+        return `此版本的审查已更改`;
+      case "zh-Hant":
+        return `此版本的審查已變更`;
+      case "en-XA":
+        return `[ţĥé ŕéṽîéŵ áţ ţĥîš ṽéŕšîöñ çĥáñĝéð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the review at this version changed‬`;
+    }
+    return `the review at this version changed`;
+  }
+  function mergeRecheckRigor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت العناية بالمهمة`;
+      case "de":
+        return `die Sorgfalt der Aufgabe hat sich geändert`;
+      case "es":
+        return `cambió el cuidado de la tarea`;
+      case "fr":
+        return `le soin de la tâche a changé`;
+      case "ja":
+        return `タスクの慎重さが変わりました`;
+      case "ko":
+        return `작업의 주의 수준이 바뀌었습니다`;
+      case "pt-BR":
+        return `o cuidado da tarefa mudou`;
+      case "ru":
+        return `изменилась тщательность задачи`;
+      case "vi":
+        return `độ kỹ lưỡng của tác vụ đã thay đổi`;
+      case "zh-Hans":
+        return `任务的把关级别已更改`;
+      case "zh-Hant":
+        return `任務的謹慎度已變更`;
+      case "en-XA":
+        return `[ţĥé ţášķ'š ŕîĝöŕ çĥáñĝéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the task's rigor changed‬`;
+    }
+    return `the task's rigor changed`;
+  }
+  function mergeRecheckUnasked(input2) {
+    const changes = input2.changes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${changes}، وتعذّرت إعادة قراءة توجيهاتك لهذا الإصدار`;
+      case "de":
+        return `${changes}, und deine Anweisungen konnten für diese Version nicht erneut gelesen werden`;
+      case "es":
+        return `${changes}, y no se pudieron volver a leer tus directrices en esta versión`;
+      case "fr":
+        return `${changes}, et vos directives n’ont pas pu être relues pour cette version`;
+      case "ja":
+        return `${changes}。このバージョンで指示を読み直せませんでした`;
+      case "ko":
+        return `${changes}. 이 버전에서 지침을 다시 읽지 못했습니다`;
+      case "pt-BR":
+        return `${changes}, e não foi possível reler suas diretrizes nesta versão`;
+      case "ru":
+        return `${changes}, и ваши указания не удалось прочитать заново для этой версии`;
+      case "vi":
+        return `${changes}, và không thể đọc lại chỉ dẫn của bạn ở phiên bản này`;
+      case "zh-Hans":
+        return `${changes}，且无法在此版本重新读取你的指示`;
+      case "zh-Hant":
+        return `${changes}，且無法在此版本重新讀取你的指示`;
+      case "en-XA":
+        return `[${changes}, áñð ýöûŕ ðîŕéçţîöñš çöûļð ñöţ ƀé ŕéáð áĝáîñ áţ ţĥîš ṽéŕšîöñ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${changes}‮, and your directions could not be read again at this version‬`;
+    }
+    return `${changes}, and your directions could not be read again at this version`;
+  }
+  function mergeRecheckUnsure(input2) {
+    const changes = input2.changes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${changes}، وعند إعادة قراءتها لهذا الإصدار لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج`;
+      case "de":
+        return `${changes}, und bei erneutem Lesen dieser Version konnte das Entscheidungsmodell nicht feststellen, ob eine Anweisung diese Zusammenführung abdeckt`;
+      case "es":
+        return `${changes}, y al volver a leerlas en esta versión, el modelo de decisión no pudo determinar si alguna directriz cubre esta fusión`;
+      case "fr":
+        return `${changes}, et à la relecture de cette version, le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion`;
+      case "ja":
+        return `${changes}。このバージョンで読み直したところ、判断モデルは、このマージに該当する指示があるか判断できませんでした`;
+      case "ko":
+        return `${changes}. 이 버전에서 다시 읽은 결과, 결정 모델이 이 병합에 적용할 지침이 있는지 판단하지 못했습니다`;
+      case "pt-BR":
+        return `${changes}, e ao relê-las nesta versão, o modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem`;
+      case "ru":
+        return `${changes}, и при повторном прочтении для этой версии модель принятия решений не смогла определить, применимо ли какое-либо указание к этому слиянию`;
+      case "vi":
+        return `${changes}, và khi đọc lại ở phiên bản này, mô hình quyết định không xác định được liệu có chỉ dẫn nào áp dụng cho lần hợp nhất này hay không`;
+      case "zh-Hans":
+        return `${changes}，在此版本重新读取后，决策模型无法确定是否有适用于此次合并的指示`;
+      case "zh-Hant":
+        return `${changes}，在此版本重新讀取後，決策模型無法確定是否有適用於這次合併的指示`;
+      case "en-XA":
+        return `[${changes}, áñð ŕéáð áĝáîñ áţ ţĥîš ṽéŕšîöñ, ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ţéļļ ŵĥéţĥéŕ á ðîŕéçţîöñ çöṽéŕš ţĥîš ɱéŕĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${changes}‮, and read again at this version, the decision model could not tell whether a direction covers this merge‬`;
+    }
+    return `${changes}, and read again at this version, the decision model could not tell whether a direction covers this merge`;
+  }
+  function mergeRecheckWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت كلماتك بشأن المهمة`;
+      case "de":
+        return `deine Worte zur Aufgabe haben sich geändert`;
+      case "es":
+        return `cambiaron tus palabras sobre la tarea`;
+      case "fr":
+        return `vos mots sur la tâche ont changé`;
+      case "ja":
+        return `タスクに対するあなたの言葉が変わりました`;
+      case "ko":
+        return `작업에 남긴 말이 바뀌었습니다`;
+      case "pt-BR":
+        return `suas palavras sobre a tarefa mudaram`;
+      case "ru":
+        return `изменились ваши слова о задаче`;
+      case "vi":
+        return `lời của bạn về tác vụ đã thay đổi`;
+      case "zh-Hans":
+        return `你在任务上的说明已更改`;
+      case "zh-Hant":
+        return `你對任務的說明已變更`;
+      case "en-XA":
+        return `[ýöûŕ ŵöŕðš öñ ţĥé ţášķ çĥáñĝéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your words on the task changed‬`;
+    }
+    return `your words on the task changed`;
   }
   function mergeRefusedCommitted() {
     switch (currentLanguage()) {
@@ -224456,11 +224867,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeDirectionSource,
     mergeDirectionStale,
     mergeDirectionUnsure,
+    mergeDirectionUseOff,
     mergeHeldCommitted,
     mergeHeldEarlier,
     mergeHeldOther,
     mergeHeldPushed,
     mergeHeldUnpushed,
+    mergeRecheckAsk,
+    mergeRecheckDirectionAdded,
+    mergeRecheckDirectionChanged,
+    mergeRecheckDirectionGone,
+    mergeRecheckFacts,
+    mergeRecheckNone,
+    mergeRecheckOther,
+    mergeRecheckReview,
+    mergeRecheckRigor,
+    mergeRecheckUnasked,
+    mergeRecheckUnsure,
+    mergeRecheckWords,
     mergeRefusedCommitted,
     mergeRefusedEarlier,
     mergeRefusedUnpushed,
@@ -230849,11 +231273,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeDirectionSource": ["id", "words"],
     "mergeDirectionStale": [],
     "mergeDirectionUnsure": [],
+    "mergeDirectionUseOff": [],
     "mergeHeldCommitted": [],
     "mergeHeldEarlier": [],
     "mergeHeldOther": [],
     "mergeHeldPushed": [],
     "mergeHeldUnpushed": [],
+    "mergeRecheckAsk": ["changes", "id"],
+    "mergeRecheckDirectionAdded": ["id"],
+    "mergeRecheckDirectionChanged": ["id"],
+    "mergeRecheckDirectionGone": ["id"],
+    "mergeRecheckFacts": [],
+    "mergeRecheckNone": ["changes"],
+    "mergeRecheckOther": [],
+    "mergeRecheckReview": [],
+    "mergeRecheckRigor": [],
+    "mergeRecheckUnasked": ["changes"],
+    "mergeRecheckUnsure": ["changes"],
+    "mergeRecheckWords": [],
     "mergeRefusedCommitted": [],
     "mergeRefusedEarlier": [],
     "mergeRefusedUnpushed": [],
