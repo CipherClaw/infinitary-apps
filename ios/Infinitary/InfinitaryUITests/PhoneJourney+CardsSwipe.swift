@@ -67,6 +67,7 @@ extension PhoneJourney {
         try await launchPhoneApp(app)
         reach("Live", timeout: 20)
         tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
         XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearanceRow)
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
