@@ -189,7 +189,7 @@ class CardsMergeJourney : Journey() {
         val dones = device.findObjects(By.clickable(true).hasAncestor(By.res(nextPage))).count { label(it) == DONE }
         assertEquals("The note draws one Done\n${dump()}", 1, dones)
         home("hold-card-action", body = """{"channel":"inf:cards:note-done"}""")
-        reveal(inCard(nextPage, "note-done"), "the note's Done").click()
+        pressable(nextPage, "note-done", "the note's Done").click()
         home("card-action-held")
         assertTrue("Done puts the answer away at the tap\n${dump()}", leftHome(nextPage))
         val pending = answerState(nextTaskId)
@@ -369,7 +369,7 @@ class CardsMergeJourney : Journey() {
             label(reveal(inCard(page, "note-done"), "the ended card's Close")))
         requireAbsent(inCard(page, "card-action-build"), "An ended card keeps none of its choices")
         picture("ended-card")
-        reveal(inCard(page, "note-done"), "the ended card's Close").click()
+        pressable(page, "note-done", "the ended card's Close").click()
         assertTrue("Close left the ended card on Home\n${dump()}", leftHome(page))
         homeUntil("ended-card-state", "Close took the ended card off the stack", body = JSONObject().put("id", id).toString()) {
             !it.optBoolean("ended", true) && !it.optBoolean("open", true)
@@ -545,15 +545,18 @@ class CardsMergeJourney : Journey() {
     /**
      * The control on the shown card once it can be pressed, its middle on the card (`onCard`): a choice waits while the
      * card is busy, changes are off or its body has not drawn, and the drawn body moves the foot down, so the control is
-     * read again once it can be pressed and the card is scrolled toward it until its middle is back on the card.
+     * read again until it can be pressed and the card is scrolled toward it until its middle is back on the card. A
+     * control pushed wholly past the scroller's foot reads with empty bounds, or not at all once Compose drops it, and
+     * the choices sit last in the scroller, so the card scrolls down to it.
      */
     private fun pressable(page: String, tag: String, what: String): UiObject2 {
         reveal(inCard(page, tag), what)
         return eventually("$what never became pressable on the card") {
             onCard(inCard(page, tag).enabled(true))?.let { return@eventually it }
-            val control = device.findObject(inCard(page, tag).enabled(true)) ?: return@eventually null
+            if (onCard(inCard(page, tag)) != null) return@eventually null
             val scroll = shownColumn()?.visibleBounds ?: return@eventually null
-            scrollCard(if (control.visibleBounds.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
+            val shown = device.findObject(inCard(page, tag))?.visibleBounds?.takeIf { !it.isEmpty }
+            scrollCard(if (shown == null || shown.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
             null
         }
     }
