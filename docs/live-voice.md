@@ -15,7 +15,7 @@ Calls are in alpha and development builds only, until the captain makes them pub
 - The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`).
 - Where calls are not offered, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, the first mate's read of the keys leaves both out, and Settings shows no Live voice group.
   A Gemini key kept on an alpha stays removable: the group then shows with Remove the Gemini key alone.
-- The docs site says nothing of calls or Live voice, and a call change's release note is an exclusion, until calls are public.
+- Until calls are public, the hand-written docs site pages say nothing of calls or Live voice, and each release note about them opens its title with Alpha only.
 
 ## Settings
 

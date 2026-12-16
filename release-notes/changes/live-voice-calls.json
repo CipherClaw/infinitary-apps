@@ -11,7 +11,7 @@
         "light": "live-voice-models-light.webp",
         "alt": "Settings, Intelligence: the Live voice group under Models, its row naming Grok Voice from Grok as the picked live voice model"
       },
-      "docsSite": ["subscriptions-and-quota", "what-leaves-your-computer"],
+      "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
       "provenance": { "origin": "change" }
     }
   ],

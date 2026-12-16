@@ -466,10 +466,17 @@ for (const { version, offered } of [
       await expect(page.getByRole("button", { name: m.uiCallStart() })).toHaveCount(count);
       await pressWindowKey(app, "C", ["meta", "alt"]);
       if (offered) await expect(liveVoice).toBeVisible();
-      // Command search opens after the call key was handled, and over whatever it did.
+      // Asked directly, past every surface: only a build that offers calls gets as far as the picked
+      // model. Its answer also comes after the answer to any call the key started.
+      expect(await page.evaluate(() => window.infinitary.voice.callStart({}))).toEqual({
+        started: false,
+        reason: offered ? "no-model" : "failed",
+      });
+      // Command search opens over whatever the key did, so that is drawn by now.
       await pressWindowKey(app, "k", ["meta"]);
       await expect(search.dialog).toBeVisible();
-      await expect(liveVoice).toHaveCount(count);
+      await expect(page.locator("[data-settings-tabs]")).toHaveCount(count);
+      await expect(page.locator("[data-call-notice]")).toHaveCount(0);
       await page.screenshot({ path: test.info().outputPath("after-call-key.png") });
     });
 
@@ -495,11 +502,5 @@ for (const { version, offered } of [
       await expect(page.locator("[data-decision-row]").first()).toBeVisible();
       await expect(liveVoice).toHaveCount(count);
       await page.screenshot({ path: test.info().outputPath("intelligence.png") });
-    });
-
-    // Asked directly, past every surface: only a build that offers calls gets as far as the picked model.
-    expect(await page.evaluate(() => window.infinitary.voice.callStart({}))).toEqual({
-      started: false,
-      reason: offered ? "no-model" : "failed",
     });
   });
