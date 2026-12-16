@@ -89,10 +89,9 @@ describe("the hermetic environment", () => {
     expect(asked).toBe("http://127.0.0.1:9/v1/push");
   });
 
-  // INF-14086: the Codex, Grok subscription and Kimi reads still went out, so
-  // a provider's new answer to a made-up sign-in could fail a journey, as
-  // GitHub's did (INF-14077). The cases come from the app's own provider list,
-  // so a provider it starts polling without an address here fails too.
+  // INF-14086: a provider's new answer to a made-up sign-in must never fail a
+  // journey, as GitHub's did (INF-14077). The cases come from the app's own
+  // provider list, so one it polls without an address in `hermeticEnv` fails.
   it.each(
     QUOTA_PROVIDERS.filter((provider) => provider.sensed).flatMap((provider) => [
       [provider.label, "subscription", provider] as const,
