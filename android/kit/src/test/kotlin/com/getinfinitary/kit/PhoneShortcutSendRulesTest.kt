@@ -3,6 +3,8 @@ package com.getinfinitary.kit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
@@ -82,7 +84,9 @@ class PhoneShortcutSendRulesTest {
             cases += 1
             val case = "reach at $reachAt, $answer after $delayMs ms"
             runTest {
-                val computer = Computer(this, backgroundScope, reachAt, answer, delayMs)
+                // The app sends in its MainScope, a supervisor, so a failed send stays in its result and fails nothing else.
+                val outliving = CoroutineScope(backgroundScope.coroutineContext + SupervisorJob(backgroundScope.coroutineContext[Job]))
+                val computer = Computer(this, outliving, reachAt, answer, delayMs)
                 var said: PhoneShortcut.Sent? = null
                 var saidAt = -1L
                 val shortcut = launch { said = PhoneShortcut.send(WORDS, computer); saidAt = currentTime }
