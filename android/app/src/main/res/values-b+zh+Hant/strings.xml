@@ -1577,6 +1577,7 @@
     <string name="composerPicturesBudget">一則訊息的圖片合計最多 %1$s MB。</string>
     <string name="composerPicturesNotSent">尚未傳送的圖片</string>
     <string name="composerReplacesLast">取代你的上一則訊息</string>
+    <string name="composerTextNotSent">尚未傳送的文字</string>
     <string name="composerTextTooBig">該文字太大，未新增。貼上的文字最大 %1$s MB。</string>
     <string name="composerTooLargeForHome">這則訊息太長，無法一次傳送到另一台電腦。請少附一些圖片或縮短檔案，或者更新那邊的 Infinitary。</string>
     <string name="composerTooLongShorten">太長了，無法傳送。請先縮短。</string>

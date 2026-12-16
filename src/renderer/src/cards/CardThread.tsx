@@ -466,6 +466,8 @@ export function ReplyRow({
             <PastedTextChip
               key={paste.id}
               paste={paste}
+              field={field}
+              sending={sending}
               onRemove={() => removePaste(cardId, paste.id)}
             />
           ))}

@@ -11,7 +11,7 @@ source:
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
-    "57015463a538c14c"
+    "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#answer-it-on-a-card":
@@ -87,6 +87,9 @@ Bei anderen Dateiarten, etwa einem PDF oder einer Textdatei über 5 MB, fügt da
 Bevor du sendest, wartet jedes Bild im Feld mit einer Vorschau, seinem Namen und seiner Größe.
 Lass den Zeiger auf der Vorschau ruhen, oder geh mit Tab hin, um das Bild größer direkt über dem Feld zu sehen.
 Klick darauf oder drück Enter, um es groß zu öffnen: Die Pfeiltasten gehen durch die übrigen wartenden Bilder, **Aus der Nachricht entfernen** nimmt das gezeigte aus deiner Nachricht, und Esc schließt es.
+
+Auch ein langer eingefügter Text oder eine Textdatei, die im Feld wartet, lässt sich öffnen: Klick auf den Namen, oder geh mit Tab hin und drück Enter, um vor dem Senden alles zu lesen.
+Oben stehen Zeilenzahl und Größe, daneben **Aus der Nachricht entfernen**, und Esc schließt den Text; andere Dateien, etwa ein PDF, öffnen sich nicht aus dem Feld.
 
 ### Sprechen statt tippen {#talk-instead-of-typing}
 

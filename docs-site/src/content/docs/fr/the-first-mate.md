@@ -11,7 +11,7 @@ source:
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
-    "57015463a538c14c"
+    "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#answer-it-on-a-card":
@@ -87,6 +87,9 @@ Pour les autres types de fichiers, comme un PDF ou un fichier texte de plus de 5
 Avant l'envoi, chaque image attend dans la zone avec un aperçu, son nom et sa taille.
 Laissez le pointeur sur l'aperçu, ou atteignez-le avec Tab, pour voir l'image en plus grand juste au-dessus de la zone.
 Cliquez dessus ou appuyez sur Entrée pour l'ouvrir en grand : les flèches parcourent les autres images en attente, **Retirer du message** retire de votre message celle qui est affichée, et Échap la ferme.
+
+Un long texte collé ou un fichier texte en attente dans la zone s’ouvre aussi : cliquez sur son nom, ou atteignez-le avec Tab et appuyez sur Entrée, pour le lire en entier avant l’envoi.
+Son nombre de lignes et sa taille s’affichent en haut, avec **Retirer du message**, et Échap le ferme ; les autres fichiers, comme un PDF, ne s’ouvrent pas depuis la zone.
 
 ### Parler au lieu de taper {#talk-instead-of-typing}
 

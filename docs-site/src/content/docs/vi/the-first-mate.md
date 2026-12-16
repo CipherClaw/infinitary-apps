@@ -11,7 +11,7 @@ source:
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
-    "57015463a538c14c"
+    "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#answer-it-on-a-card":
@@ -87,6 +87,9 @@ Với các loại tệp khác, chẳng hạn PDF, hoặc một tệp văn bản 
 Trước khi gửi, mỗi ảnh chờ trong ô kèm ảnh xem trước, tên và kích thước.
 Để con trỏ yên trên ảnh xem trước, hoặc nhấn Tab để đến đó, là thấy ảnh lớn hơn ngay phía trên ô.
 Nhấp vào hoặc nhấn Enter để mở lớn: các phím mũi tên chuyển qua những ảnh đang chờ khác, **Gỡ khỏi tin nhắn** bỏ ảnh đang xem khỏi tin nhắn của bạn, và Esc đóng lại.
+
+Một đoạn dán dài hoặc tệp văn bản đang chờ trong ô cũng mở được: nhấp vào tên của nó, hoặc nhấn Tab để đến đó rồi nhấn Enter, để đọc toàn bộ trước khi gửi.
+Số dòng và kích thước hiện ở trên cùng, cạnh **Gỡ khỏi tin nhắn**, và Esc đóng lại; các tệp khác, chẳng hạn PDF, không mở được từ ô.
 
 ### Nói thay vì gõ {#talk-instead-of-typing}
 

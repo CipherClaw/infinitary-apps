@@ -1443,6 +1443,7 @@ object PhoneMessages {
     fun `composerPicturesBudget`(`max`: String): String = PhoneWords.format("composerPicturesBudget", listOf(`max`))
     fun `composerPicturesNotSent`(): String = PhoneWords.format("composerPicturesNotSent", listOf())
     fun `composerReplacesLast`(): String = PhoneWords.format("composerReplacesLast", listOf())
+    fun `composerTextNotSent`(): String = PhoneWords.format("composerTextNotSent", listOf())
     fun `composerTextTooBig`(`max`: String): String = PhoneWords.format("composerTextTooBig", listOf(`max`))
     fun `composerTooLargeForHome`(): String = PhoneWords.format("composerTooLargeForHome", listOf())
     fun `composerTooLongShorten`(): String = PhoneWords.format("composerTooLongShorten", listOf())

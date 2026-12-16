@@ -65,6 +65,9 @@ Before you send, each picture waits in the box with a preview, its name and its 
 Rest the pointer on the preview, or press Tab to reach it, to see the picture larger just above the box.
 Click it or press Enter to open it large: the arrow keys go through the other pictures waiting, **Remove from message** takes the one shown out of your message, and Esc closes it.
 
+A long paste or a text file waiting in the box opens too: click its name, or reach it with Tab and press Enter, to read all of it before you send.
+Its lines and size show at the top, with **Remove from message**, and Esc closes it; other files, such as a PDF, do not open from the box.
+
 ### Talk instead of typing
 
 Press or hold the dictation key to talk.
