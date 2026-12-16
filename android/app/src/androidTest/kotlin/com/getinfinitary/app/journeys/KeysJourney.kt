@@ -78,7 +78,9 @@ class KeysJourney : CardLayoutJourney() {
         picture("keys-keyboard-up")
         chord(KeyEvent.KEYCODE_K, CTRL or SHIFT)
         until("Ctrl+Shift+K puts the keyboard down") { if (!keyboardShown()) true else null }
-        val kept = device.findObject(By.res("message-input"))?.text.orEmpty()
+        // The window's insets read the keyboard down as its hide animation starts, and until it ends the message box can
+        // be missing from the tree UiAutomator reads, so the draft is read once the box is back.
+        val kept = until("the message box shows as the keyboard goes down") { device.findObject(By.res("message-input"))?.let { it.text.orEmpty() } }
         assertTrue("The draft stays: \"$kept\"", kept.contains(DRAFT))
         picture("keys-keyboard-down")
 
