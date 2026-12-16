@@ -568,6 +568,8 @@ A level changes softness and smoothness, never the crew's formation, paths or st
 | Lean | 30 Hz | Glow from pre-drawn sprites, no blur passes; Battery Saver caps the scene here |
 | Still | one frame | One settled frame, when animations are removed, the scene is hidden or the app is in the background |
 
+Animations are removed when the system's animator duration scale setting reads 0, which the scene reads itself rather than through `ValueAnimator`: Android keeps the process's own copy of that scale at its old value when the process reached the window manager before the setting changed and opened its first window after, and the scene would then stand still with animations on.
+
 It steps down after 3 late frames in 2 seconds, or when the thermal headroom passes 0.75.
 It steps up after 20 seconds with no late frame and headroom under 0.5, and each phone starts at the last level it held steady.
 A level that held 20 seconds is settled before that moment's step up can move it, so a phone that drops back from each try at the level above still settles at its own.
@@ -635,6 +637,7 @@ So a pass proves that:
 
 - the emulator is the memory and width class its shape names;
 - the scene runs for a minute on a screen of that size, steps down and settles at Lean or better with no crash;
+- the scene moves once animations are back on, in a process that read the animator scale while they were off, as the journey's own process does before it turns them on;
 - the work of a frame stays within the shape's `workP95BudgetUs`, 1.5 seconds, about twice the slowest window measured after the first ten seconds of warm-up and step down (0.8 seconds at the worst), so a change that makes a frame much dearer fails.
 
 A pass does not prove that a phone holds Full, Light or Lean, that a real GPU or its driver draws the scene correctly, how hot a phone gets, or a 90 or 120 Hz display.

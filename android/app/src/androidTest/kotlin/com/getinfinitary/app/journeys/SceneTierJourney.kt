@@ -3,6 +3,7 @@ package com.getinfinitary.app.journeys
 import android.app.ActivityManager
 import android.hardware.display.DisplayManager
 import android.view.Display
+import android.view.ViewConfiguration
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -18,7 +19,8 @@ import org.junit.runner.RunWith
  *
  * Fixture: the emulator the runner made for the shape (scripts/android-devices.ts), whose memory, refresh rate and width
  * class the journey first checks against what the runner was told, then the app joined to a test home with twenty-four
- * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute.
+ * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute, in a process that
+ * read the animator scale while animations were still off.
  * Completion: the level the scene keeps at the end is the shape's floor or better, and the last windows of frames the
  * renderer logs (`CrewScene`, `FrameTally`) show the shape's frame budget held. A pass says the scene's pacing and level logic
  * holds on that memory, screen and rate with the emulator's software graphics driver and no heat; it says nothing of a real
@@ -33,6 +35,11 @@ class SceneTierJourney : Journey() {
         val floor = requireNotNull(argument("sceneFloor")) { "$shape names no scene floor; this part runs on the tiers only" }
         val problems = emulatorIsTheShape(shape)
 
+        // The journey runs in the app's own process, which reaches the window manager here, while animations are still
+        // off, as the app's own start can before a person turns them on: a scene that read the process's copy of the
+        // animator scale rather than the setting would then stand still for the whole minute (docs/android.md,
+        // "The crew scene").
+        ViewConfiguration.get(instrumentation.targetContext)
         // The emulator action turns animations off for steady journeys; the scene draws nothing then, so give them back.
         for (scale in listOf("animator_duration_scale", "transition_animation_scale", "window_animation_scale")) {
             device.executeShellCommand("settings put global $scale 1")
