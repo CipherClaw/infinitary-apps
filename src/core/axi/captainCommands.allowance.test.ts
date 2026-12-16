@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { QuotaProviderView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
-import { answerTaskAxiCommand } from "./cli";
-import { type CaptainConnection, captainAxi } from "./captainCommands";
 import { parseClaudeUsage } from "../quota/providers/claude";
+import { type CaptainConnection, captainAxi } from "./captainCommands";
+import { answerTaskAxiCommand } from "./cli";
 
 /**
  * INF-13732, found while fixing INF-7492: the command's allowance rows read a
@@ -94,16 +94,21 @@ describe("the command's allowance rows", () => {
     ["switched on and spent", 100],
     ["switched on with credits left", 30],
     ["switched off", undefined],
-  ])("read Claude's plan, its weekly window with the least left, while extra usage is %s", async (_state, extraUsed) => {
-    const reading = claudeReading(extraUsed);
-    const weekly = reading.windows.find((window) => window.id === "seven_day");
-    const { command, home } = await rowsOf(reading);
-    // 61% of the week used with 41% of its time gone is ahead of pace.
-    const expected = [{ provider: "Claude", left: "39%", pace: "ahead", resets: weekly?.resetText }];
-    expect(weekly?.resetText).toMatch(/^resets /);
-    expect(command).toEqual(expected);
-    expect(home).toEqual(expected);
-  });
+  ])(
+    "read Claude's plan, its weekly window with the least left, while extra usage is %s",
+    async (_state, extraUsed) => {
+      const reading = claudeReading(extraUsed);
+      const weekly = reading.windows.find((window) => window.id === "seven_day");
+      const { command, home } = await rowsOf(reading);
+      // 61% of the week used with 41% of its time gone is ahead of pace.
+      const expected = [
+        { provider: "Claude", left: "39%", pace: "ahead", resets: weekly?.resetText },
+      ];
+      expect(weekly?.resetText).toMatch(/^resets /);
+      expect(command).toEqual(expected);
+      expect(home).toEqual(expected);
+    },
+  );
 
   it("names the reset of the spent window that resets last once the plan is spent", async () => {
     const reading = claudeReading(100, { session: 100, week: 100 });
