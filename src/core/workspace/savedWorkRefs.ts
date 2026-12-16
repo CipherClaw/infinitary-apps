@@ -7,10 +7,10 @@ import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./
 /**
  * Saved work named again (docs/task-record.md, "Saved work named again"): a
  * closed task's unmerged work is one commit that only its hidden ref names,
- * so a project folder that lost the ref - a move of the first mate once
- * carried the commits and left these refs behind - still holds the work until
- * git's own cleanup deletes it, and nothing can start from it. At each launch
- * the refs the record names and a folder lacks are made again.
+ * so a project folder without the ref - as a move of the first mate that
+ * carried only branches and tags left it - still holds the work until git's
+ * own cleanup deletes it, and nothing can start from it. At each launch the
+ * refs the record names and a folder lacks are made again.
  */
 
 /** How many saves one read of the record takes. */

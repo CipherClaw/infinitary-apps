@@ -63,7 +63,7 @@ async function projectWith(dir: string, saves: readonly string[]): Promise<Map<s
   return commits;
 }
 
-/** The project as a move of the first mate left it on the new computer before it kept these refs. */
+/** The project as a move of the first mate that carried only branches and tags left it on the new computer. */
 async function movedTo(to: string, from: string): Promise<void> {
   const bundle = join(scratchDir("infinitary-saved-work-move-"), "project.bundle");
   await git(from, ["bundle", "create", bundle, "--all"]);
@@ -79,9 +79,9 @@ async function movedTo(to: string, from: string): Promise<void> {
   await git(to, ["remote", "remove", "origin"]);
 }
 
-// INF-13489, for INF-13480's finding: on a computer the first mate moved to
-// before the move kept saved-work refs, a task could not start from a closed
-// task's work, though its commit was there. A launch makes those refs again.
+// INF-13489, for INF-13480's finding: after a move of the first mate that
+// carried only branches and tags, a task could not start from a closed task's
+// work, though its commit was there. A launch makes those refs again.
 it("makes the saved-work refs a move left behind again at launch, and never moves one that is there", async () => {
   const before = scratchDir("infinitary-saved-work-before-");
   const here = scratchDir("infinitary-saved-work-here-");

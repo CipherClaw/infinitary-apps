@@ -412,7 +412,7 @@ An unavailable source is explicit; opening history grants nothing, changes no pe
 ## Saved work named again
 
 A closed task's unmerged work is one commit that only its saved ref names, so a project folder without that ref starts no task from the work, and git's own cleanup may later delete it.
-A move of the first mate made before the move kept these refs left a project's folder that way, with every commit and none of the refs.
+A move of the first mate that carried only branches and tags left a project's folder that way, with every commit and none of the saved refs.
 At each launch the home makes again every saved ref the record names and the project's folder lacks (`nameSavedWorkAgain` in `src/core/workspace/savedWorkRefs.ts`).
 The record names a save in the note the task's close wrote (`saved.ref` and `saved.sha`) and, for a copy left on a computer out of reach, in `away_copies[].kept`; of several saves on one ref, the newest is the one made again.
 A ref is made only when the folder has no ref of that name and git there holds the commit with every file and all the history under it, since a ref to a partly deleted commit fails git's cleanup and the bundle a move makes.
