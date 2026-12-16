@@ -88,9 +88,11 @@ export function takenBackOf(tasks: TaskService, askIds: Iterable<string>): strin
 /**
  * The asks the take-back gate counts a tool call as credited to: the message
  * `ask_id` names; none for an empty `ask_id`; none for a filing that names an
- * `origin` and no message, whose work answers a run, click or report and which
- * the delivery record saves for no message either (`AskCapture.credited`);
- * and every message the turn read otherwise.
+ * `origin` and no message, whose work answers a run, click or report; and
+ * every message the turn read otherwise. The delivery record saves a call for
+ * the same messages (`AskCapture.credited`), except a list-form `ask_id`,
+ * which it saves for the listed messages alone, so the undo a take back asks
+ * for never lists work this gate let through.
  */
 export function creditedAsks(params: unknown, read: ReadonlySet<string>): readonly string[] {
   const named = typeof params === "object" && params !== null ? params : {};

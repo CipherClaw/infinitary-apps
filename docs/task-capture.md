@@ -97,6 +97,7 @@ What the first mate did is recorded where the call succeeds (a typed result, nev
 
 Never recorded: a refused or thrown call, a lookup (`crew_status`, `tasks`, `locate_project`, `app_state`, `supervision_log`, `knowledge`, `integrations`, a `use_integration` read), a `record_knowledge` call repeating an earlier request, and a graph refusal returned as text.
 A refused `emit_card` is saved as an attempt with its typed reason, `crewmate-owns` or `card-refused`, and voids a later reaction.
+A call giving `ask_id` "", or a filing that names an `origin` and no message, is recorded for no message (`AskCapture.credited`): it declares work that answers none of the captain's messages, so it never counts as the answer of a message the turn read, and taking that message back never lists it for undoing (INF-8248).
 A message that arrives mid-turn is judged only by actions after it; a steer the session never read goes back on the lane carrying its message id, with none of this turn's facts, and the turn that serves it judges it.
 A line in a card's thread that ends a captain's question (`answers_message`, `CardMutation.answered` or `OwnCardWrite`'s line) is also recorded for the open message typed as that line under that card (`AskRecord.typedUnder`) once the running turn holds its words, read or accepted as a steer (`FirstmateAgent.holdsWords`), with no `ask_id` needed: a session that tells a steer's read only when the turn ends otherwise left a message answered in its thread with no fact, and its retry raised the notice (INF-11151).
 
@@ -259,7 +260,7 @@ The answer names how far the message had got, and the first mate's agent runs ea
 - **Not read yet** (`withdrawn`): its words leave the lane (`InboxStore.withdraw`, `docs/inbox.md`) and the message closes on the capture floor; no wake follows.
   Its reply line becomes the typed `withdrawn` line, sent with its `askId`, since no turn will write one.
 - **Being read** (`stopping`): the running turn is told at once, and from then on every work-changing tool credited to the message is refused, beside the answer-only gate in `firstmateTools.ts`: a call whose `ask_id` names it, or a call naming no message and no `origin` in a turn that read it.
-  A call naming another message, `ask_id` "", or a filing's `origin` with no message goes through (`creditedAsks`); such a filing answers its run, click or report, so the message's delivery record leaves it out too (`AskCapture.credited`).
+  A call naming another message, `ask_id` "", or a filing's `origin` with no message goes through (`creditedAsks`), and the message's delivery record leaves it out too (`AskCapture.credited`), so the undo below never lists it.
   The steer into the turn is best effort; the refusal holds without it.
 - **Already acted on** (`undoing`): once no turn holds the message, one wake of origin captain, `taken-back`, asks the first mate to undo what the message caused, listed from its delivery record by tool, and each task by the id its tools take and its key, and to close with one line saying what it undid and what it cannot undo.
   Its once-name, `taken-back:<askId>`, keeps it to one wake per message, across a restart too.
