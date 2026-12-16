@@ -407,6 +407,9 @@ export function createMacUpdateChecker(options: {
       if (consent === generation) {
         phase = error instanceof MacUpdateReadyProblem ? "ready" : "error";
         problem = message;
+        // Nothing staged, and the archive may be what failed: the next follow
+        // downloads and checks it again rather than install it as it is.
+        if (!(error instanceof MacUpdateReadyProblem)) downloaded = undefined;
       }
       if (error instanceof MacUpdateProblem && !(error instanceof MacUpdateReadyProblem))
         blocked = message;
