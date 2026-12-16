@@ -17,6 +17,9 @@ import { hostPlatform } from "../platform";
  * (INF-3158). A program that put itself in a session of its own, as git's
  * detached maintenance does, is not stopped. Windows has no process group
  * to signal: there a stop ends git alone, as before.
+ *
+ * `ownGroup` asks for such a group for a run nothing here stops, so a Ctrl-C
+ * in the terminal that started the app does not reach it either.
  */
 export function runGitProcess(
   file: string,
@@ -26,11 +29,13 @@ export function runGitProcess(
     maxBuffer: number;
     timeoutMs?: number;
     signal?: AbortSignal;
+    ownGroup?: boolean;
   },
 ): Promise<string> {
   const { maxBuffer, timeoutMs, signal } = options;
   const cmd = [file, ...args].join(" ");
-  const ownGroup = (Boolean(timeoutMs) || signal !== undefined) && hostPlatform() !== "win32";
+  const ownGroup =
+    (options.ownGroup || Boolean(timeoutMs) || signal !== undefined) && hostPlatform() !== "win32";
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(Object.assign(abortError(signal), { cmd, stdout: "", stderr: "" }));
