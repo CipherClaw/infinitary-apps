@@ -127,7 +127,7 @@ struct PhoneAfterMerge: View {
                             entry("\(action["title"].text ?? "") · \(action["target"].text ?? "")", [
                                 action["consequence"].text,
                                 action["whyOnlyYou"].text.map { PhoneMessages.cardWhyOnlyYou(reason: $0) },
-                            ].compactMap { $0 } + stepMomentLines(action))
+                            ].compactMap { $0 } + Self.stepMomentLines(action))
                         }
                     }
                 }
@@ -161,7 +161,7 @@ struct PhoneAfterMerge: View {
 
     /// The Mac's stepMomentLines: when a step for the captain asks beyond the merge its lead names, a tag holding the
     /// merged work or an outside event.
-    private func stepMomentLines(_ action: PhoneJSON) -> [String] {
+    static func stepMomentLines(_ action: PhoneJSON) -> [String] {
         let tag = action["moment"].text == "tag"
             ? (action["moment_tag"].text.map { PhoneMessages.planNeedTagMatching(expression: $0) } ?? PhoneMessages.planNeedTag())
             : nil

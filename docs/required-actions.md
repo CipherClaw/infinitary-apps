@@ -111,7 +111,7 @@ A wait that was dropped, or waits that all closed with nothing merged, can never
 
 The event wait is a plan part's (`docs/task-graph.md`, "A part that waits for an outside event"): a plan card's step declares `waits_for` as a part does, and `start_plan` checks it can be watched, files the step and then watches for it (`HoldRules.watchPlanned`); on a step already filed, `update_task` `hold` with `on_event` and no `until` does the same, and the plan card's strip draws the event among the step's waits (`planPartsStrip`), and on a plan of steps alone, which has no strip, its steps list names it in the same words (`planCardBody`).
 The step's gate waits with no time and the event's words while its card is held, and the event's rule lifts it back to the step's own captain gate (`gateAfterEventWait`), as `hold` null does; the sweep then shows the card once its links clear too.
-A merge card's or the first mate's step takes `waits_for` too: filing it holds its gate with the event's words, and the ready sweep watches for the event once the write that filed it is done (`HoldRules.watchDeclaredSteps`).
+A merge card's, a step filed now or the first mate's step takes `waits_for` too, whatever else it waits on: filing it holds its gate with the event's words, and the ready sweep watches for the event once the write that filed it is done (`HoldRules.watchDeclaredSteps`).
 
 A cleared wait only raises the step's card: a step never starts a crewmate.
 While it waits the step stays under Waiting on you in Tasks.
@@ -125,7 +125,7 @@ A step naming both `at_merge` and `moment` tag is refused too.
 Every declared step lists its `prerequisites`, `[]` when none, as a part's `needs` does (`declaredRequiredActionsSchema`), and a change story's steps take the same moment fields.
 The host never reads a step's words to judge its moment, and prefers no kind of release; the strip under the step, on the Mac and on both phones, says when it asks beyond the merge (`stepMomentLines`).
 Only new declarations are asked: a step kept on an offer before this update still files at its merge.
-A computer running an older Infinitary cannot send a moment (`src/shared/contract-changes/step-moment.md`), so its card is taken, its steps file at the merge, and the first mate hears which to set (the `steps-moment-unsaid` wake); once after the update the first mate hears of every open step, side-effect task and kept step still waiting on a merge with none (the `moments-unsaid` wake).
+A computer running an older Infinitary cannot send a moment (`src/shared/contract-changes/step-moment.md`), so its card is taken, its steps file at the merge, and the first mate hears which to set (the `steps-moment-unsaid` wake); once after the update the first mate hears of every open step, side-effect task and kept step still waiting on a merge with none, a plan's kept steps that list work included (the `moments-unsaid` wake).
 
 ## A step on a website
 

@@ -10,14 +10,28 @@
 
 import type { RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it, vi } from "vitest";
-import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
+import {
+  completionBody,
+  fakeCrewmate,
+  fakeCrewTimersEachTest,
+  intentOf,
+  METER_RISK,
+  SETTLE_MERGE,
+  setup,
+  tick,
+} from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { git, shop } from "../../../tests/helpers/tagShop";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { createTaskTools } from "../pi/taskTools";
 import { piToolsOf } from "../pi/toolSpec";
+import type { CrewMachines } from "../placed/crewMachines";
+import { bindTool } from "../session/tools";
+import { InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { seedTask } from "../tasks/seedTask";
+import type { CrewmateSpec } from "./crewSession";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 import { momentsUnsaid } from "./momentsUnsaid";
 import { checkPlanDeclaration } from "./planStarts";
@@ -362,6 +376,46 @@ describe("a reply's and a step's moment, held and then cleared", () => {
     });
   }
 
+  // INF-14355's review, finding step-event-dropped-without-work: a step filed now that waits on
+  // no work still holds its card on the event it names, as docs/required-actions.md says.
+  it("a step filed now on the first mate's card, waiting on no work, holds its card until its event", async () => {
+    const h = harness();
+    seedTask(h.tasks, { id: "source", title: "Fix the meter", status: "completed" });
+    h.supervisor.addFirstmateCard({
+      title: "Tell the reporter",
+      body: "<p>The fix is in. One step is yours.</p>",
+      actions: [{ id: "done", label: "Done", default: true }],
+      requiredActions: [{ ...TELL, waits_for: h.event }],
+      taskId: "source",
+    });
+    const step = () =>
+      h.tasks.list().find((row) => row.delivery?.captainAction?.requirements.length);
+    const shown = () => h.cardStore.listOpen().some((card) => card.taskId === step()?.id);
+    await look(h);
+    expect(step()?.shape?.side_effect).toBeUndefined();
+    expect(shown()).toBe(false);
+    h.tasks.close(h.deploy.id, { status: "done", reason: "finished", actor: "host" });
+    await look(h);
+    expect(shown()).toBe(true);
+  });
+
+  // The same review: a tag can hold only work, so a step whose one prerequisite is an answer
+  // task is refused its tag, as filing would have dropped it.
+  it("refuses a tag on a step that lists only an answer task", async () => {
+    const h = harness();
+    const answer = waitOf(h, "an answer", 1) ?? "";
+    seedTask(h.tasks, { id: "source", title: "Fix the meter", status: "running" });
+    expect(() =>
+      checkPlanDeclaration(
+        { tasks: h.tasks, repos: h.repos },
+        "source",
+        false,
+        { requiredActions: [{ ...TELL, prerequisites: [answer], moment: "tag" }] },
+        h.supervisor.holdRules,
+      ),
+    ).toThrow("no tag could ever hold its work");
+  });
+
   it("files a step a saved offer kept with no moment at the merge, as before", async () => {
     const h = harness();
     const shown = await file(h, "step", "none");
@@ -425,6 +479,22 @@ describe("work filed before the moment was asked for", () => {
       offerId: "offer-fix",
       actions: [{ ...TELL, id: "post-forum" }],
     });
+    // A plan still waiting for approval keeps two steps: one behind the fix, which its approval
+    // files behind that work, and one on nothing, which it files at once.
+    const kept = seedTask(h.tasks, {
+      id: "kept-plan",
+      title: "Plan the announcement",
+      status: "completed",
+      shape: { kind: "research", deliverable: "answer" },
+    });
+    h.tasks.delivery.declareRequiredActions("kept-plan", {
+      cardId: "card-kept-plan",
+      offerId: "offer-kept-plan",
+      actions: [
+        { ...TELL, id: "announce", prerequisites: [work.key] },
+        { ...TELL, id: "ask-vendor", prerequisites: [] },
+      ],
+    });
     const step = h.tasks.list().find((row) => row.delivery?.captainAction);
     const wake = momentsUnsaid(h.tasks);
     expect(wake).toEqual({
@@ -432,9 +502,92 @@ describe("work filed before the moment was asked for", () => {
         kind: "moments-unsaid",
         steps: [{ id: step?.id, key: step?.key, title: TELL.title }],
         tasks: [{ id: "reply", key: reply.key, title: "Reply on the issue" }],
-        kept: [`${work.key} post-forum`],
+        kept: [`${work.key} post-forum`, `${kept.key} announce`],
       },
       once: "moments-unsaid",
     });
+  });
+
+  // INF-14355's review, finding door-wiring-untested: the start hook sends the notice, and the
+  // first mate's inbox keeps it to one telling.
+  it("tells the first mate once, at the supervisor's start, through its inbox", async () => {
+    const h = setup(fakeCrewmate());
+    // Seeded before the start hook's microtask runs, as a record the app opens with.
+    const work = seedTask(h.tasks, {
+      id: "fix",
+      title: "Fix the negative reading",
+      status: "running",
+    });
+    const reply = seedTask(h.tasks, {
+      id: "reply",
+      title: "Reply on the issue",
+      status: "queued",
+      startPolicy: "on-request",
+      shape: { kind: "chore", side_effect: true },
+    });
+    h.tasks.graph.link(work.id, reply.id, "blocks", "host");
+    await tick();
+    const sent = h.opWakes.filter((one) => one.wake.facts.kind === "moments-unsaid");
+    expect(sent.map((one) => one.wake.once)).toEqual(["moments-unsaid"]);
+    const inbox = new InboxStore(freshDatabase());
+    const wake = sent[0]?.wake as Parameters<InboxStore["enqueueWake"]>[1];
+    expect(inbox.enqueueWake("firstmate", wake, "agent")).not.toBeNull();
+    expect(inbox.enqueueWake("firstmate", wake, "agent")).toBeNull();
+  });
+});
+
+describe("a merge card's steps from a computer running an older build", () => {
+  /** A crewmate whose task runs on another computer that does or does not list step-moment. */
+  async function crewmateOnMini(listsStepMoment: boolean) {
+    const machines = {
+      computers: () => ["mini"],
+      ready: () => true,
+      nameOf: () => "Mac mini",
+      placeOf: () => ({ label: "Mac mini", where: "on Mac mini", who: "Mac mini" }),
+      takesSharedCards: () => true,
+      listsChange: (_machine: string, change: string) =>
+        change === "step-moment" ? listsStepMoment : true,
+      signInWait: () => undefined,
+      signInsOf: async () => undefined,
+      takesRepoless: () => true,
+      served: async () => undefined,
+      accountOf: () => undefined,
+      cutOffOf: () => undefined,
+    } as unknown as CrewMachines;
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate, { machines, checkCi: async () => "green" });
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Fix the negative reading",
+      intent: intentOf("fix the negative reading"),
+      shape: { rigor_ask: "quick" },
+    });
+    await tick();
+    h.tasks.placement.setDevice(taskId, "mini");
+    vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("direct-pr");
+    const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
+    const emit = () =>
+      emitCard.run({
+        required_actions: [{ ...TELL, whyOnlyYou: "The chat is the captain's own account." }],
+        title: "Ready to merge",
+        body: completionBody("<p>The reading no longer goes negative.</p>"),
+        actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],
+        risk: METER_RISK,
+      });
+    return { ...h, taskId, emit };
+  }
+
+  it("takes them with no moment when that computer has not heard of it, and tells the first mate", async () => {
+    const h = await crewmateOnMini(false);
+    const shown = await h.emit();
+    expect(shown.text).toMatch(/^Card shown: Ready to merge/);
+    const told = h.opWakes.filter((one) => one.wake.facts.kind === "steps-moment-unsaid");
+    expect(told).toHaveLength(1);
+    expect(told[0]?.line).toContain(TELL.id);
+  });
+
+  it("refuses them when that computer lists the change", async () => {
+    const h = await crewmateOnMini(true);
+    await expect(h.emit()).rejects.toThrow(UNSAID);
+    expect(h.opWakes.some((one) => one.wake.facts.kind === "steps-moment-unsaid")).toBe(false);
   });
 });

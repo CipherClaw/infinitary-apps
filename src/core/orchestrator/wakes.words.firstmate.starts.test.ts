@@ -603,7 +603,7 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         },
       },
       words:
-        '[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - steps for the captain: INF-7360 "Tell the reporter the fix shipped"; side-effect tasks: INF-7361 "Close the outside issue"; steps kept for a merge, filed when it goes through: INF-7352 post-forum. For each, read its words and the person\'s standing directions, then set its moment with update_task: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge files it). Ask the captain only where neither says.',
+        '[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - steps for the captain: INF-7360 "Tell the reporter the fix shipped"; side-effect tasks: INF-7361 "Close the outside issue"; steps kept for a merge or a plan\'s approval, filed when it goes through: INF-7352 post-forum. For each, read its words and the person\'s standing directions, then set its moment with update_task: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge or approval files it). Ask the captain only where neither says.',
     },
   ],
   "dead-gate": [

@@ -14,9 +14,10 @@ import { TaskService } from "../tasks/taskService";
 
 /**
  * Refuses a step marked `now` that could not be filed at once: one on a merge
- * card, whose steps wait for its merge; one that waits for an answer, an
- * event or a tag, which only start_plan reads; and one that waits on a part
- * of the plan, which is filed only at the approval.
+ * card, whose steps wait for its merge; one with a `when`, which reads the
+ * captain's answers only start_plan reads; and one that waits on a part of
+ * the plan, which is filed only at the approval. A step filed now may name an
+ * event or a tag: filing holds its card on that wait.
  */
 export function checkStepsNow(
   steps: readonly RequiredAction[],

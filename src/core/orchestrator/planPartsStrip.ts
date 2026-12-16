@@ -530,8 +530,8 @@ function rowItem(row: ChartRow, track: string): string {
  * that merges nothing the steps only the captain can do, then the author's
  * folded sections. A card that declares no parts draws its steps the same
  * way when it keeps them for the plan's approval (`answer`), when one is
- * filed now (`stepsNow`), or when one carries a `when`, a `waits_for` or a
- * tag wait, so the captain reads under the body when each asks them, in the
+ * filed now (`stepsNow`), or when one carries a `when`, a `waits_for`, a
+ * tag wait or `at_merge`, so the captain reads under the body when each asks them, in the
  * words the chart's step row uses (INF-13003, finding 3: a step kept for
  * approval drew only its title at the top, and the captain asked where its
  * command was). Any other card that declares no parts keeps its body as

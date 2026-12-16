@@ -175,6 +175,7 @@ export function checkPlanDeclaration(
       merges ? [...step.prerequisites, taskId] : step.prerequisites,
       input.planParts ?? [],
       (input.requiredActions ?? []).map((one) => one.id),
+      (on) => on === taskId || isWorkWait(tasks.resolve(on)),
     );
     if (untagged) throw new CardRefusedError(`Card refused: ${untagged}`, "shape", untagged);
   }

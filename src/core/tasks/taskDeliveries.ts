@@ -1109,8 +1109,10 @@ export class TaskDeliveries {
    * which on a step its source's merge raised holds that merge, so the source
    * becomes its wait; the merge itself; or an outside event, which holds its
    * card with no time until the event's rule lifts it (`HoldRules.watchStart`,
-   * reached by the ready sweep's `watchDeclaredSteps`). A step that declared
-   * none keeps today's filing, as a saved offer does.
+   * reached by the ready sweep's `watchDeclaredSteps`). The event holds its
+   * card whatever the step waits on, a step on nothing included; only the
+   * side-effect marks need work. A step that declared none keeps today's
+   * filing, as a saved offer does.
    */
   private fileStepWait(
     id: string,
@@ -1123,17 +1125,19 @@ export class TaskDeliveries {
     const waitsOnWork =
       atMerge ||
       action.prerequisites.some((prerequisite) => isWorkWait(this.tasks.resolve(prerequisite)));
-    if (!waitsOnWork) return;
-    if (atMerge && moment === "tag")
+    if (waitsOnWork && atMerge && moment === "tag")
       this.tasks.graph.insertLink(sourceId, id, "blocks", "host", this.writer.now(), true);
     const row = this.writer.mustGet(id);
-    let shape = withShapeKey(row.shape, "side_effect", true);
-    shape = withShapeKey(shape, "side_effect_moment", moment);
-    shape = withShapeKey(
-      shape,
-      "side_effect_tag",
-      moment === "tag" ? action.moment_tag : undefined,
-    );
+    let shape = row.shape;
+    if (waitsOnWork) {
+      shape = withShapeKey(shape, "side_effect", true);
+      shape = withShapeKey(shape, "side_effect_moment", moment);
+      shape = withShapeKey(
+        shape,
+        "side_effect_tag",
+        moment === "tag" ? action.moment_tag : undefined,
+      );
+    }
     this.writer.patch(id, {
       shape,
       ...(action.waits_for

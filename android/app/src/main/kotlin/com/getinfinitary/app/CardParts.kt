@@ -323,7 +323,7 @@ private val BROWSER_LINE_ROOM = 120.dp
  * The desktop's stepMomentLines: when a step for the captain asks beyond the
  * merge its lead names, a tag holding the merged work or an outside event.
  */
-private fun stepMomentLines(action: JsonElement?): List<String> = listOfNotNull(
+internal fun stepMomentLines(action: JsonElement?): List<String> = listOfNotNull(
     if (action["moment"].text == "tag") {
         action["moment_tag"].text?.let { PhoneMessages.`planNeedTagMatching`(expression = it) } ?: PhoneMessages.`planNeedTag`()
     } else null,

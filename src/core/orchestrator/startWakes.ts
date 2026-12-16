@@ -256,7 +256,7 @@ export type StartFacts =
       kind: "moments-unsaid";
       steps: WakeKeyedTask[];
       tasks: WakeKeyedTask[];
-      /** Steps kept on an open change's offer, which its merge files with no moment: "KEY step-id". */
+      /** Steps kept on an open change's offer, or on a plan for its approval behind work, which file with no moment: "KEY step-id". */
       kept: string[];
     }
   | {
@@ -566,11 +566,11 @@ export const START_WORDS: KindWords<StartFacts> = {
       facts.tasks.length ? `side-effect tasks: ${named(facts.tasks)}` : "",
       // i18n-exempt: a wake served to the first mate's model
       facts.kept.length
-        ? `steps kept for a merge, filed when it goes through: ${facts.kept.join(", ")}`
+        ? `steps kept for a merge or a plan's approval, filed when it goes through: ${facts.kept.join(", ")}`
         : "",
     ].filter(Boolean);
     // i18n-exempt: a wake served to the first mate's model
-    return `[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - ${lists.join("; ")}. For each, read its words and the person's standing directions, then set its moment with ${seatTool("update_task")}: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge files it). Ask the captain only where neither says.`;
+    return `[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - ${lists.join("; ")}. For each, read its words and the person's standing directions, then set its moment with ${seatTool("update_task")}: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge or approval files it). Ask the captain only where neither says.`;
   },
   "dead-gate": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
