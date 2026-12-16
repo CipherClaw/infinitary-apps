@@ -325,6 +325,52 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
       words:
         '[fm-op] queued task 479823ee "Restructure the wakes file" could not start: no account can run it',
     },
+    {
+      // A retry no change stands behind fails as its last start did (INF-13490).
+      name: "one the first mate started, still open, for the same reason again",
+      wake: {
+        facts: {
+          kind: "queued-start-failed",
+          task: TASK,
+          error: "The starting ref could not be bundled.",
+          asked: true,
+          open: true,
+          attempt: "b8a1c1c0-5f0e-4a55-9a3b-0a5a4b0f2f11",
+          again: true,
+        },
+      },
+      words:
+        '[fm-op] task 479823ee "Restructure the wakes file", which you started, could not start again, for the same reason as its last failed start: The starting ref could not be bundled. It is still open with nothing running, so spawn no replacement: change what stopped it before update_task start_now tries it again, or update_task drop removes it.',
+    },
+    {
+      name: "on the captain's Start, for the same reason again",
+      wake: {
+        facts: {
+          kind: "queued-start-failed",
+          task: TASK,
+          error: "no account can run it",
+          by: "captain",
+          attempt: "b8a1c1c0-5f0e-4a55-9a3b-0a5a4b0f2f11",
+          again: true,
+        },
+      },
+      words:
+        '[fm-op] the captain pressed Start on task 479823ee "Restructure the wakes file", and it could not start again, for the same reason as its last failed start: no account can run it',
+    },
+    {
+      name: "on its own wait, for the same reason again",
+      wake: {
+        facts: {
+          kind: "queued-start-failed",
+          task: TASK,
+          error: "no account can run it",
+          attempt: "b8a1c1c0-5f0e-4a55-9a3b-0a5a4b0f2f11",
+          again: true,
+        },
+      },
+      words:
+        '[fm-op] queued task 479823ee "Restructure the wakes file" could not start again, for the same reason as its last failed start: no account can run it',
+    },
   ],
   "captain-start": [
     {
