@@ -17,6 +17,8 @@ import { REACH_PARTS_AT_ONCE } from "../scripts/unit-repeats.ts";
 import vitestConfig from "../vitest.config";
 import {
   type CiJob,
+  chooserInputs,
+  chooserSteps,
   ciJobs,
   interpolated,
   loadCi,
@@ -307,6 +309,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const tailscalePaths = gate.find((step) => step.id === "tailscale-paths");
     expect(tailscalePaths?.run).toBeDefined();
     gated.push(tailscalePaths);
+    // INF-14129's velocity review: journeys-list chooses and places the journeys it listed.
+    const place = ci.jobs["journeys-list"]?.steps.find((step) => step.id === "place");
+    expect(place?.uses).toBe("./.github/actions/choose-journeys");
+    gated.push(place);
     const tailscaleTest = gate.find((step) => step.name === "Test built-in Tailscale helper");
     expect(tailscaleTest).toBeDefined();
     const setup = gate.filter(
@@ -1618,7 +1624,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(cancels("failure", "")).toBe(false);
     expect(cancels("failure", "3", true)).toBe(false);
     // The covering run's status is read on the push the call runs under.
-    const covers = journeys.jobs["choose-journeys"]?.steps?.find((step) => step.id === "covers");
+    const covers = chooserSteps().find((step) => step.id === "covers");
     // INF-11579: the chooser reads the list from the base journeys-list
     // listed it from, a practice version here, as on a branch built on one.
     const practice = "548b360b43fb7e9e633f70622fd63251e6e9aa3c";
@@ -1633,11 +1639,19 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     const passed = workflowValue(String(call?.with?.change_base ?? ""), {
       needs: { "journeys-list": { outputs: { "journeys-base": listBase } } },
     });
-    expect(workflowValue(covers?.env?.BASE ?? "", { inputs: { change_base: passed } })).toBe(
+    const chosenFrom = (job: { steps?: Step[] } | undefined, contexts: Record<string, unknown>) =>
+      workflowValue(covers?.env?.BASE ?? "", { inputs: chooserInputs(job, contexts) });
+    expect(chosenFrom(journeys.jobs["choose-journeys"], { inputs: { change_base: passed } })).toBe(
       practice,
     );
+    // journeys-list, which chooses in the call's place, reads it from the same base.
+    expect(
+      chosenFrom(loadCi().jobs["journeys-list"], {
+        steps: { journeys: { outputs: { base: practice } } },
+      }),
+    ).toBe(practice);
     // A request by hand names no base, so its chooser reads the list from main.
-    expect(workflowValue(covers?.env?.BASE ?? "", { inputs: {} })).toBe("origin/main");
+    expect(chosenFrom(journeys.jobs["choose-journeys"], { inputs: {} })).toBe("origin/main");
     const reads = (event_name: string, ref: string) =>
       workflowValue(covers?.if ?? "", { github: { event_name, ref } });
     expect(reads("push", "refs/heads/inf/x")).toBe(true);
@@ -1737,7 +1751,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(marks("true", "success", "failure")).toBe(false);
     expect(marks("true", "skipped", "skipped")).toBe(false);
     expect(marks("true", "success", "success", true)).toBe(false);
-    const covers = journeys.jobs["choose-journeys"]?.steps?.find((step) => step.id === "covers");
+    const covers = chooserSteps().find((step) => step.id === "covers");
     expect(covers?.run).toBe(
       'node scripts/journey-status.ts covers --files "$NAMED" --platforms "$PLATFORMS" --base "$BASE"',
     );
