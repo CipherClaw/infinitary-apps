@@ -236,8 +236,8 @@ class CardFieldTest {
         compose.runOnIdle { photos.add(card.id, photo()) }
         compose.onNodeWithTag("carried-hold").assertTextEquals(PhoneCardWords.filesFirst)
         compose.onNodeWithTag("card-action-hold").performScrollTo().assertIsNotEnabled()
-        // Removing the photo frees the choices again.
-        compose.onNodeWithTag("reply-photo-chip").performClick()
+        // Removing the photo with its cross frees the choices again.
+        compose.onNodeWithTag("reply-photo-chip-remove").performClick()
         compose.onAllNodesWithTag("carried-hold").assertCountEquals(0)
         compose.onNodeWithTag("card-action-hold").assertIsEnabled()
     }
