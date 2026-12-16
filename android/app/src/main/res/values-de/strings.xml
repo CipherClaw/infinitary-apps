@@ -2208,6 +2208,7 @@
     <string name="feedBatchQueuedHost">%2$s: Der Host des Projekts hat %1$s in die Merge-Warteschlange des Hauptbranchs aufgenommen. Er wird dort zusammengeführt, sobald die Überprüfungen der Warteschlange erfolgreich sind.</string>
     <string name="feedBatchRetried">%2$s: %1$s wurde neu zusammengestellt, und seine Überprüfungen laufen erneut.</string>
     <string name="feedBatchSentBack">%1$s: „%3$s“ wurde aus seinem Bündel zurückgeschickt: %2$s</string>
+    <string name="feedBatchStoryTooLong">%2$s: %1$s ist ohne die Geschichte von %3$s offen: Sie ist länger, als eine Beschreibung oder ein Kommentar dort fasst, wo das Projekt liegt, daher kann das Bündel sie nicht mitnehmen.</string>
     <string name="feedBatchTrial">%2$s: %1$s führt seine Überprüfungen mit der angekündigten Korrektur aus, bevor die Korrektur bestätigt ist. Wird die Korrektur in dieser Version bestätigt und bestehen diese Überprüfungen, wird der Stapel so zusammengeführt, wie er ist.</string>
     <string name="feedBatchTrialFailed">%3$s: %2$s bleibt angehalten, weil diese Überprüfungen mit der angekündigten Korrektur fehlgeschlagen sind: %1$s. Das Crewmitglied der Korrektur repariert sie in einer neuen Version.</string>
     <string name="feedBatchTrialFailedUnnamed">%2$s: %1$s bleibt angehalten, weil seine Überprüfungen mit der angekündigten Korrektur fehlgeschlagen sind. Das Crewmitglied der Korrektur repariert sie in einer neuen Version.</string>

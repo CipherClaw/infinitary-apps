@@ -1455,6 +1455,7 @@ Each fetch and the push wait at most `REMOTE_TIMEOUT_MS` on the place the projec
 A call that limit ends fails the pass, so the next one reads again, and a change is never left out for a branch that could not be read in time.
 The combined version is pushed with a lease to a branch the app owns, `infinitary-batch/<id>` (`BATCH_BRANCH_PREFIX`), and opened as one pull request with the captain's sign-in.
 A batch of one carries its change's own title and story, so it reads as that change's pull request would.
+So confirming a story on the pushed branch counts it, the words around it included, against the host's limit on a description, as a pull request of the change's own is counted before publishing, and refuses one the limit cannot hold (`ChangePresentations.confirmBranch`).
 A batch of several is titled in the app's plain words, `merge N approved changes`, with no convention added (`batchTitle`), and its description holds each change's story under its title (`ChangePresentations.batchRegion`).
 Where the project lives a description has a limit, 65,536 characters on GitHub, 1,048,576 on GitLab and 32,768 on Bitbucket (`presentationBodyLimit`), and a large batch's stories can pass it together though each fits alone (`batchDescription`, `src/core/batches/description.ts`).
 Then the description keeps the list of changes, says how many stories follow below it, and holds the stories that fit, in order.
@@ -1462,10 +1463,12 @@ The rest follow in order in the app's own comments on the pull request, each wit
 Each time the description is written, the app reads its own marked comments back and keeps them in step: a changed one is rewritten, a missing one posted and one left over deleted (`BatchStories.continueIn`, `src/core/batches/stories.ts`; `Forge.ownComments`).
 So no comment carries a story the batch no longer holds, a restart writes nothing again, and a comment whose answer was lost is never posted twice.
 A comment the host refuses is tried again on a later pass, and the batch goes on.
-A story too long for a comment of its own is never cut: it is a missing story, as below.
+A story too long for the place left for it, a comment of its own or, where the app writes no comments, the description beside the list, is never cut (`tooLong`).
+A batch of one whose story still passes the description's limit, with the batch's own notes beside it or confirmed by an app that did not count it, opens with the words around the story and without it (`batchOfOneDescription`).
+Either way Activity says once for that version of its change that the story is longer than one description or comment holds (`BATCH_WORDS.storyTooLong`), and the description is not written again for it until a member's story is revised (`Batches.revise`).
 When its members change, the same pull request takes the new version, and its title and description are rewritten at the version just read.
 Each host refuses a rewrite of a pull request that moved since that read, Bitbucket by the app reading it again first, so a refused one is sent again on the next pass (`BatchStories.describe`).
-A story that cannot be written into the description or a comment, such as one whose picture could not be sent, never keeps the batch from opening: the pull request opens or is rewritten without it, Activity names the missing story once for that version of its change (`BATCH_WORDS.noStory`), and each pass writes the description again until every story is in it.
+Any other story that cannot be written into the description or a comment, such as one whose picture could not be sent or one with no room left beside the others where the app writes no comments, never keeps the batch from opening: the pull request opens or is rewritten without it, Activity names the missing story once for that version of its change (`BATCH_WORDS.noStory`), and each pass writes the description again until every story is in it.
 
 The host's own reading decides what happens next, on each pass of the tick and after each change of the line (`Batches.follow`).
 A project's record has one writer at a time: a pass keeps the record it read through its work where the project lives, so an approval, a withdrawal and a declared fix each take their turn behind the pass at work, and none is saved over (`Batches.write`).

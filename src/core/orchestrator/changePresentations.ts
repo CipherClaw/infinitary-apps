@@ -18,6 +18,7 @@ import { changeRequestHost } from "@shared/forgeKinds";
 import { servedNumber } from "@shared/i18n/format";
 import {
   assertBranchStoryAddress,
+  type HostedPresentationDestination,
   hostedPresentation,
   type LocalPresentationDestination,
   localPresentation,
@@ -953,6 +954,7 @@ export class ChangePresentations {
       if (localPresentation(story.destination)) throw new Error(localStoryWords(named));
       if (!hostedPresentation(story.destination))
         throw new Error("A batch needs a host that keeps a description.");
+      this.assertBatchable(taskId, story, story.destination, forge);
       const released = await releaseClosedStoryPull(this.ledger(taskId, branch), forge);
       await this.validateCurrent(story, forge, branch);
       if (story.liveValidation?.verdict || this.proof.repairGate(taskId, story.head))
@@ -969,6 +971,40 @@ export class ChangePresentations {
       }));
       return { branch, headSha: story.head, url: null, title };
     });
+  }
+
+  /**
+   * A batch of one carries its change's story whole as its description, the
+   * words around it included, so a story the host's description limit cannot
+   * hold is refused at confirmation, as a pull request of the change's own is
+   * refused before publishing (docs/forge.md, "Batches of your own").
+   */
+  private assertBatchable(
+    taskId: string,
+    story: ChangePresentation,
+    destination: HostedPresentationDestination,
+    forge: Forge,
+  ): void {
+    const limit = presentationBodyLimit(presentationFormat(destination));
+    const region = presentationMarkdown(
+      story,
+      // Never saved as a receipt or sent: a real receipt's length, for sizing alone.
+      new Map(
+        nativeAssets(story).map((asset) => [
+          asset.id,
+          presentationSizingUrl(destination.host, asset.mediaType),
+        ]),
+      ),
+      "pending",
+      this.records(taskId),
+    );
+    const size = Array.from([story.projectText, region].filter(Boolean).join("\n\n")).length;
+    if (size <= limit) return;
+    const words = hostWords(forge);
+    // i18n-exempt: a tool refusal served to the crewmate
+    throw new Error(
+      `The story is ${servedNumber(size)} characters as its batch's ${words.change} would carry it, over ${words.place}'s ${servedNumber(limit)}-character limit on a description, so no batch could carry it. Shorten the story, prepare it again with ${appTool("prepare_change")} and confirm the new revision.`,
+    );
   }
 
   batchCommit(taskId: string, branch: string, head: string) {

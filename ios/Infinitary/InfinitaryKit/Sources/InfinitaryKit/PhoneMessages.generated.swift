@@ -1973,6 +1973,7 @@ public enum PhoneMessages {
     public static func `feedBatchQueuedHost`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchQueuedHost", [`label`, `project`]) }
     public static func `feedBatchRetried`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchRetried", [`label`, `project`]) }
     public static func `feedBatchSentBack`(`project`: String, `reason`: String, `title`: String) -> String { PhoneWords.format("feedBatchSentBack", [`project`, `reason`, `title`]) }
+    public static func `feedBatchStoryTooLong`(`label`: String, `project`: String, `titles`: String) -> String { PhoneWords.format("feedBatchStoryTooLong", [`label`, `project`, `titles`]) }
     public static func `feedBatchTrial`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchTrial", [`label`, `project`]) }
     public static func `feedBatchTrialFailed`(`checks`: String, `label`: String, `project`: String) -> String { PhoneWords.format("feedBatchTrialFailed", [`checks`, `label`, `project`]) }
     public static func `feedBatchTrialFailedUnnamed`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchTrialFailedUnnamed", [`label`, `project`]) }
@@ -9629,6 +9630,7 @@ extension PhoneWords {
         "feedBatchQueuedHost": ["label", "project"],
         "feedBatchRetried": ["label", "project"],
         "feedBatchSentBack": ["project", "reason", "title"],
+        "feedBatchStoryTooLong": ["label", "project", "titles"],
         "feedBatchTrial": ["label", "project"],
         "feedBatchTrialFailed": ["checks", "label", "project"],
         "feedBatchTrialFailedUnnamed": ["label", "project"],

@@ -40,6 +40,7 @@
   "feedBatchQueuedHost": "{project}: máy chủ dự án đã đưa {label} vào hàng chờ gộp của nhánh chính. Lô sẽ được gộp ở đó khi các kiểm tra của hàng chờ đạt.",
   "feedBatchRetried": "{project}: {label} đã được gom lại và các kiểm tra đang chạy lại.",
   "feedBatchSentBack": "{project}: “{title}” đã bị gửi trả lại từ lô của nó: {reason}",
+  "feedBatchStoryTooLong": "{project}: {label} đang mở mà chưa có bản mô tả của {titles}: bản mô tả này dài hơn mức một phần mô tả hoặc một nhận xét tại nơi lưu trữ dự án có thể chứa, nên lô không thể mang theo nó.",
   "feedBatchTrial": "{project}: {label} đang chạy các kiểm tra cùng bản sửa đã khai báo trước khi bản sửa được duyệt. Khi bản sửa được duyệt ở phiên bản này và các kiểm tra này đạt, lô sẽ được gộp nguyên trạng.",
   "feedBatchTrialFailed": "{project}: {label} vẫn đang tạm giữ vì {checks} thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.",
   "feedBatchTrialFailedUnnamed": "{project}: {label} vẫn đang tạm giữ vì các kiểm tra thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.",

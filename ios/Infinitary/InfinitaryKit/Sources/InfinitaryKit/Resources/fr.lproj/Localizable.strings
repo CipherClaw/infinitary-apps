@@ -1889,6 +1889,7 @@
 "feedBatchQueuedHost" = "%2$@ : l’hébergeur du projet a placé %1$@ dans la file de fusion de la branche principale. Il y sera fusionné une fois les vérifications de la file réussies.";
 "feedBatchRetried" = "%2$@ : %1$@ a été regroupé de nouveau et ses vérifications s’exécutent de nouveau.";
 "feedBatchSentBack" = "%1$@ : « %3$@ » a été renvoyée de son lot : %2$@";
+"feedBatchStoryTooLong" = "%2$@ : %1$@ est ouvert sans le récit de %3$@ : il est plus long que ce que contient une description ou un commentaire là où le projet est hébergé, donc le lot ne peut pas le porter.";
 "feedBatchTrial" = "%2$@ : %1$@ exécute ses vérifications avec son correctif déclaré, avant l’approbation du correctif. Une fois le correctif approuvé à cette version et ces vérifications réussies, le lot est fusionné tel quel.";
 "feedBatchTrialFailed" = "%3$@ : %2$@ reste retenu, car ces vérifications ont échoué avec son correctif déclaré : %1$@. L’équipier du correctif le répare dans une nouvelle version.";
 "feedBatchTrialFailedUnnamed" = "%2$@ : %1$@ reste retenu, car ses vérifications ont échoué avec son correctif déclaré. L’équipier du correctif le répare dans une nouvelle version.";

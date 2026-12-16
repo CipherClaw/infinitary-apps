@@ -40,6 +40,7 @@
   "feedBatchQueuedHost": "{project}：项目的托管平台已把 {label} 放入主分支的合并队列。队列的检查通过后，它会在那里合并。",
   "feedBatchRetried": "{project}：{label} 已重新合成，检查会再次运行。",
   "feedBatchSentBack": "{project}：“{title}”已从这批改动中退回：{reason}",
+  "feedBatchStoryTooLong": "{project}：{label} 已打开，但缺少 {titles} 的改动说明：它超出了项目托管处一条描述或评论能容纳的长度，因此这批改动无法带上它。",
   "feedBatchTrial": "{project}：{label} 在声明的修正获批前，就带着这个修正运行检查。修正在这个版本获批且这些检查通过后，这批改动会原样合并。",
   "feedBatchTrialFailed": "{project}：带着声明的修正，以下检查失败，所以 {label} 仍暂缓：{checks}。修正的船员会用新版本修好它。",
   "feedBatchTrialFailedUnnamed": "{project}：带着声明的修正，检查失败，所以 {label} 仍暂缓。修正的船员会用新版本修好它。",

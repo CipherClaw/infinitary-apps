@@ -1889,6 +1889,7 @@
 "feedBatchQueuedHost" = "%2$@: el sitio que aloja el proyecto puso %1$@ en la cola de fusión de la rama principal. Se fusiona allí cuando se superen las comprobaciones de la cola.";
 "feedBatchRetried" = "%2$@: %1$@ se combinó de nuevo y sus comprobaciones se ejecutan otra vez.";
 "feedBatchSentBack" = "%1$@: «%3$@» se devolvió de su lote: %2$@";
+"feedBatchStoryTooLong" = "%2$@: %1$@ está abierto sin la historia de %3$@: es más larga de lo que cabe en una descripción o un comentario donde se aloja el proyecto, así que el lote no puede llevarla.";
 "feedBatchTrial" = "%2$@: %1$@ ejecuta sus comprobaciones con su corrección declarada antes de que se apruebe la corrección. Cuando la corrección se apruebe en esta versión y estas comprobaciones pasen, el lote se fusiona tal como está.";
 "feedBatchTrialFailed" = "%3$@: %2$@ sigue retenido porque fallaron estas comprobaciones con su corrección declarada: %1$@. El tripulante de la corrección la repara en una nueva versión.";
 "feedBatchTrialFailedUnnamed" = "%2$@: %1$@ sigue retenido porque fallaron sus comprobaciones con su corrección declarada. El tripulante de la corrección la repara en una nueva versión.";

@@ -1097,7 +1097,7 @@ export class Batches {
       // A pull request this pass opened carries the batch's words as sent, and the stories
       // past its description follow in comments.
       if (opened && (await this.stories.continueIn(forge, change.number, opened.comments, true)))
-        this.stories.wrote(repo, open, opened.missing);
+        this.stories.wrote(repo, open, opened.uncarried);
     }
     if (!forge.pull) return record;
     const pull = await forge.pull(open.number as number);

@@ -2129,6 +2129,7 @@
     <string name="feedBatchQueuedHost">%2$s: 프로젝트 호스트가 %1$s을(를) 기본 분기의 병합 대기열에 넣었어요. 대기열의 검사를 통과하면 그곳에서 병합돼요.</string>
     <string name="feedBatchRetried">%2$s: %1$s을(를) 다시 묶었고, 검사를 다시 실행해요.</string>
     <string name="feedBatchSentBack">%1$s: \"%3$s\"이(가) 일괄 끌어오기 요청에서 돌려보내졌어요: %2$s</string>
+    <string name="feedBatchStoryTooLong">%2$s: %1$s이(가) %3$s의 스토리 없이 열려 있어요. 스토리가 프로젝트가 있는 곳에서 설명이나 댓글 하나에 담을 수 있는 길이보다 길어서 이 일괄 끌어오기 요청에 넣을 수 없어요.</string>
     <string name="feedBatchTrial">%2$s: %1$s은(는) 선언된 수정이 승인되기 전에 그 수정을 포함해 검사를 실행해요. 수정이 이 버전으로 승인되고 이 검사가 통과하면 묶음은 그대로 병합돼요.</string>
     <string name="feedBatchTrialFailed">%3$s: 선언된 수정을 포함해 다음 검사가 실패해서 %2$s은(는) 계속 보류돼요: %1$s. 수정의 선원이 새 버전으로 고쳐요.</string>
     <string name="feedBatchTrialFailedUnnamed">%2$s: 선언된 수정을 포함해 검사가 실패해서 %1$s은(는) 계속 보류돼요. 수정의 선원이 새 버전으로 고쳐요.</string>

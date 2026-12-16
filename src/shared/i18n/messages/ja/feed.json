@@ -40,6 +40,7 @@
   "feedBatchQueuedHost": "{project}：プロジェクトのホストが {label} をメインブランチのマージキューに入れました。キューのチェックに合格すると、そこでマージされます。",
   "feedBatchRetried": "{project}：{label} をまとめ直し、チェックを再び実行しています。",
   "feedBatchSentBack": "{project}：「{title}」が一括プルリクエストから差し戻されました：{reason}",
+  "feedBatchStoryTooLong": "{project}：{label} は {titles} のストーリーなしで開いています。ストーリーがプロジェクトの保管先で説明やコメント1件に収まる長さを超えているため、この一括プルリクエストには含められません。",
   "feedBatchTrial": "{project}：{label} は、宣言された修正が承認される前に、その修正を含めてチェックを実行しています。修正がこのバージョンで承認され、これらのチェックが通れば、バッチはそのままマージされます。",
   "feedBatchTrialFailed": "{project}：宣言された修正を含めて次のチェックが失敗したため、{label} は保留のままです：{checks}。修正の乗組員が新しいバージョンで直します。",
   "feedBatchTrialFailedUnnamed": "{project}：宣言された修正を含めてチェックが失敗したため、{label} は保留のままです。修正の乗組員が新しいバージョンで直します。",

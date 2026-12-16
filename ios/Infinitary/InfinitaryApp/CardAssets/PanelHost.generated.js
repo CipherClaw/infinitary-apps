@@ -68494,6 +68494,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${project}: "${title}" was sent back from its batch: ${reason}`;
   }
+  function feedBatchStoryTooLong(input2) {
+    const label = input2.label;
+    const project = input2.project;
+    const titles = input2.titles;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${project}: الدفعة ${label} مفتوحة دون قصة ${titles}، إذ إنها أطول مما يتسع له وصف واحد أو تعليق واحد حيث يُستضاف المشروع، لذا لا تستطيع الدفعة حملها.`;
+      case "de":
+        return `${project}: ${label} ist ohne die Geschichte von ${titles} offen: Sie ist länger, als eine Beschreibung oder ein Kommentar dort fasst, wo das Projekt liegt, daher kann das Bündel sie nicht mitnehmen.`;
+      case "es":
+        return `${project}: ${label} está abierto sin la historia de ${titles}: es más larga de lo que cabe en una descripción o un comentario donde se aloja el proyecto, así que el lote no puede llevarla.`;
+      case "fr":
+        return `${project} : ${label} est ouvert sans le récit de ${titles} : il est plus long que ce que contient une description ou un commentaire là où le projet est hébergé, donc le lot ne peut pas le porter.`;
+      case "ja":
+        return `${project}：${label} は ${titles} のストーリーなしで開いています。ストーリーがプロジェクトの保管先で説明やコメント1件に収まる長さを超えているため、この一括プルリクエストには含められません。`;
+      case "ko":
+        return `${project}: ${label}이(가) ${titles}의 스토리 없이 열려 있어요. 스토리가 프로젝트가 있는 곳에서 설명이나 댓글 하나에 담을 수 있는 길이보다 길어서 이 일괄 끌어오기 요청에 넣을 수 없어요.`;
+      case "pt-BR":
+        return `${project}: ${label} está aberto sem a história de ${titles}: ela é mais longa do que cabe em uma descrição ou um comentário onde o projeto fica, então o lote não pode levá-la.`;
+      case "ru":
+        return `${project}: пакет ${label} открыт без истории изменений ${titles} — она длиннее, чем вмещает одно описание или комментарий там, где размещён проект, поэтому пакет не может её включить.`;
+      case "vi":
+        return `${project}: ${label} đang mở mà chưa có bản mô tả của ${titles}: bản mô tả này dài hơn mức một phần mô tả hoặc một nhận xét tại nơi lưu trữ dự án có thể chứa, nên lô không thể mang theo nó.`;
+      case "zh-Hans":
+        return `${project}：${label} 已打开，但缺少 ${titles} 的改动说明：它超出了项目托管处一条描述或评论能容纳的长度，因此这批改动无法带上它。`;
+      case "zh-Hant":
+        return `${project}：${label} 已開啟，但缺少 ${titles} 的變更說明：它超出專案所在處一則描述或留言能容納的長度，因此這個批次無法帶上它。`;
+      case "en-XA":
+        return `[${project}: ${label} îš öþéñ ŵîţĥöûţ ţĥé šţöŕý öƒ ${titles}: îţ îš ļöñĝéŕ ţĥáñ öñé ðéšçŕîþţîöñ öŕ çöɱɱéñţ ĥöļðš ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, šö ţĥé ƀáţçĥ çáññöţ çáŕŕý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${project}‮: ‬${label}‮ is open without the story of ‬${titles}‮: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.‬`;
+    }
+    return `${project}: ${label} is open without the story of ${titles}: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.`;
+  }
   function feedBatchTrial(input2) {
     const label = input2.label;
     const project = input2.project;
@@ -222238,6 +222272,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedBatchQueuedHost,
     feedBatchRetried,
     feedBatchSentBack,
+    feedBatchStoryTooLong,
     feedBatchTrial,
     feedBatchTrialFailed,
     feedBatchTrialFailedUnnamed,
@@ -228572,6 +228607,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedBatchQueuedHost": ["label", "project"],
     "feedBatchRetried": ["label", "project"],
     "feedBatchSentBack": ["project", "reason", "title"],
+    "feedBatchStoryTooLong": ["label", "project", "titles"],
     "feedBatchTrial": ["label", "project"],
     "feedBatchTrialFailed": ["checks", "label", "project"],
     "feedBatchTrialFailedUnnamed": ["label", "project"],

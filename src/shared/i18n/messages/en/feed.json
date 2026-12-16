@@ -42,6 +42,7 @@
   "feedBatchQueuedHost": "{project}: the project's host took {label} into the main branch's merge queue. It merges there once the queue's checks pass.",
   "feedBatchRetried": "{project}: {label} was combined again and its checks run again.",
   "feedBatchSentBack": "{project}: \"{title}\" was sent back from its batch: {reason}",
+  "feedBatchStoryTooLong": "{project}: {label} is open without the story of {titles}: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.",
   "feedBatchTrial": "{project}: {label} runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.",
   "feedBatchTrialFailed": "{project}: {label} stays held because {checks} failed with its declared fix. The fix's crewmate repairs it in a new version.",
   "feedBatchTrialFailedUnnamed": "{project}: {label} stays held because its checks failed with its declared fix. The fix's crewmate repairs it in a new version.",
