@@ -262,10 +262,27 @@ abstract class Journey {
 
     /**
      * INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's rows)
-     * as it opens and This phone (Notifications, Appearance, Secrets approvals, About), which this shows.
+     * as it opens and This phone (Notifications, Appearance, Secrets approvals, About), which this shows. A late row moves
+     * the switch as it moves a row (`tapSettingsRow`), so the press goes the same way: down once the switch has stood
+     * still, lifted only with it still under the finger. The switch stays on screen after the press, so the press counts
+     * once the First mate side's computer row has gone.
      */
     protected fun showThisPhoneSide() {
-        tap(By.res("settings-side-phone"))
+        val side = By.res("settings-side-phone")
+        val firstMate = By.res("settings-computer")
+        requireVisible(side, "the switch's This phone side")
+        val deadline = SystemClock.uptimeMillis() + SETTINGS_ROW_MS
+        while (SystemClock.uptimeMillis() < deadline && exists(firstMate)) {
+            val before = placeOf(side)
+            SystemClock.sleep(STILL_MS)
+            val place = placeOf(side)
+            if (place == null || place != before) continue
+            val down = SystemClock.uptimeMillis()
+            touch(MotionEvent.ACTION_DOWN, place, down)
+            val under = placeOf(side)?.contains(place.centerX(), place.centerY()) == true
+            touch(if (under) MotionEvent.ACTION_UP else MotionEvent.ACTION_CANCEL, place, down)
+            if (under) waitForGone(firstMate)
+        }
         settingsReveal(By.res("settings-about"), "This phone's About row")
     }
 
