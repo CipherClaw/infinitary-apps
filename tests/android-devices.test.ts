@@ -133,10 +133,16 @@ describe("folding the emulator", () => {
     `<device-state><identifier>3</identifier><name>OPENED</name>${sensor(150, 180)}</device-state>` +
     "</device-state-config>";
   const states = (xml: string) =>
-    [...xml.matchAll(/<identifier>(\d+)<\/identifier><name>(\w+)<\/name>/g)].map((match) => `${match[1]} ${match[2]}`);
+    [...xml.matchAll(/<identifier>(\d+)<\/identifier><name>(\w+)<\/name>/g)].map(
+      (match) => `${match[1]} ${match[2]}`,
+    );
 
   it("numbers the foldable's states from 0, so open reads as the image's open posture and not closed", () => {
-    expect(states(foldStatesFromZero(emulatorStates))).toEqual(["0 CLOSED", "1 HALF_OPENED", "2 OPENED"]);
+    expect(states(foldStatesFromZero(emulatorStates))).toEqual([
+      "0 CLOSED",
+      "1 HALF_OPENED",
+      "2 OPENED",
+    ]);
     expect(foldStatesFromZero(emulatorStates)).toContain(sensor(150, 180));
   });
 
