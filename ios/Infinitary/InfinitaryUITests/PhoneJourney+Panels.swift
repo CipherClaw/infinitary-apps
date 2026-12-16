@@ -298,7 +298,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.webViews.staticTexts["Put up 1 times"].exists, "The same card, not put up again: \(app.debugDescription)")
         picture("panel-card-hears-push")
         // INF-14160: on an iPhone the note's first keyboard opens on its side, where iOS can show its typing guide on a
-        // simulator's first keyboard; the guide resizes the keyboard, and its notices then leave out WebKit's form bar.
+        // simulator's keyboard; the guide's Continue grows the keys and lifts WebKit's form bar with no keyboard notice.
         if phoneTurnedLayout(app) == .onItsSide {
             turnForProbe(.landscapeLeft)
             scrollPanelCardField(card: "panel-card-phone-tally-note")
