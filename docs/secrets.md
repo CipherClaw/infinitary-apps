@@ -860,7 +860,7 @@ Otherwise, with three or more secrets or an older computer's title, the foot nam
 The system's confirmation names the same secrets and the task (`task`), or the recipient when no task is named.
 On Android the confirmation names a recipient that is a program's path by its file name, since on a phone 320 dp wide a long sentence leaves the system's confirmation without its PIN field; the card names the whole path.
 The shared approval body names each secret the same way, describes confirmation without assigning it to a particular device, except that a computer that cannot confirm names the enrolled devices that can, and labels temporary read access as available only on the computer.
-Like every card's choices, these take a press only once the card's body is revealed at its drawn height (`docs/ios.md`, INF-1574).
+Like every card's choices, these take a press only once the card's body is revealed at its drawn height, on the iPhone (`docs/ios.md`, INF-1574) and on Android (`docs/android.md`, "Home").
 The simulator has no Secure Enclave, so there the key is a software key behind the simulator's own Face ID.
 
 A Mac that views the first mate's computer approves the same way (`MacApprover`, `src/main/view/macApprover.ts`), set up once on the home like a phone, or from a computer that controls it while the home cannot confirm the person ("Setting up from a computer that controls it").

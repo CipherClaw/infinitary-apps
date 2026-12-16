@@ -1101,10 +1101,14 @@ internal fun CardPage(
     }
 
     val use = if (card.isPast) null else secrets?.use(card.id, reading?.get("answers").list)
+    // Until the body draws it stands as its 48 dp placeholder, so the foot below it moves down as it draws, and its first
+    // reading, which a choice sends and `prepareChoice` reads the required questions from, may not have come; the frame
+    // reads its form before it reports drawn. A throw resists and the foot takes no press until then, as the iPhone's
+    // choices wait for the reveal (docs/android.md, "Home").
+    val revealed = !CardBody.supported || drewBody != null || stopped
     // The shown card tells Swipe to decide's deck how it stands and how its presses go, read when a throw asks.
     if (deck != null && shown) {
         val canChange = inReach && refusal == null
-        val revealed = !CardBody.supported || drewBody != null || stopped
         SideEffect {
             deck.cardId = card.id
             deck.state = {
@@ -1159,12 +1163,12 @@ internal fun CardPage(
     @Composable
     fun Choices(back: Boolean) {
         if (use != null && secrets != null) {
-            ApprovalFoot(card, use, secrets, computer, enabled, ::decide)
+            ApprovalFoot(card, use, secrets, computer, enabled && revealed, ::decide)
         } else {
             // The line names what goes with a button, so it shows only over a foot that has one.
             if (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null) CarriedLine(carry)
             CardChoices(
-                card, reading, enabled = enabled && !carry.holds,
+                card, reading, enabled = enabled && revealed && !carry.holds,
                 onChoose = { if (replyTyping) keyboardDown() else choose(it) }, onNoteDone = { if (replyTyping) keyboardDown() else noteDone() },
                 quiet = replyTyping,
                 waiting = if (bring != null && ticks.isEmpty()) card.actions.filter(PhoneSecretBring::isBring).mapNotNull { it["id"].text }.toSet() else emptySet(),
