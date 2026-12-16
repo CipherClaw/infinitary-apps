@@ -177,7 +177,6 @@ class LanguagesJourney : TalkJourney() {
         }
         picture("language-pseudo-appearance")
         // The row by keys: Tab moves from Theme towards Language, and Enter on it opens the system's page.
-        fun languageFocused() = runCatching { device.findObject(By.res("settings-language"))?.isFocused == true }.getOrDefault(false)
         fun focused(): List<String> {
             val found = mutableListOf<String>()
             eachNode { node ->
@@ -186,6 +185,9 @@ class LanguagesJourney : TalkJourney() {
             }
             return found
         }
+        // Focus is read from every node, not only those on the screen: the sheet scrolls a focused row in over a few frames,
+        // and a visible-only lookup missed Language while it was still scrolling in on a busy 320x640 emulator.
+        fun languageFocused() = focused().any { it.startsWith("settings-language ") }
         fact("The keyboard reaches Language and opens the system's language page") {
             requireVisible(By.res("settings-language"))
             // Each theme tile is a stop of its own before Text size and Language.
