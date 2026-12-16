@@ -257,10 +257,13 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             && !messageContext.keyboardUp && !composerSeparate
     }
     private var composerSeparate: Bool { composerUnderPanel && !panelsFolded }
-    /// INF-13746: on an iPhone on its side the keyboard and WebKit's form bar above it leave about 23 points under the bar;
-    /// keeping 8 of them under the card left a text box in its body 15 points, less than the line its words type on, which
-    /// was cut at the card's foot. A card's reply has no form bar, has about 83 points there and keeps the 8.
-    private var cardReachesKeyboard: Bool { messageContext.bodyTyping && phoneOnItsSide(verticalSize) }
+    /// INF-13746, INF-6926: on an iPhone on its side the keyboard and WebKit's form bar above it leave about 23 points
+    /// under the bar; keeping 8 of them under the card left a text box in its body, or in a panel's own card, less room
+    /// than the line its words type on, which was cut at the card's foot. A card's reply has no form bar, has about 83
+    /// points there and keeps the 8.
+    private var cardReachesKeyboard: Bool {
+        (messageContext.bodyTyping || messageContext.panelCardTyping) && phoneOnItsSide(verticalSize)
+    }
     /// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the
     /// message box stands at the top of Home's column, upright or beside the sidebar. A window with a fold, a Duo's, keeps
     /// today's placement.
@@ -585,7 +588,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     // INF-2568 and INF-3468, the captain: "hide pager and everything below the card (the main chat
                     // input etc) to make more space". While a text box in a card holds the keyboard, the message box,
                     // the last turn and its notes step aside, kept in place so the draft stays, and the card keeps
-                    // the message box's 8 points above the keyboard, except where a body's box reaches it.
+                    // the message box's 8 points above the keyboard, except where a body's box or a panel's card reaches it.
                     .frame(height: messageContext.composerAside ? 0 : nil, alignment: .top)
                     .opacity(messageContext.composerAside ? 0 : 1).allowsHitTesting(!messageContext.composerAside)
                     .accessibilityHidden(messageContext.composerAside)
