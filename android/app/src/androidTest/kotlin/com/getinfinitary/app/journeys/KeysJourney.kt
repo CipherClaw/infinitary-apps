@@ -8,7 +8,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Direction
 import com.getinfinitary.kit.PhoneMessages
+import java.util.regex.Pattern
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -102,13 +104,31 @@ class KeysJourney : CardLayoutJourney() {
         if (!waitForGone(By.res("settings-computer"))) fail("Escape closes Settings\n${dump()}")
 
         // Android's own shortcut list, as Meta+/ opens it, names the commands in the catalog's words.
+        // The list is the system's own window, which stays over the next part's app unless Back closes it.
         instrumentation.runOnMainSync { resumed()?.requestShowKeyboardShortcuts() }
-        for (words in listOf(PhoneMessages.`commandCardsMinimize`(), PhoneMessages.`uiCardStackShowNew`(), PhoneMessages.`phoneAppHideKeyboard`(), PhoneMessages.`shellProjectShowAll`())) {
-            requireVisible(By.text(words), "the shortcut list's row $words")
+        try {
+            requireVisible(shortcut(PhoneMessages.`shellProjectShowAll`()), "the shortcut list's row ${PhoneMessages.`shellProjectShowAll`()}")
+            picture("keys-shortcut-list")
+            for (words in listOf(PhoneMessages.`commandCardsMinimize`(), PhoneMessages.`uiCardStackShowNew`(), PhoneMessages.`phoneAppHideKeyboard`())) {
+                shortcutRow(words)
+            }
+        } finally {
+            back()
         }
-        picture("keys-shortcut-list")
-        back()
     }
+
+    /** Scrolls the system's shortcut list down until a row names `words`, which a row past the window's foot needs. */
+    private fun shortcutRow(words: String) {
+        repeat(SCROLLS) {
+            if (device.hasObject(shortcut(words))) return
+            device.findObjects(By.scrollable(true)).maxByOrNull { it.visibleBounds.height() }?.scroll(Direction.DOWN, 0.8f)
+            device.waitForIdle()
+        }
+        requireVisible(shortcut(words), "the shortcut list's row $words")
+    }
+
+    /** A row of the system's shortcut list, which speaks its command's words and then its keys, as "Home, Press key Ctrl plus 1". */
+    private fun shortcut(words: String) = By.desc(Pattern.compile(Pattern.quote(words) + ", .*"))
 
     private fun find(tag: String) = runCatching { device.findObject(By.res(tag))?.visibleBounds }.getOrNull()
 
@@ -146,6 +166,7 @@ class KeysJourney : CardLayoutJourney() {
 
     private companion object {
         const val SETTLE_MS = 20_000L
+        const val SCROLLS = 10
         const val CTRL = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON
         const val SHIFT = KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON
         const val ALT = KeyEvent.META_ALT_ON or KeyEvent.META_ALT_LEFT_ON
