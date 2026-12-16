@@ -1,4 +1,12 @@
-import { copyFileSync, cpSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  lstatSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from "node:fs";
 import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { git } from "../workspace/git";
@@ -333,15 +341,19 @@ export function bringTaskFolders(
     bringEntry(join(from, folder), join(to, folder), join(aside, folder), journal);
 }
 
+// Read with lstat, never stat: a staged skill is a link (a junction on
+// Windows) into a working copy or a person's own skill folder, and a walk
+// through it would rename that folder's files into the first mate's task folder.
+// A link moves as a link, and only two real folders are walked.
 function bringEntry(from: string, to: string, aside: string, journal: HandOverJournal): void {
-  if (!existsSync(from)) return;
-  if (!existsSync(to)) {
+  const fromEntry = lstatSync(from, { throwIfNoEntry: false });
+  if (!fromEntry) return;
+  const toEntry = lstatSync(to, { throwIfNoEntry: false });
+  if (!toEntry) {
     journal.rename(from, to);
     return;
   }
-  const fromFolder = statSync(from).isDirectory();
-  const toFolder = statSync(to).isDirectory();
-  if (fromFolder && toFolder) {
+  if (fromEntry.isDirectory() && toEntry.isDirectory()) {
     for (const name of readdirSync(from))
       bringEntry(join(from, name), join(to, name), join(aside, name), journal);
     return;
