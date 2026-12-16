@@ -34,6 +34,8 @@ import {
   isSignInForgeFailure,
   type MergeAnswer,
   type TeamQueueLeftovers,
+  type WhichChange,
+  whichOf,
 } from "../../forge";
 import { waysUnderRules } from "../../mergeWays";
 import { GitHubAttachments, githubStoryDestination } from "./attachments";
@@ -525,17 +527,24 @@ export class GitHubForge implements Forge {
       throw changeWriteError(answer.status, "replacing the description", answer.body);
   }
 
-  async changeFor(branch: string): Promise<ForgeChange | null> {
+  async changeFor(branch: string, which?: WhichChange): Promise<ForgeChange | null> {
     const head = encodeURIComponent(
       `${this.location.source?.fullName.split("/")[0] ?? this.owner()}:${branch}`,
     );
+    const onto = which && "base" in which ? `&base=${encodeURIComponent(which.base)}` : "";
+    // A known number is looked for among all of the branch's open ones, one for each base.
+    const length = which && "number" in which ? 100 : 1;
     const pulls = (await this.request(
       "GET",
-      `${this.repoPath()}/pulls?head=${head}&state=open&per_page=1`,
+      `${this.repoPath()}/pulls?head=${head}${onto}&state=open&per_page=${length}`,
     )) as PullJson[];
-    const pull = this.location.source
-      ? pulls.find((item) => item.head.repo?.full_name === this.location.source?.fullName)
-      : pulls[0];
+    const pull = whichOf(
+      this.location.source
+        ? pulls.filter((item) => item.head.repo?.full_name === this.location.source?.fullName)
+        : pulls,
+      which,
+      (item) => ({ number: item.number, base: item.base?.ref }),
+    );
     return pull ? changeOf(pull, branch) : null;
   }
 

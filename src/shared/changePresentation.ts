@@ -399,6 +399,12 @@ export type PresentationPublication = {
   /** A deliberate opening retry was requested after a read found no open PR. */
   retryOpening?: true;
   number?: number;
+  /**
+   * The base the request was opened onto, or was on when this was written (#354): what tells an
+   * opening with no number yet from another from the same branch. A publication saved before
+   * then names none, and the host may since have moved the request.
+   */
+  base?: string;
 };
 /** A branch/local story is retained for completion, never called a published description. */
 export type PresentationCompletion = {
@@ -414,8 +420,9 @@ export type PresentationCompletion = {
 export type ChangePresentationRecord = {
   /**
    * The branch of the change this ledger is for (INF-2490): each change of a
-   * task keeps its own story. A ledger saved before then names none and is
-   * the task's own branch's.
+   * task keeps its own story, two open requests from one branch included
+   * (#354). A ledger saved before then names none and is the task's own
+   * branch's.
    */
   branch?: string;
   /** A fork may use the same branch name as another change. */

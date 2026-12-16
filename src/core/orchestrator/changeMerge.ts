@@ -34,9 +34,10 @@ import {
   isSignInForgeFailure,
   isTransientForgeFailure,
   messageWithoutPresentation,
+  whichIs,
 } from "../forge";
 import { wayToSend } from "../forge/mergeWays";
-import { currentChange } from "../storage/changeProjection";
+import { currentChange, storyNumberOf } from "../storage/changeProjection";
 import type { QueueApprovalRemoval, TaskRecord } from "../storage/taskRecords";
 import { batchPlaceAttempt, heldInLine } from "./batchPlaceAttempt";
 import type { ChangeChecks } from "./changeChecks";
@@ -1013,7 +1014,7 @@ export class ChangeMerge {
         );
       return { change };
     }
-    const read = await forge.changeFor(change.branch);
+    const read = await forge.changeFor(change.branch, whichIs(change));
     if (
       !read ||
       read.number !== change.number ||
@@ -1075,6 +1076,7 @@ export class ChangeMerge {
           change.branch,
           change.title ?? "",
           this.context.attestsAt(taskId),
+          change.number,
         );
       else
         await this.options.presentations.republishMoved(
@@ -1083,7 +1085,7 @@ export class ChangeMerge {
           forge,
           this.context.attestsAt(taskId),
         );
-      const refreshed = await forge.changeFor(change.branch);
+      const refreshed = await forge.changeFor(change.branch, whichIs(change));
       if (!refreshed || refreshed.number !== change.number || refreshed.headSha !== change.headSha)
         throw new Error("The pull request changed during the story refresh.");
       current = refreshed;
@@ -1589,7 +1591,8 @@ export class ChangeMerge {
    * is found is reported. A task that never opened a change asks the host
    * nothing at all: its record is where the host learns of one
    * (`pr_opened`), and a discard of one that has none must not fail on a
-   * host it never needed.
+   * host it never needed. A branch offered onto several bases has a story for
+   * each request still open, and each of those is closed (#354).
    */
   async close(taskId: string): Promise<PrOutcome> {
     const record = this.options.tasks.get(taskId.trim());
@@ -1603,15 +1606,24 @@ export class ChangeMerge {
     if ("said" in located) return { ok: true, text: "" };
     const { forge, branch } = located;
     try {
-      const change = await forge.changeFor(branch);
+      const change = await forge.changeFor(branch, this.context.namedRequest(record, branch));
       if (!change) return { ok: true, text: "" };
       await forge.close(change);
       const url = forge.url(change);
+      const closed = [forge.label(change)];
+      for (const story of this.options.tasks.delivery.presentationsOn(record.id, branch)) {
+        const number = storyNumberOf(story);
+        if (number === undefined || number === change.number) continue;
+        const other = await forge.changeFor(branch, { number });
+        if (other?.number !== number) continue;
+        await forge.close(other);
+        closed.push(forge.label(other));
+      }
       return {
         ok: true,
         text:
           change.number !== undefined
-            ? `Closed PR ${forge.label(change)}${forge.place ? ` on ${forge.place}` : ""}.${url ? ` ${url}` : ""}`
+            ? `Closed PR ${closed.join(", ")}${forge.place ? ` on ${forge.place}` : ""}.${url ? ` ${url}` : ""}`
             : `Deleted the pushed branch${forge.place ? ` on ${forge.place}` : ""}.`,
       };
     } catch (caught) {
