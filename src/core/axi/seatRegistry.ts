@@ -9,7 +9,7 @@ import {
 
 /**
  * The first mate's commands (docs/axi-commands.md, "The first mate's
- * commands"): its typed tools as verbs of five commands, which its one
+ * commands"): its typed tools as verbs of six commands, which its one
  * command tool runs (`seatCommands.ts`). A tool a crewmate holds too keeps
  * the crew's command and verb, so one name means one thing in both seats;
  * the rest join the command whose noun they act on. `read_more` stays a
@@ -18,6 +18,7 @@ import {
 
 export const CREW_AXI_COMMAND = "infinitary-crew-axi";
 export const APP_AXI_COMMAND = "infinitary-app-axi";
+export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
 
 /**
  * A command and the tool each of its verbs runs. A verb has no words of its
@@ -75,6 +76,11 @@ export const SEAT_COMMANDS = [
     "use-integration": "use_integration",
     "ask-secret": "ask_secret",
     correction: "correction_case",
+  }),
+  // Reads of a project's folder, which only a first mate on commands holds (`projectReadTools.ts`).
+  seatCommand(PROJECT_AXI_COMMAND, {
+    read: "read_project_file",
+    search: "search_project",
   }),
 ] as const;
 

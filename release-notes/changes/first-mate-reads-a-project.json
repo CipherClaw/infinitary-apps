@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-reads-a-project",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Your first mate answers a question about a few named files itself",
+      "body": "In alpha builds, when you ask about files you name, or something a few reads of your project settle, your first mate reads them and answers on its card, without starting a crewmate. It only reads, and only inside that project's folder. Anything larger, anything that changes a file and anything that needs a program run still goes to a crewmate.",
+      "noPicture": "No screen changes: the answer comes on the first mate's own card, sooner and without a crewmate's task.",
+      "noDocsSite": "The docs site describes release builds, where the first mate still hands every read of your project to a crewmate; its page changes when the first mate's commands reach release builds.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

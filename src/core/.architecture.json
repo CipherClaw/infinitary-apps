@@ -1176,7 +1176,7 @@
     {
       "from": "pi",
       "to": "workspace",
-      "why": "reads a change's files from a version"
+      "why": "reads a change's files from a version, and a project's folder for the first mate"
     },
     {
       "from": "placed",

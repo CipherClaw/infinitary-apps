@@ -293,8 +293,8 @@ export class FirstmateAgent {
     this.sourceRead = new SourceFactsRead(options.selfSourceFactsAsync, options.selfSourceStamp);
     this.seat = new FirstmateSeat(options, {
       running: () => this.running,
-      tools: (answerWhole, writingModel) =>
-        buildFirstmateTools(this.toolHost(), answerWhole, writingModel),
+      tools: (answerWhole, writingModel, commands) =>
+        buildFirstmateTools(this.toolHost(), answerWhole, writingModel, commands),
       sequences: () => this.inWords(() => this.context.servedSequences()),
       contextChanged: () => this.context.delivery.reset(),
       onSessionEvent: (event) => this.inWords(() => this.events.onSessionEvent(event)),
