@@ -131,5 +131,5 @@ it(`releases the microphone with the call and sends only what an open one hears,
   }
   // Counted, so a change that stops most orders from being tried fails here.
   expect(orders).toBeGreaterThan(4_000);
-  // Every order takes 1 to 3 seconds alone and over 8 on a busy machine, past the default 5.
+  // Trying every order takes 1 to 3 seconds alone and over 8 on a busy machine, past the default 5.
 }, 60_000);

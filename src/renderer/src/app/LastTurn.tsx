@@ -32,6 +32,7 @@ import {
 import { conversationFocus, useProjectFocus } from "./projectFocus";
 import { LAST_TURN_GAP, lastTurnLane } from "./promptGeometry";
 import { type ConversationEntry, conversationShown, stackOf } from "./stack";
+import { useCardMaximized } from "./stage/cardMaximized";
 import { conversationOnScreen } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { type ShownRound, shownStrip, stripRoundHeight } from "./strip";
@@ -589,10 +590,6 @@ function windowAwake(): boolean {
   return document.visibilityState === "visible" && document.hasFocus();
 }
 
-function messageCovered(): boolean {
-  return document.documentElement.hasAttribute("data-card-maximized");
-}
-
 /**
  * Whether the stage is up: a card or another stack entry, or the
  * conversation, a view of the stage of its own. Then only the newest round shows.
@@ -707,7 +704,7 @@ export function LastTurn() {
   const [selecting, setSelecting] = useState(false);
   const [focused, setFocused] = useState(false);
   const [awake, setAwake] = useState(windowAwake);
-  const [covered, setCovered] = useState(messageCovered);
+  const covered = useCardMaximized();
   const shownRef = useRef<{ rounds: Shown[]; newest: string | undefined } | null>(null);
   /** Where each round stood after the last render, and the render before it. */
   const tops = useRef(new Map<string, number>());
@@ -764,9 +761,7 @@ export function LastTurn() {
 
   useEffect(() => {
     const refreshAwake = () => setAwake(windowAwake());
-    const refreshCovered = () => setCovered(messageCovered());
     refreshAwake();
-    refreshCovered();
     const onSelection = () => {
       const root = rootRef.current;
       const sel = document.getSelection();
@@ -777,17 +772,11 @@ export function LastTurn() {
     window.addEventListener("focus", refreshAwake);
     window.addEventListener("blur", refreshAwake);
     document.addEventListener("selectionchange", onSelection);
-    const observer = new MutationObserver(refreshCovered);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-card-maximized"],
-    });
     return () => {
       document.removeEventListener("visibilitychange", refreshAwake);
       window.removeEventListener("focus", refreshAwake);
       window.removeEventListener("blur", refreshAwake);
       document.removeEventListener("selectionchange", onSelection);
-      observer.disconnect();
     };
   }, []);
 
