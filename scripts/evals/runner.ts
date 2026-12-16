@@ -941,6 +941,15 @@ export async function runEvaluation(
           // The approved plan already fits the ceilings: reserve this case's whole allowance
           // (including the growing output/tool context) BEFORE a provider can start.
           const maxTurns = intended.calls;
+          // A first mate reads a verb's help before that verb's first call, so the command form
+          // costs it a request only where that request read help and nothing else. Its allowance
+          // carries each such request, up to the first-use reads its sheet reserved, and no other:
+          // a refused call then costs it the request it costs a tools seat, which a flat addition
+          // would have absorbed.
+          const firstUse = test.role === "firstmate" ? (intended.firstUseReads ?? 0) : 0;
+          const helpOnly = new Map<number, boolean>();
+          const allowed = () =>
+            maxTurns - firstUse + Math.min(firstUse, [...helpOnly.values()].filter(Boolean).length);
           const reserve = intended.inputTokens;
           requestResultBytes = limits.toolResultBytes + (intended.helpBytes ?? 0);
           resultBytesLeft = requestResultBytes;
@@ -1068,6 +1077,10 @@ export async function runEvaluation(
                         result: result === "failed" ? "failed" : (reachedResults[i] ?? "failed"),
                         request: requestCount,
                       });
+                  helpOnly.set(
+                    requestCount,
+                    shell?.kind === "help" && helpOnly.get(requestCount) !== false,
+                  );
                   results.push({
                     name: called.name,
                     text: hostText ?? text,
@@ -1125,7 +1138,7 @@ export async function runEvaluation(
               if (event.type === "turn_end") turnUsages.push(turnUsage(event.usage));
               if (event.type === "request_started") {
                 requestsBegun++;
-                if (callsUsed >= ceilings.calls || requestCount >= maxTurns) {
+                if (callsUsed >= ceilings.calls || requestCount >= allowed()) {
                   // Pi's own cap aborts after its last allowed turn ends, so its next request can
                   // still begin: past the case's allowance, that is the case's call limit.
                   if (callsUsed >= ceilings.calls) {

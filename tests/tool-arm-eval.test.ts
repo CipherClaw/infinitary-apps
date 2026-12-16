@@ -761,6 +761,55 @@ describe("a help read in the commands arm", () => {
   });
 });
 
+describe("a first mate's help reads in a case", () => {
+  const closing: (() => Promise<void>)[] = [];
+  afterEach(async () => {
+    for (const close of closing.splice(0)) await close();
+  });
+
+  /** The approval evaluation's first mate case in the commands arm, every request sending `command`. */
+  async function requestsWhenEachSends(command: string) {
+    const api = await scriptedEndpoint(() => ({ name: "app_command", args: { command } }));
+    closing.push(api.close);
+    const opts = { ...options(scratchDir("eval-arm-reads-")), arm: "commands" as const };
+    disposablePiAccounts(opts, api.port);
+    const paths = appPathsFor(opts.userData as string);
+    const vault = readOnlyVault(
+      AccountVault.create(paths, { pi: new PiAccountBackend({ modelsPath: paths.modelsPath }) }),
+    );
+    const deps = {
+      module: { ...approvalEvaluation, cases: [firstmateCase] },
+      scratch: () => scratchDir("eval-arm-reads-case-"),
+      factory: async (role: AccountModel, dir: string) => ({
+        factory: createPiSessionFactory({ agentDir: join(dir, "pi-agent") }),
+        binding: {
+          backend: "pi",
+          accountId: role.accountId,
+          runtime: await vault.runtimeFor(role.accountId),
+        } as SessionBinding,
+      }),
+    };
+    const dry = await runEvaluation(opts, deps);
+    await runEvaluation({ ...opts, live: true, approvedHash: dry.sheetHash }, deps);
+    const row = dry.sheet.cases[0]!;
+    const record = JSON.parse(readFileSync(join(opts.out, `${firstmateCase.id}.json`), "utf8"));
+    const reads = row.firstUseReads ?? 0;
+    return { requests: record.requests as number, reads, asWithTools: row.calls - reads };
+  }
+
+  // Intent: the pass rule the captain was asked to choose for this comparison - both modes get the
+  // same call allowance, and reading a command's help costs none. A commands case had one more
+  // request per command whatever it spent them on, so a refused call it tried again cost it
+  // nothing and cost its tools twin the case.
+  it("adds a request for each one that read only help, and none for one that made a call", async () => {
+    const reading = await requestsWhenEachSends("infinitary-crew-axi status --help --full");
+    const calling = await requestsWhenEachSends("infinitary-crew-axi status");
+    expect(reading.reads).toBeGreaterThan(0);
+    expect(reading.requests).toBe(reading.asWithTools + reading.reads);
+    expect(calling.requests).toBe(calling.asWithTools);
+  });
+});
+
 describe("a line of several task commands in a case", () => {
   let closeProvider: (() => Promise<void>) | undefined;
   afterEach(async () => {
