@@ -74,11 +74,11 @@ export async function windowComputer(
   const byId = macs.find((device) => device.id === computer);
   const byName = macs.filter((device) => deviceNamed(device, wanted));
   if (!byId && byName.length > 1)
-    throw new Error(`More than one Mac is named ${computer}; name it by its id.`);
+    throw new Error(`More than one computer is named ${computer}; name it by its id.`);
   const found = byId ?? byName[0];
   if (!found)
     throw new Error(
-      `No Mac that controls this one is named ${computer}. Leave computer out for this computer${macs.length ? `, or name one of ${macs.map((device) => device.name).join(", ")}` : ""}.`,
+      `No computer that controls this one is named ${computer}. Leave computer out for this computer${macs.length ? `, or name one of ${macs.map((device) => device.name).join(", ")}` : ""}.`,
     );
   return { deviceId: found.id, name: found.name };
 }
