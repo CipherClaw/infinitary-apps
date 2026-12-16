@@ -94,6 +94,8 @@ const SECRET_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
   [KEY_FORMATS.privateKey, "[redacted key]"],
   [KEY_FORMATS.awsKeyId, "[redacted api key]"],
   [KEY_FORMATS.slack, "[redacted token]"],
+  [KEY_FORMATS.googleClientSecret, "[redacted api key]"],
+  [KEY_FORMATS.googleApiKey, "[redacted api key]"],
 ];
 
 /**
