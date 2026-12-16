@@ -55,6 +55,7 @@ import {
 } from "./changeMerge";
 import { MERGE_CHECKS_HOLD_REASON, standingAuthorization } from "./mergeAuthorization";
 import { approvalOwner } from "./mergeIssuerWords";
+import { mergedPastRulesLine } from "./settleWords";
 import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
 /**
@@ -617,9 +618,11 @@ export class MergeReviews {
     }
     // Marked before the send: whatever happens next, it is never sent twice.
     this.markSkipSent(taskId, review.id, {});
+    const merged = mergedPastRulesLine(label, place, Boolean(review.skips?.rules.length));
     const confirmed = (sha?: string): PrOutcome => ({
       ok: true,
-      text: `Merged ${label} on ${place}, skipping the branch rules.`,
+      text: `${merged.line}.`,
+      ...merged,
       receipt: this.storeReviewReceipt(taskId, review.id, review.headSha, sha, "captain"),
     });
     const unknown = async (why: string): Promise<PrOutcome> => {

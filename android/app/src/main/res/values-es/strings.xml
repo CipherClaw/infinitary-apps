@@ -3161,7 +3161,9 @@
     <string name="mergedChangeOnHost">Se fusionó %1$s en el sitio que aloja el proyecto</string>
     <string name="mergedChangeSkippedReview">Se fusionó %1$s en %2$s. %2$s permitió a tu sesión omitir la revisión que se pidió a %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">Se fusionó %1$s en %2$s. %2$s permitió a tu sesión omitir la revisión que exige</string>
+    <string name="mergedChangeSkippingRules">Se fusionó %1$s en %2$s, omitiendo las reglas de rama</string>
     <string name="mergedChangeWhereItLives">Se fusionó %1$s donde se aloja el proyecto</string>
+    <string name="mergedChangeWithFailedChecks">Se fusionó %1$s en %2$s con comprobaciones fallidas</string>
     <string name="mergedFiledNoShownStep">La tarjeta de fusión en la que hiciste clic indicaba pasos para después de fusionar, y la fusión no registró ninguno: %1$s. Se avisó a tu primer oficial.</string>
     <string name="mergedInCommit">Se fusionó en la confirmación %1$s</string>
     <string name="mergedInPull">Se fusionó en la solicitud de incorporación de cambios %1$s</string>

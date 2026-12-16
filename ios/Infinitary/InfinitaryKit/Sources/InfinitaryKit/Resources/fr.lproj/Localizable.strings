@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "%1$@ fusionnée chez l’hébergeur du projet";
 "mergedChangeSkippedReview" = "%1$@ fusionnée sur %2$@. %2$@ a laissé votre connexion passer outre la revue demandée à %3$@";
 "mergedChangeSkippedReviewUnnamed" = "%1$@ fusionnée sur %2$@. %2$@ a laissé votre connexion passer outre la revue qu'il exige";
+"mergedChangeSkippingRules" = "%1$@ fusionnée sur %2$@, en ignorant les règles de branche";
 "mergedChangeWhereItLives" = "%1$@ fusionnée là où le projet est hébergé";
+"mergedChangeWithFailedChecks" = "%1$@ fusionnée sur %2$@ avec des vérifications en échec";
 "mergedFiledNoShownStep" = "La carte de fusion sur laquelle vous avez cliqué listait des étapes pour après la fusion, et la fusion n’en a enregistré aucune : %1$@. Votre second a été prévenu.";
 "mergedInCommit" = "Fusionnée dans le commit %1$@";
 "mergedInPull" = "Fusionnée dans la demande de tirage %1$@";

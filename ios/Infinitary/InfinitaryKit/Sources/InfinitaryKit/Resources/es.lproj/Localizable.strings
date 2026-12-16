@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "Se fusionó %1$@ en el sitio que aloja el proyecto";
 "mergedChangeSkippedReview" = "Se fusionó %1$@ en %2$@. %2$@ permitió a tu sesión omitir la revisión que se pidió a %3$@";
 "mergedChangeSkippedReviewUnnamed" = "Se fusionó %1$@ en %2$@. %2$@ permitió a tu sesión omitir la revisión que exige";
+"mergedChangeSkippingRules" = "Se fusionó %1$@ en %2$@, omitiendo las reglas de rama";
 "mergedChangeWhereItLives" = "Se fusionó %1$@ donde se aloja el proyecto";
+"mergedChangeWithFailedChecks" = "Se fusionó %1$@ en %2$@ con comprobaciones fallidas";
 "mergedFiledNoShownStep" = "La tarjeta de fusión en la que hiciste clic indicaba pasos para después de fusionar, y la fusión no registró ninguno: %1$@. Se avisó a tu primer oficial.";
 "mergedInCommit" = "Se fusionó en la confirmación %1$@";
 "mergedInPull" = "Se fusionó en la solicitud de incorporación de cambios %1$@";

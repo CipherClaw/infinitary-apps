@@ -3267,7 +3267,9 @@
     <string name="mergedChangeOnHost">Слит %1$s на хостинге проекта</string>
     <string name="mergedChangeSkippedReview">Слит %1$s на %2$s. %2$s позволил вашему входу обойти ревью, запрошенное у ревьюера %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">Слит %1$s на %2$s. %2$s позволил вашему входу обойти обязательное ревью</string>
+    <string name="mergedChangeSkippingRules">Слит %1$s на %2$s в обход правил веток</string>
     <string name="mergedChangeWhereItLives">Слит %1$s там, где размещён проект</string>
+    <string name="mergedChangeWithFailedChecks">Слит %1$s на %2$s с непройденными проверками</string>
     <string name="mergedFiledNoShownStep">На карточке слияния, которую вы нажали, были шаги на после слияния, но слияние не отложило в бэклог ни одного из них: %1$s. Вашему старпому сообщено.</string>
     <string name="mergedInCommit">Слито в коммите %1$s</string>
     <string name="mergedInPull">Слито в пул-реквесте %1$s</string>

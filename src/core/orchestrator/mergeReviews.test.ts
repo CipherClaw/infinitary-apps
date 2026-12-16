@@ -1,6 +1,8 @@
 import type { ChangePresentationDraft } from "@shared/changePresentation";
 import { DEFAULT_CONTRIBUTOR_DISCLOSURE } from "@shared/contributorDisclosure";
 import { fixedHoldWords } from "@shared/holds";
+import { inLanguage } from "@shared/i18n/current";
+import { wordSaid } from "@shared/i18n/said";
 import { type MergeReview, mergeRuleWords } from "@shared/mergeReview";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { describe, expect, it, vi } from "vitest";
@@ -938,6 +940,8 @@ describe("the captain's click on a merge past the rules: sent once, never again"
     expect(await service.reviews.mergeReview(task.id, review.id)).toEqual({
       ok: true,
       text: "Merged #23 on GitHub, skipping the branch rules.",
+      line: "Merged #23 on GitHub, skipping the branch rules",
+      lineSaid: { m: "mergedChangeSkippingRules", a: { change: "#23", place: "GitHub" } },
       receipt: { head: HEAD, sha: MERGED },
     });
     expect(putInSkippingRules).toHaveBeenCalledTimes(1);
@@ -953,6 +957,37 @@ describe("the captain's click on a merge past the rules: sent once, never again"
     });
     expect(await service.reviews.reviewGate(task.id, review.id)).toBe(
       `Card refused: that merge was already sent once and is never sent again. Prepare a new review to ask again. ${fixedHoldWords("sent-once")}`,
+    );
+    expect(putInSkippingRules).toHaveBeenCalledTimes(1);
+  });
+
+  // Intent: the captain chose that the line after the merge say what it
+  // went past (INF-4883 review, f1): a review that skipped no rule merged
+  // past its failed checks alone, so its line says that, worded in the
+  // reader's language where Activity shows it.
+  it("says a merge that skipped no rule went in with failed checks, in the reader's language", async () => {
+    const { service, task, host, forge, skipInput, reviews, putInSkippingRules } = await onGitHub();
+    host.pull = openPull({ readiness: "clean" });
+    host.rules = [
+      { id: 9, name: "main", bypass: "exempt", rules: ["pull_request", "required_status_checks"] },
+    ];
+    forge.names = ["critical-path"];
+    forge.states = ["failure"];
+    await service.checkTool.checkForCrew(task.id, skipInput());
+    const review = reviews().find((item) => item.skips);
+    if (!review) throw new Error("no review stored");
+    host.send = { status: "merged", sha: MERGED };
+    const merged = await service.reviews.mergeReview(task.id, review.id);
+    expect(merged).toMatchObject({
+      ok: true,
+      text: "Merged #23 on GitHub with failed checks.",
+      line: "Merged #23 on GitHub with failed checks",
+      receipt: { head: HEAD, sha: MERGED },
+    });
+    const lineSaid = merged.lineSaid;
+    if (!lineSaid) throw new Error("the merge saved no line");
+    expect(inLanguage("de", () => wordSaid(lineSaid))).toBe(
+      "#23 auf GitHub mit fehlgeschlagenen Überprüfungen zusammengeführt",
     );
     expect(putInSkippingRules).toHaveBeenCalledTimes(1);
   });
@@ -1011,6 +1046,8 @@ describe("the captain's click on a merge past the rules: sent once, never again"
     expect(await service.reviews.mergeReview(task.id, review.id)).toEqual({
       ok: true,
       text: "Merged #23 on GitHub, skipping the branch rules.",
+      line: "Merged #23 on GitHub, skipping the branch rules",
+      lineSaid: { m: "mergedChangeSkippingRules", a: { change: "#23", place: "GitHub" } },
       receipt: { head: HEAD, sha: MERGED },
     });
     expect(reviews().find((item) => item.id === review.id)?.receipt?.head).toBe(HEAD);

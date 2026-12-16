@@ -999,7 +999,14 @@ export class SettleService {
           actor === undefined ? undefined : closeActor(actor),
         );
         this.host.tasks.delivery.activateFirstmateSteps(taskId);
-        this.host.tasks.note(taskId, result.text, { news: true, feed: true, actor: "host" });
+        // A merge's own line is a fact, worded where Activity shows it, as a
+        // close's is (docs/i18n.md, "Saved facts"); the note keeps the whole text.
+        this.host.tasks.note(taskId, result.text, {
+          news: true,
+          feed: true,
+          actor: "host",
+          ...(result.lineSaid ? { data: { feedLine: true, said: result.lineSaid } } : {}),
+        });
       },
       () => {},
     );

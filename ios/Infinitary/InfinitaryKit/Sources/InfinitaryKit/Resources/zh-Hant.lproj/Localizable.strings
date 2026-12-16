@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "已在專案的主機上合併 %1$@";
 "mergedChangeSkippedReview" = "已在 %2$@ 合併 %1$@。%2$@ 允許你的登入帳號略過向 %3$@ 請求的審查";
 "mergedChangeSkippedReviewUnnamed" = "已在 %2$@ 合併 %1$@。%2$@ 允許你的登入帳號略過它要求的審查";
+"mergedChangeSkippingRules" = "已在 %2$@ 略過分支規則合併 %1$@";
 "mergedChangeWhereItLives" = "已在專案所在處合併 %1$@";
+"mergedChangeWithFailedChecks" = "已在 %2$@ 合併 %1$@，有檢查未通過";
 "mergedFiledNoShownStep" = "你點擊的合併卡片列出了合併後的步驟，但合併沒有登記其中任何一項：%1$@。已告知你的大副。";
 "mergedInCommit" = "已透過提交 %1$@ 合併";
 "mergedInPull" = "已透過 pull request %1$@ 合併";

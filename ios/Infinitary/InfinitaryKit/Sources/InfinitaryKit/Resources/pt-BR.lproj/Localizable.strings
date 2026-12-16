@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "%1$@ mesclada no host do projeto";
 "mergedChangeSkippedReview" = "%1$@ mesclada no %2$@. O %2$@ deixou sua conta conectada pular a revisão pedida a %3$@";
 "mergedChangeSkippedReviewUnnamed" = "%1$@ mesclada no %2$@. O %2$@ deixou sua conta conectada pular a revisão que exige";
+"mergedChangeSkippingRules" = "%1$@ mesclada no %2$@, ignorando as regras de branch";
 "mergedChangeWhereItLives" = "%1$@ mesclada onde o projeto fica";
+"mergedChangeWithFailedChecks" = "%1$@ mesclada no %2$@ com verificações que falharam";
 "mergedFiledNoShownStep" = "O cartão de mesclagem em que você clicou listava passos para depois da mesclagem, e a mesclagem não registrou nenhum deles: %1$@. Seu imediato foi avisado.";
 "mergedInCommit" = "Mesclada no commit %1$@";
 "mergedInPull" = "Mesclada na solicitação de pull %1$@";

@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "프로젝트 호스트에서 %1$@ 병합됨";
 "mergedChangeSkippedReview" = "%2$@에서 %1$@ 병합됨. %2$@이(가) 내 로그인에 %3$@에게 요청한 리뷰를 건너뛰도록 허용했습니다";
 "mergedChangeSkippedReviewUnnamed" = "%2$@에서 %1$@ 병합됨. %2$@이(가) 내 로그인에 필수 리뷰를 건너뛰도록 허용했습니다";
+"mergedChangeSkippingRules" = "%2$@에서 분기 규칙을 건너뛰고 %1$@ 병합됨";
 "mergedChangeWhereItLives" = "프로젝트가 있는 곳에서 %1$@ 병합됨";
+"mergedChangeWithFailedChecks" = "%2$@에서 실패한 검사가 있는 채로 %1$@ 병합됨";
 "mergedFiledNoShownStep" = "클릭한 병합 카드에 병합 후 단계가 있었지만 병합에서 하나도 등록되지 않았어요: %1$@. 일등항해사에게 알렸어요.";
 "mergedInCommit" = "커밋 %1$@에서 병합됨";
 "mergedInPull" = "끌어오기 요청 %1$@에서 병합됨";

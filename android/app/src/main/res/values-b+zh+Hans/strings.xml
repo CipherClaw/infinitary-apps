@@ -2949,7 +2949,9 @@
     <string name="mergedChangeOnHost">已在项目的托管平台上合并 %1$s</string>
     <string name="mergedChangeSkippedReview">已在 %2$s 上合并 %1$s。%2$s 允许你的登录账号跳过向 %3$s 请求的审查</string>
     <string name="mergedChangeSkippedReviewUnnamed">已在 %2$s 上合并 %1$s。%2$s 允许你的登录账号跳过它要求的审查</string>
+    <string name="mergedChangeSkippingRules">已在 %2$s 上跳过分支规则合并 %1$s</string>
     <string name="mergedChangeWhereItLives">已在项目托管处合并 %1$s</string>
+    <string name="mergedChangeWithFailedChecks">已在 %2$s 上合并 %1$s，有检查未通过</string>
     <string name="mergedFiledNoShownStep">你点击的合并卡片列出了合并后的步骤，但合并没有登记其中任何一项：%1$s。已告知你的大副。</string>
     <string name="mergedInCommit">已通过提交 %1$s 合并</string>
     <string name="mergedInPull">已通过拉取请求 %1$s 合并</string>

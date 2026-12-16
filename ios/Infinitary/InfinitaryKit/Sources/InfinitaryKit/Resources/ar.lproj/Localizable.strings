@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "دُمج %1$@ على مستضيف المشروع";
 "mergedChangeSkippedReview" = "دُمج %1$@ على %2$@. سمح %2$@ لتسجيل دخولك بتخطي المراجعة المطلوبة من %3$@";
 "mergedChangeSkippedReviewUnnamed" = "دُمج %1$@ على %2$@. سمح %2$@ لتسجيل دخولك بتخطي المراجعة التي يتطلبها";
+"mergedChangeSkippingRules" = "دُمج %1$@ على %2$@ مع تخطي قواعد الفروع";
 "mergedChangeWhereItLives" = "دُمج %1$@ حيث يُستضاف المشروع";
+"mergedChangeWithFailedChecks" = "دُمج %1$@ على %2$@ مع فحوصات فاشلة";
 "mergedFiledNoShownStep" = "بطاقة الدمج التي نقرتها ذكرت خطوات لما بعد الدمج، ولم يسجّل الدمج أيًا منها: %1$@. أُبلغ نائب القبطان.";
 "mergedInCommit" = "دُمج في الإيداع %1$@";
 "mergedInPull" = "دُمج في طلب السحب %1$@";

@@ -3055,7 +3055,9 @@
     <string name="mergedChangeOnHost">%1$s beim Host des Projekts zusammengeführt</string>
     <string name="mergedChangeSkippedReview">%1$s auf %2$s zusammengeführt. %2$s ließ deine Anmeldung das Review überspringen, um das %3$s gebeten wurde</string>
     <string name="mergedChangeSkippedReviewUnnamed">%1$s auf %2$s zusammengeführt. %2$s ließ deine Anmeldung das verlangte Review überspringen</string>
+    <string name="mergedChangeSkippingRules">%1$s auf %2$s zusammengeführt, Branch-Regeln übersprungen</string>
     <string name="mergedChangeWhereItLives">%1$s dort zusammengeführt, wo das Projekt liegt</string>
+    <string name="mergedChangeWithFailedChecks">%1$s auf %2$s mit fehlgeschlagenen Überprüfungen zusammengeführt</string>
     <string name="mergedFiledNoShownStep">Die Karte zum Zusammenführen, die du angeklickt hast, nannte Schritte für nach dem Zusammenführen, und das Zusammenführen hat keinen davon angelegt: %1$s. Dein erster Offizier wurde informiert.</string>
     <string name="mergedInCommit">Im Commit %1$s zusammengeführt</string>
     <string name="mergedInPull">Im Pull Request %1$s zusammengeführt</string>

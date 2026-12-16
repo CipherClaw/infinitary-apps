@@ -3161,7 +3161,9 @@
     <string name="mergedChangeOnHost">%1$s fusionnée chez l’hébergeur du projet</string>
     <string name="mergedChangeSkippedReview">%1$s fusionnée sur %2$s. %2$s a laissé votre connexion passer outre la revue demandée à %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">%1$s fusionnée sur %2$s. %2$s a laissé votre connexion passer outre la revue qu\'il exige</string>
+    <string name="mergedChangeSkippingRules">%1$s fusionnée sur %2$s, en ignorant les règles de branche</string>
     <string name="mergedChangeWhereItLives">%1$s fusionnée là où le projet est hébergé</string>
+    <string name="mergedChangeWithFailedChecks">%1$s fusionnée sur %2$s avec des vérifications en échec</string>
     <string name="mergedFiledNoShownStep">La carte de fusion sur laquelle vous avez cliqué listait des étapes pour après la fusion, et la fusion n’en a enregistré aucune : %1$s. Votre second a été prévenu.</string>
     <string name="mergedInCommit">Fusionnée dans le commit %1$s</string>
     <string name="mergedInPull">Fusionnée dans la demande de tirage %1$s</string>

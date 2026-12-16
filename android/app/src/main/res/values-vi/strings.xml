@@ -2949,7 +2949,9 @@
     <string name="mergedChangeOnHost">Đã gộp %1$s trên máy chủ dự án</string>
     <string name="mergedChangeSkippedReview">Đã gộp %1$s trên %2$s. %2$s cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát đã yêu cầu %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">Đã gộp %1$s trên %2$s. %2$s cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát bắt buộc</string>
+    <string name="mergedChangeSkippingRules">Đã gộp %1$s trên %2$s, bỏ qua quy tắc nhánh</string>
     <string name="mergedChangeWhereItLives">Đã gộp %1$s tại nơi lưu trữ dự án</string>
+    <string name="mergedChangeWithFailedChecks">Đã gộp %1$s trên %2$s dù có kiểm tra thất bại</string>
     <string name="mergedFiledNoShownStep">Thẻ gộp bạn đã bấm có liệt kê các bước sau khi gộp, nhưng lần gộp không tạo bước nào: %1$s. Thuyền phó của bạn đã được báo.</string>
     <string name="mergedInCommit">Đã gộp trong commit %1$s</string>
     <string name="mergedInPull">Đã gộp trong pull request %1$s</string>

@@ -2628,7 +2628,9 @@
 "mergedChangeOnHost" = "プロジェクトのホストで %1$@ をマージしました";
 "mergedChangeSkippedReview" = "%2$@ で %1$@ をマージしました。%2$@ はあなたのサインインに %3$@ へ依頼したレビューの省略を許可しました";
 "mergedChangeSkippedReviewUnnamed" = "%2$@ で %1$@ をマージしました。%2$@ はあなたのサインインに必須レビューの省略を許可しました";
+"mergedChangeSkippingRules" = "%2$@ でブランチルールをスキップして %1$@ をマージしました";
 "mergedChangeWhereItLives" = "プロジェクトの保管先で %1$@ をマージしました";
+"mergedChangeWithFailedChecks" = "%2$@ で失敗したチェックのまま %1$@ をマージしました";
 "mergedFiledNoShownStep" = "クリックしたマージカードにはマージ後の手順が書かれていましたが、マージではどれも登録されませんでした: %1$@。一等航海士に伝えました。";
 "mergedInCommit" = "コミット %1$@ でマージしました";
 "mergedInPull" = "プルリクエスト %1$@ でマージしました";

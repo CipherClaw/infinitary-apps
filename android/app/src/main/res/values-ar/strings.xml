@@ -3479,7 +3479,9 @@
     <string name="mergedChangeOnHost">دُمج %1$s على مستضيف المشروع</string>
     <string name="mergedChangeSkippedReview">دُمج %1$s على %2$s. سمح %2$s لتسجيل دخولك بتخطي المراجعة المطلوبة من %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">دُمج %1$s على %2$s. سمح %2$s لتسجيل دخولك بتخطي المراجعة التي يتطلبها</string>
+    <string name="mergedChangeSkippingRules">دُمج %1$s على %2$s مع تخطي قواعد الفروع</string>
     <string name="mergedChangeWhereItLives">دُمج %1$s حيث يُستضاف المشروع</string>
+    <string name="mergedChangeWithFailedChecks">دُمج %1$s على %2$s مع فحوصات فاشلة</string>
     <string name="mergedFiledNoShownStep">بطاقة الدمج التي نقرتها ذكرت خطوات لما بعد الدمج، ولم يسجّل الدمج أيًا منها: %1$s. أُبلغ نائب القبطان.</string>
     <string name="mergedInCommit">دُمج في الإيداع %1$s</string>
     <string name="mergedInPull">دُمج في طلب السحب %1$s</string>

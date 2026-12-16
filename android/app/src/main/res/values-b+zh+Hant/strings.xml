@@ -2949,7 +2949,9 @@
     <string name="mergedChangeOnHost">已在專案的主機上合併 %1$s</string>
     <string name="mergedChangeSkippedReview">已在 %2$s 合併 %1$s。%2$s 允許你的登入帳號略過向 %3$s 請求的審查</string>
     <string name="mergedChangeSkippedReviewUnnamed">已在 %2$s 合併 %1$s。%2$s 允許你的登入帳號略過它要求的審查</string>
+    <string name="mergedChangeSkippingRules">已在 %2$s 略過分支規則合併 %1$s</string>
     <string name="mergedChangeWhereItLives">已在專案所在處合併 %1$s</string>
+    <string name="mergedChangeWithFailedChecks">已在 %2$s 合併 %1$s，有檢查未通過</string>
     <string name="mergedFiledNoShownStep">你點擊的合併卡片列出了合併後的步驟，但合併沒有登記其中任何一項：%1$s。已告知你的大副。</string>
     <string name="mergedInCommit">已透過提交 %1$s 合併</string>
     <string name="mergedInPull">已透過 pull request %1$s 合併</string>

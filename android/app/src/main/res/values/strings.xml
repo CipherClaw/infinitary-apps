@@ -3055,7 +3055,9 @@
     <string name="mergedChangeOnHost">Merged %1$s on the project\'s host</string>
     <string name="mergedChangeSkippedReview">Merged %1$s on %2$s. %2$s let your sign-in skip the review %3$s was asked for</string>
     <string name="mergedChangeSkippedReviewUnnamed">Merged %1$s on %2$s. %2$s let your sign-in skip the review it requires</string>
+    <string name="mergedChangeSkippingRules">Merged %1$s on %2$s, skipping the branch rules</string>
     <string name="mergedChangeWhereItLives">Merged %1$s where the project lives</string>
+    <string name="mergedChangeWithFailedChecks">Merged %1$s on %2$s with failed checks</string>
     <string name="mergedFiledNoShownStep">The merge card you clicked listed steps for after the merge, and the merge filed none of them: %1$s. Your first mate was told.</string>
     <string name="mergedInCommit">Merged in commit %1$s</string>
     <string name="mergedInPull">Merged in pull request %1$s</string>

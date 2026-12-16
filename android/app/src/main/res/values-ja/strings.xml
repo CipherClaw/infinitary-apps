@@ -2949,7 +2949,9 @@
     <string name="mergedChangeOnHost">プロジェクトのホストで %1$s をマージしました</string>
     <string name="mergedChangeSkippedReview">%2$s で %1$s をマージしました。%2$s はあなたのサインインに %3$s へ依頼したレビューの省略を許可しました</string>
     <string name="mergedChangeSkippedReviewUnnamed">%2$s で %1$s をマージしました。%2$s はあなたのサインインに必須レビューの省略を許可しました</string>
+    <string name="mergedChangeSkippingRules">%2$s でブランチルールをスキップして %1$s をマージしました</string>
     <string name="mergedChangeWhereItLives">プロジェクトの保管先で %1$s をマージしました</string>
+    <string name="mergedChangeWithFailedChecks">%2$s で失敗したチェックのまま %1$s をマージしました</string>
     <string name="mergedFiledNoShownStep">クリックしたマージカードにはマージ後の手順が書かれていましたが、マージではどれも登録されませんでした: %1$s。一等航海士に伝えました。</string>
     <string name="mergedInCommit">コミット %1$s でマージしました</string>
     <string name="mergedInPull">プルリクエスト %1$s でマージしました</string>
