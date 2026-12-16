@@ -52,6 +52,7 @@ Linked checkouts and aliases share that queue; unrelated repositories and ordina
 A fetch the app makes starts none of Git's automatic cleanup, because the fetch's time limit would stop it partway and leave a lock file that fails every later one (`git` in `src/core/workspace/git.ts`).
 The app runs that cleanup itself after each fetch that ends well: one at a time per canonical common Git directory, with no time limit, and with nothing waiting on it (`GitCleanups` in `src/core/workspace/gitCleanup.ts`).
 After a cleanup that fails, the next one there waits at least an hour, then twice as long after each further failure in a row, up to a day; a restart of the app forgets the wait.
+A cleanup that fails first removes each lock on a ref or its history that a stopped git left, an empty file at least an hour old at `HEAD.lock` or under `refs/` or `logs/`, in the git folder or a working copy's own, and runs once more when it removed one; only a cleanup that still fails starts that wait (`removeLeftOverLocks` in `src/core/workspace/gitLeftOverLocks.ts`).
 A repository whose `maintenance.auto` is off, and a fetch that passes `--no-auto-maintenance` as a hand-over's does, get no cleanup.
 The app's own commits and merges and a crewmate's shell run under no such limit and keep Git's own.
 A personal-workspace task has no worktree (its directory is the workspace), takes no rigor tier, refuses every settle mode, and closes as "built in place" when its report is committed.
