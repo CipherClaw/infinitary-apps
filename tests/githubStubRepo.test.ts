@@ -10,9 +10,9 @@ import { scratchDir } from "./helpers/scratchDirs";
 // own repository of it, and the real GitHubForge against the GitHub stand-in on a local port.
 
 /**
- * INF-14059: a journey whose project folder stood in for GitHub's repository lost a merge on a
- * busy Mac. The app's folder refresh after one merge ran git in the folder while GitHub merged
- * the next, git refused the second one for the folder's index lock, and main never moved.
+ * INF-14059: a journey whose project folder stands in for GitHub's repository can lose a merge.
+ * The app's folder refresh after one merge runs git in the folder as GitHub merges the next, and
+ * git refuses a merge there while another process holds the folder's index lock.
  */
 const ORIGIN = "https://github.com/octo/meterlab.git";
 
