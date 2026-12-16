@@ -57,7 +57,9 @@ fun PhonePagesBox(
             val h = max(0, (box.height * scale).roundToInt())
             return measurable.measure(Constraints.fixed(w, h)) to box
         }
-        val panel = measured(PagePart.Panel, placement.panel)
+        // One column shows a panel only as the strip's own tab, in Home's place: it then takes the whole room above the keyboard.
+        val columnPanel = PageRect(0f, 0f, width / scale, max(0f, height / scale - keyboard)).takeIf { pages is PhonePages.Pages.Column }
+        val panel = measured(PagePart.Panel, placement.panel ?: columnPanel)
         val divider = measured(PagePart.Divider, placement.divider)
         val stage = measured(PagePart.Stage, placement.stage)
         val box = placement.composer
