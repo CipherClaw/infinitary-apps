@@ -30,6 +30,8 @@ object PhonePages {
     const val GUTTER = 16f
     /** The widest a card reads at, as the card row has always kept it: the Mac's 560 column. */
     const val CARD_WIDTH = 560f
+    /** The narrowest page a fold may leave on either side for the sidebar to reach it: a compact phone's column. */
+    const val FOLD_PAGE = 320f
     /** The line between the sidebar and the stage. */
     const val DIVIDER = 1f
 
@@ -80,27 +82,38 @@ object PhonePages {
     fun heeded(folds: List<PhoneFold>, split: Boolean): List<PhoneFold> = if (split) folds else emptyList()
 
     /**
-     * Where the page left of a fold running down the window ends, when that fold stands past the sidebar's share; the
-     * sidebar then reaches it, so it fills the page left of the fold and Home the page right of it.
+     * Where the page left of a fold running down the window ends, when the fold leaves each page a phone's column; the
+     * sidebar then reaches it, so it fills the page left of the fold and Home the page right of it. A fold nearer an edge
+     * would leave one page too narrow for either, so the layout keeps the sidebar's own share there.
      */
     fun foldPage(width: Float, folds: List<PhoneFold>): PhoneFold? =
-        folds.filter { it.bounds.runsDown && it.bounds.left > min(SIDEBAR, width) && it.bounds.right < width }.minByOrNull { it.bounds.left }
+        folds.filter { it.bounds.runsDown && it.bounds.left >= FOLD_PAGE && width - it.bounds.right >= FOLD_PAGE }.minByOrNull { it.bounds.left }
 
-    /** The fold across a window regular both ways and taller than wide, inside the content's height; none elsewhere. */
+    /** A window regular both ways, as a tablet's or an open foldable's is in any pose. */
+    fun regular(room: Room): Boolean = room.windowWidth >= PhoneLayout.REGULAR_WIDTH && room.windowHeight >= PhoneLayout.REGULAR_HEIGHT
+
+    /** The fold across a regular window, inside the content's height; none elsewhere. */
     fun across(room: Room, folds: List<PhoneFold>): PageRect? {
-        if (room.windowWidth < PhoneLayout.REGULAR_WIDTH || room.windowHeight < PhoneLayout.REGULAR_HEIGHT || room.windowHeight <= room.windowWidth) return null
+        if (!regular(room)) return null
         return folds.map { it.bounds }.filter { it.runsAcross && it.top > 0 && it.bottom < room.height }.minByOrNull { it.top }
     }
 
+    /**
+     * A fold across a regular window puts the card above it and the panel below, whatever the window's shape: a book-style
+     * foldable on its side or half folded like a laptop. Else a regular window wider than tall, or one whose fold runs down
+     * it leaving each page a phone's column, as an open foldable's does even where its inner screen is taller than wide, shows the
+     * sidebar beside Home. Every other window is one column.
+     */
     fun pages(room: Room, choices: Choices): Pages {
         val folds = heeded(room.folds, choices.split)
-        if (wide(room.windowWidth, room.windowHeight)) {
-            val page = foldPage(room.width, folds)
+        val fold = across(room, folds)
+        val page = foldPage(room.width, folds)
+        if (fold == null && (wide(room.windowWidth, room.windowHeight) || (regular(room) && page != null))) {
             // A fold reported as a line has no width, so the stage starts past the divider drawn on it.
             return if (page != null) Pages.Beside(page.bounds.left, max(page.bounds.right, page.bounds.left + DIVIDER), reachesFold = true)
             else Pages.Beside(min(SIDEBAR, room.width), min(SIDEBAR, room.width) + DIVIDER, reachesFold = false)
         }
-        val fold = across(room, folds) ?: return Pages.Column
+        if (fold == null) return Pages.Column
         return when {
             choices.typing -> Pages.Typing(fold)
             choices.panelTyping -> Pages.PanelTyping(fold)

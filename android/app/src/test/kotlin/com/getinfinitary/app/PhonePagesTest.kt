@@ -67,13 +67,24 @@ class PhonePagesTest {
 
     private fun overlaps(a: PageRect, b: PageRect) = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
-    /** The window's room decides: wide windows show the sidebar beside Home, and with Split at the fold off a fold changes nothing. */
+    /**
+     * The window's room decides: a fold across a regular window puts the card above it, else a regular window wider than
+     * tall or open like a book past the sidebar's share shows the sidebar beside Home, and with Split at the fold off a fold
+     * changes nothing.
+     */
     @Test
     fun theWindowsRoomDecidesTheLayout() = walk { case, p ->
-        val wide = case.room.windowWidth >= 600f && case.room.windowHeight >= 480f && case.room.windowWidth > case.room.windowHeight
+        val (w, h) = case.room.windowWidth to case.room.windowHeight
+        val regular = w >= 600f && h >= 480f
+        val heeded = if (case.choices.split) case.room.folds.map { it.bounds } else emptyList()
+        val across = regular && heeded.any { it.width > it.height }
+        // Each page a fold down the window leaves is at least a compact phone's 320 dp column.
+        val book = heeded.any { it.height > it.width && it.left >= 320f && case.room.width - it.right >= 320f }
+        val beside = !across && regular && (w > h || book)
         val unfolded = PhonePages.place(case.room.copy(folds = emptyList()), case.choices, case.keyboard) { case.composer }
         when {
-            wide != (p.pages is Pages.Beside) -> "a window ${case.room.windowWidth} by ${case.room.windowHeight} got ${p.pages}"
+            beside != (p.pages is Pages.Beside) -> "a window $w by $h got ${p.pages}"
+            across != (p.pages is Pages.PanelBelow || p.pages is Pages.Typing || p.pages is Pages.PanelTyping) -> "a fold across a window $w by $h got ${p.pages}"
             !case.choices.split && p != unfolded -> "Split at the fold off still heeded the fold: $p, not $unfolded"
             else -> null
         }
@@ -82,8 +93,8 @@ class PhonePagesTest {
     /** Open like a book with Split at the fold on, the sidebar reaches the fold and the card sits beyond it. */
     @Test
     fun openLikeABookTheSidebarReachesTheFoldAndTheCardSitsBeyondIt() = walk { case, p ->
-        // A fold past the sidebar's share: one nearer the edge leaves the sidebar its own share, as on the iPad.
-        val fold = case.room.folds.singleOrNull()?.bounds?.takeIf { (it.runsDown || (it.width == 0f && it.height > 0f)) && it.left > PhonePages.SIDEBAR }
+        // A fold leaving each page a compact phone's 320 dp column: one nearer an edge leaves the sidebar its own share.
+        val fold = case.room.folds.singleOrNull()?.bounds?.takeIf { (it.runsDown || (it.width == 0f && it.height > 0f)) && it.left >= 320f && case.room.width - it.right >= 320f }
         if (fold == null || !case.choices.split || p.pages !is Pages.Beside || p.folded || p.maximized) return@walk null
         val panel = p.panel ?: return@walk "no panel beside Home"
         val stage = p.stage!!

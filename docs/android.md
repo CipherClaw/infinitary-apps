@@ -309,10 +309,10 @@ A card whose author answered a reply typed under it comes back with Reply in the
 ### Tablets and foldables
 
 A tablet and a foldable take the iPad's and the iPhone Duo's layouts (`docs/ios.md`, "Native shell and component ownership"), and the window's room decides which, never the kind of device (`PhonePages`).
-A window at least 600 by 480 dp and wider than tall shows the sidebar beside Home; any other window shows one column with the strip.
+A window at least 600 by 480 dp is regular; a regular window wider than tall shows the sidebar beside Home, and any other window with no fold shows one column with the strip.
 The app reads each fold from Jetpack WindowManager (`androidx.window`, `PhoneFolds.kt`): its bounds in the window and whether it is half folded.
-Open like a book, a fold running down the window past the sidebar's 380 dp share makes the sidebar reach the fold, so Tasks and Activity fill the page left of the fold and Home the page right of it, with the message box at the foot of the sidebar's page.
-Open on its side or half folded, in a window taller than wide with a fold across it, the card stays on the page above the fold and the panel with the message box goes to the page below.
+Open like a book, a fold running down a regular window that leaves each page at least a compact phone's 320 dp makes the sidebar reach the fold, so Tasks and Activity fill the page left of the fold and Home the page right of it, with the message box at the foot of the sidebar's page; this holds where the inner screen is taller than wide, as on the emulator's 7.6 inch foldable and a Galaxy Z Fold.
+Open on its side or half folded, in a regular window of any shape with a fold across it, the card stays on the page above the fold and the panel with the message box goes to the page below.
 While Home types there, the message box rides the keyboard and the panel waits hidden; while a panel's own field types, the panel takes the page above the fold and Home waits hidden, so each keeps its state for when the keyboard goes.
 With a card up, a flat foldable whose fold the layout heeds folds the panel away by default, a half folded one keeps it, and a tablet folds it only when the stage beside it cannot fit the card's 560 dp column; Fold panels and Show panels beside Settings change it, and the choice lasts across cards and starts.
 Maximize card on the card's bar gives the card the whole window and hides the message box, and Restore brings them back; a task's record opens in the panel's place wherever a panel shares the window, and Tasks above it, or Ctrl+[, goes back.
