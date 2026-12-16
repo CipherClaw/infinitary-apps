@@ -3775,6 +3775,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s не может подтвердить, что это вы, поэтому разрешите это один раз на %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Ваш компьютер не принял это решение. Запрос на использование всё ещё ждёт.</string>
     <string name="phoneCardsApprovalTurnOn">Чтобы разрешать здесь, включите «Одобряет использование секретов» в Настройках. Разрешить можно и на компьютере %1$s.</string>
+    <string name="phoneCardsCameraNotAllowed">Чтобы сделать фото, в Настройках включите для Infinitary параметр «Камера».</string>
     <string name="phoneCardsChooseFallback">Выбрать</string>
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>

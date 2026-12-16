@@ -399,6 +399,8 @@ fun PhoneWorkspace(
         LaunchedEffect(tab, record, recordShown) { if (!recordShown) runCatching { keys.requestFocus() } }
         LaunchedEffect(holdsFocus, recordShown) { if (!holdsFocus && !recordShown) runCatching { keys.requestFocus() } }
         // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
+        // A card's task key opens its record where Home opens one from the scene; an asked line's card comes forward on Home.
+        fun cardOpeners(task: (String) -> Unit) = CardOpeners(task) { id -> openCardOnHome(id, session, focus, scope) }
         fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id } else sceneRecord = id }
         fun openConversation() { conversation.afresh(); sheet = PhoneSheet.Conversation }
 
@@ -453,10 +455,14 @@ fun PhoneWorkspace(
                         }
                         side(rail, Modifier.weight(1f).fillMaxWidth())
                     }
-                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                    CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
+                        HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                    }
                 }
             } else when (shown) {
-                PhoneTab.Home -> HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                PhoneTab.Home -> CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
+                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                }
                 else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
         }

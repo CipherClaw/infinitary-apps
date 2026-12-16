@@ -1,5 +1,6 @@
 package com.getinfinitary.app
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -22,6 +23,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import android.net.Uri
+import androidx.compose.foundation.content.contentReceiver
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -92,6 +104,7 @@ fun PhoneButton(
 }
 
 /** The app's plain field: the panel fill, a hairline and the control radius. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PhoneField(
     value: String,
@@ -115,31 +128,83 @@ fun PhoneField(
     trailing: Dp = 0.dp,
     /** The placeholder keeps one line, cut with an ellipsis where the field is narrower, as the message box's does. */
     hintOnOneLine: Boolean = false,
+    /**
+     * Where pictures pasted into the field go, for a field that takes them (`takePictures`), while `pastes` holds; the rest
+     * of a paste goes in as words. Compose hands a paste's pictures only to a field that keeps its words in a
+     * `TextFieldState`, so such a field keeps one, in step with `value` both ways (`rememberFieldState`).
+     */
+    onPastePictures: ((pictures: List<Uri>, grant: Any) -> Unit)? = null,
+    pastes: Boolean = true,
 ) {
     val palette = LocalPalette.current
+    val decoration: @Composable (@Composable () -> Unit) -> Unit = { inner ->
+        Box(
+            Modifier.fillMaxWidth().background(palette.panel, shape).border(1.dp, palette.line, shape)
+                .padding(start = maxOf(PhoneTheme.space3, leading), end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            if (value.isEmpty()) Text(
+                placeholder, style = PhoneFonts.callout, color = palette.muted,
+                maxLines = if (hintOnOneLine) 1 else Int.MAX_VALUE, overflow = if (hintOnOneLine) TextOverflow.Ellipsis else TextOverflow.Clip,
+            )
+            inner()
+        }
+    }
+    val fieldModifier = modifier.then(if (singleLine) Modifier else Modifier.tabLeavesField()).fillMaxWidth().heightIn(min = 48.dp).then(if (tag != null) Modifier.testTag(tag) else Modifier)
+        .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier)
+    if (onPastePictures != null && !secret) {
+        val state = rememberFieldState(value, onValue)
+        BasicTextField(
+            state, enabled = enabled, keyboardOptions = keyboard,
+            onKeyboardAction = onDone?.let { done -> KeyboardActionHandler { done() } },
+            lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(),
+            textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
+            modifier = Modifier.contentReceiver { if (pastes) takePictures(it, onPastePictures) else it }.then(fieldModifier),
+            decorator = { inner -> decoration(inner) },
+        )
+        return
+    }
     BasicTextField(
         value = value, onValueChange = onValue, enabled = enabled, singleLine = singleLine,
         keyboardOptions = if (secret) keyboard.copy(keyboardType = KeyboardType.Password, autoCorrectEnabled = false) else keyboard,
         keyboardActions = if (onDone != null) KeyboardActions(onAny = { onDone() }) else actions,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
         textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-        modifier = modifier.then(if (singleLine) Modifier else Modifier.tabLeavesField()).fillMaxWidth().heightIn(min = 48.dp)
-            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
-            .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier),
-        decorationBox = { inner ->
-            Box(
-                Modifier.fillMaxWidth().background(palette.panel, shape).border(1.dp, palette.line, shape)
-                    .padding(start = maxOf(PhoneTheme.space3, leading), end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                if (value.isEmpty()) Text(
-                    placeholder, style = PhoneFonts.callout, color = palette.muted,
-                    maxLines = if (hintOnOneLine) 1 else Int.MAX_VALUE, overflow = if (hintOnOneLine) TextOverflow.Ellipsis else TextOverflow.Clip,
-                )
-                inner()
-            }
-        },
+        modifier = fieldModifier,
+        decorationBox = { inner -> decoration(inner) },
     )
+}
+
+/**
+ * A `TextFieldState` kept in step with words held elsewhere, both ways: `value` changed from outside, such as a draft
+ * another screen typed or a send that emptied it, replaces the field's words, and words typed here reach `onValue`.
+ * Compose hands a paste's pictures (`contentReceiver`) only to a field that keeps its words in such a state.
+ *
+ * `value` comes back a frame or more after the field produced it, by when a fast typist has typed on: a `value` the field
+ * sent itself is its own echo, never words from outside, so it replaces nothing, or it would undo those keystrokes and
+ * move the caret to the end. The echoes come back in the order they were sent.
+ */
+@Composable
+fun rememberFieldState(value: String, onValue: (String) -> Unit): TextFieldState {
+    val state = remember { TextFieldState(value) }
+    val sent = remember { ArrayDeque<String>() }
+    val shown by rememberUpdatedState(value)
+    val typed by rememberUpdatedState(onValue)
+    LaunchedEffect(value) {
+        val echo = sent.indexOf(value)
+        if (echo >= 0) {
+            repeat(echo + 1) { sent.removeFirst() }
+            return@LaunchedEffect
+        }
+        sent.clear()
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.collect { words ->
+            if (words != shown || sent.isNotEmpty()) { sent.addLast(words); typed(words) }
+        }
+    }
+    return state
 }
 
 /** A floating surface over the crew scene, which the scene frosts itself: its key among the scene's and its corner radius. */

@@ -1,5 +1,6 @@
 package com.getinfinitary.kit
 
+import kotlinx.serialization.json.JsonElement
 import java.text.NumberFormat
 import java.time.ZoneId
 import kotlin.math.floor
@@ -613,6 +614,32 @@ object PhoneRecord {
      * `activity`; a row with neither moved reads nothing again.
      */
     fun browserLineRead(task: PhoneTask?): String = "${task?.activity ?: ""}|${task?.updatedAt?.toString() ?: ""}"
+
+    /** What a card's browser strip says, before it is worded: the browser is no longer the card's, stopped, or driven by someone. */
+    sealed interface BrowserLine {
+        data object Stale : BrowserLine
+        data class Stopped(val site: String?, val reason: String) : BrowserLine
+        data class Driven(val site: String?, val driver: String) : BrowserLine
+    }
+
+    /**
+     * The strip's line from the task's record, as the iPhone's `PhoneBrowserStrip` reads it: a browser that restarted or
+     * was replaced is no longer the card's (the Mac's `attachmentStanding`); then who holds it, else the crewmate while
+     * its turn runs, else nobody (the Mac's `browserDriverOf`). Null for an attachment that is not a task's browser.
+     */
+    fun browserLine(attachment: JsonElement?, detail: JsonElement?): BrowserLine? {
+        if (attachment["kind"].text != "browser" || attachment["taskId"].text == null) return null
+        val fact = detail["browser"]
+        if (fact.isNull || fact["session"] != attachment["session"] || fact["generation"] != attachment["generation"]) return BrowserLine.Stale
+        val site = fact["site"].text
+        if (fact["state"].text == "stopped") return BrowserLine.Stopped(site, fact["stopped"].text ?: "")
+        val posture = detail["workPosture"]
+        val driver = fact["control"].text
+            ?: if (!posture.isNull) {
+                if (posture["state"].text == "active" && posture["reason"].text == "turn") "crewmate" else "nobody"
+            } else if (detail["activity"].text == "running" || detail["activity"].text == "starting") "crewmate" else "nobody"
+        return BrowserLine.Driven(site, driver)
+    }
 
     // MARK: The Crewmate tab
 

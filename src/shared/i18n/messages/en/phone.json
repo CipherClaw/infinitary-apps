@@ -91,6 +91,7 @@
   "phoneCardsApprovalOnDevices": "{computer} cannot confirm it is you, so allow this once on {devices}.",
   "phoneCardsApprovalStillWaiting": "Your computer did not accept this decision. The use is still waiting.",
   "phoneCardsApprovalTurnOn": "To allow here, turn on Approves secret uses in Settings. You can also allow on {computer}.",
+  "phoneCardsCameraNotAllowed": "Allow Camera for Infinitary in Settings to take a photo.",
   "phoneCardsChooseFallback": "Choose",
   "phoneCardsChoosePhotos": "Choose photos",
   "phoneCardsChosen": "Chosen",

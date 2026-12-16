@@ -99,6 +99,7 @@
   "phoneCardsApprovalOnDevices": "لا يستطيع {computer} التأكد من أنك أنت، لذا اسمح بهذا مرة واحدة على {devices}.",
   "phoneCardsApprovalStillWaiting": "لم يقبل حاسوبك هذا القرار. لا يزال الاستخدام بالانتظار.",
   "phoneCardsApprovalTurnOn": "للسماح من هنا، فعّل «يوافق على استخدام الأسرار» في الإعدادات. يمكنك أيضًا السماح على {computer}.",
+  "phoneCardsCameraNotAllowed": "اسمح بالوصول إلى «الكاميرا» لـ Infinitary في الإعدادات لالتقاط صورة.",
   "phoneCardsChooseFallback": "اختيار",
   "phoneCardsChoosePhotos": "اختيار صور",
   "phoneCardsChosen": "مُختار",

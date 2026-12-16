@@ -1,5 +1,10 @@
 package com.getinfinitary.app
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.content.contentReceiver
+import java.lang.ref.Reference
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -905,6 +910,7 @@ private fun CrewStatus(state: PhoneRecord.CrewState, live: PhoneCrewLive?, now: 
  * The Crewmate tab's box: words, and photos from the system Photo Picker, sent beside them as the Mac's box sends them.
  * Both stay across the activity being made again for a turn on its side, a new appearance or a new language.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SteerBox(
     session: PhoneSession,
@@ -927,16 +933,23 @@ private fun SteerBox(
     val photos = retain(task.id) { mutableStateListOf<PhonePhoto>() }
     var loading by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
+    // A pasted picture's `grant` is held until its read ends (`takePictures`).
+    fun addSteerPhotos(picked: List<Uri>, grant: Any? = null) {
+        scope.launch {
+            loading = true
+            try {
+                problem = addPickedPhotos(context.contentResolver, picked, { photos }, { photos.add(it) }, sets, PhoneMessages.`phoneComposerPhotoFailed`())
+            } finally {
+                loading = false
+                Reference.reachabilityFence(grant)
+            }
+        }
+    }
     val picker = rememberLauncherForActivityResult(
         PhonePictureBudget.selectionLimit(photos.map { it.data.size }, sets)
             ?.let { ActivityResultContracts.PickMultipleVisualMedia(maxOf(2, it)) } ?: ActivityResultContracts.PickMultipleVisualMedia(),
     ) { picked ->
-        if (picked.isEmpty()) return@rememberLauncherForActivityResult
-        scope.launch {
-            loading = true
-            problem = addPickedPhotos(context.contentResolver, picked, { photos }, { photos.add(it) }, sets, PhoneMessages.`phoneComposerPhotoFailed`())
-            loading = false
-        }
+        if (picked.isNotEmpty()) addSteerPhotos(picked)
     }
     val sendable = (draft.isNotBlank() || photos.isNotEmpty()) && !busy && !loading && canChange
 
@@ -970,10 +983,13 @@ private fun SteerBox(
             Box(Modifier.weight(1f).padding(vertical = PhoneTheme.space2), contentAlignment = Alignment.CenterStart) {
                 if (draft.isEmpty()) Text(if (working) PhoneRecordWords.crewPlaceholderWorking else PhoneRecordWords.crewPlaceholderIdle,
                     style = PhoneFonts.callout, color = palette.muted, maxLines = 1)
+                // A picture pasted into the steer joins its photos as the photo button's do, as the iPhone's steer takes one.
                 BasicTextField(
-                    draft, { draft = it; problem = null }, maxLines = 4,
+                    rememberFieldState(draft) { draft = it; problem = null }, lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 4),
                     textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-                    modifier = Modifier.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }.tabLeavesField()
+                    modifier = Modifier.contentReceiver { content ->
+                        if (!loading && !busy && canChange && PhonePictureBudget.hasRoom(photos.map { it.data.size }, sets)) takePictures(content, ::addSteerPhotos) else content
+                    }.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }.tabLeavesField()
                         .onFocusChanged { focused(it.isFocused) }
                         .onPreviewKeyEvent { event ->
                             if (event.type == KeyEventType.KeyDown && event.key == Key.Enter && (event.isCtrlPressed || event.isMetaPressed)) { steer(); true } else false

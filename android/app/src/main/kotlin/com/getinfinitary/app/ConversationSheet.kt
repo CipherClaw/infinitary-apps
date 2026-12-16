@@ -123,8 +123,16 @@ class ConversationKept(cards: Boolean = false, opened: String? = null, shown: Bo
  * stands it alone as a past card. A card the computer no longer keeps opens nothing, and the Conversation stays.
  * `close` puts the Conversation away just before Home shows the card. The reads run on `scope`, which outlives the sheet.
  */
-fun ConversationKept.openOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope: CoroutineScope, close: () -> Unit) {
-    fun show() { tileOpened(id); close(); session.show(id) }
+fun ConversationKept.openOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope: CoroutineScope, close: () -> Unit) =
+    openCardOnHome(id, session, focus, scope) { tileOpened(id); close() }
+
+/**
+ * A card on Home by its id, as the iPhone's `PhoneMessageContext.openCard`: one on the stage comes forward, one put aside
+ * comes back first, and one no longer live is read again and stands alone as a past card. `before` runs just before Home
+ * shows it; a card the computer no longer keeps opens nothing.
+ */
+fun openCardOnHome(id: String, session: PhoneSession, focus: ProjectFocus, scope: CoroutineScope, before: () -> Unit = {}) {
+    fun show() { before(); session.show(id) }
     // The stage's own rule (`onStage`): a card awaiting its author is off the stage unless it was sent back.
     val live = session.cards.value.firstOrNull { it.id == id && !it.isPast && (it.awaiting == null || it.sentBackAt != null) }
     if (live != null) {

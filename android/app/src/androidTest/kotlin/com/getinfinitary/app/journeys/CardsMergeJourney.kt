@@ -21,14 +21,17 @@ import java.util.regex.Pattern
  * The `cards-merge` part (scripts/android-test-plan.ts), what the iPhone's `testMergeCard` checks: a press on a task
  * whose card waits shows that card on Home; a crewmate's revised merge card opens with its summary since the version
  * the captain saw, above the story, shows its task key, its thread on its back and its Merge, keeps typed words through Put aside,
- * which minimizes it on the computer, and sends the words with a choice; putting an answer aside never answers it,
- * while the record's Done and the note's own Done, shown at the tap, do; hiding a question's record never ends it and
- * Decline ends it as answered, shown at the tap; a held card is never a page until it is released, and a reply under it
+ * which minimizes it on the computer, and sends the words with a choice; it shows the steps only the person can take
+ * before the crew's, why only the person can, its risk sheet, its revised line and the writer of another task's line;
+ * putting an answer aside never answers it, while the record's Done and the note's own Done, shown at the tap, do; hiding a question's record never ends it and
+ * Decline ends it as answered, shown at the tap; an asked line folds and opens, and names the card a reply or a choice
+ * came from, opening it live or past; a held card is never a page until it is released, and a reply under it
  * keeps it on the stage; a card read elsewhere leaves this phone's place, and a card read here is marked seen on the
  * computer; the chevrons go round past either end; an ended card's Close takes it off the stack; a closed card gives way
  * to the card after it; and a thread read a dropped connection failed leaves no out-of-reach words once back in reach.
  *
  * Data: the disposable test home's merge card with its revision and thread, two answer notes, a first mate question,
+ * the asked card and the cards a reply and a choice came from,
  * a held card with its ready witness, the shared-seen pair, three and four first mate cards, and an ended card.
  * Completion: the computer records each choice, ending and seen mark the phone made, and the phone is back in reach
  * with changes on.
@@ -43,6 +46,7 @@ class CardsMergeJourney : Journey() {
         mergeCardFromItsRow()
         answerPutAsideThenDone()
         questionHiddenThenDeclined()
+        askedLine()
         onlyAReleasedCardIsAPage()
         seenElsewhereAndHere()
         chevronsGoRound()
@@ -84,12 +88,34 @@ class CardsMergeJourney : Journey() {
         pressable(page, "card-action-merge", "Merge")
         picture("merge-card")
 
+        // INF-3149, the person's steps before the crew's; INF-8391, both after the story, near the card's foot.
+        // The reason ends the person's box and the crew's box follows it, so with the reason in view both boxes show, if
+        // only in part on a small screen; each lead is then read on its own.
+        reveal(By.text("Why only you: The crew cannot reach the noticeboard inside the harbour office.").hasAncestor(By.res(page)),
+            "why only the person can take the step")
+        val required = requireVisible(inCard(page, "card-required-actions"), "the steps only the person can take")
+        val crew = requireVisible(inCard(page, "card-after-merge"), "the crew's steps")
+        assertTrue("The person's steps come first\n${dump()}", required.visibleBounds.top < crew.visibleBounds.top)
+        picture("merge-required-action-reason")
+        reveal(By.text(fixture.getString("requiredLead")).hasAncestor(By.res(page)), "the lead of the steps only the person can take")
+        reveal(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
+        // The risk: seven dots at the card's head that open each dimension's words and the crewmate's why.
+        CardNodes.toTop(device)
+        reveal(inCard(page, "card-risk"), "the card's risk dots").click()
+        requireVisible(By.res("risk-blast").hasDescendant(By.textStartsWith(fixture.getString("blast"))), "the blast radius's words in the risk sheet")
+        picture("merge-risk")
+        tap(By.res("viewer-done"))
+        assertTrue("Done left the risk sheet up\n${dump()}", waitForGone(By.res("risk-sheet")))
+        reveal(inCard(page, "card-revised"), "the line saying when the card was revised")
+
         // The thread is on the card's back: the latest line at the face's foot turns the card over, and Card turns it
         // back to the face, which leaves the back undrawn.
         reveal(inCard(page, "thread-cue"), "the thread's latest line on the card's face").click()
         requireVisible(By.res("card-back"), "the card's back")
         onTheBack(CREW_ANSWER, "the crewmate's answer on the thread")
         onTheBack(SURVEY_LINE, "the line another task's crewmate wrote on the thread")
+        // INF-2225: a line another task's crewmate wrote names its true writer in the Mac's words.
+        onTheBack(fixture.getString("threadContributor"), "the writer under the survey crewmate's line")
         picture("merge-thread")
         tap(By.res("thread-return"))
         assertTrue("Card left the card's back drawn\n${dump()}", waitForGone(By.res("card-back")))
@@ -210,6 +236,59 @@ class CardsMergeJourney : Journey() {
         assertEquals("captain", runs.getJSONObject(0).getJSONObject("actor").getString("kind"))
         closeRecord()
         tab("home")
+    }
+
+    /**
+     * INF-1610: a card about the person's message names it under its title, and INF-1963: the bubble opens and folds on
+     * its own press. Issue #618: a card made from a reply or a choice names the card it came from, and a press on that
+     * line opens it, as a live card on the row or, once closed, as a past card.
+     */
+    private fun askedLine() {
+        val title = home("asked-card").getString("title")
+        pageTo(title)
+        val page = pageOf(title)
+        val line = reveal(inCard(page, "card-asked"), "the asked line under the card's title")
+        val label = requireVisible(inCard(page, "card-asked-label"), "who asked and when").text.orEmpty()
+        assertTrue(label, label.startsWith("You asked · "))
+        val folded = line.visibleBounds.height()
+        picture("card-asked-folded")
+        requireVisible(inCard(page, "card-asked-toggle"), "the folded bubble").click()
+        eventually("The bubble opens the whole message\n${dump()}") {
+            device.findObject(inCard(page, "card-asked"))?.takeIf { it.visibleBounds.height() > folded * 2 }
+        }
+        picture("card-asked-open")
+        requireVisible(inCard(page, "card-asked-toggle"), "the open bubble").click()
+        eventually("The bubble folds again\n${dump()}") {
+            device.findObject(inCard(page, "card-asked"))?.takeIf { kotlin.math.abs(it.visibleBounds.height() - folded) <= 2 }
+        }
+        putAside(page, title)
+
+        val origins = home("asked-origin-cards")
+        val replyTitle = origins.getString("replyTitle")
+        val openSource = origins.getString("openSourceTitle")
+        val choseTitle = origins.getString("choseTitle")
+        val closedSource = origins.getString("closedSourceTitle")
+        pageTo(replyTitle)
+        val replied = requireVisible(inCard(pageOf(replyTitle), "card-asked-label"), "the line naming the card replied on")
+        assertTrue(replied.text, replied.text.orEmpty().startsWith("You replied on “$openSource” · "))
+        picture("card-asked-replied")
+        replied.click()
+        cardTitle(openSource)
+        picture("card-asked-replied-opened-live")
+        putAside(pageOf(openSource), openSource)
+        pageTo(replyTitle)
+        putAside(pageOf(replyTitle), replyTitle)
+
+        pageTo(choseTitle)
+        val chose = requireVisible(inCard(pageOf(choseTitle), "card-asked-label"), "the line naming the card chosen on")
+        assertTrue(chose.text, chose.text.orEmpty().startsWith("You chose on “$closedSource” · "))
+        chose.click()
+        cardTitle(closedSource)
+        requireVisible(By.res("past-ending"), "the closed source card standing alone as a past card")
+        picture("card-asked-chose-opened-past")
+        tap(By.res("card-aside"))
+        cardTitle(choseTitle)
+        putAside(pageOf(choseTitle), choseTitle)
     }
 
     private fun onlyAReleasedCardIsAPage() {
@@ -517,7 +596,8 @@ class CardsMergeJourney : Journey() {
     }
 
     private fun chevron(next: Boolean) {
-        val chevrons = requireVisible(By.res("card-pager"), "the pager").children.filter { it.isClickable }
+        // The count between them opens the stack's menu, a press of its own.
+        val chevrons = requireVisible(By.res("card-pager"), "the pager").children.filter { it.isClickable && it.resourceName != "card-pager-count" }
         assertEquals("The pager has its two chevrons\n${dump()}", 2, chevrons.size)
         (if (next) chevrons.last() else chevrons.first()).click()
     }

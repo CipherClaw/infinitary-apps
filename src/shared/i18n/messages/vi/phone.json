@@ -89,6 +89,7 @@
   "phoneCardsApprovalOnDevices": "{computer} không thể xác nhận đó là bạn, nên hãy cho phép lần này trên {devices}.",
   "phoneCardsApprovalStillWaiting": "Máy tính của bạn chưa chấp nhận quyết định này. Yêu cầu sử dụng vẫn đang chờ.",
   "phoneCardsApprovalTurnOn": "Để cho phép tại đây, hãy bật Duyệt việc dùng bí mật trong Cài đặt. Bạn cũng có thể cho phép trên {computer}.",
+  "phoneCardsCameraNotAllowed": "Cho phép quyền Máy ảnh cho Infinitary trong Cài đặt để chụp ảnh.",
   "phoneCardsChooseFallback": "Chọn",
   "phoneCardsChoosePhotos": "Chọn ảnh",
   "phoneCardsChosen": "Đã chọn",

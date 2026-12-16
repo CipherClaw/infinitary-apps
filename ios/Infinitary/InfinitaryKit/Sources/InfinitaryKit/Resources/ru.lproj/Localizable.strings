@@ -3058,6 +3058,7 @@
 "phoneCardsApprovalOnDevices" = "%1$@ не может подтвердить, что это вы, поэтому разрешите это один раз на %2$@.";
 "phoneCardsApprovalStillWaiting" = "Ваш компьютер не принял это решение. Запрос на использование всё ещё ждёт.";
 "phoneCardsApprovalTurnOn" = "Чтобы разрешать здесь, включите «Одобряет использование секретов» в Настройках. Разрешить можно и на компьютере %1$@.";
+"phoneCardsCameraNotAllowed" = "Чтобы сделать фото, в Настройках включите для Infinitary параметр «Камера».";
 "phoneCardsChooseFallback" = "Выбрать";
 "phoneCardsChoosePhotos" = "Выбрать фото";
 "phoneCardsChosen" = "Выбрано";

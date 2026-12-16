@@ -1,5 +1,8 @@
 package com.getinfinitary.app
 
+import android.net.Uri
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +39,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneCardNotes
@@ -164,10 +168,15 @@ internal fun CardField(
     room: Dp = Dp.Infinity,
     above: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
+    /** Take photo beside Choose photos, as the iPhone's Add photos menu offers it where the phone has a camera. */
+    onTakePhoto: (() -> Unit)? = null,
+    /** A picture pasted into the field joins its photos as Add photos' do (`takePictures`). */
+    onPastePictures: ((pictures: List<Uri>, grant: Any) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalPalette.current
     val open = refusal == null
+    var photoMenu by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
     val hides = focused && WindowInsets.isImeVisible
     // A field that leaves with its side tells no focus change of its own.
@@ -185,16 +194,31 @@ internal fun CardField(
                 words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
                 leading = (if (pointsAt) 44.dp else 0.dp) + (if (onAddPhotos != null) 44.dp else 0.dp), trailing = if (hides) 92.dp else 48.dp,
                 hintOnOneLine = true,
+                // Nothing goes in while the card cannot change, and only while Add photos has room.
+                onPastePictures = onPastePictures, pastes = open && addsPhotos,
                 modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)
                     .onFocusChanged { focused = it.isFocused; onFocus(it.hasFocus) },
             )
             Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
                 if (pointsAt) Box(Modifier.width(44.dp), contentAlignment = Alignment.Center) { leading?.invoke() }
-                if (onAddPhotos != null) IconButton(
-                    onClick = onAddPhotos, enabled = open && addsPhotos,
-                    modifier = Modifier.size(44.dp).testTag("reply-photos")
-                        .semantics { contentDescription = PhoneMessages.`phoneCardsAddPhotos`() },
-                ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp)) }
+                if (onAddPhotos != null) Box {
+                    IconButton(
+                        onClick = { if (onTakePhoto != null) photoMenu = true else onAddPhotos() }, enabled = open && addsPhotos,
+                        modifier = Modifier.size(44.dp).testTag("reply-photos")
+                            .semantics { contentDescription = PhoneMessages.`phoneCardsAddPhotos`() },
+                    ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp)) }
+                    // The iPhone's Add photos menu: Choose photos, and Take photo where the phone has a camera.
+                    if (onTakePhoto != null) DropdownMenu(photoMenu, onDismissRequest = { photoMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                        DropdownMenuItem(
+                            text = { Text(PhoneMessages.`phoneCardsChoosePhotos`(), style = PhoneFonts.callout, color = palette.text) },
+                            onClick = { photoMenu = false; onAddPhotos() }, modifier = Modifier.testTag("choose-photos"),
+                        )
+                        DropdownMenuItem(
+                            text = { Text(PhoneMessages.`phoneCardsTakePhoto`(), style = PhoneFonts.callout, color = palette.text) },
+                            onClick = { photoMenu = false; onTakePhoto() }, modifier = Modifier.testTag("take-photo"),
+                        )
+                    }
+                }
             }
             val lit = open && canSend
             Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {

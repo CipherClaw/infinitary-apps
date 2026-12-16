@@ -196,6 +196,15 @@ class TalkComposeJourney : TalkJourney() {
             clip.description.extras = PersistableBundle().apply { putBoolean(SUPPRESS_CLIPBOARD_PREVIEW, true) }
             clipboard.setPrimaryClip(clip)
         }
+        // A long press with the keyboard down raises it, which moves the box and its open menu after the menu is read, so a
+        // tap on Paste lands where the menu was. With the keyboard up first, the menu opens where it stays.
+        tap(By.res("message-input"))
+        requireVisible(By.res("hide-keyboard"), "the keyboard-down button the raised keyboard brings")
+        var last: Rect? = null
+        requireSoon("The message box never came to rest above the raised keyboard") {
+            val now = device.findObject(By.res("message-input"))?.visibleBounds
+            (now != null && now == last).also { last = now }
+        }
         requireVisible(By.res("message-input"), "the message box").longClick()
         tap(By.text("Paste"))
         requireSoon("The pasted picture never joined the box's photos", 30_000) { count(By.res("photo-chip")) == held + 1 }

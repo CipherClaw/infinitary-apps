@@ -3176,6 +3176,7 @@ phoneCardsApprovalAsks	confirmation
 phoneCardsApprovalOnDevices	computer,devices	
 phoneCardsApprovalStillWaiting		
 phoneCardsApprovalTurnOn	computer	
+phoneCardsCameraNotAllowed		
 phoneCardsChooseFallback		
 phoneCardsChoosePhotos		
 phoneCardsChosen		

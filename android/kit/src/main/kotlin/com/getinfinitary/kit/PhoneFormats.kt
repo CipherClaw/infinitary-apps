@@ -136,6 +136,6 @@ object PhoneFormats {
 
     private fun instant(at: Double): Instant = Instant.ofEpochMilli(at.roundToLong())
 
-    private fun sameDay(a: Double, b: Double, zone: ZoneId): Boolean =
+    fun sameDay(a: Double, b: Double, zone: ZoneId): Boolean =
         instant(a).atZone(zone).toLocalDate() == instant(b).atZone(zone).toLocalDate()
 }

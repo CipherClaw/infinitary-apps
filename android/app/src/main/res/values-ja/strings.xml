@@ -3418,6 +3418,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s ではご本人の確認ができません。%2$s で、今回だけ許可してください。</string>
     <string name="phoneCardsApprovalStillWaiting">コンピューターはこの判断を受け付けませんでした。使用はまだ待機しています。</string>
     <string name="phoneCardsApprovalTurnOn">ここで許可するには、「設定」で「シークレットの使用を承認」をオンにしてください。%1$s で許可することもできます。</string>
+    <string name="phoneCardsCameraNotAllowed">写真を撮るには、「設定」で Infinitary の「カメラ」を許可してください。</string>
     <string name="phoneCardsChooseFallback">選択</string>
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>

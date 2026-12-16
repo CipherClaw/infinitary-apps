@@ -3656,6 +3656,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s não consegue confirmar que é você, então permita esta vez em %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">Seu computador não aceitou esta decisão. O uso continua aguardando.</string>
     <string name="phoneCardsApprovalTurnOn">Para permitir aqui, ative Aprova usos de segredos em Ajustes. Você também pode permitir em %1$s.</string>
+    <string name="phoneCardsCameraNotAllowed">Permita a Câmera para o Infinitary em Ajustes para tirar uma foto.</string>
     <string name="phoneCardsChooseFallback">Escolher</string>
     <string name="phoneCardsChoosePhotos">Escolher fotos</string>
     <string name="phoneCardsChosen">Escolhido</string>

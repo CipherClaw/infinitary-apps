@@ -4013,6 +4013,7 @@
     <string name="phoneCardsApprovalOnDevices">لا يستطيع %1$s التأكد من أنك أنت، لذا اسمح بهذا مرة واحدة على %2$s.</string>
     <string name="phoneCardsApprovalStillWaiting">لم يقبل حاسوبك هذا القرار. لا يزال الاستخدام بالانتظار.</string>
     <string name="phoneCardsApprovalTurnOn">للسماح من هنا، فعّل «يوافق على استخدام الأسرار» في الإعدادات. يمكنك أيضًا السماح على %1$s.</string>
+    <string name="phoneCardsCameraNotAllowed">اسمح بالوصول إلى «الكاميرا» لـ Infinitary في الإعدادات لالتقاط صورة.</string>
     <string name="phoneCardsChooseFallback">اختيار</string>
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>

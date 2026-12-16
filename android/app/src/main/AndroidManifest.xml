@@ -37,7 +37,8 @@
                 <data android:scheme="infinitary" android:host="join" />
             </intent-filter>
         </activity>
-        <!-- An opened card file's copy, lent to the system viewer or share sheet with a read grant (docs/android.md, "Files on a card"). -->
+        <!-- An opened card file's copy, lent to the system viewer or share sheet with a read grant (docs/android.md, "Files on a card"),
+             and the picture Take photo lends the system camera to write (docs/android.md, "Home"). -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.cardfiles"

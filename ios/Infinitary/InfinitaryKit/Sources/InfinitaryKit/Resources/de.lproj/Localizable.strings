@@ -3058,6 +3058,7 @@
 "phoneCardsApprovalOnDevices" = "%1$@ kann nicht bestätigen, dass du es bist. Erlaube es darum einmal auf %2$@.";
 "phoneCardsApprovalStillWaiting" = "Dein Computer hat diese Entscheidung nicht angenommen. Die Nutzung wartet weiter.";
 "phoneCardsApprovalTurnOn" = "Um hier zu erlauben, schalte in den Einstellungen „Gibt Geheimnisse frei“ ein. Du kannst auch auf %1$@ erlauben.";
+"phoneCardsCameraNotAllowed" = "Erlaube „Kamera“ für Infinitary in den Einstellungen, um ein Foto aufzunehmen.";
 "phoneCardsChooseFallback" = "Wählen";
 "phoneCardsChoosePhotos" = "Fotos auswählen";
 "phoneCardsChosen" = "Gewählt";

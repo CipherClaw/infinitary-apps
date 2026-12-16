@@ -3418,6 +3418,7 @@
     <string name="phoneCardsApprovalOnDevices">%1$s 无法确认是你本人，请在 %2$s 上允许这一次。</string>
     <string name="phoneCardsApprovalStillWaiting">你的电脑没有接受这个决定。这次使用仍在等待。</string>
     <string name="phoneCardsApprovalTurnOn">要在这里允许，请在“设置”中开启“批准机密使用”。你也可以在 %1$s 上允许。</string>
+    <string name="phoneCardsCameraNotAllowed">请在“设置”中允许 Infinitary 访问“相机”以拍照。</string>
     <string name="phoneCardsChooseFallback">选择</string>
     <string name="phoneCardsChoosePhotos">选择照片</string>
     <string name="phoneCardsChosen">已选择</string>

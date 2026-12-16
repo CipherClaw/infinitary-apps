@@ -1,5 +1,25 @@
 package com.getinfinitary.app
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.launch
+import java.io.File
+import androidx.compose.foundation.content.MediaType
+import androidx.compose.foundation.content.TransferableContent
+import androidx.compose.foundation.content.consume
+import androidx.compose.foundation.content.hasMediaType
 import android.content.ContentResolver
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
@@ -129,6 +149,21 @@ suspend fun addPickedPhotos(
     return problem
 }
 
+/**
+ * What a box's field is handed by Paste, from its menu or Ctrl+V, by a drop or by the keyboard: each item of a clip that
+ * names a picture and holds no words goes to `add` as the box's Photos button's would, and the rest pastes as words, as the
+ * iPhone's boxes take a paste. A picture a keyboard hands over can be read only until the InputContentInfo inside `grant`
+ * is collected, so `add` holds the content it is given until its read ends.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+fun takePictures(content: TransferableContent, add: (pictures: List<Uri>, grant: Any) -> Unit): TransferableContent? {
+    if (!content.hasMediaType(MediaType.Image)) return content
+    val pictures = mutableListOf<Uri>()
+    val rest = content.consume { item -> item.text == null && item.uri?.also(pictures::add) != null }
+    if (pictures.isNotEmpty()) add(pictures, content)
+    return rest
+}
+
 /** A box's photos as removable chips in one row that scrolls sideways, as the message box draws them. */
 @Composable
 fun PhotoChips(photos: List<PhonePhoto>, tag: String, remove: (PhonePhoto) -> Unit) {
@@ -149,5 +184,41 @@ fun PhotoChips(photos: List<PhonePhoto>, tag: String, remove: (PhonePhoto) -> Un
                 )
             }
         }
+    }
+}
+
+/**
+ * Take photo, as the iPhone's camera in Add photos: the system camera writes one picture into a copy this app lends it
+ * through its file provider, and `taken` reads that copy, which is deleted once read. Returns null on a phone with no
+ * camera, so the menu offers only Choose photos. The app declares the camera for joining by code, so Android lends the
+ * camera to another app's capture only once this app holds that permission: the first press asks for it, and `refused`
+ * runs when the person turns it down, or Android no longer asks because they did before.
+ */
+@Composable
+fun rememberTakePhoto(refused: () -> Unit, taken: suspend (Uri) -> Unit): (() -> Unit)? {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val hasCamera = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+    var shot by rememberSaveable { mutableStateOf<String?>(null) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        val file = shot?.let(::File) ?: return@rememberLauncherForActivityResult
+        shot = null
+        if (!saved) { file.delete(); return@rememberLauncherForActivityResult }
+        scope.launch { try { taken(Uri.fromFile(file)) } finally { file.delete() } }
+    }
+    fun open() {
+        val file = File(File(context.cacheDir, "card-photos").apply { mkdirs() }, "${UUID.randomUUID()}.jpg")
+        shot = file.path
+        // A phone with a camera but no app that answers a capture opens nothing.
+        if (runCatching { camera.launch(FileProvider.getUriForFile(context, CardFileViewer.authority(context), file)) }.isFailure) {
+            shot = null
+            file.delete()
+        }
+    }
+    val allow = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) open() else refused() }
+    if (!hasCamera) return null
+    return {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) open()
+        else allow.launch(Manifest.permission.CAMERA)
     }
 }
