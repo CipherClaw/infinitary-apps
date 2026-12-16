@@ -759,7 +759,9 @@ The upload key and the service account's key are kept in Infinitary's Secrets an
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
-The move job captures and validates the localized listing before it publishes the supported assets and moves the build. Play reviews the build before testers or people get it. Foldable pictures are staged separately in Play Console ("The listing").
+The move job captures and validates the localized listing before it publishes the supported assets and moves the build.
+Play reviews the build before testers or people get it.
+Foldable pictures are staged separately in Play Console ("The listing").
 The closed test's testers are the people from issue #201, as a Google Group the crew makes and adds to the closed track in Play Console in the task's browser, after the captain signs in and on their yes.
 
 A view-breaking desktop release waits for the Android build as well as the iPhone's (`docs/alpha.md`, "The phone goes first").
@@ -785,9 +787,11 @@ The crew does the setup after merge; the captain gives only the sign-ins and the
 `android-play-pictures.yml` builds the app once and takes 15 pictures of its built-in sample in each of the 12 languages: eight phone, three foldable and four 10-inch tablet.
 The picture jobs use free hosted Ubuntu and Google's Play emulator profiles; they need no joined computer, Play sign-in or release signing key.
 The release does not commit the pictures: the workflow keeps the complete listing as `play-store-listing`, with review captions from the catalog beside the PNGs.
-An Android workflow request with `parts: play-listing` previews those same assets without touching Play. The crew checks each PNG before requesting the move.
+An Android workflow request with `parts: play-listing` previews those same assets without touching Play.
+The crew checks each PNG before requesting the move.
 A move refuses missing or over-limit text, incomplete picture sets and foldable sets without a 1:1 inner, 4:3 inner landscape and 10:16 outer portrait image in every language.
-The Android Publisher API does not have a foldable screenshot type. The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
+The Android Publisher API does not have a foldable screenshot type.
+The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
 Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
 
 ## The parity ledger
