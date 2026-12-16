@@ -77,6 +77,13 @@ it("keeps the captain's answer to a question with what they first asked", () => 
   expect(heard.take(5_000)).toBe("Rename the task. Fix the footer.");
 });
 
+it("keeps words said right after a request for the next one", () => {
+  const heard = conversation(["captain", "Merge the footer fix.", 0, 1_000]);
+  expect(heard.take(1_000)).toBe("Merge the footer fix.");
+  heard.add("captain", " Wait, the sign-in one.", 1_200, 2_000);
+  expect(heard.take(2_100)).toBe("Wait, the sign-in one.");
+});
+
 /**
  * The rule: no word the captain said is ever in two requests, so no request
  * starts twice. Every order of up to six events runs on the real code: the
