@@ -27,7 +27,10 @@ const CAN_ASK_HELLO: (number | undefined)[] = [
   HELLO_AVAILABILITY.available,
   HELLO_AVAILABILITY.deviceBusy,
 ];
-const HELLO: (number | undefined)[] = [...Object.values(HELLO_AVAILABILITY), undefined];
+const HELLO: [string, number | undefined][] = [
+  ...Object.entries(HELLO_AVAILABILITY),
+  ["nothing", undefined],
+];
 
 /** One PC: what Windows holds of the account, and the app's starts on it. */
 class Pc {
@@ -103,20 +106,22 @@ function* orders(length: number): Generator<Event[]> {
   for (const first of orders(length - 1)) for (const next of EVENTS) yield [...first, next];
 }
 
-const cases = function* () {
+function* cases(hello: number | undefined) {
   // Every shorter order is the start of one of these.
-  for (const hello of HELLO)
-    for (const lockedAfter of LOCKOUTS)
-      for (const empty of [true, false])
-        for (const order of orders(LONGEST))
-          yield { pc: new Pc(hello, lockedAfter, empty), hello, lockedAfter, empty, order };
-};
+  for (const lockedAfter of LOCKOUTS)
+    for (const empty of [true, false])
+      for (const order of orders(LONGEST))
+        yield { pc: new Pc(hello, lockedAfter, empty), lockedAfter, empty, order };
+}
 
-describe("the check for an empty Windows password", () => {
+// A test for each answer Hello gives keeps each within vitest's own limit.
+describe.each(HELLO)("the check for an empty Windows password, Hello answering %s", (_, hello) => {
+  const canAskHello = CAN_ASK_HELLO.includes(hello);
+
   it("never leaves less than half the failed sign-ins the PC allows", async () => {
     const broken: unknown[] = [];
     let counted = 0;
-    for (const { pc, lockedAfter, ...one } of cases()) {
+    for (const { pc, lockedAfter, ...one } of cases(hello)) {
       for (const event of one.order) await pc.after(event);
       counted += pc.counted.length;
       if (lockedAfter > 0 && pc.counted.some((count) => count > lockedAfter / 2))
@@ -124,22 +129,24 @@ describe("the check for an empty Windows password", () => {
     }
     expect(broken.slice(0, 3)).toEqual([]);
     // Orders that never tried a password would hold the rule without testing it.
-    expect(counted).toBeGreaterThan(1_000);
+    if (canAskHello) expect(counted).toBe(0);
+    else expect(counted).toBeGreaterThan(1_000);
   });
 
   it("says a PC cannot confirm only where Hello cannot be asked and the password is empty, and always there while it may try", async () => {
     const broken: unknown[] = [];
     const answers = { able: 0, unable: 0 };
-    for (const { pc, ...one } of cases()) {
+    for (const { pc, ...one } of cases(hello)) {
       for (const event of one.order) await pc.after(event);
       const { empty, room } = pc;
       const able = await pc.available();
       answers[able ? "able" : "unable"] += 1;
-      const nothingToAsk = !CAN_ASK_HELLO.includes(one.hello) && empty;
+      const nothingToAsk = !canAskHello && empty;
       // Too many failed sign-ins leave the password unread, and the PC counts as able.
       if (able === nothingToAsk && (nothingToAsk ? room : true)) broken.push({ ...one, able });
     }
     expect(broken.slice(0, 3)).toEqual([]);
-    expect(Math.min(answers.able, answers.unable)).toBeGreaterThan(1_000);
+    expect(answers.able).toBeGreaterThan(1_000);
+    if (!canAskHello) expect(answers.unable).toBeGreaterThan(1_000);
   });
 });
