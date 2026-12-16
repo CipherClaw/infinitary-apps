@@ -324,9 +324,10 @@ The line is read whole first: one part that is not a plain, known and well-forme
 A well-formed line runs in order, one after `&&` only when the one before it was not refused, and each answer comes under its command's name; a line whose every command was refused is an error.
 The answers are the tools' own, pictures included, and are not reshaped as a crewmate's shell answers are.
 
-The prompt lists each held verb once: the tool's name, its call template and what it is for (`seatCommandsNote`), then asks for `<command> <verb> --help --full` before a verb's first call in a conversation and again after a summary, since that help holds the rules a typed tool's description gave.
-It asks for the facts that decide a call before that help, since a model that reads a verb's help beside them tends to make the call whatever they say, and for no fact the context already holds, since a model told only to read first goes on checking a turn that needs one short answer.
-A verb's line there says when to call it as well as what it does, because it is read before the help.
+The prompt lists each held tool once: its name, the command that runs it and the tool's own description, whole (`seatCommandsNote`), then asks for `<command> <verb> --help --full` before a verb's first call in a conversation and again after a summary, since that help holds each field's rule.
+A description says when to call a tool as well as what it does, so it is read in the list, before the first mate decides, as a typed tool's is; a field's rule is needed only once the call is being written, so it waits in the help.
+Each rule is written once, in the tool's own description or field, and both modes are served it from there.
+`SEAT_COMMANDS` holds a verb's name and its tool and no other words, and the sentences around the list say only how a command is run, so nothing is worded for commands alone: a rule said a second time for one mode is heard by that mode only, and drifts from its source.
 A typed tool's field may point at another tool's ("As create_task's short_title."), which a model reads beside it; a help is read alone, so it writes the rule out (`seatToolSpec`).
 Everything the first mate reads names its commands: the prompt and the tools' descriptions through `inSeatCommands`, and wakes, context and refusals through `seatTool` and `seatWords` (`src/core/axi/appToolWords.ts`), asked at each mention because a wake can be written before the conversation opens.
 Text that names a read in words, such as `app_state read models.offered`, goes through `inSeatCommands` or `seatWords` whole, which write the flags that run it.

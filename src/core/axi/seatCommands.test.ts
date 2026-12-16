@@ -14,7 +14,12 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import type { JsonSchema } from "./appToolCommands";
-import { SeatCommandRefusal, type SeatCommandStep, seatCommandTool } from "./seatCommands";
+import {
+  SeatCommandRefusal,
+  type SeatCommandStep,
+  seatCommandsNote,
+  seatCommandTool,
+} from "./seatCommands";
 import { SEAT_COMMANDS } from "./seatRegistry";
 
 // Intent: INF-10069's approved plan, part `firstmate-commands`: the first mate's tools become a few
@@ -58,6 +63,34 @@ describe("the first mate's commands", () => {
     expect(held.filter((name) => verbsOf(name) !== 1)).toEqual(["read_more"]);
     expect(VERBS.filter(({ tool }) => !held.includes(tool))).toEqual([]);
     expect(new Set(VERBS.map(({ words }) => words)).size).toBe(VERBS.length);
+  });
+
+  // Intent: the captain's ask, after four rounds of rules written for commands alone, for a fix
+  // "in a robust and fundamental way": what a tool is for and when to call it is written once, in
+  // the tool's own description, so a first mate on commands decides from the words one on typed
+  // tools reads. A line worded here a second time would be heard in one mode only.
+  it("say of each tool, in the list a first mate is served, that tool's own description whole", async () => {
+    const { held, run } = await recording();
+    const names = held.map((tool) => tool.name);
+    const listed = seatCommandsNote(held)
+      .split("\n")
+      .filter((line) => line.startsWith("- "));
+    expect(listed).toHaveLength(VERBS.length);
+    let wordForWord = 0;
+    for (const { words, tool: name } of VERBS) {
+      const tool = held.find((candidate) => candidate.name === name) as BoundTool;
+      const opening = `- ${name}: \`${words}\` - `;
+      const line = listed.find((candidate) => candidate.startsWith(opening));
+      expect(line, words).toBeDefined();
+      const said = (line as string).slice(opening.length);
+      const help = decode((await run(`${words} --help --full`)).text) as { description: string };
+      expect(said, words).toBe(help.description);
+      // A description that names no tool has no name to write as a command, so it is served as typed.
+      if (names.some((other) => tool.description.includes(other))) continue;
+      expect(said, words).toBe(tool.description);
+      wordForWord++;
+    }
+    expect(wordForWord).toBeGreaterThan(10);
   });
 
   // A typed tool's field may point at another tool's, which the first mate reads beside it; a

@@ -10,7 +10,6 @@ import {
   type BridgeToolSpec,
   type JsonSchema,
   parseAppToolParams,
-  verbCallTemplate,
 } from "./appToolCommands";
 import { appToolCommandSpec } from "./appToolRegistry";
 import { inSeatCommands, withSeatWords } from "./appToolWords";
@@ -371,32 +370,28 @@ export function seatServing(
 }
 
 /**
- * The prompt's list of the commands over the held `tools`: each verb as a call
- * template beside the tool's own name, which a saved direction or an older
- * message may still use, and what it is for.
+ * The prompt's list of the commands over the held `tools`: each tool's own
+ * name, which a saved direction or an older message may still use, the command
+ * that runs it and the tool's own description, whole and as its help gives it.
+ * A first mate decides whether to call from the same words a typed tool
+ * shows it, so nothing here is written a second time or for commands alone;
+ * the words around the list say only how a command is run.
  */
 export function seatCommandsNote(tools: readonly BoundTool[]): string {
-  const held = new Map(tools.map((tool) => [tool.name, tool]));
   const lines = SEAT_COMMAND_TABLE.commands.flatMap((def) =>
     def.verbs.flatMap((entry) => {
-      const tool = held.get(entry.tool);
+      const tool = tools.find((held) => held.name === entry.tool);
       if (!tool) return [];
-      const template = verbCallTemplate(
-        def.command,
-        entry.verb,
-        tool.parameters as unknown as JsonSchema,
-        entry.shows,
-        [],
-        { files: SEAT_COMMAND_TABLE.files, ...(entry.leaves ? { leaves: entry.leaves } : {}) },
-      );
-      return [`- ${entry.tool}: \`${template}\` - ${entry.does}`];
+      return [
+        `- ${entry.tool}: \`${def.command} ${entry.verb}\` - ${inSeatCommands(tool.description)}`,
+      ];
     }),
   );
   // i18n-exempt: served to the first mate in English
   return [
-    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the command that runs it, and what it is for:`,
+    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the command that runs it, and the tool's own description:`,
     ...lines,
     `An answer or message that gives a next call as a tool and its args means that tool's command with --input '<args>'.`,
-    "Let the facts and your instructions decide whether a call that changes something or reaches someone is needed at all; often none is. First read any fact that decides it and that your context does not already hold, and no more. Only then, before that verb's first call in a conversation and again after a summary, read `<command> <verb> --help --full`: it holds the rules and flags this list leaves out. Join reads, or calls that need nothing from each other's answers, with `;` in one line.",
+    "Before a verb's first call in a conversation, and again after a summary, read `<command> <verb> --help --full`: it gives the verb's flags and each one's rule. Join reads, or calls that need nothing from each other's answers, with `;` in one line.",
   ].join("\n");
 }
