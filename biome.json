@@ -502,6 +502,7 @@
         "!src/core/orchestrator/firstmateAgent.capture.test.ts",
         "!src/core/orchestrator/firstmateAgent.context.test.ts",
         "!src/core/orchestrator/firstmateAgent.delivery.test.ts",
+        "!src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
         "!src/core/orchestrator/firstmateAgent.flagship.test.ts",
         "!src/core/orchestrator/firstmateAgent.handoffs.test.ts",
         "!src/core/orchestrator/firstmateAgent.inbox.test.ts",

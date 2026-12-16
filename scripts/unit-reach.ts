@@ -892,6 +892,11 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "tests/browser/work-notice-folds.test.tsx",
     ],
   },
+  // Card lifecycle cases drive the delivery judgment through the first-mate harness.
+  {
+    owns: (path) => path === "src/core/orchestrator/answerDelivery.ts",
+    readers: ["src/core/orchestrator/firstmateAgent.deliveryCards.test.ts"],
+  },
   // src/shared/cards.ts re-exports what a card's footer click carries from
   // src/shared/cardAnswers.ts and is a hub over TWO_HOP_IMPORTER_CAP, so the tests
   // that name those exports through it, parse or call them as they run, browser tests
@@ -958,6 +963,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/orchestrator/firstmateAgent.cardHeldStart.test.ts",
       "src/core/orchestrator/firstmateAgent.context.test.ts",
       "src/core/orchestrator/firstmateAgent.delivery.test.ts",
+      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
       "src/core/orchestrator/firstmateAgent.flagship.test.ts",
       "src/core/orchestrator/firstmateAgent.handoffs.test.ts",
       "src/core/orchestrator/firstmateAgent.knowledge.test.ts",
