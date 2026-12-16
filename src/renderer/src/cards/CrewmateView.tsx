@@ -266,6 +266,7 @@ const Composer = memo(function Composer({
     useShellStore.setState((s) => ({ replyErrors: { ...s.replyErrors, [pageNotes]: why } }));
   const [focus, setFocus] = useState(false);
   const field = useRef<HTMLTextAreaElement | null>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
   const text = draft.trim();
   const notes = useShellStore((s) => s.replyNotes[pageNotes] ?? NO_NOTES);
   const writing = useShellStore((s) =>
@@ -430,6 +431,7 @@ const Composer = memo(function Composer({
       )}
       {/* The whole box takes a drop: the pictures and files waiting in it, and its line. */}
       <div
+        ref={boxRef}
         className="fm-crew-box"
         data-file-drop={drop.over ? "over" : undefined}
         {...drop.handlers}
@@ -460,6 +462,8 @@ const Composer = memo(function Composer({
               images={images}
               sending={sending}
               onRemove={(id) => useShellStore.getState().removeReplyImage(pageNotes, id)}
+              box={boxRef}
+              field={field}
             />
             {files && <PendingFileChips intake={files} />}
           </div>

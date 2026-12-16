@@ -1433,8 +1433,11 @@ composerHintFeedback	command
 composerHintReplaces		
 composerHintSendsAsNew		
 composerLines	count	count
+composerPictureOpen	name	
+composerPicturePeekHint		
 composerPictureTooBig	max	
 composerPicturesBudget	max	
+composerPicturesNotSent		
 composerReplacesLast		
 composerTextTooBig	max	
 composerTooLargeForHome		
@@ -7402,6 +7405,7 @@ uiPictureViewerPause
 uiPictureViewerPicturesFrom	title	
 uiPictureViewerPlay		
 uiPictureViewerPrevious		
+uiPictureViewerRemove		
 uiPictureViewerReplay		
 uiPictureViewerSaveFailed		
 uiPictureViewerSaveToDownloads		

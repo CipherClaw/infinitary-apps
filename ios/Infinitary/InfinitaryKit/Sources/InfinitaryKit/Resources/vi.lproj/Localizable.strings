@@ -1366,8 +1366,11 @@
 "composerHintFeedback" = "%1$@: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng";
 "composerHintReplaces" = "thay thế ·";
 "composerHintSendsAsNew" = "gửi như tin mới";
+"composerPictureOpen" = "Mở %1$@";
+"composerPicturePeekHint" = "Nhấp hoặc nhấn Enter để mở";
 "composerPictureTooBig" = "Ảnh đó quá lớn nên chưa được thêm. Mỗi ảnh tối đa %1$@ MB.";
 "composerPicturesBudget" = "Một tin nhắn chứa tối đa tổng cộng %1$@ MB ảnh.";
+"composerPicturesNotSent" = "Ảnh chưa gửi";
 "composerReplacesLast" = "Thay thế tin nhắn gần nhất của bạn";
 "composerTextTooBig" = "Văn bản đó quá lớn nên chưa được thêm. Văn bản dán vào tối đa %1$@ MB.";
 "composerTooLargeForHome" = "Tin nhắn này quá dài để gửi cùng lúc đến máy tính kia. Hãy gửi ít ảnh hơn hoặc tệp ngắn hơn, hoặc cập nhật Infinitary trên máy tính đó.";
@@ -7149,6 +7152,7 @@
 "uiPictureViewerPicturesFrom" = "Ảnh từ %1$@";
 "uiPictureViewerPlay" = "Phát";
 "uiPictureViewerPrevious" = "Ảnh trước";
+"uiPictureViewerRemove" = "Gỡ khỏi tin nhắn";
 "uiPictureViewerReplay" = "Phát lại";
 "uiPictureViewerSaveFailed" = "Không thể lưu ảnh";
 "uiPictureViewerSaveToDownloads" = "Lưu vào Tải về";

@@ -1573,8 +1573,11 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s줄</item>
     </plurals>
+    <string name="composerPictureOpen">%1$s 열기</string>
+    <string name="composerPicturePeekHint">클릭하거나 Enter를 눌러 열기</string>
     <string name="composerPictureTooBig">이 사진은 너무 커서 추가하지 않았어요. 사진은 한 장에 %1$sMB까지 넣을 수 있어요.</string>
     <string name="composerPicturesBudget">메시지 하나에는 사진을 합쳐서 %1$sMB까지 담을 수 있어요.</string>
+    <string name="composerPicturesNotSent">아직 보내지 않은 사진</string>
     <string name="composerReplacesLast">마지막 메시지를 대신해요</string>
     <string name="composerTextTooBig">이 텍스트는 너무 커서 추가하지 않았어요. 붙여 넣는 텍스트는 %1$sMB까지 넣을 수 있어요.</string>
     <string name="composerTooLargeForHome">이 메시지는 너무 길어서 다른 컴퓨터에 한 번에 보낼 수 없어요. 함께 보내는 사진을 줄이거나 파일을 짧게 하거나, 그쪽의 Infinitary를 업데이트해 주세요.</string>
@@ -7914,6 +7917,7 @@
     <string name="uiPictureViewerPicturesFrom">%1$s의 사진</string>
     <string name="uiPictureViewerPlay">재생</string>
     <string name="uiPictureViewerPrevious">이전 사진</string>
+    <string name="uiPictureViewerRemove">메시지에서 제거</string>
     <string name="uiPictureViewerReplay">다시 재생</string>
     <string name="uiPictureViewerSaveFailed">사진을 저장할 수 없어요</string>
     <string name="uiPictureViewerSaveToDownloads">다운로드에 저장</string>

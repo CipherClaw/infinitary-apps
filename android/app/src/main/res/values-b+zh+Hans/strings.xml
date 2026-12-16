@@ -1573,8 +1573,11 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s 行</item>
     </plurals>
+    <string name="composerPictureOpen">打开 %1$s</string>
+    <string name="composerPicturePeekHint">点击或按 Enter 打开</string>
     <string name="composerPictureTooBig">该图片太大，未添加。每张图片最大 %1$s MB。</string>
     <string name="composerPicturesBudget">一条消息的图片合计最多 %1$s MB。</string>
+    <string name="composerPicturesNotSent">尚未发送的图片</string>
     <string name="composerReplacesLast">替换你的上一条消息</string>
     <string name="composerTextTooBig">该文本太大，未添加。粘贴的文本最大 %1$s MB。</string>
     <string name="composerTooLargeForHome">这条消息太长，无法一次发送到另一台电脑。请少附一些图片或缩短文件，或者更新那边的 Infinitary。</string>
@@ -7914,6 +7917,7 @@
     <string name="uiPictureViewerPicturesFrom">来自 %1$s 的图片</string>
     <string name="uiPictureViewerPlay">播放</string>
     <string name="uiPictureViewerPrevious">上一张图片</string>
+    <string name="uiPictureViewerRemove">从消息中移除</string>
     <string name="uiPictureViewerReplay">重播</string>
     <string name="uiPictureViewerSaveFailed">无法保存图片</string>
     <string name="uiPictureViewerSaveToDownloads">保存到“下载”</string>

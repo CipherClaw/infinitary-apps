@@ -75,6 +75,7 @@
   "uiPictureViewerPicturesFrom": "來自 {title} 的圖片",
   "uiPictureViewerPlay": "播放",
   "uiPictureViewerPrevious": "上一張圖片",
+  "uiPictureViewerRemove": "從訊息中移除",
   "uiPictureViewerReplay": "重播",
   "uiPictureViewerSaveFailed": "無法儲存圖片",
   "uiPictureViewerSaveToDownloads": "儲存到「下載」",

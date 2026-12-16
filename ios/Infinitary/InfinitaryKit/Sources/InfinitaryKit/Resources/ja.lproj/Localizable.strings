@@ -1366,8 +1366,11 @@
 "composerHintFeedback" = "%1$@：Infinitary の開発者に問題やアイデアを伝えます";
 "composerHintReplaces" = "置き換え ·";
 "composerHintSendsAsNew" = "新しく送信";
+"composerPictureOpen" = "%1$@ を開く";
+"composerPicturePeekHint" = "クリックまたは Enter で開く";
 "composerPictureTooBig" = "この画像は大きすぎるため、追加されませんでした。画像は 1 枚 %1$@ MB までです。";
 "composerPicturesBudget" = "1 件のメッセージに付けられる画像は合計 %1$@ MB までです。";
+"composerPicturesNotSent" = "まだ送信していない画像";
 "composerReplacesLast" = "最後のメッセージを置き換えます";
 "composerTextTooBig" = "このテキストは大きすぎるため、追加されませんでした。貼り付けるテキストは %1$@ MB までです。";
 "composerTooLargeForHome" = "このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの Infinitary を更新してください。";
@@ -7149,6 +7152,7 @@
 "uiPictureViewerPicturesFrom" = "%1$@ の画像";
 "uiPictureViewerPlay" = "再生";
 "uiPictureViewerPrevious" = "前の画像";
+"uiPictureViewerRemove" = "メッセージから削除";
 "uiPictureViewerReplay" = "もう一度再生";
 "uiPictureViewerSaveFailed" = "画像を保存できませんでした";
 "uiPictureViewerSaveToDownloads" = "「ダウンロード」に保存";

@@ -1366,8 +1366,11 @@
 "composerHintFeedback" = "%1$@: dem Macher von Infinitary ein Problem oder eine Idee mitteilen";
 "composerHintReplaces" = "ersetzt ·";
 "composerHintSendsAsNew" = "sendet als neue";
+"composerPictureOpen" = "%1$@ öffnen";
+"composerPicturePeekHint" = "Klicken oder Enter zum Öffnen";
 "composerPictureTooBig" = "Dieses Bild ist zu groß und wurde nicht hinzugefügt. Ein Bild darf höchstens %1$@ MB groß sein.";
 "composerPicturesBudget" = "Eine Nachricht nimmt Bilder bis zu %1$@ MB zusammen auf.";
+"composerPicturesNotSent" = "Noch nicht gesendete Bilder";
 "composerReplacesLast" = "Ersetzt deine letzte Nachricht";
 "composerTextTooBig" = "Dieser Text ist zu groß und wurde nicht hinzugefügt. Eingefügter Text darf höchstens %1$@ MB groß sein.";
 "composerTooLargeForHome" = "Diese Nachricht ist zu lang, um sie auf einmal an den anderen Computer zu senden. Sende weniger Bilder oder kürzere Dateien mit, oder aktualisiere Infinitary dort.";
@@ -7149,6 +7152,7 @@
 "uiPictureViewerPicturesFrom" = "Bilder aus %1$@";
 "uiPictureViewerPlay" = "Abspielen";
 "uiPictureViewerPrevious" = "Vorheriges Bild";
+"uiPictureViewerRemove" = "Aus der Nachricht entfernen";
 "uiPictureViewerReplay" = "Erneut abspielen";
 "uiPictureViewerSaveFailed" = "Das Bild konnte nicht gesichert werden";
 "uiPictureViewerSaveToDownloads" = "In „Downloads“ sichern";

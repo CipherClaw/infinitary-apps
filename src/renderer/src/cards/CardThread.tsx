@@ -404,6 +404,7 @@ export function ReplyRow({
   // An empty reply shows its own key instead, as the main message shows its placeholder.
   const showMark = typingMark !== undefined && draft !== "" && !sending;
   const field = useRef<HTMLTextAreaElement | null>(null);
+  const replyBox = useRef<HTMLDivElement | null>(null);
   // The dictation key writes here while the field has focus (docs/composer.md, "Voice").
   const dictation = useDictationField(
     field,
@@ -445,6 +446,7 @@ export function ReplyRow({
       notes.length > 0);
   return (
     <div
+      ref={replyBox}
       data-card-reply={cardId}
       data-file-drop={drop.over ? "over" : undefined}
       {...drop.handlers}
@@ -481,6 +483,8 @@ export function ReplyRow({
         images={images}
         sending={sending}
         onRemove={(id) => removeReplyImage(cardId, id)}
+        box={replyBox}
+        field={field}
       />
       <div style={{ display: "flex" }}>
         <div

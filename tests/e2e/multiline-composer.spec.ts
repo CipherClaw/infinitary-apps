@@ -124,7 +124,7 @@ test("a long paste sends as a removable file with exact full text and recalls it
   await pastePictures(input, [{ name: "shot.png" }]);
   const picture = page.locator("[data-voice-input-attachment]");
   await expect(picture).toHaveCount(1);
-  await picture.getByRole("button").click();
+  await picture.getByRole("button", { name: "Remove shot.png", exact: true }).click();
   await expect(picture).toHaveCount(0);
 
   // Even many-line text below 2,000 characters is written to a file.

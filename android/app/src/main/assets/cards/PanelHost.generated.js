@@ -50685,6 +50685,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} lines`;
     }
   }
+  function composerPictureOpen(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح ${name}`;
+      case "de":
+        return `${name} öffnen`;
+      case "es":
+        return `Abrir ${name}`;
+      case "fr":
+        return `Ouvrir ${name}`;
+      case "ja":
+        return `${name} を開く`;
+      case "ko":
+        return `${name} 열기`;
+      case "pt-BR":
+        return `Abrir ${name}`;
+      case "ru":
+        return `Открыть ${name}`;
+      case "vi":
+        return `Mở ${name}`;
+      case "zh-Hans":
+        return `打开 ${name}`;
+      case "zh-Hant":
+        return `開啟 ${name}`;
+      case "en-XA":
+        return `[Öþéñ ${name} ~~]`;
+      case "ar-XB":
+        return `‮Open ‬${name}`;
+    }
+    return `Open ${name}`;
+  }
+  function composerPicturePeekHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقر أو اضغط Enter للفتح`;
+      case "de":
+        return `Klicken oder Enter zum Öffnen`;
+      case "es":
+        return `Haz clic o pulsa Enter para abrir`;
+      case "fr":
+        return `Cliquez ou appuyez sur Entrée pour ouvrir`;
+      case "ja":
+        return `クリックまたは Enter で開く`;
+      case "ko":
+        return `클릭하거나 Enter를 눌러 열기`;
+      case "pt-BR":
+        return `Clique ou pressione Enter para abrir`;
+      case "ru":
+        return `Клик или Enter — открыть`;
+      case "vi":
+        return `Nhấp hoặc nhấn Enter để mở`;
+      case "zh-Hans":
+        return `点击或按 Enter 打开`;
+      case "zh-Hant":
+        return `按一下或按 Enter 開啟`;
+      case "en-XA":
+        return `[Çļîçķ öŕ Éñţéŕ ţö öþéñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Click or Enter to open‬`;
+    }
+    return `Click or Enter to open`;
+  }
   function composerPictureTooBig(input2) {
     const max = input2.max;
     switch (currentLanguage()) {
@@ -50748,6 +50811,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A message takes up to ‬${max}‮ MB of pictures together.‬`;
     }
     return `A message takes up to ${max} MB of pictures together.`;
+  }
+  function composerPicturesNotSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صور لم تُرسل بعد`;
+      case "de":
+        return `Noch nicht gesendete Bilder`;
+      case "es":
+        return `Imágenes aún sin enviar`;
+      case "fr":
+        return `Images pas encore envoyées`;
+      case "ja":
+        return `まだ送信していない画像`;
+      case "ko":
+        return `아직 보내지 않은 사진`;
+      case "pt-BR":
+        return `Imagens ainda não enviadas`;
+      case "ru":
+        return `Ещё не отправленные изображения`;
+      case "vi":
+        return `Ảnh chưa gửi`;
+      case "zh-Hans":
+        return `尚未发送的图片`;
+      case "zh-Hant":
+        return `尚未傳送的圖片`;
+      case "en-XA":
+        return `[Þîçţûŕéš ñöţ šéñţ ýéţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pictures not sent yet‬`;
+    }
+    return `Pictures not sent yet`;
   }
   function composerReplacesLast() {
     switch (currentLanguage()) {
@@ -212032,6 +212126,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Previous picture`;
   }
+  function uiPictureViewerRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة من الرسالة`;
+      case "de":
+        return `Aus der Nachricht entfernen`;
+      case "es":
+        return `Quitar del mensaje`;
+      case "fr":
+        return `Retirer du message`;
+      case "ja":
+        return `メッセージから削除`;
+      case "ko":
+        return `메시지에서 제거`;
+      case "pt-BR":
+        return `Remover da mensagem`;
+      case "ru":
+        return `Убрать из сообщения`;
+      case "vi":
+        return `Gỡ khỏi tin nhắn`;
+      case "zh-Hans":
+        return `从消息中移除`;
+      case "zh-Hant":
+        return `從訊息中移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ƒŕöɱ ɱéššáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Remove from message‬`;
+    }
+    return `Remove from message`;
+  }
   function uiPictureViewerReplay() {
     switch (currentLanguage()) {
       case "ar":
@@ -222105,8 +222230,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerHintReplaces,
     composerHintSendsAsNew,
     composerLines,
+    composerPictureOpen,
+    composerPicturePeekHint,
     composerPictureTooBig,
     composerPicturesBudget,
+    composerPicturesNotSent,
     composerReplacesLast,
     composerTextTooBig,
     composerTooLargeForHome,
@@ -226912,6 +227040,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiPictureViewerPicturesFrom,
     uiPictureViewerPlay,
     uiPictureViewerPrevious,
+    uiPictureViewerRemove,
     uiPictureViewerReplay,
     uiPictureViewerSaveFailed,
     uiPictureViewerSaveToDownloads,
@@ -228449,8 +228578,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerHintReplaces": [],
     "composerHintSendsAsNew": [],
     "composerLines": ["count"],
+    "composerPictureOpen": ["name"],
+    "composerPicturePeekHint": [],
     "composerPictureTooBig": ["max"],
     "composerPicturesBudget": ["max"],
+    "composerPicturesNotSent": [],
     "composerReplacesLast": [],
     "composerTextTooBig": ["max"],
     "composerTooLargeForHome": [],
@@ -233256,6 +233388,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiPictureViewerPicturesFrom": ["title"],
     "uiPictureViewerPlay": [],
     "uiPictureViewerPrevious": [],
+    "uiPictureViewerRemove": [],
     "uiPictureViewerReplay": [],
     "uiPictureViewerSaveFailed": [],
     "uiPictureViewerSaveToDownloads": [],

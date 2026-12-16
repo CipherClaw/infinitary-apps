@@ -5,6 +5,7 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Button } from "../core/Button";
 import { fixedKeys } from "../core/fixedKeys";
 import { IconButton } from "../core/IconButton";
 import type { RowMenuItem } from "../core/MenuPanel";
@@ -147,7 +148,20 @@ export type PictureViewerProps = {
   marking?: ((picture: ViewerPicture) => ViewerMarking | undefined) | undefined;
   /** Copy and Save for the picture's menu. */
   menu?: ViewerMenu | undefined;
+  /** Remove from message, for pictures still waiting in a message box. */
+  remove?: ViewerRemove | undefined;
   onClose: () => void;
+};
+
+/**
+ * Remove from message in the viewer's header (the design skill's PictureViewer, "Pictures not
+ * sent yet"): the caller takes the picture at `index` out of its draft. The viewer then shows the
+ * next one, or the one before at the end, and closes once none is left.
+ */
+export type ViewerRemove = {
+  /** The draft is leaving, so nothing comes out of it. */
+  off: boolean;
+  act: (index: number) => void;
 };
 
 type Size = { width: number; height: number };
@@ -202,6 +216,7 @@ export function PictureViewer({
   onSounding,
   marking,
   menu,
+  remove,
   onClose,
 }: PictureViewerProps) {
   const [index, setIndex] = useState(() => Math.min(Math.max(first, 0), pictures.length - 1));
@@ -211,7 +226,13 @@ export function PictureViewer({
   // What each picture decoded to here: the truth, over the frame's report.
   const [decoded, setDecoded] = useState<Record<string, Size>>({});
   const dialogRef = useRef<HTMLDivElement>(null);
-  const { shown, leaving, open, close } = useViewerFade(dialogRef, onClose);
+  // The last picture removed stays drawn while the viewer fades, and leaves the draft as it goes.
+  const removedLast = useRef<number | null>(null);
+  const closed = useCallback(() => {
+    if (removedLast.current !== null) remove?.act(removedLast.current);
+    onClose();
+  }, [remove, onClose]);
+  const { shown, leaving, open, close } = useViewerFade(dialogRef, closed);
   const rowRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -408,6 +429,20 @@ export function PictureViewer({
     },
     [index, pictures, decoded, size, atOne],
   );
+
+  const removeShown = useCallback(() => {
+    if (!remove || remove.off || leaving) return;
+    if (pictures.length <= 1) {
+      removedLast.current = index;
+      close();
+      return;
+    }
+    remove.act(index);
+    // The next picture takes this one's place; at the end, the one before shows.
+    setIndex(Math.min(index, pictures.length - 2));
+    setZoomed(false);
+    setKeyBox(null);
+  }, [remove, leaving, pictures.length, index, close]);
 
   const toggle = useCallback(() => {
     if (!zoomable || !size || !box) return;
@@ -684,56 +719,70 @@ export function PictureViewer({
         </span>
       }
       tools={
-        point && (
-          <>
-            {point.on && (
-              <>
-                <IconButton
-                  label={m.cardNoteToolBox()}
-                  data-viewer-tool="box"
-                  aria-pressed={point.tool === "box"}
-                  tone={point.tool === "box" ? "accent" : "neutral"}
-                  onClick={() => point.setTool("box")}
-                  style={point.tool === "box" ? PRESSED_TOOL : noDrag}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
-                    <rect x="4.5" y="6.5" width="15" height="11" rx="1.5" />
-                  </svg>
-                </IconButton>
-                <IconButton
-                  label={m.cardNoteToolLine()}
-                  data-viewer-tool="line"
-                  aria-pressed={point.tool === "line"}
-                  tone={point.tool === "line" ? "accent" : "neutral"}
-                  onClick={() => point.setTool("line")}
-                  style={point.tool === "line" ? PRESSED_TOOL : noDrag}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
-                    <path d="M4 16c2.5-7 5-7 7-2s4.5 5 9-6" />
-                  </svg>
-                </IconButton>
-              </>
-            )}
-            <IconButton
-              label={m.cardNotePointAt()}
-              restWords={point.off}
-              off={point.off !== undefined}
-              keys={point.keys}
-              {...point.keyProps}
-              data-viewer-point-at=""
-              aria-pressed={point.on}
-              tone={point.on ? "accent" : "neutral"}
-              onClick={() => {
-                if (point.off === undefined) point.toggle();
-              }}
-              style={point.on ? PRESSED_TOOL : noDrag}
+        <>
+          {remove && (
+            <Button
+              variant="ghost"
+              size="sm"
+              data-viewer-remove=""
+              disabled={remove.off}
+              onClick={removeShown}
+              style={NO_DRAG}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
-                <path d="m4 4 7.07 17 2.51-7.39L21 11.07 4 4z" />
-              </svg>
-            </IconButton>
-          </>
-        )
+              {m.uiPictureViewerRemove()}
+            </Button>
+          )}
+          {point && (
+            <>
+              {point.on && (
+                <>
+                  <IconButton
+                    label={m.cardNoteToolBox()}
+                    data-viewer-tool="box"
+                    aria-pressed={point.tool === "box"}
+                    tone={point.tool === "box" ? "accent" : "neutral"}
+                    onClick={() => point.setTool("box")}
+                    style={point.tool === "box" ? PRESSED_TOOL : noDrag}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
+                      <rect x="4.5" y="6.5" width="15" height="11" rx="1.5" />
+                    </svg>
+                  </IconButton>
+                  <IconButton
+                    label={m.cardNoteToolLine()}
+                    data-viewer-tool="line"
+                    aria-pressed={point.tool === "line"}
+                    tone={point.tool === "line" ? "accent" : "neutral"}
+                    onClick={() => point.setTool("line")}
+                    style={point.tool === "line" ? PRESSED_TOOL : noDrag}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
+                      <path d="M4 16c2.5-7 5-7 7-2s4.5 5 9-6" />
+                    </svg>
+                  </IconButton>
+                </>
+              )}
+              <IconButton
+                label={m.cardNotePointAt()}
+                restWords={point.off}
+                off={point.off !== undefined}
+                keys={point.keys}
+                {...point.keyProps}
+                data-viewer-point-at=""
+                aria-pressed={point.on}
+                tone={point.on ? "accent" : "neutral"}
+                onClick={() => {
+                  if (point.off === undefined) point.toggle();
+                }}
+                style={point.on ? PRESSED_TOOL : noDrag}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" {...icon} aria-hidden="true">
+                  <path d="m4 4 7.07 17 2.51-7.39L21 11.07 4 4z" />
+                </svg>
+              </IconButton>
+            </>
+          )}
+        </>
       }
       closeLabel={m.uiPictureViewerClose()}
       close={close}

@@ -116,6 +116,13 @@ Your computer may no longer keep it."
 `Esc`, Close or a click on the backdrop leaves, focus returning to the line that opened it; the motion and theme are the viewer's.
 On the phone the log opens in a sheet with the line's words as its title, its size, the text selectable, and Done.
 
+**Pictures not sent yet.**
+A picture still waiting in a message box opens on the same surface from its chip's thumbnail ([VoiceInput](../voice/VoiceInput.prompt.md), "Waiting pictures"), titled "Pictures not sent yet", paging that box's waiting pictures in their order and opening at the one pressed.
+Its header carries **Remove from message**, a ghost `Button` between the count and Close: it takes the shown picture out of the draft and shows the next one, or the one before at the end, with the count following; on the last picture it closes the viewer and the focus goes to the box's field.
+It is off while that box's reply is leaving.
+`Esc`, Close or a click on the backdrop leaves, focus returning to the thumbnail of the picture shown.
+These pictures have no menu and take no mark.
+
 **A part full screen.**
 A part of a card's body that asks to open full screen - the map part's Full screen button or `F` - opens on the same surface: the same header, named "<card title>, full screen", with no count, and Close.
 Under it the body opens again, live, in a frame of its own filling the rest of the window, `--space-4` from its sides and foot, `--radius-m`, `--shadow-2`; the part fills that frame and the rest of the body stays out of sight.

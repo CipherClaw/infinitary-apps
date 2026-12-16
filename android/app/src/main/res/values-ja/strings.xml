@@ -1573,8 +1573,11 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s行</item>
     </plurals>
+    <string name="composerPictureOpen">%1$s を開く</string>
+    <string name="composerPicturePeekHint">クリックまたは Enter で開く</string>
     <string name="composerPictureTooBig">この画像は大きすぎるため、追加されませんでした。画像は 1 枚 %1$s MB までです。</string>
     <string name="composerPicturesBudget">1 件のメッセージに付けられる画像は合計 %1$s MB までです。</string>
+    <string name="composerPicturesNotSent">まだ送信していない画像</string>
     <string name="composerReplacesLast">最後のメッセージを置き換えます</string>
     <string name="composerTextTooBig">このテキストは大きすぎるため、追加されませんでした。貼り付けるテキストは %1$s MB までです。</string>
     <string name="composerTooLargeForHome">このメッセージは長すぎて、別のコンピューターに一度に送れません。添える画像を減らすかファイルを短くするか、そちらの Infinitary を更新してください。</string>
@@ -7914,6 +7917,7 @@
     <string name="uiPictureViewerPicturesFrom">%1$s の画像</string>
     <string name="uiPictureViewerPlay">再生</string>
     <string name="uiPictureViewerPrevious">前の画像</string>
+    <string name="uiPictureViewerRemove">メッセージから削除</string>
     <string name="uiPictureViewerReplay">もう一度再生</string>
     <string name="uiPictureViewerSaveFailed">画像を保存できませんでした</string>
     <string name="uiPictureViewerSaveToDownloads">「ダウンロード」に保存</string>

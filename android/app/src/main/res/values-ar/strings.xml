@@ -1913,8 +1913,11 @@
         <item quantity="many">%1$s سطرًا</item>
         <item quantity="other">%1$s سطر</item>
     </plurals>
+    <string name="composerPictureOpen">فتح %1$s</string>
+    <string name="composerPicturePeekHint">انقر أو اضغط Enter للفتح</string>
     <string name="composerPictureTooBig">هذه الصورة كبيرة جدًا، لذا لم تُضف. يمكن أن يصل حجم كل صورة إلى %1$s ميغابايت.</string>
     <string name="composerPicturesBudget">تحمل الرسالة حتى %1$s ميغابايت من الصور معًا.</string>
+    <string name="composerPicturesNotSent">صور لم تُرسل بعد</string>
     <string name="composerReplacesLast">تحل محل آخر رسالة لك</string>
     <string name="composerTextTooBig">هذا النص كبير جدًا، لذا لم يُضف. يمكن أن يصل حجم النص الملصق إلى %1$s ميغابايت.</string>
     <string name="composerTooLargeForHome">هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث Infinitary هناك.</string>
@@ -9184,6 +9187,7 @@
     <string name="uiPictureViewerPicturesFrom">صور من %1$s</string>
     <string name="uiPictureViewerPlay">تشغيل</string>
     <string name="uiPictureViewerPrevious">الصورة السابقة</string>
+    <string name="uiPictureViewerRemove">إزالة من الرسالة</string>
     <string name="uiPictureViewerReplay">إعادة التشغيل</string>
     <string name="uiPictureViewerSaveFailed">تعذّر حفظ الصورة</string>
     <string name="uiPictureViewerSaveToDownloads">حفظ في التنزيلات</string>

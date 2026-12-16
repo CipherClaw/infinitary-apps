@@ -1366,8 +1366,11 @@
 "composerHintFeedback" = "%1$@：向 Infinitary 的开发者报告问题或提出想法";
 "composerHintReplaces" = "替换 ·";
 "composerHintSendsAsNew" = "作为新消息发送";
+"composerPictureOpen" = "打开 %1$@";
+"composerPicturePeekHint" = "点击或按 Enter 打开";
 "composerPictureTooBig" = "该图片太大，未添加。每张图片最大 %1$@ MB。";
 "composerPicturesBudget" = "一条消息的图片合计最多 %1$@ MB。";
+"composerPicturesNotSent" = "尚未发送的图片";
 "composerReplacesLast" = "替换你的上一条消息";
 "composerTextTooBig" = "该文本太大，未添加。粘贴的文本最大 %1$@ MB。";
 "composerTooLargeForHome" = "这条消息太长，无法一次发送到另一台电脑。请少附一些图片或缩短文件，或者更新那边的 Infinitary。";
@@ -7149,6 +7152,7 @@
 "uiPictureViewerPicturesFrom" = "来自 %1$@ 的图片";
 "uiPictureViewerPlay" = "播放";
 "uiPictureViewerPrevious" = "上一张图片";
+"uiPictureViewerRemove" = "从消息中移除";
 "uiPictureViewerReplay" = "重播";
 "uiPictureViewerSaveFailed" = "无法保存图片";
 "uiPictureViewerSaveToDownloads" = "保存到“下载”";

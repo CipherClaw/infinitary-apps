@@ -113,6 +113,12 @@ On a computer that controls the first mate on another computer (`../devices/Remo
 Screen readers hear each file's name and state and "Added N file paths as text" when paths are typed, through a polite live region.
 Everything uses the existing tokens, focus ring and reduced-motion rule.
 
+Waiting pictures: every picture in the chip row, here, in a card's reply and in the Crewmate tab box, is the same chip (`WaitingPictures`): a thumbnail `--space-7` (48px) tall at the picture's own shape, 32px to 88px wide, `--radius-xs` with a `--line-1` hairline, then its name (`--fg-1`) over its size (`--fg-3`) at `--text-xs`, then Remove.
+The thumbnail is a button named "Open" and the picture's name, with the zoom-in cursor: a press, Enter or Space opens the [picture viewer](../cards/PictureViewer.prompt.md) titled "Pictures not sent yet" at that picture, paging the box's waiting pictures, with Remove from message in its header; Esc returns the focus to the thumbnail.
+The peek: a mouse resting on the thumbnail for `--delay-label`, or Tab reaching it, shows the picture fitted within 320 × 240px at its own shape on `--bg-2` with a `--line-2` hairline, `--radius-m` and `--shadow-2`, `--space-2` padding, above the message box and `--space-2` clear of it, lined up with the thumbnail and kept inside the window; under the picture its name (`--fg-1`) and "Click or Enter to open" (`--fg-3`) at `--text-xs`.
+It moves to another thumbnail at once while it shows or just after it went, as the icon label does; leaving, a press, any key, a drag or a scroll takes it away, and Esc takes it away and nothing else.
+It is decoration: hidden from assistive technology, taking no pointer, and never shown for touch.
+
 Count and limit: only typed words count (20,000 in the task prompt; 4,000 in replies).
 File previews do not count.
 The count appears from 80%; over the limit it turns `--warn`, send is disabled, and the hint reads “Too long to send.
@@ -154,7 +160,7 @@ A fifth picture, or one over 5 MB, is refused at paste while the others stay.
 A send the app did not take puts the words, pasted text and pictures back in an empty input; if the captain has started a new draft, that draft is never overwritten and the unsent message waits for Up.
 An Enter that confirms an input-method candidate never sends.
 
-Attachments: while idle, paste (cmd/ctrl+v) of png/jpeg/gif/webp images attaches them as chips in the chip row (small thumb + filename + x), at most four.
+Attachments: while idle, paste (cmd/ctrl+v) of png/jpeg/gif/webp images attaches them as waiting-picture chips in the chip row (above), at most four.
 Text+images and images-only are valid sends.
 Enter or the send control sends the composed turn (text + pasted text + attachments).
 Draft attachments and files live only in renderer compose state.

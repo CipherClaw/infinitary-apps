@@ -61,6 +61,10 @@ Pictures go with your message up to 25 MB together, 5 MB each, and text files up
 The first mate sees the first four pictures; a crewmate it starts or steers from your message gets every one.
 For other kinds of file, such as a PDF, or a text file over 5 MB, the box adds a file chip (up to 25 MB together) and keeps a copy with your message; a crewmate started or steered from the message gets that copy on whichever computer it runs. On your first mate's computer or another computer that runs work, a file over 25 MB up to 1 GB (or one that does not fit the 25 MB kept budget) becomes a chip that stays on its computer with nothing copied at send, and the crewmate copies it on demand from where it lies; on a computer that only controls your first mate, it is refused with a 25 MB notice.
 
+Before you send, each picture waits in the box with a preview, its name and its size.
+Rest the pointer on the preview, or press Tab to reach it, to see the picture larger just above the box.
+Click it or press Enter to open it large: the arrow keys go through the other pictures waiting, **Remove from message** takes the one shown out of your message, and Esc closes it.
+
 ### Talk instead of typing
 
 Press or hold the dictation key to talk.

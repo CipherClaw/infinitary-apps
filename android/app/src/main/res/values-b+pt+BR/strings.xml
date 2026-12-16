@@ -1709,8 +1709,11 @@
         <item quantity="many">%1$s linhas</item>
         <item quantity="other">%1$s linhas</item>
     </plurals>
+    <string name="composerPictureOpen">Abrir %1$s</string>
+    <string name="composerPicturePeekHint">Clique ou pressione Enter para abrir</string>
     <string name="composerPictureTooBig">Essa imagem é grande demais, então não foi adicionada. Cada imagem pode ter até %1$s MB.</string>
     <string name="composerPicturesBudget">Uma mensagem leva até %1$s MB de imagens no total.</string>
+    <string name="composerPicturesNotSent">Imagens ainda não enviadas</string>
     <string name="composerReplacesLast">Substitui sua última mensagem</string>
     <string name="composerTextTooBig">Esse texto é grande demais, então não foi adicionado. Um texto colado pode ter até %1$s MB.</string>
     <string name="composerTooLargeForHome">Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o Infinitary lá.</string>
@@ -8422,6 +8425,7 @@
     <string name="uiPictureViewerPicturesFrom">Imagens de %1$s</string>
     <string name="uiPictureViewerPlay">Reproduzir</string>
     <string name="uiPictureViewerPrevious">Imagem anterior</string>
+    <string name="uiPictureViewerRemove">Remover da mensagem</string>
     <string name="uiPictureViewerReplay">Repetir</string>
     <string name="uiPictureViewerSaveFailed">Não foi possível salvar a imagem</string>
     <string name="uiPictureViewerSaveToDownloads">Salvar em Downloads</string>

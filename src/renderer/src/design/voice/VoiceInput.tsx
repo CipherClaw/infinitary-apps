@@ -18,6 +18,7 @@ import type React from "react";
 import { useCallback, useId, useRef, useState } from "react";
 import { useAnimationLoop } from "../../character/motion";
 import { readLiveVoiceLevel } from "../../voice/liveVoiceLevel";
+import { WaitingPictures } from "../cards/WaitingPictures";
 import {
   ComposerCount,
   ComposerCountAnnouncer,
@@ -614,39 +615,13 @@ export function VoiceInput({
             overflowX: "auto",
           }}
         >
-          {attachments.map((att) => {
-            const name = att.name || m.uiVoiceImage();
-            return (
-              <div key={att.id} data-voice-input-attachment="" style={chipStyle}>
-                <img
-                  src={att.preview}
-                  alt=""
-                  style={{
-                    width: "var(--space-6)",
-                    height: "var(--space-6)",
-                    objectFit: "cover",
-                    borderRadius: "var(--radius-xs)",
-                  }}
-                />
-                <span
-                  style={{
-                    maxWidth: "var(--space-9)",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {name}
-                </span>
-                <IconButton
-                  label={m.uiVoiceRemove({ name })}
-                  onClick={() => onRemoveAttachment?.(att.id)}
-                >
-                  {VIco.x}
-                </IconButton>
-              </div>
-            );
-          })}
+          <WaitingPictures
+            images={attachments}
+            marker="data-voice-input-attachment"
+            box={shellEl}
+            field={fieldRef}
+            onRemove={(id) => onRemoveAttachment?.(id)}
+          />
           {pastes.map((paste) => (
             <PastedTextChip
               key={paste.id}
