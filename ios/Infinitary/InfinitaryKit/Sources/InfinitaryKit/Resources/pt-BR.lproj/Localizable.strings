@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "Por que seu imediato fez sem um plano";
 "cardRecordNoReason" = "Nenhum motivo foi registrado.";
 "cardRecordNoVerdict" = "Seu imediato ainda não disse.";
+"cardRecordNotLoaded" = "Não carregado";
 "cardRecordPartOf" = "Parte de";
 "cardRecordParts" = "Partes";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Roda em";
 "cardRecordSpend" = "Gasto";
 "cardRecordStillStarting" = "Ainda começando. Você pode continuar trabalhando.";
-"cardRecordUnreadable" = "não foi possível ler este registro";
 "cardRecordVerdict" = "Imediato: %1$@";
 "cardRecordWaitsOn" = "Aguarda";
 "cardRecordWhy" = "Por quê";

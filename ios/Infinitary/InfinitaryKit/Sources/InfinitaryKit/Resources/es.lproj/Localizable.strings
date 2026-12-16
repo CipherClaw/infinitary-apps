@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "Por qué tu primer oficial construyó sin un plan";
 "cardRecordNoReason" = "No se registró ningún motivo.";
 "cardRecordNoVerdict" = "Tu primer oficial aún no se ha pronunciado.";
+"cardRecordNotLoaded" = "No cargado";
 "cardRecordPartOf" = "Parte de";
 "cardRecordParts" = "Partes";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Se ejecuta en";
 "cardRecordSpend" = "Gasto";
 "cardRecordStillStarting" = "Todavía se está iniciando. Puedes seguir trabajando.";
-"cardRecordUnreadable" = "no se pudo leer este registro";
 "cardRecordVerdict" = "Primer oficial: %1$@";
 "cardRecordWaitsOn" = "Espera a";
 "cardRecordWhy" = "Por qué";

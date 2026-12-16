@@ -1236,13 +1236,13 @@
     <string name="cardRecordNoPlanWhy">Por que seu imediato fez sem um plano</string>
     <string name="cardRecordNoReason">Nenhum motivo foi registrado.</string>
     <string name="cardRecordNoVerdict">Seu imediato ainda não disse.</string>
+    <string name="cardRecordNotLoaded">Não carregado</string>
     <string name="cardRecordPartOf">Parte de</string>
     <string name="cardRecordParts">Partes</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Roda em</string>
     <string name="cardRecordSpend">Gasto</string>
     <string name="cardRecordStillStarting">Ainda começando. Você pode continuar trabalhando.</string>
-    <string name="cardRecordUnreadable">não foi possível ler este registro</string>
     <string name="cardRecordVerdict">Imediato: %1$s</string>
     <string name="cardRecordWaitsOn">Aguarda</string>
     <string name="cardRecordWhy">Por quê</string>

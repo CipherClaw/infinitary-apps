@@ -1236,13 +1236,13 @@
     <string name="cardRecordNoPlanWhy">Pourquoi votre second a construit sans plan</string>
     <string name="cardRecordNoReason">Aucune raison n’a été enregistrée.</string>
     <string name="cardRecordNoVerdict">Votre second ne s’est pas encore prononcé.</string>
+    <string name="cardRecordNotLoaded">Non chargée</string>
     <string name="cardRecordPartOf">Fait partie de</string>
     <string name="cardRecordParts">Parties</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">S’exécute sur</string>
     <string name="cardRecordSpend">Dépense</string>
     <string name="cardRecordStillStarting">Démarrage en cours. Vous pouvez continuer à travailler.</string>
-    <string name="cardRecordUnreadable">cette fiche n’a pas pu être lue</string>
     <string name="cardRecordVerdict">Second : %1$s</string>
     <string name="cardRecordWaitsOn">Attend</string>
     <string name="cardRecordWhy">Pourquoi</string>

@@ -18,7 +18,7 @@ import {
 import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting";
 import { useShellStore } from "../../app/store";
 import { type ReadApi, ReadExecutor } from "./executor";
-import { onResync } from "./resync";
+import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
 
 const boardPushes = sharedSubscription(
@@ -293,6 +293,7 @@ export function firstmateReadApi(): ReadApi {
     onEvent: (listener) => window.infinitary.events.on(listener),
     onPush: (channel, listener) => PUSHES[channel](channel, listener),
     onResync,
+    onRetryFailed,
   };
 }
 

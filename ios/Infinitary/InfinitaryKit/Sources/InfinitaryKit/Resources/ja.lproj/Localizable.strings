@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "一等航海士が計画なしで作成した理由";
 "cardRecordNoReason" = "理由は記録されていません。";
 "cardRecordNoVerdict" = "一等航海士はまだ判断を述べていません。";
+"cardRecordNotLoaded" = "未読み込み";
 "cardRecordPartOf" = "所属";
 "cardRecordParts" = "パート";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "実行先";
 "cardRecordSpend" = "費用";
 "cardRecordStillStarting" = "まだ開始中です。作業を続けられます。";
-"cardRecordUnreadable" = "この記録を読み取れませんでした";
 "cardRecordVerdict" = "一等航海士：%1$@";
 "cardRecordWaitsOn" = "待機対象";
 "cardRecordWhy" = "理由";

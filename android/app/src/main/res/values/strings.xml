@@ -1180,13 +1180,13 @@
     <string name="cardRecordNoPlanWhy">Why your first mate built without a plan</string>
     <string name="cardRecordNoReason">No reason was recorded.</string>
     <string name="cardRecordNoVerdict">Your first mate has not said yet.</string>
+    <string name="cardRecordNotLoaded">Not loaded</string>
     <string name="cardRecordPartOf">Part of</string>
     <string name="cardRecordParts">Parts</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Runs on</string>
     <string name="cardRecordSpend">Spend</string>
     <string name="cardRecordStillStarting">Still starting. You can keep working.</string>
-    <string name="cardRecordUnreadable">this record could not be read</string>
     <string name="cardRecordVerdict">First mate: %1$s</string>
     <string name="cardRecordWaitsOn">Waits on</string>
     <string name="cardRecordWhy">Why</string>

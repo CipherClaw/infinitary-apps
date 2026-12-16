@@ -1124,13 +1124,13 @@
     <string name="cardRecordNoPlanWhy">Lý do thuyền phó của bạn xây dựng mà không có kế hoạch</string>
     <string name="cardRecordNoReason">Không có lý do nào được ghi lại.</string>
     <string name="cardRecordNoVerdict">Thuyền phó của bạn chưa nhận xét.</string>
+    <string name="cardRecordNotLoaded">Chưa tải được</string>
     <string name="cardRecordPartOf">Thuộc về</string>
     <string name="cardRecordParts">Các phần</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Chạy trên</string>
     <string name="cardRecordSpend">Chi phí</string>
     <string name="cardRecordStillStarting">Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.</string>
-    <string name="cardRecordUnreadable">không thể đọc hồ sơ này</string>
     <string name="cardRecordVerdict">Thuyền phó: %1$s</string>
     <string name="cardRecordWaitsOn">Đang chờ</string>
     <string name="cardRecordWhy">Lý do</string>

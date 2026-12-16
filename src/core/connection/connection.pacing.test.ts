@@ -1,5 +1,4 @@
 import { once } from "node:events";
-import { createServer as createPlainServer, connect as plainConnect, type Socket } from "node:net";
 import { Readable, Writable } from "node:stream";
 import { cardSchema } from "@shared/cards";
 import { FETCH_SOURCE_PATH } from "@shared/connection";
@@ -8,63 +7,11 @@ import { describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home, standInCore } from "../../../tests/helpers/connectionHome";
 import { pausedDevice } from "../../../tests/helpers/pausedDevice";
+import { slowLink } from "../../../tests/helpers/slowLink";
 import { fetchFromHome } from "../devices/dial";
 import type { CoreDispatch } from "../dispatcher";
 import type { ViewDeviceContact } from "./connection";
 import { FRAME_PARTS } from "./frameParts";
-
-/**
- * A link from a device to the home that carries the home's bytes down at
- * `bytesPerSec` and the device's up at once. It reads what the home writes as
- * fast as it comes, as a slow mobile link's carrier does, so the home's
- * writes wait here rather than in its own socket (docs/connection.md,
- * "Pacing and liveness").
- */
-async function slowLink(home: string, bytesPerSec: number) {
-  const [host, port] = home.split(":");
-  const ends = new Set<() => void>();
-  const server = createPlainServer((device: Socket) => {
-    const upstream = plainConnect({ host, port: Number(port) });
-    const held: Buffer[] = [];
-    device.pipe(upstream);
-    upstream.on("data", (chunk: Buffer) => held.push(chunk));
-    const step = 20;
-    const tick = setInterval(() => {
-      let budget = Math.ceil((bytesPerSec * step) / 1000);
-      while (budget > 0 && held.length) {
-        const chunk = held[0] as Buffer;
-        const part = chunk.subarray(0, budget);
-        device.write(part);
-        budget -= part.length;
-        if (part.length === chunk.length) held.shift();
-        else held[0] = chunk.subarray(part.length);
-      }
-    }, step);
-    const end = () => {
-      clearInterval(tick);
-      device.destroy();
-      upstream.destroy();
-      ends.delete(end);
-    };
-    ends.add(end);
-    for (const socket of [device, upstream]) {
-      socket.on("close", end);
-      socket.on("error", end);
-    }
-  });
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  const address = server.address();
-  if (!address || typeof address === "string") throw new Error("The slow link did not listen");
-  return {
-    dial: { target: { address: `127.0.0.1:${address.port}` }, relay: null },
-    close: async () => {
-      for (const end of [...ends]) end();
-      server.close();
-      await once(server, "close");
-    },
-  };
-}
 
 /** A card whose body is about `bytes` long, as a long-running computer's grown record holds. */
 function heavyCard(bytes: number) {

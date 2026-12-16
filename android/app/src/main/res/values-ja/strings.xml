@@ -1124,13 +1124,13 @@
     <string name="cardRecordNoPlanWhy">一等航海士が計画なしで作成した理由</string>
     <string name="cardRecordNoReason">理由は記録されていません。</string>
     <string name="cardRecordNoVerdict">一等航海士はまだ判断を述べていません。</string>
+    <string name="cardRecordNotLoaded">未読み込み</string>
     <string name="cardRecordPartOf">所属</string>
     <string name="cardRecordParts">パート</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">実行先</string>
     <string name="cardRecordSpend">費用</string>
     <string name="cardRecordStillStarting">まだ開始中です。作業を続けられます。</string>
-    <string name="cardRecordUnreadable">この記録を読み取れませんでした</string>
     <string name="cardRecordVerdict">一等航海士：%1$s</string>
     <string name="cardRecordWaitsOn">待機対象</string>
     <string name="cardRecordWhy">理由</string>

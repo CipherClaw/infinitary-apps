@@ -1236,13 +1236,13 @@
     <string name="cardRecordNoPlanWhy">Por qué tu primer oficial construyó sin un plan</string>
     <string name="cardRecordNoReason">No se registró ningún motivo.</string>
     <string name="cardRecordNoVerdict">Tu primer oficial aún no se ha pronunciado.</string>
+    <string name="cardRecordNotLoaded">No cargado</string>
     <string name="cardRecordPartOf">Parte de</string>
     <string name="cardRecordParts">Partes</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Se ejecuta en</string>
     <string name="cardRecordSpend">Gasto</string>
     <string name="cardRecordStillStarting">Todavía se está iniciando. Puedes seguir trabajando.</string>
-    <string name="cardRecordUnreadable">no se pudo leer este registro</string>
     <string name="cardRecordVerdict">Primer oficial: %1$s</string>
     <string name="cardRecordWaitsOn">Espera a</string>
     <string name="cardRecordWhy">Por qué</string>

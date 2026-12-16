@@ -357,7 +357,7 @@ export type HomeLinkOptions = {
   now?: () => number;
   /** Waits between attempts while the home is out of reach; the last repeats. */
   retryMs?: readonly number[];
-  /** How often the device pings the home; a ping unanswered by the next one drops it. */
+  /** How often the device pings the home; nothing arriving from one ping to the next drops it. */
   pingMs?: number;
   /** How long the WebSocket upgrade and welcome may take after the pinned TLS dial. */
   welcomeTimeoutMs?: number;
@@ -704,7 +704,9 @@ export class HomeLink {
       let older = false;
       let second: Ending["second"];
       let refusedStatus: number | undefined;
-      let answered = true;
+      // The socket under the WebSocket, whose count of bytes read says the
+      // home is still heard before a whole message of it is.
+      let wire: { readonly bytesRead: number } | undefined;
       // A connection that skipped a push number hands on nothing after it.
       let holed = false;
       // A long frame comes as parts when this hello listed `frame-parts`.
@@ -715,6 +717,9 @@ export class HomeLink {
       }, this.welcomeTimeoutMs);
       // The close that follows an error is what ends the attempt.
       socket.on("error", () => {});
+      socket.once("upgrade", (response) => {
+        wire = response.socket;
+      });
       socket.once("unexpected-response", (_request, response) => {
         refusedStatus = response.statusCode ?? 0;
         socket.terminate();
@@ -759,10 +764,7 @@ export class HomeLink {
       const heard = () => {
         this.lastHeard = this.now();
       };
-      socket.on("pong", () => {
-        answered = true;
-        heard();
-      });
+      socket.on("pong", heard);
       socket.on("ping", heard);
       socket.on("message", (raw: unknown, isBinary: boolean) => {
         if (isBinary || holed) return;
@@ -799,12 +801,15 @@ export class HomeLink {
           welcomed = true;
           clearTimeout(timer);
           this.welcome(socket, frame);
+          let read: number | undefined;
           heartbeat = setInterval(() => {
-            if (!answered) {
+            // The pong to the last ping waits behind what the home had sent
+            // when the link slowed, so bytes still arriving count as its answer.
+            if (wire?.bytesRead === read) {
               socket.terminate();
               return;
             }
-            answered = false;
+            read = wire?.bytesRead;
             try {
               socket.ping();
             } catch {

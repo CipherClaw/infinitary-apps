@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "你的大副為什麼沒有計畫就直接建置";
 "cardRecordNoReason" = "沒有記錄原因。";
 "cardRecordNoVerdict" = "你的大副還沒表示意見。";
+"cardRecordNotLoaded" = "未載入";
 "cardRecordPartOf" = "隸屬於";
 "cardRecordParts" = "部分";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "執行於";
 "cardRecordSpend" = "花費";
 "cardRecordStillStarting" = "仍在啟動中。你可以繼續工作。";
-"cardRecordUnreadable" = "無法讀取這份紀錄";
 "cardRecordVerdict" = "大副：%1$@";
 "cardRecordWaitsOn" = "等待";
 "cardRecordWhy" = "原因";
