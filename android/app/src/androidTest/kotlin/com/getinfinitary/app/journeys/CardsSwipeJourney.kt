@@ -135,7 +135,8 @@ class CardsSwipeJourney : CardBodyJourney() {
         picture("swipe-guard-resisted")
         assertNull("An unanswered required question sends nothing", swipeState().past["swipe-question"])
         reveal(By.text("Every 15 minutes"), "the question's first option").click()
-        waitFor("the question's option picked") { shownBody()?.hasObject(By.checkable(true).checked(true)) == true }
+        // The body's radio reports no checked state to UiAutomator, so the card's own count of answers shows the pick.
+        waitFor("the question's option picked") { device.hasObject(By.res("card-answers").hasDescendant(By.textStartsWith("1 of 1 picked"))) }
         throwCard(main = true, title = question)
         requireVisible(UNDO, "the Undo capsule once the question is answered")
         waitForAction("swipe-question", "apply-interval")
