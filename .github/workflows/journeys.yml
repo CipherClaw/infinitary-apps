@@ -440,7 +440,7 @@ jobs:
     steps:
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
         env:
-          JOURNEYS: ${{ needs.choose-journeys.outputs.journeys }}
+          JOURNEYS: ${{ inputs.placement && fromJSON(inputs.placement)['journeys'] || needs.choose-journeys.outputs.journeys }}
         with:
           retries: 3
           script: |

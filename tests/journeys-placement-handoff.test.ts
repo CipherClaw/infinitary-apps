@@ -135,6 +135,15 @@ describe("the placement the branch check hands journeys.yml", () => {
       vars,
     },
   });
+  /** Every string in a job that reads the chooser's outputs. */
+  const readsOfChooser = (value: unknown): string[] =>
+    typeof value === "string"
+      ? value.includes("needs.choose-journeys.outputs")
+        ? [value]
+        : []
+      : value && typeof value === "object"
+        ? Object.values(value).flatMap(readsOfChooser)
+        : [];
   /** What each job after the chooser reads: whether it starts, its parts, its Mac and files. */
   const read = (contexts: ReturnType<typeof ways>["handed"]) => {
     const finished = {
@@ -158,6 +167,12 @@ describe("the placement the branch check hands journeys.yml", () => {
         { ...contexts, needs: finished },
         status,
       ),
+      // Every other value a later job reads from the chooser, such as the
+      // journey count the proof's description names.
+      everyRead: Object.entries(journeys.jobs)
+        .filter(([id]) => id !== "choose-journeys")
+        .flatMap(([id, job]) => readsOfChooser(job).map((value) => [id, value]))
+        .map(([id, value]) => [id, workflowString(value ?? "", { ...contexts, needs: finished })]),
     };
   };
 
