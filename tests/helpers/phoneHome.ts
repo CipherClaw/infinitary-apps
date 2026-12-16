@@ -757,6 +757,11 @@ export async function startPhoneHome(
   let changed = 0;
   let boardTasks = 0;
   const awayCards: string[] = [];
+  /** The line the heavy cards repeat to their size. */
+  const harbourLine =
+    "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
+  /** The open `heavy-archive` card. */
+  let heavyArchive: string | undefined;
   const catchUpBoard: string[] = [];
   const ssh = phoneSshControls(root, userData);
   const control = createServer(async (request, response) => {
@@ -2920,8 +2925,6 @@ export async function startPhoneHome(
             if (channel === "inf:cards")
               for (const card of payload as { id: string }[]) cardsPushed.add(card.id);
           });
-          const line =
-            "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
           const cards: string[] = [];
           try {
             for (const [n, title] of [
@@ -2933,7 +2936,7 @@ export async function startPhoneHome(
               const card = core.services.supervisor.addFirstmateCard({
                 id: `phone-heavy-${n}`,
                 title,
-                body: `<p>${title}.</p>${line.repeat(Math.ceil(20_000 / line.length))}`,
+                body: `<p>${title}.</p>${harbourLine.repeat(Math.ceil(20_000 / harbourLine.length))}`,
                 actions: [],
               });
               cards.push(card);
@@ -2952,17 +2955,40 @@ export async function startPhoneHome(
           // message on a slow link; `away-cleanup` closes it. The list and the other first reads grow with what the
           // checks sharing this home left, so a check sizes its link from `listBytes`, the card list read now, and
           // `reloadBytes`, every first read a reload makes.
-          const line =
-            "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
           const card = core.services.supervisor.addFirstmateCard({
             id: "phone-heavy-card",
             title: "The whole season's harbour log",
-            body: line.repeat(Math.ceil(80_000 / line.length)),
+            body: harbourLine.repeat(Math.ceil(80_000 / harbourLine.length)),
             actions: [],
           });
           awayCards.push(card);
           const listBytes = answerBytes(await core.dispatch("inf:cards:list", []));
           result = { card, listBytes, reloadBytes: await reloadWeight([]) };
+          break;
+        }
+        case "POST heavy-archive": {
+          // INF-14320: one card of about a megabyte, so its card list going out on a fast link lets the home send that
+          // much ahead of the phone's answers, as on fast Wi-Fi; `heavy-archive-close` closes it, and the card list
+          // goes again without it. `away-cleanup` closes it too, if it is still open.
+          const card = core.services.supervisor.addFirstmateCard({
+            id: "phone-heavy-archive",
+            title: "The harbour's whole archive",
+            body: harbourLine.repeat(Math.ceil(1_000_000 / harbourLine.length)),
+            actions: [],
+          });
+          awayCards.push(card);
+          heavyArchive = card;
+          result = { card };
+          break;
+        }
+        case "POST heavy-archive-close": {
+          const card = heavyArchive;
+          if (!card || !awayCards.includes(card))
+            throw new Error("The heavy archive card is not open");
+          awayCards.splice(awayCards.indexOf(card), 1);
+          heavyArchive = undefined;
+          await core.dispatch("inf:cards:close", [card]);
+          result = { ok: true };
           break;
         }
         case "POST emote":
