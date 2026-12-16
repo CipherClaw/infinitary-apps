@@ -305,6 +305,9 @@ import PhoneTestIdentity
             let shown = Set(session.cards.map(\.id))
             return shown.contains(card) && shown.contains(archive)
         }
+        // A read still out gives the connection `ReadOnlySession.answerWait`, longer than the slowed list takes, so the
+        // link slows only once the phone has nothing out and its 20 s patience applies.
+        try await settled(session, watch)
         let before = try await readings().dials.count
         try await shape(bytesPerSec: list / 25, delayMs: 50)
         let slowed = watch.now
