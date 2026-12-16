@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RootKeys, sha256 } from "./custody";
-import type { Counting } from "./historyCounts";
+import type { CountedEntry, Counting } from "./historyCounts";
 import {
   type HistoryItem,
   type JournalSnapshot,
@@ -251,8 +251,8 @@ describe("recovered use history", () => {
 
   it("after a restore on the same computer, a fold that counts an app sign-in's use leaves no recovered copy of it", async () => {
     // A recovery backup carries an app sign-in's newest uses whole, and the
-    // journal later counts them on a line that names no request
-    // (docs/secrets.md, "History"); Use history then lists the use once, inside the count.
+    // journal later counts them on a counted line (docs/secrets.md,
+    // "History"); Use history then lists the use once, inside the count.
     const root = await keys();
     const home = await UseJournal.open(scratchDir("secrets-recovered-home-"), root, () => 1000);
     const request = "3e7a9c1b-5d2f-4a6e-8b0c-9d1e2f3a4b5c";
@@ -287,6 +287,236 @@ describe("recovered use history", () => {
     const listed = (await UseJournal.open(dir, root, () => 3000, counting)).history();
     expect(listed.map(({ counted, recoveredFrom }) => [counted?.uses, recoveredFrom])).toEqual([
       [1, undefined],
+    ]);
+  });
+});
+
+// Intent: INF-14489, found while fixing INF-14407 - a recovery backup saved
+// while an app sign-in's use was among its newest ten, restored on the same
+// computer after a fold counted that use (a busy day of web searches),
+// listed it twice: inside the counted line and again as recovered history.
+// Rule: whatever this home counted, Use history lists each use once - an app
+// sign-in use a counted line here counts is never listed as recovered, nor
+// stored by the restore, and a recovered use this home holds neither whole
+// nor counted stays listed, another computer's use dated inside the counted
+// line's span included.
+// Bounded check: three uses of one app sign-in on one day, this home's
+// journal holding each not at all, whole, or on the counted line a real fold
+// wrote; each carried not at all, by a restore an earlier build kept beside
+// the journal, or by the restore being staged under its own request or under
+// the name a backup made after a restore gives it: 1,728 cases on the real
+// fold, restore and history.
+
+/** Three app sign-in uses of one service on one day, as Web search makes them. */
+const SEARCHES = [
+  { request: "0d6e2f4a-1b3c-4d5e-8f70-a1b2c3d4e5f6", at: 1000 },
+  { request: "5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c1d", at: 2000 },
+  { request: "9f8e7d6c-5b4a-4392-8180-7f6e5d4c3b2a", at: 3000 },
+] as const;
+const searchOf = (n: number) => SEARCHES[n] as (typeof SEARCHES)[number];
+const SEARCH = {
+  program: "Web search",
+  secrets: ["exa-search-key"],
+  reason: "Infinitary searches the web with Exa for a crewmate, as your Web search list allows.",
+} as const;
+
+/** The journal lines the owner writes for an app sign-in use that ran. */
+function searchLines(n: number): JournalSnapshot["entries"] {
+  const { request, at } = searchOf(n);
+  return [
+    {
+      at,
+      entry: {
+        kind: "requested",
+        request,
+        intent: "sign-in:web-search",
+        inputDigest: sha256(request),
+        digest: sha256(`checked ${request}`),
+        secrets: [...SEARCH.secrets],
+        program: SEARCH.program,
+        reason: SEARCH.reason,
+        rule: "ask",
+      },
+    },
+    { at, entry: { kind: "approved", request, method: "sign-in" } },
+    { at, entry: { kind: "consumed", request } },
+    { at, entry: { kind: "completed", request, exitCode: 0 } },
+  ];
+}
+
+/** A search as a recovery backup carries it, under its own request or the name a restore gives it. */
+function searchItem(n: number, carried: boolean): HistoryItem {
+  const { request, at } = searchOf(n);
+  return {
+    request: carried ? `recovered:${KEPT}:${request}` : request,
+    intent: "sign-in:web-search",
+    program: SEARCH.program,
+    secrets: [...SEARCH.secrets],
+    reason: SEARCH.reason,
+    requestedAt: at,
+    state: "completed",
+    exitCode: 0,
+    signIn: true,
+    ...(carried ? { recoveredFrom: "home-before-two-restores", recoveredAt: 500 } : {}),
+  };
+}
+
+describe("recovered use history beside counted uses", () => {
+  it("lists a use a counted line here counts only in the count, and keeps every other recovered use, whatever restores carried it", async () => {
+    const root = await keys();
+    type Held = "none" | "whole" | "counted";
+    type Carried = "none" | "kept" | "asked" | "carried";
+    const each = <T>(options: readonly T[]): T[][] =>
+      options.flatMap((a) => options.flatMap((b) => options.map((c) => [a, b, c])));
+    const helds = each<Held>(["none", "whole", "counted"]);
+    const carrieds = each<Carried>(["none", "kept", "asked", "carried"]);
+    const cases = helds.flatMap((held) => carrieds.map((carried) => ({ held, carried })));
+    expect(cases).toHaveLength(27 * 64);
+
+    // The counted line a real fold writes for each set of the searches, keyed by which.
+    const folds = new Map<string, JournalSnapshot["entries"]>();
+    for (const held of helds) {
+      const counted = [0, 1, 2].filter((n) => held[n] === "counted");
+      const key = counted.join();
+      if (counted.length === 0 || folds.has(key)) continue;
+      let clock = 0;
+      const counting: Counting = { keep: 0, at: counted.length, day: () => "2026-12-16" };
+      const folding = await UseJournal.open(
+        scratchDir("secrets-counted-fold-"),
+        root,
+        () => clock,
+        counting,
+      );
+      for (const n of counted)
+        for (const { at, entry } of searchLines(n)) {
+          clock = at;
+          await folding.append(entry);
+        }
+      const lines = (await folding.snapshot()).entries;
+      expect(lines.map(({ entry }) => entry.kind)).toEqual(["counted"]);
+      folds.set(key, lines);
+    }
+
+    const run = async ({
+      held,
+      carried,
+    }: {
+      held: Held[];
+      carried: Carried[];
+    }): Promise<string | undefined> => {
+      const dir = scratchDir("secrets-counted-recovered-");
+      const counted = [0, 1, 2].filter((n) => held[n] === "counted");
+      const entries = [
+        ...(folds.get(counted.join()) ?? []),
+        ...[0, 1, 2].filter((n) => held[n] === "whole").flatMap(searchLines),
+      ].sort((a, b) => a.at - b.at);
+      const kept = [0, 1, 2].filter((n) => carried[n] === "kept");
+      const staged = [0, 1, 2].filter((n) => carried[n] === "asked" || carried[n] === "carried");
+      await UseJournal.restore(
+        dir,
+        root,
+        {
+          entries,
+          recovered:
+            kept.length > 0
+              ? [
+                  {
+                    id: KEPT,
+                    home: "home-two-restores-ago",
+                    at: 900,
+                    uses: kept.map((n) => searchItem(n, false)),
+                  },
+                ]
+              : [],
+        },
+        staged.length > 0
+          ? {
+              id: STAGED,
+              home: "home-before-restore",
+              at: 10_000,
+              uses: staged.map((n) => searchItem(n, carried[n] === "carried")),
+            }
+          : undefined,
+      );
+      // Worked out from the rule: the counted line at its newest search, each
+      // search held whole as this home's own, and each other search a restore
+      // carried as the earliest copy, in date order.
+      const expected: [string, number, string][] = [];
+      if (counted.length > 0)
+        expected.push(["counted", searchOf(counted.at(-1) as number).at, `${counted.length}`]);
+      for (const n of [0, 1, 2]) {
+        const { at } = searchOf(n);
+        if (held[n] === "whole") expected.push([`search ${n}`, at, "own"]);
+        else if (held[n] === "none" && carried[n] === "kept")
+          expected.push([`search ${n}`, at, "kept"]);
+        else if (held[n] === "none" && carried[n] !== "none")
+          expected.push([`search ${n}`, at, "staged"]);
+      }
+      expected.sort((a, b) => a[1] - b[1]);
+      const stagedAs = staged.filter((n) => held[n] === "none").map((n) => searchOf(n).request);
+
+      const journal = await UseJournal.open(dir, root);
+      const listed = journal.history().map((item): [string, number, string] => {
+        if (item.counted) return ["counted", item.requestedAt, `${item.counted.uses}`];
+        const n = SEARCHES.findIndex(({ request }) => item.request.endsWith(request));
+        const copy = !item.recoveredFrom
+          ? "own"
+          : item.request.startsWith(`recovered:${KEPT}:`)
+            ? "kept"
+            : item.request.startsWith(`recovered:${STAGED}:`)
+              ? "staged"
+              : item.request;
+        return [`search ${n}`, item.requestedAt, copy];
+      });
+      const stored = (await journal.snapshot()).recovered
+        .filter((collection) => collection.id === STAGED)
+        .flatMap((collection) =>
+          collection.uses.map((use) => use.request.replace(`recovered:${KEPT}:`, "")),
+        );
+      return JSON.stringify([listed, stored]) === JSON.stringify([expected, stagedAs])
+        ? undefined
+        : `${JSON.stringify({ held, carried })} listed ${JSON.stringify(listed)} and stored ${JSON.stringify(stored)}, the rule lists ${JSON.stringify(expected)} and stores ${JSON.stringify(stagedAs)}`;
+    };
+    const wrong: string[] = [];
+    for (let at = 0; at < cases.length; at += 4)
+      for (const failed of await Promise.all(cases.slice(at, at + 4).map(run)))
+        if (failed) wrong.push(failed);
+    expect(wrong.slice(0, 5)).toEqual([]);
+  }, 300_000);
+
+  it("a counted line names each use it counts, through a fold that adds uses to a line already written", async () => {
+    // A line an earlier build wrote names none of its uses; one this build
+    // adds uses to names those it added (docs/saved-data-compatibility.md).
+    const root = await keys();
+    let clock = 0;
+    const counting: Counting = { keep: 0, at: 1, day: () => "2026-12-16" };
+    const dir = scratchDir("secrets-counted-names-");
+    const earlier: CountedEntry = {
+      kind: "counted",
+      program: SEARCH.program,
+      secrets: [...SEARCH.secrets],
+      reason: SEARCH.reason,
+      day: "2026-12-16",
+      first: 500,
+      last: 600,
+      state: "completed",
+      states: { completed: 2 },
+    };
+    await UseJournal.restore(dir, root, { entries: [{ at: 600, entry: earlier }], recovered: [] });
+    const journal = await UseJournal.open(dir, root, () => clock, counting);
+    for (const n of [0, 1])
+      for (const { at, entry } of searchLines(n)) {
+        clock = at;
+        await journal.append(entry);
+      }
+    const lines = (await journal.snapshot()).entries.map(({ entry }) => entry);
+    expect(lines).toEqual([
+      {
+        ...earlier,
+        last: 2000,
+        states: { completed: 4 },
+        requests: [SEARCHES[0].request, SEARCHES[1].request],
+      },
     ]);
   });
 });
