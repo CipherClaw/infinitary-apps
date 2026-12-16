@@ -44,21 +44,12 @@ const keyText: React.CSSProperties = {
  */
 function ReadAgain({ failures }: { failures: number }) {
   const [pressedAt, setPressedAt] = useState(0);
-  const button = useRef<HTMLButtonElement>(null);
-  const pending = pressedAt === failures;
-  // Pending disables the button, which drops the focus it was pressed with:
-  // refused again, it takes that back, unless focus has gone elsewhere.
-  useEffect(() => {
-    if (pressedAt > 0 && !pending && document.activeElement === document.body)
-      button.current?.focus();
-  }, [pressedAt, pending]);
   return (
     <Button
-      ref={button}
       variant="secondary"
       size="sm"
       data-record-read-again=""
-      pending={pending}
+      pending={pressedAt === failures}
       onClick={() => {
         setPressedAt(failures);
         retryFailedReads();

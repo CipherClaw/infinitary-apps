@@ -25,10 +25,12 @@ const controlling = (contact: "in-reach" | "lost", linkBack?: number): ThisMac =
   ...(linkBack ? { linkBack } : {}),
 });
 
-const words = (slot: string) =>
-  document.querySelector(`[data-record-chrome] [data-record-${slot}]`)?.textContent;
-const title = () => document.querySelector("[data-record-title]")?.textContent;
-const tryAgain = () => document.querySelector<HTMLButtonElement>("[data-record-read-again]");
+/** The record under test: one opened earlier stays in the page behind it. */
+let opened = "";
+const inRecord = <T extends HTMLElement>(slot: string) =>
+  document.querySelector<T>(`[data-task-record="${opened}"] [data-record-${slot}]`);
+const words = (slot: string) => inRecord(slot)?.textContent;
+const tryAgain = () => inRecord<HTMLButtonElement>("read-again");
 
 let bridge: FakeBridge;
 /** Whether the link carries a record's read now, and how many it was asked. */
@@ -52,36 +54,36 @@ beforeAll(async () => {
 
 async function openRefused(taskId: string): Promise<void> {
   carries = false;
+  opened = taskId;
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().openRecord(taskId);
   await expect.poll(() => words("unread")).toBe("This record could not be read.");
   expect(words("status")).toBe("Not loaded");
 }
 
-/** Reaches Try again with Tab from the card area, as a person with no pointer does. */
-async function tabToTryAgain(): Promise<void> {
-  document.querySelector<HTMLElement>("[data-stage]")?.focus();
+/** Reaches Try again with Tab, as a person with no pointer does, and presses it. */
+async function pressFromKeyboard(): Promise<void> {
   for (let stops = 0; document.activeElement !== tryAgain(); stops += 1) {
     if (stops > 40) throw new Error("Tab never reached Try again");
     await userEvent.tab();
   }
+  await userEvent.keyboard("{Enter}");
 }
 
 test("a refused record is read again by Try again, from the keyboard, as often as it is pressed", async () => {
   await openRefused("chart-harbour");
 
   const before = asked;
-  await tabToTryAgain();
-  await userEvent.keyboard("{Enter}");
+  document.querySelector<HTMLElement>("[data-stage]")?.focus();
+  await pressFromKeyboard();
   await expect.poll(() => asked).toBeGreaterThan(before);
-  // Refused again, the button takes the next press where the last one left off.
+  // Refused again, it is pressed again from where the window put the focus the pending button lost.
   await expect.poll(() => tryAgain()?.disabled).toBe(false);
-  await expect.poll(() => document.activeElement === tryAgain()).toBe(true);
   expect(words("status")).toBe("Not loaded");
 
   carries = true;
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(title).toBe("Chart the harbour");
+  await pressFromKeyboard();
+  await expect.poll(() => words("title")).toBe("Chart the harbour");
   expect(tryAgain()).toBeNull();
 });
 
@@ -91,6 +93,6 @@ test("a refused record is read by itself once the link is back, with nothing els
 
   carries = true;
   bridge.push("inf:devices:this-mac", controlling("in-reach", 1));
-  await expect.poll(title).toBe("Sound the channel");
+  await expect.poll(() => words("title")).toBe("Sound the channel");
   expect(words("unread")).toBeUndefined();
 });
