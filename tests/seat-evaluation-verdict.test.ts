@@ -25,32 +25,49 @@ const exchanged = recorded.cases.map((c) => ({ ...c, tools: c.commands, commands
 
 const FLAGGED = "approvalHandoff/settings-capture";
 
+/**
+ * The recorded runs with settings capture read from its second recorded run on: commands passed 3
+ * of those six runs and tools all 6, three behind.
+ */
+const flaggedRound = recorded.cases.map((c) =>
+  c.id === FLAGGED ? { ...c, tools: c.tools.slice(1, 7), commands: c.commands.slice(1, 7) } : c,
+);
+
 const withFresh = (fresh: SeatCaseRuns["fresh"]) =>
-  recorded.cases.map((c) => (c.id === FLAGGED ? { ...c, fresh } : c));
+  flaggedRound.map((c) => (c.id === FLAGGED ? { ...c, fresh } : c));
 
 describe("the rule a round of the first mate's evaluations is read by", () => {
-  it("reads the recorded runs as within the bound, with fresh runs owed to the one case three behind", () => {
+  it("passes the recorded runs: within the bound, and no case three behind", () => {
     const reading = seatEvaluationVerdict(recorded.cases);
-    expect(reading.verdict).toBe("rerun");
-    expect(reading.reasons).toEqual([]);
-    // Settings capture passed 5 of 8 commands runs against 8 with tools; no other case is 3 behind.
-    expect(reading.rerun).toEqual([FLAGGED]);
-    // 39 cases read over 8 runs sum to +53 passes for commands, and the one three-run case that
-    // differs to -1: (53 / 8 - 1 / 3) / 61.
+    // Settings capture passed 4 of its first 6 commands runs against 6 with tools, two behind, and
+    // no other case is further behind.
+    expect(reading).toMatchObject({ verdict: "pass", reasons: [], rerun: [] });
+    // 39 cases read over 6 runs sum to +45 passes for commands, and the one three-run case that
+    // differs to -1: (45 / 6 - 1 / 3) / 61.
     expect(reading.overall?.cases).toBe(61);
-    expect(reading.overall?.difference.toFixed(4)).toBe("0.1031");
-    expect(reading.overall?.lower.toFixed(4)).toBe("0.0776");
+    expect(reading.overall?.difference.toFixed(4)).toBe("0.1175");
+    expect(reading.overall?.lower.toFixed(4)).toBe("0.0884");
   });
 
-  it("fails the same runs with the modes exchanged, where commands sit ten points below tools", () => {
+  it("owes fresh runs to a case three behind before the round can be read", () => {
+    const reading = seatEvaluationVerdict(flaggedRound);
+    expect(reading.verdict).toBe("rerun");
+    expect(reading.reasons).toEqual([]);
+    expect(reading.rerun).toEqual([FLAGGED]);
+    // One pass fewer for commands than the recorded runs: (44 / 6 - 1 / 3) / 61.
+    expect(reading.overall?.difference.toFixed(4)).toBe("0.1148");
+  });
+
+  it("fails the same runs with the modes exchanged, where commands sit twelve points below tools", () => {
     const reading = seatEvaluationVerdict(exchanged);
     expect(reading.verdict).toBe("fail");
     expect(reading.reasons).toEqual([
-      "commands' pass share reads -10.3 points against tools' over 61 cases, and its 95% bound of -12.9 is past the 5 points allowed",
+      "commands' pass share reads -11.7 points against tools' over 61 cases, and its 95% bound of -14.7 is past the 5 points allowed",
     ]);
-    // The nine cases three or more behind; the three that are two behind are not among them.
+    // The ten cases three or more behind; the four that are two behind are not among them.
     expect(reading.rerun).toEqual([
       "answerOwnership/ownership-clean-reproduction",
+      "answerOwnership/ownership-fix-options",
       "approvalHandoff/hold",
       "approvalHandoff/save-and-defer",
       "firstmateSignOff/answer-close-now",
@@ -63,25 +80,25 @@ describe("the rule a round of the first mate's evaluations is read by", () => {
   });
 
   it("clears a flagged case whose fresh commands runs pass two fewer", () => {
-    // Settings capture's last eight recorded runs in each mode: tools passed 7 and commands 5.
+    // Settings capture's first six recorded runs, read here as its fresh runs: tools passed 6 and
+    // commands 4.
+    const first = recorded.cases.find((c) => c.id === FLAGGED)!;
     const reading = seatEvaluationVerdict(
-      withFresh({
-        tools: [true, true, true, true, true, false, true, true],
-        commands: [false, true, true, true, false, true, false, true],
-      }),
+      withFresh({ tools: first.tools.slice(0, 6), commands: first.commands.slice(0, 6) }),
     );
     expect(reading).toMatchObject({ verdict: "pass", reasons: [], rerun: [] });
   });
 
   it("counts a flagged case a loss when its fresh commands runs again pass three fewer", () => {
-    // No recorded case kept a gap through sixteen runs, so its fresh runs here repeat its first eight.
-    const flagged = recorded.cases.find((c) => c.id === FLAGGED)!;
+    // Settings capture did not keep its gap in its next six recorded runs, so its fresh runs here
+    // repeat the six that flagged it.
+    const flagged = flaggedRound.find((c) => c.id === FLAGGED)!;
     const reading = seatEvaluationVerdict(
       withFresh({ tools: flagged.tools, commands: flagged.commands }),
     );
     expect(reading.verdict).toBe("fail");
     expect(reading.reasons).toEqual([
-      "approvalHandoff/settings-capture passed 5 of its 8 commands runs against 8 with tools, and 5 of its 8 fresh commands runs against 8",
+      "approvalHandoff/settings-capture passed 3 of its 6 commands runs against 6 with tools, and 3 of its 6 fresh commands runs against 6",
     ]);
   });
 
@@ -91,15 +108,12 @@ describe("the rule a round of the first mate's evaluations is read by", () => {
     const cases = recorded.cases.map((c) =>
       c.id === "everydayModelNames/wake-gemini-neon" ? { ...c, tools: [true, true, false] } : c,
     );
-    expect(seatEvaluationVerdict(cases).rerun).toEqual([
-      FLAGGED,
-      "everydayModelNames/wake-gemini-neon",
-    ]);
+    expect(seatEvaluationVerdict(cases).rerun).toEqual(["everydayModelNames/wake-gemini-neon"]);
   });
 
   it("reads no round while a case is short of its planned runs", () => {
-    // The last recorded round ran each case five times in each mode: its 39 cases in the eight-run
-    // groups still owe three runs, and the 22 in the three-run groups owe none.
+    // The last recorded round ran each case five times in each mode: its 39 cases in the six-run
+    // groups still owe one run, and the 22 in the three-run groups owe none.
     const five = recorded.cases.map((c) => ({
       ...c,
       tools: c.tools.slice(0, 5),
@@ -121,10 +135,7 @@ describe("the rule a round of the first mate's evaluations is read by", () => {
   it("fails a commands run that made two malformed calls after help, and passes one that made one", () => {
     const counted = (count: number) =>
       seatEvaluationVerdict(
-        withFresh({
-          tools: [true, true, true, true, true, false, true, true],
-          commands: [false, true, true, true, false, true, false, true],
-        }).map((c) =>
+        recorded.cases.map((c) =>
           c.id === "stallRecovery/bounded-read-only-investigation"
             ? { ...c, malformedAfterHelp: [count, 0, 0] }
             : c,

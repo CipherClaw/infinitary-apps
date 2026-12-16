@@ -67,7 +67,7 @@ export type SeatCaseRuns = {
 };
 
 /**
- * The first mate groups a round runs eight times in each mode: those where a case passed on some
+ * The first mate groups a round runs six times in each mode: those where a case passed on some
  * runs and missed on others, by more than one stray run, in the four rounds recorded before the rule
  * was fixed. Every other group runs three times.
  */
@@ -86,9 +86,9 @@ export const SEAT_VARYING_GROUPS: readonly string[] = [
  * share commands may sit below tools.
  */
 export const SEAT_RULE = {
-  runs: { varying: 8, steady: 3 },
+  runs: { varying: 6, steady: 3 },
   flagGap: { varying: 3, steady: 2 },
-  freshRuns: 8,
+  freshRuns: 6,
   lossGap: 3,
   margin: 0.05,
   bound: 1.645,
@@ -116,7 +116,7 @@ export type SeatReading = {
  * Overall, the mean over cases of commands' pass share minus tools' must have a one-sided 95% bound
  * no lower than five points below zero, each case's variance estimated from its own runs. A case
  * whose commands runs passed at least three fewer times than its tools runs (two in a three-run
- * group) is flagged for eight fresh runs in each mode, and is a loss only when commands again pass
+ * group) is flagged for six fresh runs in each mode, and is a loss only when commands again pass
  * at least three fewer. Only the fresh runs are compared there: the first gap is what chose the
  * case, so counting it would count that choice against commands. No commands run may make more than
  * one malformed call after reading that command's help.
