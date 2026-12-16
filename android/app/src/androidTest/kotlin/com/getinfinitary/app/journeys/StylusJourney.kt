@@ -17,6 +17,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
@@ -61,12 +62,14 @@ class StylusJourney {
         // keyboard down. Taken by the stylus, the box stays at the top.
         stroke(bounds(hasTestTag("message-input")))
         waitFor("a stylus stroke takes the message box") { focused(hasTestTag("message-input")) }
+        endWriting()
         val reply = hasTestTag("card-reply") and hasAnyAncestor(photo)
         compose.onNode(reply).performScrollTo()
         stroke(bounds(reply))
         waitFor("a stylus stroke takes the card's reply") { focused(reply) }
         assertTrue("Written in by a stylus, the box stays at the top", boxTop() < cardTop())
         picture("stylus-card-reply")
+        endWriting()
 
         // A finger on the message box puts it back at the foot.
         compose.onNodeWithTag("message-input").performClick()
@@ -129,6 +132,23 @@ class StylusJourney {
         val state: ToggleableState? = compose.onNodeWithTag("phone-stylus-top").fetchSemanticsNode().config.getOrElseNullable(key) { null }
         state?.let { it == ToggleableState.On }
     }.getOrNull()
+
+    /**
+     * While the keyboard's handwriting session lasts, its ink window over the screen takes every stylus stroke, so a stroke
+     * on another field reaches the app only once the session ends. Ctrl+Shift+K puts the keyboard down and ends it, as a
+     * pause in writing does.
+     */
+    private fun endWriting() {
+        waitFor("the keyboard comes up for the handwriting") { keyboardShown() }
+        key(KeyEvent.KEYCODE_K, KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
+        waitFor("Ctrl+Shift+K puts the keyboard and its handwriting down") { !keyboardShown() }
+    }
+
+    private fun keyboardShown(): Boolean = compose.runOnUiThread {
+        compose.activity.window.decorView.rootWindowInsets?.let {
+            WindowInsetsCompat.toWindowInsetsCompat(it).isVisible(WindowInsetsCompat.Type.ime())
+        } == true
+    }
 
     private fun boxTop(): Float = bounds(hasTestTag("message-input")).top
 

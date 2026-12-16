@@ -42,9 +42,11 @@ class KeysJourney : CardLayoutJourney() {
         chord(KeyEvent.KEYCODE_P, CTRL or ALT or SHIFT)
         if (!waitForGone(By.res("focus-row"))) fail("Ctrl+Alt+Shift+P shows all projects\n${dump()}")
 
-        // Ctrl+[ from a task's record, opened in the panel's place beside the wide layout's sidebar.
+        // Ctrl+[ from a task's record, opened in the panel's place beside the wide layout's sidebar. The row's press brings
+        // its waiting card forward, so the long press's Open record opens the record.
         tab("tasks")
-        tap(By.res("task-project-filter-spr-0"))
+        requireVisible(By.res("task-project-filter-spr-0"), "south-pier's task row").longClick()
+        tap(By.text(PhoneMessages.`phoneRowMoveOpenRecord`()))
         requireVisible(By.res("task-record"), "the task's record")
         picture("keys-record")
         settleFocus()
