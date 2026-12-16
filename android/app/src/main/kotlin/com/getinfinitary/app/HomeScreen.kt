@@ -142,6 +142,8 @@ import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneSwipeCardState
+import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
@@ -203,6 +205,8 @@ fun HomeStage(
     snug: Boolean = false,
     /** Puts a greeting starter's words in the message box; without it the empty stage never greets. */
     greetingDraft: ((String) -> Unit)? = null,
+    /** Swipe to decide is on: the cards show as a deck ([CardDeck]) instead of a row. */
+    swipe: Boolean = false,
     inView: (PhoneCard?) -> Unit = {},
 ) {
     val view = LocalView.current
@@ -217,7 +221,9 @@ fun HomeStage(
     // The iPhone's `showsStageGreeting`: once setup is done and before the first mate's first turn.
     val greets = greetingDraft != null && firstRun?.showsStageGreeting == true && lastTurn == null
     if (stage.isEmpty() && greets) StageGreeting(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask, greetingDraft!!)
-    else if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask) else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
+    else if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask)
+    else if (swipe) CardDeck(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast, scene)
+    else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
 }
 
 /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
@@ -310,6 +316,8 @@ internal fun since(context: Context, at: Long): String {
 class PagerKeys {
     /** Turns the row one card, 1 forward or -1 back. */
     var turn: ((Int) -> Unit)? = null
+    /** Swipe to decide's Ctrl+Z: takes back the choice the deck holds, false with none held. */
+    var undo: (() -> Boolean)? = null
 }
 
 /**
@@ -506,7 +514,7 @@ private class RowBefore {
  * the next one (`PhoneNewWalk`). Its words are read whole, so a screen reader says the count rather than spelling it.
  */
 @Composable
-private fun NewCards(count: Int, onPress: () -> Unit) {
+internal fun NewCards(count: Int, onPress: () -> Unit) {
     val palette = LocalPalette.current
     val words = PhoneMessages.`uiCardStackNew`(`count` = count)
     Box(
@@ -537,9 +545,11 @@ private fun NewCards(count: Int, onPress: () -> Unit) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardPage(
+internal fun CardPage(
     session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?, fieldPhotos: CardFieldPhotos, typing: CardTyping?, snug: Boolean,
     atRest: Boolean = shown, onRead: () -> Unit = {}, onHidePast: () -> Unit,
+    /** Swipe to decide's deck, which the shown card tells how it stands and hands the press a throw holds. */
+    deck: CardDeckBridge? = null,
 ) {
     val palette = LocalPalette.current
     val dark = LocalDark.current
@@ -946,56 +956,78 @@ private fun CardPage(
         }
     }
 
-    fun choose(action: JsonElement) {
-        val id = action["id"].text ?: return
-        if (PhoneSecrets.onComputer(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
-        if (ask != null && PhoneSecretAsk.isKeep(action)) { keepSecrets(ask); return }
-        if (bring != null && PhoneSecretBring.isBring(action)) { bringSecrets(bring); return }
-        if (unread()) return
+    /**
+     * A footer action's press, built now from the body's answers and the field and sent when called: a tap calls it at
+     * once, and a throw or a menu pick holds it for Undo first, so both send the same request. Null while the button
+     * could not go, saying why where its tap would.
+     */
+    fun prepareChoice(action: JsonElement): CardSend? {
+        val id = action["id"].text ?: return null
+        if (unread()) return null
         if (action["default"].flag && card.waitsOnAnswers(reading)) {
-            session.say(PhoneMessages.`phoneCardsAnswerRequiredFirst`(), card.id); return
+            session.say(PhoneMessages.`phoneCardsAnswerRequiredFirst`(), card.id); return null
         }
-        val held = held() ?: return
-        busy = true
+        val held = held() ?: return null
         val words = replyNow()
-        CharacterReactions.pressed(card.id)
         // The field's photos and queued notes go in the same press, beside its answers (`choice-attachments`).
         val args = listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("chrome"), held.value(answers()), submission())
-        session.launch {
-            try {
-                if (PhoneCard.isCritique(action)) session.pressInPlace(PhoneCardRequest.`act`, args, card.id, taps = true)
-                else session.change(
-                    PhoneIntent.Kind.Choose(card.id, card.lifecycleId, card.offerId), PhoneCardRequest.`act`, args,
-                    restore = { drafts.type(card.id, words) }, taps = true,
-                )
-                drafts.type(card.id, "")
-                letGo(held)
-            } catch (_: Exception) {
-            } finally { busy = false }
+        val critique = PhoneCard.isCritique(action)
+        val kind = PhoneIntent.Kind.Choose(card.id, card.lifecycleId, card.offerId)
+        return {
+            CharacterReactions.pressed(card.id)
+            if (critique) session.pressInPlace(PhoneCardRequest.`act`, args, card.id, taps = true)
+            else session.change(kind, PhoneCardRequest.`act`, args, restore = { drafts.type(card.id, words) }, taps = true)
+            drafts.type(card.id, "")
+            letGo(held)
         }
     }
 
-    /** A live note's one button, Done or Got it: words, photos and notes in the field go with it, as on the iPhone. */
-    fun noteDone() {
-        val held = held() ?: return
-        busy = true
+    /** A live note's one button, Done or Got it, built as [prepareChoice] builds a footer action's. */
+    fun prepareNoteDone(): CardSend? {
+        val held = held() ?: return null
         val words = replyNow()
         val args = mutableListOf<JsonElement>(JsonPrimitive(card.id), submission())
         if (words.isNotEmpty() || !held.isEmpty) args += held.value(if (words.isEmpty()) emptyList() else listOf(PhoneJson.obj(
             "name" to JsonPrimitive(PhoneCardWords.anythingElse), "values" to JsonArray(emptyList()),
             "changed" to JsonPrimitive(true), "written" to JsonPrimitive(words),
         )))
-        CharacterReactions.pressed(card.id)
+        val kind = PhoneIntent.Kind.Close(card.id, card.lifecycleId, card.offerId)
+        return {
+            CharacterReactions.pressed(card.id)
+            session.change(kind, PhoneCardRequest.`noteDone`, args, restore = { drafts.type(card.id, words) }, taps = true)
+            drafts.type(card.id, "")
+            letGo(held)
+        }
+    }
+
+    /** Putting a live card aside, built as [prepareChoice] builds a footer action's. */
+    fun prepareAside(): CardSend {
+        val kind = PhoneIntent.Kind.PutAside(card.id, card.lifecycleId, card.offerId)
+        return {
+            CharacterReactions.pressed(card.id)
+            session.change(kind, PhoneCardRequest.`minimize`, listOf(JsonPrimitive(card.id), JsonPrimitive(true)))
+        }
+    }
+
+    /** Sends a tapped button's press now; a choice the deck holds for Undo goes first, as a tap sends it at once. */
+    fun pressNow(send: CardSend) {
+        deck?.flush?.invoke()
+        busy = true
         session.launch {
-            try {
-                session.change(PhoneIntent.Kind.Close(card.id, card.lifecycleId, card.offerId), PhoneCardRequest.`noteDone`, args,
-                    restore = { drafts.type(card.id, words) }, taps = true)
-                drafts.type(card.id, "")
-                letGo(held)
-            } catch (_: Exception) {
+            try { send() } catch (_: Exception) {
             } finally { busy = false }
         }
     }
+
+    fun choose(action: JsonElement) {
+        if (PhoneSecrets.onComputer(action, card)) { session.say(PhoneMessages.`phoneCardsDoThisOn`(`computer` = computer), card.id); return }
+        if (ask != null && PhoneSecretAsk.isKeep(action)) { deck?.flush?.invoke(); keepSecrets(ask); return }
+        if (bring != null && PhoneSecretBring.isBring(action)) { deck?.flush?.invoke(); bringSecrets(bring); return }
+        prepareChoice(action)?.let(::pressNow)
+    }
+
+    /** A live note's one button, Done or Got it: words, photos and notes in the field go with it, as on the iPhone. */
+    fun noteDone() { prepareNoteDone()?.let(::pressNow) }
 
     /** Sends the field as one reply: its words, its photos and every queued note, which leave the field at the tap. */
     fun send() {
@@ -1003,6 +1035,7 @@ private fun CardPage(
         // A reply takes photos and notes on every computer that takes replies, so it is the way out of a held choice.
         val held = fieldNow()
         if (!PhoneCard.canSendReply(text, !held.isEmpty) || addingPhotos || unread()) return
+        deck?.flush?.invoke()
         val before = PhoneIntentLedger.captainMessages(threads[card.id])
         // The field's words are the reply itself, never an answer beside it, as the Mac and the iPhone send a reply: the
         // computer stores a reply's answers as a settings block under its words, which would echo them.
@@ -1030,15 +1063,9 @@ private fun CardPage(
     fun putAside() {
         // A past card was never on the computer's stack: Hide only lets it go from this phone's Home.
         if (card.isPast) { onHidePast(); return }
-        CharacterReactions.pressed(card.id)
-        session.launch {
-            runCatching {
-                session.change(
-                    PhoneIntent.Kind.PutAside(card.id, card.lifecycleId, card.offerId), PhoneCardRequest.`minimize`,
-                    listOf(JsonPrimitive(card.id), JsonPrimitive(true)),
-                )
-            }
-        }
+        deck?.flush?.invoke()
+        val send = prepareAside()
+        session.launch { runCatching { send() } }
     }
 
     /** A press on one of a use card's own choices: decided here, sent as the card's choice, or said where to make it. */
@@ -1051,6 +1078,7 @@ private fun CardPage(
                 choice.notice(computer, secrets.approvals.value?.approvers)?.let { session.say(it, card.id) }
             choice == PhoneSecrets.Choice.Deny && secrets.shares(card.id) -> choose(action)
             else -> {
+                deck?.flush?.invoke()
                 CharacterReactions.pressed(card.id)
                 perform {
                     when (val outcome = secrets.decide(choice, use, card.id, action["id"].text, answers)) {
@@ -1063,6 +1091,36 @@ private fun CardPage(
         }
     }
 
+    val use = if (card.isPast) null else secrets?.use(card.id, reading?.get("answers").list)
+    // The shown card tells Swipe to decide's deck how it stands and how its presses go, read when a throw asks.
+    if (deck != null && shown) {
+        val canChange = inReach && refusal == null
+        val revealed = !CardBody.supported || drewBody != null || stopped
+        SideEffect {
+            deck.cardId = card.id
+            deck.state = {
+                PhoneSwipeCardState(
+                    canChange = canChange, changing = busy, revealed = revealed, showsBack = showsBack,
+                    requiredUnanswered = card.waitsOnAnswers(reading), carryHolds = carryOf(fieldNow()).holds,
+                    isSecretsApproval = use != null,
+                )
+            }
+            deck.prepare = { outcome ->
+                when (outcome) {
+                    is PhoneSwipeOutcome.PressAction -> prepareChoice(outcome.action)
+                    is PhoneSwipeOutcome.PressNote -> prepareNoteDone()
+                    PhoneSwipeOutcome.PutAside -> prepareAside()
+                    else -> null
+                }
+            }
+            // A menu row made on the computer or through Secrets runs its button's own press, as its tap does.
+            deck.press = { action ->
+                val choice = use?.let { secrets?.choice(action["id"].text, it) }
+                if (choice != null) decide(action, choice) else choose(action)
+            }
+            deck.answerFirst = { stepQuestion(1, unpicked = true, keyboard = false) }
+        }
+    }
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
     val keyboardNow = rememberKeyboardUp()
@@ -1087,7 +1145,6 @@ private fun CardPage(
     // words or a photo, the choices draw quiet in place and a tap on one only puts the keyboard down, so a tap meant for
     // send never decides the card. With a hardware keyboard and no software keyboard up they stay lit.
     val replyTyping = (replyFocused || backReplyFocused) && keyboardUp && (reply.isNotBlank() || photos.isNotEmpty())
-    val use = if (card.isPast) null else secrets?.use(card.id, reading?.get("answers").list)
 
     /** The choices, on either side: Chat leads them on a secret ask's face, and the back leaves Save secret and Bring on the face. */
     @Composable
