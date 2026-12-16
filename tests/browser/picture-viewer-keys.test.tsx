@@ -7,12 +7,9 @@ import settingsUrl from "../../docs-site/public/pictures/settings-dark.webp?url"
 import { PictureViewer } from "../../src/renderer/src/design/cards/PictureViewer";
 
 /**
- * The keyboard journey for pictures waiting in a message (INF-14048) saw Esc, and the arrows,
- * leave the picture viewer as it was in a few rounds out of thirty: a window key listener that
- * came before the viewer's changed React state, React drew the viewer's owner again before the
- * key reached the viewer, and the viewer swapped its own window listener mid-dispatch, which
- * never hears the key being dispatched. The viewer hears every key, whatever an earlier window
- * listener draws.
+ * The picture viewer hears every key, whatever an earlier window listener redraws, because a
+ * listener added during a key's dispatch never hears that key (INF-14048: Esc closes the viewer
+ * and the arrows page it).
  */
 
 const viewer = () => document.querySelector<HTMLElement>("[data-picture-viewer]");

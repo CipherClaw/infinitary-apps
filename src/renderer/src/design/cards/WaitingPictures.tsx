@@ -138,8 +138,9 @@ export function WaitingPictures({
     setPeek(next);
   }, []);
   // Every key passes through here, so it sets state only when a peek shows: a state change
-  // during a key's dispatch draws the picture viewer again mid-dispatch, which swaps its window
-  // key listener and so misses that very key.
+  // during a key's dispatch redraws whatever is open over the box, and a window key listener
+  // that its redraw swaps (the file viewer's, the log reader's, an expanded card part's) never
+  // hears that very key.
   const hide = useCallback(() => {
     window.clearTimeout(timer.current);
     if (!peekRef.current) return;
