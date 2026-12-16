@@ -420,6 +420,8 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   Its `again` says the start before it failed for the same reason, and the words then say to change what stopped it before another try.
   The tries the app makes by itself while a failed start leaves the task in line, on every sweep or when its computer's sign-ins change, are one attempt, so the dedupe keeps them to one wake.
   A start someone asks for, a failure that takes the task out of line, or an app restart begins a new one.
+- **An asked start's wait names its start.**
+  An `asked-start-waits` wake carries `attempt`, a new one for each start the first mate asks for (`StartsBehind.startBehind`), so a `start_now` that ends in the same wait as the start before it still reaches the first mate, as its answer said it would.
 - **Migration 48** wrapped every queued row as `{v: 1, text}`; no hash changed and no published view reads the inbox.
   A payload that is not an envelope reads as the prose it is.
   Reversible: each payload back to its rendered prose, with the text's hash.

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { capWithOverflow } from "../overflow";
 import type { CrewCore } from "./crewCore";
 import { namedModelDiffers, namedModelFor } from "./namedModel";
@@ -42,6 +43,7 @@ export class StartsBehind {
   ): Promise<void> {
     if (!this.core.options.tasks.starts.startAttemptOf(taskId))
       this.core.options.tasks.starts.beginStartAttempt(taskId);
+    const attempt = randomUUID();
     const record = this.core.options.tasks.get(taskId);
     const audience = options.requested?.by === "captain" ? "captain" : "tool";
     // A backlog task is queued while it starts, so a quit leaves it for the
@@ -76,6 +78,7 @@ export class StartsBehind {
                 kind: "asked-start-waits",
                 task: { id: record.id, title: record.title },
                 words: outcome.text,
+                attempt,
               },
             },
             "agent",
