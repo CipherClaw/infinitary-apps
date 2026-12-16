@@ -409,6 +409,19 @@ Revised briefs, conversation observations and script choices lead with plain tex
 A closing question answer or operation result takes precedence over its status source's shorter text when no report already carries that outcome.
 An unavailable source is explicit; opening history grants nothing, changes no permission and repeats no effect.
 
+## Saved work named again
+
+A closed task's unmerged work is one commit that only its saved ref names, so a project folder without that ref starts no task from the work, and git's own cleanup may later delete it.
+A move of the first mate made before the move kept these refs left a project's folder that way, with every commit and none of the refs.
+At each launch the home makes again every saved ref the record names and the project's folder lacks (`nameSavedWorkAgain` in `src/core/workspace/savedWorkRefs.ts`).
+The record names a save in the note the task's close wrote (`saved.ref` and `saved.sha`) and, for a copy left on a computer out of reach, in `away_copies[].kept`; of several saves on one ref, the newest is the one made again.
+A ref is made only when the folder has no ref of that name and git there holds the commit with every file and all the history under it, since a ref to a partly deleted commit fails git's cleanup and the bundle a move makes.
+Git itself refuses to make a ref whose name is taken, so a ref that is there is never moved, even one another program made while the repair ran.
+A saved ref a person deletes comes back at the next launch while git still holds its commit.
+A save whose commit is gone, a project no longer here and a folder git cannot read are passed over, and each launch looks at them again.
+The repair runs in the background once the query indexes are built, reads the record in the record's read process (`savedWorkPage`), and does not run while a move of the first mate waits.
+`savedWorkRefs.bounded.test.ts` runs every state of a save, and every pair of the main ones, on real git, and `core.savedWork.test.ts` launches the core over a project moved without its saved refs.
+
 ## Starting dropped work again
 
 The dropped work record offers Start again in its action bar's next slot, with no confirmation and the shared keyboard focus ring.

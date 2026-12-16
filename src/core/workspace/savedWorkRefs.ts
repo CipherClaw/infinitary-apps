@@ -1,0 +1,185 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { SavedWorkPage } from "../storage/savedWork";
+import { git, gitFailure } from "./git";
+import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
+
+/**
+ * Saved work named again (docs/task-record.md, "Saved work named again"): a
+ * closed task's unmerged work is one commit that only its hidden ref names,
+ * so a project folder that lost the ref - a move of the first mate once
+ * carried the commits and left these refs behind - still holds the work until
+ * git's own cleanup deletes it, and nothing can start from it. At each launch
+ * the refs the record names and a folder lacks are made again.
+ */
+
+/** How many saves one read of the record takes. */
+const PAGE = 2_000;
+
+/**
+ * Single saves git may refuse in a row before the rest of a project waits for
+ * the next launch: a folder git cannot write, such as on a full disk, refuses
+ * every one of thousands, each at the cost of a few git runs.
+ */
+const MAX_REFUSED = 20;
+
+/** Where the record's saves live, and no other ref does. */
+const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
+/** A task's id and, on an away copy's ref, the moment it moved. */
+const SAVE = /^[A-Za-z0-9_-]+(?:\/[0-9]+)?$/;
+const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
+
+/**
+ * Reads every save the record names and makes again each ref its project's
+ * folder lacks, one project after another. A project that is not here, or
+ * whose folder git cannot read, is passed over until the next launch.
+ */
+export async function nameSavedWorkAgain(options: {
+  page: (after: number, limit: number) => Promise<SavedWorkPage>;
+  /** The folder of a project's repository here, the default workspace's for null. */
+  folderOf: (repoId: string | null) => string | undefined;
+  signal: AbortSignal;
+  log: (line: string) => void;
+}): Promise<void> {
+  const { page, folderOf, signal, log } = options;
+  // Each project is looked up once: a lookup reads the record on the main thread.
+  const folders = new Map<string | null, string | undefined>();
+  const byFolder = new Map<string, Map<string, string>>();
+  for (let after: number | null = 0; after !== null && !signal.aborted; ) {
+    const { saves, next }: SavedWorkPage = await page(after, PAGE);
+    for (const { repoId, ref, sha } of saves) {
+      if (!folders.has(repoId)) folders.set(repoId, folderOf(repoId));
+      const folder = folders.get(repoId);
+      if (!folder || !savesWork(ref) || !COMMIT.test(sha)) continue;
+      const refs = byFolder.get(folder) ?? new Map<string, string>();
+      byFolder.set(folder, refs);
+      // A task saved again has its newest save last, in its place by age too.
+      refs.delete(ref);
+      refs.set(ref, sha);
+    }
+    after = next;
+  }
+  for (const [folder, refs] of byFolder) {
+    if (signal.aborted) return;
+    if (!existsSync(join(folder, ".git"))) continue;
+    try {
+      const { made, left } = await makeMissingRefs(folder, refs, signal);
+      if (made || left)
+        // i18n-exempt: a log line
+        log(`[workspace] saved work named again in ${folder}: ${made} made, ${left} left`);
+    } catch (caught) {
+      if (signal.aborted) return;
+      // i18n-exempt: a log line
+      log(`[workspace] saved work in ${folder} was not looked at: ${gitFailure(caught)}`);
+    }
+  }
+}
+
+/**
+ * Whether a name from the record is a saved-work ref: git reads the names
+ * here a line at a time, so nothing else may reach it.
+ */
+function savesWork(ref: string): boolean {
+  const prefix = SAVED_WORK.find((each) => ref.startsWith(each));
+  return prefix !== undefined && SAVE.test(ref.slice(prefix.length));
+}
+
+/**
+ * Makes each ref of `refs` (a ref to the commit it names, oldest first) that
+ * this repository lacks and whose commit it holds whole, and changes nothing
+ * else. Git itself refuses to make a ref whose name is taken, so one another
+ * program makes meanwhile stays as it was made. A commit missing any file or
+ * any part of its history gets no ref: a ref to it would fail every later
+ * cleanup and copy of the person's repository. Answers how many it made, and
+ * how many it left missing.
+ */
+export async function makeMissingRefs(
+  repoDir: string,
+  refs: ReadonlyMap<string, string>,
+  signal?: AbortSignal,
+): Promise<{ made: number; left: number }> {
+  const stop = signal ? { signal } : {};
+  const there = new Set(
+    (await git(repoDir, ["for-each-ref", "--format=%(refname)", ...SAVED_WORK], stop)).split("\n"),
+  );
+  const missing = [...refs].filter(([ref]) => !there.has(ref)).reverse();
+  if (!missing.length) return { made: 0, left: 0 };
+  // `--exclude-promisor-objects` also keeps git from asking a partial clone's
+  // host for what is not here.
+  const held = new Set(
+    (
+      await git(
+        repoDir,
+        [
+          "rev-list",
+          "--no-walk=unsorted",
+          "--ignore-missing",
+          "--exclude-promisor-objects",
+          "--stdin",
+        ],
+        { input: lines(missing.map(([, sha]) => sha)), ...stop },
+      )
+    ).split("\n"),
+  );
+  const whole = await taken(
+    missing.filter(([, sha]) => held.has(sha)),
+    (some) =>
+      git(
+        repoDir,
+        [
+          "rev-list",
+          "--objects",
+          "--quiet",
+          "--ignore-missing",
+          "--exclude-promisor-objects",
+          "--stdin",
+          "--not",
+          "--all",
+        ],
+        { input: lines(some.map(([, sha]) => sha)), ...stop },
+      ),
+    signal,
+  );
+  // No signal here: a transaction stopped halfway leaves git's lock files.
+  const made = await taken(
+    whole,
+    (some) =>
+      // i18n-exempt: git's own log of the ref
+      git(repoDir, ["update-ref", "--no-deref", "-m", "name saved work again", "--stdin"], {
+        input: lines(some.map(([ref, sha]) => `create ${ref} ${sha}`)),
+      }),
+    signal,
+  );
+  return { made: made.length, left: missing.length - made.length };
+}
+
+const lines = (all: readonly string[]): string => all.map((line) => `${line}\n`).join("");
+
+/**
+ * The items `run` takes, which takes a list whole or not at all: all of them
+ * at once, or, of a list it refuses, each half in turn, down to the single
+ * ones it refuses, so one save git cannot use holds up no other.
+ */
+async function taken<T>(
+  items: readonly T[],
+  run: (some: readonly T[]) => Promise<unknown>,
+  signal: AbortSignal | undefined,
+): Promise<T[]> {
+  let refused = 0;
+  const each = async (some: readonly T[]): Promise<T[]> => {
+    if (!some.length || refused >= MAX_REFUSED || signal?.aborted) return [];
+    try {
+      await run(some);
+      refused = 0;
+      return [...some];
+    } catch {
+      if (some.length === 1) {
+        refused += 1;
+        return [];
+      }
+      const half = Math.ceil(some.length / 2);
+      return [...(await each(some.slice(0, half))), ...(await each(some.slice(half)))];
+    }
+  };
+  return each(items);
+}

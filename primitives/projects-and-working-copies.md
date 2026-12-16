@@ -102,6 +102,7 @@ A setup refusal (a taken key, a folder already managed, a clone's typed sign-in 
 A "Not signed in" forge answer is a refusal whose ways are the sign-in and keeping the project on this Mac; a forge is never required.
 A failed kept-work save keeps the tree; a discard of unlanded work is refused without `confirm`.
 Kept work stays on its hidden ref, outside `refs/heads`, never named on a surface; nothing expires it yet.
+A kept ref the task record names and a project's folder lacks is made again at launch, from its recorded commit, and one that is there is never moved ([the task record](../docs/task-record.md), "Saved work named again").
 
 ## Uses
 
@@ -114,6 +115,7 @@ Kept work stays on its hidden ref, outside `refs/heads`, never named on a surfac
 
 - [`../src/core/workspace/repoRegistry.test.ts`](../src/core/workspace/repoRegistry.test.ts), [`../src/shared/repos.test.ts`](../src/shared/repos.test.ts), [`../src/shared/rigor.test.ts`](../src/shared/rigor.test.ts) and [`../src/core/workspace/projectChanges.test.ts`](../src/core/workspace/projectChanges.test.ts).
 - [`../src/core/workspace/workspaceService.test.ts`](../src/core/workspace/workspaceService.test.ts) and [`../src/core/workspace/worktreePool.test.ts`](../src/core/workspace/worktreePool.test.ts): dispatch base, kept refs and retirement.
+- [`../src/core/workspace/savedWorkRefs.bounded.test.ts`](../src/core/workspace/savedWorkRefs.bounded.test.ts): a missing kept ref made again, and one that is there left alone.
 - [`../src/core/orchestrator/settleService.test.ts`](../src/core/orchestrator/settleService.test.ts): the `autonomy-off` refusal.
 - The Biome fence on `src/core/forge/providers/` in `biome.json`.
 - End to end: [`add-project.spec.ts`](../tests/e2e/add-project.spec.ts), [`project-setup-card.spec.ts`](../tests/e2e/project-setup-card.spec.ts), [`remove-project.spec.ts`](../tests/e2e/remove-project.spec.ts), [`autonomy.spec.ts`](../tests/e2e/autonomy.spec.ts), [`task-card-retirement.spec.ts`](../tests/e2e/task-card-retirement.spec.ts), and the direct-pr specs `rigor-standard`, `rigor-reviewed`, `settle-effects` and `honest-settles`.

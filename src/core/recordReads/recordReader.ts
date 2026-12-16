@@ -11,6 +11,7 @@ import type { HostChildProcess, HostChildSpawner } from "../host";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
+import type { SavedWorkPage } from "../storage/savedWork";
 import type {
   ClosedTaskSearch,
   ClosedTaskSearchInput,
@@ -96,6 +97,11 @@ export class RecordReader {
    */
   costLimitRecent(input: CostLimitRecentInput): Promise<RecentFamilies> {
     return this.read({ kind: "costLimitRecent", input }) as Promise<RecentFamilies>;
+  }
+
+  /** The commits the record says closed tasks' work was saved as, a page at a time (`savedWorkPage`). */
+  savedWork(after: number, limit: number): Promise<SavedWorkPage> {
+    return this.read({ kind: "savedWork", input: { after, limit } }) as Promise<SavedWorkPage>;
   }
 
   /** Reads one rowid-bounded slice of a table so deferred index creation hits warm pages. */
