@@ -6273,6 +6273,8 @@
   {"said":{"m":"shellPromptFirstTaskVoiceShort","a":{"key":"‹key›"}},"words":"give your first mate a task, or hold right ‹key› to talk"},
   {"said":{"m":"shellPromptMessageFirstMate"},"words":"message your first mate"},
   {"said":{"m":"shellPromptReturnToMessage","a":{"key":"‹key›"}},"words":"press ‹key› to write a message"},
+  {"said":{"m":"shellPromptReturnToMessageShort","a":{"key":"‹key›"}},"words":"press ‹key› to write"},
+  {"said":{"m":"shellPromptReturnToMessageShortest","a":{"key":"‹key›"}},"words":"‹key› to write"},
   {"said":{"m":"shellPromptTranscribing"},"words":"transcribing what you said"},
   {"said":{"m":"shellPromptTranscribingShort"},"words":"transcribing"},
   {"said":{"m":"shellPromptVoice","a":{"key":"‹key›"}},"words":"type, or press/hold right ‹key› to talk"},

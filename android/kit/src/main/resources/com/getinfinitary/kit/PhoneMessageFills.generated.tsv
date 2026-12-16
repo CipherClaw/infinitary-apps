@@ -7077,6 +7077,8 @@ shellPromptFirstTaskVoice	key
 shellPromptFirstTaskVoiceShort	key	
 shellPromptMessageFirstMate		
 shellPromptReturnToMessage	key	
+shellPromptReturnToMessageShort	key	
+shellPromptReturnToMessageShortest	key	
 shellPromptTranscribing		
 shellPromptTranscribingShort		
 shellPromptVoice	key	

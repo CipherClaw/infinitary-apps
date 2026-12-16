@@ -94,9 +94,9 @@ describe("dictation off", () => {
       transcribing: true,
     };
     expect(inputPlaceholder({ ...input, returnToMessageKey })).toEqual(inputPlaceholder(input));
-    expect(inputPlaceholder({ ...input, returnToMessageKey, transcribing: false })).toEqual([
+    expect(inputPlaceholder({ ...input, returnToMessageKey, transcribing: false })[0]).toBe(
       `press ${returnToMessageKey} to write a message`,
-    ]);
+    );
   });
 
   // The captain's ask: Vim's key is the plain i, so a capital I misleads.
@@ -107,12 +107,17 @@ describe("dictation off", () => {
         "focus.main-message",
         keymapSnapshot({ saved: presetKeymap(preset), unreadable: false }, 1).bindings,
       );
-    expect(inputPlaceholder({ ...input, returnToMessageKey: keysOf("vim") })).toEqual([
-      m.shellPromptReturnToMessage({ key: "i" }),
-    ]);
-    expect(inputPlaceholder({ ...input, returnToMessageKey: keysOf("emacs") })).toEqual([
-      m.shellPromptReturnToMessage({ key: "⌃X m" }),
-    ]);
+    const namingKey = (key: string) => [
+      m.shellPromptReturnToMessage({ key }),
+      m.shellPromptReturnToMessageShort({ key }),
+      m.shellPromptReturnToMessageShortest({ key }),
+    ];
+    expect(inputPlaceholder({ ...input, returnToMessageKey: keysOf("vim") }).slice(0, 3)).toEqual(
+      namingKey("i"),
+    );
+    expect(inputPlaceholder({ ...input, returnToMessageKey: keysOf("emacs") }).slice(0, 3)).toEqual(
+      namingKey("⌃X m"),
+    );
   });
 
   it("gives every hint a shorter form for a narrow input, except the gated line", () => {
@@ -135,6 +140,13 @@ describe("dictation off", () => {
     expect(inputPlaceholder({ ...base, transcribing: true })).toEqual([
       "transcribing what you said",
       "transcribing",
+    ]);
+    // A key too long for every form that names it ends on a line that still fits.
+    expect(inputPlaceholder({ ...base, returnToMessageKey: "⌃X m" })).toEqual([
+      "press ⌃X m to write a message",
+      "press ⌃X m to write",
+      "⌃X m to write",
+      "message your first mate",
     ]);
   });
 

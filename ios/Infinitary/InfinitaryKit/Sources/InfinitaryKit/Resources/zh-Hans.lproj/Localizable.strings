@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "给你的大副一个任务，或按住右侧 %1$@ 说话";
 "shellPromptMessageFirstMate" = "给你的大副发消息";
 "shellPromptReturnToMessage" = "按 %1$@ 写消息";
+"shellPromptReturnToMessageShort" = "按 %1$@ 输入";
+"shellPromptReturnToMessageShortest" = "%1$@ 输入";
 "shellPromptTranscribing" = "正在转写你说的话";
 "shellPromptTranscribingShort" = "正在转写";
 "shellPromptVoice" = "输入文字，或按一下/按住右侧 %1$@ 说话";

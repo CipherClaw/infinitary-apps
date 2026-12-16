@@ -7819,6 +7819,8 @@
     <string name="shellPromptFirstTaskVoiceShort">give your first mate a task, or hold right %1$s to talk</string>
     <string name="shellPromptMessageFirstMate">message your first mate</string>
     <string name="shellPromptReturnToMessage">press %1$s to write a message</string>
+    <string name="shellPromptReturnToMessageShort">press %1$s to write</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s to write</string>
     <string name="shellPromptTranscribing">transcribing what you said</string>
     <string name="shellPromptTranscribingShort">transcribing</string>
     <string name="shellPromptVoice">type, or press/hold right %1$s to talk</string>

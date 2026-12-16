@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "タスクを依頼するか、右 %1$@ を長押しして話す";
 "shellPromptMessageFirstMate" = "一等航海士にメッセージ";
 "shellPromptReturnToMessage" = "%1$@ を押してメッセージを書く";
+"shellPromptReturnToMessageShort" = "%1$@ を押して書く";
+"shellPromptReturnToMessageShortest" = "%1$@ で書く";
 "shellPromptTranscribing" = "話した内容を文字に起こしています";
 "shellPromptTranscribingShort" = "文字起こし中";
 "shellPromptVoice" = "入力するか、右 %1$@ を押す/長押しして話す";

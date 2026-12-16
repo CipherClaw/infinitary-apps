@@ -115,6 +115,8 @@
   "shellPromptFirstTaskVoiceShort": "给你的大副一个任务，或按住右侧 {key} 说话",
   "shellPromptMessageFirstMate": "给你的大副发消息",
   "shellPromptReturnToMessage": "按 {key} 写消息",
+  "shellPromptReturnToMessageShort": "按 {key} 输入",
+  "shellPromptReturnToMessageShortest": "{key} 输入",
   "shellPromptTranscribing": "正在转写你说的话",
   "shellPromptTranscribingShort": "正在转写",
   "shellPromptVoice": "输入文字，或按一下/按住右侧 {key} 说话",

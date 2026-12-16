@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "give your first mate a task, or hold right %1$@ to talk";
 "shellPromptMessageFirstMate" = "message your first mate";
 "shellPromptReturnToMessage" = "press %1$@ to write a message";
+"shellPromptReturnToMessageShort" = "press %1$@ to write";
+"shellPromptReturnToMessageShortest" = "%1$@ to write";
 "shellPromptTranscribing" = "transcribing what you said";
 "shellPromptTranscribingShort" = "transcribing";
 "shellPromptVoice" = "type, or press/hold right %1$@ to talk";

@@ -7083,6 +7083,8 @@ public enum PhoneMessages {
     public static func `shellPromptFirstTaskVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoiceShort", [`key`]) }
     public static func `shellPromptMessageFirstMate`() -> String { PhoneWords.format("shellPromptMessageFirstMate", []) }
     public static func `shellPromptReturnToMessage`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessage", [`key`]) }
+    public static func `shellPromptReturnToMessageShort`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShort", [`key`]) }
+    public static func `shellPromptReturnToMessageShortest`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShortest", [`key`]) }
     public static func `shellPromptTranscribing`() -> String { PhoneWords.format("shellPromptTranscribing", []) }
     public static func `shellPromptTranscribingShort`() -> String { PhoneWords.format("shellPromptTranscribingShort", []) }
     public static func `shellPromptVoice`(`key`: String) -> String { PhoneWords.format("shellPromptVoice", [`key`]) }
@@ -14708,6 +14710,8 @@ extension PhoneWords {
         "shellPromptFirstTaskVoiceShort": ["key"],
         "shellPromptMessageFirstMate": [],
         "shellPromptReturnToMessage": ["key"],
+        "shellPromptReturnToMessageShort": ["key"],
+        "shellPromptReturnToMessageShortest": ["key"],
         "shellPromptTranscribing": [],
         "shellPromptTranscribingShort": [],
         "shellPromptVoice": ["key"],

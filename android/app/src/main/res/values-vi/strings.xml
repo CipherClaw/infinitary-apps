@@ -7573,6 +7573,8 @@
     <string name="shellPromptFirstTaskVoiceShort">giao tác vụ, hoặc giữ phím %1$s phải để nói</string>
     <string name="shellPromptMessageFirstMate">nhắn tin cho thuyền phó</string>
     <string name="shellPromptReturnToMessage">nhấn %1$s để viết tin nhắn</string>
+    <string name="shellPromptReturnToMessageShort">nhấn %1$s để viết</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s để viết</string>
     <string name="shellPromptTranscribing">đang chuyển lời nói thành chữ</string>
     <string name="shellPromptTranscribingShort">đang chép lời</string>
     <string name="shellPromptVoice">nhập chữ, hoặc nhấn/giữ phím %1$s phải để nói</string>

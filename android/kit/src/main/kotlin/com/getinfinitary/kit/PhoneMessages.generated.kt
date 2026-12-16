@@ -7083,6 +7083,8 @@ object PhoneMessages {
     fun `shellPromptFirstTaskVoiceShort`(`key`: String): String = PhoneWords.format("shellPromptFirstTaskVoiceShort", listOf(`key`))
     fun `shellPromptMessageFirstMate`(): String = PhoneWords.format("shellPromptMessageFirstMate", listOf())
     fun `shellPromptReturnToMessage`(`key`: String): String = PhoneWords.format("shellPromptReturnToMessage", listOf(`key`))
+    fun `shellPromptReturnToMessageShort`(`key`: String): String = PhoneWords.format("shellPromptReturnToMessageShort", listOf(`key`))
+    fun `shellPromptReturnToMessageShortest`(`key`: String): String = PhoneWords.format("shellPromptReturnToMessageShortest", listOf(`key`))
     fun `shellPromptTranscribing`(): String = PhoneWords.format("shellPromptTranscribing", listOf())
     fun `shellPromptTranscribingShort`(): String = PhoneWords.format("shellPromptTranscribingShort", listOf())
     fun `shellPromptVoice`(`key`: String): String = PhoneWords.format("shellPromptVoice", listOf(`key`))

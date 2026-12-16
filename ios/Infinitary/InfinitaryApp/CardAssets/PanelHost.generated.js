@@ -201216,6 +201216,70 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `press ${key} to write a message`;
   }
+  function shellPromptReturnToMessageShort(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط ${key} للكتابة`;
+      case "de":
+        return `drück ${key} zum Schreiben`;
+      case "es":
+        return `presiona ${key} para escribir`;
+      case "fr":
+        return `appuyez sur ${key} pour écrire`;
+      case "ja":
+        return `${key} を押して書く`;
+      case "ko":
+        return `${key} 키를 눌러 쓰기`;
+      case "pt-BR":
+        return `pressione ${key} para escrever`;
+      case "ru":
+        return `нажмите ${key} для ввода`;
+      case "vi":
+        return `nhấn ${key} để viết`;
+      case "zh-Hans":
+        return `按 ${key} 输入`;
+      case "zh-Hant":
+        return `按 ${key} 輸入`;
+      case "en-XA":
+        return `[þŕéšš ${key} ţö ŵŕîţé ~~~~~]`;
+      case "ar-XB":
+        return `‮press ‬${key}‮ to write‬`;
+    }
+    return `press ${key} to write`;
+  }
+  function shellPromptReturnToMessageShortest(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key} للكتابة`;
+      case "de":
+        return `${key} zum Schreiben`;
+      case "es":
+        return `${key} para escribir`;
+      case "fr":
+        return `${key} pour écrire`;
+      case "ja":
+        return `${key} で書く`;
+      case "ko":
+        return `${key} 키로 쓰기`;
+      case "pt-BR":
+        return `${key} para escrever`;
+      case "ru":
+        return `${key} — написать`;
+      case "vi":
+        return `${key} để viết`;
+      case "zh-Hans":
+        return `${key} 输入`;
+      case "zh-Hant":
+        return `${key} 輸入`;
+      case "en-XA":
+        return `[${key} ţö ŵŕîţé ~~~]`;
+      case "ar-XB":
+        return `${key}‮ to write‬`;
+    }
+    return `${key} to write`;
+  }
   function shellPromptTranscribing() {
     switch (currentLanguage()) {
       case "ar":
@@ -225093,6 +225157,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellPromptFirstTaskVoiceShort,
     shellPromptMessageFirstMate,
     shellPromptReturnToMessage,
+    shellPromptReturnToMessageShort,
+    shellPromptReturnToMessageShortest,
     shellPromptTranscribing,
     shellPromptTranscribingShort,
     shellPromptVoice,
@@ -231397,6 +231463,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellPromptFirstTaskVoiceShort": ["key"],
     "shellPromptMessageFirstMate": [],
     "shellPromptReturnToMessage": ["key"],
+    "shellPromptReturnToMessageShort": ["key"],
+    "shellPromptReturnToMessageShortest": ["key"],
     "shellPromptTranscribing": [],
     "shellPromptTranscribingShort": [],
     "shellPromptVoice": ["key"],

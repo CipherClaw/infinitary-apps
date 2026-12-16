@@ -8311,6 +8311,8 @@
     <string name="shellPromptFirstTaskVoiceShort">дайте задачу или держите правый %1$s, чтобы говорить</string>
     <string name="shellPromptMessageFirstMate">напишите старпому</string>
     <string name="shellPromptReturnToMessage">нажмите %1$s, чтобы написать сообщение</string>
+    <string name="shellPromptReturnToMessageShort">нажмите %1$s для ввода</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s — написать</string>
     <string name="shellPromptTranscribing">распознавание речи</string>
     <string name="shellPromptTranscribingShort">распознавание</string>
     <string name="shellPromptVoice">введите текст или нажмите/удерживайте правый %1$s, чтобы говорить</string>

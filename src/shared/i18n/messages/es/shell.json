@@ -119,6 +119,8 @@
   "shellPromptFirstTaskVoiceShort": "dale una tarea, o mantén {key} derecha para hablar",
   "shellPromptMessageFirstMate": "escribe a tu primer oficial",
   "shellPromptReturnToMessage": "presiona {key} para escribir un mensaje",
+  "shellPromptReturnToMessageShort": "presiona {key} para escribir",
+  "shellPromptReturnToMessageShortest": "{key} para escribir",
   "shellPromptTranscribing": "transcribiendo lo que dijiste",
   "shellPromptTranscribingShort": "transcribiendo",
   "shellPromptVoice": "escribe, o presiona o mantén {key} derecha para hablar",

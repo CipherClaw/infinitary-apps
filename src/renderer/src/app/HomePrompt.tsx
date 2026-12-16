@@ -49,7 +49,10 @@ function typedKeys(keys: string): string {
  * key whose name is longer than a Mac's glyph, as Linux's Ctrl is. The
  * first-run hint ends on its frame ("give" is not "chat"), then on the
  * typed-only line, which fits the narrowest input in a language whose frame
- * does not, as German's. The gated lines fit the disabled input whole, which
+ * does not, as German's. The return hint's shortest form fits the narrowest
+ * input with Emacs's Ctrl+X m, the longest key a preset gives; a key a person
+ * set that is longer still ends on the typed-only line, never on a sentence
+ * cut off. The gated lines fit the disabled input whole, which
  * has no Add files button. A message names the dictation key by its cap
  * alone, so each language says "right" in its own word order.
  */
@@ -65,13 +68,20 @@ export function inputPlaceholder(input: {
     return [
       input.firstRun.freshCheck ? m.shellPromptCheckConnection() : m.shellPromptConnectFirst(),
     ];
-  if (input.returnToMessageKey)
-    return [m.shellPromptReturnToMessage({ key: typedKeys(input.returnToMessageKey) })];
+  const typeOnly = [m.shellPromptMessageFirstMate()];
+  if (input.returnToMessageKey) {
+    const key = typedKeys(input.returnToMessageKey);
+    return [
+      m.shellPromptReturnToMessage({ key }),
+      m.shellPromptReturnToMessageShort({ key }),
+      m.shellPromptReturnToMessageShortest({ key }),
+      ...typeOnly,
+    ];
+  }
   const noVoice =
     input.voiceSupported === false ||
     input.dictation === null ||
     input.dictation?.enabled === false;
-  const typeOnly = [m.shellPromptMessageFirstMate()];
   if (input.dictation?.enabled === false) return typeOnly;
   const desktop = thisDesktop();
   const key = dictationKeyCap(input.dictation?.key ?? desktop.dictationKey, desktop.keys);

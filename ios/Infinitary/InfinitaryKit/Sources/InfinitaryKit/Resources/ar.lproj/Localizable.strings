@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "كلّف نائب القبطان بمهمة، أو تحدث بالضغط على %1$@ الأيمن";
 "shellPromptMessageFirstMate" = "راسل نائب القبطان";
 "shellPromptReturnToMessage" = "اضغط %1$@ لكتابة رسالة";
+"shellPromptReturnToMessageShort" = "اضغط %1$@ للكتابة";
+"shellPromptReturnToMessageShortest" = "%1$@ للكتابة";
 "shellPromptTranscribing" = "جارٍ تحويل ما قلته إلى نص";
 "shellPromptTranscribingShort" = "جارٍ التحويل إلى نص";
 "shellPromptVoice" = "اكتب، أو اضغط على %1$@ الأيمن أو استمر بالضغط للتحدث";

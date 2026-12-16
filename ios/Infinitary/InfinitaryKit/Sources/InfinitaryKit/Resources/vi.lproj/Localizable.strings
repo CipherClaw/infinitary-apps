@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "giao tác vụ, hoặc giữ phím %1$@ phải để nói";
 "shellPromptMessageFirstMate" = "nhắn tin cho thuyền phó";
 "shellPromptReturnToMessage" = "nhấn %1$@ để viết tin nhắn";
+"shellPromptReturnToMessageShort" = "nhấn %1$@ để viết";
+"shellPromptReturnToMessageShortest" = "%1$@ để viết";
 "shellPromptTranscribing" = "đang chuyển lời nói thành chữ";
 "shellPromptTranscribingShort" = "đang chép lời";
 "shellPromptVoice" = "nhập chữ, hoặc nhấn/giữ phím %1$@ phải để nói";

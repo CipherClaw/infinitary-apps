@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "gib eine Aufgabe oder halte rechte %1$@ zum Sprechen";
 "shellPromptMessageFirstMate" = "an deinen ersten Offizier";
 "shellPromptReturnToMessage" = "drück %1$@, um eine Nachricht zu schreiben";
+"shellPromptReturnToMessageShort" = "drück %1$@ zum Schreiben";
+"shellPromptReturnToMessageShortest" = "%1$@ zum Schreiben";
 "shellPromptTranscribing" = "wandle um, was du gesagt hast";
 "shellPromptTranscribingShort" = "wandle um";
 "shellPromptVoice" = "tippen oder rechte %1$@ drücken/halten zum Sprechen";

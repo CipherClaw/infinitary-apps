@@ -161,6 +161,7 @@ Draft attachments and files live only in renderer compose state.
 Sent file previews and pointers are plain text in records and threads; full file text stays in the overflow folder.
 
 When the installed keys include a key used only when not typing, the unfocused empty main message shows "press [Go to the main message key] to write a message" through its existing placeholder.
+A narrow input shows its shorter forms, "press ⌃X m to write" and then "⌃X m to write", and a key too long for even those gives way to "message your first mate".
 While speech is being transcribed, "transcribing what you said" (or the narrow form "transcribing") takes precedence over that return-key hint, even while the message is unfocused.
 The focused message, the first-launch gate and a map without such keys keep their existing hints.
 When a letter can run a shortcut and the field holds a draft, the [Continue writing hint](../core/TypingMark.prompt.md) sits at the far end of the field; an empty field shows only its placeholder.

@@ -117,6 +117,8 @@
   "shellPromptFirstTaskVoiceShort": "give your first mate a task, or hold right {key} to talk",
   "shellPromptMessageFirstMate": "message your first mate",
   "shellPromptReturnToMessage": "press {key} to write a message",
+  "shellPromptReturnToMessageShort": "press {key} to write",
+  "shellPromptReturnToMessageShortest": "{key} to write",
   "shellPromptTranscribing": "transcribing what you said",
   "shellPromptTranscribingShort": "transcribing",
   "shellPromptVoice": "type, or press/hold right {key} to talk",

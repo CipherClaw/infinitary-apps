@@ -7573,6 +7573,8 @@
     <string name="shellPromptFirstTaskVoiceShort">给你的大副一个任务，或按住右侧 %1$s 说话</string>
     <string name="shellPromptMessageFirstMate">给你的大副发消息</string>
     <string name="shellPromptReturnToMessage">按 %1$s 写消息</string>
+    <string name="shellPromptReturnToMessageShort">按 %1$s 输入</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s 输入</string>
     <string name="shellPromptTranscribing">正在转写你说的话</string>
     <string name="shellPromptTranscribingShort">正在转写</string>
     <string name="shellPromptVoice">输入文字，或按一下/按住右侧 %1$s 说话</string>

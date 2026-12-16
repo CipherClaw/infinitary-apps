@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "дайте задачу или держите правый %1$@, чтобы говорить";
 "shellPromptMessageFirstMate" = "напишите старпому";
 "shellPromptReturnToMessage" = "нажмите %1$@, чтобы написать сообщение";
+"shellPromptReturnToMessageShort" = "нажмите %1$@ для ввода";
+"shellPromptReturnToMessageShortest" = "%1$@ — написать";
 "shellPromptTranscribing" = "распознавание речи";
 "shellPromptTranscribingShort" = "распознавание";
 "shellPromptVoice" = "введите текст или нажмите/удерживайте правый %1$@, чтобы говорить";

@@ -7573,6 +7573,8 @@
     <string name="shellPromptFirstTaskVoiceShort">タスクを依頼するか、右 %1$s を長押しして話す</string>
     <string name="shellPromptMessageFirstMate">一等航海士にメッセージ</string>
     <string name="shellPromptReturnToMessage">%1$s を押してメッセージを書く</string>
+    <string name="shellPromptReturnToMessageShort">%1$s を押して書く</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s で書く</string>
     <string name="shellPromptTranscribing">話した内容を文字に起こしています</string>
     <string name="shellPromptTranscribingShort">文字起こし中</string>
     <string name="shellPromptVoice">入力するか、右 %1$s を押す/長押しして話す</string>

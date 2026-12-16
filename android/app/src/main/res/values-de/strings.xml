@@ -7819,6 +7819,8 @@
     <string name="shellPromptFirstTaskVoiceShort">gib eine Aufgabe oder halte rechte %1$s zum Sprechen</string>
     <string name="shellPromptMessageFirstMate">an deinen ersten Offizier</string>
     <string name="shellPromptReturnToMessage">drück %1$s, um eine Nachricht zu schreiben</string>
+    <string name="shellPromptReturnToMessageShort">drück %1$s zum Schreiben</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s zum Schreiben</string>
     <string name="shellPromptTranscribing">wandle um, was du gesagt hast</string>
     <string name="shellPromptTranscribingShort">wandle um</string>
     <string name="shellPromptVoice">tippen oder rechte %1$s drücken/halten zum Sprechen</string>

@@ -8065,6 +8065,8 @@
     <string name="shellPromptFirstTaskVoiceShort">dale una tarea, o mantén %1$s derecha para hablar</string>
     <string name="shellPromptMessageFirstMate">escribe a tu primer oficial</string>
     <string name="shellPromptReturnToMessage">presiona %1$s para escribir un mensaje</string>
+    <string name="shellPromptReturnToMessageShort">presiona %1$s para escribir</string>
+    <string name="shellPromptReturnToMessageShortest">%1$s para escribir</string>
     <string name="shellPromptTranscribing">transcribiendo lo que dijiste</string>
     <string name="shellPromptTranscribingShort">transcribiendo</string>
     <string name="shellPromptVoice">escribe, o presiona o mantén %1$s derecha para hablar</string>

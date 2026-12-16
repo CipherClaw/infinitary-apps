@@ -6832,6 +6832,8 @@
 "shellPromptFirstTaskVoiceShort" = "dê uma tarefa, ou segure o %1$@ direito para falar";
 "shellPromptMessageFirstMate" = "escreva ao seu imediato";
 "shellPromptReturnToMessage" = "pressione %1$@ para escrever uma mensagem";
+"shellPromptReturnToMessageShort" = "pressione %1$@ para escrever";
+"shellPromptReturnToMessageShortest" = "%1$@ para escrever";
 "shellPromptTranscribing" = "transcrevendo o que você disse";
 "shellPromptTranscribingShort" = "transcrevendo";
 "shellPromptVoice" = "digite, ou pressione/segure o %1$@ direito para falar";
