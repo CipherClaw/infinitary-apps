@@ -334,6 +334,23 @@ export async function seedSwipePlanFixture(core: Core): Promise<Record<string, s
   return { plan: planner.title, behind: planner.behind.title };
 }
 
+/** A note whose script loops as it loads, so its body never draws and the phone offers Retry in its place. */
+async function seedSwipeStoppedNoteFixture(core: Core): Promise<Record<string, string>> {
+  await clearPhoneCards(core);
+  const title = "The mooring log stopped loading";
+  const cards = core.services.supervisor;
+  const id = cards.addFirstmateCard({
+    id: "swipe-stopped-note",
+    title,
+    body: "<p>The mooring log is ready.</p><script>while (true) {}</script>",
+    actions: [],
+  });
+  seededCardIds.set(core, new Map([["swipe-stopped-note", id]]));
+  cards.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.cards.flushBroadcast();
+  return { title };
+}
+
 /**
  * The planner's critique as the computer recorded it: its state once a Critique press arrived, else none, and the
  * words of the Critique line the plan card's body holds now, which the phone shows in the body once it draws that
@@ -353,8 +370,8 @@ function swipePlanCritique(core: Core): { critique: string | null; line: string 
 
 /**
  * Handles `POST swipe-decide-fixture`, `POST swipe-deck-order-fixture`, `POST swipe-held-deck-fixture`,
- * `POST swipe-held-arrival`, `POST swipe-held-change`, `POST swipe-plan-fixture`, `GET swipe-plan-critique` and
- * `GET swipe-decide-state` for the `cards-swipe` journey part.
+ * `POST swipe-held-arrival`, `POST swipe-held-change`, `POST swipe-plan-fixture`, `GET swipe-plan-critique`,
+ * `POST swipe-stopped-note-fixture` and `GET swipe-decide-state` for the `cards-swipe` journey part.
  */
 export async function phoneSwipeCommand(core: Core, route: string): Promise<unknown> {
   if (route === "POST swipe-decide-fixture") {
@@ -369,6 +386,7 @@ export async function phoneSwipeCommand(core: Core, route: string): Promise<unkn
   if (route === "POST swipe-held-arrival") return raiseHeldDeckArrival(core);
   if (route === "POST swipe-held-change") return changeHeldDeckFirst(core);
   if (route === "POST swipe-plan-fixture") return await seedSwipePlanFixture(core);
+  if (route === "POST swipe-stopped-note-fixture") return await seedSwipeStoppedNoteFixture(core);
   if (route === "GET swipe-plan-critique") return swipePlanCritique(core);
   if (route === "GET swipe-decide-state") {
     const cards = core.services.supervisor.cards;
