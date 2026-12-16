@@ -373,6 +373,12 @@ jobs:
         if: ${{ contains(steps.remaining.outputs.classes, 'AddressJourney') }}
         run: |
           [ -x /usr/sbin/sshd ] || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends openssh-server; }
+      # The emulator action installs its SDK packages with no second try, so a download that arrives corrupt would fail
+      # the job before the emulator boots. This installs the same packages first, trying each failed install again, and
+      # the action's own install then downloads nothing.
+      - name: Install the emulator's SDK packages
+        if: ${{ steps.remaining.outputs.classes != '' }}
+        run: node scripts/android-sdk-install.ts
       # The base shape's emulator is the action's own default one. A tier's AVD is made here with its memory, screen and
       # refresh rate (scripts/android-devices.ts), and the action keeps an AVD that exists.
       - name: Make the emulator shape's AVD
