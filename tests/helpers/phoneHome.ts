@@ -4,8 +4,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import { createConnection, createServer as createTCPServer, type Socket } from "node:net";
 import { join } from "node:path";
-import { type PairedDevice, RELOAD_READS, startConnection } from "@core/connection/connection";
-import { type JournalEntry, replayBytes, replayOf } from "@core/connection/journal";
+import { type PairedDevice, startConnection } from "@core/connection/connection";
 import { claimLink } from "@core/devices/dial";
 import { createKeyIdentity } from "@core/devices/identity";
 import { absentKeychain } from "@core/host";
@@ -70,6 +69,7 @@ import { awayTraffic, closeCatchUpBoard, openCatchUpBoard } from "./phoneCatchUp
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
+import { phoneHeavyCards } from "./phoneHeavyCards";
 import type {
   PhoneCaretOutcome,
   PhoneChord,
@@ -587,13 +587,6 @@ export async function startPhoneHome(
   // INF-1390: the core reaches each connection this home starts, as the app's shell attaches its
   // own (src/main/shell.ts), so the core's door answers the phone's link once it listens.
   let unreach = () => {};
-  const answerBytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value) ?? "null");
-  const reloadWeight = async (board: [] | [{ closed: false }]) => {
-    let total = 0;
-    for (const read of RELOAD_READS)
-      total += answerBytes(await core.dispatch(read, read === "inf:tasks:board" ? board : []));
-    return total;
-  };
   const connect = (
     protocolVersion = PROTOCOL_VERSION,
     sceneSupport = true,
@@ -757,6 +750,7 @@ export async function startPhoneHome(
   let changed = 0;
   let boardTasks = 0;
   const awayCards: string[] = [];
+  const heavyCards = phoneHeavyCards(core, { awayCards, until });
   const catchUpBoard: string[] = [];
   const ssh = phoneSshControls(root, userData);
   const control = createServer(async (request, response) => {
@@ -2901,70 +2895,6 @@ export async function startPhoneHome(
         case "POST away-traffic":
           result = await awayTraffic(core, { nextBoardTask: () => ++boardTasks, awayCards, until });
           break;
-        case "POST heavy-away": {
-          // INF-2669: what a phone misses while away from a long-running computer whose card list grows by about
-          // 80 KB, four cards of about 20 KB each: four card lists, each pushed whole, and the task board's change pushed
-          // with each (`inf:tasks:delta`; whole on `inf:tasks` only first and after rows vanish). Each list waits for its own push, as `away-traffic`'s do, so none is coalesced; `away-cleanup`
-          // closes the cards. Both grow with what the journeys sharing this home left. The home sends the lighter of
-          // a replay, `replayBytes` (INF-3750's option C: only the newest list and board go whole), and the phone's
-          // re-read, `reloadBytes`, whose board leaves out closed rows (INF-6832): a check sizes its link by the lighter.
-          const cardsPushed = new Set<string>();
-          const away: JournalEntry[] = [];
-          const stopWatching = core.events.subscribe((channel, payload) => {
-            const seq = away.length + 1;
-            away.push({
-              seq,
-              channel,
-              frame: JSON.stringify({ t: "push", seq, channel, payload }),
-            });
-            if (channel === "inf:cards")
-              for (const card of payload as { id: string }[]) cardsPushed.add(card.id);
-          });
-          const line =
-            "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
-          const cards: string[] = [];
-          try {
-            for (const [n, title] of [
-              "The season's harbour log",
-              "The pilot boat came in",
-              "The tide turned",
-              "The lamps were lit",
-            ].entries()) {
-              const card = core.services.supervisor.addFirstmateCard({
-                id: `phone-heavy-${n}`,
-                title,
-                body: `<p>${title}.</p>${line.repeat(Math.ceil(20_000 / line.length))}`,
-                actions: [],
-              });
-              cards.push(card);
-              awayCards.push(card);
-              await until(() => cardsPushed.has(card));
-            }
-          } finally {
-            stopWatching();
-          }
-          const reloadBytes = await reloadWeight([{ closed: false }]);
-          result = { cards, replayBytes: replayBytes(replayOf(away)), reloadBytes };
-          break;
-        }
-        case "POST heavy-card": {
-          // INF-2832: one card of about 80 KB, so the card list a reload reads whole outlasts the phone's wait for one
-          // message on a slow link; `away-cleanup` closes it. The list and the other first reads grow with what the
-          // checks sharing this home left, so a check sizes its link from `listBytes`, the card list read now, and
-          // `reloadBytes`, every first read a reload makes.
-          const line =
-            "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
-          const card = core.services.supervisor.addFirstmateCard({
-            id: "phone-heavy-card",
-            title: "The whole season's harbour log",
-            body: line.repeat(Math.ceil(80_000 / line.length)),
-            actions: [],
-          });
-          awayCards.push(card);
-          const listBytes = answerBytes(await core.dispatch("inf:cards:list", []));
-          result = { card, listBytes, reloadBytes: await reloadWeight([]) };
-          break;
-        }
         case "POST emote":
           core.events.emit("inf:event", { type: "firstmate_emote", emote: "ponder" });
           result = { ok: true };
@@ -3300,10 +3230,11 @@ export async function startPhoneHome(
           result = { ok: true, before: { ...readings } };
           await removeEveryDevice(core, await controlBody(request));
           break;
-        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
+        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
         default:
           result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
           result ??= await moveReach.command(`${request.method} ${command}`);
+          result ??= await heavyCards.command(`${request.method} ${command}`);
           result ??= await ssh.command(`${request.method} ${command}`, request);
           result ??=
             (await google.answer(`${request.method} ${command}`)) ??
