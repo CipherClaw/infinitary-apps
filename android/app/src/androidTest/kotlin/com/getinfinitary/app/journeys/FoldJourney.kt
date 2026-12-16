@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
  * the sidebar reaches the fold and the card sits beyond it; a card folds the panels, Show panels brings them back and
  * Maximize card takes the window; a draft and the shown card stay through closing and opening; half folded and turned on
  * its side the card stays above the fold with the panel and the message box below it; and Split at the fold, shown once a
- * fold was seen, turned off gives the sidebar a tablet's share.
+ * fold was seen, turned off lays the window out as a tablet of its shape.
  *
  * Fixture: the foldable shape's emulator (`7.6in Foldable`, scripts/android-devices.ts), open, with the test home's empty
  * board and then its hero card. Completion: each pose's frames, read from the screen, and the draft's words.
@@ -86,8 +86,16 @@ class FoldJourney : KeyboardJourney() {
             split.click()
             until("a tap turns Split at the fold off") { device.findObject(By.res("phone-fold-split"))?.takeIf { !it.isChecked } }
             while (exists(By.res("settings-sheet")) || exists(By.res("settings-back"))) { back(); device.waitForIdle() }
-            val share = until("off, the sidebar keeps a tablet's share, short of the fold") { sidebar()?.takeIf { it.right < middle - SLACK_PX } }
-            println("FOLD split off: sidebar $share")
+            // Off, the window lays out as a tablet of its shape: wider than tall keeps a tablet's sidebar, short of the
+            // fold; taller than wide, as the emulator's open inner screen is, has one column whose message box crosses it.
+            val off = if (device.displayWidth > device.displayHeight) {
+                until("off, the sidebar keeps a tablet's share, short of the fold") { sidebar()?.takeIf { it.right < middle - SLACK_PX } }
+            } else {
+                until("off, one column with no sidebar and the message box across the fold") {
+                    bounds("message-input")?.takeIf { sidebar() == null && it.left < middle - SLACK_PX && it.right > middle + SLACK_PX }
+                }
+            }
+            println("FOLD split off: $off")
             picture("fold-book-split-off")
         } finally {
             upright()

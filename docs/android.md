@@ -384,7 +384,7 @@ General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the p
 Devices holds This phone, what it can do, and the Approves secret uses switch while the computer offers it, as the iPhone's does: a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
 Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
-On a device that has reported a fold, Appearance ends with Split at the fold, this device's own switch, saved on the phone and never sent to the computer: it starts on, and off the layout heeds no fold, so an open foldable lays out as a tablet does ("Tablets and foldables").
+On a device that has reported a fold, Appearance ends with Split at the fold, this device's own switch, saved on the phone and never sent to the computer: it starts on, and off the layout heeds no fold, so an open foldable lays out as a tablet of its shape does ("Tablets and foldables").
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
@@ -644,6 +644,7 @@ The journeys job's name does not change; the shape is in the matrix and the job 
 
 `FoldControlJourney` folds, half folds and unfolds the foldable, and `FoldJourney` reads Home's layout in each pose, half folded turned on its side among them.
 The journey asks `scripts/android-device-control.ts`, which the runner forwards to the emulator, to run `adb emu fold`, `adb emu posture 2` and `adb emu unfold` on the host, and waits for the system's committed device state to change.
+The emulator numbers the foldable's device states from 1 while the Google APIs image maps postures from 0 as a Pixel foldable does, so the open emulator would read as closed and report no fold; before the foldable's journeys `scripts/android-journeys.ts` renumbers the states from 0 as root and restarts the framework (`foldStatesFromZero`).
 The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator also lists 4 flipped and 5 tent, which the app does not treat differently.
 
 ### What a pass proves
