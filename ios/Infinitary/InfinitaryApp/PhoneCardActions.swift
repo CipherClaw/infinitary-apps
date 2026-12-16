@@ -304,7 +304,7 @@ extension PhoneCardPane {
             PhoneSwipeCardState(
                 canChange: session.canChange,
                 changing: host.changing,
-                revealed: host.revealed,
+                revealed: footReady,
                 showsBack: showsBack,
                 requiredUnanswered: unanswered,
                 carryHolds: carry.holds,

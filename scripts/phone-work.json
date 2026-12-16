@@ -431,11 +431,11 @@
   },
   "cards-swipe": {
     "iphone": {
-      "reads": 633,
+      "reads": 955,
       "launches": 2
     },
     "ipad": {
-      "reads": 600,
+      "reads": 855,
       "launches": 2
     }
   }
