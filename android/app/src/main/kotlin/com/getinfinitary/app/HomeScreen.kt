@@ -1661,6 +1661,14 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             KeptRow(PhoneIcons.plus, PhoneMessages.`phoneComputerAddTitle`(), PhoneMessages.`phoneComputerAddLine`(), "add-computer") {
                 onClose(); home.addAnother()
             }
+            // While the home is out of reach, a computer that keeps a copy can take over, right under the list as on the
+            // iPhone, so a small phone shows it without scrolling. It stays through a reopen's Reaching, as the screen
+            // lock's question makes, so a takeover under way keeps its row.
+            val standbys = PhoneStandby.of(mac)
+            if (lost && standbys.isNotEmpty()) {
+                Spacer(Modifier.height(PhoneTheme.space3))
+                TakeOverSection(home, mac.name, standbys)
+            }
             // INF-14041: what this phone may do on the computer, then Infinitary on the computer and its update where it
             // answers them, then Tailscale in this app, which exists only to reach the computer.
             ThisPhoneLines(session)
@@ -1669,13 +1677,6 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
                 HomeUpdateControls(session, row = true)
             }
             TailscaleSection(home)
-            // While the home is out of reach, a computer that keeps a copy can take over. It stays through a reopen's
-            // Reaching, as the screen lock's question makes, so a takeover under way keeps its row.
-            val standbys = PhoneStandby.of(mac)
-            if (lost && standbys.isNotEmpty()) {
-                Spacer(Modifier.height(PhoneTheme.space3))
-                TakeOverSection(home, mac.name, standbys)
-            }
     }
     if (asking) {
         AlertDialog(
