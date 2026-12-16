@@ -1917,6 +1917,7 @@
     <string name="composerPicturesBudget">تحمل الرسالة حتى %1$s ميغابايت من الصور معًا.</string>
     <string name="composerPicturesNotSent">صور لم تُرسل بعد</string>
     <string name="composerReplacesLast">تحل محل آخر رسالة لك</string>
+    <string name="composerTextNotSent">نص لم يُرسل بعد</string>
     <string name="composerTextTooBig">هذا النص كبير جدًا، لذا لم يُضف. يمكن أن يصل حجم النص الملصق إلى %1$s ميغابايت.</string>
     <string name="composerTooLargeForHome">هذه الرسالة أطول من أن تُرسل إلى الحاسوب الآخر دفعة واحدة. أرسل معها صورًا أقل أو ملفات أقصر، أو حدّث Infinitary هناك.</string>
     <string name="composerTooLongShorten">النص أطول من أن يُرسل. اختصره أولًا.</string>

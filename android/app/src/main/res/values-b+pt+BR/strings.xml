@@ -1713,6 +1713,7 @@
     <string name="composerPicturesBudget">Uma mensagem leva até %1$s MB de imagens no total.</string>
     <string name="composerPicturesNotSent">Imagens ainda não enviadas</string>
     <string name="composerReplacesLast">Substitui sua última mensagem</string>
+    <string name="composerTextNotSent">Texto ainda não enviado</string>
     <string name="composerTextTooBig">Esse texto é grande demais, então não foi adicionado. Um texto colado pode ter até %1$s MB.</string>
     <string name="composerTooLargeForHome">Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o Infinitary lá.</string>
     <string name="composerTooLongShorten">Longo demais para enviar. Encurte primeiro.</string>

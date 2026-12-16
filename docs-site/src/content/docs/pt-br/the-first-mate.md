@@ -11,7 +11,7 @@ source:
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
-    "57015463a538c14c"
+    "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#answer-it-on-a-card":
@@ -87,6 +87,9 @@ Para outros tipos de arquivo, como um PDF ou um arquivo de texto acima de 5 MB, 
 Antes de enviar, cada imagem espera na caixa com uma prévia, o nome e o tamanho.
 Deixe o ponteiro parado sobre a prévia, ou chegue até ela com Tab, para ver a imagem maior logo acima da caixa.
 Clique nela ou pressione Enter para abri-la grande: as setas passam pelas outras imagens que esperam, **Remover da mensagem** tira da sua mensagem a que está sendo mostrada, e Esc fecha.
+
+Um texto longo colado ou um arquivo de texto que espera na caixa também abre: clique no nome, ou chegue até ele com Tab e pressione Enter, para ler tudo antes de enviar.
+As linhas e o tamanho aparecem no topo, com **Remover da mensagem**, e Esc fecha; outros arquivos, como um PDF, não abrem a partir da caixa.
 
 ### Falar em vez de digitar {#talk-instead-of-typing}
 

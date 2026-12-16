@@ -1645,6 +1645,7 @@
     <string name="composerPicturesBudget">A message takes up to %1$s MB of pictures together.</string>
     <string name="composerPicturesNotSent">Pictures not sent yet</string>
     <string name="composerReplacesLast">Replaces your last message</string>
+    <string name="composerTextNotSent">Text not sent yet</string>
     <string name="composerTextTooBig">That text is too large, so it was not added. Pasted text can be up to %1$s MB.</string>
     <string name="composerTooLargeForHome">This message is too long to send to the other computer at once. Send fewer pictures or shorter files with it, or update Infinitary there.</string>
     <string name="composerTooLongShorten">Too long to send. Shorten it first.</string>

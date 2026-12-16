@@ -1370,6 +1370,7 @@
 "composerPicturesBudget" = "Uma mensagem leva até %1$@ MB de imagens no total.";
 "composerPicturesNotSent" = "Imagens ainda não enviadas";
 "composerReplacesLast" = "Substitui sua última mensagem";
+"composerTextNotSent" = "Texto ainda não enviado";
 "composerTextTooBig" = "Esse texto é grande demais, então não foi adicionado. Um texto colado pode ter até %1$@ MB.";
 "composerTooLargeForHome" = "Esta mensagem é longa demais para ir de uma vez ao outro computador. Envie menos imagens ou arquivos mais curtos com ela, ou atualize o Infinitary lá.";
 "composerTooLongShorten" = "Longo demais para enviar. Encurte primeiro.";
