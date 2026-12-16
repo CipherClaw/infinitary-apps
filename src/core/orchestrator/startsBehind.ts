@@ -166,15 +166,15 @@ export class StartsBehind {
           const open = this.core.options.tasks.get(taskId)?.status === "open";
           this.core.routeCrewEvent(
             taskId,
-            {
-              facts: {
-                kind: "queued-start-failed",
+            this.settle.failedWake(
+              {
                 task: { id: taskId, title },
                 error: capWithOverflow(reason, "queue-start-failure"),
                 asked: true,
-                ...(open ? { open: true as const } : {}),
+                ...(open ? { open: true } : {}),
               },
-            },
+              caught,
+            ),
             "agent",
           );
         },

@@ -1240,6 +1240,7 @@ export class CrewStarts {
     const gate = record.gate;
     // A start the first mate asked for, which its answer already named.
     const asked = options.requested?.behind === true && options.requested.by !== "captain";
+    if (options.requested) this.settle.beginAttempt(taskId);
     const blockers = this.core.options.tasks.graph.blockers(taskId);
     try {
       await this.classifyQueued(record);
@@ -1565,19 +1566,19 @@ export class CrewStarts {
       if (!this.spent.failed(taskId, caught))
         this.core.routeCrewEvent(
           taskId,
-          {
-            facts: {
-              kind: "queued-start-failed",
+          this.settle.failedWake(
+            {
               task: { id: taskId, title: record?.title ?? originalTitle },
               error: capWithOverflow(
                 options.requested?.behind ? startFailureReason(caught) : message,
                 "queue-start-failure",
               ),
-              ...(options.requested?.by === "captain" ? { by: "captain" as const } : {}),
-              ...(options.requested?.behind ? { asked: true as const } : {}),
-              ...(asked && current?.status === "open" ? { open: true as const } : {}),
+              ...(options.requested?.by === "captain" ? { by: "captain" } : {}),
+              ...(options.requested?.behind ? { asked: true } : {}),
+              ...(asked && current?.status === "open" ? { open: true } : {}),
             },
-          },
+            caught,
+          ),
           "agent",
         );
       this.core.facts.broadcastCrewCounts();
