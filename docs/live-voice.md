@@ -47,6 +47,7 @@ A window that hangs up while the call still opens gives the microphone back as s
 How it is drawn is the design skill's `components/voice/VoiceInput.prompt.md`, "On a call".
 
 - **Call** is the phone at the end of the empty message box, and `call.toggle` (⌥⌘C, `docs/keyboard.md`) does the same.
+  Neither starts a call while a recording runs in any field, since the call takes the dictation key that would stop it; the button is then not drawn.
   With no live voice model picked, either opens Settings at the Live voice row and calls nobody (`callFirstMate`, `src/renderer/src/app/shellCommands.ts`).
 - During a call the message box grows by one row: End, the voice level, the time and Mute (`CallRow`, `src/renderer/src/design/voice/CallControls.tsx`).
   The box stays open for typing, and a typed message is an ordinary one.

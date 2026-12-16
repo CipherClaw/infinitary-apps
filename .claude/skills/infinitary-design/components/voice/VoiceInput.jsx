@@ -99,7 +99,7 @@ export function VoiceInput({mode="idle",keybindHint="type, or press/hold right â
         onFocus={()=>{setFocus(true);onFocusChange&&onFocusChange(true);}} onBlur={()=>{setFocus(false);onFocusChange&&onFocusChange(false);}}
         onKeyDown={keys} onSelect={(e)=>setFence(insideOpenFence(e.currentTarget.value,e.currentTarget.selectionStart))} placeholder={keybindHint}
         style={{flex:1,minWidth:0,resize:"none",background:"transparent",border:"none",outline:"none",fontFamily:"var(--font-ui)",fontSize:"var(--text-md)",lineHeight:"var(--leading-body)",color:"var(--fg-1)",padding:"0 8px",paddingRight:foot?50:8,opacity:recording?0.55:1}}/>
-      {!foot&&sendable&&!disabled?send:!foot&&!disabled&&call&&!onCall?<IconButton label="Call your first mate" onClick={call.onCall} style={{flexShrink:0,margin:"-4px 0"}}>{VIco.phone}</IconButton>:null}
+      {!foot&&sendable&&!disabled?send:!foot&&!disabled&&call&&call.onCall&&!onCall?<IconButton label="Call your first mate" onClick={call.onCall} style={{flexShrink:0,margin:"-4px 0"}}>{VIco.phone}</IconButton>:null}
     </div>}
     {foot&&<div style={{display:"flex",alignItems:"center",gap:10,paddingBottom:recording&&!showText?0:8,minHeight:recording&&!showText?50:undefined}}>
       {recording?<>

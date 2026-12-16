@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 
 你也可以像打電話一樣，和你的大副用語音交談。
 先在[設定 → 智慧等級](/zh-hant/subscriptions-and-quota/#live-voice)中的「**即時語音**」選好它說話用的聲音。
-接著按訊息框末端的電話按鈕或 ⌥⌘C 呼叫；按「**結束通話**」或再按一次 ⌥⌘C 掛斷。
+接著按訊息框末端的電話按鈕或 ⌥⌘C（Linux 和 Windows 上是 Ctrl+Alt+C）呼叫；按「**結束通話**」或再按一次相同的按鍵掛斷。
 在指令搜尋中選擇「**呼叫你的大副或結束通話**」效果相同。
 你的大副聽得到你說話，會出聲回答，也知道你面前是哪張卡片。
 你說的話和它的回答會以文字顯示在訊息框上方，通話時你仍然可以打字。

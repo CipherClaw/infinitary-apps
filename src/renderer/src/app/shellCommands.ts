@@ -784,8 +784,13 @@ export function openLiveVoiceModels(): void {
   openSettingsAt("subscriptions", "[data-live-voice-row] button");
 }
 
-/** Calls the first mate; with no live voice model picked yet, Settings opens where one is picked. */
+/**
+ * Every way to call the first mate ends here, so none starts a call beside a
+ * recording, whose own key the call would take. With no live voice model
+ * picked yet, Settings opens where one is picked.
+ */
 export function callFirstMate(): void {
+  if (mainMessageRefusal(useShellStore.getState()) !== null) return;
   void startCall().then((refused) => {
     if (refused === "no-model") openLiveVoiceModels();
   });

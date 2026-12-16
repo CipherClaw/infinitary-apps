@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral]
 
 Você também pode ter uma conversa falada com o seu imediato, como em uma ligação telefônica.
 Primeiro escolha a voz em que ele fala, em **Voz ao vivo** em [Ajustes → Inteligência](/pt-br/subscriptions-and-quota/#live-voice).
-Depois pressione o telefone no fim da caixa de mensagem, ou ⌥⌘C, para ligar; pressione **Encerrar ligação**, ou ⌥⌘C de novo, para desligar.
+Depois pressione o telefone no fim da caixa de mensagem, ou ⌥⌘C (Ctrl+Alt+C no Linux e no Windows), para ligar; pressione **Encerrar ligação**, ou as mesmas teclas de novo, para desligar.
 **Ligar para seu imediato ou encerrar a ligação** na busca de comandos faz o mesmo.
 O seu imediato ouve você, responde em voz alta e sabe qual cartão está na sua frente.
 O que você diz e o que ele responde aparecem como texto acima da caixa de mensagem, e você ainda pode digitar.

@@ -246,7 +246,8 @@ export type VoiceInputProps = {
    * Absent, the input offers no call.
    */
   call?: {
-    onCall: () => void;
+    /** Null while no call may start, as during any field's recording: the button is not drawn. */
+    onCall: (() => void) | null;
     keys?: ControlKeys;
     face: CallFace | null;
     /** What the row says while muted: how the captain opens the microphone again. */
@@ -633,7 +634,7 @@ export function VoiceInput({
   const foot = multiLine || recording || slash || replacing;
   const onCall = call?.face != null;
   // The Call button stands where Submit does, while there is nothing to send.
-  const callButton = call !== undefined && !onCall && !foot && !disabled && !sendable;
+  const startCall = !onCall && !foot && !disabled && !sendable ? call?.onCall : null;
   // Recording from an empty field is the one-row waveform pill.
   const showText = !(recording && text === "");
   const hint: ComposerHint = over
@@ -832,7 +833,7 @@ export function VoiceInput({
             // beside Add files (the send control's size), it clears the same
             // width on the right, so the placeholder centers on the input;
             // the Call button fills that column itself.
-            padding: `0 ${foot || (files && !disabled && text === "" && !callButton) ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
+            padding: `0 ${foot || (files && !disabled && text === "" && !startCall) ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
             opacity: recording ? 0.55 : 1,
             transition: "opacity var(--dur-med) var(--ease-out)",
           }}
@@ -841,11 +842,11 @@ export function VoiceInput({
         {!foot && !disabled && sendable ? (
           // Held to the line's height, so the one-line pill never grows.
           <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{send}</span>
-        ) : callButton ? (
+        ) : startCall ? (
           <CallButton
-            onCall={call.onCall}
+            onCall={startCall}
             leavesFocusTo={() => fieldRef.current}
-            {...(call.keys ? { keys: call.keys } : {})}
+            {...(call?.keys ? { keys: call.keys } : {})}
           />
         ) : null}
       </div>

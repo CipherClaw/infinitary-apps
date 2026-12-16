@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những 
 
 Bạn cũng có thể trò chuyện bằng giọng nói với thuyền phó, như một cuộc gọi điện thoại.
 Trước tiên hãy chọn giọng mà thuyền phó dùng để nói, trong **Giọng nói trực tiếp** ở [Cài đặt → Trí tuệ](/vi/subscriptions-and-quota/#live-voice).
-Sau đó nhấn biểu tượng điện thoại ở cuối ô tin nhắn, hoặc ⌥⌘C, để gọi; nhấn **Kết thúc cuộc gọi**, hoặc ⌥⌘C lần nữa, để gác máy.
+Sau đó nhấn biểu tượng điện thoại ở cuối ô tin nhắn, hoặc ⌥⌘C (Ctrl+Alt+C trên Linux và Windows), để gọi; nhấn **Kết thúc cuộc gọi**, hoặc nhấn lại các phím đó, để gác máy.
 **Gọi thuyền phó hoặc kết thúc cuộc gọi** trong tìm kiếm lệnh cũng làm như vậy.
 Thuyền phó nghe bạn, trả lời thành tiếng và biết thẻ nào đang ở trước mặt bạn.
 Những gì bạn nói và những gì thuyền phó trả lời hiện thành chữ phía trên ô tin nhắn, và bạn vẫn có thể gõ.

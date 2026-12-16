@@ -1,6 +1,7 @@
 import { CALL_AUDIO_IN_RATE, type CallEnd } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followDictationKey } from "../app/dictationKey";
+import { callFirstMate } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { type CallProblem, endCall, startCall, toggleMute, useCallStore } from "./callController";
 import { clearCallStage, openMicrophone, settled, stage, stubCallStage } from "./callTestKit";
@@ -26,8 +27,8 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-async function onACall(): Promise<void> {
-  void startCall();
+async function onACall(call: () => unknown = startCall): Promise<void> {
+  void call();
   await settled();
   stage.computer.take();
   stage.computer.answer();
@@ -41,6 +42,16 @@ const call = () => {
   const { muted, heldOpen } = useCallStore.getState();
   return { muted, heldOpen };
 };
+
+// The approved look gives the dictation key to the call, so a recording would have no key left to stop it.
+it("starts no call while a recording runs", async () => {
+  useShellStore.setState({ recording: true });
+  callFirstMate();
+  await settled();
+  expect(useCallStore.getState().state).toBe("idle");
+  useShellStore.setState({ recording: false });
+  await onACall(callFirstMate);
+});
 
 describe("the dictation key on a call", () => {
   let now = 0;

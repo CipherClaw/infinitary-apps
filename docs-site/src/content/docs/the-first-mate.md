@@ -81,7 +81,7 @@ To change the key, or turn dictation off, use **Dictation** in [Settings → Gen
 
 You can also hold a spoken conversation with your first mate, like a phone call.
 First pick the voice it talks in, under **Live voice** in [Settings → Intelligence](/subscriptions-and-quota/#live-voice).
-Then press the phone at the end of the message box, or ⌥⌘C, to call; press **End call**, or ⌥⌘C again, to hang up.
+Then press the phone at the end of the message box, or ⌥⌘C (Ctrl+Alt+C on Linux and Windows), to call; press **End call**, or the same keys again, to hang up.
 **Call your first mate or end the call** in command search does the same.
 Your first mate hears you, answers out loud, and knows which card is in front of you.
 What you say and what it answers appear as text above the message box, and you can still type.

@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [R�
 
 Vous pouvez aussi tenir une conversation à voix haute avec votre second, comme un appel téléphonique.
 Choisissez d’abord la voix dans laquelle il parle, sous **Voix en direct** dans [Réglages → Intelligence](/fr/subscriptions-and-quota/#live-voice).
-Appuyez ensuite sur le téléphone au bout de la zone de message, ou sur ⌥⌘C, pour appeler ; appuyez sur **Raccrocher**, ou de nouveau sur ⌥⌘C, pour raccrocher.
+Appuyez ensuite sur le téléphone au bout de la zone de message, ou sur ⌥⌘C (Ctrl+Alt+C sous Linux et Windows), pour appeler ; appuyez sur **Raccrocher**, ou de nouveau sur les mêmes touches, pour raccrocher.
 **Appeler votre second ou terminer l’appel** dans la recherche de commandes fait de même.
 Votre second vous entend, répond à voix haute et sait quelle carte se trouve devant vous.
 Ce que vous dites et ce qu’il répond s’affichent en texte au-dessus de la zone de message, et vous pouvez toujours taper.

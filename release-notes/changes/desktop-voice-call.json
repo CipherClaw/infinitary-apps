@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "firstmate",
       "title": "Call your first mate and talk it through out loud",
-      "body": "With a live voice model picked under Live voice in Settings → Intelligence → Models, press the phone at the end of the message box, or ⌥⌘C, to call your first mate. It hears you, answers out loud, knows which card is in front of you, and does what you ask as it would for a typed message. The message box grows a row with the call's time, Mute and End call, and the top bar keeps them while another view covers it. Your words are kept as text; the sound never is.",
+      "body": "With a live voice model picked under Live voice in Settings → Intelligence → Models, press the phone at the end of the message box, or ⌥⌘C (Ctrl+Alt+C on Linux and Windows), to call your first mate. It hears you, answers out loud, knows which card is in front of you, and does what you ask as it would for a typed message. The message box grows a row with the call's time, Mute and End call, and the top bar keeps them while another view covers it. Your words are kept as text; the sound never is.",
       "picture": {
         "dark": "live-voice-call-dark.webp",
         "light": "live-voice-call-light.webp",

@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Ei
 
 Du kannst mit deinem ersten Offizier auch eine gesprochene Unterhaltung führen, wie bei einem Telefonanruf.
 Wähl zuerst die Stimme, in der er spricht, unter **Live-Sprache** in [Einstellungen → Intelligenz](/de/subscriptions-and-quota/#live-voice).
-Drück dann das Telefon am Ende des Nachrichtenfelds oder ⌥⌘C, um anzurufen; **Anruf beenden** oder noch einmal ⌥⌘C legt auf.
+Drück dann das Telefon am Ende des Nachrichtenfelds oder ⌥⌘C (Ctrl+Alt+C unter Linux und Windows), um anzurufen; **Anruf beenden** oder noch einmal dieselben Tasten legt auf.
 **Deinen ersten Offizier anrufen oder den Anruf beenden** in der Befehlssuche tut dasselbe.
 Dein erster Offizier hört dich, antwortet laut und weiß, welche Karte du gerade vor dir hast.
 Was du sagst und was er antwortet, erscheint als Text über dem Nachrichtenfeld, und du kannst weiterhin tippen.

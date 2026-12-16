@@ -183,7 +183,7 @@ The accent is the call, ember only the first mate at work, red only End, and a p
 
 **Call button**: Lucide's `phone` in an `IconButton` at the end of the one-line pill, where Submit comes once there is something to send.
 Its label is "Call your first mate" with its key.
-It is not drawn while there is a draft, while recording, behind the first-launch gate or during a call.
+It is not drawn while there is a draft, while any field records, behind the first-launch gate or during a call.
 
 **The row**: during a call the pill keeps its text line, wears the recording shell (`--line-2`, `--glow-accent`) and grows by one 32 px row under it: End call (Lucide's `phone-off`, danger), the voice level, the time, and Mute (`mic`, or `mic-off` while muted), its two buttons 26 px.
 The field stays open, its hint "talk, or type".
@@ -199,7 +199,7 @@ The voice mark, Lucide's `audio-lines` at 11 px in `--fg-3`, stands before words
 "Connecting…", "Working…" or "Muted" stands in the bars' place; the dot is `--accent`, `--hot` at work, and hollow in `--idle` while connecting.
 It is never drawn beside the row.
 
-**A call that ended by itself**: one notice under the pill with one secondary button, such as "The call dropped." and Call again.
+**A call that ended by itself**: one notice under the pill with one secondary button, such as "The call dropped." and Call again, which is off while a recording runs.
 
 **Keys**: every control is a Tab stop with the focus ring and is in command search; Esc never ends a call.
 When a control goes away while it holds focus, focus goes to the field, or in the top bar to the control beside the chip.

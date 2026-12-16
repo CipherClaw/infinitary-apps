@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ description: 你的大副是谁，它做什么、不做什么，如何与它交�
 
 你也可以像打电话一样，和你的大副用语音交谈。
 先在[设置 → 智能](/zh-hans/subscriptions-and-quota/#live-voice)中的“**实时语音**”里选好它说话用的声音。
-然后按消息框末尾的电话按钮或 ⌥⌘C 呼叫；按“**结束通话**”或再按一次 ⌥⌘C 挂断。
+然后按消息框末尾的电话按钮或 ⌥⌘C（Linux 和 Windows 上按 Ctrl+Alt+C）呼叫；按“**结束通话**”或再按一次相同的按键挂断。
 在命令搜索中选择“**呼叫你的大副或结束通话**”效果相同。
 你的大副能听到你说话，会出声回答，并且知道你面前是哪张卡片。
 你说的话和它的回答会以文字显示在消息框上方，通话时你仍然可以打字。

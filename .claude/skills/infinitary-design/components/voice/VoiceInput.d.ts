@@ -53,7 +53,8 @@ export interface VoiceInputProps {
   replacing?: boolean;
   /** Calls with the first mate ("On a call"): the Call button at the end of the empty pill and, while `face` is on, the row the pill grows by. Absent, the input offers no call. */
   call?: {
-    onCall: () => void;
+    /** Null while no call may start, as during any field's recording: the button is not drawn. */
+    onCall: (() => void) | null;
     keys?: { keys?: string; "aria-keyshortcuts"?: string };
     /** Null while no call is on. */
     face: {

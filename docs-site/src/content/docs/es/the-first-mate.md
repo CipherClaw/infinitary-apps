@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#talk-on-a-call":
-    "049fb7ff4f90ba92"
+    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,7 +106,7 @@ Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuraci�
 
 También puedes mantener una conversación hablada con tu primer oficial, como en una llamada telefónica.
 Primero elige la voz con la que habla, en **Voz en vivo** dentro de [Configuración → Inteligencia](/es/subscriptions-and-quota/#live-voice).
-Luego pulsa el teléfono al final del cuadro de mensaje, o ⌥⌘C, para llamar; pulsa **Colgar**, u ⌥⌘C otra vez, para colgar.
+Luego pulsa el teléfono al final del cuadro de mensaje, o ⌥⌘C (Ctrl+Alt+C en Linux y Windows), para llamar; pulsa **Colgar**, o las mismas teclas otra vez, para colgar.
 **Llamar a tu primer oficial o colgar** en la búsqueda de comandos hace lo mismo.
 Tu primer oficial te oye, responde en voz alta y sabe qué tarjeta tienes delante.
 Lo que dices y lo que responde aparecen como texto encima del cuadro de mensaje, y puedes seguir escribiendo.
