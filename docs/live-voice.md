@@ -38,8 +38,10 @@ A pick is kept only after two things:
    The first pick from a source opens a consent dialog naming what goes to the provider, what it costs and that nothing is sent until a call (`liveVoiceConsent`, `src/shared/liveVoice.ts`).
    Its version is `LIVE_VOICE_APPROVAL_VERSION`; a newer screen asks again before a call uses that source.
 2. **One test call.**
-   The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and called `work` within `TEST_CALL_MS`.
+   The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and asked for `work` within `TEST_CALL_MS`.
    A model that answered without both is marked as one that cannot call, and the earlier pick stays.
+   So is one whose provider answers the opening request with HTTP 400 or 404, or refuses the setup's fields, since it does not know the model or what the call asks of it (`guard`, `src/core/call/liveVoiceModels.ts`).
+   HTTP 401 or 403 reads as a sign-in problem and 402 or 429 as a limit; neither marks the model.
    A test call that ends or runs out with neither, and a provider closing the connection during setup, mark nothing: a quota close or an expired token reads the same way, so they say nothing about the model.
 
 **Turn calls off** forgets the pick; approvals stay.
@@ -138,6 +140,7 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 ### What the voice is told
 
 The voice opens with the served call instructions and one tool, `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up.
+GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work.
 While work runs it says a short first-person acknowledgement, and it says a result as its own.
 
 ### The card in front

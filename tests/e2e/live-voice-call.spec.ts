@@ -12,7 +12,6 @@ import {
   GROK_VOICE_MODEL,
   GROK_VOICE_NAME,
   LIVE_VOICE_APPROVAL_VERSION,
-  OPENAI_VOICE_MODELS,
 } from "../../src/shared/liveVoice";
 import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -63,20 +62,28 @@ test.afterEach(async () => {
   standIn = undefined;
 });
 
-/** Picks a model with the keyboard, through its approval screen and test call. */
-async function pick(app: LaunchedApp, group: Locator, name: string, provider: string) {
-  const { page } = app;
-  const row = group.locator("[data-live-voice-row]");
-  const actions = row.getByRole("button", { name: m.settingsLiveVoiceActions() });
+const choiceOf = (group: Locator, model: string, provider: string) =>
+  group.getByRole("button", {
+    name: m.settingsLiveVoiceTalkThrough({
+      model: m.settingsLiveVoiceLine({ model, provider }),
+    }),
+  });
+
+/** Opens the list of models with the keyboard. */
+async function openModels({ page }: LaunchedApp, group: Locator) {
+  const actions = group
+    .locator("[data-live-voice-row]")
+    .getByRole("button", { name: m.settingsLiveVoiceActions() });
   await focusOn(actions);
   await pressKey(actions, "Enter");
   const models = page.getByRole("menuitem", { name: m.settingsLiveVoiceModels() });
   await focusOn(models);
   await pressKey(models, "Enter");
-  const line = m.settingsLiveVoiceLine({ model: name, provider });
-  const choice = group.getByRole("button", {
-    name: m.settingsLiveVoiceTalkThrough({ model: line }),
-  });
+}
+
+/** Picks a listed model with the keyboard, through its approval screen and test call. */
+async function pick({ page }: LaunchedApp, group: Locator, name: string, provider: string) {
+  const choice = choiceOf(group, name, provider);
   await focusOn(choice);
   await pressKey(choice, "Enter");
   const approval = page.getByRole("dialog", {
@@ -86,7 +93,9 @@ async function pick(app: LaunchedApp, group: Locator, name: string, provider: st
   const turnOn = approval.getByRole("button", { name: m.settingsLiveVoiceTurnOn() });
   await focusOn(turnOn);
   await pressKey(turnOn, "Enter");
-  await expect(row).toContainText(line);
+  await expect(group.locator("[data-live-voice-row]")).toContainText(
+    m.settingsLiveVoiceLine({ model: name, provider }),
+  );
 }
 
 /** A Grok subscription sign-in, on, whose session token is a made-up one. */
@@ -173,6 +182,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
   await expect(row).toContainText(m.settingsLiveVoiceOff());
 
   await test.step("pick Grok Voice through its approval screen and test call", async () => {
+    await openModels(app, group);
     await pick(app, group, GROK_VOICE_NAME, "Grok");
     await expect
       .poll(() => savedPick(userDataDir))
@@ -247,7 +257,10 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
     env: { INFINITARY_LIVE_VOICE_OPENAI_URL: standIn.openAi },
   });
   const group = await openIntelligence(launched);
-  await pick(launched, group, OPENAI_VOICE_MODELS[0].name, "OpenAI");
+  await openModels(launched, group);
+  await expect(choiceOf(group, "GPT-Live 1.1", "OpenAI")).toBeVisible();
+  await expect(choiceOf(group, "GPT-Realtime-2.1", "OpenAI")).toBeVisible();
+  await pick(launched, group, "GPT-Live 1.1", "OpenAI");
   await expect
     .poll(() => savedPick(userDataDir))
     .toEqual({ source: "openai", model: GPT_LIVE_MODEL });

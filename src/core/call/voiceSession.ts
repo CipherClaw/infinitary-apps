@@ -3,9 +3,10 @@ import { cardChangedNote, cardInstructions } from "../prompts/liveVoiceCall";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
- * captain's speech, speaks, and calls one tool, `work`, for anything the app
- * or the crew must do. Each provider speaks its own protocol, so each has
- * its adapter here; the call service sees only this shape.
+ * captain's speech, speaks, and asks for `work` for anything the app or the
+ * crew must do, whether the model called a tool or its adapter built the
+ * request from a mark. The realtime and Gemini adapters are here and GPT-Live's
+ * and Nova Sonic's are beside it; the call service sees only this shape.
  */
 
 /** What the session tells its call. */
@@ -41,7 +42,7 @@ export type VoiceSession = {
   close(): void;
 };
 
-/** What every session opens with: the call's instructions and its one tool. */
+/** What a session opens with: the instructions and tool, or `marking` alone. */
 export type VoiceSetup = {
   instructions: string;
   tool: { name: string; description: string; parameter: string };
