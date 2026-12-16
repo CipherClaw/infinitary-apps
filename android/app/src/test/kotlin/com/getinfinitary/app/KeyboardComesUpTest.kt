@@ -30,7 +30,8 @@ import org.robolectric.annotation.Config
 
 /**
  * INF-14080: in Android run 49750993623 two journeys tapped a field about 0.8 s after the keyboard closed, and the keyboard
- * never came up. A field whose keyboard never came gets it, and a keyboard the person closed stays closed.
+ * never came up. A field whose keyboard never came gets it, and a keyboard the person closed stays closed. INF-14149, in
+ * run 49810393269: the window could report that keyboard up for a moment first, and a fix that trusted it left it down.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -81,9 +82,19 @@ class KeyboardComesUpTest {
         assertTrue("The keyboard never came up for the field that asked for it", keyboard.up)
     }
 
+    @Test fun aKeyboardReportedUpButNeverDrawnComesUp() {
+        tapReply(lost = true)
+        // The reading the sweep's lost try took: up a few frames after the ask, then down for as long as it waited.
+        keyboard.up = true
+        pass(200)
+        keyboard.up = false
+        pass(1_000)
+        assertTrue("The keyboard never came up for the field that asked for it", keyboard.up)
+    }
+
     @Test fun aKeyboardThePersonClosedStaysClosed() {
         tapReply(lost = false)
-        pass(100)
+        pass(1_000)
         // Back closes the keyboard and leaves the caret in the field.
         keyboard.up = false
         pass(3_000)

@@ -13,16 +13,13 @@ import androidx.core.view.WindowInsetsCompat
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * How long a field waits for the keyboard it asked for before the app asks again. A keyboard that comes shows within about
+ * How long after a field asked for the keyboard the app looks whether it is up. A keyboard that comes shows within about
  * 0.2 s on the small phone's emulator and 0.6 s on the tablet's; asking again while a slower one is still on its way only
  * brings it up.
  */
 private const val ASKED_AGAIN_MS = 700L
-
-private const val LOOK_MS = 50L
 
 /** The software keyboard as a window's view reaches it. */
 internal interface SoftKeyboard {
@@ -45,19 +42,22 @@ private object SystemSoftKeyboard : SoftKeyboard {
  *
  * Moving the focus off the closing field later or sooner does not prevent it, and a field that kept the focus gets its
  * keyboard every time, so each field's input is watched from its start and no later tap on it is.
+ *
+ * A field that asks sooner after the removal can have its window's insets report the keyboard up for a moment, from the
+ * control of the removed surface the window still holds, and down again with no keyboard drawn (INF-14149). So only the
+ * keyboard as it stands when the wait is over counts, never one seen up before that.
  */
 @Composable
 internal fun KeyboardComesUp(keyboard: SoftKeyboard = SystemSoftKeyboard, content: @Composable () -> Unit) =
     InterceptPlatformTextInput(remember(keyboard) { AsksAgain(keyboard) }, content)
 
-/** Watches each field's input until its keyboard is up, the field lets go of it or the app has asked again, once. */
+/** Looks at each field's keyboard once, `ASKED_AGAIN_MS` after it asked, unless the field let go of its input before. */
 private class AsksAgain(private val keyboard: SoftKeyboard) : PlatformTextInputInterceptor {
     override suspend fun interceptStartInputMethod(request: PlatformTextInputMethodRequest, nextHandler: PlatformTextInputSession): Nothing = coroutineScope {
         launch {
+            delay(ASKED_AGAIN_MS)
             val view = nextHandler.view
-            // Seen up at any moment is enough: a keyboard the person closes meanwhile stays closed.
-            val came = withTimeoutOrNull(ASKED_AGAIN_MS) { while (!keyboard.up(view)) delay(LOOK_MS) }
-            if (came == null && view.hasWindowFocus()) {
+            if (!keyboard.up(view) && view.hasWindowFocus()) {
                 keyboard.hide(view)
                 keyboard.show(view)
             }
