@@ -113,18 +113,6 @@ class PhoneSession(
     private val _changeNotice = MutableStateFlow<PhoneChangeNotice?>(null)
     /** Why a change shown at the tap was taken back; the screen clears it once shown (`noticeShown`). */
     val changeNotice: StateFlow<PhoneChangeNotice?> = _changeNotice.asStateFlow()
-    private val _notice = MutableStateFlow<PhoneNotice?>(null)
-    /**
-     * The newest card that arrived while the app was open and is still unread, which the in-app notice names until the
-     * card is shown on Home, the notice is opened or dismissed, or the connection stops (the iPhone's `notice`).
-     */
-    val notice: StateFlow<PhoneNotice?> = _notice.asStateFlow()
-    /** Each card the phone has heard of, by id, and whether it waited on its author then. */
-    private var notified: Map<String, Boolean> = emptyMap()
-    /** Cards that waited on the author's answer, so one that comes back is that answer, not a new card. */
-    private var awaited: Set<String> = emptySet()
-    /** The first cards read since the phone joined or the computer reloaded were learned, not announced. */
-    private var primed = false
     private val _firstmateBusy = MutableStateFlow(false)
     val firstmateBusy: StateFlow<Boolean> = _firstmateBusy.asStateFlow()
     private val _firstmateObserved = MutableStateFlow(false)
@@ -165,6 +153,19 @@ class PhoneSession(
     private val _pastCards = MutableStateFlow<List<PhoneCard>>(emptyList())
     /** Closed cards the computer opened again, newest first, each as its last read gave it (the iPhone's `pastCards`). */
     val pastCards: StateFlow<List<PhoneCard>> = _pastCards.asStateFlow()
+    private val attention = PhoneSessionAttention(
+        scope,
+        { contact },
+        { canChange },
+        { ledger.intents },
+        { kind, channel, args -> change(kind, channel, args) },
+        { syncedCards },
+    )
+    /**
+     * The newest card that arrived while the app was open and is still unread, which the in-app notice names until the
+     * card is shown on Home, the notice is opened or dismissed, or the connection stops (the iPhone's `notice`).
+     */
+    val notice: StateFlow<PhoneNotice?> = attention.notice
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) })
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
@@ -332,11 +333,6 @@ class PhoneSession(
     private val restorers = mutableMapOf<Int, () -> Unit>()
     private var syncedCards: List<PhoneCard> = emptyList()
     private var syncedThreads: Map<String, JsonElement> = emptyMap()
-    /**
-     * Sightings the computer did not take, sent again the next time it comes back in reach (INF-7399), as the iPhone's
-     * `owedSightings`: without them a card the person read stayed new on the phone.
-     */
-    private val owedSightings = mutableSetOf<PhoneIntent.Kind.Seen>()
     private var welcomes = 0
     private var welcomeSeq = 0
     private var epoch: String? = null
@@ -505,7 +501,7 @@ class PhoneSession(
         replacement?.socket?.cancel(1001); replacement = null
         finishLeave(PhoneError.Unavailable)
         failCalls()
-        _notice.value = null
+        attention.withdrawNotice()
         _access.value = "read"; _firstmateBusy.value = false; _firstmateObserved.value = false; refreshChangesOff()
         socket?.cancel(1001); socket = null; serving = null
         // A deliberate close has nothing to be patient about: a reopen reads Reaching until its dial is in reach.
@@ -854,7 +850,7 @@ class PhoneSession(
         hear(); framed = now()
         PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
         PhoneHomeMove.kept(_mac.value, number)?.let(::updateMac)
-        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); unprime() }
+        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); attention.unprime() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
         welcomeSeq = seq
@@ -943,7 +939,7 @@ class PhoneSession(
                     if (holding) { held?.cardsChanged = true; saw(PhoneSnapshot.Cards(syncedCards), show = false) }
                     else {
                         drafts.cards(syncedCards).also { if (it) readDrafts() }
-                        observeCards(syncedCards)
+                        attention.observeCards(syncedCards)
                         saw(PhoneSnapshot.Cards(syncedCards))
                         if (!replayed) supersede(PhoneContract.cards)
                     }
@@ -1059,7 +1055,7 @@ class PhoneSession(
             PhoneContract.cards -> {
                 syncedCards = decoded.cards()
                 if (drafts.cards(syncedCards)) readDrafts()
-                observeCards(syncedCards)
+                attention.observeCards(syncedCards)
                 saw(PhoneSnapshot.Cards(syncedCards))
             }
             PhoneContract.feed -> _feed.value = value
@@ -1094,7 +1090,7 @@ class PhoneSession(
             readDrafts()
             readCrewGrouping()
             handUsage()
-            sendOwedSightings()
+            attention.sendOwedSightings()
             strip.reached()
             if (resyncOnReach) {
                 resyncOnReach = false
@@ -1138,7 +1134,7 @@ class PhoneSession(
         catchUp.computers?.let { _computers.value = it }
         if (catchUp.cardsChanged) {
             if (drafts.cards(syncedCards)) readDrafts()
-            observeCards(syncedCards)
+            attention.observeCards(syncedCards)
         }
         refold()
         strip.readStrip()
@@ -1472,70 +1468,13 @@ class PhoneSession(
     }
 
     /** The person opened or dismissed the new card's notice; a newer card's notice that replaced it stays. */
-    fun dismissNotice(notice: PhoneNotice) {
-        if (_notice.value == notice) _notice.value = null
-    }
-
-    /**
-     * Raises the notice for the newest card that arrived since the last snapshot, as the iPhone's `observeCards` does.
-     * The first snapshot after joining or a reload only learns the cards; a card put aside is not news; a card that comes
-     * back after waiting on its author is that author's answer, which the notice names as a reply. The computer's
-     * Notifications switch covers only computers, so this notice does not read it.
-     */
-    private fun observeCards(snapshot: List<PhoneCard>) {
-        val live = snapshot.filter { it.awaiting == null || it.sentBackAt != null }
-        val news = live.filter { !it.minimized && primed && (notified[it.id] == null || (notified[it.id] == true && it.awaiting == null)) }
-        val newest = news.lastOrNull()
-        // A card back from waiting on its author after the captain's reply, kept on the stage or awaited off it, is a reply.
-        val reply = newest != null && (notified[newest.id] == true || newest.id in awaited)
-        notified = live.associate { it.id to (it.awaiting != null) }
-        awaited = snapshot.filter { it.awaiting == "answer" || (it.awaiting != null && it.id in awaited) }.mapTo(HashSet()) { it.id }
-        primed = true
-        if (newest == null || contact != PhoneReach.InReach || newest.currentUpdateSeen) return
-        _notice.value = PhoneNotice(newest.id, newest.title, reply)
-    }
-
-    private fun unprime() { primed = false; notified = emptyMap(); awaited = emptySet() }
+    fun dismissNotice(notice: PhoneNotice) = attention.dismissNotice(notice)
 
     /**
      * The person read this card's current update: its body drew while it was shown at rest. N new and the row's marks
      * skip it at once, before the home's own mark returns.
      */
-    fun markSeen(card: PhoneCard) {
-        if (_notice.value?.cardId == card.id) _notice.value = null
-        val update = card.currentUpdateId ?: return
-        val lifecycle = card.lifecycleId ?: return
-        if (card.currentUpdateSeen || !canChange) return
-        sendSighting(PhoneIntent.Kind.Seen(card.id, lifecycle, update))
-    }
-
-    /** Sends a sighting shown at once; one the computer did not take leaves the card new and is owed until it is back in reach. */
-    private fun sendSighting(kind: PhoneIntent.Kind.Seen) {
-        if (ledger.intents.any { it.kind == kind }) return
-        scope.launch {
-            // Checked again where the intent is added, with no suspension between, so a sighting goes once at a time.
-            if (ledger.intents.any { it.kind == kind }) return@launch
-            try {
-                change(kind, PhoneCardRequest.`seenUpdate`, listOf(JsonPrimitive(kind.card), JsonPrimitive(kind.lifecycle), JsonPrimitive(kind.update)))
-                owedSightings -= kind
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Throwable) {
-                owedSightings += kind
-            }
-        }
-    }
-
-    /** A sighting owed for an update the card no longer shows, or one the computer has marked since, is let go. */
-    private fun sendOwedSightings() {
-        val owed = owedSightings.toList()
-        owedSightings.clear()
-        for (kind in owed) {
-            val card = syncedCards.firstOrNull { it.id == kind.card } ?: continue
-            if (card.lifecycleId != kind.lifecycle || card.currentUpdateId != kind.update || card.currentUpdateSeen) continue
-            sendSighting(kind)
-        }
-    }
+    fun markSeen(card: PhoneCard) = attention.markSeen(card)
 
     /** Reads a closed card again, as `inf:cards:past` gives it, and keeps it first among the past cards; one gone reads nothing. */
     suspend fun readPast(id: String) {
@@ -1631,9 +1570,9 @@ class PhoneSession(
 
     private fun clearContent() {
         wakeReachWaiters()
-        syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear(); owedSightings.clear()
+        syncedCards = emptyList(); syncedThreads = emptyMap(); ledger.clear(); restorers.clear()
         syncedBoard = null
-        _notice.value = null; unprime()
+        attention.clear()
         _cards.value = emptyList(); _threads.value = emptyMap(); _pastCards.value = emptyList(); _taskBoard.value = null; _computers.value = emptyList(); _intents.value = emptyList(); _feed.value = null; _lastTurn.value = null; syncedTurn = null; _firstRun.value = null
         strip.clear()
     }
@@ -1786,6 +1725,3 @@ class PhoneSession(
 
 /** A card a screen or the computer showed; `id` tells two shows of the same card apart. */
 data class PhoneShown(val card: String, val id: Long)
-
-/** A card's arrival, which the in-app notice names by the card's title: a new card, or with `reply` one back from its author. */
-data class PhoneNotice(val cardId: String, val title: String, val reply: Boolean)
