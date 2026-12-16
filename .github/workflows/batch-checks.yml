@@ -16,10 +16,9 @@ name: Batch checks
 # ended, the failures job reads their other failed jobs, and the later
 # confirm runs their files on the platform whose job failed (the captain's
 # pick on INF-3012, "A only: the confirm step").
-# The last job passes once every check passed, or once every failed job's
-# files passed their confirm, and names the tree of the batch's version and
-# the main version the batch left main at, which main's check and the
-# alpha's proof follow (scripts/batch.mjs, scripts/main-alpha-proof.mjs).
+# Phone-only batches skip the desktop work for the same paths main.yml
+# excludes. The last job accepts that deliberate skip; it still names the
+# batch tree and base as it does after a desktop sweep or confirm.
 #
 # The batch stops at its first code-check failure (the captain's pick on
 # INF-3925), and once a confirm fails again on the test files it named (the
@@ -207,7 +206,8 @@ jobs:
   # groups to end near the Linux lanes, but for the last desktop group, the
   # journeys GitHub's Mac runs too close to a fixed line, on the project's Mac (docs/testing.md, "The swept batch").
   sweep:
-    needs: batch
+    needs: android-paths
+    if: ${{ needs.android-paths.outputs.desktop-skip != 'true' }}
     name: ${{ format('{0} · Desktop checks', inputs.trigger) }}
     uses: ./.github/workflows/verify.yml
     with:
@@ -285,7 +285,8 @@ jobs:
   # whatever part of the full check the sweep runs (the captain, on INF-2508:
   # "the e2e journey + browser tests should all run during the sweep batch").
   critical-path:
-    needs: batch
+    needs: android-paths
+    if: ${{ needs.android-paths.outputs.desktop-skip != 'true' }}
     name: ${{ format('{0} · Critical-path journey', inputs.trigger) }}
     uses: ./.github/workflows/source-journeys.yml
     with:
@@ -301,7 +302,8 @@ jobs:
   # captain's pick on INF-3052, "In the batch check, beside the critical-path
   # journey"), so they run before a merge.
   startup:
-    needs: batch
+    needs: android-paths
+    if: ${{ needs.android-paths.outputs.desktop-skip != 'true' }}
     name: ${{ format('{0} · Linux startup', inputs.trigger) }}
     uses: ./.github/workflows/linux-startup.yml
     with:
@@ -379,12 +381,14 @@ jobs:
   # check itself, since the main version it left (scripts/affected-android.ts):
   # the approved Android plan (INF-10335) runs the Android JVM tests and pictures
   # in the batch then, and leaves the emulator journeys to a request.
+  # The same checkout reads whether the batch can skip the desktop sweep.
   android-paths:
     needs: batch
-    name: ${{ format('{0} · Read the Android files', inputs.trigger) }}
+    name: ${{ format('{0} · Read the Android and desktop paths', inputs.trigger) }}
     runs-on: ubuntu-24.04
     outputs:
       android: ${{ steps.read.outputs.android }}
+      desktop-skip: ${{ steps.desktop.outputs.desktop-skip }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -398,6 +402,10 @@ jobs:
         env:
           BASE: ${{ needs.batch.outputs.base }}
         run: node scripts/affected-android.ts --batch --base "$BASE"
+      - id: desktop
+        env:
+          BASE: ${{ needs.batch.outputs.base }}
+        run: node scripts/batch-desktop-paths.ts --base "$BASE"
 
   # The Android build, JVM tests and pictures on GitHub's hosted Ubuntu
   # (android.yml), when the batch reaches them.
@@ -417,7 +425,8 @@ jobs:
   # it read, written by its step as `stop` is, so a later attempt that
   # GitHub started without it reads a different one.
   watch:
-    needs: batch
+    needs: android-paths
+    if: ${{ needs.android-paths.outputs.desktop-skip != 'true' }}
     name: ${{ format('{0} · Watch for a stop', inputs.trigger) }}
     # A reading every half minute on a kind of its own, which the project's home sends
     # to the PC's Linux places, leaving GitHub's Linux machines to the
@@ -598,7 +607,8 @@ jobs:
           artifact: ${{ format('confirm-later-failures-{0}', matrix.platform) }}
 
   # Passes once the sweep, the critical path and the startup fixtures all
-  # passed, or once every failed job's files passed their confirm: each
+  # passed, once the path reader deliberately skipped all three, or once
+  # every failed job's files passed their confirm: each
   # test group's own confirm that ran, and the later one unless those took
   # every failed job. It names the tree they built and the main version the
   # batch left main at, which main's sort and the alpha's proof read. The
@@ -607,7 +617,19 @@ jobs:
   # never an installer, an Android test or a note.
   passed:
     needs: [batch, sweep, critical-path, startup, notes, failures, confirm-later, windows-paths, windows, android-paths, android, mac-retry]
-    if: ${{ !cancelled() && (needs.mac-retry.result == 'skipped' || needs.mac-retry.result == 'success') && needs.notes.result == 'success' && needs.windows-paths.result == 'success' && (needs.windows.result == 'success' || needs.windows.result == 'skipped') && needs.android-paths.result == 'success' && (needs.android.result == 'success' || needs.android.result == 'skipped') && (needs.sweep.result == 'success' && needs.critical-path.result == 'success' && needs.startup.result == 'success' || needs.failures.outputs.grouped == 'passed' && (needs.failures.outputs.left == 'nothing' || needs.confirm-later.result == 'success')) }}
+    if: >-
+      ${{ !cancelled()
+          && (needs.mac-retry.result == 'skipped' || needs.mac-retry.result == 'success')
+          && needs.notes.result == 'success'
+          && needs.windows-paths.result == 'success'
+          && (needs.windows.result == 'success' || needs.windows.result == 'skipped')
+          && needs.android-paths.result == 'success'
+          && (needs.android.result == 'success' || needs.android.result == 'skipped')
+          && ((needs.android-paths.outputs.desktop-skip == 'true'
+               && needs.sweep.result == 'skipped' && needs.critical-path.result == 'skipped' && needs.startup.result == 'skipped')
+              || (needs.sweep.result == 'success' && needs.critical-path.result == 'success' && needs.startup.result == 'success')
+              || (needs.failures.outputs.grouped == 'passed'
+                  && (needs.failures.outputs.left == 'nothing' || needs.confirm-later.result == 'success'))) }}
     name: ${{ format('{0} · Batch passed (tree {1}; base {2})', inputs.trigger, needs.batch.outputs.tree, needs.batch.outputs.base) }}
     runs-on: ubuntu-24.04
     steps:
