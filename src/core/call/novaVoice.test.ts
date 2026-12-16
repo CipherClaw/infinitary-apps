@@ -131,7 +131,7 @@ it("carries on with the stream it has when a new one does not open, losing nothi
     return false;
   });
   await vi.waitFor(() => expect(tries).toBe(1), { timeout: 5_000 });
-  session.sendText("Still there?");
+  session.sendText?.("Still there?");
   await vi.waitFor(() => expect(told(lines[0]).at(-1)).toBe("USER: Still there?"));
   expect(lines[0]?.done).toBe(false);
   expect(closed).toEqual([]);

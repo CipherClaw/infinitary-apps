@@ -1,8 +1,8 @@
-import { expect, it, vi } from "vitest";
-import { ALREADY_UNDER_WAY, CALL_SETUP } from "../prompts/liveVoiceCall";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { ALREADY_UNDER_WAY, CALL_SETUP, wholeResult } from "../prompts/liveVoiceCall";
 import { appendPieces, openGptLiveVoice } from "./gptLiveVoice";
 import { HeardTurns } from "./heardTurns";
-import { openSocket } from "./voiceSession";
+import { openSocket, type VoiceSession } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
@@ -11,43 +11,121 @@ import { VoiceStandIn } from "./voiceStandIn";
  * what was asked, and takes at most 500 tokens in one append.
  */
 
-it("starts one request when the voice marks the same words twice, and tells it the work is under way", async () => {
-  const standIn = new VoiceStandIn();
+let standIn: VoiceStandIn;
+let session: VoiceSession;
+let work: { id: string; request: string }[];
+let spoken: Buffer[];
+let heardFrom: string;
+
+beforeEach(async () => {
+  standIn = new VoiceStandIn();
   await standIn.start();
-  const work: string[] = [];
+  work = [];
+  spoken = [];
+  heardFrom = "";
   const quiet = () => {};
-  const session = await openGptLiveVoice({
+  session = await openGptLiveVoice({
     socket: openSocket(`${standIn.openAi}/live/sessions`, {}),
     model: "gpt-live-1.1",
     setup: CALL_SETUP,
     events: {
-      audio: quiet,
+      audio: (pcm) => spoken.push(pcm),
       cut: quiet,
-      heard: quiet,
+      heard: (text) => {
+        heardFrom += text;
+      },
       said: quiet,
-      work: (call) => work.push(call.request),
+      work: (call) => work.push(call),
       usage: quiet,
       closed: quiet,
     },
   });
-  try {
-    standIn.askForWork("Merge the footer fix.");
-    await vi.waitFor(() => expect(work).toEqual(["Merge the footer fix."]), { timeout: 4_000 });
-    const again = standIn.markAgain();
-    const note = await vi.waitFor(
-      () => {
-        const found = standIn.received.find((message) => message.delegation_id === again);
-        if (!found) throw new Error("the second mark was never answered");
-        return found;
-      },
-      { timeout: 4_000 },
-    );
-    expect(note).toMatchObject({ type: "session.thinking.append", content: ALREADY_UNDER_WAY });
-    expect(work).toEqual(["Merge the footer fix."]);
-  } finally {
-    session.close();
-    await standIn.stop();
-  }
+});
+
+afterEach(async () => {
+  session.close();
+  await standIn.stop();
+});
+
+const requests = () => work.map((call) => call.request);
+const told = () =>
+  standIn.received
+    .filter((message) => message.type === "session.commentary.append")
+    .map((message) => message.content);
+
+it("starts one request when the voice marks the same words twice, and tells it the work is under way", async () => {
+  standIn.askForWork("Merge the footer fix.");
+  await vi.waitFor(() => expect(requests()).toEqual(["Merge the footer fix."]), {
+    timeout: 4_000,
+  });
+  const again = standIn.markAgain();
+  const note = await vi.waitFor(
+    () => {
+      const found = standIn.received.find((message) => message.delegation_id === again);
+      if (!found) throw new Error("the second mark was never answered");
+      return found;
+    },
+    { timeout: 4_000 },
+  );
+  expect(note).toMatchObject({ type: "session.thinking.append", content: ALREADY_UNDER_WAY });
+  expect(requests()).toEqual(["Merge the footer fix."]);
+});
+
+// A real GPT-Live call lost a request whose answer an earlier result took the place of.
+it("tells an earlier result only once the voice has taken up what the captain is asking", async () => {
+  standIn.askForWork("Start a fix for this one.");
+  await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
+  standIn.captainSays("How many tasks are open?");
+  await vi.waitFor(() => expect(heardFrom).toContain("How many"), { timeout: 4_000 });
+  session.sendResult(work[0]?.id ?? "", "The fix is under way.", true);
+  // Longer than the pause after which an answer that marks nothing counts as over.
+  await new Promise((done) => setTimeout(done, 1_500));
+  expect(told()).toEqual([]);
+  standIn.markAgain();
+  await vi.waitFor(() => expect(told()).toEqual([wholeResult("The fix is under way.")]), {
+    timeout: 1_000,
+  });
+  await vi.waitFor(
+    () => expect(requests()).toEqual(["Start a fix for this one.", "How many tasks are open?"]),
+    { timeout: 4_000 },
+  );
+});
+
+// A real GPT-Live call stayed silent at a question asked over work under way, then guessed its answer.
+it("starts the work itself when the voice lets the captain's words pass, then tells each result in order", async () => {
+  standIn.askForWork("Start a fix for this one.");
+  await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
+  standIn.captainSays("How many tasks are open?");
+  await vi.waitFor(() => expect(heardFrom).toContain("How many"), { timeout: 4_000 });
+  const id = work[0]?.id ?? "";
+  session.sendResult(id, "The fix is under way.", true);
+  session.sendResult(id, "It has its own branch.", true);
+  await vi.waitFor(
+    () =>
+      expect(told()).toEqual(["The fix is under way.", "It has its own branch."].map(wholeResult)),
+    { timeout: 6_000 },
+  );
+  expect(requests()).toEqual(["Start a fix for this one.", "How many tasks are open?"]);
+  session.sendResult(work[1]?.id ?? "", "Three tasks are open.", true);
+  await vi.waitFor(() => expect(told()).toHaveLength(3), { timeout: 6_000 });
+  // OpenAI knows only the ids of marks it made itself.
+  expect(
+    standIn.received.findLast((message) => message.type === "session.commentary.append"),
+  ).toMatchObject({ content: wholeResult("Three tasks are open."), delegation_id: null });
+}, 15_000);
+
+it("keeps the session moving before the microphone starts, and takes none of its silence for speech", async () => {
+  // The stand-in answers each piece of audio with silence, as OpenAI does.
+  await vi.waitFor(
+    () =>
+      expect(
+        standIn.received.filter((message) => message.type === "session.input_audio.append").length,
+      ).toBeGreaterThanOrEqual(3),
+    { timeout: 4_000 },
+  );
+  standIn.say("On it.");
+  await vi.waitFor(() => expect(spoken).toHaveLength(1), { timeout: 4_000 });
+  expect(spoken[0]?.some((byte) => byte !== 0)).toBe(true);
 });
 
 /** A conversation as the transcript gives it: who, the words, and when they start and end. */
@@ -77,6 +155,15 @@ it("keeps the captain's answer to a question with what they first asked", () => 
   expect(heard.take(5_000)).toBe("Rename the task. Fix the footer.");
 });
 
+it("leaves out small talk the voice has answered", () => {
+  const heard = conversation(
+    ["captain", "Hang on a second.", 1_400, 2_400],
+    ["voice", "Sure.", 2_600, 3_000],
+    ["captain", "Approve this.", 5_400, 6_000],
+  );
+  expect(heard.take(6_200)).toBe("Approve this.");
+});
+
 it("keeps words said right after a request for the next one", () => {
   const heard = conversation(["captain", "Merge the footer fix.", 0, 1_000]);
   expect(heard.take(1_000)).toBe("Merge the footer fix.");
@@ -87,11 +174,20 @@ it("keeps words said right after a request for the next one", () => {
 /**
  * The rule: no word the captain said is ever in two requests, so no request
  * starts twice. Every order of up to six events runs on the real code: the
- * captain speaks on or after a pause, the voice answers, asks or listens,
+ * captain speaks on, after a pause or later, the voice answers, asks or listens,
  * and it marks now or a moment late.
  */
 it("puts no word of the captain's in two requests, whatever the order of speech and marks", () => {
-  const EVENTS = ["on", "pause", "answers", "asks", "listens", "mark", "late mark"] as const;
+  const EVENTS = [
+    "on",
+    "pause",
+    "later",
+    "answers",
+    "asks",
+    "listens",
+    "mark",
+    "late mark",
+  ] as const;
   let orders = 0;
   const run = (events: readonly (typeof EVENTS)[number][]) => {
     const heard = new HeardTurns();
@@ -104,9 +200,10 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
         if (request) taken.push(...request.split(/\s+/));
         continue;
       }
-      const start = at + (event === "on" ? 100 : 1_500);
+      const start = at + (event === "on" ? 100 : event === "later" ? 3_000 : 1_500);
       at = start + 400;
-      if (event === "on" || event === "pause") heard.add("captain", ` w${words++}`, start, at);
+      if (event === "on" || event === "pause" || event === "later")
+        heard.add("captain", ` w${words++}`, start, at);
       else if (event === "answers") heard.add("voice", "It is on your screen now.", start, at);
       else if (event === "asks") heard.add("voice", "Which of the two cards?", start, at);
       else heard.add("voice", "Mm-hmm.", start, at);
@@ -120,7 +217,7 @@ it("puts no word of the captain's in two requests, whatever the order of speech 
     if (events.length < 6) for (const event of EVENTS) every([...events, event]);
   };
   every([]);
-  expect(orders).toBe((7 ** 7 - 1) / 6);
+  expect(orders).toBe((8 ** 7 - 1) / 7);
 });
 
 /**

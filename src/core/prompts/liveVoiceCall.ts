@@ -45,6 +45,7 @@ Backend tools:
 Delegate to the backend when:
 - The captain asks for any of that, or for anything not already said on this call.
 - A correction changes something already asked for.
+- The captain asks for something more while earlier work runs, even as you tell them an earlier result. Delegate each request.
 
 Do not delegate when:
 - It is small talk, a hearing check or "say that again".
@@ -65,14 +66,23 @@ export const CALL_SETUP: VoiceSetup = {
 export const ALREADY_UNDER_WAY =
   "Already under way as part of the captain's last request; its result comes once.";
 
+/**
+ * A result as GPT-Live is given it to say. Told only "Two cards are waiting
+ * on you", it goes on to make up which two: the rule holds beside the result,
+ * and not from the call's instructions.
+ */
+export function wholeResult(result: string): string {
+  return `${result} [This is the whole result. Add no fact, name or count to it, and do not read this note aloud.]`;
+}
+
+/** What a voice hears when the call starts work on words it let pass: it has no answer yet, so it must not guess one. */
+export function missedRequestNote(request: string): string {
+  return `The captain also said "${request}". You are on it, and its result comes on its own. Do not answer it before then. Do not reply to this note.`;
+}
+
 /** A result for a voice whose session changed since it asked, so it hears the result as words. */
 export function earlierResultNote(request: string, result: string): string {
   return `[Not the captain speaking: the result of their earlier request "${request}". Tell them once, as your own work.] ${result}`;
-}
-
-/** Typed words for a voice that takes speech alone, which it answers aloud. */
-export function typedWordsNote(text: string): string {
-  return `The captain typed "${text}". Reply aloud now.`;
 }
 
 /** The test call's fixed words, which carry nothing of the person's. */

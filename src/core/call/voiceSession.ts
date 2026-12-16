@@ -38,7 +38,8 @@ export type VoiceSession = {
   /** A work request's result; `speak` false adds it without a reply of its own. */
   sendResult(id: string, result: string, speak: boolean): void;
   /** Typed words in place of speech, which the test call sends. */
-  sendText(text: string): void;
+  /** Typed words, which the voice answers. GPT-Live takes none once it runs (`VoiceSetup.typed`). */
+  sendText?(text: string): void;
   close(): void;
 };
 
@@ -48,6 +49,11 @@ export type VoiceSetup = {
   tool: { name: string; description: string; parameter: string };
   /** The instructions for a voice that calls no tool and marks when it needs work instead, as GPT-Live does. */
   marking: string;
+  /**
+   * Words typed before the session opened, which GPT-Live answers first.
+   * Told of them while it runs, it speaks of doing the work and marks nothing.
+   */
+  typed?: string;
 };
 
 /** How long a provider may take to accept the session's setup. */

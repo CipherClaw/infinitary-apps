@@ -61,7 +61,13 @@ GPT-Realtime speaks the same realtime protocol as Grok Voice, with its own setup
 GPT-Live speaks OpenAI's Live protocol (`src/core/call/gptLiveVoice.ts`).
 It calls no tool: it marks the moment it needs work done, and what was asked is read from its own transcript of the person, once the words have settled (`HeardTurns`, `src/core/call/heardTurns.ts`).
 A word heard goes into one request and never a second, so a mark with nothing new said is told its work is already under way.
+A listening sound joins what the person said on either side of it only when they go on within two seconds (`MID_REQUEST_MS`).
 A result longer than one append takes goes in pieces that join back to it exactly (`appendPieces`).
+Each result the voice says carries a note that it is the whole result (`wholeResult`): without one, GPT-Live makes up details to go with it.
+A result that comes while the person asks for something else waits until the voice has answered or marked those words, four seconds at most (`ANSWER_MS`), because GPT-Live drops the words a result lands on.
+Words it still let pass by then become a request of their own, so the first mate answers them rather than the voice guessing.
+The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
+The test call's typed words go in as the session opens, since GPT-Live reads a later typed note without starting work.
 
 OpenAI takes speech at 24 kHz, so `upsampler` raises the window's 16 kHz on the way.
 
@@ -180,6 +186,7 @@ Usage holds only what the provider reports: a call's minutes are not recorded, a
 ## Stand-ins
 
 `VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.
+On the Live protocol it speaks only once audio reaches it, and answers that audio with silence, as OpenAI does.
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
 `INFINITARY_LIVE_VOICE_GROK_URL`, `INFINITARY_LIVE_VOICE_GEMINI_URL`, `INFINITARY_LIVE_VOICE_OPENAI_URL` and `INFINITARY_LIVE_VOICE_OPENROUTER_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in, and `INFINITARY_BEDROCK_TEST_URL` points Nova's stream at one; the hermetic launcher points the first four at a closed port, so no call in a journey reaches a provider.
 The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_PROVIDER_ORIGIN`, `docs/e2e-contracts.md`).

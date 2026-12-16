@@ -12,9 +12,7 @@ import { type WebSocket, WebSocketServer } from "ws";
 
 /** The stand-in's fixed speech: a short tone, as 24 kHz 16-bit PCM. */
 const SPEECH = Buffer.alloc(4_800, 1).toString("base64");
-
-/** How the app tells a Live session, which hears speech alone, what was typed. */
-const TYPED = /^The captain typed /;
+const SILENCE = Buffer.alloc(4_800).toString("base64");
 
 export type StandInMessage = Record<string, unknown> & { type: string };
 
@@ -28,6 +26,8 @@ export class VoiceStandIn {
   private calls = 0;
   /** Whether the newest session speaks OpenAI's Live protocol, and how far its timeline is. */
   private live = false;
+  /** A Live session opened with typed words it has not answered yet. */
+  private typed = false;
   private at = 0;
   /** Sessions the app closed or lost. */
   closes = 0;
@@ -94,7 +94,12 @@ export class VoiceStandIn {
     return callId;
   }
 
-  /** A Live voice marks that it needs work once more, with nothing new said. */
+  /** The captain says something on a Live call, which the voice has not answered yet. */
+  captainSays(words: string): void {
+    this.speak([this.transcript("input", words)]);
+  }
+
+  /** A Live voice marks that it needs work, with nothing new said. */
   markAgain(): string {
     const callId = `call-${++this.calls}`;
     this.speak([this.mark(callId)]);
@@ -151,6 +156,16 @@ export class VoiceStandIn {
     return { type: "session.delegation.created", delegation: { id }, offset_ms: this.at };
   }
 
+  /** A Live session moves only with the audio it is sent: it answers with as much, silent unless it speaks. */
+  private tick(): void {
+    this.speak([{ type: "session.output_audio.delta", delta: SILENCE }]);
+    if (!this.typed) return;
+    this.typed = false;
+    // i18n-exempt: a stand-in's fixed words
+    this.say("On it.");
+    if (!this.speaksWithoutWork) this.speak([this.mark(`call-${++this.calls}`)]);
+  }
+
   private done(input: number, output: number): StandInMessage {
     const usage = this.countsTokens
       ? { input_tokens: input, output_tokens: output }
@@ -171,15 +186,15 @@ export class VoiceStandIn {
         socket.close(this.closeAtSetup);
         return;
       }
+      const { input } = message.session as { input?: unknown[] };
+      this.typed = this.live && Boolean(input?.length);
       socket.send(JSON.stringify({ type: this.live ? "session.started" : "session.updated" }));
       return;
     }
-    if (message.type === "session.commentary.append") this.say(String(message.content));
-    if (message.type === "session.thinking.append" && TYPED.test(String(message.content))) {
-      // i18n-exempt: a stand-in's fixed words
-      this.say("On it.");
-      if (!this.speaksWithoutWork) this.speak([this.mark(`call-${++this.calls}`)]);
-    }
+    // The note after a result is the voice's to read, never to say.
+    if (message.type === "session.commentary.append")
+      this.say(String(message.content).replace(/ \[[^\]]*\]$/, ""));
+    if (message.type === "session.input_audio.append") this.tick();
     if (message.type !== "response.create") return;
     const items = this.received.filter((item) => item.type === "conversation.item.create");
     const last = items.at(-1)?.item as

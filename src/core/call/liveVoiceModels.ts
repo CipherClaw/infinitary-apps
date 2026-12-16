@@ -539,7 +539,7 @@ export class LiveVoiceModels {
       closed: () => settle(),
     };
     try {
-      opened = await this.openOn(pick, CALL_SETUP, events);
+      opened = await this.openOn(pick, { ...CALL_SETUP, typed: TEST_CALL_WORDS }, events);
     } catch (error) {
       return error instanceof NoVoice && typeof error.why !== "string"
         ? error.why
@@ -547,7 +547,7 @@ export class LiveVoiceModels {
     }
     session = opened.session;
     session.setCard(undefined);
-    session.sendText(TEST_CALL_WORDS);
+    session.sendText?.(TEST_CALL_WORDS);
     let late = false;
     const timer = setTimeout(() => {
       late = true;

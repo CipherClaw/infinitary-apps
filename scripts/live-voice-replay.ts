@@ -123,6 +123,15 @@ const { openOpenAiVoiceSocket } = await runner.import<
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
+/** The loudest sample of a piece of 16-bit speech. */
+function peak(audio: string): number {
+  const pcm = Buffer.from(audio, "base64");
+  let loudest = 0;
+  for (let at = 0; at + 1 < pcm.length; at += 2)
+    loudest = Math.max(loudest, Math.abs(pcm.readInt16LE(at)));
+  return loudest;
+}
+
 /** Every protocol message with its audio left out, for reading what a provider really sent. */
 class ProtocolLog {
   readonly lines: string[] = [];
@@ -131,7 +140,10 @@ class ProtocolLog {
   note(way: "sent" | "got" | "end", text: string): void {
     const type = /"type":\s*"([^"]+)"/.exec(text)?.[1] ?? "";
     if (way === "sent" && /audio\.append|audio_buffer\.append/.test(type)) return;
-    const short = text.replace(/"(audio|delta)":\s*"[A-Za-z0-9+/=]{120,}"/g, '"$1":"<audio>"');
+    const short = text.replace(
+      /"(audio|delta)":\s*"([A-Za-z0-9+/=]{120,})"/g,
+      (_all, field: string, audio: string) => `"${field}":"<audio, peak ${peak(audio)}>"`,
+    );
     this.lines.push(
       withoutKeys(
         `${((Date.now() - this.startedAt) / 1_000).toFixed(2)} ${way} ${short.slice(0, 1_500)}`,

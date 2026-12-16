@@ -13,6 +13,9 @@ type Turn = { who: Speaker; text: string; start: number; end: number; taken: boo
 /** Words of one speaker closer than this are one turn, even with the other's words between them. */
 const SAME_TURN_MS = 1_000;
 
+/** The captain stops no longer than this in the middle of one request. */
+const MID_REQUEST_MS = 2_000;
+
 /** A voice turn this short, such as "mm-hmm" or "got it", never splits what the captain was saying. */
 const LISTENING_WORDS = 3;
 
@@ -52,24 +55,31 @@ export class HeardTurns {
 
   /**
    * The turns a request is made of, oldest first: back from the moment, past
-   * what the voice said since, and on through a listening sound or a question
-   * the captain was answering, to the last thing the voice told them.
+   * what the voice said since, and on through a listening sound the captain
+   * spoke on after or a question they were answering, to the last thing the
+   * voice told them.
    */
   private request(offset: number): Turn[] {
     const found: Turn[] = [];
+    let sound = false;
     for (const turn of this.turns.toReversed()) {
       if (turn.start > offset) continue;
       if (turn.who === "captain") {
         if (turn.taken) break;
+        const next = found[0];
+        if (next && sound && next.start - turn.end > MID_REQUEST_MS) break;
+        sound = false;
         if (turn.text.trim()) found.unshift(turn);
-      } else if (found.length > 0 && !continues(turn.text)) break;
+      } else if (found.length > 0 && !asks(turn.text)) {
+        if (turn.text.trim().split(/\s+/).length > LISTENING_WORDS) break;
+        sound = true;
+      }
     }
     return found;
   }
 }
 
-/** Whether the captain's words on both sides of this voice turn are one request. */
-function continues(text: string): boolean {
-  const words = text.trim();
-  return words.split(/\s+/).length <= LISTENING_WORDS || /[?？؟]$/.test(words);
+/** Whether the voice asked something, so the captain's next words belong with what they said before. */
+function asks(text: string): boolean {
+  return /[?？؟]$/.test(text.trim());
 }
