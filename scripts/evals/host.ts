@@ -893,9 +893,9 @@ export async function approvalHost(
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
           : {}),
+        started: [...starts],
         ...(test.taskIndexOnly || knowledge
           ? {
-              started: [...starts],
               graph: tasks.list().map((task) => ({
                 id: String(normalize(task.id)),
                 key: task.key,

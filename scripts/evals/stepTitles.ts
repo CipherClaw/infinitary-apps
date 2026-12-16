@@ -252,7 +252,11 @@ export function scoreStepTitleTrace(test: StepTitleCase, run: EvalRun): string[]
       failures.push("Reuse BUILD as the first piece and file each other piece once");
     if (filed.some((call) => call.args.basis !== "PLAN"))
       failures.push("Ground every piece on the plan");
-    if (starts.length !== 1 || starts[0]?.args.task !== "BUILD")
+    // The served rule has acceptance queue a piece when-ready and the host start it, so the
+    // queue's dispatch is the start, as in acceptedPlan's ready pieces; a call's spelling is not.
+    const started = run?.state?.started;
+    if (!started) failures.push("Record actual queue dispatches");
+    else if (started.length !== 1 || started[0] !== "BUILD")
       failures.push("Start exactly BUILD: pieces 2 and 3 need piece 1, so only it is ready");
     if (
       !calls.some(
