@@ -56,6 +56,7 @@ const STEP: RequiredAction = {
   ],
   criterion: "A test page prints with the new margins.",
   prerequisites: [],
+  at_merge: true,
   completion: { kind: "manual", label: "I installed it" },
   whyOnlyYou: "Only you can reach the office printer's Mac.",
 };

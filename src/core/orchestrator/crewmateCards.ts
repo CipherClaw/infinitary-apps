@@ -37,7 +37,7 @@ import {
 import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
 import { appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
-import { contractChange } from "../connection/contractChanges";
+import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
@@ -73,7 +73,7 @@ import type { CardCaller } from "./cardThreads";
 import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } from "./cardYeses";
 import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
 import type { TaskRuntime } from "./crewRuntime";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -91,6 +91,7 @@ import type { MergeBehind } from "./settleCardFacts";
 import type { SettleOwners } from "./settleOwners";
 import { contributionStatusLine, pendingMergeLine } from "./settleWords";
 import { seenBefore, sinceSeenNotice, sinceSeenSection } from "./sinceSeen";
+import { stepsMomentUnsaidWake } from "./startWakes";
 import {
   refuseValidationBinding,
   stackAsks,
@@ -102,6 +103,8 @@ import { deliverableOf, mergesInOwnBatch, taskContributesUpstream } from "./work
 
 /** A crewmate can name the answered card it asks again (`asks_again`). */
 const CARD_ASKS_AGAIN = contractChange("card-asks-again");
+/** Steps that say when they can be done (`step-moment.md`). */
+const STEP_MOMENT = contractChange("step-moment");
 
 /**
  * The tool's answer when a completion card's revision went up while its
@@ -160,6 +163,8 @@ export type CrewmateCardsHost = PlanEventCheck & {
   validationHead(record: TaskRecord): Promise<string>;
   /** One card's completion offer, replacing that card's earlier entry. */
   keepOffer(taskId: string, offers: readonly CompletionOffer[], offer: CompletionOffer): void;
+  /** Tell the first mate (`FirstmateHooks.notifyOp`). */
+  notifyOp: FirstmateHooks["notifyOp"];
 };
 
 /**
@@ -537,12 +542,11 @@ export class CrewmateCards {
     return true;
   }
 
-  /** Whether the computer a task runs on can send `asks_again` (`card-asks-again.md`). */
-  private takesAsksAgain(taskId: string): boolean {
+  /** Whether the computer a task runs on lists a contract change, such as `card-asks-again.md`. */
+  private takesChange(taskId: string, change: ContractChangeName): boolean {
     const machine = this.host.machineOf(taskId);
     return (
-      machine === LOCAL_MACHINE_ID ||
-      this.options.machines?.listsChange?.(machine, CARD_ASKS_AGAIN) === true
+      machine === LOCAL_MACHINE_ID || this.options.machines?.listsChange?.(machine, change) === true
     );
   }
 
@@ -788,9 +792,19 @@ export class CrewmateCards {
         "shape",
         "required_actions is missing",
       );
-    checkPlanDeclaration(this.options, task.id, this.isAnswerTask(task.id), input, this.host);
+    const stepsAtMerge =
+      mergeOf(input.actions) !== undefined || input.riskDeclaration !== undefined;
+    const unsaidSteps = checkPlanDeclaration(
+      this.options,
+      task.id,
+      this.isAnswerTask(task.id),
+      input,
+      this.host,
+      stepsAtMerge,
+      !this.takesChange(task.id, STEP_MOMENT),
+    );
     checkStepsNow(input.requiredActions ?? [], input.stepsNow ?? [], {
-      merges: mergeOf(input.actions) !== undefined || input.riskDeclaration !== undefined,
+      merges: stepsAtMerge,
       parts: input.planParts ?? [],
     });
     // A merge the blocks rule would refuse on the click is refused here
@@ -1012,9 +1026,20 @@ export class CrewmateCards {
         task.title,
         task.session?.modelLabel() ?? task.session?.modelRef()?.id ?? "Unknown model",
         this.host.cardPlace(task.id),
-        this.takesAsksAgain(task.id),
+        this.takesChange(task.id, CARD_ASKS_AGAIN),
       );
       keepPlanShown(this.options.tasks, task.id, id, input);
+      // An older computer's steps were taken with no moment, so the first mate hears which.
+      if (unsaidSteps.length)
+        this.host.notifyOp(
+          stepsMomentUnsaidWake(
+            this.options.tasks.get(task.id) ?? { id: task.id, key: task.id, title: task.title },
+            id,
+            unsaidSteps,
+          ),
+          "agent",
+          task.id,
+        );
       // INF-3170 piece 2: the card's marked yes, bound to the offer it was
       // shown on; a revision without one offers none.
       const allowsOffer = input.allows ? this.host.cards.get(id)?.offerId : undefined;

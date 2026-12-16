@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "c858039fcef57c31"
+    "665007f04223af41"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Karten und Entscheidungen
@@ -312,6 +312,8 @@ Jeder Balken ist gleich lang: Die App kennt die Reihenfolge, in der Teile starte
 Eine Legende unter dem Diagramm nennt jede Markierung, die es zeichnet, und ein Teil, der eine Änderung liefert, hat sein Häkchen für ein sorgfältiges Review in seiner Zeile; ein Teil, der nur eine Antwort findet, sagt, dass er nichts ändert, und hat kein Häkchen.
 Wenn jeder Teil und Schritt startet, sobald du den Plan freigibst, listet die Karte sie ohne Diagramm auf, jeweils mit seinem Start, seiner Bedingung und seinem Häkchen für ein sorgfältiges Review.
 Die Karte eines Schritts kommt erst, wenn die Crew die Arbeit erledigt hat, die der Schritt braucht.
+Jeder Schritt, der auf die Arbeit der Crew wartet, sagt, wann er erledigt werden kann: sobald diese Arbeit zusammengeführt ist, sobald eines der Tags deines Projekts sie enthält, oder sobald ein äußeres Ereignis eintritt, etwa ein Deployment.
+Die Karte zum Zusammenführen nennt diese Wartezeit unter dem Schritt, und wenn du deinem ersten Offizier sagst, was du willst, etwa das erste stabile Release, folgt er deinem Wort.
 Ein Schritt kann auch auf ein Release warten: Seine Karte kommt zurück, sobald eines der Tags deines Projekts diese Arbeit enthält, und nennt das Tag.
 Ein Plan kann das schon auf seiner Karte sagen, für einen Schritt oder einen Teil, der erst starten soll, wenn ein Release die Arbeit enthält, die er braucht, und das Diagramm nennt diese Wartezeit in seiner Zeile.
 

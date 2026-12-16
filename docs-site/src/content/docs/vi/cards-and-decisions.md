@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "c858039fcef57c31"
+    "665007f04223af41"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -312,6 +312,8 @@ Mọi thanh đều dài như nhau: ứng dụng biết thứ tự các phần b�
 Một chú giải dưới biểu đồ nêu tên từng ký hiệu mà biểu đồ vẽ, và một phần đưa ra thay đổi có dấu tích rà soát cẩn thận trong hàng của nó; một phần chỉ tìm câu trả lời thì ghi rằng nó không thay đổi gì và không có dấu tích.
 Khi mọi phần và bước đều bắt đầu ngay khi bạn phê duyệt kế hoạch, thẻ liệt kê chúng mà không có biểu đồ, mỗi mục kèm thời điểm bắt đầu, điều kiện và dấu tích rà soát cẩn thận của nó.
 Thẻ của một bước chỉ đến khi thủy thủ đoàn đã làm xong công việc mà bước đó cần.
+Mỗi bước chờ công việc của thủy thủ đoàn đều nói khi nào có thể làm: khi công việc đó được gộp, khi một tag của dự án chứa nó, hoặc khi một sự kiện bên ngoài đến, chẳng hạn một lần triển khai.
+Thẻ gộp nêu sự chờ đó dưới bước, và nếu bạn nói với thuyền phó bạn muốn mốc nào, chẳng hạn bản phát hành ổn định đầu tiên, nó làm theo lời bạn.
 Một bước cũng có thể chờ một bản phát hành: thẻ của nó quay lại ngay khi một tag của dự án chứa công việc đó, và nêu tên tag.
 Một kế hoạch có thể ghi điều này ngay trên thẻ của nó, cho một bước hoặc một phần chỉ nên bắt đầu khi một bản phát hành chứa công việc nó cần, và biểu đồ nêu sự chờ đó trong hàng của nó.
 

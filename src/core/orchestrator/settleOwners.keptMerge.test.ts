@@ -274,6 +274,7 @@ describe("CrewSupervisor", () => {
             instructions: ["Rebuild using the updated files."],
             criterion: "The rebuild succeeds.",
             prerequisites: [],
+            at_merge: true,
             completion: { kind: "manual", label: "The rebuild succeeded" },
           },
         ],

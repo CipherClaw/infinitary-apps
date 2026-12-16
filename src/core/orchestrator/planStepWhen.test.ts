@@ -97,7 +97,7 @@ describe("a plan's step with a when", () => {
     const h = await plannerWithPlanCard({
       body: `<p>Run the Android journeys.</p>${DEVICES_QUESTION}`,
       parts: [lane, journeys],
-      required_actions: [{ ...BILLING, prerequisites: ["lab-lane"] }],
+      required_actions: [{ ...BILLING, prerequisites: ["lab-lane"], at_merge: true }],
     });
     h.supervisor.cardActions.act(h.plan.id, "build", "chrome", {
       answers: [{ name: "devices", values: ["emulators"], changed: true }],

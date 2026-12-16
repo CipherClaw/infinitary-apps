@@ -23,6 +23,7 @@ export const FREEZE_MERGE_ACTION = {
   instructions: ["Open Infinitary on the work computer.", "Choose Update now."],
   criterion: "The work computer shows the gauge reading on time.",
   prerequisites: [],
+  at_merge: true,
   completion: { kind: "manual", label: "I installed it" },
 } satisfies RequiredAction;
 

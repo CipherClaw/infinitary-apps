@@ -37,9 +37,9 @@ export function checkStepsNow(
     );
   for (const step of marked) {
     // i18n-exempt: a refusal served to the card's author, never shown to a person
-    if (step.when || step.waits_for || step.moment || step.moment_tag)
+    if (step.when)
       refuse(
-        `step ${step.id} carries now and a when, waits_for or moment, which only a step kept for the plan's approval takes. A step filed now waits only on the tasks its prerequisites name.`,
+        `step ${step.id} carries now and a when, which only a step kept for the plan's approval takes, since only start_plan reads the captain's answers.`,
       );
     const part = parts.find((one) => step.prerequisites.includes(one.id));
     // i18n-exempt: a refusal served to the card's author, never shown to a person

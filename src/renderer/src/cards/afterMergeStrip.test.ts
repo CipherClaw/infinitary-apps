@@ -41,6 +41,35 @@ describe("afterMergeStrip", () => {
     expect(lead(afterMergeStrip([step]))).toBe(m.cardRequiredActionsLead());
   });
 
+  // INF-14081's plan, part step-moment: strips show the pick. A step that waits only for the
+  // merge says nothing more than its lead; a tag or an outside event is named under the step.
+  it("names a step's tag or outside event under it, and nothing more for the merge alone", () => {
+    const step = {
+      id: "tell-reporter",
+      target: "the community chat",
+      title: "Tell the reporter the fix shipped",
+      consequence: "Until then the reporter does not know the fix shipped.",
+      instructions: ["Reply in the reporter's thread with the release's name."],
+      criterion: "The reporter has the release's name.",
+      prerequisites: [],
+      completion: { kind: "manual" as const, label: "I told them" },
+    };
+    const moments = (html: string) =>
+      [...html.matchAll(/<p data-inf-step-moment="">(.*?)<\/p>/g)].map((line) => line[1]);
+    expect(moments(afterMergeStrip([{ ...step, at_merge: true }]))).toEqual([]);
+    expect(moments(afterMergeStrip([{ ...step, moment: "tag", moment_tag: "^v[0-9]+$" }]))).toEqual(
+      ["Asks you after a tag matching ^v[0-9]+$ holds that work"],
+    );
+    const deploy = {
+      integration: "github",
+      event: "deployment_status",
+      why: "the production deploy",
+    };
+    expect(moments(afterMergeStrip([{ ...step, waits_for: deploy }]))).toEqual([
+      "Asks you after the production deploy arrives",
+    ]);
+  });
+
   // A merge card loses its buttons when the app merges it on its own, and a past card keeps
   // no button's effect, yet both still merge.
   // INF-7986's plan, the captain's pick "Move it down beside the list, after your questions":

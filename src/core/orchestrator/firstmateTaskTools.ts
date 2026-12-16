@@ -143,11 +143,25 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
   };
   return {
     checkInto: intoChecker({ repos: host.options.repos, tasks }),
-    plan: ({ captainStop, ...input }) => {
+    plan: ({ captainStop, waitsFor, ...input }) => {
       let record: TaskRecord;
+      // A side-effect task's outside event is watched as a plan part's is: filed waiting with
+      // no time, then the rule that lifts it (`HoldRules.watchStart`).
+      const unwatched = waitsFor ? supervisor.holdRules.eventRefusal(waitsFor) : undefined;
+      if (unwatched)
+        return {
+          taskId: "",
+          key: "",
+          // i18n-exempt: served to the first mate's tool, never shown to a person
+          text: `Nothing was filed. It waits for ${waitsFor?.event} from ${waitsFor?.integration}, which cannot be watched: ${unwatched} Name an event the integrations roster lists, with its required filters.`,
+        };
       try {
         const origin = host.asks.startOrigin();
-        record = supervisor.intake.plan({ ...input, ...(origin ? { origin } : {}) });
+        record = supervisor.intake.plan({
+          ...input,
+          ...(waitsFor ? { gate: { kind: "at-time" as const, reason: waitsFor.why } } : {}),
+          ...(origin ? { origin } : {}),
+        });
       } catch (caught) {
         // A refused hand-off (INF-799) files nothing and reads as words.
         if (caught instanceof TaskGraphRefusal)
@@ -155,6 +169,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         throw caught;
       }
       host.asks.attach(record.id, "create_task", true);
+      const watched = waitsFor ? supervisor.holdRules.watchStart(record.id, waitsFor) : undefined;
       // The captain asked for it to wait, as when they chose to file it for
       // later (INF-4165 finding 3): recorded at filing, so the next-move
       // check never reads the wait as work standing still.
@@ -189,7 +204,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
       return {
         taskId: record.id,
         key: record.key,
-        text: `Planned ${record.key} "${record.title}" (task_id ${record.id})${waiting ? ` - ${waiting}` : ""}.${stop ? ` ${stop.ok ? `Recorded that the captain asked ${record.key} to wait.` : stop.text}` : ""}`,
+        text: `Planned ${record.key} "${record.title}" (task_id ${record.id})${waiting ? ` - ${waiting}` : ""}.${watched ? ` ${watched.text}` : ""}${stop ? ` ${stop.ok ? `Recorded that the captain asked ${record.key} to wait.` : stop.text}` : ""}`,
       };
     },
     update: async (input) => {

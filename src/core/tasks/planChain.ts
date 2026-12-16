@@ -737,20 +737,6 @@ export function startPlan(
           offer.offerId,
           new Set(steps.map((step) => step.id)),
         );
-        // The tag wait update_task sets on a filed step, set in the same write.
-        for (const step of resolved.steps) {
-          const task = stepTasks.get(step.id);
-          if (task && step.moment === "tag")
-            tasks.updateFields(
-              task.id,
-              {
-                sideEffect: true,
-                moment: "tag",
-                ...(step.moment_tag ? { momentTag: step.moment_tag } : {}),
-              },
-              "host",
-            );
-        }
         for (const part of resolved.parts)
           for (const need of part.needs) {
             const step = stepTasks.get(need.on);

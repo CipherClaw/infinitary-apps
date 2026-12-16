@@ -556,7 +556,7 @@ export function planCardBody(
       !declared.length ||
       (!answer &&
         !when.now.size &&
-        !declared.some((step) => step.when || step.waits_for || step.moment))
+        !declared.some((step) => step.when || step.waits_for || step.moment || step.at_merge))
       ? input.body
       : placePlanStrips(input.body, planStepsPanel(declared, input.body, true, when));
   const parts = planPartsStrip(options, planId, input, when.now);

@@ -45,7 +45,7 @@ export function afterMergeStrip(
     ? `<section aria-label="${text(requiredLead)}" data-inf-required-actions="">${lead("captain", requiredLead)}<ul>${actions
         .map(
           (action) =>
-            `<li><span>${text(`${action.title} · ${action.target}`)}</span><p>${text(action.consequence)}</p>${action.whyOnlyYou ? `<p>${text(m.cardWhyOnlyYou({ reason: action.whyOnlyYou }))}</p>` : ""}</li>`,
+            `<li><span>${text(`${action.title} · ${action.target}`)}</span><p>${text(action.consequence)}</p>${action.whyOnlyYou ? `<p>${text(m.cardWhyOnlyYou({ reason: action.whyOnlyYou }))}</p>` : ""}${stepMomentLines(action)}</li>`,
         )
         .join("")}</ul></section>`
     : "";
@@ -67,6 +67,28 @@ export function afterMergeStrip(
         .join("")}</ul></section>`
     : "";
   return `<div class="inf-panel" data-inf-after-merge="${place}">${yours}${crews}</div>`;
+}
+
+/**
+ * When a step for the captain asks beyond the merge the lead names: a tag
+ * holding the merged work, or an outside event, in the plan card's words
+ * (docs/required-actions.md, "A step's waits"). A step that waits only for
+ * the merge draws nothing more, since the lead already says it.
+ */
+function stepMomentLines(action: RequiredAction): string {
+  const needs = [
+    ...(action.moment === "tag"
+      ? [
+          action.moment_tag
+            ? m.planNeedTagMatching({ expression: action.moment_tag })
+            : m.planNeedTag(),
+        ]
+      : []),
+    ...(action.waits_for ? [m.planNeedEvent({ event: action.waits_for.why })] : []),
+  ];
+  return needs
+    .map((need) => `<p data-inf-step-moment="">${escapeHtml(m.planStepAsksAfter({ need }))}</p>`)
+    .join("");
 }
 
 /**
