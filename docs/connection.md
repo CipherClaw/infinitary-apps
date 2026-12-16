@@ -338,9 +338,9 @@ At 1 KB/s that is about 8 seconds.
 That window was measured on the link as it was: when a link slows, the home has already sent what the faster one carried ahead of an answer, so the pong to the Mac's next ping waits behind all of it, for longer than a ping.
 So the Mac counts every byte its socket reads, not only the pong, as the home heard (`bytesRead`, a message still arriving included), and cuts the link only when a whole interval after a ping brought none.
 Its count moves as each TLS record, at most 16 KiB, is read whole, so the Mac can still cut a link that slowed below about 1.6 KB/s.
-The home's own heartbeat needs a pong in every 30 seconds, and a device answers once a piece, so the home can cut a slowed link well above that: once a piece, a quarter of the window the faster link measured, takes longer than a heartbeat to arrive, which is below about 9 KB/s for a window of 1 MiB and about 140 KB/s for the largest.
+The home's own heartbeat hears every byte a device sends, not only its pongs, so the Mac's pings keep the link up at the home's end while the pieces drain, and the home cuts it only when a whole heartbeat brought nothing.
 Whichever end cuts it, what it was reading is read again once it is back (`docs/view.md`, "The window on the first mate's own computer").
-A device that stops reading still answers nothing, and is cut within two heartbeats.
+A device that stops reading and sends nothing is still cut within two heartbeats.
 
 A device on major 15 or later, or an older device whose hello lists `frame-parts` (`src/core/connection/frameParts.ts`), gets a frame longer than one piece as parts instead of fragments.
 The outbox first sends `{"t":"parts","bytes":N}`, the frame's length in UTF-8 bytes, then each piece as a whole text message, and nothing else comes between them; a frame no longer than one piece still goes whole.
