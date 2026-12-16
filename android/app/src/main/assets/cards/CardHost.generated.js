@@ -85964,6 +85964,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Merged ${change} on ${place}. ${place} let your sign-in skip the review it requires`;
   }
+  function mergedChangeSkippingRules(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place} مع تخطي قواعد الفروع`;
+      case "de":
+        return `${change} auf ${place} zusammengeführt, Branch-Regeln übersprungen`;
+      case "es":
+        return `Se fusionó ${change} en ${place}, omitiendo las reglas de rama`;
+      case "fr":
+        return `${change} fusionnée sur ${place}, en ignorant les règles de branche`;
+      case "ja":
+        return `${place} でブランチルールをスキップして ${change} をマージしました`;
+      case "ko":
+        return `${place}에서 분기 규칙을 건너뛰고 ${change} 병합됨`;
+      case "pt-BR":
+        return `${change} mesclada no ${place}, ignorando as regras de branch`;
+      case "ru":
+        return `Слит ${change} на ${place} в обход правил веток`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place}, bỏ qua quy tắc nhánh`;
+      case "zh-Hans":
+        return `已在 ${place} 上跳过分支规则合并 ${change}`;
+      case "zh-Hant":
+        return `已在 ${place} 略過分支規則合併 ${change}`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place}, šķîþþîñĝ ţĥé ƀŕáñçĥ ŕûļéš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮, skipping the branch rules‬`;
+    }
+    return `Merged ${change} on ${place}, skipping the branch rules`;
+  }
   function mergedChangeWhereItLives(input2) {
     const change = input2.change;
     switch (currentLanguage()) {
@@ -85995,6 +86028,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Merged ‬${change}‮ where the project lives‬`;
     }
     return `Merged ${change} where the project lives`;
+  }
+  function mergedChangeWithFailedChecks(input2) {
+    const change = input2.change;
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج ${change} على ${place} مع فحوصات فاشلة`;
+      case "de":
+        return `${change} auf ${place} mit fehlgeschlagenen Überprüfungen zusammengeführt`;
+      case "es":
+        return `Se fusionó ${change} en ${place} con comprobaciones fallidas`;
+      case "fr":
+        return `${change} fusionnée sur ${place} avec des vérifications en échec`;
+      case "ja":
+        return `${place} で失敗したチェックのまま ${change} をマージしました`;
+      case "ko":
+        return `${place}에서 실패한 검사가 있는 채로 ${change} 병합됨`;
+      case "pt-BR":
+        return `${change} mesclada no ${place} com verificações que falharam`;
+      case "ru":
+        return `Слит ${change} на ${place} с непройденными проверками`;
+      case "vi":
+        return `Đã gộp ${change} trên ${place} dù có kiểm tra thất bại`;
+      case "zh-Hans":
+        return `已在 ${place} 上合并 ${change}，有检查未通过`;
+      case "zh-Hant":
+        return `已在 ${place} 合併 ${change}，有檢查未通過`;
+      case "en-XA":
+        return `[Ṁéŕĝéð ${change} öñ ${place} ŵîţĥ ƒáîļéð çĥéçķš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merged ‬${change}‮ on ‬${place}‮ with failed checks‬`;
+    }
+    return `Merged ${change} on ${place} with failed checks`;
   }
   function mergedFiledNoShownStep(input2) {
     const steps2 = input2.steps;
@@ -222804,7 +222870,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergedChangeOnHost,
     mergedChangeSkippedReview,
     mergedChangeSkippedReviewUnnamed,
+    mergedChangeSkippingRules,
     mergedChangeWhereItLives,
+    mergedChangeWithFailedChecks,
     mergedFiledNoShownStep,
     mergedInCommit,
     mergedInPull,
@@ -229144,7 +229212,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergedChangeOnHost": ["change"],
     "mergedChangeSkippedReview": ["change", "place", "who"],
     "mergedChangeSkippedReviewUnnamed": ["change", "place"],
+    "mergedChangeSkippingRules": ["change", "place"],
     "mergedChangeWhereItLives": ["change"],
+    "mergedChangeWithFailedChecks": ["change", "place"],
     "mergedFiledNoShownStep": ["steps"],
     "mergedInCommit": ["commit"],
     "mergedInPull": ["change"],

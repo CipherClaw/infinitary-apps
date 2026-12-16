@@ -96,6 +96,20 @@ export function mergedReceipt(pull: ForgePull): NonNullable<PrOutcome["receipt"]
 }
 
 /**
+ * The note a merge that keeps its task open leaves on it: the whole text, and
+ * the merge's own line as a fact Activity words in the reader's language, as
+ * a close's is (docs/i18n.md, "Saved facts").
+ */
+export function mergedNote(result: PrOutcome) {
+  return {
+    news: true,
+    feed: true,
+    actor: "host" as const,
+    ...(result.lineSaid ? { data: { feedLine: true, said: result.lineSaid } } : {}),
+  };
+}
+
+/**
  * A pull request read until GitHub decides whether it can merge `head`: while
  * it reads computing at that head and stays open, it is read again after each
  * of `gaps` in turn (INF-457). The last read comes back with how long the

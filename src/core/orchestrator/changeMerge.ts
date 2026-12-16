@@ -85,6 +85,7 @@ export {
   HOST_QUEUE_WAITING_WORDS,
   hostQueued,
   hostRemoved,
+  mergedNote,
   mergedReceipt,
   otherMerged,
   otherMergedFacts,
