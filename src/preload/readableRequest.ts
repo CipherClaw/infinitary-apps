@@ -69,6 +69,8 @@ export const REQUEST_COPY = {
     fallback: "Could not review this server address. Please try again.",
     prefix: "Could not review this server address: ",
   },
+  // Fetch from server and Save show the refusal itself, such as a computer out of reach.
+  "inf:accounts:custom:address": { fallback: m.accountsCustomApiFetchFailed(), prefix: "" },
   "inf:accounts:custom:connect": {
     fallback: "Could not reach this server. Please try again.",
     prefix: "Could not reach this server: ",
