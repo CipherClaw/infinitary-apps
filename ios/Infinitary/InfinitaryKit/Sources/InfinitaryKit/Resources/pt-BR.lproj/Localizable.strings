@@ -3864,6 +3864,7 @@
 "projectFilesFaultsTitle" = "Problemas nos arquivos do projeto no commit %1$@";
 "projectFilesHeldRule" = "A regra %1$@ mantém a última versão aplicada.";
 "projectFilesHeldSettings" = "Os ajustes mantêm a última versão aplicada.";
+"projectFilesLearnMore" = "Saiba mais";
 "projectFilesMergeAdd" = "Mesclar adiciona a regra %1$@, desativada.";
 "projectFilesMergeBoth" = "Mesclar altera o prompt da regra %1$@ e o nome ou os horários dela.";
 "projectFilesMergeChecksOff" = "A mesclagem deixa de exigir verificações nas solicitações de pull deste repositório.";

@@ -221,6 +221,12 @@ What your crew works on: one repository, or several that belong together.
 Every task belongs to a project.
 See [Projects](/projects/).
 
+### Project files
+
+The `.infinitary` folder at the top of a repository, with settings and automations everyone who works on it shares.
+Infinitary reads it from the default branch, and a new automation from it waits for you to turn it on.
+See [Project files](/project-files/).
+
 ### Pull request
 
 A change offered for merging where your project lives, such as on GitHub or GitLab, where its checks run.

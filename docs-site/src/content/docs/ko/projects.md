@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
-    "0a8db2ad1713381e"
+    "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
@@ -259,28 +259,10 @@ GitHub에서 **신중하게** 변경은 프로젝트의 검사가 검토 기록�
 
 ## 프로젝트 파일에서 오는 설정 {#settings-from-a-projects-files}
 
-저장소는 기본 브랜치의 `.infinitary/settings.json`에서 자신의 **범위**, **주의 수준**, **끌어오기 요청 검사 요구**, **작업 브랜치**를 설정할 수 있습니다.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor`는 `quick`, `standard`, `reviewed` 중 하나이며 각각 **빠르게**, **기본**, **신중하게**입니다.
-`workingBranch`는 **작업 브랜치**처럼 새 작업이 들어갈 브랜치를 지정하며, 파일 자체는 계속 기본 브랜치에서 읽습니다.
-
-- 파일이 지정한 설정은 **설정 → 프로젝트**의 프로젝트 페이지에 가져온 파일과 버전과 함께 표시되며, 파일에서만 바꿀 수 있습니다.
-- 파일이 지정하지 않은 설정은 계속 설정에서 바꿀 수 있고, 파일에서 설정을 지우면 설정에 저장된 값으로 돌아갑니다.
-- 저장소가 여러 개인 프로젝트에서는 각 파일이 자신의 저장소만 설정합니다.
-- 직접 병합한 변경은 기본 브랜치에 들어가면 적용됩니다.
-  작업 브랜치에서 하나의 스쿼시 커밋으로 기본 브랜치에 들어가면 대신 **적용**을 기다립니다.
-  다른 변경은 저장소 페이지에서 **변경 전**, **변경 후**, **적용**과 함께 기다립니다.
-- 태그, **변경이 가는 곳**, **병합 전에 묻기**, **결정 카드**, 비용 한도는 설정에 남습니다.
+저장소는 기본 브랜치의 `.infinitary/settings.json`에서 자신의 **범위**, **주의 수준**, **끌어오기 요청 검사 요구**, **작업 브랜치**를 설정할 수 있고, 그 저장소에서 일하는 모두가 이를 함께 써요.
+파일이 지정한 설정은 프로젝트 페이지에 가져온 파일과 버전과 함께 표시되며, 파일에서만 바꿀 수 있어요.
+직접 병합하지 않은 변경은 프로젝트 페이지에서 **적용**을 기다려요.
+각 설정, 예시, 설정에 남는 것은 [프로젝트 파일](/ko/project-files/)을 보세요.
 
 ## 프로젝트가 쓰는 계정 {#the-accounts-a-project-uses}
 

@@ -4018,6 +4018,7 @@ public enum PhoneMessages {
     public static func `projectFilesFaultsTitle`(`commit`: String) -> String { PhoneWords.format("projectFilesFaultsTitle", [`commit`]) }
     public static func `projectFilesHeldRule`(`rule`: String) -> String { PhoneWords.format("projectFilesHeldRule", [`rule`]) }
     public static func `projectFilesHeldSettings`() -> String { PhoneWords.format("projectFilesHeldSettings", []) }
+    public static func `projectFilesLearnMore`() -> String { PhoneWords.format("projectFilesLearnMore", []) }
     public static func `projectFilesMergeAdd`(`rule`: String) -> String { PhoneWords.format("projectFilesMergeAdd", [`rule`]) }
     public static func `projectFilesMergeBoth`(`rule`: String) -> String { PhoneWords.format("projectFilesMergeBoth", [`rule`]) }
     public static func `projectFilesMergeChecksOff`() -> String { PhoneWords.format("projectFilesMergeChecksOff", []) }
@@ -11749,6 +11750,7 @@ extension PhoneWords {
         "projectFilesFaultsTitle": ["commit"],
         "projectFilesHeldRule": ["rule"],
         "projectFilesHeldSettings": [],
+        "projectFilesLearnMore": [],
         "projectFilesMergeAdd": ["rule"],
         "projectFilesMergeBoth": ["rule"],
         "projectFilesMergeChecksOff": [],

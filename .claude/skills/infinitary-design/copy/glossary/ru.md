@@ -191,6 +191,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | preset (keyboard) | набор | "Набор сочетаний клавиш" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Срочно / Высокий / Обычный / Низкий | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | проект | |
+| project files (a repository's .infinitary folder) | файлы проекта | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | Projects (Settings section) | Проекты | |
 | prompt (an automation's words) | сообщение | What the first mate gets; the plain word over "промпт". |
 | provider | провайдер | |

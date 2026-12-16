@@ -232,28 +232,10 @@ Change the line and press **Save**, or turn the switch off to leave it out.
 
 ## Settings from a project's files
 
-A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` is `quick`, `standard` or `reviewed`, for **Quick**, **Default** or **Careful**.
-`workingBranch` names the branch new work goes into, as **Working branch** does, while the file itself is still read from the default branch.
-
-- A setting the file names shows on the project's page in **Settings → Projects** with the file and the version it came from, and changes only in the file.
-- A setting the file leaves out stays yours to change in Settings, and removing a setting from the file brings back the value Settings kept.
-- In a project of several repositories, each file sets only its own repository.
-- A change you merged yourself takes effect once it is on the default branch.
-  If it reaches the default branch from your working branch in one squashed commit, it waits for **Apply** instead.
-  Any other change waits on the repository's page with **Before**, **After** and **Apply**.
-- Tags, **Where changes go**, **Ask before merging**, **Decision cards** and the cost limit stay in Settings.
+A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch, so everyone who works on it shares them.
+A setting the file names shows on the project's page with the file and the version it came from, and changes only in the file.
+A change you did not merge yourself waits for **Apply** on the project's page.
+See [Project files](/project-files/) for each setting, an example and what stays in Settings.
 
 ## The accounts a project uses
 

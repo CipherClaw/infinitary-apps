@@ -5059,6 +5059,7 @@
     <string name="projectFilesFaultsTitle">أخطاء في ملفات المشروع عند الإيداع %1$s</string>
     <string name="projectFilesHeldRule">تحتفظ القاعدة %1$s بآخر نسخة طُبّقت.</string>
     <string name="projectFilesHeldSettings">تحتفظ الإعدادات بآخر نسخة طُبّقت.</string>
+    <string name="projectFilesLearnMore">اعرف المزيد</string>
     <string name="projectFilesMergeAdd">الدمج يضيف القاعدة %1$s وهي متوقفة.</string>
     <string name="projectFilesMergeBoth">الدمج يغيّر موجّه القاعدة %1$s واسمها أو أوقاتها.</string>
     <string name="projectFilesMergeChecksOff">الدمج يوقف طلب فحوصات طلبات السحب لهذا المستودع.</string>

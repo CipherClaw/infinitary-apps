@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
-    "0a8db2ad1713381e"
+    "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
@@ -259,28 +259,10 @@ Infinitary 重新启动后会记住你的聚焦。
 
 ## 来自项目文件的设置 {#settings-from-a-projects-files}
 
-仓库可以在默认分支的 `.infinitary/settings.json` 中设置自己的**范围**、**把关**、**要求拉取请求检查**和**工作分支**。
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` 取 `quick`、`standard` 或 `reviewed`，分别对应**快速**、**默认**或**谨慎**。
-`workingBranch` 指定新工作进入的分支，与**工作分支**的作用相同；文件本身仍从默认分支读取。
-
-- 文件指定的设置会显示在**设置 → 项目**的项目页面上，附带它来自的文件和版本，并且只能在文件中更改。
-- 文件未指定的设置仍可在设置中更改；从文件中删除某项设置，会恢复设置中保存的值。
-- 在包含多个仓库的项目中，每个文件只设置它自己的仓库。
-- 你亲自合并的更改在进入默认分支后生效。
-  如果它从工作分支以一个压缩提交进入默认分支，则改为等待**应用**。
-  其他更改会在仓库页面上等待，并显示**之前**、**之后**和**应用**。
-- 标签、**改动去向**、**合并前先询问**、**决定卡片**和费用上限仍留在设置中。
+仓库可以在默认分支的 `.infinitary/settings.json` 中设置自己的**范围**、**把关**、**要求拉取请求检查**和**工作分支**，让参与它的每个人共用这些设置。
+文件指定的设置会显示在项目页面上，附带它来自的文件和版本，并且只能在文件中更改。
+不是你亲自合并的更改会在项目页面上等待**应用**。
+每项设置、示例以及哪些内容留在设置中，请参阅[项目文件](/zh-hans/project-files/)。
 
 ## 项目使用的账户 {#the-accounts-a-project-uses}
 

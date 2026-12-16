@@ -3864,6 +3864,7 @@
 "projectFilesFaultsTitle" = "コミット %1$@ のプロジェクトファイルの問題";
 "projectFilesHeldRule" = "ルール「%1$@」は最後に適用したバージョンのままです。";
 "projectFilesHeldSettings" = "設定は最後に適用したバージョンのままです。";
+"projectFilesLearnMore" = "詳しく見る";
 "projectFilesMergeAdd" = "マージするとルール「%1$@」がオフの状態で追加されます。";
 "projectFilesMergeBoth" = "マージするとルール「%1$@」のプロンプトと、名前または時刻が変わります。";
 "projectFilesMergeChecksOff" = "マージすると、このリポジトリでプルリクエストのチェックを必須にしなくなります。";

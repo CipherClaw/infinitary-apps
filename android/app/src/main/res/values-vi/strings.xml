@@ -4314,6 +4314,7 @@
     <string name="projectFilesFaultsTitle">Sự cố trong các tệp của dự án tại %1$s</string>
     <string name="projectFilesHeldRule">Quy tắc %1$s giữ nguyên phiên bản được áp dụng gần nhất.</string>
     <string name="projectFilesHeldSettings">Cài đặt giữ nguyên phiên bản được áp dụng gần nhất.</string>
+    <string name="projectFilesLearnMore">Tìm hiểu thêm</string>
     <string name="projectFilesMergeAdd">Gộp sẽ thêm quy tắc %1$s ở trạng thái tắt.</string>
     <string name="projectFilesMergeBoth">Gộp sẽ thay đổi yêu cầu cũng như tên hoặc thời gian của quy tắc %1$s.</string>
     <string name="projectFilesMergeChecksOff">Gộp sẽ ngừng yêu cầu các kiểm tra pull request cho kho lưu trữ này.</string>

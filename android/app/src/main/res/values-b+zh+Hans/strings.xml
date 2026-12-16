@@ -4314,6 +4314,7 @@
     <string name="projectFilesFaultsTitle">项目文件在提交 %1$s 中有问题</string>
     <string name="projectFilesHeldRule">规则“%1$s”保留上次应用的版本。</string>
     <string name="projectFilesHeldSettings">设置保留上次应用的版本。</string>
+    <string name="projectFilesLearnMore">了解更多</string>
     <string name="projectFilesMergeAdd">合并会添加规则“%1$s”，并保持关闭。</string>
     <string name="projectFilesMergeBoth">合并会更改规则“%1$s”的提示词及其名称或时间。</string>
     <string name="projectFilesMergeChecksOff">合并后，此仓库不再要求拉取请求检查。</string>

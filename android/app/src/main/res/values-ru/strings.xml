@@ -4761,6 +4761,7 @@
     <string name="projectFilesFaultsTitle">Ошибки в файлах проекта на коммите %1$s</string>
     <string name="projectFilesHeldRule">Правило %1$s сохраняет последнюю применённую версию.</string>
     <string name="projectFilesHeldSettings">Настройки сохраняют последнюю применённую версию.</string>
+    <string name="projectFilesLearnMore">Подробнее</string>
     <string name="projectFilesMergeAdd">Слияние добавит правило %1$s в выключенном состоянии.</string>
     <string name="projectFilesMergeBoth">Слияние изменит сообщение правила %1$s, а также его название или время.</string>
     <string name="projectFilesMergeChecksOff">После слияния проверки пул-реквестов для этого репозитория перестанут быть обязательными.</string>

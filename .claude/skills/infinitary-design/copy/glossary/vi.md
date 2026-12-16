@@ -175,6 +175,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | priority: urgent / high / normal / low (a task's) | Khẩn cấp / Cao / Bình thường / Thấp | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private sites; signed-in sites | trang riêng tư; trang đã đăng nhập | Settings → Secrets and the browser page use the same words. |
 | project | dự án | |
+| project files (the .infinitary folder) | tệp của dự án | A docs page title and glossary entry; the folder name stays `.infinitary`. |
 | prompt (an automation's) | yêu cầu | What the first mate is told on a schedule, as in "Yêu cầu tác vụ". |
 | provider | nhà cung cấp | |
 | pull request | pull request | Kept as GitHub's Vietnamese usage says it; "PR #N" in mono. |

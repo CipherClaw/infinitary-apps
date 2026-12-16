@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ description: Infinitary 賦予特定意思的詞語，每一個用一兩句話�
 你的船員工作的對象：一個存放庫，或幾個彼此相關的存放庫。
 每項任務都屬於一個專案。
 請看 [專案](/zh-hant/projects/)。
+
+### 專案檔案（Project files） {#project-files}
+
+存放庫最上層的 `.infinitary` 資料夾，裡面是參與這個存放庫的每個人共用的設定和自動化。
+Infinitary 從預設分支讀取它，其中的新自動化會等你開啟它。
+請看 [專案檔案](/zh-hant/project-files/)。
 
 ### Pull request {#pull-request}
 

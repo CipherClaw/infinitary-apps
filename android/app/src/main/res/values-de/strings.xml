@@ -4463,6 +4463,7 @@
     <string name="projectFilesFaultsTitle">Fehler in den Dateien des Projekts bei %1$s</string>
     <string name="projectFilesHeldRule">Die Regel %1$s behält ihre zuletzt übernommene Version.</string>
     <string name="projectFilesHeldSettings">Die Einstellungen behalten ihre zuletzt übernommene Version.</string>
+    <string name="projectFilesLearnMore">Mehr erfahren</string>
     <string name="projectFilesMergeAdd">Das Zusammenführen fügt die Regel %1$s hinzu, ausgeschaltet.</string>
     <string name="projectFilesMergeBoth">Das Zusammenführen ändert den Prompt der Regel %1$s und ihren Namen oder ihre Zeiten.</string>
     <string name="projectFilesMergeChecksOff">Das Zusammenführen hebt die Pflicht zu Überprüfungen für Pull Requests in diesem Repository auf.</string>

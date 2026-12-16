@@ -4612,6 +4612,7 @@
     <string name="projectFilesFaultsTitle">Problemas nos arquivos do projeto no commit %1$s</string>
     <string name="projectFilesHeldRule">A regra %1$s mantém a última versão aplicada.</string>
     <string name="projectFilesHeldSettings">Os ajustes mantêm a última versão aplicada.</string>
+    <string name="projectFilesLearnMore">Saiba mais</string>
     <string name="projectFilesMergeAdd">Mesclar adiciona a regra %1$s, desativada.</string>
     <string name="projectFilesMergeBoth">Mesclar altera o prompt da regra %1$s e o nome ou os horários dela.</string>
     <string name="projectFilesMergeChecksOff">A mesclagem deixa de exigir verificações nas solicitações de pull deste repositório.</string>

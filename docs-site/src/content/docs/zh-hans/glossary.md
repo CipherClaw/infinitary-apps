@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 你的船员工作的对象：一个仓库，或几个相互配套的仓库。
 每个任务都属于一个项目。
 请参阅[项目](/zh-hans/projects/)。
+
+### 项目文件（Project files） {#project-files}
+
+仓库顶层的 `.infinitary` 文件夹，里面是参与这个仓库的每个人共用的设置和自动化。
+Infinitary 从默认分支读取它，其中的新自动化会等你把它打开。
+请参阅[项目文件](/zh-hans/project-files/)。
 
 ### 拉取请求（Pull request） {#pull-request}
 

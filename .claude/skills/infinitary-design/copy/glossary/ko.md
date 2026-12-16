@@ -168,6 +168,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | preset | 프리셋 | |
 | priority: urgent / high / normal / low (a task's) | 긴급 / 높음 / 보통 / 낮음 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | 프로젝트 | |
+| project files (a repository's .infinitary folder) | 프로젝트 파일 | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | prompt (a task's) | 요청 | "Task prompt" is 작업 요청 |
 | prompt (an automation's words) | 메시지 | What the first mate gets; "Prompt as sent" is 보낸 그대로의 메시지 |
 | provider | 제공자 | |

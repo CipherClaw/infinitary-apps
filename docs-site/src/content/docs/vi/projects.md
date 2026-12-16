@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
-    "0a8db2ad1713381e"
+    "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
     "a5e960276b4c3c6e"
   "#remove-a-project":
@@ -259,28 +259,10 @@ Hãy sửa dòng đó và nhấn **Lưu**, hoặc tắt công tắc để bỏ d
 
 ## Cài đặt từ các tệp của dự án {#settings-from-a-projects-files}
 
-Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.infinitary/settings.json` trên nhánh mặc định của nó.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` là `quick`, `standard` hoặc `reviewed`, tương ứng với **Nhanh**, **Mặc định** hoặc **Cẩn thận**.
-`workingBranch` nêu tên nhánh mà công việc mới đi vào, như **Nhánh làm việc** vẫn làm; bản thân tệp vẫn được đọc từ nhánh mặc định.
-
-- Một cài đặt mà tệp nêu ra sẽ hiển thị trên trang của dự án trong **Cài đặt → Dự án** cùng với tệp và phiên bản mà nó lấy từ đó, và chỉ thay đổi được trong tệp.
-- Một cài đặt mà tệp bỏ qua vẫn do bạn thay đổi trong Cài đặt, và việc gỡ một cài đặt khỏi tệp sẽ đưa lại giá trị mà Cài đặt đã giữ.
-- Trong một dự án gồm nhiều kho lưu trữ, mỗi tệp chỉ đặt cho kho lưu trữ của chính nó.
-- Một thay đổi do chính bạn gộp có hiệu lực khi nó đã ở trên nhánh mặc định.
-  Nếu nó đến nhánh mặc định từ nhánh làm việc trong một commit gộp duy nhất, nó sẽ chờ **Áp dụng**.
-  Mọi thay đổi khác sẽ chờ trên trang của kho lưu trữ với **Trước**, **Sau** và **Áp dụng**.
-- Nhãn, **Nơi chuyển các thay đổi**, **Hỏi trước khi gộp**, **Thẻ quyết định** và giới hạn chi phí vẫn nằm trong Cài đặt.
+Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.infinitary/settings.json` trên nhánh mặc định của nó, để mọi người làm việc trên đó cùng dùng chung.
+Một cài đặt mà tệp nêu ra sẽ hiển thị trên trang của dự án cùng với tệp và phiên bản mà nó lấy từ đó, và chỉ thay đổi được trong tệp.
+Một thay đổi không do chính bạn gộp sẽ chờ **Áp dụng** trên trang của dự án.
+Xem [Tệp của dự án](/vi/project-files/) để biết từng cài đặt, một ví dụ và những gì vẫn ở trong Cài đặt.
 
 ## Các tài khoản mà một dự án dùng {#the-accounts-a-project-uses}
 

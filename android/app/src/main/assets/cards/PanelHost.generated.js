@@ -97380,6 +97380,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The settings keep their last applied version.`;
   }
+  function projectFilesLearnMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اعرف المزيد`;
+      case "de":
+        return `Mehr erfahren`;
+      case "es":
+        return `Más información`;
+      case "fr":
+        return `En savoir plus`;
+      case "ja":
+        return `詳しく見る`;
+      case "ko":
+        return `자세히 알아보기`;
+      case "pt-BR":
+        return `Saiba mais`;
+      case "ru":
+        return `Подробнее`;
+      case "vi":
+        return `Tìm hiểu thêm`;
+      case "zh-Hans":
+        return `了解更多`;
+      case "zh-Hant":
+        return `瞭解更多`;
+      case "en-XA":
+        return `[Ļéáŕñ ɱöŕé ~~~~]`;
+      case "ar-XB":
+        return `‮Learn more‬`;
+    }
+    return `Learn more`;
+  }
   function projectFilesMergeAdd(input2) {
     const rule = input2.rule;
     switch (currentLanguage()) {
@@ -225469,6 +225500,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesFaultsTitle,
     projectFilesHeldRule,
     projectFilesHeldSettings,
+    projectFilesLearnMore,
     projectFilesMergeAdd,
     projectFilesMergeBoth,
     projectFilesMergeChecksOff,
@@ -231875,6 +231907,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesFaultsTitle": ["commit"],
     "projectFilesHeldRule": ["rule"],
     "projectFilesHeldSettings": [],
+    "projectFilesLearnMore": [],
     "projectFilesMergeAdd": ["rule"],
     "projectFilesMergeBoth": ["rule"],
     "projectFilesMergeChecksOff": [],

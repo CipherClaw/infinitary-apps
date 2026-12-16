@@ -4018,6 +4018,7 @@ object PhoneMessages {
     fun `projectFilesFaultsTitle`(`commit`: String): String = PhoneWords.format("projectFilesFaultsTitle", listOf(`commit`))
     fun `projectFilesHeldRule`(`rule`: String): String = PhoneWords.format("projectFilesHeldRule", listOf(`rule`))
     fun `projectFilesHeldSettings`(): String = PhoneWords.format("projectFilesHeldSettings", listOf())
+    fun `projectFilesLearnMore`(): String = PhoneWords.format("projectFilesLearnMore", listOf())
     fun `projectFilesMergeAdd`(`rule`: String): String = PhoneWords.format("projectFilesMergeAdd", listOf(`rule`))
     fun `projectFilesMergeBoth`(`rule`: String): String = PhoneWords.format("projectFilesMergeBoth", listOf(`rule`))
     fun `projectFilesMergeChecksOff`(): String = PhoneWords.format("projectFilesMergeChecksOff", listOf())

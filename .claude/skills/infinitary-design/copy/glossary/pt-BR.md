@@ -161,6 +161,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baixa | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private sites; signed-in sites | sites privados; sites com login | Settings → Secrets and the browser page use the same words. |
 | project | projeto | |
+| project files (a repository's .infinitary folder) | arquivos do projeto | The docs site page and glossary entry; the folder name stays `.infinitary`. |
 | prompt (an automation's) | pedido | What the first mate is told on a schedule, as in "Pedido da tarefa". |
 | provider | provedor | |
 | pull request | solicitação de pull | GitHub's own Portuguese docs say "solicitação de pull"; feminine. |

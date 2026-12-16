@@ -4314,6 +4314,7 @@
     <string name="projectFilesFaultsTitle">專案檔案在提交 %1$s 中有問題</string>
     <string name="projectFilesHeldRule">規則「%1$s」保留上次套用的版本。</string>
     <string name="projectFilesHeldSettings">設定保留上次套用的版本。</string>
+    <string name="projectFilesLearnMore">瞭解更多</string>
     <string name="projectFilesMergeAdd">合併會新增規則「%1$s」，並維持關閉。</string>
     <string name="projectFilesMergeBoth">合併會變更規則「%1$s」的提示詞及其名稱或時間。</string>
     <string name="projectFilesMergeChecksOff">合併後，此存放庫不再要求 pull request 檢查。</string>

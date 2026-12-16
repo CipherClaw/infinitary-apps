@@ -3864,6 +3864,7 @@
 "projectFilesFaultsTitle" = "Problèmes dans les fichiers du projet au commit %1$@";
 "projectFilesHeldRule" = "La règle %1$@ garde sa dernière version appliquée.";
 "projectFilesHeldSettings" = "Les réglages gardent leur dernière version appliquée.";
+"projectFilesLearnMore" = "En savoir plus";
 "projectFilesMergeAdd" = "La fusion ajoute la règle %1$@, désactivée.";
 "projectFilesMergeBoth" = "La fusion modifie la consigne de la règle %1$@ ainsi que son nom ou ses horaires.";
 "projectFilesMergeChecksOff" = "La fusion cesse d’exiger les vérifications des demandes de tirage pour ce dépôt.";

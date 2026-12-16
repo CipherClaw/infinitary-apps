@@ -4463,6 +4463,7 @@
     <string name="projectFilesFaultsTitle">Faults in the project\'s files at %1$s</string>
     <string name="projectFilesHeldRule">The %1$s rule keeps its last applied version.</string>
     <string name="projectFilesHeldSettings">The settings keep their last applied version.</string>
+    <string name="projectFilesLearnMore">Learn more</string>
     <string name="projectFilesMergeAdd">Merging adds the %1$s rule, turned off.</string>
     <string name="projectFilesMergeBoth">Merging changes the %1$s rule\'s prompt and its name or times.</string>
     <string name="projectFilesMergeChecksOff">Merging stops requiring pull request checks for this repository.</string>

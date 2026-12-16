@@ -4612,6 +4612,7 @@
     <string name="projectFilesFaultsTitle">Problèmes dans les fichiers du projet au commit %1$s</string>
     <string name="projectFilesHeldRule">La règle %1$s garde sa dernière version appliquée.</string>
     <string name="projectFilesHeldSettings">Les réglages gardent leur dernière version appliquée.</string>
+    <string name="projectFilesLearnMore">En savoir plus</string>
     <string name="projectFilesMergeAdd">La fusion ajoute la règle %1$s, désactivée.</string>
     <string name="projectFilesMergeBoth">La fusion modifie la consigne de la règle %1$s ainsi que son nom ou ses horaires.</string>
     <string name="projectFilesMergeChecksOff">La fusion cesse d’exiger les vérifications des demandes de tirage pour ce dépôt.</string>

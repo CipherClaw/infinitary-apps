@@ -2913,6 +2913,7 @@
   {"said":{"m":"projectFilesFaultsTitle","a":{"commit":"‹commit›"}},"words":"Faults in the project's files at ‹commit›"},
   {"said":{"m":"projectFilesHeldRule","a":{"rule":"‹rule›"}},"words":"The ‹rule› rule keeps its last applied version."},
   {"said":{"m":"projectFilesHeldSettings"},"words":"The settings keep their last applied version."},
+  {"said":{"m":"projectFilesLearnMore"},"words":"Learn more"},
   {"said":{"m":"projectFilesMergeAdd","a":{"rule":"‹rule›"}},"words":"Merging adds the ‹rule› rule, turned off."},
   {"said":{"m":"projectFilesMergeBoth","a":{"rule":"‹rule›"}},"words":"Merging changes the ‹rule› rule's prompt and its name or times."},
   {"said":{"m":"projectFilesMergeChecksOff"},"words":"Merging stops requiring pull request checks for this repository."},

@@ -4314,6 +4314,7 @@
     <string name="projectFilesFaultsTitle">コミット %1$s のプロジェクトファイルの問題</string>
     <string name="projectFilesHeldRule">ルール「%1$s」は最後に適用したバージョンのままです。</string>
     <string name="projectFilesHeldSettings">設定は最後に適用したバージョンのままです。</string>
+    <string name="projectFilesLearnMore">詳しく見る</string>
     <string name="projectFilesMergeAdd">マージするとルール「%1$s」がオフの状態で追加されます。</string>
     <string name="projectFilesMergeBoth">マージするとルール「%1$s」のプロンプトと、名前または時刻が変わります。</string>
     <string name="projectFilesMergeChecksOff">マージすると、このリポジトリでプルリクエストのチェックを必須にしなくなります。</string>
