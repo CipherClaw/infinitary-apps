@@ -17,7 +17,6 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
-import type { CrewSupervisor } from "./crewSupervisor";
 import { renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -31,7 +30,7 @@ const NO_REF = "The starting ref could not be bundled.";
 function world() {
   const harness = setup(fakeCrewmate());
   const { inbox, workspace, tasks } = harness;
-  const wired = (supervisor: CrewSupervisor) => {
+  const wired = (supervisor: typeof harness.supervisor) => {
     supervisor.setFirstmateHooks({
       notifyOp: (wake, origin, ref) =>
         inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref) ?? undefined,
