@@ -794,7 +794,7 @@ The host's stored width and the author's width hints do not change.
 
 A maximized card in a wide window keeps the author's measure and scales nothing (`docs/renderer.md`, "Maximized cards").
 Prose, questions, panels and folded sections read in a centered 66-character column.
-Drawings placed directly in the body, or in a plain section or article directly in it, keep their own width, centered, and tables, code and pictures there take more room, centered, up to 2,400 px; inside a folded section, a panel, a grid, a row, a list item, a table cell or any section with a class or style of its own, each keeps to its box.
+Drawings placed directly in the body, or in a plain section or article directly in it, keep their own width, centered, and tables, code and pictures there take more room, centered, up to 2,400 px, a table wider than that room scrolling sideways in its box; inside a folded section, a panel, a grid, a row, a list item, a table cell or any section with a class or style of its own, each keeps to its box.
 A body that holds its own `<style>`, a `<canvas>` or a script outside every figure is a preview: maximized, the whole body is centered at the Full card's 1,040 px, with the layout its author wrote.
 The body's document carries `data-inf-maximized`, `reading` or `preview`, while its card is maximized, which a preview's own style sheet may read.
 
@@ -823,6 +823,8 @@ Available hooks:
 - CSS variables: the full token set (`--fg-1`, `--fg-2`, `--fg-3`, `--accent`, `--line-1`, `--bg-1`, `--surface-input`, `--font-ui`, `--font-mono`, `--radius-m`, ...).
   Both themes work; the frame follows the app theme via `data-theme`.
 - Elements: semantic text, tables, code, buttons, and form controls.
+  The card frame never scrolls sideways: a code line wraps, and a table wider than the card scrolls sideways inside its own box, which a trackpad, its scroll bar, the arrow keys once Tab reaches it, or a drag on a phone moves (`CARD_TABLE_STYLE`, `src/renderer/src/cards/prototypeSrcdoc.ts`).
+  A table directly in the body, or up to five boxes deep in it through folded sections, lists, panels, sections, figures and other boxes with no class but `inf-panel`, `inf-muted` or `inf-mono` and no style of their own, scrolls so; one in a table cell or any other box (a flex row or a grid may size it by its content), one with a style of its own, and one in a preview keep a table's own layout and are cut off at the card's edge when wider.
   A `<blockquote>` draws a hairline at its start, as the task record draws the captain's words; the class `inf-lit` lights one quote with the accent, and a `<span class="inf-quote-k">` inside it is its micro label.
 - Classes: `inf-mono`, `inf-muted`, `inf-row`, `inf-grid`, and `inf-panel`.
 - Inline `style` attributes and a body's own `<style>` sheet both apply; the body's rules come after the design system's, so they win.
