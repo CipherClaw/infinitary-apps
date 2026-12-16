@@ -86,7 +86,6 @@ class LanguagesJourney : TalkJourney() {
         picture("language-$tag-move-card")
         if (tag == "ja") {
             val notNow = actions.keys().asSequence().first { it.startsWith("not-now") }
-            // The card's WebView body draws after the buttons and can push Not now off screen.
             reveal(By.res("card-action-$notNow"), "the move card's Not now button")
             waitUntilEnabled(By.res("card-action-$notNow"), "Not now")
             tap(By.res("card-action-$notNow"))
