@@ -104,8 +104,8 @@ function* orders(length: number): Generator<Event[]> {
 }
 
 const cases = function* () {
+  // Every shorter order is the start of one of these.
   for (const hello of HELLO)
-    // Every shorter order is the start of one of these.
     for (const lockedAfter of LOCKOUTS)
       for (const empty of [true, false])
         for (const order of orders(LONGEST))
