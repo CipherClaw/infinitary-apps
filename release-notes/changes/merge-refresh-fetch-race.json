@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "merge-refresh-fetch-race",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge no longer stops when a crewmate reads the same branch at the same moment",
+      "body": "Before merging, Infinitary reads the newest version of the branch the change goes onto. If a crewmate read that branch in its own working copy at the same moment, the merge could stop with \"Could not refresh main, the branch this change goes onto, from origin\", and only a second click merged. The merge now goes on when the other read already brought the branch to the newest version.",
+      "noPicture": "Nothing on screen changes: the merge goes on instead of showing the refusal.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
