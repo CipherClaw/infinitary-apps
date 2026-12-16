@@ -41,6 +41,7 @@ import type { SecretAskInput } from "../secrets/asks";
 import type { SecretBringRequest } from "../secrets/bring";
 import {
   checkWords,
+  receiptWords,
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
   SECRETS_CHECK_WORDS,
@@ -48,6 +49,7 @@ import {
   SECRETS_STATUS_WORDS,
 } from "../secrets/commandWords";
 import {
+  type InjectAnswer,
   type Injection,
   SECRETS_COMMAND,
   type SecretsCatalog,
@@ -363,6 +365,12 @@ function stoppedOutcome(command: { tool: string; argv: string[] }): Outcome {
 }
 
 /** One error line the launcher prints as it is, and its exit code. */
+/** A use's receipt, and where its files go or went beside it. */
+function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
+  const help = receiptWords(receipt);
+  return { receipt, ...(help ? { help } : {}) };
+}
+
 function failed(message: string, code: string, exitCode = 1): Outcome {
   return { exitCode, stdout: `error: ${message}\ncode: ${code}\n` };
 }
@@ -1247,7 +1255,7 @@ export class AxiChannel {
             ...(message.input as Injection),
             ...(cwd ? { cwd } : {}),
           });
-          if (receipt.state !== "unavailable") return { receipt };
+          if (receipt.state !== "unavailable") return receiptAnswer(receipt);
           // A request that failed a check raised no card; the pre-check names
           // which, unless no allow could be carried out where Secrets is kept.
           return {
@@ -1276,7 +1284,7 @@ export class AxiChannel {
           const bring = await secrets.bringStatus?.(id);
           if (bring) return { bring };
           const receipt = await secrets.status(id);
-          if (receipt) return { receipt };
+          if (receipt) return receiptAnswer(receipt);
           // An ask answers by the id it was asked with: waiting, or how it ended, never a value.
           const ask = await secrets.askStatus?.(id);
           if (ask)

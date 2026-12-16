@@ -631,11 +631,22 @@ A script's interpreter is started directly with the script's copy, so neither it
 A `#!` line needs an absolute interpreter and at most one argument; `#!/usr/bin/env NAME` resolves NAME on the search path when the use is prepared, and any other form is refused.
 The working directory is bound by its real path.
 The recipient's environment is a short list of base variables from the host environment plus the approved values; a mapping onto a base variable is refused.
-Its output stays private and is removed with its folder when the use ends; removal is not secure erasure.
+Its output stays private and is removed with its folder when the use ends; removal is not secure erasure ("Files a run saves").
 Opening private output files and rechecking the bound recipient finish before the owner's final synchronous authorization check, with no await between that check and process spawn.
 The operation key a rule names is the digest of these facts, except inside a task's working copy ("A decision that follows the project").
 Sibling files a script reads while it runs and programs the recipient starts are not bound, a recipient's own children may outlive it, and a program that cannot run from a copy cannot be served this way.
 A run under a task's allowance is the exception, here or on a computer that runs work: its script and file arguments run where they are, as they are when it starts, so a script finds the files beside it ("Allow for this task").
+
+### Files a run saves
+
+A script that finds its output folder from its own place, or from a file argument's, saves into the use's private folder, which is removed when the use ends; keeping those files could carry a secret out of it.
+A file it saves anywhere else, such as in an absolute folder named as an argument, stays; a folder argument is passed as it is, while an argument naming an existing file becomes a private copy.
+The crew's `check`, and `inject` while the run waits or runs, say so and how to keep files whenever the script or a file argument runs from a private copy (`runsFromPrivateCopy`, `privateCopy: true` in the answer), and not for a run its task's allowance covers, whose script runs where it is.
+As the program ends, the recipient counts what it left in the private folder: every file but its own output files and the unchanged copies it was given, a link counting as one file (`filesLeft` in `recipient.ts`).
+The receipt carries that number as `filesRemoved`, in `status`, in the journal's line for the end and in the crewmate's message when the use ends, never a name or content; a run that left none, or whose folder could not be read or removed, carries no number.
+A program the recipient started that outlives it may save more after the count, and those files go uncounted.
+Settings and Use history do not show the number.
+On a computer that runs work, the count is made there and crosses with `ended`, and the home's check answer says `inPlace: true` for a run the task's allowance covers, each only to a side that lists `secret-run-files`.
 
 On Windows the same rules hold, with four differences.
 A program (`.exe` or `.com`) runs where it is, because it needs the libraries beside it: it is bound by digest and hashed again right before it starts, and the card says so ("runs where it is and is checked again right before it starts") wherever it is read, by its path's drive letter, rather than claiming nothing the person runs can change it.

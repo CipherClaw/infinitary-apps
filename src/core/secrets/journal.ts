@@ -75,9 +75,16 @@ export type JournalEntry =
   | { kind: "approved"; request: string; method: ApprovalMethod; device?: string }
   /** Written and synced before the recipient starts; the effect may follow. */
   | { kind: "consumed"; request: string }
-  | { kind: "completed"; request: string; exitCode?: number }
+  /** `filesRemoved`: how many files the run left in its private folder (docs/secrets.md, "Files a run saves"). */
+  | { kind: "completed"; request: string; exitCode?: number; filesRemoved?: number }
   /** `reconciled` marks a state the owner settled at its next open, not one it watched happen. */
-  | { kind: "ended"; request: string; state: EndState; reconciled?: true }
+  | {
+      kind: "ended";
+      request: string;
+      state: EndState;
+      reconciled?: true;
+      filesRemoved?: number;
+    }
   /** An app sign-in's uses on one day, counted on one line by a fold (docs/secrets.md, "History"). */
   | CountedEntry;
 
@@ -374,8 +381,13 @@ export class UseJournal {
   /** Settled receipts and the intents that named them, so a restart never runs an intent again. */
   restored(): { intent: string; inputDigest: string; receipt: UseReceipt }[] {
     const digests = new Map<string, string>();
-    for (const { entry } of this.lines)
+    // Read from the lines, not a history item: recovery archives and Settings take an item's closed shape.
+    const removed = new Map<string, number>();
+    for (const { entry } of this.lines) {
       if (entry.kind === "requested") digests.set(entry.request, entry.inputDigest);
+      if ((entry.kind === "completed" || entry.kind === "ended") && entry.filesRemoved)
+        removed.set(entry.request, entry.filesRemoved);
+    }
     return this.liveHistory().map((item) => ({
       intent: item.intent,
       inputDigest: digests.get(item.request) ?? "",
@@ -383,6 +395,7 @@ export class UseJournal {
         request: item.request,
         state: item.state,
         ...(item.exitCode !== undefined ? { exitCode: item.exitCode } : {}),
+        ...(removed.has(item.request) ? { filesRemoved: removed.get(item.request) } : {}),
       },
     }));
   }
