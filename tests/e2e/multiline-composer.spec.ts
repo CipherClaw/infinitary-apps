@@ -117,7 +117,7 @@ test("a long paste sends as a removable file with exact full text and recalls it
   await input.press("ArrowUp");
   await expect(chip).toHaveCount(1);
   await expect(input).toHaveValue("multiline paste: summarize this transcript");
-  await chip.getByRole("button").click();
+  await chip.getByRole("button", { name: "Remove file, 2 lines", exact: true }).click();
   await expect(chip).toHaveCount(0);
   await input.fill("");
 

@@ -50811,6 +50811,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Replaces your last message`;
   }
+  function composerTextNotSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نص لم يُرسل بعد`;
+      case "de":
+        return `Noch nicht gesendeter Text`;
+      case "es":
+        return `Texto aún sin enviar`;
+      case "fr":
+        return `Texte pas encore envoyé`;
+      case "ja":
+        return `まだ送信していないテキスト`;
+      case "ko":
+        return `아직 보내지 않은 텍스트`;
+      case "pt-BR":
+        return `Texto ainda não enviado`;
+      case "ru":
+        return `Ещё не отправленный текст`;
+      case "vi":
+        return `Văn bản chưa gửi`;
+      case "zh-Hans":
+        return `尚未发送的文本`;
+      case "zh-Hant":
+        return `尚未傳送的文字`;
+      case "en-XA":
+        return `[Ţéẋţ ñöţ šéñţ ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Text not sent yet‬`;
+    }
+    return `Text not sent yet`;
+  }
   function composerTextTooBig(input2) {
     const max = input2.max;
     switch (currentLanguage()) {
@@ -223617,6 +223648,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerPicturesBudget,
     composerPicturesNotSent,
     composerReplacesLast,
+    composerTextNotSent,
     composerTextTooBig,
     composerTooLargeForHome,
     composerTooLongShorten,
@@ -230009,6 +230041,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerPicturesBudget": ["max"],
     "composerPicturesNotSent": [],
     "composerReplacesLast": [],
+    "composerTextNotSent": [],
     "composerTextTooBig": ["max"],
     "composerTooLargeForHome": [],
     "composerTooLongShorten": [],

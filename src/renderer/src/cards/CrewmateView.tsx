@@ -442,6 +442,8 @@ const Composer = memo(function Composer({
               <PastedTextChip
                 key={paste.id}
                 paste={paste}
+                field={field}
+                sending={sending}
                 // A file leaving with the line stays until it has left.
                 onRemove={() => {
                   if (!sending) useShellStore.getState().removeReplyPaste(pageNotes, paste.id);
