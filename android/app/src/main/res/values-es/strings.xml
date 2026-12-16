@@ -6658,8 +6658,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s no respondió a tiempo la llamada de prueba · no cambió nada</string>
     <string name="settingsLiveVoiceChecking">Haciendo una breve llamada de prueba con %1$s</string>
     <string name="settingsLiveVoiceChoice">Elige otro modelo o desactiva las llamadas cuando quieras. No se envía nada hasta que inicies una llamada, salvo una breve llamada de prueba ahora.</string>
+    <string name="settingsLiveVoiceCostBedrock">Amazon cobra cada llamada a tu cuenta de AWS mientras dure.</string>
     <string name="settingsLiveVoiceCostGemini">Google cobra cada llamada a la cuenta de tu clave de Gemini mientras dure.</string>
     <string name="settingsLiveVoiceCostGrok">Cada llamada usa la asignación de tu suscripción de Grok mientras dure.</string>
+    <string name="settingsLiveVoiceCostOpenai">OpenAI cobra cada llamada a la cuenta de tu clave mientras dure.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">Cada llamada usa tu saldo de OpenRouter mientras dure.</string>
     <string name="settingsLiveVoiceHeading">Voz en vivo</string>
     <string name="settingsLiveVoiceKeyLabel">Clave de Gemini para voz en vivo</string>
     <string name="settingsLiveVoiceKeyNotKept">Secretos no pudo guardar la clave ahora. Abre Configuración → Secretos y vuelve a agregar la clave.</string>
@@ -6671,11 +6674,12 @@
     <string name="settingsLiveVoiceKeysFrom">Las claves se obtienen en %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">Modelos de voz en vivo</string>
-    <string name="settingsLiveVoiceNoModels">Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok o agrega una clave de Gemini</string>
+    <string name="settingsLiveVoiceNoModels">Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok, agrega una clave de Gemini o conecta OpenAI, Amazon Bedrock u OpenRouter</string>
     <string name="settingsLiveVoiceOff">Llamadas desactivadas · elige un modelo de voz en vivo</string>
     <string name="settingsLiveVoiceRemoveKey">Quitar la clave de Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Reemplazar la clave de Gemini</string>
     <string name="settingsLiveVoiceShared">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a %1$s de %2$s. El audio nunca se guarda en esta computadora.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$s de xAI. El audio nunca se guarda en esta computadora.</string>
     <string name="settingsLiveVoiceSubtitle">La voz con la que habla tu primer oficial en una llamada</string>
     <string name="settingsLiveVoiceTalkThrough">Hablar mediante %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Desactivar las llamadas</string>

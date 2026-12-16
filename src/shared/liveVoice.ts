@@ -9,8 +9,13 @@ import { GROK_PROVIDER_ID } from "./providers";
  * model. A pick is kept only after its approval screen and one test call.
  */
 
-/** Where a live voice model comes from: a Grok subscription sign-in, or a Gemini key kept in Secrets. */
-export const LIVE_VOICE_SOURCES = ["xai", "gemini"] as const;
+/**
+ * Where a live voice model comes from: a Grok subscription sign-in, a Gemini
+ * key kept in Secrets, an Amazon Bedrock account's AWS profile, a connection
+ * to OpenAI with a key, or an OpenRouter account. An older app knows only the
+ * first two (`src/shared/contract-changes/live-voice-sources.md`).
+ */
+export const LIVE_VOICE_SOURCES = ["xai", "gemini", "bedrock", "openai", "openrouter"] as const;
 export const liveVoiceSourceSchema = z.enum(LIVE_VOICE_SOURCES);
 export type LiveVoiceSource = z.infer<typeof liveVoiceSourceSchema>;
 
@@ -24,6 +29,24 @@ export const LIVE_VOICE_GROK_PROVIDER = GROK_PROVIDER_ID;
 export const GROK_VOICE_MODEL = "grok-voice-latest";
 // i18n-exempt: a product's own name
 export const GROK_VOICE_NAME = "Grok Voice";
+
+/**
+ * The voices of the other providers, which their model lists leave out or
+ * the app does not read: each is listed for the accounts that reach it, and
+ * its test call says whether that account may use it.
+ */
+// i18n-exempt: products' own names
+export const NOVA_VOICE_MODELS = [
+  { model: "amazon.nova-2-5-sonic", name: "Nova 2.5 Sonic" },
+  { model: "amazon.nova-2-sonic-v1:0", name: "Nova 2 Sonic" },
+] as const;
+export const GPT_LIVE_MODEL = "gpt-live-1.1";
+// i18n-exempt: products' own names
+export const OPENAI_VOICE_MODELS = [
+  { model: GPT_LIVE_MODEL, name: "GPT-Live 1.1" },
+  { model: "gpt-realtime-2.1", name: "GPT-Realtime-2.1" },
+] as const;
+export const OPENROUTER_GROK_VOICE_MODEL = "x-ai/grok-voice";
 
 /** The approval screen's version: a newer screen asks again before a call uses that source. */
 export const LIVE_VOICE_APPROVAL_VERSION = 1;
@@ -41,6 +64,9 @@ export const liveVoiceSettingsSchema = z.strictObject({
   approvals: z.strictObject({
     xai: z.number().int().positive().optional(),
     gemini: z.number().int().positive().optional(),
+    bedrock: z.number().int().positive().optional(),
+    openai: z.number().int().positive().optional(),
+    openrouter: z.number().int().positive().optional(),
   }),
 });
 export type LiveVoiceSettings = z.infer<typeof liveVoiceSettingsSchema>;
@@ -104,11 +130,27 @@ export function liveVoiceApproved(settings: LiveVoiceSettings, source: LiveVoice
   return (settings.approvals[source] ?? 0) >= LIVE_VOICE_APPROVAL_VERSION;
 }
 
+// i18n-exempt: providers' own names
+const SOURCE_NAMES: Record<LiveVoiceSource, string> = {
+  xai: "Grok",
+  gemini: "Google",
+  bedrock: "Amazon Bedrock",
+  openai: "OpenAI",
+  openrouter: "OpenRouter",
+};
+
 /** The provider's name a source shows. */
 export function liveVoiceSourceName(source: LiveVoiceSource): string {
-  // i18n-exempt: providers' own names
-  return source === "xai" ? "Grok" : "Google";
+  return SOURCE_NAMES[source];
 }
+
+const COSTS: Record<LiveVoiceSource, () => string> = {
+  xai: m.settingsLiveVoiceCostGrok,
+  gemini: m.settingsLiveVoiceCostGemini,
+  bedrock: m.settingsLiveVoiceCostBedrock,
+  openai: m.settingsLiveVoiceCostOpenai,
+  openrouter: m.settingsLiveVoiceCostOpenrouter,
+};
 
 /** The approval screen's three rows, Shared, Your choice and Cost, for a model. */
 export function liveVoiceConsent(
@@ -116,9 +158,11 @@ export function liveVoiceConsent(
 ): [string, string, string] {
   const words = { model: model.name, provider: liveVoiceSourceName(model.source) };
   return [
-    m.settingsLiveVoiceShared(words),
+    model.source === "openrouter"
+      ? m.settingsLiveVoiceSharedOpenrouter({ model: model.name })
+      : m.settingsLiveVoiceShared(words),
     m.settingsLiveVoiceChoice(),
-    model.source === "xai" ? m.settingsLiveVoiceCostGrok() : m.settingsLiveVoiceCostGemini(),
+    COSTS[model.source](),
   ];
 }
 

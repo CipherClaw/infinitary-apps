@@ -5575,8 +5575,11 @@
 "settingsLiveVoiceCheckTimeout" = "لم يردّ %1$@ على المكالمة التجريبية في الوقت المحدد · لم يتغير شيء";
 "settingsLiveVoiceChecking" = "تُجرى مكالمة تجريبية قصيرة مع %1$@";
 "settingsLiveVoiceChoice" = "اختر نموذجًا آخر أو أوقف المكالمات في أي وقت. لا يُرسل شيء حتى تبدأ مكالمة، باستثناء مكالمة تجريبية قصيرة واحدة الآن.";
+"settingsLiveVoiceCostBedrock" = "تحاسب Amazon حسابك في AWS على كل مكالمة طوال مدة استمرارها.";
 "settingsLiveVoiceCostGemini" = "تحاسب Google حساب مفتاح Gemini على كل مكالمة طوال مدة استمرارها.";
 "settingsLiveVoiceCostGrok" = "تستهلك كل مكالمة رصيد اشتراكك في Grok طوال مدة استمرارها.";
+"settingsLiveVoiceCostOpenai" = "تحاسب OpenAI حساب مفتاحك على كل مكالمة طوال مدة استمرارها.";
+"settingsLiveVoiceCostOpenrouter" = "تستهلك كل مكالمة رصيدك في OpenRouter طوال مدة استمرارها.";
 "settingsLiveVoiceHeading" = "الصوت المباشر";
 "settingsLiveVoiceKeyLabel" = "مفتاح Gemini للصوت المباشر";
 "settingsLiveVoiceKeyNotKept" = "تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.";
@@ -5588,11 +5591,12 @@
 "settingsLiveVoiceKeysFrom" = "تأتي المفاتيح من %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
 "settingsLiveVoiceModels" = "نماذج الصوت المباشر";
-"settingsLiveVoiceNoModels" = "لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini";
+"settingsLiveVoiceNoModels" = "لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter";
 "settingsLiveVoiceOff" = "المكالمات متوقفة · اختر نموذج صوت مباشر";
 "settingsLiveVoiceRemoveKey" = "إزالة مفتاح Gemini";
 "settingsLiveVoiceReplaceKey" = "استبدال مفتاح Gemini";
 "settingsLiveVoiceShared" = "أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى %1$@ من %2$@. لا يُحفظ الصوت أبدًا على هذا الحاسوب.";
+"settingsLiveVoiceSharedOpenrouter" = "أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى OpenRouter، الذي يمررها إلى %1$@ من xAI. لا يُحفظ الصوت أبدًا على هذا الحاسوب.";
 "settingsLiveVoiceSubtitle" = "الصوت الذي يتحدث به نائب القبطان في المكالمة";
 "settingsLiveVoiceTalkThrough" = "التحدث عبر %1$@";
 "settingsLiveVoiceTurnOff" = "إيقاف المكالمات";

@@ -5575,8 +5575,11 @@
 "settingsLiveVoiceCheckTimeout" = "Модель %1$@ не ответила на тестовый звонок вовремя · ничего не изменилось";
 "settingsLiveVoiceChecking" = "Идёт короткий тестовый звонок с моделью %1$@";
 "settingsLiveVoiceChoice" = "Выберите другую модель или выключите звонки в любой момент. До начала звонка ничего не отправляется, кроме одного короткого тестового звонка сейчас.";
+"settingsLiveVoiceCostBedrock" = "Amazon выставляет счёт за каждый звонок вашему аккаунту AWS, пока звонок идёт.";
 "settingsLiveVoiceCostGemini" = "Google выставляет счёт за каждый звонок аккаунту вашего ключа Gemini, пока звонок идёт.";
 "settingsLiveVoiceCostGrok" = "Каждый звонок расходует лимит вашей подписки Grok, пока он идёт.";
+"settingsLiveVoiceCostOpenai" = "OpenAI выставляет счёт за каждый звонок аккаунту вашего ключа, пока звонок идёт.";
+"settingsLiveVoiceCostOpenrouter" = "Каждый звонок расходует ваш баланс OpenRouter, пока он идёт.";
 "settingsLiveVoiceHeading" = "Живой голос";
 "settingsLiveVoiceKeyLabel" = "Ключ Gemini для живого голоса";
 "settingsLiveVoiceKeyNotKept" = "Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.";
@@ -5588,11 +5591,12 @@
 "settingsLiveVoiceKeysFrom" = "Ключи можно получить на %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
 "settingsLiveVoiceModels" = "Модели живого голоса";
-"settingsLiveVoiceNoModels" = "Модели живого голоса пока нет · войдите в подписку Grok или добавьте ключ Gemini";
+"settingsLiveVoiceNoModels" = "Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter";
 "settingsLiveVoiceOff" = "Звонки выключены · выберите модель живого голоса";
 "settingsLiveVoiceRemoveKey" = "Удалить ключ Gemini";
 "settingsLiveVoiceReplaceKey" = "Заменить ключ Gemini";
 "settingsLiveVoiceShared" = "Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в модель %1$@ провайдера %2$@. Звук никогда не хранится на этом компьютере.";
+"settingsLiveVoiceSharedOpenrouter" = "Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в OpenRouter, который передаёт их модели %1$@ от xAI. Звук никогда не хранится на этом компьютере.";
 "settingsLiveVoiceSubtitle" = "Голос, которым ваш старпом говорит во время звонка";
 "settingsLiveVoiceTalkThrough" = "Говорить через модель %1$@";
 "settingsLiveVoiceTurnOff" = "Выключить звонки";

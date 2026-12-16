@@ -1,0 +1,104 @@
+/**
+ * Speech for the live voice replay: macOS speaks each request once into a
+ * file, and an open microphone sends it in real time with silence around it,
+ * as a window does.
+ */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const IN_RATE = 16_000;
+/** The voice's speech, in bytes a millisecond: 24 kHz, 16-bit mono. */
+const OUT_BYTES_MS = 48;
+const FRAME_MS = 100;
+const FRAME_BYTES = (IN_RATE * 2 * FRAME_MS) / 1_000;
+const QUIET_LEVEL = 300;
+
+/** The words as 16 kHz 16-bit mono, with no silence at either end. */
+export function speech(text: string, folder: string): Buffer {
+  mkdirSync(folder, { recursive: true });
+  const name = createHash("sha256").update(text).digest("hex").slice(0, 16);
+  const file = join(folder, `${name}.wav`);
+  if (!existsSync(file))
+    execFileSync("say", [
+      "-v",
+      "Samantha",
+      "-r",
+      "185",
+      "--file-format=WAVE",
+      `--data-format=LEI16@${IN_RATE}`,
+      "-o",
+      file,
+      text,
+    ]);
+  const wav = readFileSync(file);
+  const data = wav.indexOf("data", 12, "latin1");
+  const pcm = wav.subarray(data + 8, data + 8 + wav.readUInt32LE(data + 4));
+  let start = 0;
+  let end = Math.floor(pcm.length / 2) - 1;
+  while (start < end && Math.abs(pcm.readInt16LE(start * 2)) < QUIET_LEVEL) start++;
+  while (end > start && Math.abs(pcm.readInt16LE(end * 2)) < QUIET_LEVEL) end--;
+  return pcm.subarray(start * 2, (end + 1) * 2);
+}
+
+/** An open microphone: one piece every 100 ms, speech while some is queued and silence otherwise. */
+export class Microphone {
+  private readonly queue: { pcm: Buffer; done: (endedAt: number) => void }[] = [];
+  private readonly timer: NodeJS.Timeout;
+  private readonly startedAt = Date.now();
+  private readonly send: (pcm: Buffer) => void;
+  private sent = 0;
+
+  constructor(send: (pcm: Buffer) => void) {
+    this.send = send;
+    this.timer = setInterval(() => this.tick(), FRAME_MS / 5);
+  }
+
+  /** Speaks the words; answers when the last of them was sent. */
+  say(pcm: Buffer): Promise<number> {
+    return new Promise((done) => this.queue.push({ pcm, done }));
+  }
+
+  stop(): void {
+    clearInterval(this.timer);
+  }
+
+  private tick(): void {
+    while (this.sent < Math.floor((Date.now() - this.startedAt) / FRAME_MS)) {
+      this.sent++;
+      const frame = Buffer.alloc(FRAME_BYTES);
+      const now = this.queue[0];
+      if (now) {
+        now.pcm.copy(frame, 0, 0, FRAME_BYTES);
+        now.pcm = now.pcm.subarray(FRAME_BYTES);
+        if (now.pcm.length === 0) {
+          this.queue.shift();
+          now.done(Date.now());
+        }
+      }
+      this.send(frame);
+    }
+  }
+}
+
+/** What a listener hears of the voice: pieces play back to back, and a cut stops what is left. */
+export class Speaker {
+  private until = 0;
+
+  /** Answers when this piece starts playing. */
+  add(pcm: Buffer): number {
+    const from = Math.max(this.until, Date.now());
+    this.until = from + pcm.length / OUT_BYTES_MS;
+    return from;
+  }
+
+  cut(): void {
+    this.until = Math.min(this.until, Date.now());
+  }
+
+  get playingUntil(): number {
+    return this.until;
+  }
+}

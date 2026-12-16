@@ -2,26 +2,33 @@ import type { AddressInfo } from "node:net";
 import { type WebSocket, WebSocketServer } from "ws";
 
 /**
- * A stand-in for Grok Voice's realtime address (docs/live-voice.md,
- * "Stand-ins"), for tests and journeys: it accepts the session, answers typed
- * words by speaking and calling the work tool with them, and speaks each work
- * result it is asked to reply to. It plays no model: every answer is fixed,
- * so it proves the app's side of the protocol, never a real voice's
- * instruction-following.
+ * A stand-in for the providers' realtime addresses (docs/live-voice.md,
+ * "Stand-ins"), for tests and journeys: xAI's, OpenAI's realtime and Live
+ * ones, and OpenRouter's. It accepts the session, answers typed words by
+ * speaking and asking for work with them, and speaks each work result. It
+ * plays no model: every answer is fixed, so it proves the app's side of the
+ * protocol, never a real voice's instruction-following.
  */
 
 /** The stand-in's fixed speech: a short tone, as 24 kHz 16-bit PCM. */
 const SPEECH = Buffer.alloc(4_800, 1).toString("base64");
 
+/** How the app tells a Live session, which hears speech alone, what was typed. */
+const TYPED = /^The captain typed /;
+
 export type StandInMessage = Record<string, unknown> & { type: string };
 
-export class GrokVoiceStandIn {
+export class VoiceStandIn {
   readonly received: StandInMessage[] = [];
   readonly headers: Record<string, string | string[] | undefined>[] = [];
   readonly urls: string[] = [];
   private server: WebSocketServer | undefined;
+  private port = 0;
   private socket: WebSocket | undefined;
   private calls = 0;
+  /** Whether the newest session speaks OpenAI's Live protocol, and how far its timeline is. */
+  private live = false;
+  private at = 0;
   /** Sessions the app closed or lost. */
   closes = 0;
   /** Refuse the next session with this HTTP status, as xAI does a bad sign-in. */
@@ -51,7 +58,13 @@ export class GrokVoiceStandIn {
         this.closes += 1;
       });
     });
-    return `ws://127.0.0.1:${(server.address() as AddressInfo).port}/v1/realtime`;
+    this.port = (server.address() as AddressInfo).port;
+    return `ws://127.0.0.1:${this.port}/v1/realtime`;
+  }
+
+  /** The address OpenAI's voices stand under, as `ws://…/v1`. */
+  get openAi(): string {
+    return `ws://127.0.0.1:${this.port}/v1`;
   }
 
   /** The newest session's instructions, as its last `session.update` set them. */
@@ -60,18 +73,29 @@ export class GrokVoiceStandIn {
     return (update?.session as { instructions?: string } | undefined)?.instructions;
   }
 
-  /** The captain asked for something aloud: the voice calls work with these words. */
+  /** The captain asked for something aloud: the voice asks for work with these words. */
   askForWork(request: string): string {
     const callId = `call-${++this.calls}`;
-    this.speak([
-      { type: "response.created" },
-      {
-        type: "response.function_call_arguments.done",
-        call_id: callId,
-        arguments: JSON.stringify({ request }),
-      },
-      { type: "response.done", response: { usage: { input_tokens: 120, output_tokens: 8 } } },
-    ]);
+    this.speak(
+      this.live
+        ? [this.transcript("input", request), this.mark(callId)]
+        : [
+            { type: "response.created" },
+            {
+              type: "response.function_call_arguments.done",
+              call_id: callId,
+              arguments: JSON.stringify({ request }),
+            },
+            { type: "response.done", response: { usage: { input_tokens: 120, output_tokens: 8 } } },
+          ],
+    );
+    return callId;
+  }
+
+  /** A Live voice marks that it needs work once more, with nothing new said. */
+  markAgain(): string {
+    const callId = `call-${++this.calls}`;
+    this.speak([this.mark(callId)]);
     return callId;
   }
 
@@ -84,12 +108,16 @@ export class GrokVoiceStandIn {
 
   /** The voice speaks these words, as audio with its transcript. */
   say(words: string): void {
-    this.speak([
-      { type: "response.created" },
-      { type: "response.output_audio.delta", delta: SPEECH },
-      { type: "response.output_audio_transcript.delta", delta: words },
-      { type: "response.done", response: { usage: { input_tokens: 30, output_tokens: 10 } } },
-    ]);
+    this.speak(
+      this.live
+        ? [{ type: "session.output_audio.delta", delta: SPEECH }, this.transcript("output", words)]
+        : [
+            { type: "response.created" },
+            { type: "response.output_audio.delta", delta: SPEECH },
+            { type: "response.output_audio_transcript.delta", delta: words },
+            { type: "response.done", response: { usage: { input_tokens: 30, output_tokens: 10 } } },
+          ],
+    );
   }
 
   /** The captain started talking over the voice. */
@@ -109,6 +137,18 @@ export class GrokVoiceStandIn {
     );
   }
 
+  /** A piece of the Live transcript, a second after the one before it. */
+  private transcript(side: "input" | "output", delta: string): StandInMessage {
+    this.at += 1_500;
+    const [start_ms, end_ms] = [this.at - 500, this.at];
+    return { type: `session.${side}_transcript.delta`, delta, start_ms, end_ms };
+  }
+
+  /** A Live session says only that it needs work, at a moment on the timeline. */
+  private mark(id: string): StandInMessage {
+    return { type: "session.delegation.created", delegation: { id }, offset_ms: this.at };
+  }
+
   private speak(messages: StandInMessage[]): void {
     for (const message of messages) this.socket?.send(JSON.stringify(message));
   }
@@ -116,13 +156,20 @@ export class GrokVoiceStandIn {
   private heard(socket: WebSocket, text: string): void {
     const message = JSON.parse(text) as StandInMessage;
     this.received.push(message);
-    if (message.type === "session.update") {
+    this.live = message.type.startsWith("session.") && message.type !== "session.update";
+    if (message.type === "session.update" || message.type === "session.start") {
       if (this.closeAtSetup) {
         socket.close(this.closeAtSetup);
         return;
       }
-      socket.send(JSON.stringify({ type: "session.updated" }));
+      socket.send(JSON.stringify({ type: this.live ? "session.started" : "session.updated" }));
       return;
+    }
+    if (message.type === "session.commentary.append") this.say(String(message.content));
+    if (message.type === "session.thinking.append" && TYPED.test(String(message.content))) {
+      // i18n-exempt: a stand-in's fixed words
+      this.say("On it.");
+      if (!this.speaksWithoutWork) this.speak([this.mark(`call-${++this.calls}`)]);
     }
     if (message.type !== "response.create") return;
     const items = this.received.filter((item) => item.type === "conversation.item.create");

@@ -6226,8 +6226,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s không trả lời cuộc gọi thử kịp thời gian · không có gì thay đổi</string>
     <string name="settingsLiveVoiceChecking">Đang gọi thử ngắn với %1$s</string>
     <string name="settingsLiveVoiceChoice">Bạn có thể chọn mô hình khác hoặc tắt cuộc gọi bất cứ lúc nào. Không có gì được gửi cho đến khi bạn bắt đầu cuộc gọi, ngoài một cuộc gọi thử ngắn ngay bây giờ.</string>
+    <string name="settingsLiveVoiceCostBedrock">Amazon tính phí từng cuộc gọi vào tài khoản AWS của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostGemini">Google tính phí từng cuộc gọi vào tài khoản của khóa Gemini của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostGrok">Mỗi cuộc gọi dùng hạn mức của gói đăng ký Grok của bạn trong suốt thời gian gọi.</string>
+    <string name="settingsLiveVoiceCostOpenai">OpenAI tính phí từng cuộc gọi vào tài khoản của khóa của bạn trong suốt thời gian gọi.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">Mỗi cuộc gọi dùng số dư OpenRouter của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceHeading">Giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceKeyLabel">Khóa Gemini cho giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceKeyNotKept">Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.</string>
@@ -6239,11 +6242,12 @@
     <string name="settingsLiveVoiceKeysFrom">Lấy khóa tại %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">Mô hình giọng nói trực tiếp</string>
-    <string name="settingsLiveVoiceNoModels">Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok hoặc thêm khóa Gemini</string>
+    <string name="settingsLiveVoiceNoModels">Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok, thêm khóa Gemini, hoặc kết nối OpenAI, Amazon Bedrock hay OpenRouter</string>
     <string name="settingsLiveVoiceOff">Đã tắt cuộc gọi · chọn một mô hình giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceRemoveKey">Gỡ bỏ khóa Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Thay khóa Gemini</string>
     <string name="settingsLiveVoiceShared">Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến %1$s của %2$s. Âm thanh không bao giờ được giữ trên máy tính này.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến OpenRouter, rồi OpenRouter chuyển tiếp đến %1$s của xAI. Âm thanh không bao giờ được giữ trên máy tính này.</string>
     <string name="settingsLiveVoiceSubtitle">Giọng nói thuyền phó của bạn dùng trong cuộc gọi</string>
     <string name="settingsLiveVoiceTalkThrough">Nói chuyện qua %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Tắt cuộc gọi</string>

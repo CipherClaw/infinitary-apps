@@ -7306,8 +7306,11 @@
     <string name="settingsLiveVoiceCheckTimeout">لم يردّ %1$s على المكالمة التجريبية في الوقت المحدد · لم يتغير شيء</string>
     <string name="settingsLiveVoiceChecking">تُجرى مكالمة تجريبية قصيرة مع %1$s</string>
     <string name="settingsLiveVoiceChoice">اختر نموذجًا آخر أو أوقف المكالمات في أي وقت. لا يُرسل شيء حتى تبدأ مكالمة، باستثناء مكالمة تجريبية قصيرة واحدة الآن.</string>
+    <string name="settingsLiveVoiceCostBedrock">تحاسب Amazon حسابك في AWS على كل مكالمة طوال مدة استمرارها.</string>
     <string name="settingsLiveVoiceCostGemini">تحاسب Google حساب مفتاح Gemini على كل مكالمة طوال مدة استمرارها.</string>
     <string name="settingsLiveVoiceCostGrok">تستهلك كل مكالمة رصيد اشتراكك في Grok طوال مدة استمرارها.</string>
+    <string name="settingsLiveVoiceCostOpenai">تحاسب OpenAI حساب مفتاحك على كل مكالمة طوال مدة استمرارها.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">تستهلك كل مكالمة رصيدك في OpenRouter طوال مدة استمرارها.</string>
     <string name="settingsLiveVoiceHeading">الصوت المباشر</string>
     <string name="settingsLiveVoiceKeyLabel">مفتاح Gemini للصوت المباشر</string>
     <string name="settingsLiveVoiceKeyNotKept">تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.</string>
@@ -7319,11 +7322,12 @@
     <string name="settingsLiveVoiceKeysFrom">تأتي المفاتيح من %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">نماذج الصوت المباشر</string>
-    <string name="settingsLiveVoiceNoModels">لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini</string>
+    <string name="settingsLiveVoiceNoModels">لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter</string>
     <string name="settingsLiveVoiceOff">المكالمات متوقفة · اختر نموذج صوت مباشر</string>
     <string name="settingsLiveVoiceRemoveKey">إزالة مفتاح Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">استبدال مفتاح Gemini</string>
     <string name="settingsLiveVoiceShared">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى %1$s من %2$s. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى OpenRouter، الذي يمررها إلى %1$s من xAI. لا يُحفظ الصوت أبدًا على هذا الحاسوب.</string>
     <string name="settingsLiveVoiceSubtitle">الصوت الذي يتحدث به نائب القبطان في المكالمة</string>
     <string name="settingsLiveVoiceTalkThrough">التحدث عبر %1$s</string>
     <string name="settingsLiveVoiceTurnOff">إيقاف المكالمات</string>

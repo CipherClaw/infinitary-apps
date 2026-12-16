@@ -6226,8 +6226,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s이(가) 테스트 통화에 제시간에 응답하지 않았어요 · 바뀐 것 없음</string>
     <string name="settingsLiveVoiceChecking">%1$s에 짧은 테스트 통화를 거는 중</string>
     <string name="settingsLiveVoiceChoice">언제든지 다른 모델을 고르거나 통화를 끌 수 있어요. 지금 하는 짧은 테스트 통화 한 번 외에는 통화를 시작할 때까지 아무것도 보내지 않아요.</string>
+    <string name="settingsLiveVoiceCostBedrock">통화가 이어지는 동안 Amazon이 각 통화 요금을 AWS 계정에 청구해요.</string>
     <string name="settingsLiveVoiceCostGemini">통화가 이어지는 동안 Google이 각 통화 요금을 Gemini 키의 계정에 청구해요.</string>
     <string name="settingsLiveVoiceCostGrok">통화가 이어지는 동안 각 통화가 Grok 구독의 사용 한도를 써요.</string>
+    <string name="settingsLiveVoiceCostOpenai">통화가 이어지는 동안 OpenAI가 각 통화 요금을 키의 계정에 청구해요.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">통화가 이어지는 동안 각 통화가 OpenRouter 잔액을 써요.</string>
     <string name="settingsLiveVoiceHeading">실시간 음성</string>
     <string name="settingsLiveVoiceKeyLabel">실시간 음성용 Gemini 키</string>
     <string name="settingsLiveVoiceKeyNotKept">비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 키를 다시 추가하세요.</string>
@@ -6239,11 +6242,12 @@
     <string name="settingsLiveVoiceKeysFrom">키는 %1$s에서 받아요</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">실시간 음성 모델</string>
-    <string name="settingsLiveVoiceNoModels">아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나 Gemini 키를 추가하세요</string>
+    <string name="settingsLiveVoiceNoModels">아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나, Gemini 키를 추가하거나, OpenAI, Amazon Bedrock, OpenRouter 중 하나를 연결하세요</string>
     <string name="settingsLiveVoiceOff">통화 꺼짐 · 실시간 음성 모델을 고르세요</string>
     <string name="settingsLiveVoiceRemoveKey">Gemini 키 제거</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini 키 바꾸기</string>
     <string name="settingsLiveVoiceShared">통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 %2$s의 %1$s에 전달돼요. 음성은 이 컴퓨터에 절대 보관하지 않아요.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 %1$s에 넘겨요. 음성은 이 컴퓨터에 절대 보관하지 않아요.</string>
     <string name="settingsLiveVoiceSubtitle">통화에서 일등항해사가 말하는 목소리</string>
     <string name="settingsLiveVoiceTalkThrough">%1$s(으)로 대화하기</string>
     <string name="settingsLiveVoiceTurnOff">통화 끄기</string>

@@ -6226,8 +6226,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s 未及時接聽測試通話 · 未做變更</string>
     <string name="settingsLiveVoiceChecking">正在與 %1$s 進行簡短的測試通話</string>
     <string name="settingsLiveVoiceChoice">你可以隨時選擇其他模型或關閉通話。除了現在一次簡短的測試通話，在你開始通話之前不會傳送任何內容。</string>
+    <string name="settingsLiveVoiceCostBedrock">通話期間，Amazon 會將每次通話的費用計入你的 AWS 帳號。</string>
     <string name="settingsLiveVoiceCostGemini">通話期間，Google 會將每次通話的費用計入你的 Gemini 金鑰所屬帳號。</string>
     <string name="settingsLiveVoiceCostGrok">通話期間，每次通話都會使用你的 Grok 訂閱方案額度。</string>
+    <string name="settingsLiveVoiceCostOpenai">通話期間，OpenAI 會將每次通話的費用計入你的金鑰所屬帳號。</string>
+    <string name="settingsLiveVoiceCostOpenrouter">通話期間，每次通話都會使用你的 OpenRouter 餘額。</string>
     <string name="settingsLiveVoiceHeading">即時語音</string>
     <string name="settingsLiveVoiceKeyLabel">用於即時語音的 Gemini 金鑰</string>
     <string name="settingsLiveVoiceKeyNotKept">機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增金鑰。</string>
@@ -6239,11 +6242,12 @@
     <string name="settingsLiveVoiceKeysFrom">金鑰可在 %1$s 取得</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">即時語音模型</string>
-    <string name="settingsLiveVoiceNoModels">還沒有即時語音模型 · 登入 Grok 訂閱方案或新增 Gemini 金鑰</string>
+    <string name="settingsLiveVoiceNoModels">還沒有即時語音模型 · 登入 Grok 訂閱方案、新增 Gemini 金鑰，或連接 OpenAI、Amazon Bedrock 或 OpenRouter</string>
     <string name="settingsLiveVoiceOff">通話已關閉 · 選擇一個即時語音模型</string>
     <string name="settingsLiveVoiceRemoveKey">移除 Gemini 金鑰</string>
     <string name="settingsLiveVoiceReplaceKey">更換 Gemini 金鑰</string>
     <string name="settingsLiveVoiceShared">通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 %2$s 的 %1$s。音訊絕不會保存在這台電腦上。</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 OpenRouter，再由它轉交給 xAI 的 %1$s。音訊絕不會保存在這台電腦上。</string>
     <string name="settingsLiveVoiceSubtitle">你的大副在通話中使用的聲音</string>
     <string name="settingsLiveVoiceTalkThrough">透過 %1$s 通話</string>
     <string name="settingsLiveVoiceTurnOff">關閉通話</string>

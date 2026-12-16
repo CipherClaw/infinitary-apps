@@ -25,11 +25,17 @@ It lists every live voice model this computer's sign-ins reach (`LiveVoiceModels
 - **Grok Voice** (`grok-voice-latest`), while a Grok subscription sign-in is on and not known to be signed out. xAI's model list leaves it out, so the app lists it for every such sign-in.
 - **Gemini live models**, from Google's own model list read with the Gemini key kept for Live voice: each model whose methods include `bidiGenerateContent` (`src/core/call/liveVoiceKeys.ts`).
   The list is read again when Settings asks for the group and when the key changes.
+- **GPT-Live 1.1** and **GPT-Realtime-2.1**, while a custom API saved for OpenAI's own address with a key is on ("OpenAI" below).
+- **Nova 2.5 Sonic** and **Nova 2 Sonic**, while an Amazon Bedrock account that can open Nova's stream is on ("Nova Sonic" below).
+- **Grok Voice through OpenRouter** (`x-ai/grok-voice`), while an OpenRouter account is on and not known to be signed out ("OpenRouter" below).
+
+OpenAI's, Amazon's and OpenRouter's model lists say nothing of who may open these voices, so the app names them itself and the pick's test call says whether the account may use one.
+A view from before these sources reads the list without them (`liveVoiceSourcesFor`, `src/core/connection/liveVoiceSourcesCompatibility.ts`).
 
 A pick is kept only after two things:
 
 1. **Its source's approval screen.**
-   The first pick from xAI or from Google opens a consent dialog naming what goes to the provider, what it costs and that nothing is sent until a call (`liveVoiceConsent`, `src/shared/liveVoice.ts`).
+   The first pick from a source opens a consent dialog naming what goes to the provider, what it costs and that nothing is sent until a call (`liveVoiceConsent`, `src/shared/liveVoice.ts`).
    Its version is `LIVE_VOICE_APPROVAL_VERSION`; a newer screen asks again before a call uses that source.
 2. **One test call.**
    The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and called `work` within `TEST_CALL_MS`.
@@ -43,6 +49,37 @@ A pick is kept only after two things:
 The key is a Secrets entry of its own (consumer `live-voice`, `docs/secrets.md`), added through a write-only dialog; nothing reads it back.
 Secrets applies it to two requests to Google alone: the live model list, and a one-session token (`auth_tokens`) for each call and test call, which opens within two minutes and holds for at most thirty.
 The session itself carries only that token, so the key never reaches the call or its address.
+
+### OpenAI
+
+Both voices take the key of a custom API whose address is `https://api.openai.com/v1`; one that gets its key from a command, or points anywhere else, reaches none.
+The key stays with the connection's owner (`CustomApiAccountOwner`): it opens the socket itself, to OpenAI's address alone and under the same network and certificate checks as the connection's other requests (`src/core/pi/openAiVoiceSocket.ts`), and Disconnect closes it.
+GPT-Realtime speaks the same realtime protocol as Grok Voice, with its own setup fields (`OPENAI_REALTIME`, `src/core/call/voiceSession.ts`).
+
+GPT-Live speaks OpenAI's Live protocol (`src/core/call/gptLiveVoice.ts`).
+It calls no tool: it marks the moment it needs work done, and what was asked is read from its own transcript of the person, once the words have settled (`HeardTurns`, `src/core/call/heardTurns.ts`).
+A word heard goes into one request and never a second, so a mark with nothing new said is told its work is already under way.
+A result longer than one append takes goes in pieces that join back to it exactly (`appendPieces`).
+
+OpenAI takes speech at 24 kHz, so `upsampler` raises the window's 16 kHz on the way.
+
+### Nova Sonic
+
+Nova Sonic talks on Amazon Bedrock's two-way stream, signed with the account's AWS profile (`src/core/pi/bedrockVoice.ts`, `src/core/call/novaVoice.ts`).
+AWS takes no Bedrock API key on that stream and serves it from some regions only, and an organization's own address is approved for its own requests, so an account with only a key, in another region or on such an address lists no Nova voice.
+
+AWS's client answers only with the voice's first words, which may wait for the person's, so the stream counts as open once AWS accepts the request.
+Destroying that client leaves the stream open; only its abort ends one.
+
+A stream holds at most eight minutes.
+A longer call moves to a new stream with the conversation so far, in a quiet moment after `NOVA_MOVE_MS` and whatever is being said at `NOVA_MOVE_BY_MS`.
+While the next one opens, speech and results wait and then go to exactly one stream in order (`OneStream`); a move that fails leaves the call where it was and tries again.
+A result for a request the old stream made is told to the new one in words.
+
+### OpenRouter
+
+Grok Voice through OpenRouter speaks xAI's protocol at OpenRouter's realtime address, with the OpenRouter account's key in the connection's header.
+Its approval screen says the call goes to OpenRouter, which passes it on to xAI.
 
 ## A call
 
@@ -106,7 +143,7 @@ While work runs it says a short first-person acknowledgement, and it says a resu
 ### The card in front
 
 The window names the card in front at the start and whenever it changes (`inf:call:card`, `follow` in `callController.ts`); the voice gets its title, words and choices (`cardNote`).
-Grok reads no conversation item as context, so the card rides the session's instructions; Gemini gets it as a note in the conversation that asks no reply.
+Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
 
 ### The bridge
 
@@ -134,12 +171,19 @@ The main process allows the window's microphone during a call even with dictatio
 
 The person's spoken words reach the record as the messages the first mate answers, marked spoken; the first mate's replies are its own replies.
 The provider's transcript of the call stays in the window's memory for captions and goes with it.
-A call's tokens land in usage with the task id `live-voice-call`, and a test call's with `live-voice-check`, on the Grok account or as Google's model, so both count as other work (`docs/usage.md`).
+A call's tokens land in usage with the task id `live-voice-call`, and a test call's with `live-voice-check`, on the account the call used or as Google's model, so both count as other work (`docs/usage.md`).
 Usage holds only what the provider reports: a call's minutes are not recorded, and a provider that reports no tokens, as Grok Voice does, leaves nothing in usage.
 
 ## Stand-ins
 
-`GrokVoiceStandIn` (`src/core/call/grokVoiceStandIn.ts`) answers xAI's realtime protocol for tests and journeys: it accepts the session, answers typed words by calling `work` and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.
-`INFINITARY_LIVE_VOICE_GROK_URL` and `INFINITARY_LIVE_VOICE_GEMINI_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in; the hermetic launcher points both at a closed port, so no call in a journey reaches xAI or Google.
+`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.
+`NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
+`INFINITARY_LIVE_VOICE_GROK_URL`, `INFINITARY_LIVE_VOICE_GEMINI_URL`, `INFINITARY_LIVE_VOICE_OPENAI_URL` and `INFINITARY_LIVE_VOICE_OPENROUTER_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in, and `INFINITARY_BEDROCK_TEST_URL` points Nova's stream at one; the hermetic launcher points the first four at a closed port, so no call in a journey reaches a provider.
 The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_PROVIDER_ORIGIN`, `docs/e2e-contracts.md`).
 A stand-in proves what the app sends and does, never what a real voice model says.
+
+## The call replay
+
+`scripts/live-voice-replay.ts` holds thirty spoken requests (`scripts/live-voice/calls.ts`) with real voices through the app's own list, test call, sessions and call service; only the first mate's turn is written down in advance.
+It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, results never spoken, long silences, and words that tell the person someone else does the work.
+Run it by hand when a voice, its adapter or the call instructions change: it spends money on the key in its environment, so nothing runs it in CI.

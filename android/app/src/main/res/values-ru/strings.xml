@@ -6874,8 +6874,11 @@
     <string name="settingsLiveVoiceCheckTimeout">Модель %1$s не ответила на тестовый звонок вовремя · ничего не изменилось</string>
     <string name="settingsLiveVoiceChecking">Идёт короткий тестовый звонок с моделью %1$s</string>
     <string name="settingsLiveVoiceChoice">Выберите другую модель или выключите звонки в любой момент. До начала звонка ничего не отправляется, кроме одного короткого тестового звонка сейчас.</string>
+    <string name="settingsLiveVoiceCostBedrock">Amazon выставляет счёт за каждый звонок вашему аккаунту AWS, пока звонок идёт.</string>
     <string name="settingsLiveVoiceCostGemini">Google выставляет счёт за каждый звонок аккаунту вашего ключа Gemini, пока звонок идёт.</string>
     <string name="settingsLiveVoiceCostGrok">Каждый звонок расходует лимит вашей подписки Grok, пока он идёт.</string>
+    <string name="settingsLiveVoiceCostOpenai">OpenAI выставляет счёт за каждый звонок аккаунту вашего ключа, пока звонок идёт.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">Каждый звонок расходует ваш баланс OpenRouter, пока он идёт.</string>
     <string name="settingsLiveVoiceHeading">Живой голос</string>
     <string name="settingsLiveVoiceKeyLabel">Ключ Gemini для живого голоса</string>
     <string name="settingsLiveVoiceKeyNotKept">Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.</string>
@@ -6887,11 +6890,12 @@
     <string name="settingsLiveVoiceKeysFrom">Ключи можно получить на %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">Модели живого голоса</string>
-    <string name="settingsLiveVoiceNoModels">Модели живого голоса пока нет · войдите в подписку Grok или добавьте ключ Gemini</string>
+    <string name="settingsLiveVoiceNoModels">Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter</string>
     <string name="settingsLiveVoiceOff">Звонки выключены · выберите модель живого голоса</string>
     <string name="settingsLiveVoiceRemoveKey">Удалить ключ Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Заменить ключ Gemini</string>
     <string name="settingsLiveVoiceShared">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в модель %1$s провайдера %2$s. Звук никогда не хранится на этом компьютере.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в OpenRouter, который передаёт их модели %1$s от xAI. Звук никогда не хранится на этом компьютере.</string>
     <string name="settingsLiveVoiceSubtitle">Голос, которым ваш старпом говорит во время звонка</string>
     <string name="settingsLiveVoiceTalkThrough">Говорить через модель %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Выключить звонки</string>

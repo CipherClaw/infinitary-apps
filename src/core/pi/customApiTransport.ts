@@ -90,7 +90,7 @@ const LISTINGS: readonly Operation[] = ["models", "model/info"];
 const ANTHROPIC_VERSION = "2023-06-01";
 export type CustomApiHeader = Readonly<{ name: string; value: string; secret: boolean }>;
 export type CustomApiResolver = (hostname: string) => Promise<readonly string[]>;
-const lookupAll: CustomApiResolver = async (hostname) =>
+export const lookupAll: CustomApiResolver = async (hostname) =>
   (await lookup(hostname, { all: true, verbatim: true })).map((answer) => answer.address);
 
 /**

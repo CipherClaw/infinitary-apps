@@ -12,7 +12,7 @@ import { PiAccountBackend } from "./piAccountBackend";
  */
 export function appPiAccountBackend(
   modelsPath: string,
-  standIns: Pick<StandIns, "bedrockUrl" | "awsCli">,
+  standIns: Pick<StandIns, "bedrockUrl" | "awsCli" | "liveVoiceOpenAiUrl">,
   onCatalogRefreshed?: () => void,
 ): PiAccountBackend {
   return new PiAccountBackend({
@@ -20,6 +20,7 @@ export function appPiAccountBackend(
     ...(onCatalogRefreshed ? { onCatalogRefreshed } : {}),
     bedrockUrl: standIns.bedrockUrl,
     awsCli: standIns.awsCli,
+    ...(standIns.liveVoiceOpenAiUrl ? { openAiVoiceUrl: standIns.liveVoiceOpenAiUrl } : {}),
     bedrockClaudeSetup: () => readClaudeBedrockSetup(),
   });
 }

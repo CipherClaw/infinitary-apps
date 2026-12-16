@@ -70,6 +70,7 @@ import {
   pinOneActiveOnPause,
   readOneActiveMigrated,
 } from "./oneActiveRegistry";
+import type { OpenAiVoice } from "./openAiVoiceSocket";
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
@@ -426,6 +427,19 @@ export class AccountVault {
   }
   customChecked(accountId: string, modelId?: string) {
     return this.pi.custom.checked(accountId, modelId);
+  }
+  /** The connections whose key reaches OpenAI's live voices (docs/live-voice.md, "OpenAI"). */
+  openAiVoiceAccounts(): string[] {
+    return this.list()
+      .filter(
+        (account) =>
+          isCustomApiProvider(account.providerId) && this.pi.custom.openAiVoices(account.id),
+      )
+      .map((account) => account.id);
+  }
+  /** One live voice connection, opened by the owner of its key. */
+  openAiVoiceSocket(accountId: string, voice: OpenAiVoice) {
+    return this.pi.custom.openAiVoiceSocket(accountId, voice);
   }
   customUnchecked(accountId: string) {
     return this.pi.custom.unchecked(accountId);

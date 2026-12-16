@@ -5575,8 +5575,11 @@
 "settingsLiveVoiceCheckTimeout" = "%1$@ did not answer the test call in time · nothing changed";
 "settingsLiveVoiceChecking" = "Holding a short test call with %1$@";
 "settingsLiveVoiceChoice" = "Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.";
+"settingsLiveVoiceCostBedrock" = "Amazon bills each call to your AWS account for as long as it is on.";
 "settingsLiveVoiceCostGemini" = "Google bills each call to your Gemini key's account for as long as it is on.";
 "settingsLiveVoiceCostGrok" = "Each call uses your Grok subscription's allowance for as long as it is on.";
+"settingsLiveVoiceCostOpenai" = "OpenAI bills each call to your key's account for as long as it is on.";
+"settingsLiveVoiceCostOpenrouter" = "Each call uses your OpenRouter balance for as long as it is on.";
 "settingsLiveVoiceHeading" = "Live voice";
 "settingsLiveVoiceKeyLabel" = "Gemini key for live voice";
 "settingsLiveVoiceKeyNotKept" = "Secrets could not keep the key just now. Open Settings → Secrets, then add the key again.";
@@ -5588,11 +5591,12 @@
 "settingsLiveVoiceKeysFrom" = "Keys come from %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
 "settingsLiveVoiceModels" = "Live voice models";
-"settingsLiveVoiceNoModels" = "No live voice model yet · sign in to a Grok subscription or add a Gemini key";
+"settingsLiveVoiceNoModels" = "No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter";
 "settingsLiveVoiceOff" = "Calls off · pick a live voice model";
 "settingsLiveVoiceRemoveKey" = "Remove the Gemini key";
 "settingsLiveVoiceReplaceKey" = "Replace the Gemini key";
 "settingsLiveVoiceShared" = "While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to %2$@'s %1$@. Audio is never kept on this computer.";
+"settingsLiveVoiceSharedOpenrouter" = "While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's %1$@. Audio is never kept on this computer.";
 "settingsLiveVoiceSubtitle" = "The voice your first mate talks in on a call";
 "settingsLiveVoiceTalkThrough" = "Talk through %1$@";
 "settingsLiveVoiceTurnOff" = "Turn calls off";

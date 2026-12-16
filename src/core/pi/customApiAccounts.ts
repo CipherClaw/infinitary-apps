@@ -20,6 +20,7 @@ import {
 } from "@shared/customApi";
 import type { CustomFileDefinition, CustomHomeConnection } from "@shared/customApiFile";
 import { customCheckRetry, customChecksAtOnce, runCustomChecks } from "@shared/customCheckPool";
+import type { WebSocket } from "ws";
 import type { AccountRef } from "../accounts/accountBackend";
 import {
   approvedCustomApiCertificates,
@@ -65,6 +66,7 @@ import {
 } from "./customApiTransport";
 import { setCustomCacheRetention, setCustomCompaction } from "./customCompaction";
 import { createModelRuntime } from "./modelRuntime";
+import { OPENAI_API_URL, type OpenAiVoice, openOpenAiVoiceSocket } from "./openAiVoiceSocket";
 
 // This owner alone may read/write a custom key or secret header. Pi receives only an in-memory
 // availability marker; the literal credential never goes through its config
@@ -120,6 +122,8 @@ type Live = {
   ready?: ModelRuntime;
   waiters: Set<() => void>;
   active: number;
+  /** Its live voice connections, which end with it. */
+  voices?: Set<WebSocket>;
   /** Its fresh check in flight (`recheck`); Disconnect aborts it. */
   rechecking?: AbortController;
   /**
@@ -146,6 +150,8 @@ export class CustomApiAccountOwner {
       want: async () => {},
       models: () => customCatalog(),
     },
+    /** A stand-in for OpenAI's live voice address, on an unpackaged run alone. */
+    private readonly openAiVoiceUrl?: string,
   ) {}
 
   /**
@@ -725,6 +731,44 @@ export class CustomApiAccountOwner {
     return this.live.get(accountId)?.enabled === true;
   }
 
+  /** Whether it is on and holds a key for OpenAI's own address, which OpenAI's live voices take. */
+  openAiVoices(accountId: string): boolean {
+    const live = this.live.get(accountId);
+    if (!live || live.closed || !live.enabled || held(live)) return false;
+    const { baseUrl, key, tokenCommand } = live.stored.input;
+    return baseUrl === OPENAI_API_URL && Boolean(key) && !tokenCommand;
+  }
+
+  /** Opens a live voice connection with this connection's own key, which never leaves this owner. */
+  async openAiVoiceSocket(accountId: string, voice: OpenAiVoice): Promise<WebSocket> {
+    const live = this.requireLive(accountId);
+    if (!this.openAiVoices(accountId)) throw new CustomApiError("closed");
+    live.active++;
+    let socket: WebSocket;
+    try {
+      const { key, headers } = live.stored.input;
+      socket = await openOpenAiVoiceSocket({
+        voice,
+        key,
+        headers,
+        resolve: this.resolve,
+        standIn: this.openAiVoiceUrl,
+      });
+    } catch (error) {
+      live.active--;
+      throw error;
+    }
+    live.voices ??= new Set();
+    live.voices.add(socket);
+    socket.once("close", () => {
+      live.active--;
+      live.voices?.delete(socket);
+    });
+    // Disconnected while the address was looked up: nothing may be sent on it.
+    if (live.closed) socket.terminate();
+    return socket;
+  }
+
   /**
    * What it was approved from, if anything: the connection file's key for
    * it, or the first mate's computer's account id for its own connection.
@@ -862,6 +906,7 @@ export class CustomApiAccountOwner {
     setCustomCacheRetention(live.ref.providerId, []);
     live.rechecking?.abort();
     live.transport?.close();
+    for (const socket of live.voices ?? []) socket.terminate();
     live.stored.input.key = "";
     live.stored.input.headers = [];
     for (const wake of [...live.waiters]) wake();

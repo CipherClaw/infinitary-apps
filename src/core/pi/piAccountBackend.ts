@@ -58,6 +58,8 @@ export type PiAccountBackendOptions = {
   /** How a Copilot sign-in reads its GitHub username; production reads GitHub. */
   http?: QuotaHttp;
   bedrockUrl?: string;
+  /** A stand-in for OpenAI's live voice address (docs/live-voice.md, "Stand-ins"). */
+  openAiVoiceUrl?: string;
   awsCli?: string;
   /** How an organization address's name is looked up; tests stand in for DNS. */
   bedrockResolve?: BedrockResolver;
@@ -127,6 +129,7 @@ export class PiAccountBackend implements AccountBackend {
             runtimes: () => [...this.ready.values()],
           })
         : { want: async () => {}, models: () => customCatalog([...this.ready.values()]) },
+      options.openAiVoiceUrl,
     );
     this.onCatalogRefreshed = options.onCatalogRefreshed;
     // The platform's fetch as it stands at each read, not at construction.

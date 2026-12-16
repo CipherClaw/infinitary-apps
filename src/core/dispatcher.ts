@@ -1273,7 +1273,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Live voice models (docs/live-voice.md): as with Decisions, the key has
     // its own write-only call and nothing here returns it.
     "inf:settings:live-voice": async () => {
-      await services.liveVoice.refreshGemini();
+      await services.liveVoice.refresh();
       return services.liveVoice.view();
     },
     "inf:settings:live-voice:set": (sent) => services.liveVoice.set(sent),

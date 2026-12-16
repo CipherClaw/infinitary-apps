@@ -72960,7 +72960,10 @@
                     "type": "string",
                     "enum": [
                       "xai",
-                      "gemini"
+                      "gemini",
+                      "bedrock",
+                      "openai",
+                      "openrouter"
                     ]
                   },
                   "model": {
@@ -72996,7 +72999,10 @@
                   "type": "string",
                   "enum": [
                     "xai",
-                    "gemini"
+                    "gemini",
+                    "bedrock",
+                    "openai",
+                    "openrouter"
                   ]
                 },
                 "model": {
@@ -73038,6 +73044,21 @@
                 "maximum": 9007199254740991
               },
               "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "bedrock": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openrouter": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -73129,7 +73150,10 @@
                         "type": "string",
                         "enum": [
                           "xai",
-                          "gemini"
+                          "gemini",
+                          "bedrock",
+                          "openai",
+                          "openrouter"
                         ]
                       },
                       "model": {
@@ -73177,7 +73201,10 @@
                     "type": "string",
                     "enum": [
                       "xai",
-                      "gemini"
+                      "gemini",
+                      "bedrock",
+                      "openai",
+                      "openrouter"
                     ]
                   },
                   "model": {
@@ -73213,7 +73240,10 @@
                   "type": "string",
                   "enum": [
                     "xai",
-                    "gemini"
+                    "gemini",
+                    "bedrock",
+                    "openai",
+                    "openrouter"
                   ]
                 },
                 "model": {
@@ -73255,6 +73285,21 @@
                 "maximum": 9007199254740991
               },
               "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "bedrock": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openrouter": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -73356,7 +73401,10 @@
                     "type": "string",
                     "enum": [
                       "xai",
-                      "gemini"
+                      "gemini",
+                      "bedrock",
+                      "openai",
+                      "openrouter"
                     ]
                   },
                   "model": {
@@ -73392,7 +73440,10 @@
                   "type": "string",
                   "enum": [
                     "xai",
-                    "gemini"
+                    "gemini",
+                    "bedrock",
+                    "openai",
+                    "openrouter"
                   ]
                 },
                 "model": {
@@ -73434,6 +73485,21 @@
                 "maximum": 9007199254740991
               },
               "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "bedrock": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openrouter": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -73527,7 +73593,10 @@
                     "type": "string",
                     "enum": [
                       "xai",
-                      "gemini"
+                      "gemini",
+                      "bedrock",
+                      "openai",
+                      "openrouter"
                     ]
                   },
                   "model": {
@@ -73563,7 +73632,10 @@
                   "type": "string",
                   "enum": [
                     "xai",
-                    "gemini"
+                    "gemini",
+                    "bedrock",
+                    "openai",
+                    "openrouter"
                   ]
                 },
                 "model": {
@@ -73605,6 +73677,21 @@
                 "maximum": 9007199254740991
               },
               "gemini": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "bedrock": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openai": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "openrouter": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991

@@ -1267,6 +1267,8 @@ export async function createServices(
     recordUsage,
     ...(standIns.liveVoiceGrokUrl ? { grokUrl: standIns.liveVoiceGrokUrl } : {}),
     ...(standIns.liveVoiceGeminiUrl ? { geminiUrl: standIns.liveVoiceGeminiUrl } : {}),
+    ...(standIns.liveVoiceOpenRouterUrl ? { openRouterUrl: standIns.liveVoiceOpenRouterUrl } : {}),
+    ...(standIns.bedrockUrl ? { bedrockUrl: standIns.bedrockUrl } : {}),
   });
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };

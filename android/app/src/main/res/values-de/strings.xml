@@ -6442,8 +6442,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s hat nicht rechtzeitig auf den Testanruf geantwortet · nichts geändert</string>
     <string name="settingsLiveVoiceChecking">Kurzer Testanruf mit %1$s läuft</string>
     <string name="settingsLiveVoiceChoice">Du kannst jederzeit ein anderes Modell wählen oder Anrufe ausschalten. Bis du einen Anruf startest, wird nichts gesendet – abgesehen von einem kurzen Testanruf jetzt.</string>
+    <string name="settingsLiveVoiceCostBedrock">Amazon berechnet jeden Anruf deinem AWS-Konto, solange er läuft.</string>
     <string name="settingsLiveVoiceCostGemini">Google berechnet jeden Anruf dem Konto deines Gemini-Schlüssels, solange er läuft.</string>
     <string name="settingsLiveVoiceCostGrok">Jeder Anruf verbraucht das Kontingent deines Grok-Abos, solange er läuft.</string>
+    <string name="settingsLiveVoiceCostOpenai">OpenAI berechnet jeden Anruf dem Konto deines Schlüssels, solange er läuft.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">Jeder Anruf verbraucht dein OpenRouter-Guthaben, solange er läuft.</string>
     <string name="settingsLiveVoiceHeading">Live-Sprache</string>
     <string name="settingsLiveVoiceKeyLabel">Gemini-Schlüssel für Live-Sprache</string>
     <string name="settingsLiveVoiceKeyNotKept">Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.</string>
@@ -6455,11 +6458,12 @@
     <string name="settingsLiveVoiceKeysFrom">Schlüssel bekommst du unter %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">Live-Sprachmodelle</string>
-    <string name="settingsLiveVoiceNoModels">Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an oder füge einen Gemini-Schlüssel hinzu</string>
+    <string name="settingsLiveVoiceNoModels">Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an, füge einen Gemini-Schlüssel hinzu oder verbinde OpenAI, Amazon Bedrock oder OpenRouter</string>
     <string name="settingsLiveVoiceOff">Anrufe aus · wähl ein Live-Sprachmodell</string>
     <string name="settingsLiveVoiceRemoveKey">Gemini-Schlüssel entfernen</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini-Schlüssel ersetzen</string>
     <string name="settingsLiveVoiceShared">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an %1$s von %2$s. Audio wird nie auf diesem Computer aufbewahrt.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$s von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.</string>
     <string name="settingsLiveVoiceSubtitle">Die Stimme, mit der dein erster Offizier bei einem Anruf spricht</string>
     <string name="settingsLiveVoiceTalkThrough">Über %1$s sprechen</string>
     <string name="settingsLiveVoiceTurnOff">Anrufe ausschalten</string>

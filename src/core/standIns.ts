@@ -114,6 +114,10 @@ export type StandIns = {
   liveVoiceGrokUrl?: string;
   /** Google's API host for live voice, as `http://…`, for a stand-in voice. */
   liveVoiceGeminiUrl?: string;
+  /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
+  liveVoiceOpenAiUrl?: string;
+  /** OpenRouter's realtime address, for a stand-in voice. */
+  liveVoiceOpenRouterUrl?: string;
   openRouterDecisionsBaseUrl?: string;
   /** OpenCode Go's decision address (docs/decision-models.md). */
   openCodeGoDecisionsBaseUrl?: string;
@@ -202,6 +206,8 @@ export function readStandIns(
     geminiUrl: text(env, "GEMINI_DECISIONS_URL"),
     liveVoiceGrokUrl: text(env, "LIVE_VOICE_GROK_URL"),
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
+    liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
+    liveVoiceOpenRouterUrl: text(env, "LIVE_VOICE_OPENROUTER_URL"),
     openRouterDecisionsBaseUrl: text(env, "OPENROUTER_DECISIONS_BASE_URL"),
     openCodeGoDecisionsBaseUrl: text(env, "OPENCODE_GO_DECISIONS_BASE_URL"),
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),

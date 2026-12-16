@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "live-voice-more-models",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "More live voice models for your first mate",
+      "body": "Live voice in Settings → Intelligence → Models now also lists GPT-Live 1.1 and GPT-Realtime-2.1 with your OpenAI key, Nova 2.5 Sonic and Nova 2 Sonic with your Amazon Bedrock account, and Grok Voice with your OpenRouter account. Each shows only while the account that reaches it is on, and its approval screen says who gets the call and who bills it.",
+      "picture": {
+        "dark": "live-voice-more-models-dark.webp",
+        "light": "live-voice-more-models-light.webp",
+        "alt": "Settings, Intelligence: the Live voice group open on its list, with voices from Grok, OpenAI, Amazon Bedrock and OpenRouter, each named with its provider"
+      },
+      "docsSite": [
+        "subscriptions-and-quota",
+        "what-leaves-your-computer"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

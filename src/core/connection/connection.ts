@@ -127,6 +127,7 @@ import {
   replayBytes,
   replayOf,
 } from "./journal";
+import { liveVoiceSourcesFor } from "./liveVoiceSourcesCompatibility";
 import { type OpenLocalDoor, openLocalDoor } from "./localDoor";
 import { FIRST_REQUEST_ID, OrderTooLongError } from "./orderFrame";
 import { answerPair } from "./pairRequest";
@@ -188,6 +189,7 @@ export type {
   WorkDeviceContact,
   WorkDeviceVersion,
 } from "./connectionTypes";
+
 export type { HomeSource } from "./homeSource";
 
 /** The push the computers' readings ride (`COMPUTER_READINGS_LIVE`). */
@@ -1092,7 +1094,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                     channel,
                     webSearchServicesFor(
                       channel,
-                      secretConsumersFor(channel, answered, client.changes),
+                      liveVoiceSourcesFor(
+                        channel,
+                        secretConsumersFor(channel, answered, client.changes),
+                        client.changes,
+                      ),
                       client.changes,
                     ),
                     client.changes,

@@ -92,7 +92,7 @@ export function bedrockModelInRegion(id: string, region: string): boolean {
   return region.startsWith(`${prefix}-`);
 }
 
-function endpoint(region: string, test?: string): string {
+export function bedrockEndpoint(region: string, test?: string): string {
   // The only override is the offline journey's local AWS stand-in.
   if (test && /^http:\/\/127\.0\.0\.1:\d+$/.test(test)) return test;
   return `https://bedrock-runtime.${region}.amazonaws.com${region.startsWith("cn-") ? ".cn" : ""}`;
@@ -112,7 +112,7 @@ export type BedrockAccountOptions = {
 };
 
 /** An address and kind saved together, or both absent; anything else is no address at all. */
-function savedAddress(
+export function savedBedrockAddress(
   env: Record<string, string> | undefined,
 ): { address?: BedrockAddress } | undefined {
   const raw = env?.[BEDROCK_ADDRESS_ENV];
@@ -124,7 +124,7 @@ function savedAddress(
 
 /** The host an account's requests are sent through, when it saved an organization address. */
 export function bedrockSentThrough(env: Record<string, string> | undefined): string | undefined {
-  const address = savedAddress(env)?.address;
+  const address = savedBedrockAddress(env)?.address;
   return address ? new URL(address.baseUrl).host : undefined;
 }
 
@@ -132,7 +132,7 @@ function stored(credential: ApiKeyCredential | undefined) {
   const region = credential?.env?.AWS_REGION;
   const profile = credential?.env?.AWS_PROFILE;
   const checked = credential?.env?.INFINITARY_BEDROCK_MODELS;
-  const saved = savedAddress(credential?.env);
+  const saved = savedBedrockAddress(credential?.env);
   if (!region || !REGION.test(region) || !checked || !saved) return;
   // No key and no profile only where an organization address signs requests itself.
   if (!(profile || credential?.key || saved.address)) return;
@@ -165,14 +165,14 @@ export function bedrockAccountProvider(
     options?: O,
   ) => {
     const region = options?.env?.AWS_REGION;
-    const saved = savedAddress(options?.env);
+    const saved = savedBedrockAddress(options?.env);
     if (!region || !REGION.test(region) || !saved)
       throw new Error("Connect your Amazon Bedrock account first.");
     const profile = options?.env?.AWS_PROFILE;
     // Without a key or profile, only an organization address may be asked, and then with no credentials.
     const noAuth = !profile && !options?.apiKey;
     if (noAuth && !saved.address) throw new Error("Connect your Amazon Bedrock account first.");
-    const baseUrl = saved.address?.baseUrl ?? endpoint(region, test);
+    const baseUrl = saved.address?.baseUrl ?? bedrockEndpoint(region, test);
     const scoped = {
       ...options,
       region,
@@ -338,7 +338,7 @@ export function bedrockAccountProvider(
               ? { [BEDROCK_ADDRESS_ENV]: address.baseUrl, [BEDROCK_NETWORK_ENV]: address.mode }
               : {}),
           };
-          const host = new URL(address?.baseUrl ?? endpoint(region, test)).host;
+          const host = new URL(address?.baseUrl ?? bedrockEndpoint(region, test)).host;
           const models = getModels().filter(({ id }) => bedrockModelInRegion(id, region));
           const checked: string[] = [];
           for (const model of models) {

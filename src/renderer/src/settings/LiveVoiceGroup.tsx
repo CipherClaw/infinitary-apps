@@ -29,7 +29,7 @@ type Dialog = { kind: "approve"; model: LiveVoiceModel } | { kind: "key" };
 /**
  * The Live voice group (docs/live-voice.md, "Settings"): the model a call
  * with the first mate talks through, picked from the models the person's
- * sign-ins and Gemini key reach. A first pick of a source goes through its
+ * sign-ins and keys reach. A first pick of a source goes through its
  * approval screen, and every new pick holds one short test call before it
  * is kept. The Gemini key has its own write-only form; nothing here reads
  * one back.
@@ -37,6 +37,14 @@ type Dialog = { kind: "approve"; model: LiveVoiceModel } | { kind: "key" };
 /** Read at each use: a window drawn without the app's bridge, as a test draws it, reads nothing. */
 function modelsApi() {
   return window.infinitary.models;
+}
+
+/** A model and its provider, since two providers may offer the same model. */
+function lineOf(model: LiveVoiceModel): string {
+  return m.settingsLiveVoiceLine({
+    model: model.name,
+    provider: liveVoiceSourceName(model.source),
+  });
 }
 
 export function LiveVoiceGroup() {
@@ -71,10 +79,7 @@ export function LiveVoiceGroup() {
   const pickName = pickRow?.name ?? view.pick?.model;
   const line =
     view.state === "ready" && pickRow
-      ? m.settingsLiveVoiceLine({
-          model: pickRow.name,
-          provider: liveVoiceSourceName(pickRow.source),
-        })
+      ? lineOf(pickRow)
       : view.pick && pickName
         ? m.settingsLiveVoiceUnavailable({ model: pickName })
         : view.models.length
@@ -229,19 +234,14 @@ export function LiveVoiceGroup() {
               variant="ghost"
               size="sm"
               disabled={checking !== null}
-              aria-label={m.settingsLiveVoiceTalkThrough({ model: model.name })}
+              aria-label={m.settingsLiveVoiceTalkThrough({ model: lineOf(model) })}
               onClick={() => {
                 if (approved(model)) choose(model, false);
                 else setDialog({ kind: "approve", model });
               }}
             >
               <span style={{ display: "flex", flexDirection: "column", alignItems: "start" }}>
-                <span>
-                  {m.settingsLiveVoiceLine({
-                    model: model.name,
-                    provider: liveVoiceSourceName(model.source),
-                  })}
-                </span>
+                <span>{lineOf(model)}</span>
                 {model.refused && (
                   <span style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
                     {m.settingsLiveVoiceCannotCall()}
