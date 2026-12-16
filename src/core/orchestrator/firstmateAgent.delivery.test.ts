@@ -526,6 +526,30 @@ describe("FirstmateAgent answer delivery", () => {
     expect(f.supervisor.cards.snapshot()).toHaveLength(1);
   });
 
+  // INF-8248: ask_id "" says the card answers none of the captain's
+  // messages, so the typed message the turn read does not let it pass.
+  it("still refuses an answering card given an empty ask_id beside a crewmate's card", async () => {
+    const f = setup({
+      silent: true,
+      seedTasks: [{ id: "t58", title: "Check if PR 58 merged", status: "idle" }],
+      seedCards: [crewCard("card-t58-1", "t58", "PR 58 is ready to merge", "Merge it?")],
+    });
+    vi.advanceTimersByTime(1_000);
+    await f.agent.converse("what happened to the PR 58 work we started last night?");
+    const refused = toolsOf(f.specs)
+      .get("emit_card")
+      ?.execute("c1", {
+        title: "PR 58 is safe",
+        body: "<p>Yes.</p>",
+        related: ["t58"],
+        answering: true,
+        ask_id: "",
+      });
+    await expect(refused).rejects.toThrow(/emit_card with id card-t58-1/);
+    await expect(refused).rejects.not.toThrow(/answering true/);
+    expect(f.supervisor.cards.snapshot()).toHaveLength(1);
+  });
+
   // A question the captain typed in someone else's card's thread is read
   // there: the first mate's line in that thread answers it, named or not.
   it("ends a message typed under someone else's card with the first mate's line in that thread", async () => {
@@ -1175,6 +1199,25 @@ describe("FirstmateAgent answer delivery", () => {
     f.tasks.close(task?.id ?? "", { status: "done", reason: "answered", actor: "host" });
     f.tasks.capture.markAnswered(ask?.id ?? "", null);
     expect(open()).toBeUndefined();
+  });
+
+  // INF-8248: ask_id "" declares work that answers none of the captain's
+  // messages, so a card shown that way leaves the message read beside it
+  // without its answer, and the retry asks for one.
+  it("does not count a card shown with an empty ask_id as the read message's answer", async () => {
+    const f = setup({ silent: true });
+    await f.agent.converse("what is two plus two?");
+    await toolsOf(f.specs)
+      .get("emit_card")
+      ?.execute("c1", { ...note("tide-table", "Tide table refreshed"), ask_id: "" });
+    expect(f.tasks.capture.listAsks()[0]?.deliveryFacts.entries).toEqual([]);
+    await finish(f);
+    await drained(f.session, 2);
+    expect(f.session.prompts[1]).toContain(ANSWER_MISSING_OPENING);
+    expect(states(f)).toEqual(["retrying"]);
+    await toolsOf(f.specs).get("emit_card")?.execute("c2", note("four", "Four"));
+    await finish(f);
+    expect(states(f)).toEqual(["covered"]);
   });
 
   it("covers both messages when the action came after both were read", async () => {
