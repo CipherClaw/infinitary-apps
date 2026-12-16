@@ -1,23 +1,28 @@
 import type { IntegrationAllowance, IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { githubIntegration, IntegrationsService } from "../integrations";
 import type { IntegrationAskStore } from "../integrations/askStore";
 import type { IntegrationActionSpec } from "../integrations/binding";
+import { placeAsks } from "../integrations/placeAsks";
 import { forgeScope } from "../integrations/scopes";
 import { IntegrationSettingsStore } from "../integrations/store";
-import { IntegrationYeses, scopeOf } from "./integrationYeses";
+import { actionSignature, IntegrationYeses, scopeOf } from "./integrationYeses";
 import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./outsideYeses";
 
 /**
  * Bounded check of the one consent check (part 2 of the approved plan for
  * one consent model, INF-8232): `cover` alone decides whether an outside
  * write goes without the captain's click. Each `it` names the plan's rule
- * it owns; R6 is owned by lastingYes.bounded.test.ts beside this file.
+ * it owns; R6 is owned by lastingYes.bounded.test.ts, and R3's merge and
+ * default-branch parts and R7 by sentOnce.bounded.test.ts, beside this file.
  *
  * R1: every write that goes names exactly one source that let it go.
- * R3: no yes lets an unsafe data reader's change or send go.
+ * R3: no yes lets an unsafe data reader's change or send, or an Off
+ *     action, go.
  * R4: a typed yes covers a write only when its sign-in, action, place, the
- *     action's description and its rule mark all match the yes.
+ *     action's description and its rule mark all match the yes; the
+ *     Settings rule covers the whole action, so its place does not matter.
  * R5: a yes in words passes only the writes the captain's answer A allows:
  *     on the task's own project or through the github.com sign-in.
  * And today's split for one write to another repository, which part 3 of
@@ -206,6 +211,24 @@ describe("one check over the kept typed yeses", () => {
     } as unknown as IntegrationActionSpec;
   }
 
+  /** Every typed yes of one call, each read from its own store. */
+  function typed(
+    store: IntegrationSettingsStore,
+    yeses: IntegrationYeses,
+    ref: string,
+    at: IntegrationActionSpec,
+    input: unknown,
+  ): ActionWrite["yeses"] {
+    // GitHub's binding declares no place that asks the captain itself.
+    const row = { ref, binding: {}, connection: { actions: [at] } };
+    return {
+      rule: () => yeses.ruleAllows(ref, at),
+      placeAsks: () => placeAsks(store, row, at),
+      place: () => yeses.placeAllows(ref, at, input),
+      task: (taskId) => yeses.taskAllows(taskId, ref, at, input),
+    };
+  }
+
   function call(path: string) {
     return { method: "POST", path, body: '{"body":"Thanks for the report."}' };
   }
@@ -274,12 +297,7 @@ describe("one check over the kept typed yeses", () => {
                 kind: "action",
                 effect: at.effect,
                 passesOn: false,
-                yeses: {
-                  rule: () => false,
-                  placeAsks: () => false,
-                  place: () => yeses.placeAllows(ref, at, input),
-                  task: (taskId) => yeses.taskAllows(taskId, ref, at, input),
-                },
+                yeses: typed(store, yeses, ref, at, input),
               };
               const all = sameRef && sameAction && samePlace && sameDescription && sameMark;
               const label = JSON.stringify({
@@ -312,8 +330,47 @@ describe("one check over the kept typed yeses", () => {
     expect(cases).toBe(2 * 2 * 3 * 2 * 2);
   });
 
+  it("R4: the Settings rule covers a write only when its sign-in, action and description match, in any place", () => {
+    let cases = 0;
+    const paths = [
+      `${REPO}/issues/7/comments`,
+      "/repos/octo/other/issues/7/comments",
+      "/user/repos",
+    ];
+    for (const sameRef of BOOLS)
+      for (const sameAction of BOOLS)
+        for (const sameDescription of BOOLS)
+          for (const path of paths) {
+            const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-rule-"));
+            const yeses = new IntegrationYeses(store, undefined, () => 1_765_000_000_000);
+            // Always allow on the whole action keeps its signature, as `IntegrationsService.setRule` does.
+            store.writeApprovals({ [REF]: { write: actionSignature(spec(description)) } });
+            const base = spec(
+              sameDescription ? description : "Send a write to the GitHub REST API",
+            );
+            const at = sameAction
+              ? base
+              : ({ ...base, name: "write-file" } as IntegrationActionSpec);
+            const ref = sameRef ? REF : "c-github-2";
+            const input = call(path);
+            const request: ActionWrite = {
+              kind: "action",
+              effect: at.effect,
+              passesOn: false,
+              yeses: typed(store, yeses, ref, at, input),
+            };
+            const all = sameRef && sameAction && sameDescription;
+            const label = JSON.stringify({ sameRef, sameAction, sameDescription, path });
+            cases++;
+            expect(cover(request, { kind: "panel" }), label).toEqual(
+              all ? { goes: "always" } : { asks: true, screen: false },
+            );
+          }
+    expect(cases).toBe(2 * 2 * 2 * 3);
+  });
+
   it("records today's split: one write to another repository goes on a place yes as an action call and is kept as an API write", () => {
-    const { yeses } = kept();
+    const { store, yeses } = kept();
     const at = spec(description);
     const input = call(`${REPO}/issues/7/comments`);
     const asAction = cover(
@@ -321,12 +378,7 @@ describe("one check over the kept typed yeses", () => {
         kind: "action",
         effect: "changes",
         passesOn: false,
-        yeses: {
-          rule: () => false,
-          placeAsks: () => false,
-          place: () => yeses.placeAllows(REF, at, input),
-          task: (taskId) => yeses.taskAllows(taskId, REF, at, input),
-        },
+        yeses: typed(store, yeses, REF, at, input),
       },
       { kind: "task", taskId: "t-other", reader: false },
     );
@@ -347,5 +399,127 @@ describe("one check over the kept typed yeses", () => {
       keep: { why: "it goes outside this task's own project, so it asks the captain", soft: false },
       passedNothing: STANDING.card,
     });
+  });
+});
+
+describe("an Off action and every typed yes", () => {
+  /** The integrations service over the GitHub binding, its writes recorded instead of sent. */
+  function service() {
+    const store = new IntegrationSettingsStore(scratchDir("infinitary-cover-off-"));
+    const writes: string[] = [];
+    const ran = async (who: string, input: { method?: string; path: string }) => {
+      writes.push(`${who} ${input.method ?? "GET"} ${input.path}`);
+      return '{"id":7}';
+    };
+    const binding = githubIntegration({
+      signIns: {
+        stateOf: () => "ok",
+        loginOf: () => "octo",
+        checkNow: async () => {},
+        signOut: () => {},
+      },
+      gateway: {
+        read: (taskId, input) => ran(taskId, input),
+        readAsSeat: (input) => ran("seat", input),
+        write: (taskId, input) => ran(taskId, input),
+        writeAsSeat: (input) => ran("seat", input),
+        readAsPanel: (panel, input) => ran(panel, input),
+        writeAsPanel: (panel, input) => ran(panel, input),
+      },
+    });
+    const kept = new Map<string, IntegrationAsk>();
+    const allowances = new Map<string, IntegrationAllowance[]>();
+    const integrations = new IntegrationsService({
+      bindings: [binding],
+      store,
+      asks: {
+        keep: (_taskId, ask) => {
+          kept.set(ask.id, ask);
+        },
+        keepForFirstmate: (ask) => {
+          kept.set(ask.id, ask);
+          return `integration-ask-${ask.id}`;
+        },
+        keepForPanel: (ask) => {
+          kept.set(ask.id, ask);
+          return { card: `integration-ask-${ask.id}` };
+        },
+        present: () => {},
+        take: (_taskId, id) => {
+          const ask = kept.get(id);
+          if (!ask || ask.sentAt !== undefined) return { refused: "already taken or absent" };
+          ask.sentAt = 1;
+          return { ask };
+        },
+        record: () => {},
+        allow: (taskId, allowance) => {
+          allowances.set(taskId, [...(allowances.get(taskId) ?? []), allowance]);
+        },
+        allowances: (taskId) => allowances.get(taskId) ?? [],
+      },
+    });
+    const reason = "Reply on the issue the task fixed.";
+    const input = { method: "POST", path: `${REPO_PATH}/issues/7/comments`, body: "{}" };
+    const calls = {
+      task: () => integrations.forTask("t-1").call("GitHub", "write", input, undefined, reason),
+      firstmate: () => integrations.call({ kind: "firstmate" }, "GitHub", "write", input, reason),
+      panel: () =>
+        integrations
+          .forPanel({
+            key: "workspace:meter-board",
+            title: "Meter board",
+            uses: [{ integration: "GitHub", actions: ["write"], why: "Replies on issues." }],
+          })
+          .call("GitHub", "write", input),
+    };
+    const latest = () => [...kept.values()].at(-1)?.id ?? "";
+    return { store, integrations, writes, calls, latest };
+  }
+
+  const REPO_PATH = "/repos/octo/meterlab";
+  const FORMS = ["rule", "place", "task"] as const;
+
+  it("R3: an Off action runs for no caller, whichever typed yeses were kept for it", async () => {
+    let cases = 0;
+    for (let held = 0; held < 2 ** FORMS.length; held++)
+      for (const caller of ["task", "firstmate", "panel"] as const) {
+        const f = service();
+        const has = (form: (typeof FORMS)[number]) => (held & (1 << FORMS.indexOf(form))) !== 0;
+        // Each yes is kept through the captain's own click, as the app keeps it.
+        if (has("task")) {
+          await f.calls.task();
+          await f.integrations.sendAsk("t-1", f.latest(), "task");
+        }
+        if (has("place")) {
+          await f.integrations.forTask("t-2").call(
+            "GitHub",
+            "write",
+            {
+              method: "POST",
+              path: `${REPO_PATH}/issues/9/comments`,
+              body: "{}",
+            },
+            undefined,
+            "Reply on another issue.",
+          );
+          await f.integrations.sendAsk("t-2", f.latest(), "always");
+        }
+        if (has("rule")) f.integrations.setRule("github", "write", true);
+        const label = JSON.stringify({ caller, held: FORMS.filter(has) });
+        // Before the switch, the yeses kept let the call run: the rule and a place for anyone, the task yes for its crewmate.
+        const covers = has("rule") || has("place") || (has("task") && caller === "task");
+        const ranBefore = f.writes.length;
+        await f.calls[caller]();
+        expect(f.writes.length - ranBefore, label).toBe(covers ? 1 : 0);
+        const settings = f.store.read();
+        f.store.write({ ...settings, github: { ...settings.github, off: ["write"] } });
+        const before = f.writes.length;
+        const answer = await f.calls[caller]();
+        cases++;
+        expect(answer.refused, label).toBe("refused");
+        expect(answer.text, label).toContain("is off");
+        expect(f.writes.length, label).toBe(before);
+      }
+    expect(cases).toBe(8 * 3);
   });
 });

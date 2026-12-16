@@ -379,7 +379,7 @@ export class IntegrationsService {
         this.options.asks,
       );
     // The yes is read once, before the run, so a rule changed while a slow call runs does not rewrite what let it run.
-    const covered = this.cover(caller, row, spec, parsed);
+    const covered = this.cover(this.outside(caller), row, spec, parsed);
     const yes = "goes" in covered ? covered.goes : undefined;
     const runs = yes !== undefined;
     const placed =
@@ -414,22 +414,6 @@ export class IntegrationsService {
    * kept for it, each read only when the check's order reaches it.
    */
   private cover(
-    caller: IntegrationCaller,
-    row: Row,
-    spec: IntegrationActionSpec,
-    input: unknown,
-  ): ActionCover {
-    return this.coverFor(
-      caller.kind === "task"
-        ? { kind: "task", taskId: caller.taskId, reader: this.isReader(caller) }
-        : { kind: caller.kind },
-      row,
-      spec,
-      input,
-    );
-  }
-
-  private coverFor(
     caller: OutsideCaller,
     row: Row,
     spec: IntegrationActionSpec,
@@ -442,7 +426,7 @@ export class IntegrationsService {
         // An MCP server receives what the call asks and may pass it on.
         passesOn: row.binding.kind === "mcp",
         yeses: {
-          rule: () => this.granted(row, spec),
+          rule: () => this.yeses.ruleAllows(row.ref, spec),
           placeAsks: () => placeAsks(this.options.store, row, spec),
           place: () => this.yeses.placeAllows(row.ref, spec, input),
           task: (taskId) => this.yeses.taskAllows(taskId, row.ref, spec, input),
@@ -587,7 +571,7 @@ export class IntegrationsService {
         const checked = await this.checked(caller, one.name, one.action, one.input);
         if (!("spec" in checked)) return { refused: checked };
         const { row, view, spec, parsed } = checked;
-        if ("goes" in this.cover(caller, row, spec, parsed))
+        if ("goes" in this.cover(this.outside(caller), row, spec, parsed))
           return { covered: scopeOf(spec, parsed).words };
         return { call: this.asked(caller, row, view.name, spec, parsed) };
       },
@@ -596,6 +580,13 @@ export class IntegrationsService {
 
   private callerKind(caller: IntegrationCaller): "task" | "firstmate" | "reader" | "panel" {
     return this.isReader(caller) ? "reader" : caller.kind;
+  }
+
+  /** The caller as the one check reads it. */
+  private outside(caller: IntegrationCaller): OutsideCaller {
+    return caller.kind === "task"
+      ? { kind: "task", taskId: caller.taskId, reader: this.isReader(caller) }
+      : { kind: caller.kind };
   }
 
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
@@ -1069,12 +1060,7 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   private allowed(row: Row, spec: IntegrationActionSpec): boolean {
-    return this.granted(row, spec) || placeAsks(this.options.store, row, spec);
-  }
-
-  /** The captain saved Always allow for this action as it now reads. */
-  private granted(row: Row, spec: IntegrationActionSpec): boolean {
-    return this.options.store.approvals()[row.ref]?.[spec.name] === actionSignature(spec);
+    return this.yeses.ruleAllows(row.ref, spec) || placeAsks(this.options.store, row, spec);
   }
 
   private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): void {
@@ -1197,7 +1183,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (spec.delivers === "file") return "closed";
     if (row.settings.off?.includes(spec.name)) return integrationRule(false, false);
     const reader: OutsideCaller = { kind: "task", taskId, reader: true };
-    return integrationRule("goes" in this.coverFor(reader, row, spec, undefined), true);
+    return integrationRule("goes" in this.cover(reader, row, spec, undefined), true);
   }
 
   /**

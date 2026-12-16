@@ -588,7 +588,7 @@ export class GithubGatewayService {
           );
         }
         this.guardPresentationWrite(taskId, forge, route, parsed);
-        // A write the integrations call sends already passed the one check as that connection's action.
+        // The integration let this write run, on a yes or the captain's click, so nothing here asks again.
         const covered =
           integrationAllowed && target.integration && !reader
             ? undefined

@@ -108,6 +108,11 @@ export class IntegrationYeses {
     return signatureHolds(spec, kept.signature) && kept.mark === this.ruleMark(ref, spec);
   }
 
+  /** The captain's Settings rule is Always allow for this action as it now reads. */
+  ruleAllows(ref: string, spec: IntegrationActionSpec): boolean {
+    return this.store.approvals()[ref]?.[spec.name] === actionSignature(spec);
+  }
+
   /**
    * Whether the task's crewmate may run this call without a card: an
    * allowance of the open task covers the same connection, action, scope and
