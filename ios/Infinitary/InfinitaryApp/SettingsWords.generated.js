@@ -21850,11 +21850,70 @@ ${events}` : prompt;
     reason: string().optional()
   });
   const HERE = {
-    this: "this computer",
-    This: "This computer"
+    this: "this computer"
   };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  const HERE_PATTERN = new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
+  function hereAt(text, name) {
+    const moves = [];
+    const named = text.replace(HERE_PATTERN, (phrase, offset) => {
+      const around = (HERE_FORMS.get(phrase) ?? "{name}").replace(/\{name\}/i, () => name);
+      moves.push({ end: offset + phrase.length, by: around.length - phrase.length });
+      return around;
+    });
+    return {
+      text: named,
+      at: (offset) => moves.reduce((at, move) => move.end <= offset ? at + move.by : at, offset)
+    };
+  }
   function hereAs(text, name) {
-    return name === null ? text : text.replaceAll(HERE.This, name).replaceAll(HERE.this, name);
+    return name === null ? text : hereAt(text, name).text;
   }
   const COMPUTER = {
     one: "computer"
@@ -29889,10 +29948,14 @@ ${events}` : prompt;
       // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
       ...book.policyOff && !book.error ? { error: settingsRunbooksPersonalPolicy() } : {},
       ...book.policyBlocked && !book.error ? { error: settingsRunbooksBlockedPolicy() } : {},
+      // The policy is the first mate's computer's, and a phone is never that computer, so it names it.
       ...book.policyLocked && !book.error ? {
-        error: settingsPolicyRefused({
-          setting: settingsPolicyRunbook({ name: runbookName(book) })
-        })
+        error: hereAs(
+          settingsPolicyRefused({
+            setting: settingsPolicyRunbook({ name: runbookName(book) })
+          }),
+          home
+        )
       } : {},
       ...book.policyReplacedBy && !book.error ? { error: settingsRunbooksReplacedByPolicy({ name: book.policyReplacedBy }) } : {}
     });

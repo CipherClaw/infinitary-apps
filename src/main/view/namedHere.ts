@@ -1,6 +1,6 @@
 import { HomeRefusalError } from "@core/devices/homeLink";
-import type { Card, PastCard } from "@shared/cards";
-import { HERE, hereAs, placesAs } from "@shared/deviceNames";
+import { hereAs, hereAt, placesAs } from "@shared/deviceNames";
+import { namedCard, namedCards } from "@shared/namedCards";
 import type { FeedLine } from "@shared/feed";
 import { englishOf } from "@shared/i18n/said";
 import type { CoreInvokeChannel } from "@shared/ipc";
@@ -68,11 +68,6 @@ export function namedHereError(caught: unknown, name: () => string): unknown {
   return caught instanceof HomeRefusalError ? new Error(hereAs(caught.message, name())) : caught;
 }
 
-/** The cards a snapshot holds (`inf:cards:list`, the `inf:cards` push), each named as `namedCard`. */
-export function namedCards(cards: unknown, name: () => string): unknown {
-  return Array.isArray(cards) ? cards.map((card) => namedCard(card, name)) : cards;
-}
-
 /**
  * A feed line in the first mate's computer's own words: its fact's places
  * named (`placesAs`) and worded again, then each this computer left in its
@@ -90,54 +85,6 @@ function namedLine(line: FeedLine, name: () => string): FeedLine {
     return { ...named, text };
   }
   return placed && placed !== line.said ? { ...line, text, said: placed } : line;
-}
-
-/**
- * A text with each this computer named (`hereAs`), and where each offset of
- * the text moved to, for the spans and marks that point into it.
- */
-function hereAt(text: string, name: string): { text: string; at: (offset: number) => number } {
-  const moves: { end: number; by: number }[] = [];
-  const named = text.replace(new RegExp(`${HERE.This}|${HERE.this}`, "g"), (phrase, offset) => {
-    moves.push({ end: offset + phrase.length, by: name.length - phrase.length });
-    return name;
-  });
-  return {
-    text: named,
-    at: (offset) => moves.reduce((at, move) => (move.end <= offset ? at + move.by : at), offset),
-  };
-}
-
-const HTML_ESCAPES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-};
-
-/**
- * A card the first mate's computer wrote itself, named: its title and body.
- * The body is markup, so the name goes in escaped, and the change bars'
- * marks (`changes.marks`) move with the words before them. A card someone
- * else wrote, and anything that is not a card, stays.
- */
-function namedCard(card: unknown, name: () => string): unknown {
-  if (!card || typeof card !== "object" || (card as { author?: unknown }).author !== "host")
-    return card;
-  const shown = card as Card | PastCard;
-  const words = name();
-  const body = hereAt(
-    shown.body,
-    words.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char] ?? char),
-  );
-  const changes = "changes" in shown ? shown.changes : undefined;
-  return {
-    ...shown,
-    title: hereAs(shown.title, words),
-    body: body.text,
-    ...(changes ? { changes: { ...changes, marks: changes.marks.map(body.at) } } : {}),
-  };
 }
 
 /**

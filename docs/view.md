@@ -394,11 +394,16 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   The brief and a turn's decision are kept exactly as served and stay as written.
   The record's newest problem (`plainProblem`) is named too.
 - A card the first mate's computer writes itself (`author: "host"`): its title and body, in `inf:cards:list`, `inf:cards:show`, the past card reads and the `inf:cards` push, before the view's notifications read it.
-  The body is markup, so the name goes in escaped, and the change bars' marks move with the words before them.
+  The body is markup, so the name goes in escaped, and the change bars' marks move with the words before them (`namedCard`, `src/shared/namedCards.ts`).
+  A phone gets the same cards named by the first mate's computer itself, which names them before it answers or pushes them on the phone's connection (`phoneNamed`, `src/core/connection/connection.ts`), and the push that tells a phone of a new card names it before sealing it (`cardNotifiers`' `homeName`, `docs/phone-push.md`).
+
+`hereAs` names this computer in every catalog language, not only English: `HERE_IN` lists each language's forms, a case that needs a preposition included, such as German's "dieses Computers" or Portuguese's "neste computador" (`docs/i18n.md`, "This computer by its name").
+The computers readings (`computers.resources`) label the first mate's computer by its own name, with `computerId` still null, since every window draws the same readings, and Activity's resource lines name it the same way.
 
 The window on the first mate's own computer asks over the local door, never through `ViewBackend`, so it shows each sentence as written.
 A first mate too old to mark its lines (the `feed-said-here` and `activity-said-here` contract changes) has those lines shown as written, and its refusals and cards still named.
-A here outside a saved place (in a refusal, a card or a line saved as English alone), the brief and the phone stay as written.
+A here outside a saved place (in a refusal, a card or a line saved as English alone) stays as written, and so does the brief.
+The host's own words avoid here where they reach other screens, saying this computer instead (`HOME_MOVE_WORDS`, `signInAgainCard`), and a card the first mate writes speaks of its own computer instead (`requiredActionCard`).
 
 ## Panels in every window
 

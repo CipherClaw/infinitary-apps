@@ -1,3 +1,4 @@
+import { namedCards } from "@shared/namedCards";
 import { createServer, type Server } from "node:http";
 import type { Socket } from "node:net";
 import type { BrowserViewer } from "@core/browser/browserViews";
@@ -102,7 +103,7 @@ import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
-import { namedCards, namedHere, namedHereError } from "./namedHere";
+import { namedHere, namedHereError } from "./namedHere";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 
@@ -1110,7 +1111,8 @@ export const SECRET_MAC_WORDS = {
   /** Where this window cannot keep an approval key at all, as on Linux. */
   cannotApprove: (home: string) =>
     `This computer cannot approve Secrets uses. Allow this use on ${home}, or on a phone, Mac or Windows PC set up to approve them.`,
-  saveOnHome: (home: string) => `Save a decision on ${home}. This Mac can allow only this time.`,
+  saveOnHome: (home: string) =>
+    `Save a decision on ${home}. ${HERE.This} can allow only this time.`,
   /** Under a use card, while the home also reads Allow for this task signed here. */
   saveOnHomeTask: (home: string) => m.secretsMacSaveOnHomeTask({ home }),
   /**

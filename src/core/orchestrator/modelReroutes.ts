@@ -53,7 +53,7 @@ export type RerouteOutcome = "committed" | "stale" | "again";
 
 const UNREAD_ACCOUNTS_WAIT =
   // i18n-exempt: an internal outcome and error; no person reads it.
-  "This Mac's accounts have not said yet which models they serve, so its conversation waits.";
+  "Its computer's accounts have not said yet which models they serve, so its conversation waits.";
 
 /**
  * The account of a computer that runs work that serves `model` there,

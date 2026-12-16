@@ -11,6 +11,7 @@ import { focusWithRing } from "../design/focus";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { SettingError, SettingRow } from "./settingRows";
 import "./usageConnection.css";
+import { useHereAs } from "../devices/useFirstMatePlace";
 
 const PROBLEM_WORDS: Record<UsageConnectionProblem, () => string> = {
   address: m.settingsUsageConnectionProblemAddress,
@@ -65,6 +66,8 @@ export function useFocusAfter(
 export function UsageConnectionRow() {
   const [view, setView] = useState<UsageConnectionView | undefined>();
   const policy = useManagedPolicy();
+  // The connection is the first mate's computer's, so another computer's window names it.
+  const here = useHereAs();
   const locked = policy?.effective.disableUsageConnection === true;
   const [editingAsked, setEditing] = useState(false);
   // A lock that lands while the form is open closes it: nothing it holds could be saved.
@@ -102,9 +105,11 @@ export function UsageConnectionRow() {
       error={error}
       description={
         locked
-          ? host
-            ? m.settingsUsageConnectionLockedSaved({ host })
-            : m.settingsUsageConnectionLockedNone()
+          ? here(
+              host
+                ? m.settingsUsageConnectionLockedSaved({ host })
+                : m.settingsUsageConnectionLockedNone(),
+            )
           : view && host
             ? view.format === "claude-code"
               ? view.words
@@ -225,6 +230,7 @@ function UsageConnectionForm({
   const [nextKey, setNextKey] = useState(headers.length);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const here = useHereAs();
   const formRef = useRef<HTMLFormElement>(null);
   const focusAfter = useFocusAfter(() => formRef.current, [headers]);
   const change = (key: number, edit: Partial<HeaderDraft>) =>
@@ -245,7 +251,7 @@ function UsageConnectionForm({
       })
       .then((saved) => {
         if (saved.saved) onSaved(saved.view);
-        else setProblem(PROBLEM_WORDS[saved.problem]());
+        else setProblem(here(PROBLEM_WORDS[saved.problem]()));
       })
       .catch(() => setProblem(m.settingsUsageConnectionFailed()))
       .finally(() => setSaving(false));
@@ -367,7 +373,7 @@ function UsageConnectionForm({
         </div>
       </fieldset>
       <span className="fm-usage-conn-hint">{m.settingsUsageConnectionSaveLine()}</span>
-      <span className="fm-usage-conn-hint">{m.settingsUsageConnectionEmailLine()}</span>
+      <span className="fm-usage-conn-hint">{here(m.settingsUsageConnectionEmailLine())}</span>
       <SettingError error={problem} surface="usage-connection" />
       <div className="fm-usage-conn-acts">
         <Button type="submit" variant="primary" size="sm" disabled={saving || !endpoint.trim()}>

@@ -25,6 +25,7 @@ import { UPDATE_CHANNEL_NAMES } from "@shared/updateWords";
 import type { UsageReporting } from "@shared/usage";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useLocalYes } from "../app/useLocalYes";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { Button } from "../design/core/Button";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { approvalModeWords } from "./crewActionsWords";
@@ -294,6 +295,8 @@ export function PolicyKeyRows<T extends PolicyRules>({
   words: { [K in keyof T]: PolicyKeyWords<T[K]> };
 }) {
   const effective = policy.effective as Record<string, unknown>;
+  // The policy is the first mate's computer's, so another computer's window names it.
+  const here = useHereAs();
   return Object.entries(rules).map(([key, rule]) => {
     const value = effective[key];
     const named = allSources(policy).some(
@@ -325,32 +328,32 @@ export function PolicyKeyRows<T extends PolicyRules>({
         : allSources(policy).filter(
             (source) => (source.values as Record<string, unknown>)[key] !== undefined,
           );
+    const description =
+      rule.kind === "switch"
+        ? on
+          ? keyWords.off?.(effective)
+          : m.settingsPolicyAllowed()
+        : keyWords.describe
+          ? keyWords.describe(effective, policy)
+          : rule.kind === "choice"
+            ? keyWords.means?.(typeof value === "string" ? value : "")
+            : rule.kind === "locks"
+              ? keyWords.locks?.(isLockMap(value) ? value : {})
+              : rule.kind === "lists" ||
+                  rule.kind === "hooks" ||
+                  rule.kind === "match" ||
+                  rule.kind === "records"
+                ? null
+                : listWords(rule.kind, Array.isArray(value) ? value : []);
     return (
       <SettingRow
         key={key}
         id={`policy-${key}`}
-        title={keyWords.title()}
-        description={
-          rule.kind === "switch"
-            ? on
-              ? keyWords.off?.(effective)
-              : m.settingsPolicyAllowed()
-            : keyWords.describe
-              ? keyWords.describe(effective, policy)
-              : rule.kind === "choice"
-                ? keyWords.means?.(typeof value === "string" ? value : "")
-                : rule.kind === "locks"
-                  ? keyWords.locks?.(isLockMap(value) ? value : {})
-                  : rule.kind === "lists" ||
-                      rule.kind === "hooks" ||
-                      rule.kind === "match" ||
-                      rule.kind === "records"
-                    ? null
-                    : listWords(rule.kind, Array.isArray(value) ? value : [])
-        }
+        title={here(keyWords.title())}
+        description={typeof description === "string" ? here(description) : description}
         detail={
           <Detail>
-            {m.settingsPolicyFrom({ sources: behind.map(policySourceWords).join(", ") })}
+            {here(m.settingsPolicyFrom({ sources: behind.map(policySourceWords).join(", ") }))}
           </Detail>
         }
         control={
@@ -505,6 +508,7 @@ export function PolicyAddressRows<T extends PolicyRules>({
 }: {
   policy: ManagedPolicyOf<T>;
 }) {
+  const here = useHereAs();
   return (policy.addresses ?? []).map((address: PolicyAddressSourceOf<T>) => {
     const status = [
       ...(address.serial !== null
@@ -523,7 +527,7 @@ export function PolicyAddressRows<T extends PolicyRules>({
         key={`address-${address.location}`}
         id="policy-address"
         title={m.settingsPolicyAddress()}
-        description={words.join(" ")}
+        description={here(words.join(" "))}
         detail={<Detail mono>{address.location}</Detail>}
         control={
           <span
@@ -616,6 +620,7 @@ export function OrganizationRows({
   installed?: readonly RunbookView[] | null;
 }) {
   const words = useMemo(() => keyWords(installed), [installed]);
+  const here = useHereAs();
   const managedHost = reporting?.managed ? reporting.host : null;
   if ((!policy || policy.sources.length === 0) && !managedHost) return null;
   return (
@@ -624,7 +629,7 @@ export function OrganizationRows({
       <div
         style={{ fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT, marginBottom: ROW_GAP }}
       >
-        {m.settingsPolicyIntro()}
+        {here(m.settingsPolicyIntro())}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         {managedHost && (

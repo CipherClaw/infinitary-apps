@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { namedCard, namedCards } from "@shared/namedCards";
 import type { Server as NetServer, Socket } from "node:net";
 import type { Duplex } from "node:stream";
 import {
@@ -211,6 +212,43 @@ const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 const doorEnds = new WeakMap<object, LoopbackEnds>();
 // i18n-exempt: an error for a program, never shown.
 const CREW_AT_DOOR_UNREAD = "Infinitary could not tell which program asked, so nothing changed.";
+
+/**
+ * The cards a phone reads, with each card the first mate's computer wrote
+ * itself naming that computer where its words say this computer, as a
+ * window on another computer names them (`namedCards`, docs/view.md, "The
+ * first mate's own words"): a phone is never this computer. A computer's
+ * own window and a paired window are sent the cards as written.
+ */
+const PHONE_NAMED_CARD = new Set(["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]);
+
+function phoneNamed(
+  client: { phone?: boolean },
+  channel: string,
+  value: unknown,
+  name: string | undefined,
+): unknown {
+  if (!client.phone || name === undefined) return value;
+  if (channel === "inf:cards" || channel === "inf:cards:list") return namedCards(value, () => name);
+  return PHONE_NAMED_CARD.has(channel) ? namedCard(value, () => name) : value;
+}
+
+/** A pushed frame as `phoneNamed` sends it to a phone. */
+function phoneNamedPush(
+  client: { phone?: boolean },
+  channel: string,
+  text: string,
+  name: string | undefined,
+): string {
+  if (
+    !client.phone ||
+    name === undefined ||
+    (channel !== "inf:cards" && !PHONE_NAMED_CARD.has(channel))
+  )
+    return text;
+  const frame = JSON.parse(text) as { payload: unknown };
+  return JSON.stringify({ ...frame, payload: phoneNamed(client, channel, frame.payload, name) });
+}
 
 /**
  * The computers a window stands in front of, for Run in Terminal
@@ -666,16 +704,21 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           if (client.welcomed && client.role === "view")
             send(
               client,
-              terminalStepPush(
-                cardPushFor(
-                  entry,
-                  client.spelling,
-                  client.cardReads,
-                  client.sharedCards,
-                  client.actionReads,
-                  client.unreadLook,
+              phoneNamedPush(
+                client,
+                channel,
+                terminalStepPush(
+                  cardPushFor(
+                    entry,
+                    client.spelling,
+                    client.cardReads,
+                    client.sharedCards,
+                    client.actionReads,
+                    client.unreadLook,
+                  ),
+                  terminalReadsOf(client),
                 ),
-                terminalReadsOf(client),
+                homeName(),
               ),
               { seq: entry.seq, channel, spelling: client.spelling },
             );
@@ -936,16 +979,21 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client,
           replaced
             ? replacedFrame(entry.seq, channelIn(REPLACED_PUSH_CHANNEL, client.spelling))
-            : terminalStepPush(
-                cardPushFor(
-                  entry,
-                  client.spelling,
-                  client.cardReads,
-                  client.sharedCards,
-                  client.actionReads,
-                  client.unreadLook,
+            : phoneNamedPush(
+                client,
+                entry.channel,
+                terminalStepPush(
+                  cardPushFor(
+                    entry,
+                    client.spelling,
+                    client.cardReads,
+                    client.sharedCards,
+                    client.actionReads,
+                    client.unreadLook,
+                  ),
+                  terminalReadsOf(client),
                 ),
-                terminalReadsOf(client),
+                name,
               ),
           { seq: entry.seq, channel: replaced ? REPLACED_PUSH_CHANNEL : entry.channel, spelling },
         );
@@ -1101,8 +1149,12 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           channel === "inf:cards:list"
             ? legacyCardSnapshot(value, client.cardReads)
             : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
-        const kinds =
-          client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read);
+        const kinds = phoneNamed(
+          client,
+          channel,
+          client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read),
+          homeName(),
+        );
         reply({
           ok: true,
           value: client.role === "view" ? terminalStepFor(kinds, terminalReadsOf(client)) : kinds,

@@ -21,6 +21,7 @@ import { useFocusAfter } from "./UsageConnectionRow";
 import "./usageConnection.css";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 import { useSettingSave } from "./useSettingSave";
+import { useHereAs } from "../devices/useFirstMatePlace";
 
 /** Each row's name, what it spends and where its queries go. */
 const ROW_WORDS: Record<
@@ -306,6 +307,7 @@ function AddServiceForm({
   const [key, setKey] = useState("");
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const here = useHereAs();
   const add = () => {
     setSaving(true);
     setProblem(null);
@@ -313,7 +315,7 @@ function AddServiceForm({
       .addWebSearchService(service, key)
       .then((added) => {
         if (added.added) onAdded(added.view);
-        else setProblem(PROBLEM_WORDS[added.problem]());
+        else setProblem(here(PROBLEM_WORDS[added.problem]()));
       })
       .catch(() => setProblem(m.settingsWebSearchAddFailed()))
       .finally(() => setSaving(false));
