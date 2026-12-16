@@ -16,6 +16,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShellStore } from "../app/store";
 import { Button, IconButton, StatusDot, type StatusDotTone } from "../design";
+import { useHeldUnderPress } from "../design/core/heldUnderPress";
 import { useModalKeys } from "../design/core/modalKeys";
 import { focusWithRing } from "../design/focus";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
@@ -379,9 +380,14 @@ export function CustomApiForm({
   const [listed, setListed] = useState<CustomListedModel[]>();
   const [noList, setNoList] = useState(false);
   const addedIds = new Set(models.map((model) => model.id.trim()));
-  const [line, setLine] = useState<CustomApiAddress>(
+  const [answeredLine, setLine] = useState<CustomApiAddress>(
     original ? { destination: original.baseUrl, network: original.mode } : {},
   );
+  // A refused address's answer adds a sentence and the exception under the
+  // address, moving every control below: drawn during a press, it would move
+  // Add by hand away before the release, and the press would add no line.
+  const formRoot = useRef<HTMLElement>(null);
+  const line = useHeldUnderPress(answeredLine, formRoot);
   const [approvals, setApprovals] = useState<Approvals>({
     ...(original?.baseUrl.startsWith("http:") ? { http: original.baseUrl } : {}),
     ...(original?.allowStorageDefault ? { storage: original.baseUrl } : {}),
@@ -1035,7 +1041,7 @@ export function CustomApiForm({
   );
 
   return (
-    <section className="fm-custom-api fm-custom-form" data-custom-api-form>
+    <section ref={formRoot} className="fm-custom-api fm-custom-form" data-custom-api-form>
       <h3>
         {fromHome
           ? m.accountsCustomApiUseTitle({ name: label, on: place?.on ?? "" })
