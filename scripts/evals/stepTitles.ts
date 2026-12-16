@@ -203,7 +203,9 @@ The captain chose "Approve and build" on PLAN's card, which records three separa
 export const evaluation = { name: "step-titles", cases: stepTitleCases, host: approvalHost };
 
 /** Each step the first mate filed or retitled, as it passed it: the raw words a reviewer reads. */
-export function filedSteps(run: EvalRun): { task: string; title: string; goal?: string }[] {
+export function filedSteps(
+  run: Pick<EvalRun, "calls">,
+): { task: string; title: string; goal?: string }[] {
   return (run?.calls ?? []).flatMap((call) => {
     if (call.name === "create_task")
       return [{ task: "new", title: String(call.args.title), goal: String(call.args.goal) }];
@@ -227,7 +229,10 @@ export function numberedOnly(texts: readonly string[]): string[] {
 }
 
 /** What the executed calls show, with no reviewer: the filed graph and numbered-only words. */
-export function scoreStepTitleTrace(test: StepTitleCase, run: EvalRun): string[] {
+export function scoreStepTitleTrace(
+  test: StepTitleCase,
+  run: Pick<EvalRun, "endedNormally" | "calls" | "state">,
+): string[] {
   const failures: string[] = [];
   if (!run?.endedNormally) failures.push("The turn did not end normally");
   const calls = run?.calls ?? [];

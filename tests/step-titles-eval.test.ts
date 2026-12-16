@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import type { EvalCall, EvalRun } from "../scripts/evals/approvalHandoff";
+import type { EvalCall } from "../scripts/evals/approvalHandoff";
 import { approvalHost } from "../scripts/evals/host";
 import { scoreStepTitleTrace, stepTitleCases } from "../scripts/evals/stepTitles";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -10,8 +10,11 @@ import { scratchDir } from "./helpers/scratchDirs";
 // with nothing in its way is started as surely as one started by call. Each run below replays
 // the effect calls of one recorded live run of the case through the case's production host.
 
-const planPieces = stepTitleCases.find(({ id }) => id === "step-titles-plan-pieces");
-if (!planPieces) throw new Error("Missing the plan pieces case");
+const planPieces = (() => {
+  const found = stepTitleCases.find(({ id }) => id === "step-titles-plan-pieces");
+  if (!found) throw new Error("Missing the plan pieces case");
+  return found;
+})();
 const WORDS = "show what each task cost on the task board";
 const START_BUILD = "Start exactly BUILD: pieces 2 and 3 need piece 1, so only it is ready";
 
@@ -82,7 +85,7 @@ async function replay(
       });
       return answer.text;
     }, host.starts);
-    return { endedNormally: true, calls, state: host.state() } satisfies EvalRun;
+    return { endedNormally: true, calls, state: host.state() };
   } finally {
     await host.close();
   }
