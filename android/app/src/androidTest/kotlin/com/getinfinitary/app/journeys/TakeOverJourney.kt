@@ -112,33 +112,31 @@ class TakeOverJourney : SecretsJourney() {
      * starts on the sheet itself, since a drag that starts above it moves nothing, and above the gesture bar's bottom
      * 48 dp, where a drag up opens the system's recent apps instead.
      */
-    /**
-     * Scrolls the sheet back to its top by the scroll action of the list holding the computer's row, as a screen reader
-     * does; a drag down at the list's top would close the sheet instead.
-     */
-    private fun sheetToTop() {
-        fun holds(node: AccessibilityNodeInfo?, id: String): Boolean {
-            node ?: return false
-            if (node.viewIdResourceName == id) return true
-            return (0 until node.childCount).any { holds(node.getChild(it), id) }
-        }
-        fun list(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            node ?: return null
-            for (index in 0 until node.childCount) list(node.getChild(index))?.let { return it }
-            return node.takeIf { it.isScrollable && holds(it, "computer-row") }
-        }
-        repeat(SHEET_SCROLLS) {
-            val node = instrumentation.uiAutomation.windows.firstNotNullOfOrNull { list(it.root) } ?: return
-            if (!node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return
-            device.waitForIdle()
-        }
-    }
-
     private fun pullSheetUp() {
         val from = listOf("take-over", "computer-row", "add-computer").firstNotNullOfOrNull { device.findObject(By.res(it))?.visibleBounds } ?: return
         val dp = instrumentation.targetContext.resources.displayMetrics.density
         val y = minOf(from.centerY(), device.displayHeight - (96 * dp).toInt())
         device.drag(from.centerX(), y, from.centerX(), (y - device.displayHeight / 2).coerceAtLeast(device.displayHeight / 8), 30)
         device.waitForIdle()
+    }
+
+    /**
+     * Scrolls the sheet back to its top by its list's scroll action, as a screen reader does; a drag down at the list's
+     * top would close the sheet instead. The list is found by its own tag, which stays in the accessibility tree at any
+     * scroll, while a row scrolled wholly out of view leaves it.
+     */
+    private fun sheetToTop() {
+        fun list(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            node ?: return null
+            if (node.viewIdResourceName == "computer-sheet") return node
+            for (index in 0 until node.childCount) list(node.getChild(index))?.let { return it }
+            return null
+        }
+        repeat(SHEET_SCROLLS) {
+            val node = instrumentation.uiAutomation.windows.firstNotNullOfOrNull { list(it.root) } ?: fail("The computer's sheet was not found\n${dump()}")
+            if (node.actionList.none { it.id == AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD }) return
+            node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+            device.waitForIdle()
+        }
     }
 }
