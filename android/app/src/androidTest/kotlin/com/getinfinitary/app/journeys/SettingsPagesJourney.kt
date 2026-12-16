@@ -244,6 +244,7 @@ class SettingsPagesJourney : TalkJourney() {
         settingsToTop()
         appearances("settings-rule", By.res("rule-state"), "the rule's state")
         // Escape from a keyboard leaves the page, as Back does.
+        settingsTakesKeys()
         key(KeyEvent.KEYCODE_ESCAPE)
         settingsReveal(pauseAll, "Automation after Escape")
 
@@ -635,14 +636,25 @@ class SettingsPagesJourney : TalkJourney() {
         settingsReveal(By.res("settings-computer"), "the Settings list")
     }
 
-    private fun sheetPart(id: String): AccessibilityNodeInfo? {
-        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            node ?: return null
-            if (node.viewIdResourceName == id) return node
-            for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
-            return null
+    private fun sheetPart(id: String): AccessibilityNodeInfo? =
+        instrumentation.uiAutomation.windows.firstNotNullOfOrNull { partIn(it.root, id) }
+
+    private fun partIn(node: AccessibilityNodeInfo?, id: String): AccessibilityNodeInfo? {
+        node ?: return null
+        if (node.viewIdResourceName == id) return node
+        for (index in 0 until node.childCount) partIn(node.getChild(index), id)?.let { return it }
+        return null
+    }
+
+    /**
+     * Waits until one window shows Settings and holds the keys. Dark and light make the activity again, and for a moment
+     * the leaving sheet's window still shows the page beside the new one; a key sent then goes to whichever window has
+     * the focus and can be lost with the one leaving.
+     */
+    private fun settingsTakesKeys() {
+        requireSoon("The Settings sheet never held the keys alone", 20_000) {
+            instrumentation.uiAutomation.windows.filter { partIn(it.root, "settings-sheet") != null }.singleOrNull()?.isFocused == true
         }
-        return instrumentation.uiAutomation.windows.firstNotNullOfOrNull { find(it.root) }
     }
 
     /** The ids of the open Settings page's parts, in the order the sheet lists them. */
