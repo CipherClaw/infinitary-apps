@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Movendo primeiro uma tarefa iniciada para %1$@.";
 "devicesMoveTasks" = "Movendo primeiro as tarefas iniciadas para %1$@: %2$@ de %3$@ movidas até agora.";
 "devicesMoveWaitingInCopy" = "%1$@ está fora de alcance, então a cópia espera por ele. Ela continua de onde parou assim que %1$@ voltar.";
+"devicesMovedAtLogin" = "Seu imediato se mudou de %2$@ para %1$@ e inicia quando você faz login em %1$@";
+"devicesMovedNotAtLogin" = "Seu imediato se mudou de %2$@ para %1$@ e não inicia quando você faz login em %1$@. Para mudar isso, ative “Abrir ao fazer login” em Ajustes → Geral em %1$@";
 "devicesNearbyPort" = "Porta";
 "devicesNearbyPortPlaceholder" = "Porta 22";
 "devicesNearbyRemoteLoginOn" = "O Login Remoto precisa estar ativado lá.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Seus Segredos ficam neste computador porque ele não tem como confirmar que é você. Adicione-os de novo em %1$@ depois da mudança.";
 "settingsDevicesMoveSecretsStayNoLock" = "Seus Segredos ficam neste computador: %1$@ não tem um chaveiro para guardá-los. Adicione-os de novo em %1$@ depois da mudança.";
 "settingsDevicesMoveSecretsStayOlder" = "Seus Segredos ficam neste computador: %1$@ roda um Infinitary mais antigo que não consegue recebê-los. Atualize-o lá antes da mudança, ou adicione-os de novo em %1$@ depois.";
+"settingsDevicesMoveStartAtLogin" = "Iniciar o imediato ao fazer login em %1$@";
 "settingsDevicesMoveStartHere" = "Iniciar meu imediato aqui de novo";
 "settingsDevicesMoveStartHereConfirm" = "Iniciar aqui";
 "settingsDevicesMoveStartHereSure" = "Se %1$@ voltar, ele também pode executar seu imediato. Seus dispositivos ficam com este computador e recusam %1$@.";

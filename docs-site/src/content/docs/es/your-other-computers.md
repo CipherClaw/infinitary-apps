@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "9784686e5f63c0e8"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -235,6 +235,8 @@ Si sabes de otra dirección para esa computadora, como un puerto redirigido, eli
 Si la nueva computadora responde en esa dirección, tus dispositivos la prueban primero después de la mudanza.
 En un Mac donde macOS no ha dejado que Infinitary use tu red local, la lista lo dice y nombra dónde permitirlo: Configuración del Sistema › Privacidad y seguridad › Red local.
 Tus otras computadoras, ventanas y teléfonos conectados también la llaman, cada uno a través de su propio Tailscale integrado cuando está activado, y la lista nombra los que llegaron; uno que no pudo aparece como aviso con cada dirección que probó, y **Mudar ahora** sigue disponible, ya que quizá llegues a tu primer oficial de otra forma después de la mudanza.
+La lista también ofrece **Iniciar el primer oficial al iniciar sesión en Mac mini**, con el nombre de esa computadora, y está activado a menos que lo desmarques.
+Cuando tu primer oficial llega, Actividad dice si se inicia ahí al iniciar sesión; puedes cambiarlo después con **Abrir al iniciar sesión** en Configuración → **General** en esa computadora.
 Una vez que se ejecuta ahí, esa computadora puede controlar y ejecutar a tu primer oficial.
 La computadora que dejó sigue aceptando trabajo, y mantiene **Puede controlar a tu primer oficial** y **Puede ejecutar a tu primer oficial** activados, a menos que hayas desactivado uno de ellos para empezar la mudanza.
 Conserva las suscripciones y los demás inicios de sesión que tu primer oficial tenía allí, así que acepta trabajo sin pedirte que vuelvas a iniciar sesión.

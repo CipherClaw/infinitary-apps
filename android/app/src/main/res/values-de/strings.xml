@@ -2042,6 +2042,8 @@
     <string name="devicesMoveTask">Eine gestartete Aufgabe wird zuerst auf %1$s verschoben.</string>
     <string name="devicesMoveTasks">Gestartete Aufgaben werden zuerst auf %1$s verschoben: bisher %2$s von %3$s verschoben.</string>
     <string name="devicesMoveWaitingInCopy">%1$s ist nicht erreichbar, also wartet die Kopie darauf. Sie macht dort weiter, wo sie aufgehört hat, sobald %1$s wieder da ist.</string>
+    <string name="devicesMovedAtLogin">Dein erster Offizier ist von %2$s auf %1$s umgezogen und startet bei der Anmeldung auf %1$s</string>
+    <string name="devicesMovedNotAtLogin">Dein erster Offizier ist von %2$s auf %1$s umgezogen und startet nicht bei der Anmeldung auf %1$s. Um das zu ändern, schalte auf %1$s unter Einstellungen → Allgemein „Bei Anmeldung starten“ ein</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">Dort muss „Entfernte Anmeldung“ aktiviert sein.</string>
@@ -5772,6 +5774,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Deine Geheimnisse bleiben auf diesem Computer, weil er dich nicht bestätigen kann. Füge sie nach dem Umzug auf %1$s erneut hinzu.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Deine Geheimnisse bleiben auf diesem Computer: %1$s hat keinen Schlüsselbund, der sie aufbewahren kann. Füge sie nach dem Umzug auf %1$s erneut hinzu.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Deine Geheimnisse bleiben auf diesem Computer: Auf %1$s läuft ein älteres Infinitary, das sie nicht übernehmen kann. Aktualisiere es dort vor dem Umzug oder füge sie danach auf %1$s erneut hinzu.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Den ersten Offizier bei der Anmeldung auf %1$s starten</string>
     <string name="settingsDevicesMoveStartHere">Meinen ersten Offizier wieder hier starten</string>
     <string name="settingsDevicesMoveStartHereConfirm">Hier starten</string>
     <string name="settingsDevicesMoveStartHereSure">Wenn %1$s zurückkommt, führt es deinen ersten Offizier vielleicht auch aus. Deine Geräte bleiben bei diesem Computer und lehnen %1$s ab.</string>

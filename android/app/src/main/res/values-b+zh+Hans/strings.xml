@@ -1964,6 +1964,8 @@
     <string name="devicesMoveTask">正在先把一个已开始的任务移到 %1$s。</string>
     <string name="devicesMoveTasks">正在先把已开始的任务移到 %1$s：目前已移动 %3$s 个中的 %2$s 个。</string>
     <string name="devicesMoveWaitingInCopy">%1$s 无法连接，复制正在等待它。%1$s 恢复后，会从中断的地方继续。</string>
+    <string name="devicesMovedAtLogin">你的大副已从 %2$s 搬到 %1$s，会在登录 %1$s 时启动</string>
+    <string name="devicesMovedNotAtLogin">你的大副已从 %2$s 搬到 %1$s，不会在登录 %1$s 时启动。如需更改，请在 %1$s 的 设置 → 通用 中打开“登录时启动”</string>
     <string name="devicesNearbyPort">端口</string>
     <string name="devicesNearbyPortPlaceholder">端口 22</string>
     <string name="devicesNearbyRemoteLoginOn">那台电脑必须打开“远程登录”。</string>
@@ -5571,6 +5573,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">你的机密会留在这台电脑上，因为它无法确认你的身份。请在搬移后在 %1$s 上重新添加。</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">你的机密会留在这台电脑上：%1$s 没有可保存它们的钥匙串。请在搬移后在 %1$s 上重新添加。</string>
     <string name="settingsDevicesMoveSecretsStayOlder">你的机密会留在这台电脑上：%1$s 运行的 Infinitary 版本较旧，无法接收它们。请在搬移前在那里更新，或在搬移后在 %1$s 上重新添加。</string>
+    <string name="settingsDevicesMoveStartAtLogin">登录 %1$s 时启动大副</string>
     <string name="settingsDevicesMoveStartHere">在这里重新启动我的大副</string>
     <string name="settingsDevicesMoveStartHereConfirm">在这里启动</string>
     <string name="settingsDevicesMoveStartHereSure">如果 %1$s 回来，它也可能运行你的大副。你的设备会留在这台电脑上并拒绝 %1$s。</string>

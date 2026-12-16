@@ -670,6 +670,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Seus Segredos ficam neste computador porque ele não tem como confirmar que é você. Adicione-os de novo em {device} depois da mudança.",
   "settingsDevicesMoveSecretsStayNoLock": "Seus Segredos ficam neste computador: {device} não tem um chaveiro para guardá-los. Adicione-os de novo em {device} depois da mudança.",
   "settingsDevicesMoveSecretsStayOlder": "Seus Segredos ficam neste computador: {device} roda um Infinitary mais antigo que não consegue recebê-los. Atualize-o lá antes da mudança, ou adicione-os de novo em {device} depois.",
+  "settingsDevicesMoveStartAtLogin": "Iniciar o imediato ao fazer login em {device}",
   "settingsDevicesMoveStartHere": "Iniciar meu imediato aqui de novo",
   "settingsDevicesMoveStartHereConfirm": "Iniciar aqui",
   "settingsDevicesMoveStartHereSure": "Se {device} voltar, ele também pode executar seu imediato. Seus dispositivos ficam com este computador e recusam {device}.",

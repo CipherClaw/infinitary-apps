@@ -269,6 +269,8 @@
   "devicesMoveTask": "Movendo primeiro uma tarefa iniciada para {computer}.",
   "devicesMoveTasks": "Movendo primeiro as tarefas iniciadas para {computer}: {done} de {total} movidas até agora.",
   "devicesMoveWaitingInCopy": "{computer} está fora de alcance, então a cópia espera por ele. Ela continua de onde parou assim que {computer} voltar.",
+  "devicesMovedAtLogin": "Seu imediato se mudou de {from} para {computer} e inicia quando você faz login em {computer}",
+  "devicesMovedNotAtLogin": "Seu imediato se mudou de {from} para {computer} e não inicia quando você faz login em {computer}. Para mudar isso, ative “Abrir ao fazer login” em Ajustes → Geral em {computer}",
   "devicesNearbyPort": "Porta",
   "devicesNearbyPortPlaceholder": "Porta 22",
   "devicesNearbyRemoteLoginOn": "O Login Remoto precisa estar ativado lá.",

@@ -2354,6 +2354,8 @@
     <string name="devicesMoveTask">يجري أولًا نقل مهمة بدأت إلى %1$s.</string>
     <string name="devicesMoveTasks">يجري أولًا نقل المهام التي بدأت إلى %1$s: نُقل %2$s من %3$s حتى الآن.</string>
     <string name="devicesMoveWaitingInCopy">%1$s خارج النطاق، لذا ينتظره النسخ. يتابع من حيث توقّف بمجرد أن يعود %1$s.</string>
+    <string name="devicesMovedAtLogin">انتقل نائب القبطان من %2$s إلى %1$s، ويبدأ عند تسجيل الدخول إلى %1$s</string>
+    <string name="devicesMovedNotAtLogin">انتقل نائب القبطان من %2$s إلى %1$s، ولا يبدأ عند تسجيل الدخول إلى %1$s. لتغيير ذلك، شغّل «البدء عند تسجيل الدخول» في الإعدادات ← عام على %1$s</string>
     <string name="devicesNearbyPort">المنفذ</string>
     <string name="devicesNearbyPortPlaceholder">المنفذ 22</string>
     <string name="devicesNearbyRemoteLoginOn">يجب أن يكون «تسجيل الدخول عن بُعد» مفعّلًا هناك.</string>
@@ -6576,6 +6578,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">تبقى أسرارك على هذا الحاسوب لأنه لا يملك طريقة لتأكيد هويتك. أضفها من جديد على %1$s بعد النقل.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">تبقى أسرارك على هذا الحاسوب: لا توجد على %1$s سلسلة مفاتيح تحفظها. أضفها من جديد على %1$s بعد النقل.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">تبقى أسرارك على هذا الحاسوب: يعمل على %1$s إصدار أقدم من Infinitary لا يستطيع استلامها. حدّثه هناك قبل النقل، أو أضفها من جديد على %1$s بعده.</string>
+    <string name="settingsDevicesMoveStartAtLogin">بدء نائب القبطان عند تسجيل الدخول إلى %1$s</string>
     <string name="settingsDevicesMoveStartHere">شغّل نائب القبطان هنا مجددًا</string>
     <string name="settingsDevicesMoveStartHereConfirm">شغّله هنا</string>
     <string name="settingsDevicesMoveStartHereSure">إذا عاد %1$s فقد يشغّل نائب القبطان أيضًا. تبقى أجهزتك مع هذا الحاسوب وترفض %1$s.</string>

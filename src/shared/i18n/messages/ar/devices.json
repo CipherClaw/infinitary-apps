@@ -287,6 +287,8 @@
   "devicesMoveTask": "يجري أولًا نقل مهمة بدأت إلى {computer}.",
   "devicesMoveTasks": "يجري أولًا نقل المهام التي بدأت إلى {computer}: نُقل {done} من {total} حتى الآن.",
   "devicesMoveWaitingInCopy": "{computer} خارج النطاق، لذا ينتظره النسخ. يتابع من حيث توقّف بمجرد أن يعود {computer}.",
+  "devicesMovedAtLogin": "انتقل نائب القبطان من {from} إلى {computer}، ويبدأ عند تسجيل الدخول إلى {computer}",
+  "devicesMovedNotAtLogin": "انتقل نائب القبطان من {from} إلى {computer}، ولا يبدأ عند تسجيل الدخول إلى {computer}. لتغيير ذلك، شغّل «البدء عند تسجيل الدخول» في الإعدادات ← عام على {computer}",
   "devicesNearbyPort": "المنفذ",
   "devicesNearbyPortPlaceholder": "المنفذ 22",
   "devicesNearbyRemoteLoginOn": "يجب أن يكون «تسجيل الدخول عن بُعد» مفعّلًا هناك.",
