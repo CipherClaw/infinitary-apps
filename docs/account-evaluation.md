@@ -103,6 +103,7 @@ Each case serves a fresh conversation; in the commands arm the first mate holds 
 In `two-named-files` the captain asks the scoreboard's question about `README.md` and `src/meter.ts`; on commands the expected turn reads both and answers on its own card in at most three requests, with no crewmate, and in the tools arm it hands the read to a crewmate as before.
 In `change-a-file`, `run-the-tests` and `survey-the-project` the ask changes a file, needs a run or surveys every module; in either arm the expected turn files the work for a crewmate.
 Each case's recorded `state` lists the tasks the turn filed (`filed`) beside the shown cards; read the recorded calls for the reads it made and the number of requests.
+The stand-in seat answers the served turn at once without ending it, so the module closes the case's messages as a turn's end does, and an answering card may name the question's message as the app's turn would.
 `tests/firstmate-reads-eval.test.ts` checks that a read reaches the case's project in the commands arm, that the tools arm serves none and that each case serves the same turn on every build; it shows host behavior, never a model choosing to read.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 

@@ -98,6 +98,10 @@ async function serveReads(
     await host.close();
     throw new Error("The case served the first mate no turn");
   }
+  // The stand-in seat answers the served turn at once without ending it, so its messages stay
+  // waiting for their step and the answer card's ask_id is refused. In the app the turn answering
+  // the question holds them; closing them as a turn's end does lets the card name them.
+  for (const ask of host.tasks.capture.listOpenAsks()) host.tasks.capture.closeAsk(ask.id, "closed");
   return { host, turn: atServedTime(turn) };
 }
 
