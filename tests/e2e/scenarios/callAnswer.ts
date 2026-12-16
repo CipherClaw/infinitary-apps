@@ -3,6 +3,7 @@ import { latestServedTurn } from "../providerRequest";
 
 /** What the captain asks the first mate for aloud. */
 export const CALL_REQUEST = "Show me what the release review found";
+export const CALL_ANSWER_REPLY = "It is on the card.";
 export const CALL_ANSWER_TITLE = "The release review found one fault";
 
 /**
@@ -18,7 +19,7 @@ export const callAnswer: Scenario = () => (request) => {
     (segment) => segment.kind === "user" && segment.body.includes(CALL_REQUEST),
   );
   if (!asked) return undefined;
-  if (request.hasToolResults) return { text: "It is on the card." };
+  if (request.hasToolResults) return { text: CALL_ANSWER_REPLY };
   return {
     threadHeld: [
       {

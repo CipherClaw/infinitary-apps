@@ -17,7 +17,12 @@ import { bubbleWords, conversation, mateBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { CALL_ANSWER_TITLE, CALL_REQUEST, callAnswer } from "./scenarios/callAnswer";
+import {
+  CALL_ANSWER_REPLY,
+  CALL_ANSWER_TITLE,
+  CALL_REQUEST,
+  callAnswer,
+} from "./scenarios/callAnswer";
 import { shownCard } from "./stack";
 import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
 
@@ -326,7 +331,10 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
 
   await test.step("the answer's card is the one the voice knows, and the box still takes typing", async () => {
     mockProvider?.releaseThreadAnswer();
-    await expect(shownCard(page, CALL_ANSWER_TITLE)).toBeVisible({ timeout: 45_000 });
+    await expect(bubbleWords(mateBubble(page))).toHaveText(CALL_ANSWER_REPLY, { timeout: 45_000 });
+    // A new card waits behind the shown one, and the voice knows it only once it is in front.
+    await runFromSearch(app, page, "cards.next");
+    await expect(shownCard(page, CALL_ANSWER_TITLE)).toBeVisible();
     await expect.poll(() => voice.instructions()).toContain(CALL_ANSWER_TITLE);
     await expect(row.locator("[data-call-wave]")).toHaveAttribute("data-call-wave", "talking");
     await typeInto(promptInput(page), TYPED);
