@@ -222,14 +222,12 @@ private struct PhonePicturePaste: UIViewRepresentable {
     func textPasteConfigurationSupporting(_ textPasteConfigurationSupporting: any UITextPasteConfigurationSupporting,
                                           transform item: UITextPasteItem) {
         let provider = item.itemProvider
-        let types = provider.registeredTypeIdentifiers.compactMap { UTType($0) }
-        guard enabled, let picture = types.first(where: { $0.conforms(to: .image) }),
-              !types.contains(where: { $0.conforms(to: .text) || $0.conforms(to: .url) }) else {
+        guard enabled, provider.isOnlyAPicture else {
             item.setDefaultResult()
             return
         }
         let pending = PendingPaste(item: item)
-        provider.loadDataRepresentation(forTypeIdentifier: picture.identifier) { [weak self] data, _ in
+        provider.loadPastedPicture { [weak self] data in
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     if let data { self?.take([data]) }
@@ -242,6 +240,28 @@ private struct PhonePicturePaste: UIViewRepresentable {
 
 /// The paste item a picture's load finishes, which the load hands back to the main queue before it touches it.
 private struct PendingPaste: @unchecked Sendable { let item: UITextPasteItem }
+
+extension NSItemProvider {
+    /// A pasted item with a picture and no words or link. A picture copied as an image object can list only UIKit's own
+    /// type for one, `com.apple.uikit.image`, which conforms to no public image type: on an iOS 27 simulator the first
+    /// paste after it started listed nothing else, and the field, handed that item, put the picture inside its words
+    /// (INF-14089). So an item UIKit can read as an image is a picture too.
+    var isOnlyAPicture: Bool {
+        let types = registeredTypeIdentifiers.compactMap { UTType($0) }
+        guard !types.contains(where: { $0.conforms(to: .text) || $0.conforms(to: .url) }) else { return false }
+        return types.contains { $0.conforms(to: .image) } || canLoadObject(ofClass: UIImage.self)
+    }
+
+    /// A pasted picture's bytes in the first image type it lists, or, when it lists none, the image UIKit reads from it
+    /// as PNG.
+    func loadPastedPicture(_ done: @escaping @Sendable (Data?) -> Void) {
+        if let picture = registeredTypeIdentifiers.compactMap({ UTType($0) }).first(where: { $0.conforms(to: .image) }) {
+            _ = loadDataRepresentation(forTypeIdentifier: picture.identifier) { data, _ in done(data) }
+        } else {
+            _ = loadObject(ofClass: UIImage.self) { image, _ in done((image as? UIImage)?.pngData()) }
+        }
+    }
+}
 
 /// Says when a finger goes down on the field, before the field's menu opens from that touch. It only watches: it fails at
 /// once, never delays or cancels a touch, and lets every other gesture go on beside it.
