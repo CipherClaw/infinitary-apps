@@ -841,9 +841,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
                 : invoke("inf:accounts:custom:review", baseUrl, mode),
           ),
         address: (baseUrl, deviceId) =>
-          deviceId
-            ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
-            : invoke("inf:accounts:custom:address", baseUrl),
+          readableRequest("inf:accounts:custom:address", () =>
+            deviceId
+              ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
+              : invoke("inf:accounts:custom:address", baseUrl),
+          ),
         connect: (input, deviceId) =>
           readableRequest("inf:accounts:custom:connect", () =>
             deviceId
