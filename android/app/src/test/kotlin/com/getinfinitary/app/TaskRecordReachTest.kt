@@ -14,7 +14,6 @@ import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -23,7 +22,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLooper
 
 /**
  * A task's record across a quick reconnect, one the phone's words never show. The session decodes on the main looper,
@@ -71,19 +69,7 @@ class TaskRecordReachTest : PhoneScreenFixture() {
         assertTrue("The record still says the computer is out of reach a quarter of a second after it came back", gone)
     }
 
-    /** Moves the main looper and the record's clock a frame at a time until `done`, for at most `count` frames. */
-    private fun frames(count: Int, done: () -> Boolean): Boolean {
-        repeat(count) {
-            if (done()) return true
-            ShadowLooper.idleMainLooper(FRAME_MS.toLong(), TimeUnit.MILLISECONDS)
-            compose.mainClock.advanceTimeByFrame()
-        }
-        return done()
-    }
-
     private companion object {
-        /** The test clock's frame in milliseconds, `MainTestClock`'s default. */
-        const val FRAME_MS = 16
         /** Twice the second the record waits between its reads (`TaskRecord`). */
         const val TWO_SECONDS = 2_000 / FRAME_MS
         const val QUARTER_SECOND = 250 / FRAME_MS

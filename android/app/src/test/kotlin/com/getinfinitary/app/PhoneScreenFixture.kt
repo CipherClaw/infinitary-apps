@@ -56,6 +56,19 @@ abstract class PhoneScreenFixture {
         condition()
     }
 
+    /**
+     * Moves the main looper and Compose's clock a frame at a time until `done`, for at most `count` frames: with the
+     * clock's auto advance off, a screen's own waits, such as a poll's second, move only as far as the test says.
+     */
+    protected fun frames(count: Int, done: () -> Boolean): Boolean {
+        repeat(count) {
+            if (done()) return true
+            ShadowLooper.idleMainLooper(FRAME_MS.toLong(), TimeUnit.MILLISECONDS)
+            compose.mainClock.advanceTimeByFrame()
+        }
+        return done()
+    }
+
     protected fun picture(name: String) = compose.onRoot().captureRoboImage(File(pictures, "$name.png").path)
 
     /**
@@ -140,3 +153,6 @@ abstract class PhoneScreenFixture {
 
 // A tablet held sideways, as the pictures' own Wide look (pictures/PictureVariant.kt) draws it.
 internal const val WIDE = "w1280dp-h800dp-xhdpi"
+
+/** The test clock's frame in milliseconds, `MainTestClock`'s default. */
+internal const val FRAME_MS = 16
