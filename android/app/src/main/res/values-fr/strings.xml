@@ -469,7 +469,11 @@
     </plurals>
     <string name="automationRunSkippedState">Ignoré</string>
     <string name="automationScreenedNote">Non envoyé à votre second : le modèle de décision a lu ces événements comme ne remplissant clairement pas la condition Seulement si de cette automatisation.</string>
+    <string name="automationStateCompleted">Terminée</string>
+    <string name="automationStateDraft">Brouillon</string>
+    <string name="automationStateEnabled">Active</string>
     <string name="automationStateFailing">En échec</string>
+    <string name="automationStatePaused">En pause</string>
     <string name="automationWaitsFor">Seulement si</string>
     <string name="automationWaitsForNote">Votre second n’agit que sur les événements qui remplissent cette condition. Tant que le tri des événements est activé dans les Réglages, un événement qui ne remplit clairement pas cette condition ne passe pas par votre second et reste listé dans l’historique de cette automatisation.</string>
     <string name="automationWaitsForPlaceholder">Chaque événement</string>
@@ -5522,6 +5526,7 @@
     <string name="settingsAutomationTurnOn">Activer</string>
     <string name="settingsAutomationTurnOnLabel">Activer cette automatisation</string>
     <string name="settingsAutomationTurnOnQuestion">Activer cette automatisation ?</string>
+    <string name="settingsAutomationUnreadable">Impossible de lire vos automatisations pour le moment.</string>
     <string name="settingsAutomationUpdateForTimes">Cette automatisation s’exécute plusieurs fois par jour, ce que cette version de l’app ne peut pas afficher. Mettez l’app à jour pour la modifier.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Mettez Infinitary à jour sur l’ordinateur où vit votre second avant de donner plusieurs heures par jour à une automatisation.</string>
     <string name="settingsAutomationVersion">version %1$s</string>

@@ -445,7 +445,11 @@
     </plurals>
     <string name="automationRunSkippedState">已跳过</string>
     <string name="automationScreenedNote">未发送给你的大副：决定模型认为这些事件明显不符合此自动化的“仅当”条件。</string>
+    <string name="automationStateCompleted">已完成</string>
+    <string name="automationStateDraft">草稿</string>
+    <string name="automationStateEnabled">运行中</string>
     <string name="automationStateFailing">失败中</string>
+    <string name="automationStatePaused">已暂停</string>
     <string name="automationWaitsFor">仅当</string>
     <string name="automationWaitsForNote">你的大副只会处理符合此条件的事件。在设置中开启事件筛选时，明显不符合此条件的事件不会交给你的大副，但仍列在此自动化的记录中。</string>
     <string name="automationWaitsForPlaceholder">每个事件</string>
@@ -5132,6 +5136,7 @@
     <string name="settingsAutomationTurnOn">打开</string>
     <string name="settingsAutomationTurnOnLabel">打开这项自动化</string>
     <string name="settingsAutomationTurnOnQuestion">打开这项自动化？</string>
+    <string name="settingsAutomationUnreadable">目前无法读取你的自动化。</string>
     <string name="settingsAutomationUpdateForTimes">此自动化每天运行多次，此版本的应用无法显示。请更新应用后再更改它。</string>
     <string name="settingsAutomationUpdateHomeForTimes">在为自动化设置每天多个时间之前，请先更新你的大副所在的电脑上的 Infinitary。</string>
     <string name="settingsAutomationVersion">版本 %1$s</string>

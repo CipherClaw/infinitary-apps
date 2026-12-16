@@ -406,7 +406,11 @@
 "automationRunFound" = "Gefunden: %1$@";
 "automationRunSkippedState" = "Übersprungen";
 "automationScreenedNote" = "Nicht an deinen ersten Offizier gesendet: Das Entscheidungsmodell hat diese Ereignisse als eindeutig nicht passend zur Nur-wenn-Bedingung dieser Automatisierung gelesen.";
+"automationStateCompleted" = "Fertig";
+"automationStateDraft" = "Entwurf";
+"automationStateEnabled" = "Läuft";
 "automationStateFailing" = "Schlägt fehl";
+"automationStatePaused" = "Pausiert";
 "automationWaitsFor" = "Nur wenn";
 "automationWaitsForNote" = "Dein erster Offizier handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen ersten Offizier und steht weiter im Verlauf dieser Automatisierung.";
 "automationWaitsForPlaceholder" = "Jedes Ereignis";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "Einschalten";
 "settingsAutomationTurnOnLabel" = "Diese Automatisierung einschalten";
 "settingsAutomationTurnOnQuestion" = "Diese Automatisierung einschalten?";
+"settingsAutomationUnreadable" = "Deine Automatisierungen können gerade nicht gelesen werden.";
 "settingsAutomationUpdateForTimes" = "Diese Automatisierung läuft mehrmals am Tag, was diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.";
 "settingsAutomationUpdateHomeForTimes" = "Aktualisiere Infinitary auf dem Computer, auf dem dein erster Offizier lebt, bevor du einer Automatisierung mehrere Uhrzeiten am Tag gibst.";
 "settingsAutomationVersion" = "Version %1$@";

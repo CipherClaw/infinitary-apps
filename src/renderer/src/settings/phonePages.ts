@@ -1,6 +1,5 @@
 import type { AccountView } from "@shared/accounts";
 import {
-  AUTOMATION_UNREADABLE,
   type AutomationList,
   type AutomationRule,
   type AutomationRun,
@@ -459,7 +458,7 @@ export function automationPage(input: { list: AutomationList; home: string }): P
   return {
     summary: automationSummary(list.rules, unreadable),
     lead: m.settingsPhoneAutomationLead(),
-    ...(unreadable ? { unreadable: AUTOMATION_UNREADABLE } : {}),
+    ...(unreadable ? { unreadable: m.settingsAutomationUnreadable() } : {}),
     rules: list.rules.map((rule) => {
       const action = ruleAction(rule);
       return {

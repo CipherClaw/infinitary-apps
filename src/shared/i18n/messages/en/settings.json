@@ -264,6 +264,7 @@
   "settingsAutomationTurnOn": "Turn on",
   "settingsAutomationTurnOnLabel": "Turn on this automation",
   "settingsAutomationTurnOnQuestion": "Turn on this automation?",
+  "settingsAutomationUnreadable": "Your automations cannot be read right now.",
   "settingsAutomationUpdateForTimes": "This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.",
   "settingsAutomationUpdateHomeForTimes": "Update Infinitary on the computer where your first mate lives before giving an automation several times a day.",
   "settingsAutomationVersion": "version {version}",

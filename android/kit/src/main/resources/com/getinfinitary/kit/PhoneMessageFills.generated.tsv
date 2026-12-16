@@ -417,7 +417,11 @@ automationRunFound	words
 automationRunSkipped	count,date	count
 automationRunSkippedState		
 automationScreenedNote		
+automationStateCompleted		
+automationStateDraft		
+automationStateEnabled		
 automationStateFailing		
+automationStatePaused		
 automationWaitsFor		
 automationWaitsForNote		
 automationWaitsForPlaceholder		
@@ -4738,6 +4742,7 @@ settingsAutomationTuesday
 settingsAutomationTurnOn		
 settingsAutomationTurnOnLabel		
 settingsAutomationTurnOnQuestion		
+settingsAutomationUnreadable		
 settingsAutomationUpdateForTimes		
 settingsAutomationUpdateHomeForTimes		
 settingsAutomationVersion	version	

@@ -469,7 +469,11 @@
     </plurals>
     <string name="automationRunSkippedState">Ignorado</string>
     <string name="automationScreenedNote">Não enviado ao seu imediato: o modelo de decisão leu estes eventos como claramente fora da condição Somente se desta automação.</string>
+    <string name="automationStateCompleted">Concluída</string>
+    <string name="automationStateDraft">Rascunho</string>
+    <string name="automationStateEnabled">Em execução</string>
     <string name="automationStateFailing">Com falha</string>
+    <string name="automationStatePaused">Pausada</string>
     <string name="automationWaitsFor">Somente se</string>
     <string name="automationWaitsForNote">Seu imediato só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu imediato e continua no histórico desta automação.</string>
     <string name="automationWaitsForPlaceholder">Todo evento</string>
@@ -5522,6 +5526,7 @@
     <string name="settingsAutomationTurnOn">Ativar</string>
     <string name="settingsAutomationTurnOnLabel">Ativar esta automação</string>
     <string name="settingsAutomationTurnOnQuestion">Ativar esta automação?</string>
+    <string name="settingsAutomationUnreadable">Não é possível ler suas automações agora.</string>
     <string name="settingsAutomationUpdateForTimes">Esta automação roda várias vezes ao dia, o que esta versão do app não consegue mostrar. Atualize o app para alterá-la.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Atualize o Infinitary no computador onde seu imediato mora antes de dar a uma automação vários horários por dia.</string>
     <string name="settingsAutomationVersion">versão %1$s</string>

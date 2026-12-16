@@ -406,7 +406,11 @@
 "automationRunFound" = "Found: %1$@";
 "automationRunSkippedState" = "Skipped";
 "automationScreenedNote" = "Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.";
+"automationStateCompleted" = "Done";
+"automationStateDraft" = "Draft";
+"automationStateEnabled" = "Running";
 "automationStateFailing" = "Failing";
+"automationStatePaused" = "Paused";
 "automationWaitsFor" = "Only if";
 "automationWaitsForNote" = "Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.";
 "automationWaitsForPlaceholder" = "Every event";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "Turn on";
 "settingsAutomationTurnOnLabel" = "Turn on this automation";
 "settingsAutomationTurnOnQuestion" = "Turn on this automation?";
+"settingsAutomationUnreadable" = "Your automations cannot be read right now.";
 "settingsAutomationUpdateForTimes" = "This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.";
 "settingsAutomationUpdateHomeForTimes" = "Update Infinitary on the computer where your first mate lives before giving an automation several times a day.";
 "settingsAutomationVersion" = "version %1$@";

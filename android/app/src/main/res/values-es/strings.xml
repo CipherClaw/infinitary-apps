@@ -469,7 +469,11 @@
     </plurals>
     <string name="automationRunSkippedState">Omitido</string>
     <string name="automationScreenedNote">No se envió a tu primer oficial: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.</string>
+    <string name="automationStateCompleted">Hecha</string>
+    <string name="automationStateDraft">Borrador</string>
+    <string name="automationStateEnabled">En ejecución</string>
     <string name="automationStateFailing">Con fallos</string>
+    <string name="automationStatePaused">En pausa</string>
     <string name="automationWaitsFor">Solo si</string>
     <string name="automationWaitsForNote">Tu primer oficial solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu primer oficial y sigue en el historial de esta automatización.</string>
     <string name="automationWaitsForPlaceholder">Cada evento</string>
@@ -5522,6 +5526,7 @@
     <string name="settingsAutomationTurnOn">Activar</string>
     <string name="settingsAutomationTurnOnLabel">Activar esta automatización</string>
     <string name="settingsAutomationTurnOnQuestion">¿Activar esta automatización?</string>
+    <string name="settingsAutomationUnreadable">Ahora no se pueden leer tus automatizaciones.</string>
     <string name="settingsAutomationUpdateForTimes">Esta automatización se ejecuta varias veces al día, algo que esta versión de la app no puede mostrar. Actualiza la app para cambiarla.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Actualiza Infinitary en la computadora donde vive tu primer oficial antes de dar a una automatización varias horas al día.</string>
     <string name="settingsAutomationVersion">versión %1$s</string>

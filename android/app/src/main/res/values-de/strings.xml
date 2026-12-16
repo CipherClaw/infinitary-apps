@@ -457,7 +457,11 @@
     </plurals>
     <string name="automationRunSkippedState">Übersprungen</string>
     <string name="automationScreenedNote">Nicht an deinen ersten Offizier gesendet: Das Entscheidungsmodell hat diese Ereignisse als eindeutig nicht passend zur Nur-wenn-Bedingung dieser Automatisierung gelesen.</string>
+    <string name="automationStateCompleted">Fertig</string>
+    <string name="automationStateDraft">Entwurf</string>
+    <string name="automationStateEnabled">Läuft</string>
     <string name="automationStateFailing">Schlägt fehl</string>
+    <string name="automationStatePaused">Pausiert</string>
     <string name="automationWaitsFor">Nur wenn</string>
     <string name="automationWaitsForNote">Dein erster Offizier handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen ersten Offizier und steht weiter im Verlauf dieser Automatisierung.</string>
     <string name="automationWaitsForPlaceholder">Jedes Ereignis</string>
@@ -5327,6 +5331,7 @@
     <string name="settingsAutomationTurnOn">Einschalten</string>
     <string name="settingsAutomationTurnOnLabel">Diese Automatisierung einschalten</string>
     <string name="settingsAutomationTurnOnQuestion">Diese Automatisierung einschalten?</string>
+    <string name="settingsAutomationUnreadable">Deine Automatisierungen können gerade nicht gelesen werden.</string>
     <string name="settingsAutomationUpdateForTimes">Diese Automatisierung läuft mehrmals am Tag, was diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Aktualisiere Infinitary auf dem Computer, auf dem dein erster Offizier lebt, bevor du einer Automatisierung mehrere Uhrzeiten am Tag gibst.</string>
     <string name="settingsAutomationVersion">Version %1$s</string>

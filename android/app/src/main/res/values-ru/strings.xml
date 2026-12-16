@@ -481,7 +481,11 @@
     </plurals>
     <string name="automationRunSkippedState">Пропущен</string>
     <string name="automationScreenedNote">Не отправлено вашему старпому: модель решений сочла, что эти события явно не соответствуют условию «Только если» этой автоматизации.</string>
+    <string name="automationStateCompleted">Готово</string>
+    <string name="automationStateDraft">Черновик</string>
+    <string name="automationStateEnabled">Работает</string>
     <string name="automationStateFailing">Сбои</string>
+    <string name="automationStatePaused">На паузе</string>
     <string name="automationWaitsFor">Только если</string>
     <string name="automationWaitsForNote">Ваш старпом реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего старпома, но всё равно попадает в историю этой автоматизации.</string>
     <string name="automationWaitsForPlaceholder">Любое событие</string>
@@ -5717,6 +5721,7 @@
     <string name="settingsAutomationTurnOn">Включить</string>
     <string name="settingsAutomationTurnOnLabel">Включить эту автоматизацию</string>
     <string name="settingsAutomationTurnOnQuestion">Включить эту автоматизацию?</string>
+    <string name="settingsAutomationUnreadable">Сейчас не удаётся прочитать ваши автоматизации.</string>
     <string name="settingsAutomationUpdateForTimes">Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Прежде чем задавать автоматизации несколько запусков в день, обновите Infinitary на компьютере, где живёт ваш старпом.</string>
     <string name="settingsAutomationVersion">версия %1$s</string>

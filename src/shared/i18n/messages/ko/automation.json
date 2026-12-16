@@ -29,7 +29,11 @@
   },
   "automationRunSkippedState": "건너뜀",
   "automationScreenedNote": "일등항해사에게 보내지 않았어요. 결정 모델이 이 이벤트들은 이 자동화의 조건에 분명히 맞지 않는다고 판단했어요.",
+  "automationStateCompleted": "완료",
+  "automationStateDraft": "초안",
+  "automationStateEnabled": "실행 중",
   "automationStateFailing": "실패 중",
+  "automationStatePaused": "일시 정지됨",
   "automationWaitsFor": "조건",
   "automationWaitsForNote": "일등항해사는 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 이 자동화의 기록에는 남아요.",
   "automationWaitsForPlaceholder": "모든 이벤트"

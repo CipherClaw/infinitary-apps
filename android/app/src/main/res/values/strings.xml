@@ -457,7 +457,11 @@
     </plurals>
     <string name="automationRunSkippedState">Skipped</string>
     <string name="automationScreenedNote">Not sent to your first mate: the decision model read these events as plainly not meeting this automation\'s Only if condition.</string>
+    <string name="automationStateCompleted">Done</string>
+    <string name="automationStateDraft">Draft</string>
+    <string name="automationStateEnabled">Running</string>
     <string name="automationStateFailing">Failing</string>
+    <string name="automationStatePaused">Paused</string>
     <string name="automationWaitsFor">Only if</string>
     <string name="automationWaitsForNote">Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation\'s history.</string>
     <string name="automationWaitsForPlaceholder">Every event</string>
@@ -5327,6 +5331,7 @@
     <string name="settingsAutomationTurnOn">Turn on</string>
     <string name="settingsAutomationTurnOnLabel">Turn on this automation</string>
     <string name="settingsAutomationTurnOnQuestion">Turn on this automation?</string>
+    <string name="settingsAutomationUnreadable">Your automations cannot be read right now.</string>
     <string name="settingsAutomationUpdateForTimes">This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Update Infinitary on the computer where your first mate lives before giving an automation several times a day.</string>
     <string name="settingsAutomationVersion">version %1$s</string>

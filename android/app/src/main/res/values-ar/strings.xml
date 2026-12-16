@@ -505,7 +505,11 @@
     </plurals>
     <string name="automationRunSkippedState">متخطّى</string>
     <string name="automationScreenedNote">لم تُرسل إلى نائب القبطان: قرأ نموذج القرارات هذه الأحداث على أنها بوضوح لا تحقق شرط «فقط إذا» في هذه الأتمتة.</string>
+    <string name="automationStateCompleted">تمت</string>
+    <string name="automationStateDraft">مسودة</string>
+    <string name="automationStateEnabled">قيد التشغيل</string>
     <string name="automationStateFailing">تفشل</string>
+    <string name="automationStatePaused">متوقفة مؤقتًا</string>
     <string name="automationWaitsFor">فقط إذا</string>
     <string name="automationWaitsForNote">لا يتصرف نائب القبطان إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى نائب القبطان ويبقى مدرجًا في سجل هذه الأتمتة.</string>
     <string name="automationWaitsForPlaceholder">كل حدث</string>
@@ -6107,6 +6111,7 @@
     <string name="settingsAutomationTurnOn">تشغيل</string>
     <string name="settingsAutomationTurnOnLabel">تشغيل هذه الأتمتة</string>
     <string name="settingsAutomationTurnOnQuestion">تشغيل هذه الأتمتة؟</string>
+    <string name="settingsAutomationUnreadable">تعذّرت قراءة عمليات الأتمتة الآن.</string>
     <string name="settingsAutomationUpdateForTimes">تعمل هذه الأتمتة عدة مرات في اليوم، وهذا ما لا يستطيع هذا الإصدار من التطبيق عرضه. حدّث التطبيق لتغييرها.</string>
     <string name="settingsAutomationUpdateHomeForTimes">حدّث Infinitary على الحاسوب الذي يقيم عليه نائب القبطان قبل أن تعطي أتمتةً عدة أوقات في اليوم.</string>
     <string name="settingsAutomationVersion">النسخة %1$s</string>

@@ -20092,6 +20092,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not sent to your first mate: the decision model read these events as plainly not meeting this automation's Only if condition.`;
   }
+  function automationStateCompleted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت`;
+      case "de":
+        return `Fertig`;
+      case "es":
+        return `Hecha`;
+      case "fr":
+        return `Terminée`;
+      case "ja":
+        return `完了`;
+      case "ko":
+        return `완료`;
+      case "pt-BR":
+        return `Concluída`;
+      case "ru":
+        return `Готово`;
+      case "vi":
+        return `Xong`;
+      case "zh-Hans":
+        return `已完成`;
+      case "zh-Hant":
+        return `已完成`;
+      case "en-XA":
+        return `[Ðöñé ~~]`;
+      case "ar-XB":
+        return `‮Done‬`;
+    }
+    return `Done`;
+  }
+  function automationStateDraft() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسودة`;
+      case "de":
+        return `Entwurf`;
+      case "es":
+        return `Borrador`;
+      case "fr":
+        return `Brouillon`;
+      case "ja":
+        return `下書き`;
+      case "ko":
+        return `초안`;
+      case "pt-BR":
+        return `Rascunho`;
+      case "ru":
+        return `Черновик`;
+      case "vi":
+        return `Bản nháp`;
+      case "zh-Hans":
+        return `草稿`;
+      case "zh-Hant":
+        return `草稿`;
+      case "en-XA":
+        return `[Ðŕáƒţ ~~]`;
+      case "ar-XB":
+        return `‮Draft‬`;
+    }
+    return `Draft`;
+  }
+  function automationStateEnabled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيد التشغيل`;
+      case "de":
+        return `Läuft`;
+      case "es":
+        return `En ejecución`;
+      case "fr":
+        return `Active`;
+      case "ja":
+        return `実行中`;
+      case "ko":
+        return `실행 중`;
+      case "pt-BR":
+        return `Em execução`;
+      case "ru":
+        return `Работает`;
+      case "vi":
+        return `Đang chạy`;
+      case "zh-Hans":
+        return `运行中`;
+      case "zh-Hant":
+        return `執行中`;
+      case "en-XA":
+        return `[Ŕûññîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Running‬`;
+    }
+    return `Running`;
+  }
   function automationStateFailing() {
     switch (currentLanguage()) {
       case "ar":
@@ -20122,6 +20215,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Failing‬`;
     }
     return `Failing`;
+  }
+  function automationStatePaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقفة مؤقتًا`;
+      case "de":
+        return `Pausiert`;
+      case "es":
+        return `En pausa`;
+      case "fr":
+        return `En pause`;
+      case "ja":
+        return `一時停止中`;
+      case "ko":
+        return `일시 정지됨`;
+      case "pt-BR":
+        return `Pausada`;
+      case "ru":
+        return `На паузе`;
+      case "vi":
+        return `Đang tạm dừng`;
+      case "zh-Hans":
+        return `已暂停`;
+      case "zh-Hant":
+        return `已暫停`;
+      case "en-XA":
+        return `[Þáûšéð ~~]`;
+      case "ar-XB":
+        return `‮Paused‬`;
+    }
+    return `Paused`;
   }
   function automationWaitsFor() {
     switch (currentLanguage()) {
@@ -123650,6 +123774,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn on this automation?`;
   }
+  function settingsAutomationUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة عمليات الأتمتة الآن.`;
+      case "de":
+        return `Deine Automatisierungen können gerade nicht gelesen werden.`;
+      case "es":
+        return `Ahora no se pueden leer tus automatizaciones.`;
+      case "fr":
+        return `Impossible de lire vos automatisations pour le moment.`;
+      case "ja":
+        return `自動化を今は読み込めません。`;
+      case "ko":
+        return `지금은 자동화를 읽을 수 없어요.`;
+      case "pt-BR":
+        return `Não é possível ler suas automações agora.`;
+      case "ru":
+        return `Сейчас не удаётся прочитать ваши автоматизации.`;
+      case "vi":
+        return `Hiện không thể đọc các tự động hóa của bạn.`;
+      case "zh-Hans":
+        return `目前无法读取你的自动化。`;
+      case "zh-Hant":
+        return `目前無法讀取你的自動化。`;
+      case "en-XA":
+        return `[Ýöûŕ áûţöɱáţîöñš çáññöţ ƀé ŕéáð ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your automations cannot be read right now.‬`;
+    }
+    return `Your automations cannot be read right now.`;
+  }
   function settingsAutomationUpdateForTimes() {
     switch (currentLanguage()) {
       case "ar":
@@ -219570,7 +219725,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     automationRunSkipped,
     automationRunSkippedState,
     automationScreenedNote,
+    automationStateCompleted,
+    automationStateDraft,
+    automationStateEnabled,
     automationStateFailing,
+    automationStatePaused,
     automationWaitsFor,
     automationWaitsForNote,
     automationWaitsForPlaceholder,
@@ -222582,6 +222741,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationTurnOn,
     settingsAutomationTurnOnLabel,
     settingsAutomationTurnOnQuestion,
+    settingsAutomationUnreadable,
     settingsAutomationUpdateForTimes,
     settingsAutomationUpdateHomeForTimes,
     settingsAutomationVersion,
@@ -225876,7 +226036,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "automationRunSkipped": ["count", "date"],
     "automationRunSkippedState": [],
     "automationScreenedNote": [],
+    "automationStateCompleted": [],
+    "automationStateDraft": [],
+    "automationStateEnabled": [],
     "automationStateFailing": [],
+    "automationStatePaused": [],
     "automationWaitsFor": [],
     "automationWaitsForNote": [],
     "automationWaitsForPlaceholder": [],
@@ -228888,6 +229052,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationTurnOn": [],
     "settingsAutomationTurnOnLabel": [],
     "settingsAutomationTurnOnQuestion": [],
+    "settingsAutomationUnreadable": [],
     "settingsAutomationUpdateForTimes": [],
     "settingsAutomationUpdateHomeForTimes": [],
     "settingsAutomationVersion": ["version"],

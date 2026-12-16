@@ -406,7 +406,11 @@
 "automationRunFound" = "Найдено: %1$@";
 "automationRunSkippedState" = "Пропущен";
 "automationScreenedNote" = "Не отправлено вашему старпому: модель решений сочла, что эти события явно не соответствуют условию «Только если» этой автоматизации.";
+"automationStateCompleted" = "Готово";
+"automationStateDraft" = "Черновик";
+"automationStateEnabled" = "Работает";
 "automationStateFailing" = "Сбои";
+"automationStatePaused" = "На паузе";
 "automationWaitsFor" = "Только если";
 "automationWaitsForNote" = "Ваш старпом реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего старпома, но всё равно попадает в историю этой автоматизации.";
 "automationWaitsForPlaceholder" = "Любое событие";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "Включить";
 "settingsAutomationTurnOnLabel" = "Включить эту автоматизацию";
 "settingsAutomationTurnOnQuestion" = "Включить эту автоматизацию?";
+"settingsAutomationUnreadable" = "Сейчас не удаётся прочитать ваши автоматизации.";
 "settingsAutomationUpdateForTimes" = "Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.";
 "settingsAutomationUpdateHomeForTimes" = "Прежде чем задавать автоматизации несколько запусков в день, обновите Infinitary на компьютере, где живёт ваш старпом.";
 "settingsAutomationVersion" = "версия %1$@";

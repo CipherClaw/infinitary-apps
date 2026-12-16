@@ -406,7 +406,11 @@
 "automationRunFound" = "發現：%1$@";
 "automationRunSkippedState" = "已略過";
 "automationScreenedNote" = "未傳送給你的大副：判斷模型認為這些事件明顯不符合此自動化的「僅當」條件。";
+"automationStateCompleted" = "已完成";
+"automationStateDraft" = "草稿";
+"automationStateEnabled" = "執行中";
 "automationStateFailing" = "失敗中";
+"automationStatePaused" = "已暫停";
 "automationWaitsFor" = "僅當";
 "automationWaitsForNote" = "你的大副只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的大副，但仍列在此自動化的紀錄中。";
 "automationWaitsForPlaceholder" = "每個事件";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "開啟";
 "settingsAutomationTurnOnLabel" = "開啟這項自動化";
 "settingsAutomationTurnOnQuestion" = "要開啟這項自動化嗎？";
+"settingsAutomationUnreadable" = "目前無法讀取你的自動化。";
 "settingsAutomationUpdateForTimes" = "此自動化每天執行多次，此版本的應用程式無法顯示。請更新應用程式後再變更它。";
 "settingsAutomationUpdateHomeForTimes" = "在為自動化設定每天多個時間之前，請先更新你的大副所在的電腦上的 Infinitary。";
 "settingsAutomationVersion" = "版本 %1$@";

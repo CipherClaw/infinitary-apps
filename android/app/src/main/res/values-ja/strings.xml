@@ -445,7 +445,11 @@
     </plurals>
     <string name="automationRunSkippedState">スキップ</string>
     <string name="automationScreenedNote">一等航海士には送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。</string>
+    <string name="automationStateCompleted">完了</string>
+    <string name="automationStateDraft">下書き</string>
+    <string name="automationStateEnabled">実行中</string>
     <string name="automationStateFailing">失敗中</string>
+    <string name="automationStatePaused">一時停止中</string>
     <string name="automationWaitsFor">条件</string>
     <string name="automationWaitsForNote">一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。</string>
     <string name="automationWaitsForPlaceholder">すべてのイベント</string>
@@ -5132,6 +5136,7 @@
     <string name="settingsAutomationTurnOn">オンにする</string>
     <string name="settingsAutomationTurnOnLabel">この自動化をオンにする</string>
     <string name="settingsAutomationTurnOnQuestion">この自動化をオンにしますか？</string>
+    <string name="settingsAutomationUnreadable">自動化を今は読み込めません。</string>
     <string name="settingsAutomationUpdateForTimes">この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。</string>
     <string name="settingsAutomationUpdateHomeForTimes">自動化に1日複数の時刻を設定する前に、一等航海士がいるコンピューターのInfinitaryをアップデートしてください。</string>
     <string name="settingsAutomationVersion">バージョン %1$s</string>

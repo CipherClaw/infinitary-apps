@@ -15,11 +15,20 @@ import * as m from "./i18n/messages.generated.ts";
  * opened a terminal; times in the person's own locale.
  */
 
-export const AUTOMATION_STATE_WORDS: Record<AutomationState, string> = {
-  draft: "Draft",
-  enabled: "Running",
-  paused: "Paused",
-  completed: "Done",
+/** Each state's word, worded each time it is read, so it follows the app's language. */
+export const AUTOMATION_STATE_WORDS: Readonly<Record<AutomationState, string>> = {
+  get draft() {
+    return m.automationStateDraft();
+  },
+  get enabled() {
+    return m.automationStateEnabled();
+  },
+  get paused() {
+    return m.automationStatePaused();
+  },
+  get completed() {
+    return m.automationStateCompleted();
+  },
 };
 
 export const AUTOMATION_STATE_TONES: Record<AutomationState, "ok" | "idle" | "ring"> = {

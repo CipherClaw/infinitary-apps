@@ -445,7 +445,11 @@
     </plurals>
     <string name="automationRunSkippedState">건너뜀</string>
     <string name="automationScreenedNote">일등항해사에게 보내지 않았어요. 결정 모델이 이 이벤트들은 이 자동화의 조건에 분명히 맞지 않는다고 판단했어요.</string>
+    <string name="automationStateCompleted">완료</string>
+    <string name="automationStateDraft">초안</string>
+    <string name="automationStateEnabled">실행 중</string>
     <string name="automationStateFailing">실패 중</string>
+    <string name="automationStatePaused">일시 정지됨</string>
     <string name="automationWaitsFor">조건</string>
     <string name="automationWaitsForNote">일등항해사는 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 이 자동화의 기록에는 남아요.</string>
     <string name="automationWaitsForPlaceholder">모든 이벤트</string>
@@ -5132,6 +5136,7 @@
     <string name="settingsAutomationTurnOn">켜기</string>
     <string name="settingsAutomationTurnOnLabel">이 자동화 켜기</string>
     <string name="settingsAutomationTurnOnQuestion">이 자동화를 켤까요?</string>
+    <string name="settingsAutomationUnreadable">지금은 자동화를 읽을 수 없어요.</string>
     <string name="settingsAutomationUpdateForTimes">이 자동화는 하루에 여러 번 실행되며, 이 버전의 앱에서는 표시할 수 없습니다. 변경하려면 앱을 업데이트하세요.</string>
     <string name="settingsAutomationUpdateHomeForTimes">자동화에 하루 여러 시간을 지정하기 전에 일등항해사가 있는 컴퓨터의 Infinitary를 업데이트하세요.</string>
     <string name="settingsAutomationVersion">버전 %1$s</string>

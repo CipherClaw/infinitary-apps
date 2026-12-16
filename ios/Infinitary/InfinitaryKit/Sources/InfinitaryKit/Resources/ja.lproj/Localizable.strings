@@ -406,7 +406,11 @@
 "automationRunFound" = "見つかったこと: %1$@";
 "automationRunSkippedState" = "スキップ";
 "automationScreenedNote" = "一等航海士には送っていません。判断モデルが、これらのイベントはこの自動化の条件に明らかに当てはまらないと判断しました。";
+"automationStateCompleted" = "完了";
+"automationStateDraft" = "下書き";
+"automationStateEnabled" = "実行中";
 "automationStateFailing" = "失敗中";
+"automationStatePaused" = "一時停止中";
 "automationWaitsFor" = "条件";
 "automationWaitsForNote" = "一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。";
 "automationWaitsForPlaceholder" = "すべてのイベント";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "オンにする";
 "settingsAutomationTurnOnLabel" = "この自動化をオンにする";
 "settingsAutomationTurnOnQuestion" = "この自動化をオンにしますか？";
+"settingsAutomationUnreadable" = "自動化を今は読み込めません。";
 "settingsAutomationUpdateForTimes" = "この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。";
 "settingsAutomationUpdateHomeForTimes" = "自動化に1日複数の時刻を設定する前に、一等航海士がいるコンピューターのInfinitaryをアップデートしてください。";
 "settingsAutomationVersion" = "バージョン %1$@";

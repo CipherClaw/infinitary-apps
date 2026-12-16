@@ -406,7 +406,11 @@
 "automationRunFound" = "Encontrado: %1$@";
 "automationRunSkippedState" = "Omitido";
 "automationScreenedNote" = "No se envió a tu primer oficial: el modelo de decisión leyó estos eventos como claramente fuera de la condición Solo si de esta automatización.";
+"automationStateCompleted" = "Hecha";
+"automationStateDraft" = "Borrador";
+"automationStateEnabled" = "En ejecución";
 "automationStateFailing" = "Con fallos";
+"automationStatePaused" = "En pausa";
 "automationWaitsFor" = "Solo si";
 "automationWaitsForNote" = "Tu primer oficial solo actúa ante los eventos que cumplen esto. Mientras el filtro de eventos esté activado en Configuración, un evento que claramente no cumple esto no llega a tu primer oficial y sigue en el historial de esta automatización.";
 "automationWaitsForPlaceholder" = "Cada evento";
@@ -4544,6 +4548,7 @@
 "settingsAutomationTurnOn" = "Activar";
 "settingsAutomationTurnOnLabel" = "Activar esta automatización";
 "settingsAutomationTurnOnQuestion" = "¿Activar esta automatización?";
+"settingsAutomationUnreadable" = "Ahora no se pueden leer tus automatizaciones.";
 "settingsAutomationUpdateForTimes" = "Esta automatización se ejecuta varias veces al día, algo que esta versión de la app no puede mostrar. Actualiza la app para cambiarla.";
 "settingsAutomationUpdateHomeForTimes" = "Actualiza Infinitary en la computadora donde vive tu primer oficial antes de dar a una automatización varias horas al día.";
 "settingsAutomationVersion" = "versión %1$@";
