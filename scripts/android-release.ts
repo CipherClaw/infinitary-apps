@@ -101,8 +101,9 @@ export const LISTING_LIMITS = { "title.txt": 30, "short-description.txt": 80, "f
 export const LISTING_LANGUAGES = [
   ["en-US", "en-US", "en"], ["ar", "ar", "ar"], ["de-DE", "de-DE", "de"],
   ["es-ES", "es-ES", "es"], ["fr-FR", "fr-FR", "fr"], ["ja-JP", "ja-JP", "ja"],
-  ["ko-KR", "ko-KR", "ko"], ["pt-BR", "pt-BR", "pt-BR"], ["ru-RU", "ru-RU", "ru"],
-  ["vi", "vi", "vi"], ["zh-CN", "zh-Hans-CN", "zh-Hans"], ["zh-TW", "zh-Hant-TW", "zh-Hant"],
+  ["ko-KR", "ko-KR", "ko"], ["pl-PL", "pl-PL", "pl"], ["pt-BR", "pt-BR", "pt-BR"],
+  ["ru-RU", "ru-RU", "ru"], ["vi", "vi", "vi"], ["zh-CN", "zh-Hans-CN", "zh-Hans"],
+  ["zh-TW", "zh-Hant-TW", "zh-Hant"],
 ] as const;
 export const LISTING_LOCALES = LISTING_LANGUAGES.map(([locale]) => locale);
 

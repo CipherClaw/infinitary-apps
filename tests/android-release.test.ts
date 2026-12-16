@@ -188,6 +188,7 @@ describe("the Play listing under packaging/play-store", () => {
       fr: "fr-FR",
       ja: "ja-JP",
       ko: "ko-KR",
+      pl: "pl-PL",
       "pt-BR": "pt-BR",
       ru: "ru-RU",
       vi: "vi",

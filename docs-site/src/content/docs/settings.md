@@ -122,7 +122,7 @@ Each offers Infinitary's own font, **This computer's font**, or one of your **In
 
 **Language** sets the words Infinitary shows, and the language your first mate and crew write to you in.
 English is the default.
-The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, and Russian, each named in its own language.
+The others are Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese as written in Brazil, Vietnamese, Arabic, Russian, and Polish, each named in its own language.
 Some parts of Infinitary still show English.
 
 ### Sound
