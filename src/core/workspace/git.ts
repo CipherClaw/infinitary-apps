@@ -347,6 +347,10 @@ async function runGit(
       ...options.env,
       // Where that git's own parts are: never the caller's to change.
       ...app?.env,
+      // Left alone, `git status` takes index.lock to save the refreshed
+      // index, and a commit the person or a crewmate makes in that folder
+      // meanwhile fails. What has to write the index still locks it.
+      GIT_OPTIONAL_LOCKS: "0",
       // Worktree/commit plumbing must not stall on user hooks or signing,
       // and GitHub answers only to the app's own sign-in (`hostEnv.ts`).
       GIT_CONFIG_PARAMETERS: [

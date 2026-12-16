@@ -51,17 +51,11 @@ const PORCELAIN_LINE = /^([ MADRCU?!]{1,2}) (.+)$/;
 /**
  * The workspace-relative paths git reports as changed, staged or not, untracked included.
  * The lint and place tools, and a reconcile with no live task, read this
- * while the host may be committing a turn, so the read never takes git's
- * optional index lock: a read holding it makes the turn's `git add` or
- * `git commit` fail on `index.lock: File exists` (`commitWorkspace`).
+ * while the host may be committing a turn (`commitWorkspace`), which relies
+ * on the git runner's reads never taking the index lock.
  */
 export async function changedPaths(workspaceDir: string): Promise<string[]> {
-  const out = await git(workspaceDir, [
-    "--no-optional-locks",
-    "status",
-    "--porcelain",
-    "--untracked-files=all",
-  ]);
+  const out = await git(workspaceDir, ["status", "--porcelain", "--untracked-files=all"]);
   return out
     .split("\n")
     .map((line) => line.trimEnd())
