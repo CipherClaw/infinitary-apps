@@ -604,7 +604,7 @@ Where each journey runs:
 | A request for journeys (`journeys.yml`) | every named journey when `platforms=linux` or `both` | tagged tests when `platforms=mac` or `both`, every test of each edited named journey once more with `mac_once`, or every test with `mac_all` |
 | A requested full check (`verify.yml`) | every journey | every tagged test, or every journey with `all_journeys` |
 | The run on `main` (`main.yml`) | none | every tagged test |
-| The swept batch (`batch-checks.yml`), which an alpha from its merges reuses | every journey | every journey |
+| The desktop sweep in a batch (`batch-checks.yml`), which an alpha can reuse | every journey | every journey |
 | An alpha that reuses main's checks (`release.yml`, `part: journeys`) | every journey | every journey |
 | A manual alpha without reusable proof (`verify.yml`) | every journey | every journey |
 
@@ -918,7 +918,7 @@ Beside the wait, its `sort` job reads each push against the swept batch ("The sw
 
 ## The swept batch
 
-This project merges in batches of the person's own (`docs/forge.md`, "Batches of your own"), so a change merges only when it passed the alpha's whole check together with every change approved beside it, and the alpha needs no second run of it (INF-2430's plan, piece 3; INF-2952's plan, piece 3; INF-3759's plan, piece 3).
+This project merges in batches of the person's own (`docs/forge.md`, "Batches of your own"), so each change passes its batch's checks together with every change approved beside it, and an alpha can reuse a desktop sweep that ran (INF-2430's plan, piece 3; INF-2952's plan, piece 3; INF-3759's plan, piece 3).
 A change is a task's pushed branch with no pull request of its own, and each push of that branch runs the change's own check ("A pushed branch").
 The captain's merge click on its merge card puts the approved version in line.
 The app at the captain's home combines the line into one branch, `infinitary-batch/<id>`, one commit per change, and opens it as one pull request with the captain's sign-in ("A batch pull request").
@@ -941,6 +941,9 @@ A push with that token starts no run, so the app takes the commit as the batch's
 A version that already carries the trailer is not regenerated again, so its checks read whether the generators agree with it, and a generator that changed a file not marked generated fails the first job, naming the file.
 The same job then runs the catalog check, the Keyboard page check and the docs site's languages check on the regenerated files (`scripts/languages-check.sh`, the captain's pick in the daily velocity review of 2026-12-08: "check languages and messages in the batch's first job"), so a batch whose changes together leave a word, a page or a phone message file out of step in some language fails a few minutes in and every other job skips, rather than failing in the code checks while every lane runs on until the stop; `pnpm check` runs them again in the code checks.
 The release notes check counts that commit as no change of its own (`docs/release-notes.md`).
+The path reader skips the desktop sweep, the critical path, the Linux startup fixtures and their retries and confirms when the combined batch changes only Android or iPhone files and their release-note entries or exclusions.
+It uses the phone exclusions from `main.yml`: the shared iPhone font notice still needs the desktop sweep, as does any non-phone file outside the release-note ledger.
+A batch with no phone changes or an unreadable diff keeps the desktop sweep.
 The sweep is `verify.yml` with every journey and without the phone check, the whole check an alpha reuses: an alpha from a merge it checked runs no lane itself (the captain on INF-2508: "Keep every journey in the batch, and let an alpha reuse them").
 A sweep without every journey's complete set still lends its Linux checks and Mac lanes, and the alpha then runs every journey itself (INF-2480; `scripts/main-alpha-proof.mjs`).
 Its eight Linux test groups use `LINUX_RUNNER`, the PC-only queue, then hosted Ubuntu when unset; they do not use `LINUX_QUEUES.checks`, whose mixed fleet includes guests without Chromium dependencies; its other Linux jobs stay hosted.
@@ -950,7 +953,7 @@ The `startup` job runs the Linux automatic startup fixtures, `linux-startup.yml`
 The `notes` job runs the release notes check, `node scripts/release-notes.ts batch`, and the phone contract flag on the same version on GitHub's hosted Ubuntu, measured from the main version the batch left: each change's commit must add its note or exclusion as the alpha counts it (`docs/release-notes.md`, "The release check"), so a held batch's fix, whose own check skipped both ("A pushed branch"), has its note read before it merges.
 The `windows` job builds the Windows installer and checks it on a fresh Windows 11 virtual machine, `windows.yml`, when `scripts/windows-paths.ts` finds the batch touches Windows-relevant files (the captain's pick on the Windows plan; `docs/windows.md`, "The checks").
 The `android-paths` job reads whether the batch changes `android/`, a phone generator or the Android check's own files (`node scripts/affected-android.ts --batch`), and when it does the `android` job runs `android.yml`'s build, JVM tests and pictures on the batch's version on hosted Ubuntu, with no emulator journey ("The Android check on request").
-The last job, `Merge batch · Batch passed (tree T; base B)`, passes once the sweep, the critical path and the startup fixtures passed, or once every failed job's test files passed their confirm, and in either case the release notes check passed, the Windows check passed or skipped, and the Android check passed or skipped; it names the tree T of the batch's version and the main version B its branch left `main` at.
+The last job, `Merge batch · Batch passed (tree T; base B)`, passes once the sweep, the critical path and the startup fixtures passed, once the path reader deliberately skipped all three, or once every failed job's test files passed their confirm, and in every case the release notes check passed, the Windows check passed or skipped, and the Android check passed or skipped; it names the tree T of the batch's version and the main version B its branch left `main` at.
 Its `Read the batch` job reads T and B with git from the commits alone, fetched without their trees or files, and never asks GitHub's compare answer, which builds the batch's whole diff first and can refuse it under heavy load, holding the batch on one reading (INF-4683).
 The batch stops at its first code-check failure (the captain's pick on INF-3925), and stops its Mac and Windows jobs once a confirm fails again on the test files it named, letting the Linux lanes finish (the captain's pick on INF-5113, revised on INF-9435, "Let the Linux lanes finish").
 Its `watch` job, `Merge batch · Watch for a stop`, reads the run every half minute while a failure can still cancel work (`scripts/batch-stop.mjs`), on the `watch` Linux kind, which the project's home sends to the PC's Linux places (the captain's pick in the daily velocity review: "Move the batch's watch off GitHub's Linux machines, onto one of your PC's Linux places").
@@ -1498,7 +1501,7 @@ INF-6259's weekly audit widened it again with the captain's choice "Wider journe
 INF-7820's weekly audit widened it with journeys that import a stand-in declaring the edited area (rule 13) and three fallback rows for requests: the host's card modules request the secret ask, secret bring and work setup journeys, the last turn, conversation card and prompt request the card threads journey, and the change story modules request the continued merge journey.
 INF-9437's audit kept hook rules 4 and 6 for every journey, not only `*-keys.spec.ts`: every journey reading a `data-*` hook the change adds or removes (rule 4) or drawn by an edited screen region (rule 6, hub hooks aside).
 INF-10224's weekly audit added five fallback rows for requests, each for journeys that broke in the batch through a flow no import reaches: automation prompt revisions, the English account and settings words, the task tools and task query, the held words and crew steer, and Pi's patches ("Journeys on the pull request" lists them).
-The swept batch runs every journey on Linux, the application and desktop projects on the mixed Macs, and the critical path before an approved change reaches `main` ("The swept batch").
+The desktop sweep in a batch runs every journey on Linux, the application and desktop projects on the mixed Macs, and the critical path before an approved change reaches `main` ("The swept batch").
 So a journey the change only reaches some other way, by a word, a helper most journeys import or an unmarked fallback row, is checked there, and a break found there sends the change back to its task.
 
 | Check | A task branch requests it when | It requests |
@@ -1610,7 +1613,7 @@ A file with a tagged test runs on both: its tagged tests on the Mac, and its oth
 A tagged test still needs native proof; a Linux-only request does not claim to provide that proof.
 `linux-overflow` packs the chosen files into six-minute groups separately for parallel and desktop files, on Linux machines running beside the Mac.
 Where its parts run on GitHub's hosted Ubuntu (a hosted call, or no `LINUX_RUNNER` and no `journeys` queue in `LINUX_QUEUES`), they are cut by measured hosted time instead (INF-8593's fix 3, the captain's pick).
-The chooser's `hosted-timing-run` step reads the batch workflow's plain run list for the newest passing run from one of this project's own `infinitary-batch/` branches that kept a `journey-timing-Linux-source-*` report, writes the jobs of each of its attempts, and downloads those reports; the swept batch runs every journey on hosted Ubuntu, so each journey has a reading.
+The chooser's `hosted-timing-run` step reads the batch workflow's plain run list for the newest passing run from one of this project's own `infinitary-batch/` branches that kept a `journey-timing-Linux-source-*` report, writes the jobs of each of its attempts, and downloads those reports; a batch that ran the desktop sweep has a reading for every journey on hosted Ubuntu.
 `hostedPlacement` in `scripts/journey-budget.ts` reads them as the calibrated estimate below does, then cuts each lane into the fewest parts of at most six minutes, evened out, a parallel part's time being its files spread over the observed workers, so the serial lane splits as the parallel one does.
 When a chosen journey runs longer than six minutes, its time is the limit instead, since its part already sets when the request ends; an unread journey takes its lane's middle reading, and a part under two minutes joins its lane's lightest while that stays within the limit.
 A request starts at most `HOSTED_PARTS`, 20 parts, so three wide requests run at once within the Team plan's 60 hosted Linux jobs; past it each lane takes parts by its share of the measured time.
