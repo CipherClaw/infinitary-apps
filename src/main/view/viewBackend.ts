@@ -98,6 +98,7 @@ import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
 import { crewmateFilesUnheard, crewmateLineTooLong } from "./crewmateTabFiles";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
@@ -468,8 +469,7 @@ export class ViewBackend {
   private readonly approver: MacApprover;
   private readonly pairedClipboard: PairedClipboard | undefined;
   private pairedCopyView: SecretsView | undefined;
-  /** The other Mac's cards as last heard, named here, before this Mac's approver shapes them. */
-  private cardsHeard: unknown;
+  private readonly cardsHeard = new HeardCards((cards) => this.approver.shown(cards));
   private readonly joined: JoinedHome;
   private readonly record: Joined;
   /**
@@ -549,8 +549,8 @@ export class ViewBackend {
         options.ownAuthentication?.() ?? macAuthentication(options.approver?.()),
       // The window's cards follow whether this Mac approves and which waiting brings hand kept keys.
       changed: () => {
-        if (this.cardsHeard !== undefined)
-          options.broadcast("inf:cards", this.approver.shown(this.cardsHeard));
+        const again = this.cardsHeard.again();
+        if (again !== undefined) options.broadcast("inf:cards", again);
         options.broadcast("inf:secrets:changed", {});
       },
     });
@@ -661,8 +661,10 @@ export class ViewBackend {
       },
       onPush: (channel, pushed, replayed) => {
         // The first mate's own cards name its computer where they say this computer.
-        if (channel === "inf:cards") this.cardsHeard = namedCards(pushed, () => this.homeName());
-        const payload = channel === "inf:cards" ? this.approver.shown(this.cardsHeard) : pushed;
+        const payload =
+          channel === "inf:cards"
+            ? this.cardsHeard.pushed(namedCards(pushed, () => this.homeName()))
+            : pushed;
         // A use or the captain's switch for this Mac changed there.
         if (channel === "inf:secrets:changed") void this.approver.refresh();
         if (channel === "inf:cards") this.notices.observe(payload);
@@ -1066,6 +1068,7 @@ export class ViewBackend {
     // The window's preload reads the answer against the contract, as it reads this Mac's own,
     // with the other Mac's own words naming it where they say this computer.
     const name = () => this.homeName();
+    const reading = this.cardsHeard.reading();
     try {
       const homeChanges = this.link.state().homeChanges;
       if (channel === "inf:forges:projects-listed")
@@ -1154,7 +1157,12 @@ export class ViewBackend {
         };
         if (copied) this.pairedCopyView = answer as SecretsView;
       }
-      return namedHere(channel, answer, name) as InvokeResponse<C>;
+      const named = namedHere(channel, answer, name);
+      // The window's first drawing is shaped as a push's: a use card offers only this Mac's answers,
+      // a setup card carries this Mac's code and Confirm here, a key bring card where to set it up.
+      return (
+        channel === "inf:cards:list" ? this.cardsHeard.listed(named, reading) : named
+      ) as InvokeResponse<C>;
     } catch (caught) {
       throw namedHereError(caught, name);
     }
