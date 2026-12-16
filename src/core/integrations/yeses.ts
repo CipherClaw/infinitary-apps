@@ -3,6 +3,7 @@ import {
   placeViewSchema,
   taskYesViewSchema,
 } from "@shared/integrations";
+import { savedPlace } from "@shared/placeFacts";
 import type {
   IntegrationAllowance,
   IntegrationAsk,
@@ -48,18 +49,19 @@ export function scopeOf(spec: IntegrationActionSpec, input: unknown): Integratio
 /**
  * What Always allow saves for this call (`IntegrationAsk.always`): the
  * whole action (undefined) for a read or an action whose kind names no
- * place; no lasting yes for a forge's removal or a change to a project's own
- * path; otherwise the place alone (the captain's pick "The same place only;
- * the whole action stays a Settings choice"), which outside a project is the
- * exact request, method and path (the captain's pick "Let Always allow here
- * cover that exact account request").
+ * place; no lasting yes for a removal or a change to the container itself,
+ * whichever kind declares it (rule R6 of the one consent check's plan);
+ * otherwise the place alone (the captain's pick "The same place only; the
+ * whole action stays a Settings choice"), which outside a container is the
+ * exact place, such as a forge's method and path (the captain's pick "Let
+ * Always allow here cover that exact account request").
  */
 export function lastingYes(
   spec: IntegrationActionSpec,
   scope: IntegrationScope,
 ): IntegrationAsk["always"] {
   if (spec.effect === "reads" || !spec.scope) return undefined;
-  if (scope.forge && (scope.forge.removes || scope.forge.size === "project")) return "none";
+  if (scope.place && (scope.place.removes || scope.place.size === "container")) return "none";
   return "place";
 }
 
@@ -195,7 +197,7 @@ export class IntegrationYeses {
     const grant: IntegrationPlaceGrant = {
       scope: scope.key,
       words: scope.words,
-      ...(scope.forge ? { forge: scope.forge } : {}),
+      ...(scope.place ? { forge: savedPlace(scope.place) } : {}),
       signature: actionSignature(spec),
       mark: this.ruleMark(ref, spec),
       at: this.now(),
