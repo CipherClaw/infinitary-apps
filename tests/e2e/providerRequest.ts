@@ -6,6 +6,9 @@ import {
   withoutWordsMarks,
 } from "@shared/servedFrame";
 import { decode } from "@toon-format/toon";
+import { NotPlainCommand, type PlainCommand, shellCommands } from "../../src/core/axi/commandLine";
+import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands";
+import { seatCommandWords } from "../../src/core/axi/seatRegistry";
 import type { WakeChoice } from "../../src/core/orchestrator/captainWakes";
 import { CHECK_OBSERVATIONS_LEAD } from "../../src/core/orchestrator/deliveryWakes";
 import {
@@ -175,6 +178,30 @@ export function requestToolNames(body: string): string[] {
     const name = tool.function?.name ?? tool.name;
     return name ? [name] : [];
   });
+}
+
+/** The command tool under either name a first mate's request offers it by. */
+const SEAT_COMMAND_TOOL_NAMES = [
+  SEAT_COMMAND_TOOL_NAME,
+  `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
+];
+
+/** A line of the list a first mate served commands is told its tools by: the tool, then its command. */
+const SEAT_COMMAND_LISTED = /^- ([a-z_]+): `([a-z-]+ [a-z-]+)` - /gm;
+
+/**
+ * The tools a first mate's request gives it, by each tool's own name: the
+ * ones it offers and, where it offers the command tool in their place
+ * (docs/axi-commands.md, "The first mate's commands"), the ones its
+ * instructions list a command for.
+ */
+export function firstmateToolNames(body: string): string[] {
+  const offered = requestToolNames(body);
+  if (!offered.some((name) => SEAT_COMMAND_TOOL_NAMES.includes(name))) return offered;
+  const listed = [...servedInstructions(body).matchAll(SEAT_COMMAND_LISTED)].flatMap(
+    ([, tool = "", command]) => (seatCommandWords(tool) === command ? [tool] : []),
+  );
+  return [...offered, ...listed];
 }
 
 /** The id each row section keys its rows by, as the first mate renders them. */
@@ -531,6 +558,53 @@ export function calledTool(body: string, name: string): boolean {
   return toolCallCount(body, name) > 0;
 }
 
+/** A JSON string as a request's text carries it, quotes included. */
+const JSON_STRING = '"(?:[^"\\\\]|\\\\.)*"';
+
+/** A call of the tool served as `name` in a request's text, up to where its arguments start. */
+function callOpening(name: string): string {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return `"name": ?"${escaped}"(?:, ?"[a-z_]+": ?"[^"\\\\]*")*, ?"(?:arguments|input)":`;
+}
+
+/**
+ * Every line a first mate's command tool was called with in `body`: the
+ * `command` of a call whose arguments ride as JSON text (chat completions,
+ * the Responses API) or as an object (Anthropic's messages).
+ */
+function seatCommandLines(body: string): string[] {
+  return SEAT_COMMAND_TOOL_NAMES.flatMap((name) => {
+    const call = new RegExp(
+      `${callOpening(name)} ?(?:(${JSON_STRING})|\\{ ?"command": ?(${JSON_STRING}))`,
+      "g",
+    );
+    return [...body.matchAll(call)].map(([, text, line]) =>
+      line === undefined
+        ? ((JSON.parse(JSON.parse(text as string)) as { command?: string }).command ?? "")
+        : (JSON.parse(line) as string),
+    );
+  });
+}
+
+/**
+ * How many of a line's commands call the tool that `words` runs. A help read
+ * calls no tool, and neither does a line that is not plain commands, which
+ * the command tool refuses whole.
+ */
+function commandCalls(line: string, words: string): number {
+  let commands: PlainCommand[];
+  try {
+    commands = shellCommands(line);
+  } catch (error) {
+    if (error instanceof NotPlainCommand) return 0;
+    throw error;
+  }
+  return commands.filter(({ words: [command, verb, ...rest] }) => {
+    const flags = rest.includes("--") ? rest.slice(0, rest.indexOf("--")) : rest;
+    return `${command} ${verb}` === words && !flags.includes("--help");
+  }).length;
+}
+
 /**
  * How many CALLs of the named tool the conversation so far carries (not its
  * definition), under the app's own name or the prefixed one Claude's client
@@ -538,19 +612,19 @@ export function calledTool(body: string, name: string): boolean {
  * not parsed JSON, because some callers pass only a request's tail. Short
  * string fields may sit between the name and the call's arguments: Pi 1.8.0's
  * Responses items carry `"status":"completed"` there. A definition carries
- * `parameters` or `input_schema`, never `arguments` or `input`.
+ * `parameters` or `input_schema`, never `arguments` or `input`. A first mate
+ * served commands (docs/axi-commands.md, "The first mate's commands") calls a
+ * tool by running its command through the command tool, so each such command
+ * counts as that tool's call.
  */
 export function toolCallCount(body: string, name: string): number {
   let count = 0;
   for (const served of [name, `${CLAUDE_SEAT_TOOL_PREFIX}${name}`]) {
-    const escaped = served.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const call = new RegExp(
-      `"name": ?"${escaped}"(?:, ?"[a-z_]+": ?"[^"\\\\]*")*, ?"(?:arguments|input)":`,
-      "g",
-    );
-    count += body.match(call)?.length ?? 0;
+    count += body.match(new RegExp(callOpening(served), "g"))?.length ?? 0;
   }
-  return count;
+  const words = seatCommandWords(name);
+  if (words === undefined) return count;
+  return seatCommandLines(body).reduce((sum, line) => sum + commandCalls(line, words), count);
 }
 
 function contextCrew(body: string) {
