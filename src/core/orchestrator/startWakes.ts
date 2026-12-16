@@ -450,6 +450,10 @@ function leftOutReasonWords(reason: LeftOutReason, name: string, system?: Device
   }
 }
 
+const failedAgain = (facts: { again?: true }): string =>
+  // i18n-exempt: a wake served to the first mate's model
+  facts.again ? " again, for the same reason as its last failed start" : "";
+
 export const START_WORDS: KindWords<StartFacts> = {
   "program-bound": (facts) =>
     facts.to === "crewmate"
@@ -463,15 +467,15 @@ export const START_WORDS: KindWords<StartFacts> = {
     facts.asked && facts.model
       ? `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, is running now, ${namedModelWords(facts.model)}.`
       : `[fm-op] queued task ${facts.task.id} "${facts.task.title}" started - its wait ended. A crewmate is working on it now${facts.model ? `, ${namedModelWords(facts.model)}` : ""}.`,
-  "queued-start-failed": (facts) => {
-    const failed = `could not start${facts.again ? " again, for the same reason as its last failed start" : ""}`;
-    const task = `task ${facts.task.id} "${facts.task.title}"`;
-    if (facts.by === "captain")
-      return `[fm-op] the captain pressed Start on ${task}, and it ${failed}: ${facts.error}`;
-    if (!facts.asked) return `[fm-op] queued ${task} ${failed}: ${facts.error}`;
-    if (!facts.open) return `[fm-op] ${task}, which you started, ${failed}: ${facts.error}`;
-    return `[fm-op] ${task}, which you started, ${failed}: ${facts.error.replace(/[.\s]+$/, "")}. It is still open with nothing running, so spawn no replacement: ${facts.again ? "change what stopped it before " : ""}update_task start_now tries it again, or update_task drop removes it.`;
-  },
+  "queued-start-failed": (facts) =>
+    // i18n-exempt: a wake served to the first mate's model
+    facts.by === "captain"
+      ? `[fm-op] the captain pressed Start on task ${facts.task.id} "${facts.task.title}", and it could not start${failedAgain(facts)}: ${facts.error}`
+      : facts.asked
+        ? facts.open
+          ? `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, could not start${failedAgain(facts)}: ${facts.error.replace(/[.\s]+$/, "")}. It is still open with nothing running, so spawn no replacement: ${facts.again ? "change what stopped it before " : ""}update_task start_now tries it again, or update_task drop removes it.`
+          : `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, could not start${failedAgain(facts)}: ${facts.error}`
+        : `[fm-op] queued task ${facts.task.id} "${facts.task.title}" could not start${failedAgain(facts)}: ${facts.error}`,
   "spent-start": (facts, _wake, options) => {
     const tasks = facts.tasks.map((task) => `${task.key} "${task.title}"`).join(", ");
     // i18n-exempt: a wake served to the first mate's model

@@ -76,7 +76,7 @@ function world() {
 describe("a failed start's wake", () => {
   it("reaches the first mate again when its retry fails the same way seconds later", async () => {
     const { supervisor, workspace, read, startNow } = world();
-    workspace.createTaskWorktree.mockRejectedValue(new Error(NO_REF));
+    vi.mocked(workspace.createTaskWorktree).mockRejectedValue(new Error(NO_REF));
     const { taskId, started } = await supervisor().intake.commission({
       title: "Redraft",
       intent: intentOf("redraft the application"),
@@ -112,7 +112,8 @@ describe("a failed start's wake", () => {
     ] as const;
     type Event = (typeof EVENTS)[number];
     const { tasks, workspace, supervisor, read, unread, startNow, restart } = world();
-    const refuse = (error: Error) => workspace.createTaskWorktree.mockRejectedValue(error);
+    const refuse = (error: Error) =>
+      vi.mocked(workspace.createTaskWorktree).mockRejectedValue(error);
     const signIn = new ForgeAuthRequiredError(NO_REF);
     const routeFails = () =>
       vi.spyOn(supervisor().placement, "routeTask").mockRejectedValueOnce(new Error(NO_REF));
