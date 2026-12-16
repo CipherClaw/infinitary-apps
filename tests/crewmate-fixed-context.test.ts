@@ -450,12 +450,15 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     expect(lineTokens).toBeGreaterThan(0);
     // A verb marked described-whole carries its tool's description under its template, which
     // INF-13348's approved plan adds to the prompt (progress, 504 characters); the templates and
-    // command lines keep their own 600.
+    // command lines keep their own 720. INF-13677's approved plan, part
+    // `commands-words-less-output`, makes each placeholder its field's short rule, about 110
+    // tokens across all templates, and the captain raised the cap from 600 to keep it, since its
+    // screening round measured lower output and cost with the longer templates.
     const described = APP_TOOL_COMMANDS.flatMap((def) =>
       (def.verbs as readonly AppToolVerbDef[]).filter((verb) => verb.describedWhole),
     ).map((verb) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool)?.description ?? "");
     const describedTokens = Math.ceil(described.join("\n    ").length / 4);
-    expect(lineTokens).toBeLessThan(600 + describedTokens);
+    expect(lineTokens).toBeLessThan(720 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {
