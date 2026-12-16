@@ -383,7 +383,7 @@ The parent page reaches native code only through a web message listener (`WebVie
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: a panel's page is drawn afresh as a page that stopped answering is, and card bodies and pictures are drawn afresh at once.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
-A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, Devices while its row shows, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
+A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens About for `general`, Appearance, Integrations while the computer's Google row shows, the computer's page for `devices`, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
 An item opens an automation's own page in Automation or a project's in Projects, and any other item, a kept job's included, is ignored; one of the computer's pages opened before Settings read it waits for its answer.
 Any other section, such as Secrets or a plugin's, a page whose row is hidden, or one of the computer's pages on the sample, opens nothing and answers false.
 

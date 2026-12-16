@@ -62,8 +62,8 @@ class JoinAndReadJourney : Journey() {
         // computer, by its name and reach, with no General or Devices row.
         tap(By.res("settings-button"))
         requireVisible(By.res("settings-sheet"), "By.res(\"settings-sheet\")")
-        requireVisible(By.res("settings-side-computer").text(PhoneMessages.`phoneSettingsSideFirstMate`()), "The switch's First mate side")
-        requireVisible(By.res("settings-side-phone").text(PhoneMessages.`phoneSettingsThisPhone`()), "The switch's This phone side")
+        requireVisible(By.res("settings-side-computer").hasDescendant(By.text(PhoneMessages.`phoneSettingsSideFirstMate`())), "The switch's First mate side")
+        requireVisible(By.res("settings-side-phone").hasDescendant(By.text(PhoneMessages.`phoneSettingsThisPhone`())), "The switch's This phone side")
         requireVisible(By.res("settings-computer").hasDescendant(By.text("Test Mac mini")), "The computer's row names it")
         requireVisible(By.res("settings-computer").hasDescendant(By.text("Live")), "The computer's row says its reach")
         requireAbsent(By.res("settings-appearance"), "Appearance waits on the This phone side")
