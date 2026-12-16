@@ -198,6 +198,7 @@ An approved exception is recorded here with its decision, and each holds on both
   The Android app shows the same sample ([Approved exceptions](android.md#approved-exceptions)).
 - **Swipe to decide (INF-9611's approved plan).**
   An opt-in switch under Settings → Appearance turns Home's cards into a deck answered by throwing on iPhone and iPad, with a popover menu for multiple other choices and a 4-second Undo hold ([Cards on the phone](ios.md#cards-on-the-phone)).
+  The Android app has the same switch and deck ([Approved exceptions](android.md#approved-exceptions)).
 
 ## Accessibility on the phone apps waits for the captain (captain)
 

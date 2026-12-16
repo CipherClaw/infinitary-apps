@@ -27,6 +27,7 @@
     "cards-top-bar": 336400,
     "cards-revised-scroll": 142662,
     "cards-merge": 239710,
+    "cards-swipe": 209841,
     "cards-revise": 48550,
     "cards-drafts": 100586,
     "cards-reader": 36466,
@@ -97,6 +98,7 @@
     "keyboard-scrolling": 54991,
     "rest": 262724,
     "panels": 143562,
-    "panels-files": 79727
+    "panels-files": 79727,
+    "cards-swipe": 232437
   }
 }

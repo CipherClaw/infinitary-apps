@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -257,6 +258,37 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
                 context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
+    }
+    SwipeToDecide(appearance, device)
+}
+
+/**
+ * Swipe to decide, the iPhone's switch under Appearance (docs/android.md, "Swipe to decide"): off by default and kept on
+ * this phone alone, never sent to the computer. The whole row turns it, so a tap or Enter on its words does as the switch.
+ */
+@Composable
+private fun SwipeToDecide(appearance: PhoneAppearance, device: String) {
+    val palette = LocalPalette.current
+    val on by appearance.swipeToDecide.collectAsState()
+    val words = PhoneMessages.`phoneSettingsSwipeToDecide`()
+    Spacer(Modifier.height(PhoneTheme.space2))
+    Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(value = on, role = Role.Switch, onValueChange = appearance::swipeToDecide)
+                .testTag("phone-swipe-to-decide"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(words, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.weight(1f))
+            Switch(
+                checked = on, onCheckedChange = null,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = palette.onAccent, checkedTrackColor = palette.accent,
+                    uncheckedThumbColor = palette.secondary, uncheckedTrackColor = palette.panel, uncheckedBorderColor = palette.lineStrong,
+                ),
+            )
+        }
+        Text(PhoneMessages.`phoneSettingsSwipeToDecideScope`(`device` = device), style = PhoneFonts.callout, color = palette.secondary)
     }
 }
 

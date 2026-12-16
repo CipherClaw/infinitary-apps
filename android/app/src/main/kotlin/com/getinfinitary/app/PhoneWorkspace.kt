@@ -211,6 +211,7 @@ fun PhoneWorkspace(
     fun openFilter(fromKeys: Boolean) { filterFromKeys = fromKeys; sheet = PhoneSheet.Filter }
     val draft = rememberMessageDraft()
     val pagerKeys = remember { PagerKeys() }
+    val swipe = appearance?.swipeToDecide?.collectAsState()?.value == true
     // A press of the find key asks the list to open its search and take focus, even when Tasks is already shown; the list
     // answers the ask once, so Tasks shown again later does not open a search closed since.
     var findAsked by remember { mutableStateOf(false) }
@@ -359,6 +360,9 @@ fun PhoneWorkspace(
                     if (event.nativeKeyEvent.repeatCount == 0) pagerKeys.turn?.invoke(if (event.key == Key.RightBracket) 1 else -1)
                     true
                 }
+                // Ctrl+Z takes back the choice Swipe to decide holds, as Command-Z does on the iPhone, while Home shows.
+                command && !event.isShiftPressed && event.key == Key.Z && sheet == PhoneSheet.None && (wideWindow || tab == PhoneTab.Home) &&
+                    pagerKeys.undo?.invoke() == true -> true
                 command && event.key == Key.Comma -> { sheet = PhoneSheet.Settings; true }
                 command && event.key == Key.I -> { sheet = PhoneSheet.Computer; true }
                 command && event.key == Key.J && !event.isAltPressed && (wideWindow || tab == PhoneTab.Home) && sheet == PhoneSheet.None ->
@@ -469,12 +473,12 @@ fun PhoneWorkspace(
                         side(rail, Modifier.weight(1f).fillMaxWidth())
                     }
                     CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
-                        HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                        HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, swipe, Modifier.weight(1f))
                     }
                 }
             } else when (shown) {
                 PhoneTab.Home -> CompositionLocalProvider(LocalCardOpeners provides cardOpeners(::openFromScene)) {
-                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, Modifier.weight(1f))
+                    HomeColumn(session, panels, draft, homeStage, past?.id, { pastId = null }, bodies, keeper, fieldPhotos, scene, focus.focus, { recordTask }, haze, frosted, over("message-box", 24.dp), pagerKeys, ::openConversation, { homeCard = it }, ::openFromScene, typing, onItsSide, keys, swipe, Modifier.weight(1f))
                 }
                 else -> side(shown, Modifier.weight(1f).fillMaxWidth())
             }
@@ -644,6 +648,8 @@ private fun HomeColumn(
     onItsSide: Boolean,
     /** The workspace's focus, which takes the focus back from a field whose keyboard a card or the message box puts down. */
     keys: FocusRequester,
+    /** Swipe to decide is on, so the stage shows its cards as a deck. */
+    swipe: Boolean,
     modifier: Modifier,
 ) {
     var inView by remember { mutableStateOf<com.getinfinitary.kit.PhoneCard?>(null) }
@@ -654,7 +660,7 @@ private fun HomeColumn(
             // The stage sits above the message box so the card pager keeps its whole 48dp touch area: Compose widens a
             // shorter round's touch area up into the pager, and the node drawn on top keeps the overlap.
             HomeStage(session, stage, bodies, scene, focus, Modifier.weight(1f).zIndex(1f), panels, pagerKeys, frosted, openTask, keeper, onHidePast, typing, fieldPhotos, pagerAside = cardTyping || (keyboardUp && onItsSide), snug = keyboardUp && onItsSide,
-                greetingDraft = { words -> draft.put(words) }) { card ->
+                greetingDraft = { words -> draft.put(words) }, swipe = swipe) { card ->
                 inView = card
                 onCardInView(card?.takeIf { it.panelEntryId == null }?.id)
             }

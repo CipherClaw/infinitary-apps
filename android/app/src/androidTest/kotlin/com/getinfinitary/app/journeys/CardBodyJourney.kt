@@ -7,7 +7,7 @@ import org.junit.Assert.fail
 import java.util.regex.Pattern
 
 /**
- * What the parts reading a card's body share (`cards-reads` and the keyboard parts): the shown card's body, read as the
+ * What the parts reading a card's body share (`cards-reads`, `cards-swipe` and the keyboard parts): the shown card's body, read as the
  * iPhone reads its `card-body` web view.
  *
  * The body's tag stays inside Compose: the WebView it wraps reports itself to UiAutomator by its class alone, under the
