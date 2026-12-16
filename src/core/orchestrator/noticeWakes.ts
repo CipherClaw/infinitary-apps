@@ -658,7 +658,7 @@ function moveSize(bytes: number): string {
 function renderMoveSpaceAsked(facts: Extract<WakeFacts, { kind: "move-space-asked" }>): string {
   const where =
     // i18n-exempt: a wake served to the first mate, never shown to a person
-    facts.computerId === null ? "the computer you live on" : `computer id ${facts.computerId}`;
+    facts.computerId === null ? HERE.this : `computer id ${facts.computerId}`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const purpose = facts.line === "space" ? "to receive the move" : "to prepare the move";
   // i18n-exempt: a wake served to the first mate, never shown to a person

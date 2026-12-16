@@ -585,7 +585,7 @@ export class FirstmateContext {
     if (!place) return undefined;
     if (place.kind === "computer") {
       // i18n-exempt: served only to the first mate's model
-      return `${place.name} - the captain wrote or clicked from this computer's window. A window's own setting (window true in ${seatTool("app_state")}) goes to ${place.name} via ${seatTool("app_change")} computer unless their words name another computer`;
+      return `${place.name} - the captain wrote or clicked from that computer's window. A window's own setting (window true in ${seatTool("app_state")}) goes to ${place.name} via ${seatTool("app_change")} computer unless their words name another computer`;
     }
     if (place.kind === "home") {
       const label = place.name ? `${place.name}, ${HOME.the}` : HOME.the;
