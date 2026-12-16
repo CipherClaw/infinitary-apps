@@ -421,7 +421,8 @@ extension PhoneJourney {
         try await waitForHomeOpen(raised.openIds.count - 1)
 
         // 20. A note whose body never draws offers Retry, and its button and a throw right still close it.
-        let stopped = try XCTUnwrap(try await home("swipe-stopped-note-fixture")["title"] as? String)
+        let stoppedNote = try await home("swipe-stopped-note-fixture")
+        let stopped = try XCTUnwrap(stoppedNote["title"] as? String)
         XCTAssertTrue(cardHeading(stopped).waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.buttons["retry-card"].waitForPresence(timeout: 20), "A looping body must offer Retry: \(app.debugDescription)")
         waitUntilEnabled(gotIt)
