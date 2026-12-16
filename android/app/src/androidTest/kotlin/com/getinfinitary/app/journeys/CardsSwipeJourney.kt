@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Rect
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -86,8 +87,8 @@ class CardsSwipeJourney : CardBodyJourney() {
         showCard(menu)
         bodyDrawn()
         throwCard(main = false, title = menu)
+        // While the menu is open UiAutomator reads its window alone, so every read of Home waits for the menu to close.
         val deferRow = requireVisible(By.res("swipe-menu-row-defer"), "the menu after a throw toward two other choices")
-        requireAbsent(UNDO, "The Undo capsule goes once the menu opens")
         waitForAction("swipe-direct", "not-now")
         val abandonRow = requireVisible(By.res("swipe-menu-row-abandon"), "the card's no in the menu")
         assertTrue("The card's no sits lowest", deferRow.visibleBounds.top < abandonRow.visibleBounds.top)
@@ -95,6 +96,7 @@ class CardsSwipeJourney : CardBodyJourney() {
         tapOutside()
         assertTrue("A tap outside closes the menu", waitForGone(By.res("swipe-menu-row-defer")))
         requireVisible(By.res("card-title").text(menu), "the card the closed menu leaves on Home")
+        requireAbsent(UNDO, "A menu closed with no row holds no choice to undo")
         assertNull("Closing the menu sends nothing", swipeState().past["swipe-menu"])
         throwCard(main = false, title = menu)
         requireVisible(By.res("swipe-menu-row-defer"), "the menu again")
@@ -226,12 +228,12 @@ class CardsSwipeJourney : CardBodyJourney() {
         throwCard(main = false, title = menuCard)
         requireVisible(By.res("swipe-menu-row-defer"), "the menu of the last card")
         home("swipe-held-arrival")
-        waitFor("the arrival reaching the phone while the menu is open") { device.findObject(By.res("card-pager-count"))?.text?.endsWith(" 4") == true }
+        // Home cannot be read under the open menu, so the menu stays open past the arrival's usual trip to the phone.
+        SystemClock.sleep(ARRIVAL_TRIP_MS)
         requireVisible(By.res("swipe-menu-row-defer"), "the menu still open after the arrival", 1_000)
-        requireAbsent(By.res("card-title").text(arrival), "An arriving card waits behind the open menu")
-        SystemClock.sleep(MENU_WAKE_MS)
         tap(By.res("swipe-menu-row-defer"))
         requireVisible(UNDO, "the Undo capsule after a menu row")
+        waitFor("the arrival counted on the phone") { device.findObject(By.res("card-pager-count"))?.text?.endsWith(" 4") == true }
         requireVisible(By.res("card-title").text(first), "the card drawn underneath before the arrival")
         requireAbsent(By.res("card-title").text(arrival), "The arrival waits for N new")
         waitForAction("held-menu", "defer")
@@ -309,6 +311,7 @@ class CardsSwipeJourney : CardBodyJourney() {
      */
     private fun throwCard(main: Boolean, title: String) {
         val deck = requireVisible(By.res("card-deck"), "the card deck").visibleBounds
+        thrownFrom = deck
         val y = cardTitle(title).visibleBounds.centerY()
         val inset = deck.width() / 3
         val (from, to) = if (main) deck.left + inset to deck.right - dp(8) else deck.right - inset to deck.left + dp(8)
@@ -324,9 +327,12 @@ class CardsSwipeJourney : CardBodyJourney() {
         device.waitForIdle()
     }
 
-    /** A tap high on the screen, outside the open menu. */
+    /** The deck the last throw crossed. An open menu is its own window, and UiAutomator then reads that window alone. */
+    private var thrownFrom: Rect? = null
+
+    /** A tap high on the deck, outside the menu the last throw opened. */
     private fun tapOutside() {
-        val deck = requireVisible(By.res("card-deck"), "the card deck").visibleBounds
+        val deck = checkNotNull(thrownFrom) { "A menu opens only after a throw" }
         device.click(deck.centerX(), deck.top + dp(24))
         device.waitForIdle()
     }
@@ -374,6 +380,8 @@ class CardsSwipeJourney : CardBodyJourney() {
         const val HOLD_PAST_MS = 4_500L
         /** The menu's rows take a press only 300 ms after it opens, so a lift that opened it never picks a row. */
         const val MENU_WAKE_MS = 400L
+        /** Longer than the menu's 300 ms wake and a test home's card reaching the phone, which takes well under a second. */
+        const val ARRIVAL_TRIP_MS = 1_500L
         /** 5 ms a step: a throw of about 300 ms, slow enough to decide by distance. */
         const val THROW_STEPS = 60
         const val MOST_SCROLLS = 8
