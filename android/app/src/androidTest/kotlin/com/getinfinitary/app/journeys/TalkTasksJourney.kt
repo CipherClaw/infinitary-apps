@@ -361,8 +361,14 @@ class TalkTasksJourney : TalkJourney() {
             val noticed = wordsIn(notice)
             notice.click()
             requireThat(waitForGone(By.res("phone-notice")), "The notice stayed after its tap")
-            val heading = wordsIn(requireVisible(By.res("card-title"), "the card the notice opens"))
-            requireThat(noticed.contains(heading), "The notice \"$noticed\" opened \"$heading\"")
+            // Home comes back on its row's first page and then turns to the card. While the row turns, the title of a page
+            // being left can be found and then go stale or name the wrong card; at rest the row holds one title, the card's.
+            var titles = emptyList<String>()
+            val opened = soon {
+                titles = device.findObjects(By.res("card-title")).mapNotNull { it.text?.takeIf(String::isNotEmpty) }
+                titles.size == 1 && noticed.contains(titles.single())
+            }
+            requireThat(opened, "The notice \"$noticed\" opened $titles")
         }
         tab("home")
         requireVisible(By.res("card-title"), "Home's card")
