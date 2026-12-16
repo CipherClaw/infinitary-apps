@@ -309,8 +309,9 @@ import PhoneTestIdentity
         try await shape(bytesPerSec: list / 25, delayMs: 50)
         let slowed = watch.now
         _ = try await home("heavy-archive-close")
-        try await watch.until(90, "the card list without the archive") {
-            !session.cards.contains { $0.id == archive }
+        // A cut ends the wait, so the check fails on the cut itself rather than on a reload over the slowed link.
+        try await watch.until(90, "the card list without the archive, or a cut") {
+            session.lastCut != nil || !session.cards.contains { $0.id == archive }
         }
         let took = watch.now - slowed
         XCTAssertNil(session.lastCut, "Nothing cut the connection while the slowed card list arrived")
