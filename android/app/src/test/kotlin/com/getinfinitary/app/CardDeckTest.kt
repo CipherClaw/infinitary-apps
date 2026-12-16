@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
@@ -197,6 +198,41 @@ class CardDeckTest : PhoneScreenFixture() {
         until { compose.onAllNodesWithTag("swipe-undo").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("card-c-chart").assertExists()
         compose.onNodeWithTag("card-c-pilot").assertDoesNotExist()
+    }
+
+    /**
+     * The cards-swipe journey's steps 16 and 17 (#426, "Critique on plan cards"): a Critique tap leaves the plan on the
+     * deck, the computer redraws it, and a throw toward the main choice then holds the redrawn plan's default for Undo.
+     */
+    @Test fun aThrowAfterACritiqueTapHoldsThePlansDefault() {
+        val (chart, buoys) = StandInComputer.home.list.take(2)
+        fun plan(offer: String, critique: String) = JsonObject(chart.jsonObject + mapOf(
+            "id" to JsonPrimitive("c-plan"), "title" to JsonPrimitive("Plan: post the tide board each morning"),
+            "body" to JsonPrimitive("<p>The plan posts the next day's tides on the harbour board.</p>$critique"),
+            "actions" to StandInComputer.json(listOf(
+                mapOf("id" to "abandon", "label" to "Abandon", "declines" to true),
+                mapOf("id" to "approve", "label" to "Approve and build", "default" to true),
+                mapOf("id" to "critique", "label" to "Critique", "critique" to true),
+            )),
+            "lifecycleId" to JsonPrimitive("life-plan"), "offerId" to JsonPrimitive(offer), "currentUpdateId" to JsonPrimitive("update-$offer"),
+        ))
+        val computer = StandInComputer()
+        val session = inReach(computer, cards = JsonArray(listOf(plan("offer-plan-1", ""), buoys)), appearance = swipeOn())
+        val before = computer.invokes.size
+        compose.onNodeWithTag("card-action-critique").performScrollTo().performClick()
+        until { acts(computer, before).isNotEmpty() }
+        assertEquals("critique", acts(computer, before).single()["args"].list[1].text)
+        val revised = listOf(plan("offer-plan-2", "<p>Critique: not run.</p>"), buoys)
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(revised))
+        until { computer.answer(JsonArray(revised)); session.cards.value.firstOrNull { it.id == "c-plan" }?.offerId == "offer-plan-2" }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("card-c-plan").performTouchInput { down(center); repeat(12) { moveBy(Offset(60f, 0f)) }; up() }
+        until { compose.onAllNodesWithTag("swipe-undo").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(
+            listOf(PhoneMessages.`phoneCardsSwipeUndoChoice`(`choice` = "Approve and build")),
+            compose.onNodeWithTag("swipe-undo").fetchSemanticsNode().config[SemanticsProperties.ContentDescription],
+        )
     }
 
     /** The switch off leaves the row as it was. */

@@ -490,6 +490,9 @@ internal fun CardDeck(
                 )
             }
             if (top != null) key(top.id) {
+                // The gesture outlives a redraw of the same card, such as a plan after its Critique, so it reads the
+                // card as it is now: a throw holding the version before would land on a stale card and send nothing.
+                val topNow by rememberUpdatedState(top)
                 Box(
                     Modifier.fillMaxSize().zIndex(1f).onSizeChanged { cardWidth = it.width; cardHeight = it.height }
                         .pointerInput(top.id, rtl, edgeLeft, edgeRight, windowWidth) {
@@ -510,7 +513,7 @@ internal fun CardDeck(
                                     // A second finger ends the throw where it stands.
                                     if (event.changes.count { it.pressed } > 1) { if (claimed) glideBack(); break }
                                     val change = event.changes.firstOrNull { it.id == down.id } ?: run { if (claimed) glideBack(); null } ?: break
-                                    if (!change.pressed) { if (claimed) released(top, dx, tracker.calculateVelocity().x); break }
+                                    if (!change.pressed) { if (claimed) released(topNow, dx, tracker.calculateVelocity().x); break }
                                     // The body's own sideways scroll and the card's scroller keep what they took.
                                     if (!claimed && change.isConsumed) break
                                     val step = change.positionChange()
@@ -523,7 +526,7 @@ internal fun CardDeck(
                                         else continue
                                     }
                                     change.consume()
-                                    dragged(top, dx)
+                                    dragged(topNow, dx)
                                 }
                             }
                         },
