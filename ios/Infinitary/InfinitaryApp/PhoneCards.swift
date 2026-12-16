@@ -1622,7 +1622,7 @@ struct PhoneCardPane: View {
                         } catch {}
                     }
                 }.buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("answer-done")
-                    .disabled(host.changing || !session.canChange)
+                    .disabled(host.changing || !session.canChange || !footReady)
             }
         }
     }
