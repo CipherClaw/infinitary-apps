@@ -126,7 +126,11 @@ const cleanups = new GitCleanups({
     ),
 });
 
-/** Holds every project's cleanup after a fetch until the release it answers is called. */
+/**
+ * Keeps every git the app starts from cleaning a project up, the app's own
+ * cleanup after a fetch and git's after a commit or a merge alike, until the
+ * release it answers is called.
+ */
 export const holdCleanups = (): (() => void) => cleanups.hold();
 
 /** Asks for the cleanup a fetch in `repoDir` would have started, and never fails the fetch. */
@@ -426,7 +430,7 @@ async function runGit(
       GIT_CONFIG_PARAMETERS: [
         "'commit.gpgsign=false'",
         "'core.hooksPath=/dev/null'",
-        ...(options.noCleanup ? ["'maintenance.auto=false'"] : []),
+        ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
         ...gitHelperResetParameters(),
       ].join(" "),
     },

@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
@@ -27,6 +27,7 @@ let userDataDir: string;
 let quotaDir: string;
 
 afterEach(async () => {
+  vi.unstubAllEnvs();
   await core?.dispose();
   await catalogRefreshesSettled();
   rmSync(userDataDir, { recursive: true, force: true });
@@ -167,10 +168,17 @@ it("makes the saved-work refs a move left behind again at launch, and never move
   );
 });
 
-// INF-13489: each launch fetches, the app runs git's cleanup after a fetch,
-// and a cleanup deletes what no ref named for two weeks. The launch holds it
-// until the saves are named again.
-it("names a moved project's old saves before git's cleanup that its launch fetch is due", async () => {
+/** The arguments of each git started so far, in order, as git's own trace names them. */
+const gitStarts = (trace: string): string[][] =>
+  readFileSync(trace, "utf8")
+    .split("\n")
+    .filter((line) => line.includes('"event":"start"'))
+    .map((line) => (JSON.parse(line) as { argv: string[] }).argv);
+
+// INF-13489: a launch fetches and fast-forwards a project's folder and commits
+// files of its own, git cleans up after each, and a cleanup deletes what no ref
+// named for two weeks. The launch starts none until the saves are named again.
+it("names a moved project's old saves before any cleanup its launch would start", async () => {
   const root = scratchDir("infinitary-saved-work-due-");
   userDataDir = scratchDir("infinitary-saved-work-");
   quotaDir = quotaFixture("infinitary-saved-work-quota-");
@@ -216,19 +224,28 @@ it("names a moved project's old saves before git's cleanup that its launch fetch
   db.exec("DROP INDEX task_events_saved_work");
   db.close();
 
+  const trace = join(root, "trace.json");
+  vi.stubEnv("GIT_TRACE2_EVENT", trace);
   core = await startCore(fakeHost(userDataDir).host);
   await vi.waitFor(
     async () =>
-      expect(await refs(shop)).toMatchObject({ [ref]: sha, "refs/remotes/origin/main": atLaunch }),
+      expect(await refs(shop)).toMatchObject({ [ref]: sha, "refs/heads/main": atLaunch }),
     { timeout: 20_000, interval: 50 },
   );
+  const starts = gitStarts(trace);
+  const naming = starts.findIndex((argv) => argv.includes("update-ref") && argv.includes(shop));
+  expect(naming).toBeGreaterThan(0);
+  expect(starts.slice(0, naming).filter((argv) => argv.includes("maintenance"))).toEqual([]);
 
   // A later fetch's cleanup is held no more, and keeps the save it finds named.
   await pushed("third");
-  await git(shop, ["fetch", "--quiet", "origin"]);
   await vi.waitFor(
-    () => expect(readdirSync(packs).filter((name) => name.endsWith(".pack"))).toHaveLength(1),
-    { timeout: 20_000, interval: 50 },
+    async () => {
+      // One asked for while the launch's own still runs is let go, so each look fetches.
+      await git(shop, ["fetch", "--quiet", "origin"]);
+      expect(readdirSync(packs).filter((name) => name.endsWith(".pack"))).toHaveLength(1);
+    },
+    { timeout: 20_000, interval: 250 },
   );
   expect(await git(shop, ["log", "-1", "--format=%s", ref])).toBe("save 0");
   await git(shop, ["gc", "--quiet"]);

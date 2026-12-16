@@ -157,11 +157,19 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     (await joinWorkHere({ ...options.joinWork, homeData: host.app.userDataDir })) === "held"
   )
     throw new JoinHeldError();
+  // Until saved work whose ref is gone is named again (`nameSavedWork` below),
+  // the app cleans up no project: git's cleanup deletes a save no ref names,
+  // and a ref made midway through one is left naming nothing. Held from before
+  // the services start, since their first commits and merges would start git's.
+  const letCleanupsRun = paused ? () => {} : holdCleanups();
   const services = await createServices(host, events.emit, {
     ...(options.policy ? { policy: options.policy } : {}),
     ...(options.computerLanguage ? { computerLanguage: options.computerLanguage } : {}),
     ...(paused ? { paused } : {}),
     ...(options.accepted ? { accepted: options.accepted } : {}),
+  }).catch((caught: unknown) => {
+    letCleanupsRun();
+    throw caught;
   });
   let standbys: Standbys | undefined;
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
@@ -292,9 +300,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // Saved work whose ref is gone from its project's folder is named again,
   // in the background (docs/task-record.md, "Saved work named again").
   const savedWork = new AbortController();
-  // Until then the app cleans up no project: git's cleanup deletes a save no
-  // ref names, and a ref made midway through one is left naming nothing.
-  const letCleanupsRun = paused || !services.recordReader.available ? () => {} : holdCleanups();
+  if (!services.recordReader.available) letCleanupsRun();
   const nameSavedWork = () =>
     void nameSavedWorkAgain({
       page: (after, limit) => services.recordReader.savedWork(after, limit),
