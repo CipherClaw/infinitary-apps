@@ -149,6 +149,15 @@ abstract class KeyboardJourney : CardBodyJourney() {
         return last to false
     }
 
+    /**
+     * `steadyLook` for a screen that should hold the keyboard, reading `key` beside the keyboard's top. Android can report
+     * a keyboard up that it never drew, and the app then asks for it again (`KeyboardComesUp`, INF-14149), so a screen
+     * without the keyboard, or without what `key` reads, is never still: the wait ends at a keyboard that holds still, or
+     * at its limit, where the caller fails a last look without it.
+     */
+    protected fun steadyWithKeyboard(key: (Look) -> Any?): Pair<Look?, Boolean> =
+        steadyLook { now -> now.keyTop?.let { top -> key(now)?.let { listOf(top, it) } } }
+
     protected fun waitForLook(why: String, timeout: Long = WAIT_MS, holds: (Look) -> Boolean): Look {
         val deadline = SystemClock.uptimeMillis() + timeout
         while (SystemClock.uptimeMillis() < deadline) {
@@ -362,12 +371,9 @@ abstract class KeyboardJourney : CardBodyJourney() {
     protected fun viewportProbe(situation: String, tag: String) {
         waitForLookOrNull { it.keyTop != null && it.part(tag)?.focused == true }
         // A field can hold the keyboard for a moment before the screen lays itself out again without it, as a reply on
-        // a phone on its side does, so the verdict reads the screen once it holds still, never that first moment. Android
-        // can also report a keyboard up that it never drew, and the app then asks for it again (`KeyboardComesUp`,
-        // INF-14149), so a screen without the keyboard is never still: one that stays without it fails when the wait ends.
-        val (look, held) = steadyLook { now ->
-            now.keyTop?.let { listOf(it, now.part(tag)?.whole, now.part(tag)?.focused, now.part("message-box")?.whole) }
-        }
+        // a phone on its side does, so the verdict reads the screen once it holds still with the keyboard up, never that
+        // first moment.
+        val (look, held) = steadyWithKeyboard { listOf(it.part(tag)?.whole, it.part(tag)?.focused, it.part("message-box")?.whole) }
         val field = look?.part(tag)
         val keyTop = look?.keyTop
         if (look == null || field == null || keyTop == null || !field.focused) {
