@@ -31,7 +31,7 @@ import org.junit.runner.RunWith
  * Completion: the computer records each choice and each put-aside card the phone sent, and none it held back.
  */
 @RunWith(AndroidJUnit4::class)
-class CardsSwipeJourney : Journey() {
+class CardsSwipeJourney : CardBodyJourney() {
     // One test: the join link works once, so every step reads the one home the first step joined.
     @Test fun cardsSwipeToDecide() {
         launchFresh()
@@ -133,7 +133,7 @@ class CardsSwipeJourney : Journey() {
         picture("swipe-guard-resisted")
         assertNull("An unanswered required question sends nothing", swipeState().past["swipe-question"])
         reveal(By.text("Every 15 minutes"), "the question's first option").click()
-        waitFor("the question's option picked") { device.hasObject(By.checkable(true).checked(true).hasAncestor(By.res("card-body"))) }
+        waitFor("the question's option picked") { shownBody()?.hasObject(By.checkable(true).checked(true)) == true }
         throwCard(main = true, title = question)
         requireVisible(UNDO, "the Undo capsule once the question is answered")
         waitForAction("swipe-question", "apply-interval")
@@ -299,13 +299,8 @@ class CardsSwipeJourney : Journey() {
         if (!CardNodes.waitUntil(WAIT_MS) { runCatching(test).getOrDefault(false) }) fail("Never happened: $what\n${dump()}")
     }
 
-    /** The shown card's body has drawn, so the card counts as read and a throw may decide. */
-    private fun bodyDrawn() {
-        waitFor("the shown card's body drawn") {
-            val body = device.findObject(By.res("card-body").hasAncestor(By.res("card-deck"))) ?: device.findObject(By.res("card-body"))
-            (body?.visibleBounds?.height() ?: 0) > dp(BODY_DP)
-        }
-    }
+    /** The shown card's body has drawn its words, so the card counts as read and a throw may decide. */
+    private fun bodyDrawn() = waitForShownBodyRevealed()
 
     /**
      * Throws the shown card sideways by its title, from a third of the card's width in, so the drag starts clear of
@@ -381,7 +376,6 @@ class CardsSwipeJourney : Journey() {
         const val MENU_WAKE_MS = 400L
         /** 5 ms a step: a throw of about 300 ms, slow enough to decide by distance. */
         const val THROW_STEPS = 60
-        const val BODY_DP = 24
         const val MOST_SCROLLS = 8
     }
 }
