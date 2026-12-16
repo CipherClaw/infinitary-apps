@@ -12,4 +12,15 @@
         <item name="android:windowLightStatusBar">@bool/launch_light_bars</item>
         <item name="android:windowLightNavigationBar">@bool/launch_light_bars</item>
     </style>
+
+    <!-- An app shortcut's panel (docs/android.md, "App shortcuts"): a see-through window over the app in use, which the
+         panel veils itself. -->
+    <style name="Theme.Infinitary.Panel" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Translucent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

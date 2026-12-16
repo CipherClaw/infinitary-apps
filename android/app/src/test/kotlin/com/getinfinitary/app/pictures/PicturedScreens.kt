@@ -26,4 +26,10 @@ val PICTURED_SCREENS: List<PicturedScreen> = listOf(
     PicturedScreen("address-trust") { AddressTrustPicture() },
     PicturedScreen("address-password") { AddressPasswordPicture() },
     PicturedScreen("settings-notifications") { CardAlertsPicture() },
+    PicturedScreen("shortcut-message") { ShortcutMessagePicture() },
+    PicturedScreen("shortcut-sending") { ShortcutSendingPicture() },
+    PicturedScreen("shortcut-sent") { ShortcutSentPicture() },
+    PicturedScreen("shortcut-problem") { ShortcutProblemPicture() },
+    PicturedScreen("shortcut-checking") { ShortcutCheckingPicture() },
+    PicturedScreen("shortcut-check-answer") { ShortcutCheckAnswerPicture() },
 )

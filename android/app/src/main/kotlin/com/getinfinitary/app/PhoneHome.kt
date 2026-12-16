@@ -21,6 +21,9 @@ import com.getinfinitary.kit.PhonePushes
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSecrets
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneShortcut
+import com.getinfinitary.kit.PhoneIntent
+import com.getinfinitary.kit.TurnMark
 import com.getinfinitary.kit.PinnedStandbyDialer
 import com.getinfinitary.kit.StandbyLink
 import com.getinfinitary.kit.secretsHome
@@ -43,6 +46,8 @@ import com.getinfinitary.kit.SshHostKey
 import com.getinfinitary.kit.SshJoin
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -58,6 +63,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import java.io.File
 
 /**
@@ -725,6 +734,70 @@ class PhoneHome(
 
     /** The removed screen's Join again. */
     fun joinAgain() { _screen.value = Screen.Join }
+
+    /**
+     * The session an app shortcut uses (docs/android.md, "App shortcuts"): the kept computer shown, which it starts when
+     * no window of the app shows, as the iPhone's `shortcutSession` does; null when the phone keeps none. Each call is
+     * paired with `shortcutDone`. While a window shows, that window's own start and stop own the connection, so a
+     * shortcut over the first screen starts none it could leave running.
+     */
+    fun shortcutSession(): PhoneSession? {
+        val mac = _kept.value.shown ?: return null
+        val session = sessions[mac.pin] ?: return null
+        if (onScreen.shown) return session
+        tailscaleAway?.cancel(); tailscaleAway = null
+        tailscale.activate()
+        session.start()
+        return session
+    }
+
+    /**
+     * An app shortcut's panel closed: with no window of the app on screen, the connection it started stays a short while
+     * and closes, and Tailscale in this app stops with it, as `back()` lets them go.
+     */
+    fun shortcutDone(session: PhoneSession) {
+        if (onScreen.shown) return
+        session.away()
+        tailscaleAway?.cancel()
+        tailscaleAway = scope.launch {
+            delay(PhoneSession.AWAY_KEEP_MS)
+            if (!onScreen.shown && !signingIn) tailscale.deactivate()
+        }
+    }
+
+    /**
+     * Message your first mate's one send, through the message box's own send: words alone, as one plain string while the
+     * computer lets this phone only read. It runs in the app's scope, so a send the shortcut stopped waiting for still
+     * settles what the app shows.
+     */
+    fun shortcutSender(session: PhoneSession): PhoneShortcut.Sender = object : PhoneShortcut.Sender {
+        override val canMessage: Boolean get() = session.canMessage.value
+
+        override fun send(words: String): Deferred<Unit> = scope.async {
+            val args: List<JsonElement> = if (!session.canChange) listOf(JsonPrimitive(words))
+                else listOf(JsonObject(mapOf("text" to JsonPrimitive(words), "images" to JsonArray(emptyList()))))
+            session.change(PhoneIntent.Kind.Send(words.trim(), TurnMark.of(session.lastTurn.value)), PhoneRequest.`converse`, args)
+            Unit
+        }
+    }
+
+    /**
+     * Check what's waiting's fresh facts: once `session` reads its computer's facts as they are now, within
+     * `PhoneShortcut.CHECK_LIMIT_MS`, the widget's record is written from them as Home's own change writes it, and they
+     * are returned with the time they were true; null when the computer did not answer in time, and the shortcut answers
+     * from the record.
+     */
+    suspend fun shortcutGlance(session: PhoneSession): PhoneGlance? {
+        withTimeoutOrNull(PhoneShortcut.CHECK_LIMIT_MS) {
+            while (!session.readsCurrent) delay(PhoneShortcut.LOOK_MS)
+        } ?: return null
+        val board = session.taskBoard.value ?: return null
+        val heard = session.heardAt.value ?: return null
+        val mac = session.mac.value
+        val facts = PhoneGlance.of(PhoneGlance.Computer(mac.pin, mac.name), board, session.cards.value, 0.0, glanceColors.value)
+        glance?.shown(facts, heard)
+        return facts.copy(at = minOf(heard, System.currentTimeMillis()).toDouble())
+    }
 
     private companion object {
         const val SIGN_IN_SETTLE_MS = 5_000L
