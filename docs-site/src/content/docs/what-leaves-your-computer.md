@@ -37,7 +37,7 @@ See [Image generation](/subscriptions-and-quota/#image-generation).
 
 A crewmate works in a working copy of your project on your computer.
 When a task is offered as a pull request, its branch is pushed to where your project lives, such as GitHub, GitLab or Bitbucket, and the pull request is opened there.
-A project kept on this computer only stays on this computer.
+A project kept only on the computer where your first mate lives stays there.
 
 When a crewmate prepares a working copy or does its task, it may fetch what your project needs, the way you would by hand.
 
@@ -92,7 +92,7 @@ Settings → **General** names that place under **Set by your organization**, an
 
 A reporting connection you add in Settings → **Intelligence** sends your crew's usage to the monitoring or tracing tool you name, such as Grafana, Datadog or Langfuse, once you save it.
 It sends the same records: timing, models, tokens and estimated cost, whether your first mate or a crewmate did the work and the kind of work, never task titles or project names.
-Each record also carries your Claude Code sign-in email, when this computer has one, so the tool can count your work per person.
+Each record also carries your Claude Code sign-in email, when the computer where your first mate lives has one, so the tool can count your work per person.
 Your words go too only if you turn on **Send prompts and replies too**: the prompts your crew gets, its replies and what it gives its tools, with keys and passwords Infinitary recognizes hidden first.
 A company's reporting setup never gets your words.
 It sends every ten minutes, and once more when you quit.
@@ -105,8 +105,8 @@ On a computer your organization manages, its administrator can turn this off: th
 
 On a computer your organization manages, its administrator can serve the policy from an address of their own.
 Infinitary then asks that address for the policy when it starts and again as often as the administrator set, every hour unless they chose otherwise.
-The request carries the app's version and nothing about you, this computer or your work.
-Infinitary applies only a policy signed with a key the administrator set on this computer, and keeps the last one it applied so it still holds while the address cannot be reached.
+The request carries the app's version and nothing about you, the computer or your work.
+Infinitary applies only a policy signed with a key the administrator set on that computer, and keeps the last one it applied so it still holds while the address cannot be reached.
 Settings → **General** names the address under **Set by your organization**, with when it last answered.
 Administrators set it up as [Manage Infinitary in your organization](/manage-in-your-organization/#serve-the-policy-from-your-own-address) describes.
 

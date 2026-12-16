@@ -197,7 +197,7 @@ A file it does not have is yours to give: it asks you on a card that hands you t
 ## On your other computers
 
 A task that runs on another of your computers has its browser there.
-You watch it and take control from any window, as you would a browser on this computer.
+You watch it and take control from any window, as you would a browser on the computer you are using.
 That computer keeps its own signed-in sites, and the [private sites](#private-sites) list applies there too.
 A page there that asks for a file while you have control waits for the crewmate, since Infinitary's file picker cannot reach that computer.
 See [Your other computers](/your-other-computers/).

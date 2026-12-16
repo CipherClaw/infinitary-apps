@@ -94,7 +94,7 @@ When it cannot update by itself, such as when the update asks for a password the
 An Ubuntu or Fedora computer whose updates install without a password, as under Linux above, updates by itself.
 Until it is updated, a task that needs the newer version there waits: it stays open, Activity says once that it waits for that computer's update, and it carries on by itself once it is.
 In Settings → **Devices**, a computer on another version shows **Match** on its row.
-Press it to bring that computer to this computer's version, whether that version is newer or older.
+Press it to bring that computer to the version of the computer where your first mate lives, whether that version is newer or older.
 
 The app open on a computer that controls your first mate follows the same version.
 When it is older, it gets that version by itself, and starts again on it once nobody is using it there.
@@ -115,7 +115,7 @@ See [Your other computers](/your-other-computers/) and [iPhone and iPad](/iphone
 ## Remove Infinitary
 
 Removing the app leaves your saved work in place, so installing Infinitary again picks up where you left off.
-If this computer runs work for another, press **Leave** in Settings → **Devices** first.
+If the computer you remove it from runs work for another, press **Leave** in Settings → **Devices** first.
 
 - **A Mac copy from the downloads page**: quit Infinitary and move it from Applications to the Trash.
 - **A Mac copy from Homebrew**: run `brew uninstall --cask infinitary` in Terminal.
@@ -141,8 +141,8 @@ See [A computer is listed twice](/troubleshooting/#a-computer-is-listed-twice).
 
 ## Reset Infinitary
 
-**Reset Infinitary**, a row in Settings → **General**, takes Infinitary on this computer back to how it was just installed, and keeps the app.
-It deletes everything Infinitary keeps on this computer, including tasks, sign-ins, Secrets, settings and paired devices.
+**Reset Infinitary**, a row in Settings → **General**, takes Infinitary on the computer you are using back to how it was just installed, and keeps the app.
+It deletes everything Infinitary keeps on that computer, including tasks, sign-ins, Secrets, settings and paired devices.
 Projects in your own folders keep every file and commit.
 To clear tasks only, use **Purge task data**, the row above it.
 

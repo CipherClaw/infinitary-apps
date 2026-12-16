@@ -14,8 +14,8 @@ Each setting is a switch: `true` turns its part off, and `false`, or leaving it 
 | Key | What `true` turns off |
 | --- | --- |
 | `disableBrowser` | The crew's browser. No task opens a web page in a browser of its own, and a task has no **Browser** tab. A browser already open closes. |
-| `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only this computer's own window and command line reach its first mate. |
-| `disableDiagnostics` | Diagnostics. Infinitary keeps and sends no Diagnostics from this computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
+| `disableRemoteAccess` | Every connection from or to another device. Phones, tablets and other computers cannot pair or connect, and built-in Tailscale, connections over SSH, copies of the first mate kept on another computer, and phone notifications stop. Only the managed computer's own window and command line reach its first mate. |
+| `disableDiagnostics` | Diagnostics. Infinitary keeps and sends no Diagnostics from the managed computer or the phones paired with it, and forgets its install ID and the events waiting to be sent. |
 | `disableUsageConnection` | The person's own usage reporting. No reporting connection can be added or edited in Settings, and one already saved sends nothing, while **Remove** is still offered. A company reporting setup in Claude Code's managed settings is not this connection and keeps reporting. |
 
 Each computer reads its own policy.
@@ -31,9 +31,9 @@ Instead of turning every remote connection off, `allowRemoteAccess` lists the ki
 | Kind | What it allows |
 | --- | --- |
 | `phones` | Phones and tablets: pairing them, their connection, built-in Tailscale for a phone away from the computer, and phone notifications. |
-| `computer-windows` | Another computer's window controlling this first mate, and this computer's window controlling another's. |
+| `computer-windows` | Another computer's window controlling the managed computer's first mate, and the managed computer's window controlling another's. |
 | `work-computers` | Other computers that run work: pairing them by a link, a command or their address, finding computers nearby, built-in Tailscale, copies of the first mate kept there, taking over and moving the first mate. |
-| `this-computer-users` | Another account on this computer that runs work. It connects over the computer's own loopback, so this kind alone opens nothing to the network. |
+| `this-computer-users` | Another account on the managed computer that runs work. It connects over the computer's own loopback, so this kind alone opens nothing to the network. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -200,12 +200,12 @@ A Google sign-in without Drive reaches only Gmail and Calendar, and its row stay
 
 ### MCP servers on this computer
 
-`restrictLoopbackMcp` set to `true` limits an MCP server on this computer to an address written with `localhost` or `127.0.0.1` and a port from 1024 to 65535, such as `http://localhost:3000/mcp`.
-Every other way to write an address on this computer is refused before anything connects: `[::1]`, another `127.` address, `0.0.0.0`, another name for this computer, an address with no port, and a port below 1024.
+`restrictLoopbackMcp` set to `true` limits an MCP server on the managed computer to an address written with `localhost` or `127.0.0.1` and a port from 1024 to 65535, such as `http://localhost:3000/mcp`.
+Every other way to write an address on that computer is refused before anything connects: `[::1]`, another `127.` address, `0.0.0.0`, another name for that computer, an address with no port, and a port below 1024.
 A server added earlier at such an address stays listed with **Remove** but does not start, and one already running stops, until the person removes it or the key goes.
-A sign-in page on this computer that a server names is held to the same rule.
+A sign-in page on that computer that a server names is held to the same rule.
 A server Infinitary starts as a program is not reached at an address, so this key leaves it alone; `allowedMcpServers` limits it.
-Infinitary's own listeners on this computer, such as the one a sign-in comes back to, are not MCP servers and stay as they are.
+Infinitary's own listeners on that computer, such as the one a sign-in comes back to, are not MCP servers and stay as they are.
 
 ## Turn off skills and the person's own resources
 
@@ -256,7 +256,7 @@ An address with a query, or a `file:` address, is listed in Settings as one this
 The lists judge the pages and frames the browser opens, as Chrome's list does: a picture or script a page loads from a blocked address still loads.
 When several places set a blocked list, every address any of them lists is blocked.
 When several places set an allowed list, only the addresses every one of them lists stay allowed, so write the same entries in each.
-An allowed list also keeps the browser from this computer's own pages, such as a development server or a preview a task serves; list `localhost` and `127.0.0.1` to keep them.
+An allowed list also keeps the browser from the managed computer's own pages, such as a development server or a preview a task serves; list `localhost` and `127.0.0.1` to keep them.
 Chrome is often set with a `URLBlocklist` of `*` and `URLAllowlist` exceptions; here an address a blocked list names stays blocked, so put those exceptions in `browserAllowedUrls` alone and leave `*` out of `browserBlockedUrls`.
 A place that cannot be read turns the crew's browser off.
 
@@ -441,7 +441,7 @@ A place that cannot be read, and keys or values this version does not know, each
   Website sign-ins kept from before stay listed in Settings, with **Remove** still offered.
 - With remote access off, Settings → **Devices** says your organization turned it off, and offers no way to pair.
   Paired devices stay listed, and connect again once the policy lifts, without pairing again.
-  The person's iPhone or iPad shows this computer as out of reach.
+  The person's iPhone or iPad shows the managed computer as out of reach.
 - With only some kinds of remote connection allowed, Settings → **Devices** names the kinds your organization allows and offers to add only those.
   A paired computer's **Can control your first mate** or **Can take work** switch reads off when its kind is left out, with your organization as the reason.
 - With Diagnostics off, its row in Settings → **General** reads **Off**, with the place that sets it, in place of the switch.

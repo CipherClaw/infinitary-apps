@@ -30,14 +30,14 @@ While it sleeps or is out of reach:
 2. Press **+ A computer**.
 3. Type the other computer's address and press **Add it**.
 
-Adding a computer by its address is the way to start with: this computer then keeps the other one updated and reaches it by itself, with no visit there after setup.
+Adding a computer by its address is the way to start with: the computer where your first mate lives then keeps the other one updated and reaches it by itself, with no visit there after setup.
 Type the address you use with SSH for the other computer, such as `you@mini.local`.
 Remote Login must be on there; on Linux, its SSH server.
 Computers on the same network are listed under **On this network**, so you can pick one.
 You can also ask your first mate to add a computer, and it recommends the address.
 
 On a new Mac or x64 or ARM64 Linux computer, Infinitary's first launch shows the address to type: choose **Set up from your first mate's computer**.
-It shows this computer's private network address first, such as Tailscale's, then its address on the local network, each with **Copy**.
+It shows the private network address of the computer you are using first, such as Tailscale's, then its address on the local network, each with **Copy**.
 Once the computer where your first mate lives adds it, that window opens your first mate by itself, as long as nothing was set up in it yet.
 A window where you already signed in, added a project or talked to its first mate keeps its own first mate, and so does a window beside an Infinitary you started yourself from Terminal.
 If Infinitary was closed on that computer when it was added, it opens your first mate the next time it starts, whatever was set up in it.
@@ -53,7 +53,7 @@ Infinitary asks once whether to control your first mate from there; press **Cont
 
 **Run a command there**, when you can type in Terminal there but Remote Login is off.
 Copy the command and run it once in Terminal on the other computer, as the user who should run its work.
-It gets Infinitary from this computer, so both need the same network.
+It gets Infinitary from the computer where your first mate lives, so both need the same network.
 
 When your first mate lives on a Windows PC, **+ A computer** offers only the link and the command.
 
@@ -70,7 +70,7 @@ Each computer keeps its own Appearance, Keyboard and Panels.
 Your own themes and music styles are the exception: every computer shows the same ones, kept on the computer where your first mate lives, and each computer still picks which one it wears and plays.
 When you ask your first mate to change one of those settings from a computer, it reads and changes it on that computer unless you name another.
 Other Settings sections are read and changed on the computer where your first mate lives.
-A panel that changes settings, such as **Batches**, works there too: your first mate's settings change on the computer where it lives, and this computer's own look changes on this computer.
+A panel that changes settings, such as **Batches**, works there too: your first mate's settings change on the computer where it lives, and the look of the computer you are using changes on it.
 Settings only the computer where your first mate lives has, such as starting at login, are left out there.
 
 To stop, open Settings → **Devices** on that computer and press **Leave**.
@@ -81,8 +81,8 @@ A computer that only controls your first mate needs a new link to come back.
 
 A computer can keep several first mates, such as its own and one on another computer, and its window shows one at a time.
 To add one, open Settings → **Devices** and, under **Add another first mate**, choose **Paste its link** or **Join by its address**.
-Your other first mates stay, and a first mate on this computer keeps running.
-At a first launch where nothing was set up yet, joining replaces this computer's own first mate instead, and the question before the join says which it does.
+Your other first mates stay, and a first mate kept on the computer you are using keeps running.
+At a first launch where nothing was set up yet, joining replaces the first mate of the computer you are using instead, and the question before the join says which it does.
 A computer that has its own first mate, or runs work for one, only controls the first mates it adds, and their work does not run there.
 
 With more than one, the top left of the window names the first mate shown.
@@ -140,8 +140,8 @@ It signs in to its own subscriptions, and a task that runs there uses only those
 Sign it in to a subscription in Settings → **Intelligence**, where each computer's sign-ins are listed under its name.
 Then give it a project.
 
-In Settings → **Projects**, open a project and set **Runs on**: **Automatic**, **This computer**, or one of **Your computers**.
-While that computer is out of reach, the project's tasks wait, and never run on this computer instead.
+In Settings → **Projects**, open a project and set **Runs on**: **Automatic**, **This computer**, which is the computer where your first mate lives, or one of **Your computers**.
+While that computer is out of reach, the project's tasks wait, and never run on the computer where your first mate lives instead.
 
 A computer can also run work as another user on the computer where your first mate lives.
 Press **+ Running as another user** to make its command.
@@ -189,8 +189,8 @@ Each copy adds one line to the task's Activity, naming the file and the computer
 
 Turn on **Runs your first mate** on the row of a computer that runs work to move your first mate there.
 A list first shows anything that stands in the way, and only **Move now** starts the move.
-The list also checks that your other devices could reach your first mate there: that computer listens a moment at each address it would give them, and this one dials there.
-With built-in Tailscale on there, it listens on Tailscale too, and this computer tries that address through its own built-in Tailscale; once an address answers, the list names it and says when it answered over Tailscale.
+The list also checks that your other devices could reach your first mate there: that computer listens a moment at each address it would give them, and the computer where your first mate lives dials there.
+With built-in Tailscale on there, it listens on Tailscale too, and the computer where your first mate lives tries that address through its own built-in Tailscale; once an address answers, the list names it and says when it answered over Tailscale.
 When none answers, the list names each address and why, and **Move now** stays off; if that computer's firewall may keep your devices out, the list shows the command that lets them in.
 If you know another address for that computer, such as a forwarded port, choose **Give another address**, enter it, and select **Check**.
 If the new computer answers there, your devices try that address first after the move.
@@ -244,18 +244,18 @@ If that computer cannot control your first mate, **Take over** shows in the midd
 If its window shows another first mate instead, **Take over** shows on the row of the first mate it cannot control, in the menu at the top of the window and in Settings → **Devices**.
 Under **Controlling**, **Take over** says when this copy is from, and whether your first mate's computer said it was going to sleep or that Infinitary quit there.
 It lists each other copy too, marked **may be newer** when it may hold more changes.
-If a newer copy is in reach, this computer brings it in first.
+If a newer copy is in reach, the computer you are using brings it in first.
 
 1. Press **Take over**.
 2. Press **Take over** again to confirm, or **Stay** to keep things as they are.
 3. On a Mac, confirm with Touch ID or your password; on a Windows PC, with Windows Hello or your Windows password.
 
-Your first mate then starts on this computer, which now runs your first mate.
+Your first mate then starts on the computer you are using, which now runs your first mate.
 Your other computers and your phone find it there by themselves, with no new link.
 A card there asks for each sign-in it lacks, and you add your Secrets again unless it kept them.
 
 Your phone can also ask a computer to take over.
-While your computer is out of reach, tap the line under the phone's top bar that says so, or open the phone's Settings and tap your computer's name.
+While the computer where your first mate lives is out of reach, tap the line under the phone's top bar that says so, or open the phone's Settings and tap that computer's name.
 It offers **Take over** for each computer that can run your first mate, then asks for Face ID or your passcode.
 
 ### If the lost computer comes back
@@ -269,7 +269,7 @@ Merges, pushes and uses of a secret wait until you choose, and the one you do no
 
 ## How computers find each other
 
-Settings → **Devices** shows **How other devices find this computer**: **On this network** and **On your private network**.
+On the computer where your first mate lives, Settings → **Devices** shows **How other devices find this computer**: **On this network** and **On your private network**.
 **Over the internet** reads "Never. Infinitary does not open this computer to the internet."
 To control your first mate from somewhere else, put both computers on the same private network.
 
@@ -285,12 +285,12 @@ Your first mate then offers that address to your other devices after its own, un
 ## Built-in Tailscale
 
 You can also join a computer running Infinitary directly to your Tailscale network without installing the separate Tailscale app on it. Open **Settings → Devices** and turn on **Tailscale**, then sign in on Tailscale’s page. From the computer where your first mate lives or any controlling computer, you can also turn built-in Tailscale on, sign it in, and sign it out on each connected computer’s own row in **Settings → Devices**.
-On a computer that controls your first mate, this computer's own switch is on its own row in **Your devices**, titled **Tailscale on this computer**. It stays there while your first mate's computer is out of reach, on this computer's row alone.
+On a computer that controls your first mate, the switch for the computer you are using is on its own row in **Your devices**, titled **Tailscale on this computer**. It stays there while the computer where your first mate lives is out of reach, on that row alone.
 
 **Your devices** shows which of your devices are on Tailscale. Each line between two devices reads **No Tailscale** in orange when either end is off Tailscale, and the bar counts how many of your devices are on it. A computer that is off says on its row that, from another network, it cannot reach the computer where your first mate lives. A computer on the separate Tailscale app counts as on. An iPhone or iPad says whether it is on Tailscale, in Infinitary or through the Tailscale app, and one that is off says on its row to turn it on in Infinitary there, under **Settings → Devices**. A phone on an older Infinitary never warns of its own.
 
-While built-in Tailscale is on, this computer appears in your tailnet as `infinitary-<computer>`, new pairing links include its Tailscale address, and a controlling or work computer with built-in Tailscale turned on dials it directly through its own device when local addresses do not answer. Admission still requires Infinitary’s own pairing and pinned device keys; the Tailscale caller name is shown only for context.
+While built-in Tailscale is on, the computer appears in your tailnet as `infinitary-<computer>`, new pairing links include its Tailscale address, and a controlling or work computer with built-in Tailscale turned on dials it directly through its own device when local addresses do not answer. Admission still requires Infinitary’s own pairing and pinned device keys; the Tailscale caller name is shown only for context.
 
-Tailscale sees only that this computer is online on your tailnet and relays encrypted WireGuard packets when direct peer-to-peer cannot connect; it never sees your tasks, messages, files, or keys, and Tailscale log upload is compiled out.
+Tailscale sees only that the computer is online on your tailnet and relays encrypted WireGuard packets when direct peer-to-peer cannot connect; it never sees your tasks, messages, files, or keys, and Tailscale log upload is compiled out.
 
 See also [iPhone and iPad](/iphone-and-ipad/) and [Troubleshooting](/troubleshooting/).

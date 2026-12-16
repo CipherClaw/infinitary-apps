@@ -7,8 +7,8 @@ An integration is a connection to something outside your projects, such as GitHu
 Each one is signed in as you.
 Your first mate, your crew, your automations and your panels reach it the same way, through the same sign-in and the same rules.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Settings, Integrations section: Where your projects live, with this computer's group holding a GitHub sign-in, its Commits as row and buttons to add GitHub Enterprise, GitLab or Bitbucket, then another computer's group with its own GitHub sign-in, then Connections with a Notes server that runs on this computer and buttons to add Google, an MCP server, Notion, Linear, Atlassian or Slack." width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Settings, Integrations section: Where your projects live, with this computer's group holding a GitHub sign-in, its Commits as row and buttons to add GitHub Enterprise, GitLab or Bitbucket, then another computer's group with its own GitHub sign-in, then Connections with a Notes server that runs on this computer and buttons to add Google, an MCP server, Notion, Linear, Atlassian or Slack." width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Settings, Integrations section: Where your projects live, with the group of the computer where your first mate lives holding a GitHub sign-in, its Commits as row and buttons to add GitHub Enterprise, GitLab or Bitbucket, then another computer's group with its own GitHub sign-in, then Connections with a Notes server that runs on that computer and buttons to add Google, an MCP server, Notion, Linear, Atlassian or Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Settings, Integrations section: Where your projects live, with the group of the computer where your first mate lives holding a GitHub sign-in, its Commits as row and buttons to add GitHub Enterprise, GitLab or Bitbucket, then another computer's group with its own GitHub sign-in, then Connections with a Notes server that runs on that computer and buttons to add Google, an MCP server, Notion, Linear, Atlassian or Slack." width="1100" height="665" />
 
 ## Where integrations live
 
@@ -41,7 +41,7 @@ Your sign-in to where your projects live is kept here.
 See [Projects](/projects/#your-github-gitlab-or-bitbucket-sign-in) for how Infinitary uses it to clone a project and offer its changes.
 
 - **GitHub**: you enter a code on GitHub's page in your browser.
-  If GitHub CLI is on this computer and your organization blocks apps like Infinitary, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
+  If GitHub CLI is on the computer where your first mate lives and your organization blocks apps like Infinitary, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
 - **GitLab**: you sign in in your browser or paste a key, on gitlab.com or on your own GitLab server.
 - **GitHub Enterprise**: you make a key on your own server and paste it here.
 - **Bitbucket**: you make an API token on your Atlassian account and paste it here, for bitbucket.org.
@@ -80,7 +80,7 @@ Google does not review it, shows no warning, and does not end its sign-in after 
 7. Finish signing in on Google's page in your browser, with the Google account that made your client, and allow every permission it lists.
    Drive's permission covers all of your Drive, folders included.
 
-Infinitary keeps the client's secret in [Secrets](/secrets/) on this computer, and your first mate and your crew never see it.
+Infinitary keeps the client's secret in [Secrets](/secrets/) on the computer where your first mate lives, and your first mate and your crew never see it.
 Your client serves only the Google account that made it.
 You set it up once: after that, signing in to Google starts at the notice.
 If you leave a Gmail or Calendar permission unchecked, Infinitary keeps nothing and you can sign in again.
@@ -148,7 +148,7 @@ An MCP server is a program or a web address that offers actions to AI apps.
 3. Under **Runs**, enter a program and its arguments, or the server's https address.
 4. Press **Connect**.
 
-A program starts on this computer when someone uses it.
+A program starts on the computer where your first mate lives when someone uses it.
 Infinitary connects at once and opens the new row on the server's own list of actions.
 If it cannot connect, the form says why.
 
@@ -168,11 +168,11 @@ If you use an older paired app to view Settings, update that app before granting
 
 ### On a computer your organization manages
 
-Your organization can limit MCP servers on this computer to `localhost` or `127.0.0.1`, with a port from 1024 to 65535 written in the address, such as `http://localhost:3000/mcp`.
+Your organization can limit MCP servers on that computer to `localhost` or `127.0.0.1`, with a port from 1024 to 65535 written in the address, such as `http://localhost:3000/mcp`.
 **Settings**, **General** then lists **MCP servers on this computer** under **Set by your organization**.
-Another address on this computer, such as `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` or `http://localhost/mcp`, is refused, and the form says why.
+Another address on that computer, such as `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` or `http://localhost/mcp`, is refused, and the form says why.
 A server you added earlier at such an address stays listed, held, until you remove it or your organization lifts the limit.
-The same limit applies to a sign-in page on this computer.
+The same limit applies to a sign-in page on that computer.
 
 Your organization can also allow only some MCP servers and block some of their tools.
 This covers Notion, Linear, Atlassian, Slack and Google too, which connect through MCP servers.
@@ -229,7 +229,7 @@ For these, register an app of your own on the service's developer site, then con
 
 Infinitary keeps the app's secret in [Secrets](/secrets/), and **Sign in again** uses the same app.
 Removing the server forgets the secret too.
-If another program uses port 47613 on this computer, the form says so; close it and connect again.
+If another program uses port 47613 on the computer where your first mate lives, the form says so; close it and connect again.
 When the address that receives your app's code and secret is on another site than the service's sign-in page, as X's, Box's and Google's are, the form names that site while your browser is open, before you approve the app.
 
 Your first mate cannot open your browser.
@@ -323,7 +323,7 @@ See [Automation](/automation/#when-it-runs).
 
 ## The Infinitary command
 
-The **Infinitary command** box is for programs you run on this computer, and for your own AI agents.
+The **Infinitary command** box is for programs you run on the computer where your first mate lives, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
 A crewmate never gets it.
 

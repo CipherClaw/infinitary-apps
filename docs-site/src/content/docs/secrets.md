@@ -17,7 +17,8 @@ Open **Settings**, then **Secrets**, or search for **Open Secrets** in command s
 **Protected secrets** lists each secret by its name and place, and says which task last used it, and when.
 **Search secrets** finds one by its name, its place or the task that last used it.
 
-On a Mac, the line under the list reads "Kept on this computer. Your crew uses them but never sees them, unless you copy one."
+When your first mate lives on a Mac, the line under the list there reads "Kept on this computer. Your crew uses them but never sees them, unless you copy one."
+On a computer that controls it, the line names that Mac instead, such as "Kept on Mac mini, where your first mate lives. Your crew uses them but never sees them."
 On Linux and Windows, it says your crew uses them only with your approval, but any program you run can reach them while your system's secret store is unlocked.
 
 Secrets stay on the computer where your first mate lives.
@@ -95,7 +96,7 @@ Then choose:
   You can also choose it on a phone, Mac or Windows PC that approves secret uses, so a task's series of runs of one script asks you once.
   When the program runs on another computer that runs work, it covers that program's runs from that task on that computer only, and the line beside the button names the computer.
 - **Always allow** gives it to this run and saves this exact run, for any task: the same program, files, arguments and folder.
-  A run inside a task's working copy is saved by its place in the project, so another task of the same project can run it unchanged, on this computer or on any computer that runs your work.
+  A run inside a task's working copy is saved by its place in the project, so another task of the same project can run it unchanged, on the computer where your first mate lives or on any computer that runs your work.
   Anything different asks again.
 - **Not now** refuses, and the next run asks again.
 
@@ -121,7 +122,7 @@ One confirmation allows every ticked run, each exactly as its row shows it, and 
 **Allow for each task** and **Always allow** appear only when every run on the card could have them, and each run keeps its own.
 A run that asks while the card is up joins it, and a press on the card as it was before does nothing, so read it again and choose.
 A request Infinitary makes for itself, not for a crewmate, keeps a card of its own.
-A phone, Mac or Windows PC that approves for this computer allows every ticked run with one press and one confirmation there, such as Face ID, Touch ID or Windows Hello, for this time or for each task.
+A phone, Mac or Windows PC that approves for the computer where your first mate lives allows every ticked run with one press and one confirmation there, such as Face ID, Touch ID or Windows Hello, for this time or for each task.
 One whose Infinitary is older allows one ticked run per press.
 
 ## Saved decisions

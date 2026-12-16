@@ -42,7 +42,7 @@ When your first mate offers on a card to move waiting Claude work to another acc
 
 ## More than one Claude subscription
 
-On this computer, add one Claude account for each Claude subscription you have: each signs in to a folder of its own, as above, so your crew can use them side by side.
+On the computer where your first mate lives, add one Claude account for each Claude subscription you have: each signs in to a folder of its own, as above, so your crew can use them side by side.
 
 A computer that runs work for you holds its Claude accounts the same way.
 Under that computer in **Settings → Intelligence**, press **Claude** under **Add account**, open the link, sign in to Claude in your browser, and paste the code Claude shows into the box: it goes to that computer once.
@@ -138,7 +138,7 @@ When the command fails or prints anything else, the row keeps its last reading w
 ## Amazon Bedrock through your organization
 
 When you add Amazon Bedrock, Infinitary asks where its requests should go: **Straight to AWS** or **My organization's address**.
-Type your organization's address, and Infinitary shows its host and the network it is on: this computer, your organization's network or the public internet.
+Type your organization's address, and Infinitary shows its host and the network it is on: the computer where your first mate lives, your organization's network or the public internet.
 Press **Send requests there** to approve it.
 Requests then go only to that address, only while its name still points to that network, and only when its certificate is one your computer trusts.
 Amazon Bedrock requests, those sent straight to AWS included, no longer go through a proxy set in your computer's environment.
@@ -159,7 +159,7 @@ Its settings come first, each with a switch that shows whether it is on; picking
   Search by a project's name or key, or use **Select all shown**.
 - **Disconnect** removes the account from Infinitary.
 
-A project's work uses only accounts set to **All projects** or that list it, on this computer and on your other computers.
+A project's work uses only accounts set to **All projects** or that list it, on the computer where your first mate lives and on your other computers.
 Work tied to no project, such as your first mate's own conversation, uses only accounts set to **All projects**, and your first mate stays on the account you pick for it.
 When no account may run a project, its work waits, and a line in your feed says which project and where to allow an account.
 
@@ -280,7 +280,7 @@ Without a reader, the connection's allowance stays unknown.
 
 OpenRouter, Amazon Bedrock and a custom API without an allowance reader can have a spending budget instead: an amount in US dollars per day, week or month.
 Set it from the account's menu with **Spending budget**, from a custom API's **Budget** button or **Edit**, or with **Set a spending budget** in command search.
-A day starts at midnight, a week on Monday and a month on the 1st, in this computer's time.
+A day starts at midnight, a week on Monday and a month on the 1st, in the time of the computer where your first mate lives.
 Infinitary counts what the account spent in that period from each model's price, on any of your computers, and your crew weighs the account as it weighs a subscription's allowance.
 While spending is behind an even pace to the end of the period, the crew uses the account more; once it is ahead, the crew uses other accounts first.
 When the budget is spent, the account pauses until the next day, week or month starts.
@@ -297,7 +297,7 @@ On the **Connection file** row under **AI subscriptions**, press **Choose file**
 Infinitary only reads the file: it never changes it, and it never uses a key written in it.
 
 Each connection the file defines appears marked **From your file** and **Not approved yet**.
-Press **Approve**, type this computer's own key and any model size the file leaves out, then **Save**, which checks each model.
+Press **Approve**, type the key the computer where your first mate lives uses and any model size the file leaves out, then **Save**, which checks each model.
 
 Infinitary follows the file after that.
 A new name or price applies at once, and a changed limit checks that model again.
@@ -308,8 +308,8 @@ A connection that leaves the file is paused, never deleted.
 ### On your other computers
 
 When another computer runs work for you, a custom connection's row offers **Use**, naming that computer.
-You type that computer's own key, and it keeps the key itself; this computer keeps no copy.
-With that key it checks the first model this computer already checked, then reuses this computer's checks for the other models its own model list names; it checks any other model itself.
+You type that computer's own key, and it keeps the key itself; the computer where your first mate lives keeps no copy.
+With that key it checks the first model your first mate's computer already checked, then reuses its checks for the other models its own model list names; it checks any other model itself.
 Later changes to the connection follow it there.
 See [Your other computers](/your-other-computers/).
 
@@ -367,8 +367,8 @@ To remove a service, choose **Remove** on its row, then **Remove service**; Infi
 
 Under **Intelligence**, after **Web search**, **Image generation** lists what your crew may make pictures with, each with a switch.
 
-- **Codex** makes pictures with OpenAI's image model through your Codex plan and counts on its allowance; the crewmate's prompt and the pictures it names go to OpenAI. It shows while a Codex subscription on a paid plan is connected, on this computer or on one that runs your work.
-- **Grok** makes pictures with xAI's Grok Imagine through your Grok subscription and counts on its allowance; the crewmate's prompt and the pictures it names go to xAI. It shows while a Grok subscription is connected, on this computer or on one that runs your work; a Grok API key never makes pictures.
+- **Codex** makes pictures with OpenAI's image model through your Codex plan and counts on its allowance; the crewmate's prompt and the pictures it names go to OpenAI. It shows while a Codex subscription on a paid plan is connected, on the computer where your first mate lives or on one that runs your work.
+- **Grok** makes pictures with xAI's Grok Imagine through your Grok subscription and counts on its allowance; the crewmate's prompt and the pictures it names go to xAI. It shows while a Grok subscription is connected, on the computer where your first mate lives or on one that runs your work; a Grok API key never makes pictures.
 
 Each starts on.
 A crewmate makes a picture when its work needs one, such as an icon, a sprite or an illustration, and saves it as a new PNG or JPEG in its working copy or task folder, never over a file.

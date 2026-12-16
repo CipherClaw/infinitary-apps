@@ -105,7 +105,7 @@ The screen says "It stopped twice before it finished starting. Your saved work h
 - **Try again** starts Infinitary once more.
 - **Reset Infinitary** starts over as if just installed.
   It asks first, with **Keep everything** to go back, and your computer then confirms it is you.
-  It deletes everything Infinitary keeps on this computer, while projects in your own folders keep every file and commit.
+  It deletes everything Infinitary keeps on the computer you are using, while projects in your own folders keep every file and commit.
 - **Quit** closes the screen, which shows again the next time Infinitary starts.
 
 The screens Infinitary shows when it cannot open your saved work offer **Reset Infinitary** too.
@@ -121,7 +121,7 @@ infinitary reset
 
 On a Mac, type `/Applications/Infinitary.app/Contents/MacOS/Infinitary` in place of `infinitary`, and for an AppImage, type the file's path.
 Your computer confirms it is you, and the command answers "Infinitary is reset. It opens on the welcome screen next time."
-While Infinitary is open on this computer, or when you do not confirm, the command says that nothing was reset.
+While Infinitary is open on that computer, or when you do not confirm, the command says that nothing was reset.
 
 ## macOS asks about other apps' data
 

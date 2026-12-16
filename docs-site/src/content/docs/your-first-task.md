@@ -62,7 +62,7 @@ See [Cards and decisions](/cards-and-decisions/) for more on reading a card.
 Read the card, then choose:
 
 - **Merge the pull request** merges the change where your project lives.
-  For a project kept on this computer, the button reads **Merge the branch**.
+  For a project kept only on the computer where your first mate lives, the button reads **Merge the branch**.
 - **Review carefully**, on a pull request, asks for an independent review first.
   A new merge card comes back once the review passes.
 - **Discard** drops the work.
