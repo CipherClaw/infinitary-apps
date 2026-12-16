@@ -1,9 +1,9 @@
 import type { IntegrationScope, PlaceFacts } from "@shared/writeAsk";
 import { expect, it } from "vitest";
 import type { ApiDialect } from "../forge/api";
-import type { IntegrationActionSpec } from "./binding";
-import { forgeScope } from "./scopes";
-import { lastingYes } from "./yeses";
+import type { IntegrationActionSpec } from "../integrations/binding";
+import { forgeScope } from "../integrations/scopes";
+import { lastingYes } from "./integrationYeses";
 
 /**
  * Bounded check of rule R6 of the approved plan for one consent model

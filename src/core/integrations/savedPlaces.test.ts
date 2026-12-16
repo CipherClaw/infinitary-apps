@@ -6,11 +6,11 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { integrationAheadCard } from "../orchestrator/integrationAheadCard";
 import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard";
+import { IntegrationYeses } from "../yeses/integrationYeses";
 import type { IntegrationActionSpec } from "./binding";
 import { jobYeses } from "./insideJob";
 import { forgeScope } from "./scopes";
 import { IntegrationSettingsStore } from "./store";
-import { IntegrationYeses } from "./yeses";
 
 /**
  * Yeses saved before place facts were any kind's (the plan for one consent

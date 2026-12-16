@@ -1,4 +1,5 @@
 import type { IntegrationAllowance } from "@shared/writeAsk";
+import { type IntegrationYeses, scopeOf } from "../yeses/integrationYeses";
 import type { IntegrationAskStore } from "./askStore";
 import type { IntegrationActionSpec, IntegrationAnswer } from "./binding";
 import {
@@ -9,7 +10,6 @@ import {
   screenedRequest,
   screenInsideJob,
 } from "./insideJob";
-import { type IntegrationYeses, scopeOf } from "./yeses";
 
 /**
  * The integrations service's side of a request inside a job (INF-7339 piece

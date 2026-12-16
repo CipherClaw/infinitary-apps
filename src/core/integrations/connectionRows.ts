@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
+import { actionSignature, signatureHolds } from "../yeses/integrationYeses";
 import type { IntegrationConnection } from "./binding";
 import { IntegrationRefusal } from "./serviceTypes";
 import type { IntegrationConnectionRefs, IntegrationSettingsStore } from "./store";
-import { actionSignature, signatureHolds } from "./yeses";
 
 type ConnectionRow = { connection: IntegrationConnection; ref: string };
 
