@@ -73,7 +73,7 @@ import {
   type SecretChangeElsewhere,
   SIGNED_SECRET_REMOVALS,
 } from "./fromAWindow";
-import type { HistoryItem } from "./journal";
+import { type HistoryItem, lastUseOf } from "./journal";
 import {
   keyringPasswordHere,
   openWithKeyringPassword,
@@ -591,7 +591,7 @@ export class SecretsSettings {
           revision,
           updatedAt,
           environment: environment ?? "",
-          ...this.lastUse(history.filter((item) => item.secrets.includes(ref)).at(-1)),
+          ...this.lastUse(lastUseOf(history, ref)),
           ...(discoverable
             ? {}
             : {

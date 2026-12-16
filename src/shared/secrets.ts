@@ -51,13 +51,18 @@ export const secretMetadataSchema = z.strictObject({
   revision: z.string().regex(/^[0-9a-f]{64}$/),
   updatedAt: z.number(),
   environment: z.string(),
+  /**
+   * When the newest use that gave this secret out was asked, or null when none
+   * has (docs/secrets.md, "Trusted controller"). A request refused, cancelled,
+   * left to expire or stopped before its program started never counts.
+   */
   lastRequest: z.number().nullable(),
   /**
-   * The title of the task that made the last request, when the home still
-   * knows it: what the Secrets page names beside when.
+   * The title of the task that made that use, when the home still knows it:
+   * what the Secrets page names beside when.
    */
   lastTask: z.string().optional(),
-  /** The last use was the captain's own Copy value (docs/secrets.md, "Copying a value"). */
+  /** That use was the captain's own Copy value (docs/secrets.md, "Copying a value"). */
   lastCopied: z.literal(true).optional(),
   /**
    * A sign-in the app keeps for one of its own services, hidden from the crew

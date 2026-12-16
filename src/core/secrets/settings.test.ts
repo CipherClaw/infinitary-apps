@@ -850,7 +850,7 @@ describe("trusted Secrets settings", () => {
     await b.cancel(second.request);
   });
 
-  it("names the task that last asked for each secret, across a restart", async () => {
+  it("names the task that last used each secret, across a restart", async () => {
     // INF-1690 piece 1 (the captain's direction B): each row on the Secrets
     // page says which task used the secret and when.
     const f = fixture();
@@ -858,41 +858,103 @@ describe("trusted Secrets settings", () => {
     expect((await f.settings.view()).entries[0]).toMatchObject({ lastRequest: null });
     expect((await f.settings.view()).entries[0]).not.toHaveProperty("lastTask");
     const cwd = await realpath(f.dir);
-    const asked = await f.settings.commandFor({ task: "task-a" }).inject({
-      id: "planning-check",
-      reason: "Check the approved planning key",
-      cwd,
-      argv: ["/bin/sh", "-c", "exit 0"],
-      env: { SERVICE_TOKEN: "calendar" },
-    });
+    const script = join(cwd, "check-planning.sh");
+    await writeFile(script, 'test -n "$SERVICE_TOKEN"\n');
+    const check = async (task: string) => {
+      const asked = await f.settings.commandFor({ task }).inject({
+        id: `planning-check-${task}`,
+        reason: "Check the approved planning key",
+        cwd,
+        argv: ["/bin/sh", script],
+        env: { SERVICE_TOKEN: "calendar" },
+      });
+      expect(asked.state).toBe("waiting");
+      await f.click(SECRETS_WORDS.once);
+      await vi.waitFor(async () =>
+        expect(
+          (await f.settings.view()).uses.find((one) => one.request === asked.request)?.state,
+        ).toBe("completed"),
+      );
+    };
+    const brokered = async (id: string, task?: string) => {
+      const asked = await f.request(id, task);
+      await f.click(SECRETS_WORDS.once);
+      await f.settings.takeBrokerResult(asked.request);
+    };
+    await check("task-a");
     expect((await f.settings.view()).entries[0]).toMatchObject({
       lastRequest: 1000,
       lastTask: TASK_TITLES["task-a"],
     });
     // The history keeps the asking task, so a reopened home still names it.
     expect((await f.make().view()).entries[0]?.lastTask).toBe(TASK_TITLES["task-a"]);
-    await f.settings.commandFor({ task: "task-a" }).cancel(asked.request);
     f.advance(1000);
-    await f.request("brokered-for-b", "task-b");
+    await brokered("brokered-for-b", "task-b");
     expect((await f.settings.view()).entries[0]).toMatchObject({
       lastRequest: 2000,
       lastTask: TASK_TITLES["task-b"],
     });
-    // A request no task made, or one by a task the home no longer knows, names only when.
+    // A use no task made, or one by a task the home no longer knows, names only when.
     f.advance(1000);
-    await f.request("brokered-without-task");
+    await brokered("brokered-without-task");
     expect((await f.settings.view()).entries[0]).toMatchObject({ lastRequest: 3000 });
     expect((await f.settings.view()).entries[0]).not.toHaveProperty("lastTask");
     f.advance(1000);
-    await f.settings.commandFor({ task: "task-gone" }).inject({
-      id: "planning-check",
-      reason: "Check the approved planning key",
-      cwd,
-      argv: ["/bin/sh", "-c", "exit 0"],
-      env: { SERVICE_TOKEN: "calendar" },
-    });
+    await check("task-gone");
     expect((await f.settings.view()).entries[0]).toMatchObject({ lastRequest: 4000 });
     expect((await f.settings.view()).entries[0]).not.toHaveProperty("lastTask");
+  });
+
+  it("says a secret was used only by a use that ran: a request refused, cancelled or waiting leaves the row as it was", async () => {
+    // INF-13473's finding on a Windows PC: a task asked, Not now was pressed
+    // and nothing ran, yet the row read "Used today by" that task. The row
+    // names the newest use that gave the secret out; Use history keeps every
+    // request with how it ended (docs/secrets.md, "Trusted controller").
+    const f = fixture();
+    await f.settings.put(INPUT);
+    const row = async () => (await f.settings.view()).entries[0];
+
+    const refused = await f.request("planning-refused", "task-a");
+    expect((await row())?.lastRequest).toBeNull();
+    await f.click(SECRETS_WORDS.deny);
+    expect(await row()).toMatchObject({ lastRequest: null });
+    expect(await row()).not.toHaveProperty("lastTask");
+
+    f.advance(1000);
+    const ran = await f.request("planning-ran", "task-b");
+    await f.click(SECRETS_WORDS.once);
+    await f.settings.takeBrokerResult(ran.request);
+    expect(await row()).toMatchObject({ lastRequest: 2000, lastTask: TASK_TITLES["task-b"] });
+
+    f.advance(1000);
+    const refusedLater = await f.request("planning-refused-later", "task-a");
+    await f.click(SECRETS_WORDS.deny);
+    f.advance(1000);
+    const cwd = await realpath(f.dir);
+    const script = join(cwd, "check-planning.sh");
+    await writeFile(script, 'test -n "$SERVICE_TOKEN"\n');
+    const command = f.settings.commandFor({ task: "task-a" });
+    const cancelled = await command.inject({
+      id: "planning-cancelled",
+      reason: "Check the approved planning key",
+      cwd,
+      argv: ["/bin/sh", script],
+      env: { SERVICE_TOKEN: "calendar" },
+    });
+    expect(await row()).toMatchObject({ lastRequest: 2000, lastTask: TASK_TITLES["task-b"] });
+    await command.cancel(cancelled.request);
+    expect(await row()).toMatchObject({ lastRequest: 2000, lastTask: TASK_TITLES["task-b"] });
+    // A reopened home reads the same use; a service's use names no task there.
+    expect((await f.make().view()).entries[0]).toMatchObject({ lastRequest: 2000 });
+
+    expect(
+      (await f.settings.view()).history.map(({ request, state }) => ({ request, state })),
+    ).toEqual([
+      { request: refused.request, state: "denied" },
+      { request: ran.request, state: "completed" },
+      { request: refusedLater.request, state: "denied" },
+      { request: cancelled.request, state: "cancelled" },
+    ]);
   });
 
   it("delivers one terminal receipt to each waiting requester, never the broker's value or result", async () => {

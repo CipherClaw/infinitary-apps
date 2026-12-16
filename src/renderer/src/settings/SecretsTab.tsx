@@ -762,8 +762,13 @@ function SecretRow({
   const reads = view.reads.filter((read) => read.secrets.includes(entry.ref));
   const allowances = (view.allowances ?? []).filter((kept) => kept.secrets.includes(entry.ref));
   const rules = view.rules.filter((rule) => rule.secret === entry.ref);
+  // The row's last use is the newest that gave the secret out, so a newer
+  // request that never ran may follow it in the history.
   const latestCopy = entry.lastCopied
-    ? view.history.findLast((item) => item.secrets.includes(entry.ref))
+    ? view.history.findLast(
+        (item) =>
+          item.copied && item.secrets.includes(entry.ref) && item.requestedAt === entry.lastRequest,
+      )
     : undefined;
   const status = uses.some((use) => use.state === "executing")
     ? SECRETS_WORDS.inUse
