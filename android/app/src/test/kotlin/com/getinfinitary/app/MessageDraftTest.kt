@@ -17,6 +17,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.kit.PhoneWords
@@ -63,6 +64,18 @@ class MessageDraftTest {
             compose.onAllNodesWithTag("photo-chip").assertCountEquals(1)
             assertEquals(listOf(photo.id), phone.get().draft.photos.map { it.id })
         }
+    }
+
+    /** INF-14048: a photo opened from the box stays open through the turn a wide screenshot invites, on the photo opened. */
+    @Test fun anOpenedPhotoStaysOpenThroughATurnOnItsSide() {
+        val phone = Robolectric.buildActivity(DraftHost::class.java).setup()
+        val screenshot = compose.onRoot().captureToImage().asAndroidBitmap()
+        repeat(2) { phone.get().draft.photos.add(PhonePhoto.of(screenshot)) }
+        compose.onAllNodesWithTag("photo-chip")[1].performClick()
+        compose.onNodeWithTag("picture-position").assertTextEquals("2 of 2")
+        RuntimeEnvironment.setQualifiers("+land")
+        phone.configurationChange().visible()
+        compose.onNodeWithTag("picture-position").assertTextEquals("2 of 2")
     }
 }
 

@@ -195,10 +195,21 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
  */
 @Composable
 fun CardPictureViewer(presentation: JsonElement, assets: PhoneCardAssets, onClose: () -> Unit, title: String? = null) {
+    var index by remember { mutableIntStateOf((presentation["index"].numeric ?: 0.0).toInt().coerceIn(0, max(0, presentation["pictures"].list.size - 1))) }
+    CardPictureViewer(presentation, assets, index, onPage = { index = it }, onClose, title)
+}
+
+/**
+ * The same viewer at the page its caller keeps. With [onRemove] its pictures wait in a message box: Remove from message
+ * stands under them in place of a caption, since a waiting picture has no words of its own.
+ */
+@Composable
+fun CardPictureViewer(
+    presentation: JsonElement, assets: PhoneCardAssets, index: Int, onPage: (Int) -> Unit, onClose: () -> Unit, title: String?, onRemove: (() -> Unit)? = null,
+) {
     val palette = LocalPalette.current
     val dark = LocalDark.current
     val pictures = presentation["pictures"].list
-    var index by remember { mutableIntStateOf((presentation["index"].numeric ?: 0.0).toInt().coerceIn(0, max(0, pictures.size - 1))) }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect { window?.let { WindowCompat.getInsetsController(it, it.decorView).isAppearanceLightStatusBars = !dark } }
@@ -218,19 +229,22 @@ fun CardPictureViewer(presentation: JsonElement, assets: PhoneCardAssets, onClos
                     onClose, Modifier.weight(1f).fillMaxWidth().testTag("card-picture"),
                 )
             }
-            Text(alt, style = PhoneFonts.caption.ownDirection(), color = palette.text, textAlign = TextAlign.Center,
+            if (onRemove == null) Text(alt, style = PhoneFonts.caption.ownDirection(), color = palette.text, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(PhoneTheme.space3).testTag("card-picture-caption"))
             if (pictures.size > 1) {
                 PicturePager(
                     Modifier.fillMaxWidth().padding(PhoneTheme.space3),
                 ) {
-                    PhoneButton(PhoneMessages.`phoneMediaPreviousPicture`(), enabled = index > 0, tag = "picture-previous") { index -= 1 }
+                    PhoneButton(PhoneMessages.`phoneMediaPreviousPicture`(), enabled = index > 0, tag = "picture-previous") { onPage(index - 1) }
                     Text(PhoneMessages.`phoneMediaPicturePosition`(`count` = pictures.size, `position` = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(index + 1)),
                         style = PhoneFonts.callout, color = palette.text, modifier = Modifier.testTag("picture-position"))
                     // The card's own name for the picture's column or section, such as After (INF-7148).
                     picture["where"].text?.let { Text(it, style = PhoneFonts.caption.ownDirection(), color = palette.secondary) }
-                    PhoneButton(PhoneMessages.`phoneMediaNextPicture`(), enabled = index < pictures.size - 1, tag = "picture-next") { index += 1 }
+                    PhoneButton(PhoneMessages.`phoneMediaNextPicture`(), enabled = index < pictures.size - 1, tag = "picture-next") { onPage(index + 1) }
                 }
+            }
+            if (onRemove != null) Box(Modifier.fillMaxWidth().padding(PhoneTheme.space3), contentAlignment = Alignment.Center) {
+                PhoneButton(PhoneMessages.`uiPictureViewerRemove`(), tag = "picture-remove", onClick = onRemove)
             }
         }
     }

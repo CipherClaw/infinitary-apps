@@ -25,10 +25,21 @@ import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.Role
+import com.getinfinitary.kit.PhoneCardAssets
+import com.getinfinitary.kit.PhoneError
+import com.getinfinitary.kit.PhoneJson
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -65,7 +76,7 @@ import kotlin.math.roundToInt
  * A photo the person adds to a message or a steer: scaled to at most 2,048 pixels on its long side and sent as a JPEG,
  * as the iPhone's `PhonePhoto` is. A chip keeps a small copy rather than the whole decoded picture.
  */
-class PhonePhoto private constructor(val data: ByteArray, val chip: Bitmap) {
+class PhonePhoto private constructor(val data: ByteArray, val chip: Bitmap, val width: Int, val height: Int) {
     val id: String = UUID.randomUUID().toString()
     val wire: JsonObject
         get() = JsonObject(mapOf(
@@ -115,7 +126,7 @@ class PhonePhoto private constructor(val data: ByteArray, val chip: Bitmap) {
             val chip = if (side >= 1) bitmap else Bitmap.createScaledBitmap(
                 bitmap, max(1, (bitmap.width * side).roundToInt()), max(1, (bitmap.height * side).roundToInt()), true,
             )
-            return PhonePhoto(data, chip)
+            return PhonePhoto(data, chip, bitmap.width, bitmap.height)
         }
     }
 }
@@ -164,27 +175,93 @@ fun takePictures(content: TransferableContent, add: (pictures: List<Uri>, grant:
     return rest
 }
 
-/** A box's photos as removable chips in one row that scrolls sideways, as the message box draws them. */
+/**
+ * A box's photos waiting to be sent, in one row that scrolls sideways (docs/composer.md, "Pictures waiting to be sent"): a
+ * press on a photo opens it full screen, and only the cross on its corner removes it.
+ */
 @Composable
 fun PhotoChips(photos: List<PhonePhoto>, tag: String, remove: (PhonePhoto) -> Unit) {
-    val palette = LocalPalette.current
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        for (photo in photos) {
-            Box(
-                Modifier.size(48.dp).clickable { remove(photo) }.testTag(tag)
-                    .semantics { contentDescription = PhoneMessages.`phoneCommonRemovePhoto`() },
-            ) {
-                Image(
-                    photo.chip.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(44.dp).align(Alignment.Center).clip(RoundedCornerShape(8.dp)),
-                )
-                Icon(
-                    PhoneIcons.close, contentDescription = null, tint = palette.text,
-                    modifier = Modifier.align(Alignment.TopEnd).size(16.dp).background(palette.surface, CircleShape).padding(2.dp),
-                )
-            }
+    // Kept by id, so the viewer stays on its photo through a turn of the phone and through photos that join or leave.
+    var shown by rememberSaveable { mutableStateOf<String?>(null) }
+    var opener by rememberSaveable { mutableStateOf<String?>(null) }
+    var returning by remember { mutableStateOf<String?>(null) }
+    Row(Modifier.horizontalScroll(rememberScrollState())) {
+        for (photo in photos) key(photo.id) {
+            val press = remember { FocusRequester() }
+            PhotoChip(photo, tag, press, open = { opener = photo.id; shown = photo.id }, remove = { remove(photo) })
+            if (returning == photo.id) LaunchedEffect(Unit) { press.requestFocus(); returning = null }
         }
     }
+    val id = shown ?: return
+    val at = photos.indexOfFirst { it.id == id }
+    if (at < 0) { LaunchedEffect(id) { shown = null }; return }
+    WaitingPhotoViewer(
+        photos, at, show = { shown = it.id },
+        remove = {
+            // The next photo takes its place, or the one before at the end; with none left the viewer closes.
+            shown = (photos.getOrNull(at + 1) ?: photos.getOrNull(at - 1))?.id
+            remove(photos[at])
+        },
+        close = {
+            returning = opener.takeIf { kept -> photos.any { it.id == kept } } ?: id
+            shown = null
+        },
+    )
+}
+
+/**
+ * One photo with its cross. The cross's 48 dp touch area runs past the photo's end rather than over it, so a tap meant to
+ * look never removes; it covers only the photo's last 12 dp, where the cross is drawn.
+ */
+@Composable
+private fun PhotoChip(photo: PhonePhoto, tag: String, press: FocusRequester, open: () -> Unit, remove: () -> Unit) {
+    val palette = LocalPalette.current
+    val shape = RoundedCornerShape(8.dp)
+    val presses = remember { MutableInteractionSource() }
+    val focused by presses.collectIsFocusedAsState()
+    Box(Modifier.size(width = 84.dp, height = 48.dp)) {
+        Box(
+            Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).focusRequester(press)
+                .clickable(presses, LocalIndication.current, role = Role.Button, onClick = open).testTag(tag)
+                .semantics { contentDescription = PhoneMessages.`composerPictureOpen`(PhoneMessages.`sentPictureUnnamed`()) },
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                photo.chip.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop,
+                // A focus tint alone is lost on a dark or busy photo, so a focused one is ringed.
+                modifier = Modifier.size(44.dp).clip(shape).border(if (focused) 2.dp else 1.dp, if (focused) palette.accent else palette.line, shape),
+            )
+        }
+        Box(
+            Modifier.align(Alignment.TopEnd).size(48.dp).clickable(role = Role.Button, onClick = remove).testTag("$tag-remove")
+                .semantics { contentDescription = PhoneMessages.`phoneCommonRemovePhoto`() },
+        ) {
+            Icon(
+                PhoneIcons.close, contentDescription = null, tint = palette.text,
+                modifier = Modifier.size(20.dp).background(palette.surface, CircleShape).border(1.dp, palette.line, CircleShape).padding(4.dp),
+            )
+        }
+    }
+}
+
+/** The viewer a press on a waiting photo opens, as the Mac's: it pages that box's photos and takes the shown one out. */
+@Composable
+private fun WaitingPhotoViewer(photos: List<PhonePhoto>, at: Int, show: (PhonePhoto) -> Unit, remove: () -> Unit, close: () -> Unit) {
+    val photo = photos[at]
+    // Only the shown photo is written out: a set can hold 12 MB.
+    val source = remember(photo.id) { "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(photo.data) }
+    val presentation = PhoneJson.obj("type" to JsonPrimitive("pictures"), "pictures" to PhoneJson.list(photos.map {
+        PhoneJson.obj(
+            "key" to JsonPrimitive(it.id), "src" to JsonPrimitive(if (it === photo) source else ""),
+            "alt" to JsonPrimitive(PhoneMessages.`sentPictureUnnamed`()), "width" to JsonPrimitive(it.width), "height" to JsonPrimitive(it.height),
+        )
+    }))
+    // The photos travel inside the page, so the viewer asks the computer for nothing.
+    val assets = remember { PhoneCardAssets(read = { _, _ -> throw PhoneError.InvalidReply }, font = { null }) }
+    CardPictureViewer(
+        presentation, assets, at, onPage = { show(photos[it]) }, onClose = close,
+        title = PhoneMessages.`composerPicturesNotSent`(), onRemove = remove,
+    )
 }
 
 /**

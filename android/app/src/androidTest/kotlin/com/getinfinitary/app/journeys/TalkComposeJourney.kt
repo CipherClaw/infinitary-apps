@@ -17,7 +17,7 @@ import java.util.regex.Pattern
 /**
  * The `talk-compose` part (scripts/android-test-plan.ts), what the iPhone's `testComposeAndSend` checks: a library photo
  * and typed words stay in Home's message box across the tabs, a turn on its side and the computer's sheet, where
- * Ctrl+Enter sends nothing; a copied picture pastes in as one more photo; the ask goes to the Mac with both photos and
+ * Ctrl+Enter sends nothing; a tap on the waiting photo opens it full screen and only its cross removes it; a copied picture pastes in as one more photo; the ask goes to the Mac with both photos and
  * the card in view; the reply line opens the Conversation at that round, which keeps the saved words and sends nothing;
  * a card's press and a line typed under a card show on the strip as card rounds, and the Conversation lists the cards
  * waiting and answered, each tile opening its card; and a long press on the newest message edits it, and the revert icon
@@ -92,7 +92,7 @@ class TalkComposeJourney : TalkJourney() {
         val pad = Math.round(PhoneTheme.space2.value * instrumentation.targetContext.resources.displayMetrics.density)
         val box = Rect(requireVisible(By.res("message-box"), "the message box $where").visibleBounds).apply { inset(-pad, -pad) }
         requireThat(screen.contains(box), "The message box at $box runs past the screen $where")
-        for (tag in listOf("message-input", "photos-button", "send-button", "photo-chip")) for (node in device.findObjects(By.res(tag))) {
+        for (tag in listOf("message-input", "photos-button", "send-button", "photo-chip", "photo-chip-remove")) for (node in device.findObjects(By.res(tag))) {
             requireThat(Rect(box).apply { inset(-1, -1) }.contains(node.visibleBounds), "The message box at $box clips $tag at ${node.visibleBounds} $where")
         }
         var top = box.top
@@ -111,8 +111,17 @@ class TalkComposeJourney : TalkJourney() {
         fact("The message box holds its rows with a draft") { composerBounds("with a draft") }
         requireWords(By.res("message-input"), words, "The box's words")
         requireThat(count(By.res("photo-chip")) == 1, "The box holds one photo")
-        tap(By.res("photo-chip"))
-        requireSoon("The photo's chip stayed after its tap") { count(By.res("photo-chip")) == 0 }
+        fact("A tap on the photo opens it full screen and closing keeps it") {
+            tap(By.res("photo-chip"))
+            requireWords(By.res("viewer-title"), "Pictures not sent yet", "The viewer's title")
+            requireVisible(By.res("picture-remove"), "the viewer's Remove from message")
+            picture("waiting-photo-opened")
+            tap(By.res("viewer-done"))
+            requireThat(waitForGone(By.res("card-picture-viewer")), "The viewer stayed open after Done")
+            requireThat(count(By.res("photo-chip")) == 1, "The box's photo after looking at it")
+        }
+        tap(By.res("photo-chip-remove"))
+        requireSoon("The photo's chip stayed after a tap on its cross") { count(By.res("photo-chip")) == 0 }
         fact("Removing the photo keeps the unsent words") { requireWords(By.res("message-input"), words, "The box's words after removing the photo") }
         choosePhoto(By.res("photos-button"), "photo-chip")
         // The tabs in their order, Activity last; the message box is Home's alone.
