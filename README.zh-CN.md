@@ -25,6 +25,8 @@
 
 <h3 align="center">你自己的 AI 工作室。</h3>
 
+[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
+
 让智能体全速运转。为最有抱负的人打造的终极智能体运行环境。
 
 <table>
@@ -44,8 +46,6 @@ Infinitary 是一款免费、开源的桌面应用，支持 macOS、Linux 和 Wi
 支持你已经付费使用的 AI：Claude、Codex（ChatGPT）、Grok、Copilot、Kimi Code、OpenRouter、Amazon Bedrock 或自定义 API。
 
 **[下载 macOS 版](https://getinfinitary.com/downloads/#macos)** · **[Linux](https://getinfinitary.com/downloads/#linux)** · **[Windows（实验性）](https://getinfinitary.com/downloads/#windows)** · **[iPhone 和 iPad](https://apps.apple.com/app/infinitary/id6838484382)**
-
-[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <picture>

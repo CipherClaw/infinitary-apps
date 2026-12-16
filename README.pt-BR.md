@@ -25,6 +25,8 @@
 
 <h3 align="center">Seu próprio estúdio de IA.</h3>
 
+[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
+
 Execute agentes em altíssima velocidade. O ambiente definitivo para quem tem grandes ambições.
 
 <table>
@@ -44,8 +46,6 @@ O Infinitary é um aplicativo de desktop gratuito e de código aberto para macOS
 Funciona com a IA que você já paga: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenRouter, Amazon Bedrock ou uma API personalizada.
 
 **[Baixar para macOS](https://getinfinitary.com/downloads/#macos)** · **[Linux](https://getinfinitary.com/downloads/#linux)** · **[Windows (experimental)](https://getinfinitary.com/downloads/#windows)** · **[iPhone e iPad](https://apps.apple.com/app/infinitary/id6838484382)**
-
-[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <picture>

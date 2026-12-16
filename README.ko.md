@@ -25,6 +25,8 @@
 
 <h3 align="center">나만의 AI 스튜디오.</h3>
 
+[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
+
 에이전트를 최고 속도로 실행하세요. 가장 높은 목표를 향해 나아가는 사람들을 위한 궁극의 실행 환경입니다.
 
 <table>
@@ -44,8 +46,6 @@ Infinitary는 macOS, Linux, Windows에서 쓸 수 있는 무료 오픈 소스 �
 이미 비용을 내고 있는 AI를 그대로 쓸 수 있습니다. Claude, Codex(ChatGPT), Grok, Copilot, Kimi Code, OpenRouter, Amazon Bedrock 또는 사용자 지정 API를 지원합니다.
 
 **[macOS용 다운로드](https://getinfinitary.com/downloads/#macos)** · **[Linux](https://getinfinitary.com/downloads/#linux)** · **[Windows(실험용)](https://getinfinitary.com/downloads/#windows)** · **[iPhone 및 iPad](https://apps.apple.com/app/infinitary/id6838484382)**
-
-[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <picture>

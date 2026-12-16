@@ -25,6 +25,8 @@
 
 <h3 align="center">Dein eigenes KI-Studio.</h3>
 
+[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
+
 Setze Agenten mit extremer Geschwindigkeit ein. Die ultimative Umgebung für die Ehrgeizigsten.
 
 <table>
@@ -44,8 +46,6 @@ Infinitary ist eine kostenlose Open-Source-Desktop-App für macOS, Linux und Win
 Funktioniert mit der KI, für die du schon zahlst: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Code, OpenRouter, Amazon Bedrock oder eine eigene API.
 
 **[Download für macOS](https://getinfinitary.com/downloads/#macos)** · **[Linux](https://getinfinitary.com/downloads/#linux)** · **[Windows (experimentell)](https://getinfinitary.com/downloads/#windows)** · **[iPhone und iPad](https://apps.apple.com/app/infinitary/id6838484382)**
-
-[English](README.md) · [العربية](README.ar.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md)
 
 <p align="center">
   <picture>
