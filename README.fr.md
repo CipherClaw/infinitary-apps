@@ -50,7 +50,7 @@ Fonctionne avec les services d’IA que vous payez déjà : Claude, Codex (ChatG
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary affiche la carte de revue d’un équipier avec une comparaison avant-après, à côté d’autres tâches en cours" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="La fenêtre complète d’Infinitary affiche une carte de fusion avec une comparaison avant-après et deux autres tâches en cours" width="800" />
   </picture>
 </p>
 

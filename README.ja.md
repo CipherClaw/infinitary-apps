@@ -50,7 +50,7 @@ Infinitary は macOS、Linux、Windows 向けの無料でオープンソース�
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary には、変更前後を比較できる乗組員のレビューカードと、ほかの進行中のタスクが並んでいます" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Infinitary のウィンドウ全体に、変更前後を比較できるマージカードと、ほかの進行中のタスク 2 件が表示されています" width="800" />
   </picture>
 </p>
 

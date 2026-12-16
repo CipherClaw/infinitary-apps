@@ -50,7 +50,7 @@ Funktioniert mit der KI, für die du schon zahlst: Claude, Codex (ChatGPT), Grok
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary zeigt eine Review-Karte eines Crewmitglieds mit Vorher-Nachher-Vergleich neben weiteren laufenden Aufgaben" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Im gesamten Infinitary-Fenster sind eine Merge-Karte mit Vorher-Nachher-Vergleich und zwei weitere laufende Aufgaben zu sehen" width="800" />
   </picture>
 </p>
 

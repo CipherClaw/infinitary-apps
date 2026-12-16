@@ -50,7 +50,7 @@ Infinitary — бесплатное приложение с открытым и�
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary показывает карточку проверки от члена экипажа со сравнением до и после рядом с другими задачами в работе" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Целое окно Infinitary с карточкой слияния, сравнением до и после и двумя другими задачами в работе" width="800" />
   </picture>
 </p>
 

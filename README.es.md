@@ -50,7 +50,7 @@ Funciona con la IA que ya pagas: Claude, Codex (ChatGPT), Grok, Copilot, Kimi Co
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary muestra la tarjeta de revisión de un tripulante con una comparación del antes y el después junto a otras tareas en curso" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="La ventana completa de Infinitary muestra una tarjeta de fusión con una comparación del antes y el después y otras dos tareas en curso" width="800" />
   </picture>
 </p>
 

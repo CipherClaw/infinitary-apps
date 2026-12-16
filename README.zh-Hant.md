@@ -50,7 +50,7 @@ Infinitary 是免費的開放原始碼桌面應用程式，支援 macOS、Linux 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary 顯示船員提交的審查卡片，卡片上有變更前後對照，旁邊還有其他進行中的任務" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Infinitary 完整視窗中顯示一張附有變更前後對照的合併卡片，以及另外兩項進行中的任務" width="800" />
   </picture>
 </p>
 

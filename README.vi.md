@@ -50,7 +50,7 @@ Dùng được với dịch vụ AI bạn đang trả phí: Claude, Codex (ChatG
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary hiển thị thẻ rà soát của một thủy thủ có so sánh trước và sau, bên cạnh các tác vụ khác đang thực hiện" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Toàn bộ cửa sổ Infinitary hiển thị thẻ hợp nhất có so sánh trước và sau, cùng hai tác vụ khác đang thực hiện" width="800" />
   </picture>
 </p>
 

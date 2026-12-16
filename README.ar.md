@@ -52,7 +52,7 @@ Infinitary تطبيق سطح مكتب مجاني ومفتوح المصدر لأ�
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="يعرض Infinitary بطاقة مراجعة من أحد أفراد الطاقم فيها مقارنة قبل التغيير وبعده، بجوار مهام أخرى قيد التنفيذ" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="نافذة Infinitary كاملة وفيها بطاقة دمج تعرض مقارنة قبل التغيير وبعده ومهمتان أخريان قيد التنفيذ" width="800" />
   </picture>
 </p>
 

@@ -50,7 +50,7 @@ Infinitary는 macOS, Linux, Windows에서 쓸 수 있는 무료 오픈 소스 �
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary에서 변경 전후를 비교하는 선원의 검토 카드와 진행 중인 다른 작업이 나란히 보입니다" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Infinitary 전체 창에 변경 전후를 비교하는 병합 카드와 진행 중인 다른 작업 두 개가 표시됩니다" width="800" />
   </picture>
 </p>
 

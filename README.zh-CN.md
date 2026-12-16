@@ -50,7 +50,7 @@ Infinitary 是一款免费、开源的桌面应用，支持 macOS、Linux 和 Wi
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary 显示船员提交的评审卡片，卡片上有改动前后的对比，旁边还有其他正在进行的任务" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="Infinitary 完整窗口中显示一张带有改动前后对比的合并卡片，以及另外两项正在进行的任务" width="800" />
   </picture>
 </p>
 

@@ -50,7 +50,7 @@ Works with the AI you already pay for: Claude, Codex (ChatGPT), Grok, Copilot, K
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/readme/studio-dark.webp" />
-    <img src="resources/readme/studio-light.webp" alt="Infinitary shows a crewmate’s review card with a before-and-after comparison alongside other tasks in progress" width="800" />
+    <img src="resources/readme/studio-light.webp" alt="The full Infinitary window shows a merge card with a before-and-after comparison and two other tasks in progress" width="800" />
   </picture>
 </p>
 
