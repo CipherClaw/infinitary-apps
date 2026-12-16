@@ -564,7 +564,8 @@ const OUTPUTS_END = "a turn's final text is read as a report only when you made 
 
 /**
  * The Claude note as the switch serves it: its outputs named as commands, followed by the line that
- * a task command needs no description, and its rule for full tool names gone.
+ * a bash call running only the app's tool commands needs no description, and its rule for full
+ * tool names gone.
  */
 function commandsNote(text: string): string {
   const start = text.indexOf(TOOLS_OUTPUTS);
