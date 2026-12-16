@@ -74,7 +74,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -174,7 +173,7 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
         val name = words.measure(Constraints(maxWidth = if (under) width else beside))
         val height = if (under) close.height + name.height else max(close.height, name.height)
         layout(width, height) {
-            val middle = Alignment.CenterHorizontally.align(name.width, width, LayoutDirection.Ltr)
+            val middle = Alignment.CenterHorizontally.align(name.width, width, layoutDirection)
             if (under) {
                 close.placeRelative(width - close.width, 0)
                 name.placeRelative(middle, close.height)
