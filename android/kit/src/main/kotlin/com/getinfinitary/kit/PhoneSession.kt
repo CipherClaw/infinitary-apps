@@ -229,6 +229,11 @@ class PhoneSession(
     private val usageWaiting = PhoneDiagnosticsQueue()
 
     val canChange: Boolean get() = contact == PhoneReach.InReach && _access.value == "full"
+    /**
+     * Whether what the session shows is the computer's now: in reach, every first read answered, and no catch-up being
+     * read or held back. Check what's waiting writes the widget's record only from such facts (`PhoneShortcut`).
+     */
+    val readsCurrent: Boolean get() = contact == PhoneReach.InReach && caughtUp && _catchingUp.value == null && held == null
     /** Whether the revert icon and Edit may stand beside the newest message now. */
     val canTakeBack: Boolean get() = _homeTakesBack.value && canChange
     /** Reading only, the message box still sends words alone to a computer that hears them. */

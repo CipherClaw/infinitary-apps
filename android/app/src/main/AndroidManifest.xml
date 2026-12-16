@@ -36,7 +36,21 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="infinitary" android:host="join" />
             </intent-filter>
+            <!-- The three app shortcuts a press and hold on the app's icon offers (docs/android.md, "App shortcuts"). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+        <!-- The app shortcuts' panel: its own task, kept out of Recents, so it draws over the app in use and closes back
+             to it. Never shown over the lock screen. It keeps itself through a turn or a keyboard so a send is never lost
+             to a remade window. -->
+        <activity
+            android:name=".ShortcutActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.Infinitary.Panel"
+            android:windowSoftInputMode="adjustResize|stateVisible"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|fontScale|density|locale|layoutDirection" />
         <!-- An opened card file's copy, lent to the system viewer or share sheet with a read grant (docs/android.md, "Files on a card"),
              and the picture Take photo lends the system camera to write (docs/android.md, "Home"). -->
         <provider
