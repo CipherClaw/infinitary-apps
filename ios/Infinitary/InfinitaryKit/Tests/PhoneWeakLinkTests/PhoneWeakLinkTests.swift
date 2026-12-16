@@ -299,7 +299,8 @@ import PhoneTestIdentity
         let heavy = try await home("heavy-card")
         let card = try XCTUnwrap(heavy["card"] as? String)
         let list = try XCTUnwrap(heavy["listBytes"] as? Int)
-        let archive = try XCTUnwrap(try await home("heavy-archive")["card"] as? String)
+        let archived = try await home("heavy-archive")
+        let archive = try XCTUnwrap(archived["card"] as? String)
         try await watch.until(60, "the archive's card list, on the fast link") {
             let shown = Set(session.cards.map(\.id))
             return shown.contains(card) && shown.contains(archive)
