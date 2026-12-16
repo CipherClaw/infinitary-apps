@@ -55,7 +55,6 @@ import {
   PROTOCOL_VERSION,
   VIEW_FLOOR,
 } from "@shared/ipc";
-import { namedCard, namedCards } from "@shared/namedCards";
 import {
   allowListAdmits,
   NETWORK_KINDS,
@@ -131,6 +130,7 @@ import {
 import { type OpenLocalDoor, openLocalDoor } from "./localDoor";
 import { FIRST_REQUEST_ID, OrderTooLongError } from "./orderFrame";
 import { answerPair } from "./pairRequest";
+import { phoneNamed, phoneNamedPush } from "./phoneNamed";
 import { reposFor } from "./projectFileCompatibility";
 import { socketRoute } from "./remoteRoute";
 import { readBody } from "./requestBody";
@@ -212,43 +212,6 @@ const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 const doorEnds = new WeakMap<object, LoopbackEnds>();
 // i18n-exempt: an error for a program, never shown.
 const CREW_AT_DOOR_UNREAD = "Infinitary could not tell which program asked, so nothing changed.";
-
-/**
- * The cards a phone reads, with each card the first mate's computer wrote
- * itself naming that computer where its words say this computer, as a
- * window on another computer names them (`namedCards`, docs/view.md, "The
- * first mate's own words"): a phone is never this computer. A computer's
- * own window and a paired window are sent the cards as written.
- */
-const PHONE_NAMED_CARD = new Set(["inf:cards:show", "inf:cards:past", "inf:cards:show-past"]);
-
-function phoneNamed(
-  client: { phone?: boolean },
-  channel: string,
-  value: unknown,
-  name: string | undefined,
-): unknown {
-  if (!client.phone || name === undefined) return value;
-  if (channel === "inf:cards" || channel === "inf:cards:list") return namedCards(value, () => name);
-  return PHONE_NAMED_CARD.has(channel) ? namedCard(value, () => name) : value;
-}
-
-/** A pushed frame as `phoneNamed` sends it to a phone. */
-function phoneNamedPush(
-  client: { phone?: boolean },
-  channel: string,
-  text: string,
-  name: string | undefined,
-): string {
-  if (
-    !client.phone ||
-    name === undefined ||
-    (channel !== "inf:cards" && !PHONE_NAMED_CARD.has(channel))
-  )
-    return text;
-  const frame = JSON.parse(text) as { payload: unknown };
-  return JSON.stringify({ ...frame, payload: phoneNamed(client, channel, frame.payload, name) });
-}
 
 /**
  * The computers a window stands in front of, for Run in Terminal
