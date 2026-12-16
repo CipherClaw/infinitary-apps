@@ -396,18 +396,19 @@ extension PhoneJourney {
 
     /// The same plan's iPad keys: Tab leaves the field for the first photo, Return opens it, and Escape closes the viewer
     /// and keeps the photos. A Return that stayed in the field would add a line to the words, so they are read after.
+    /// Xcode emits the physical Return for LF and nothing for the Return constant, as PhoneKeys says.
     private func verifyWaitingPhotoKeys(_ words: String) async throws {
         let input = app.textFields["message-box"]
         focusForPhoneTyping(input, in: app)
         app.typeKey(XCUIKeyboardKey.tab.rawValue, modifierFlags: [])
-        app.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
+        app.typeKey("\n", modifierFlags: [])
         expectPhoneWaitingPhotos(app: app)
         XCTAssertTrue(app.staticTexts["1 of 2"].exists, "Tab reaches the first photo\n\(app.debugDescription)")
         try await pressKeyThroughHome("escape")
         XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), "Escape closes the viewer\n\(app.debugDescription)")
         XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 2, "Escape keeps the photos")
         // The row takes the keys back once the viewer is gone: it once tried while the viewer still covered it, and lost them.
-        app.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
+        app.typeKey("\n", modifierFlags: [])
         expectPhoneWaitingPhotos(app: app)
         try await pressKeyThroughHome("escape")
         XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), app.debugDescription)
