@@ -6,11 +6,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalConfiguration
 import com.getinfinitary.kit.PhoneCardScroll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
@@ -27,6 +29,10 @@ import kotlinx.coroutines.launch
  * follows, the page keeps the place it was made with, so a turn and a turn back show the place the card had, whatever the
  * turned layout let the card show. A page that was never left opens where its scroller starts, at the card's top.
  *
+ * A turn, a fold and a resize keep the window (`android:configChanges`), so the page is not made again: it follows the
+ * place the card showed at the last window size the same way, from the composition that first sees the new size, which
+ * comes before the new size's layout moves the scroll.
+ *
  * `body` reads the body's top and foot down the scroller's content, in pixels, as laid out now; `typing` says a field on
  * the card holds the focus.
  */
@@ -41,7 +47,19 @@ internal fun KeepCardPlace(scroll: ScrollState, typing: Boolean, body: () -> Pai
             if (room <= 0) null else span().let { (top, foot) -> PhoneCardScroll.at(scroll.value, top, foot, scroll.maxValue + room, scroll.maxValue) }
         }
     }
+    // The place the card shows at the window's current size, read as it moves while no place is followed.
+    val shown = remember { arrayOfNulls<PhoneCardScroll>(1) }
     LaunchedEffect(kept) {
+        snapshotFlow { kept.now() }.collect { if (kept.following == null) shown[0] = it }
+    }
+    val window = LocalConfiguration.current.let { it.screenWidthDp to it.screenHeightDp }
+    val size = remember { arrayOf(window) }
+    val resized = remember(window) {
+        if (size[0] != window && kept.following == null && !focused) kept.following = shown[0]
+        size[0] = window
+        Any()
+    }
+    LaunchedEffect(kept, resized) {
         val place = kept.following ?: return@LaunchedEffect
         // The page's own moves to its place are scrolls too, so they are told apart from the card's other scrolls.
         var moving by mutableStateOf(false)
