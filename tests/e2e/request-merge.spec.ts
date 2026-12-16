@@ -23,7 +23,7 @@ import {
 } from "./apiWriteCases";
 import { startDemo } from "./demo";
 import { cardBody } from "./frames";
-import { type StubReview, seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { hostRepo, type StubReview, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { GITLAB_STUB_PROJECT, seedGitLabSignIn, startGitLabStub } from "./gitlabStub";
 import { launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
@@ -1144,13 +1144,11 @@ for (const card of ["review", "story"] as const) {
     );
     const contributed = git("rev-parse", "HEAD");
     git("switch", "--quiet", "main");
-    // GitHub keeps a fork's pull request in the project as this ref.
-    git("update-ref", `refs/pull/${CONTRIBUTOR_PULL}/head`, contributed);
+    const origin = "https://github.com/o/r.git";
     const github = await startGitHubStub();
-    github.headOf((branch) => git("rev-parse", `refs/heads/${branch}`));
-    github.onPutIn((sha) => {
-      git("merge", "--ff-only", sha);
-    });
+    const hosted = hostRepo(github, repo.repoDir, origin);
+    // GitHub keeps a fork's pull request in the project as this ref.
+    hosted("update-ref", `refs/pull/${CONTRIBUTOR_PULL}/head`, contributed);
     github.serveNumbered({
       number: CONTRIBUTOR_PULL,
       branch: "contribution",
@@ -1170,7 +1168,7 @@ for (const card of ["review", "story"] as const) {
       path: repo.repoDir,
       name: "r",
       setupKind: "clone",
-      origin: "https://github.com/o/r.git",
+      origin,
       runsOn: null,
       delivery: "queue-pr",
       rigor: "quick",
@@ -1219,12 +1217,12 @@ for (const card of ["review", "story"] as const) {
       if (!batch) throw new Error("The batch did not merge");
       expect(batch.number).not.toBe(CONTRIBUTOR_PULL);
       // The default branch holds one merge commit whose second parent is the contributor's own commit.
-      const tip = git("rev-parse", "main");
-      expect(git("rev-parse", `${tip}^2`)).toBe(contributed);
-      expect(git("log", "-1", "--format=%an|%s", contributed)).toBe(
+      const tip = hosted("rev-parse", "main");
+      expect(hosted("rev-parse", `${tip}^2`)).toBe(contributed);
+      expect(hosted("log", "-1", "--format=%an|%s", contributed)).toBe(
         "Lin Contributor|fix: read the meter on time",
       );
-      expect(git("log", "-1", "--format=%B", tip)).toContain(
+      expect(hosted("log", "-1", "--format=%B", tip)).toContain(
         `Infinitary-Outside-Pull-Request: contributor/r#${CONTRIBUTOR_PULL}`,
       );
       // GitHub reads the outside pull request merged; the app neither closes nor comments on it.
@@ -1250,7 +1248,7 @@ for (const card of ["review", "story"] as const) {
             requests,
             merges: github.merges(),
             reviews: github.reviews(),
-            main: git("log", "--format=%H %P|%an|%s", "-3", "main"),
+            main: hosted("log", "--format=%H %P|%an|%s", "-3", "main"),
           },
           null,
           2,
