@@ -180,12 +180,17 @@ describe("every workflow", () => {
   it("refuses a caller that grants a called job less than it asks for", () => {
     const phone = load("phone.yml");
     // ios-release.yml's call as run 41761851122 read it. The request job asks actions: read too, for the chooser's
-    // read of the batch workflow's runs (INF-7643).
+    // read of the batch workflow's runs (INF-7643), and the job replacing an older request, which a call skips,
+    // asks to cancel runs.
     expect(permissionGaps({ contents: "read" }, phone)).toEqual([
+      "replace-older-request asks actions: write, granted none",
       "request asks actions: read, granted none",
       "scene-evidence asks actions: read, granted none",
     ]);
-    expect(permissionGaps({ contents: "read", actions: "read" }, phone)).toEqual([]);
+    expect(permissionGaps({ contents: "read", actions: "read" }, phone)).toEqual([
+      "replace-older-request asks actions: write, granted read",
+    ]);
+    expect(permissionGaps({ contents: "read", actions: "write" }, phone)).toEqual([]);
     // Write is more than read; read-all grants no write.
     // Its wait job asks for no token, so only the two that cancel the run do.
     const alphaWait = load("alpha-wait.yml");
