@@ -129,14 +129,15 @@ class ShortcutsJourney : CardLayoutJourney() {
         assertEquals(PhoneShortcut.said(recorded, live = false), fromRecord.words)
         picture("shortcut-check-from-record")
         tap(By.res("shortcut-close"))
+        val cameBack = System.currentTimeMillis().toDouble()
         online()
         assertEquals("The message sent out of reach never arrived", 0, kept(outWords, settleMs = SETTLE_MS))
 
-        // Check what's waiting with the computer in reach: fresh facts, written to the widget's record as they are said.
-        val before = store.shown()!!.at
+        // Check what's waiting with the computer in reach: facts heard since it came back, which the widget's record holds
+        // too. A record's time is when the computer was last heard, so it moves only when the computer says something new.
         val live = check()
         val fresh = store.shown()!!
-        assertTrue("The check wrote the record afresh", fresh.at > before)
+        assertTrue("The record holds facts heard since the computer came back: ${fresh.at} < $cameBack", fresh.at >= cameBack)
         assertEquals(PhoneShortcut.said(fresh, live = true), live.words)
         assertTrue(live.words, live.words.contains(fresh.cards.first().title))
         picture("shortcut-check-live")
