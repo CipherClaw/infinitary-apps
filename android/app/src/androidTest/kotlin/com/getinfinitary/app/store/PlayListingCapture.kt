@@ -6,6 +6,8 @@ import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -94,6 +96,12 @@ class PlayListingCapture {
 
     private fun photo(name: String, tag: String, caption: String) {
         shown(tag)
+        if (tag.startsWith("card-sample-")) {
+            val body = compose.onAllNodes(hasTestTag("card-body") and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+            // The WebView stays at its 48 dp placeholder until its first body layout reaches Compose.
+            val placeholder = 48 * compose.activity.resources.displayMetrics.density
+            compose.waitUntil(15_000) { body.fetchSemanticsNodes().any { it.boundsInRoot.height > placeholder } }
+        }
         instrumentation.uiAutomation.waitForIdle(250, 5_000)
         val display = args.getString("captureDisplay")?.takeUnless { it == "none" }?.let {
             require(it.all(Char::isDigit) && it.isNotEmpty())
