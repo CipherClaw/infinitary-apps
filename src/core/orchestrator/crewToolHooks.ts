@@ -22,6 +22,7 @@ import type {
   GithubWriteInput,
   ReadWorkflowInput,
 } from "../forge";
+import { unstepped } from "../freeze/passSteps";
 import { hostEnv } from "../hostEnv";
 import { knowledgeBinding } from "../knowledge/knowledgeTools";
 import {
@@ -964,7 +965,13 @@ export class CrewToolHooks {
       (repoId) => this.core.options.repos.get(repoId)?.name,
       (taskId) => servedNewestBody(this.core.cards, taskId),
       (taskId) => servedResolutionForTask(this.core.cards, taskId),
-      this.taskQueryReach(),
+      {
+        ...this.taskQueryReach(),
+        // INF-14038: crew reads held 44.7 s of alpha.202's stalls, which the
+        // pass record could not time; tallied, since crews read many a minute.
+        step: (run) =>
+          (this.core.options.step ?? unstepped)("crew-task-read", run, { tally: true }),
+      },
     );
   }
 
