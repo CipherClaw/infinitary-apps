@@ -4703,6 +4703,8 @@
     <string name="phoneSettingsPrivacy">سياسة الخصوصية</string>
     <string name="phoneSettingsSecretsApprovals">موافقات الأسرار</string>
     <string name="phoneSettingsSetUpAgain">إعادة إعداد الموافقات</string>
+    <string name="phoneSettingsStylusTop">نقل مربع الرسالة من أجل القلم</string>
+    <string name="phoneSettingsStylusTopScope">عند الكتابة بقلم، ينقل هذا الجهاز مربع الرسالة إلى الأعلى مع مساحة للكتابة. يعيده الإصبع أو لوحة المفاتيح إلى مكانه. مضبوط على هذا الجهاز فقط.</string>
     <string name="phoneSettingsSwipeToDecide">السحب لاتخاذ القرار</string>
     <string name="phoneSettingsSwipeToDecideScope">اسحب البطاقة نحو خيارها الرئيسي لاختياره، وبالاتجاه الآخر لخياراتها الأخرى. مضبوط على جهاز %1$s هذا فقط.</string>
     <string name="phoneSettingsTextSize">حجم النص</string>

@@ -645,6 +645,8 @@
   "phoneSettingsPrivacy": "개인정보 처리방침",
   "phoneSettingsSecretsApprovals": "비밀 정보 승인",
   "phoneSettingsSetUpAgain": "승인 다시 설정",
+  "phoneSettingsStylusTop": "스타일러스용으로 메시지 상자 옮기기",
+  "phoneSettingsStylusTopScope": "스타일러스로 쓰면 이 기기는 메시지 상자를 위쪽으로 옮기고 쓸 공간을 넓혀요. 손가락이나 키보드를 쓰면 제자리로 돌아가요. 이 기기에서만 설정돼요.",
   "phoneSettingsSwipeToDecide": "스와이프로 결정",
   "phoneSettingsSwipeToDecideScope": "카드를 주요 선택지 쪽으로 스와이프하면 선택하고, 반대쪽으로 스와이프하면 다른 선택지를 열어요. 이 {device}에서만 설정돼요.",
   "phoneSettingsTextSize": "텍스트 크기",

@@ -12,7 +12,7 @@ import org.junit.Test
  * iPad's and the iPhone Duo's layouts in docs/ios.md). It walks every case up to its bound on the real `PhonePages.place`:
  * each window size in [SIZES] both ways, no fold, a fold down the middle or across it (a line or a 20 dp hinge, flat or half
  * folded), Split at the fold on and off, every panel, card, record and maximize choice, each keyboard state, no keyboard and
- * a keyboard of 300 dp, and a short and a tall message box.
+ * a keyboard of 300 dp, a short and a tall message box, and a stylus in use or not with its switch on.
  */
 class PhonePagesTest {
     private val bar = 64f
@@ -37,9 +37,9 @@ class PhonePagesTest {
         for (w in sizes) for (h in sizes) for (folds in folds(w, h)) {
             val room = Room(w, h, w, h - bar, folds)
             for (split in flags) for (shown in listOf(null, false, true)) for (max in flags) for (card in flags) for (record in flags)
-                for (typing in flags) for (panelTyping in flags) {
+                for (typing in flags) for (panelTyping in flags) for (stylus in flags) {
                     if (typing && panelTyping) continue
-                    val choices = Choices(split, shown, max, card, record, typing, panelTyping)
+                    val choices = Choices(split, shown, max, card, record, typing, panelTyping, stylus)
                     for (keyboard in if (typing || panelTyping) listOf(0f, 300f) else listOf(0f)) for (composer in listOf(56f, 400f))
                         yield(Case(room, choices, keyboard, composer))
                 }
@@ -54,8 +54,9 @@ class PhonePagesTest {
             count++
             rule(case, place(case))?.let { throw AssertionError("$it\n  in $case") }
         }
-        // 13 by 13 sizes, 9 fold shapes, 48 choices of split, panels, maximize, card and record, 5 keyboard states, 2 message boxes.
-        assertEquals("the bound walks every case", 13 * 13 * 9 * 48 * 5 * 2, count)
+        // 13 by 13 sizes, 9 fold shapes, 48 choices of split, panels, maximize, card and record, 5 keyboard states, 2 message
+        // boxes, and a stylus in use or not.
+        assertEquals("the bound walks every case", 13 * 13 * 9 * 48 * 5 * 2 * 2, count)
     }
 
     private fun visible(p: Placement): List<Pair<String, PageRect>> = buildList {
@@ -131,8 +132,34 @@ class PhonePagesTest {
         for (i in parts.indices) for (j in i + 1 until parts.size) {
             if (overlaps(parts[i].second, parts[j].second)) return@walk "the ${parts[i].first} ${parts[i].second} overlaps the ${parts[j].first} ${parts[j].second}"
         }
-        val box = p.composer?.takeIf { !p.homeWaits && case.room.height > case.keyboard }
+        val box = p.composer?.takeIf { !p.homeWaits && case.room.height > case.keyboard && !PhonePages.composerOnTop(p.pages, case.room, case.choices) }
         if (box != null && box.bottom != foot) "the message box ends at ${box.bottom}, not on the keyboard at $foot" else null
+    }
+
+    /**
+     * Comfortable stylus input, as the iPad's for Apple Pencil (docs/ios.md, "Native shell and component ownership"): with a
+     * stylus in use and its switch on, the message box stands at the top of Home's column, in one column or beside a
+     * tablet's sidebar, with the stage under it, so the writing hand rests on the card; a window with a fold the layout heeds,
+     * a foldable's sidebar reaching the fold and a maximized card place every part as they would with no stylus.
+     */
+    @Test
+    fun aStylusPutsTheMessageBoxAtTheTopOfHomesColumnOnlyWithNoFold() = walk { case, p ->
+        val without = place(case.copy(choices = case.choices.copy(stylusTop = false)))
+        val moves = case.choices.stylusTop && (case.room.folds.isEmpty() || !case.choices.split) && !p.maximized &&
+            (p.pages is Pages.Column || (p.pages is Pages.Beside && !(p.pages as Pages.Beside).reachesFold))
+        if (!moves) return@walk if (p != without) "the stylus moved a part where nothing should move: $p, not $without" else null
+        val box = p.composer!!
+        val stage = p.stage!!
+        val column = without.stage!!
+        when {
+            box.top != 0f -> "the message box starts at ${box.top}, not at the column's top"
+            box.left != without.composer!!.left || box.width != without.composer.width -> "the message box left its column: $box, not ${without.composer}"
+            box.height != without.composer.height -> "the message box is ${box.height} tall, not ${without.composer.height}"
+            stage.top != box.bottom -> "the stage starts at ${stage.top}, not under the message box at ${box.bottom}"
+            stage.bottom != without.composer.bottom -> "the stage ends at ${stage.bottom}, not at the column's foot ${without.composer.bottom}"
+            stage.left != column.left || stage.width != column.width -> "the stage left its column: $stage, not $column"
+            else -> null
+        }
     }
 
     /** No shown part crosses a fold the layout heeds while the panel shares the window, so no card or text sits in the hinge. */

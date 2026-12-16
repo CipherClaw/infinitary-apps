@@ -253,12 +253,15 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
         Modifier.fillMaxSize().background(palette.background).testTag("task-record").onPreviewKeyEvent { event ->
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             when {
+                // Escape answers an open drop question with Cancel, as the iPhone's cancel action does, and otherwise
+                // closes the record.
+                event.key == Key.Escape && dropping && busy == null -> { dropping = false; true }
                 event.key == Key.Escape -> { onClose(); true }
                 // Back to Tasks, as Command-[ on the iPhone's record in the panel's place: the card beside it keeps its own keys.
-                event.key == Key.LeftBracket && (event.isCtrlPressed || event.isMetaPressed) && !event.isShiftPressed -> { onClose(); true }
+                PhoneKeyCommand.Back.matches(event) -> { onClose(); true }
                 // Ctrl+C stops a working crewmate anywhere in the Crewmate tab, as the iPhone's shortcut does; in the
                 // steer box it still copies.
-                event.key == Key.C && event.isCtrlPressed && tab == "crewmate" && !steerFocused &&
+                PhoneKeyCommand.Stop.matches(event) && tab == "crewmate" && !steerFocused &&
                     crewState == PhoneRecord.CrewState.working && !stopping && session.canChange -> { stop(); true }
                 else -> false
             }
@@ -1000,10 +1003,10 @@ private fun SteerBox(
                     textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
                     modifier = Modifier.contentReceiver { content ->
                         if (!loading && !busy && canChange && PhonePictureBudget.hasRoom(photos.map { it.data.size }, sets)) takePictures(content, ::addSteerPhotos) else content
-                    }.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }.tabLeavesField()
+                    }.fillMaxWidth().testTag("steer-box").semantics { contentDescription = PhoneRecordWords.crewField }.tabLeavesField().stylusField(LocalStylus.current)
                         .onFocusChanged { focused(it.isFocused) }
                         .onPreviewKeyEvent { event ->
-                            if (event.type == KeyEventType.KeyDown && event.key == Key.Enter && (event.isCtrlPressed || event.isMetaPressed)) { steer(); true } else false
+                            if (event.type == KeyEventType.KeyDown && PhoneKeyCommand.Send.matches(event)) { steer(); true } else false
                         },
                 )
             }

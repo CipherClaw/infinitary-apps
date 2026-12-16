@@ -4419,6 +4419,8 @@
     <string name="phoneSettingsPrivacy">Политика конфиденциальности</string>
     <string name="phoneSettingsSecretsApprovals">Одобрение секретов</string>
     <string name="phoneSettingsSetUpAgain">Настроить одобрения заново</string>
+    <string name="phoneSettingsStylusTop">Перемещать поле сообщения для стилуса</string>
+    <string name="phoneSettingsStylusTopScope">Со стилусом это устройство переносит поле сообщения наверх, оставляя место для письма. Касание пальцем или клавиатура возвращают его на место. Действует только на этом устройстве.</string>
     <string name="phoneSettingsSwipeToDecide">Смахивание для выбора</string>
     <string name="phoneSettingsSwipeToDecideScope">Смахните карточку в сторону основного варианта, чтобы выбрать его, или в другую сторону — для остальных вариантов. Действует только на этом %1$s.</string>
     <string name="phoneSettingsTextSize">Размер текста</string>

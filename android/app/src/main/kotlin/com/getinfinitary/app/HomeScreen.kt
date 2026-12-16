@@ -316,6 +316,8 @@ class PagerKeys {
     var turn: ((Int) -> Unit)? = null
     /** Swipe to decide's Ctrl+Z: takes back the choice the deck holds, false with none held. */
     var undo: (() -> Boolean)? = null
+    /** Shows the next new card, as the row's New does; nothing while none is new. */
+    var fresh: (() -> Unit)? = null
 }
 
 /**
@@ -386,6 +388,13 @@ private fun CardRow(
         walk = press.walk
         val index = stage.indexOfFirst { it.id == press.card.id }
         if (index >= 0) scope.launch { pager.animateScrollToPage(index) }
+    }
+    // Ctrl+Alt+Shift+] shows the next new card, as the row's New does and as ⌥⇧⌘] does on the desktop.
+    val freshPress by rememberUpdatedState(::showNew)
+    DisposableEffect(pagerKeys) {
+        val mine: () -> Unit = { freshPress() }
+        pagerKeys?.fresh = mine
+        onDispose { if (pagerKeys != null && pagerKeys.fresh === mine) pagerKeys.fresh = null }
     }
     DisposableEffect(current) {
         inView(current)
@@ -1066,6 +1075,7 @@ internal fun CardPage(
         val send = prepareAside()
         session.launch { runCatching { send() } }
     }
+    CardAsideKeys.Register(shown && (refusal == null || card.isPast)) { putAside() }
 
     /** A press on one of a use card's own choices: decided here, sent as the card's choice, or said where to make it. */
     fun decide(action: JsonElement, choice: PhoneSecrets.Choice) {

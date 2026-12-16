@@ -689,6 +689,8 @@
   "phoneSettingsPrivacy": "Política de privacidade",
   "phoneSettingsSecretsApprovals": "Aprovações de Segredos",
   "phoneSettingsSetUpAgain": "Configurar aprovações de novo",
+  "phoneSettingsStylusTop": "Mover a caixa de mensagem para uma caneta",
+  "phoneSettingsStylusTopScope": "Com uma caneta, este aparelho leva a caixa de mensagem para o topo, com espaço para escrever. Um dedo ou o teclado a devolve ao lugar. Definido só neste aparelho.",
   "phoneSettingsSwipeToDecide": "Deslizar para decidir",
   "phoneSettingsSwipeToDecideScope": "Deslize um cartão na direção da opção principal para escolhê-la e para o outro lado para as outras opções. Definido só neste {device}.",
   "phoneSettingsTextSize": "Tamanho do texto",

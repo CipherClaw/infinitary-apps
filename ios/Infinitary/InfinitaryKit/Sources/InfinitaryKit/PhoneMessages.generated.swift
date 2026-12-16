@@ -3711,6 +3711,8 @@ public enum PhoneMessages {
     public static func `phoneSettingsPrivacy`() -> String { PhoneWords.format("phoneSettingsPrivacy", []) }
     public static func `phoneSettingsSecretsApprovals`() -> String { PhoneWords.format("phoneSettingsSecretsApprovals", []) }
     public static func `phoneSettingsSetUpAgain`() -> String { PhoneWords.format("phoneSettingsSetUpAgain", []) }
+    public static func `phoneSettingsStylusTop`() -> String { PhoneWords.format("phoneSettingsStylusTop", []) }
+    public static func `phoneSettingsStylusTopScope`() -> String { PhoneWords.format("phoneSettingsStylusTopScope", []) }
     public static func `phoneSettingsSwipeToDecide`() -> String { PhoneWords.format("phoneSettingsSwipeToDecide", []) }
     public static func `phoneSettingsSwipeToDecideScope`(`device`: String) -> String { PhoneWords.format("phoneSettingsSwipeToDecideScope", [`device`]) }
     public static func `phoneSettingsTextSize`() -> String { PhoneWords.format("phoneSettingsTextSize", []) }
@@ -11378,6 +11380,8 @@ extension PhoneWords {
         "phoneSettingsPrivacy": [],
         "phoneSettingsSecretsApprovals": [],
         "phoneSettingsSetUpAgain": [],
+        "phoneSettingsStylusTop": [],
+        "phoneSettingsStylusTopScope": [],
         "phoneSettingsSwipeToDecide": [],
         "phoneSettingsSwipeToDecideScope": ["device"],
         "phoneSettingsTextSize": [],

@@ -667,6 +667,8 @@
   "phoneSettingsPrivacy": "Datenschutzerklärung",
   "phoneSettingsSecretsApprovals": "Geheimnisfreigaben",
   "phoneSettingsSetUpAgain": "Freigaben neu einrichten",
+  "phoneSettingsStylusTop": "Nachrichtenfeld für einen Stift verschieben",
+  "phoneSettingsStylusTopScope": "Mit einem Stift verschiebt dieses Gerät das Nachrichtenfeld nach oben, mit Platz zum Schreiben. Ein Finger oder die Tastatur setzt es zurück. Nur auf diesem Gerät eingestellt.",
   "phoneSettingsSwipeToDecide": "Wischen zum Entscheiden",
   "phoneSettingsSwipeToDecideScope": "Wische eine Karte in Richtung ihrer Hauptoption, um sie zu wählen, und in die andere Richtung für weitere Optionen. Nur auf diesem {device} eingestellt.",
   "phoneSettingsTextSize": "Textgröße",

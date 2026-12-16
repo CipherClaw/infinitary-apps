@@ -667,6 +667,8 @@
   "phoneSettingsPrivacy": "Privacy policy",
   "phoneSettingsSecretsApprovals": "Secrets approvals",
   "phoneSettingsSetUpAgain": "Set up approvals again",
+  "phoneSettingsStylusTop": "Move the message box for a stylus",
+  "phoneSettingsStylusTopScope": "With a stylus, this device moves the message box to the top with room to write. A finger or keyboard puts it back. Set on this device only.",
   "phoneSettingsSwipeToDecide": "Swipe to decide",
   "phoneSettingsSwipeToDecideScope": "Swipe a card toward its main choice to choose it, and the other way for its other choices. Set on this {device} only.",
   "phoneSettingsTextSize": "Text size",

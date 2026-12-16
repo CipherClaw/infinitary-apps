@@ -645,6 +645,8 @@
   "phoneSettingsPrivacy": "隱私權政策",
   "phoneSettingsSecretsApprovals": "機密核准",
   "phoneSettingsSetUpAgain": "重新設定核准",
+  "phoneSettingsStylusTop": "為觸控筆移動訊息框",
+  "phoneSettingsStylusTopScope": "使用觸控筆時，這台裝置會把訊息框移到頂端並留出書寫空間。用手指或鍵盤時會移回原處。只套用在這台裝置上。",
   "phoneSettingsSwipeToDecide": "滑動決定",
   "phoneSettingsSwipeToDecideScope": "將卡片往主要選項一側滑動即可選取，往另一側滑動可處理其他選項。只套用在這台 {device} 上。",
   "phoneSettingsTextSize": "文字大小",

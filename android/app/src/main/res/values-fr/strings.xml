@@ -4277,6 +4277,8 @@
     <string name="phoneSettingsPrivacy">Politique de confidentialité</string>
     <string name="phoneSettingsSecretsApprovals">Approbations des secrets</string>
     <string name="phoneSettingsSetUpAgain">Reconfigurer les approbations</string>
+    <string name="phoneSettingsStylusTop">Déplacer la zone de message pour un stylet</string>
+    <string name="phoneSettingsStylusTopScope">Avec un stylet, cet appareil place la zone de message en haut, avec de la place pour écrire. Un doigt ou le clavier la remet en place. Réglé sur cet appareil uniquement.</string>
     <string name="phoneSettingsSwipeToDecide">Balayer pour décider</string>
     <string name="phoneSettingsSwipeToDecideScope">Balayez une carte vers son choix principal pour le sélectionner, et dans l’autre sens pour ses autres choix. Réglé sur cet %1$s uniquement.</string>
     <string name="phoneSettingsTextSize">Taille du texte</string>

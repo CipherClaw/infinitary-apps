@@ -193,7 +193,7 @@ internal fun CardField(
             PhoneField(
                 words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
                 leading = (if (pointsAt) 44.dp else 0.dp) + (if (onAddPhotos != null) 44.dp else 0.dp), trailing = if (hides) 92.dp else 48.dp,
-                hintOnOneLine = true,
+                hintOnOneLine = true, minLines = if (LocalStylusRoom.current) 4 else 1,
                 // Nothing goes in while the card cannot change, and only while Add photos has room.
                 onPastePictures = onPastePictures, pastes = open && addsPhotos,
                 modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)

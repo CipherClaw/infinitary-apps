@@ -645,6 +645,8 @@
   "phoneSettingsPrivacy": "プライバシーポリシー",
   "phoneSettingsSecretsApprovals": "シークレットの承認",
   "phoneSettingsSetUpAgain": "承認をもう一度設定",
+  "phoneSettingsStylusTop": "スタイラス用にメッセージ欄を移動",
+  "phoneSettingsStylusTopScope": "スタイラスで書くと、このデバイスはメッセージ欄を上部に移動し、書くための余白を空けます。指やキーボードを使うと元に戻ります。このデバイスでのみ設定されます。",
   "phoneSettingsSwipeToDecide": "スワイプで決定",
   "phoneSettingsSwipeToDecideScope": "カードを主な選択肢の方向へスワイプすると選び、反対側へスワイプすると他の選択肢を開きます。この {device} でのみ設定されます。",
   "phoneSettingsTextSize": "テキストサイズ",

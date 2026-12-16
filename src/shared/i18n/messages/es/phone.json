@@ -689,6 +689,8 @@
   "phoneSettingsPrivacy": "Política de privacidad",
   "phoneSettingsSecretsApprovals": "Aprobaciones de Secretos",
   "phoneSettingsSetUpAgain": "Volver a configurar aprobaciones",
+  "phoneSettingsStylusTop": "Mover el cuadro de mensaje para un lápiz",
+  "phoneSettingsStylusTopScope": "Con un lápiz, este dispositivo sube el cuadro de mensaje y le da espacio para escribir. Un dedo o el teclado lo devuelven a su sitio. Solo se aplica en este dispositivo.",
   "phoneSettingsSwipeToDecide": "Deslizar para decidir",
   "phoneSettingsSwipeToDecideScope": "Desliza una tarjeta hacia su opción principal para elegirla y hacia el otro lado para sus otras opciones. Solo se aplica en este {device}.",
   "phoneSettingsTextSize": "Tamaño del texto",

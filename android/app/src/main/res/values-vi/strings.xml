@@ -3993,6 +3993,8 @@
     <string name="phoneSettingsPrivacy">Chính sách quyền riêng tư</string>
     <string name="phoneSettingsSecretsApprovals">Quyền duyệt Bí mật</string>
     <string name="phoneSettingsSetUpAgain">Thiết lập lại quyền duyệt</string>
+    <string name="phoneSettingsStylusTop">Di chuyển ô tin nhắn lên trên cho bút cảm ứng</string>
+    <string name="phoneSettingsStylusTopScope">Với bút cảm ứng, thiết bị này sẽ chuyển ô tin nhắn lên trên cùng để có không gian viết. Chạm bằng ngón tay hoặc bàn phím sẽ đưa ô về chỗ cũ. Chỉ áp dụng trên thiết bị này.</string>
     <string name="phoneSettingsSwipeToDecide">Vuốt để quyết định</string>
     <string name="phoneSettingsSwipeToDecideScope">Vuốt thẻ về phía lựa chọn chính để chọn, và vuốt ngược lại cho các lựa chọn khác. Chỉ áp dụng trên %1$s này.</string>
     <string name="phoneSettingsTextSize">Cỡ chữ</string>

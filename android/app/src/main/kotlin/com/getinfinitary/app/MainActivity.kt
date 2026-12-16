@@ -1,5 +1,7 @@
 package com.getinfinitary.app
 
+import android.view.Menu
+import android.view.KeyboardShortcutGroup
 import android.Manifest
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -137,6 +139,15 @@ class MainActivity : ComponentActivity() {
         val link = intent.data ?: return
         if (intent.action != Intent.ACTION_VIEW || link.scheme != "infinitary") return
         PhoneGlanceLink.parse(link.toString())?.let(home::open) ?: home.offer(link.toString())
+    }
+
+    /**
+     * Android's own list of the app's keyboard shortcuts, which Meta+/ opens, read from the table the app's key handlers
+     * read (`PhoneKeyCommand`), in the app's language.
+     */
+    override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        data.add(PhoneKeyCommand.group(applicationInfo.loadLabel(packageManager).toString()))
     }
 
     override fun onStart() {

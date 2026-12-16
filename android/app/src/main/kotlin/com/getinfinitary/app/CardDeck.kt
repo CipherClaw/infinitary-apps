@@ -420,6 +420,14 @@ internal fun CardDeck(
     SideEffect { keeper?.keep(only = (listOfNotNull(top?.id) + under.take(neighbours).map { it.id }).toSet()) }
     var walk by remember { mutableStateOf(PhoneNewWalk()) }
     val isNew: (PhoneCard) -> Boolean = { card -> card.panelEntryId?.let { panels?.isNew(it) == true } ?: !card.currentUpdateSeen }
+    fun showNew() { walk.press(showable, top, isNew)?.let { press -> walk = press.walk; show(press.card.id) } }
+    // Ctrl+Alt+Shift+] shows the next new card, as the row's New does and as ⌥⇧⌘] does on the desktop.
+    val freshPress by rememberUpdatedState(::showNew)
+    DisposableEffect(pagerKeys) {
+        val mine: () -> Unit = { freshPress() }
+        pagerKeys?.fresh = mine
+        onDispose { if (pagerKeys != null && pagerKeys.fresh === mine) pagerKeys.fresh = null }
+    }
 
     val systemGestures = WindowInsets.systemGestures
     val edgeLeft = systemGestures.getLeft(density, LayoutDirection.Ltr)
@@ -618,9 +626,7 @@ internal fun CardDeck(
                     }
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size) {
-                        walk.press(showable, top, isNew)?.let { press -> walk = press.walk; show(press.card.id) }
-                    }
+                    if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size, ::showNew)
                 }
             }
         }

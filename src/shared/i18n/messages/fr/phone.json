@@ -689,6 +689,8 @@
   "phoneSettingsPrivacy": "Politique de confidentialité",
   "phoneSettingsSecretsApprovals": "Approbations des secrets",
   "phoneSettingsSetUpAgain": "Reconfigurer les approbations",
+  "phoneSettingsStylusTop": "Déplacer la zone de message pour un stylet",
+  "phoneSettingsStylusTopScope": "Avec un stylet, cet appareil place la zone de message en haut, avec de la place pour écrire. Un doigt ou le clavier la remet en place. Réglé sur cet appareil uniquement.",
   "phoneSettingsSwipeToDecide": "Balayer pour décider",
   "phoneSettingsSwipeToDecideScope": "Balayez une carte vers son choix principal pour le sélectionner, et dans l’autre sens pour ses autres choix. Réglé sur cet {device} uniquement.",
   "phoneSettingsTextSize": "Taille du texte",

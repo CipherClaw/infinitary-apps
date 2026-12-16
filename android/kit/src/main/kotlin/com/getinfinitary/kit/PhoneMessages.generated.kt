@@ -3711,6 +3711,8 @@ object PhoneMessages {
     fun `phoneSettingsPrivacy`(): String = PhoneWords.format("phoneSettingsPrivacy", listOf())
     fun `phoneSettingsSecretsApprovals`(): String = PhoneWords.format("phoneSettingsSecretsApprovals", listOf())
     fun `phoneSettingsSetUpAgain`(): String = PhoneWords.format("phoneSettingsSetUpAgain", listOf())
+    fun `phoneSettingsStylusTop`(): String = PhoneWords.format("phoneSettingsStylusTop", listOf())
+    fun `phoneSettingsStylusTopScope`(): String = PhoneWords.format("phoneSettingsStylusTopScope", listOf())
     fun `phoneSettingsSwipeToDecide`(): String = PhoneWords.format("phoneSettingsSwipeToDecide", listOf())
     fun `phoneSettingsSwipeToDecideScope`(`device`: String): String = PhoneWords.format("phoneSettingsSwipeToDecideScope", listOf(`device`))
     fun `phoneSettingsTextSize`(): String = PhoneWords.format("phoneSettingsTextSize", listOf())

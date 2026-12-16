@@ -4135,6 +4135,8 @@
     <string name="phoneSettingsPrivacy">Privacy policy</string>
     <string name="phoneSettingsSecretsApprovals">Secrets approvals</string>
     <string name="phoneSettingsSetUpAgain">Set up approvals again</string>
+    <string name="phoneSettingsStylusTop">Move the message box for a stylus</string>
+    <string name="phoneSettingsStylusTopScope">With a stylus, this device moves the message box to the top with room to write. A finger or keyboard puts it back. Set on this device only.</string>
     <string name="phoneSettingsSwipeToDecide">Swipe to decide</string>
     <string name="phoneSettingsSwipeToDecideScope">Swipe a card toward its main choice to choose it, and the other way for its other choices. Set on this %1$s only.</string>
     <string name="phoneSettingsTextSize">Text size</string>

@@ -336,7 +336,7 @@ private fun SearchField(query: String, change: (String) -> Unit, focus: FocusReq
             if (query.isEmpty()) Text(PhoneMessages.`phoneTasksSearch`(), style = PhoneFonts.body, color = palette.muted)
             BasicTextField(
                 query, change, singleLine = true, textStyle = PhoneFonts.body.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("tasks-search").onPreviewKeyEvent { event ->
+                modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("tasks-search").stylusField(LocalStylus.current).onPreviewKeyEvent { event ->
                     if (event.type == KeyEventType.KeyDown && event.key == Key.Escape) { close(); true } else false
                 },
             )

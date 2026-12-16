@@ -43,8 +43,9 @@ fun rememberFolds(activity: ComponentActivity, prefs: PhoneFoldPrefs): List<Wind
 }
 
 /**
- * This device's own layout choices, saved beside Theme and never sent to the computer, as the iPhone's `PhoneFoldSplit`
- * and `PhoneCardMaximized`: Split at the fold, whether a fold was ever seen, Maximize card, and Fold or Show panels.
+ * This device's own layout choices, saved beside Theme and never sent to the computer, as the iPhone's `PhoneFoldSplit`,
+ * `PhoneCardMaximized` and `PhonePencilTop`: Split at the fold, whether a fold was ever seen, Maximize card, Fold or Show
+ * panels, Move the message box for a stylus, and whether a stylus was ever seen.
  */
 class PhoneFoldPrefs(private val saved: PhoneSaved) {
     private val _split = MutableStateFlow(saved.read(SPLIT) != "off")
@@ -57,16 +58,27 @@ class PhoneFoldPrefs(private val saved: PhoneSaved) {
     /** The person's Fold panels (false) or Show panels (true), kept across cards; null until they press either. */
     val panels: StateFlow<Boolean?> = _panels.asStateFlow()
 
+    private val _stylusTop = MutableStateFlow(saved.read(STYLUS_TOP) != "off")
+    /** Move the message box for a stylus: on from the start; off, the box stays at the foot whatever the stylus does. */
+    val stylusTop: StateFlow<Boolean> = _stylusTop.asStateFlow()
+    private val _stylusSeen = MutableStateFlow(saved.read(STYLUS_SEEN) == "yes")
+    /** Whether this device has seen a stylus, which brings its switch into Settings → Appearance. */
+    val stylusSeen: StateFlow<Boolean> = _stylusSeen.asStateFlow()
+
     fun split(on: Boolean) { _split.value = on; saved.write(SPLIT, if (on) null else "off") }
     fun sawFold() { if (!_seen.value) { _seen.value = true; saved.write(SEEN, "yes") } }
     fun maximize(on: Boolean) { _maximized.value = on; saved.write(MAXIMIZED, if (on) "yes" else null) }
     fun panels(shown: Boolean) { _panels.value = shown; saved.write(PANELS, if (shown) "shown" else "folded") }
+    fun stylusTop(on: Boolean) { _stylusTop.value = on; saved.write(STYLUS_TOP, if (on) null else "off") }
+    fun sawStylus() { if (!_stylusSeen.value) { _stylusSeen.value = true; saved.write(STYLUS_SEEN, "yes") } }
 
     private companion object {
         const val SPLIT = "foldSplit"
         const val SEEN = "foldSeen"
         const val MAXIMIZED = "cardMaximized"
         const val PANELS = "panelsShown"
+        const val STYLUS_TOP = "stylusTop"
+        const val STYLUS_SEEN = "stylusSeen"
     }
 }
 

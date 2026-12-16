@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -91,11 +92,13 @@ internal fun HideKeyboardButton(circle: Dp, width: Dp, height: Dp) {
  * it go on as before.
  *
  * A finger held still past the long-press time before it moves is a long press, such as one choosing words in the reply,
- * never a pull. A sideways drag pages the row and leaves the keyboard up.
+ * never a pull. A sideways drag pages the row and leaves the keyboard up. A stylus writes and never pulls.
  */
 internal fun Modifier.dragPutsKeyboardDown(up: () -> Boolean, down: () -> Unit): Modifier = pointerInput(up, down) {
     awaitEachGesture {
         val first = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        // A stylus stroke is handwriting in a field, or writing over the card, never a pull that ends the typing.
+        if (first.type == PointerType.Stylus || first.type == PointerType.Eraser) return@awaitEachGesture
         val slop = viewConfiguration.touchSlop
         val pressed = viewConfiguration.longPressTimeoutMillis
         while (true) {

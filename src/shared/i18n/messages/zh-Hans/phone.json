@@ -645,6 +645,8 @@
   "phoneSettingsPrivacy": "隐私政策",
   "phoneSettingsSecretsApprovals": "机密批准",
   "phoneSettingsSetUpAgain": "重新设置批准",
+  "phoneSettingsStylusTop": "为手写笔移动消息框",
+  "phoneSettingsStylusTopScope": "使用手写笔时，这台设备会把消息框移到顶部并留出书写空间。用手指或键盘时会移回原处。仅在这台设备上设置。",
   "phoneSettingsSwipeToDecide": "滑动决定",
   "phoneSettingsSwipeToDecideScope": "将卡片向主选项一侧滑动即可选中，向另一侧滑动可处理其他选项。仅在这台 {device} 上设置。",
   "phoneSettingsTextSize": "文字大小",

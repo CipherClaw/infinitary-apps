@@ -63,6 +63,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -213,6 +216,14 @@ fun PhoneWorkspace(
     // record takes focus itself, inside the workspace, so its own keys (Ctrl+C, Escape) and the workspace's both reach it.
     val keys = remember { FocusRequester() }
     var holdsFocus by remember { mutableStateOf(false) }
+    // Ctrl+Shift+K's way down: the keyboard goes and the workspace takes the field's focus, so its keys keep working.
+    val view = LocalView.current
+    val softKeyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    fun keyboardDown() {
+        softKeyboard?.hide()
+        if (runCatching { keys.requestFocus() }.isFailure) focusManager.clearFocus()
+    }
     // Filter opened from the keys starts on its checked row, for the arrows to move from; opened by a tap it does not.
     var filterFromKeys by remember { mutableStateOf(false) }
     fun openFilter(fromKeys: Boolean) { filterFromKeys = fromKeys; sheet = PhoneSheet.Filter }
@@ -222,6 +233,9 @@ fun PhoneWorkspace(
     val split by foldPrefs.split.collectAsState()
     val maximizedChoice by foldPrefs.maximized.collectAsState()
     val panelsChoice by foldPrefs.panels.collectAsState()
+    // A stylus in use moves the message box to the top while Move the message box for a stylus is on (`PhoneStylus`).
+    val stylus = remember(foldPrefs) { PhoneStylus(saw = foldPrefs::sawStylus) }
+    val stylusChoice by foldPrefs.stylusTop.collectAsState()
     val windowFolds = LocalFolds.current
     // Whether a field in the panel holds the focus: Tasks' search, a record's steer box or a panel's page.
     var panelFocused by remember { mutableStateOf(false) }
@@ -356,10 +370,10 @@ fun PhoneWorkspace(
                 return@onPreviewKeyEvent true
             }
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-            val command = event.isCtrlPressed || event.isMetaPressed
-            when {
-                command && !event.isShiftPressed && tabs.any { it.key == event.key } -> {
-                    val picked = tabs.first { it.key == event.key }
+            val homeUp = (wideWindow || tab == PhoneTab.Home) && sheet == PhoneSheet.None
+            when (PhoneKeyCommand.of(event)) {
+                PhoneKeyCommand.Home, PhoneKeyCommand.Tasks, PhoneKeyCommand.Activity, PhoneKeyCommand.Panels -> {
+                    val picked = tabs.firstOrNull { it.key == event.key } ?: return@onPreviewKeyEvent false
                     tab = picked
                     if (picked != PhoneTab.Home) rail = picked
                     record = null
@@ -367,33 +381,55 @@ fun PhoneWorkspace(
                     true
                 }
                 // Ctrl+Shift+C browses the crew while the stage shows it, as Shift-Command-C does on the iPhone.
-                command && event.isShiftPressed && event.key == Key.C && sceneRecord == null -> scene.browse()
-                command && event.isShiftPressed && event.key == Key.F -> { find(); true }
-                command && event.isShiftPressed && event.key == Key.P && focus.offered -> { openFilter(fromKeys = true); true }
+                PhoneKeyCommand.BrowseCrew -> sceneRecord == null && scene.browse()
+                PhoneKeyCommand.FindTask -> { find(); true }
+                PhoneKeyCommand.FocusProject -> focus.offered.also { if (it) openFilter(fromKeys = true) }
+                // Show all projects has no key on the Mac or the iPhone, where a menu lists it; Android has no menu bar,
+                // so its shortcut list gives it the Focus chord with Alt, as the next new card's chord adds Alt to Next.
+                PhoneKeyCommand.ShowAllProjects -> (focus.focus != null).also { if (it) focus.choose(null) }
                 // Ctrl+Shift+] and [ show the next and previous card on Home's stage, as the desktop's ⇧⌘] and ⇧⌘[ do; like
                 // theirs, a held chord turns one card. A sheet keeps them from the stage behind it, as on the iPhone.
-                command && event.isShiftPressed && (event.key == Key.RightBracket || event.key == Key.LeftBracket) &&
-                    sheet == PhoneSheet.None && pagerKeys.turn != null -> {
-                    if (event.nativeKeyEvent.repeatCount == 0) pagerKeys.turn?.invoke(if (event.key == Key.RightBracket) 1 else -1)
-                    true
+                PhoneKeyCommand.NextCard, PhoneKeyCommand.PreviousCard -> (sheet == PhoneSheet.None && pagerKeys.turn != null).also {
+                    if (it && event.nativeKeyEvent.repeatCount == 0) pagerKeys.turn?.invoke(if (event.key == Key.RightBracket) 1 else -1)
                 }
-                // Ctrl+Z takes back the choice Swipe to decide holds, as Command-Z does on the iPhone, while Home shows.
-                command && !event.isShiftPressed && event.key == Key.Z && sheet == PhoneSheet.None && (wideWindow || tab == PhoneTab.Home) &&
-                    pagerKeys.undo?.invoke() == true -> true
-                command && event.key == Key.Comma -> { sheet = PhoneSheet.Settings; true }
-                command && event.key == Key.I -> { sheet = PhoneSheet.Computer; true }
-                command && event.key == Key.J && !event.isAltPressed && (wideWindow || tab == PhoneTab.Home) && sheet == PhoneSheet.None ->
-                    CardQuestionKeys.step(back = event.isShiftPressed)
+                PhoneKeyCommand.NextNewCard -> (sheet == PhoneSheet.None && pagerKeys.fresh != null).also {
+                    if (it && event.nativeKeyEvent.repeatCount == 0) pagerKeys.fresh?.invoke()
+                }
+                // Ctrl+Shift+M presses the minus in view, as Shift-Command-M does on the iPhone: a record over a compact
+                // window's Home or Tasks closes, then Home's shown card goes aside, then the card a panel shows.
+                PhoneKeyCommand.PutAside -> event.nativeKeyEvent.repeatCount == 0 && sheet == PhoneSheet.None && when {
+                    sceneRecord != null && !wideWindow && tab == PhoneTab.Home -> { sceneRecord = null; true }
+                    record != null && !wideWindow && tab != PhoneTab.Home -> { record = null; true }
+                    homeUp && CardAsideKeys.press() -> true
+                    else -> panels.visible && CardAsideKeys.press(inPanel = true)
+                }
+                // Ctrl+Z takes back the choice Swipe to decide holds, as Command-Z does on the iPhone, while Home shows;
+                // a text field holding the focus keeps it for its own undo.
+                PhoneKeyCommand.Undo -> homeUp && !stylus.fieldFocused && pagerKeys.undo?.invoke() == true
+                PhoneKeyCommand.Settings -> { sheet = PhoneSheet.Settings; true }
+                PhoneKeyCommand.YourComputer -> { sheet = PhoneSheet.Computer; true }
+                PhoneKeyCommand.NextQuestion, PhoneKeyCommand.PreviousQuestion -> homeUp && CardQuestionKeys.step(back = event.isShiftPressed)
                 // Turns the shown card over to its thread or back, while Home shows with nothing over it.
-                command && event.key == Key.Backslash && (wideWindow || tab == PhoneTab.Home) && sheet == PhoneSheet.None &&
-                    CardTurnKeys.press() -> true
-                // Escape closes what is on top: a record; a sheet closes itself. With nothing open it does nothing,
-                // so the app is never left by Escape.
-                event.key == Key.Escape && sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { sceneRecord = null; true }
-                event.key == Key.Escape && record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { record = null; true }
-                else -> false
+                PhoneKeyCommand.TurnCard -> homeUp && CardTurnKeys.press()
+                // Ctrl+[ goes back where Back would: from a record over Home or in the panel's place. A record holding the
+                // focus answers it itself (`TaskRecord`), and Settings in its own sheet.
+                PhoneKeyCommand.Back -> when {
+                    sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { sceneRecord = null; true }
+                    record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { record = null; true }
+                    else -> false
+                }
+                // Ctrl+Shift+K puts the on-screen keyboard down and keeps the words, as Shift-Command-K does on the iPhone.
+                PhoneKeyCommand.HideKeyboard -> WindowInsetsCompat.toWindowInsetsCompat(view.rootWindowInsets ?: return@onPreviewKeyEvent false)
+                    .isVisible(WindowInsetsCompat.Type.ime()).also { if (it) keyboardDown() }
+                else -> when {
+                    // Escape closes what is on top: a record; a sheet closes itself. With nothing open it does nothing,
+                    // so the app is never left by Escape.
+                    event.key == Key.Escape && sceneRecord != null && !wideWindow && tab == PhoneTab.Home && sheet == PhoneSheet.None -> { sceneRecord = null; true }
+                    event.key == Key.Escape && record != null && (wideWindow || tab != PhoneTab.Home) && sheet == PhoneSheet.None -> { record = null; true }
+                    else -> false
+                }
             }
-        }.onFocusChanged { holdsFocus = it.hasFocus }.focusRequester(keys).focusable(),
+        }.onFocusChanged { holdsFocus = it.hasFocus }.focusRequester(keys).focusable().watchesStylus(stylus),
     ) {
         // The window's room decides the layout, never the kind of device: one placement for every pose, so a turn or a fold
         // moves the card, the draft and the panel without making them again (`PhonePages`).
@@ -418,7 +454,7 @@ fun PhoneWorkspace(
         ).let { if (direction == LayoutDirection.Rtl) it.mirrored() else it }
         val asked = PhonePages.Choices(
             split = split, panelsShown = panelsChoice, maximized = maximizedChoice, cardShown = homeStage.isNotEmpty(),
-            typing = imeUp && !panelFocused, panelTyping = imeUp && panelFocused,
+            typing = imeUp && !panelFocused, panelTyping = imeUp && panelFocused, stylusTop = stylus.top && stylusChoice,
         )
         val pages = PhonePages.pages(room, asked)
         val wide = PhonePages.sidebar(pages)
@@ -499,6 +535,7 @@ fun PhoneWorkspace(
             val cardTyping = imeUp && typing.card != null
             val homeWaits = pages is PhonePages.Pages.PanelTyping
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
+            CompositionLocalProvider(LocalStylus provides stylus) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth()) {
                 if (panelShown) {
                     DisposableEffect(Unit) { onDispose { panelFocused = false } }
@@ -531,8 +568,10 @@ fun PhoneWorkspace(
                     }
                     if (wide) Box(Modifier.layoutId(PagePart.Divider).background(palette.line))
                 }
+                val onTop = PhonePages.composerOnTop(pages, room, choices) && !maximized
                 if (homeShown) CompositionLocalProvider(
                     LocalWorkspaceFocus provides keys,
+                    LocalStylusRoom provides onTop,
                     LocalCardOpeners provides cardOpeners(::openFromScene),
                     LocalCardSize provides sizeControl,
                     LocalCardRowWidth provides if (maximized) contentWidth.coerceAtLeast(0f).dp else LocalCardRowWidth.current,
@@ -547,9 +586,10 @@ fun PhoneWorkspace(
                         }
                     }
                     if (!maximized) Box(Modifier.layoutId(PagePart.Composer).waits(homeWaits).stepAside(cardTyping)) {
-                        MessageBox(session, draft, focus.focus, cardUp = homeStage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask) }, haze, frosted, over("message-box", 24.dp), ::openConversation, pastCard = past?.id, onItsSide = onItsSide, short = imeUp && onItsSide, aside = cardTyping)
+                        MessageBox(session, draft, focus.focus, cardUp = homeStage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask) }, haze, frosted, over("message-box", 24.dp), ::openConversation, pastCard = past?.id, onItsSide = onItsSide, short = imeUp && onItsSide, aside = cardTyping, onTop = onTop)
                     }
                 }
+            }
             }
         }
 

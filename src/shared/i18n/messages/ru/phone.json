@@ -711,6 +711,8 @@
   "phoneSettingsPrivacy": "Политика конфиденциальности",
   "phoneSettingsSecretsApprovals": "Одобрение секретов",
   "phoneSettingsSetUpAgain": "Настроить одобрения заново",
+  "phoneSettingsStylusTop": "Перемещать поле сообщения для стилуса",
+  "phoneSettingsStylusTopScope": "Со стилусом это устройство переносит поле сообщения наверх, оставляя место для письма. Касание пальцем или клавиатура возвращают его на место. Действует только на этом устройстве.",
   "phoneSettingsSwipeToDecide": "Смахивание для выбора",
   "phoneSettingsSwipeToDecideScope": "Смахните карточку в сторону основного варианта, чтобы выбрать его, или в другую сторону — для остальных вариантов. Действует только на этом {device}.",
   "phoneSettingsTextSize": "Размер текста",

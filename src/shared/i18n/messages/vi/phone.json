@@ -645,6 +645,8 @@
   "phoneSettingsPrivacy": "Chính sách quyền riêng tư",
   "phoneSettingsSecretsApprovals": "Quyền duyệt Bí mật",
   "phoneSettingsSetUpAgain": "Thiết lập lại quyền duyệt",
+  "phoneSettingsStylusTop": "Di chuyển ô tin nhắn lên trên cho bút cảm ứng",
+  "phoneSettingsStylusTopScope": "Với bút cảm ứng, thiết bị này sẽ chuyển ô tin nhắn lên trên cùng để có không gian viết. Chạm bằng ngón tay hoặc bàn phím sẽ đưa ô về chỗ cũ. Chỉ áp dụng trên thiết bị này.",
   "phoneSettingsSwipeToDecide": "Vuốt để quyết định",
   "phoneSettingsSwipeToDecideScope": "Vuốt thẻ về phía lựa chọn chính để chọn, và vuốt ngược lại cho các lựa chọn khác. Chỉ áp dụng trên {device} này.",
   "phoneSettingsTextSize": "Cỡ chữ",

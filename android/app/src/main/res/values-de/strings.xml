@@ -4135,6 +4135,8 @@
     <string name="phoneSettingsPrivacy">Datenschutzerklärung</string>
     <string name="phoneSettingsSecretsApprovals">Geheimnisfreigaben</string>
     <string name="phoneSettingsSetUpAgain">Freigaben neu einrichten</string>
+    <string name="phoneSettingsStylusTop">Nachrichtenfeld für einen Stift verschieben</string>
+    <string name="phoneSettingsStylusTopScope">Mit einem Stift verschiebt dieses Gerät das Nachrichtenfeld nach oben, mit Platz zum Schreiben. Ein Finger oder die Tastatur setzt es zurück. Nur auf diesem Gerät eingestellt.</string>
     <string name="phoneSettingsSwipeToDecide">Wischen zum Entscheiden</string>
     <string name="phoneSettingsSwipeToDecideScope">Wische eine Karte in Richtung ihrer Hauptoption, um sie zu wählen, und in die andere Richtung für weitere Optionen. Nur auf diesem %1$s eingestellt.</string>
     <string name="phoneSettingsTextSize">Textgröße</string>

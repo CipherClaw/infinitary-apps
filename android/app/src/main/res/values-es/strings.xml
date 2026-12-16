@@ -4277,6 +4277,8 @@
     <string name="phoneSettingsPrivacy">Política de privacidad</string>
     <string name="phoneSettingsSecretsApprovals">Aprobaciones de Secretos</string>
     <string name="phoneSettingsSetUpAgain">Volver a configurar aprobaciones</string>
+    <string name="phoneSettingsStylusTop">Mover el cuadro de mensaje para un lápiz</string>
+    <string name="phoneSettingsStylusTopScope">Con un lápiz, este dispositivo sube el cuadro de mensaje y le da espacio para escribir. Un dedo o el teclado lo devuelven a su sitio. Solo se aplica en este dispositivo.</string>
     <string name="phoneSettingsSwipeToDecide">Deslizar para decidir</string>
     <string name="phoneSettingsSwipeToDecideScope">Desliza una tarjeta hacia su opción principal para elegirla y hacia el otro lado para sus otras opciones. Solo se aplica en este %1$s.</string>
     <string name="phoneSettingsTextSize">Tamaño del texto</string>

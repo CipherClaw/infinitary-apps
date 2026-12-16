@@ -133,6 +133,12 @@ fun MessageBox(
     onItsSide: Boolean = false,
     short: Boolean = false,
     aside: Boolean = false,
+    /**
+     * A stylus moved the box to the top of Home's column (`PhonePages.composerOnTop`): only the newest round shows, card
+     * or no card, so a card coming or going never moves the box, and the box keeps four lines of room with Photos and
+     * Send on its bottom row.
+     */
+    onTop: Boolean = false,
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -302,7 +308,7 @@ fun MessageBox(
         Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space2),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        if (!onItsSide) LastRounds(rounds, sending, busy, cardUp, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
+        if (!onItsSide) LastRounds(rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
         // The Mac's mark on a recalled draft: an Edit put the newest message's words back, and the next send replaces it;
         // the cross drops the mark and keeps the words, so the next send goes as a new message.
         if (replaces != null) {
@@ -326,7 +332,7 @@ fun MessageBox(
                 PhotoChips(photos, "photo-chip") { photos.remove(it) }
                 Spacer(Modifier.size(PhoneTheme.space2))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = if (onTop) Alignment.Bottom else Alignment.CenterVertically) {
                 if (canChange) {
                     IconButton(
                         onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
@@ -335,19 +341,19 @@ fun MessageBox(
                             .semantics { contentDescription = PhoneMessages.`phoneComposerPhotos`() },
                     ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(20.dp)) }
                 }
-                Box(Modifier.weight(1f).padding(horizontal = PhoneTheme.space2), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.weight(1f).padding(horizontal = PhoneTheme.space2), contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart) {
                     if (text.isEmpty()) Text(PhoneMessages.`phoneComposerPlaceholder`(), style = PhoneFonts.body, color = palette.muted, maxLines = 1,
                         overflow = TextOverflow.Ellipsis)
                     BasicTextField(
                         state = field,
                         textStyle = PhoneFonts.body.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
-                        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = if (short) 2 else 6),
+                        lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (onTop) 4 else 1, maxHeightInLines = if (short) 2 else 6),
                         // A computer that lets the phone only read takes words alone, so there a copied picture offers no Paste.
                         modifier = (if (canChange) Modifier.contentReceiver { takePictures(it, ::addPhotos) } else Modifier)
-                            .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").tabLeavesField()
+                            .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").tabLeavesField().stylusField(LocalStylus.current)
                             .onFocusChanged { focused = it.isFocused }
                             .onPreviewKeyEvent { event ->
-                                if (event.type == KeyEventType.KeyDown && event.key == Key.Enter && (event.isCtrlPressed || event.isMetaPressed)) {
+                                if (event.type == KeyEventType.KeyDown && PhoneKeyCommand.Send.matches(event)) {
                                     send(); true
                                 } else false
                             },

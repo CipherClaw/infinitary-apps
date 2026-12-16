@@ -755,6 +755,8 @@
   "phoneSettingsPrivacy": "سياسة الخصوصية",
   "phoneSettingsSecretsApprovals": "موافقات الأسرار",
   "phoneSettingsSetUpAgain": "إعادة إعداد الموافقات",
+  "phoneSettingsStylusTop": "نقل مربع الرسالة من أجل القلم",
+  "phoneSettingsStylusTopScope": "عند الكتابة بقلم، ينقل هذا الجهاز مربع الرسالة إلى الأعلى مع مساحة للكتابة. يعيده الإصبع أو لوحة المفاتيح إلى مكانه. مضبوط على هذا الجهاز فقط.",
   "phoneSettingsSwipeToDecide": "السحب لاتخاذ القرار",
   "phoneSettingsSwipeToDecideScope": "اسحب البطاقة نحو خيارها الرئيسي لاختياره، وبالاتجاه الآخر لخياراتها الأخرى. مضبوط على جهاز {device} هذا فقط.",
   "phoneSettingsTextSize": "حجم النص",

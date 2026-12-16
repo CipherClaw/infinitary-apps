@@ -3993,6 +3993,8 @@
     <string name="phoneSettingsPrivacy">隱私權政策</string>
     <string name="phoneSettingsSecretsApprovals">機密核准</string>
     <string name="phoneSettingsSetUpAgain">重新設定核准</string>
+    <string name="phoneSettingsStylusTop">為觸控筆移動訊息框</string>
+    <string name="phoneSettingsStylusTopScope">使用觸控筆時，這台裝置會把訊息框移到頂端並留出書寫空間。用手指或鍵盤時會移回原處。只套用在這台裝置上。</string>
     <string name="phoneSettingsSwipeToDecide">滑動決定</string>
     <string name="phoneSettingsSwipeToDecideScope">將卡片往主要選項一側滑動即可選取，往另一側滑動可處理其他選項。只套用在這台 %1$s 上。</string>
     <string name="phoneSettingsTextSize">文字大小</string>

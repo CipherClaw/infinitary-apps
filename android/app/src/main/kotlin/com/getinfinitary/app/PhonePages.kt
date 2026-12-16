@@ -73,6 +73,8 @@ object PhonePages {
         val typing: Boolean = false,
         /** The keyboard is up for a panel's own field: Tasks' search, a record's steer box or a panel's page. */
         val panelTyping: Boolean = false,
+        /** A stylus is in use and Move the message box for a stylus is on (`PhoneStylusPlacement`). */
+        val stylusTop: Boolean = false,
     )
 
     /** The sidebar stands beside Home where the window is regular both ways and wider than tall. */
@@ -155,6 +157,14 @@ object PhonePages {
     /** Open like a book with the panel shown, the message box sits at the foot of the sidebar's page. */
     fun composerUnderPanel(pages: Pages, folded: Boolean): Boolean = pages is Pages.Beside && pages.reachesFold && !folded
 
+    /**
+     * With a stylus in use and its switch on, the message box stands at the top of Home's column, in one column or beside
+     * a tablet's sidebar, so the writing hand rests on the card below it, as the iPad's does for Apple Pencil. A window
+     * with a fold the layout heeds and the box under a foldable's sidebar keep the foot.
+     */
+    fun composerOnTop(pages: Pages, room: Room, choices: Choices): Boolean =
+        choices.stylusTop && heeded(room.folds, choices.split).isEmpty() && (pages is Pages.Column || (pages is Pages.Beside && !pages.reachesFold))
+
     /** Whether a task's record opens in the panel's place: everywhere a panel shares the window. */
     fun recordInPlace(pages: Pages): Boolean = sidebar(pages)
 
@@ -200,6 +210,7 @@ object PhonePages {
         val width = room.width
         val height = max(0f, room.height - keyboard)
         val folds = if (folded) emptyList() else heeded(room.folds, choices.split)
+        val onTop = composerOnTop(pages, room, choices)
         fun column(x: Float, top: Float, w: Float, h: Float): Pair<PageRect, PageRect> {
             val (lead, trail) = keepOff(folds, x, w)
             val from = x + lead
@@ -207,6 +218,7 @@ object PhonePages {
             val foot = min(composer(span), h)
             val stageWidth = if (folded) min(span, CARD_WIDTH + 2 * GUTTER) else span
             val stageLeft = from + (span - stageWidth) / 2
+            if (onTop) return PageRect(stageLeft, top + foot, stageLeft + stageWidth, top + h) to PageRect(from, top, from + span, top + foot)
             return PageRect(stageLeft, top, stageLeft + stageWidth, top + h - foot) to PageRect(from, top + h - foot, from + span, top + h)
         }
         var panel: PageRect? = null

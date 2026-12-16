@@ -23,6 +23,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -45,6 +46,8 @@ fun PhoneSheet(
     onClose: () -> Unit,
     tall: Boolean = false,
     onEnter: (() -> Unit)? = null,
+    /** The sheet's own keys, heard first; `itself` while the sheet itself holds the focus, before any key moved it. */
+    onKey: (event: KeyEvent, itself: Boolean) -> Boolean = { _, _ -> false },
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -63,6 +66,7 @@ fun PhoneSheet(
         modifier = Modifier.semantics { testTagsAsResourceId = true }.onPreviewKeyEvent { event ->
             when {
                 event.type != KeyEventType.KeyDown -> false
+                onKey(event, itself.value) -> true
                 event.key == Key.Escape -> { onClose(); true }
                 onEnter != null && itself.value && (event.key == Key.Enter || event.key == Key.Spacebar) -> { onEnter(); true }
                 else -> false

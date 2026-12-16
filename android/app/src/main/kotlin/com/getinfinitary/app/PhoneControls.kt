@@ -135,13 +135,15 @@ fun PhoneField(
      */
     onPastePictures: ((pictures: List<Uri>, grant: Any) -> Unit)? = null,
     pastes: Boolean = true,
+    /** The lines the field keeps room for, such as a card's reply while a stylus put the message box at the top. */
+    minLines: Int = 1,
 ) {
     val palette = LocalPalette.current
     val decoration: @Composable (@Composable () -> Unit) -> Unit = { inner ->
         Box(
             Modifier.fillMaxWidth().background(palette.panel, shape).border(1.dp, palette.line, shape)
                 .padding(start = maxOf(PhoneTheme.space3, leading), end = maxOf(PhoneTheme.space3, trailing), top = 13.dp, bottom = 13.dp),
-            contentAlignment = Alignment.CenterStart,
+            contentAlignment = if (minLines > 1) Alignment.TopStart else Alignment.CenterStart,
         ) {
             if (value.isEmpty()) Text(
                 placeholder, style = PhoneFonts.callout, color = palette.muted,
@@ -151,13 +153,14 @@ fun PhoneField(
         }
     }
     val fieldModifier = modifier.then(if (singleLine) Modifier else Modifier.tabLeavesField()).fillMaxWidth().heightIn(min = 48.dp).then(if (tag != null) Modifier.testTag(tag) else Modifier)
+        .stylusField(LocalStylus.current)
         .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier)
     if (onPastePictures != null && !secret) {
         val state = rememberFieldState(value, onValue)
         BasicTextField(
             state, enabled = enabled, keyboardOptions = keyboard,
             onKeyboardAction = onDone?.let { done -> KeyboardActionHandler { done() } },
-            lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(),
+            lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(minHeightInLines = minLines),
             textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
             modifier = Modifier.contentReceiver { if (pastes) takePictures(it, onPastePictures) else it }.then(fieldModifier),
             decorator = { inner -> decoration(inner) },
@@ -165,7 +168,7 @@ fun PhoneField(
         return
     }
     BasicTextField(
-        value = value, onValueChange = onValue, enabled = enabled, singleLine = singleLine,
+        value = value, onValueChange = onValue, enabled = enabled, singleLine = singleLine, minLines = if (singleLine) 1 else minLines,
         keyboardOptions = if (secret) keyboard.copy(keyboardType = KeyboardType.Password, autoCorrectEnabled = false) else keyboard,
         keyboardActions = if (onDone != null) KeyboardActions(onAny = { onDone() }) else actions,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
