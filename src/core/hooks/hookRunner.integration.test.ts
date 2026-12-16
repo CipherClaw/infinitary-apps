@@ -13,7 +13,7 @@ import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
  * on. Each hook runs through the real system shell: sh on a Mac or Linux,
  * and on Windows cmd.exe, which answers a missing program with exit 1, the
  * code a hook's own failure gives. The Windows cases run in the Windows
- * check's build job (.github/workflows/windows.yml).
+ * check's tests job (.github/workflows/windows.yml).
  */
 
 const windows = process.platform === "win32";

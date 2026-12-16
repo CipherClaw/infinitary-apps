@@ -167,7 +167,8 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Git Bash for the job's own steps
+      - &job-git
+        name: Git Bash for the job's own steps
         shell: pwsh
         run: |
           $archive = Join-Path $env:RUNNER_TEMP 'PortableGit.7z.exe'
@@ -187,7 +188,8 @@ jobs:
       # the build. The same step opens each by-hand path that checks out a
       # named version; tests/requested-version.test.ts holds them equal and
       # runs it.
-      - name: Check a branch of this project holds the requested version
+      - &requested-version
+        name: Check a branch of this project holds the requested version
         if: github.event_name == 'workflow_dispatch' && github.workflow == 'windows'
         env:
           VERSION: ${{ inputs.ref }}
@@ -308,8 +310,10 @@ jobs:
       # every other job takes them (docs/testing.md, "pnpm's own download",
       # "Downloads from GitHub's release server"); the portable Git's bash
       # runs their shell steps.
-      - uses: ./.release-tooling/.github/actions/pnpm
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - &pnpm
+        uses: ./.release-tooling/.github/actions/pnpm
+      - &node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
       # A request naming its journeys checks only those, before anything is
@@ -360,45 +364,6 @@ jobs:
         if: ${{ !steps.reuse.outputs.run }}
         env:
           INFINITARY_RELEASE_VERSION: ${{ inputs.version }}
-      # The administrator policy reader against Windows' own registry, reg.exe
-      # and PowerShell (docs/managed-policy.md, "Sources"), here because this
-      # is the one job that runs the project on Windows whenever a batch
-      # touches the reader; it writes only throwaway keys under the runner
-      # account's own hive and deletes them.
-      - name: Read a policy from the real registry
-        if: ${{ !steps.reuse.outputs.run }}
-        run: pnpm exec vitest run src/core/policy/readPolicy.registry.integration.test.ts
-      # A terminal step's PowerShell wrapper under the real Windows PowerShell
-      # (docs/required-actions.md, "A step that runs in your terminal"): what
-      # it shows before Return is what runs, in any language. It writes only
-      # throwaway folders under the runner account's temporary folder.
-      - name: Run a terminal step's wrapper in Windows PowerShell
-        if: ${{ !steps.reuse.outputs.run }}
-        run: pnpm exec vitest run src/core/terminalStep/wrapper.integration.test.ts
-      # A hook's line under the real cmd.exe (docs/hooks.md, "Where it runs"):
-      # one whose program is missing stops the call, as sh's exit 127 does,
-      # though cmd.exe answers it with exit 1. It writes only throwaway files
-      # under the runner account's temporary folder.
-      - name: Run a hook whose program is missing under cmd.exe
-        if: ${{ !steps.reuse.outputs.run }}
-        run: pnpm exec vitest run src/core/hooks/hookRunner.integration.test.ts
-      # An MCP server's Runs as a person on Windows writes it
-      # (docs/integrations.md, "MCP servers"): Windows paths with or without
-      # quotes, node by name and a batch file through PATHEXT start a
-      # stand-in server, and a script with no #! line is refused before
-      # Windows would ask which app opens it. It writes only throwaway files
-      # under the runner account's temporary folder.
-      - name: Start MCP servers from Runs as written on Windows
-        if: ${{ !steps.reuse.outputs.run }}
-        run: pnpm exec vitest run src/core/integrations/providers/mcp/windowsRuns.integration.test.ts
-      # A Windows PC's own copy (docs/helper.md, "A Windows PC's own copy"):
-      # the update's PowerShell watcher in every order of the trial's actors,
-      # a copy unpacked by Windows' own tar.exe into an owner-only folder, and
-      # a script started outside the program that asked. It writes only
-      # throwaway folders under the runner account's temporary folder.
-      - name: Keep a Windows PC's own copy under the real Windows
-        if: ${{ !steps.reuse.outputs.run }}
-        run: pnpm exec vitest run src/core/helper/updateTrial.windows.integration.test.ts
       # A release packages the notes job's verified catalog and its hero
       # pictures, as its Mac build and Linux packages do, never the
       # development placeholder `pnpm build` leaves, which the installed app
@@ -596,6 +561,92 @@ jobs:
           # An installer is already compressed.
           compression-level: 0
           retention-days: ${{ (inputs.version || inputs.update_check) && 3 || 1 }}
+
+  # The Windows-only tests, in a job of their own beside the build on the same
+  # Windows, so the fresh Windows 11 check, which needs only the installer,
+  # starts once the installer is built instead of after these tests too. A
+  # failed test still fails this workflow, and so its caller's Windows check.
+  tests:
+    name: ${{ format('{0} · Run the Windows-only tests', (inputs.trigger || 'Manual request')) }}
+    runs-on: ${{ inputs.hosted && 'windows-2025' || vars.WINDOWS_RUNNER || 'windows-2025' }}
+    timeout-minutes: 30
+    # The batch's and the cut's stop's group for this job, as the build's.
+    concurrency:
+      group: ${{ format('batch-stop-{0}-{1}-windows-tests', github.run_id, github.run_attempt) }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - *job-git
+      - *requested-version
+      - id: checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        with: *build-checkout
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: *build-checkout
+      - id: tooling
+        name: Check out the workflow's own actions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        with: *build-tooling
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Check out the workflow's own actions again
+        if: ${{ !cancelled() && steps.tooling.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: *build-tooling
+      - *pnpm
+      - *node
+      - uses: ./.release-tooling/.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        timeout-minutes: 20
+      # The administrator policy reader against Windows' own registry, reg.exe
+      # and PowerShell (docs/managed-policy.md, "Sources"), here because this
+      # is the one job that runs the project on Windows whenever a batch
+      # touches the reader; it writes only throwaway keys under the runner
+      # account's own hive and deletes them.
+      - name: Read a policy from the real registry
+        run: pnpm exec vitest run src/core/policy/readPolicy.registry.integration.test.ts
+      # A terminal step's PowerShell wrapper under the real Windows PowerShell
+      # (docs/required-actions.md, "A step that runs in your terminal"): what
+      # it shows before Return is what runs, in any language. It writes only
+      # throwaway folders under the runner account's temporary folder.
+      - name: Run a terminal step's wrapper in Windows PowerShell
+        run: pnpm exec vitest run src/core/terminalStep/wrapper.integration.test.ts
+      # A hook's line under the real cmd.exe (docs/hooks.md, "Where it runs"):
+      # one whose program is missing stops the call, as sh's exit 127 does,
+      # though cmd.exe answers it with exit 1. It writes only throwaway files
+      # under the runner account's temporary folder.
+      - name: Run a hook whose program is missing under cmd.exe
+        run: pnpm exec vitest run src/core/hooks/hookRunner.integration.test.ts
+      # An MCP server's Runs as a person on Windows writes it
+      # (docs/integrations.md, "MCP servers"): Windows paths with or without
+      # quotes, node by name and a batch file through PATHEXT start a
+      # stand-in server, and a script with no #! line is refused before
+      # Windows would ask which app opens it. It writes only throwaway files
+      # under the runner account's temporary folder.
+      - name: Start MCP servers from Runs as written on Windows
+        run: pnpm exec vitest run src/core/integrations/providers/mcp/windowsRuns.integration.test.ts
+      # A Windows PC's own copy (docs/helper.md, "A Windows PC's own copy"):
+      # the update's PowerShell watcher in every order of the trial's actors,
+      # a copy unpacked by Windows' own tar.exe into an owner-only folder, and
+      # a script started outside the program that asked. It writes only
+      # throwaway folders under the runner account's temporary folder.
+      - name: Keep a Windows PC's own copy under the real Windows
+        run: pnpm exec vitest run src/core/helper/updateTrial.windows.integration.test.ts
 
   check:
     name: ${{ format('{0} · {1} (fresh Windows 11{2})', (inputs.trigger || 'Manual request'), (matrix.journey == 'card-overlay-windows' && 'Show the card overlay over a game' || 'Install and run the Windows app'), (needs.build.outputs.round_count != '1' && format('; round {0} of {1}', matrix.round, needs.build.outputs.round_count) || '')) }}

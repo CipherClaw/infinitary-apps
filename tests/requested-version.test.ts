@@ -47,7 +47,7 @@ const WORKFLOWS = ".github/workflows";
 const REQUESTS = [
   { file: "verify.yml", jobs: ["request"] },
   { file: "source-journeys.yml", jobs: ["source-desktop"] },
-  { file: "windows.yml", jobs: ["build"] },
+  { file: "windows.yml", jobs: ["build", "tests"] },
   { file: "linux-packages.yml", jobs: ["build", "build-arm64"] },
 ];
 

@@ -318,6 +318,14 @@ describe("releasing the batch watch runner", () => {
     ),
   };
   const built = ended(" · Build the Windows installer");
+  // INF-14129: the Windows-only tests' job beside the build, as GitHub lists
+  // it under the same caller.
+  const tested = {
+    ...built,
+    id: built.id + 2,
+    name: built.name.replace(" · Build the Windows installer", " · Run the Windows-only tests"),
+  };
+  const testing = { ...tested, status: "in_progress", conclusion: null };
   const run = batchRun("batch-run-1768.json");
   const starting = watchedAt(run, "2026-11-17T02:02:00Z");
   const matrixSteps = (file: string, id: string, size: number) => {
@@ -345,6 +353,13 @@ describe("releasing the batch watch runner", () => {
       },
       { rows: [installer, overlay], settled: true },
       { rows: [{ ...built, conclusion: "failure" }], settled: true },
+      // A stop can still need to cancel the Windows-only tests while they run.
+      { rows: [built, testing], settled: false },
+      { rows: [installer, overlay, testing], settled: false },
+      { rows: [{ ...built, conclusion: "failure" }, testing], settled: false },
+      { rows: [tested, installer, overlay], settled: true },
+      { rows: [{ ...tested, conclusion: "failure" }, installer, overlay], settled: true },
+      { rows: [{ ...built, conclusion: "failure" }, tested], settled: true },
       { rows: [{ ...skipped, name: skippedWindows }], settled: true },
     ];
     for (const checks of [[], [{ ...code, status: "in_progress", conclusion: null }], [code]]) {
@@ -508,6 +523,8 @@ describe("batch-checks.yml stops at a failed code check", () => {
     // The check is a job for each journey, each in a group of its own.
     const windowsGroups = [
       workflowString(windows.build!.concurrency!.group, { github, inputs, matrix: { round: 1 } }),
+      // INF-14129: the Windows-only tests run beside the build, and stop with it.
+      workflowString(windows.tests!.concurrency!.group, { github, inputs }),
       ...["installed-windows", "card-overlay-windows"].map((journey) =>
         workflowString(windows.check!.concurrency!.group, {
           github,

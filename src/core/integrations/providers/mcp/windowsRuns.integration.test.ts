@@ -21,7 +21,7 @@ import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
  * through PATH and PATHEXT - and its notes read back prove every path
  * reached it whole. A script with no #! line is refused in words before
  * anything starts, where Windows would have asked the person which app
- * opens it. It runs only on Windows, in the Windows check's build job
+ * opens it. It runs only on Windows, in the Windows check's tests job
  * (.github/workflows/windows.yml).
  */
 

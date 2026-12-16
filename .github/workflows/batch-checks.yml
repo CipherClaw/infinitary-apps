@@ -462,7 +462,7 @@ jobs:
   # After failed code checks: every sweep job's own concurrency group
   # (verify.yml's lanes, test groups and their confirms, source-journeys.yml's
   # journey groups)
-  # and both Windows jobs' (windows.yml's build and check), entered with
+  # and every Windows job's (windows.yml's build, tests and check), entered with
   # cancel-in-progress, which cancels each job still queued or running. After a
   # confirm that failed again: only the Mac lanes and Windows jobs, so the
   # Linux test and journey lanes finish (INF-9435). Each stop passes, so the
@@ -479,7 +479,7 @@ jobs:
       matrix:
         job: >-
           ${{ fromJSON(format('[{0}{1}]',
-            '"verify-lane-mac","verify-lane-mac-unit","verify-lane-parallel-1","verify-lane-parallel-2","verify-lane-parallel-3","verify-lane-parallel-4","verify-lane-parallel-5","verify-lane-parallel-6","verify-lane-parallel-7","verify-lane-desktop-1","verify-lane-desktop-2","verify-lane-desktop-3","verify-lane-desktop-4","verify-lane-desktop-5","verify-lane-desktop-6","verify-lane-desktop-7","verify-lane-desktop-8","verify-lane-desktop-9","verify-lane-desktop-10","windows-build","windows-check","windows-check-card-overlay-windows"',
+            '"verify-lane-mac","verify-lane-mac-unit","verify-lane-parallel-1","verify-lane-parallel-2","verify-lane-parallel-3","verify-lane-parallel-4","verify-lane-parallel-5","verify-lane-parallel-6","verify-lane-parallel-7","verify-lane-desktop-1","verify-lane-desktop-2","verify-lane-desktop-3","verify-lane-desktop-4","verify-lane-desktop-5","verify-lane-desktop-6","verify-lane-desktop-7","verify-lane-desktop-8","verify-lane-desktop-9","verify-lane-desktop-10","windows-build","windows-tests","windows-check","windows-check-card-overlay-windows"',
             needs.watch.outputs.stop != 'confirm' && ',"verify-tests-Unit tests-1","verify-tests-Unit tests-2","verify-tests-Unit tests-3","verify-tests-Integration tests-1","verify-tests-Integration tests-2","verify-tests-Integration tests-3","verify-tests-Environment checks-1","verify-tests-Environment checks-2","verify-tests-Browser tests-1","verify-confirm-0","verify-confirm-1","verify-confirm-2","verify-confirm-3","verify-confirm-4","verify-confirm-5","verify-confirm-6","verify-confirm-7","verify-confirm-8","journeys-full-source-parallel-1","journeys-full-source-parallel-2","journeys-full-source-parallel-3","journeys-full-source-parallel-4","journeys-full-source-parallel-5","journeys-full-source-parallel-6","journeys-full-source-desktop-1","journeys-full-source-desktop-2","journeys-full-source-desktop-3","journeys-full-source-desktop-4","journeys-full-source-desktop-5","journeys-full-source-desktop-6","journeys-full-source-desktop-7","journeys-full-source-desktop-8","journeys-full-source-desktop-9","journeys-full-source-desktop-10"' || ''
           )) }}
     concurrency:

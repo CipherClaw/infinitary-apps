@@ -155,6 +155,10 @@ const WINDOWS_CHECKS = [
 function windowsEnded(jobs) {
   if (jobs.some((job) => job.name.endsWith(" · Windows installer") && skipped(job))) return true;
   const windows = jobs.filter((job) => job.name.includes(" · Windows installer / "));
+  // The Windows-only tests run beside the build (windows.yml's tests), so a
+  // stop can still need to cancel them whatever the build and checks did.
+  const tests = windows.find((job) => job.name.endsWith(" · Run the Windows-only tests"));
+  if (tests && !completed(tests)) return false;
   const build = windows.find((job) => job.name.endsWith(" · Build the Windows installer"));
   if (build && completed(build) && (FAILED.includes(build.conclusion) || build.conclusion === "cancelled")) return true;
   // A successful build is not the end: its checks may not be listed yet, and
