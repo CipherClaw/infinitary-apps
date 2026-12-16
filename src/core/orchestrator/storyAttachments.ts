@@ -8,6 +8,7 @@ import type {
 import { hostedPresentation, nativePresentationMedia } from "@shared/presentationDestination";
 import { AttachmentUploadError, type Forge, sameAttachmentDestination } from "../forge";
 import { noteStep } from "../session/requestLimit";
+import type { StoryRequest } from "../storage/changeProjection";
 import type { PresentationLedger } from "./changePresentations";
 import { hostWords } from "./storyHostWords";
 import { readAsset } from "./storyRetainedMedia";
@@ -55,15 +56,19 @@ export class StoryAttachments {
     forge: Forge,
     destination: PresentationReceipt["destination"],
     recovery?: PresentationRecovery,
+    /** The branch's request the story is sent for; the current change's with none. */
+    at?: StoryRequest,
   ): Promise<Map<string, string>> {
     const urls = new Map<string, string>();
     const [words, assets] = [hostWords(forge), nativeAssets(story)];
     for (const [index, asset] of assets.entries()) {
       if (!forge.attachments)
         throw new Error("Native evidence publication is not available on this host.");
-      let receipt = this.receipt(story, branch, asset);
+      let receipt = this.host
+        .required(this.host.tasks.delivery.presentationFor(story.taskId, branch, at))
+        .receipts.find((kept) => receiptMatches(story, asset, kept));
       if (receipt?.state === "sending" || receipt?.state === "uncertain") {
-        this.keepReceipt(story, branch, { ...receipt, state: "uncertain" });
+        this.keepReceipt(story, branch, at, { ...receipt, state: "uncertain" });
         if (!recovery?.retryUploads?.includes(asset.uploadSha256))
           throw new Error(
             `An attachment may already exist on ${words.place}. Disclose this possible orphan on a card before asking for a deliberate new attempt; then pass recovery.retryUploads with digest ${asset.uploadSha256}. No upload was resent.`,
@@ -75,7 +80,7 @@ export class StoryAttachments {
         continue;
       }
       const bytes = await readAsset(this.host.mediaDir, story, asset).catch((error: unknown) => {
-        this.keepReceipt(story, branch, {
+        this.keepReceipt(story, branch, at, {
           destination: destination,
           digest: asset.uploadSha256,
           mediaType: asset.mediaType,
@@ -91,7 +96,7 @@ export class StoryAttachments {
         mediaType: asset.mediaType,
         state: "sending",
       };
-      this.keepReceipt(story, branch, receipt);
+      this.keepReceipt(story, branch, at, receipt);
       noteStep(`uploading media ${index + 1} of ${assets.length} to ${words.place}`); // i18n-exempt: a step served to the crew
       try {
         const uploaded = await forge.attachments.upload(destination, {
@@ -100,10 +105,10 @@ export class StoryAttachments {
           mediaType: asset.mediaType,
         });
         receipt = { ...receipt, state: "confirmed", url: uploaded.url };
-        this.keepReceipt(story, branch, receipt);
+        this.keepReceipt(story, branch, at, receipt);
         urls.set(asset.id, uploaded.url);
       } catch (error) {
-        this.keepReceipt(story, branch, {
+        this.keepReceipt(story, branch, at, {
           ...receipt,
           state: error instanceof AttachmentUploadError ? error.outcome : "uncertain",
           problem:
@@ -127,7 +132,12 @@ export class StoryAttachments {
       .ledger(story.taskId, branch, number)
       .receipts.find((receipt) => receiptMatches(story, asset, receipt));
   }
-  private keepReceipt(story: ChangePresentation, branch: string, next: PresentationReceipt): void {
+  private keepReceipt(
+    story: ChangePresentation,
+    branch: string,
+    at: StoryRequest | undefined,
+    next: PresentationReceipt,
+  ): void {
     this.host.tasks.delivery.updateChangePresentation(
       story.taskId,
       (record) => ({
@@ -147,6 +157,7 @@ export class StoryAttachments {
         ],
       }),
       branch,
+      at,
     );
   }
 }

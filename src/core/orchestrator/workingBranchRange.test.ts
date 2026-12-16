@@ -234,8 +234,8 @@ describe("a change whose pull request is already open onto another branch (#1176
   });
 });
 
-// #354: the host finds a branch's open pull request by the branch alone, so with two open from
-// one head it may answer the one that is not the task's.
+// #354: a branch can have two open from one head, and a host asked for the task's may still
+// answer the other.
 describe("a branch with more than one open pull request (#354)", () => {
   it("stops, writing nothing, when the host answers another one than the task's open one", async () => {
     const { at, forge, request } = await ontoDev();

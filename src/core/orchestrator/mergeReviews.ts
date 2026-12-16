@@ -21,6 +21,7 @@ import {
   isForkReview,
   isSignInForgeFailure,
   isTransientForgeFailure,
+  whichIs,
 } from "../forge";
 import { wayToSend } from "../forge/mergeWays";
 import type { ChangeChecks } from "./changeChecks";
@@ -958,7 +959,7 @@ export class MergeReviews {
       // The task's own pull request merges with its description, as the
       // finishing merge sends it.
       if (!isForkReview(review) && change.branch === this.options.tasks.get(taskId)?.branch) {
-        const own = await forge.changeFor(change.branch);
+        const own = await forge.changeFor(change.branch, whichIs(change));
         if (own && own.number === change.number) change = { ...change, body: own.body ?? "" };
       }
       const hasStory = this.options.tasks.delivery.changePresentation(

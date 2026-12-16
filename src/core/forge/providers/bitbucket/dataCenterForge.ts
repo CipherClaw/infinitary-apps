@@ -21,6 +21,8 @@ import {
   ForgeWriteError,
   isFullCommitId,
   type MergeAnswer,
+  type WhichChange,
+  whichOf,
 } from "../../forge";
 import {
   DATA_CENTER_DEFAULT_PAGE_LENGTH,
@@ -417,21 +419,27 @@ export class DataCenterForge implements Forge {
    * contribution's is listed in the person's fork, as the requests going
    * out of it.
    */
-  async changeFor(branch: string): Promise<ForgeChange | null> {
+  async changeFor(branch: string, which?: WhichChange): Promise<ForgeChange | null> {
     const listed = await this.read<{ values?: PullRequestJson[] } | null>(
       `${this.sourcePath()}/pull-requests?state=OPEN&direction=OUTGOING&at=${encodeURIComponent(`refs/heads/${branch}`)}&limit=50`,
     );
     if (!Array.isArray(listed?.values)) throw unreadableError(this.place, "its pull requests");
     const source = this.sourceRepository();
     // Another repository's pull request from a branch of the same name is not this branch's.
-    const open = listed.values.find(
+    const ours = listed.values.filter(
       (request) =>
         request.fromRef?.id === `refs/heads/${branch}` &&
         (source
           ? this.isRepository(request.fromRef, source.key, source.slug) &&
             this.isRepository(request.toRef, this.projectKey(), this.slug(), false)
-          : this.isRepository(request.fromRef, this.projectKey(), this.slug())),
+          : this.isRepository(request.fromRef, this.projectKey(), this.slug()) &&
+            this.isRepository(request.toRef, this.projectKey(), this.slug())),
     );
+    // This host's list takes no base, so the pair is found in what it answered.
+    const open = whichOf(ours, which, (request) => ({
+      number: request.id,
+      base: request.toRef?.id?.replace(/^refs\/heads\//, ""),
+    }));
     return open ? this.changeOf(open) : null;
   }
 

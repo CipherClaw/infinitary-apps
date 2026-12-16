@@ -27,6 +27,7 @@ import {
   isForkReview,
 } from "../forge";
 import type { StepRunner } from "../freeze/passSteps";
+import { currentChange, storyNumberOf } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import { checkoutOf, git } from "../workspace/git";
@@ -405,6 +406,44 @@ export class ChangeContext {
       ...(own ? {} : { checkTarget: review }),
     });
     if (own) this.options.tasks.delivery.selectOwnChange(record.id, { ...review, url: readURL });
+  }
+
+  /**
+   * The request the task names for `branch` (#354): the current change's where it is on that
+   * branch, else the one the branch's story went to, else the task's own saved one. A host may
+   * keep others open from the same branch, so a lookup for the task's change passes this.
+   */
+  namedRequest(record: TaskRecord, branch: string): { number: number } | undefined {
+    const current = currentChange(record.delivery, record.branch);
+    const target = record.delivery?.checkTarget;
+    const ledger = this.options.tasks.delivery.changePresentation(record.id, branch);
+    const number =
+      (current.branch === branch && !(target && isForkReview(target))
+        ? current.number
+        : undefined) ??
+      (ledger && storyNumberOf(ledger)) ??
+      (branch === record.branch
+        ? this.options.tasks.changeFor(record.id)?.handle?.number
+        : undefined);
+    return number === undefined ? undefined : { number };
+  }
+
+  /**
+   * The open request of the task's change on `branch`: the one it names, else whichever is open
+   * there, as after the named one was closed and another took its place. Null once the named one
+   * merged and only a request onto another base is open: that is another change (#354), so its
+   * reader goes on to the merge.
+   */
+  async openRequest(forge: Forge, record: TaskRecord, branch: string): Promise<ForgeChange | null> {
+    const named = this.namedRequest(record, branch);
+    const open = await forge.changeFor(branch, named);
+    if (!open || !named || open.number === named.number) return open;
+    const target = record.delivery?.checkTarget;
+    const base = target?.number === named.number ? target.base : record.delivery?.prBase;
+    if (base === undefined || open.base === undefined || base === open.base || !forge.pull)
+      return open;
+    const pull = await forge.pull(named.number);
+    return pull.merged && pull.base !== open.base ? null : open;
   }
 
   /** Saved own requests may be read only in the destination held with that request. */

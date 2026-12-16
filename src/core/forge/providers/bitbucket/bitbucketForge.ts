@@ -24,6 +24,8 @@ import {
   isFullCommitId,
   isSignInForgeFailure,
   type MergeAnswer,
+  type WhichChange,
+  whichOf,
 } from "../../forge";
 import {
   BITBUCKET_PAGE_PARAM,
@@ -359,8 +361,13 @@ export class BitbucketForge implements Forge {
     );
   }
 
-  async changeFor(branch: string): Promise<ForgeChange | null> {
-    const query = `source.branch.name="${branch.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+  async changeFor(branch: string, which?: WhichChange): Promise<ForgeChange | null> {
+    const named = (field: string, value: string) =>
+      `${field}.branch.name="${value.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+    const query = [
+      named("source", branch),
+      ...(which && "base" in which ? [named("destination", which.base)] : []),
+    ].join(" AND ");
     const listed = await this.read<{ values?: PullRequestJson[] } | null>(
       `${this.repositoryPath()}/pullrequests?state=OPEN&pagelen=50&q=${encodeURIComponent(query)}`,
     );
@@ -370,13 +377,17 @@ export class BitbucketForge implements Forge {
     // Another repository's pull request from a branch of the same name is
     // not this branch's: a contribution's comes from the person's fork,
     // every other from this repository.
-    const open = listed.values.find(
+    const ours = listed.values.filter(
       (request) =>
         request.source?.branch?.name === branch &&
         (request.source?.repository?.full_name === undefined
           ? !this.location.source
           : request.source.repository.full_name.toLowerCase() === from),
     );
+    const open = whichOf(ours, which, (request) => ({
+      number: request.id,
+      base: request.destination?.branch?.name,
+    }));
     return open ? this.changeOf(open) : null;
   }
 

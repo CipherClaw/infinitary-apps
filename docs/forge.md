@@ -11,7 +11,7 @@ This is the one home of what the seam is in the code.
 
 | Call | GitHub | GitLab | Bitbucket | Plain Git host | Kept on this Mac |
 |---|---|---|---|---|---|
-| `changeFor(branch)` | the open pull request for the branch and its selected source project | the open merge request from the project's own branch or its selected contribution fork | the open pull request from the project's own branch or the person's selected contribution fork | the branch, if it has been sent up | never one |
+| `changeFor(branch, which?)` | the open pull request for the branch and its selected source project, onto the base or with the number `which` names ("One branch onto several bases") | the open merge request from the project's own branch or its selected contribution fork, named the same way | the open pull request from the project's own branch or the person's selected contribution fork, named the same way | the branch, if it has been sent up; it has one change for a branch and ignores `which` | never one |
 | `checks(change)` | every page of the check runs (a cancelled run superseded by a later run of its workflow set aside) and commit statuses on the head; a suite past the ten pages read keeps a pending item, so it never reads green | the pipelines for the head and each one's jobs ("GitLab merge requests" below) | the build statuses on the head, up to five pages ("Bitbucket pull requests" below) | none: green with zero checks | none |
 | `holdsCommit(sha)` | whether the Git database holds that exact full commit id (`git/commits`), since the commit reads `checks` uses resolve a longer id by its first 40 characters; a 404 counts only once the repository reads | whether `repository/commits` answers that exact full id, once the project reads | whether the commit read answers that exact full id, once the repository reads | absent | absent |
 | `branchesAt(sha)` | the branches whose head is that version (`branches-where-head`), where a pushed or dispatched run can still start | the branches `repository/commits/:sha/refs` says hold it whose own head it is; a full page is unknown | absent | absent | absent |
@@ -74,10 +74,30 @@ The review's changed files, counted lines and change reading, the pre-change eff
 The brief names the task's own pull request only where its delivery opens one where the project lives.
 Every change's commit range runs from its merge base with the branch it goes onto, an explicit or stacked `open_change` base included.
 An `open_change` or `show_merge_card` that names no base, for a branch whose pull request is already open, measures from that pull request's own base, as its merge does (`ChangePublication.openRequestBase`).
-The host finds that pull request by the branch alone and answers one when several are open from it, so while the pull request the task names for the branch (its current change or its published story's) is another one still open, the call stops and writes nothing.
+The host is asked for the pull request the task names for the branch (its current change or its published story's), so when it answers another while that one is still open, the call stops and writes nothing.
 A change going into a branch other than the project's working branch opens its own pull request onto it and merges alone at the captain's click, on a batched project too; a batch never carries it.
 `github_write` refuses moving or deleting the branch an open task of that project goes into, as it refuses the working branch.
 The task's details, the merge card's fact strip and the phone's task page name the branch while it is not the project's own.
+
+## One branch onto several bases
+
+A host keeps at most one open pull request for each pair of head branch and base, so one branch can have several open at once.
+A lookup says which one it means (`WhichChange`, `src/core/forge/forge.ts`):
+
+- **`base`** answers only the open one onto that base, or none.
+  GitHub, GitLab and Bitbucket Cloud are asked for the pair (`base`, `target_branch`, `destination.branch.name`); Bitbucket Data Center's list takes no base, so the pair is found in what it answered.
+- **`number`** answers that one while it is open, else the host's first from the branch, so its reader compares the number it got.
+- With neither, the host's first from the branch.
+
+`open_change` with a `base` looks for that pair alone: with none open it opens a new pull request, and the branch's other ones keep their title, description, base and story.
+With no `base` it is for the pull request the task already names on the branch.
+Every later reader of a known change - checks, readiness, the merge and its story, a batch's line - asks by its number (`ChangeContext.openRequest`), because a host can move a pull request onto another base after it opens.
+
+Each open pull request keeps a saved story of its own (`docs/task-record.md`, "A task's change"), and `offerStory` (`src/core/orchestrator/storyOffer.ts`) picks whose a publication writes.
+A story whose own pull request was onto the named base and has closed still answers for that base, so the call says it is no longer open rather than opening another.
+The pull request opened or read last is the task's current one; its merge leaves the others open, and discarding the work closes every one its stories name.
+
+Evidence: `src/core/forge/changeLookup.bounded.test.ts` (each host's own adapter over every list of up to three open requests), `src/core/orchestrator/branchOntoBases.bounded.test.ts` (every three-step order of offers onto two bases and none) and `branchOntoBases.test.ts`.
 
 ## A rebuild on a new branch
 
@@ -494,7 +514,7 @@ A project's clone address is the server's own HTTPS clone link with the account'
 
 `DataCenterForge` (`providers/bitbucket/dataCenterForge.ts`) reaches the repository at `/rest/api/latest/projects/<KEY>/repos/<slug>`:
 
-- **Its ordinary change** is a pull request from the project's own branch onto the default branch (`POST /pull-requests` with `fromRef` and `toRef`, as a draft when asked), named `#N`; its head is the full commit id the server names (`fromRef.latestCommit`), and `changeFor` lists the branch's open outgoing pull requests (`at`, `direction=OUTGOING`).
+- **Its ordinary change** is a pull request from the project's own branch onto the default branch (`POST /pull-requests` with `fromRef` and `toRef`, as a draft when asked), named `#N`; its head is the full commit id the server names (`fromRef.latestCommit`), and `changeFor` lists the branch's open outgoing pull requests (`at`, `direction=OUTGOING`) and finds the named base or number among them.
 - **Its story** is the saved story's Markdown with every picture on the merge card (`media: "card-only"`); a description is replaced at the version read (`PUT` with `version`), keeping the reviewers, and the server refuses an older version.
 - **Its checks** are the build statuses on the head (`GET /rest/build-status/latest/commits/<id>`), the newest per key; a cancelled build reads cancelled.
 - **Its readiness** is the server's own merge check (`GET .../pull-requests/<N>/merge`): a draft, a conflict, any veto such as a missing approval or build, or not known yet.
