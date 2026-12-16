@@ -3,7 +3,8 @@ import { page, userEvent } from "vitest/browser";
 import * as m from "../../src/shared/i18n/messages.generated";
 import type { SecretsView } from "../../src/shared/secrets";
 import { fakeBridge } from "./bridge";
-import { freshHome } from "./freshHome";
+import { freshHome, subscribed } from "./freshHome";
+import { messageBox } from "./prompt";
 import { openSize, openWindow } from "./window";
 
 // Intent: outside report #1491 - the notice sends a person to Windows Settings
@@ -11,7 +12,7 @@ import { openSize, openWindow } from "./window";
 // notice is gone and Move from another tool starts.
 test("the notice about a missing Windows password comes down on the way back from setting one", async () => {
   await openSize();
-  const home = freshHome();
+  const home = subscribed(freshHome());
   const able = { ...(home["inf:secrets:view"] as SecretsView), availability: "available" } as const;
   const bridge = fakeBridge({
     ...home,
@@ -24,12 +25,11 @@ test("the notice about a missing Windows password comes down on the way back fro
   const move = () => document.querySelector<HTMLElement>("[data-secrets-move]");
   await expect.poll(() => move()?.getAttribute("aria-disabled")).toBe("true");
 
+  bridge.answer("inf:secrets:shown", { shown: true });
   bridge.answer("inf:secrets:view", { ...able, allows: "here", install: "other" });
   window.dispatchEvent(new Event("focus"));
   await expect.poll(() => document.querySelector("[data-secrets-crew-off]")).toBeNull();
   expect(move()?.getAttribute("aria-disabled")).not.toBe("true");
   await userEvent.click(move() as HTMLElement);
-  await expect
-    .poll(() => document.querySelector<HTMLTextAreaElement>('[name="task-prompt"]')?.value)
-    .toBe(m.settingsSecretsMoveDraft());
+  await expect.poll(() => messageBox()?.value).toBe(m.settingsSecretsMoveDraft());
 });
