@@ -126,7 +126,7 @@ function windowOf(answers: Answers, approver?: MacApproverHost) {
   const cardsTold = () =>
     told.filter(([channel]) => channel === "inf:cards").map(([, cards]) => cards as Card[]);
   const push = (channel: string, payload: unknown) => hear(channel as never, payload, false);
-  return { view, asked, push, cardsTold };
+  return { view, asked, told, push, cardsTold };
 }
 
 const labels = (cards: unknown) =>
@@ -223,4 +223,93 @@ it("keeps a push that overtook a list read as the cards it redraws", async () =>
   push("inf:secrets:changed", {});
   await vi.waitFor(() => expect(cardsTold().length).toBeGreaterThan(told));
   expect(cardsTold().at(-1)).toEqual([]);
+});
+
+type Step = "read" | "answer" | "push-1" | "push-2" | "standing";
+
+/** The cards each step that hears cards brings: the list read's answer, or a push. */
+const HEARD = { answer: ["listed"], "push-1": [], "push-2": ["pushed-2"] } as const;
+
+/** Every order of `steps` that keeps each pair in `kept` first, then second. */
+function orders(steps: Step[], kept: [Step, Step][]): Step[][] {
+  if (steps.length === 0) return [[]];
+  return steps.flatMap((step, i) => {
+    const rest = steps.filter((_, j) => j !== i);
+    if (kept.some(([first, then]) => then === step && rest.includes(first))) return [];
+    return orders(rest, kept).map((order) => [step, ...order]);
+  });
+}
+
+/**
+ * The rule, worked out from the order alone: at the standing change the
+ * window redraws the newest cards it heard, a push as of its arrival and a
+ * list answer as of when its read went out; nothing, before any came.
+ */
+function newestHeard(order: Step[]): string[] | undefined {
+  let newest: { ids: readonly string[]; at: number } | undefined;
+  for (const [at, step] of order.entries()) {
+    if (step === "standing") return newest && [...newest.ids];
+    if (step === "read") continue;
+    const heard = { ids: HEARD[step], at: step === "answer" ? order.indexOf("read") : at };
+    if (!newest || heard.at > newest.at) newest = heard;
+  }
+  throw new Error("Every order has a standing change.");
+}
+
+it("redraws the newest cards heard when this computer's standing changes, in every order of one list read, up to two pushes and the change", async () => {
+  const cases = [0, 1, 2].flatMap((pushes) =>
+    orders(
+      ["read", "answer", "standing", ...(["push-1", "push-2"] as const).slice(0, pushes)],
+      [
+        ["read", "answer"],
+        ["push-1", "push-2"],
+      ],
+    ),
+  );
+  expect(cases).toHaveLength(3 + 12 + 30);
+  const cardsOf = (ids: readonly string[]) => ids.map((id) => ({ ...useCard, id }));
+  const fast = { interval: 1 };
+
+  const wrong: { order: string; redrawn?: string[]; newest?: string[] }[] = [];
+  for (const order of cases) {
+    const { host, approvals } = approvingKey();
+    let answerList: ((cards: Card[]) => void) | undefined;
+    const { view, push, told } = windowOf((channel) => {
+      if (channel === "inf:cards:list") return new Promise((resolve) => (answerList = resolve));
+      if (channel === "inf:secrets:approvals") return approvals;
+      return {};
+    }, host);
+    let reading: Promise<unknown> | undefined;
+    let redrawn: string[] | undefined;
+    for (const step of order) {
+      if (step === "read") {
+        reading = view.dispatch("inf:cards:list", []);
+        await vi.waitFor(() => expect(answerList).toBeDefined(), fast);
+      } else if (step === "answer") {
+        answerList?.(cardsOf(HEARD.answer));
+        await reading;
+      } else if (step === "standing") {
+        const from = told.length;
+        push("inf:secrets:changed", {});
+        // The push itself is told on, then the approver's redraw ends with its own.
+        const after = () => told.slice(from);
+        await vi.waitFor(
+          () =>
+            expect(after().filter(([channel]) => channel === "inf:secrets:changed")).toHaveLength(
+              2,
+            ),
+          fast,
+        );
+        redrawn = after()
+          .filter(([channel]) => channel === "inf:cards")
+          .map(([, cards]) => (cards as Card[]).map((card) => card.id))
+          .at(-1);
+      } else push("inf:cards", cardsOf(HEARD[step]));
+    }
+    const newest = newestHeard(order);
+    if (JSON.stringify(redrawn) !== JSON.stringify(newest))
+      wrong.push({ order: order.join(" "), redrawn, newest });
+    for (const done of views.splice(0)) done.dispose();
+  }
+  expect(wrong).toEqual([]);
 });

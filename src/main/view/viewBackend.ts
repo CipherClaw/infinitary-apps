@@ -1152,7 +1152,8 @@ export class ViewBackend {
         if (copied) this.pairedCopyView = answer as SecretsView;
       }
       const named = namedHere(channel, answer, name);
-      // A waiting Secrets use card offers only this Mac's answers from the window's first drawing.
+      // The window's first drawing is shaped as a push's: a use card offers only this Mac's answers,
+      // a setup card carries this Mac's code and Confirm here, a key bring card where to set it up.
       return (
         channel === "inf:cards:list" ? this.cardsHeard.listed(named, reading) : named
       ) as InvokeResponse<C>;
