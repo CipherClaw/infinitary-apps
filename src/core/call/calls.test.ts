@@ -368,6 +368,19 @@ describe("a call", () => {
     expect(await calls.start({}, listener)).toEqual({ started: false, reason: "unavailable" });
     expect(standIn.urls).toEqual([]);
   });
+
+  // docs/live-voice.md, "A call that ends by itself": only a sign-in or key that is gone sends the
+  // person to Settings; a call that could not start for another cause offers Try again.
+  it.each([
+    { status: 401, means: "a refused sign-in", reason: "unavailable" },
+    { status: 429, means: "a reached limit", reason: "failed" },
+    { status: 500, means: "a fault at xAI", reason: "failed" },
+  ])("says $reason when xAI answers the call with $status, $means", async ({ status, reason }) => {
+    pickGrok();
+    standIn.refuseWith = status;
+    expect(await calls.start({}, listener)).toEqual({ started: false, reason });
+    expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: reason });
+  });
 });
 
 describe("picking a live voice model", () => {
