@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { batchRunsAndroid, namedParts } from "../scripts/affected-android.ts";
 import { ANDROID_SHAPES } from "../scripts/android-devices.ts";
@@ -99,6 +100,35 @@ describe("which Android journeys a change reaches", () => {
     expect(journeyReach(["android/app/build.gradle.kts"], parts).parts).toEqual(every);
     expect(journeyReach(undefined, parts).parts).toEqual(every);
   });
+});
+
+// INF-14162: TalkTasksJourney extends TalkJourney, but its row did not own that helper, so a change that broke the part
+// through the helper passed its own Android check. FoldJourney and CardsSwipeJourney were left out the same way.
+describe("a change to a shared Android journey helper", () => {
+  const folder = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/";
+  // A superclass is the one supertype Kotlin writes with a call, so the first name before a "(" is it.
+  const parents = new Map(
+    readdirSync(folder).flatMap((file) =>
+      [
+        ...readFileSync(folder + file, "utf8").matchAll(/^(?:\w+ )*class (\w+)\b[^{]*?\b(\w+)\(/gm),
+      ].map(([, name, parent]) => [name, parent] as const),
+    ),
+  );
+  const ancestors = (name: string | undefined): string[] => {
+    const parent = parents.get(name);
+    return parent ? [parent, ...ancestors(parent)] : [];
+  };
+
+  it.each([...new Set(parents.values())])(
+    "chooses every part that extends %s, directly or through another",
+    (helper) => {
+      const extending = onDefault()
+        .filter((part) => ancestors(part.test.split(".").at(-1)).includes(helper ?? ""))
+        .map((part) => part.name);
+      const chosen = journeyReach([`${folder}${helper}.kt`]).parts;
+      expect(extending.filter((part) => !chosen.includes(part))).toEqual([]);
+    },
+  );
 });
 
 // The Phase 2 gate (INF-11636): its journey sends through Infinitary's live relay, so only a request naming it runs it.
