@@ -360,6 +360,7 @@ describe("the messages an action's delivery is saved for", () => {
     const second = capture.open({ text: "and the tablet one?" });
     let cases = 0;
     const ran = { empty: 0, loneOrigin: 0, omitted: 0, named: 0 };
+    let refused = 0;
     try {
       for (const name of ["emit_card", "create_task", "settle_task"])
         for (const read of [[], [first.id], [first.id, second.id]])
@@ -397,7 +398,13 @@ describe("the messages an action's delivery is saved for", () => {
                   ...(askId !== undefined ? { ask_id: askId } : {}),
                   ...(origin !== undefined ? { origin } : {}),
                 };
-                await tool.run(params).catch(() => undefined);
+                // A refusal throws before any promise exists, so only try
+                // catches it; a refused call saves nothing and is skipped.
+                try {
+                  await tool.run(params);
+                } catch {
+                  refused += 1;
+                }
                 const label = `${name}, read ${read.length} message(s), held ${held.map(({ refs }) => refs[0]).join("+") || "nothing"}, ask_id ${asks}, origin ${origin}`;
                 if (credited === undefined) continue;
                 const named = Array.isArray(askId) ? askId : askId ? [askId] : [];
@@ -413,8 +420,10 @@ describe("the messages an action's delivery is saved for", () => {
                 else ran.omitted += 1;
               }
       expect(cases).toBe(648);
-      // Each way of naming ran with a message read, so no branch went unchecked.
+      // Each way of naming ran with a message read, and some calls were
+      // refused, so neither the record nor the refusals went unchecked.
       for (const [way, count] of Object.entries(ran)) expect(count, way).toBeGreaterThan(0);
+      expect(refused).toBeGreaterThan(0);
     } finally {
       db.close();
     }
