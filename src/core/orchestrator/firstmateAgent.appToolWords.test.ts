@@ -4,9 +4,11 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import { setupWithFlagship } from "../../../tests/helpers/firstmateFlagship";
 import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import type { SessionSpec } from "../session/session";
+import { seedProject } from "../workspace/seedProject";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`): the first mate keeps
 // its tools. A wake reaching it from a call chain that began in a crewmate's
@@ -189,7 +191,11 @@ describe("a first mate whose runtime's switch is on", () => {
 describe("the first mate's reads of a project", () => {
   it("are verbs of its command tool that read the project's folder, and absent without commands", async () => {
     const on = setup({ appToolCommands: () => true });
-    const { repo } = await on.repos.setup({ kind: "init", name: "meterlab" });
+    const repo = seedProject(on.db, {
+      id: "repo-meterlab",
+      name: "meterlab",
+      path: scratchDir("infinitary-meterlab-"),
+    });
     writeFileSync(join(repo.path, "README.md"), "# meterlab\n\nReads a water meter's pulses.\n");
     await on.agent.converse("what does meterlab's README say?");
     const spec = on.specs[0] as SessionSpec;

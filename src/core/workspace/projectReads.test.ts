@@ -1,9 +1,15 @@
-import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createProjectReadTools } from "../pi/projectReadTools";
-import { READ_MAX_LINES, readProjectFile, SEARCH_MAX_RESULTS, searchProject } from "./projectReads";
+import {
+  READ_MAX_LINES,
+  readProjectFile,
+  SEARCH_MATCH_MS,
+  SEARCH_MAX_RESULTS,
+  searchProject,
+} from "./projectReads";
 
 // Intent: INF-10069's approved plan, part `firstmate-reads`, in the captain's words "two read-only
 // commands inside the project, read a file and search": read a file "by a path inside the asked
@@ -87,6 +93,16 @@ describe("reading a project's file", () => {
     expect(rest.total).toBe(count);
   });
 
+  // A review of this change found a read that stops before the end kept its file open for the
+  // life of the app; fifty such reads, each a page of a long file, leave none open.
+  it("leaves no file open after reads that stop before the end", async () => {
+    const { project } = layout();
+    const before = readdirSync("/dev/fd").length;
+    for (let page = 0; page < 50; page += 1)
+      await readProjectFile(project, "src/meter.ts", { from: 1, to: 1 });
+    expect(readdirSync("/dev/fd").length - before).toBeLessThan(5);
+  });
+
   it("refuses a folder, a file that is not text and a range that ends before it starts", async () => {
     const { project } = layout();
     writeFileSync(join(project, "logo.png"), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 1, 2]));
@@ -136,6 +152,26 @@ describe("searching a project", () => {
     expect(found.files).toHaveLength(SEARCH_MAX_RESULTS);
     expect(found.stopped).toBe("results");
   });
+
+  // A review of this change found an expression whose time grows with a line's length squared
+  // held the whole app; it runs on a thread of its own and the search stops when its time is up.
+  it("stops a slow expression on its time limit while the app's own thread keeps running", async () => {
+    const { project } = layout();
+    writeFileSync(join(project, "src", "bundle.js"), `${"a".repeat(40)}!\n`);
+    let ticks = 0;
+    const ticker = setInterval(() => {
+      ticks += 1;
+    }, 100);
+    try {
+      const found = await searchProject(project, { text: "^(a|aa)+$", under: "src" });
+      expect(found.stopped).toBe("time");
+      expect(found.matches).toEqual([]);
+    } finally {
+      clearInterval(ticker);
+    }
+    // One tick a 100 ms over most of the limit shows the search never held this thread.
+    expect(ticks).toBeGreaterThanOrEqual(Math.floor(SEARCH_MATCH_MS / 100) - 5);
+  }, 15_000);
 
   it("refuses an expression that does not parse, and a search with nothing to find", async () => {
     const { project } = layout();

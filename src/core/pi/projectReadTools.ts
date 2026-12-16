@@ -143,7 +143,11 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
           ? [`help: stopped at ${SEARCH_MAX_RESULTS} results; narrow the pattern or give under`]
           : found.stopped === "entries"
             ? ["help: stopped before the end of a large folder; give under to search one part"]
-            : []),
+            : found.stopped === "time"
+              ? [
+                  "help: the expression ran out of time before the search ended; give under or names to search fewer files, or a simpler expression",
+                ]
+              : []),
         ...(found.skippedLarge.length > 0
           ? [`skipped, too large to search: ${found.skippedLarge.join(", ")}`]
           : []),

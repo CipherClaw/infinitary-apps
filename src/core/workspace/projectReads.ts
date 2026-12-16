@@ -2,6 +2,7 @@ import { createReadStream } from "node:fs";
 import { lstat, open, opendir, readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, matchesGlob, relative, resolve, sep } from "node:path";
 import { createInterface } from "node:readline";
+import { Worker } from "node:worker_threads";
 
 /**
  * The first mate's two reads of a project's folder (docs/axi-commands.md,
@@ -117,10 +118,8 @@ export async function readProjectFile(
   let number = 0;
   let capped = false;
   let ended = true;
-  const reader = createInterface({
-    input: createReadStream(real, { encoding: "utf8" }),
-    crlfDelay: Number.POSITIVE_INFINITY,
-  });
+  const input = createReadStream(real, { encoding: "utf8" });
+  const reader = createInterface({ input, crlfDelay: Number.POSITIVE_INFINITY });
   try {
     for await (const line of reader) {
       number += 1;
@@ -143,7 +142,10 @@ export async function readProjectFile(
       chars += cut.length + 1;
     }
   } finally {
+    // Closing the interface leaves its stream open; a read that stops early would keep the file
+    // open for the life of the app.
     reader.close();
+    input.destroy();
   }
   return {
     path: shown(root, real),
@@ -160,8 +162,11 @@ export type ProjectSearch = {
   files: string[];
   /** Lines whose text matched, cut to `SEARCH_LINE_MAX_CHARS`. */
   matches: { path: string; line: number; text: string }[];
-  /** The search stopped at `SEARCH_MAX_RESULTS` results or `SEARCH_MAX_ENTRIES` entries. */
-  stopped?: "results" | "entries";
+  /**
+   * The search stopped at `SEARCH_MAX_RESULTS` results, `SEARCH_MAX_ENTRIES` entries, or when its
+   * expression had run `SEARCH_MATCH_MS` in all.
+   */
+  stopped?: "results" | "entries" | "time";
   /** Files too large to read for text, named so the reader knows they were not searched. */
   skippedLarge: string[];
 };
@@ -179,10 +184,9 @@ export async function searchProject(
   if (!query.names && !query.text)
     // i18n-exempt: a tool answer served to the first mate
     throw new ProjectReadRefusal("Give a names pattern, a text expression or both.");
-  let pattern: RegExp | undefined;
   if (query.text) {
     try {
-      pattern = new RegExp(query.text);
+      new RegExp(query.text);
     } catch (error) {
       // i18n-exempt: a tool answer served to the first mate
       throw new ProjectReadRefusal(
@@ -199,60 +203,132 @@ export async function searchProject(
   const named = (path: string, name: string) =>
     !query.names || matchesGlob(query.names.includes("/") ? path : name, query.names);
   const results = () => found.files.length + found.matches.length;
-  let entries = 0;
-  const folders = [start];
-  walk: while (folders.length > 0) {
-    const dir = folders.shift() as string;
-    const listing = await opendir(dir).catch(() => undefined);
-    if (!listing) continue;
-    for await (const entry of listing) {
-      entries += 1;
-      if (entries > SEARCH_MAX_ENTRIES) {
-        found.stopped = "entries";
-        break walk;
-      }
-      const full = resolve(dir, entry.name);
-      // An entry's type is the link's own, never its target's, so a link is neither a folder nor
-      // a file here and a search never leaves the folder through one.
-      if (entry.isDirectory()) {
-        if (!SEARCH_SKIPPED_FOLDERS.includes(entry.name)) folders.push(full);
-        continue;
-      }
-      if (!entry.isFile()) continue;
-      const path = shown(root, full);
-      if (!named(path, entry.name)) continue;
-      if (!pattern) {
-        found.files.push(path);
-        if (results() >= SEARCH_MAX_RESULTS) {
-          found.stopped = "results";
+  const matcher = query.text ? new LineMatcher(query.text) : undefined;
+  try {
+    let entries = 0;
+    const folders = [start];
+    walk: while (folders.length > 0) {
+      const dir = folders.shift() as string;
+      const listing = await opendir(dir).catch(() => undefined);
+      if (!listing) continue;
+      for await (const entry of listing) {
+        entries += 1;
+        if (entries > SEARCH_MAX_ENTRIES) {
+          found.stopped = "entries";
           break walk;
         }
-        continue;
-      }
-      const info = await lstat(full).catch(() => undefined);
-      if (!info?.isFile()) continue;
-      if (info.size > SEARCH_FILE_MAX_BYTES) {
-        found.skippedLarge.push(path);
-        continue;
-      }
-      const bytes = await readFile(full).catch(() => undefined);
-      if (!bytes || binary(bytes)) continue;
-      const lines = bytes.toString("utf8").split(/\r?\n/);
-      for (let index = 0; index < lines.length; index += 1) {
-        const line = lines[index] as string;
-        if (!pattern.test(line)) continue;
-        found.matches.push({
-          path,
-          line: index + 1,
-          text:
-            line.length > SEARCH_LINE_MAX_CHARS ? `${line.slice(0, SEARCH_LINE_MAX_CHARS)}…` : line,
-        });
-        if (results() >= SEARCH_MAX_RESULTS) {
-          found.stopped = "results";
+        const full = resolve(dir, entry.name);
+        // An entry's type is the link's own, never its target's, so a link is neither a folder nor
+        // a file here and a search never leaves the folder through one.
+        if (entry.isDirectory()) {
+          if (!SEARCH_SKIPPED_FOLDERS.includes(entry.name)) folders.push(full);
+          continue;
+        }
+        if (!entry.isFile()) continue;
+        const path = shown(root, full);
+        if (!named(path, entry.name)) continue;
+        if (!matcher) {
+          found.files.push(path);
+          if (results() >= SEARCH_MAX_RESULTS) {
+            found.stopped = "results";
+            break walk;
+          }
+          continue;
+        }
+        const info = await lstat(full).catch(() => undefined);
+        if (!info?.isFile()) continue;
+        if (info.size > SEARCH_FILE_MAX_BYTES) {
+          found.skippedLarge.push(path);
+          continue;
+        }
+        const bytes = await readFile(full).catch(() => undefined);
+        if (!bytes || binary(bytes)) continue;
+        const lines = bytes.toString("utf8").split(/\r?\n/);
+        const hits = await matcher.match(lines, SEARCH_MAX_RESULTS - results());
+        if (hits === undefined) {
+          found.stopped = "time";
           break walk;
+        }
+        for (const index of hits) {
+          const line = lines[index] as string;
+          found.matches.push({
+            path,
+            line: index + 1,
+            text:
+              line.length > SEARCH_LINE_MAX_CHARS
+                ? `${line.slice(0, SEARCH_LINE_MAX_CHARS)}…`
+                : line,
+          });
+          if (results() >= SEARCH_MAX_RESULTS) {
+            found.stopped = "results";
+            break walk;
+          }
         }
       }
     }
+  } finally {
+    await matcher?.stop();
   }
   return found;
+}
+
+/**
+ * Time a search's expression may run over all the files it reads. The expression is the first
+ * mate's and some take time growing with a line's length squared; it runs on a thread of its own,
+ * so a slow one never holds the app, and past this the thread is stopped and the search answers
+ * with what it found.
+ */
+export const SEARCH_MATCH_MS = 3000;
+
+// i18n-exempt: code the matching thread runs
+const MATCHER = `const { parentPort, workerData } = require("node:worker_threads");
+const pattern = new RegExp(workerData.expression);
+parentPort.on("message", ({ lines, room }) => {
+  const hits = [];
+  for (let i = 0; i < lines.length && hits.length < room; i += 1) if (pattern.test(lines[i])) hits.push(i);
+  parentPort.postMessage(hits);
+});`;
+
+/** One search's expression on a thread of its own, with `SEARCH_MATCH_MS` across every file. */
+class LineMatcher {
+  private readonly worker: Worker;
+  private left = SEARCH_MATCH_MS;
+
+  constructor(expression: string) {
+    this.worker = new Worker(MATCHER, { eval: true, workerData: { expression } });
+  }
+
+  /** The indexes of `lines` the expression matches, at most `room`, or undefined once out of time. */
+  match(lines: string[], room: number): Promise<number[] | undefined> {
+    if (this.left <= 0) return Promise.resolve(undefined);
+    const started = performance.now();
+    return new Promise((done, fail) => {
+      const finish = () => {
+        clearTimeout(timer);
+        this.worker.off("message", answered);
+        this.worker.off("error", failed);
+        this.left -= performance.now() - started;
+      };
+      const answered = (hits: unknown) => {
+        finish();
+        done(Array.isArray(hits) ? hits.map(Number) : []);
+      };
+      const failed = (error: Error) => {
+        finish();
+        fail(error);
+      };
+      const timer = setTimeout(() => {
+        finish();
+        this.left = 0;
+        done(undefined);
+      }, this.left);
+      this.worker.on("message", answered);
+      this.worker.on("error", failed);
+      this.worker.postMessage({ lines, room });
+    });
+  }
+
+  async stop(): Promise<void> {
+    await this.worker.terminate();
+  }
 }
