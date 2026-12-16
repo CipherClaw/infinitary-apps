@@ -389,6 +389,7 @@ extension PhoneJourney {
         let note = try XCTUnwrap(fixture["note"] as? String)
         _ = try await home("card-action-held")
         let raised = try await swipeHomeState()
+        let noteID = try XCTUnwrap(raised.openIds.first { $0.hasSuffix("late-font-note") }, "\(raised.openIds)")
         let pager = app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label ENDSWITH ' of 2'"), object: pager, timeout: 10),
                        .completed, "Both cards must reach the phone: \(pager.label)")
@@ -418,18 +419,20 @@ extension PhoneJourney {
         picture("swipe-note-drawn")
         tapOnPhone(gotIt)
         XCTAssertTrue(cardHeading(decision).waitForPresence(timeout: 10), "The note's tap must bring up the card left besides it")
-        try await waitForHomeOpen(raised.openIds.count - 1)
+        try await waitForHomeToClose(noteID)
 
-        // 20. A note whose body never draws offers Retry, and its button and a throw right still close it.
+        // 20. A note whose body never draws offers Retry, its button stays lit, and a throw right still closes it.
         let stoppedNote = try await home("swipe-stopped-note-fixture")
         let stopped = try XCTUnwrap(stoppedNote["title"] as? String)
         XCTAssertTrue(cardHeading(stopped).waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.buttons["retry-card"].waitForPresence(timeout: 20), "A looping body must offer Retry: \(app.debugDescription)")
         waitUntilEnabled(gotIt)
         picture("swipe-note-stopped")
+        let beforeThrow = try await swipeHomeState()
+        XCTAssertTrue(beforeThrow.openIds.contains("swipe-stopped-note"), "\(beforeThrow.openIds)")
         throwCard(right: true, from: cardHeading(stopped))
         XCTAssertTrue(undo.waitForPresence(timeout: 10), "A throw right on a stopped note must enter the Undo hold")
-        try await waitForHomeOpen(0)
+        try await waitForHomeToClose("swipe-stopped-note")
     }
 
     /// Waits until the computer records the plan's critique, which only a Critique press starts.
@@ -482,16 +485,16 @@ extension PhoneJourney {
         XCTFail("Expected home to minimize \(cardID), got minimizedIds=\(finalState.minimizedIds)")
     }
 
-    /// Waits until the computer holds `count` cards open and none put aside.
-    private func waitForHomeOpen(_ count: Int) async throws {
+    /// Waits until the computer holds the card neither open nor put aside, so a note's throw that only put it aside fails.
+    private func waitForHomeToClose(_ cardID: String) async throws {
         let deadline = Date().addingTimeInterval(10)
         var state = try await swipeHomeState()
         while Date() < deadline {
-            if state.openIds.count == count, state.minimizedIds.isEmpty { return }
+            if !state.openIds.contains(cardID), !state.minimizedIds.contains(cardID) { return }
             try await Task.sleep(for: .milliseconds(300))
             state = try await swipeHomeState()
         }
-        XCTFail("Expected \(count) open cards on the home, got open \(state.openIds), aside \(state.minimizedIds)")
+        XCTFail("Expected the home to close \(cardID), got open \(state.openIds), aside \(state.minimizedIds)")
     }
 
     /// Drags the shown card past the 40% / 160 pt decide line toward right (`right: true`) or left (`right: false`).
