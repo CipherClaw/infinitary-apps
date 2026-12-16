@@ -986,6 +986,10 @@ A `counted` line names no request, so a build that predates it checks the line's
 A history item in the Secrets view may carry `counted`; a view that predates it shows the line as one use, its newest.
 A recovery archive leaves counted lines out, since a build that predates them reads an archive strictly, so a restore, a copy or a move on another computer recovers only the whole uses.
 
+The line that ends a use may carry `filesRemoved`, how many files the run left in its private folder (`docs/secrets.md`, "Files a run saves"); a build that predates it checks the line as written and answers the receipt without the number.
+A history item never carries it, so a recovery archive keeps its shape.
+On a computer that runs work, a task's `secret-receipts.json` may carry the same field; a build that predates it drops that receipt as it reads the file and asks the home for the use instead.
+
 ## A reword and a full approval card
 
 A reword keeps its ask's id and adds `revision` to the `ForgeWriteAsk` in a task's `writeAsks`, and an approval card's ninth ask waits there unpruned until its own card comes up (`docs/forge.md`, "A write that asks"); both ride the existing delivery JSON.

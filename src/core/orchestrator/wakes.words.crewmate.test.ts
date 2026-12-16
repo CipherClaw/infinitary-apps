@@ -113,6 +113,14 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       words: `[fm-op] Secrets request ${completedSecret.request}: completed. The recipient exited with status ${completedSecret.exitCode}. This is a receipt, not permission for another use or an external action.`,
     },
     {
+      // INF-13729, finding 3: files saved beside the script's private copy went without a word.
+      name: "a completed protected recipient that left files in its private folder",
+      wake: {
+        facts: { kind: "secrets-use-ended", receipt: { ...completedSecret, filesRemoved: 3 } },
+      },
+      words: `[fm-op] Secrets request ${completedSecret.request}: completed. The recipient exited with status ${completedSecret.exitCode}. 3 files the run left in its private folder were removed when it ended. To keep files, name an absolute output folder as an argument and have the script write its files there. This is a receipt, not permission for another use or an external action.`,
+    },
+    {
       name: "an unknown protected effect",
       wake: { facts: { kind: "secrets-use-ended", receipt: unknownSecret } },
       words: `[fm-op] Secrets request ${unknownSecret.request}: unknown. This is a receipt, not permission for another use or an external action. Do not repeat this request; reconcile what happened before depending on it.`,
