@@ -976,6 +976,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/workspace/projectLocator.ts": {
     MAX_RESULTS: physical("the rest drop unnamed; a fuller name narrows the search"),
   },
+  "src/core/workspace/savedWorkRefs.ts": {
+    MAX_REFUSED: physical(
+      "a project whose folder git cannot write, such as on a full disk, is tried again at the next launch",
+    ),
+  },
   "src/core/workspace/taskBranches.ts": {
     // The captain's approved branch-naming plan chose 48 for a title's slug.
     SLUG_MAX: {

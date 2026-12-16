@@ -22,11 +22,14 @@ const LONGEST_WAIT_MS = 24 * HOUR_MS;
  *
  * A project is named by its git folder, which all its working copies share.
  * A cleanup asked for while that project's last still runs, or too soon after
- * one that failed, is let go: the project's next fetch asks again.
+ * one that failed, is let go: the project's next fetch asks again. So is one
+ * asked for while the cleanups are held (`hold`), when no other command the
+ * app runs starts git's own either (`runGit` in `git.ts`).
  */
 export class GitCleanups {
   private readonly running = new Set<string>();
   private readonly failed = new Map<string, { inARow: number; nextAt: number }>();
+  private readonly holds = new Set<object>();
 
   constructor(
     private readonly options: {
@@ -37,7 +40,21 @@ export class GitCleanups {
     },
   ) {}
 
+  /** Starts no cleanup in any project until the release it answers is called. */
+  hold(): () => void {
+    const held = {};
+    this.holds.add(held);
+    return () => {
+      this.holds.delete(held);
+    };
+  }
+
+  get held(): boolean {
+    return this.holds.size > 0;
+  }
+
   async ask(gitFolder: string): Promise<void> {
+    if (this.held) return;
     const now = this.options.now ?? Date.now;
     const failed = this.failed.get(gitFolder);
     if (this.running.has(gitFolder) || (failed && now() < failed.nextAt)) return;

@@ -214,6 +214,9 @@ export function checkedOutRefFor(taskId: string): string {
   return `refs/infinitary/checked-out/${taskId}`;
 }
 
+/** Where the copies a task left on computers it moved off are kept, each on its own ref (`awayCopyRefFor`). */
+export const AWAY_COPY_REF_PREFIX = "refs/infinitary/away-copy/";
+
 /**
  * Where the home keeps what a task's copy left on a computer it moved off
  * while that computer was out of reach held that never merged, once that
@@ -222,7 +225,7 @@ export function checkedOutRefFor(taskId: string): string {
  * written over.
  */
 export function awayCopyRefFor(taskId: string, movedAt: number): string {
-  return `refs/infinitary/away-copy/${taskId}/${movedAt}`;
+  return `${AWAY_COPY_REF_PREFIX}${taskId}/${movedAt}`;
 }
 
 /** Every name a task's kept work may be under, Infinitary's first. */

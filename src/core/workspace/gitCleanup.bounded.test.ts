@@ -3,8 +3,10 @@
  * project with no such limit, and waits longer after one fails"): in any
  * order of fetches, cleanups that end well or fail, and time passing, in two
  * projects at once, a fetch starts a cleanup of its project unless that
- * project's last one still runs or failed too short a time ago. A bounded
- * check run on the real `GitCleanups`.
+ * project's last one still runs or failed too short a time ago, or the
+ * cleanups are held (INF-13489: a launch holds them while it names saved work
+ * again, which a cleanup would delete). A bounded check run on the real
+ * `GitCleanups`.
  */
 import { expect, it } from "vitest";
 import { GitCleanups } from "./gitCleanup";
@@ -19,11 +21,18 @@ const LONGEST = 6;
 const EVENTS = PROJECTS.flatMap((project) =>
   (["fetch", "ends", "fails", "almost", "over"] as const).map((kind) => ({ project, kind })),
 );
-type Event = (typeof EVENTS)[number];
+type Event = (typeof EVENTS)[number] | { project: string; kind: "hold" | "release" };
+/** One project's events, and the hold every project's cleanups share. */
+const HELD_EVENTS: Event[] = [
+  ...EVENTS.filter(({ project }) => project === PROJECTS[0]),
+  { project: PROJECTS[0], kind: "hold" },
+  { project: PROJECTS[0], kind: "release" },
+];
 
 class World {
   clock = 0;
   broken: string | undefined;
+  private release: (() => void) | undefined;
   /** What the rule says of each project, kept apart from the code under test. */
   private readonly rule = new Map(
     PROJECTS.map((project) => [project as string, { runs: false, failures: 0, failedAt: 0 }]),
@@ -52,6 +61,7 @@ class World {
 
   can({ project, kind }: Event): boolean {
     if (kind === "fetch") return true;
+    if (kind === "hold" || kind === "release") return (kind === "hold") === !this.release;
     if (kind === "ends" || kind === "fails") return this.of(project).runs;
     return this.waitEnds(project) - (kind === "almost" ? 1 : 0) > this.clock;
   }
@@ -59,7 +69,7 @@ class World {
   async apply({ project, kind }: Event): Promise<void> {
     const expected = this.of(project);
     if (kind === "fetch") {
-      const due = !expected.runs && this.clock >= this.waitEnds(project);
+      const due = !this.release && !expected.runs && this.clock >= this.waitEnds(project);
       const ran = this.running.has(project);
       const asked = this.cleanups.ask(project);
       const started = !ran && this.running.has(project);
@@ -69,6 +79,11 @@ class World {
       // A second one started beside the first never ends here: nothing holds its promise.
       else if (!this.broken) await asked;
       expected.runs ||= due;
+      return;
+    }
+    if (kind === "hold" || kind === "release") {
+      this.release?.();
+      this.release = kind === "hold" ? this.cleanups.hold() : undefined;
       return;
     }
     if (kind === "almost" || kind === "over") {
@@ -104,8 +119,8 @@ async function play(events: readonly Event[]): Promise<World> {
 }
 
 /** The first order that breaks the rule, in words; undefined when none of them does. */
-async function firstBroken(): Promise<string | undefined> {
-  for (let failures = 0; failures <= WAIT_HOURS.length + 1; failures++) {
+async function firstBroken(events: readonly Event[], most: number): Promise<string | undefined> {
+  for (let failures = 0; failures <= most; failures++) {
     const before = failedBefore(failures);
     let standing: Event[][] = [[]];
     for (let length = 0; length <= LONGEST; length++) {
@@ -114,7 +129,7 @@ async function firstBroken(): Promise<string | undefined> {
         const world = await play([...before, ...order]);
         if (world.broken)
           return `${world.broken}; after ${failures} failures, then: ${order.map(({ kind, project }) => `${kind} ${project}`).join(", ")}`;
-        for (const event of EVENTS) if (world.can(event)) longer.push([...order, event]);
+        for (const event of events) if (world.can(event)) longer.push([...order, event]);
       }
       standing = longer;
     }
@@ -123,5 +138,9 @@ async function firstBroken(): Promise<string | undefined> {
 }
 
 it("starts a project's cleanup at a fetch unless one runs there or failed too recently", async () => {
-  expect(await firstBroken()).toBeUndefined();
+  expect(await firstBroken(EVENTS, WAIT_HOURS.length + 1)).toBeUndefined();
+});
+
+it("starts none while the cleanups are held, and the next fetch's once they are not", async () => {
+  expect(await firstBroken(HELD_EVENTS, 1)).toBeUndefined();
 });

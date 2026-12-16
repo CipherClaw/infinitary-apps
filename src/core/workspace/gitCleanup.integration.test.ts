@@ -9,9 +9,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { git } from "./git";
+import { APP_GIT_IDENTITY, git, holdCleanups } from "./git";
 
 // This file chains real git and is not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -121,6 +121,26 @@ it("starts none where the repository or the fetch asks for none", async () => {
   await git(later, FETCH);
   await cleaned(later);
   expect(cleanups().map(({ project }) => project)).toEqual([join(later, ".git")]);
+});
+
+// INF-13489: a launch holds the cleanups while it names saved work again, which
+// one would delete, and brings a folder that is behind up to date meanwhile.
+it("starts none from any command while the cleanups are held", async () => {
+  const project = projectDueForCleanup();
+  const commit = [...APP_GIT_IDENTITY, "commit", "--quiet", "--allow-empty", "-m"];
+  const release = holdCleanups();
+  onTestFinished(release);
+  await git(project, FETCH);
+  await git(project, ["merge", "--quiet", "--ff-only", "refs/remotes/origin/main"]);
+  await git(project, ["switch", "--quiet", "--create", "side"]);
+  await git(project, [...commit, "beside"]);
+  await git(project, ["switch", "--quiet", "main"]);
+  await git(project, [...APP_GIT_IDENTITY, "merge", "--quiet", "--no-ff", "-m", "both", "side"]);
+  expect(cleanups()).toEqual([]);
+  release();
+  await git(project, [...commit, "later"]);
+  expect(cleanups()).toHaveLength(1);
+  await cleaned(project);
 });
 
 it("does not start a cleanup that failed over at the next fetch, whichever working copy fetches", async () => {

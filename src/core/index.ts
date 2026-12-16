@@ -30,6 +30,8 @@ import { type Standbys, standbyCopies } from "./standby/wiring";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { homeViewWindows } from "./viewWindows";
+import { holdCleanups } from "./workspace/git";
+import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
 /**
  * The application core, entire (daemon study D1,
@@ -155,11 +157,19 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     (await joinWorkHere({ ...options.joinWork, homeData: host.app.userDataDir })) === "held"
   )
     throw new JoinHeldError();
+  // Until saved work whose ref is gone is named again (`nameSavedWork` below),
+  // the app cleans up no project: git's cleanup deletes a save no ref names,
+  // and a ref made midway through one is left naming nothing. Held from before
+  // the services start, since their first commits and merges would start git's.
+  const letCleanupsRun = paused ? () => {} : holdCleanups();
   const services = await createServices(host, events.emit, {
     ...(options.policy ? { policy: options.policy } : {}),
     ...(options.computerLanguage ? { computerLanguage: options.computerLanguage } : {}),
     ...(paused ? { paused } : {}),
     ...(options.accepted ? { accepted: options.accepted } : {}),
+  }).catch((caught: unknown) => {
+    letCleanupsRun();
+    throw caught;
   });
   let standbys: Standbys | undefined;
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
@@ -287,6 +297,22 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     void repairHandedOver(host.app.userDataDir, (line) => console.warn(`[devices] ${line}`)).catch(
       () => {},
     );
+  // Saved work whose ref is gone from its project's folder is named again,
+  // in the background (docs/task-record.md, "Saved work named again").
+  const savedWork = new AbortController();
+  if (!services.recordReader.available) letCleanupsRun();
+  const nameSavedWork = () =>
+    void nameSavedWorkAgain({
+      page: (after, limit) => services.recordReader.savedWork(after, limit),
+      folderOf: (repoId) =>
+        repoId ? services.repos.get(repoId)?.path : services.paths.defaultWorkspaceDir,
+      signal: savedWork.signal,
+      log: (line) => console.info(line),
+    })
+      .catch((caught) => {
+        if (!savedWork.signal.aborted) console.warn("[workspace] saved work was not read:", caught);
+      })
+      .finally(letCleanupsRun);
   // Build any new or changed optional query indexes after the core starts
   // running so first starts after updates never stall database open (INF-9443, INF-9464).
   const cancelDeferredIndexes = paused
@@ -297,6 +323,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
           ? {
               warmTable: (table, afterRowid, limit) =>
                 services.recordReader.warmTable(table, afterRowid, limit),
+              // Its read names an index these builds make.
+              ready: nameSavedWork,
             }
           : {}),
         log: (line) => console.info(line),
@@ -311,6 +339,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // even when the shell's limit ends the process before it finishes.
       services.runNote.end();
       cancelDeferredIndexes();
+      savedWork.abort();
+      letCleanupsRun();
       // The health log dates the quit and the sign-in on file first, so a
       // sign-in that dies while the app is closed is bracketed (docs/forge.md).
       services.forges.recordApp("quit");

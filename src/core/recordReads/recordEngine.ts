@@ -2,6 +2,7 @@ import { PlacedWorkScores } from "../routing/placedWork";
 import { CostLimitStore } from "../storage/costLimitStore";
 import type { AppDatabase } from "../storage/db";
 import { WARM_TABLE_COLUMNS, type WarmableTable } from "../storage/queryIndexes";
+import { savedWorkPage } from "../storage/savedWork";
 import { registerTaskSearch, selectClosedTasks, selectTasks } from "../storage/taskSelection";
 import { RECORDED_USAGE_NAMES, UsageStore } from "../storage/usageStore";
 import { usageWrapped } from "../storage/usageWrapped";
@@ -94,6 +95,8 @@ export class RecordReadEngine {
         });
       case "costLimitRecent":
         return this.costLimits.recent(request.input.limitUsd, request.input.since);
+      case "savedWork":
+        return savedWorkPage(this.db, request.input.after, request.input.limit);
       case "warmTable":
         return warmTableChunk(
           this.db,
