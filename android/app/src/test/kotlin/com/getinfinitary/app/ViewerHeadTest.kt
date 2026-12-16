@@ -56,7 +56,7 @@ class ViewerHeadTest(language: String) : PhoneScreenFixture() {
         val between = (0 until text.lineCount - 1).map { title.substring(text.getLineStart(it), text.getLineEnd(it)) }
         return buildList {
             if (drawn.boundsInRoot.overlaps(done.boundsInRoot)) add("runs into Done")
-            if (text.isLineEllipsized(text.lineCount - 1)) add("is cut")
+            if (text.hasVisualOverflow) add("is cut")
             // Chinese and Japanese break a line after any letter, so only a word written with spaces around it can be split.
             if (' ' in title) between.filterNot { it.last().isWhitespace() }.forEach { add("breaks inside a word after $it") }
         }

@@ -169,8 +169,9 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
         val width = constraints.maxWidth
         val close = button.measure(Constraints(maxWidth = width))
         val beside = width - close.width - PhoneTheme.space2.roundToPx()
-        val under = words.maxIntrinsicWidth(Constraints.Infinity) > beside
-        val name = words.measure(Constraints(maxWidth = if (under) width else beside))
+        val line = words.maxIntrinsicWidth(Constraints.Infinity)
+        val under = line > beside
+        val name = words.measure(Constraints.fixedWidth(min(line, width)))
         val height = if (under) close.height + name.height else max(close.height, name.height)
         layout(width, height) {
             val middle = Alignment.CenterHorizontally.align(name.width, width, layoutDirection)
