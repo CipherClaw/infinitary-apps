@@ -82,9 +82,9 @@ function seedGrokSubscription(userDataDir: string): void {
 }
 
 /**
- * Keeps the first mate on the stand-in model: the Grok sign-in these
- * journeys seed would otherwise take it, and its turns would go to xAI's
- * real address with the made-up token.
+ * Keeps the first mate on the stand-in model, which answers its turns: the
+ * Grok sign-in these journeys seed would otherwise take it, and the launcher
+ * sends Grok's turns to a closed port.
  */
 async function keepFirstmateOnStandIn(page: Page): Promise<void> {
   await page.evaluate(() =>
