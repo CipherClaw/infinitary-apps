@@ -157,6 +157,10 @@
         "commandCrewBrowse",
         "crewmateStop"
       ]
+    },
+    {
+      "reason": "Tracked shared behavior (INF-14056): a photo waiting to be sent opens full screen in the picture viewer, titled Pictures not sent yet, with Remove from message; Android has it and the iPhone and iPad change is on its way.",
+      "phrases": ["composerPictureOpen", "composerPicturesNotSent", "uiPictureViewerRemove"]
     }
   ]
 }
