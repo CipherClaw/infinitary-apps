@@ -269,7 +269,7 @@ export class MergeReviews {
       ...(exempt.length
         ? [
             // i18n-exempt: served to the crewmate as check_change's answer
-            `${where} says your sign-in is exempt from ${exempt.map((name) => `the rule set ${name}`).join(", ")}: ${where} applies none of ${exempt.length === 1 ? "its" : "their"} rules to it, so this merge skips none of them and ${where} records no bypass. Your card says so, not that it skips them.`,
+            `${where} says your sign-in is exempt from ${exempt.map((name) => `the rule set ${name}`).join(", ")}: ${where} applies none of ${exempt.length === 1 ? "its" : "their"} rules to it, so this merge skips none of them and ${where} records no bypass of ${exempt.length === 1 ? "that rule set" : "those rule sets"}. Your card says so, not that it skips them.`,
           ]
         : []),
       rules.length

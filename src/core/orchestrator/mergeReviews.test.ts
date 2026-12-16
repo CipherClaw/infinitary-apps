@@ -852,7 +852,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
       ),
     );
     expect(lines).toContain(
-      "GitHub says your sign-in is exempt from the rule set main: GitHub applies none of its rules to it, so this merge skips none of them and GitHub records no bypass. Your card says so, not that it skips them.",
+      "GitHub says your sign-in is exempt from the rule set main: GitHub applies none of its rules to it, so this merge skips none of them and GitHub records no bypass of that rule set. Your card says so, not that it skips them.",
     );
     expect(lines).toContain("No branch rule holds it.");
     expect(lines).toContain(
@@ -894,7 +894,7 @@ describe("preparing a merge past the branch rules (FI3-1571 piece 2)", () => {
       /, skipping the branch rules\.$/,
     );
     expect(lines).toContain(
-      "GitHub says your sign-in is exempt from the rule set reviews: GitHub applies none of its rules to it, so this merge skips none of them and GitHub records no bypass. Your card says so, not that it skips them.",
+      "GitHub says your sign-in is exempt from the rule set reviews: GitHub applies none of its rules to it, so this merge skips none of them and GitHub records no bypass of that rule set. Your card says so, not that it skips them.",
     );
     expect(lines).toContain(
       "It may skip these rules, each of which GitHub says your sign-in may skip: required checks (main checks).",
