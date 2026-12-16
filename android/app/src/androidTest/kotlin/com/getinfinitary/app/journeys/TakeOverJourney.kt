@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import com.getinfinitary.kit.PhoneMessages
@@ -75,9 +76,12 @@ class TakeOverJourney : SecretsJourney() {
         val after = home("standby-state", method = "GET")
         assertEquals("$after", 2, after.getInt("homeNumber"))
         assertTrue("$after", after.optString("takeOver").isNotEmpty() && !after.isNull("takeOver"))
-        // The pull up left the sheet's top rows scrolled out of view above Take over. The Take over row leaves only once
-        // the phone has caught up at the home that took over, which shrinks the sheet and scrolls those rows back, so the
-        // sheet's own row saying Live is the phone in reach there and the sheet done changing.
+        // The pull up can leave the sheet's top rows scrolled out of view, and the Take over row leaves only once the phone
+        // has caught up at the home that took over. What this phone can do, the computer's update and Tailscale in this app
+        // still run past a small phone's screen after it leaves, so the sheet keeps its scroll: once Take over is gone the
+        // sheet goes back to its top, and its own row saying Live is the phone in reach there and the sheet done changing.
+        if (!waitForGone(button, REACH_MS)) fail("Take over stayed at the home that took over\n${dump()}")
+        sheetToTop()
         val live = By.res("computer-row").hasDescendant(By.text(PhoneMessages.`phoneReachLive`()))
         requireVisible(live, "the Your computer sheet saying Live at the home that took over", REACH_MS)
         // Back lowers a sheet pulled all the way up to its half height first, and closes it from there. The sheet's
@@ -108,6 +112,28 @@ class TakeOverJourney : SecretsJourney() {
      * starts on the sheet itself, since a drag that starts above it moves nothing, and above the gesture bar's bottom
      * 48 dp, where a drag up opens the system's recent apps instead.
      */
+    /**
+     * Scrolls the sheet back to its top by the scroll action of the list holding the computer's row, as a screen reader
+     * does; a drag down at the list's top would close the sheet instead.
+     */
+    private fun sheetToTop() {
+        fun holds(node: AccessibilityNodeInfo?, id: String): Boolean {
+            node ?: return false
+            if (node.viewIdResourceName == id) return true
+            return (0 until node.childCount).any { holds(node.getChild(it), id) }
+        }
+        fun list(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            node ?: return null
+            for (index in 0 until node.childCount) list(node.getChild(index))?.let { return it }
+            return node.takeIf { it.isScrollable && holds(it, "computer-row") }
+        }
+        repeat(SHEET_SCROLLS) {
+            val node = instrumentation.uiAutomation.windows.firstNotNullOfOrNull { list(it.root) } ?: return
+            if (!node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) return
+            device.waitForIdle()
+        }
+    }
+
     private fun pullSheetUp() {
         val from = listOf("take-over", "computer-row", "add-computer").firstNotNullOfOrNull { device.findObject(By.res(it))?.visibleBounds } ?: return
         val dp = instrumentation.targetContext.resources.displayMetrics.density

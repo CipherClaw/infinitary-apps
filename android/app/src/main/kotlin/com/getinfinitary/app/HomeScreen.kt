@@ -1662,7 +1662,7 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
                 onClose(); home.addAnother()
             }
             // While the home is out of reach, a computer that keeps a copy can take over, right under the list as on the
-            // iPhone, so a small phone shows it without scrolling. It stays through a reopen's Reaching, as the screen
+            // iPhone, ahead of the lines below that only inform. It stays through a reopen's Reaching, as the screen
             // lock's question makes, so a takeover under way keeps its row.
             val standbys = PhoneStandby.of(mac)
             if (lost && standbys.isNotEmpty()) {
