@@ -27,6 +27,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { adb as consoleAdb, startDeviceControl } from "./android-device-control.ts";
 import { ANDROID_SHAPE_SPECS, type AndroidShape, BASE_SHAPE } from "./android-devices.ts";
+import { keepAndroidJourneyPass, readAndroidJourneyPasses } from "./android-journey-passes.ts";
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
@@ -197,13 +198,19 @@ async function main() {
   const scratch = mkdtempSync(join(tmpdir(), "android-journeys-"));
   const times: Record<string, number> = {};
   const failed: string[] = [];
+  const passRecord = process.env.ANDROID_JOURNEY_PASSES;
+  const passed = passRecord ? readAndroidJourneyPasses(passRecord) : new Set<string>();
+  const recordResult = (testClass: string, code: number) => {
+    if (code !== 0) failed.push(testClass);
+    if (passRecord) keepAndroidJourneyPass(passRecord, passed, testClass, code);
+  };
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
     const { child, control } = await startHome(scratch, row?.live === true);
     try {
       if (row?.kit) {
-        if ((await runKitClass(testClass, control)) !== 0) failed.push(testClass);
+        recordResult(testClass, await runKitClass(testClass, control));
         keepResults(testClass, true);
         times[testClass] = Date.now() - started;
         continue;
@@ -230,7 +237,7 @@ async function main() {
       const running = runClass(testClass, link, control, shapeArguments(shape, `http://127.0.0.1:${deviceControl.port}`));
       const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
       await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
-      if ((await running) !== 0) failed.push(testClass);
+      recordResult(testClass, await running);
       keepResults(testClass);
     } finally {
       await stopHome(child);
