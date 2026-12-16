@@ -1023,6 +1023,11 @@
 "cardSinceSeenApproved" = "وافقت على نسخة سابقة · %1$@";
 "cardSinceSeenChose" = "اخترت «%1$@» · %2$@";
 "cardSinceSeenSaw" = "منذ البطاقة التي رأيتها · %1$@";
+"cardSkipStripFailedCheck" = "فحص فاشل";
+"cardSkipStripHeading" = "نقرتك تدمج هذا على %1$@ مرة واحدة";
+"cardSkipStripMaySkip" = "يقول %1$@ إن تسجيل دخولك يمكنه تخطي كل قاعدة.";
+"cardSkipStripNothingBefore" = "لا يُدمج شيء قبل نقرتك، وطلب السحب الذي تغيّر لا يُدمج منه شيء.";
+"cardSkipStripRuleSet" = "مجموعة القواعد %1$@";
 "cardSoundUnplayable" = "تعذّر تشغيل هذا الصوت.";
 "cardSoundWord" = "الصوت";
 "cardSpentStartAgain" = "بعض العمل المتوقف غير مدرج هنا: ابدأه من جديد بعد أن تختار، وسيعمل على ذلك النموذج.";
@@ -2587,6 +2592,7 @@
 "mergeButtonAfterFixing" = "الدمج بعد إصلاح الأخطاء";
 "mergeButtonBatch" = "الدمج في الدفعة التالية";
 "mergeButtonBranch" = "دمج الفرع";
+"mergeButtonFailedChecks" = "الدمج مع الفحوصات الفاشلة";
 "mergeButtonOnceApproved" = "الدمج بعد الموافقة";
 "mergeButtonPullRequest" = "دمج طلب السحب";
 "mergeButtonSendForReview" = "الإرسال للمراجعة";
@@ -2624,7 +2630,9 @@
 "mergedChangeOnHost" = "دُمج %1$@ على مستضيف المشروع";
 "mergedChangeSkippedReview" = "دُمج %1$@ على %2$@. سمح %2$@ لتسجيل دخولك بتخطي المراجعة المطلوبة من %3$@";
 "mergedChangeSkippedReviewUnnamed" = "دُمج %1$@ على %2$@. سمح %2$@ لتسجيل دخولك بتخطي المراجعة التي يتطلبها";
+"mergedChangeSkippingRules" = "دُمج %1$@ على %2$@ مع تخطي قواعد الفروع";
 "mergedChangeWhereItLives" = "دُمج %1$@ حيث يُستضاف المشروع";
+"mergedChangeWithFailedChecks" = "دُمج %1$@ على %2$@ مع فحوصات فاشلة";
 "mergedFiledNoShownStep" = "بطاقة الدمج التي نقرتها ذكرت خطوات لما بعد الدمج، ولم يسجّل الدمج أيًا منها: %1$@. أُبلغ نائب القبطان.";
 "mergedInCommit" = "دُمج في الإيداع %1$@";
 "mergedInPull" = "دُمج في طلب السحب %1$@";

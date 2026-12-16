@@ -1278,6 +1278,15 @@
     <string name="cardSinceSeenApproved">Du hast eine frühere Version genehmigt · %1$s</string>
     <string name="cardSinceSeenChose">Du hast „%1$s“ gewählt · %2$s</string>
     <string name="cardSinceSeenSaw">Seit der Karte, die du gesehen hast · %1$s</string>
+    <plurals name="cardSkipStripExempt">
+        <item quantity="one">%3$s sagt, dass deine Anmeldung vom Regelsatz %2$s ausgenommen ist, daher wendet es keine seiner Regeln auf dieses Zusammenführen an.</item>
+        <item quantity="other">%3$s sagt, dass deine Anmeldung von den Regelsätzen %2$s ausgenommen ist, daher wendet es keine ihrer Regeln auf dieses Zusammenführen an.</item>
+    </plurals>
+    <string name="cardSkipStripFailedCheck">fehlgeschlagene Überprüfung</string>
+    <string name="cardSkipStripHeading">Dein Klick führt dies einmal auf %1$s zusammen</string>
+    <string name="cardSkipStripMaySkip">%1$s sagt, dass deine Anmeldung jede Regel überspringen darf.</string>
+    <string name="cardSkipStripNothingBefore">Vor deinem Klick wird nichts zusammengeführt, und ein geänderter Pull Request führt nichts zusammen.</string>
+    <string name="cardSkipStripRuleSet">Regelsatz %1$s</string>
     <string name="cardSoundUnplayable">Dieser Ton konnte nicht abgespielt werden.</string>
     <string name="cardSoundWord">Ton</string>
     <string name="cardSpentStartAgain">Manche angehaltene Arbeit ist hier nicht aufgeführt: Starte sie nach deiner Wahl erneut, dann läuft sie mit diesem Modell.</string>
@@ -3010,6 +3019,7 @@
     <string name="mergeButtonAfterFixing">Nach dem Beheben der Fehler zusammenführen</string>
     <string name="mergeButtonBatch">Im nächsten Bündel zusammenführen</string>
     <string name="mergeButtonBranch">Branch zusammenführen</string>
+    <string name="mergeButtonFailedChecks">Mit fehlgeschlagenen Überprüfungen zusammenführen</string>
     <string name="mergeButtonOnceApproved">Zusammenführen, sobald genehmigt</string>
     <string name="mergeButtonPullRequest">Pull Request zusammenführen</string>
     <string name="mergeButtonSendForReview">Zum Review senden</string>
@@ -3047,7 +3057,9 @@
     <string name="mergedChangeOnHost">%1$s beim Host des Projekts zusammengeführt</string>
     <string name="mergedChangeSkippedReview">%1$s auf %2$s zusammengeführt. %2$s ließ deine Anmeldung das Review überspringen, um das %3$s gebeten wurde</string>
     <string name="mergedChangeSkippedReviewUnnamed">%1$s auf %2$s zusammengeführt. %2$s ließ deine Anmeldung das verlangte Review überspringen</string>
+    <string name="mergedChangeSkippingRules">%1$s auf %2$s zusammengeführt, Branch-Regeln übersprungen</string>
     <string name="mergedChangeWhereItLives">%1$s dort zusammengeführt, wo das Projekt liegt</string>
+    <string name="mergedChangeWithFailedChecks">%1$s auf %2$s mit fehlgeschlagenen Überprüfungen zusammengeführt</string>
     <string name="mergedFiledNoShownStep">Die Karte zum Zusammenführen, die du angeklickt hast, nannte Schritte für nach dem Zusammenführen, und das Zusammenführen hat keinen davon angelegt: %1$s. Dein erster Offizier wurde informiert.</string>
     <string name="mergedInCommit">Im Commit %1$s zusammengeführt</string>
     <string name="mergedInPull">Im Pull Request %1$s zusammengeführt</string>

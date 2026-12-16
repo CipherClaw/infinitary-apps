@@ -1023,6 +1023,11 @@
 "cardSinceSeenApproved" = "Bạn đã duyệt một phiên bản trước · %1$@";
 "cardSinceSeenChose" = "Bạn đã chọn “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Kể từ thẻ bạn đã xem · %1$@";
+"cardSkipStripFailedCheck" = "kiểm tra bị thất bại";
+"cardSkipStripHeading" = "Cú nhấp của bạn gộp mục này trên %1$@, một lần";
+"cardSkipStripMaySkip" = "%1$@ cho biết tài khoản đăng nhập của bạn có thể bỏ qua từng quy tắc.";
+"cardSkipStripNothingBefore" = "Không có gì được gộp trước khi bạn nhấp, và một pull request đã thay đổi sẽ không gộp gì cả.";
+"cardSkipStripRuleSet" = "bộ quy tắc %1$@";
 "cardSoundUnplayable" = "Không thể phát âm thanh này.";
 "cardSoundWord" = "Âm thanh";
 "cardSpentStartAgain" = "Một số công việc đã dừng không được liệt kê ở đây: hãy khởi chạy lại sau khi bạn chọn, và công việc sẽ chạy trên mô hình đó.";
@@ -2587,6 +2592,7 @@
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
 "mergeButtonBranch" = "Gộp nhánh";
+"mergeButtonFailedChecks" = "Gộp dù có kiểm tra thất bại";
 "mergeButtonOnceApproved" = "Gộp ngay khi được phê duyệt";
 "mergeButtonPullRequest" = "Gộp pull request";
 "mergeButtonSendForReview" = "Gửi đi rà soát";
@@ -2624,7 +2630,9 @@
 "mergedChangeOnHost" = "Đã gộp %1$@ trên máy chủ dự án";
 "mergedChangeSkippedReview" = "Đã gộp %1$@ trên %2$@. %2$@ cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát đã yêu cầu %3$@";
 "mergedChangeSkippedReviewUnnamed" = "Đã gộp %1$@ trên %2$@. %2$@ cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát bắt buộc";
+"mergedChangeSkippingRules" = "Đã gộp %1$@ trên %2$@, bỏ qua quy tắc nhánh";
 "mergedChangeWhereItLives" = "Đã gộp %1$@ tại nơi lưu trữ dự án";
+"mergedChangeWithFailedChecks" = "Đã gộp %1$@ trên %2$@ dù có kiểm tra thất bại";
 "mergedFiledNoShownStep" = "Thẻ gộp bạn đã bấm có liệt kê các bước sau khi gộp, nhưng lần gộp không tạo bước nào: %1$@. Thuyền phó của bạn đã được báo.";
 "mergedInCommit" = "Đã gộp trong commit %1$@";
 "mergedInPull" = "Đã gộp trong pull request %1$@";

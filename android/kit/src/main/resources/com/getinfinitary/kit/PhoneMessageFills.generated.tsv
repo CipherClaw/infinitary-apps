@@ -1085,6 +1085,12 @@ cardSignInAgainNotNow
 cardSinceSeenApproved	when	
 cardSinceSeenChose	button,when	
 cardSinceSeenSaw	when	
+cardSkipStripExempt	count,names,place	count
+cardSkipStripFailedCheck		
+cardSkipStripHeading	place	
+cardSkipStripMaySkip	place	
+cardSkipStripNothingBefore		
+cardSkipStripRuleSet	name	
 cardSoundUnplayable		
 cardSoundWord		
 cardSpentStartAgain		
@@ -2691,6 +2697,7 @@ menuWhatsNew
 mergeButtonAfterFixing		
 mergeButtonBatch		
 mergeButtonBranch		
+mergeButtonFailedChecks		
 mergeButtonOnceApproved		
 mergeButtonPullRequest		
 mergeButtonSendForReview		
@@ -2728,7 +2735,9 @@ mergedChangeOn	change,place
 mergedChangeOnHost	change	
 mergedChangeSkippedReview	change,place,who	
 mergedChangeSkippedReviewUnnamed	change,place	
+mergedChangeSkippingRules	change,place	
 mergedChangeWhereItLives	change	
+mergedChangeWithFailedChecks	change,place	
 mergedFiledNoShownStep	steps	
 mergedInCommit	commit	
 mergedInPull	change	

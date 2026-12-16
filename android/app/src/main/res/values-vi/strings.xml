@@ -1215,6 +1215,14 @@
     <string name="cardSinceSeenApproved">Bạn đã duyệt một phiên bản trước · %1$s</string>
     <string name="cardSinceSeenChose">Bạn đã chọn “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Kể từ thẻ bạn đã xem · %1$s</string>
+    <plurals name="cardSkipStripExempt">
+        <item quantity="other">%3$s cho biết tài khoản đăng nhập của bạn được miễn khỏi bộ quy tắc %2$s, nên không quy tắc nào của chúng được áp dụng cho lần gộp này.</item>
+    </plurals>
+    <string name="cardSkipStripFailedCheck">kiểm tra bị thất bại</string>
+    <string name="cardSkipStripHeading">Cú nhấp của bạn gộp mục này trên %1$s, một lần</string>
+    <string name="cardSkipStripMaySkip">%1$s cho biết tài khoản đăng nhập của bạn có thể bỏ qua từng quy tắc.</string>
+    <string name="cardSkipStripNothingBefore">Không có gì được gộp trước khi bạn nhấp, và một pull request đã thay đổi sẽ không gộp gì cả.</string>
+    <string name="cardSkipStripRuleSet">bộ quy tắc %1$s</string>
     <string name="cardSoundUnplayable">Không thể phát âm thanh này.</string>
     <string name="cardSoundWord">Âm thanh</string>
     <string name="cardSpentStartAgain">Một số công việc đã dừng không được liệt kê ở đây: hãy khởi chạy lại sau khi bạn chọn, và công việc sẽ chạy trên mô hình đó.</string>
@@ -2905,6 +2913,7 @@
     <string name="mergeButtonAfterFixing">Gộp sau khi sửa các sự cố</string>
     <string name="mergeButtonBatch">Gộp trong lô tiếp theo</string>
     <string name="mergeButtonBranch">Gộp nhánh</string>
+    <string name="mergeButtonFailedChecks">Gộp dù có kiểm tra thất bại</string>
     <string name="mergeButtonOnceApproved">Gộp ngay khi được phê duyệt</string>
     <string name="mergeButtonPullRequest">Gộp pull request</string>
     <string name="mergeButtonSendForReview">Gửi đi rà soát</string>
@@ -2942,7 +2951,9 @@
     <string name="mergedChangeOnHost">Đã gộp %1$s trên máy chủ dự án</string>
     <string name="mergedChangeSkippedReview">Đã gộp %1$s trên %2$s. %2$s cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát đã yêu cầu %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">Đã gộp %1$s trên %2$s. %2$s cho phép tài khoản đăng nhập của bạn bỏ qua lượt rà soát bắt buộc</string>
+    <string name="mergedChangeSkippingRules">Đã gộp %1$s trên %2$s, bỏ qua quy tắc nhánh</string>
     <string name="mergedChangeWhereItLives">Đã gộp %1$s tại nơi lưu trữ dự án</string>
+    <string name="mergedChangeWithFailedChecks">Đã gộp %1$s trên %2$s dù có kiểm tra thất bại</string>
     <string name="mergedFiledNoShownStep">Thẻ gộp bạn đã bấm có liệt kê các bước sau khi gộp, nhưng lần gộp không tạo bước nào: %1$s. Thuyền phó của bạn đã được báo.</string>
     <string name="mergedInCommit">Đã gộp trong commit %1$s</string>
     <string name="mergedInPull">Đã gộp trong pull request %1$s</string>

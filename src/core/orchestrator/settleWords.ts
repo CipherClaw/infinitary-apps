@@ -388,6 +388,23 @@ export function mergedOnLine(change: string, place: string): { line: string; lin
   return { line: englishOf(lineSaid), lineSaid };
 }
 
+/**
+ * A merge past the branch rules: its Activity line and fact. A review that
+ * named no rule to skip went past its failed checks alone, since the sign-in
+ * is exempt from every rule set holding the branch or none holds it
+ * (docs/forge.md, "A merge past the branch rules").
+ */
+export function mergedPastRulesLine(
+  change: string,
+  place: string,
+  skippedRules: boolean,
+): { line: string; lineSaid: Said } {
+  const lineSaid = skippedRules
+    ? said("mergedChangeSkippingRules", { change, place })
+    : said("mergedChangeWithFailedChecks", { change, place });
+  return { line: englishOf(lineSaid), lineSaid };
+}
+
 /** A merge found already in, by its pull request or its commit: its Activity line and fact. */
 export function mergedInLine(found: { pull: string } | { commit: string }): {
   line: string;

@@ -13,7 +13,7 @@ import { currentChange } from "../storage/changeProjection";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
-import { type MergeGuard, mergedReceipt, type PrOutcome } from "./changeMerge";
+import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
 import { afterMergeWords } from "./deliveryWakes";
 import type { KeptApproval } from "./keptApproval";
 import {
@@ -999,7 +999,7 @@ export class SettleService {
           actor === undefined ? undefined : closeActor(actor),
         );
         this.host.tasks.delivery.activateFirstmateSteps(taskId);
-        this.host.tasks.note(taskId, result.text, { news: true, feed: true, actor: "host" });
+        this.host.tasks.note(taskId, result.text, mergedNote(result));
       },
       () => {},
     );

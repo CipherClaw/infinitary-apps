@@ -1023,6 +1023,11 @@
 "cardSinceSeenApproved" = "You approved an earlier version · %1$@";
 "cardSinceSeenChose" = "You chose “%1$@” · %2$@";
 "cardSinceSeenSaw" = "Since the card you saw · %1$@";
+"cardSkipStripFailedCheck" = "failed check";
+"cardSkipStripHeading" = "Your click merges this on %1$@, once";
+"cardSkipStripMaySkip" = "%1$@ says your sign-in may skip each rule.";
+"cardSkipStripNothingBefore" = "Nothing merges before your click, and a changed pull request merges nothing.";
+"cardSkipStripRuleSet" = "rule set %1$@";
 "cardSoundUnplayable" = "This sound could not be played.";
 "cardSoundWord" = "Sound";
 "cardSpentStartAgain" = "Some stopped work is not listed here: start it again after you choose, and it runs on that model.";
@@ -2587,6 +2592,7 @@
 "mergeButtonAfterFixing" = "Merge after fixing errors";
 "mergeButtonBatch" = "Merge in the next batch";
 "mergeButtonBranch" = "Merge the branch";
+"mergeButtonFailedChecks" = "Merge with failed checks";
 "mergeButtonOnceApproved" = "Merge once approved";
 "mergeButtonPullRequest" = "Merge the pull request";
 "mergeButtonSendForReview" = "Send for review";
@@ -2624,7 +2630,9 @@
 "mergedChangeOnHost" = "Merged %1$@ on the project's host";
 "mergedChangeSkippedReview" = "Merged %1$@ on %2$@. %2$@ let your sign-in skip the review %3$@ was asked for";
 "mergedChangeSkippedReviewUnnamed" = "Merged %1$@ on %2$@. %2$@ let your sign-in skip the review it requires";
+"mergedChangeSkippingRules" = "Merged %1$@ on %2$@, skipping the branch rules";
 "mergedChangeWhereItLives" = "Merged %1$@ where the project lives";
+"mergedChangeWithFailedChecks" = "Merged %1$@ on %2$@ with failed checks";
 "mergedFiledNoShownStep" = "The merge card you clicked listed steps for after the merge, and the merge filed none of them: %1$@. Your first mate was told.";
 "mergedInCommit" = "Merged in commit %1$@";
 "mergedInPull" = "Merged in pull request %1$@";

@@ -1023,6 +1023,11 @@
 "cardSinceSeenApproved" = "Du hast eine frühere Version genehmigt · %1$@";
 "cardSinceSeenChose" = "Du hast „%1$@“ gewählt · %2$@";
 "cardSinceSeenSaw" = "Seit der Karte, die du gesehen hast · %1$@";
+"cardSkipStripFailedCheck" = "fehlgeschlagene Überprüfung";
+"cardSkipStripHeading" = "Dein Klick führt dies einmal auf %1$@ zusammen";
+"cardSkipStripMaySkip" = "%1$@ sagt, dass deine Anmeldung jede Regel überspringen darf.";
+"cardSkipStripNothingBefore" = "Vor deinem Klick wird nichts zusammengeführt, und ein geänderter Pull Request führt nichts zusammen.";
+"cardSkipStripRuleSet" = "Regelsatz %1$@";
 "cardSoundUnplayable" = "Dieser Ton konnte nicht abgespielt werden.";
 "cardSoundWord" = "Ton";
 "cardSpentStartAgain" = "Manche angehaltene Arbeit ist hier nicht aufgeführt: Starte sie nach deiner Wahl erneut, dann läuft sie mit diesem Modell.";
@@ -2587,6 +2592,7 @@
 "mergeButtonAfterFixing" = "Nach dem Beheben der Fehler zusammenführen";
 "mergeButtonBatch" = "Im nächsten Bündel zusammenführen";
 "mergeButtonBranch" = "Branch zusammenführen";
+"mergeButtonFailedChecks" = "Mit fehlgeschlagenen Überprüfungen zusammenführen";
 "mergeButtonOnceApproved" = "Zusammenführen, sobald genehmigt";
 "mergeButtonPullRequest" = "Pull Request zusammenführen";
 "mergeButtonSendForReview" = "Zum Review senden";
@@ -2624,7 +2630,9 @@
 "mergedChangeOnHost" = "%1$@ beim Host des Projekts zusammengeführt";
 "mergedChangeSkippedReview" = "%1$@ auf %2$@ zusammengeführt. %2$@ ließ deine Anmeldung das Review überspringen, um das %3$@ gebeten wurde";
 "mergedChangeSkippedReviewUnnamed" = "%1$@ auf %2$@ zusammengeführt. %2$@ ließ deine Anmeldung das verlangte Review überspringen";
+"mergedChangeSkippingRules" = "%1$@ auf %2$@ zusammengeführt, Branch-Regeln übersprungen";
 "mergedChangeWhereItLives" = "%1$@ dort zusammengeführt, wo das Projekt liegt";
+"mergedChangeWithFailedChecks" = "%1$@ auf %2$@ mit fehlgeschlagenen Überprüfungen zusammengeführt";
 "mergedFiledNoShownStep" = "Die Karte zum Zusammenführen, die du angeklickt hast, nannte Schritte für nach dem Zusammenführen, und das Zusammenführen hat keinen davon angelegt: %1$@. Dein erster Offizier wurde informiert.";
 "mergedInCommit" = "Im Commit %1$@ zusammengeführt";
 "mergedInPull" = "Im Pull Request %1$@ zusammengeführt";

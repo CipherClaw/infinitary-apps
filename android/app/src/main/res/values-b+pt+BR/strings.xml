@@ -1341,6 +1341,16 @@
     <string name="cardSinceSeenApproved">Você aprovou uma versão anterior · %1$s</string>
     <string name="cardSinceSeenChose">Você escolheu “%1$s” · %2$s</string>
     <string name="cardSinceSeenSaw">Desde o cartão que você viu · %1$s</string>
+    <plurals name="cardSkipStripExempt">
+        <item quantity="one">%3$s informa que seu login está isento do conjunto de regras %2$s, então nenhuma das regras dele se aplica a esta mesclagem.</item>
+        <item quantity="many">%3$s informa que seu login está isento dos conjuntos de regras %2$s, então nenhuma das regras deles se aplica a esta mesclagem.</item>
+        <item quantity="other">%3$s informa que seu login está isento dos conjuntos de regras %2$s, então nenhuma das regras deles se aplica a esta mesclagem.</item>
+    </plurals>
+    <string name="cardSkipStripFailedCheck">verificação que falhou</string>
+    <string name="cardSkipStripHeading">Seu clique mescla isto em %1$s, uma única vez</string>
+    <string name="cardSkipStripMaySkip">%1$s informa que seu login pode ignorar cada regra.</string>
+    <string name="cardSkipStripNothingBefore">Nada é mesclado antes do seu clique, e uma solicitação de pull alterada não mescla nada.</string>
+    <string name="cardSkipStripRuleSet">conjunto de regras %1$s</string>
     <string name="cardSoundUnplayable">Não foi possível tocar este som.</string>
     <string name="cardSoundWord">Som</string>
     <string name="cardSpentStartAgain">Parte do trabalho parado não está listada aqui: inicie-a de novo depois de escolher, e ela roda nesse modelo.</string>
@@ -3115,6 +3125,7 @@
     <string name="mergeButtonAfterFixing">Mesclar depois de corrigir os erros</string>
     <string name="mergeButtonBatch">Mesclar no próximo lote</string>
     <string name="mergeButtonBranch">Mesclar o branch</string>
+    <string name="mergeButtonFailedChecks">Mesclar com as verificações que falharam</string>
     <string name="mergeButtonOnceApproved">Mesclar quando for aprovada</string>
     <string name="mergeButtonPullRequest">Mesclar a solicitação de pull</string>
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
@@ -3152,7 +3163,9 @@
     <string name="mergedChangeOnHost">%1$s mesclada no host do projeto</string>
     <string name="mergedChangeSkippedReview">%1$s mesclada no %2$s. O %2$s deixou sua conta conectada pular a revisão pedida a %3$s</string>
     <string name="mergedChangeSkippedReviewUnnamed">%1$s mesclada no %2$s. O %2$s deixou sua conta conectada pular a revisão que exige</string>
+    <string name="mergedChangeSkippingRules">%1$s mesclada no %2$s, ignorando as regras de branch</string>
     <string name="mergedChangeWhereItLives">%1$s mesclada onde o projeto fica</string>
+    <string name="mergedChangeWithFailedChecks">%1$s mesclada no %2$s com verificações que falharam</string>
     <string name="mergedFiledNoShownStep">O cartão de mesclagem em que você clicou listava passos para depois da mesclagem, e a mesclagem não registrou nenhum deles: %1$s. Seu imediato foi avisado.</string>
     <string name="mergedInCommit">Mesclada no commit %1$s</string>
     <string name="mergedInPull">Mesclada na solicitação de pull %1$s</string>

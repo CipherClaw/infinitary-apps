@@ -1257,13 +1257,16 @@ It is stored only at that version, when a rule or a failed check holds the pull 
 GitHub must also say this sign-in may skip every rule set holding a merge to the default branch: `GET .../rules/branches/{branch}`, then each rule set's `current_user_can_bypass` (always, pull requests only or exempt; `GitHubForge.branchRules`).
 A conflict, a draft, GitHub still working it out, or a hold outside the rule sets, such as classic branch protection, is refused.
 The review names each rule that can hold a merge, in plain words with its rule set (`mergeRuleWords`), and each failed check; rules that only guard creating, deleting or force-pushing the branch, or the repository itself (creating, deleting, renaming, transferring, visibility), are not named and need no permission to skip.
-The host draws them at the end of the card (`.inf-call`, `src/core/orchestrator/requestStrips.ts`) and names the button "Merge, skipping the rules".
+A rule set whose skip right is exempt is named apart, as one the sign-in is exempt from, and none of its rules is named as skipped (`MergeSkips.exempt`): GitHub applies none of them to that sign-in, so the merge skips none of them.
+When every rule set holding the branch is exempt, a pull request GitHub still holds (`blocked` or `behind`) is held by something outside them and is refused like any hold outside the rule sets, and what the review merges past is its failed checks alone.
+The host draws them at the end of the card (`.inf-call`, `src/core/orchestrator/requestStrips.ts`) and names the button "Merge, skipping the rules", or "Merge with failed checks" when the review skips no rule.
 Before the card goes up and again on the click, the host reads it fresh: a moved version, a closed pull request, or a rule or failed check the review did not name sends nothing.
 Only the captain's click sends it; who merges, `settle_task` and a kept merge approval never do, and an ordinary review never sets `bypass_rules`.
 The review is marked sent first, then GitHub's asynchronous merge goes once (`PUT .../merge-async` with `sha`, `squash`, `direct_merge` and `bypass_rules: true`, at API version 2026-03-10), and its result is read by its id as every asynchronous merge's is ("The host's merge queue").
 A result the app could not read, or a transport failure, is unknown, and the pull request is read once to see whether it merged.
 Nothing is ever sent again for that review: a second click, a restart or a revised card naming it answers from the record.
 Its merge card's `after` says whether the task continues or closes.
+Either way the merge's line says it merged skipping the branch rules, or with failed checks when the review skipped no rule, saved as a fact worded in the reader's language (`mergedPastRulesLine`).
 Every crewmate, whatever its task's delivery, is told never to merge a pull request or push to a default branch from its shell, even when its goal names that merge: the captain's ask for an admin merge is this card, and a task that cannot prepare it, such as an operation, whose `check_change` refuses `skipRules`, reports it for the first mate to route (`buildCrewmateSystemPrompt`).
 The first mate is told an operation has no merge card, so it is never a merge nor a merge card to prepare: it steers the crewmate whose task owns the pull request to that card, or starts one of another kind (`spawn_crewmate`'s `constraints`).
 Both are served, not enforced: a crewmate's shell can still reach the project's host through the person's own GitHub CLI sign-in, with none of the app's tools between (INF-4362).
@@ -1279,10 +1282,11 @@ Under the always and pull-requests-only rights GitHub holds the pull request (`m
 The exempt right reads differently, because GitHub does not apply the rule set to an exempt sign-in.
 With the required check failed, its pull request reads `unstable`, not `blocked`, which the app reads as clean, and GitHub logs the merge as passing the rules, not as a bypass.
 So the skip review is stored there only because a check failed: with every check passed it would be refused ("nothing holds pull request ..."), leaving the ordinary review, and an ordinary merge under the exempt right was not tried.
-Its card still says it skips the branch rules and names both rules, though GitHub records no skip.
+Its review and card say the sign-in is exempt from the rule set and name the failed check as what the merge goes past, as GitHub records it.
 Not established: GitHub Enterprise Server.
 Evidence: `tests/e2e/request-merge.spec.ts` ("a merge that skips the branch rules ...") has a scripted crewmate prepare an adopted release pull request held by a review rule and a failed check, reads the rules and the check off the card, finds nothing sent before the captain's key and one asynchronous merge with `bypass_rules` after it, and refuses the same review on a revised card.
-`mergeReviews.test.ts` holds each refusal word for word, the review marked sent before the request, and every outcome of the one send: merged, refused, unknown, a lost answer read back as merged, and a second click that sends nothing.
+`mergeReviews.test.ts` holds each refusal word for word, the review marked sent before the request, and every outcome of the one send: merged, refused, unknown, a lost answer read back as merged, and a second click that sends nothing; it also holds the line of a merge that skipped no rule, and `settleFeed.test.ts` holds that line in Activity when the task continues.
+It also holds the exempt reading: the review's words and its stored skips under an exempt rule set alone and beside one the sign-in may skip, the refusals under exempt rule sets alone, and a click that sends nothing once a rule set read as exempt could be skipped; `requestStrips.test.ts` holds the card's words and `crewmateCards.test.ts` its button.
 
 ### The host's merge queue
 
