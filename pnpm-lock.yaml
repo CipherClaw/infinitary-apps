@@ -33,7 +33,7 @@ patchedDependencies:
   '@vitest/spy@4.1.12': 984b94963d76820fc2d6bf6bcfb05cab976a59aa47bc1b44a90867c8b7cb0688
   electron-updater@6.8.9: db243dcd24bacaa90e5193bf12c04711afd2e5af0269e86a1d766c4864aaae19
   electron-vite@5.0.0: 60e136d369686e9fbedf28afd014aeee35f6fbf0f78f7d0c277bfb63d93ecb7c
-  playwright-core@1.62.1: 1fd3ff580f7267752af770836855259050ccdb115698873be27d965fbcd45a8f
+  playwright-core@1.62.1: ecb4d51a25f82c23efc7e0d905040d0df6fae451292dd3b1861b7c9220dba02b
   playwright@1.62.1: 0c1d9b9003c4afd7fba09f387af00a854c0e250433b1a8a306b010fb785b780f
   vitest@4.1.12: 10aee613d76e8c8df991e37365c931885a7825f9222f050f2595478f183679d0
 
@@ -7895,11 +7895,11 @@ snapshots:
 
   platform@1.3.6: {}
 
-  playwright-core@1.62.1(patch_hash=1fd3ff580f7267752af770836855259050ccdb115698873be27d965fbcd45a8f): {}
+  playwright-core@1.62.1(patch_hash=ecb4d51a25f82c23efc7e0d905040d0df6fae451292dd3b1861b7c9220dba02b): {}
 
   playwright@1.62.1(patch_hash=0c1d9b9003c4afd7fba09f387af00a854c0e250433b1a8a306b010fb785b780f):
     dependencies:
-      playwright-core: 1.62.1(patch_hash=1fd3ff580f7267752af770836855259050ccdb115698873be27d965fbcd45a8f)
+      playwright-core: 1.62.1(patch_hash=ecb4d51a25f82c23efc7e0d905040d0df6fae451292dd3b1861b7c9220dba02b)
     optionalDependencies:
       fsevents: 2.3.2
 

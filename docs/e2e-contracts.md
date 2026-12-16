@@ -244,6 +244,14 @@ So `patches/playwright-core@1.62.1.patch` wraps every call into Electron's main 
 `tests/e2e/main-process-answers.spec.ts` ends each main-process turn with a full collection and expects every one of forty reads answered.
 The upgrade to an Electron whose V8 is 15.2 or later removes that hunk.
 
+The inspector also runs a probe inside the async context of the JavaScript it interrupted.
+A probe that arrives while the first mate's computer answers a paired window's request gets that request's `AsyncLocalStorage` stores, so `askingWindow()` names that window, and a read of the Secrets view returns that window's question and status line (INF-14054).
+`onTurn` alone does not prevent this, since the turn it schedules gets the same context.
+So the same wrapper runs each call in the context a test entry installed under `Symbol.for("infinitary.probeContext")`, where one did.
+`launchSecrets`'s entry installs an `AsyncLocalStorage.snapshot()` taken before the app answers any request, so each of its probes reads as that computer's own window.
+`tests/e2e/main-process-answers.spec.ts` keeps the main process inside a store of its own and expects none of forty reads in a `launchSecrets` app to see it.
+A journey launched with the app's own entry has no such context, and its probes run in whatever they interrupt.
+
 ## Words come from their owner
 
 Words a person reads are the product's to change, and a spec that re-types them breaks the day they move: the lowercase start sentence, the on-hold wording, a stand-in contract version and a close warning the app no longer showed each failed an alpha's Mac check after a change whose own pull request ran green.
