@@ -144,3 +144,14 @@ it("says why a call never came on, and nothing after the captain's own hang-up",
   endCall();
   expect(useCallStore.getState().problem).toBeNull();
 });
+
+// The look's rule that Call with no model picked opens Settings: the journey once saw nothing open,
+// because the call's end can arrive before the answer to its start.
+it("says no model is picked when the call's end arrives before the answer to its start", async () => {
+  const refused = startCall();
+  await settled();
+  stage.computer.take();
+  stage.computer.end("call-1", "no-model");
+  expect(await refused).toBe("no-model");
+  expect(useCallStore.getState()).toMatchObject({ state: "idle", problem: null });
+});

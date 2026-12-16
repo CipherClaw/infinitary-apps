@@ -61,7 +61,8 @@ export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): bool
  */
 type Attempt = {
   id: string | null;
-  over: boolean;
+  /** Why it ended, once it has; `hung-up` only when the captain ended it here. */
+  over: CallEnd | null;
   captions: Captions;
   capture: CallCapture | null;
   playback: CallPlayback;
@@ -128,7 +129,7 @@ function problemOf(reason: CallEnd, wasLive: boolean): CallProblem | null {
 /** Ends the call in this window, whoever ended it: the microphone and the voice stop here and now. */
 function finish(call: Attempt, reason: CallEnd): void {
   if (call.over) return;
-  call.over = true;
+  call.over = reason;
   call.capture?.stop();
   call.playback.stop();
   call.unfollow();
@@ -167,7 +168,7 @@ export async function startCall(): Promise<CallEnd | null> {
   if (current) return null;
   const call: Attempt = {
     id: null,
-    over: false,
+    over: null,
     captions: NO_CAPTIONS,
     capture: null,
     playback: new CallPlayback(),
@@ -194,7 +195,8 @@ export async function startCall(): Promise<CallEnd | null> {
   if (!placed) return null;
   const { started, cardId } = placed;
   if (!started.started) {
-    const hungUp = call.over;
+    // The call's own end may arrive before this answer, and is no hang-up.
+    const hungUp = call.over === "hung-up";
     call.unhear();
     finish(call, started.reason);
     return hungUp ? null : started.reason;
