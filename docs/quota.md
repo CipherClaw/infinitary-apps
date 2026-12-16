@@ -423,6 +423,7 @@ Alone the fact routes nothing, picks no account and pauses nothing; the account'
 The first mate’s quota line shows a reset time only for a measured account at zero or less and only when the reset is known and still ahead.
 When multiple windows jointly bound a spent allowance, its limiting reset is the latest finite future reset among the spent bounds, not the first window to reset.
 A window for another model or for extra usage does not count toward an account-wide reset.
+The spent-allowance card and the first mate's pause sentence name that same reset for a spent account, when it serves again (`Flagship.resetText`); an account with allowance left names the reset of the plan window with the least left.
 A reset is an absolute date and time in the captain’s local zone, with a short zone name, so the timestamp does not tick or change its wording at midnight.
 
 ## Keep going on credits
