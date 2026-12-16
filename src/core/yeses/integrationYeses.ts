@@ -10,10 +10,10 @@ import type {
   IntegrationPlaceGrant,
   IntegrationScope,
 } from "@shared/writeAsk";
-import type { IntegrationAskStore } from "./askStore";
-import type { IntegrationActionSpec } from "./binding";
-import { WHOLE_ACTION } from "./scopes";
-import type { IntegrationSettingsStore } from "./store";
+import type { IntegrationAskStore } from "../integrations/askStore";
+import type { IntegrationActionSpec } from "../integrations/binding";
+import { WHOLE_ACTION } from "../integrations/scopes";
+import type { IntegrationSettingsStore } from "../integrations/store";
 
 /**
  * The yeses smaller than an action's rule (docs/integrations.md, "The

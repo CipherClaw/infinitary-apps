@@ -4,9 +4,9 @@ import type { IntegrationAllowance, IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { IntegrationYeses } from "../yeses/integrationYeses";
 import { githubIntegration, IntegrationSettingsStore, IntegrationsService } from ".";
 import type { IntegrationActionSpec } from "./binding";
-import { IntegrationYeses } from "./yeses";
 
 /**
  * Always allow here (INF-7339 piece 2, the captain's pick "The same place

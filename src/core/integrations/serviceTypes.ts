@@ -1,6 +1,7 @@
 import type { AuditBody } from "@shared/auditEvents";
 import type { IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import type { OpenTaskAllowances } from "../yeses/integrationYeses";
 import type { AheadAnswer } from "./askAhead";
 import type { IntegrationAskStore } from "./askStore";
 import type {
@@ -13,7 +14,6 @@ import type {
 } from "./binding";
 import type { InsideJobModels } from "./insideJob";
 import type { IntegrationSettingsStore } from "./store";
-import type { OpenTaskAllowances } from "./yeses";
 
 /**
  * The shapes `IntegrationsService` (`service.ts`) is built with and answers
