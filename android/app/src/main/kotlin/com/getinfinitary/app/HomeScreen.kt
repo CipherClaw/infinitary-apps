@@ -1294,7 +1294,8 @@ internal fun CardPage(
                 // The key wraps the Box holding the body and the note editor, so a body drawn again replaces the whole Box in the
                 // column. A Box that stayed while its keyed body left it crashed Compose's next placement ("LayoutNode should be
                 // attached to an owner") as a card drew its body again.
-                else if (CardBody.supported) key(bodyKey) { Box(placesBody.fillMaxWidth().heightIn(min = bodyPlace)) { AndroidView(
+                else if (CardBody.supported) key(bodyKey) { Box(placesBody.fillMaxWidth().heightIn(min = bodyPlace)
+                    .then(if (height > 0) Modifier.testTag("card-body-laid-out") else Modifier)) { AndroidView(
                     modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4)
                         .onSizeChanged { bodyWidth = it.width / density }.testTag("card-body")
                         .onGloballyPositioned { placed -> placedIn(placed)?.let { bodyAt = it.top } }

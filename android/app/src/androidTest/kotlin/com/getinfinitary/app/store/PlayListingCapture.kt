@@ -6,10 +6,12 @@ import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -57,9 +59,13 @@ class PlayListingCapture {
                 photo("07-computer", "home-name", Words.`phoneAppYourComputer`())
                 key(KeyEvent.KEYCODE_ESCAPE, 0)
                 shown("settings-button").performClick()
-                photo("08-settings", "settings-computer", Words.`phoneCommonSettings`())
+                shown("settings-appearance").performClick()
+                photo("08-settings", "settings-language", Words.`phoneSettingsAppearance`())
             }
             "tablet" -> {
+                if (compose.onAllNodesWithTag("phone-sidebar").fetchSemanticsNodes().isNotEmpty()) {
+                    shown("toggle-phone-panels").performClick()
+                }
                 photo("01-choice", "card-sample-photo", Words.`phoneSampleCardPhotoTitle`())
                 showTasksWithCard()
                 photo("02-tasks", "task-sample-3", Words.`phoneTabTasks`())
@@ -117,8 +123,10 @@ class PlayListingCapture {
             else -> null
         }
         if (body != null) {
-            // A short translated body can be smaller than the WebView's initial placeholder.
             assertTrue("The sample card body is visible: $name", device.wait(Until.hasObject(By.text(body)), 15_000))
+            // Accessibility can see the text before Compose applies the height reported by the WebView.
+            val layout = compose.onNode(hasTestTag("card-body-laid-out") and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+            compose.waitUntil(15_000) { layout.isDisplayed() }
         }
         instrumentation.uiAutomation.waitForIdle(250, 5_000)
         front()
