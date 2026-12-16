@@ -25,9 +25,11 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -73,6 +75,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -332,26 +335,33 @@ fun MessageBox(
                 PhotoChips(photos, "photo-chip") { photos.remove(it) }
                 Spacer(Modifier.size(PhoneTheme.space2))
             }
-            Row(verticalAlignment = if (onTop) Alignment.Top else Alignment.CenterVertically) {
+            // At the top, four lines tall, the first line centers on Photos and Send, which stand beside it: each control's
+            // middle and the first line's middle share one line, at any font size.
+            val firstLine = with(LocalDensity.current) { PhoneFonts.body.lineHeight.roundToPx() }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val middle = if (onTop) Modifier.alignBy { it.measuredHeight / 2 } else Modifier
                 if (canChange) {
                     IconButton(
                         onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                         enabled = !loading && PhonePictureBudget.hasRoom(photos.map { it.data.size }, sets),
-                        modifier = Modifier.size(44.dp).testTag("photos-button")
+                        modifier = middle.size(44.dp).testTag("photos-button")
                             .semantics { contentDescription = PhoneMessages.`phoneComposerPhotos`() },
                     ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(20.dp)) }
                 }
-                // At the top the first line centers on Photos and Send, which stand beside it.
-                Box(Modifier.weight(1f).padding(horizontal = PhoneTheme.space2).padding(top = if (onTop) 6.dp else 0.dp), contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart) {
+                Box(
+                    Modifier.weight(1f).then(if (onTop) Modifier.alignBy { firstLine / 2 } else Modifier).padding(horizontal = PhoneTheme.space2),
+                    contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart,
+                ) {
                     if (text.isEmpty()) Text(PhoneMessages.`phoneComposerPlaceholder`(), style = PhoneFonts.body, color = palette.muted, maxLines = 1,
                         overflow = TextOverflow.Ellipsis)
                     BasicTextField(
                         state = field,
                         textStyle = PhoneFonts.body.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
                         lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = if (onTop) 4 else 1, maxHeightInLines = if (short) 2 else 6),
+                        decorator = LinesCentered,
                         // A computer that lets the phone only read takes words alone, so there a copied picture offers no Paste.
                         modifier = (if (canChange) Modifier.contentReceiver { takePictures(it, ::addPhotos) } else Modifier)
-                            .fillMaxWidth().heightIn(min = 32.dp).focusRequester(input).testTag("message-input").tabLeavesField().stylusField(LocalStylus.current)
+                            .fillMaxWidth().focusRequester(input).testTag("message-input").tabLeavesField().stylusField(LocalStylus.current)
                             .onFocusChanged { focused = it.isFocused }
                             .onPreviewKeyEvent { event ->
                                 if (event.type == KeyEventType.KeyDown && PhoneKeyCommand.Send.matches(event)) {
@@ -362,10 +372,10 @@ fun MessageBox(
                 }
                 // Send's circle is drawn 48 dp wide, Material's minimum touch size, 4 dp past each side of its 40 dp box, so 12 dp
                 // of room beside this circle leaves 8 dp between the two circles.
-                if (hides) HideKeyboardButton(circle = 40.dp, width = 40.dp + PhoneTheme.space3 * 2, height = 40.dp)
+                if (hides) Box(middle) { HideKeyboardButton(circle = 40.dp, width = 40.dp + PhoneTheme.space3 * 2, height = 40.dp) }
                 IconButton(
                     onClick = ::send, enabled = canSend,
-                    modifier = Modifier.size(40.dp).background(if (canSend) palette.accent else palette.raised, CircleShape)
+                    modifier = middle.size(40.dp).background(if (canSend) palette.accent else palette.raised, CircleShape)
                         .testTag("send-button").semantics { contentDescription = PhoneMessages.`phoneCommonSend`() },
                 ) { Icon(PhoneIcons.send, contentDescription = null, tint = if (canSend) palette.onAccent else palette.muted, modifier = Modifier.size(18.dp)) }
             }
@@ -380,6 +390,16 @@ fun MessageBox(
         // The computer's own update, while the versions differ or it moves on (docs/android.md, "Updating the computer").
         if (!session.isSample && !short) HomeUpdateControls(session)
     }
+}
+
+/**
+ * The message box field's lines, at least 32 dp tall and centered in that height. Compose sets a field's lines at the top
+ * of its height, while the box centers the hint beside them, so centering them here keeps the cursor and a one-line
+ * message level with the hint. The lines keep the field's whole width, so a line written right to left still starts at
+ * the field's right edge.
+ */
+private val LinesCentered = TextFieldDecorator { lines ->
+    Box(Modifier.fillMaxWidth().heightIn(min = 32.dp).wrapContentHeight(), propagateMinConstraints = true) { lines() }
 }
 
 /**
