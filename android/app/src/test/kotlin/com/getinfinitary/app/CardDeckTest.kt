@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import com.getinfinitary.kit.PhoneCardRequest
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSwipeDecideMotion
@@ -59,6 +60,7 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
+        repeat(3) { compose.onNodeWithTag("settings-sheet").performTouchInput { swipeUp() } }
         picture("settings-appearance-end-$look")
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("phone-swipe-to-decide"))
         compose.onNodeWithTag("phone-swipe-to-decide").assertIsOff()
