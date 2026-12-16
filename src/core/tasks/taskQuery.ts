@@ -110,6 +110,13 @@ export type TaskQueryReach = {
   cardWords?: (taskId: string) => string | undefined;
   /** Where a task's time went, as its record's Timeline tab reads it (`taskTimeFrom`). */
   time?: (record: TaskRecord) => TaskTime;
+  /**
+   * Runs each synchronous part of the read on the main thread as a step of
+   * the freeze recorder: the start, and a list's rows built once the
+   * record's thread answers its page (docs/freeze-recorder.md, "Work outside
+   * the pass").
+   */
+  step?: <T>(run: () => T) => T;
 };
 
 /** Closing metadata keeps distinct bodies; a body equal to the newest card is not repeated. */
@@ -390,7 +397,9 @@ export async function queryTasksAsync(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
   const [tasks, input, , , , reach] = args;
-  const result = await selectAndQuery(...args);
+  const result = await (reach?.step
+    ? reach.step(() => selectAndQuery(...args))
+    : selectAndQuery(...args));
   // Only a key read shows first_tag: a list row is compact, so a list's git reads would be thrown away.
   const row = input.key ? result.rows[0] : undefined;
   if (!row || !reach?.projectFolder || !reach.tags) return result;
@@ -444,7 +453,8 @@ async function selectAndQuery(
     limit: Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT)),
     skip: Math.max(0, Math.floor(input.skip ?? 0)),
   });
-  return queryTasks(tasks, input, args[2], args[3], args[4], reach, selection);
+  const build = () => queryTasks(tasks, input, args[2], args[3], args[4], reach, selection);
+  return reach.step ? reach.step(build) : build();
 }
 
 export function queryTasks(
