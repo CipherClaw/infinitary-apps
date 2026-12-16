@@ -273,6 +273,26 @@ describe("saved work named again", () => {
     );
   });
 
+  // Git 2.43, which Ubuntu 24.04 has, replaces such a link where a newer git refuses.
+  it("asks git for no ref at a name that holds a link to a missing branch", async () => {
+    const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+    cpSync(template, repo, { recursive: true });
+    const link = join(repo, ".git", refOf("a"));
+    mkdirSync(dirname(link), { recursive: true });
+    writeFileSync(link, "ref: refs/heads/not-there\n");
+    let asked = false;
+    meanwhile.set(repo, () => {
+      asked = true;
+    });
+    const made = await makeMissingRefs(repo, new Map([[refOf("a"), shaOf("a", "whole")]]));
+    expect({ ...made, asked, link: readFileSync(link, "utf8") }).toEqual({
+      made: 0,
+      left: 1,
+      asked: false,
+      link: "ref: refs/heads/not-there\n",
+    });
+  });
+
   it("hands git no name from the record but a saved-work ref's", async () => {
     const repo = join(scratchDir("infinitary-saved-refs-"), "project");
     cpSync(template, repo, { recursive: true });

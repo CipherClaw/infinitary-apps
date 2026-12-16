@@ -417,6 +417,7 @@ At each launch the home makes again every saved ref the record names and the pro
 The record names a save in the note the task's close wrote (`saved.ref` and `saved.sha`) and, for a copy left on a computer out of reach, in `away_copies[].kept`; of several saves on one ref, the newest is the one made again.
 A ref is made only when the folder has no ref of that name and git there holds the commit with every file and all the history under it, since a ref to a partly deleted commit fails git's cleanup and the bundle a move makes.
 Git itself refuses to make a ref whose name is taken, so a ref that is there is never moved, even one another program made while the repair ran.
+A name that holds a link to a missing branch counts as taken too, though git lists no ref there and an older one would replace it.
 A saved ref a person deletes comes back at the next launch while git still holds its commit.
 A save whose commit is gone, a project no longer here and a folder git cannot read are passed over, and each launch looks at them again.
 Git's cleanup deletes a commit no ref has named for two weeks, and a ref made midway through one may be left naming nothing, which fails every later cleanup there.

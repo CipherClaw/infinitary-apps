@@ -1,5 +1,6 @@
 import { existsSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readdir } from "node:fs/promises";
+import { join, relative, sep } from "node:path";
 import type { SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
 import { AWAY_COPY_REF_PREFIX, KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX } from "./workspaceService";
@@ -117,6 +118,7 @@ export async function makeMissingRefs(
   const missing = [...refs].filter(([ref]) => !there.has(ref)).reverse();
   if (!missing.length) return { made: 0, left: 0 };
   await refuseDuringCleanup(repoDir);
+  const files = await savedWorkFiles(repoDir);
   // `--exclude-promisor-objects` also keeps git from asking a partial clone's
   // host for what is not here.
   const held = new Set(
@@ -135,7 +137,7 @@ export async function makeMissingRefs(
     ).split("\n"),
   );
   const whole = await taken(
-    missing.filter(([, sha]) => held.has(sha)),
+    missing.filter(([ref, sha]) => held.has(sha) && !files.has(ref)),
     (some) =>
       git(
         repoDir,
@@ -166,6 +168,31 @@ export async function makeMissingRefs(
     signal,
   );
   return { made: made.length, left: missing.length - made.length };
+}
+
+/**
+ * Every saved-work name that holds a file of its own. Git lists no link to a
+ * branch that is not there, and an older one (2.43) makes a ref over it.
+ */
+async function savedWorkFiles(repoDir: string): Promise<Set<string>> {
+  const gitDir = await git(repoDir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+  const found = await Promise.all(
+    SAVED_WORK.map((prefix) =>
+      readdir(join(gitDir, prefix), { recursive: true, withFileTypes: true }).catch(
+        (caught: NodeJS.ErrnoException) => {
+          if (caught.code === "ENOENT") return [];
+          throw caught;
+        },
+      ),
+    ),
+  );
+  return new Set(
+    found
+      .flat()
+      // Git itself clears an empty folder at a name it makes a ref of.
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) => relative(gitDir, join(entry.parentPath, entry.name)).split(sep).join("/")),
+  );
 }
 
 /** Throws while git cleans up in this repository, whoever started it. */
