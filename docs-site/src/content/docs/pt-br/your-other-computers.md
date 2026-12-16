@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "9784686e5f63c0e8"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -235,6 +235,8 @@ Se você souber outro endereço para esse computador, como uma porta encaminhada
 Se o novo computador responder nesse endereço, seus dispositivos o tentam primeiro após a mudança.
 Num Mac em que o macOS não deixou o Infinitary usar sua rede local, a lista diz isso e nomeia onde permitir: Ajustes do Sistema › Privacidade e Segurança › Rede Local.
 Seus outros computadores, janelas e celulares conectados também o chamam, cada um pelo próprio Tailscale integrado quando ligado, e a lista nomeia os que chegaram; um que não conseguiu aparece como aviso com cada endereço que tentou, e **Mudar agora** continua disponível, já que você talvez alcance seu imediato de outro jeito depois da mudança.
+A lista também oferece **Iniciar o imediato ao fazer login em Mac mini**, com o nome desse computador, e a opção fica ativada a menos que você a desmarque.
+Quando seu imediato chega, Atividade diz se ele inicia lá ao fazer login; você pode mudar isso depois com **Abrir ao fazer login** em Ajustes → **Geral** nesse computador.
 Quando ele roda lá, esse computador pode controlar e executar seu imediato.
 O computador que ele deixou continua aceitando trabalho, e mantém **Pode controlar seu imediato** e **Pode executar seu imediato** ativados, a menos que você tenha desativado um deles para começar a mudança.
 Ele mantém as assinaturas e os outros logins que seu imediato tinha ali, então aceita trabalho sem pedir que você entre de novo.

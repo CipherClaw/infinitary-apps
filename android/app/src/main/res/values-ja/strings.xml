@@ -1964,6 +1964,8 @@
     <string name="devicesMoveTask">開始済みのタスク 1 件を先に %1$s へ移しています。</string>
     <string name="devicesMoveTasks">開始済みのタスクを先に %1$s へ移しています。%3$s 件中 %2$s 件が移動済みです。</string>
     <string name="devicesMoveWaitingInCopy">%1$s に接続できないため、コピーは待機しています。%1$s が戻ると、止まったところから続けます。</string>
+    <string name="devicesMovedAtLogin">一等航海士が %2$s から %1$s へ移りました。%1$s へのサインイン時に起動します</string>
+    <string name="devicesMovedNotAtLogin">一等航海士が %2$s から %1$s へ移りました。%1$s へのサインイン時には起動しません。変更するには、%1$s の 設定 → 一般 で「サインイン時に起動」をオンにしてください</string>
     <string name="devicesNearbyPort">ポート</string>
     <string name="devicesNearbyPortPlaceholder">ポート 22</string>
     <string name="devicesNearbyRemoteLoginOn">そのコンピューターで「リモートログイン」をオンにする必要があります。</string>
@@ -5571,6 +5573,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">このコンピューターには本人確認の手段がないため、シークレットはここに残ります。移した後に %1$s でもう一度追加してください。</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">シークレットはこのコンピューターに残ります。%1$s には保管できるキーチェーンがありません。移した後に %1$s でもう一度追加してください。</string>
     <string name="settingsDevicesMoveSecretsStayOlder">シークレットはこのコンピューターに残ります。%1$s の Infinitary は古く、受け取れません。移す前にそちらで更新するか、移した後に %1$s でもう一度追加してください。</string>
+    <string name="settingsDevicesMoveStartAtLogin">%1$s へのサインイン時に一等航海士を起動する</string>
     <string name="settingsDevicesMoveStartHere">一等航海士をここでもう一度起動</string>
     <string name="settingsDevicesMoveStartHereConfirm">ここで起動</string>
     <string name="settingsDevicesMoveStartHereSure">%1$s が戻ってくると、そちらでも一等航海士が動くかもしれません。デバイスはこのコンピューターに留まり、%1$s を拒否します。</string>

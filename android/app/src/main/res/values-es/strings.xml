@@ -2120,6 +2120,8 @@
     <string name="devicesMoveTask">Moviendo primero una tarea iniciada a %1$s.</string>
     <string name="devicesMoveTasks">Moviendo primero las tareas iniciadas a %1$s: %2$s de %3$s movidas hasta ahora.</string>
     <string name="devicesMoveWaitingInCopy">%1$s está fuera de alcance, así que la copia lo espera. Sigue donde se quedó en cuanto %1$s vuelva.</string>
+    <string name="devicesMovedAtLogin">Tu primer oficial se mudó de %2$s a %1$s y se inicia al iniciar sesión en %1$s</string>
+    <string name="devicesMovedNotAtLogin">Tu primer oficial se mudó de %2$s a %1$s y no se inicia al iniciar sesión en %1$s. Para cambiarlo, activa «Abrir al iniciar sesión» en Configuración → General en %1$s</string>
     <string name="devicesNearbyPort">Puerto</string>
     <string name="devicesNearbyPortPlaceholder">Puerto 22</string>
     <string name="devicesNearbyRemoteLoginOn">Allí debe estar activada la Sesión remota.</string>
@@ -5973,6 +5975,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Tus Secretos se quedan en esta computadora porque no tiene forma de confirmar que eres tú. Vuelve a añadirlos en %1$s después de la mudanza.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Tus Secretos se quedan en esta computadora: %1$s no tiene un llavero donde guardarlos. Vuelve a añadirlos en %1$s después de la mudanza.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Tus Secretos se quedan en esta computadora: %1$s tiene un Infinitary más antiguo que no puede recibirlos. Actualízalo allí antes de la mudanza, o vuelve a añadirlos en %1$s después.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Iniciar el primer oficial al iniciar sesión en %1$s</string>
     <string name="settingsDevicesMoveStartHere">Volver a iniciar mi primer oficial aquí</string>
     <string name="settingsDevicesMoveStartHereConfirm">Iniciarlo aquí</string>
     <string name="settingsDevicesMoveStartHereSure">Si %1$s vuelve, puede que también ejecute tu primer oficial. Tus dispositivos se quedan con esta computadora y rechazan %1$s.</string>

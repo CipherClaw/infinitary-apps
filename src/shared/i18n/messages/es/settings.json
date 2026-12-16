@@ -670,6 +670,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Tus Secretos se quedan en esta computadora porque no tiene forma de confirmar que eres tú. Vuelve a añadirlos en {device} después de la mudanza.",
   "settingsDevicesMoveSecretsStayNoLock": "Tus Secretos se quedan en esta computadora: {device} no tiene un llavero donde guardarlos. Vuelve a añadirlos en {device} después de la mudanza.",
   "settingsDevicesMoveSecretsStayOlder": "Tus Secretos se quedan en esta computadora: {device} tiene un Infinitary más antiguo que no puede recibirlos. Actualízalo allí antes de la mudanza, o vuelve a añadirlos en {device} después.",
+  "settingsDevicesMoveStartAtLogin": "Iniciar el primer oficial al iniciar sesión en {device}",
   "settingsDevicesMoveStartHere": "Volver a iniciar mi primer oficial aquí",
   "settingsDevicesMoveStartHereConfirm": "Iniciarlo aquí",
   "settingsDevicesMoveStartHereSure": "Si {device} vuelve, puede que también ejecute tu primer oficial. Tus dispositivos se quedan con esta computadora y rechazan {device}.",

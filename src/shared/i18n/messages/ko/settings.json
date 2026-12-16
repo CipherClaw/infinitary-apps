@@ -654,6 +654,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "이 컴퓨터에는 본인을 확인할 방법이 없어서 비밀 정보가 여기에 남아요. 옮긴 뒤 {device}에서 다시 추가하세요.",
   "settingsDevicesMoveSecretsStayNoLock": "비밀 정보는 이 컴퓨터에 남아요. {device}에는 보관할 키체인이 없어요. 옮긴 뒤 {device}에서 다시 추가하세요.",
   "settingsDevicesMoveSecretsStayOlder": "비밀 정보는 이 컴퓨터에 남아요. {device}의 Infinitary가 오래된 버전이라 받을 수 없어요. 옮기기 전에 그곳에서 업데이트하거나, 옮긴 뒤 {device}에서 다시 추가하세요.",
+  "settingsDevicesMoveStartAtLogin": "{device}에 로그인할 때 일등항해사 시작",
   "settingsDevicesMoveStartHere": "일등항해사를 여기서 다시 시작",
   "settingsDevicesMoveStartHereConfirm": "여기서 시작",
   "settingsDevicesMoveStartHereSure": "{device}이(가) 돌아오면 그쪽에서도 일등항해사가 실행될 수 있습니다. 기기는 이 컴퓨터에 남고 {device}을(를) 거부합니다.",

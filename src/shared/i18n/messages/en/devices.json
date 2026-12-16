@@ -263,6 +263,8 @@
   "devicesMoveTask": "Moving one started task to {computer} first.",
   "devicesMoveTasks": "Moving started tasks to {computer} first: {done} of {total} moved so far.",
   "devicesMoveWaitingInCopy": "{computer} is out of reach, so the copy waits for it. It carries on where it stopped once {computer} is back.",
+  "devicesMovedAtLogin": "Your first mate moved from {from} to {computer}, and starts when {computer} signs in",
+  "devicesMovedNotAtLogin": "Your first mate moved from {from} to {computer}, and does not start when {computer} signs in. To change that, turn on Start at login in Settings → General on {computer}",
   "devicesNearbyPort": "Port",
   "devicesNearbyPortPlaceholder": "Port 22",
   "devicesNearbyRemoteLoginOn": "Remote Login must be on there.",

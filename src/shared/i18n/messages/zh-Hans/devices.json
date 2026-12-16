@@ -257,6 +257,8 @@
   "devicesMoveTask": "正在先把一个已开始的任务移到 {computer}。",
   "devicesMoveTasks": "正在先把已开始的任务移到 {computer}：目前已移动 {total} 个中的 {done} 个。",
   "devicesMoveWaitingInCopy": "{computer} 无法连接，复制正在等待它。{computer} 恢复后，会从中断的地方继续。",
+  "devicesMovedAtLogin": "你的大副已从 {from} 搬到 {computer}，会在登录 {computer} 时启动",
+  "devicesMovedNotAtLogin": "你的大副已从 {from} 搬到 {computer}，不会在登录 {computer} 时启动。如需更改，请在 {computer} 的 设置 → 通用 中打开“登录时启动”",
   "devicesNearbyPort": "端口",
   "devicesNearbyPortPlaceholder": "端口 22",
   "devicesNearbyRemoteLoginOn": "那台电脑必须打开“远程登录”。",

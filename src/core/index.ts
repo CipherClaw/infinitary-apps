@@ -14,6 +14,7 @@ import {
   joinedToTell,
   joinWorkHere,
 } from "./homeMove/joinHere";
+import { forgetMoved, movedToTell } from "./homeMove/movedToTell";
 import type { HomeHandOver } from "./homeMove/outgoing";
 import { movePending } from "./homeMove/pendingMove";
 import { askSignInsAgainAt, homeMoveStaging, outgoingHomeMove } from "./homeMove/wiring";
@@ -209,6 +210,13 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   if (joined) {
     services.broadcastEvent({ type: "firstmate_note", ...saidLine(said("devicesWorkJoined")) });
     joined.told();
+  }
+  // Said once, on the first start after a move put the first mate here.
+  const moved = paused ? null : movedToTell(host.app.userDataDir);
+  if (moved) {
+    const computer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
+    services.broadcastEvent({ type: "firstmate_note", ...saidLine(moved(computer)) });
+    forgetMoved(host.app.userDataDir);
   }
   // The connection file (docs/custom-api.md, "Connection file").
   const customApiFile = followCustomApiFile(services.settings, services.vault, () => {

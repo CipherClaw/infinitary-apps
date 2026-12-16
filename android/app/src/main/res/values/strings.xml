@@ -2042,6 +2042,8 @@
     <string name="devicesMoveTask">Moving one started task to %1$s first.</string>
     <string name="devicesMoveTasks">Moving started tasks to %1$s first: %2$s of %3$s moved so far.</string>
     <string name="devicesMoveWaitingInCopy">%1$s is out of reach, so the copy waits for it. It carries on where it stopped once %1$s is back.</string>
+    <string name="devicesMovedAtLogin">Your first mate moved from %2$s to %1$s, and starts when %1$s signs in</string>
+    <string name="devicesMovedNotAtLogin">Your first mate moved from %2$s to %1$s, and does not start when %1$s signs in. To change that, turn on Start at login in Settings → General on %1$s</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">Remote Login must be on there.</string>
@@ -5772,6 +5774,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Your Secrets stay on this computer, because it has no way to confirm you. Add them again on %1$s after the move.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Your Secrets stay on this computer: %1$s has no keychain to hold them. Add them again on %1$s after the move.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Your Secrets stay on this computer: %1$s runs an older Infinitary that cannot take them. Update it there before the move, or add them again on %1$s afterwards.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Start the first mate when %1$s signs in</string>
     <string name="settingsDevicesMoveStartHere">Start my first mate here again</string>
     <string name="settingsDevicesMoveStartHereConfirm">Start it here</string>
     <string name="settingsDevicesMoveStartHereSure">If %1$s comes back, it may run your first mate too. Your devices stay with this computer and refuse %1$s.</string>
