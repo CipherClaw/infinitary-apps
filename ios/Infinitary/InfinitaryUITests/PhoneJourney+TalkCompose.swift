@@ -382,7 +382,7 @@ extension PhoneJourney {
         let chips = app.buttons.matching(identifier: "photo-chip")
         openPhoneWaitingPhoto(chips.element(boundBy: 1), app: app)
         XCTAssertTrue(app.staticTexts["2 of 2"].waitForPresence(timeout: 10), "The viewer opens at the photo tapped\n\(app.debugDescription)")
-        try await appearances("waiting-photo-open", showing: app.webViews["card-picture"])
+        picture("waiting-photo-open")
         tapOnPhone(app.buttons["Previous picture"])
         XCTAssertTrue(app.staticTexts["1 of 2"].waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(app.buttons["remove-from-message"])
