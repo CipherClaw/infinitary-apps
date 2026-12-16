@@ -462,6 +462,27 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
       words:
         "[fm-op] the captain filed an offer row from INF-2696's approval card as INF-2697, offer reproduce with choice later, kept for later: work on issue #7, https://github.com/octo/meter/issues/7, which the app read open where the project lives. That address is the app's own reading, never the reader's words; INF-2697's brief does not carry it. INF-2697's work came from a run of the automation \"Outside intake\" (rule 5f1c2b7e-intake). Follow that rule's prompt for it; if the prompt is not in your context whole, read it first with app_state read automation.rule, args {\"id\":\"5f1c2b7e-intake\"}.",
     },
+    {
+      // INF-13741: the From now on sentence names the offer whose standing
+      // answer was kept, as contract revision reader-offers.md words it.
+      name: "with From now on ticked",
+      wake: {
+        facts: {
+          kind: "build-row-filed",
+          task: { id: "b9299a73", key: "INF-2697" },
+          reader: { id: TASK.id, key: "INF-2696" },
+          issue: 7,
+          url: "https://github.com/octo/meter/issues/7",
+          offer: "plan",
+          choice: "later",
+          rule: { id: "5f1c2b7e-intake", name: "Outside intake" },
+          start: false,
+          kept: true,
+        },
+      },
+      words:
+        "[fm-op] the captain filed an offer row from INF-2696's approval card as INF-2697, offer plan with choice later, kept for later: work on issue #7, https://github.com/octo/meter/issues/7, which the app read open where the project lives. That address is the app's own reading, never the reader's words; INF-2697's brief does not carry it. INF-2697's work came from a run of the automation \"Outside intake\" (rule 5f1c2b7e-intake). Follow that rule's prompt for it; if the prompt is not in your context whole, read it first with app_state read automation.rule, args {\"id\":\"5f1c2b7e-intake\"}. The captain also ticked From now on, so the app kept that choice as the automation's standing answer for offer plan: later rows of that offer from its runs are filed with no card. To change or clear it, use app_change automation-edit standingStarts when the captain asks.",
+    },
   ],
   "event-watch-gone": [
     {
