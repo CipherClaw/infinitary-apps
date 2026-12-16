@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.app.Activity
 import android.content.Intent
 import android.graphics.Rect
 import android.net.Uri
@@ -401,6 +402,15 @@ abstract class Journey {
     }
 
     /** How many windows show Settings: two while an activity made again for a new configuration replaces the old one. */
+    /** The app's resumed activity, or null while none is; read on the main thread, which owns the lifecycle monitor. */
+    protected fun resumed(): Activity? {
+        var activity: Activity? = null
+        instrumentation.runOnMainSync {
+            activity = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).firstOrNull()
+        }
+        return activity
+    }
+
     protected fun settingsWindows(): Int = instrumentation.uiAutomation.windows.count { findSettings(it.root) != null }
 
     private fun findSettings(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
