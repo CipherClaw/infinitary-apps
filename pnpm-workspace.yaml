@@ -147,6 +147,9 @@ patchedDependencies:
 # - rimraf: temp 0.9.4 (electron-winstaller, the Squirrel target, which no
 #   build here uses) asks for ^2, which reaches glob 7. rimraf 6 reaches
 #   glob 14 and drops the callback form, which only temp's cleanup calls.
+# - semver: app-builder-lib 26.15.3 and electron-updater 6.8.9 ask for ~7.7.3,
+#   and @earendil-works/pi-coding-agent 1.10.0 pins 7.8.5 exactly; 7.8.6 is
+#   the first 7.x release that fixes its alert.
 overrides:
   app-builder-lib>tar: 8.1.7
   '@electron/rebuild>node-gyp': 13.2.0
@@ -164,3 +167,6 @@ overrides:
   '@typescript-eslint/typescript-estree>minimatch': 11.0.10
   app-builder-lib>minimatch: 11.0.10
   eslint>minimatch: 11.0.10
+  app-builder-lib>semver: 7.8.6
+  electron-updater>semver: 7.8.6
+  '@earendil-works/pi-coding-agent>semver': 7.8.6
