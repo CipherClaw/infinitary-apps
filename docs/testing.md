@@ -1336,6 +1336,7 @@ The `journeys` jobs write no Gradle cache and restore the `checks` job's from `m
 With no cache, each job downloads its plugins and libraries from Google, Maven Central and the Gradle Plugin Portal, any of which can refuse a burst of downloads with 429 Too Many Requests or miss a file for a moment and fail the job.
 A failed run keeps the JVM test reports as `android-test-reports` and each failed journey job's reports as `android-journeys-job-<n>`, for three days.
 So the job's log outlasts them, `scripts/android-journeys.ts` ends a failed job's log with each failed test's words from its JUnit report, its assertion message and the frames naming the journey's line, cutting a test's words past 12,000 characters at a line's end and saying how many lines it left out (`failureLines`).
+A journeys job that fails before its emulator step has no reports to keep, so it skips that step and ends; the step itself has five minutes, since an upload takes seconds (`tests/android-journeys-job.test.ts`).
 `tests/affected-android.test.ts` holds the chooser's reach, its dealing and the batch's reading, and `tests/android-parity.test.ts` holds that every part of the iPhone's check has an Android journey or a row in the parity ledger (`docs/android.md`, "The parity ledger").
 
 ## The installed browser policy check on request

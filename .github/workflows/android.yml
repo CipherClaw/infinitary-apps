@@ -379,8 +379,11 @@ jobs:
         with:
           path: ${{ runner.temp }}/android-journey-passes/passes.json
           key: ${{ format('android-journey-passes-{0}-{1}-{2}-{3}-{4}', github.run_id, steps.source.outputs.commit, matrix.device, matrix.number, github.run_attempt) }}
+      # The emulator step writes the reports, so a job that failed before it has none to keep. An upload takes seconds,
+      # and one that stalls would otherwise run until the job's own limit.
       - name: Keep the failed journeys' reports
-        if: ${{ failure() }}
+        if: ${{ failure() && steps.emulator.outcome == 'failure' }}
+        timeout-minutes: 5
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ${{ format('android-journeys-job-{0}', matrix.number) }}
