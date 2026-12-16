@@ -84,6 +84,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | decision records | записи решений | Kept apart from "журнал", the task record; "redacted" is "скрыто". |
 | decisions / decision model | решения / модель решений | |
 | default (a card question's option a skip sends) | вариант по умолчанию | The option a skipped card question sends; "Стандартно" stays the rigor level. |
+| dropdown (a card question's closed list of options) | выпадающий список | A long list of like names, such as projects, on a card. |
 | Delivery | Доставка | |
 | demo / its recording | демо / запись | |
 | Devices | Устройства | |

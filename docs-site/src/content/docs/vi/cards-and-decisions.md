@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Chọn một câu trả lời cho từng câu, rồi nhấn một nút để g�
 Nhấp vào bên trong thẻ không bao giờ tự gửi đi điều gì.
 Để gửi câu trả lời mà không chọn, nhấn ⌘Enter (Ctrl+Enter trên Linux và Windows) trong một câu hỏi: chúng được gửi như một phản hồi, kèm những gì đã gõ trong ô phản hồi, và thẻ vẫn ở lại.
 
+- Câu hỏi hiện mọi lựa chọn ra ngoài, mỗi lựa chọn nói bạn được gì và đánh đổi gì khi chọn nó.
+  Một danh sách dài các tên giống nhau, như các dự án của bạn, hiện thành danh sách thả xuống.
 - Không có gì được chọn sẵn cho bạn.
   Lựa chọn mà người viết đề xuất mang nhãn **Đề xuất**.
 - Câu hỏi bạn có thể bỏ qua thì gắn nhãn **Mặc định** cho lựa chọn đó.

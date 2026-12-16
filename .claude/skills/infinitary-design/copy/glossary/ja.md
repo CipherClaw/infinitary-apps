@@ -74,6 +74,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | decision model | 判断用モデル | The model that answers decision cards. |
 | Default | 標準 | Rigor level. |
 | default (a card question's option a skip sends) | 既定 | The option a skipped card question sends; 標準 stays the rigor level. |
+| dropdown (a card question's closed list of options) | ドロップダウン | A long list of like names, such as projects, on a card. |
 | Delivery | 届け方 | Record label; 配信 or デプロイ would mislead. |
 | demo | デモ | Plain loanword. |
 | Devices | デバイス | Settings section name. |

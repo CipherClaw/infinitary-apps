@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Elige una respuesta para cada una y luego presiona un botón para enviarlas toda
 Hacer clic dentro de la tarjeta nunca envía nada por sí solo.
 Para enviar tus respuestas sin elegir, presiona ⌘Enter (Ctrl+Enter en Linux y Windows) en una pregunta: van como respuesta, con lo que hayas escrito en el campo de respuesta, y la tarjeta se queda.
 
+- Una pregunta muestra sus opciones a la vista, y cada una dice qué consigues al elegirla y a qué renuncias.
+  Una lista larga de nombres parecidos, como tus proyectos, aparece como una lista desplegable.
 - No se elige nada por ti.
   La opción que recomienda su autor lleva la etiqueta **Recomendada**.
 - Una pregunta que puedes omitir marca esa opción como **Predeterminada**.

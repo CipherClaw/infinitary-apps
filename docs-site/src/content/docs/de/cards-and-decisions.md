@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Wähl für jede eine Antwort und drück dann eine Schaltfläche, um alle zusamme
 Ein Klick in die Karte sendet nie von selbst etwas.
 Um deine Antworten zu senden, ohne zu wählen, drück in einer Frage ⌘Enter (Ctrl+Enter unter Linux und Windows): Sie gehen als Antwort mit allem, was im Antwortfeld steht, und die Karte bleibt.
 
+- Eine Frage zeigt ihre Möglichkeiten offen, und jede sagt, was du mit ihr gewinnst und was du aufgibst.
+  Eine lange Liste gleichartiger Namen, etwa deine Projekte, erscheint als Auswahlliste.
 - Nichts wird für dich vorgewählt.
   Die Möglichkeit, die ihr Verfasser empfiehlt, trägt das Etikett **Empfohlen**.
 - Eine Frage, die du überspringen darfst, kennzeichnet diese Möglichkeit stattdessen mit **Standard**.

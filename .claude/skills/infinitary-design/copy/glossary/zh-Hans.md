@@ -71,6 +71,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | decision (a card kind) | 决定 | |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
+| dropdown (a card question's closed list of options) | 下拉列表 | A long list of like names, such as projects, on a card. |
 | delivery | 交付方式 | |
 | demo / its recording | 演示 / 录制内容 | Used instead of video, clip or GIF. |
 | Devices | 设备 | |

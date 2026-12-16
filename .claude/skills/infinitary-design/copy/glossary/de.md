@@ -76,6 +76,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | decision records | Entscheidungsaufzeichnungen | Kept apart from "Protokoll", the task record; "redacted" is "geschwärzt". |
 | decisions / decision model | Entscheidungen / Entscheidungsmodell | |
 | default (a card question's option a skip sends) | Standardwahl | The option a skipped card question sends; "Standard" stays the rigor level. |
+| dropdown (a card question's closed list of options) | Auswahlliste | A long list of like names, such as projects, on a card. |
 | Delivery | Lieferung | |
 | demo / its recording | Demo / Aufnahme | |
 | Devices | Geräte | |

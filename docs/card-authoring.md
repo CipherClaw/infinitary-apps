@@ -896,10 +896,11 @@ Every option under a question is one the captain would seriously consider (INF-4
 An option that gets a person nothing the recommended one does not already give is left out, and a question left with one option is stated as a fact, not asked.
 The rule's one home is `FLEET_WORK` (`src/core/prompts/fleetWork.ts`), which the first mate and every crewmate read once; no check reads an option's words, since whether an option gets anything is the author's judgment.
 Each section's question takes its own name, so the record reads one answer per section.
-The rule names no form: a section's question is presented however suits that decision.
+Each option shows in the open as a radio button or checkbox, so the captain reads every label, with what it gets and gives up, without opening anything (outside request #493, where short dropdowns hid each choice and its effect); a `<select>` is kept for a long list of like names, such as projects, models or a release's changes.
+The rule's one home is the card contract's questions part (`src/core/prompts/cardContract.ts`), which every crewmate and the first mate's questions guide read; no check refuses a dropdown, since whether a list is long and alike is the author's judgment.
 A decision proposing new tasks lets the captain file or start each: file puts it in the backlog, where it waits for Start, and start begins it now or, with its moment, once what it waits on is done ("starts once INF-12 merges").
 
-The author writes the questions and presents them however they read best - radio buttons, checkboxes, a `<select>`, a `<textarea>`, a text field, a preview's own controls.
+The author writes the questions and presents them with ordinary controls - radio buttons and checkboxes for options shown in the open, a `<select>` for a long list of like names, a `<textarea>`, a text field, a preview's own controls.
 `emit_card` gains no parameter.
 The form carries the two closed facts the host needs, and the bridge reads them in the frame:
 

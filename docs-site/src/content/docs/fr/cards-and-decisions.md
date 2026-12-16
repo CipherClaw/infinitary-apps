@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Choisissez une réponse pour chacune, puis appuyez sur un bouton pour les envoye
 Cliquer dans la carte n’envoie jamais rien à lui seul.
 Pour envoyer vos réponses sans choisir, appuyez sur ⌘Enter (Ctrl+Enter sous Linux et Windows) dans une question : elles partent en réponse, avec ce que contient le champ de réponse, et la carte reste.
 
+- Une question montre ses options en clair, chacune disant ce qu’elle vous apporte et ce qu’elle vous fait abandonner.
+  Une longue liste de noms semblables, comme vos projets, se présente en liste déroulante.
 - Rien n’est choisi à votre place.
   L’option que recommande son auteur porte l’étiquette **Recommandé**.
 - Une question que vous pouvez passer étiquette plutôt cette option **Par défaut**.

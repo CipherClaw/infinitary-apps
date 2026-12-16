@@ -68,6 +68,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | predeterminada | The option a skipped card question sends; feminine, agreeing with "opción". |
+| dropdown (a card question's closed list of options) | lista desplegable | A long list of like names, such as projects, on a card. |
 | demo, recording | demo, grabación | Never "video" or "clip". |
 | Devices | Dispositivos | |
 | Diagnostics (Sharing) | Diagnósticos | The Sharing switch's name, also inside sentences: "cuando Diagnósticos está desactivado". |

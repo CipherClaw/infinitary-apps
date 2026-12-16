@@ -77,6 +77,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | decisions / decision model | القرارات / نموذج القرارات | |
 | Default | افتراضي | |
 | default (a card question's option a skip sends) | افتراضي | The pill on the option a skipped card question sends, and the footer count "· 2 افتراضيان". |
+| dropdown (a card question's closed list of options) | قائمة منسدلة | A long list of like names, such as projects, on a card. |
 | demo / its recording | عرض توضيحي / التسجيل | Never "فيديو". |
 | device | جهاز | Only for the Devices list ("الأجهزة"). |
 | Diagnostics / Contribution (Sharing) | التشخيص / المساهمة | The two Sharing switches. |

@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 在卡片内部点击本身从不会发送任何内容。
 要不做选择就发送答案，在问题里按 ⌘Enter（Linux 和 Windows 上为 Ctrl+Enter）：答案会连同回复栏里写的内容作为回复发出，卡片保持不动。
 
+- 问题会把选项都直接列出来，每个选项写明选它能得到什么、要放弃什么。
+  一长串同类名称，比如你的项目，会以下拉列表显示。
 - 不会替你预先选择任何选项。
   作者推荐的选项带有 **推荐** 标签。
 - 可以跳过的问题会给那个选项标上 **默认**。

@@ -75,6 +75,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | custom API | API tùy chỉnh | |
 | decision record | bản ghi quyết định | What Contribution sends; "đã ẩn thông tin riêng" for redacted. |
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
+| dropdown (a card question's closed list of options) | danh sách thả xuống | A long list of like names, such as projects, on a card. |
 | delivery | bàn giao | The record label "Bàn giao". |
 | demo / recording | bản minh họa / bản ghi | Never "video" or "clip". |
 | Devices | Thiết bị | |

@@ -69,6 +69,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
+| dropdown (a card question's closed list of options) | lista suspensa | A long list of like names, such as projects, on a card. |
 | delivery | entrega | |
 | demo / recording | demonstração / gravação | Never "vídeo" or "clipe". |
 | Devices | Dispositivos | |
