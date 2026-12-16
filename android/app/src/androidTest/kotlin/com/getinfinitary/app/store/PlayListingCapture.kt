@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.KeyEvent
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import com.getinfinitary.app.MainActivity
@@ -60,7 +62,7 @@ class PlayListingCapture {
                 key(KeyEvent.KEYCODE_ESCAPE, 0)
                 shown("settings-button").performClick()
                 shown("settings-appearance").performClick()
-                photo("08-settings", "settings-language", Words.`phoneSettingsAppearance`())
+                photo("08-settings", "phone-theme", Words.`phoneSettingsAppearance`())
             }
             "tablet" -> {
                 if (compose.onAllNodesWithTag("phone-sidebar").fetchSemanticsNodes().isNotEmpty()) {
@@ -150,28 +152,35 @@ class PlayListingCapture {
 
     private fun front() {
         val app = instrumentation.targetContext.packageName
-        compose.waitUntil(15_000) {
-            // Only recover the hosted emulator's system and launcher dialogs, never an ANR from the app being photographed.
-            val waiting = device.findObject(By.res("android", "aerr_wait"))
-            if (waiting != null) {
-                // Android's window title identifies the process regardless of the dialog's language or accessibility text.
-                val focus = device.executeShellCommand("dumpsys window displays").lineSequence()
-                    .filter { "mCurrentFocus=" in it }.toList()
+        try {
+            compose.waitUntil(15_000) {
+                // Only recover the hosted emulator's system and launcher dialogs, never an ANR from the app being photographed.
+                val waiting = device.findObject(By.res("android", "aerr_wait")) ?: return@waitUntil device.currentPackageName == app
+                val focus = focusedWindows()
                 val dialogs = focus.mapNotNull { window ->
                     window.substringAfter(" Application Not Responding: ", "").trimEnd().removeSuffix("}").ifEmpty { null }
                 }
+                if (dialogs.isEmpty()) return@waitUntil false
                 val emulatorProcesses = setOf("com.android.systemui", "com.google.android.apps.nexuslauncher")
                 check(dialogs.size == 1 && dialogs.single() in emulatorProcesses) {
                     "An unexpected ANR dialog is in front: $focus"
                 }
-                println("Dismissed the hosted emulator's ${dialogs.single()} dialog before capture")
-                waiting.click()
+                // An emulator process can recover while Android is reporting the window that owns its dialog.
+                try {
+                    waiting.click()
+                    println("Dismissed the hosted emulator's ${dialogs.single()} dialog before capture")
+                } catch (_: StaleObjectException) {
+                    return@waitUntil false
+                }
                 false
-            } else {
-                device.currentPackageName == app
             }
+        } catch (error: ComposeTimeoutException) {
+            throw AssertionError("The sample is not in front: ${device.currentPackageName}; ${focusedWindows()}", error)
         }
     }
+
+    private fun focusedWindows(): List<String> = device.executeShellCommand("dumpsys window displays")
+        .lineSequence().filter { "mCurrentFocus=" in it }.toList()
 
     private fun nextCard() = key(KeyEvent.KEYCODE_RIGHT_BRACKET, KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
 

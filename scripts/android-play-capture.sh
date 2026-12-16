@@ -8,6 +8,8 @@ package=com.getinfinitary.app
 android emulator create "$profile"
 trap 'android emulator stop "$profile"' EXIT
 android emulator start --headless --cold "$profile"
+# A locale sweep can outlast the emulator's idle screen timeout between fold postures.
+adb shell svc power stayon true
 adb install "$RUNNER_TEMP/play-apks/app-debug.apk"
 adb install "$RUNNER_TEMP/play-apks/app-debug-androidTest.apk"
 adb shell cmd uimode night yes
