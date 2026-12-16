@@ -30,7 +30,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const TIMEOUT_MS = 100_000;
+const TIMEOUT_MS = 55_000;
 const LONGEST = 2;
 /** Cases under way at once: each waits on git, one process at a time. */
 const AT_ONCE = 3;

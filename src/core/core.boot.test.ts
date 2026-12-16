@@ -1,12 +1,5 @@
 import { X509Certificate } from "node:crypto";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import { CONNECTION_PORT } from "@shared/connection";
@@ -1360,11 +1353,11 @@ describe("a project folder an earlier hand-over left short", () => {
 
     const core = await startCore(fakeHost(userData).host);
     try {
-      await vi.waitFor(async () => expect(await lacks(project)).toEqual([]), { timeout: 10_000 });
+      await vi.waitFor(async () => expect(await lacks(project)).toEqual([]));
     } finally {
       await core.dispose();
     }
-  }, 20_000);
+  });
 });
 
 /**

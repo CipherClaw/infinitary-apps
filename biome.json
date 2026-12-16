@@ -572,6 +572,8 @@
         "!src/core/homeMove/resume.test.ts",
         "!src/core/homeMove/workTakeover.test.ts",
         "!src/core/homeMove/workTakeover.property.test.ts",
+        "!src/core/homeMove/handOverObjects.property.test.ts",
+        "!src/core/homeMove/handOverRepair.test.ts",
         "!src/core/homeMove/joinHere.test.ts",
         "!src/core/standby/standby.test.ts",
         "!src/core/standby/sealedSecrets.integration.test.ts",

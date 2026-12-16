@@ -16,7 +16,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-const TIMEOUT_MS = 15_000;
+const TIMEOUT_MS = 10_000;
 
 describe("the repair of an earlier version's hand-over", () => {
   it(
