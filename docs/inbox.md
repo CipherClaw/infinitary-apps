@@ -415,6 +415,11 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
 - **Dedupe by what a wake says.**
   A typed wake's identity is `{origin, ref, facts}` - the ref by the lane query, origin and facts as a hash of their key-sorted JSON - so a rebuilt wake with the same facts is not new information whatever its wording.
   Prose keeps the hash of its text, so a row queued or acked before the envelope still dedupes the same prose after it.
+- **A failed start names its attempt.**
+  A `queued-start-failed` wake carries `attempt` (`StartSettle.failedWake`), so a retry that fails as the last start did is new information and reaches the first mate.
+  Its `again` says the start before it failed for the same reason, and the words then say to change what stopped it before another try.
+  The tries the app makes by itself while a failed start leaves the task in line, on every sweep or when its computer's sign-ins change, are one attempt, so the dedupe keeps them to one wake.
+  A start someone asks for, a failure that takes the task out of line, or an app restart begins a new one.
 - **Migration 48** wrapped every queued row as `{v: 1, text}`; no hash changed and no published view reads the inbox.
   A payload that is not an envelope reads as the prose it is.
   Reversible: each payload back to its rendered prose, with the text's hash.
