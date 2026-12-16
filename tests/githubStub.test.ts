@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readRecord } from "../scripts/careful-review-check.mjs";
 import { ForgeError } from "../src/core/forge/forge";
 import { readOpenChanges } from "../src/core/forge/providers/github/changes";
@@ -37,6 +37,7 @@ const BODY = "## Intent\nThe meter reads on time.";
 let github: GitHubStub | undefined;
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   await github?.close();
   github = undefined;
 });
@@ -54,6 +55,8 @@ async function forgeOver(heads: Record<string, string>, host = "github.com") {
     {
       token: async () => "gho_e2e_sign_in",
       apiBaseUrl: host === "github.com" ? stub.url : `${stub.url}/api/v3`,
+      // The stand-in holds a merge's result before the app's first read of it.
+      sleep: async () => {},
     },
   );
   return { github: stub, forge };
@@ -340,6 +343,99 @@ describe("the GitHub stand-in, through the app's forge", () => {
       apiBaseUrl: github.url,
     });
     expect(rows.map((row) => [row.number, row.title])).toEqual([[100, TITLE]]);
+  });
+
+  // INF-14059: a merge batch's journey read three changes merged while main held only the first,
+  // because git refused the second move and the stand-in had already marked its changes merged.
+  describe("a merge it reports as done always moved the default branch; one git refused is reported failed and stays open", () => {
+    /** Git's own words when another git process of the same folder holds its index. */
+    const LOCKED = "error: Unable to create '.git/index.lock': File exists.";
+    type Stand = Awaited<ReturnType<typeof forgeOver>>;
+    type Change = Awaited<ReturnType<Stand["forge"]["openChange"]>>;
+    /** Sends one merge, and answers nothing once merged or the words it was refused in. */
+    type Send = (stand: Stand, change: Change) => Promise<string | undefined>;
+
+    const putIn: Send = ({ forge }, change) =>
+      forge.putIn(change, change.headSha, "squash").then(
+        () => undefined,
+        (caught: unknown) => {
+          if (caught instanceof ForgeError && caught.failure === "refused") return caught.message;
+          throw caught;
+        },
+      );
+    const skipRules: Send = async ({ forge }, change) => {
+      const answer = await forge.putInSkippingRules(change, change.headSha);
+      if (answer.status === "unknown") throw new Error(answer.message);
+      return answer.status === "failed" ? answer.message : undefined;
+    };
+    const fromQueue: Send = async ({ forge, github }, change) => {
+      expect(await forge.putIn(change, change.headSha, "squash")).toEqual({ queued: true });
+      try {
+        github.queueMerges(change.number as number);
+        return undefined;
+      } catch (caught) {
+        return (caught as Error).message;
+      }
+    };
+
+    /** Whether git takes each of three merges, in every order. */
+    const ORDERS = Array.from({ length: 8 }, (_, bits) =>
+      [0, 1, 2].map((at) => !(bits & (1 << at))),
+    );
+
+    it.each([
+      { route: "the background merge", host: "github.com", send: putIn, queue: false },
+      { route: "the direct merge", host: "github.meterlab.test", send: putIn, queue: false },
+      { route: "a merge past the rules", host: "github.com", send: skipRules, queue: false },
+      { route: "the merge queue", host: "github.com", send: fromQueue, queue: true },
+    ])("$route", async ({ host, send, queue }) => {
+      const heads: Record<string, string> = {};
+      const stand = await forgeOver(heads, host);
+      const { github, forge } = stand;
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      github.setMergeQueue(queue);
+      /** Every version the default branch took, in order. */
+      const main: string[] = [];
+      let locked = false;
+      github.onPutIn((head) => {
+        if (locked) throw new Error(LOCKED);
+        main.push(head);
+      });
+
+      for (const [order, takes] of ORDERS.entries()) {
+        const changes: Change[] = [];
+        for (const part of ["first", "second", "third"]) {
+          const branch = `fm/task-${order}-${part}`;
+          heads[branch] = sha(branch);
+          changes.push(await forge.openChange({ branch, title: TITLE, body: BODY }));
+        }
+        const readsAsMainStands = async () => {
+          for (const change of changes) {
+            const held = main.includes(change.headSha);
+            expect(await forge.pull(change.number as number)).toMatchObject({
+              state: held ? "closed" : "open",
+              merged: held,
+            });
+          }
+        };
+        for (const [at, change] of changes.entries()) {
+          locked = !takes[at];
+          const said = await send(stand, change);
+          if (takes[at]) expect(said).toBeUndefined();
+          else expect(said).toContain(LOCKED);
+          expect(main.at(-1) === change.headSha).toBe(takes[at]);
+          await readsAsMainStands();
+        }
+        // The other git process ended: each refused change is still there to merge.
+        locked = false;
+        for (const [at, change] of changes.entries())
+          if (!takes[at]) expect(await send(stand, change)).toBeUndefined();
+        await readsAsMainStands();
+        expect(changes.every((change) => main.includes(change.headSha))).toBe(true);
+      }
+      const recorded = [...github.merges(), ...github.asyncMerges()].map((merge) => merge.sha);
+      expect(recorded).toEqual(queue ? [] : main);
+    });
   });
 
   describe("refuses what GitHub refuses, and records no merge", () => {
