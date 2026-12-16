@@ -3,10 +3,11 @@
  *
  *   node scripts/android-emulator.ts <shape>
  *
- * It installs the system image, has avdmanager write the AVD from the shape's device definition or with no definition, and
- * sets the memory, screen and refresh rate in its `config.ini` (scripts/android-devices.ts). android.yml then starts that AVD
- * with `reactivecircus/android-emulator-runner`, which keeps an AVD that already exists. The `compact` shape has no AVD
- * here: the action makes its own default one.
+ * The journeys job's earlier step has installed the system image (scripts/android-sdk-install.ts). This has avdmanager
+ * write the AVD from the shape's device definition or with no definition, and sets the memory, screen and refresh rate in
+ * its `config.ini` (scripts/android-devices.ts). android.yml then starts that AVD with
+ * `reactivecircus/android-emulator-runner`, which keeps an AVD that already exists. The `compact` shape has no AVD here:
+ * the action makes its own default one.
  *
  * The last lines print the device definitions avdmanager knows and the AVD's final `config.ini`, so a run's log shows the
  * foldable profile the installed emulator carries.
@@ -39,8 +40,6 @@ function main() {
   if (!shape || !ANDROID_TIERS.includes(shape)) throw new Error(`usage: node scripts/android-emulator.ts <${ANDROID_TIERS.join("|")}>`);
   const spec = ANDROID_SHAPE_SPECS[shape];
   console.log(`Shape ${shape}: ${spec.stands}`);
-  run(sdkTool("sdkmanager"), ["--licenses"], "y\n".repeat(50));
-  console.log(run(sdkTool("sdkmanager"), ["--install", SYSTEM_IMAGE, "platform-tools", "emulator"]));
   const known = run(sdkTool("avdmanager"), ["list", "device", "-c"]).split("\n").filter(Boolean);
   console.log(`Device definitions: ${known.join(" ")}`);
   if (spec.profile && !known.includes(spec.profile)) throw new Error(`avdmanager has no device definition ${spec.profile}`);
