@@ -84,5 +84,5 @@ Usage holds only what the provider reports: a call's minutes are not recorded, a
 
 `GrokVoiceStandIn` (`src/core/call/grokVoiceStandIn.ts`) answers xAI's realtime protocol for tests and journeys: it accepts the session, answers typed words by calling `work` and speaking, and speaks each work result it is asked to reply to.
 `INFINITARY_LIVE_VOICE_GROK_URL` and `INFINITARY_LIVE_VOICE_GEMINI_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in; the hermetic launcher points both at a closed port, so no call in a journey reaches xAI or Google.
-The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_XAI_URL`, `docs/e2e-contracts.md`).
+The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_PROVIDER_ORIGIN`, `docs/e2e-contracts.md`).
 A stand-in proves what the app sends and does, never what a real voice model says.
