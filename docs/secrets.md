@@ -223,6 +223,7 @@ A waiting request shows as one line naming its secrets, with Review request, whi
 While confirmation is in progress, Review request does not open another card.
 Searchable rows lead with each secret's name and its place (the optional environment) in quiet text, and say which task last used it and when, or that it is waiting, in use or not used yet.
 A use counts once the secret left for its program (`lastUseOf` in `journal.ts`): it ran, runs now, or may have run, as one whose outcome is unknown may have; an app sign-in's counted line counts when any use it counts did.
+The row names the newest such use by when it was asked, not by its place in history, which lists the uses a restore recovered after this home's own ones whatever their dates; a restore on the same computer lists each earlier use twice, so on the same date the row names this home's own copy, which keeps the task that asked.
 A request refused, cancelled, left to expire or stopped before its program started leaves the row as it was, so the row never says a secret was given out when it was not; Use history still lists that request with how it ended.
 The view's `lastTask` carries that use's task title: the controller reads it from the task its own coordinator saw, or from the task a crewmate's intent names in the history (`taskIntent`), so it survives a restart; a use no task made, or by a task the home no longer knows, names only when.
 A reference appears only when another secret has the same name and place.

@@ -957,6 +957,63 @@ describe("trusted Secrets settings", () => {
     ]);
   });
 
+  it("after a restore from a recovery backup, names the newest use by date, never an older recovered one", async () => {
+    // INF-14396: a backup carries this home's history, and a restore here
+    // keeps the local journal and each secret's reference, listing the
+    // backup's uses as recovered after the live ones. The row read the last
+    // listed, so a use that ran after the restore lost to an older recovered
+    // copy (docs/secrets.md, "Trusted controller").
+    const f = fixture();
+    let backup: RecoveryFiles | undefined;
+    const settings = f.make(true, {
+      chooseSave: async () => async (files) => {
+        backup = { archive: Buffer.from(files.archive), key: Buffer.from(files.key) };
+        return "saved";
+      },
+      chooseRestore: async () => {
+        if (!backup) throw new Error("No fixture backup.");
+        return { archive: Buffer.from(backup.archive), key: Buffer.from(backup.key) };
+      },
+    });
+    const use = async (id: string, task: string) => {
+      const asked = await settings.broker(
+        { id, reason: "Read my next planning meeting", broker: "calendar", input: {} },
+        task,
+      );
+      await f.click(SECRETS_WORDS.once, f.cards.at(-1), settings);
+      await settings.takeBrokerResult(asked.request);
+      return asked.request;
+    };
+    const row = async () => (await settings.view()).entries[0];
+    await settings.put(INPUT);
+    const earlier = await use("planning-before-backup", "task-a");
+    expect(await row()).toMatchObject({ lastRequest: 1000, lastTask: TASK_TITLES["task-a"] });
+    expect((await settings.action({ kind: "backup-recovery" })).message).toBe(
+      SECRETS_RECOVERY_WORDS.save.saved,
+    );
+    f.advance(1000);
+    expect((await settings.action({ kind: "restore-recovery" })).message).toBe(
+      SECRETS_RECOVERY_WORDS.restore.restored,
+    );
+    const restored = (await settings.view()).history;
+    expect(
+      restored.map(({ requestedAt, recoveredFrom }) => [requestedAt, !!recoveredFrom]),
+    ).toEqual([
+      [1000, false],
+      [1000, true],
+    ]);
+    expect(restored[0]?.request).toBe(earlier);
+    expect(restored[1]?.secrets).toEqual([INPUT.ref]);
+    // The recovered copy is the same use: the row names it as it did before the restore.
+    expect(await row()).toMatchObject({ lastRequest: 1000, lastTask: TASK_TITLES["task-a"] });
+
+    f.advance(1000);
+    await use("planning-after-restore", "task-b");
+    expect(await row()).toMatchObject({ lastRequest: 3000, lastTask: TASK_TITLES["task-b"] });
+    // History still lists the older recovered copy last, the place the row used to read.
+    expect((await settings.view()).history.at(-1)).toMatchObject({ requestedAt: 1000 });
+  });
+
   it("delivers one terminal receipt to each waiting requester, never the broker's value or result", async () => {
     // INF-30: an Ask releases the command channel and the outcome resumes its task through the inbox.
     const f = fixture();

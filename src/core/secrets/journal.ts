@@ -140,13 +140,28 @@ function gaveOut(item: HistoryItem): boolean {
 }
 
 /**
- * The newest use in `history` that gave `ref` out, which a secret's row on
- * the Secrets page names (docs/secrets.md, "Trusted controller"): a request
- * refused, cancelled, left to expire or stopped before its program started is
- * passed over, though Use history keeps it.
+ * The newest use by date in `history` that gave `ref` out, which a secret's
+ * row on the Secrets page names (docs/secrets.md, "Trusted controller"): a
+ * request refused, cancelled, left to expire or stopped before its program
+ * started is passed over, though Use history keeps it. It goes by
+ * `requestedAt`, never by place: `history()` lists recovered uses after the
+ * live ones whatever their dates. On the same date a live use wins over a
+ * recovered one, since a restore on the same computer lists each earlier use
+ * twice and only the live copy keeps the request its asking task is known by;
+ * among live uses, or among recovered ones, the later listed wins.
  */
 export function lastUseOf(history: readonly HistoryItem[], ref: string): HistoryItem | undefined {
-  return history.findLast((item) => item.secrets.includes(ref) && gaveOut(item));
+  let last: HistoryItem | undefined;
+  for (const item of history) {
+    if (!item.secrets.includes(ref) || !gaveOut(item)) continue;
+    if (
+      !last ||
+      item.requestedAt > last.requestedAt ||
+      (item.requestedAt === last.requestedAt && (!item.recoveredFrom || !!last.recoveredFrom))
+    )
+      last = item;
+  }
+  return last;
 }
 
 const recoveredSchema = z.array(
