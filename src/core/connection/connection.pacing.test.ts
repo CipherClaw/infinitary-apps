@@ -1,5 +1,4 @@
 import { once } from "node:events";
-import { createServer as createPlainServer, connect as plainConnect, type Socket } from "node:net";
 import { Readable, Writable } from "node:stream";
 import { cardSchema } from "@shared/cards";
 import { FETCH_SOURCE_PATH } from "@shared/connection";
@@ -8,63 +7,11 @@ import { describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home, standInCore } from "../../../tests/helpers/connectionHome";
 import { pausedDevice } from "../../../tests/helpers/pausedDevice";
+import { slowLink } from "../../../tests/helpers/slowLink";
 import { fetchFromHome } from "../devices/dial";
 import type { CoreDispatch } from "../dispatcher";
 import type { ViewDeviceContact } from "./connection";
 import { FRAME_PARTS } from "./frameParts";
-
-/**
- * A link from a device to the home that carries the home's bytes down at
- * `bytesPerSec` and the device's up at once. It reads what the home writes as
- * fast as it comes, as a slow mobile link's carrier does, so the home's
- * writes wait here rather than in its own socket (docs/connection.md,
- * "Pacing and liveness").
- */
-async function slowLink(home: string, bytesPerSec: number) {
-  const [host, port] = home.split(":");
-  const ends = new Set<() => void>();
-  const server = createPlainServer((device: Socket) => {
-    const upstream = plainConnect({ host, port: Number(port) });
-    const held: Buffer[] = [];
-    device.pipe(upstream);
-    upstream.on("data", (chunk: Buffer) => held.push(chunk));
-    const step = 20;
-    const tick = setInterval(() => {
-      let budget = Math.ceil((bytesPerSec * step) / 1000);
-      while (budget > 0 && held.length) {
-        const chunk = held[0] as Buffer;
-        const part = chunk.subarray(0, budget);
-        device.write(part);
-        budget -= part.length;
-        if (part.length === chunk.length) held.shift();
-        else held[0] = chunk.subarray(part.length);
-      }
-    }, step);
-    const end = () => {
-      clearInterval(tick);
-      device.destroy();
-      upstream.destroy();
-      ends.delete(end);
-    };
-    ends.add(end);
-    for (const socket of [device, upstream]) {
-      socket.on("close", end);
-      socket.on("error", end);
-    }
-  });
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  const address = server.address();
-  if (!address || typeof address === "string") throw new Error("The slow link did not listen");
-  return {
-    dial: { target: { address: `127.0.0.1:${address.port}` }, relay: null },
-    close: async () => {
-      for (const end of [...ends]) end();
-      server.close();
-      await once(server, "close");
-    },
-  };
-}
 
 /** A card whose body is about `bytes` long, as a long-running computer's grown record holds. */
 function heavyCard(bytes: number) {
@@ -185,6 +132,45 @@ describe("pacing and liveness", () => {
       await pushed.then(() => arrived.push("card list pushed"));
       await Promise.all([longRead, shortRead]);
       expect(arrived).toEqual(["card list pushed", "read of 0 cards", "read of 1 card"]);
+      await device.close();
+    } finally {
+      await link.close();
+    }
+  });
+
+  // INF-14289's review of #1487: a link that slowed after a fast spell still carries what the faster one sent ahead of
+  // an answer, in pieces a quarter of that window long, so the next pong waits a whole piece's time at the new rate.
+  // The device pings the home a third of a heartbeat apart, as a Mac's link and the phone do every 10 s against the
+  // home's 30 s, and its pings travel the other way at once. At 32 KiB a second the 96 KiB push takes about three
+  // seconds, six of these heartbeats, and pieces measured on the fast link are longer than two of them.
+  it("keeps a device that pings it while a link that slowed after a fast spell drains what went ahead", async () => {
+    const heartbeatMs = 500;
+    const at = await home({ heartbeatMs });
+    const grant = await at.join();
+    const link = await slowLink(at.at, 256 * 1024 * 1024);
+    try {
+      const heard: ViewDeviceContact[] = [];
+      at.connection.onViewDevice((contact) => heard.push(contact));
+      const device = await connectClient(grant, { dial: link.dial, pingMs: heartbeatMs / 3 });
+      const cardsPushed = (card: ReturnType<typeof heavyCard>) => {
+        const after = device.pushes.at(-1)?.seq ?? 0;
+        at.events.emit("inf:cards", [card]);
+        return Promise.race([
+          device.push((push) => push.channel === "inf:cards" && push.seq > after),
+          device.closed.then((code) => {
+            throw new Error(`The home cut the device (${code}) before the push arrived`);
+          }),
+        ]);
+      };
+      // As long as the card list #1487's readings measured, one at a time: a newer card list replaces one still
+      // waiting, and measures nothing.
+      for (let n = 0; n < 3; n++) await cardsPushed(heavyCard(1_001_035));
+      link.slowTo(32 * 1024);
+      const card = heavyCard(96 * 1024);
+      const push = await cardsPushed(card);
+      const [received] = push.payload as { body: string }[];
+      expect(received?.body).toBe(card.body);
+      expect(heard).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
       await device.close();
     } finally {
       await link.close();

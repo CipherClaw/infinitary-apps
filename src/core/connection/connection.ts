@@ -115,6 +115,7 @@ import * as controlOff from "./controlOff";
 import { bindConnectionListener } from "./deviceListener";
 import { readsFrameParts } from "./frameParts";
 import { grokPicturesFor } from "./grokPicturesCompatibility";
+import { beat, newHeartbeat } from "./heartbeat";
 import { heldAsks } from "./heldAsks";
 import { answerApp } from "./homeApp";
 import { answerSource } from "./homeSource";
@@ -1120,6 +1121,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
 
     const attach = (
       ws: WebSocket,
+      wire: Client["wire"],
       device: PairedDevice,
       viaDoor: boolean,
       remote?: string,
@@ -1127,6 +1129,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     ) => {
       const client: Client = {
         ws,
+        wire,
         remote,
         reached,
         device,
@@ -1172,8 +1175,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         access: "read",
         closing: false,
         out: new Outbox(ws, pacing),
-        answeredPing: true,
-        waitedForHello: false,
+        heart: newHeartbeat(),
         takesWork: false,
         nameOnly: false,
         phone: false,
@@ -1183,9 +1185,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       };
       clients.add(client);
       if (!viaDoor && !devices.holds(device.id)) cut(client, CONNECTION_CLOSE.unpaired, "unpaired");
-      ws.on("pong", () => {
-        client.answeredPing = true;
-      });
       ws.on("close", () => {
         clients.delete(client);
         client.catchUp?.gone();
@@ -1327,7 +1326,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             clientPort: Number(request.socket.remotePort),
             serverPort: Number(request.socket.localPort),
           });
-          attach(ws, LOCAL_DEVICE, true);
+          attach(ws, request.socket, LOCAL_DEVICE, true);
         });
         return;
       }
@@ -1341,7 +1340,14 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         return refuse(socket, "401 Unauthorized");
       const admitted = device;
       sockets.handleUpgrade(request, socket, head, (ws) =>
-        attach(ws, admitted, false, request.socket.remoteAddress, socketRoute(request.socket)),
+        attach(
+          ws,
+          request.socket,
+          admitted,
+          false,
+          request.socket.remoteAddress,
+          socketRoute(request.socket),
+        ),
       );
     };
 
@@ -1422,16 +1428,12 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
 
     const heartbeat = setInterval(() => {
       for (const client of clients) {
-        if (!client.answeredPing) {
+        const heard = beat(client.heart, client.wire.bytesRead, client.welcomed);
+        if (heard === "silent") {
           client.closing = true;
           client.ws.terminate();
-        } else if (!client.welcomed && client.waitedForHello) {
-          cut(client, CONNECTION_CLOSE.protocol, "hello first");
-        } else {
-          client.waitedForHello = true;
-          client.answeredPing = false;
-          client.out.mark();
-        }
+        } else if (heard === "no-hello") cut(client, CONNECTION_CLOSE.protocol, "hello first");
+        else client.out.mark();
       }
     }, heartbeatMs);
     heartbeat.unref();
