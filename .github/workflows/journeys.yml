@@ -121,8 +121,8 @@ permissions:
 
 jobs:
   # INF-3635: name this request by a hash of its branch and every input, mark the run with an
-  # artifact of that name, then keep only the newest live first-attempt run holding it. Every run
-  # marks itself before it looks, so whichever looks last sees both and the older one stops.
+  # artifact of that name, then keep only the newest live first-attempt run holding it
+  # (.github/actions/replace-older-request, which phone.yml and android.yml use too).
   replace-older-request:
     name: Manual request · Replace an older request of the same journeys
     # A contributor's call is replaced by contributors.yml's own group for its pull request.
@@ -132,57 +132,17 @@ jobs:
     continue-on-error: true
     permissions:
       actions: write
+      contents: read
     steps:
-      - id: mark
-        name: Name this request by its selection
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
-        env:
-          SELECTION: ${{ toJSON(inputs) }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          script: |
-            const selection = JSON.parse(process.env.SELECTION);
-            // GitHub leaves an unset input with no default out of inputs, so an empty one is the same request.
-            const set = Object.keys(selection).sort().filter(name => selection[name] !== '' && selection[name] !== null);
-            const key = JSON.stringify([context.ref, set.map(name => [name, selection[name]])]);
-            const name = `journeys-request-${require('node:crypto').createHash('sha256').update(key).digest('hex')}`;
-            require('node:fs').writeFileSync(`${process.env.RUNNER_TEMP}/journeys-request.json`, JSON.stringify({ref: context.ref, inputs: selection}, null, 2));
-            core.setOutput('name', name);
-            core.info(`${context.ref} ${JSON.stringify(selection)} is ${name}`);
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          persist-credentials: false
+          sparse-checkout: .github/actions/replace-older-request
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/replace-older-request
         with:
-          name: ${{ steps.mark.outputs.name }}
-          path: ${{ runner.temp }}/journeys-request.json
-          retention-days: 1
-      - name: Cancel the older requests of this selection
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
-        env:
-          MARK: ${{ steps.mark.outputs.name }}
-        with:
-          script: |
-            const marks = await github.paginate(github.rest.actions.listArtifactsForRepo, {
-              ...context.repo, name: process.env.MARK, per_page: 100
-            });
-            const live = [context.runId];
-            for (const run_id of new Set(marks.map(mark => mark.workflow_run?.id).filter(Boolean))) {
-              if (run_id === context.runId) continue;
-              const { data: run } = await github.rest.actions.getWorkflowRun({ ...context.repo, run_id });
-              // A rerun keeps its place, as it did in the group of its own run.
-              if (run.status !== 'completed' && run.run_attempt === 1) live.push(run.id);
-            }
-            const newest = Math.max(...live);
-            // This run, when a newer request holds its selection, cancels itself last.
-            const replaced = live.filter(id => id !== newest && id !== context.runId);
-            if (newest !== context.runId) replaced.push(context.runId);
-            for (const run_id of replaced) {
-              core.info(`Run ${run_id} requested this selection before run ${newest}; cancelling it.`);
-              try {
-                await github.rest.actions.cancelWorkflowRun({ ...context.repo, run_id });
-              } catch (error) {
-                // It ended between the reading and the cancel.
-                if (error.status !== 409) throw error;
-              }
-            }
-            if (!replaced.length) core.info('No older request of this selection is still going.');
+          check: journeys
+          selection: ${{ toJSON(inputs) }}
   choose-journeys:
     name: ${{ format('{0} · Choose and place app journeys', inputs.trigger || 'Manual request') }}
     # The PC's gate label (docs/testing.md, DOP-157): its runners take only gate jobs.

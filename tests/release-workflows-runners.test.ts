@@ -690,6 +690,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // The Android check, on GitHub's free hosted Ubuntu by the approved Android
     // plan (INF-10335): its emulator needs the hosted image's KVM, and the
     // batch's reading of its Android files is plain Node, as the Windows one is.
+    "android.yml:replace-older-request",
     "android.yml:checks",
     "android.yml:request",
     "android.yml:journeys",
@@ -766,6 +767,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     ],
     light_gate: [
       "journeys.yml:replace-older-request",
+      "phone.yml:replace-older-request",
       "journeys.yml:mark-the-change-proved",
       "ci.yml:cancel-journeys",
       "ci.yml:hold-for-journeys",
