@@ -60,6 +60,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -70,6 +72,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -191,10 +194,8 @@ fun CardPictureViewer(presentation: JsonElement, assets: PhoneCardAssets, onClos
             Text(alt, style = PhoneFonts.caption.ownDirection(), color = palette.text, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(PhoneTheme.space3).testTag("card-picture-caption"))
             if (pictures.size > 1) {
-                Row(
+                PicturePager(
                     Modifier.fillMaxWidth().padding(PhoneTheme.space3),
-                    horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PhoneButton(PhoneMessages.`phoneMediaPreviousPicture`(), enabled = index > 0, tag = "picture-previous") { index -= 1 }
                     Text(PhoneMessages.`phoneMediaPicturePosition`(`count` = pictures.size, `position` = (index + 1).toString()),
@@ -203,6 +204,47 @@ fun CardPictureViewer(presentation: JsonElement, assets: PhoneCardAssets, onClos
                     picture["where"].text?.let { Text(it, style = PhoneFonts.caption.ownDirection(), color = palette.secondary) }
                     PhoneButton(PhoneMessages.`phoneMediaNextPicture`(), enabled = index < pictures.size - 1, tag = "picture-next") { index += 1 }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Previous, the picture's place and Next, in that order in [content], centred on one line while each shows whole there.
+ * Where they do not fit, the place goes above and the buttons share a line, or take one each, so Next never shrinks to
+ * what the others leave it. Only whole labels are compared: a label's least width counts a break after any letter in
+ * Chinese, Japanese and Korean.
+ */
+@Composable
+private fun PicturePager(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { parts, constraints ->
+        val near = PhoneTheme.space2.roundToPx()
+        val apart = PhoneTheme.space3.roundToPx()
+        fun fits(line: List<Measurable>, gap: Int) =
+            line.sumOf { it.maxIntrinsicWidth(Constraints.Infinity) } + gap * (line.size - 1) <= constraints.maxWidth
+        val oneLine = fits(parts, apart)
+        val gap = if (oneLine) apart else near
+        val place = parts.subList(1, parts.lastIndex)
+        val buttons = listOf(parts.first(), parts.last())
+        val lines = when {
+            oneLine -> listOf(parts)
+            fits(buttons, gap) -> listOf(place, buttons)
+            else -> listOf(place, buttons.take(1), buttons.takeLast(1))
+        }.map { line ->
+            var room = constraints.maxWidth
+            line.map { part -> part.measure(Constraints(maxWidth = max(0, room))).also { room -= it.width + gap } }
+        }
+        val height = lines.sumOf { line -> line.maxOf { it.height } } + near * (lines.size - 1)
+        layout(constraints.maxWidth, height) {
+            var y = 0
+            for (line in lines) {
+                val tallest = line.maxOf { it.height }
+                var x = (constraints.maxWidth - line.sumOf { it.width } - gap * (line.size - 1)) / 2
+                for (part in line) {
+                    part.placeRelative(x, y + (tallest - part.height) / 2)
+                    x += part.width + gap
+                }
+                y += tallest + near
             }
         }
     }
