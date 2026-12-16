@@ -251,6 +251,8 @@ The cover is a second host of the same body, with no choices, draft or sound, op
 The cover and its last place are kept in the activity's saved state, so turning the phone or a change to dark rebuilds the cover where its part stood instead of closing it.
 The card's body under the cover is drawn again then too, and a place handed back before that body is ready waits for it: the card body keeps it until its page mounts, and the page until the body first draws (`cardHost.ts`), since the bridge finds the part only once the body is in.
 A recording plays in its sheet with Android's media player from memory, writing nothing to disk.
+What stands under the sheet's head scrolls when it is taller than the sheet, as an upright recording's controls are, so Play is always in reach.
+Every viewer and sheet that closes with Done shares one head (`ViewerHead`): the title keeps clear of Done at any text size and in every language, and goes on its own line under Done when the two do not fit on one.
 A sound clip plays in the strip under the body (Play, Pause or Replay, a seek slider and the time), pauses when the app leaves the screen, and stops when its card leaves the front or can no longer be answered.
 A proof log opens in a sheet of its own, in the mono face and selectable, drawn in blocks of whole lines so a half-megabyte log scrolls.
 Home says Out of reach and Catching up as the iPhone does, and gives one soft haptic when the computer accepts a footer choice, a note's button or a reply, or comes back after Out of reach; a choice made inside a card's body plays none.
