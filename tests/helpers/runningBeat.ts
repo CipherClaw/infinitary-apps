@@ -17,9 +17,8 @@ const running = (() => {
  * ran, for the connection's tests, whose devices run in the home's own process.
  * A stall of that process - a long garbage collection in a worker that has run
  * hundreds of files - holds the devices with the home, and on the wall clock
- * the beat that comes as it ends found no answer and cut a device that had no
- * time to give one: a pacing test's device cut before its welcome
- * waited for it until the test's limit. Here the stall counts at most two
+ * the beat that comes as it ends finds nothing from the device and cuts it,
+ * though it had no time to send anything. Here the stall counts at most two
  * ticks, so the device answers before the beat judges it, and a device that
  * stops reading still answers nothing and is cut.
  */

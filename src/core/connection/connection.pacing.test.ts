@@ -101,9 +101,9 @@ describe("pacing and liveness", () => {
   });
 
   // These devices run in the home's own worker, so a stall of it holds them with the home. On the wall clock the
-  // beat that came as a stall ended had read nothing from the device since the last beat, not even the pong to a
-  // ping it had had no time to read, and cut it; one still waiting for its welcome then waited until the test's limit. The test homes beat on the time the worker
-  // ran (`tests/helpers/runningBeat.ts`), so the device answers first.
+  // beat that comes as a stall ends has read nothing from the device since the last beat, not even the pong to a
+  // ping it had no time to read, and cuts it. The test homes beat on the time the worker ran
+  // (`tests/helpers/runningBeat.ts`), so the device answers first.
   it("keeps a device on a slow link through stalls of their shared worker right after a heartbeat", async () => {
     const stall = stallingBeat(beatOnRunningTime, 250);
     const at = await home({
