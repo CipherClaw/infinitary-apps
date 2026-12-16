@@ -143,16 +143,20 @@ class PlayListingCapture {
     private fun front() {
         val app = instrumentation.targetContext.packageName
         compose.waitUntil(15_000) {
-            // Only recover the hosted emulator's own System UI dialog, never an ANR from the app being photographed.
+            // Only recover the hosted emulator's system and launcher dialogs, never an ANR from the app being photographed.
             val waiting = device.findObject(By.res("android", "aerr_wait"))
             if (waiting != null) {
                 // Android's window title identifies the process regardless of the dialog's language or accessibility text.
                 val focus = device.executeShellCommand("dumpsys window displays").lineSequence()
                     .filter { "mCurrentFocus=" in it }.toList()
-                check(focus.any { it.trimEnd().endsWith(" Application Not Responding: com.android.systemui}") }) {
+                val dialogs = focus.mapNotNull { window ->
+                    window.substringAfter(" Application Not Responding: ", "").trimEnd().removeSuffix("}").ifEmpty { null }
+                }
+                val emulatorProcesses = setOf("com.android.systemui", "com.google.android.apps.nexuslauncher")
+                check(dialogs.size == 1 && dialogs.single() in emulatorProcesses) {
                     "An unexpected ANR dialog is in front: $focus"
                 }
-                println("Dismissed the hosted emulator's System UI dialog before capture")
+                println("Dismissed the hosted emulator's ${dialogs.single()} dialog before capture")
                 waiting.click()
                 false
             } else {
