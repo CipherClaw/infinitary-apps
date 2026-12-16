@@ -988,8 +988,13 @@ export class CrewmateCards {
           declaredMerge,
           decision?.choice.startsWith("merge:") ? decision.row : undefined,
         );
+      // An unsure answer tells the captain nothing they can act on, so the
+      // card says nothing about it; Activity still records it.
       const reason =
-        !appMerges && decision && !decision.choice.startsWith("merge:")
+        !appMerges &&
+        decision &&
+        !decision.choice.startsWith("merge:") &&
+        decision.choice !== "unsure"
           ? mergeAnswerWords(decision)
           : undefined;
       const withReason = reason

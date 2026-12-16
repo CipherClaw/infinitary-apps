@@ -227,6 +227,7 @@ The listed uses are:
   An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
   Changing the words or facts asks again; a kept approval waits without sending until that check finishes.
   Activity records each new answer with the offered version and any direction it names.
+  A merge card the app does not merge from itself opens with the answer when a direction leaves the merge to the person or none covers it; an unsure answer, a timeout or a failed call adds nothing to the card.
   A contributor’s fork review stays with the maintainer and asks no merge question.
   No patch text goes to the model, and no change category has special standing.
   Only one current, heard direction from the person can permit the whole change; a contrary requirement to ask keeps the decision on the card.
