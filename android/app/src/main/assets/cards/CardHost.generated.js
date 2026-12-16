@@ -246265,6 +246265,16 @@ a:hover {
      the group's width and its text keeps the measure. */
   .inf-pictures > figcaption { max-width: none; padding-inline-end: max(0px, calc(100% - 66ch)); }
 `;
+  const TABLE_FLOW_BOX = ":is(section, article, aside, div, details, ul, ol, li, dl, dd, figure, blockquote, fieldset, form):not([class]:not(.inf-panel, .inf-muted, .inf-mono), [style])";
+  const TABLE_BODY = "body:is(:not(:has(style)), :has(> [data-inf-bars]))";
+  const FLOW_TABLE = `:is(${Array.from(
+    { length: 6 },
+    (_, depth) => [TABLE_BODY, ...Array(depth).fill(TABLE_FLOW_BOX)].join(" > ")
+  ).join(", ")}) > table:not([hidden], [style])`;
+  const CARD_TABLE_STYLE = `
+  :where(${FLOW_TABLE}) { display: block; overflow-x: auto; container-type: inline-size; }
+  :where(${FLOW_TABLE})::before { content: ""; display: table-caption; inline-size: 100cqi; }
+`;
   const MAXIMIZED_WIDEST_PX = 2400;
   const MAXIMIZED_PICTURE_HEIGHT_PX = 720;
   const READING = 'html[data-inf-maximized="reading"] body';
@@ -246291,6 +246301,10 @@ a:hover {
   ${FLOW} > table { min-width: min(${CARD_SIZES.full}px, var(--inf-breakout)); }
   ${FLOW} > table:is([style*="table-layout:fixed"], [style*="table-layout: fixed"]) {
     width: var(--inf-breakout);
+  }
+  ${FLOW} > table:not([hidden], [style]) { container-type: normal; }
+  ${FLOW} > table:not([hidden], [style])::before {
+    inline-size: min(${CARD_SIZES.full}px, var(--inf-breakout));
   }
   ${FLOW} > .inf-pictures { width: var(--inf-breakout); justify-content: center; ${BREAKOUT} }
   ${READING} .inf-pictures > figcaption { max-width: 66ch; margin-inline: auto; padding-inline-end: 0; }
@@ -246347,6 +246361,7 @@ a:hover {
   function cardStylesheet() {
     cardStyle ??= `${frameStylesheet()}
 ${CARD_MEASURE_STYLE}
+${CARD_TABLE_STYLE}
 ${CARD_CHANGES_STYLE}
 ${CARD_INSET_STYLE}
 ${AFTER_MERGE_STYLE}
