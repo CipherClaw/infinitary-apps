@@ -276,6 +276,23 @@ describe("a provider's own terms", () => {
     return models.open(CALL_SETUP, { ...events, usage: silent, closed: silent });
   };
 
+  // A real GPT-Live session stayed silent at the test call's words, and answered in the next one.
+  it.each([
+    ["once is tried again and kept", 1, { outcome: "passed" }, true],
+    ["twice is not kept, and not marked", 2, { outcome: "unreachable", reason: "timeout" }, false],
+  ])("a test call silent %s", async (_what, silent, check, kept) => {
+    withEvery();
+    voice.silentOpenings = silent;
+    const models = new LiveVoiceModels({ ...options, silentTryMs: 400, testCallMs: 1_500 });
+    await models.refresh();
+    const pick = { source: "openai", model: "gpt-live-1.1" } as const;
+    const view = await models.set({ pick, approve: LIVE_VOICE_APPROVAL_VERSION });
+    expect(view.check).toEqual(check);
+    expect(settings.getLiveVoice().pick).toEqual(kept ? pick : null);
+    expect(voice.urls).toEqual(["/v1/live/sessions", "/v1/live/sessions"]);
+    expect(models.models().find((row) => row.model === pick.model)?.refused).toBeFalsy();
+  });
+
   it.each([
     ["gpt-realtime-2.1", "input_audio_buffer.append"],
     ["gpt-live-1.1", "session.input_audio.append"],

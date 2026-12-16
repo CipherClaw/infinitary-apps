@@ -39,10 +39,11 @@ A pick is kept only after two things:
    Its version is `LIVE_VOICE_APPROVAL_VERSION`; a newer screen asks again before a call uses that source.
 2. **One test call.**
    The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and asked for `work` within `TEST_CALL_MS`.
+   A first try with neither within `SILENT_TRY_MS` gets one more, because GPT-Live sometimes lets a session's opening words pass in silence.
    A model that answered without both is marked as one that cannot call, and the earlier pick stays.
    So is one whose provider answers the opening request with HTTP 400 or 404, or refuses the setup's fields, since it does not know the model or what the call asks of it (`guard`, `src/core/call/liveVoiceModels.ts`).
    HTTP 401 or 403 reads as a sign-in problem and 402 or 429 as a limit; neither marks the model.
-   A test call that ends or runs out with neither, and a provider closing the connection during setup, mark nothing: a quota close or an expired token reads the same way, so they say nothing about the model.
+   A test call whose tries end or run out with neither, and a provider closing the connection during setup, mark nothing: a quota close or an expired token reads the same way, so they say nothing about the model.
 
 **Turn calls off** forgets the pick; approvals stay.
 

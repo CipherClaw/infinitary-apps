@@ -65,6 +65,13 @@ export const GEMINI_LIVE_PATH =
 /** How long a test call may take to speak and call work. */
 export const TEST_CALL_MS = 20_000;
 
+/**
+ * How long a test call's first try may go with neither speech nor work. A
+ * voice answers within a few seconds, and GPT-Live lets the opening words of
+ * about one session in ten pass in silence for good.
+ */
+export const SILENT_TRY_MS = 8_000;
+
 /** The usage purpose a test call's tokens land under (docs/usage.md). */
 export const LIVE_VOICE_CHECK_PURPOSE = "live-voice-check";
 
@@ -111,6 +118,7 @@ export type LiveVoiceModelsOptions = {
     usage: FmUsage;
   }): void;
   testCallMs?: number;
+  silentTryMs?: number;
 };
 
 /** A session opened on the pick, and who pays for it. */
@@ -502,10 +510,23 @@ export class LiveVoiceModels {
 
   /**
    * One test call with fixed words: the model passes once it both spoke and
-   * called work. It carries nothing of the person's; its tokens land under
+   * called work. A silent first try says nothing about the model, so it gets
+   * one more. It carries nothing of the person's; its tokens land under
    * `live-voice-check`.
    */
   async testCall(pick: LiveVoicePick): Promise<LiveVoiceCheck> {
+    const limit = this.options.testCallMs ?? TEST_CALL_MS;
+    const first = await this.tryTestCall(pick, limit, this.options.silentTryMs ?? SILENT_TRY_MS);
+    const check = first === "silent" ? await this.tryTestCall(pick, limit, limit) : first;
+    return check === "silent" ? { outcome: "unreachable", reason: "timeout" } : check;
+  }
+
+  /** One session; `silent` when `silentMs` went by with neither speech nor work. */
+  private async tryTestCall(
+    pick: LiveVoicePick,
+    limitMs: number,
+    silentMs: number,
+  ): Promise<LiveVoiceCheck | "silent"> {
     let spoke = false;
     let worked = false;
     let settle: () => void = () => {};
@@ -548,18 +569,24 @@ export class LiveVoiceModels {
     session = opened.session;
     session.setCard(undefined);
     session.sendText?.(TEST_CALL_WORDS);
-    let late = false;
-    const timer = setTimeout(() => {
-      late = true;
+    let silent = false;
+    const runOut = () => {
+      silent = !spoke && !worked;
       settle();
-    }, this.options.testCallMs ?? TEST_CALL_MS);
+    };
+    const timer = setTimeout(runOut, limitMs);
+    const quiet = setTimeout(() => {
+      if (!spoke && !worked) runOut();
+    }, silentMs);
     await done;
     clearTimeout(timer);
+    clearTimeout(quiet);
     session.close();
     if (spoke && worked) return { outcome: "passed" };
-    // A call that ended or ran out with neither speech nor work says nothing
-    // about the model, so it marks nothing.
-    if (!spoke && !worked) return { outcome: "unreachable", reason: late ? "timeout" : "network" };
+    if (silent) return "silent";
+    // A call that ended with neither speech nor work says nothing about the
+    // model, so it marks nothing.
+    if (!spoke && !worked) return { outcome: "unreachable", reason: "network" };
     return { outcome: "refused" };
   }
 }

@@ -37,6 +37,8 @@ export class VoiceStandIn {
   closeAtSetup: number | undefined;
   /** Answers typed words by speaking alone, never calling work, as a voice model without tool calls does. */
   speaksWithoutWork = false;
+  /** How many more Live sessions let their opening words pass in silence, as GPT-Live sometimes does. */
+  silentOpenings = 0;
   /** Reports each reply's tokens; Grok reports every one as zero. */
   countsTokens = true;
 
@@ -187,7 +189,8 @@ export class VoiceStandIn {
         return;
       }
       const { input } = message.session as { input?: unknown[] };
-      this.typed = this.live && Boolean(input?.length);
+      this.typed = this.live && Boolean(input?.length) && this.silentOpenings === 0;
+      if (this.live && !this.typed && this.silentOpenings > 0) this.silentOpenings -= 1;
       socket.send(JSON.stringify({ type: this.live ? "session.started" : "session.updated" }));
       return;
     }
