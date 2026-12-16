@@ -9,8 +9,14 @@ import { forgeSignInStateSchema, isForgeHostName } from "./forges";
 import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { placeOf } from "./placeFacts.ts";
 import type { KeptOutsideData } from "./savedOutsideData";
-import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE, BUILD_ROW_FIELD } from "./writeAsk";
+import {
+  BUILD_ROW_ALWAYS_FIELD,
+  BUILD_ROW_ALWAYS_VALUE,
+  BUILD_ROW_FIELD,
+  type SavedPlace,
+} from "./writeAsk";
 
 /**
  * Integrations (docs/integrations.md): a connection to something outside
@@ -499,7 +505,7 @@ export type IntegrationsView = z.infer<typeof integrationsViewSchema>;
  */
 export const PLACE_TEXT_MAX = 65_536;
 
-/** A forge change's place as typed facts (`ForgePlace`, `writeAsk.ts`). */
+/** A yes's place facts as saved yeses and Settings keep them (`SavedPlace`, `writeAsk.ts`). */
 export const forgePlaceViewSchema = z
   .object({
     size: z.enum(["changes", "removals", "project", "outside"]),
@@ -1124,19 +1130,17 @@ export const INTEGRATION_ASK_WORDS = {
 };
 
 /**
- * A yes's place in the reader's language: a forge's adds and changes in one
- * project by the project's name, any other by the scope's English words, as
- * the task's line names them.
+ * A yes's place in the reader's language: adds and changes, or removals, in
+ * one container by the container's name, any other by the scope's English
+ * words, as the task's line names them. It reads the place facts a saved yes
+ * keeps (`placeOf`), whichever kind declared them.
  */
-export function placeWords(scope: {
-  words: string;
-  forge?: { size: string; project?: string };
-}): string {
-  const forge = scope.forge;
-  if (forge?.project && forge.size === "changes")
-    return m.integrationsPlaceChanges({ project: forge.project });
-  if (forge?.project && forge.size === "removals")
-    return m.integrationsPlaceRemovals({ project: forge.project });
+export function placeWords(scope: { words: string; forge?: SavedPlace }): string {
+  const place = placeOf(scope);
+  if (place?.container && place.size === "changes")
+    return m.integrationsPlaceChanges({ project: place.container });
+  if (place?.container && place.size === "removals")
+    return m.integrationsPlaceRemovals({ project: place.container });
   return INTEGRATION_ASK_WORDS.taskFor(scope.words);
 }
 
