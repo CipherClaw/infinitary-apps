@@ -65,6 +65,7 @@ type Commit = (typeof COMMITS)[number];
 /** What stands at the ref's name when the launch comes. */
 const REFS = [
   "missing",
+  "missing, with an empty folder in its place",
   "at the recorded commit",
   "at the recorded commit, packed",
   "at another commit",
@@ -179,7 +180,9 @@ async function launch(repo: string, saves: readonly Save[]) {
     const name = refOf(side);
     const sha = shaOf(side, commit);
     named.set(name, sha);
-    if (ref === "missing" && commit === "whole") expected.push(name);
+    if (ref.startsWith("missing") && commit === "whole") expected.push(name);
+    if (ref === "missing, with an empty folder in its place")
+      mkdirSync(join(gitDir, name), { recursive: true });
     else if (ref === "at the recorded commit") write(name, sha);
     else if (ref === "at the recorded commit, packed") packed.push(`${sha} ${name}`);
     else if (ref === "at another commit") write(name, other);
@@ -232,7 +235,7 @@ const sorted = (record: Record<string, string>) =>
 describe("saved work named again", () => {
   it("makes a missing ref of a commit git holds whole and changes nothing else, in every state of one save", async () => {
     const cases = COMMITS.flatMap((commit) => REFS.map((ref) => [{ commit, ref }]));
-    expect(cases).toHaveLength(56);
+    expect(cases).toHaveLength(63);
     expect(await broken(cases)).toEqual([]);
   });
 
