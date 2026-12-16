@@ -152,10 +152,23 @@ class PlayListingCapture {
 
     private fun front() {
         val app = instrumentation.targetContext.packageName
+        var clearedShade = false
         try {
             compose.waitUntil(15_000) {
                 // Only recover the hosted emulator's system and launcher dialogs, never an ANR from the app being photographed.
-                val waiting = device.findObject(By.res("android", "aerr_wait")) ?: return@waitUntil device.currentPackageName == app
+                val waiting = device.findObject(By.res("android", "aerr_wait"))
+                if (waiting == null) {
+                    val foreground = device.currentPackageName
+                    if (!clearedShade && foreground == "com.android.systemui" &&
+                        focusedWindows().any { it.trimEnd().endsWith(" NotificationShade}") }
+                    ) {
+                        // The cover screen can restore System UI's shade when it takes over from the inner display.
+                        device.executeShellCommand("wm dismiss-keyguard")
+                        device.executeShellCommand("cmd statusbar collapse")
+                        clearedShade = true
+                    }
+                    return@waitUntil foreground == app
+                }
                 val focus = focusedWindows()
                 val dialogs = focus.mapNotNull { window ->
                     window.substringAfter(" Application Not Responding: ", "").trimEnd().removeSuffix("}").ifEmpty { null }
