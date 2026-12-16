@@ -394,6 +394,15 @@ All three live in existing JSON columns (`captain_asks.images_json`, card `actio
 An older build skips `kind: "file"` and `kind: "reference"` entries in `captain_asks.images_json` (pictures and text files on the same row still read as before), ignores the extra `keptFiles` property on a saved `"chose"` origin (reading its card, choice and written words as before), and reads a `ChoiceCarriedRecord` holding `keptFiles` as unreadable because its schema is strict, so it reads that choice as having carried nothing; nothing is rewritten or deleted, and a build that knows the fields reads them whole again.
 The format revision therefore stays at 1.
 
+## How a card ended
+
+A task's `card_resolved` event may carry an optional `how` beside its `action`: `chose`, `answer-done`, `signed-off`, `settled`, `author-withdrawal` or `duplicate` (`CardResolved` in `src/shared/cardLeave.ts`).
+Its readers go by `how`, since a card may declare a choice whose id is spelled like one of the app's own endings, such as `closed`.
+It lives in the event's existing JSON, so no migration adds it, and `action` keeps the strings it held before.
+An event saved before it carries none and reads as it did: review history counts `closed` and `dismissed` as no answer and any other action as the captain's answer.
+An older build ignores the extra property and reads `action` alone, so a captain's choice declared as `closed` or `dismissed` reads there as no answer, as it always did; nothing is rewritten or deleted.
+The format revision therefore stays at 1.
+
 ## A message's receipt for the files it sent
 
 A message to the first mate that sent text files keeps a `receipt` in `captain_asks.delivery_facts`: the words the captain typed, shown with the files' names wherever the message's text is shown, in place of the preview the first mate read (docs/composer.md, "Files you sent").

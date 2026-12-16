@@ -1,10 +1,9 @@
+import type { CardResolved } from "@shared/cardLeave";
 import type { Card, ChoiceCarriedRecord } from "@shared/cards";
-import { SETTLED_BY_REPLY_ACTION_ID } from "@shared/endedCard";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { taskResultResponse } from "./answerTaskResponse";
 import type { AnswerTaskClosedPayload } from "./captainWakes";
-import { SIGNED_OFF_ACTION_ID } from "./cardSignOff";
 import { readerWroteCard } from "./readerData";
 import type { SettleServiceHost } from "./settleHost";
 import type { TaskClosing } from "./taskClose";
@@ -33,27 +32,33 @@ export class DeclaredCloses {
    * instead waits for explicit Done (`answer-done`), which receipts it and
    * closes the answer task `done/answered` without a `card-closed` steer.
    * Its crewmate's sign-off (INF-2845) ends it as Done does, and the close is
-   * the crewmate's: `CardThreads.signOff` resolves under an action of its
-   * own, which the captain never chose, so no receipt, handoff or wake names
-   * a choice of theirs (INF-5563).
+   * the crewmate's: `CardThreads.signOff` resolves as `signed-off`, an
+   * ending the captain never chose, so no receipt, handoff or wake names a
+   * choice of theirs (INF-5563).
    * Interrupt, cancel and `update_task drop` keep their own closes.
    */
   closeAnsweredTask(
     card: Card,
-    action: string,
+    resolved: CardResolved,
     by: "captain" | "firstmate" | "crewmate" | "host",
     carried?: ChoiceCarriedRecord,
   ): boolean {
     const record = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
-    if (!taskResultResponse(card, record, action, by) || !record || !card.taskId) return false;
-    const signedOff = action === SIGNED_OFF_ACTION_ID && by === "crewmate";
-    const choice = signedOff ? undefined : card.actions.find((entry) => entry.id === action);
+    if (!taskResultResponse(card, record, resolved, by) || !record || !card.taskId) return false;
+    const { how, action } = resolved;
+    const signedOff = how === "signed-off";
+    // A settle resolves under the one action it put in the card's place, which
+    // its handoff names as the choice.
+    const choice =
+      how === "chose" || how === "settled"
+        ? card.actions.find((entry) => entry.id === action)
+        : undefined;
     // A plain result choice is a receipt, never consent or a merge effect.
     // Change tasks still wait for an explicit answered settle and a clean-work check.
     if (choice && !choice.effect)
       this.host.tasks.capture.recordResultHandoff(record.id, { cardId: card.id, action });
     if (this.host.deliverableOf(record) !== "answer") return false;
-    const settled = action === SETTLED_BY_REPLY_ACTION_ID ? this.settledWords(card) : undefined;
+    const settled = how === "settled" ? this.settledWords(card) : undefined;
     const text = signedOff
       ? "signed off under the answer"
       : choice
