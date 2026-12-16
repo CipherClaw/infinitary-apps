@@ -82,9 +82,31 @@ export async function git(
   if (args[0] === "worktree")
     return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
   if (commandOf(args) !== "fetch") return runGit(repoDir, args, options);
-  const said = await runGit(repoDir, args, { ...options, noCleanup: true });
+  const fetch = () => runGit(repoDir, args, { ...options, noCleanup: true });
+  const said = await fetch().catch(async (caught: unknown) => {
+    if (!refNotWritten(caught)) throw caught;
+    const removed = await gitFolderOf(repoDir)
+      .then((gitFolder) => removeLeftOverLocks(gitFolder))
+      .catch((): string[] => []);
+    if (removed.length === 0) throw caught;
+    console.warn(
+      `[workspace] fetching in ${repoDir}: removed ${removed.join(", ")}, left by a stopped git; fetching again`,
+    );
+    return fetch();
+  });
   if (!args.includes("--no-auto-maintenance")) void cleanAfterFetch(repoDir);
   return said;
+}
+
+/**
+ * Whether a fetch failed to write or prune a ref, which an empty lock a
+ * stopped git left beside it does at every fetch (`gitLeftOverLocks.ts`).
+ * Git exits 1 then, and 128 when it could not fetch at all, as when it
+ * reaches no host or the host lacks the branch, which no lock causes; only
+ * the first is worth a look through the git folder.
+ */
+function refNotWritten(caught: unknown): boolean {
+  return (caught as { code?: unknown } | undefined)?.code === 1;
 }
 
 /** The git command `args` runs, past the `-c` settings before it. */

@@ -671,6 +671,7 @@
         "!src/core/workspace/projectContributions.test.ts",
         "!src/core/workspace/git.test.ts",
         "!src/core/workspace/gitCleanup.integration.test.ts",
+        "!src/core/workspace/gitFetchLocks.integration.test.ts",
         "!src/core/workspace/projectTags.integration.test.ts",
         "!src/core/workspace/savedWorkRefs.bounded.test.ts",
         "!src/core/workspace/commitName.test.ts",
