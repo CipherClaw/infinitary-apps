@@ -69,7 +69,6 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
-| dropdown (a card question's closed list of options) | lista suspensa | A long list of like names, such as projects, on a card. |
 | delivery | entrega | |
 | demo / recording | demonstração / gravação | Never "vídeo" or "clipe". |
 | Devices | Dispositivos | |
@@ -78,6 +77,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | discard | descartar | |
 | draft | rascunho | As in GitHub's Portuguese docs. |
 | drop (a task) | abandonar | "Abandonada", as the board's lines say. |
+| dropdown (a card question's closed list of options) | lista suspensa | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | execução antecipada | |
 | End access (on a secret's row) | Encerrar acesso | Ends what Allow for this task allowed. |
 | exclusive full screen (a game's display mode) | tela cheia exclusiva | As games name it in their display settings. |

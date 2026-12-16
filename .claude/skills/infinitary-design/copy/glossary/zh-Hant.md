@@ -71,13 +71,13 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
 | default (a card question's option a skip sends) | 預設 | The option a skipped card question sends. |
-| dropdown (a card question's closed list of options) | 下拉選單 | A long list of like names, such as projects, on a card. |
 | Devices | 裝置 | Taiwan writes 裝置, not 設備. |
 | Diagnostics (Settings → Sharing) | 診斷 | |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 捨棄 | Standard in Taiwan software. |
 | Done / Got it | 完成 / 知道了 | The note's two buttons. |
 | drop (a task) | 放棄 | Kept apart from 捨棄 so both words stay distinct. |
+| dropdown (a card question's closed list of options) | 下拉選單 | A long list of like names, such as projects, on a card. |
 | Dynamic routing | 動態分配 | Plain words for sending work to a level and then to the model with the most allowance left. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 提前執行 | |
 | End access (on a secret's row) | 結束存取 | Ends what Allow for this task allowed. |

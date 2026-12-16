@@ -70,7 +70,6 @@ Particles after a filled value are avoided by word order, or written in the pair
 | decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
 | decisions / decision model | 결정 / 결정 모델 | The Decisions section |
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
-| dropdown (a card question's closed list of options) | 드롭다운 | A long list of like names, such as projects, on a card. |
 | Delivery | 전달 방식 | Pull request, batched pull request, local merge, built in place |
 | demo / recording | 데모 / 녹화본 | Replaces video and clip |
 | devices | 기기 | |
@@ -80,6 +79,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Done / Got it | 완료 / 확인 | |
 | draft | 초안 | |
 | drop (a task) | 중단 | As the feed already says 중단됨 |
+| dropdown (a card question's closed list of options) | 드롭다운 | A long list of like names, such as projects, on a card. |
 | Dynamic routing | 동적 배분 | Sending work by level, then by allowance left |
 | early run (a held batch's checks run with its fix before the fix is approved) | 조기 실행 | |
 | End access (on a secret's row) | 접근 끝내기 | Ends what Allow for this task allowed. |
