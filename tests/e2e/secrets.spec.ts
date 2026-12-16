@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { decode } from "@toon-format/toon";
 import { hostEnv } from "../../src/core/hostEnv";
 import { runWords } from "../../src/core/secrets/approvalCard";
-import { SECRETS_CHECK_WORDS } from "../../src/core/secrets/commandWords";
+import { SECRETS_CHECK_WORDS, SECRETS_FILES_WORDS } from "../../src/core/secrets/commandWords";
 import { ProtectedSecrets } from "../../src/core/secrets/protected";
 import { SECRETS_COMMAND, type UseCheck, type UseReceipt } from "../../src/core/secrets/requests";
 import { secretName } from "../../src/shared/secretNames";
@@ -127,8 +127,14 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     // The check names the program by its real path: on Linux /bin/sh is a link to dash.
     const shPath = realpathSync("/bin/sh");
     expect(await axi(["check", "--env", mapping, "--", "/bin/sh", "check.sh"])).toEqual({
-      check: { decision: "ask", program: shPath, files: [join(cwd, "check.sh")], folder: cwd },
-      help: SECRETS_CHECK_WORDS.decision.ask,
+      check: {
+        decision: "ask",
+        program: shPath,
+        files: [join(cwd, "check.sh")],
+        folder: cwd,
+        privateCopy: true,
+      },
+      help: `${SECRETS_CHECK_WORDS.decision.ask} ${SECRETS_FILES_WORDS.check}`,
     });
     const args = [
       "inject",

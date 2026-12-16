@@ -81,6 +81,7 @@ import {
 } from "./keyringFromAWindow";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
+import { runsFromPrivateCopy } from "./recipient";
 import type { RecoveryFiles } from "./recoveryArchive";
 import { newReference } from "./references";
 import { SecretRemoteDecisions } from "./remoteDecisions";
@@ -1530,7 +1531,11 @@ export class SecretsSettings {
             undefined,
             this.revisable(owner, receipt.request, context.task),
           );
-        return receipt;
+        // Described only until the use ends; its receipt then counts what was removed.
+        const use = owner.protected.describe(receipt.request);
+        return use && use.allowance === undefined && runsFromPrivateCopy(use.facts)
+          ? { ...receipt, privateCopy: true as const }
+          : receipt;
       },
       status: async (request: string) => (await this.ready())?.requests.status(request),
       ask: (input: SecretAskInput) => this.askToKeep(context.task, input),
