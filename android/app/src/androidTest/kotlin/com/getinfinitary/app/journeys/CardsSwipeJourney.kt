@@ -234,7 +234,8 @@ class CardsSwipeJourney : CardBodyJourney() {
         requireVisible(By.res("swipe-menu-row-defer"), "the menu still open after the arrival", 1_000)
         tap(By.res("swipe-menu-row-defer"))
         requireVisible(UNDO, "the Undo capsule after a menu row")
-        waitFor("the arrival counted on the phone") { device.findObject(By.res("card-pager-count"))?.text?.endsWith(" 4") == true }
+        // The fixture's three cards and the arrival, less the held card the count leaves out until its choice is sent.
+        waitFor("the arrival counted on the phone") { device.findObject(By.res("card-pager-count"))?.text?.endsWith(" 3") == true }
         requireVisible(By.res("card-title").text(first), "the card drawn underneath before the arrival")
         requireAbsent(By.res("card-title").text(arrival), "The arrival waits for N new")
         waitForAction("held-menu", "defer")
