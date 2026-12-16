@@ -91,7 +91,8 @@ class CardPartsPicturesTest(private val look: Look) : PhoneScreenFixture() {
         val session = inReach(computer, dark = look.dark, cards = MergeCardFixture.cards)
         // The shown card reads its thread and its task's record once it is in reach.
         until { computer.answer(MergeCardFixture.cards); cardShows("card-title") && cardShows("thread-cue") && cardShows("card-browser-strip") }
-        until { wordsOf("card-browser-line").contains("charts.example.org") }
+        // The strip reads the record again when the board arrives, which can be as the wait above ends, so this one answers too.
+        until { computer.answer(MergeCardFixture.cards); wordsOf("card-browser-line").contains("charts.example.org") }
         // In every look the site and who drives it read whole, the button beside them or under them.
         val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
         inCard("card-browser-line").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
