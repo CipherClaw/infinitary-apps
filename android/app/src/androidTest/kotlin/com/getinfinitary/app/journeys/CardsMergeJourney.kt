@@ -545,15 +545,18 @@ class CardsMergeJourney : Journey() {
     /**
      * The control on the shown card once it can be pressed, its middle on the card (`onCard`): a choice waits while the
      * card is busy, changes are off or its body has not drawn, and the drawn body moves the foot down, so the control is
-     * read again once it can be pressed and the card is scrolled toward it until its middle is back on the card.
+     * read again until it can be pressed and the card is scrolled toward it until its middle is back on the card. A
+     * control pushed wholly past the scroller's foot reads with empty bounds, or not at all once Compose drops it, and
+     * the choices sit last in the scroller, so the card scrolls down to it.
      */
     private fun pressable(page: String, tag: String, what: String): UiObject2 {
         reveal(inCard(page, tag), what)
         return eventually("$what never became pressable on the card") {
             onCard(inCard(page, tag).enabled(true))?.let { return@eventually it }
-            val control = device.findObject(inCard(page, tag).enabled(true)) ?: return@eventually null
+            if (onCard(inCard(page, tag)) != null) return@eventually null
             val scroll = shownColumn()?.visibleBounds ?: return@eventually null
-            scrollCard(if (control.visibleBounds.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
+            val shown = device.findObject(inCard(page, tag))?.visibleBounds?.takeIf { !it.isEmpty }
+            scrollCard(if (shown == null || shown.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
             null
         }
     }
