@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "62de0ab6e1da3899"
+    "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -235,6 +235,7 @@ Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archiv
 Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
 Si pediste decidir tú, la tarjeta espera tu clic.
 Si ninguna directriz decide, se aplica el ajuste del proyecto.
+Si añades o cambias una directriz mientras espera una fusión que otra de tus directrices aprobó, el modelo vuelve a leer esa misma versión: la fusión sigue si una directriz aún la permite y, si no, te espera, y la tarea indica qué directriz cambió.
 Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin preguntarte.
 
 **Las fusiones necesitan revisión** se activa sola cuando las reglas del proyecto, o su primera solicitud de incorporación de cambios, muestran que una fusión espera la revisión de una persona, y también puedes activarla o desactivarla tú.

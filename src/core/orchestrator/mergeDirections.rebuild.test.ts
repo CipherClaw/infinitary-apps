@@ -135,3 +135,39 @@ it("retains the green batch during a recheck and sends only after its answer", a
   await at.pass();
   expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
 });
+
+// INF-14302: a new direction made every waiting direction approval read as
+// no longer covered, and the batch left those changes out before anything
+// asked the merge question again. The batch waits for the kept merge's run,
+// which asks again at the same version, and goes on once the answer is read.
+it("keeps a direction-approved change in its batch while its question is asked again, starting that run once", async () => {
+  const direction = {
+    id: "d-meter",
+    revision: 1,
+    words: "Merge meter-only changes",
+    head: PARSER.head,
+    row: 2,
+    cardId: "card-done",
+  };
+  let row: number | undefined = 2;
+  const answer = { head: PARSER.head, version: "merge1", stateSha: "", contextSha: "" };
+  const at = home(undefined, {
+    mergeDecision: () =>
+      row === undefined ? undefined : { ...answer, row, choice: "merge:d:d-meter" },
+  });
+  at.approve(PARSER, approvalOf(PARSER, { issuer: "direction", direction }));
+  await at.pass();
+  const head = at.record().open?.head;
+  expect(head).toBeDefined();
+  at.forge.report([{ name: "integration", state: "success" }], "clean");
+  row = undefined;
+  await at.pass();
+  await at.pass();
+  expect(at.members()).toEqual([PARSER.id]);
+  expect(at.record().open?.head).toBe(head);
+  expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toEqual([]);
+  expect(at.heard.ran).toEqual([PARSER.id]);
+  row = 2;
+  await at.pass();
+  expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
+});

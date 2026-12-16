@@ -48,8 +48,18 @@ const mergeReceiptSchema = z.object({
   contextSha: z.string(),
   choice: z.string(),
   direction: z.object({ id: z.string(), revision: z.number(), words: z.string() }).optional(),
+  /** The card's words the question read, so it can be asked again at the same version. */
+  card: z.object({ title: z.string(), text: z.string() }).optional(),
+  /** Each fact the question read, digested apart, so a later reading can name what changed. */
+  digest: z
+    .object({
+      parts: z.record(z.string(), z.string()),
+      directions: z.array(z.object({ id: z.string(), revision: z.number(), sha: z.string() })),
+    })
+    .optional(),
 });
 export type MergeReceipt = z.infer<typeof mergeReceiptSchema> & { row: number };
+export type MergeFactsDigest = NonNullable<MergeReceipt["digest"]>;
 
 const correctionFactsSchema = z.object({
   version: z.literal(1),

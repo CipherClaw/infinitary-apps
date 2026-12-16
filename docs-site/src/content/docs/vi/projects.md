@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "62de0ab6e1da3899"
+    "0c6be2c8b5eaf323"
   "#settings-from-a-projects-files":
     "0a8db2ad1713381e"
   "#the-accounts-a-project-uses":
@@ -235,6 +235,7 @@ Khi có đề nghị gộp, mô hình quyết định đối chiếu thẻ và d
 Nếu một chỉ dẫn cho phép thay đổi này, ứng dụng gộp phiên bản được đề nghị và cho biết đã làm theo chỉ dẫn nào.
 Nếu bạn muốn tự quyết định, thẻ sẽ chờ bạn nhấn.
 Nếu không có chỉ dẫn nào quyết định, cài đặt của dự án được áp dụng.
+Khi bạn thêm hoặc đổi một chỉ dẫn trong lúc một lần gộp do chỉ dẫn của bạn chấp thuận vẫn đang chờ, mô hình quyết định đọc lại đúng phiên bản đó: việc gộp tiếp tục nếu vẫn có chỉ dẫn cho phép, nếu không thì chờ bạn, và tác vụ cho biết chỉ dẫn nào đã thay đổi.
 Tắt nó đi, và công việc vượt qua các kiểm tra có thể được gộp mà không hỏi bạn.
 
 **Gộp cần được rà soát** tự bật khi các quy tắc của dự án, hoặc pull request đầu tiên của dự án, cho thấy việc gộp phải chờ một người rà soát, và bạn có thể tự bật hoặc tắt nó.

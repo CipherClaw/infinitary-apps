@@ -612,6 +612,9 @@ export class CrewSupervisor {
       taskDelivery: (taskId) => this.facts.taskDelivery(taskId),
       taskAutonomy: (taskId) => this.facts.taskAutonomy(taskId),
       mergeDecision: (record, review, head) => this.mergeDirections?.current(record, review, head),
+      ...(this.mergeDirections
+        ? { recheckMergeDecision: this.mergeDirections.recheck.bind(this.mergeDirections) }
+        : {}),
       resolveTaskRef: (ref, param) => this.intake.resolveTaskRef(ref, param),
       notifyOp: (wake, origin, ref) => this.hooks.notifyOp(wake, origin, ref),
       pokeInbox: () => this.hooks.pokeInbox?.(),
@@ -922,12 +925,21 @@ export class CrewSupervisor {
     });
   }
 
-  /** `CaptainOverrides.directionsChanged`, run from a hook or at start where a throw would be lost. */
+  /**
+   * `CaptainOverrides.directionsChanged`, and each kept approval a direction
+   * issued that asks its question again (`KeptMerge.directionsChanged`), run
+   * from a hook or at start where a throw would be lost.
+   */
   private directionsChanged(): void {
     try {
       this.overrides.directionsChanged();
     } catch (caught) {
       console.warn("[crew] overrides citing a direction could not be checked:", caught);
+    }
+    try {
+      this.settling.kept.directionsChanged();
+    } catch (caught) {
+      console.warn("[crew] approvals issued under a direction could not be checked:", caught);
     }
   }
 

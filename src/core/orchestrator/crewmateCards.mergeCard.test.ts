@@ -15,6 +15,7 @@ import type { ChangePresentation, MergeCardRequest } from "@shared/changePresent
 import { describe, expect, it, vi } from "vitest";
 import {
   askedOn,
+  endTurn,
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
@@ -1159,5 +1160,100 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
     const { body, decide } = await shown([]);
     expect(decide).not.toHaveBeenCalled();
     expect(body).toContain("No standing direction covers this merge.");
+  });
+});
+
+describe("a merge the app took under a direction when the directions change", () => {
+  // INF-14302: recording one unrelated direction ended every waiting merge a
+  // direction had approved, with words that said the direction no longer
+  // approved it. The captain's ask: ask the merge question again at the same
+  // version, and when an approval does end, say what changed.
+  const tests = {
+    id: "d-meter-tests",
+    text: "In meter, a pull request that changes only tests (adds or repairs tests, never weakening, skipping or deleting one) merges on its own once all checks pass.",
+    revision: 5,
+    origin: "captain-turn" as const,
+    heard: { from: "turn" as const },
+    scope: "meter",
+  };
+  const sweep = {
+    id: "d-meter-sweep",
+    text: 'In meter, a fix started by the daily 2 AM backlog fix sweep merges on its own once all checks pass, "unless any risk assessment dimension is high".',
+    revision: 1,
+    origin: "captain-turn" as const,
+    heard: { from: "turn" as const },
+    scope: "meter",
+  };
+  /** A merge card the app took under `tests`, with the answers the merge question gives from then on. */
+  const taken = async (later: string[]) => {
+    const directions = [tests];
+    const answers = ["merge:d:d-meter-tests", ...later];
+    const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
+      const serving = nativeServing(questions, "meter-decision-model");
+      const value = answers.shift() ?? "unsure";
+      return {
+        merge: {
+          value,
+          outcome: value === "unsure" ? "abstained" : "answered",
+          version: serving.versions.merge ?? "",
+        },
+      };
+    });
+    const at = await ready("green", true, {
+      mergeDecision: (db) => ({
+        models: { allowsUse: () => true, switchMark: () => 0, decide },
+        ledger: new DecisionStore(db),
+        words: () => "Share the meter fix",
+        directions: () => directions,
+      }),
+      copiesOf: () =>
+        ({
+          fileStats: async () => [
+            { path: "src/meter/reading.test.ts", status: "M", added: 18, deleted: 0 },
+          ],
+        }) as unknown as ComputerCopiesSide,
+    });
+    await at.call({ id: "merge-meter" });
+    await tick();
+    const approval = () => at.tasks.get(at.taskId)?.delivery?.mergeAuthorization;
+    const activity = () =>
+      at.tasks
+        .timeline(at.taskId)
+        .filter((event) => event.data?.mergeDecision !== undefined)
+        .map((event) => event.text);
+    return { at, directions, decide, approval, activity };
+  };
+
+  it("asks again at the same version once a direction is added, and the approval stands on the new answer", async () => {
+    const { at, directions, decide, approval, activity } = await taken(["merge:d:d-meter-tests"]);
+    const first = approval();
+    expect(first).toMatchObject({ status: "standing", issuer: "direction" });
+    await endTurn(at.crewmate, at.taskId);
+    directions.push(sweep);
+    at.supervisor.settling.kept.directionsChanged();
+    await tick();
+    expect(decide).toHaveBeenCalledTimes(2);
+    expect(activity()).toEqual([
+      `Version 5ca2d466ee21: Under your direction d:d-meter-tests: “${tests.text}”`,
+      `Version 5ca2d466ee21: Under your direction d:d-meter-tests: “${tests.text}”`,
+    ]);
+    expect(approval()?.status).not.toBe("invalidated");
+    expect(approval()?.id).toBe(first?.id);
+    expect(approval()?.direction?.id).toBe("d-meter-tests");
+    expect(approval()?.direction?.row).toBeGreaterThan(first?.direction?.row ?? Infinity);
+  });
+
+  it("ends the approval naming the added direction and the new answer when asking again cannot tell", async () => {
+    const { at, directions, decide, approval } = await taken(["unsure"]);
+    await endTurn(at.crewmate, at.taskId);
+    directions.push(sweep);
+    await at.supervisor.settling.kept.runMergeAuthorization(at.taskId);
+    await tick();
+    expect(decide).toHaveBeenCalledTimes(2);
+    expect(approval()).toMatchObject({
+      status: "invalidated",
+      reason:
+        "direction d:d-meter-sweep was added, and read again at this version, the decision model could not tell whether a direction covers this merge",
+    });
   });
 });

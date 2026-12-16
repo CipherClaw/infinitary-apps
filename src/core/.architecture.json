@@ -3259,7 +3259,7 @@
         {
           "from": "standing",
           "to": "invalidated",
-          "why": "the approved version or pull request changed",
+          "why": "the approved version or pull request changed, or its directions, read again, no longer approve it",
           "by": "orchestrator"
         },
         {

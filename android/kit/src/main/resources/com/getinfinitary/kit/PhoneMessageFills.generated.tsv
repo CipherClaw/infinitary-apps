@@ -2715,11 +2715,24 @@ mergeDirectionPermit	id
 mergeDirectionSource	id,words	
 mergeDirectionStale		
 mergeDirectionUnsure		
+mergeDirectionUseOff		
 mergeHeldCommitted		
 mergeHeldEarlier		
 mergeHeldOther		
 mergeHeldPushed		
 mergeHeldUnpushed		
+mergeRecheckAsk	changes,id	
+mergeRecheckDirectionAdded	id	
+mergeRecheckDirectionChanged	id	
+mergeRecheckDirectionGone	id	
+mergeRecheckFacts		
+mergeRecheckNone	changes	
+mergeRecheckOther		
+mergeRecheckReview		
+mergeRecheckRigor		
+mergeRecheckUnasked	changes	
+mergeRecheckUnsure	changes	
+mergeRecheckWords		
 mergeRefusedCommitted		
 mergeRefusedEarlier		
 mergeRefusedUnpushed		
