@@ -57,6 +57,11 @@ concurrency:
 jobs:
   fill:
     name: ${{ format('{0} · Fill the Android Gradle cache', github.event_name == 'push' && 'Main push' || github.event_name == 'schedule' && 'Weekly' || 'Manual request') }}
+    # GitHub starts no job of a called workflow that asks for more than this grant, even one its condition skips:
+    # android.yml's replace-older-request job, which a call skips, asks for actions: write.
+    permissions: &call-grant
+      contents: read
+      actions: write
     uses: ./.github/workflows/android.yml
     with: &fill
       trigger: ${{ github.event_name == 'push' && 'Main push' || github.event_name == 'schedule' && 'Weekly' || 'Manual request' }}
@@ -107,6 +112,7 @@ jobs:
     needs: [fill, discard]
     if: ${{ !cancelled() && needs.fill.result == 'failure' && needs.discard.result == 'success' }}
     name: ${{ format('{0} · Fill the Android Gradle cache again', github.event_name == 'push' && 'Main push' || github.event_name == 'schedule' && 'Weekly' || 'Manual request') }}
+    permissions: *call-grant
     uses: ./.github/workflows/android.yml
     with: *fill
 

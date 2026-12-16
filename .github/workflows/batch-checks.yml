@@ -413,6 +413,11 @@ jobs:
     needs: android-paths
     if: ${{ needs.android-paths.outputs.android == 'true' }}
     name: ${{ format('{0} · Android checks', inputs.trigger) }}
+    # GitHub starts no job of a called workflow that asks for more than this grant, even one its condition skips:
+    # android.yml's replace-older-request job, which a call skips, asks for actions: write.
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/android.yml
     with:
       trigger: ${{ inputs.trigger }}
