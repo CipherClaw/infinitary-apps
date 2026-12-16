@@ -4,8 +4,13 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
+import android.graphics.Rect
 import android.os.SystemClock
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
 import com.getinfinitary.app.PhoneApp
@@ -23,6 +28,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
+import kotlin.math.abs
 
 /**
  * The `shortcuts` part (scripts/android-test-plan.ts), the app shortcuts of docs/android.md, "App shortcuts": each of the
@@ -191,7 +197,8 @@ class ShortcutsJourney : CardLayoutJourney() {
     private class Answered(val words: String, val waitedMs: Long)
 
     /**
-     * Starts Message your first mate, types `words` and presses Send, as a person does; the answer and how long it took.
+     * Starts Message your first mate, types `words` and presses Send over the keyboard, as a person does; the answer and how
+     * long it took.
      * With `outOfReach`, it first waits until the session the panel started has lost the computer.
      */
     private fun send(words: String, outOfReach: Boolean = false): Answered {
@@ -199,10 +206,49 @@ class ShortcutsJourney : CardLayoutJourney() {
         val field = requireVisible(By.res("shortcut-words"), "the message field")
         if (outOfReach) assertTrue("The computer went out of reach", until(OUT_OF_REACH_MS) { !shown().canMessage.value })
         field.text = words
+        waitForPanelOverKeyboard(words)
         val started = SystemClock.uptimeMillis()
         tap(By.res("shortcut-send"))
         val said = answer(PhoneShortcut.SEND_LIMIT_MS + LATE_MS)
         return Answered(said.text, SystemClock.uptimeMillis() - started)
+    }
+
+    /**
+     * Waits until the panel holds `words` and stands in the middle of the room the keyboard leaves it, its last move before
+     * Send. The keyboard can come more than a second after the field asked for it, and an emulator with animations off moves
+     * the panel in one step as it comes, so a panel that stands still may be one the keyboard has yet to move: a tap sent to
+     * where Send stood then lands outside the panel and closes it with nothing sent.
+     */
+    private fun waitForPanelOverKeyboard(words: String) {
+        var room: Rect? = null
+        var panel: Rect? = null
+        val rests = until {
+            room = roomOverKeyboard()
+            panel = runCatching {
+                device.findObject(By.res("shortcut-panel").hasDescendant(By.res("shortcut-words").text(words)))?.visibleBounds
+            }.getOrNull()
+            // The room left over is split in whole pixels, so the two sides can differ by one.
+            room?.let { free -> panel?.let { abs((it.top - free.top) - (free.bottom - it.bottom)) <= 1 } } ?: false
+        }
+        if (!rests) fail("The panel never came to rest over the keyboard: panel ${panel ?: "without the words"}, room ${room ?: "unknown, the keyboard is down"}\n${dump()}")
+    }
+
+    /** The panel's window between its top bar and the keyboard, in screen pixels; null while the keyboard is down. */
+    private fun roomOverKeyboard(): Rect? {
+        var room: Rect? = null
+        instrumentation.runOnMainSync {
+            val resumed = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+            val window = resumed.firstOrNull { it is ShortcutActivity }?.window?.decorView ?: return@runOnMainSync
+            val insets = ViewCompat.getRootWindowInsets(window)?.takeIf { it.isVisible(WindowInsetsCompat.Type.ime()) } ?: return@runOnMainSync
+            val (left, top) = IntArray(2).also { window.getLocationOnScreen(it) }
+            room = Rect(
+                left,
+                top + insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()).top,
+                left + window.width,
+                top + window.height - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom,
+            )
+        }
+        return room
     }
 
     /** Starts Check what's waiting and reads its answer once it gives one. */
