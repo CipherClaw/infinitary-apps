@@ -169,8 +169,10 @@ class ShortcutsJourney : CardLayoutJourney() {
         // With no card waiting, Open a waiting card opens Home and says so.
         device.pressHome()
         start(fixed.first { it.id == "open" })
-        requireVisible(By.text(PhoneMessages.`cardOverlayNothing`()), "the words that no card waits", WAIT_MS)
-        requireVisible(By.res("settings-button"), "Home", REACH_MS)
+        assertEquals(PhoneMessages.`cardOverlayNothing`(), answer(WAIT_MS).text)
+        picture("shortcut-open-none")
+        tap(By.res("shortcut-close"))
+        requireVisible(By.res("settings-button"), "Home under the panel", REACH_MS)
 
         // Leave: the record names no computer, and the shortcuts say to join again.
         tap(By.res("settings-button"))

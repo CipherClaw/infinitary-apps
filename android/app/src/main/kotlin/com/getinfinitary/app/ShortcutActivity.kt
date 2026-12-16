@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -172,8 +171,8 @@ class ShortcutActivity : ComponentActivity() {
     }
 
     /**
-     * Open a waiting card: the record's first waiting card, through the widget's card link; Home, saying no card waits,
-     * when none does; the join line in a panel when the phone shows no computer.
+     * Open a waiting card: the record's first waiting card, through the widget's card link; Home, with a panel over it
+     * saying no card waits, when none does; the join line in a panel when the phone shows no computer.
      */
     private fun open() {
         work = lifecycleScope.launch {
@@ -189,9 +188,20 @@ class ShortcutActivity : ComponentActivity() {
                     }
                 }
                 PhoneShortcut.Opening.NoneWaiting -> {
+                    setContent {
+                        PhoneLook(appearance = app.appearance) {
+                            ShortcutPanel(
+                                title = PhoneMessages.`phoneShortcutOpenTitle`(),
+                                state = ShortcutPanel.Answered(PhoneMessages.`cardOverlayNothing`()),
+                                onClose = ::finish,
+                            )
+                        }
+                    }
                     startActivity(link(this@ShortcutActivity, PhoneGlanceLink.Home))
-                    Toast.makeText(applicationContext, PhoneMessages.`cardOverlayNothing`(), Toast.LENGTH_LONG).show()
-                    finish()
+                    // Home opens in the app's own task, in front of this one; starting this panel again brings its task
+                    // back in front, where the same action keeps the panel as it is (`onNewIntent`), so it says no card
+                    // waits over Home, as the iPhone's dialog does.
+                    startActivity(Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(OPEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 is PhoneShortcut.Opening.Card -> {
                     startActivity(link(this@ShortcutActivity, opening.link))

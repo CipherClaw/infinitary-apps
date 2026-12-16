@@ -450,7 +450,7 @@ Message asks for the words, then sends them once through the message box's own s
 `PhoneShortcut.send` waits at most 15 seconds: it says Sent only after the computer accepted the message, then closes after a moment; that nothing was sent when the computer stayed out of reach or contact went before the message left; the computer's own reason when it turned the message away; and to check before sending again when the answer was lost or came too late.
 It never queues or retries, and the limit ends only the wait, never a send already made.
 Check tries the computer for up to 8 seconds; once its board is read it writes the widget's record (`PhoneGlanceWriter`) and answers from it, and otherwise it answers from the kept record, saying the computer is out of reach and the time of its facts (`PhoneShortcut.said`).
-Open a waiting card opens the record's first card through the widget's card link, as a widget tap does; with no card waiting it opens Home and says so.
+Open a waiting card opens the record's first card through the widget's card link, as a widget tap does; with no card waiting it opens Home and says so in a panel over it, as the iPhone answers in a dialog.
 With no computer joined, as with the sample open or after Leave, each says to open Infinitary and join a computer, and opens nothing.
 None answers a card or changes work beyond the one message, and none runs on a locked phone: Android starts app shortcuts only from an unlocked launcher, and the panel does not show over the lock screen.
 
