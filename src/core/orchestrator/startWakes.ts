@@ -131,6 +131,13 @@ export type StartFacts =
       kind: "asked-start-waits";
       task: WakeTask;
       words: string;
+      /**
+       * The start this wait ended, one for each start asked for: the inbox
+       * drops a wake whose facts repeat the lane's last one (WI-3), and a
+       * start that waits as the last one did otherwise has the same facts.
+       * Absent on a row an older build queued.
+       */
+      attempt?: string;
     }
   | {
       /**
