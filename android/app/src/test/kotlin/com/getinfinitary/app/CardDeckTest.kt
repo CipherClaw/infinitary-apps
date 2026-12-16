@@ -153,10 +153,11 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("card-c-chart").performTouchInput { up() }
         compose.mainClock.advanceTimeBy(600)
         assertTrue(acts(computer, before).isEmpty())
-        compose.mainClock.autoAdvance = true
+        // The clock stays well inside the 4-second hold, so only the tap's flush can have sent the held choice.
         compose.onNode(hasTestTag("card-aside") and hasAnyAncestor(hasTestTag("card-c-buoys"))).performClick()
-        until { acts(computer, before).isNotEmpty() }
-        assertEquals("publish", acts(computer, before).first()["args"].list[1].text)
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
+        assertEquals("publish", acts(computer, before).firstOrNull()?.get("args")?.list?.get(1)?.text)
     }
 
     /** The switch off leaves the row as it was. */
