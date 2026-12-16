@@ -59,6 +59,7 @@ import {
   HandOverStepLog,
   undoHandOver,
 } from "./handOverJournal";
+import { forgetMoved, keepMovedToTell } from "./movedToTell";
 import {
   type ManifestReader,
   PACK_BYTES,
@@ -129,6 +130,11 @@ type Arriving = {
   addresses?: string[];
   addingAddress?: true;
   /**
+   * Set before Start at login here is: what it was, which an undo puts back,
+   * and what the move asked, absent when it asked nothing.
+   */
+  login?: { was: boolean; asked?: boolean };
+  /**
    * The hand-over of this computer's own work began: what it changed is noted
    * before each change in `HAND_OVER_STEPS_FILE` (`HandOverJournal`), and
    * `steps` holds only what an earlier version noted here, or an undo left.
@@ -170,6 +176,11 @@ export type IncomingHomeMoveOptions = {
   /** Starts the first mate here in the background; answers whether it started. */
   startHome: () => Promise<boolean>;
   /**
+   * Start at login for a first mate here, read and set as its own computer's
+   * Settings does; absent where nothing here can start one at login.
+   */
+  homeAtLogin?: HomeAtLogin;
+  /**
    * The environment a local server the integrations run starts with here;
    * `hostEnv` unless a test stands in its own search path and home folder.
    */
@@ -188,6 +199,8 @@ export type IncomingHomeMoveOptions = {
   handOver?: HandOverHost;
   log: (line: string) => void;
 };
+
+export type HomeAtLogin = { get: () => boolean; set: (on: boolean) => Promise<void> };
 
 /** What the arrive asks of the work service whose work it hands over. */
 export type HandOverHost = {
@@ -484,7 +497,13 @@ export class IncomingHomeMove {
     this.steps.set(move, { phase: "starting" });
     let started = await firstMateAnswers(join(this.options.homeData, LOCAL_DOOR_FOLDER));
     try {
-      if (!started) started = await this.options.startHome();
+      if (!started) {
+        // The stop may have come between the note and the setting itself.
+        if (state.login?.asked !== undefined) await this.setAtLogin(state.login.asked);
+        const from = this.manifestOf(move)?.head.name;
+        if (state.login && from) this.tellMoved(from);
+        started = await this.options.startHome();
+      }
     } catch (caught) {
       this.options.log(`could not start the first mate here: ${String(caught)}`);
     }
@@ -494,6 +513,27 @@ export class IncomingHomeMove {
       { addresses: state.addresses, started: true },
       state.handOver !== undefined,
     );
+  }
+
+  /**
+   * Sets Start at login for the first mate here. One the system refuses is
+   * logged and never undoes the move; Activity then says what it really is.
+   */
+  private async setAtLogin(on: boolean): Promise<void> {
+    const atLogin = this.options.homeAtLogin;
+    if (!atLogin) return;
+    try {
+      if (atLogin.get() !== on) await atLogin.set(on);
+    } catch (caught) {
+      // i18n-exempt: a line of the work log, never shown
+      this.options.log(`could not set start at login here: ${String(caught)}`);
+    }
+  }
+
+  /** Leaves the new first mate what its first Activity line says of the move. */
+  private tellMoved(from: string): void {
+    const atLogin = this.options.homeAtLogin;
+    if (atLogin) keepMovedToTell(this.options.homeData, { from, atLogin: atLogin.get() });
   }
 
   /** Keeps the arrival, which every later ask of the move answers, and drops the files that crossed. */
@@ -816,6 +856,10 @@ export class IncomingHomeMove {
     if (!existsSync(arrivingFile)) return true;
     const { homeData, homeDir, claudeDir } = this.options;
     const state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
+    if (state.login) {
+      void this.setAtLogin(state.login.was);
+      forgetMoved(homeData);
+    }
     // The hand-over moved files into the placed record's folders: they go
     // back before what was placed is removed.
     if (state.handOver) {
@@ -964,6 +1008,7 @@ export class IncomingHomeMove {
       background: this.options.background,
       secrets: { lock: this.options.lock !== undefined, own: keepsSecrets(homeData) },
       leftBytes: this.leftBytes(),
+      ...(this.options.homeAtLogin ? { canStartAtLogin: true as const } : {}),
     };
   }
 
@@ -1147,7 +1192,18 @@ export class IncomingHomeMove {
       }
       await this.handOver(order.move, state, keep);
       state.starting = true;
+      const atLogin = this.options.homeAtLogin;
+      // A takeover asks nothing of Start at login, and is no move to tell.
+      if (atLogin && !this.fromCopy.has(order.move))
+        state.login = {
+          was: atLogin.get(),
+          ...(manifest.startAtLogin === undefined ? {} : { asked: manifest.startAtLogin }),
+        };
       keep();
+      // Before the start: a first mate that runs already has its Start at login, and reads the
+      // note its first Activity line comes from.
+      if (state.login?.asked !== undefined) await this.setAtLogin(state.login.asked);
+      if (state.login) this.tellMoved(manifest.name);
       this.steps.set(order.move, { phase: "starting" });
       try {
         started = await this.options.startHome();

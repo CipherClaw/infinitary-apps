@@ -694,6 +694,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "تبقى أسرارك على هذا الحاسوب لأنه لا يملك طريقة لتأكيد هويتك. أضفها من جديد على {device} بعد النقل.",
   "settingsDevicesMoveSecretsStayNoLock": "تبقى أسرارك على هذا الحاسوب: لا توجد على {device} سلسلة مفاتيح تحفظها. أضفها من جديد على {device} بعد النقل.",
   "settingsDevicesMoveSecretsStayOlder": "تبقى أسرارك على هذا الحاسوب: يعمل على {device} إصدار أقدم من Infinitary لا يستطيع استلامها. حدّثه هناك قبل النقل، أو أضفها من جديد على {device} بعده.",
+  "settingsDevicesMoveStartAtLogin": "بدء نائب القبطان عند تسجيل الدخول إلى {device}",
   "settingsDevicesMoveStartHere": "شغّل نائب القبطان هنا مجددًا",
   "settingsDevicesMoveStartHereConfirm": "شغّله هنا",
   "settingsDevicesMoveStartHereSure": "إذا عاد {device} فقد يشغّل نائب القبطان أيضًا. تبقى أجهزتك مع هذا الحاسوب وترفض {device}.",

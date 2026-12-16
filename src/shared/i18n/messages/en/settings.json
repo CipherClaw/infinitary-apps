@@ -662,6 +662,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Your Secrets stay on this computer, because it has no way to confirm you. Add them again on {device} after the move.",
   "settingsDevicesMoveSecretsStayNoLock": "Your Secrets stay on this computer: {device} has no keychain to hold them. Add them again on {device} after the move.",
   "settingsDevicesMoveSecretsStayOlder": "Your Secrets stay on this computer: {device} runs an older Infinitary that cannot take them. Update it there before the move, or add them again on {device} afterwards.",
+  "settingsDevicesMoveStartAtLogin": "Start the first mate when {device} signs in",
   "settingsDevicesMoveStartHere": "Start my first mate here again",
   "settingsDevicesMoveStartHereConfirm": "Start it here",
   "settingsDevicesMoveStartHereSure": "If {device} comes back, it may run your first mate too. Your devices stay with this computer and refuse {device}.",

@@ -269,6 +269,8 @@
   "devicesMoveTask": "Moviendo primero una tarea iniciada a {computer}.",
   "devicesMoveTasks": "Moviendo primero las tareas iniciadas a {computer}: {done} de {total} movidas hasta ahora.",
   "devicesMoveWaitingInCopy": "{computer} está fuera de alcance, así que la copia lo espera. Sigue donde se quedó en cuanto {computer} vuelva.",
+  "devicesMovedAtLogin": "Tu primer oficial se mudó de {from} a {computer} y se inicia al iniciar sesión en {computer}",
+  "devicesMovedNotAtLogin": "Tu primer oficial se mudó de {from} a {computer} y no se inicia al iniciar sesión en {computer}. Para cambiarlo, activa «Abrir al iniciar sesión» en Configuración → General en {computer}",
   "devicesNearbyPort": "Puerto",
   "devicesNearbyPortPlaceholder": "Puerto 22",
   "devicesNearbyRemoteLoginOn": "Allí debe estar activada la Sesión remota.",

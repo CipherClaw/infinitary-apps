@@ -678,6 +678,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Ваши Секреты останутся на этом компьютере, потому что ему нечем подтвердить, что это вы. После переезда добавьте их снова на компьютере {device}.",
   "settingsDevicesMoveSecretsStayNoLock": "Ваши Секреты останутся на этом компьютере: на компьютере {device} нет связки ключей, где их можно хранить. После переезда добавьте их снова на компьютере {device}.",
   "settingsDevicesMoveSecretsStayOlder": "Ваши Секреты останутся на этом компьютере: на компьютере {device} старая версия Infinitary, которая не может их принять. Обновите там Infinitary до переезда или потом добавьте Секреты снова на компьютере {device}.",
+  "settingsDevicesMoveStartAtLogin": "Запускать старпома при входе в систему на компьютере {device}",
   "settingsDevicesMoveStartHere": "Снова запустить старпома здесь",
   "settingsDevicesMoveStartHereConfirm": "Запустить здесь",
   "settingsDevicesMoveStartHereSure": "Если компьютер {device} вернётся, ваш старпом может заработать и на нём. Ваши устройства останутся с этим компьютером и откажут компьютеру {device}.",

@@ -670,6 +670,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Vos Secrets restent sur cet ordinateur, car il n’a aucun moyen de vous confirmer. Ajoutez-les à nouveau sur {device} après le déplacement.",
   "settingsDevicesMoveSecretsStayNoLock": "Vos Secrets restent sur cet ordinateur : {device} n’a pas de trousseau pour les garder. Ajoutez-les à nouveau sur {device} après le déplacement.",
   "settingsDevicesMoveSecretsStayOlder": "Vos Secrets restent sur cet ordinateur : {device} exécute une version plus ancienne d’Infinitary qui ne peut pas les recevoir. Mettez-la à jour là-bas avant le déplacement, ou ajoutez-les à nouveau sur {device} ensuite.",
+  "settingsDevicesMoveStartAtLogin": "Démarrer le second à la connexion sur {device}",
   "settingsDevicesMoveStartHere": "Relancer mon second ici",
   "settingsDevicesMoveStartHereConfirm": "Le lancer ici",
   "settingsDevicesMoveStartHereSure": "Si {device} revient, il pourrait aussi faire tourner votre second. Vos appareils restent avec cet ordinateur et refusent {device}.",

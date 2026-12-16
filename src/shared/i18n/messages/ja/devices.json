@@ -257,6 +257,8 @@
   "devicesMoveTask": "開始済みのタスク 1 件を先に {computer} へ移しています。",
   "devicesMoveTasks": "開始済みのタスクを先に {computer} へ移しています。{total} 件中 {done} 件が移動済みです。",
   "devicesMoveWaitingInCopy": "{computer} に接続できないため、コピーは待機しています。{computer} が戻ると、止まったところから続けます。",
+  "devicesMovedAtLogin": "一等航海士が {from} から {computer} へ移りました。{computer} へのサインイン時に起動します",
+  "devicesMovedNotAtLogin": "一等航海士が {from} から {computer} へ移りました。{computer} へのサインイン時には起動しません。変更するには、{computer} の 設定 → 一般 で「サインイン時に起動」をオンにしてください",
   "devicesNearbyPort": "ポート",
   "devicesNearbyPortPlaceholder": "ポート 22",
   "devicesNearbyRemoteLoginOn": "そのコンピューターで「リモートログイン」をオンにする必要があります。",
