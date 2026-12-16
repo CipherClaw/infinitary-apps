@@ -4,6 +4,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { git } from "../workspace/git";
 import { packWork, unpackWork } from "../workspace/workMove";
 import type { HandOverJournal } from "./handOverJournal";
+import { carryNamed } from "./handOverObjects";
 
 /**
  * A task's working copy on a computer's work service, handed to the first
@@ -208,6 +209,7 @@ async function relink(
   const gitDir = await gitDirOf(project);
   if (resolve(clone) === resolve(gitDir)) throw new Error("it already belongs to the project");
   await carryObjects(copy, project, gitDir, before, task, journal);
+  await carryNamed(copy, admin, project);
   await carrySettings(clone, project, gitDir, before.branch, journal);
   let name = basename(copy);
   for (let n = 2; existsSync(join(gitDir, "worktrees", name)); n++) name = `${basename(copy)}-${n}`;

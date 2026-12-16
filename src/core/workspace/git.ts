@@ -68,6 +68,8 @@ export async function git(
     env?: NodeJS.ProcessEnv;
     timeoutMs?: number;
     trim?: boolean;
+    /** What git reads on its standard input, such as a list too long for its arguments. */
+    input?: string;
     /**
      * Ends git when it aborts, as the timeout does: git and every program
      * it started, its remote helpers included (`gitProcess.ts`).
@@ -332,6 +334,7 @@ async function runGit(
     env?: NodeJS.ProcessEnv;
     timeoutMs?: number;
     trim?: boolean;
+    input?: string;
     signal?: AbortSignal;
   },
 ): Promise<string> {
@@ -341,6 +344,7 @@ async function runGit(
   const stdout = await runGitProcess(command.file, command.args, {
     maxBuffer: 16 * 1024 * 1024,
     ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}),
+    ...(options.input === undefined ? {} : { input: options.input }),
     ...(options.signal ? { signal: options.signal } : {}),
     env: {
       ...hostEnv(),

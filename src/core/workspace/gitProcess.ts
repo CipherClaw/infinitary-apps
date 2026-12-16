@@ -25,6 +25,7 @@ export function runGitProcess(
     env: NodeJS.ProcessEnv;
     maxBuffer: number;
     timeoutMs?: number;
+    input?: string;
     signal?: AbortSignal;
   },
 ): Promise<string> {
@@ -37,6 +38,11 @@ export function runGitProcess(
       return;
     }
     const child = spawn(file, args, { env: options.env, detached: ownGroup });
+    if (options.input !== undefined) {
+      // A git that ended before it read all of it breaks the pipe; its exit says why.
+      child.stdin.on("error", () => {});
+      child.stdin.end(options.input);
+    }
     const output = { stdout: [] as Buffer[], stderr: [] as Buffer[] };
     const bytes = { stdout: 0, stderr: 0 };
     let failure: Error | undefined;

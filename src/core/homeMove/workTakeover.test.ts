@@ -7,12 +7,14 @@ import {
   readFileSync,
   realpathSync,
   renameSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { HOME_ARRIVE_ORDER, HOME_MOVE_MANIFEST } from "@shared/homeMove";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { WORK } from "../../../tests/helpers/handedOverCopy";
 import {
   destination,
   filesUnder,
@@ -120,6 +122,60 @@ describe("a first mate arriving over a computer's work service", () => {
       expect(existsSync(join(at.homeData, "moved-away", MOVE, "work", "repos", "project"))).toBe(
         true,
       );
+    },
+    TIMEOUT_MS,
+  );
+
+  // INF-14072: a conflict resolved before a move left git's cleanup failing in the project at
+  // every commit and fetch, 3.88 GiB of partial packs in 28 hours.
+  it(
+    "brings all the copy's index and history log name, so git's cleanup finishes in the project folder",
+    async () => {
+      const at = await world();
+      const replaced = await git(at.copy, ["rev-parse", "HEAD"]);
+      await WORK.amend(at.copy, "Hello again");
+      await WORK.rebase(at.copy, "Hello");
+      await WORK.later(at.copy, "To do");
+      // A person's own settings and tag: bringing objects deletes no ref the clone lacks.
+      await git(at.project, ["config", "fetch.prune", "true"]);
+      await git(at.project, ["config", "fetch.pruneTags", "true"]);
+      await git(at.project, ["tag", "my-own"]);
+
+      const { result } = await handOver(at);
+
+      expect(result.tasks).toEqual([{ id: "t1", copy: "linked" }]);
+      await git(at.project, ["gc", "--quiet"]);
+      expect(
+        readdirSync(join(at.project, ".git", "objects", "pack")).filter((name) =>
+          name.startsWith("tmp_pack"),
+        ),
+      ).toEqual([]);
+      // The history log's older version can still be restored.
+      expect(await git(at.copy, ["show", `${replaced}:page.html`])).toBe("<h1>Hello there</h1>");
+      expect(await git(at.project, ["tag"])).toBe("my-own");
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "unpacks anew a copy whose clone lacks a file version its index names, so git's cleanup finishes in the project folder",
+    async () => {
+      const at = await world();
+      await WORK.rebase(at.copy, "Hello");
+      // As a cleanup by git before 2.38 leaves a clone: the version from before the conflict was
+      // resolved is gone once no history log names its commit, while the index still names it.
+      await git(at.copy, ["reflog", "expire", "--expire=now", "--all"]);
+      const undo = await git(at.copy, ["ls-files", "--resolve-undo"]);
+      const ours = /^\d+ ([0-9a-f]+) 3\t/m.exec(undo)?.[1] as string;
+      expect(await git(at.copy, ["cat-file", "blob", ours])).toBe("Hello ours");
+      rmSync(join(at.clone, ".git", "objects", ours.slice(0, 2), ours.slice(2)));
+
+      const { result, lines } = await handOver(at);
+
+      expect(result.tasks).toEqual([{ id: "t1", copy: "unpacked" }]);
+      expect(lines.join("\n")).toContain(`its index names ${ours}`);
+      await git(at.project, ["gc", "--quiet"]);
+      expect(readFileSync(join(at.copy, "page.html"), "utf8")).toBe("Hello both\n");
     },
     TIMEOUT_MS,
   );

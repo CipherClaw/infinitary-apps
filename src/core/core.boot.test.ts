@@ -1,5 +1,12 @@
 import { X509Certificate } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import { CONNECTION_PORT } from "@shared/connection";
@@ -16,6 +23,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../../tests/e2e/mockModels";
 import { fakeHost, listening, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
 import { recordNewerMigration } from "../../tests/helpers/database";
+import {
+  lacks,
+  leaveAsBefore,
+  relinkCopy,
+  serviceCopy,
+  setCloneAside,
+  WORK,
+} from "../../tests/helpers/handedOverCopy";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { PrivateSites } from "./browser/privateSites";
 import { WebSignIns } from "./browser/webSignIns";
@@ -1329,6 +1344,27 @@ describe("a join of the work beside the first mate held part way", () => {
     expect(existsSync(join(userData, "firstmate.db"))).toBe(false);
     expect(readFileSync(join(userData, JOINING_STEPS_FILE), "utf8")).toBe(steps);
   });
+});
+
+// INF-14072: a computer whose work an earlier version handed over to its first mate keeps the
+// project folders that version left short, so the start after the update repairs them.
+describe("a project folder an earlier hand-over left short", () => {
+  it("holds what its working copy names after the next start", async () => {
+    const userData = realpathSync(scratchDir("fm-core-hand-over-"));
+    const { project, copy } = await serviceCopy(userData, 2);
+    await WORK.rebase(copy, "Hello");
+    expect(await relinkCopy(userData)).toBe("linked");
+    await leaveAsBefore(copy, project);
+    setCloneAside(userData);
+    expect(await lacks(project)).not.toEqual([]);
+
+    const core = await startCore(fakeHost(userData).host);
+    try {
+      await vi.waitFor(async () => expect(await lacks(project)).toEqual([]), { timeout: 10_000 });
+    } finally {
+      await core.dispose();
+    }
+  }, 20_000);
 });
 
 /**

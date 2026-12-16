@@ -7,6 +7,7 @@ import { ownComputerName } from "./devices/computerName";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
+import { repairHandedOver } from "./homeMove/handOverRepair";
 import {
   JoinHeldError,
   type JoinWorkOptions,
@@ -272,6 +273,12 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // Each project's folder is read once against where the project lives, in
   // the background, so the window opens as fast as before (INF-572).
   if (!paused) void services.supervisor.inPlaceWork.checkFoldersAtStart();
+  // What a hand-over of this computer's work left out of a project's folder is
+  // brought in once, in the background, so git's cleanup there finishes.
+  if (!paused)
+    void repairHandedOver(host.app.userDataDir, (line) => console.warn(`[devices] ${line}`)).catch(
+      () => {},
+    );
   // Build any new or changed optional query indexes after the core starts
   // running so first starts after updates never stall database open (INF-9443, INF-9464).
   const cancelDeferredIndexes = paused
