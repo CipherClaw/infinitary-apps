@@ -207,6 +207,7 @@ export const ANDROID_LANE_FILES = [
   "scripts/affected-android.ts",
   "scripts/android-part-times.json",
   "scripts/android-journeys.ts",
+  "scripts/android-emulator-stop.ts",
   "scripts/android-journey-passes.ts",
   "scripts/android-alignment.ts",
   "scripts/build-android-tailscale.sh",

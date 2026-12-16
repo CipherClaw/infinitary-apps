@@ -391,7 +391,9 @@ jobs:
           avd-name: ${{ matrix.device == 'compact' && 'test' || format('infinitary-{0}', matrix.device) }}
           force-avd-creation: ${{ matrix.device == 'compact' }}
           disable-animations: true
-          script: node scripts/android-journeys.ts "$CLASSES"
+          # The action's own stop waits for the emulator with no limit, so the emulator is stopped first with one
+          # (scripts/android-emulator-stop.ts), whatever the journeys ended with, and the step keeps their result.
+          script: node scripts/android-journeys.ts "$CLASSES"; journeys=$?; node scripts/android-emulator-stop.ts; exit $journeys
       - id: keep-passes
         name: Keep completed journey passes for a rerun
         if: ${{ always() && (steps.emulator.outcome == 'success' || steps.emulator.outcome == 'failure' || steps.emulator.outcome == 'cancelled') }}
