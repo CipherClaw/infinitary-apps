@@ -62,9 +62,12 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   const settings = await screenshot(settingsUrl);
   const integrations = await screenshot(integrationsUrl);
   const field = messageBox() as HTMLTextAreaElement;
-  pastePictures(field, settings.png, [{ name: "image.png" }]);
-  pastePictures(field, integrations.png, [{ name: "image.png" }]);
   const box = "[data-voice-input-shell]";
+  // A picture joins the box when its own read ends, so each paste waits for the one before it:
+  // pasted together, a later picture whose read ends first takes the earlier one's place.
+  pastePictures(field, settings.png, [{ name: "image.png" }]);
+  await expect.poll(() => thumbs(box).length).toBe(1);
+  pastePictures(field, integrations.png, [{ name: "image.png" }]);
   await expect.poll(() => thumbs(box).length).toBe(2);
   const [first, second] = thumbs(box) as [HTMLButtonElement, HTMLButtonElement];
   await expect.poll(() => first.querySelector("img")?.naturalWidth ?? 0).toBeGreaterThan(0);
@@ -168,9 +171,10 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
 
   // Section: with more pictures than the chip row shows, Tab reaching a cut-off thumbnail scrolls
   // the row to it, and the peek shows beside the thumbnail where it now sits.
-  for (let shot = 0; shot < 5; shot++)
+  for (let shot = 0; shot < 5; shot++) {
     pastePictures(field, settings.png, [{ name: `shot-${shot}.png` }]);
-  await expect.poll(() => thumbs(box).length).toBe(5);
+    await expect.poll(() => thumbs(box).length).toBe(shot + 1);
+  }
   const row = document.querySelector<HTMLElement>("[data-voice-input-chips]") as HTMLElement;
   expect(row.scrollWidth).toBeGreaterThan(row.clientWidth);
   const last = thumbs(box)[4] as HTMLButtonElement;
