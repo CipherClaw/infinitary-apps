@@ -2120,6 +2120,8 @@
     <string name="devicesMoveTask">Une tâche démarrée passe d’abord sur %1$s.</string>
     <string name="devicesMoveTasks">Les tâches démarrées passent d’abord sur %1$s : %2$s sur %3$s déplacées pour l’instant.</string>
     <string name="devicesMoveWaitingInCopy">%1$s est hors de portée, la copie l’attend donc. Elle reprend là où elle s’est arrêtée dès que %1$s est de retour.</string>
+    <string name="devicesMovedAtLogin">Votre second est passé de %2$s à %1$s et démarre à la connexion sur %1$s</string>
+    <string name="devicesMovedNotAtLogin">Votre second est passé de %2$s à %1$s et ne démarre pas à la connexion sur %1$s. Pour changer cela, activez « Ouvrir à la connexion » dans Réglages → Général sur %1$s</string>
     <string name="devicesNearbyPort">Port</string>
     <string name="devicesNearbyPortPlaceholder">Port 22</string>
     <string name="devicesNearbyRemoteLoginOn">La Session à distance doit y être activée.</string>
@@ -5973,6 +5975,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Vos Secrets restent sur cet ordinateur, car il n’a aucun moyen de vous confirmer. Ajoutez-les à nouveau sur %1$s après le déplacement.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Vos Secrets restent sur cet ordinateur : %1$s n’a pas de trousseau pour les garder. Ajoutez-les à nouveau sur %1$s après le déplacement.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Vos Secrets restent sur cet ordinateur : %1$s exécute une version plus ancienne d’Infinitary qui ne peut pas les recevoir. Mettez-la à jour là-bas avant le déplacement, ou ajoutez-les à nouveau sur %1$s ensuite.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Démarrer le second à la connexion sur %1$s</string>
     <string name="settingsDevicesMoveStartHere">Relancer mon second ici</string>
     <string name="settingsDevicesMoveStartHereConfirm">Le lancer ici</string>
     <string name="settingsDevicesMoveStartHereSure">Si %1$s revient, il pourrait aussi faire tourner votre second. Vos appareils restent avec cet ordinateur et refusent %1$s.</string>

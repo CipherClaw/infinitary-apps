@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "9784686e5f63c0e8"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -235,6 +235,8 @@ Wenn du eine andere Adresse für den Computer kennst, etwa einen weitergeleitete
 Antwortet der neue Computer dort, versuchen deine Geräte diese Adresse nach dem Umzug zuerst.
 Auf einem Mac, auf dem macOS Infinitary dein lokales Netzwerk nicht nutzen lässt, sagt die Liste das und nennt, wo du es erlaubst: Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk.
 Deine anderen verbundenen Computer, Fenster und Telefone wählen sie ebenfalls an, jedes über sein eigenes integriertes Tailscale, wenn es an ist, und die Liste nennt die, die ihn erreicht haben; eines, das es nicht konnte, steht als Warnung mit jeder Adresse da, die es versucht hat, und **Jetzt umziehen** geht trotzdem, da du deinen ersten Offizier nach dem Umzug vielleicht auf anderem Weg erreichst.
+Die Liste bietet auch **Den ersten Offizier bei der Anmeldung auf Mac mini starten** an, mit dem Namen dieses Computers, und das ist an, solange du das Häkchen nicht entfernst.
+Wenn dein erster Offizier ankommt, steht unter Aktivität, ob er dort bei der Anmeldung startet; ändern kannst du das später mit **Bei Anmeldung starten** unter Einstellungen → **Allgemein** auf diesem Computer.
 Sobald er dort läuft, kann dieser Computer deinen ersten Offizier steuern und ausführen.
 Der Computer, den er verlassen hat, übernimmt weiter Arbeit und lässt **Kann deinen ersten Offizier steuern** und **Kann deinen ersten Offizier ausführen** eingeschaltet, außer du hast einen davon ausgeschaltet, um den Umzug zu starten.
 Er behält die Abos und anderen Anmeldungen, die dein erster Offizier dort hatte, und übernimmt so Arbeit, ohne dass du dich erneut anmelden musst.

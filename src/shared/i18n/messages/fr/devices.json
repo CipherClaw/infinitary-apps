@@ -269,6 +269,8 @@
   "devicesMoveTask": "Une tâche démarrée passe d’abord sur {computer}.",
   "devicesMoveTasks": "Les tâches démarrées passent d’abord sur {computer} : {done} sur {total} déplacées pour l’instant.",
   "devicesMoveWaitingInCopy": "{computer} est hors de portée, la copie l’attend donc. Elle reprend là où elle s’est arrêtée dès que {computer} est de retour.",
+  "devicesMovedAtLogin": "Votre second est passé de {from} à {computer} et démarre à la connexion sur {computer}",
+  "devicesMovedNotAtLogin": "Votre second est passé de {from} à {computer} et ne démarre pas à la connexion sur {computer}. Pour changer cela, activez « Ouvrir à la connexion » dans Réglages → Général sur {computer}",
   "devicesNearbyPort": "Port",
   "devicesNearbyPortPlaceholder": "Port 22",
   "devicesNearbyRemoteLoginOn": "La Session à distance doit y être activée.",

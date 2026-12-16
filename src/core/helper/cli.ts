@@ -68,7 +68,13 @@ import { fetchedLauncher, type HelperIO, joinHome } from "./join";
 import { moveWork } from "./moveWork";
 import type { HelperPlace } from "./place";
 import { finishRemoval, helperStatus, startHelper, workLog } from "./run";
-import { startRunAgent } from "./runAgent";
+import {
+  type RunAgentContext,
+  type RunManager,
+  runAgentAtLogin,
+  setRunAgentAtLogin,
+  startRunAgent,
+} from "./runAgent";
 import { type Launcher, userUnitsDir } from "./serviceLifecycle";
 import { runsSourceBuild } from "./sourceBuild";
 import { markLegacyWorkTask } from "./windowsTask";
@@ -718,6 +724,19 @@ async function runCommand(
           owner !== undefined && !someRemoteAllowed(owner.current().effective, ["work-computers"]),
       });
       const { serviceManager } = context;
+      // The first mate, when its home moves here (docs/devices.md, "Moving
+      // the first mate"): the app's own run on the data folder beside this
+      // work folder, in the background, as the window starts it.
+      const homeAgent = (manager: RunManager): RunAgentContext => ({
+        label: runLabelOf(place.flavor),
+        dataDir: dirname(dataDir),
+        homeDir: context.homeDir,
+        uid,
+        unitsDir: userUnitsDir(context.env, context.homeDir),
+        launcher: fetchedLauncher(readInstalled(dataDir).app) ?? context.launcher,
+        env: context.backgroundEnv,
+        ...manager,
+      });
       const started = startHelper({
         ...(owner && dataDir === place.dataDir ? { managedPolicy: owner } : {}),
         dataDir,
@@ -751,22 +770,13 @@ async function runCommand(
         ...(context.setAsideProcess ? { setAsideProcess: context.setAsideProcess } : {}),
         signOutClaude,
         cleanUp: removing,
-        // The first mate, when its home moves here (docs/devices.md, "Moving
-        // the first mate"): the app's own run starts on the data folder beside
-        // this work folder, in the background, as the window's would.
         ...(serviceManager
           ? {
-              startHome: async () =>
-                (await startRunAgent({
-                  label: runLabelOf(place.flavor),
-                  dataDir: dirname(dataDir),
-                  homeDir: context.homeDir,
-                  uid,
-                  unitsDir: userUnitsDir(context.env, context.homeDir),
-                  launcher: fetchedLauncher(readInstalled(dataDir).app) ?? context.launcher,
-                  env: context.backgroundEnv,
-                  ...serviceManager,
-                })) === "running",
+              startHome: async () => (await startRunAgent(homeAgent(serviceManager))) === "running",
+              homeAtLogin: {
+                get: () => runAgentAtLogin(homeAgent(serviceManager)),
+                set: (on: boolean) => setRunAgentAtLogin(homeAgent(serviceManager), on),
+              },
             }
           : {}),
       });

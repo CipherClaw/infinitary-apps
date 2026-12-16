@@ -565,6 +565,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         signal,
       ),
     background: Boolean(options.startHome),
+    ...(options.homeAtLogin ? { homeAtLogin: options.homeAtLogin } : {}),
     ...(options.homeMoveFree ? { free: options.homeMoveFree } : {}),
     ...(options.standbyLock ? { lock: options.standbyLock.custody } : {}),
     // Its own work goes to the first mate arriving here, so the computer is one device.

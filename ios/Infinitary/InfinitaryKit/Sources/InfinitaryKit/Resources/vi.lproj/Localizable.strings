@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Đang chuyển trước một tác vụ đã khởi chạy sang %1$@.";
 "devicesMoveTasks" = "Đang chuyển trước các tác vụ đã khởi chạy sang %1$@: đến giờ đã chuyển %2$@ trong số %3$@.";
 "devicesMoveWaitingInCopy" = "%1$@ nằm ngoài tầm với, nên bản sao đang chờ nó. Bản sao tiếp tục từ chỗ đã dừng ngay khi %1$@ quay lại.";
+"devicesMovedAtLogin" = "Thuyền phó của bạn đã chuyển từ %2$@ sang %1$@ và khởi chạy khi đăng nhập vào %1$@";
+"devicesMovedNotAtLogin" = "Thuyền phó của bạn đã chuyển từ %2$@ sang %1$@ và không khởi chạy khi đăng nhập vào %1$@. Để thay đổi, hãy bật “Khởi chạy khi đăng nhập” trong Cài đặt → Chung trên %1$@";
 "devicesNearbyPort" = "Cổng";
 "devicesNearbyPortPlaceholder" = "Cổng 22";
 "devicesNearbyRemoteLoginOn" = "Đăng nhập từ xa phải được bật ở đó.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Bí mật của bạn sẽ ở lại máy tính này vì máy không có cách xác nhận bạn. Hãy thêm lại chúng trên %1$@ sau khi chuyển.";
 "settingsDevicesMoveSecretsStayNoLock" = "Bí mật của bạn sẽ ở lại máy tính này: %1$@ không có chuỗi khóa để lưu chúng. Hãy thêm lại chúng trên %1$@ sau khi chuyển.";
 "settingsDevicesMoveSecretsStayOlder" = "Bí mật của bạn sẽ ở lại máy tính này: %1$@ đang chạy phiên bản Infinitary cũ hơn nên không nhận được chúng. Hãy cập nhật ở đó trước khi chuyển, hoặc thêm lại chúng trên %1$@ sau.";
+"settingsDevicesMoveStartAtLogin" = "Khởi chạy thuyền phó khi đăng nhập vào %1$@";
 "settingsDevicesMoveStartHere" = "Khởi chạy lại thuyền phó của tôi ở đây";
 "settingsDevicesMoveStartHereConfirm" = "Khởi chạy ở đây";
 "settingsDevicesMoveStartHereSure" = "Nếu %1$@ hoạt động lại, nó cũng có thể chạy thuyền phó của bạn. Các thiết bị của bạn sẽ ở lại với máy tính này và từ chối %1$@.";

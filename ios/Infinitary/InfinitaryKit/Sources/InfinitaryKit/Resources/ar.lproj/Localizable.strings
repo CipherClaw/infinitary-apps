@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "يجري أولًا نقل مهمة بدأت إلى %1$@.";
 "devicesMoveTasks" = "يجري أولًا نقل المهام التي بدأت إلى %1$@: نُقل %2$@ من %3$@ حتى الآن.";
 "devicesMoveWaitingInCopy" = "%1$@ خارج النطاق، لذا ينتظره النسخ. يتابع من حيث توقّف بمجرد أن يعود %1$@.";
+"devicesMovedAtLogin" = "انتقل نائب القبطان من %2$@ إلى %1$@، ويبدأ عند تسجيل الدخول إلى %1$@";
+"devicesMovedNotAtLogin" = "انتقل نائب القبطان من %2$@ إلى %1$@، ولا يبدأ عند تسجيل الدخول إلى %1$@. لتغيير ذلك، شغّل «البدء عند تسجيل الدخول» في الإعدادات ← عام على %1$@";
 "devicesNearbyPort" = "المنفذ";
 "devicesNearbyPortPlaceholder" = "المنفذ 22";
 "devicesNearbyRemoteLoginOn" = "يجب أن يكون «تسجيل الدخول عن بُعد» مفعّلًا هناك.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "تبقى أسرارك على هذا الحاسوب لأنه لا يملك طريقة لتأكيد هويتك. أضفها من جديد على %1$@ بعد النقل.";
 "settingsDevicesMoveSecretsStayNoLock" = "تبقى أسرارك على هذا الحاسوب: لا توجد على %1$@ سلسلة مفاتيح تحفظها. أضفها من جديد على %1$@ بعد النقل.";
 "settingsDevicesMoveSecretsStayOlder" = "تبقى أسرارك على هذا الحاسوب: يعمل على %1$@ إصدار أقدم من Infinitary لا يستطيع استلامها. حدّثه هناك قبل النقل، أو أضفها من جديد على %1$@ بعده.";
+"settingsDevicesMoveStartAtLogin" = "بدء نائب القبطان عند تسجيل الدخول إلى %1$@";
 "settingsDevicesMoveStartHere" = "شغّل نائب القبطان هنا مجددًا";
 "settingsDevicesMoveStartHereConfirm" = "شغّله هنا";
 "settingsDevicesMoveStartHereSure" = "إذا عاد %1$@ فقد يشغّل نائب القبطان أيضًا. تبقى أجهزتك مع هذا الحاسوب وترفض %1$@.";

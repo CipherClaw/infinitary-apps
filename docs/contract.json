@@ -18635,6 +18635,10 @@
             "type": "boolean",
             "const": true
           },
+          "canStartAtLogin": {
+            "type": "boolean",
+            "const": true
+          },
           "addressCheck": {
             "type": "string",
             "enum": [
@@ -18679,12 +18683,22 @@
             "additionalProperties": false
           },
           {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "boolean"
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 3
+        "maxItems": 4
       },
       "response": {
         "type": "object",
@@ -196865,6 +196879,10 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 9007199254740991
+            },
+            "canStartAtLogin": {
+              "type": "boolean",
+              "const": true
             }
           },
           "required": [

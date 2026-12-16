@@ -177,7 +177,7 @@ export function commandStarter(options: {
     },
     atLogin: {
       get: () => runAgentAtLogin(context),
-      set: (enabled) => setRunAgentAtLogin(context, enabled),
+      set: (enabled) => void setRunAgentAtLogin(context, enabled),
     },
     inPlace: () => runAgentInPlace(context),
     stop: (how) => stopRunAgent(context, how),

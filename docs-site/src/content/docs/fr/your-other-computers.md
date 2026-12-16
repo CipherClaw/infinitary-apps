@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "7d4fdad758f8c8ad"
+    "9784686e5f63c0e8"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -235,6 +235,8 @@ Si vous connaissez une autre adresse pour cet ordinateur, par exemple un port re
 Si le nouvel ordinateur répond à cette adresse, vos appareils l’essaient en premier après le déplacement.
 Sur un Mac où macOS n’a pas laissé Infinitary utiliser votre réseau local, la liste le dit et nomme où l’autoriser : Réglages Système › Confidentialité et sécurité › Réseau local.
 Vos autres ordinateurs, fenêtres et téléphones connectés l’appellent aussi, chacun par son propre Tailscale intégré lorsqu’il est activé, et la liste nomme ceux qui l’ont joint ; un appareil qui n’a pas pu apparaît en avertissement avec chaque adresse essayée, et **Déplacer maintenant** reste possible, car vous joindrez peut-être votre second autrement après le déplacement.
+La liste propose aussi **Démarrer le second à la connexion sur Mac mini**, avec le nom de cet ordinateur, et c’est activé sauf si vous décochez la case.
+À l’arrivée de votre second, Activité indique s’il y démarre à la connexion ; vous pouvez changer cela plus tard avec **Ouvrir à la connexion** dans Réglages → **Général** sur cet ordinateur.
 Une fois qu’il y tourne, cet ordinateur peut contrôler et faire tourner votre second.
 L’ordinateur qu’il a quitté continue à prendre du travail, et garde **Peut contrôler votre second** et **Peut faire tourner votre second** activés, sauf si vous avez désactivé l’un d’eux pour lancer le déplacement.
 Il garde les abonnements et les autres connexions que votre second y avait, et prend donc du travail sans vous demander de vous reconnecter.

@@ -662,6 +662,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "Deine Geheimnisse bleiben auf diesem Computer, weil er dich nicht bestätigen kann. Füge sie nach dem Umzug auf {device} erneut hinzu.",
   "settingsDevicesMoveSecretsStayNoLock": "Deine Geheimnisse bleiben auf diesem Computer: {device} hat keinen Schlüsselbund, der sie aufbewahren kann. Füge sie nach dem Umzug auf {device} erneut hinzu.",
   "settingsDevicesMoveSecretsStayOlder": "Deine Geheimnisse bleiben auf diesem Computer: Auf {device} läuft ein älteres Infinitary, das sie nicht übernehmen kann. Aktualisiere es dort vor dem Umzug oder füge sie danach auf {device} erneut hinzu.",
+  "settingsDevicesMoveStartAtLogin": "Den ersten Offizier bei der Anmeldung auf {device} starten",
   "settingsDevicesMoveStartHere": "Meinen ersten Offizier wieder hier starten",
   "settingsDevicesMoveStartHereConfirm": "Hier starten",
   "settingsDevicesMoveStartHereSure": "Wenn {device} zurückkommt, führt es deinen ersten Offizier vielleicht auch aus. Deine Geräte bleiben bei diesem Computer und lehnen {device} ab.",

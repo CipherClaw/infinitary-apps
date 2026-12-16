@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Moving one started task to %1$@ first.";
 "devicesMoveTasks" = "Moving started tasks to %1$@ first: %2$@ of %3$@ moved so far.";
 "devicesMoveWaitingInCopy" = "%1$@ is out of reach, so the copy waits for it. It carries on where it stopped once %1$@ is back.";
+"devicesMovedAtLogin" = "Your first mate moved from %2$@ to %1$@, and starts when %1$@ signs in";
+"devicesMovedNotAtLogin" = "Your first mate moved from %2$@ to %1$@, and does not start when %1$@ signs in. To change that, turn on Start at login in Settings → General on %1$@";
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";
 "devicesNearbyRemoteLoginOn" = "Remote Login must be on there.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Your Secrets stay on this computer, because it has no way to confirm you. Add them again on %1$@ after the move.";
 "settingsDevicesMoveSecretsStayNoLock" = "Your Secrets stay on this computer: %1$@ has no keychain to hold them. Add them again on %1$@ after the move.";
 "settingsDevicesMoveSecretsStayOlder" = "Your Secrets stay on this computer: %1$@ runs an older Infinitary that cannot take them. Update it there before the move, or add them again on %1$@ afterwards.";
+"settingsDevicesMoveStartAtLogin" = "Start the first mate when %1$@ signs in";
 "settingsDevicesMoveStartHere" = "Start my first mate here again";
 "settingsDevicesMoveStartHereConfirm" = "Start it here";
 "settingsDevicesMoveStartHereSure" = "If %1$@ comes back, it may run your first mate too. Your devices stay with this computer and refuse %1$@.";

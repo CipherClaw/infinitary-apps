@@ -654,6 +654,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "你的機密會留在這台電腦上，因為它無法確認你的身分。請在搬移後在 {device} 上重新新增。",
   "settingsDevicesMoveSecretsStayNoLock": "你的機密會留在這台電腦上：{device} 沒有可保存它們的鑰匙圈。請在搬移後在 {device} 上重新新增。",
   "settingsDevicesMoveSecretsStayOlder": "你的機密會留在這台電腦上：{device} 執行的 Infinitary 版本較舊，無法接收它們。請在搬移前在那裡更新，或在搬移後在 {device} 上重新新增。",
+  "settingsDevicesMoveStartAtLogin": "登入 {device} 時啟動大副",
   "settingsDevicesMoveStartHere": "在這裡重新啟動我的大副",
   "settingsDevicesMoveStartHereConfirm": "在這裡啟動",
   "settingsDevicesMoveStartHereSure": "如果 {device} 回來，它也可能執行你的大副。你的裝置會留在這台電腦上並拒絕 {device}。",
