@@ -1819,7 +1819,7 @@ jobs:
   # its own concurrency group with cancel-in-progress, which cancels it,
   # queued or running: verify.yml's lanes and test groups,
   # source-journeys.yml's journey groups, the signing job, linux-packages.yml's
-  # build and install checks, windows.yml's build and check,
+  # build and install checks, windows.yml's build, tests and check,
   # mac-installer.yml's build and mac-update.yml's update. The cut never
   # requests reused installer copies, so their separate check needs no stop.
   # The resolve, phone and notes jobs end before any of these start, the
@@ -1901,6 +1901,7 @@ jobs:
           - linux-packages-check-arm64-appimage-fedora:latest
           - linux-packages-check-arm64-nix-ubuntu-24.04-arm
           - windows-build
+          - windows-tests
           - windows-check
           - windows-check-card-overlay-windows
           - mac-installer-build

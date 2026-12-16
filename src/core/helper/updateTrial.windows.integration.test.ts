@@ -10,7 +10,7 @@ import { startOutsideTask, unpackWindowsCopy, windowsCopiesOf } from "./windowsC
 /**
  * A Windows PC's own copy under the real Windows (INF-12171's plan, "Give the
  * Windows work its own copy, as on a Mac"; docs/helper.md, "A Windows PC's
- * own copy"), run by windows.yml's build job: the PowerShell watcher in
+ * own copy"), run by windows.yml's tests job: the PowerShell watcher in
  * every order of the trial's actors (`tests/helpers/trialOrders.ts`, the rule
  * `updateTrialOrders.test.ts` states), a copy unpacked by Windows' own
  * tar.exe into an owner-only folder, and a script started outside the
