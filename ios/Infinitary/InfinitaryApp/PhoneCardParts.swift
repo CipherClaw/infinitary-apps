@@ -179,19 +179,9 @@ struct PhoneBrowserStrip: View {
     @State private var line: (site: String?, words: String)?
 
     var body: some View {
-        HStack(spacing: PhoneTheme.space3) {
-            Text(PhoneMessages.phoneCardBrowser()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking).foregroundStyle(PhoneTheme.secondary).fixedSize()
-            Group {
-                if let line {
-                    Text("\(Text(line.site ?? "").font(PhoneFont.mono).foregroundStyle(PhoneTheme.text))\(line.site == nil ? "" : " · ")\(line.words)")
-                } else { Text(verbatim: "") }
-            }.font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
-            Spacer(minLength: 0)
-            if !attachment["handoff"].flag {
-                Button(attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(), action: open)
-                    .buttonStyle(PhoneChoiceStyle(.secondary)).fixedSize().accessibilityIdentifier("card-browser")
-            }
-        }
+        PhoneBrowserRow(site: line?.site, words: line?.words ?? "",
+                        button: attachment["handoff"].flag ? nil : attachment["label"].text ?? PhoneMessages.phoneCardOpenBrowser(),
+                        open: open)
         .accessibilityElement(children: .contain).accessibilityIdentifier("card-browser-strip")
         .task(id: PhoneRecord.browserLineRead(session.board?.tasks.first { $0.id == attachment["taskId"].text })) { await read() }
     }
@@ -215,6 +205,54 @@ struct PhoneBrowserStrip: View {
             driver = detail["workPosture"]["state"].text == "active" && detail["workPosture"]["reason"].text == "turn" ? "crewmate" : "nobody"
         } else { driver = ["running", "starting"].contains(detail["activity"].text ?? "") ? "crewmate" : "nobody" }
         line = (site, PhoneCardWords.driverWords[driver] ?? "")
+    }
+}
+
+/// The strip's layout (INF-14070): its line wraps and is never cut. The button goes under the line, as on Android's
+/// `CardBrowserStrip`, and then the label above it, where sharing the row would leave the line less than `lineRoom`.
+struct PhoneBrowserRow: View {
+    let site: String?
+    let words: String
+    let button: String?
+    let open: () -> Void
+    /// In points at the default text size, where a site of up to 27 letters stays on one line. Android's 120 would break a
+    /// site of 18 letters beside the button of a 402 point iPhone.
+    @ScaledMetric(relativeTo: .caption) private var lineRoom: CGFloat = 200
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: PhoneTheme.space3) {
+                named
+                if let button { choice(button).fixedSize() }
+            }
+            VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+                named
+                if let button { choice(button) }
+            }
+        }
+    }
+
+    private var named: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space3) { label; line }
+            VStack(alignment: .leading, spacing: 2) { label; line }
+        }.foregroundStyle(PhoneTheme.secondary)
+    }
+
+    private var label: some View {
+        Text(PhoneMessages.phoneCardBrowser()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking).fixedSize()
+    }
+
+    private var line: some View {
+        Text("\(Text(site ?? "").font(PhoneFont.mono).foregroundStyle(PhoneTheme.text))\(site == nil ? "" : " · ")\(words)")
+            .font(PhoneFont.caption)
+            .fixedSize(horizontal: false, vertical: true)
+            // The ideal width is the room, not the words' own, so the button stays put when the words land or change.
+            .frame(idealWidth: lineRoom, maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func choice(_ label: String) -> some View {
+        Button(label, action: open).buttonStyle(PhoneChoiceStyle(.secondary)).accessibilityIdentifier("card-browser")
     }
 }
 
