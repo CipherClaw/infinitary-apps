@@ -188,18 +188,20 @@ internal fun CardField(
             Spacer(Modifier.size(PhoneTheme.space2))
         }
         val pointsAt = leading != null && !focused
+        // With a stylus's room of four lines, the controls stand beside the first line, where the words start.
+        val roomy = LocalStylusRoom.current
         Box(Modifier.alpha(if (open) 1f else 0.5f).onGloballyPositioned(onPlaced)) {
             // The words keep clear of the controls inside the capsule's ends.
             PhoneField(
                 words, onType, PhoneMessages.`cardReplyHint`(), tag = "card-reply", enabled = open, shape = RoundedCornerShape(22.dp),
                 leading = (if (pointsAt) 44.dp else 0.dp) + (if (onAddPhotos != null) 44.dp else 0.dp), trailing = if (hides) 92.dp else 48.dp,
-                hintOnOneLine = true, minLines = if (LocalStylusRoom.current) 4 else 1,
+                hintOnOneLine = true, minLines = if (roomy) 4 else 1,
                 // Nothing goes in while the card cannot change, and only while Add photos has room.
                 onPastePictures = onPastePictures, pastes = open && addsPhotos,
                 modifier = (if (focus != null) Modifier.focusRequester(focus) else Modifier).heightIn(max = room)
                     .onFocusChanged { focused = it.isFocused; onFocus(it.hasFocus) },
             )
-            Row(Modifier.align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.align(if (roomy) Alignment.TopStart else Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically) {
                 if (pointsAt) Box(Modifier.width(44.dp), contentAlignment = Alignment.Center) { leading?.invoke() }
                 if (onAddPhotos != null) Box {
                     IconButton(
@@ -221,7 +223,7 @@ internal fun CardField(
                 }
             }
             val lit = open && canSend
-            Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.align(if (roomy) Alignment.TopEnd else Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
                 if (hides) HideKeyboardButton(circle = 32.dp, width = 44.dp, height = 48.dp)
                 IconButton(
                     onClick = onSend, enabled = lit,

@@ -136,7 +136,7 @@ fun MessageBox(
     /**
      * A stylus moved the box to the top of Home's column (`PhonePages.composerOnTop`): only the newest round shows, card
      * or no card, so a card coming or going never moves the box, and the box keeps four lines of room with Photos and
-     * Send on its bottom row.
+     * Send beside its first line, where the words start.
      */
     onTop: Boolean = false,
 ) {
@@ -332,7 +332,7 @@ fun MessageBox(
                 PhotoChips(photos, "photo-chip") { photos.remove(it) }
                 Spacer(Modifier.size(PhoneTheme.space2))
             }
-            Row(verticalAlignment = if (onTop) Alignment.Bottom else Alignment.CenterVertically) {
+            Row(verticalAlignment = if (onTop) Alignment.Top else Alignment.CenterVertically) {
                 if (canChange) {
                     IconButton(
                         onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
@@ -341,7 +341,8 @@ fun MessageBox(
                             .semantics { contentDescription = PhoneMessages.`phoneComposerPhotos`() },
                     ) { Icon(PhoneIcons.image, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(20.dp)) }
                 }
-                Box(Modifier.weight(1f).padding(horizontal = PhoneTheme.space2), contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart) {
+                // At the top the first line centers on Photos and Send, which stand beside it.
+                Box(Modifier.weight(1f).padding(horizontal = PhoneTheme.space2).padding(top = if (onTop) 6.dp else 0.dp), contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart) {
                     if (text.isEmpty()) Text(PhoneMessages.`phoneComposerPlaceholder`(), style = PhoneFonts.body, color = palette.muted, maxLines = 1,
                         overflow = TextOverflow.Ellipsis)
                     BasicTextField(
