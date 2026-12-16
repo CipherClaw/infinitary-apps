@@ -439,9 +439,12 @@ export class CardService {
     });
     this.drop(card.id);
     if (ends) this.ended.hold(card.id, kept);
+    // Only a mark that ends the card (`ends`) is an ending of the app's own;
+    // any other `action` is one the card declared, whatever its spelling.
+    const how = ends ? (ends.settled ? "settled" : "signed-off") : "chose";
     const closedAnswer = this.resolutions.record(
       card,
-      action,
+      { how, action },
       by,
       answers,
       observation,
@@ -500,7 +503,11 @@ export class CardService {
     if (!card) return false;
     if (this.cards.has(card.id)) this.readNote(card, ANSWER_DONE_LABEL, submission, false);
     this.host.captainResponded?.(card, "close");
-    return this.resolutions.record(card, ANSWER_DONE_ACTION_ID, "captain");
+    return this.resolutions.record(
+      card,
+      { how: "answer-done", action: ANSWER_DONE_ACTION_ID },
+      "captain",
+    );
   }
 
   /** The shown task-less question a decision row waits on, for the record's Decline (INF-3108). */
@@ -951,7 +958,13 @@ export class CardService {
     });
     this.drop(id);
     this.ended.hold(id, kept);
-    this.resolutions.record(card, "closed", actor.kind, undefined, observation);
+    this.resolutions.record(
+      card,
+      { how: "author-withdrawal", action: "closed" },
+      actor.kind,
+      undefined,
+      observation,
+    );
     this.scheduleBroadcast();
     const decision = card.actions.length > 0 ? ` ${WITHDRAWN_UNCHOSEN}` : "";
     return `Closed card "${card.title}" (${id}).${decision}${kept ? ` ${ENDED_STAYS}` : ""}`;

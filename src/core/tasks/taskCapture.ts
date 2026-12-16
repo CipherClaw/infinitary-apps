@@ -4,6 +4,7 @@ import {
   type SentPictureOwner,
   type SentPictureRead,
 } from "@shared/attachments";
+import type { CardResolutionHow } from "@shared/cardLeave";
 import {
   type CardAnswer,
   type CardDecisionContext,
@@ -1293,6 +1294,12 @@ export class TaskCapture {
       cardId: string;
       title: string;
       action: string;
+      /**
+       * How the card ended (`CardResolved`): its readers go by this, never by
+       * `action`, which a declared choice may spell like an app ending.
+       * Events saved before it existed carry none.
+       */
+      how?: CardResolutionHow;
       actor?: TaskEventActor;
       /** The captain's answers to the body's own questions (contract 4.22). */
       answers?: CardAnswer[];
@@ -1318,6 +1325,7 @@ export class TaskCapture {
         data: {
           cardId: input.cardId,
           action: input.action,
+          ...(input.how ? { how: input.how } : {}),
           ...(input.answers ? { answers: input.answers } : {}),
           ...(input.observation ? { observation: input.observation } : {}),
           ...(input.carried ? { carried: input.carried } : {}),

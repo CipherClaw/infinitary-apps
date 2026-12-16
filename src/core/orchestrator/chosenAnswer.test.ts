@@ -60,7 +60,8 @@ function fixture(answer: AnswerCard = PLAN_ANSWER) {
       tasks,
       cardStore,
       syncCaptainGate: () => {},
-      closeAnsweredTask: (card, action, by) => settle.declared.closeAnsweredTask(card, action, by),
+      closeAnsweredTask: (card, resolved, by) =>
+        settle.declared.closeAnsweredTask(card, resolved, by),
       captainResponded: (card, response, action) => ending.captainResponded(card, response, action),
       settleFacts: () => undefined,
       followupNotice: () => undefined,
@@ -181,7 +182,9 @@ describe("choosing a delivered answer", () => {
       const acceptedAt = restartedTasks.capture.getAsk("reading-style")?.acceptedAt;
       const handoff = handoffs();
       expect(restored.get(card.id)).toBeUndefined();
-      expect(settle.declared.closeAnsweredTask(card, action, "captain")).toBe(false);
+      expect(settle.declared.closeAnsweredTask(card, { how: "chose", action }, "captain")).toBe(
+        false,
+      );
       expect(restartedTasks.capture.getAsk("reading-style")?.acceptedAt).toBe(acceptedAt);
       expect(handoffs()).toHaveLength(1);
       inbox.ack(inbox.pending(FIRSTMATE_RECIPIENT).map((row) => row.id));
