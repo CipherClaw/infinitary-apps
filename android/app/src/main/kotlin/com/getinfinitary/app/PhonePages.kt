@@ -88,7 +88,8 @@ object PhonePages {
         val folds = heeded(room.folds, choices.split)
         if (wide(room.windowWidth, room.windowHeight)) {
             val page = foldPage(room.width, folds)
-            return if (page != null) Pages.Beside(page.bounds.left, page.bounds.right, reachesFold = true)
+            // A fold reported as a line has no width, so the stage starts past the divider drawn on it.
+            return if (page != null) Pages.Beside(page.bounds.left, max(page.bounds.right, page.bounds.left + DIVIDER), reachesFold = true)
             else Pages.Beside(min(SIDEBAR, room.width), min(SIDEBAR, room.width) + DIVIDER, reachesFold = false)
         }
         val fold = across(room, folds) ?: return Pages.Column
