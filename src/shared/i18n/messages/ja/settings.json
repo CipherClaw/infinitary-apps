@@ -654,6 +654,7 @@
   "settingsDevicesMoveSecretsStayNoConfirm": "このコンピューターには本人確認の手段がないため、シークレットはここに残ります。移した後に {device} でもう一度追加してください。",
   "settingsDevicesMoveSecretsStayNoLock": "シークレットはこのコンピューターに残ります。{device} には保管できるキーチェーンがありません。移した後に {device} でもう一度追加してください。",
   "settingsDevicesMoveSecretsStayOlder": "シークレットはこのコンピューターに残ります。{device} の Infinitary は古く、受け取れません。移す前にそちらで更新するか、移した後に {device} でもう一度追加してください。",
+  "settingsDevicesMoveStartAtLogin": "{device} へのサインイン時に一等航海士を起動する",
   "settingsDevicesMoveStartHere": "一等航海士をここでもう一度起動",
   "settingsDevicesMoveStartHereConfirm": "ここで起動",
   "settingsDevicesMoveStartHereSure": "{device} が戻ってくると、そちらでも一等航海士が動くかもしれません。デバイスはこのコンピューターに留まり、{device} を拒否します。",

@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Eine gestartete Aufgabe wird zuerst auf %1$@ verschoben.";
 "devicesMoveTasks" = "Gestartete Aufgaben werden zuerst auf %1$@ verschoben: bisher %2$@ von %3$@ verschoben.";
 "devicesMoveWaitingInCopy" = "%1$@ ist nicht erreichbar, also wartet die Kopie darauf. Sie macht dort weiter, wo sie aufgehört hat, sobald %1$@ wieder da ist.";
+"devicesMovedAtLogin" = "Dein erster Offizier ist von %2$@ auf %1$@ umgezogen und startet bei der Anmeldung auf %1$@";
+"devicesMovedNotAtLogin" = "Dein erster Offizier ist von %2$@ auf %1$@ umgezogen und startet nicht bei der Anmeldung auf %1$@. Um das zu ändern, schalte auf %1$@ unter Einstellungen → Allgemein „Bei Anmeldung starten“ ein";
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";
 "devicesNearbyRemoteLoginOn" = "Dort muss „Entfernte Anmeldung“ aktiviert sein.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Deine Geheimnisse bleiben auf diesem Computer, weil er dich nicht bestätigen kann. Füge sie nach dem Umzug auf %1$@ erneut hinzu.";
 "settingsDevicesMoveSecretsStayNoLock" = "Deine Geheimnisse bleiben auf diesem Computer: %1$@ hat keinen Schlüsselbund, der sie aufbewahren kann. Füge sie nach dem Umzug auf %1$@ erneut hinzu.";
 "settingsDevicesMoveSecretsStayOlder" = "Deine Geheimnisse bleiben auf diesem Computer: Auf %1$@ läuft ein älteres Infinitary, das sie nicht übernehmen kann. Aktualisiere es dort vor dem Umzug oder füge sie danach auf %1$@ erneut hinzu.";
+"settingsDevicesMoveStartAtLogin" = "Den ersten Offizier bei der Anmeldung auf %1$@ starten";
 "settingsDevicesMoveStartHere" = "Meinen ersten Offizier wieder hier starten";
 "settingsDevicesMoveStartHereConfirm" = "Hier starten";
 "settingsDevicesMoveStartHereSure" = "Wenn %1$@ zurückkommt, führt es deinen ersten Offizier vielleicht auch aus. Deine Geräte bleiben bei diesem Computer und lehnen %1$@ ab.";

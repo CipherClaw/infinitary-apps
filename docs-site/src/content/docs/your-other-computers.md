@@ -196,6 +196,8 @@ If you know another address for that computer, such as a forwarded port, choose 
 If the new computer answers there, your devices try that address first after the move.
 On a Mac where macOS has not let Infinitary use your local network, the list says so and names where to allow it: System Settings › Privacy & Security › Local Network.
 Your other computers, windows and phones that are connected dial there too, each through its own built-in Tailscale when it is on, and the list names those that reached it; one that could not is named with each address it tried, as a warning, and **Move now** still goes, since you may reach your first mate another way after the move.
+The list also offers **Start the first mate when Mac mini signs in**, with that computer's own name, and it is on unless you clear it.
+When your first mate arrives, Activity says whether it starts at sign-in there; change it later with **Start at login** in Settings → **General** on that computer.
 Once it runs there, that computer can control and run your first mate.
 The computer it left keeps taking work, and keeps **Can control your first mate** and **Can run your first mate** on, unless you turned one of them off to start the move.
 It keeps the subscriptions and other sign-ins your first mate had there, so it takes work without asking you to sign in again.

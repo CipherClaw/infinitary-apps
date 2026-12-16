@@ -2198,6 +2198,8 @@
     <string name="devicesMoveTask">Сначала одна запущенная задача переносится на компьютер %1$s.</string>
     <string name="devicesMoveTasks">Сначала запущенные задачи переносятся на компьютер %1$s: пока перенесено %2$s из %3$s.</string>
     <string name="devicesMoveWaitingInCopy">Компьютер %1$s вне досягаемости, поэтому копирование ждёт его. Оно продолжится с того места, где остановилось, когда компьютер %1$s вернётся.</string>
+    <string name="devicesMovedAtLogin">Старпом перешёл с компьютера %2$s на компьютер %1$s и запускается при входе в систему на компьютере %1$s</string>
+    <string name="devicesMovedNotAtLogin">Старпом перешёл с компьютера %2$s на компьютер %1$s и не запускается при входе в систему на компьютере %1$s. Чтобы изменить это, включите «Запускать при входе в систему» в разделе Настройки → Основные на компьютере %1$s</string>
     <string name="devicesNearbyPort">Порт</string>
     <string name="devicesNearbyPortPlaceholder">Порт 22</string>
     <string name="devicesNearbyRemoteLoginOn">Там должен быть включён «Удаленный вход».</string>
@@ -6174,6 +6176,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Ваши Секреты останутся на этом компьютере, потому что ему нечем подтвердить, что это вы. После переезда добавьте их снова на компьютере %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Ваши Секреты останутся на этом компьютере: на компьютере %1$s нет связки ключей, где их можно хранить. После переезда добавьте их снова на компьютере %1$s.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Ваши Секреты останутся на этом компьютере: на компьютере %1$s старая версия Infinitary, которая не может их принять. Обновите там Infinitary до переезда или потом добавьте Секреты снова на компьютере %1$s.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Запускать старпома при входе в систему на компьютере %1$s</string>
     <string name="settingsDevicesMoveStartHere">Снова запустить старпома здесь</string>
     <string name="settingsDevicesMoveStartHereConfirm">Запустить здесь</string>
     <string name="settingsDevicesMoveStartHereSure">Если компьютер %1$s вернётся, ваш старпом может заработать и на нём. Ваши устройства останутся с этим компьютером и откажут компьютеру %1$s.</string>

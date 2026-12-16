@@ -211,10 +211,13 @@ export const deviceChannels = {
     surface: "core",
     reach: "views",
     // What the computer the move leaves keeps on (`MoveLeave`); both when absent (`home-move-leave`).
+    // Then the checked address, null for none, and whether the first mate starts when the new
+    // computer signs in, absent to leave that as it is there (`home-move-start-at-login`).
     request: z.tuple([
       z.string().min(1).max(64),
       moveLeaveSchema.optional(),
-      dialAddressSchema.optional(),
+      dialAddressSchema.nullish(),
+      z.boolean().optional(),
     ]),
     response: z.strictObject({ ok: z.boolean(), text: z.string().min(1).max(600) }),
   },

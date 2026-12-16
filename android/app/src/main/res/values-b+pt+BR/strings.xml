@@ -2120,6 +2120,8 @@
     <string name="devicesMoveTask">Movendo primeiro uma tarefa iniciada para %1$s.</string>
     <string name="devicesMoveTasks">Movendo primeiro as tarefas iniciadas para %1$s: %2$s de %3$s movidas até agora.</string>
     <string name="devicesMoveWaitingInCopy">%1$s está fora de alcance, então a cópia espera por ele. Ela continua de onde parou assim que %1$s voltar.</string>
+    <string name="devicesMovedAtLogin">Seu imediato se mudou de %2$s para %1$s e inicia quando você faz login em %1$s</string>
+    <string name="devicesMovedNotAtLogin">Seu imediato se mudou de %2$s para %1$s e não inicia quando você faz login em %1$s. Para mudar isso, ative “Abrir ao fazer login” em Ajustes → Geral em %1$s</string>
     <string name="devicesNearbyPort">Porta</string>
     <string name="devicesNearbyPortPlaceholder">Porta 22</string>
     <string name="devicesNearbyRemoteLoginOn">O Login Remoto precisa estar ativado lá.</string>
@@ -5973,6 +5975,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Seus Segredos ficam neste computador porque ele não tem como confirmar que é você. Adicione-os de novo em %1$s depois da mudança.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Seus Segredos ficam neste computador: %1$s não tem um chaveiro para guardá-los. Adicione-os de novo em %1$s depois da mudança.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Seus Segredos ficam neste computador: %1$s roda um Infinitary mais antigo que não consegue recebê-los. Atualize-o lá antes da mudança, ou adicione-os de novo em %1$s depois.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Iniciar o imediato ao fazer login em %1$s</string>
     <string name="settingsDevicesMoveStartHere">Iniciar meu imediato aqui de novo</string>
     <string name="settingsDevicesMoveStartHereConfirm">Iniciar aqui</string>
     <string name="settingsDevicesMoveStartHereSure">Se %1$s voltar, ele também pode executar seu imediato. Seus dispositivos ficam com este computador e recusam %1$s.</string>

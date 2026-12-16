@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Une tâche démarrée passe d’abord sur %1$@.";
 "devicesMoveTasks" = "Les tâches démarrées passent d’abord sur %1$@ : %2$@ sur %3$@ déplacées pour l’instant.";
 "devicesMoveWaitingInCopy" = "%1$@ est hors de portée, la copie l’attend donc. Elle reprend là où elle s’est arrêtée dès que %1$@ est de retour.";
+"devicesMovedAtLogin" = "Votre second est passé de %2$@ à %1$@ et démarre à la connexion sur %1$@";
+"devicesMovedNotAtLogin" = "Votre second est passé de %2$@ à %1$@ et ne démarre pas à la connexion sur %1$@. Pour changer cela, activez « Ouvrir à la connexion » dans Réglages → Général sur %1$@";
 "devicesNearbyPort" = "Port";
 "devicesNearbyPortPlaceholder" = "Port 22";
 "devicesNearbyRemoteLoginOn" = "La Session à distance doit y être activée.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Vos Secrets restent sur cet ordinateur, car il n’a aucun moyen de vous confirmer. Ajoutez-les à nouveau sur %1$@ après le déplacement.";
 "settingsDevicesMoveSecretsStayNoLock" = "Vos Secrets restent sur cet ordinateur : %1$@ n’a pas de trousseau pour les garder. Ajoutez-les à nouveau sur %1$@ après le déplacement.";
 "settingsDevicesMoveSecretsStayOlder" = "Vos Secrets restent sur cet ordinateur : %1$@ exécute une version plus ancienne d’Infinitary qui ne peut pas les recevoir. Mettez-la à jour là-bas avant le déplacement, ou ajoutez-les à nouveau sur %1$@ ensuite.";
+"settingsDevicesMoveStartAtLogin" = "Démarrer le second à la connexion sur %1$@";
 "settingsDevicesMoveStartHere" = "Relancer mon second ici";
 "settingsDevicesMoveStartHereConfirm" = "Le lancer ici";
 "settingsDevicesMoveStartHereSure" = "Si %1$@ revient, il pourrait aussi faire tourner votre second. Vos appareils restent avec cet ordinateur et refusent %1$@.";

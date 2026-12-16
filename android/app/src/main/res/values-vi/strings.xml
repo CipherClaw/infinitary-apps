@@ -1964,6 +1964,8 @@
     <string name="devicesMoveTask">Đang chuyển trước một tác vụ đã khởi chạy sang %1$s.</string>
     <string name="devicesMoveTasks">Đang chuyển trước các tác vụ đã khởi chạy sang %1$s: đến giờ đã chuyển %2$s trong số %3$s.</string>
     <string name="devicesMoveWaitingInCopy">%1$s nằm ngoài tầm với, nên bản sao đang chờ nó. Bản sao tiếp tục từ chỗ đã dừng ngay khi %1$s quay lại.</string>
+    <string name="devicesMovedAtLogin">Thuyền phó của bạn đã chuyển từ %2$s sang %1$s và khởi chạy khi đăng nhập vào %1$s</string>
+    <string name="devicesMovedNotAtLogin">Thuyền phó của bạn đã chuyển từ %2$s sang %1$s và không khởi chạy khi đăng nhập vào %1$s. Để thay đổi, hãy bật “Khởi chạy khi đăng nhập” trong Cài đặt → Chung trên %1$s</string>
     <string name="devicesNearbyPort">Cổng</string>
     <string name="devicesNearbyPortPlaceholder">Cổng 22</string>
     <string name="devicesNearbyRemoteLoginOn">Đăng nhập từ xa phải được bật ở đó.</string>
@@ -5571,6 +5573,7 @@
     <string name="settingsDevicesMoveSecretsStayNoConfirm">Bí mật của bạn sẽ ở lại máy tính này vì máy không có cách xác nhận bạn. Hãy thêm lại chúng trên %1$s sau khi chuyển.</string>
     <string name="settingsDevicesMoveSecretsStayNoLock">Bí mật của bạn sẽ ở lại máy tính này: %1$s không có chuỗi khóa để lưu chúng. Hãy thêm lại chúng trên %1$s sau khi chuyển.</string>
     <string name="settingsDevicesMoveSecretsStayOlder">Bí mật của bạn sẽ ở lại máy tính này: %1$s đang chạy phiên bản Infinitary cũ hơn nên không nhận được chúng. Hãy cập nhật ở đó trước khi chuyển, hoặc thêm lại chúng trên %1$s sau.</string>
+    <string name="settingsDevicesMoveStartAtLogin">Khởi chạy thuyền phó khi đăng nhập vào %1$s</string>
     <string name="settingsDevicesMoveStartHere">Khởi chạy lại thuyền phó của tôi ở đây</string>
     <string name="settingsDevicesMoveStartHereConfirm">Khởi chạy ở đây</string>
     <string name="settingsDevicesMoveStartHereSure">Nếu %1$s hoạt động lại, nó cũng có thể chạy thuyền phó của bạn. Các thiết bị của bạn sẽ ở lại với máy tính này và từ chối %1$s.</string>

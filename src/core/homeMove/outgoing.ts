@@ -538,6 +538,7 @@ export class OutgoingHomeMove {
       ...(stay ? { stay } : {}),
       left: facts.leftBytes ?? 0,
       ...(canGiveAddress ? { canGiveAddress: true } : {}),
+      ...(facts.canStartAtLogin ? { canStartAtLogin: true } : {}),
       ...(addressCheck ? { addressCheck } : {}),
       ...(signIns.missing ? { missing: signIns.missing } : {}),
     };
@@ -640,6 +641,7 @@ export class OutgoingHomeMove {
     deviceId: string,
     leave: MoveLeave = KEEP_BOTH,
     address?: string,
+    startAtLogin?: boolean,
   ): Promise<{ ok: boolean; text: string }> {
     if (this.running || this.starting) return { ok: false, text: HOME_MOVE_WORDS.alreadyMoving };
     const signal = this.host.remoteAccessSignal?.();
@@ -704,6 +706,7 @@ export class OutgoingHomeMove {
       frozen: false,
       ...(resumes ? { resumes } : {}),
       ...(address ? { givenAddress: address } : {}),
+      ...(startAtLogin === undefined ? {} : { startAtLogin }),
       ...(resumes && left > 0 ? { reuse: true } : {}),
       ...(secrets ? { secrets } : {}),
     };
@@ -898,6 +901,7 @@ export class OutgoingHomeMove {
         projects,
         from: { userData: this.host.userData, homeDir: this.host.homeDir },
         name: (await this.host.ownName()).slice(0, 160),
+        ...(running.startAtLogin === undefined ? {} : { startAtLogin: running.startAtLogin }),
         ...(running.givenAddress
           ? { checkedAddress: { at: running.givenAddress, by: movedHome.deviceId } }
           : {}),

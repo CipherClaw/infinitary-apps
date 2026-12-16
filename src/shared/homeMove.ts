@@ -100,6 +100,12 @@ export const homeMoveManifestSchema = z.object({
   from: z.object({ userData: z.string().min(1).max(4096), homeDir: z.string().min(1).max(4096) }),
   /** The old home's own name, which the new one says it came from. */
   name: z.string().min(1).max(160),
+  /**
+   * The Ready list's choice (`home-move-start-at-login`): whether the new home
+   * starts when its computer signs in. Absent, the destination leaves its
+   * Start at login as it is.
+   */
+  startAtLogin: z.boolean().optional(),
   checkedAddress: z.object({ at: dialAddressSchema, by: z.string().min(1).max(64) }).optional(),
   /**
    * The old home's sign-ins, by name only: nothing of them crosses, and the
@@ -166,6 +172,11 @@ export const homeMoveFactsSchema = z.object({
    * counts them as room. Absent from a computer without the change.
    */
   leftBytes: z.number().int().nonnegative().optional(),
+  /**
+   * It can set whether a first mate there starts at login, as the manifest's
+   * `startAtLogin` asks (`home-move-start-at-login`).
+   */
+  canStartAtLogin: z.literal(true).optional(),
 });
 export type HomeMoveFacts = z.infer<typeof homeMoveFactsSchema>;
 
@@ -610,6 +621,8 @@ export const homeMoveReadySchema = z.object({
    */
   missing: signInsMissingSchema.optional(),
   canGiveAddress: z.literal(true).optional(),
+  /** The list offers Start the first mate when that computer signs in (`home-move-start-at-login`). */
+  canStartAtLogin: z.literal(true).optional(),
   addressCheck: z.enum(["reached", "other-key", "no-answer"]).optional(),
 });
 export type HomeMoveReady = z.infer<typeof homeMoveReadySchema>;

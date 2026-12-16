@@ -184,6 +184,7 @@ export function HomeMoveQuestion({
   const [ready, setReady] = useState<HomeMoveReady | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [startAtLogin, setStartAtLogin] = useState(true);
   const [sureShown, setSure] = useState(false);
   const [checkedAddress, setCheckedAddress] = useState<string | null>(null);
   const [readyRead, setReadyRead] = useState(0);
@@ -225,7 +226,12 @@ export function HomeMoveQuestion({
       }
     };
     void window.infinitary.devices.homeMove
-      .start(device.id, leave, checkedAddress ?? undefined)
+      .start(
+        device.id,
+        leave,
+        checkedAddress ?? undefined,
+        ready?.canStartAtLogin ? startAtLogin : undefined,
+      )
       .then((answer) => {
         if (!answer.ok) refused(answer.text);
       })
@@ -296,6 +302,17 @@ export function HomeMoveQuestion({
       )}
     </>
   );
+  const loginChoice = !running && ours?.stage !== "moved" && ready?.canStartAtLogin && (
+    <label className="fm-devices-move-login">
+      <input
+        type="checkbox"
+        data-home-move-login=""
+        checked={startAtLogin}
+        onChange={(event) => setStartAtLogin(event.target.checked)}
+      />
+      <span>{m.settingsDevicesMoveStartAtLogin({ device: label })}</span>
+    </label>
+  );
   const problemLine = problem && (
     <div className="fm-devices-aside-say" data-tone="warn" role="alert">
       {here(problem)}
@@ -346,6 +363,7 @@ export function HomeMoveQuestion({
                   {m.devicesMovePanelSecretsStay({ computer: label })}
                 </div>
               )}
+              {loginChoice}
               {problemLine}
               {sureLine}
             </>
@@ -419,6 +437,7 @@ export function HomeMoveQuestion({
           {m.devicesMoveGivenAddressReached({ name: label, address: checkedAddress })}
         </div>
       )}
+      {loginChoice}
       {problemLine}
       {sureLine}
       <div className="fm-devices-aside-actions">{actions}</div>

@@ -350,12 +350,20 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             : leave
               ? invoke("inf:home-move:ready", deviceId, leave)
               : invoke("inf:home-move:ready", deviceId),
-        start: (deviceId, leave, address) =>
-          address
-            ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
-            : leave
-              ? invoke("inf:home-move:start", deviceId, leave)
-              : invoke("inf:home-move:start", deviceId),
+        start: (deviceId, leave, address, startAtLogin) =>
+          startAtLogin !== undefined
+            ? invoke(
+                "inf:home-move:start",
+                deviceId,
+                leave ?? KEEP_BOTH,
+                address ?? null,
+                startAtLogin,
+              )
+            : address
+              ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
+              : leave
+                ? invoke("inf:home-move:start", deviceId, leave)
+                : invoke("inf:home-move:start", deviceId),
         now: () => invoke("inf:home-move:now"),
         cancel: () => invoke("inf:home-move:cancel"),
         startHere: () => invoke("inf:home-move:start-here"),
