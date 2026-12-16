@@ -104,6 +104,7 @@ class StylusJourney {
     }
 
     private fun openAppearance() {
+        windowHoldsFocus()
         key(KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON)
         waitFor("Settings' Appearance row") { exists(hasTestTag("settings-appearance")) }
         compose.onNodeWithTag("settings-appearance").performClick()
@@ -124,7 +125,22 @@ class StylusJourney {
         waitFor("Settings to close") { !exists(hasTestTag("settings-sheet")) }
         // The sheet's window leaves a moment after its content does; a key sent before the workspace's window takes focus
         // back goes to the leaving sheet and is lost.
-        waitFor("the workspace's window to hold focus again") { compose.runOnUiThread { compose.activity.hasWindowFocus() } }
+        windowHoldsFocus()
+    }
+
+    /**
+     * Waits for the workspace's window to hold the system's input focus, which a key from a hardware keyboard goes to. The
+     * window can be shown and resumed without it, and Compose's own clicks never give it: a key sent then reaches no window
+     * of the app and is lost. A wait that ends without it names the window the system has focused instead.
+     */
+    private fun windowHoldsFocus() {
+        try {
+            compose.waitUntil(WAIT_MS) { compose.runOnUiThread { compose.activity.hasWindowFocus() } }
+        } catch (_: ComposeTimeoutException) {
+            val focus = UiDevice.getInstance(instrumentation).executeShellCommand("dumpsys window").lineSequence()
+                .map { it.trim() }.filter { it.startsWith("mCurrentFocus=") || it.startsWith("mFocusedApp=") }.distinct().joinToString("; ")
+            throw AssertionError("Timed out waiting for the app's window to hold the input focus; the system's focus: $focus")
+        }
     }
 
     private fun toggled(): Boolean? = runCatching<Boolean?> {
