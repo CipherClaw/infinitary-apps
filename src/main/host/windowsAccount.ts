@@ -10,7 +10,7 @@ import koffi from "koffi";
 
 /** This user's account where this PC itself keeps it, with what Windows counts against it. */
 export type LocalAccount = {
-  /** When its password was last set, in milliseconds, right to about a second. */
+  /** When its password was last set, in milliseconds, right to about a second; 0 where it never was. */
   passwordSet: number;
   failedSignIns: number;
   /** How many failed sign-ins lock it; 0 where none do. */
@@ -178,7 +178,8 @@ export function bindAccount(): WindowsAccountApi {
       ]);
       if (!user || !lockout) return undefined;
       return {
-        passwordSet: Date.now() - user.passwordAge * 1_000,
+        // Windows tells an age of 0 for a password nobody ever set, as on an account made with none.
+        passwordSet: user.passwordAge === 0 ? 0 : Date.now() - user.passwordAge * 1_000,
         failedSignIns: user.badPasswordCount,
         lockedAfter: lockout.threshold,
       };
