@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       parts:
-        description: Journey parts to run, separated by spaces; empty runs every part, or the reached ones with affected
+        description: Journey parts to run; empty runs the default selection; play-listing captures only store pictures
         type: string
         default: ''
       journeys:
@@ -85,7 +85,16 @@ jobs:
           check: android
           selection: ${{ toJSON(inputs) }}
 
+  play-pictures:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
+    name: Manual request · Play listing pictures
+    uses: ./.github/workflows/android-play-pictures.yml
+    with:
+      ref: ${{ github.sha }}
+      trigger: Manual request
+
   checks:
+    if: ${{ inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Android build, JVM tests and pictures (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -192,7 +201,7 @@ jobs:
           if-no-files-found: ignore
 
   request:
-    if: ${{ inputs.journeys }}
+    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10

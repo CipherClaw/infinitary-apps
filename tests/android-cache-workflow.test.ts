@@ -228,6 +228,7 @@ describe("the Android check's caches", () => {
       "Requested Play upload · Android checks / Requested Play upload · Android build, JVM tests and pictures (Linux)",
       "Requested Play upload · Android checks / Requested Play upload · Android journeys (emulator; job 1/1)",
       "Requested Play upload · Build, sign and upload the bundle",
+      "Requested Play move · Play listing pictures / Requested Play move · Build the Play picture app",
       "Requested Play move · Publish the listing and move the build",
     ]);
     for (const job of jobs) {

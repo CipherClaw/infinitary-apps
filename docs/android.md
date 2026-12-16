@@ -36,7 +36,7 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 | 0 · Foundations | The desktop recognises an Android phone; the phone generators write the Android app's files; the Android lane in CI; these rules; an answer on issue #201 | Nowhere yet | A bare app builds, runs its logic tests and takes its pictures in CI |
 | 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every Phase 1 journey passes, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
 | 2 · Away from the computer | Card alerts through Firebase Cloud Messaging, sealed end to end; several computers; joining by address over SSH; Tailscale inside the app; panels, files on cards, take over and secrets approvals; Google in Settings; updating the computer | The closed test | Alerts arrive on an emulator held idle in Doze, and the relay sees only sealed bytes |
-| 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 11 languages | Google Play production, on the captain's ask | Every Android part passes on its assigned shapes at one version, the parity ledger is empty, and the phrase check passes |
+| 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 12 languages | Google Play production, on the captain's ask | Every Android part passes on its assigned shapes at one version, the parity ledger is empty, and the phrase check passes |
 
 Phase 2 and Phase 3 each start with a plan of their own, which the captain approves before its building starts.
 The crew builds Phase 0 and Phase 1; outside contributors take later parts the crew lists as open for them (the captain's community answer on INF-10335).
@@ -760,7 +760,9 @@ The upload key and the service account's key are kept in Infinitary's Secrets an
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
-The move job checks the listing, publishes it from `packaging/play-store/` and moves the build in one committed edit; Play reviews the build before testers or people get it.
+The move job captures and validates the localized listing before it publishes the supported assets and moves the build.
+Play reviews the build before testers or people get it.
+Foldable pictures are staged separately in Play Console ("The listing").
 The closed test's testers are the people from issue #201, as a Google Group the crew makes and adds to the closed track in Play Console in the task's browser, after the captain signs in and on their yes.
 
 A view-breaking desktop release waits for the Android build as well as the iPhone's (`docs/alpha.md`, "The phone goes first").
@@ -783,7 +785,14 @@ The crew does the setup after merge; the captain gives only the sign-ins and the
 
 `packaging/play-store/` keeps the store listing in the layout Gradle Play Publisher reads: each catalog language's title, short description and full description, and the icon and feature graphic.
 `packaging/play-store/README.md` says where each part comes from.
-A move refuses a listing with fewer than two phone screenshots; they join the listing with the Phase 1 screens.
+`android-play-pictures.yml` builds the app once and takes 15 pictures of its built-in sample in each of the 12 languages: eight phone, three foldable and four 10-inch tablet.
+The picture jobs use free hosted Ubuntu and Google's Play emulator profiles; they need no joined computer, Play sign-in or release signing key.
+The release does not commit the pictures: the workflow keeps the complete listing as `play-store-listing`, with review captions from the catalog beside the PNGs.
+An Android workflow request with `parts: play-listing` previews those same assets without touching Play.
+The crew checks each PNG before requesting the move.
+A move refuses missing or over-limit text, incomplete picture sets and foldable sets without a 1:1 inner, 4:3 inner landscape and 10:16 outer portrait image in every language.
+The Android Publisher API does not have a foldable screenshot type.
+The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
 Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
 
 ## The parity ledger
