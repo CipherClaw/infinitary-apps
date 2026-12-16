@@ -832,8 +832,7 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[], files: b
  * a field with allowed values names them. A shown JSON field gives its JSON
  * flag and its shape as help writes it, and a shown list its flag twice, since
  * a session that copies the template has no help read to learn either form
- * from. A field in `leaves` has its value
- * list or shape left to help.
+ * from.
  */
 export function verbCallTemplate(
   commandName: string,
@@ -841,21 +840,19 @@ export function verbCallTemplate(
   parameters: JsonSchema,
   shows: readonly string[] = [],
   showsWhenNeeded: readonly string[] = [],
-  { files = true, leaves = [] }: { files?: boolean; leaves?: readonly string[] } = {},
 ): string {
   const parts = [commandName, verb];
   // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
   // version of each tool, which may predate the field.
-  for (const field of buildFieldDescriptors(parameters, files)) {
+  for (const field of buildFieldDescriptors(parameters)) {
     const needed = !field.required && showsWhenNeeded.includes(field.name);
     const shown = !field.required && (needed || shows.includes(field.name));
     if (!field.required && !shown) continue;
-    const leaf = leaves.includes(field.name);
     const flags: string[] = [];
     if (shown && field.kind === "json") {
-      flags.push(`${shownJsonFlag(field)} <${leaf ? "json" : shapeText(field.schema)}>`);
+      flags.push(`${field.jsonFlag ?? field.flag} <${shapeText(field.schema)}>`);
     } else {
-      const placeholder = templatePlaceholder(field, files, leaf);
+      const placeholder = templatePlaceholder(field);
       flags.push(`${field.flag} ${placeholder}`);
       // A shown list gives its flag twice, as help's flag forms say to repeat it once per item, so a
       // session copying the template sends two items as two flags, not as one joined value.
@@ -881,11 +878,11 @@ export const TEMPLATE_PLACEHOLDER_MAX = 64;
  * the field's name. A tools session reads that description in the schema, and a commands session
  * shown only `<text>` wrote progress's first note at three times the tools length (INF-13677).
  */
-function templatePlaceholder(field: FieldDescriptor, files = true, leaf = false): string {
+function templatePlaceholder(field: FieldDescriptor): string {
   if (field.kind === "boolean") return "<true|false>";
-  const values = field.kind !== "json" && !leaf ? field.values?.join("|") : undefined;
+  const values = field.kind !== "json" ? field.values?.join("|") : undefined;
   if (values) return `<${values}>`;
-  if (field.kind === "json") return files ? "<json|@file>" : "<json>";
+  if (field.kind === "json") return "<json|@file>";
   const description = field.description?.trim();
   const words =
     description &&

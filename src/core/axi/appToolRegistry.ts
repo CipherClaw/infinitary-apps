@@ -28,8 +28,6 @@ export type AppToolVerbDef = {
    * calls need, which a session copying the template would otherwise send only after a help read.
    */
   readonly shows?: readonly string[];
-  /** Fields whose value list or shape is too long for the template, which names the flag alone. */
-  readonly leaves?: readonly string[];
   /**
    * Optional fields its call template shows in brackets, passed only when they apply: a field a
    * session otherwise sent with no value, though it takes one.
