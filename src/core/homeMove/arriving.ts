@@ -1281,6 +1281,20 @@ export class IncomingHomeMove {
         join(files, ...project.bundle.split("/")),
         "+refs/remotes/*:refs/remotes/*",
       ]).catch(() => "");
+    // A bundle carries each remote's HEAD as the commit it named, never as the branch:
+    // name the branch again, as the old home had it, or the new home reads no default branch.
+    if (project.bundle)
+      for (const remote of project.remotes) {
+        const ref = `refs/remotes/${remote.name}/HEAD`;
+        if (remote.head)
+          await git(to, ["symbolic-ref", ref, `refs/remotes/${remote.name}/${remote.head}`]).catch(
+            () => "",
+          );
+        // From a home that sends no `head`, a plain commit left here would stay for good; with it
+        // gone, the next `git fetch` (git 2.48 or later) names the branch again.
+        else if (!(await git(to, ["symbolic-ref", "--quiet", ref]).catch(() => "")))
+          await git(to, ["update-ref", "--no-deref", "-d", ref]).catch(() => "");
+      }
     return to;
   }
 }

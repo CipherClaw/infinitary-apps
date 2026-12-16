@@ -86,7 +86,14 @@ export const movedProjectSchema = z.object({
   /** The bundle's place among the move's files; absent for a folder that is not a repository. */
   bundle: recordPathSchema.optional(),
   remotes: z
-    .array(z.object({ name: z.string().min(1).max(200), url: z.string().min(1).max(4096) }))
+    .array(
+      z.object({
+        name: z.string().min(1).max(200),
+        url: z.string().min(1).max(4096),
+        /** The branch the remote's HEAD names there (`refs/remotes/<name>/HEAD`); absent when none. */
+        head: z.string().min(1).max(255).optional(),
+      }),
+    )
     .max(32),
 });
 export type MovedProject = z.infer<typeof movedProjectSchema>;
