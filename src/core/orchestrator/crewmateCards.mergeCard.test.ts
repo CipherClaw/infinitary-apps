@@ -19,17 +19,22 @@ import {
   fakeCrewTimersEachTest,
   intentOf,
   METER_RISK,
+  type SetupExtras,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import type { ComputerCopiesSide } from "../computers/copies";
+import { nativeServing } from "../decisions/decisionModel";
+import type { EventScreenModels } from "../decisions/eventScreen";
 import {
   BATCH_CHECK,
   presentationCardBody,
   presentationContentHash,
   presentationMarkdown,
 } from "../forge";
+import { DecisionStore } from "../storage/decisionStore";
 import { seedProject } from "../workspace/seedProject";
 import { coveredNextStep } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
@@ -45,7 +50,11 @@ const PUSHED = "732a709e5b1c48d2a9f03e6c7d1b84a2f5e90c13";
  * A queue-pr task whose story revision 1 is ready for its merge card; with
  * `onGitHub`, a direct-pr task of a project that lives on GitHub.
  */
-async function ready(checks: "green" | "pending" | "red" = "green", onGitHub = false) {
+async function ready(
+  checks: "green" | "pending" | "red" = "green",
+  onGitHub = false,
+  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf"> = {},
+) {
   const crewmate = fakeCrewmate();
   let story: ChangePresentation | undefined;
   /** The pull request's checks as the next read finds them. */
@@ -75,6 +84,7 @@ async function ready(checks: "green" | "pending" | "red" = "green", onGitHub = f
     openChange,
     checkChange: async () => "Checks passed.",
     mergeCardSteps,
+    ...extras,
   });
   const repoId = onGitHub
     ? seedProject(at.db, {
@@ -1084,5 +1094,70 @@ describe("a merge card behind its change (INF-4031)", () => {
     await tick();
     expect(shown()?.body).not.toContain("Filed while working on this");
     expect(merges(shown())).toHaveLength(1);
+  });
+});
+
+describe("the merge question's answer on a merge card the captain clicks", () => {
+  // The captain's ask: "when the decision model can't figure out, we should
+  // simply not say anything" instead of a line that is almost useless to them.
+  const direction = {
+    id: "d-meter-tests",
+    text: "In meter, a pull request that changes only tests merges on its own once all checks pass.",
+    revision: 1,
+    origin: "captain-turn" as const,
+    heard: { from: "turn" as const },
+    scope: "meter",
+  };
+  const asked = (directions: (typeof direction)[]) => {
+    const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
+      const serving = nativeServing(questions, "meter-decision-model");
+      return {
+        merge: { value: "unsure", outcome: "abstained", version: serving.versions.merge ?? "" },
+      };
+    });
+    const extras: Pick<SetupExtras, "mergeDecision" | "copiesOf"> = {
+      mergeDecision: (db) => ({
+        models: { allowsUse: () => true, switchMark: () => 0, decide },
+        ledger: new DecisionStore(db),
+        words: () => "Share the meter fix",
+        directions: () => directions,
+      }),
+      copiesOf: () =>
+        ({
+          fileStats: async () => [
+            { path: "src/meter/reading.ts", status: "M", added: 4, deleted: 2 },
+            { path: "src/meter/reading.test.ts", status: "M", added: 18, deleted: 0 },
+          ],
+        }) as unknown as ComputerCopiesSide,
+    };
+    return { decide, extras };
+  };
+  const shown = async (directions: (typeof direction)[]) => {
+    const { decide, extras } = asked(directions);
+    const at = await ready("green", true, extras);
+    await at.call({ id: "merge-meter" });
+    await tick();
+    const card = at.cards().find((entry) => entry.title === "The meter reads true");
+    const activity = at.tasks
+      .timeline(at.taskId)
+      .filter((event) => event.data?.mergeDecision !== undefined)
+      .map((event) => event.text);
+    return { body: card?.body ?? "", activity, decide };
+  };
+
+  it("adds no line when the decision model cannot tell, while Activity keeps its answer", async () => {
+    const { body, activity, decide } = await shown([direction]);
+    expect(decide).toHaveBeenCalledTimes(1);
+    expect(activity).toEqual([
+      "Version 5ca2d466ee21: The decision model could not tell whether a direction covers this merge.",
+    ]);
+    expect(body).toContain("The meter reads the true value.");
+    expect(body).not.toContain("could not tell");
+  });
+
+  it("still says so when no standing direction covers the merge", async () => {
+    const { body, decide } = await shown([]);
+    expect(decide).not.toHaveBeenCalled();
+    expect(body).toContain("No standing direction covers this merge.");
   });
 });
