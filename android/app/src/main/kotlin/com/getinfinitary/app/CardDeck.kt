@@ -133,7 +133,14 @@ class CardDeckBridge {
 }
 
 /** The throw's menu, kept with the card version it opened on, so a card that changes under it closes it. */
-private class DeckMenu(val version: PhoneSwipeCardVersion, val rows: List<PhoneSwipeMenuRow>, val openedAt: Long)
+/**
+ * The menu a throw opened. `under` and `stack` are the cards underneath and the deck as they stood at the throw, so a card
+ * arriving while the menu is open never changes the card a row brings up (INF-11143).
+ */
+private class DeckMenu(
+    val version: PhoneSwipeCardVersion, val rows: List<PhoneSwipeMenuRow>, val openedAt: Long,
+    val under: List<String>, val stack: List<String>,
+)
 
 /** What the finger's drag reads now: the side it heads to, what letting go would do, and the words for it. */
 private class DeckDrag(val side: PhoneSwipeSide, val outcome: PhoneSwipeOutcome, val words: String?, val past: Boolean, val progress: Float)
@@ -193,7 +200,9 @@ internal fun CardDeck(
     val shownId = PhoneCardDeckOrder.keeps(selected, previous = previous[0], ids = ids, hidden = hidden)
     SideEffect { previous[0] = ids; if (selected != shownId) selected = shownId }
     val top = stage.firstOrNull { it.id == shownId }
-    val under = shownId?.let { PhoneCardDeckOrder.underneath(it, ids, hidden) }.orEmpty().mapNotNull { id -> stage.firstOrNull { it.id == id } }
+    val kept = menu?.under.orEmpty().filter { it != shownId && it !in hidden && it in ids }
+    val fresh = shownId?.let { PhoneCardDeckOrder.underneath(it, ids, hidden) }.orEmpty()
+    val under = (kept + fresh.filter { it !in kept }).take(2).mapNotNull { id -> stage.firstOrNull { it.id == id } }
     val showable = stage.filter { it.id !in hidden }
 
     // The frame rate the crew scene's level allows (docs/android.md, "The crew scene"), asked of the window while the deck
@@ -283,13 +292,13 @@ internal fun CardDeck(
         onDispose { lifecycle.removeObserver(observer); flush(); flights.cancel() }
     }
 
-    fun commit(card: PhoneCard, side: PhoneSwipeSide, outcome: PhoneSwipeOutcome, label: String) {
+    fun commit(card: PhoneCard, side: PhoneSwipeSide, outcome: PhoneSwipeOutcome, label: String, from: DeckMenu? = null) {
         if (flights.flying) return
         val send = bridge.takeIf { it.cardId == card.id }?.prepare?.invoke(outcome) ?: run { glideBack(); return }
         val token = flights.begin()
         val version = PhoneSwipeCardVersion.of(card)
-        val before = stageNow.map { it.id }
-        val drawn = PhoneCardDeckOrder.underneath(card.id, before, hold.hidden).firstOrNull()
+        val before = from?.stack ?: stageNow.map { it.id }
+        val drawn = from?.under?.firstOrNull() ?: PhoneCardDeckOrder.underneath(card.id, before, hold.hidden).firstOrNull()
         val direction = side.physicalDirection(rtl).toFloat()
         heldDirection = direction
         held++
@@ -335,7 +344,7 @@ internal fun CardDeck(
         if (PhoneSwipeDecision.onMac(row.action, live) || PhoneSwipeDecision.isSecretAction(row.action, state.isSecretsApproval)) {
             bridge.press(row.action); return
         }
-        commit(live, PhoneSwipeSide.TowardOther, PhoneSwipeOutcome.PressAction(row.action), row.action["label"].text ?: PhoneMessages.`phoneCardsChooseFallback`())
+        commit(live, PhoneSwipeSide.TowardOther, PhoneSwipeOutcome.PressAction(row.action), row.action["label"].text ?: PhoneMessages.`phoneCardsChooseFallback`(), opened)
     }
 
     val decideLine = { PhoneSwipeDecideMotion.decideDistance(cardWidth / density.density.toDouble()) }
@@ -370,7 +379,8 @@ internal fun CardDeck(
             is PhoneSwipeOutcome.OpenMenu -> {
                 flush()
                 glideBack()
-                menu = DeckMenu(PhoneSwipeCardVersion.of(card), outcome.rows, SystemClock.uptimeMillis())
+                val stack = stageNow.map { it.id }
+                menu = DeckMenu(PhoneSwipeCardVersion.of(card), outcome.rows, SystemClock.uptimeMillis(), PhoneCardDeckOrder.underneath(card.id, stack, hold.hidden), stack)
             }
             else -> commit(card, now.side, outcome, now.words ?: PhoneMessages.`phoneCardsChooseFallback`())
         }

@@ -27,6 +27,10 @@ import com.getinfinitary.kit.StandInComputer
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -35,6 +39,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
 
 /**
  * Swipe to decide on Android (INF-10381's part android-swipe, docs/android.md "Swipe to decide"), on the iPhone kit's own
@@ -158,6 +164,39 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals("publish", acts(computer, before).firstOrNull()?.get("args")?.list?.get(1)?.text)
+    }
+
+    /**
+     * The task's "the menu", with the iPhone's INF-11143 rule (docs/ios.md, "Swipe to decide"): a card arriving while a
+     * throw's menu is open never takes the place of the card drawn underneath at the throw, which comes up once a row is
+     * picked. The arrival lands right after the thrown card, where the deck's next card would otherwise be read from.
+     */
+    @Test fun aCardArrivingWhileTheMenuIsOpenLeavesTheCardDrawnUnderneath() {
+        val (chart, buoys) = StandInComputer.home.list.take(2)
+        fun card(id: String, title: String, actions: List<Map<String, Any>>) = JsonObject(chart.jsonObject + mapOf(
+            "id" to JsonPrimitive(id), "title" to JsonPrimitive(title), "actions" to StandInComputer.json(actions),
+            "lifecycleId" to JsonPrimitive("life-$id"), "offerId" to JsonPrimitive("offer-$id"), "currentUpdateId" to JsonPrimitive("update-$id"),
+        ))
+        val plan = card("c-plan", "Plan the harbour clean-up", listOf(
+            mapOf("id" to "abandon", "label" to "Abandon", "declines" to true), mapOf("id" to "defer", "label" to "Save and defer"),
+            mapOf("id" to "approve", "label" to "Approve and build", "default" to true),
+        ))
+        val pilot = card("c-pilot", "Answer the pilot's call", listOf(
+            mapOf("id" to "not-now", "label" to "Not now", "declines" to true), mapOf("id" to "answer", "label" to "Answer", "default" to true),
+        ))
+        val computer = StandInComputer()
+        val session = inReach(computer, cards = JsonArray(listOf(plan, chart, buoys)), appearance = swipeOn())
+        compose.onNodeWithTag("card-c-plan").performTouchInput { down(center); repeat(12) { moveBy(Offset(-60f, 0f)) }; up() }
+        compose.onNodeWithTag("swipe-menu-row-defer").assertExists()
+
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(listOf(plan, pilot, chart, buoys)))
+        until { computer.answer(JsonArray(listOf(plan, pilot, chart, buoys))); session.cards.value.any { it.id == "c-pilot" } }
+        // The menu's rows wake 300 ms after it opens by the system's clock, which the test's frame clock does not move.
+        ShadowSystemClock.advanceBy(Duration.ofMillis(PhoneSwipeDecideMotion.MENU_WAKE_MS + 100))
+        compose.onNodeWithTag("swipe-menu-row-defer").performClick()
+        until { compose.onAllNodesWithTag("swipe-undo").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("card-c-chart").assertExists()
+        compose.onNodeWithTag("card-c-pilot").assertDoesNotExist()
     }
 
     /** The switch off leaves the row as it was. */
