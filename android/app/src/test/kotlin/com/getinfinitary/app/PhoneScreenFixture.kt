@@ -13,14 +13,18 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneReach
+import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.PhoneWords
 import com.getinfinitary.kit.StandInComputer
+import com.getinfinitary.kit.get
+import com.getinfinitary.kit.text
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -70,6 +74,13 @@ abstract class PhoneScreenFixture {
     }
 
     protected fun picture(name: String) = compose.onRoot().captureRoboImage(File(pictures, "$name.png").path)
+
+    protected val conversation by lazy { StandInComputer.recorded("PhoneConversation.generated.json") }
+
+    protected fun asked(computer: StandInComputer, request: PhoneRequest, from: Int = 0) =
+        computer.invokes.drop(from).filter { it["channel"].text == request.raw }
+
+    protected fun shown(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     /**
      * A session joined to the stand-in, in reach with the fixture's cards once every first read is answered. With
