@@ -42,6 +42,12 @@ import { InboxStore } from "../../src/core/storage/inboxStore.ts";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore.ts";
 import { SettingsStore } from "../../src/core/storage/settingsStore.ts";
 import { UsageStore } from "../../src/core/storage/usageStore.ts";
+import {
+  createProjectReadTools,
+  projectFolders,
+  READ_PROJECT_FILE_TOOL,
+  SEARCH_PROJECT_TOOL,
+} from "../../src/core/pi/projectReadTools.ts";
 import { keepPlanSteps } from "../../src/core/tasks/planSteps.ts";
 import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { TaskService } from "../../src/core/tasks/taskService.ts";
@@ -512,7 +518,12 @@ export async function approvalHost(
     paths,
     binding: presetBinding,
     model,
-    tools: captured.tools,
+    // A first mate on commands also holds the reads of a project's folder, which the app builds
+    // only for a seat served commands (`buildFirstmateTools`); this seat opened on typed tools.
+    tools:
+      arm === "commands"
+        ? [...captured.tools, ...createProjectReadTools(projectFolders(repos))]
+        : captured.tools,
     instructions: captured.instructions.served,
   });
   if (test.role === "builder") {
@@ -616,6 +627,7 @@ export async function approvalHost(
           // Served as in the app, so the first mate can read its guides; a read or
           // action that needs the app's requests answers only where the case connects it.
           "app_state",
+          ...(arm === "commands" ? [READ_PROJECT_FILE_TOOL, SEARCH_PROJECT_TOOL] : []),
         ]
       : [
           "tasks",

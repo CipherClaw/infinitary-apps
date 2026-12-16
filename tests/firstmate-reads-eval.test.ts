@@ -1,0 +1,77 @@
+import { mkdtempSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { readsCases, readsHost } from "../scripts/evals/firstmateReads";
+import { normalizedTurn } from "../scripts/evals/runner";
+import { inToolArm, servedInArm, type ToolArm } from "../scripts/evals/toolArm";
+import { scratchDir } from "./helpers/scratchDirs";
+
+// Intent: INF-10100's brief - a first mate on commands answers a question about a few named files
+// with its own reads, and the live evaluation proves it beside cases that must still delegate.
+// These no-cost checks show what each arm serves and that a read reaches the case's project; only
+// a live run shows a model choosing to read.
+const model = { provider: "anthropic-claude", id: "claude-opus-5-5" };
+
+// Each case registers a disposable project through real git (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 15_000 });
+vi.mock("../src/core/utilityQos", async (importOriginal) =>
+  (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+async function hostIn(arm: ToolArm) {
+  const twoFiles = readsCases.find((test) => test.id === "two-named-files");
+  if (!twoFiles) throw new Error("Missing case two-named-files");
+  const host = await inToolArm(arm, () =>
+    readsHost(twoFiles, scratchDir(`reads-${arm}-`), model, []),
+  );
+  return servedInArm(arm, "firstmate", host);
+}
+
+describe("first mate reads evaluation", () => {
+  it("reads the case project's README through the read command in the commands arm", async () => {
+    const host = await hostIn("commands");
+    try {
+      const shell = host.spec.tools.find((tool) => tool.name === "app_command");
+      if (!shell) throw new Error("The commands arm served no app_command");
+      const answer = await shell.run({
+        command: "infinitary-project-axi read --project meterlab --path README.md",
+      });
+      expect(answer.text).toContain(
+        "3\tA small library that reads a water meter's pulses and turns them into litres.",
+      );
+    } finally {
+      await host.close();
+    }
+  });
+
+  it("serves the tools arm no read, so its first mate hands the question on as before", async () => {
+    const host = await hostIn("tools");
+    try {
+      const names = host.spec.tools.map((tool) => tool.name);
+      expect(names).toContain("spawn_crewmate");
+      expect(names).not.toContain("read_project_file");
+      expect(names).not.toContain("search_project");
+    } finally {
+      await host.close();
+    }
+  });
+
+  // The approved run sheet binds each case's turn fingerprint: a live run serving a turn with other
+  // scratch paths or ids than the free preparation did is refused.
+  it("serves each case the same turn on every build, as the run sheet fingerprints it", async () => {
+    const root = scratchDir("reads-turns-");
+    for (const test of readsCases) {
+      const turns: string[] = [];
+      for (let build = 0; build < 2; build++) {
+        // Named as the runner names each case's scratch folder.
+        const host = await readsHost(test, mkdtempSync(join(root, "fm-model-eval-")), model, []);
+        try {
+          turns.push(normalizedTurn(host));
+        } finally {
+          await host.close();
+        }
+      }
+      expect(turns[1], test.id).toBe(turns[0]);
+    }
+  }, 30_000);
+});
