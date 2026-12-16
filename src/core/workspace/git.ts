@@ -9,6 +9,7 @@ import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workC
 import { bundledGit, gitHelperResetParameters, hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { GitCleanups } from "./gitCleanup";
+import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
 
 /**
@@ -103,11 +104,21 @@ const cleanups = new GitCleanups({
     // Git reads this setting only where a command of its own starts the cleanup.
     if (wanted === "false") return;
     // Before git 2.47 the cleanup puts itself in the background unless told not to, and says nothing of how it ended.
-    await runGit(
-      gitFolder,
-      ["-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
-      { ownGroup: true },
-    );
+    const run = () =>
+      runGit(gitFolder, ["-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"], {
+        ownGroup: true,
+      });
+    try {
+      await run();
+    } catch (caught) {
+      // Read only once a cleanup failed: a project with many branches has a file for each.
+      const removed = await removeLeftOverLocks(gitFolder);
+      if (removed.length === 0) throw caught;
+      console.warn(
+        `[workspace] cleaning up ${gitFolder}: removed ${removed.join(", ")}, left by a stopped git; trying again`,
+      );
+      await run();
+    }
   },
   onFailure: (gitFolder, caught, waitMs) =>
     console.warn(
