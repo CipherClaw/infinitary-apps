@@ -64,6 +64,8 @@ function app(
     copyKept = ready;
     return stopLook;
   });
+  /** Each wait before a try again, by its length; the test lets it pass. */
+  const waits: { ms: number; run: () => void; stopped: boolean }[] = [];
   const own = () => status(options.own ?? "0.8.3", options.locked ? STABLE_LOCK : {});
   const updates: UpdateChecker = {
     getStatus: async () => own(),
@@ -91,11 +93,27 @@ function app(
       ? {}
       : { hearsHomeFirst: () => options.hearsHomeFirst === true }),
     every: () => () => {},
+    after: (ms, run) => {
+      const wait = { ms, run, stopped: false };
+      waits.push(wait);
+      return () => {
+        wait.stopped = true;
+      };
+    },
   });
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
   return {
     follows,
     told,
+    waits,
+    /** The wait running now ends, as its time passing would end it. */
+    pass: async () => {
+      const wait = waits.at(-1);
+      if (!wait || wait.stopped) throw new Error("no wait runs now");
+      wait.stopped = true;
+      wait.run();
+      await settle();
+    },
     follow,
     install,
     unfollow,
@@ -230,7 +248,7 @@ describe("an app following the version of the computer it controls", () => {
     a.follows.askedNow();
     await a.settle();
     await a.ready({ ok: false, failed: "The download stopped." });
-    expect(a.told.at(-1)).toMatchObject({ step: "failed" });
+    expect(a.told.at(-1)).toMatchObject({ step: "getting", percent: 0 });
     a.follows.connected();
     await a.settle();
     await a.ready({ ok: true });
@@ -430,6 +448,87 @@ describe("an app following the version of the computer it controls", () => {
     await a.settle();
     await a.ready({ ok: true });
     expect(a.told.map((report) => report.step)).toEqual(["getting", "restarting", "waiting"]);
+  });
+});
+
+// The captain's "why would it not go through by itself? ... we need to do a durable fix so all
+// users and future updates will go smoothly": the MacBook's one try failed while the Mac mini and
+// its own work were starting again on a new version, and the card went up at once.
+describe("a try that did not go through", () => {
+  it("tries again by itself after 30 seconds, 2 minutes and 10 minutes, and tells the home it failed only after the last", async () => {
+    const a = app();
+    a.follows.connected();
+    await a.settle();
+    for (let tried = 1; tried <= 3; tried++) {
+      await a.ready({ ok: false, failed: "The update could not be installed." });
+      expect(a.told.at(-1)).toEqual({ version: "0.8.4-alpha.649", step: "getting", percent: 0 });
+      await a.pass();
+      expect(a.follow).toHaveBeenCalledTimes(tried + 1);
+    }
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    expect(a.waits.map((wait) => wait.ms)).toEqual([30_000, 120_000, 600_000]);
+    expect(a.told.filter((report) => report.step === "failed")).toEqual([
+      { version: "0.8.4-alpha.649", step: "failed", problem: "The update could not be installed." },
+    ]);
+    expect(a.told.at(-1)?.step).toBe("failed");
+  });
+
+  it("starts again on the version once a later try goes through, with no failure told", async () => {
+    const a = app({ nobody: true });
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    await a.pass();
+    await a.ready({ ok: true });
+    expect(a.install.mock.calls.map((call) => call[0])).toEqual(["0.8.4-alpha.649"]);
+    expect(a.told.map((report) => report.step)).toEqual(["getting", "restarting"]);
+  });
+
+  it("tries an install that did not go through again, getting the version anew first", async () => {
+    const a = app({ nobody: true });
+    a.install.mockResolvedValueOnce({ ok: false, problem: "The update could not be installed." });
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: true });
+    expect(a.told.at(-1)).toEqual({ version: "0.8.4-alpha.649", step: "getting", percent: 0 });
+    await a.pass();
+    expect(a.follow).toHaveBeenCalledTimes(2);
+    await a.ready({ ok: true });
+    expect(a.install).toHaveBeenCalledTimes(2);
+    expect(a.told.map((report) => report.step)).not.toContain("failed");
+  });
+
+  it("starts the waiting try at once on Update app, and keeps counting the tries", async () => {
+    const a = app();
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    a.follows.askedNow();
+    await a.settle();
+    expect(a.waits[0]?.stopped).toBe(true);
+    expect(a.follow).toHaveBeenCalledTimes(2);
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    expect(a.waits.map((wait) => wait.ms)).toEqual([30_000, 120_000]);
+  });
+
+  it("ends the wait with the connection, and a new connection gets every try again", async () => {
+    const a = app();
+    a.follows.connected();
+    await a.settle();
+    for (let tried = 1; tried <= 3; tried++) {
+      await a.ready({ ok: false, failed: "The update could not be installed." });
+      await a.pass();
+    }
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    expect(a.told.at(-1)?.step).toBe("failed");
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, failed: "The update could not be installed." });
+    expect(a.told.at(-1)?.step).toBe("getting");
+    expect(a.waits.at(-1)?.ms).toBe(30_000);
+    a.follows.lost();
+    expect(a.waits.at(-1)?.stopped).toBe(true);
+    expect(a.follow).toHaveBeenCalledTimes(5);
   });
 });
 
