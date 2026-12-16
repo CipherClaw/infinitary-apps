@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "phone-picture-count-digits",
+      "kind": "fix",
+      "area": "cards",
+      "title": "The picture viewer counts in one kind of digits in Arabic on iPhone and iPad",
+      "body": "On iPhone and iPad set to Arabic in a region that writes Arabic digits, such as Egypt or Saudi Arabia, the picture viewer wrote which picture you were on in Latin digits beside a total in Arabic digits. It now writes both numbers in your region's digits.",
+      "noPicture": "Interim until the phone check of this change has run: its pictures give the hero pair.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
