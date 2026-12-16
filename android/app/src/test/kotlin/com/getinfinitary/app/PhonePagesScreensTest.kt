@@ -38,7 +38,10 @@ class PhonePagesScreensTest(private val pose: Pose, private val look: String) : 
         FoldableClosed(411, 891),
         BookPanelsFolded(841, 701, WindowFold(Rect(841f, 0f, 841f, 1402f), halfOpened = false)),
         BookPanelsShown(841, 701, WindowFold(Rect(841f, 0f, 841f, 1402f), halfOpened = false), panelsShown = true),
-        HalfFoldedOnItsSide(701, 841, WindowFold(Rect(0f, 841f, 1402f, 841f), halfOpened = true)),
+        // The emulator's 7.6 inch foldable opens taller than wide, 673 by 841 dp, as a Galaxy Z Fold does; turned and half
+        // folded like a laptop it is 841 by 673 with its fold across.
+        BookUprightPanelsShown(673, 841, WindowFold(Rect(673f, 0f, 673f, 1682f), halfOpened = false), panelsShown = true),
+        HalfFoldedOnItsSide(841, 673, WindowFold(Rect(0f, 673f, 1682f, 673f), halfOpened = true)),
     }
 
     @Test fun homeTakesThePosesLayout() {
@@ -58,15 +61,16 @@ class PhonePagesScreensTest(private val pose: Pose, private val look: String) : 
             Pose.Phone, Pose.FoldableClosed, Pose.TabletUpright -> assertEquals("one column with the strip", null, sidebar)
             Pose.TabletOnItsSide -> assertEquals("a tablet's sidebar keeps its share", PhonePages.SIDEBAR, sidebar!!.width.value, 1f)
             Pose.BookPanelsFolded -> assertEquals("a card folds the open foldable's panel", null, sidebar)
-            Pose.BookPanelsShown -> {
-                // The fold's line stands at 420.5 dp; Arabic mirrors the pages, so the sidebar reaches it from the right.
+            Pose.BookPanelsShown, Pose.BookUprightPanelsShown -> {
+                // The fold's line stands at half the width; Arabic mirrors the pages, so the sidebar reaches it from the right.
+                val fold = pose.widthDp / 2f
                 val edge = if (look == "arabic") sidebar!!.left.value else sidebar!!.right.value
-                assertEquals("the sidebar reaches the fold", 420.5f, edge, 1f)
-                assertTrue("the card sits beyond the fold: $card", if (look == "arabic") card!!.right.value <= 420.5f else card!!.left.value >= 420.5f)
+                assertEquals("the sidebar reaches the fold", fold, edge, 1f)
+                assertTrue("the card sits beyond the fold: $card", if (look == "arabic") card!!.right.value <= fold else card!!.left.value >= fold)
             }
             Pose.HalfFoldedOnItsSide -> {
                 assertTrue("the card stays above the fold: $card", card!!.bottom.value <= sidebar!!.top.value)
-                assertTrue("the panel is below the fold: $sidebar", sidebar.top.value >= 420.5f - TOP_BAR)
+                assertTrue("the panel is below the fold: $sidebar", sidebar.top.value >= pose.heightDp / 2f - TOP_BAR)
             }
         }
         picture("pages-${pose.name.kebab()}-$look")

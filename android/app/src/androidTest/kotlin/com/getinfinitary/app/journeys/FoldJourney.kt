@@ -70,7 +70,7 @@ class FoldJourney : KeyboardJourney() {
                 val card = bounds("card-title") ?: return@until null
                 val panel = sidebar() ?: return@until null
                 val box = bounds("message-input") ?: return@until null
-                if (device.displayHeight > device.displayWidth && card.bottom <= panel.top && box.top >= panel.top) card to panel else null
+                if (card.bottom <= panel.top && box.top >= panel.top) card to panel else null
             }
             println("FOLD half on its side: card title $card, panel $panel")
             keeps(hero, "half folded on its side")
@@ -91,7 +91,7 @@ class FoldJourney : KeyboardJourney() {
             picture("fold-book-split-off")
         } finally {
             upright()
-            runCatching { fold(FoldPose.Open) }
+            runCatching { fold(FoldPose.Open) }.onFailure { println("FOLD could not unfold after the journey: $it") }
         }
     }
 
