@@ -81,7 +81,7 @@
   "foldable": {
     "scene-tier": 124000,
     "fold-control": 42000,
-    "fold": 180000
+    "fold": 99509
   },
   "tablet": {
     "join-read": 95000,
@@ -101,6 +101,6 @@
     "panels": 143562,
     "panels-files": 79727,
     "cards-swipe": 232437,
-    "keyboard-pinned": 69496
+    "keyboard-pinned": 64835
   }
 }
