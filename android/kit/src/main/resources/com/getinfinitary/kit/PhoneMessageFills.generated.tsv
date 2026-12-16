@@ -4381,6 +4381,7 @@ secretsApprovalAlwaysOn	computer
 secretsApprovalAlwaysProject		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
+secretsApprovalCannotConfirmNoPassword		
 secretsApprovalChanged		
 secretsApprovalChecked		
 secretsApprovalComputer		
@@ -6356,9 +6357,11 @@ settingsSecretsCountedEnded	state,uses
 settingsSecretsCountedUses	count,day	count
 settingsSecretsCrewElsewhere	devices	
 settingsSecretsCrewOffAppImage		
+settingsSecretsCrewOffApprover		
 settingsSecretsCrewOffBody		
 settingsSecretsCrewOffNix		
 settingsSecretsCrewOffNoDesktop		
+settingsSecretsCrewOffNoPassword		
 settingsSecretsCrewOffNote		
 settingsSecretsCrewOffNoteThere	mac	
 settingsSecretsCrewOffOther		

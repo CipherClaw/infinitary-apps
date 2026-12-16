@@ -422,7 +422,9 @@ function SecretsPage() {
               {recoveryCannotConfirm ? (
                 <p data-secrets-recovery-cannot-confirm="">
                   {SECRETS_RECOVERY_WORDS.cannotConfirm(there)}{" "}
-                  {SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
+                  {view.noPassword
+                    ? SECRETS_CREW_OFF_WORDS.noPassword
+                    : SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
                 </p>
               ) : (
                 <p>{SECRETS_RECOVERY_WORDS.needed(there)}</p>
@@ -503,7 +505,9 @@ function SecretsPage() {
                 <p className="fm-secrets-crew-off-title">{SECRETS_CREW_OFF_WORDS.title}</p>
                 <p>
                   {SECRETS_CREW_OFF_WORDS.body}{" "}
-                  {SECRETS_CREW_OFF_WORDS.wayOut(view.install, view.desktop)}
+                  {view.noPassword
+                    ? `${SECRETS_CREW_OFF_WORDS.noPassword} ${SECRETS_CREW_OFF_WORDS.approver}`
+                    : SECRETS_CREW_OFF_WORDS.wayOut(view.install, view.desktop)}
                 </p>
               </div>
             </div>

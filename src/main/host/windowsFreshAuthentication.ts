@@ -2,6 +2,16 @@ import { createHash } from "node:crypto";
 import koffi from "koffi";
 import { hostPlatform } from "../../core/platform";
 import type { FreshAuthentication } from "../../core/secrets/approvals";
+import {
+  bindAccount,
+  bindLogonUser,
+  LOGON32_LOGON_INTERACTIVE,
+  LOGON32_PROVIDER_DEFAULT,
+  NAME_CHARS,
+  passwordIsEmpty,
+  type WindowsAccountApi,
+  wide,
+} from "./windowsAccount";
 
 /**
  * Fresh system authentication on Windows (docs/secrets.md, "Trusted
@@ -11,7 +21,8 @@ import type { FreshAuthentication } from "../../core/secrets/approvals";
  * (`LogonUserW`), and only for this same Windows user: another account's
  * password confirms nothing. A dismissed, failed or impossible confirmation
  * approves nothing, and a Hello the person dismissed never falls back to the
- * password.
+ * password. Where Hello cannot be asked and the password is empty, Windows has
+ * nothing to ask for, so this PC cannot confirm the person.
  */
 
 /** What `UserConsentVerifier.CheckAvailabilityAsync` answers (`UserConsentVerifierAvailability`). */
@@ -30,7 +41,7 @@ const HELLO_VERIFIED = 0;
 export type WindowHandle = Buffer;
 
 /** The few native calls a confirmation makes, so the choice between them is testable without Windows. */
-export type WindowsAuthenticationApi = {
+export type WindowsAuthenticationApi = WindowsAccountApi & {
   /** Hello's availability, or undefined where Windows could not answer. */
   helloAvailability(): Promise<number | undefined>;
   /** Hello's answer, or "unstarted" where Windows could not show it at all. */
@@ -63,6 +74,11 @@ export function createWindowsFreshAuthentication(
       return undefined;
     }
   };
+  const lacksPassword = async () => {
+    const availability = await api.helloAvailability();
+    if (availability !== undefined && !PASSWORD_INSTEAD.has(availability)) return false;
+    return passwordIsEmpty(api);
+  };
   const confirmOnce = async (reason: string): Promise<boolean> => {
     const availability = await api.helloAvailability();
     if (availability === HELLO_AVAILABILITY.available) {
@@ -76,8 +92,8 @@ export function createWindowsFreshAuthentication(
   };
   let queue: Promise<unknown> = Promise.resolve();
   return {
-    // The password is always there to ask, so a PC whose bindings load can confirm.
-    available: async () => true,
+    available: async () => !(await lacksPassword()),
+    lacksPassword,
     confirm: (reason) => {
       const turn = queue.then(() => confirmOnce(reason)).catch(() => false);
       queue = turn;
@@ -131,7 +147,7 @@ export function guid(text: string): Buffer {
 export function loadWindowsAuthenticationApi(): WindowsAuthenticationApi | undefined {
   if (hostPlatform() !== "win32") return undefined;
   try {
-    bound ??= { ...bindHello(), ...bindPassword() };
+    bound ??= { ...bindHello(), ...bindPassword(), ...bindAccount() };
     return bound;
   } catch {
     return undefined;
@@ -313,13 +329,10 @@ function bindHello(): Pick<WindowsAuthenticationApi, "helloAvailability" | "hell
 const CREDUIWIN_ENUMERATE_CURRENT_USER = 0x200;
 /** CRED_PACK_PROTECTED_CREDENTIALS: unpack the password Windows protected in the dialog's answer. */
 const CRED_PACK_PROTECTED_CREDENTIALS = 0x1;
-const LOGON32_LOGON_INTERACTIVE = 2;
-const LOGON32_PROVIDER_DEFAULT = 0;
 const TOKEN_QUERY = 0x8;
 /** TokenUser */
 const TOKEN_USER_CLASS = 1;
-/** CREDUI_MAX_USERNAME_LENGTH + 1, CREDUI_MAX_DOMAIN_TARGET_LENGTH + 1, CREDUI_MAX_PASSWORD_LENGTH + 1 */
-const NAME_CHARS = 514;
+/** CREDUI_MAX_PASSWORD_LENGTH + 1 */
 const PASSWORD_CHARS = 257;
 
 function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm"> {
@@ -359,14 +372,7 @@ function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm"> {
   ]);
   const zero = ntdll.func("RtlZeroMemory", "void", ["uintptr_t", "uintptr_t"]);
   const free = ole.func("CoTaskMemFree", "void", ["uintptr_t"]);
-  const logon = advapi.func("LogonUserW", "bool", [
-    "str16",
-    "str16",
-    "void *",
-    "uint32",
-    "uint32",
-    "void *",
-  ]);
+  const logon = bindLogonUser();
   const openToken = advapi.func("OpenProcessToken", "bool", ["void *", "uint32", "void *"]);
   const tokenInfo = advapi.func("GetTokenInformation", "bool", [
     "uintptr_t",
@@ -478,12 +484,6 @@ function bindPassword(): Pick<WindowsAuthenticationApi, "passwordConfirm"> {
       }
     },
   };
-}
-
-function wide(buffer: Buffer): string {
-  const text = buffer.toString("utf16le");
-  const end = text.indexOf("\0");
-  return end === -1 ? text : text.slice(0, end);
 }
 
 /**
