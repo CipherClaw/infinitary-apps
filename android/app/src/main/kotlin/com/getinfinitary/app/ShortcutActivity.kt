@@ -44,6 +44,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.getinfinitary.kit.PhoneGlance
@@ -252,7 +254,7 @@ fun ShortcutPanel(
     val shape = RoundedCornerShape(PhoneTheme.space5)
     val field = remember { FocusRequester() }
     Box(
-        Modifier.fillMaxSize().background(palette.background.copy(alpha = SCRIM))
+        Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.background(palette.background.copy(alpha = SCRIM))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose)
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false

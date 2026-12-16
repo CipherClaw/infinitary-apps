@@ -46,7 +46,7 @@ class ShortcutsJourney : CardLayoutJourney() {
     private var away = false
 
     @After fun bringTheComputerBack() {
-        if (away) runCatching { home("online") }
+        if (away) home("online")
     }
 
     @Test fun startEachShortcut() {
