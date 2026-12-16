@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
+import type { AccountRecord } from "../../src/core/pi/accountVault";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -89,7 +90,7 @@ async function pick(app: LaunchedApp, group: Locator, name: string, provider: st
 }
 
 /** A Grok subscription sign-in, on, whose session token is a made-up one. */
-function seedGrokSubscription(userDataDir: string): void {
+function seedGrokSubscription(userDataDir: string): AccountRecord {
   seedAccountStore(userDataDir, "xai", "acct-grok");
   seedAccountAuth(userDataDir, "xai", "acct-grok", {
     xai: {
@@ -99,16 +100,14 @@ function seedGrokSubscription(userDataDir: string): void {
       expires: Date.now() + 30 * 24 * 60 * 60 * 1000,
     },
   });
-  seedAccountRegistry(userDataDir, [
-    {
-      id: "acct-grok",
-      providerId: "xai",
-      kind: "subscription_oauth",
-      label: "Personal",
-      enabled: true,
-      createdAt: Date.parse("2026-08-01T00:00:00Z"),
-    },
-  ]);
+  return {
+    id: "acct-grok",
+    providerId: "xai",
+    kind: "subscription_oauth",
+    label: "Personal",
+    enabled: true,
+    createdAt: Date.parse("2026-08-01T00:00:00Z"),
+  };
 }
 
 /**
@@ -148,7 +147,7 @@ test("a Grok subscription's Grok Voice is picked by keyboard after its test call
   standIn = new VoiceStandIn();
   const url = await standIn.start();
   const userDataDir = scratchDir("infinitary-live-voice-call-");
-  seedGrokSubscription(userDataDir);
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   launched = await launchApp({
     userDataDir,
     withMockProvider: true,
@@ -227,8 +226,12 @@ test("an OpenAI connection's voices are listed, and GPT-Live is picked by keyboa
   standIn = new VoiceStandIn();
   await standIn.start();
   const userDataDir = scratchDir("infinitary-live-voice-openai-");
+  // Its one text model is unchecked, and the Models part shows only with a
+  // model to use, which the Grok sign-in brings.
+  const grok = seedGrokSubscription(userDataDir);
   const { providerId } = seedOpenAiConnection(join(userDataDir, "accounts"), "acct-openai");
   seedAccountRegistry(userDataDir, [
+    grok,
     {
       id: "acct-openai",
       providerId,
@@ -305,7 +308,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
   const voice = standIn;
   const url = await voice.start();
   const userDataDir = scratchDir("infinitary-call-look-");
-  seedGrokSubscription(userDataDir);
+  seedAccountRegistry(userDataDir, [seedGrokSubscription(userDataDir)]);
   const db = openDatabase(userDataDir);
   try {
     new SettingsStore(db).setLiveVoice({
