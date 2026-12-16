@@ -99,9 +99,9 @@ internal fun ReportSheet(session: PhoneSession, target: PhoneOutputReport.Target
             }
             Heading(PhoneMessages.`phoneReportNeverHeading`())
             Text(PhoneMessages.`phoneReportNever`(), style = PhoneFonts.subheadline, color = palette.secondary, modifier = Modifier.testTag("report-never"))
-            Box(Modifier.padding(top = PhoneTheme.space2)) {
-                if (finished) PhoneButton(PhoneMessages.`phoneCommonDone`(), primary = true, tag = "report-done", onClick = onClose)
-                else PhoneButton(
+            // Once sent, the head's Cancel reads Done and is the sheet's one way out, as the iPhone's sheet keeps one Done.
+            if (!finished) Box(Modifier.padding(top = PhoneTheme.space2)) {
+                PhoneButton(
                     PhoneMessages.`phoneReportSend`(), primary = true, tag = "report-send",
                     enabled = PhoneOutputReport.canSend(reason, sending, line), onClick = ::send,
                 )

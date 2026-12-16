@@ -98,7 +98,7 @@ class SampleJourney {
         compose.onNodeWithTag("leave-sample").assertExists()
 
         // Report sits in the top bar of a card a model wrote (docs/sharing.md, "A report of a model's words"): Send waits for
-        // a reason, and the sample's Send says it sent nothing, then points to /feedback; Done closes the sheet.
+        // a reason, and the sample's Send says it sent nothing, then points to /feedback; the head's Done closes the sheet.
         compose.onNode(hasTestTag("card-report") and hasAnyAncestor(photo)).performClick()
         waitFor("the Report sheet") { exists(hasTestTag("report-sheet")) }
         compose.onNodeWithTag("report-send").assertIsNotEnabled()
@@ -108,7 +108,8 @@ class SampleJourney {
             exists(hasTestTag("report-line") and hasText("This is the sample, so nothing was sent."))
         }
         compose.onNodeWithTag("report-more").assertExists()
-        compose.onNodeWithTag("report-done").performScrollTo().performClick()
+        compose.onNodeWithTag("report-send").assertDoesNotExist()
+        compose.onNodeWithTag("viewer-done").performClick()
         waitFor("the Report sheet to close") { !exists(hasTestTag("report-sheet")) }
 
         // A message to the first mate gets the sample's one fixed reply, and stays on this phone.

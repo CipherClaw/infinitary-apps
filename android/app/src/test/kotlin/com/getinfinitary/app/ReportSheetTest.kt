@@ -3,6 +3,7 @@ package com.getinfinitary.app
 import android.app.Application
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -49,7 +50,7 @@ class ReportSheetTest : PhoneScreenFixture() {
      * INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts only, no words" (docs/sharing.md, "A
      * report of a model's words"): a card a model wrote has Report beside its size. The sheet lists what would go, with the
      * kind of model the computer names (the chart card's chip names a Codex model); Send waits for a reason; once sent,
-     * the sheet says so and points to /feedback, and Done replaces Send. The send names the card, the reason picked and
+     * Send goes, the sheet says so and points to /feedback, and the head's Cancel reads Done, the sheet's one Done. The send names the card, the reason picked and
      * this phone's kind.
      */
     @Test fun aModelsCardOffersReportWhoseSendCarriesThePickedReason() {
@@ -70,8 +71,10 @@ class ReportSheetTest : PhoneScreenFixture() {
         picture("report-sheet-reason")
         val before = computer.invokes.size
         compose.onNodeWithTag("report-send").performScrollTo().performClick()
-        until { computer.answer(); shown("report-done") }
+        until { computer.answer(); shown("report-more") }
         compose.onNodeWithTag("report-send").assertDoesNotExist()
+        compose.onNodeWithTag("viewer-done").assertTextEquals(PhoneMessages.`phoneCommonDone`())
+        compose.onAllNodesWithText(PhoneMessages.`phoneCommonDone`()).assertCountEquals(1)
         compose.onNodeWithTag("report-line").assertTextEquals(PhoneMessages.`phoneReportSent`())
         compose.onNodeWithTag("report-more").assertTextEquals(PhoneMessages.`phoneReportMore`())
         picture("report-sheet-sent")
@@ -129,9 +132,8 @@ class ReportSheetTest : PhoneScreenFixture() {
         until { shown("report-sheet") }
         compose.onNodeWithTag("report-reason-offensive").performClick()
         compose.onNodeWithTag("report-send").performScrollTo().performClick()
-        until { shown("report-done") }
+        until { shown("report-more") }
         compose.onNodeWithTag("report-line").assertTextEquals(PhoneMessages.`phoneReportSample`())
-        compose.onNodeWithTag("report-more").assertExists()
         picture("report-sheet-sample")
     }
 }

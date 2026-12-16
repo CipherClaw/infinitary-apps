@@ -376,7 +376,7 @@ A long press on the strip's reply, or the context-menu key or Shift+F10 on its r
 The sheet (`ReportSheet`) asks why with no reason picked, lists what is sent and what never is, and keeps Send report off until a reason is picked.
 One line under it says why Send waits: the computer is out of reach, needs an update because its welcome lacks `output-report` or it answers reads only, or cannot send because its organization turned Diagnostics off or it has no address.
 The kit holds the rules (`PhoneOutputReport.kt`, `PhoneSession.reportPreview` and `report`): the preview names who wrote the words and the kind of model, and the send carries the target, the reason and the device kind (`PhoneLayout.device`: `android_tablet` from 600 dp, `android_phone` below).
-A send that did not go through says so and Send works again; a sent one turns Send into Done and adds the line pointing to `/feedback`.
+A send that did not go through says so and Send works again; a sent one takes Send away, turns the head's Cancel into Done and adds the line pointing to `/feedback`.
 The sample shows Report too, and its Send sends nothing and says so.
 
 ### Files on a card
