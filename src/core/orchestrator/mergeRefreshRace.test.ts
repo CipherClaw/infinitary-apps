@@ -72,7 +72,7 @@ it("merges when a crewmate's fetch moves origin/main to the tip during the merge
       'if [ "$n" -ne 2 ]; then exec git-upload-pack "$@"; fi',
       "{ IFS= read -r first",
       `  git -C '${crew}' fetch -q origin main >&2 && touch '${raced}'`,
-      "  printf '%s\\n' \"$first\"; cat; } | git-upload-pack \"$@\"",
+      '  printf \'%s\\n\' "$first"; cat; } | git-upload-pack "$@"',
       "",
     ].join("\n"),
     { mode: 0o755 },
