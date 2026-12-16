@@ -204,6 +204,8 @@ function SecretsPage() {
       if (!live.current) return;
       setView(next);
       setReadError(null);
+      // Move from another tool reads the store's, so it starts as soon as this page offers it.
+      useShellStore.setState({ secretsCrewOff: secretsCrewOff(next) });
     } catch {
       if (live.current) setReadError(SECRETS_WORDS.unavailable);
     }
@@ -222,6 +224,14 @@ function SecretsPage() {
   useEffect(() => {
     if (linkReturns > 0) void refresh();
   }, [linkReturns, refresh]);
+  // Back in the window from Windows Settings, the words about a missing password come down once there is one.
+  const noPassword = view?.noPassword === true;
+  useEffect(() => {
+    if (!noPassword) return;
+    const back = () => void refresh();
+    window.addEventListener("focus", back);
+    return () => window.removeEventListener("focus", back);
+  }, [noPassword, refresh]);
   const act: Act = async (input) => {
     setActError(null);
     setPairedCopyMessage(null);

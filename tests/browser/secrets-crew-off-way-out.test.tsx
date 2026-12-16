@@ -13,7 +13,8 @@ import { openSize, openWindow } from "./window";
 // that works there, instead of a desktop session at that computer.
 // Outside report #1491: where the Windows account has no password, the notice
 // names setting one or an approving device, and the recovery notice only the
-// password, since no device restores Secrets.
+// password, since no device restores Secrets. Back from Windows Settings with
+// one set, the notice is gone and Move from another tool starts.
 test("the crew-off notice on a package install names the way out its desktop allows", async () => {
   await openSize();
   const home = freshHome();
@@ -62,4 +63,29 @@ test("the crew-off notice on a package install names the way out its desktop all
   await expect.poll(recovery).toContain(m.settingsSecretsCrewOffNoPassword());
   expect(recovery()).not.toContain(m.settingsSecretsCrewOffApprover());
   expect(recovery()).not.toContain(m.settingsSecretsCrewOffOther());
+});
+
+test("the notice about a missing Windows password comes down on the way back from setting one", async () => {
+  await openSize();
+  const home = freshHome();
+  const able = { ...(home["inf:secrets:view"] as SecretsView), availability: "available" } as const;
+  const bridge = fakeBridge({
+    ...home,
+    "inf:secrets:shown": { shown: true, crewOff: true },
+    "inf:secrets:view": { ...able, allows: "nowhere", install: "other", noPassword: true },
+  });
+  await openWindow(bridge);
+  await userEvent.click(page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }));
+  await userEvent.click(page.getByRole("tab", { name: m.panelSettingsSecrets(), exact: true }));
+  const move = () => document.querySelector<HTMLElement>("[data-secrets-move]");
+  await expect.poll(() => move()?.getAttribute("aria-disabled")).toBe("true");
+
+  bridge.answer("inf:secrets:view", { ...able, allows: "here", install: "other" });
+  window.dispatchEvent(new Event("focus"));
+  await expect.poll(() => document.querySelector("[data-secrets-crew-off]")).toBeNull();
+  expect(move()?.getAttribute("aria-disabled")).not.toBe("true");
+  await userEvent.click(move() as HTMLElement);
+  await expect
+    .poll(() => document.querySelector<HTMLTextAreaElement>('[name="task-prompt"]')?.value)
+    .toBe(m.settingsSecretsMoveDraft());
 });
