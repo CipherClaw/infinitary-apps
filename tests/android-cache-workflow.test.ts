@@ -60,7 +60,7 @@ const runsGradle = (step: Step) =>
   ) !== null;
 
 /**
- * Whether each cache a job keeps is written, as GitHub evaluates it in that job once its build ran with that outcome
+ * Whether each build cache a job keeps is written, as GitHub evaluates it once its build ran with that outcome
  * and found nothing cached, and the job then stood at that status: each Gradle setup step's writing, each Tailscale
  * library step's saving and each cache save step's running, in the job's order.
  */
@@ -79,7 +79,7 @@ function writes(
     // The action saves a library it built only when its save input is true; a step without the input never saves.
     if (step.uses === "./.github/actions/android-tailscale")
       return [String(workflowValue(String(step.with?.save ?? "false"), ran)) === "true"];
-    if (step.uses?.startsWith("actions/cache/save@"))
+    if (step.id !== "keep-passes" && step.uses?.startsWith("actions/cache/save@"))
       return [Boolean(workflowValue(String(step.if), ran, status))];
     return [];
   });

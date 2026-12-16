@@ -34,6 +34,7 @@ import {
   FOLD_STATES_FILE,
   foldStatesFromZero,
 } from "./android-devices.ts";
+import { keepAndroidJourneyPass, readAndroidJourneyPasses } from "./android-journey-passes.ts";
 import { ANDROID_PARTS, type AndroidPartRow } from "./android-test-plan.ts";
 
 const REPO = resolve(import.meta.dirname, "..");
@@ -297,6 +298,11 @@ async function main() {
     failed.push(testClass);
     failureWords.push(...failureLines(testClass, keptReports(kept)));
   };
+  const passRecord = process.env.ANDROID_JOURNEY_PASSES;
+  const passed = passRecord ? readAndroidJourneyPasses(passRecord) : new Set<string>();
+  const recordPass = (testClass: string, code: number) => {
+    if (passRecord) keepAndroidJourneyPass(passRecord, passed, testClass, code);
+  };
   for (const testClass of classes) {
     const started = Date.now();
     const row = rowOf(testClass);
@@ -304,6 +310,7 @@ async function main() {
     try {
       if (row?.kit) {
         const code = await runKitClass(testClass, control);
+        recordPass(testClass, code);
         const kept = keepResults(testClass, true);
         if (code !== 0) fail(testClass, kept);
         times[testClass] = Date.now() - started;
@@ -332,6 +339,7 @@ async function main() {
       const forwarding = [row?.standby ? "standby-state" : "", row?.reach ? "reach-listens" : ""].filter(Boolean);
       await Promise.all(forwarding.map((path) => forwardListening(control, path, running)));
       const code = await running;
+      recordPass(testClass, code);
       const kept = keepResults(testClass);
       if (code !== 0) fail(testClass, kept);
     } finally {
