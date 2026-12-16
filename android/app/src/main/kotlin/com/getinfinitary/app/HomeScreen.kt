@@ -765,7 +765,7 @@ internal fun CardPage(
         if (typingHere) typing.card = card.id
         onDispose { if (typing.card == card.id) typing.card = null }
     }
-    KeepCardPlace(scroll, typingHere) { bodySpan }
+    KeepCardPlace(scroll, typingHere, holdsKeyboard = typingHere && keyboardUp) { bodySpan }
     // A window made again, as for a new language, drops the focus: a reply that held the keyboard as the window went takes
     // it back once the new window holds the focus. A turn, a fold or a resize keeps the window (the manifest's
     // configChanges). After the window is made again the system opens the reply's input more than once, and drops a show
