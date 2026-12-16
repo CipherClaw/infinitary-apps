@@ -14,8 +14,6 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
-  "#talk-on-a-call":
-    "32d3df666ce1acf0"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -101,21 +99,6 @@ En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
 Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
 Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
-
-### Hablar en una llamada {#talk-on-a-call}
-
-También puedes mantener una conversación hablada con tu primer oficial, como en una llamada telefónica.
-Primero elige la voz con la que habla, en **Voz en vivo** dentro de [Configuración → Inteligencia](/es/subscriptions-and-quota/#live-voice).
-Luego pulsa el teléfono al final del cuadro de mensaje, o ⌥⌘C (Ctrl+Alt+C en Linux y Windows), para llamar; pulsa **Colgar**, o las mismas teclas otra vez, para colgar.
-**Llamar a tu primer oficial o colgar** en la búsqueda de comandos hace lo mismo.
-Tu primer oficial te oye, responde en voz alta y sabe qué tarjeta tienes delante.
-Lo que dices y lo que responde aparecen como texto encima del cuadro de mensaje, y puedes seguir escribiendo.
-**Silenciar** deja de enviar tu voz, y un toque de la tecla de dictado hace lo mismo. Mientras estás en silencio, mantén presionada esa tecla para hablar hasta que la sueltes.
-Mientras Configuración o una tarjeta maximizada cubre el cuadro de mensaje, la barra superior conserva la duración de la llamada, **Silenciar** y **Colgar**.
-Cuando pides que se haga algo, lo hace como lo haría con un mensaje escrito, y te avisa cuando está hecho.
-Todo lo largo, y cualquier elección, lo pone en una tarjeta para que lo leas.
-Una acción que espera tu propio clic, como una fusión, la sigue esperando en su tarjeta.
-Tus palabras en una llamada entran en tu conversación como texto. El sonido en sí nunca se guarda.
 
 ### Responder en una tarjeta {#answer-it-on-a-card}
 

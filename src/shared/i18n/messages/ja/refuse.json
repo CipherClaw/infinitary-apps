@@ -3,6 +3,7 @@
   "refuseACardCoversTheProjects": "カードがプロジェクトの表示を覆っています",
   "refuseARecordingIsRunning": "録音中です",
   "refuseBrowserTabCannotBeFound": "ブラウザタブはページの画像なので、その言葉は検索できません",
+  "refuseCallsAreNotInThisBuild": "このビルドには通話がありません",
   "refuseCardIsComingUp": "カードはまだ表示中です",
   "refuseCloseTheOpenDialogFirst": "開いているダイアログを先に閉じてください",
   "refuseCommandSearchIsOpen": "コマンド検索が開いています",

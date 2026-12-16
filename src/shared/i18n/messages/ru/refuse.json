@@ -3,6 +3,7 @@
   "refuseACardCoversTheProjects": "Карточка закрывает проекты",
   "refuseARecordingIsRunning": "Идёт запись",
   "refuseBrowserTabCannotBeFound": "На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти",
+  "refuseCallsAreNotInThisBuild": "Звонков нет в этой сборке",
   "refuseCardIsComingUp": "Карточка ещё появляется",
   "refuseCloseTheOpenDialogFirst": "Сначала закройте открытое диалоговое окно",
   "refuseCommandSearchIsOpen": "Открыт поиск команд",

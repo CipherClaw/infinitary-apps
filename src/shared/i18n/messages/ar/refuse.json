@@ -3,6 +3,7 @@
   "refuseACardCoversTheProjects": "بطاقة تغطي المشاريع",
   "refuseARecordingIsRunning": "يجري تسجيل الآن",
   "refuseBrowserTabCannotBeFound": "تعرض علامة تبويب المتصفح صورة لصفحة، لذا لا يمكن البحث في كلماتها",
+  "refuseCallsAreNotInThisBuild": "المكالمات غير موجودة في هذا الإصدار",
   "refuseCardIsComingUp": "ما زالت البطاقة تظهر",
   "refuseCloseTheOpenDialogFirst": "أغلق مربع الحوار المفتوح أولًا",
   "refuseCommandSearchIsOpen": "البحث في الأوامر مفتوح",

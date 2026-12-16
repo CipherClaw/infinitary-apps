@@ -52,8 +52,8 @@ export type WindowCommandRunner = "main" | "shell";
  */
 export type CommandRisk = "view" | "edit" | "navigate" | "close";
 
-/** A Settings section a build may not offer, and whether this one does; one unread is not offered. */
-export type CommandSection = "devices" | "secrets";
+/** A part of the app a build may not offer, and whether this one does; one unread is not offered. */
+export type CommandSection = "devices" | "secrets" | "calls";
 export type CommandSections = Partial<Record<CommandSection, boolean>> & {
   browserDisabled?: boolean;
 };
@@ -81,11 +81,11 @@ export type KeyboardCommand = {
    */
   searchWords?: readonly string[];
   /**
-   * The Settings section it acts in, which this build may not offer, such
-   * as Devices behind the multi-machine gate (docs/devices.md) or Secrets in
-   * a build without protected storage (docs/secrets.md): command search and
-   * Keyboard settings list it only where that section shows, and it is
-   * refused anywhere else.
+   * The part of the app it acts in, which this build may not offer, such as
+   * Devices behind the multi-machine gate (docs/devices.md), Secrets in a
+   * build without protected storage (docs/secrets.md) or calls outside an
+   * alpha (docs/live-voice.md): command search and Keyboard settings list it
+   * only where that part shows, and it is refused anywhere else.
    */
   section?: CommandSection;
 } & (
@@ -1271,6 +1271,7 @@ export const KEYBOARD_COMMANDS = {
     get searchWords() {
       return searchWords(m.commandCallToggleWords());
     },
+    section: "calls",
   },
   // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
   // everyday key, so it has no default key of its own.
@@ -1286,6 +1287,7 @@ export const KEYBOARD_COMMANDS = {
     get searchWords() {
       return searchWords(m.commandCallMuteWords());
     },
+    section: "calls",
   },
   // Taking back the newest message within a minute of sending it
   // (docs/composer.md "The last turn"): chosen by name, with no default key.

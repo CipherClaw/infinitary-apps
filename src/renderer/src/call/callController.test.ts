@@ -15,6 +15,7 @@ let unfollow = () => {};
 beforeEach(() => {
   stubCallStage();
   clearCallStage();
+  useShellStore.setState({ callsShown: true });
   unfollow = followDictationKey();
 });
 afterEach(async () => {

@@ -4639,6 +4639,7 @@
     <string name="refuseACardCoversTheProjects">Một thẻ đang che danh sách dự án</string>
     <string name="refuseARecordingIsRunning">Đang ghi âm</string>
     <string name="refuseBrowserTabCannotBeFound">Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó</string>
+    <string name="refuseCallsAreNotInThisBuild">Cuộc gọi không có trong bản dựng này</string>
     <string name="refuseCardIsComingUp">Thẻ đang được mở lên</string>
     <string name="refuseCloseTheOpenDialogFirst">Hãy đóng hộp thoại đang mở trước</string>
     <string name="refuseCommandSearchIsOpen">Tìm kiếm lệnh đang mở</string>

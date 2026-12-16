@@ -4820,6 +4820,7 @@
     <string name="refuseACardCoversTheProjects">Eine Karte verdeckt die Projekte</string>
     <string name="refuseARecordingIsRunning">Eine Aufnahme läuft</string>
     <string name="refuseBrowserTabCannotBeFound">Der Tab „Browser“ zeigt ein Bild einer Seite, darum lassen sich seine Wörter nicht finden</string>
+    <string name="refuseCallsAreNotInThisBuild">Anrufe sind in diesem Build nicht enthalten</string>
     <string name="refuseCardIsComingUp">Die Karte wird noch eingeblendet</string>
     <string name="refuseCloseTheOpenDialogFirst">Schließ zuerst den offenen Dialog</string>
     <string name="refuseCommandSearchIsOpen">Die Befehlssuche ist offen</string>

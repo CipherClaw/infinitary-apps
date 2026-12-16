@@ -7,6 +7,16 @@ Dictation (`docs/architecture.md` §8) is unchanged and stays on this computer; 
 
 The window keeps a call in `useCallStore` (`src/renderer/src/call/callController.ts`), which starts it, ends it and is the one thing every control reads, so a call never runs without something on screen saying so.
 
+## Where calls are offered
+
+Calls are in alpha and development builds only, until the captain makes them public.
+`callsOffered` (`src/core/call/gate.ts`) reads the running build's own version, never the update channel it follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as stable.
+
+- The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`).
+- Where calls are not offered, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, the first mate's read of the keys leaves both out, and Settings shows no Live voice group.
+  A Gemini key kept on an alpha stays removable: the group then shows with Remove the Gemini key alone.
+- The docs site says nothing of calls or Live voice, and a call change's release note is an exclusion, until calls are public.
+
 ## Settings
 
 Settings → Intelligence → Models ends with **Live voice** (`src/renderer/src/settings/LiveVoiceGroup.tsx`), beside Decisions.

@@ -5182,6 +5182,7 @@
     <string name="refuseACardCoversTheProjects">Карточка закрывает проекты</string>
     <string name="refuseARecordingIsRunning">Идёт запись</string>
     <string name="refuseBrowserTabCannotBeFound">На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти</string>
+    <string name="refuseCallsAreNotInThisBuild">Звонков нет в этой сборке</string>
     <string name="refuseCardIsComingUp">Карточка ещё появляется</string>
     <string name="refuseCloseTheOpenDialogFirst">Сначала закройте открытое диалоговое окно</string>
     <string name="refuseCommandSearchIsOpen">Открыт поиск команд</string>

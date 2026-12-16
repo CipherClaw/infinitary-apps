@@ -5544,6 +5544,7 @@
     <string name="refuseACardCoversTheProjects">بطاقة تغطي المشاريع</string>
     <string name="refuseARecordingIsRunning">يجري تسجيل الآن</string>
     <string name="refuseBrowserTabCannotBeFound">تعرض علامة تبويب المتصفح صورة لصفحة، لذا لا يمكن البحث في كلماتها</string>
+    <string name="refuseCallsAreNotInThisBuild">المكالمات غير موجودة في هذا الإصدار</string>
     <string name="refuseCardIsComingUp">ما زالت البطاقة تظهر</string>
     <string name="refuseCloseTheOpenDialogFirst">أغلق مربع الحوار المفتوح أولًا</string>
     <string name="refuseCommandSearchIsOpen">البحث في الأوامر مفتوح</string>

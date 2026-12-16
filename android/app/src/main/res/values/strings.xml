@@ -4820,6 +4820,7 @@
     <string name="refuseACardCoversTheProjects">A card covers the projects</string>
     <string name="refuseARecordingIsRunning">A recording is running</string>
     <string name="refuseBrowserTabCannotBeFound">The Browser tab shows a picture of a page, so its words cannot be found</string>
+    <string name="refuseCallsAreNotInThisBuild">Calls are not in this build</string>
     <string name="refuseCardIsComingUp">The card is still coming up</string>
     <string name="refuseCloseTheOpenDialogFirst">Close the open dialog first</string>
     <string name="refuseCommandSearchIsOpen">Command search is open</string>

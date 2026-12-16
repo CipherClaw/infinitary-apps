@@ -6,7 +6,7 @@ import { endCall, toggleMute, useCallStore } from "../call/callController";
 import { thisDesktop } from "../design/core/desktop";
 import type { CallFace } from "../design/voice/CallControls";
 import type { VoiceInputProps } from "../design/voice/VoiceInput";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal } from "./composer";
 import { useCommandKeys } from "./keyHints";
 import { callFirstMate } from "./shellCommands";
 import { useShellStore } from "./store";
@@ -50,6 +50,6 @@ export function useMessageBoxCall(): NonNullable<VoiceInputProps["call"]> {
         : m.uiCallMuted(),
     [dictation],
   );
-  const refused = useShellStore((s) => mainMessageRefusal(s) !== null);
+  const refused = useShellStore((s) => callRefusal(s) !== null);
   return { onCall: refused ? null : callFirstMate, keys, face, mutedWords };
 }

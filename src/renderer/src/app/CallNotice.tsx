@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef } from "react";
 import { type CallProblem, dismissCallProblem, useCallStore } from "../call/callController";
 import { Button } from "../design";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal } from "./composer";
 import { NoticeStrip } from "./NoticeStrip";
 import { callFirstMate, openLiveVoiceModels } from "./shellCommands";
 import { useShellStore } from "./store";
@@ -32,7 +32,7 @@ const LINES: Record<CallProblem, { words: () => string; button: () => string; pr
 export function CallNotice({ width }: { width: string }) {
   const problem = useCallStore((s) => s.problem);
   const sent = useShellStore((s) => s.lastTurnSeq);
-  const refused = useShellStore(mainMessageRefusal);
+  const refused = useShellStore(callRefusal);
   const sentBefore = useRef(sent);
   useEffect(() => {
     if (sentBefore.current === sent) return;

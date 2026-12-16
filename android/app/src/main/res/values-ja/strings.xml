@@ -4639,6 +4639,7 @@
     <string name="refuseACardCoversTheProjects">カードがプロジェクトの表示を覆っています</string>
     <string name="refuseARecordingIsRunning">録音中です</string>
     <string name="refuseBrowserTabCannotBeFound">ブラウザタブはページの画像なので、その言葉は検索できません</string>
+    <string name="refuseCallsAreNotInThisBuild">このビルドには通話がありません</string>
     <string name="refuseCardIsComingUp">カードはまだ表示中です</string>
     <string name="refuseCloseTheOpenDialogFirst">開いているダイアログを先に閉じてください</string>
     <string name="refuseCommandSearchIsOpen">コマンド検索が開いています</string>

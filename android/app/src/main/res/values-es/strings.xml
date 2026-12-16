@@ -5001,6 +5001,7 @@
     <string name="refuseACardCoversTheProjects">Una tarjeta tapa los proyectos</string>
     <string name="refuseARecordingIsRunning">Hay una grabación en curso</string>
     <string name="refuseBrowserTabCannotBeFound">La pestaña Navegador muestra una imagen de una página, así que sus palabras no se pueden buscar</string>
+    <string name="refuseCallsAreNotInThisBuild">Las llamadas no están en esta compilación</string>
     <string name="refuseCardIsComingUp">La tarjeta aún está apareciendo</string>
     <string name="refuseCloseTheOpenDialogFirst">Primero cierra el cuadro de diálogo abierto</string>
     <string name="refuseCommandSearchIsOpen">La búsqueda de comandos está abierta</string>

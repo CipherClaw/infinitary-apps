@@ -3,6 +3,7 @@
   "refuseACardCoversTheProjects": "Eine Karte verdeckt die Projekte",
   "refuseARecordingIsRunning": "Eine Aufnahme läuft",
   "refuseBrowserTabCannotBeFound": "Der Tab „Browser“ zeigt ein Bild einer Seite, darum lassen sich seine Wörter nicht finden",
+  "refuseCallsAreNotInThisBuild": "Anrufe sind in diesem Build nicht enthalten",
   "refuseCardIsComingUp": "Die Karte wird noch eingeblendet",
   "refuseCloseTheOpenDialogFirst": "Schließ zuerst den offenen Dialog",
   "refuseCommandSearchIsOpen": "Die Befehlssuche ist offen",

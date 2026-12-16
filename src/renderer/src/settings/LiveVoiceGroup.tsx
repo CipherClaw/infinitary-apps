@@ -8,6 +8,7 @@ import {
   liveVoiceSourceName,
 } from "@shared/liveVoice";
 import { useEffect, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button, Input, RowMenu, type RowMenuItem, StatusDot } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { MODELS_WORDS } from "./modelsWords";
@@ -39,6 +40,7 @@ function modelsApi() {
 }
 
 export function LiveVoiceGroup() {
+  const callsShown = useShellStore((s) => s.callsShown);
   const [view, setView] = useState<LiveVoiceView | null>(null);
   const [picking, setPicking] = useState(false);
   const [checking, setChecking] = useState<LiveVoiceModel | null>(null);
@@ -59,6 +61,9 @@ export function LiveVoiceGroup() {
   }, []);
 
   if (!view) return null;
+  const keyKept = view.geminiKey === "kept" || view.geminiKey === "rejected";
+  // Secrets sends a person here to remove a key kept on an alpha, whatever build runs now.
+  if (!callsShown && !keyKept) return null;
 
   const pickRow = view.pick
     ? view.models.find((row) => row.source === view.pick?.source && row.model === view.pick.model)
@@ -96,8 +101,15 @@ export function LiveVoiceGroup() {
   const approved = (model: LiveVoiceModel) =>
     (view.approvals[model.source] ?? 0) >= view.approvalVersion;
 
-  const keyKept = view.geminiKey === "kept" || view.geminiKey === "rejected";
-  const menu: RowMenuItem[] = [
+  const removeKey: RowMenuItem = {
+    id: "remove-key",
+    label: m.settingsLiveVoiceRemoveKey(),
+    onSelect: () =>
+      void modelsApi()
+        .removeLiveVoiceKey()
+        .then(setView, () => {}),
+  };
+  const actions: RowMenuItem[] = [
     ...(view.models.length
       ? [
           {
@@ -128,19 +140,10 @@ export function LiveVoiceGroup() {
             onSelect: () => setDialog({ kind: "key" }),
           },
         ]),
-    ...(keyKept
-      ? [
-          {
-            id: "remove-key",
-            label: m.settingsLiveVoiceRemoveKey(),
-            onSelect: () =>
-              void modelsApi()
-                .removeLiveVoiceKey()
-                .then(setView, () => {}),
-          },
-        ]
-      : []),
+    ...(keyKept ? [removeKey] : []),
   ];
+
+  const menu = callsShown ? actions : [removeKey];
 
   const closeDialog = () => {
     setKeyDraft("");

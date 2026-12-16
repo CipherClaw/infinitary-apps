@@ -1254,6 +1254,7 @@ export async function createServices(
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
   const { liveVoice, calls } = openHomeCalls({
+    build: host.app,
     settings,
     keys: integrationKeys,
     vault,

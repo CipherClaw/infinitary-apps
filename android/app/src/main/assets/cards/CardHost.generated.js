@@ -107446,6 +107446,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Browser tab shows a picture of a page, so its words cannot be found`;
   }
+  function refuseCallsAreNotInThisBuild() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المكالمات غير موجودة في هذا الإصدار`;
+      case "de":
+        return `Anrufe sind in diesem Build nicht enthalten`;
+      case "es":
+        return `Las llamadas no están en esta compilación`;
+      case "fr":
+        return `Les appels ne sont pas inclus dans cette version`;
+      case "ja":
+        return `このビルドには通話がありません`;
+      case "ko":
+        return `이 빌드에는 통화가 없어요`;
+      case "pt-BR":
+        return `As ligações não estão nesta versão`;
+      case "ru":
+        return `Звонков нет в этой сборке`;
+      case "vi":
+        return `Cuộc gọi không có trong bản dựng này`;
+      case "zh-Hans":
+        return `此版本不包含通话功能`;
+      case "zh-Hant":
+        return `這個版本沒有通話功能`;
+      case "en-XA":
+        return `[Çáļļš áŕé ñöţ îñ ţĥîš ƀûîļð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Calls are not in this build‬`;
+    }
+    return `Calls are not in this build`;
+  }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
       case "ar":
@@ -225628,6 +225659,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseACardCoversTheProjects,
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
+    refuseCallsAreNotInThisBuild,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -232039,6 +232071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseACardCoversTheProjects": [],
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
+    "refuseCallsAreNotInThisBuild": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -243499,7 +243532,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [{ key: "c", meta: true, alt: true }],
       get searchWords() {
         return searchWords(commandCallToggleWords());
-      }
+      },
+      section: "calls"
     },
     // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
     // everyday key, so it has no default key of its own.
@@ -243514,7 +243548,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [],
       get searchWords() {
         return searchWords(commandCallMuteWords());
-      }
+      },
+      section: "calls"
     },
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.

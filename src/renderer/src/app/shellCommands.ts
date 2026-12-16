@@ -45,7 +45,7 @@ import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
 import { askWrapped } from "../settings/wrappedAsk";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
@@ -790,7 +790,7 @@ export function openLiveVoiceModels(): void {
  * picked yet, Settings opens where one is picked.
  */
 export function callFirstMate(): void {
-  if (mainMessageRefusal(useShellStore.getState()) !== null) return;
+  if (callRefusal(useShellStore.getState()) !== null) return;
   void startCall().then((refused) => {
     if (refused === "no-model") openLiveVoiceModels();
   });

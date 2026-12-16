@@ -44,6 +44,8 @@ export type CallFirstMate = {
 };
 
 export type CallsOptions = {
+  /** Whether this build offers calls (`./gate.ts`); one that does not opens none, whoever asks. */
+  offered: boolean;
   voices: Pick<LiveVoiceModels, "open">;
   firstMate: CallFirstMate;
   card(cardId: string): Card | undefined;
@@ -100,7 +102,12 @@ export class Calls {
     return this.call !== undefined && !this.call.ended;
   }
 
+  get offered(): boolean {
+    return this.options.offered;
+  }
+
   async start(input: { cardId?: string }, listener: CallListener): Promise<CallStarted> {
+    if (!this.options.offered) return { started: false, reason: "failed" };
     if (this.call && !this.call.ended) return { started: false, reason: "busy" };
     const call: Call = {
       id: randomUUID(),

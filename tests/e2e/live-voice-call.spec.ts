@@ -24,7 +24,14 @@ import {
   callAnswer,
 } from "./scenarios/callAnswer";
 import { shownCard } from "./stack";
-import { focusOn, pressKey, pressWindowKey, runFromSearch, typeInto } from "./windowKeys";
+import {
+  commandSearch,
+  focusOn,
+  pressKey,
+  pressWindowKey,
+  runFromSearch,
+  typeInto,
+} from "./windowKeys";
 
 /**
  * INF-13678, from the captain's words: "we should have a type of models
@@ -420,3 +427,79 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(conversation(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(1);
   });
 });
+
+/**
+ * The captain, on the finished look: "let's gate this to alpha builds for
+ * now. i need to dogfood for a day or two before making it publicly
+ * available". The emulated installed build reports the version the launcher
+ * stamps, the fact the gate reads. No model is picked, so a call the gate let
+ * through would open Settings and reach no provider.
+ */
+for (const { version, offered } of [
+  { version: "0.1.30", offered: false },
+  { version: "0.1.31-alpha.4", offered: true },
+])
+  test(`an installed ${offered ? "alpha offers" : "stable build offers no"} calls`, async () => {
+    const userDataDir = scratchDir("infinitary-call-gate-");
+    // Settings draws its Models card for a pin kept from before every choice was automatic, with no
+    // sign-in: an installed build would ask a seeded one's real provider for its allowance.
+    const db = openDatabase(userDataDir);
+    db.prepare("INSERT INTO settings (key, value) VALUES ('routing', ?)").run(
+      JSON.stringify({
+        dynamicRouting: true,
+        pins: [],
+        dormantPins: [{ provider: "xai", id: "alternate" }],
+      }),
+    );
+    db.close();
+    launched = await launchApp({ userDataDir, withMockProvider: true, packaged: true, version });
+    const { app, page } = launched;
+    const count = offered ? 1 : 0;
+    const search = commandSearch(page);
+    const liveVoice = page.locator('[data-slot-group="live-voice"]');
+    await expect
+      .poll(() => page.evaluate(() => window.infinitary.voice.callShown()))
+      .toEqual({ shown: offered });
+    await expect(promptInput(page)).toBeVisible();
+
+    await test.step("the message box and its key", async () => {
+      await expect(page.getByRole("button", { name: m.uiCallStart() })).toHaveCount(count);
+      await pressWindowKey(app, "C", ["meta", "alt"]);
+      if (offered) await expect(liveVoice).toBeVisible();
+      // Command search opens after the call key was handled, and over whatever it did.
+      await pressWindowKey(app, "k", ["meta"]);
+      await expect(search.dialog).toBeVisible();
+      await expect(liveVoice).toHaveCount(count);
+      await page.screenshot({ path: test.info().outputPath("after-call-key.png") });
+    });
+
+    await test.step("command search", async () => {
+      await typeInto(search.field, "conversation");
+      await expect(search.row("firstmate.reply")).toBeVisible();
+      await search.field.fill("voice");
+      await expect(search.row("firstmate.reply")).toHaveCount(0);
+      await expect(search.row("call.toggle")).toHaveCount(count);
+      await expect(search.row("call.mute")).toHaveCount(count);
+      await page.screenshot({ path: test.info().outputPath("command-search.png") });
+      await pressKey(search.field, "Escape");
+      await expect(search.dialog).toHaveCount(0);
+    });
+
+    await test.step("Settings: Keyboard and Intelligence", async () => {
+      await runFromSearch(app, page, "settings.keyboard");
+      await expect(page.locator('[data-keyboard-command="firstmate.reply"]')).toBeVisible();
+      await expect(page.locator('[data-keyboard-command="call.toggle"]')).toHaveCount(count);
+      const tab = page.locator('[role="tab"][id$="-tab-subscriptions"]');
+      await focusOn(tab);
+      await pressKey(tab, "Enter");
+      await expect(page.locator("[data-decision-row]").first()).toBeVisible();
+      await expect(liveVoice).toHaveCount(count);
+      await page.screenshot({ path: test.info().outputPath("intelligence.png") });
+    });
+
+    // Asked directly, past every surface: only a build that offers calls gets as far as the picked model.
+    expect(await page.evaluate(() => window.infinitary.voice.callStart({}))).toEqual({
+      started: false,
+      reason: offered ? "no-model" : "failed",
+    });
+  });

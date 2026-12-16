@@ -47,6 +47,14 @@ export const callChannels = {
     request: z.tuple([]),
     response: liveVoiceViewSchema,
   },
+  /** Whether the first mate's computer runs a build that offers calls: alpha and development builds do. */
+  "inf:call:shown": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.object({ shown: z.boolean() }),
+  },
   /** Starts a call on the picked model; its window hears it on `inf:call:live`. */
   "inf:call:start": {
     effect: "change",

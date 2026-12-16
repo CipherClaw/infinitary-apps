@@ -4,8 +4,8 @@
       "id": "live-voice-models",
       "kind": "feature",
       "area": "firstmate",
-      "title": "Pick the live voice model your first mate talks in",
-      "body": "Settings → Intelligence → Models now ends with Live voice, which lists the live voice models your sign-ins reach: Grok Voice through your Grok subscription, or Gemini live models with your Gemini key. Picking one asks for your approval, then holds one short test call with fixed words and keeps the model only if it both spoke and asked to do something.",
+      "title": "Alpha only: pick the live voice model your first mate talks in",
+      "body": "In alpha builds, Settings → Intelligence → Models now ends with Live voice, which lists the live voice models your sign-ins reach: Grok Voice through your Grok subscription, or Gemini live models with your Gemini key. Picking one asks for your approval, then holds one short test call with fixed words and keeps the model only if it both spoke and asked to do something. Stable releases do not have it yet.",
       "picture": {
         "dark": "live-voice-models-dark.webp",
         "light": "live-voice-models-light.webp",

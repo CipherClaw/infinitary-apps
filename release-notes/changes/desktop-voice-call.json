@@ -1,23 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
-      "id": "live-voice-call",
-      "kind": "feature",
-      "area": "firstmate",
-      "title": "Call your first mate and talk it through out loud",
-      "body": "With a live voice model picked under Live voice in Settings → Intelligence → Models, press the phone at the end of the message box, or ⌥⌘C (Ctrl+Alt+C on Linux and Windows), to call your first mate. It hears you, answers out loud, knows which card is in front of you, and does what you ask as it would for a typed message. The message box grows a row with the call's time, Mute and End call, and the top bar keeps them while another view covers it. Your words are kept as text; the sound never is.",
-      "picture": {
-        "dark": "live-voice-call-dark.webp",
-        "light": "live-voice-call-light.webp",
-        "alt": "A call in the message box: the spoken words and the first mate's answer above it, and under the text a row with End call, the voice level, the time and Mute"
-      },
-      "docsSite": [
-        "the-first-mate"
-      ],
-      "provenance": {
-        "origin": "change"
-      }
+      "id": "desktop-voice-call",
+      "reason": "Calls with the first mate are in alpha and development builds only for now, so a stable release has nothing to announce; the change that makes them public adds the note."
     }
-  ],
-  "exclusions": []
+  ]
 }

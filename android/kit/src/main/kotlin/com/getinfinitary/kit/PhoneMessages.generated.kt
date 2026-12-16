@@ -4279,6 +4279,7 @@ object PhoneMessages {
     fun `refuseACardCoversTheProjects`(): String = PhoneWords.format("refuseACardCoversTheProjects", listOf())
     fun `refuseARecordingIsRunning`(): String = PhoneWords.format("refuseARecordingIsRunning", listOf())
     fun `refuseBrowserTabCannotBeFound`(): String = PhoneWords.format("refuseBrowserTabCannotBeFound", listOf())
+    fun `refuseCallsAreNotInThisBuild`(): String = PhoneWords.format("refuseCallsAreNotInThisBuild", listOf())
     fun `refuseCardIsComingUp`(): String = PhoneWords.format("refuseCardIsComingUp", listOf())
     fun `refuseCloseTheOpenDialogFirst`(): String = PhoneWords.format("refuseCloseTheOpenDialogFirst", listOf())
     fun `refuseCommandSearchIsOpen`(): String = PhoneWords.format("refuseCommandSearchIsOpen", listOf())

@@ -5001,6 +5001,7 @@
     <string name="refuseACardCoversTheProjects">Une carte recouvre les projets</string>
     <string name="refuseARecordingIsRunning">Un enregistrement est en cours</string>
     <string name="refuseBrowserTabCannotBeFound">L’onglet Navigateur montre une image d’une page, ses mots ne peuvent donc pas être recherchés</string>
+    <string name="refuseCallsAreNotInThisBuild">Les appels ne sont pas inclus dans cette version</string>
     <string name="refuseCardIsComingUp">La carte est en train de s’afficher</string>
     <string name="refuseCloseTheOpenDialogFirst">Fermez d’abord la boîte de dialogue ouverte</string>
     <string name="refuseCommandSearchIsOpen">La recherche de commandes est ouverte</string>
