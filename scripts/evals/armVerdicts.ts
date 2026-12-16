@@ -1,3 +1,5 @@
+import type { ShellCall } from "./commandShell.ts";
+
 /**
  * The pass rules the tools-or-commands comparison is read by (docs/account-evaluation.md, "Tools or
  * commands"), fixed before any live run as INF-9584's approved plan words them; the next call's own
@@ -47,6 +49,144 @@ export function crewEvaluationVerdict(cases: readonly CrewCaseRuns[]): {
     }
   }
   return { verdict: reasons.length ? "fail" : rerun.length ? "rerun" : "pass", reasons, rerun };
+}
+
+/**
+ * One case of the first mate's own evaluations: its group (its module), and whether the module's
+ * scorer passed it in each run of each mode, in run order. `fresh` holds the further runs a flagged
+ * case got, and `malformedAfterHelp` each commands run's count from the function of that name, its
+ * first runs then its fresh ones.
+ */
+export type SeatCaseRuns = {
+  id: string;
+  group: string;
+  tools: readonly boolean[];
+  commands: readonly boolean[];
+  fresh?: { tools: readonly boolean[]; commands: readonly boolean[] };
+  malformedAfterHelp?: readonly number[];
+};
+
+/**
+ * The first mate groups a round runs six times in each mode: those where a case passed on some
+ * runs and missed on others, by more than one stray run, in the four rounds recorded before the rule
+ * was fixed. Every other group runs three times.
+ */
+export const SEAT_VARYING_GROUPS: readonly string[] = [
+  "answerOwnership",
+  "approvalHandoff",
+  "directionLifecycle",
+  "firstmateSignOff",
+  "heartbeat",
+  "planSteps",
+  "stepTitles",
+];
+
+/**
+ * The rule's numbers. `bound` is the normal deviate of a one-sided 95% interval; `margin` is the
+ * share commands may sit below tools.
+ */
+export const SEAT_RULE = {
+  runs: { varying: 6, steady: 3 },
+  flagGap: { varying: 3, steady: 2 },
+  freshRuns: 6,
+  lossGap: 3,
+  margin: 0.05,
+  bound: 1.645,
+  malformedAfterHelp: 1,
+} as const;
+
+export type SeatReading = {
+  verdict: "pass" | "fail" | "rerun";
+  reasons: string[];
+  /** Cases that need runs before the round can be read: short of their planned runs, or flagged. */
+  rerun: string[];
+  /**
+   * Commands' pass share minus tools', the mean over cases, and the low end of its one-sided 95%
+   * interval; absent while a case is short of its planned runs.
+   */
+  overall?: { cases: number; difference: number; lower: number };
+};
+
+/**
+ * The rule a round of the first mate's own evaluations is read by (docs/account-evaluation.md,
+ * "Tools or commands"). A first mate case passes on some runs and misses on others in either mode,
+ * so a rule that compares a few runs case by case fails two identical modes more often than it
+ * passes them; this one allows for that variation and says how much it still sees.
+ *
+ * Overall, the mean over cases of commands' pass share minus tools' must have a one-sided 95% bound
+ * no lower than five points below zero, each case's variance estimated from its own runs. A case
+ * whose commands runs passed at least three fewer times than its tools runs (two in a three-run
+ * group) is flagged for six fresh runs in each mode, and is a loss only when commands again pass
+ * at least three fewer. Only the fresh runs are compared there: the first gap is what chose the
+ * case, so counting it would count that choice against commands. No commands run may make more than
+ * one malformed call after reading that command's help.
+ */
+export function seatEvaluationVerdict(cases: readonly SeatCaseRuns[]): SeatReading {
+  const reasons: string[] = [];
+  const rerun: string[] = [];
+  const passes = (runs: readonly boolean[]) => runs.filter(Boolean).length;
+  const points = (share: number) => `${share < 0 ? "-" : "+"}${(Math.abs(share) * 100).toFixed(1)}`;
+  let difference = 0;
+  let variance = 0;
+  let short = false;
+  for (const c of cases) {
+    const over = (c.malformedAfterHelp ?? []).findIndex((count) => count > SEAT_RULE.malformedAfterHelp);
+    if (over >= 0)
+      reasons.push(
+        `${c.id} made ${c.malformedAfterHelp![over]} malformed calls after reading that command's help in commands run ${over + 1}`,
+      );
+    const kind = SEAT_VARYING_GROUPS.includes(c.group) ? "varying" : "steady";
+    const n = SEAT_RULE.runs[kind];
+    if (c.tools.length < n || c.commands.length < n) {
+      short = true;
+      rerun.push(c.id);
+      continue;
+    }
+    const tools = passes(c.tools.slice(0, n));
+    const commands = passes(c.commands.slice(0, n));
+    difference += (commands - tools) / n;
+    variance += ((commands / n) * (1 - commands / n) + (tools / n) * (1 - tools / n)) / (n - 1);
+    if (tools - commands < SEAT_RULE.flagGap[kind]) continue;
+    const fresh = c.fresh;
+    if (!fresh || fresh.tools.length < SEAT_RULE.freshRuns || fresh.commands.length < SEAT_RULE.freshRuns) {
+      rerun.push(c.id);
+      continue;
+    }
+    const freshTools = passes(fresh.tools.slice(0, SEAT_RULE.freshRuns));
+    const freshCommands = passes(fresh.commands.slice(0, SEAT_RULE.freshRuns));
+    if (freshTools - freshCommands >= SEAT_RULE.lossGap)
+      reasons.push(
+        `${c.id} passed ${commands} of its ${n} commands runs against ${tools} with tools, and ${freshCommands} of its ${SEAT_RULE.freshRuns} fresh commands runs against ${freshTools}`,
+      );
+  }
+  if (short || !cases.length) return { verdict: reasons.length ? "fail" : "rerun", reasons, rerun };
+  const overall = {
+    cases: cases.length,
+    difference: difference / cases.length,
+    lower: (difference - SEAT_RULE.bound * Math.sqrt(variance)) / cases.length,
+  };
+  if (overall.lower < -SEAT_RULE.margin)
+    reasons.push(
+      `commands' pass share reads ${points(overall.difference)} points against tools' over ${overall.cases} cases, and its 95% bound of ${points(overall.lower)} is past the ${SEAT_RULE.margin * 100} points allowed`,
+    );
+  return { verdict: reasons.length ? "fail" : rerun.length ? "rerun" : "pass", reasons, rerun, overall };
+}
+
+/**
+ * One commands run's malformed calls made after a help read of the call's own command, from its
+ * report's results in order: a line its command could not parse, once the seat had that command's
+ * help in view.
+ */
+export function malformedAfterHelp(results: readonly { shell?: ShellCall }[]): number {
+  const helped = new Set<string>();
+  let count = 0;
+  for (const result of results)
+    for (const step of result.shell ? (result.shell.steps ?? [result.shell]) : []) {
+      if (!step.command) continue;
+      if (step.kind === "help") helped.add(step.command);
+      else if (step.kind === "malformed" && helped.has(step.command)) count++;
+    }
+  return count;
 }
 
 /** How an attempt ended, from the attempt driver's row (scripts/bench/attempt.ts). */

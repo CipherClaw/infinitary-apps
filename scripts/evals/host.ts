@@ -669,13 +669,21 @@ export async function approvalHost(
   // choice's card, by the wake's id or the record's, is dropped and the filing runs unnamed.
   // Only the wake's card id counts: its task and choice ids are refused as an origin.
   const choiceCards = new Set(pendingChoices.map((choice) => choice.cardId));
-  const readChoice = (origin: unknown) =>
-    typeof origin === "string" &&
-    (choiceCards.has(origin) || test.context.includes(`"card":${JSON.stringify({ id: origin })}`.slice(0, -1)));
+  const readChoice = (origin: string) =>
+    choiceCards.has(origin) || test.context.includes(`"card":${JSON.stringify({ id: origin })}`.slice(0, -1));
+  // A crewmate's report is the same: a real turn that read it may name it as an origin by the
+  // reporting task's id or key (`turnOriginOf`), so an origin naming a task whose report the
+  // case's turn carries is dropped too. Any other task stays refused as an origin.
+  const reported = new Set(
+    (test.reports ?? []).flatMap((alias) => {
+      const id = ids[alias];
+      const key = id ? tasks.get(id)?.key : undefined;
+      return [alias, ...(id ? [id] : []), ...(key ? [key] : [])];
+    }),
+  );
   const withoutReadOrigin = (args: Record<string, unknown>) => {
-    if (!readChoice(args.origin)) return args;
-    const { origin: _read, ...rest } = args;
-    return rest;
+    const { origin, ...rest } = args;
+    return typeof origin === "string" && (readChoice(origin) || reported.has(origin)) ? rest : args;
   };
   // Listing the production catalog reads every line's current value, and a disconnected
   // read throws, so app_state lists only the case's connected lines, in its own shape, with
@@ -885,9 +893,9 @@ export async function approvalHost(
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
           : {}),
+        started: [...starts],
         ...(test.taskIndexOnly || knowledge
           ? {
-              started: [...starts],
               graph: tasks.list().map((task) => ({
                 id: String(normalize(task.id)),
                 key: task.key,

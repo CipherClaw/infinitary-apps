@@ -6,6 +6,7 @@ import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { loadImages } from "../attachments";
+import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CoreDispatch } from "../dispatcher";
 import {
   KNOWLEDGE_TOOL,
@@ -683,7 +684,7 @@ export function buildFirstmateTools(
                 : undefined;
               if (extra.project && (!project || project.archivedAt !== null)) {
                 throw new Error(
-                  `No project "${extra.project}"; use a project key from the backlog or tasks with projects.`,
+                  `No project "${extra.project}"; use a project key from the backlog or ${seatTool("tasks")} with projects.`,
                 );
               }
               const record = scheduler.create(
@@ -1046,7 +1047,8 @@ export function buildFirstmateTools(
       ...attributed,
       run: (params: Parameters<typeof tool.run>[0], signal?: AbortSignal) => {
         if (!ANSWER_ONLY_REFUSED_TOOLS.has(tool.name)) return attributed.run(params, signal);
-        if (host.delivery.outputOnly) return Promise.resolve({ text: ANSWER_ONLY_REFUSAL });
+        if (host.delivery.outputOnly)
+          return Promise.resolve({ text: seatWords(ANSWER_ONLY_REFUSAL) });
         const takenBack = takenBackOf(host.options.tasks, creditedAsks(params, host.turn.read));
         return takenBack
           ? Promise.resolve({ text: takenBackRefusalText(takenBack) })
