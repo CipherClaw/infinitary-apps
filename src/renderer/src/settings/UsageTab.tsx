@@ -33,6 +33,7 @@ import { UsageWrapped } from "./UsageWrapped";
 import { WrappedMark } from "./WrappedMark";
 import { askWrapped, onWrappedAsk, takeDoorReturn, takeWrappedAsk } from "./wrappedAsk";
 import "./usage.css";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import {
   createdWords,
   formatDay,
@@ -57,7 +58,6 @@ import {
   unitHeading,
   whereRows,
 } from "./usageWords";
-import { useHereAs } from "../devices/useFirstMatePlace";
 
 /** Cost per task's filters as the tab opens: every project and every kind. */
 const ALL_TASKS: CostSelection = { projects: null, kinds: null };

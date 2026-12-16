@@ -1,6 +1,6 @@
-import { HERE } from "@shared/deviceNames";
 import { lstatSync, realpathSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { HERE } from "@shared/deviceNames";
 import { isProjectPath, projectPagePathRefusal } from "@shared/projectPage";
 
 /**

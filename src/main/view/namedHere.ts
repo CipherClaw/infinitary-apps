@@ -1,9 +1,9 @@
 import { HomeRefusalError } from "@core/devices/homeLink";
 import { hereAs, hereAt, placesAs } from "@shared/deviceNames";
-import { namedCard, namedCards } from "@shared/namedCards";
 import type { FeedLine } from "@shared/feed";
 import { englishOf } from "@shared/i18n/said";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import { namedCard, namedCards } from "@shared/namedCards";
 import {
   speaksAsFirstMatesComputer,
   type TaskActivityLine,

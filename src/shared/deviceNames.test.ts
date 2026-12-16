@@ -84,7 +84,12 @@ describe("the first mate's computer named in every catalog language", () => {
     expect(named("zh-Hans")).toBe("未在Mac mini上安装：Release notes。");
     expect(named("ar")).toBe("غير مثبّتة على Mac mini: Release notes.");
     expect(named("pl")).toBe("Niezainstalowane na komputerze Mac mini: Release notes.");
-    expect(hereAs(inLanguage("de", () => m.settingsBudgetHint()), "Mac mini")).toBe(
+    expect(
+      hereAs(
+        inLanguage("de", () => m.settingsBudgetHint()),
+        "Mac mini",
+      ),
+    ).toBe(
       "Gezählt nach den geschätzten Kosten jeder Antwort auf jedem Computer, ab Mitternacht, Montag oder dem 1. in der Zeit von Mac mini.",
     );
   });

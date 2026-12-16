@@ -4,8 +4,8 @@ import { INTEGRATION_NAME_MAX } from "@shared/integrations";
 import { SLACK_MCP_ADDRESS, SLACK_NAME, slackCreateAppPage } from "@shared/slack";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button, Input } from "../design";
-import { addSigningIn, type McpFormWait } from "./McpAddForm";
 import { useHereAs } from "../devices/useFirstMatePlace";
+import { addSigningIn, type McpFormWait } from "./McpAddForm";
 
 /**
  * Slack's guided setup (docs/integrations.md, "Slack"): Slack's page that

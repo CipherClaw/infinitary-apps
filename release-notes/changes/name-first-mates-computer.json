@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "name-first-mates-computer",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Other computers and phones name the computer your first mate lives on",
+      "body": "When you control your first mate from a laptop or a phone, its computer now goes by its own name where it used to say \"this computer\" or \"here\": in Settings, in the computers' readings, in its own cards and in phone notifications, in every app language. This computer now always means the one you are looking at, and Linux and Windows computers no longer call themselves this Mac.",
+      "picture": {
+        "dark": "name-first-mates-computer-dark.webp",
+        "light": "name-first-mates-computer-light.webp",
+        "alt": "Settings, Secrets on a laptop that controls a first mate on Mac mini: the notice reads Mac mini cannot allow new secret uses, and the list says Kept on Mac mini."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

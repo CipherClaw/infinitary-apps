@@ -1,4 +1,3 @@
-import { namedCards } from "@shared/namedCards";
 import { createServer, type Server } from "node:http";
 import type { Socket } from "node:net";
 import type { BrowserViewer } from "@core/browser/browserViews";
@@ -67,6 +66,7 @@ import {
   signInEndedSchema,
   signInPageSchema,
 } from "@shared/ipc";
+import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
 import type { PanelSettingName } from "@shared/panelSettingNames";
 import { panelSettingsNow } from "@shared/panelSettings";

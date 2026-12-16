@@ -9,6 +9,7 @@ import {
 } from "@shared/phonePush";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NOTICE_BODY_LIMIT } from "./notifications";
+import { signInAgainCard } from "./orchestrator/hostCards";
 import { GLANCE_TITLE_CUT } from "./phoneGlance";
 import {
   APPLE_PAYLOAD_LIMIT,
@@ -17,7 +18,6 @@ import {
   PhonePushes,
   WITHDRAW_SPACING_MS,
 } from "./phonePush";
-import { signInAgainCard } from "./orchestrator/hostCards";
 import { SomeoneHere } from "./someoneHere";
 
 /**
@@ -1257,7 +1257,10 @@ describe("the push of a card the first mate's computer wrote itself", () => {
       title: "Restart Infinitary on this computer",
       body: "<p>Quit and reopen Infinitary on this computer.</p>",
     });
-    notifier.observe([{ ...own, status: "ready", currentUpdateSeen: false }, crewmates]);
+    notifier.observe([
+      { ...own, status: "ready", createdAt: 1_000_000, currentUpdateSeen: false },
+      crewmates,
+    ]);
     const pushed = relay.posts.map((post) =>
       openAsThePhone(phone.key, phonePushRelayRequestSchema.parse(JSON.parse(post.body)).sealed),
     );

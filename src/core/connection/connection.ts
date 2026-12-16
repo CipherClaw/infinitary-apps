@@ -1,5 +1,4 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { namedCard, namedCards } from "@shared/namedCards";
 import type { Server as NetServer, Socket } from "node:net";
 import type { Duplex } from "node:stream";
 import {
@@ -56,6 +55,7 @@ import {
   PROTOCOL_VERSION,
   VIEW_FLOOR,
 } from "@shared/ipc";
+import { namedCard, namedCards } from "@shared/namedCards";
 import {
   allowListAdmits,
   NETWORK_KINDS,

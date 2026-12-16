@@ -19,9 +19,9 @@ import {
 } from "./settingRows";
 import { useFocusAfter } from "./UsageConnectionRow";
 import "./usageConnection.css";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 import { useSettingSave } from "./useSettingSave";
-import { useHereAs } from "../devices/useFirstMatePlace";
 
 /** Each row's name, what it spends and where its queries go. */
 const ROW_WORDS: Record<

@@ -11,8 +11,8 @@ import {
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
 import { useFileDrop } from "../design/core/FileControls";
-import { messageOf } from "./automationParts";
 import { useHereAs } from "../devices/useFirstMatePlace";
+import { messageOf } from "./automationParts";
 
 /**
  * Setting up the person's own Google client (docs/integrations.md,
