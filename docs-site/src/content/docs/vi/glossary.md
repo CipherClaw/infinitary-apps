@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#private-si
 Những gì thủy thủ đoàn của bạn làm việc trên đó: một kho lưu trữ, hoặc nhiều kho lưu trữ thuộc về nhau.
 Mỗi tác vụ thuộc về một dự án.
 Xem [Dự án](/vi/projects/).
+
+### Tệp của dự án {#project-files}
+
+Thư mục `.infinitary` ở cấp trên cùng của một kho lưu trữ, chứa các cài đặt và tự động hóa mà mọi người làm việc trên đó cùng dùng chung.
+Infinitary đọc nó từ nhánh mặc định, và một tự động hóa mới từ đó chờ bạn bật nó.
+Xem [Tệp của dự án](/vi/project-files/).
 
 ### Pull request {#pull-request}
 

@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ Consulta [El navegador de la tripulación](/es/the-crews-browser/#private-sites)
 Aquello en lo que trabaja tu tripulación: un repositorio, o varios que van juntos.
 Cada tarea pertenece a un proyecto.
 Consulta [Proyectos](/es/projects/).
+
+### Archivos del proyecto {#project-files}
+
+La carpeta `.infinitary` en la raíz de un repositorio, con ajustes y automatizaciones que comparten todos los que trabajan en él.
+Infinitary la lee de la rama predeterminada, y una automatización nueva de ella espera a que la actives.
+Consulta [Archivos del proyecto](/es/project-files/).
 
 ### Solicitud de incorporación de cambios {#pull-request}
 

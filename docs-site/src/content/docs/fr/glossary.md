@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#private-sites).
 Ce sur quoi travaille votre équipage : un dépôt, ou plusieurs qui vont ensemble.
 Chaque tâche appartient à un projet.
 Voir [Projets](/fr/projects/).
+
+### Fichiers du projet {#project-files}
+
+Le dossier `.infinitary` à la racine d’un dépôt, avec des réglages et des automatisations que partagent tous ceux qui y travaillent.
+Infinitary le lit sur la branche par défaut, et une nouvelle automatisation qui en vient attend que vous l’activiez.
+Voir [Fichiers du projet](/fr/project-files/).
 
 ### Demande de tirage {#pull-request}
 

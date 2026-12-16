@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ Veja [O navegador da tripulação](/pt-br/the-crews-browser/#private-sites).
 Aquilo em que a sua tripulação trabalha: um repositório, ou vários que andam juntos.
 Toda tarefa pertence a um projeto.
 Veja [Projetos](/pt-br/projects/).
+
+### Arquivos do projeto {#project-files}
+
+A pasta `.infinitary` na raiz de um repositório, com ajustes e automações que todos que trabalham nele compartilham.
+O Infinitary a lê do branch padrão, e uma automação nova vinda dela espera você ativá-la.
+Veja [Arquivos do projeto](/pt-br/project-files/).
 
 ### Solicitação de pull {#pull-request}
 

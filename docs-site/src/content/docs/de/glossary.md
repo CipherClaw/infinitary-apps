@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ Siehe [Der Browser der Crew](/de/the-crews-browser/#private-sites).
 Woran deine Crew arbeitet: ein Repository oder mehrere, die zusammengehören.
 Jede Aufgabe gehört zu einem Projekt.
 Siehe [Projekte](/de/projects/).
+
+### Projektdateien {#project-files}
+
+Der Ordner `.infinitary` ganz oben in einem Repository, mit Einstellungen und Automatisierungen, die alle teilen, die daran arbeiten.
+Infinitary liest ihn aus dem Standard-Branch, und eine neue Automatisierung daraus wartet, bis du sie einschaltest.
+Siehe [Projektdateien](/de/project-files/).
 
 ### Pull Request {#pull-request}
 

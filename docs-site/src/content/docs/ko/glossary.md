@@ -92,6 +92,8 @@ source:
     "d242df58a8ef70b9"
   "#project":
     "7b6ff2df7e14b465"
+  "#project-files":
+    "fbd3d089994fe8b8"
   "#pull-request":
     "72007872944e1c2d"
   "#put-aside":
@@ -359,6 +361,12 @@ GitHub, Gmail, MCP 서버처럼 프로젝트 밖에 있는 것과의 연결로, 
 선원들이 일하는 대상으로, 저장소 하나이거나 한 묶음을 이루는 저장소 여러 개예요.
 모든 작업은 프로젝트에 속해요.
 [프로젝트](/ko/projects/)를 보세요.
+
+### 프로젝트 파일 {#project-files}
+
+저장소 맨 위의 `.infinitary` 폴더로, 그 저장소에서 일하는 모두가 함께 쓰는 설정과 자동화가 들어 있어요.
+Infinitary는 이 폴더를 기본 브랜치에서 읽고, 여기서 온 새 자동화는 여러분이 켤 때까지 기다려요.
+[프로젝트 파일](/ko/project-files/)을 보세요.
 
 ### 끌어오기 요청 {#pull-request}
 
