@@ -228,8 +228,7 @@ it("names a moved project's old saves before any cleanup its launch would start"
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
   core = await startCore(fakeHost(userDataDir).host);
   await vi.waitFor(
-    async () =>
-      expect(await refs(shop)).toMatchObject({ [ref]: sha, "refs/heads/main": atLaunch }),
+    async () => expect(await refs(shop)).toMatchObject({ [ref]: sha, "refs/heads/main": atLaunch }),
     { timeout: 20_000, interval: 50 },
   );
   const starts = gitStarts(trace);
