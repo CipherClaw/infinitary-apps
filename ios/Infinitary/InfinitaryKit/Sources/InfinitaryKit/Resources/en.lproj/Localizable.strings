@@ -4217,6 +4217,7 @@
 "secretsApprovalAlwaysProject" = "This exact run in this project, on any of your computers, from any task, until removed in Settings";
 "secretsApprovalAskedApp" = "Asked by Infinitary itself, not by a task.";
 "secretsApprovalCannotConfirm" = "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.";
+"secretsApprovalCannotConfirmNoPassword" = "This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.";
 "secretsApprovalChanged" = "Something this request would use changed, so nothing ran. The crewmate can ask again.";
 "secretsApprovalChecked" = "Everything that was checked";
 "secretsApprovalComputer" = "On computer";
@@ -6141,9 +6142,11 @@
 "settingsSecretsCountedEnded" = "%1$@: %2$@";
 "settingsSecretsCrewElsewhere" = "This computer cannot confirm it is you, so allow each crewmate's use once from %1$@.";
 "settingsSecretsCrewOffAppImage" = "Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.";
+"settingsSecretsCrewOffApprover" = "Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.";
 "settingsSecretsCrewOffBody" = "It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.";
 "settingsSecretsCrewOffNix" = "Install Infinitary in your NixOS system configuration instead of a user profile: that installs the confirmation.";
 "settingsSecretsCrewOffNoDesktop" = "This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.";
+"settingsSecretsCrewOffNoPassword" = "Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.";
 "settingsSecretsCrewOffNote" = "Off until this computer can confirm it is you";
 "settingsSecretsCrewOffNoteThere" = "Off until %1$@ can confirm it is you";
 "settingsSecretsCrewOffOther" = "Start Infinitary from your own signed-in desktop session, where it can confirm it is you.";

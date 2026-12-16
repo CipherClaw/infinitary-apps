@@ -124266,6 +124266,10 @@
               "remote"
             ]
           },
+          "noPassword": {
+            "type": "boolean",
+            "const": true
+          },
           "setup": {
             "type": "string",
             "enum": [
@@ -125127,6 +125131,10 @@
               "none",
               "remote"
             ]
+          },
+          "noPassword": {
+            "type": "boolean",
+            "const": true
           },
           "setup": {
             "type": "string",
@@ -126471,6 +126479,10 @@
               "none",
               "remote"
             ]
+          },
+          "noPassword": {
+            "type": "boolean",
+            "const": true
           },
           "setup": {
             "type": "string",

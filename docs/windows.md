@@ -91,6 +91,7 @@ Adding Windows to that set is a major change to the published contract that brea
 Secrets work on Windows as on a Mac or Linux computer (`docs/secrets.md`): the installed app on the person's own data folder offers Settings -> Secrets and the crew's `infinitary-secrets-axi`.
 The root and the rules' head live in Windows Credential Manager, for this person on this PC alone, under `Infinitary Secrets/root` and `Infinitary Secrets/authority-head`, which Credential Manager lists under Windows Credentials.
 Each allow is confirmed with Windows Hello, or with the person's Windows password where Hello is off.
+Where Hello is off and the account has no password, that dialog can confirm nobody: once the person presses OK there with nothing typed, Settings and the card say to set a password until the app quits or one is set (`docs/secrets.md`, "On a computer that cannot confirm you").
 A Windows PC whose window controls a first mate elsewhere can approve that home's Secrets uses with a key Windows Hello holds, set up on the home under Settings -> Devices; where Windows Hello is not set up it keeps no key, never takes the Windows password instead, and the home's row says to set Windows Hello up (`docs/secrets.md`, "Remote decisions").
 A crewmate's approved program runs as an `.exe` in place, or as a script whose `#!` line names Git Bash's own `sh` or `bash` or a program on the search path.
 

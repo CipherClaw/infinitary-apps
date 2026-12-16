@@ -112088,6 +112088,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.`;
   }
+  function secretsApprovalCannotConfirmNoPassword() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.`;
+      case "de":
+        return `Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Dein Windows-Konto hat kein Passwort: Lege eines unter Windows-Einstellungen, Konten, Anmeldeoptionen fest.`;
+      case "es":
+        return `Esta computadora no puede confirmar que eres tú, así que no ofrece Permitir, y ningún teléfono, Mac ni PC con Windows aprueba usos de secretos. Tu cuenta de Windows no tiene contraseña: pon una en Configuración de Windows, Cuentas, Opciones de inicio de sesión.`;
+      case "fr":
+        return `Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Votre compte Windows n’a pas de mot de passe : définissez-en un dans Paramètres Windows, Comptes, Options de connexion.`;
+      case "ja":
+        return `このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。`;
+      case "ko":
+        return `이 컴퓨터는 본인인지 확인할 수 없어서 허용을 제공하지 않고, 비밀 정보 사용을 승인하는 휴대폰, Mac 또는 Windows PC도 없어요. Windows 계정에 비밀번호가 없어요. Windows 설정, 계정, 로그인 옵션에서 설정하세요.`;
+      case "pt-BR":
+        return `Este computador não consegue confirmar que é você, então não oferece Permitir, e nenhum celular, Mac ou PC com Windows aprova usos de segredos. Sua conta do Windows não tem senha: defina uma em Configurações do Windows, Contas, Opções de entrada.`;
+      case "ru":
+        return `Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.`;
+      case "vi":
+        return `Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.`;
+      case "zh-Hans":
+        return `这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。你的 Windows 帐户没有密码：请在 Windows 设置、帐户、登录选项中设置一个。`;
+      case "zh-Hant":
+        return `這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ çáññöţ çöñƒîŕɱ îţ îš ýöû, šö îţ öƒƒéŕš ñö Åļļöŵ, áñð ñö þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ áþþŕöṽéš šéçŕéţ ûšéš. Ýöûŕ Ŵîñðöŵš áççöûñţ ĥáš ñö þáššŵöŕð: šéţ öñé îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.‬`;
+    }
+    return `This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.`;
+  }
   function secretsApprovalChanged() {
     switch (currentLanguage()) {
       case "ar":
@@ -178158,6 +178189,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.`;
   }
+  function settingsSecretsCrewOffApprover() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.`;
+      case "de":
+        return `Oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.`;
+      case "es":
+        return `O configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.`;
+      case "fr":
+        return `Ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.`;
+      case "ja":
+        return `または、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。`;
+      case "ko":
+        return `또는 비밀 정보 사용을 승인할 휴대폰, Mac 또는 Windows PC를 설정하세요. 일등항해사를 조작하는 컴퓨터의 설정 → 기기에서 그 기기 행의 비밀 정보 사용 승인을 켜면 돼요.`;
+      case "pt-BR":
+        return `Ou configure um celular, Mac ou PC com Windows para aprovar usos de segredos: em um computador que controla seu imediato, ative Aprova usos de segredos na linha desse dispositivo em Ajustes → Dispositivos.`;
+      case "ru":
+        return `Или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.`;
+      case "vi":
+        return `Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.`;
+      case "zh-Hans":
+        return `或者设置一部手机、Mac 或 Windows 电脑来批准机密使用：在控制你的大副的电脑上，打开设置 → 设备，在那台设备的那一行打开“批准机密使用”。`;
+      case "zh-Hant":
+        return `或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。`;
+      case "en-XA":
+        return `[Öŕ šéţ ûþ á þĥöñé, Ṁáç öŕ Ŵîñðöŵš ÞÇ ţö áþþŕöṽé šéçŕéţ ûšéš: öñ á çöɱþûţéŕ ţĥáţ çöñţŕöļš ýöûŕ ƒîŕšţ ɱáţé, ţûŕñ öñ Åþþŕöṽéš šéçŕéţ ûšéš öñ ţĥáţ ðéṽîçé'š ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
+    }
+    return `Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+  }
   function settingsSecretsCrewOffBody() {
     switch (currentLanguage()) {
       case "ar":
@@ -178250,6 +178312,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.‬`;
     }
     return `This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.`;
+  }
+  function settingsSecretsCrewOffNoPassword() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس لحسابك في Windows كلمة مرور، لذا لا يجد Windows ما يسألك عنه. عيّن كلمة مرور من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، حيث يمكنك أيضًا ضبط Windows Hello.`;
+      case "de":
+        return `Dein Windows-Konto hat kein Passwort, darum hat Windows nichts, wonach es dich fragen kann. Lege unter Windows-Einstellungen, Konten, Anmeldeoptionen ein Passwort fest; dort kannst du auch Windows Hello einrichten.`;
+      case "es":
+        return `Tu cuenta de Windows no tiene contraseña, así que Windows no tiene nada que pedirte. Pon una contraseña en Configuración de Windows, Cuentas, Opciones de inicio de sesión, donde también puedes configurar Windows Hello.`;
+      case "fr":
+        return `Votre compte Windows n’a pas de mot de passe : Windows n’a donc rien à vous demander. Définissez un mot de passe dans Paramètres Windows, Comptes, Options de connexion, où vous pouvez aussi configurer Windows Hello.`;
+      case "ja":
+        return `お使いの Windows アカウントにはパスワードがないため、Windows が確認を求められるものがありません。Windows の設定、アカウント、サインイン オプションでパスワードを設定してください。Windows Hello もそこで設定できます。`;
+      case "ko":
+        return `Windows 계정에 비밀번호가 없어서 Windows가 물어볼 것이 없어요. Windows 설정, 계정, 로그인 옵션에서 비밀번호를 설정하세요. Windows Hello도 그곳에서 설정할 수 있어요.`;
+      case "pt-BR":
+        return `Sua conta do Windows não tem senha, então o Windows não tem nada para pedir a você. Defina uma senha em Configurações do Windows, Contas, Opções de entrada, onde você também pode configurar o Windows Hello.`;
+      case "ru":
+        return `У вашей учётной записи Windows нет пароля, поэтому Windows нечего у вас спросить. Задайте пароль в разделе Параметры Windows → Учётные записи → Варианты входа; там же можно настроить Windows Hello.`;
+      case "vi":
+        return `Tài khoản Windows của bạn không có mật khẩu nên Windows không có gì để hỏi bạn. Hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.`;
+      case "zh-Hans":
+        return `你的 Windows 帐户没有密码，因此 Windows 没有可向你确认的内容。请在 Windows 设置、帐户、登录选项中设置密码，也可以在那里设置 Windows Hello。`;
+      case "zh-Hant":
+        return `你的 Windows 帳戶沒有密碼，因此 Windows 沒有可向你確認的內容。請在 Windows 設定、帳戶、登入選項中設定密碼，也可以在那裡設定 Windows Hello。`;
+      case "en-XA":
+        return `[Ýöûŕ Ŵîñðöŵš áççöûñţ ĥáš ñö þáššŵöŕð, šö Ŵîñðöŵš ĥáš ñöţĥîñĝ ţö ášķ ýöû ƒöŕ. Šéţ á þáššŵöŕð îñ Ŵîñðöŵš Šéţţîñĝš, Åççöûñţš, Šîĝñ-îñ öþţîöñš, ŵĥéŕé ýöû çáñ šéţ ûþ Ŵîñðöŵš Ĥéļļö ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.‬`;
+    }
+    return `Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.`;
   }
   function settingsSecretsCrewOffNote() {
     switch (currentLanguage()) {
@@ -225886,6 +225979,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalAlwaysProject,
     secretsApprovalAskedApp,
     secretsApprovalCannotConfirm,
+    secretsApprovalCannotConfirmNoPassword,
     secretsApprovalChanged,
     secretsApprovalChecked,
     secretsApprovalComputer,
@@ -227862,9 +227956,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsCountedUses,
     settingsSecretsCrewElsewhere,
     settingsSecretsCrewOffAppImage,
+    settingsSecretsCrewOffApprover,
     settingsSecretsCrewOffBody,
     settingsSecretsCrewOffNix,
     settingsSecretsCrewOffNoDesktop,
+    settingsSecretsCrewOffNoPassword,
     settingsSecretsCrewOffNote,
     settingsSecretsCrewOffNoteThere,
     settingsSecretsCrewOffOther,
@@ -232293,6 +232389,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalAlwaysProject": [],
     "secretsApprovalAskedApp": [],
     "secretsApprovalCannotConfirm": [],
+    "secretsApprovalCannotConfirmNoPassword": [],
     "secretsApprovalChanged": [],
     "secretsApprovalChecked": [],
     "secretsApprovalComputer": [],
@@ -234269,9 +234366,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsCountedUses": ["count", "day"],
     "settingsSecretsCrewElsewhere": ["devices"],
     "settingsSecretsCrewOffAppImage": [],
+    "settingsSecretsCrewOffApprover": [],
     "settingsSecretsCrewOffBody": [],
     "settingsSecretsCrewOffNix": [],
     "settingsSecretsCrewOffNoDesktop": [],
+    "settingsSecretsCrewOffNoPassword": [],
     "settingsSecretsCrewOffNote": [],
     "settingsSecretsCrewOffNoteThere": ["mac"],
     "settingsSecretsCrewOffOther": [],

@@ -204,6 +204,8 @@ function SecretsPage() {
       if (!live.current) return;
       setView(next);
       setReadError(null);
+      // Move from another tool reads the store's, so it starts as soon as this page offers it.
+      useShellStore.setState({ secretsCrewOff: secretsCrewOff(next) });
     } catch {
       if (live.current) setReadError(SECRETS_WORDS.unavailable);
     }
@@ -222,6 +224,14 @@ function SecretsPage() {
   useEffect(() => {
     if (linkReturns > 0) void refresh();
   }, [linkReturns, refresh]);
+  // Back in the window from Windows Settings, the words about a missing password come down once there is one.
+  const noPassword = view?.noPassword === true;
+  useEffect(() => {
+    if (!noPassword) return;
+    const back = () => void refresh();
+    window.addEventListener("focus", back);
+    return () => window.removeEventListener("focus", back);
+  }, [noPassword, refresh]);
   const act: Act = async (input) => {
     setActError(null);
     setPairedCopyMessage(null);
@@ -422,7 +432,9 @@ function SecretsPage() {
               {recoveryCannotConfirm ? (
                 <p data-secrets-recovery-cannot-confirm="">
                   {SECRETS_RECOVERY_WORDS.cannotConfirm(there)}{" "}
-                  {SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
+                  {view.noPassword
+                    ? SECRETS_CREW_OFF_WORDS.noPassword
+                    : SECRETS_CREW_OFF_WORDS.wayOut(view.install)}
                 </p>
               ) : (
                 <p>{SECRETS_RECOVERY_WORDS.needed(there)}</p>
@@ -503,7 +515,9 @@ function SecretsPage() {
                 <p className="fm-secrets-crew-off-title">{SECRETS_CREW_OFF_WORDS.title}</p>
                 <p>
                   {SECRETS_CREW_OFF_WORDS.body}{" "}
-                  {SECRETS_CREW_OFF_WORDS.wayOut(view.install, view.desktop)}
+                  {view.noPassword
+                    ? `${SECRETS_CREW_OFF_WORDS.noPassword} ${SECRETS_CREW_OFF_WORDS.approver}`
+                    : SECRETS_CREW_OFF_WORDS.wayOut(view.install, view.desktop)}
                 </p>
               </div>
             </div>

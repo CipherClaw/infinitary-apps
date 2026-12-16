@@ -4766,6 +4766,7 @@
     <string name="secretsApprovalAlwaysProject">Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
     <string name="secretsApprovalAskedApp">Do chính Infinitary yêu cầu, không phải từ một tác vụ.</string>
     <string name="secretsApprovalCannotConfirm">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Trên Linux, gói .deb hoặc .rpm sẽ cài đặt phần xác nhận này; tệp AppImage thì không thể.</string>
+    <string name="secretsApprovalCannotConfirmNoPassword">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.</string>
     <string name="secretsApprovalChanged">Một phần mà yêu cầu này sẽ dùng đã thay đổi, nên không có gì chạy. Thủy thủ có thể hỏi lại.</string>
     <string name="secretsApprovalChecked">Mọi thứ đã được kiểm tra</string>
     <string name="secretsApprovalComputer">Trên máy tính</string>
@@ -6846,9 +6847,11 @@
     </plurals>
     <string name="settingsSecretsCrewElsewhere">Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từng lần dùng của thủy thủ từ %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Hãy cài Infinitary từ gói .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) hoặc Arch thay vì AppImage: các gói đó cài sẵn tính năng xác nhận này.</string>
+    <string name="settingsSecretsCrewOffApprover">Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.</string>
     <string name="settingsSecretsCrewOffBody">Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu ở đây vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.</string>
     <string name="settingsSecretsCrewOffNix">Hãy cài Infinitary trong cấu hình hệ thống NixOS của bạn thay vì hồ sơ người dùng: cách đó sẽ cài tính năng xác nhận.</string>
     <string name="settingsSecretsCrewOffNoDesktop">Máy tính này không có màn hình nền trên chính màn hình của nó, nơi polkit có thể hỏi bạn. Thay vào đó, hãy thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.</string>
+    <string name="settingsSecretsCrewOffNoPassword">Tài khoản Windows của bạn không có mật khẩu nên Windows không có gì để hỏi bạn. Hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.</string>
     <string name="settingsSecretsCrewOffNote">Tắt cho đến khi máy tính này có thể xác nhận đó là bạn</string>
     <string name="settingsSecretsCrewOffNoteThere">Tắt cho đến khi %1$s có thể xác nhận đó là bạn</string>
     <string name="settingsSecretsCrewOffOther">Hãy khởi chạy Infinitary từ phiên làm việc màn hình nền đã đăng nhập của chính bạn, nơi máy có thể xác nhận đó là bạn.</string>

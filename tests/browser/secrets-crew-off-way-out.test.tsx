@@ -11,6 +11,9 @@ import { openSize, openWindow } from "./window";
 // remote login), Settings -> Secrets' notice that no new secret use can be
 // allowed names setting up an approving phone, Mac or Windows PC, the route
 // that works there, instead of a desktop session at that computer.
+// Outside report #1491: where the Windows account has no password, the notice
+// names setting one or an approving device, and the recovery notice only the
+// password, since no device restores Secrets.
 test("the crew-off notice on a package install names the way out its desktop allows", async () => {
   await openSize();
   const home = freshHome();
@@ -44,4 +47,19 @@ test("the crew-off notice on a package install names the way out its desktop all
   bridge.push("inf:secrets:changed", {});
   await expect.poll(notice).toContain(m.settingsSecretsCrewOffPackage());
   expect(notice()).not.toContain(m.settingsSecretsCrewOffRemote());
+
+  const noPassword = { ...crewOff(), install: "other", noPassword: true } as const;
+  bridge.answer("inf:secrets:view", noPassword);
+  bridge.push("inf:secrets:changed", {});
+  await expect.poll(notice).toContain(m.settingsSecretsCrewOffNoPassword());
+  expect(notice()).toContain(m.settingsSecretsCrewOffApprover());
+  expect(notice()).not.toContain(m.settingsSecretsCrewOffOther());
+
+  bridge.answer("inf:secrets:view", { ...noPassword, availability: "lost" });
+  bridge.push("inf:secrets:changed", {});
+  const recovery = () =>
+    document.querySelector("[data-secrets-recovery-cannot-confirm]")?.textContent ?? "";
+  await expect.poll(recovery).toContain(m.settingsSecretsCrewOffNoPassword());
+  expect(recovery()).not.toContain(m.settingsSecretsCrewOffApprover());
+  expect(recovery()).not.toContain(m.settingsSecretsCrewOffOther());
 });

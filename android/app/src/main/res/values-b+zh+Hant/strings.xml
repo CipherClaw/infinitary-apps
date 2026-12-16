@@ -4766,6 +4766,7 @@
     <string name="secretsApprovalAlwaysProject">此專案中完全相同的這次執行，在你的任何一台電腦上，來自任何任務，直到在設定中移除</string>
     <string name="secretsApprovalAskedApp">由 Infinitary 自己提出，不是某項任務。</string>
     <string name="secretsApprovalCannotConfirm">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。在 Linux 上，.deb 或 .rpm 安裝套件會安裝這項確認；AppImage 無法安裝。</string>
+    <string name="secretsApprovalCannotConfirmNoPassword">這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。</string>
     <string name="secretsApprovalChanged">此請求要用到的內容已變更，因此沒有執行任何內容。船員可以再次請求。</string>
     <string name="secretsApprovalChecked">檢查過的全部內容</string>
     <string name="secretsApprovalComputer">所在電腦</string>
@@ -6846,9 +6847,11 @@
     </plurals>
     <string name="settingsSecretsCrewElsewhere">這台電腦無法確認是你本人，所以請從 %1$s 逐次允許船員的每次使用。</string>
     <string name="settingsSecretsCrewOffAppImage">請改用 .deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）或 Arch 安裝套件安裝 Infinitary，而不是 AppImage：它們都會安裝這項確認。</string>
+    <string name="settingsSecretsCrewOffApprover">或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。</string>
     <string name="settingsSecretsCrewOffBody">它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在這裡保存的內容會保留，整合中的登入也照常可用。</string>
     <string name="settingsSecretsCrewOffNix">請把 Infinitary 安裝在 NixOS 系統設定中，而不是使用者設定檔中：這樣會安裝這項確認。</string>
     <string name="settingsSecretsCrewOffNoDesktop">這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。</string>
+    <string name="settingsSecretsCrewOffNoPassword">你的 Windows 帳戶沒有密碼，因此 Windows 沒有可向你確認的內容。請在 Windows 設定、帳戶、登入選項中設定密碼，也可以在那裡設定 Windows Hello。</string>
     <string name="settingsSecretsCrewOffNote">在這台電腦能確認是你本人之前保持關閉</string>
     <string name="settingsSecretsCrewOffNoteThere">在 %1$s 能確認是你本人之前保持關閉</string>
     <string name="settingsSecretsCrewOffOther">請從你自己已登入的桌面工作階段啟動 Infinitary，在那裡它可以確認是你本人。</string>

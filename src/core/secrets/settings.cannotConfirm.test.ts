@@ -41,6 +41,9 @@ import { SecretsSettings } from "./settings";
 // #479, after INF-11736's reproduction: on a deb, rpm or Arch install whose
 // own desktop polkit cannot reach, Settings' notice names setting up an
 // approving device instead, so the view says why while the crew's part is off.
+// Outside report #1491: a Windows PC whose account has no password has nothing
+// to confirm the person with, so the card and Settings say that and how to set
+// one, and a card no device can allow never says to allow from an unnamed one.
 // Custody and the system confirmation are disposable stand-ins; the program is
 // a real /bin/sh script and the phone's key and signature are real P-256 ones.
 
@@ -49,6 +52,7 @@ const PHONE = "3B9E1D52-7A4C-4F18-8D6E-2C5A9F0B7E41";
 
 function fixture(
   installed: { install?: SecretsInstall; desktop?: () => Promise<SecretsDesktop | undefined> } = {},
+  { noPassword = false } = {},
 ) {
   const dir = scratchDir("secrets-cannot-confirm-");
   const custody = disposableCustody();
@@ -67,6 +71,7 @@ function fixture(
         environment: () => ({}),
         authentication: {
           available: async () => canConfirm,
+          ...(noPassword ? { lacksPassword: async () => !canConfirm } : {}),
           confirm: async () => {
             confirms += 1;
             return canConfirm;
@@ -172,8 +177,44 @@ describe("a use card on a computer that cannot confirm the person", () => {
     expect(use.card()?.body).toContain(
       "This computer cannot confirm it is you, so it offers no Allow",
     );
+    expect(use.card()?.body).not.toContain("allow from");
     await f.click(SECRETS_WORDS.deny, use.card());
     expect(await use.state()).toBe("denied");
+    expect(f.confirms()).toBe(0);
+  });
+
+  it("names the missing password and where to set one on a Windows PC whose account has none", async () => {
+    const f = fixture({ install: "other" }, { noPassword: true });
+    const run = await f.deployRun();
+    const use = await f.deploy();
+    expect((await f.settings.view()).noPassword).toBeUndefined();
+    f.cannotConfirm();
+    await f.click(SECRETS_WORDS.once, use.card());
+    const why =
+      "Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.";
+    expect(use.labels()).toEqual([SECRETS_WORDS.deny]);
+    expect(use.card()?.body).toContain(why);
+    expect(use.card()?.body).not.toContain("On Linux");
+    expect((await f.settings.view()).noPassword).toBe(true);
+    expect((await f.deploy(run, "deploy-2")).asked).toMatchObject({ reason: "confirmation" });
+    expect(f.confirms()).toBe(0);
+  });
+
+  it("says the same on a card of several uses", async () => {
+    const f = fixture({ install: "other" }, { noPassword: true });
+    await f.deploy();
+    await f.settings.commandFor({ task: "preview-task" }).inject({
+      id: "preview-1",
+      reason: "Deploy a preview of the website",
+      ...(await f.deployRun()),
+    });
+    const shared = () => f.cards.at(-1);
+    expect(shared()?.title).toBe("Give secrets to 2 programs?");
+    f.cannotConfirm();
+    await f.click(SECRETS_WORDS.once);
+    expect(shared()?.actions.map((action) => action.label)).toEqual([SECRETS_WORDS.deny]);
+    expect(shared()?.body).toContain("Your Windows account has no password");
+    expect(shared()?.body).not.toContain("allow from");
     expect(f.confirms()).toBe(0);
   });
 

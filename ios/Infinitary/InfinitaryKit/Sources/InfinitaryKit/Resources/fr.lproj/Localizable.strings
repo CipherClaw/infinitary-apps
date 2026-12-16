@@ -4217,6 +4217,7 @@
 "secretsApprovalAlwaysProject" = "Cette exécution exacte dans ce projet, sur n’importe lequel de vos ordinateurs, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages";
 "secretsApprovalAskedApp" = "Demandé par Infinitary lui-même, pas par une tâche.";
 "secretsApprovalCannotConfirm" = "Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Sous Linux, le paquet .deb ou .rpm installe cette confirmation ; une AppImage ne le peut pas.";
+"secretsApprovalCannotConfirmNoPassword" = "Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Votre compte Windows n’a pas de mot de passe : définissez-en un dans Paramètres Windows, Comptes, Options de connexion.";
 "secretsApprovalChanged" = "Quelque chose que cette demande utiliserait a changé, donc rien n’a été exécuté. L’équipier peut redemander.";
 "secretsApprovalChecked" = "Tout ce qui a été vérifié";
 "secretsApprovalComputer" = "Sur l’ordinateur";
@@ -6141,9 +6142,11 @@
 "settingsSecretsCountedEnded" = "%1$@ : %2$@";
 "settingsSecretsCrewElsewhere" = "Cet ordinateur ne peut pas confirmer que c’est vous : autorisez donc chaque utilisation d’un équipier une fois depuis %1$@.";
 "settingsSecretsCrewOffAppImage" = "Installez Infinitary depuis le paquet .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) ou Arch plutôt que l’AppImage : chacun installe cette confirmation.";
+"settingsSecretsCrewOffApprover" = "Ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.";
 "settingsSecretsCrewOffBody" = "Il ne peut pas confirmer que c’est vous, ce qu’exige l’autorisation d’une utilisation. Les utilisations enregistrées avec Toujours autoriser s’exécutent toujours, ce que vous conservez ici reste, et vos connexions dans Intégrations continuent de fonctionner.";
 "settingsSecretsCrewOffNix" = "Installez Infinitary dans la configuration système de NixOS plutôt que dans un profil utilisateur : cela installe la confirmation.";
 "settingsSecretsCrewOffNoDesktop" = "Cet ordinateur n’a pas de bureau sur son propre écran, où polkit pourrait vous le demander. Configurez plutôt un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.";
+"settingsSecretsCrewOffNoPassword" = "Votre compte Windows n’a pas de mot de passe : Windows n’a donc rien à vous demander. Définissez un mot de passe dans Paramètres Windows, Comptes, Options de connexion, où vous pouvez aussi configurer Windows Hello.";
 "settingsSecretsCrewOffNote" = "Désactivé tant que cet ordinateur ne peut pas confirmer que c’est vous";
 "settingsSecretsCrewOffNoteThere" = "Désactivé tant que %1$@ ne peut pas confirmer que c’est vous";
 "settingsSecretsCrewOffOther" = "Lancez Infinitary depuis votre propre session de bureau ouverte, où il peut confirmer que c’est vous.";

@@ -4217,6 +4217,7 @@
 "secretsApprovalAlwaysProject" = "هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات";
 "secretsApprovalAskedApp" = "طلبه Infinitary نفسه، لا مهمة.";
 "secretsApprovalCannotConfirm" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. على Linux، تثبّت حزمة ‎.deb أو ‎.rpm هذا التأكيد، ولا تستطيع AppImage ذلك.";
+"secretsApprovalCannotConfirmNoPassword" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.";
 "secretsApprovalChanged" = "تغيّر شيء سيستخدمه هذا الطلب، لذلك لم يُشغَّل أي شيء. يمكن لفرد الطاقم أن يطلب مرة أخرى.";
 "secretsApprovalChecked" = "كل ما جرى فحصه";
 "secretsApprovalComputer" = "على الحاسوب";
@@ -6141,9 +6142,11 @@
 "settingsSecretsCountedEnded" = "%1$@: %2$@";
 "settingsSecretsCrewElsewhere" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح بكل استخدام لفرد الطاقم مرة واحدة من %1$@.";
 "settingsSecretsCrewOffAppImage" = "ثبّت Infinitary من حزمة ‎.deb (Ubuntu وDebian) أو ‎.rpm (Fedora وopenSUSE) أو حزمة Arch بدلًا من AppImage: كل منها يثبّت هذا التأكيد.";
+"settingsSecretsCrewOffApprover" = "أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.";
 "settingsSecretsCrewOffBody" = "لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه هنا يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.";
 "settingsSecretsCrewOffNix" = "ثبّت Infinitary في إعدادات نظام NixOS بدلًا من ملف تعريف المستخدم: هذا يثبّت التأكيد.";
 "settingsSecretsCrewOffNoDesktop" = "لا يوجد في هذا الحاسوب سطح مكتب على شاشته نفسها حيث يستطيع polkit أن يسألك. فبدلًا من ذلك، أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.";
+"settingsSecretsCrewOffNoPassword" = "ليس لحسابك في Windows كلمة مرور، لذا لا يجد Windows ما يسألك عنه. عيّن كلمة مرور من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، حيث يمكنك أيضًا ضبط Windows Hello.";
 "settingsSecretsCrewOffNote" = "متوقف حتى يستطيع هذا الحاسوب التأكد من أنك أنت";
 "settingsSecretsCrewOffNoteThere" = "متوقف حتى يستطيع %1$@ التأكد من أنك أنت";
 "settingsSecretsCrewOffOther" = "شغّل Infinitary من جلسة سطح المكتب التي سجّلت الدخول إليها بنفسك، حيث يستطيع التأكد من أنك أنت.";

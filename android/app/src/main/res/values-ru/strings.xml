@@ -5312,6 +5312,7 @@
     <string name="secretsApprovalAlwaysProject">Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsApprovalAskedApp">Запрос от самого Infinitary, а не от задачи.</string>
     <string name="secretsApprovalCannotConfirm">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. В Linux такое подтверждение устанавливает пакет .deb или .rpm; AppImage этого не умеет.</string>
+    <string name="secretsApprovalCannotConfirmNoPassword">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
     <string name="secretsApprovalChanged">Что-то из того, что использует этот запрос, изменилось, поэтому ничего не запущено. Член экипажа может запросить снова.</string>
     <string name="secretsApprovalChecked">Всё, что было проверено</string>
     <string name="secretsApprovalComputer">На компьютере</string>
@@ -7548,9 +7549,11 @@
     </plurals>
     <string name="settingsSecretsCrewElsewhere">Этот компьютер не может подтвердить, что это вы, поэтому каждое использование членом экипажа разрешайте один раз с другого устройства: %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Установите Infinitary из пакета .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) или пакета для Arch вместо AppImage: каждый из них устанавливает это подтверждение.</string>
+    <string name="settingsSecretsCrewOffApprover">Или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.</string>
     <string name="settingsSecretsCrewOffBody">Компьютер не может подтвердить, что это вы, а это нужно, чтобы разрешить использование. Использования, сохранённые через «Разрешать всегда», по-прежнему выполняются, всё, что хранится здесь, остаётся, а ваши входы в Интеграциях продолжают работать.</string>
     <string name="settingsSecretsCrewOffNix">Установите Infinitary в системной конфигурации NixOS, а не в профиле пользователя: так устанавливается это подтверждение.</string>
     <string name="settingsSecretsCrewOffNoDesktop">У этого компьютера нет рабочего стола на собственном экране, где polkit мог бы вас спросить. Вместо этого настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.</string>
+    <string name="settingsSecretsCrewOffNoPassword">У вашей учётной записи Windows нет пароля, поэтому Windows нечего у вас спросить. Задайте пароль в разделе Параметры Windows → Учётные записи → Варианты входа; там же можно настроить Windows Hello.</string>
     <string name="settingsSecretsCrewOffNote">Выключено, пока этот компьютер не сможет подтвердить, что это вы</string>
     <string name="settingsSecretsCrewOffNoteThere">Выключено, пока компьютер %1$s не сможет подтвердить, что это вы</string>
     <string name="settingsSecretsCrewOffOther">Запускайте Infinitary из своего сеанса рабочего стола, в который вы вошли: там приложение может подтвердить, что это вы.</string>

@@ -562,6 +562,7 @@ export class SecretsSettings {
       this.options.install === "package" && secretsCrewOff({ availability, allows })
         ? await this.options.desktop?.().catch(() => undefined)
         : undefined;
+    const noPassword = allows !== "here" && (await owner.protected.lacksPassword());
     const removalMac =
       allows === "elsewhere" && (!fromAnotherWindow() || askingViewLists(SIGNED_SECRET_REMOVALS))
         ? this.authorityChanges.removalMac(authority?.devices)?.label
@@ -637,6 +638,7 @@ export class SecretsSettings {
       ...(removalMac ? { removalMac } : {}),
       ...(this.options.install ? { install: this.options.install } : {}),
       ...(desktop ? { desktop } : {}),
+      ...(noPassword ? { noPassword: true as const } : {}),
       ...(setup ? { setup } : {}),
       ...((await keyringPasswordHere(this.options.keyringPassword, availability, setup))
         ? { keyringPassword: true }
@@ -1211,6 +1213,7 @@ export class SecretsSettings {
     if (rows.length === 0) return;
     const saved = await savedIdentities(owner);
     const where = await secretAllowsWhere(owner.protected);
+    const noPassword = where === "nowhere" && (await owner.protected.lacksPassword());
     const say = (message: string) => {
       this.message = message;
     };
@@ -1244,10 +1247,15 @@ export class SecretsSettings {
       this.offer(
         group,
         SECRET_ROWS_WORDS.title(rows.length),
-        secretRowsBody(drawn, identities, notice, where, secretApprovers(owner.protected), {
-          task: offers.forTask,
-          always: offers.always,
-        }),
+        secretRowsBody(
+          drawn,
+          identities,
+          notice,
+          where,
+          secretApprovers(owner.protected),
+          { task: offers.forTask, always: offers.always },
+          noPassword,
+        ),
         actions,
         taskId,
         card,
@@ -1291,6 +1299,7 @@ export class SecretsSettings {
         forTask,
         where,
         secretApprovers(owner.protected),
+        noPassword,
       ),
       actions,
       this.requesters.first(request),

@@ -322,6 +322,13 @@ export const secretsViewSchema = z.strictObject({
    */
   desktop: z.enum(SECRETS_DESKTOPS).optional(),
   /**
+   * That this computer cannot confirm the person because their Windows
+   * account has no password (docs/secrets.md, "Trusted approvals"), which
+   * names the way out wherever the words say it cannot. Only Windows answers
+   * it; absent otherwise, or from an older home.
+   */
+  noPassword: z.literal(true).optional(),
+  /**
    * What this computer's secret store lacks before Secrets can keep anything
    * (docs/secrets.md, "When the store needs setting up"): `no-keyring` where
    * the store runs with no default keyring, `no-store` where nothing serves
@@ -805,6 +812,14 @@ export const SECRETS_CREW_OFF_WORDS = {
         : install === "appimage"
           ? m.settingsSecretsCrewOffAppImage()
           : m.settingsSecretsCrewOffOther(),
+  /** The way out where this person's Windows account has no password, whatever the install. */
+  get noPassword() {
+    return m.settingsSecretsCrewOffNoPassword();
+  },
+  /** The other way out there, which needs no confirmation here and so restores nothing. */
+  get approver() {
+    return m.settingsSecretsCrewOffApprover();
+  },
   /** Beside each control that needs this computer's confirmation. */
   get note() {
     return m.settingsSecretsCrewOffNote();
@@ -1218,11 +1233,10 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   },
   /**
    * In place of the allows when this computer cannot confirm the person and no
-   * phone, Mac or Windows PC approves secret uses: why, and the Linux package that can.
+   * phone, Mac or Windows PC approves secret uses: why, and what lets it.
    */
-  get cannotConfirm() {
-    return m.secretsApprovalCannotConfirm();
-  },
+  cannotConfirm: (noPassword: boolean) =>
+    noPassword ? m.secretsApprovalCannotConfirmNoPassword() : m.secretsApprovalCannotConfirm(),
   /**
    * When this computer cannot confirm the person but an enrolled phone, Mac or Windows PC
    * can allow once: names each enrolled device by its label, so the person

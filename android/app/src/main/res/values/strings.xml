@@ -4948,6 +4948,7 @@
     <string name="secretsApprovalAlwaysProject">This exact run in this project, on any of your computers, from any task, until removed in Settings</string>
     <string name="secretsApprovalAskedApp">Asked by Infinitary itself, not by a task.</string>
     <string name="secretsApprovalCannotConfirm">This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. On Linux, the .deb or .rpm package installs that confirmation; an AppImage cannot.</string>
+    <string name="secretsApprovalCannotConfirmNoPassword">This computer cannot confirm it is you, so it offers no Allow, and no phone, Mac or Windows PC approves secret uses. Your Windows account has no password: set one in Windows Settings, Accounts, Sign-in options.</string>
     <string name="secretsApprovalChanged">Something this request would use changed, so nothing ran. The crewmate can ask again.</string>
     <string name="secretsApprovalChecked">Everything that was checked</string>
     <string name="secretsApprovalComputer">On computer</string>
@@ -7080,9 +7081,11 @@
     </plurals>
     <string name="settingsSecretsCrewElsewhere">This computer cannot confirm it is you, so allow each crewmate\'s use once from %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.</string>
+    <string name="settingsSecretsCrewOffApprover">Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device\'s row in Settings → Devices.</string>
     <string name="settingsSecretsCrewOffBody">It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.</string>
     <string name="settingsSecretsCrewOffNix">Install Infinitary in your NixOS system configuration instead of a user profile: that installs the confirmation.</string>
     <string name="settingsSecretsCrewOffNoDesktop">This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device\'s row in Settings → Devices.</string>
+    <string name="settingsSecretsCrewOffNoPassword">Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.</string>
     <string name="settingsSecretsCrewOffNote">Off until this computer can confirm it is you</string>
     <string name="settingsSecretsCrewOffNoteThere">Off until %1$s can confirm it is you</string>
     <string name="settingsSecretsCrewOffOther">Start Infinitary from your own signed-in desktop session, where it can confirm it is you.</string>

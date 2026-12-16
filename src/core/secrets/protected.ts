@@ -1332,6 +1332,15 @@ export class ProtectedSecrets implements SecretsBackend {
     }
   }
 
+  /** Whether it cannot because this person's account has no password (`FreshAuthentication.lacksPassword`). */
+  async lacksPassword(): Promise<boolean> {
+    try {
+      return (await this.options.authentication?.lacksPassword?.()) === true;
+    } catch {
+      return false;
+    }
+  }
+
   copyValue(
     ref: string,
     shown: { version: number; revision: string },
