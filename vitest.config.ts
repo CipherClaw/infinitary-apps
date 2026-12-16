@@ -52,6 +52,9 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Counts the resolver's walks by mocking ../claude/claudeTranscript, which a
+  // shared worker may already hold through the resolver's other importers.
+  "src/core/observe/transcriptSource.test.ts",
   // Stands in for a runtime without ML-KEM by mocking node:crypto, which a
   // shared worker may already hold through another file's import.
   "src/core/standby/noKem.test.ts",
