@@ -222,19 +222,28 @@ export async function connectClient(
         cursor: options.cursor,
       }),
     );
+    // A home that closes first fails the dial with its close code rather
+    // than leaving it waiting for a welcome that will never come.
+    const cut = closed.then((code) => {
+      throw new Error(`The home closed the connection (${code}) before it was caught up`);
+    });
+    cut.catch(() => {});
     // Caught up means holding every push up to the welcome's number: after
     // a replay, the missed pushes follow the welcome on the wire.
-    const { catchUp, seq } = await firstWelcome;
+    const { catchUp, seq } = await Promise.race([firstWelcome, cut]);
     if (catchUp === "replay" && seq > (options.cursor?.seq ?? 0))
-      await new Promise<void>((resolve) => {
-        const look = () => {
-          if ((pushes.at(-1)?.seq ?? 0) < seq) return;
-          watchers.delete(look);
-          resolve();
-        };
-        watchers.add(look);
-        look();
-      });
+      await Promise.race([
+        new Promise<void>((resolve) => {
+          const look = () => {
+            if ((pushes.at(-1)?.seq ?? 0) < seq) return;
+            watchers.delete(look);
+            resolve();
+          };
+          watchers.add(look);
+          look();
+        }),
+        cut,
+      ]);
   }
   const welcomeFrame = () => {
     if (!welcome) throw new Error("the home has not welcomed this client");
