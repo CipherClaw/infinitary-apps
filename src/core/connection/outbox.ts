@@ -56,6 +56,19 @@ export const SECRET_ORDER_MAX_BYTES = 16 * 1024;
  * otherwise read as the link slowing tenfold.
  */
 export const LEAST_TRIP_MS = 25;
+/**
+ * The longest part a phone is sent. A phone hears a message only once all of
+ * it has arrived, since its socket says nothing of one still arriving, and
+ * cuts a connection quiet for 20 s while it awaits no answer
+ * (`ReadOnlySession.patience`, Android's `PhoneSession.PATIENCE_MS`). A
+ * frame's parts are cut as it is sent, a quarter of the window the link last
+ * measured, so after a fast spell a link that slowed still carried parts
+ * sized for the faster one, each taking minutes. 16 KiB arrives inside that
+ * patience down to about 0.8 KB/s, below the 1 KB/s a phone is kept on; a
+ * smaller part costs the phone more on a fast link, which it reads a message
+ * at a time.
+ */
+export const PHONE_PART_BYTES = 16 * 1024;
 /** How long the shortest round trip stands before a newer, longer one may replace it, as a path can change. */
 const TRIP_SPAN_MS = 10_000;
 /** How many round trips back the window takes the highest rate from, so one late answer does not shrink it. */
@@ -150,6 +163,8 @@ export class Outbox {
   private readonly now: () => number;
   /** Whether the device reads a frame longer than one piece as parts (`readsFrameParts`), from its hello. */
   parts = false;
+  /** The longest part the device is sent, a phone's `PHONE_PART_BYTES`; any other gets one piece. */
+  longestPart = Number.POSITIVE_INFINITY;
 
   constructor(
     private readonly ws: WebSocket,
@@ -258,7 +273,7 @@ export class Outbox {
   /** The pieces `data` is written in: the pieces of one message, or a header and parts. */
   private piecesOf(data: Buffer, order: boolean, done?: (error?: Error) => void): Piece[] {
     const pieces: Piece[] = [];
-    const size = this.pieceSize();
+    const size = this.parts ? Math.min(this.pieceSize(), this.longestPart) : this.pieceSize();
     const parted = this.parts && data.length > size;
     if (parted) pieces.push({ data: partsHeader(data.length), fin: true });
     let at = 0;
