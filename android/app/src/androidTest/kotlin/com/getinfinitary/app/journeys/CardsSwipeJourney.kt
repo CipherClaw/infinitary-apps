@@ -283,6 +283,8 @@ class CardsSwipeJourney : CardBodyJourney() {
         CardNodes.toTop(device)
         bodyDrawn()
         throwCard(main = true, title = plan)
+        waitFor("the throw holding Approve and build, or a reason it resisted") { device.hasObject(UNDO) || device.hasObject(By.res("swipe-reason")) }
+        device.findObject(By.res("swipe-reason"))?.let { fail("The throw toward Approve and build resisted: ${it.text}\n${dump()}") }
         waitForAction("swipe-plan", "approve")
     }
 
