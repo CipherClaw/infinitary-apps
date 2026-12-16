@@ -8254,6 +8254,7 @@
     <string name="updateDownloadUnreachable">Infinitary could not reach the download. Check your connection and try again.</string>
     <string name="updateInstallerNoStart">The installer could not start, so nothing was installed.</string>
     <string name="updateLinuxInstallerNeeds">The system\'s installer stopped, so nothing changed. It could not install what this version needs: %1$s.</string>
+    <string name="updateMacNotStaged">The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.</string>
     <string name="updateNotFollowed">This app no longer follows that version, so nothing was installed.</string>
     <string name="updateNotInstalled">The update could not be installed, so nothing changed.</string>
     <string name="updatePasswordFreeAsk">From now on, install updates with no password</string>

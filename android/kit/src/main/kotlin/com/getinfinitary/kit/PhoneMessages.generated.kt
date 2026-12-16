@@ -7479,6 +7479,7 @@ object PhoneMessages {
     fun `updateDownloadUnreachable`(): String = PhoneWords.format("updateDownloadUnreachable", listOf())
     fun `updateInstallerNoStart`(): String = PhoneWords.format("updateInstallerNoStart", listOf())
     fun `updateLinuxInstallerNeeds`(`needs`: String): String = PhoneWords.format("updateLinuxInstallerNeeds", listOf(`needs`))
+    fun `updateMacNotStaged`(): String = PhoneWords.format("updateMacNotStaged", listOf())
     fun `updateNotFollowed`(): String = PhoneWords.format("updateNotFollowed", listOf())
     fun `updateNotInstalled`(): String = PhoneWords.format("updateNotInstalled", listOf())
     fun `updatePasswordFreeAsk`(): String = PhoneWords.format("updatePasswordFreeAsk", listOf())

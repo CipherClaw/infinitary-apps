@@ -8772,6 +8772,7 @@
     <string name="updateDownloadUnreachable">Infinitary не удалось получить доступ к загрузке. Проверьте подключение и попробуйте снова.</string>
     <string name="updateInstallerNoStart">Не удалось запустить установщик, поэтому ничего не установлено.</string>
     <string name="updateLinuxInstallerNeeds">Системный установщик остановился, поэтому ничего не изменилось. Ему не удалось установить то, что нужно этой версии: %1$s.</string>
+    <string name="updateMacNotStaged">Обновление загружено, но его не удалось подготовить к замене этой копии, поэтому ничего не изменилось. Попробуйте снова или скачайте образ диска со страницы выпусков.</string>
     <string name="updateNotFollowed">Это приложение больше не следует за этой версией, поэтому ничего не установлено.</string>
     <string name="updateNotInstalled">Не удалось установить обновление, поэтому ничего не изменилось.</string>
     <string name="updatePasswordFreeAsk">Отныне устанавливать обновления без пароля</string>

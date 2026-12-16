@@ -7995,6 +7995,7 @@
     <string name="updateDownloadUnreachable">Infinitary 无法连接到下载地址。请检查网络连接后重试。</string>
     <string name="updateInstallerNoStart">安装程序无法启动，因此未安装任何内容。</string>
     <string name="updateLinuxInstallerNeeds">系统的安装程序已停止，所以没有任何更改。它无法安装此版本需要的以下内容：%1$s。</string>
+    <string name="updateMacNotStaged">更新已下载，但无法准备好替换这份副本，所以没有任何变化。请重试，或从发布页面下载磁盘映像。</string>
     <string name="updateNotFollowed">此应用不再跟随该版本，所以没有安装任何内容。</string>
     <string name="updateNotInstalled">无法安装更新，所以没有任何变化。</string>
     <string name="updatePasswordFreeAsk">从现在起，安装更新时不再需要密码</string>

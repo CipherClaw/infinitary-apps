@@ -6707,6 +6707,7 @@
   {"said":{"m":"updateDownloadUnreachable"},"words":"Infinitary could not reach the download. Check your connection and try again."},
   {"said":{"m":"updateInstallerNoStart"},"words":"The installer could not start, so nothing was installed."},
   {"said":{"m":"updateLinuxInstallerNeeds","a":{"needs":"‹needs›"}},"words":"The system's installer stopped, so nothing changed. It could not install what this version needs: ‹needs›."},
+  {"said":{"m":"updateMacNotStaged"},"words":"The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page."},
   {"said":{"m":"updateNotFollowed"},"words":"This app no longer follows that version, so nothing was installed."},
   {"said":{"m":"updateNotInstalled"},"words":"The update could not be installed, so nothing changed."},
   {"said":{"m":"updatePasswordFreeAsk"},"words":"From now on, install updates with no password"},

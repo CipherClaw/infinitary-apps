@@ -214408,6 +214408,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The system's installer stopped, so nothing changed. It could not install what this version needs: ${needs}.`;
   }
+  function updateMacNotStaged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُزّل التحديث، لكن تعذّر تجهيزه ليحلّ محلّ هذه النسخة، لذا لم يتغير شيء. حاول مرة أخرى، أو نزّل صورة القرص من صفحة الإصدارات.`;
+      case "de":
+        return `Das Update wurde heruntergeladen, konnte aber nicht vorbereitet werden, um diese Kopie zu ersetzen, daher hat sich nichts geändert. Versuche es erneut oder lade das Disk-Image von der Release-Seite herunter.`;
+      case "es":
+        return `La actualización se descargó, pero no se pudo preparar para reemplazar esta copia, así que no cambió nada. Inténtalo de nuevo o descarga la imagen de disco desde la página de versiones.`;
+      case "fr":
+        return `La mise à jour a été téléchargée, mais elle n’a pas pu être préparée pour remplacer cette copie : rien n’a changé. Réessayez, ou téléchargez l’image disque depuis la page des versions.`;
+      case "ja":
+        return `アップデートはダウンロードされましたが、このコピーを置き換える準備ができなかったため、何も変わっていません。もう一度お試しいただくか、リリースページからディスクイメージをダウンロードしてください。`;
+      case "ko":
+        return `업데이트를 다운로드했지만 이 사본을 대체할 준비를 하지 못해 아무것도 바뀌지 않았어요. 다시 시도하거나 릴리스 페이지에서 디스크 이미지를 다운로드하세요.`;
+      case "pt-BR":
+        return `A atualização foi baixada, mas não foi possível prepará-la para substituir esta cópia, então nada mudou. Tente de novo ou baixe a imagem de disco na página de versões.`;
+      case "ru":
+        return `Обновление загружено, но его не удалось подготовить к замене этой копии, поэтому ничего не изменилось. Попробуйте снова или скачайте образ диска со страницы выпусков.`;
+      case "vi":
+        return `Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.`;
+      case "zh-Hans":
+        return `更新已下载，但无法准备好替换这份副本，所以没有任何变化。请重试，或从发布页面下载磁盘映像。`;
+      case "zh-Hant":
+        return `更新已下載，但無法準備好取代這份副本，所以沒有任何變化。請再試一次，或從發行頁面下載磁碟映像檔。`;
+      case "en-XA":
+        return `[Ţĥé ûþðáţé ðöŵñļöáðéð, ƀûţ îţ çöûļð ñöţ ƀé þŕéþáŕéð ţö ŕéþļáçé ţĥîš çöþý, šö ñöţĥîñĝ çĥáñĝéð. Ţŕý áĝáîñ, öŕ ðöŵñļöáð ţĥé ðîšķ îɱáĝé ƒŕöɱ ţĥé ŕéļéášéš þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.‬`;
+    }
+    return `The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.`;
+  }
   function updateNotFollowed() {
     switch (currentLanguage()) {
       case "ar":
@@ -226284,6 +226315,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateDownloadUnreachable,
     updateInstallerNoStart,
     updateLinuxInstallerNeeds,
+    updateMacNotStaged,
     updateNotFollowed,
     updateNotInstalled,
     updatePasswordFreeAsk,
@@ -232616,6 +232648,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateDownloadUnreachable": [],
     "updateInstallerNoStart": [],
     "updateLinuxInstallerNeeds": ["needs"],
+    "updateMacNotStaged": [],
     "updateNotFollowed": [],
     "updateNotInstalled": [],
     "updatePasswordFreeAsk": [],

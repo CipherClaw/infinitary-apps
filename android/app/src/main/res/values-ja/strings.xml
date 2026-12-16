@@ -7995,6 +7995,7 @@
     <string name="updateDownloadUnreachable">Infinitary がダウンロード先に接続できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="updateInstallerNoStart">インストーラーを起動できなかったため、何もインストールしませんでした。</string>
     <string name="updateLinuxInstallerNeeds">システムのインストーラーが止まったため、何も変更されていません。このバージョンに必要な次のものをインストールできませんでした：%1$s。</string>
+    <string name="updateMacNotStaged">アップデートはダウンロードされましたが、このコピーを置き換える準備ができなかったため、何も変わっていません。もう一度お試しいただくか、リリースページからディスクイメージをダウンロードしてください。</string>
     <string name="updateNotFollowed">このアプリはそのバージョンに追従しなくなったため、何もインストールされませんでした。</string>
     <string name="updateNotInstalled">アップデートをインストールできなかったため、何も変わっていません。</string>
     <string name="updatePasswordFreeAsk">今後、アップデートをパスワードなしでインストールする</string>
