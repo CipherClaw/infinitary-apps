@@ -802,8 +802,6 @@
   "cardThreadNewCount": "{count} جديدة",
   "cardThreadNoAnswer": "بلا إجابة",
   "cardThreadNoComment": "بلا تعليق",
-  "cardThreadRemoveNamed": "إزالة {name}",
-  "cardThreadRemovePicture": "إزالة الصورة",
   "cardThreadReplyField": "الرد على هذه البطاقة",
   "cardThreadRevisedBy": "عدّلها {label}",
   "cardThreadRevisedByAfterClose": "عدّلها {label} بعد إغلاق البطاقة",

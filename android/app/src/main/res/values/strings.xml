@@ -1342,8 +1342,6 @@
     <string name="cardThreadNewCount">%1$s new</string>
     <string name="cardThreadNoAnswer">no answer</string>
     <string name="cardThreadNoComment">No comment</string>
-    <string name="cardThreadRemoveNamed">Remove %1$s</string>
-    <string name="cardThreadRemovePicture">Remove picture</string>
     <string name="cardThreadReplyField">Reply to this card</string>
     <string name="cardThreadRevisedBy">Revised by %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Revised by %1$s, after the card closed</string>

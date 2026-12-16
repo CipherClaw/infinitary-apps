@@ -1075,8 +1075,6 @@
 "cardThreadNewCount" = "%1$@ جديدة";
 "cardThreadNoAnswer" = "بلا إجابة";
 "cardThreadNoComment" = "بلا تعليق";
-"cardThreadRemoveNamed" = "إزالة %1$@";
-"cardThreadRemovePicture" = "إزالة الصورة";
 "cardThreadReplyField" = "الرد على هذه البطاقة";
 "cardThreadRevisedBy" = "عدّلها %1$@";
 "cardThreadRevisedByAfterClose" = "عدّلها %1$@ بعد إغلاق البطاقة";

@@ -622,8 +622,6 @@
   "cardThreadNewCount": "{count} 則新訊息",
   "cardThreadNoAnswer": "沒有回答",
   "cardThreadNoComment": "沒有留言",
-  "cardThreadRemoveNamed": "移除 {name}",
-  "cardThreadRemovePicture": "移除圖片",
   "cardThreadReplyField": "回覆這張卡片",
   "cardThreadRevisedBy": "由 {label} 修改",
   "cardThreadRevisedByAfterClose": "由 {label} 修改，於卡片關閉後",

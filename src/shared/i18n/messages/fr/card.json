@@ -694,8 +694,6 @@
   "cardThreadNewCount": "{count} nouveaux",
   "cardThreadNoAnswer": "aucune réponse",
   "cardThreadNoComment": "Aucun commentaire",
-  "cardThreadRemoveNamed": "Retirer {name}",
-  "cardThreadRemovePicture": "Retirer l’image",
   "cardThreadReplyField": "Répondre à cette carte",
   "cardThreadRevisedBy": "Révisée par {label}",
   "cardThreadRevisedByAfterClose": "Révisée par {label}, après la fermeture de la carte",

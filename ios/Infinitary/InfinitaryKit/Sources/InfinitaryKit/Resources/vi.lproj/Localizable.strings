@@ -1075,8 +1075,6 @@
 "cardThreadNewCount" = "%1$@ mới";
 "cardThreadNoAnswer" = "chưa trả lời";
 "cardThreadNoComment" = "Không có nhận xét";
-"cardThreadRemoveNamed" = "Gỡ bỏ %1$@";
-"cardThreadRemovePicture" = "Gỡ ảnh";
 "cardThreadReplyField" = "Trả lời thẻ này";
 "cardThreadRevisedBy" = "Sửa lại bởi %1$@";
 "cardThreadRevisedByAfterClose" = "Sửa lại bởi %1$@, sau khi thẻ đã đóng";

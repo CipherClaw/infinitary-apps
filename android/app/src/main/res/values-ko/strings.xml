@@ -1276,8 +1276,6 @@
     <string name="cardThreadNewCount">새 메시지 %1$s개</string>
     <string name="cardThreadNoAnswer">답 없음</string>
     <string name="cardThreadNoComment">댓글 없음</string>
-    <string name="cardThreadRemoveNamed">%1$s 제거</string>
-    <string name="cardThreadRemovePicture">사진 제거</string>
     <string name="cardThreadReplyField">이 카드에 답장</string>
     <string name="cardThreadRevisedBy">%1$s 수정</string>
     <string name="cardThreadRevisedByAfterClose">%1$s 수정, 카드가 닫힌 뒤</string>

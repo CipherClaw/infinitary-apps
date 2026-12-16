@@ -89,7 +89,7 @@ function bytesOf(image: WaitingPicture): number {
   return Math.floor((payload * 3) / 4);
 }
 
-/** What a chip draws of a waiting picture: the main message box keeps no bytes beside its preview. */
+/** What a chip draws of a waiting picture: VoiceInput hands over no bytes beside the preview. */
 export type WaitingPicture = Pick<ImageAttachment, "id" | "preview" | "name">;
 
 type Peek = { id: string; thumb: HTMLElement };
@@ -120,6 +120,8 @@ export function WaitingPictures({
   onRemove,
 }: WaitingPicturesProps) {
   const [peek, setPeek] = useState<Peek | null>(null);
+  const peekRef = useRef<Peek | null>(null);
+  peekRef.current = peek;
   const [open, setOpen] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const goneAt = useRef(Number.NEGATIVE_INFINITY);
@@ -128,6 +130,8 @@ export function WaitingPictures({
   const emptied = useRef(false);
   // The viewer's close gives the focus back to a thumbnail, which shows no peek for it.
   const returning = useRef(false);
+  // The thumbnail that opened the viewer, which its close gives the focus back to.
+  const opener = useRef<string | null>(null);
 
   const hide = useCallback(() => {
     window.clearTimeout(timer.current);
@@ -143,31 +147,28 @@ export function WaitingPictures({
     if (peek && !images.some((image) => image.id === peek.id)) hide();
   }, [images, peek, hide]);
 
-  // Typing, a drag, a scroll or the window losing focus takes the peek away; Esc takes it away
-  // and nothing else, as a fact's label does (docs/keyboard.md, "Facts shown on rest").
+  // Typing, a drag or the window losing focus takes the peek away, and cancels one still waiting
+  // to show; Esc takes it away and nothing else, as a fact's label does (docs/keyboard.md, "Facts
+  // shown on rest").
   useEffect(() => {
-    if (!peek) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && peekRef.current) {
         event.preventDefault();
         event.stopPropagation();
       }
       hide();
     };
-    const gone = () => hide();
     window.addEventListener("keydown", onKey, true);
-    window.addEventListener("dragstart", gone, true);
-    window.addEventListener("dragenter", gone, true);
-    window.addEventListener("scroll", gone, true);
-    window.addEventListener("blur", gone);
+    window.addEventListener("dragstart", hide, true);
+    window.addEventListener("dragenter", hide, true);
+    window.addEventListener("blur", hide);
     return () => {
       window.removeEventListener("keydown", onKey, true);
-      window.removeEventListener("dragstart", gone, true);
-      window.removeEventListener("dragenter", gone, true);
-      window.removeEventListener("scroll", gone, true);
-      window.removeEventListener("blur", gone);
+      window.removeEventListener("dragstart", hide, true);
+      window.removeEventListener("dragenter", hide, true);
+      window.removeEventListener("blur", hide);
     };
-  }, [peek, hide]);
+  }, [hide]);
 
   const rest = (id: string, thumb: HTMLElement) => {
     window.clearTimeout(timer.current);
@@ -225,6 +226,7 @@ export function WaitingPictures({
               onClick={() => {
                 hide();
                 emptied.current = false;
+                opener.current = image.id;
                 setOpen(image.id);
               }}
             >
@@ -281,7 +283,11 @@ export function WaitingPictures({
             },
           }}
           onClose={() => {
-            const back = open === null ? undefined : thumbs.current.get(open);
+            // The opener, unless it was removed in the viewer: then the picture shown at close.
+            const back =
+              (opener.current === null ? undefined : thumbs.current.get(opener.current)) ??
+              (open === null ? undefined : thumbs.current.get(open));
+            opener.current = null;
             setOpen(null);
             if (emptied.current) {
               emptied.current = false;
@@ -317,8 +323,10 @@ function PicturePeek({
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
   const [drawn, setDrawn] = useState(false);
 
-  useLayoutEffect(() => {
-    if (!drawn) return;
+  // A scroll that moves the thumbnail, such as Tab bringing a cut-off one into its row, places the
+  // peek again; one that leaves it where it was, such as a transcript following its new lines,
+  // changes nothing.
+  const measure = useCallback(() => {
     const peek = ref.current;
     if (!peek) return;
     const size = peek.getBoundingClientRect();
@@ -332,8 +340,16 @@ function PicturePeek({
     );
     const above = frame.top - PEEK_GAP - size.height;
     const top = above >= PEEK_GAP ? above : frame.bottom + PEEK_GAP;
-    setPlace({ left, top });
-  }, [drawn, thumb, box]);
+    setPlace((was) => (was?.left === left && was.top === top ? was : { left, top }));
+  }, [thumb, box]);
+  useLayoutEffect(() => {
+    if (drawn) measure();
+  }, [drawn, measure]);
+  useEffect(() => {
+    if (!drawn) return;
+    window.addEventListener("scroll", measure, true);
+    return () => window.removeEventListener("scroll", measure, true);
+  }, [drawn, measure]);
 
   return createPortal(
     <div

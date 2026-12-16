@@ -622,8 +622,6 @@
   "cardThreadNewCount": "{count} mới",
   "cardThreadNoAnswer": "chưa trả lời",
   "cardThreadNoComment": "Không có nhận xét",
-  "cardThreadRemoveNamed": "Gỡ bỏ {name}",
-  "cardThreadRemovePicture": "Gỡ ảnh",
   "cardThreadReplyField": "Trả lời thẻ này",
   "cardThreadRevisedBy": "Sửa lại bởi {label}",
   "cardThreadRevisedByAfterClose": "Sửa lại bởi {label}, sau khi thẻ đã đóng",

@@ -1075,8 +1075,6 @@
 "cardThreadNewCount" = "%1$@件の新着";
 "cardThreadNoAnswer" = "回答なし";
 "cardThreadNoComment" = "コメントなし";
-"cardThreadRemoveNamed" = "%1$@ を削除";
-"cardThreadRemovePicture" = "画像を削除";
 "cardThreadReplyField" = "このカードに返信";
 "cardThreadRevisedBy" = "%1$@ が改訂";
 "cardThreadRevisedByAfterClose" = "%1$@ が改訂（カードを閉じた後）";

@@ -1606,8 +1606,6 @@
     <string name="cardThreadNewCount">%1$s جديدة</string>
     <string name="cardThreadNoAnswer">بلا إجابة</string>
     <string name="cardThreadNoComment">بلا تعليق</string>
-    <string name="cardThreadRemoveNamed">إزالة %1$s</string>
-    <string name="cardThreadRemovePicture">إزالة الصورة</string>
     <string name="cardThreadReplyField">الرد على هذه البطاقة</string>
     <string name="cardThreadRevisedBy">عدّلها %1$s</string>
     <string name="cardThreadRevisedByAfterClose">عدّلها %1$s بعد إغلاق البطاقة</string>

@@ -694,8 +694,6 @@
   "cardThreadNewCount": "{count} novas",
   "cardThreadNoAnswer": "sem resposta",
   "cardThreadNoComment": "Sem comentário",
-  "cardThreadRemoveNamed": "Remover {name}",
-  "cardThreadRemovePicture": "Remover imagem",
   "cardThreadReplyField": "Responder a este cartão",
   "cardThreadRevisedBy": "Revisado por {label}",
   "cardThreadRevisedByAfterClose": "Revisado por {label}, depois que o cartão foi fechado",

@@ -730,8 +730,6 @@
   "cardThreadNewCount": "новых: {count}",
   "cardThreadNoAnswer": "нет ответа",
   "cardThreadNoComment": "Без комментария",
-  "cardThreadRemoveNamed": "Убрать {name}",
-  "cardThreadRemovePicture": "Убрать изображение",
   "cardThreadReplyField": "Ответить на эту карточку",
   "cardThreadRevisedBy": "Изменено: {label}",
   "cardThreadRevisedByAfterClose": "Изменено: {label}, после закрытия карточки",

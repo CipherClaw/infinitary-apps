@@ -622,8 +622,6 @@
   "cardThreadNewCount": "새 메시지 {count}개",
   "cardThreadNoAnswer": "답 없음",
   "cardThreadNoComment": "댓글 없음",
-  "cardThreadRemoveNamed": "{name} 제거",
-  "cardThreadRemovePicture": "사진 제거",
   "cardThreadReplyField": "이 카드에 답장",
   "cardThreadRevisedBy": "{label} 수정",
   "cardThreadRevisedByAfterClose": "{label} 수정, 카드가 닫힌 뒤",

@@ -1342,8 +1342,6 @@
     <string name="cardThreadNewCount">%1$s neu</string>
     <string name="cardThreadNoAnswer">keine Antwort</string>
     <string name="cardThreadNoComment">Kein Kommentar</string>
-    <string name="cardThreadRemoveNamed">%1$s entfernen</string>
-    <string name="cardThreadRemovePicture">Bild entfernen</string>
     <string name="cardThreadReplyField">Auf diese Karte antworten</string>
     <string name="cardThreadRevisedBy">Überarbeitet von %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Überarbeitet von %1$s, nachdem die Karte geschlossen wurde</string>

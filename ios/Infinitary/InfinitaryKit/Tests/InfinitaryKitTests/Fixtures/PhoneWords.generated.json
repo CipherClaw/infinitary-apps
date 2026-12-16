@@ -1125,8 +1125,6 @@
   {"said":{"m":"cardThreadNewCount","a":{"count":"‹count›"}},"words":"‹count› new"},
   {"said":{"m":"cardThreadNoAnswer"},"words":"no answer"},
   {"said":{"m":"cardThreadNoComment"},"words":"No comment"},
-  {"said":{"m":"cardThreadRemoveNamed","a":{"name":"‹name›"}},"words":"Remove ‹name›"},
-  {"said":{"m":"cardThreadRemovePicture"},"words":"Remove picture"},
   {"said":{"m":"cardThreadReplyField"},"words":"Reply to this card"},
   {"said":{"m":"cardThreadRevisedBy","a":{"label":"‹label›"}},"words":"Revised by ‹label›"},
   {"said":{"m":"cardThreadRevisedByAfterClose","a":{"label":"‹label›"}},"words":"Revised by ‹label›, after the card closed"},

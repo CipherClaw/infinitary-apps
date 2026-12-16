@@ -658,8 +658,6 @@
   "cardThreadNewCount": "{count} new",
   "cardThreadNoAnswer": "no answer",
   "cardThreadNoComment": "No comment",
-  "cardThreadRemoveNamed": "Remove {name}",
-  "cardThreadRemovePicture": "Remove picture",
   "cardThreadReplyField": "Reply to this card",
   "cardThreadRevisedBy": "Revised by {label}",
   "cardThreadRevisedByAfterClose": "Revised by {label}, after the card closed",

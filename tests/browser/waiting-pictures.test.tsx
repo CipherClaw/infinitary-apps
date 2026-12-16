@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import integrationsUrl from "../../docs-site/public/pictures/integrations-dark.webp?url";
 import settingsUrl from "../../docs-site/public/pictures/settings-dark.webp?url";
+import { motionToken } from "../../src/renderer/src/design/motion";
 import {
   WAITING_PICTURES_CARD as CARD_ID,
   WAITING_PICTURES_CARD_TITLE as CARD_TITLE,
@@ -40,11 +41,20 @@ const peek = () => document.querySelector<HTMLElement>("[data-waiting-picture-pe
 const thumbs = (scope: string) => [
   ...document.querySelectorAll<HTMLButtonElement>(`${scope} [data-waiting-picture-open]`),
 ];
+/** The peek's left edge as the plan places it: lined up with its thumbnail, inside the window. */
+const peekLeftFor = (thumb: HTMLElement, width: number) =>
+  Math.min(Math.max(8, thumb.getBoundingClientRect().left), window.innerWidth - width - 8);
 const removeInViewer = () =>
   page.getByRole("button", { name: m.uiPictureViewerRemove(), exact: true });
 
 test("the main message box's waiting pictures show at their shape, peek on rest and Tab, open at 2 / 2, return focus on Esc and leave from the viewer", async () => {
-  const bridge = fakeBridge(subscribed(await seededHome()));
+  const home = subscribed(await seededHome());
+  // The Crewmate tab re-reads its transcript each second, naming the revision it holds; this home
+  // answers that re-read with the whole transcript, as one without held answers does (reads.ts).
+  const transcript = home["inf:tasks:crewmate"] as (taskId: string) => unknown;
+  home["inf:tasks:crewmate"] = ((taskId: string) =>
+    transcript(taskId)) as (typeof home)["inf:tasks:crewmate"];
+  const bridge = fakeBridge(home);
   bridge.answer("inf:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
@@ -74,6 +84,15 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
     expect(thumb.closest("[data-voice-input-attachment]")?.textContent).toMatch(/image\.png\d+ KB/);
   }
 
+  // Section: a key pressed while the mouse rests, before the peek's wait is over, cancels it, so
+  // it never appears in the middle of typing.
+  await userEvent.hover(first);
+  await userEvent.keyboard("{Shift}");
+  const wait = motionToken(first, "--delay-label");
+  await new Promise((done) => window.setTimeout(done, wait + 250));
+  expect(peek()).toBeNull();
+  await userEvent.hover(messageBoxLocator());
+
   // Section: a mouse resting on a thumbnail shows the peek above the message box, fitted within
   // 320 x 240 px with its name and how to open it; it takes no pointer and is hidden from
   // assistive technology. Moving off takes it away.
@@ -91,6 +110,13 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   await expect
     .poll(() => shown.getBoundingClientRect().bottom)
     .toBeLessThanOrEqual((document.querySelector(box) as HTMLElement).getBoundingClientRect().top);
+  // A scroll elsewhere that leaves the thumbnail where it was keeps the peek in its place.
+  const placed = shown.getBoundingClientRect().left;
+  document.querySelector("[data-stage]")?.dispatchEvent(new Event("scroll"));
+  window.dispatchEvent(new Event("scroll"));
+  await new Promise((done) => requestAnimationFrame(done));
+  expect(peek()).toBe(shown);
+  expect(shown.getBoundingClientRect().left).toBe(placed);
   await userEvent.hover(messageBoxLocator());
   await expect.poll(peek).toBeNull();
 
@@ -108,8 +134,8 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   expect(document.activeElement).toBe(second);
 
   // Section: Enter opens the viewer titled Pictures not sent yet at that picture, 2 / 2; the
-  // arrows page the box's pictures; Esc closes it with the focus back on the thumbnail and both
-  // pictures still waiting.
+  // arrows page the box's pictures; Esc on another picture closes it with the focus back on the
+  // thumbnail that opened it and both pictures still waiting.
   await userEvent.keyboard("{Enter}");
   await expect.poll(viewer).not.toBeNull();
   expect(viewer()?.textContent).toContain(m.composerPicturesNotSent());
@@ -118,6 +144,8 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   await expect.poll(viewerCount).toBe("1 / 2");
   await userEvent.keyboard("{ArrowRight}");
   await expect.poll(viewerCount).toBe("2 / 2");
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.poll(viewerCount).toBe("1 / 2");
   await userEvent.keyboard("{Escape}");
   await expect.poll(viewer).toBeNull();
   expect(document.activeElement).toBe(second);
@@ -137,6 +165,45 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   await expect.poll(viewer).toBeNull();
   expect(thumbs(box)).toHaveLength(0);
   expect(document.activeElement).toBe(messageBox());
+
+  // Section: with more pictures than the chip row shows, Tab reaching a cut-off thumbnail scrolls
+  // the row to it, and the peek shows beside the thumbnail where it now sits.
+  for (let shot = 0; shot < 5; shot++)
+    pastePictures(field, settings.png, [{ name: `shot-${shot}.png` }]);
+  await expect.poll(() => thumbs(box).length).toBe(5);
+  const row = document.querySelector<HTMLElement>("[data-voice-input-chips]") as HTMLElement;
+  expect(row.scrollWidth).toBeGreaterThan(row.clientWidth);
+  const last = thumbs(box)[4] as HTMLButtonElement;
+  await expect.poll(() => last.querySelector("img")?.naturalWidth ?? 0).toBeGreaterThan(0);
+  expect(last.getBoundingClientRect().right).toBeGreaterThan(row.getBoundingClientRect().right);
+  for (let stop = 0; stop < 4 && document.activeElement !== last; stop++)
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  expect(document.activeElement).toBe(last);
+  await expect.poll(() => row.scrollLeft).toBeGreaterThan(0);
+  await expect.poll(() => peek()?.getBoundingClientRect().width ?? 0).toBeGreaterThan(0);
+  await new Promise((done) => requestAnimationFrame(done));
+  const beside = peek() as HTMLElement;
+  expect(beside.textContent).toBe(`shot-4.png${m.composerPicturePeekHint()}`);
+  expect(beside.getBoundingClientRect().left).toBeCloseTo(
+    peekLeftFor(last, beside.getBoundingClientRect().width),
+    0,
+  );
+  // Scrolling the row back moves the thumbnail, and the peek follows it.
+  const before = beside.getBoundingClientRect().left;
+  row.scrollLeft = 0;
+  await expect
+    .poll(() => beside.getBoundingClientRect().left)
+    .toBeCloseTo(peekLeftFor(last, beside.getBoundingClientRect().width), 0);
+  expect(beside.getBoundingClientRect().left).not.toBe(before);
+  expect(peek()).toBe(beside);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(peek).toBeNull();
+  for (const image of thumbs(box)) {
+    const chip = image.closest("[data-voice-input-attachment]") as HTMLElement;
+    const name = image.getAttribute("aria-label")?.replace(/^Open /, "") ?? "";
+    await userEvent.click(page.getByRole("button", { name: `Remove ${name}`, exact: true }));
+    await expect.poll(() => chip.isConnected).toBe(false);
+  }
   expect(bridge.requests("inf:converse")).toEqual([]);
 
   // Section: a card's reply row draws the same chip; its peek sits above the reply, Esc returns
@@ -189,6 +256,17 @@ test("the main message box's waiting pictures show at their shape, peek on rest 
   const inCrew = "[data-task-crewmate] [data-card-reply-picture]";
   await expect.poll(() => thumbs(inCrew).length).toBe(1);
   const crewThumb = thumbs(inCrew)[0] as HTMLButtonElement;
+  // The transcript following its newest line scrolls without moving the thumbnail, and the peek
+  // stays where it was.
+  await expect.poll(() => crewThumb.querySelector("img")?.naturalWidth ?? 0).toBeGreaterThan(0);
+  await userEvent.hover(crewThumb);
+  await expect.poll(() => peek()?.getBoundingClientRect().height ?? 0).toBeGreaterThan(0);
+  const crewPeek = peek() as HTMLElement;
+  const crewPlaced = crewPeek.getBoundingClientRect().left;
+  document.querySelector("[data-crew-log]")?.dispatchEvent(new Event("scroll"));
+  await new Promise((done) => requestAnimationFrame(done));
+  expect(peek()).toBe(crewPeek);
+  expect(crewPeek.getBoundingClientRect().left).toBe(crewPlaced);
   await userEvent.click(crewThumb);
   await expect.poll(viewer).not.toBeNull();
   expect(viewer()?.textContent).toContain(m.composerPicturesNotSent());

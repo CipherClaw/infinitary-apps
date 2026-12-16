@@ -55,6 +55,8 @@ test("a waiting picture opens from the keyboard and Esc gives the focus back to 
   await expect(count).toHaveText("1 / 2");
   await pressKey(viewer, "ArrowRight");
   await expect(count).toHaveText("2 / 2");
+  await pressKey(viewer, "ArrowLeft");
+  await expect(count).toHaveText("1 / 2");
   await pressKey(viewer, "Escape");
   await expect(viewer).toHaveCount(0);
   await expect(thumbs.nth(1)).toBeFocused();

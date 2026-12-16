@@ -1075,8 +1075,6 @@
 "cardThreadNewCount" = "новых: %1$@";
 "cardThreadNoAnswer" = "нет ответа";
 "cardThreadNoComment" = "Без комментария";
-"cardThreadRemoveNamed" = "Убрать %1$@";
-"cardThreadRemovePicture" = "Убрать изображение";
 "cardThreadReplyField" = "Ответить на эту карточку";
 "cardThreadRevisedBy" = "Изменено: %1$@";
 "cardThreadRevisedByAfterClose" = "Изменено: %1$@, после закрытия карточки";

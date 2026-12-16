@@ -1075,8 +1075,6 @@
 "cardThreadNewCount" = "%1$@ novas";
 "cardThreadNoAnswer" = "sem resposta";
 "cardThreadNoComment" = "Sem comentário";
-"cardThreadRemoveNamed" = "Remover %1$@";
-"cardThreadRemovePicture" = "Remover imagem";
 "cardThreadReplyField" = "Responder a este cartão";
 "cardThreadRevisedBy" = "Revisado por %1$@";
 "cardThreadRevisedByAfterClose" = "Revisado por %1$@, depois que o cartão foi fechado";

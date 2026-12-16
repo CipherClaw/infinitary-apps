@@ -1276,8 +1276,6 @@
     <string name="cardThreadNewCount">%1$s件の新着</string>
     <string name="cardThreadNoAnswer">回答なし</string>
     <string name="cardThreadNoComment">コメントなし</string>
-    <string name="cardThreadRemoveNamed">%1$s を削除</string>
-    <string name="cardThreadRemovePicture">画像を削除</string>
     <string name="cardThreadReplyField">このカードに返信</string>
     <string name="cardThreadRevisedBy">%1$s が改訂</string>
     <string name="cardThreadRevisedByAfterClose">%1$s が改訂（カードを閉じた後）</string>

@@ -1474,8 +1474,6 @@
     <string name="cardThreadNewCount">новых: %1$s</string>
     <string name="cardThreadNoAnswer">нет ответа</string>
     <string name="cardThreadNoComment">Без комментария</string>
-    <string name="cardThreadRemoveNamed">Убрать %1$s</string>
-    <string name="cardThreadRemovePicture">Убрать изображение</string>
     <string name="cardThreadReplyField">Ответить на эту карточку</string>
     <string name="cardThreadRevisedBy">Изменено: %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Изменено: %1$s, после закрытия карточки</string>

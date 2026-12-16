@@ -1276,8 +1276,6 @@
     <string name="cardThreadNewCount">%1$s mới</string>
     <string name="cardThreadNoAnswer">chưa trả lời</string>
     <string name="cardThreadNoComment">Không có nhận xét</string>
-    <string name="cardThreadRemoveNamed">Gỡ bỏ %1$s</string>
-    <string name="cardThreadRemovePicture">Gỡ ảnh</string>
     <string name="cardThreadReplyField">Trả lời thẻ này</string>
     <string name="cardThreadRevisedBy">Sửa lại bởi %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Sửa lại bởi %1$s, sau khi thẻ đã đóng</string>

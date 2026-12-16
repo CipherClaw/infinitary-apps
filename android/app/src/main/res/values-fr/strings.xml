@@ -1408,8 +1408,6 @@
     <string name="cardThreadNewCount">%1$s nouveaux</string>
     <string name="cardThreadNoAnswer">aucune réponse</string>
     <string name="cardThreadNoComment">Aucun commentaire</string>
-    <string name="cardThreadRemoveNamed">Retirer %1$s</string>
-    <string name="cardThreadRemovePicture">Retirer l’image</string>
     <string name="cardThreadReplyField">Répondre à cette carte</string>
     <string name="cardThreadRevisedBy">Révisée par %1$s</string>
     <string name="cardThreadRevisedByAfterClose">Révisée par %1$s, après la fermeture de la carte</string>

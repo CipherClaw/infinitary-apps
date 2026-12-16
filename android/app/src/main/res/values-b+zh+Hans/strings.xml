@@ -1276,8 +1276,6 @@
     <string name="cardThreadNewCount">%1$s 条新消息</string>
     <string name="cardThreadNoAnswer">未回答</string>
     <string name="cardThreadNoComment">没有评论</string>
-    <string name="cardThreadRemoveNamed">移除 %1$s</string>
-    <string name="cardThreadRemovePicture">移除图片</string>
     <string name="cardThreadReplyField">回复这张卡片</string>
     <string name="cardThreadRevisedBy">由 %1$s 修改</string>
     <string name="cardThreadRevisedByAfterClose">由 %1$s 在卡片关闭后修改</string>

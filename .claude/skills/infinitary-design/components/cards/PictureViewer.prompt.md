@@ -120,7 +120,7 @@ On the phone the log opens in a sheet with the line's words as its title, its si
 A picture still waiting in a message box opens on the same surface from its chip's thumbnail ([VoiceInput](../voice/VoiceInput.prompt.md), "Waiting pictures"), titled "Pictures not sent yet", paging that box's waiting pictures in their order and opening at the one pressed.
 Its header carries **Remove from message**, a ghost `Button` between the count and Close: it takes the shown picture out of the draft and shows the next one, or the one before at the end, with the count following; on the last picture it closes the viewer and the focus goes to the box's field.
 It is off while that box's reply is leaving.
-`Esc`, Close or a click on the backdrop leaves, focus returning to the thumbnail of the picture shown.
+`Esc`, Close or a click on the backdrop leaves, focus returning to the thumbnail that opened it, or to the shown picture's thumbnail when that one was removed.
 These pictures have no menu and take no mark.
 
 **A part full screen.**

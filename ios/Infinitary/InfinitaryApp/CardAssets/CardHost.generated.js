@@ -41189,69 +41189,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No comment`;
   }
-  function cardThreadRemoveNamed(input2) {
-    const name = input2.name;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة ${name}`;
-      case "de":
-        return `${name} entfernen`;
-      case "es":
-        return `Quitar ${name}`;
-      case "fr":
-        return `Retirer ${name}`;
-      case "ja":
-        return `${name} を削除`;
-      case "ko":
-        return `${name} 제거`;
-      case "pt-BR":
-        return `Remover ${name}`;
-      case "ru":
-        return `Убрать ${name}`;
-      case "vi":
-        return `Gỡ bỏ ${name}`;
-      case "zh-Hans":
-        return `移除 ${name}`;
-      case "zh-Hant":
-        return `移除 ${name}`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ${name} ~~~]`;
-      case "ar-XB":
-        return `‮Remove ‬${name}`;
-    }
-    return `Remove ${name}`;
-  }
-  function cardThreadRemovePicture() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة الصورة`;
-      case "de":
-        return `Bild entfernen`;
-      case "es":
-        return `Quitar imagen`;
-      case "fr":
-        return `Retirer l’image`;
-      case "ja":
-        return `画像を削除`;
-      case "ko":
-        return `사진 제거`;
-      case "pt-BR":
-        return `Remover imagem`;
-      case "ru":
-        return `Убрать изображение`;
-      case "vi":
-        return `Gỡ ảnh`;
-      case "zh-Hans":
-        return `移除图片`;
-      case "zh-Hant":
-        return `移除圖片`;
-      case "en-XA":
-        return `[Ŕéɱöṽé þîçţûŕé ~~~~~]`;
-      case "ar-XB":
-        return `‮Remove picture‬`;
-    }
-    return `Remove picture`;
-  }
   function cardThreadReplyField() {
     switch (currentLanguage()) {
       case "ar":
@@ -221701,8 +221638,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadNewCount,
     cardThreadNoAnswer,
     cardThreadNoComment,
-    cardThreadRemoveNamed,
-    cardThreadRemovePicture,
     cardThreadReplyField,
     cardThreadRevisedBy,
     cardThreadRevisedByAfterClose,
@@ -228049,8 +227984,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadNewCount": ["count"],
     "cardThreadNoAnswer": [],
     "cardThreadNoComment": [],
-    "cardThreadRemoveNamed": ["name"],
-    "cardThreadRemovePicture": [],
     "cardThreadReplyField": [],
     "cardThreadRevisedBy": ["label"],
     "cardThreadRevisedByAfterClose": ["label"],
