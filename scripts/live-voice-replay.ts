@@ -59,17 +59,6 @@ const VOICES: Record<string, Voice> = {
     // OpenRouter refuses any transcription of the person's speech.
     rewrite: (message) => message.replace(/,?"transcription":\{[^}]*\}/, ""),
   },
-  "gpt-live-openrouter": {
-    pick: { source: "openai", model: "gpt-live-1.1" },
-    key: "OPENROUTER_API_KEY",
-    relay: "openai/gpt-live-1",
-    // OpenRouter has the model before 1.1, which hands work over on other words.
-    rewrite: (message) =>
-      message
-        .replace('"gpt-live-1.1"', '"gpt-live-1"')
-        .replaceAll("Do not delegate", "Do not generate <|SpawnThinking|>")
-        .replaceAll("Delegate to the backend", "Generate <|SpawnThinking|>"),
-  },
 };
 
 type Spoken = RequestRecord & { request: SpokenRequest };
