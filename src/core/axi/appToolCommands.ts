@@ -401,6 +401,15 @@ function shownJsonFlag(field: FieldDescriptor): string {
   return (field.schema.type === "array" ? field.jsonFlag : undefined) ?? field.flag;
 }
 
+function isJsonArrayText(raw: string): boolean {
+  if (!raw.trimStart().startsWith("[")) return false;
+  try {
+    return Array.isArray(JSON.parse(raw));
+  } catch {
+    return false;
+  }
+}
+
 function invalid(message: string, help: string[]): never {
   throw new AxiError(message, "VALIDATION_ERROR", help);
 }
@@ -650,6 +659,15 @@ export function parseAppToolParams(
       if (hasMain) {
         const rawItems = args.flags[field.flag];
         const list = Array.isArray(rawItems) ? rawItems : [String(rawItems)];
+        // A repeated flag's item that parses as a JSON array is refused rather
+        // than read as the list: reading it would guess what the caller meant.
+        if (list.some(isJsonArrayText)) {
+          // i18n-exempt: served to the crew in English
+          invalid(
+            `${field.flag} takes one item each time it is given, not a JSON array: repeat ${field.flag} for each item${field.jsonFlag ? `, or give the array to ${field.jsonFlag}` : ""}`,
+            help,
+          );
+        }
         const items = list.map((item) =>
           parseScalar(item, field.itemKind ?? "string", field, help),
         );
