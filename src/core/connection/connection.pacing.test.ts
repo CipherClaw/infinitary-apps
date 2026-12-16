@@ -4,6 +4,7 @@ import { cardSchema } from "@shared/cards";
 import { FETCH_SOURCE_PATH } from "@shared/connection";
 import type { DeviceGrant } from "@shared/devices";
 import { describe, expect, it } from "vitest";
+import type { WebSocket } from "ws";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home, standInCore } from "../../../tests/helpers/connectionHome";
 import { pausedDevice } from "../../../tests/helpers/pausedDevice";
@@ -279,6 +280,82 @@ describe("pacing and liveness", () => {
     } finally {
       await link.close();
     }
+  });
+
+  // INF-14357's report: after the home's process is held for a whole heartbeat, the beat that comes as it wakes ran
+  // before the home read what its devices sent while it was held, so it cut a device whose answer was waiting there.
+  // These devices share the home's worker, so the hold holds them too: the answering one writes its pong to the
+  // beat's ping and is then held, its pong unread as one that arrived while the home was held; the silent one stops
+  // reading at that beat and answers nothing.
+  it("keeps a device whose answer waited unread while the home was held for a heartbeat, and cuts a silent one", async () => {
+    const heartbeatMs = 250;
+    let beats = 0;
+    let atBeat: (() => void) | undefined;
+    const at = await home({
+      heartbeatMs,
+      beatEvery: (beat, every) =>
+        beatOnWallClock(() => {
+          beats++;
+          beat();
+          const run = atBeat;
+          atBeat = undefined;
+          run?.();
+        }, every),
+    });
+    const answering = await at.join("view", "Answering Mac");
+    const silent = await at.join("view", "Silent Mac");
+    const heard: ViewDeviceContact[] = [];
+    at.connection.onViewDevice((contact) => heard.push(contact));
+    let holdOnPing = false;
+    let heldUntilBeat = 0;
+    let pingsAfterHold = 0;
+    let heardTwoBeats = () => {};
+    const twoBeatsAfterHold = new Promise<void>((resolve) => {
+      heardTwoBeats = resolve;
+    });
+    const answeringDevice = await connectClient(answering, {
+      open: async () => {
+        const socket = await dialHome(answering);
+        // ws writes its pong before it emits `ping`.
+        socket.on("ping", () => {
+          if (heldUntilBeat > 0 && ++pingsAfterHold === 2) heardTwoBeats();
+          if (!holdOnPing) return;
+          holdOnPing = false;
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, heartbeatMs * 1.6);
+          heldUntilBeat = beats;
+        });
+        return socket;
+      },
+    });
+    let silentSocket: WebSocket | undefined;
+    const silentDevice = await connectClient(silent, {
+      open: async () => {
+        silentSocket = await dialHome(silent);
+        return silentSocket;
+      },
+    });
+    let silentGoneAtBeat = 0;
+    at.connection.onViewDevice(({ deviceId, contact }) => {
+      if (deviceId === silent.deviceId && contact === "gone") silentGoneAtBeat = beats;
+    });
+    atBeat = () => {
+      silentSocket?.pause();
+      holdOnPing = true;
+    };
+    await Promise.race([
+      twoBeatsAfterHold,
+      answeringDevice.closed.then((code) => {
+        throw new Error(`The home cut the answering device (${code}) after the hold`);
+      }),
+    ]);
+    expect(heard.filter((contact) => contact.deviceId === answering.deviceId)).toEqual([
+      { deviceId: answering.deviceId, contact: "in-reach" },
+    ]);
+    // Silent since the beat before the hold, it is cut by the first beat after it, the second of its silence.
+    expect(silentGoneAtBeat).toBe(heldUntilBeat + 1);
+    await answeringDevice.close();
+    silentSocket?.resume();
+    await silentDevice.closed;
   });
 
   it("still cuts a device that stops reading, though the home has more to send it", async () => {

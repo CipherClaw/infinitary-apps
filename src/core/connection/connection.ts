@@ -1435,16 +1435,28 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       }
     }
 
-    const stopHeartbeat = beatEvery(() => {
-      for (const client of clients) {
-        const heard = beat(client.heart, client.wire.bytesRead, client.welcomed);
-        if (heard === "silent") {
-          client.closing = true;
-          client.ws.terminate();
-        } else if (heard === "no-hello") cut(client, CONNECTION_CLOSE.protocol, "hello first");
-        else client.out.mark();
-      }
+    // A beat that fell due while this process was held runs as it wakes, before the event loop has read what the
+    // devices sent meanwhile, so a device whose answer waits in its socket would read as silent. The beat judges in
+    // `setImmediate`, which runs after the event loop's next read of every socket.
+    let judging: ReturnType<typeof setImmediate> | undefined;
+    const stopBeat = beatEvery(() => {
+      judging ??= setImmediate(() => {
+        judging = undefined;
+        for (const client of clients) {
+          const heard = beat(client.heart, client.wire.bytesRead, client.welcomed);
+          if (heard === "silent") {
+            client.closing = true;
+            client.ws.terminate();
+          } else if (heard === "no-hello") cut(client, CONNECTION_CLOSE.protocol, "hello first");
+          else client.out.mark();
+        }
+      });
     }, heartbeatMs);
+    const stopHeartbeat = () => {
+      stopBeat();
+      if (judging) clearImmediate(judging);
+      judging = undefined;
+    };
 
     const started: Run = {
       servers: [],
