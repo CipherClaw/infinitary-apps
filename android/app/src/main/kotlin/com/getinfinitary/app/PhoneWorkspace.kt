@@ -94,6 +94,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.getinfinitary.kit.PhoneMessageHint
@@ -414,7 +415,7 @@ fun PhoneWorkspace(
                 val box = fold.bounds
                 PhoneFold(PageRect(box.left / density.density - contentLeft, box.top / density.density - contentTop, box.right / density.density - contentLeft, box.bottom / density.density - contentTop), fold.halfOpened)
             },
-        )
+        ).let { if (direction == LayoutDirection.Rtl) it.mirrored() else it }
         val asked = PhonePages.Choices(
             split = split, panelsShown = panelsChoice, maximized = maximizedChoice, cardShown = homeStage.isNotEmpty(),
             typing = imeUp && !panelFocused, panelTyping = imeUp && panelFocused,

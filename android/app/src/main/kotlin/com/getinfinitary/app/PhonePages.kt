@@ -48,7 +48,15 @@ object PhonePages {
     }
 
     /** What the window says: its size in dp, the content's height without the keyboard, and the folds in the content's space. */
-    data class Room(val windowWidth: Float, val windowHeight: Float, val width: Float, val height: Float, val folds: List<PhoneFold>)
+    data class Room(val windowWidth: Float, val windowHeight: Float, val width: Float, val height: Float, val folds: List<PhoneFold>) {
+        /**
+         * The room read from its trailing edge, for a right-to-left language: the layout places the sidebar from the
+         * leading edge and Compose mirrors each part back, so a fold off the middle still meets the sidebar's edge.
+         */
+        fun mirrored(): Room = copy(folds = folds.map { fold ->
+            fold.copy(bounds = fold.bounds.copy(left = width - fold.bounds.right, right = width - fold.bounds.left))
+        })
+    }
 
     /** The layout's own choices and state. */
     data class Choices(
@@ -104,14 +112,16 @@ object PhonePages {
     fun sidebar(pages: Pages): Boolean = pages !is Pages.Column
 
     /**
-     * Whether the panel folds away: the person's choice where they made one; else, with a card up, a foldable whose fold the
-     * layout heeds folds it, and a tablet folds it only when the stage beside it cannot fit the card. With no card, while a
-     * record shows in its place or while a panel's field types, it shows.
+     * Whether the panel folds away: the person's choice where they made one; else, with a card up, a flat foldable whose fold
+     * the layout heeds folds it, and a tablet folds it only when the stage beside it cannot fit the card. Half folded, the
+     * panel keeps its page, as the iPhone Duo's does. With no card, while a record shows in its place or while a panel's
+     * field types, it shows.
      */
     fun panelsFolded(pages: Pages, room: Room, choices: Choices): Boolean {
         if (!choices.cardShown || choices.recordShown || pages is Pages.PanelTyping || pages is Pages.Typing || pages is Pages.Column) return false
         choices.panelsShown?.let { return !it }
-        val heeds = heeded(room.folds, choices.split).isNotEmpty()
+        val heeded = heeded(room.folds, choices.split)
+        val heeds = heeded.isNotEmpty() && heeded.none { it.halfOpened }
         return when (pages) {
             is Pages.Beside -> heeds || room.width - pages.stage - 2 * GUTTER < CARD_WIDTH
             else -> heeds

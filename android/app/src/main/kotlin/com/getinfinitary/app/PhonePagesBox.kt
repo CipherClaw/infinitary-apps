@@ -62,10 +62,11 @@ fun PhonePagesBox(
         val stage = measured(PagePart.Stage, placement.stage)
         val box = placement.composer
         layout(width, height) {
-            // Below the window, a waiting part stays laid out at its own size and out of sight.
+            // Below the window, a waiting part stays laid out at its own size and out of sight. The frames run from the
+            // leading edge, so a right-to-left language mirrors them; the room's folds came in mirrored to match.
             val away = height * 2
             fun Placeable.at(frame: PageRect, waits: Boolean = false) =
-                place((frame.left * scale).roundToInt(), (frame.top * scale).roundToInt() + if (waits) away else 0)
+                placeRelative((frame.left * scale).roundToInt(), (frame.top * scale).roundToInt() + if (waits) away else 0)
             panel?.let { (placeable, frame) -> placeable.at(frame, placement.panelWaits) }
             divider?.let { (placeable, frame) -> placeable.at(frame) }
             stage?.let { (placeable, frame) -> placeable.at(frame, placement.homeWaits) }
