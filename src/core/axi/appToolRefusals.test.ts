@@ -191,6 +191,60 @@ describe("a refused call", () => {
   });
 });
 
+/**
+ * Intent: INF-14424. On INF-9709's alpha day ten crewmate sessions passed
+ * `report --files '["/abs/x.md"]'`; the bridge sent the array's text as one
+ * path, and the refusal never named the repeated flag or `--files-json`.
+ */
+describe("a list flag given a JSON array", () => {
+  it("is refused before the call, naming the repeated flag and its -json form", async () => {
+    const res = await run("infinitary-task-axi", [
+      "report",
+      "--text",
+      "Done",
+      "--summary",
+      "Shipped",
+      "--files",
+      '["/Users/me/evidence/rules.md"]',
+    ]);
+    expect(res.exitCode).toBe(2);
+    expect(res.out.error).toBe(
+      `--files takes one item each time it is given, not a JSON array: repeat --files for each item, or give the array to --files-json`,
+    );
+    expect(res.calls).toEqual([]);
+  });
+
+  it("still takes repeated items and the array through its -json form", async () => {
+    const repeated = await run("infinitary-task-axi", [
+      "report",
+      "--text",
+      "Done",
+      "--summary",
+      "Shipped",
+      "--files",
+      "/Users/me/evidence/rules.md",
+      "--files",
+      "/Users/me/evidence/summary.txt",
+    ]);
+    const json = await run("infinitary-task-axi", [
+      "report",
+      "--text",
+      "Done",
+      "--summary",
+      "Shipped",
+      "--files-json",
+      '["/Users/me/evidence/rules.md","/Users/me/evidence/summary.txt"]',
+    ]);
+    for (const res of [repeated, json]) {
+      expect(res.exitCode).toBe(0);
+      expect(res.calls[0]?.params.files).toEqual([
+        "/Users/me/evidence/rules.md",
+        "/Users/me/evidence/summary.txt",
+      ]);
+    }
+  });
+});
+
 describe("a success that answers the call", () => {
   it("ends without a line pointing at help", async () => {
     const progress = await run("infinitary-task-axi", ["progress", "Tests pass"], {
