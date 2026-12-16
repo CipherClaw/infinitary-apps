@@ -7226,7 +7226,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">Gesendete Diagnosedaten</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnosedaten, die auf das Senden warten</string>
     <string name="settingsSharingEventIosSceneLevel">Android-Telefon: die Qualitätsstufe, auf der sich die Crew-Szene eingependelt hat.</string>
-    <string name="settingsSharingEventOutputReported">Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose.</string>
+    <string name="settingsSharingEventOutputReported">Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.</string>
     <string name="settingsSharingHeading">Teilen</string>
     <string name="settingsSharingInstallId">Anonyme Installations-ID</string>
     <string name="settingsSharingInstallIdNote">Die Installations-ID ist zufällig, mit nichts über dich oder %1$s verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.</string>

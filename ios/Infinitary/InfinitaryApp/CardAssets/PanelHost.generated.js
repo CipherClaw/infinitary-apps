@@ -193322,33 +193322,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSharingEventOutputReported() {
     switch (currentLanguage()) {
       case "ar":
-        return `الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص.`;
+        return `الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.`;
       case "de":
-        return `Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose.`;
+        return `Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.`;
       case "es":
-        return `Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos.`;
+        return `Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos, con un ID aleatorio nuevo en lugar del ID de instalación.`;
       case "fr":
-        return `Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics.`;
+        return `Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics, avec un nouvel identifiant aléatoire à la place de l’identifiant d’installation.`;
       case "ja":
-        return `スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られます。`;
+        return `スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られ、インストール ID の代わりに新しいランダムな ID が付きます。`;
       case "ko":
-        return `휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내요.`;
+        return `휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내며, 설치 ID 대신 새 무작위 ID가 담겨요.`;
       case "pt-BR":
-        return `Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico.`;
+        return `Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico, com um ID aleatório novo no lugar do ID de instalação.`;
       case "ru":
-        return `Телефон: жалоба на слова модели, отправленная кнопкой «Пожаловаться», один раз, независимо от «Диагностики».`;
+        return `Телефон: жалоба на слова модели, отправленная кнопкой «Пожаловаться», один раз, независимо от «Диагностики», с новым случайным идентификатором вместо идентификатора установки.`;
       case "vi":
-        return `Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt.`;
+        return `Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt, kèm một mã ngẫu nhiên mới thay cho mã cài đặt.`;
       case "zh-Hans":
-        return `手机：用举报按钮发送的对模型文字的举报，无论诊断是否开启，只发送一次。`;
+        return `手机：用举报按钮发送的对模型文字的举报，无论诊断是否开启，只发送一次，附带一个新的随机 ID，而不是安装 ID。`;
       case "zh-Hant":
-        return `手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次。`;
+        return `手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次，附上一個新的隨機 ID，而不是安裝 ID。`;
       case "en-XA":
-        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš šöɱéöñé šéñţ ŵîţĥ Ŕéþöŕţ, šéñţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš šöɱéöñé šéñţ ŵîţĥ Ŕéþöŕţ, šéñţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš, ŵîţĥ á ñéŵ ŕáñðöɱ ÎÐ îñ þļáçé öƒ ţĥé îñšţáļļ ÎÐ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.‬`;
+        return `‮Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.‬`;
     }
-    return `Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.`;
+    return `Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.`;
   }
   function settingsSharingHeading() {
     switch (currentLanguage()) {

@@ -6991,7 +6991,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">보낸 진단</string>
     <string name="settingsSharingDiagnosticsWaiting">보내기를 기다리는 진단</string>
     <string name="settingsSharingEventIosSceneLevel">Android 휴대폰: 선원들 장면이 자리 잡은 품질 수준.</string>
-    <string name="settingsSharingEventOutputReported">휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내요.</string>
+    <string name="settingsSharingEventOutputReported">휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내며, 설치 ID 대신 새 무작위 ID가 담겨요.</string>
     <string name="settingsSharingHeading">공유</string>
     <string name="settingsSharingInstallId">익명 설치 ID</string>
     <string name="settingsSharingInstallIdNote">설치 ID는 무작위로 만들어지고, 여러분이나 %1$s에 관한 어떤 정보와도 연결되지 않아요. 진단을 껐다가 다시 켤 때마다 새 ID로 바뀌어요.</string>

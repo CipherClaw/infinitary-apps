@@ -7226,7 +7226,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">Diagnostics sent</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnostics waiting to send</string>
     <string name="settingsSharingEventIosSceneLevel">Android phone: the quality level the crew scene settled at.</string>
-    <string name="settingsSharingEventOutputReported">Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.</string>
+    <string name="settingsSharingEventOutputReported">Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.</string>
     <string name="settingsSharingHeading">Sharing</string>
     <string name="settingsSharingInstallId">Anonymous install ID</string>
     <string name="settingsSharingInstallIdNote">The install ID is random, tied to nothing about you or %1$s, and replaced with a new one whenever Diagnostics is turned off and back on.</string>

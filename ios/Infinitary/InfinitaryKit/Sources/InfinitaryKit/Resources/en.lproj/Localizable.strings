@@ -6283,7 +6283,7 @@
 "settingsSharingDiagnosticsSentTitle" = "Diagnostics sent";
 "settingsSharingDiagnosticsWaiting" = "Diagnostics waiting to send";
 "settingsSharingEventIosSceneLevel" = "Android phone: the quality level the crew scene settled at.";
-"settingsSharingEventOutputReported" = "Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.";
+"settingsSharingEventOutputReported" = "Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says, with a new random ID in place of the install ID.";
 "settingsSharingHeading" = "Sharing";
 "settingsSharingInstallId" = "Anonymous install ID";
 "settingsSharingInstallIdNote" = "The install ID is random, tied to nothing about you or %1$@, and replaced with a new one whenever Diagnostics is turned off and back on.";

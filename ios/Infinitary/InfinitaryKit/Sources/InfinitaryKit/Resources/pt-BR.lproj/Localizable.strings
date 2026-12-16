@@ -6283,7 +6283,7 @@
 "settingsSharingDiagnosticsSentTitle" = "Diagnósticos enviados";
 "settingsSharingDiagnosticsWaiting" = "Diagnósticos aguardando envio";
 "settingsSharingEventIosSceneLevel" = "Celular Android: o nível de qualidade em que a cena da tripulação se estabilizou.";
-"settingsSharingEventOutputReported" = "Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico.";
+"settingsSharingEventOutputReported" = "Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico, com um ID aleatório novo no lugar do ID de instalação.";
 "settingsSharingHeading" = "Compartilhamento";
 "settingsSharingInstallId" = "ID de instalação anônimo";
 "settingsSharingInstallIdNote" = "O ID de instalação é aleatório, não está ligado a nada sobre você nem sobre %1$@ e é trocado por um novo sempre que Diagnóstico é desligado e ligado de novo.";

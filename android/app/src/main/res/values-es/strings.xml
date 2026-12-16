@@ -7461,7 +7461,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">Diagnósticos enviados</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnósticos pendientes de envío</string>
     <string name="settingsSharingEventIosSceneLevel">Teléfono Android: el nivel de calidad en el que se asentó la escena de la tripulación.</string>
-    <string name="settingsSharingEventOutputReported">Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos.</string>
+    <string name="settingsSharingEventOutputReported">Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos, con un ID aleatorio nuevo en lugar del ID de instalación.</string>
     <string name="settingsSharingHeading">Compartir</string>
     <string name="settingsSharingInstallId">ID de instalación anónimo</string>
     <string name="settingsSharingInstallIdNote">El ID de instalación es aleatorio, no está ligado a nada sobre ti ni sobre %1$s, y se reemplaza por uno nuevo cada vez que Diagnósticos se desactiva y se vuelve a activar.</string>

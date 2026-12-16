@@ -8166,7 +8166,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">التشخيصات المُرسلة</string>
     <string name="settingsSharingDiagnosticsWaiting">تشخيصات بانتظار الإرسال</string>
     <string name="settingsSharingEventIosSceneLevel">هاتف Android: مستوى الجودة الذي استقر عليه مشهد الطاقم.</string>
-    <string name="settingsSharingEventOutputReported">الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص.</string>
+    <string name="settingsSharingEventOutputReported">الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.</string>
     <string name="settingsSharingHeading">المشاركة</string>
     <string name="settingsSharingInstallId">معرّف تثبيت مجهول الهوية</string>
     <string name="settingsSharingInstallIdNote">معرّف التثبيت عشوائي، لا يرتبط بأي شيء عنك أو عن %1$s، ويُستبدل بمعرّف جديد كلما أُوقف التشخيص ثم شُغّل من جديد.</string>

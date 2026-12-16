@@ -2256,7 +2256,7 @@
   "settingsSharingDiagnosticsSentTitle": "التشخيصات المُرسلة",
   "settingsSharingDiagnosticsWaiting": "تشخيصات بانتظار الإرسال",
   "settingsSharingEventIosSceneLevel": "هاتف Android: مستوى الجودة الذي استقر عليه مشهد الطاقم.",
-  "settingsSharingEventOutputReported": "الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص.",
+  "settingsSharingEventOutputReported": "الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص، بمعرّف عشوائي جديد بدل معرّف التثبيت.",
   "settingsSharingHeading": "المشاركة",
   "settingsSharingInstallId": "معرّف تثبيت مجهول الهوية",
   "settingsSharingInstallIdNote": "معرّف التثبيت عشوائي، لا يرتبط بأي شيء عنك أو عن {place}، ويُستبدل بمعرّف جديد كلما أُوقف التشخيص ثم شُغّل من جديد.",

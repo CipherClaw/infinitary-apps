@@ -6991,7 +6991,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">Chẩn đoán đã gửi</string>
     <string name="settingsSharingDiagnosticsWaiting">Chẩn đoán đang chờ gửi</string>
     <string name="settingsSharingEventIosSceneLevel">Điện thoại Android: mức chất lượng mà cảnh thủy thủ đoàn đã ổn định.</string>
-    <string name="settingsSharingEventOutputReported">Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt.</string>
+    <string name="settingsSharingEventOutputReported">Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt, kèm một mã ngẫu nhiên mới thay cho mã cài đặt.</string>
     <string name="settingsSharingHeading">Chia sẻ</string>
     <string name="settingsSharingInstallId">Mã cài đặt ẩn danh</string>
     <string name="settingsSharingInstallIdNote">Mã cài đặt là ngẫu nhiên, không gắn với bất kỳ thông tin nào về bạn hay %1$s, và sẽ được thay bằng mã mới mỗi khi Chẩn đoán tắt rồi bật lại.</string>

@@ -7461,7 +7461,7 @@
     <string name="settingsSharingDiagnosticsSentTitle">Diagnostics envoyés</string>
     <string name="settingsSharingDiagnosticsWaiting">Diagnostics en attente d’envoi</string>
     <string name="settingsSharingEventIosSceneLevel">Téléphone Android : le niveau de qualité auquel la scène de l’équipage s’est stabilisée.</string>
-    <string name="settingsSharingEventOutputReported">Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics.</string>
+    <string name="settingsSharingEventOutputReported">Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics, avec un nouvel identifiant aléatoire à la place de l’identifiant d’installation.</string>
     <string name="settingsSharingHeading">Partage</string>
     <string name="settingsSharingInstallId">Identifiant d’installation anonyme</string>
     <string name="settingsSharingInstallIdNote">L’identifiant d’installation est aléatoire, n’est lié à rien qui vous concerne ni à %1$s, et il est remplacé par un nouveau chaque fois que Diagnostics est désactivé puis réactivé.</string>
