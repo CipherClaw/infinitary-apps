@@ -27,11 +27,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -142,21 +143,45 @@ internal fun escapeOrBackCloses(onClose: () -> Unit): Modifier {
  */
 internal fun TextStyle.ownDirection() = copy(textDirection = TextDirection.Content)
 
-/** A viewer's head: its title in the middle and Done at the trailing edge. */
+/**
+ * A viewer's head: its title in the middle and Done at the trailing edge. Done is measured first, since its words grow
+ * with the phone's text, and the title moves off the middle only as far as Done needs. A title that does not fit on one
+ * line beside Done goes under it, across the whole head, for up to three lines, since a log's file name has no set length.
+ */
 @Composable
 internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneMessages.`phoneCommonDone`()) {
     val palette = LocalPalette.current
-    Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = PhoneTheme.space2)) {
-        Text(
-            title, style = PhoneFonts.headline, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 88.dp).testTag("viewer-title"),
-        )
-        Box(
-            Modifier.align(Alignment.CenterEnd).sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                .clickable(role = Role.Button, onClick = onDone).testTag("viewer-done"),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(done, style = PhoneFonts.headline, color = palette.accent, modifier = Modifier.padding(horizontal = PhoneTheme.space2))
+    Layout(
+        content = {
+            Text(
+                title, style = PhoneFonts.headline, color = palette.text, maxLines = 3, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("viewer-title"),
+            )
+            Box(
+                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clickable(role = Role.Button, onClick = onDone).testTag("viewer-done"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(done, style = PhoneFonts.headline, color = palette.accent, modifier = Modifier.padding(horizontal = PhoneTheme.space2))
+            }
+        },
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space2, vertical = 4.dp),
+    ) { (words, button), constraints ->
+        val width = constraints.maxWidth
+        val close = button.measure(Constraints(maxWidth = width))
+        val beside = width - close.width - PhoneTheme.space2.roundToPx()
+        val line = words.maxIntrinsicWidth(Constraints.Infinity)
+        val under = line > beside
+        val name = words.measure(Constraints.fixedWidth(min(line, width)))
+        val height = if (under) close.height + name.height else max(close.height, name.height)
+        layout(width, height) {
+            val middle = Alignment.CenterHorizontally.align(name.width, width, layoutDirection)
+            if (under) {
+                close.placeRelative(width - close.width, 0)
+                name.placeRelative(middle, close.height)
+            } else {
+                close.placeRelative(width - close.width, Alignment.CenterVertically.align(close.height, height))
+                name.placeRelative(min(middle, beside - name.width), Alignment.CenterVertically.align(name.height, height))
+            }
         }
     }
 }
@@ -433,22 +458,29 @@ fun CardRecordingSheet(presentation: JsonElement, assets: PhoneCardAssets, onClo
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
         ) {
             ViewerHead(PhoneMessages.`phoneMediaTitleRecording`(), onClose)
-            val shown = recording
-            val failed = failure
-            when {
-                shown != null && shown.contentType == "video/mp4" -> MemoryRecordingPlayer(shown.bytes, presentation["play"].flag)
-                shown != null -> GifRecording(presentation, assets)
-                failed != null -> {
-                    Text(failed, style = PhoneFonts.callout, color = palette.warning, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = PhoneTheme.space4))
-                    PhoneButton(PhoneMessages.`phoneCommonRetry`(), tag = "recording-retry") { attempt += 1 }
+            // A tall recording, or large words, take more than the sheet's height; the head stays while the rest scrolls.
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
+            ) {
+                val shown = recording
+                val failed = failure
+                when {
+                    shown != null && shown.contentType == "video/mp4" -> MemoryRecordingPlayer(shown.bytes, presentation["play"].flag)
+                    shown != null -> GifRecording(presentation, assets)
+                    failed != null -> {
+                        Text(failed, style = PhoneFonts.callout, color = palette.warning, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = PhoneTheme.space4))
+                        PhoneButton(PhoneMessages.`phoneCommonRetry`(), tag = "recording-retry") { attempt += 1 }
+                    }
+                    else -> Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(color = palette.accent, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        Text(PhoneMessages.`phoneMediaLoadingRecording`(), style = PhoneFonts.callout, color = palette.secondary)
+                    }
                 }
-                else -> Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(color = palette.accent, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text(PhoneMessages.`phoneMediaLoadingRecording`(), style = PhoneFonts.callout, color = palette.secondary)
-                }
+                Text(presentation["caption"].text.orEmpty(), style = PhoneFonts.caption.ownDirection(), color = palette.text, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = PhoneTheme.space4))
             }
-            Text(presentation["caption"].text.orEmpty(), style = PhoneFonts.caption.ownDirection(), color = palette.text, textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = PhoneTheme.space4))
         }
     }
 }
