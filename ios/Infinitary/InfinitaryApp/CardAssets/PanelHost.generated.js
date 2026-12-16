@@ -222378,6 +222378,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `「今はしない」でこのステップを後回しにしました。${back}。`;
       case "ko":
         return `‘나중에’로 이 단계를 미뤘어요. ${back}.`;
+      case "pl":
+        return `Ten krok został przełożony przyciskiem „Nie teraz”. ${back}.`;
       case "pt-BR":
         return `Você adiou esta etapa com “Agora não”. ${back}.`;
       case "ru":
@@ -222409,6 +222411,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `「今はしない」でこのステップを後回しにしました。カードを戻す設定はありません。このタスクの「カードを表示」で再表示できます。`;
       case "ko":
         return `‘나중에’로 이 단계를 미뤘어요. 카드를 다시 띄울 설정이 없어요. 이 작업의 ‘카드 보기’로 다시 띄울 수 있어요.`;
+      case "pl":
+        return `Ten krok został przełożony przyciskiem „Nie teraz”. Nic nie przywróci jego karty; „Pokaż kartę” w tym zadaniu pokaże ją ponownie.`;
       case "pt-BR":
         return `Você adiou esta etapa com “Agora não”. Nada está configurado para trazer o cartão de volta; “Mostrar o cartão” nesta tarefa o mostra de novo.`;
       case "ru":
@@ -223690,6 +223694,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `タグに作業が含まれるとカードが表示されます`;
       case "ko":
         return `태그에 작업이 포함되면 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci, gdy jakiś tag będzie zawierał jego pracę`;
       case "pt-BR":
         return `O cartão aparece quando uma tag contiver o trabalho`;
       case "ru":
@@ -223722,6 +223728,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${event} の後にカードが表示されます`;
       case "ko":
         return `${event} 후에 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci po zdarzeniu: ${event}`;
       case "pt-BR":
         return `O cartão aparece depois de ${event}`;
       case "ru":
@@ -223754,6 +223762,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${tag} に一致するタグに作業が含まれるとカードが表示されます`;
       case "ko":
         return `${tag}에 맞는 태그에 작업이 포함되면 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci, gdy tag pasujący do ${tag} będzie zawierał jego pracę`;
       case "pt-BR":
         return `O cartão aparece quando uma tag que corresponda a ${tag} contiver o trabalho`;
       case "ru":
@@ -223786,6 +223796,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `この作業が終わるとカードが表示されます: ${tasks}`;
       case "ko":
         return `이 작업이 끝나면 카드가 표시돼요: ${tasks}`;
+      case "pl":
+        return `Jego karta wróci po zakończeniu tej pracy: ${tasks}`;
       case "pt-BR":
         return `O cartão aparece quando este trabalho terminar: ${tasks}`;
       case "ru":
@@ -223817,6 +223829,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `後回し · カードを戻す設定はありません`;
       case "ko":
         return `미룸 · 카드를 다시 띄울 설정이 없어요`;
+      case "pl":
+        return `Przełożone · nic nie przywróci jego karty`;
       case "pt-BR":
         return `Adiado · nada está configurado para trazer o cartão de volta`;
       case "ru":

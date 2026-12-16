@@ -944,7 +944,7 @@ export class CardService {
     }
     const stepRefusal =
       actor.kind === "firstmate" ? this.requiredActions.firstmateCloseRefusal(card) : undefined;
-    if (stepRefusal) throw new Error(stepRefusal);
+    if (stepRefusal) throw new Error(seatWords(stepRefusal));
     const why = reason?.trim() || "closed";
     const shown = this.snapshot().find((entry) => entry.id === id);
     let observation: string | undefined;
