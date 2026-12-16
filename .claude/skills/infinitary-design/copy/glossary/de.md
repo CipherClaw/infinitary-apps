@@ -230,7 +230,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | the project's host | der Host des Projekts | |
 | the record (a task's record) | das Protokoll, Aufgabenprotokoll | A record of every task. |
 | Theme: Device / Dark / Light | Darstellung: Gerät / Dunkel / Hell | Kept apart from "Erscheinungsbild" (Appearance). |
-| this computer | dieser Computer | |
+| this computer | dieser Computer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | thread (a card's replies) | Verlauf | |
 | token (a sign-in token a command prints) | Token | Neuter ("das Token"); only in the custom API form, plural "Tokens" for counted model tokens. |
 | turn (one answer a model serves) | Durchgang | „diesen Durchgang übernehmen“; kept apart from a run (Lauf). |

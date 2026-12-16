@@ -225,7 +225,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | the checks | as verificações | "As verificações passaram", "As verificações falharam", "As verificações estão em execução". |
 | the record (a task's record) | o registro, registro da tarefa | |
 | Theme: Device / Dark / Light | Tema: Dispositivo / Escuro / Claro |  |
-| this computer | este computador | |
+| this computer | este computador | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | thread (a card's) | conversa | "conversa do cartão". |
 | token, credential (avoided) | login, chave | "tokens" stays only where it means billed model text. |
 | turn (one answer a model serves) | turno | “atender este turno”. |

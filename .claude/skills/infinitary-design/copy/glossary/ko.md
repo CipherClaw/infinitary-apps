@@ -233,7 +233,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | the checks (passed / failed / running) | 검사 (통과 / 실패 / 실행 중) | GitHub's Korean docs call checks 검사; "batch check" is 일괄 검사 |
 | the record (a task's record) | 기록, 작업 기록 | |
 | Theme: Device / Dark / Light | 테마: 기기 설정 / 다크 / 라이트 |  |
-| this computer | 이 컴퓨터 | Also replaces "this machine" |
+| this computer | 이 컴퓨터 | Also replaces "this machine". Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
 | thread | 스레드 | |
 | token (a sign-in token a command prints) | 토큰 | Only in the custom API form, where the person enters a "token command"; elsewhere 로그인 or 키 |
 | token, OAuth, credential | (not used) | 로그인 or 키 instead; "billable tokens" stays 토큰 where English names them |
