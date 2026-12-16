@@ -297,7 +297,8 @@ It reads the door's address, pin and key from the door's folder at each dial, as
   On one computer a drop is only a restart of the connection, so it dials again every tenth of a second for the ten seconds a window waits for a welcome, then once a second, holding reads and refusing changes meanwhile, as every view does ("Reaching the other Mac" below).
   A first mate that starts, or starts again, so welcomes the window within a tenth of a second of opening its door (`DOOR_RETRY_MS`, `src/main/view/localWindow.ts`).
   A welcome that could not replay what the window missed makes the window read everything again, as a view's does; with nothing paired the connection keeps no pushes to replay, so a window that missed any reads everything again (`docs/connection.md`, "The handshake and the numbering").
-  Every welcome after the first, replayed or not, counts in `thisMac`'s `linkBack`, and the window asks again what it asks only once and otherwise follows by push: the release notes and whether Devices and Secrets are offered, since a read the drop refused is never retried (`readOnceAgain`, `src/renderer/src/app/store.ts`).
+  Every welcome after the first, replayed or not, counts in `thisMac`'s `linkBack`, and the window asks again what it asks only once and otherwise follows by push: the release notes and whether Devices and Secrets are offered (`readOnceAgain`, `src/renderer/src/app/store.ts`).
+  It also runs again every read it follows whose last run failed, such as a record's that the drop refused, and no other (`retryFailedReads`, `src/renderer/src/plugins/reads/resync.ts`), since nothing else retries a refused read until something it declares changes.
   It also mounts again each panel it could not mount, such as one refused while the first mate beside it was briefly on another version around an update (`linkReturns`, `src/renderer/src/plugins/frames/FrameMount.tsx`).
   A view does the same on each welcome after a drop, counted in its own `linkBack` even when the drop was short enough to keep the other computer in reach throughout, and when the other computer comes back in reach (`linkCameBack`, `src/renderer/src/devices/viewWords.ts`); either asks its panel gates again too ("Panels in every window" below).
 - **Beside a command.**
@@ -602,7 +603,7 @@ On macOS it dials through macOS's own nc, as every device does (`docs/devices.md
 
 - **Contact** is `reaching` until it has heard the other Mac since it started, `in-reach` once welcomed, `lost` when contact goes, and `closed` when the other Mac said it was quitting (`1001`).
   A dropped connection is dialed again at once, and only when that attempt fails does contact change; then it dials every 1, 2, 3 and then 5 seconds.
-  The device pings every 10 seconds and drops a connection whose ping went unanswered.
+  The device pings every 10 seconds and drops a connection that brought nothing, not one byte, by the next ping (`docs/connection.md`, "Pacing and liveness").
   `heardAt` is the last moment it heard anything, recorded at each change of contact.
 - **Requests** ride only a welcomed connection.
   A change asked while the other Mac is out of reach is refused at once, and a request in flight when the connection drops is refused and never asked again, whether or not the other Mac had done it.

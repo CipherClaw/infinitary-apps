@@ -24,7 +24,7 @@ import {
   settingsPlaceState,
 } from "../plugins/point/settingsPlace";
 import { appReadExecutor, readBoardWithoutClosed } from "../plugins/reads/appExecutor";
-import { resyncReads } from "../plugins/reads/resync";
+import { resyncReads, retryFailedReads } from "../plugins/reads/resync";
 import type { AccountArrival } from "../settings/accountArrival";
 import { detectVoiceSupport } from "../voice/voiceInput";
 import { recognizerPlace } from "../voice/whisperClient";
@@ -477,13 +477,15 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     )
       void get().resync();
     // The link came back, here or to the Mac this one controls: what the
-    // window asked once is asked again, as a refused read is never retried.
+    // window asked once, and each read it follows whose last run failed, is
+    // asked again, as nothing else retries a refused read.
     // A view's return within the link's grace, or one the welcome replayed,
     // keeps `contact` in reach and says itself only by `linkBack`, which
     // linkCameBack counts too.
     const linkBack = linkCameBack(before, thisMac);
     if (linkBack) {
       readOnceAgain();
+      retryFailedReads();
       set((s) => ({ linkReturns: s.linkReturns + 1 }));
     }
     if (linkBack && get().cardsReadFailed)

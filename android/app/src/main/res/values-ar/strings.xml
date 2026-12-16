@@ -1404,13 +1404,13 @@
     <string name="cardRecordNoPlanWhy">لماذا بنى نائب القبطان دون خطة</string>
     <string name="cardRecordNoReason">لم يُسجَّل أي سبب.</string>
     <string name="cardRecordNoVerdict">لم يُبدِ نائب القبطان رأيه بعد.</string>
+    <string name="cardRecordNotLoaded">لم يُحمَّل</string>
     <string name="cardRecordPartOf">جزء من</string>
     <string name="cardRecordParts">الأجزاء</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">تعمل على</string>
     <string name="cardRecordSpend">الإنفاق</string>
     <string name="cardRecordStillStarting">لا تزال قيد البدء. يمكنك متابعة العمل.</string>
-    <string name="cardRecordUnreadable">تعذّرت قراءة هذا السجل</string>
     <string name="cardRecordVerdict">نائب القبطان: %1$s</string>
     <string name="cardRecordWaitsOn">تنتظر</string>
     <string name="cardRecordWhy">السبب</string>

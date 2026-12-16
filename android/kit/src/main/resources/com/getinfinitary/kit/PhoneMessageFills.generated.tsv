@@ -1008,13 +1008,13 @@ cardRecordLoading
 cardRecordNoPlanWhy		
 cardRecordNoReason		
 cardRecordNoVerdict		
+cardRecordNotLoaded		
 cardRecordPartOf		
 cardRecordParts		
 cardRecordProjectRepository	project,repository	
 cardRecordRunsOn		
 cardRecordSpend		
 cardRecordStillStarting		
-cardRecordUnreadable		
 cardRecordVerdict	verdict	
 cardRecordWaitsOn		
 cardRecordWhy		

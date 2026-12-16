@@ -1180,13 +1180,13 @@
     <string name="cardRecordNoPlanWhy">Warum dein erster Offizier ohne Plan gebaut hat</string>
     <string name="cardRecordNoReason">Es wurde kein Grund festgehalten.</string>
     <string name="cardRecordNoVerdict">Dein erster Offizier hat sich noch nicht geäußert.</string>
+    <string name="cardRecordNotLoaded">Nicht geladen</string>
     <string name="cardRecordPartOf">Teil von</string>
     <string name="cardRecordParts">Teile</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Läuft auf</string>
     <string name="cardRecordSpend">Kosten</string>
     <string name="cardRecordStillStarting">Startet noch. Du kannst weiterarbeiten.</string>
-    <string name="cardRecordUnreadable">dieses Protokoll konnte nicht gelesen werden</string>
     <string name="cardRecordVerdict">Erster Offizier: %1$s</string>
     <string name="cardRecordWaitsOn">Wartet auf</string>
     <string name="cardRecordWhy">Warum</string>

@@ -3,6 +3,10 @@ Its top row is the status pill, the reason beside it, and the task key, then the
 The pill uses the shared eight-state task mark and word (`components/now/NowPanel`, Shared task status).
 The whole pill tints for Waiting on you (`accent`) or Interrupted/failed Dropped (`danger`); its mark never changes because of tint.
 The key gives way (ellipsis).
+While the record is first read the pill reads Loading alone.
+When that read fails, the pill reads Not loaded, untinted, since the failure is the read's and not the task's; beside it "This record could not be read." and `Try again` (secondary, small, a Tab stop), which is pending while it reads, and nothing is drawn below.
+The record also comes by itself once the link to the first mate's computer is back.
+A record already shown keeps its facts when a later read of it fails.
 The model is not in the top row: it is a cell of the Info tab's row of facts, read the way the crew summary reads it (FI3-565 piece 2).
 
 **Spend.**

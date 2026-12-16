@@ -1124,13 +1124,13 @@
     <string name="cardRecordNoPlanWhy">你的大副为什么没有计划就开始构建</string>
     <string name="cardRecordNoReason">没有记录原因。</string>
     <string name="cardRecordNoVerdict">你的大副还没有表态。</string>
+    <string name="cardRecordNotLoaded">未载入</string>
     <string name="cardRecordPartOf">隶属于</string>
     <string name="cardRecordParts">组成部分</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">运行于</string>
     <string name="cardRecordSpend">花费</string>
     <string name="cardRecordStillStarting">仍在启动。你可以继续工作。</string>
-    <string name="cardRecordUnreadable">无法读取此记录</string>
     <string name="cardRecordVerdict">大副：%1$s</string>
     <string name="cardRecordWaitsOn">等待</string>
     <string name="cardRecordWhy">原因</string>

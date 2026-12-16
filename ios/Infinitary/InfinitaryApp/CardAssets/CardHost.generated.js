@@ -36239,6 +36239,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate has not said yet.`;
   }
+  function cardRecordNotLoaded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُحمَّل`;
+      case "de":
+        return `Nicht geladen`;
+      case "es":
+        return `No cargado`;
+      case "fr":
+        return `Non chargée`;
+      case "ja":
+        return `未読み込み`;
+      case "ko":
+        return `불러오지 못함`;
+      case "pt-BR":
+        return `Não carregado`;
+      case "ru":
+        return `Не загружен`;
+      case "vi":
+        return `Chưa tải được`;
+      case "zh-Hans":
+        return `未载入`;
+      case "zh-Hant":
+        return `未載入`;
+      case "en-XA":
+        return `[Ñöţ ļöáðéð ~~~~]`;
+      case "ar-XB":
+        return `‮Not loaded‬`;
+    }
+    return `Not loaded`;
+  }
   function cardRecordPartOf() {
     switch (currentLanguage()) {
       case "ar":
@@ -36426,37 +36457,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Still starting. You can keep working.‬`;
     }
     return `Still starting. You can keep working.`;
-  }
-  function cardRecordUnreadable() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّرت قراءة هذا السجل`;
-      case "de":
-        return `dieses Protokoll konnte nicht gelesen werden`;
-      case "es":
-        return `no se pudo leer este registro`;
-      case "fr":
-        return `cette fiche n’a pas pu être lue`;
-      case "ja":
-        return `この記録を読み取れませんでした`;
-      case "ko":
-        return `이 기록을 읽을 수 없었어요`;
-      case "pt-BR":
-        return `não foi possível ler este registro`;
-      case "ru":
-        return `этот журнал не удалось прочитать`;
-      case "vi":
-        return `không thể đọc hồ sơ này`;
-      case "zh-Hans":
-        return `无法读取此记录`;
-      case "zh-Hant":
-        return `無法讀取這份紀錄`;
-      case "en-XA":
-        return `[ţĥîš ŕéçöŕð çöûļð ñöţ ƀé ŕéáð ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮this record could not be read‬`;
-    }
-    return `this record could not be read`;
   }
   function cardRecordVerdict(input2) {
     const verdict = input2.verdict;
@@ -222983,13 +222983,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordNoPlanWhy,
     cardRecordNoReason,
     cardRecordNoVerdict,
+    cardRecordNotLoaded,
     cardRecordPartOf,
     cardRecordParts,
     cardRecordProjectRepository,
     cardRecordRunsOn,
     cardRecordSpend,
     cardRecordStillStarting,
-    cardRecordUnreadable,
     cardRecordVerdict,
     cardRecordWaitsOn,
     cardRecordWhy,
@@ -229376,13 +229376,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordNoPlanWhy": [],
     "cardRecordNoReason": [],
     "cardRecordNoVerdict": [],
+    "cardRecordNotLoaded": [],
     "cardRecordPartOf": [],
     "cardRecordParts": [],
     "cardRecordProjectRepository": ["project", "repository"],
     "cardRecordRunsOn": [],
     "cardRecordSpend": [],
     "cardRecordStillStarting": [],
-    "cardRecordUnreadable": [],
     "cardRecordVerdict": ["verdict"],
     "cardRecordWaitsOn": [],
     "cardRecordWhy": [],
@@ -259237,6 +259237,8 @@ ${startersHtml()}`;
       let inFlight = false;
       let inFlightLesser = false;
       let dirty = false;
+      let failed = false;
+      let retry = false;
       let timer;
       let epoch = 0;
       let current;
@@ -259246,6 +259248,7 @@ ${startersHtml()}`;
         epoch += 1;
         current = value;
         hasValue = true;
+        failed = false;
         const shown = this.api.present?.(readName, value, grant) ?? value;
         each((listener) => listener.onValue(shown));
       };
@@ -259258,6 +259261,7 @@ ${startersHtml()}`;
           return;
         }
         inFlight = true;
+        retry = false;
         inFlightLesser = narrows !== void 0 && wholeReaders.size === 0;
         const started = epoch;
         const held = entry2.held && hasValue && !heldUnfit ? entry2.held.of(current) : void 0;
@@ -259265,23 +259269,25 @@ ${startersHtml()}`;
         this.api.read(readName, readArgs(), grant, ...held === void 0 ? [] : [held]).then((value) => {
           if (disposed) return;
           if (started !== epoch) {
-            if (wantsWhole()) dirty = true;
+            if (failed || wantsWhole()) dirty = true;
             return;
           }
           let next2 = value;
           if (held !== void 0 && entry2.held) {
             next2 = entry2.held.after(current, value);
-            if (next2 === current) return;
+            if (next2 === current && !failed) return;
             if (next2 === null) {
               heldUnfit = true;
               dirty = true;
               return;
             }
           }
-          if (hasValue && sameValue?.(current, next2)) return;
+          if (hasValue && !failed && sameValue?.(current, next2)) return;
           deliver(next2);
         }).catch((caught) => {
           if (!disposed) {
+            failed = true;
+            if (retry) dirty = true;
             const error2 = {
               code: "read_failed",
               message: caught instanceof Error ? caught.message : String(caught)
@@ -259351,6 +259357,14 @@ ${startersHtml()}`;
         detach.push(() => clearInterval(poll));
       }
       if (this.api.onResync) detach.push(this.api.onResync(schedule));
+      if (this.api.onRetryFailed) {
+        detach.push(
+          this.api.onRetryFailed(() => {
+            if (inFlight) retry = true;
+            else if (failed) schedule();
+          })
+        );
+      }
       const stop = () => {
         if (disposed) return;
         disposed = true;

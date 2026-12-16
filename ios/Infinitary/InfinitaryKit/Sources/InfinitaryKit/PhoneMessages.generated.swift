@@ -1014,13 +1014,13 @@ public enum PhoneMessages {
     public static func `cardRecordNoPlanWhy`() -> String { PhoneWords.format("cardRecordNoPlanWhy", []) }
     public static func `cardRecordNoReason`() -> String { PhoneWords.format("cardRecordNoReason", []) }
     public static func `cardRecordNoVerdict`() -> String { PhoneWords.format("cardRecordNoVerdict", []) }
+    public static func `cardRecordNotLoaded`() -> String { PhoneWords.format("cardRecordNotLoaded", []) }
     public static func `cardRecordPartOf`() -> String { PhoneWords.format("cardRecordPartOf", []) }
     public static func `cardRecordParts`() -> String { PhoneWords.format("cardRecordParts", []) }
     public static func `cardRecordProjectRepository`(`project`: String, `repository`: String) -> String { PhoneWords.format("cardRecordProjectRepository", [`project`, `repository`]) }
     public static func `cardRecordRunsOn`() -> String { PhoneWords.format("cardRecordRunsOn", []) }
     public static func `cardRecordSpend`() -> String { PhoneWords.format("cardRecordSpend", []) }
     public static func `cardRecordStillStarting`() -> String { PhoneWords.format("cardRecordStillStarting", []) }
-    public static func `cardRecordUnreadable`() -> String { PhoneWords.format("cardRecordUnreadable", []) }
     public static func `cardRecordVerdict`(`verdict`: String) -> String { PhoneWords.format("cardRecordVerdict", [`verdict`]) }
     public static func `cardRecordWaitsOn`() -> String { PhoneWords.format("cardRecordWaitsOn", []) }
     public static func `cardRecordWhy`() -> String { PhoneWords.format("cardRecordWhy", []) }
@@ -8732,13 +8732,13 @@ extension PhoneWords {
         "cardRecordNoPlanWhy": [],
         "cardRecordNoReason": [],
         "cardRecordNoVerdict": [],
+        "cardRecordNotLoaded": [],
         "cardRecordPartOf": [],
         "cardRecordParts": [],
         "cardRecordProjectRepository": ["project", "repository"],
         "cardRecordRunsOn": [],
         "cardRecordSpend": [],
         "cardRecordStillStarting": [],
-        "cardRecordUnreadable": [],
         "cardRecordVerdict": ["verdict"],
         "cardRecordWaitsOn": [],
         "cardRecordWhy": [],

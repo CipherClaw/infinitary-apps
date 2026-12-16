@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "Warum dein erster Offizier ohne Plan gebaut hat";
 "cardRecordNoReason" = "Es wurde kein Grund festgehalten.";
 "cardRecordNoVerdict" = "Dein erster Offizier hat sich noch nicht geäußert.";
+"cardRecordNotLoaded" = "Nicht geladen";
 "cardRecordPartOf" = "Teil von";
 "cardRecordParts" = "Teile";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Läuft auf";
 "cardRecordSpend" = "Kosten";
 "cardRecordStillStarting" = "Startet noch. Du kannst weiterarbeiten.";
-"cardRecordUnreadable" = "dieses Protokoll konnte nicht gelesen werden";
 "cardRecordVerdict" = "Erster Offizier: %1$@";
 "cardRecordWaitsOn" = "Wartet auf";
 "cardRecordWhy" = "Warum";

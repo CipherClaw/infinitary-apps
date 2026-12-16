@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "Lý do thuyền phó của bạn xây dựng mà không có kế hoạch";
 "cardRecordNoReason" = "Không có lý do nào được ghi lại.";
 "cardRecordNoVerdict" = "Thuyền phó của bạn chưa nhận xét.";
+"cardRecordNotLoaded" = "Chưa tải được";
 "cardRecordPartOf" = "Thuộc về";
 "cardRecordParts" = "Các phần";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Chạy trên";
 "cardRecordSpend" = "Chi phí";
 "cardRecordStillStarting" = "Vẫn đang khởi chạy. Bạn có thể tiếp tục làm việc.";
-"cardRecordUnreadable" = "không thể đọc hồ sơ này";
 "cardRecordVerdict" = "Thuyền phó: %1$@";
 "cardRecordWaitsOn" = "Đang chờ";
 "cardRecordWhy" = "Lý do";

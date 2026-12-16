@@ -953,13 +953,13 @@
 "cardRecordNoPlanWhy" = "Почему ваш старпом начал работу без плана";
 "cardRecordNoReason" = "Причина не записана.";
 "cardRecordNoVerdict" = "Ваш старпом пока ничего не сказал.";
+"cardRecordNotLoaded" = "Не загружен";
 "cardRecordPartOf" = "Часть задачи";
 "cardRecordParts" = "Части";
 "cardRecordProjectRepository" = "%1$@ · %2$@";
 "cardRecordRunsOn" = "Работает на";
 "cardRecordSpend" = "Расходы";
 "cardRecordStillStarting" = "Всё ещё запускается. Можно продолжать работу.";
-"cardRecordUnreadable" = "этот журнал не удалось прочитать";
 "cardRecordVerdict" = "Старпом: %1$@";
 "cardRecordWaitsOn" = "Ждёт";
 "cardRecordWhy" = "Зачем";

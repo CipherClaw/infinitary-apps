@@ -1292,13 +1292,13 @@
     <string name="cardRecordNoPlanWhy">Почему ваш старпом начал работу без плана</string>
     <string name="cardRecordNoReason">Причина не записана.</string>
     <string name="cardRecordNoVerdict">Ваш старпом пока ничего не сказал.</string>
+    <string name="cardRecordNotLoaded">Не загружен</string>
     <string name="cardRecordPartOf">Часть задачи</string>
     <string name="cardRecordParts">Части</string>
     <string name="cardRecordProjectRepository">%1$s · %2$s</string>
     <string name="cardRecordRunsOn">Работает на</string>
     <string name="cardRecordSpend">Расходы</string>
     <string name="cardRecordStillStarting">Всё ещё запускается. Можно продолжать работу.</string>
-    <string name="cardRecordUnreadable">этот журнал не удалось прочитать</string>
     <string name="cardRecordVerdict">Старпом: %1$s</string>
     <string name="cardRecordWaitsOn">Ждёт</string>
     <string name="cardRecordWhy">Зачем</string>
