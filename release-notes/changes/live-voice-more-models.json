@@ -1,9 +1,21 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "live-voice-more-models",
-      "reason": "Calls with the first mate are in alpha and development builds only for now, so a stable release has nothing to announce; the change that makes them public adds the note."
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Alpha only: more live voice models for your first mate",
+      "body": "In alpha builds, Live voice in Settings → Intelligence → Models now also lists GPT-Live 1.1 and GPT-Realtime-2.1 with your OpenAI key, Nova 2.5 Sonic and Nova 2 Sonic with your Amazon Bedrock account, and Grok Voice with your OpenRouter account. Each shows only while the account that reaches it is on, and its approval screen says who gets the call and who bills it. Stable releases do not have it yet.",
+      "picture": {
+        "dark": "live-voice-more-models-dark.webp",
+        "light": "live-voice-more-models-light.webp",
+        "alt": "Settings, Intelligence: the Live voice group open on its list, with voices from Grok, OpenAI, Amazon Bedrock and OpenRouter, each named with its provider"
+      },
+      "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
+      "provenance": {
+        "origin": "change"
+      }
     }
-  ]
+  ],
+  "exclusions": []
 }
