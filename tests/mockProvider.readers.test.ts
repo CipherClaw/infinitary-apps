@@ -236,8 +236,9 @@ describe("calledTool reads a first mate's command as a call of the tool it runs"
 });
 
 // Intent: the knowledge gate's "stable and alpha share Knowledge reads, tools, citations and
-// purge" (docs/knowledge.md, "Who has it"): the journey reads which tools each build's first mate
-// holds, and an alpha's holds them as commands its instructions list.
+// purge" (docs/knowledge.md, "Who has it"): the journey reads which tools an alpha's first mate
+// holds, and it holds them as commands its instructions list. The reader reads that list only
+// where the request offers the command tool, so it never reports a tool a typed request lacks.
 describe("firstmateToolNames reads the tools a first mate holds, typed or as commands", () => {
   it("reads the typed tools a request offers", () => {
     const body = JSON.stringify({
