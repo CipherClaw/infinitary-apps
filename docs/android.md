@@ -593,6 +593,7 @@ So a pass proves that:
 
 - the emulator is the memory and width class its shape names;
 - the scene runs for a minute on a screen of that size, steps down and settles at Lean or better with no crash;
+- the scene moves once animations are back on, in a process that read the animator scale while they were off, as the journey's own process does before it turns them on;
 - the work of a frame stays within the shape's `workP95BudgetUs`, 1.5 seconds, about twice the slowest window measured after the first ten seconds of warm-up and step down (0.8 seconds at the worst), so a change that makes a frame much dearer fails.
 
 A pass does not prove that a phone holds Full, Light or Lean, that a real GPU or its driver draws the scene correctly, how hot a phone gets, or a 90 or 120 Hz display.
