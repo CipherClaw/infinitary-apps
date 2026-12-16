@@ -64,10 +64,39 @@ export class CardRequiredActions {
    */
   holdRequiredAction(taskId: string): void {
     const action = this.host.tasks.get(taskId)?.delivery?.captainAction;
-    if (!action || !this.cards.has(action.cardId)) return;
+    if (!action) return;
+    const shown = this.cards.has(action.cardId);
+    // A wait recorded after Not now ends the deferral, as a tag or event wait
+    // already does as it is set, so a link brings the card back too
+    // (docs/required-actions.md, "A step's way back"). A Run in Terminal still
+    // out keeps its deferral: only its result ends it (`dropTerminalRun`).
+    if (!shown && (action.state !== "deferred" || action.opened)) return;
     if (this.host.tasks.delivery.captainActionReady(taskId)) return;
     this.host.tasks.delivery.deferCaptainAction(taskId, { state: "blocked" });
-    this.seams.takeDown(action.cardId, "waiting-on-work-it-needs");
+    if (shown) this.seams.takeDown(action.cardId, "waiting-on-work-it-needs");
+  }
+
+  /**
+   * The first mate takes a step's card down only onto a wait that brings it
+   * back (docs/required-actions.md, "A step's way back"): with none holding,
+   * nothing would ever show it again, so the close is refused naming what
+   * passes. With one, the step waits as blocked, so the sweep shows the same
+   * card once the wait clears. The captain's Not now and Decline never come here.
+   */
+  firstmateCloseRefusal(card: { id: string; taskId?: string }): string | undefined {
+    const row = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
+    const action = row?.delivery?.captainAction;
+    if (!row || row.status !== "open" || action?.cardId !== card.id) return undefined;
+    if (!this.host.tasks.delivery.captainActionReady(row.id)) return undefined;
+    // i18n-exempt: a refusal served only to the first mate's model
+    return `Card "${card.id}" is a step the captain has not done, and no wait is set to bring it back once it goes down, so it stays up. If it must wait, record the wait first, as the step-reply guidance says: for a release, link_tasks blocks from the task whose change it needs, then update_task side_effect true with moment tag and a moment_tag from the person's words or the project's own tag names; or link_tasks blocks from the task that does or watches the work; or update_task hold with on_event. Its card then comes down by itself and comes back when the wait clears. If the step is no longer needed, use update_task drop with a reason, naming replaced_by when another task does it.`;
+  }
+
+  /** A step the first mate took down onto its wait waits as blocked, so the sweep brings it back. */
+  closedByFirstmate(card: { id: string; taskId?: string }): void {
+    const row = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
+    if (row?.delivery?.captainAction?.cardId !== card.id || row.status !== "open") return;
+    this.host.tasks.delivery.deferCaptainAction(row.id, { state: "blocked" });
   }
 
   /** Presentation state and the card commit together, so a crash cannot lose its first offer. */

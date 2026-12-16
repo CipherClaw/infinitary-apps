@@ -7310,6 +7310,8 @@ taskNextMoveCrewStopped	ago,until,why
 taskNextMoveReviewStopped	ago,review,until,why	
 taskNoteReworkHeld	title	
 taskNoteSameFiles	head,reviewed	
+taskNoteStepPutOff	back	
+taskNoteStepPutOffNothing		
 taskOverrideDirectionGone	direction,holds	
 taskOverrideDirectionRevised	direction,holds	
 taskOverrideDirectionTask	direction,holds,words	
@@ -7347,6 +7349,11 @@ taskStatusComputerOutOfReach	computer
 taskStatusComputerRestarting	computer	
 taskStatusComputerUpdating	computer	
 taskStatusFirstmateOnStart		
+taskStatusStepBackOnAnyTag		
+taskStatusStepBackOnEvent	event	
+taskStatusStepBackOnTag	tag	
+taskStatusStepBackOnWork	tasks	
+taskStatusStepPutOff		
 taskStatusStoppedByCrewmate	why	
 taskStatusStoppedByReview	review,why	
 taskStatusSwitchingModel		

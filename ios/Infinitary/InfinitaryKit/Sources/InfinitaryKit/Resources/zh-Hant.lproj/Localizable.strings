@@ -7060,6 +7060,8 @@
 "taskNextMoveReviewStopped" = "它的審查 %2$@ 在 %1$@ 前停止了它並移到待辦清單：%4$@。它在等待：%3$@。在它開始之前，不會有任何內容回到審查。";
 "taskNoteReworkHeld" = "在新版本的檢查結束前，暫不把合併卡片「%1$@」交給你。";
 "taskNoteSameFiles" = "%1$@ 與 %2$@ 檔案相同，因此那裡的審查和證明也涵蓋它。";
+"taskNoteStepPutOff" = "你用「暫時不要」延後了此步驟。%1$@。";
+"taskNoteStepPutOffNothing" = "你用「暫時不要」延後了此步驟。沒有設定任何內容讓卡片回來；在此任務上按「顯示卡片」可再次顯示。";
 "taskOverrideDirectionGone" = "你的指引 d:%1$@ 已不再有效，它在這項任務上不再越過%2$@的暫緩。";
 "taskOverrideDirectionRevised" = "你的指引 d:%1$@ 有了新的修訂，它在這項任務上不再越過%2$@的暫緩。";
 "taskOverrideDirectionTask" = "你的指引 d:%1$@ 讓這項任務在餘下的時間裡越過%2$@的暫緩，直到它被修訂或停用：「%3$@」";
@@ -7097,6 +7099,11 @@
 "taskStatusComputerRestarting" = "正在重新啟動：%1$@";
 "taskStatusComputerUpdating" = "正在更新：%1$@";
 "taskStatusFirstmateOnStart" = "按下開始後由你的大副處理";
+"taskStatusStepBackOnAnyTag" = "有標籤包含它的工作後會顯示它的卡片";
+"taskStatusStepBackOnEvent" = "%1$@ 之後會顯示它的卡片";
+"taskStatusStepBackOnTag" = "符合 %1$@ 的標籤包含它的工作後會顯示它的卡片";
+"taskStatusStepBackOnWork" = "這項工作完成後會顯示它的卡片：%1$@";
+"taskStatusStepPutOff" = "已延後 · 沒有設定任何內容讓卡片回來";
 "taskStatusStoppedByCrewmate" = "由它的船員停止 · %1$@";
 "taskStatusStoppedByReview" = "由它的審查 %1$@ 停止 · %2$@";
 "taskStatusSwitchingModel" = "正在切換模型";

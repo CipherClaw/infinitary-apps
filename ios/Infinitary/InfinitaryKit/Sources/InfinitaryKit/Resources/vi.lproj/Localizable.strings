@@ -7060,6 +7060,8 @@
 "taskNextMoveReviewStopped" = "Lượt rà soát %2$@ đã dừng nó %1$@ trước và chuyển về Kho chờ: %4$@. Đang chờ: %3$@, và không có gì quay lại rà soát cho đến khi nó bắt đầu.";
 "taskNoteReworkHeld" = "Đã giữ thẻ gộp “%1$@” chưa gửi cho bạn cho đến khi các kiểm tra của phiên bản mới kết thúc.";
 "taskNoteSameFiles" = "%1$@ có cùng các tệp với %2$@, nên lượt rà soát và bằng chứng ở đó vẫn áp dụng cho nó.";
+"taskNoteStepPutOff" = "Bạn đã hoãn bước này bằng “Để sau”. %1$@.";
+"taskNoteStepPutOffNothing" = "Bạn đã hoãn bước này bằng “Để sau”. Chưa đặt gì để đưa thẻ trở lại; “Hiện thẻ” trong nhiệm vụ này sẽ hiện lại thẻ.";
 "taskOverrideDirectionGone" = "Chỉ dẫn d:%1$@ của bạn không còn hiệu lực, nên nó ngừng vượt qua %2$@ trên tác vụ này.";
 "taskOverrideDirectionRevised" = "Chỉ dẫn d:%1$@ của bạn có phiên bản mới, nên nó ngừng vượt qua %2$@ trên tác vụ này.";
 "taskOverrideDirectionTask" = "Chỉ dẫn d:%1$@ của bạn vượt qua %2$@ trong phần còn lại của tác vụ này, cho đến khi được sửa đổi hoặc ngừng dùng: “%3$@”";
@@ -7097,6 +7099,11 @@
 "taskStatusComputerRestarting" = "Đang khởi động lại: %1$@";
 "taskStatusComputerUpdating" = "Đang cập nhật: %1$@";
 "taskStatusFirstmateOnStart" = "Thuyền phó của bạn sẽ thực hiện khi bạn nhấn Bắt đầu";
+"taskStatusStepBackOnAnyTag" = "Thẻ hiện ra khi một tag chứa công việc của nó";
+"taskStatusStepBackOnEvent" = "Thẻ hiện ra sau %1$@";
+"taskStatusStepBackOnTag" = "Thẻ hiện ra khi một tag khớp %1$@ chứa công việc của nó";
+"taskStatusStepBackOnWork" = "Thẻ hiện ra khi công việc này xong: %1$@";
+"taskStatusStepPutOff" = "Đã hoãn · chưa đặt gì để đưa thẻ trở lại";
 "taskStatusStoppedByCrewmate" = "Thủy thủ của tác vụ đã dừng · %1$@";
 "taskStatusStoppedByReview" = "Lượt rà soát %1$@ đã dừng · %2$@";
 "taskStatusSwitchingModel" = "Đang chuyển mô hình";

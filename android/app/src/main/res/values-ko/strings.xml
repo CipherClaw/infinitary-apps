@@ -7816,6 +7816,8 @@
     <string name="taskNextMoveReviewStopped">검토 %2$s이(가) %1$s 전에 중지하고 백로그로 옮겼어요: %4$s. 기다리는 것: %3$s. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.</string>
     <string name="taskNoteReworkHeld">새 버전의 검사가 끝날 때까지 병합 카드 “%1$s”을(를) 보내지 않고 두었어요.</string>
     <string name="taskNoteSameFiles">%1$s은(는) %2$s와(과) 파일이 같아서, 그곳의 검토와 증명이 이 버전에도 적용돼요.</string>
+    <string name="taskNoteStepPutOff">‘나중에’로 이 단계를 미뤘어요. %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">‘나중에’로 이 단계를 미뤘어요. 카드를 다시 띄울 설정이 없어요. 이 작업의 ‘카드 보기’로 다시 띄울 수 있어요.</string>
     <string name="taskOverrideDirectionGone">지침 d:%1$s의 효력이 끝나, 이 작업에서 다음 보류가 다시 적용돼요: %2$s.</string>
     <string name="taskOverrideDirectionRevised">지침 d:%1$s에 새 수정본이 생겨, 이 작업에서 다음 보류가 다시 적용돼요: %2$s.</string>
     <string name="taskOverrideDirectionTask">지침 d:%1$s 덕분에 이 작업은 남은 기간 동안 다음 보류를 넘어가요: %2$s. 지침이 수정되거나 폐기될 때까지 유효해요: “%3$s”</string>
@@ -7853,6 +7855,11 @@
     <string name="taskStatusComputerRestarting">다시 시작하는 중: %1$s</string>
     <string name="taskStatusComputerUpdating">업데이트 중: %1$s</string>
     <string name="taskStatusFirstmateOnStart">시작을 누르면 일등항해사가 맡아요</string>
+    <string name="taskStatusStepBackOnAnyTag">태그에 작업이 포함되면 카드가 표시돼요</string>
+    <string name="taskStatusStepBackOnEvent">%1$s 후에 카드가 표시돼요</string>
+    <string name="taskStatusStepBackOnTag">%1$s에 맞는 태그에 작업이 포함되면 카드가 표시돼요</string>
+    <string name="taskStatusStepBackOnWork">이 작업이 끝나면 카드가 표시돼요: %1$s</string>
+    <string name="taskStatusStepPutOff">미룸 · 카드를 다시 띄울 설정이 없어요</string>
     <string name="taskStatusStoppedByCrewmate">담당 선원이 중지함 · %1$s</string>
     <string name="taskStatusStoppedByReview">검토 %1$s이(가) 중지함 · %2$s</string>
     <string name="taskStatusSwitchingModel">모델 전환 중</string>

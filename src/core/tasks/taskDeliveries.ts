@@ -13,6 +13,7 @@ import {
   type CaptainAllowance,
 } from "@shared/captainAllowances";
 import type { ChangePresentationRecord, PresentationReceipt } from "@shared/changePresentation";
+import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said } from "@shared/i18n/said";
 import {
   checkYesCovers,
@@ -31,6 +32,7 @@ import {
   type RequiredActionOffer,
   type RequiredActionText,
   requiredActionSchema,
+  stepWayBackWords,
 } from "@shared/requiredActions";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
@@ -71,7 +73,7 @@ import { AfterMergeSteps } from "./afterMergeSteps";
 import { decideValidation, recordValidation } from "./liveValidation";
 import { captainMergeCard, clickedShownRevision } from "./mergeClick";
 import { moveOwnBranch, type OwnBranchMove } from "./ownBranchMove";
-import { keptStepTag, stepWaits } from "./stepWaits";
+import { keptStepTag, stepWaits, stepWayBack } from "./stepWaits";
 import { deliveryRetiredAtOrigin } from "./taskDeliveryRetire";
 import { TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
@@ -1360,6 +1362,17 @@ export class TaskDeliveries {
     this.writer.writeDeliveryRecords(id, {
       captainAction: { ...action, state: "deferred", ...to },
     });
+    // The captain's Not now: the timeline says what brings the card back, or
+    // that nothing is set to (docs/required-actions.md, "A step's way back").
+    // Every path a Not now takes reaches here, so only the first one notes it.
+    if (!to && action.state !== "deferred") {
+      const back = stepWayBackWords(stepWayBack(this.tasks.graph, this.tasks.get(id)));
+      this.tasks.note(id, back ? m.taskNoteStepPutOff({ back }) : m.taskNoteStepPutOffNothing(), {
+        news: false,
+        feed: false,
+        actor: "host",
+      });
+    }
   }
 
   /**

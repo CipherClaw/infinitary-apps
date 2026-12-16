@@ -817,6 +817,372 @@
       }
     },
     {
+      "name": "a step waiting for a stable tag",
+      "row": {
+        "id": "t-1887",
+        "key": "INF-1887",
+        "projectId": "p-inf",
+        "parentId": null,
+        "kind": "work",
+        "title": "Show the crewmate's checks on the phone",
+        "goal": "Show the crewmate's checks on the phone",
+        "priority": 0,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": "openai-codex/gpt-6.1-terra",
+        "tier": "high",
+        "repo": {
+          "name": "infinitary",
+          "branch": "fm/task-1887"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793287800000,
+        "updatedAt": 1793293080000,
+        "startedAt": 1793288400000,
+        "closedAt": null,
+        "requiredAction": {
+          "cardId": "card-3",
+          "state": "blocked",
+          "result": "Waiting on you",
+          "wayBack": {
+            "kind": "tag",
+            "tag": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        }
+      },
+      "facts": {
+        "key": "INF-1887",
+        "status": {
+          "mark": "waiting",
+          "word": "Waiting on you",
+          "reason": "Its card comes up once a tag matching ^v[0-9]+\\.[0-9]+\\.[0-9]+$ holds its work"
+        },
+        "title": "Show the crewmate's checks on the phone",
+        "model": "GPT-6.1 Terra",
+        "tier": "high",
+        "reasoning": null,
+        "reason": null,
+        "delivery": null,
+        "browser": null,
+        "priority": "Urgent",
+        "label": "Waiting on you · Its card comes up once a tag matching ^v[0-9]+\\.[0-9]+\\.[0-9]+$ holds its work"
+      }
+    },
+    {
+      "name": "a step waiting for any tag",
+      "row": {
+        "id": "t-1887",
+        "key": "INF-1887",
+        "projectId": "p-inf",
+        "parentId": null,
+        "kind": "work",
+        "title": "Show the crewmate's checks on the phone",
+        "goal": "Show the crewmate's checks on the phone",
+        "priority": 0,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": "openai-codex/gpt-6.1-terra",
+        "tier": "high",
+        "repo": {
+          "name": "infinitary",
+          "branch": "fm/task-1887"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793287800000,
+        "updatedAt": 1793293080000,
+        "startedAt": 1793288400000,
+        "closedAt": null,
+        "requiredAction": {
+          "cardId": "card-3",
+          "state": "blocked",
+          "result": "Waiting on you",
+          "wayBack": {
+            "kind": "tag"
+          }
+        }
+      },
+      "facts": {
+        "key": "INF-1887",
+        "status": {
+          "mark": "waiting",
+          "word": "Waiting on you",
+          "reason": "Its card comes up once a tag holds its work"
+        },
+        "title": "Show the crewmate's checks on the phone",
+        "model": "GPT-6.1 Terra",
+        "tier": "high",
+        "reasoning": null,
+        "reason": null,
+        "delivery": null,
+        "browser": null,
+        "priority": "Urgent",
+        "label": "Waiting on you · Its card comes up once a tag holds its work"
+      }
+    },
+    {
+      "name": "a step waiting for work",
+      "row": {
+        "id": "t-1887",
+        "key": "INF-1887",
+        "projectId": "p-inf",
+        "parentId": null,
+        "kind": "work",
+        "title": "Show the crewmate's checks on the phone",
+        "goal": "Show the crewmate's checks on the phone",
+        "priority": 0,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": "openai-codex/gpt-6.1-terra",
+        "tier": "high",
+        "repo": {
+          "name": "infinitary",
+          "branch": "fm/task-1887"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793287800000,
+        "updatedAt": 1793293080000,
+        "startedAt": 1793288400000,
+        "closedAt": null,
+        "requiredAction": {
+          "cardId": "card-3",
+          "state": "blocked",
+          "result": "Waiting on you",
+          "wayBack": {
+            "kind": "work",
+            "work": [
+              "INF-1880",
+              "INF-1881"
+            ]
+          }
+        }
+      },
+      "facts": {
+        "key": "INF-1887",
+        "status": {
+          "mark": "waiting",
+          "word": "Waiting on you",
+          "reason": "Its card comes up once this work is done: INF-1880, INF-1881"
+        },
+        "title": "Show the crewmate's checks on the phone",
+        "model": "GPT-6.1 Terra",
+        "tier": "high",
+        "reasoning": null,
+        "reason": null,
+        "delivery": null,
+        "browser": null,
+        "priority": "Urgent",
+        "label": "Waiting on you · Its card comes up once this work is done: INF-1880, INF-1881"
+      }
+    },
+    {
+      "name": "a step waiting for an event",
+      "row": {
+        "id": "t-1887",
+        "key": "INF-1887",
+        "projectId": "p-inf",
+        "parentId": null,
+        "kind": "work",
+        "title": "Show the crewmate's checks on the phone",
+        "goal": "Show the crewmate's checks on the phone",
+        "priority": 0,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": "openai-codex/gpt-6.1-terra",
+        "tier": "high",
+        "repo": {
+          "name": "infinitary",
+          "branch": "fm/task-1887"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793287800000,
+        "updatedAt": 1793293080000,
+        "startedAt": 1793288400000,
+        "closedAt": null,
+        "requiredAction": {
+          "cardId": "card-3",
+          "state": "blocked",
+          "result": "Waiting on you",
+          "wayBack": {
+            "kind": "event",
+            "event": "a workflow run succeeds"
+          }
+        }
+      },
+      "facts": {
+        "key": "INF-1887",
+        "status": {
+          "mark": "waiting",
+          "word": "Waiting on you",
+          "reason": "Its card comes up after a workflow run succeeds"
+        },
+        "title": "Show the crewmate's checks on the phone",
+        "model": "GPT-6.1 Terra",
+        "tier": "high",
+        "reasoning": null,
+        "reason": null,
+        "delivery": null,
+        "browser": null,
+        "priority": "Urgent",
+        "label": "Waiting on you · Its card comes up after a workflow run succeeds"
+      }
+    },
+    {
+      "name": "a step put off with nothing set",
+      "row": {
+        "id": "t-1887",
+        "key": "INF-1887",
+        "projectId": "p-inf",
+        "parentId": null,
+        "kind": "work",
+        "title": "Show the crewmate's checks on the phone",
+        "goal": "Show the crewmate's checks on the phone",
+        "priority": 0,
+        "status": "active",
+        "activity": "running",
+        "workPosture": {
+          "state": "active",
+          "reason": "turn"
+        },
+        "closedReason": null,
+        "startPolicy": "when-ready",
+        "flags": {
+          "blocked": false,
+          "held": false,
+          "needsYou": false,
+          "ready": false
+        },
+        "blockedBy": [],
+        "blocks": [],
+        "children": {
+          "total": 0,
+          "closed": 0
+        },
+        "assignee": "crewmate",
+        "model": "openai-codex/gpt-6.1-terra",
+        "tier": "high",
+        "repo": {
+          "name": "infinitary",
+          "branch": "fm/task-1887"
+        },
+        "delivery": null,
+        "outcomeSummary": null,
+        "waitingCardId": null,
+        "createdAt": 1793287800000,
+        "updatedAt": 1793293080000,
+        "startedAt": 1793288400000,
+        "closedAt": null,
+        "requiredAction": {
+          "cardId": "card-3",
+          "state": "deferred",
+          "result": "Waiting on you",
+          "wayBack": {
+            "kind": "none"
+          }
+        }
+      },
+      "facts": {
+        "key": "INF-1887",
+        "status": {
+          "mark": "waiting",
+          "word": "Waiting on you",
+          "reason": "Put off · nothing is set to bring its card back"
+        },
+        "title": "Show the crewmate's checks on the phone",
+        "model": "GPT-6.1 Terra",
+        "tier": "high",
+        "reasoning": null,
+        "reason": null,
+        "delivery": null,
+        "browser": null,
+        "priority": "Urgent",
+        "label": "Waiting on you · Put off · nothing is set to bring its card back"
+      }
+    },
+    {
       "name": "starting",
       "row": {
         "id": "t-1887",

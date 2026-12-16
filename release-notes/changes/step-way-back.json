@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "step-way-back",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A step you put off says what brings it back",
+      "body": "A step you put off with Not now, or one your first mate takes down until something happens, now says on its row what brings its card back, such as a release tag, other work or an outside event, or that nothing is set to. Your first mate can no longer take a step's card down without recording such a wait, so the same card comes back when the wait clears.",
+      "picture": {
+        "dark": "step-way-back-dark.webp",
+        "light": "step-way-back-light.webp",
+        "alt": "The Waiting on you group in Tasks with two steps: one whose card comes up once a matching tag holds its work, and one put off with nothing set to bring its card back"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

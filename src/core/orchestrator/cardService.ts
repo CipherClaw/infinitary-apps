@@ -942,6 +942,9 @@ export class CardService {
     if (actor.kind === "crewmate" && card.taskId !== actor.taskId) {
       throw new Error(`Crewmate cannot close card "${id}" (not emitted by this task).`);
     }
+    const stepRefusal =
+      actor.kind === "firstmate" ? this.requiredActions.firstmateCloseRefusal(card) : undefined;
+    if (stepRefusal) throw new Error(stepRefusal);
     const why = reason?.trim() || "closed";
     const shown = this.snapshot().find((entry) => entry.id === id);
     let observation: string | undefined;
@@ -953,6 +956,7 @@ export class CardService {
         reason: "author-withdrawal",
         ...(reason?.trim() ? { note: why } : {}),
       });
+      if (actor.kind === "firstmate") this.requiredActions.closedByFirstmate(card);
       // What the withdrawal decides beside the card, such as refusing the
       // asks it drew, commits with it.
       within?.();

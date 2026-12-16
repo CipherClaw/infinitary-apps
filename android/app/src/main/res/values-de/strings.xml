@@ -8067,6 +8067,8 @@
     <string name="taskNextMoveReviewStopped">Ihr Review %2$s hat sie vor %1$s gestoppt und ins Backlog verschoben: %4$s. Sie wartet auf: %3$s, und nichts geht zurück ins Review, bis sie startet.</string>
     <string name="taskNoteReworkHeld">Die Karte zum Zusammenführen „%1$s“ zurückgehalten, bis die Überprüfungen ihrer neuen Version fertig sind.</string>
     <string name="taskNoteSameFiles">%1$s hat dieselben Dateien wie %2$s, daher gelten das Review und der Nachweis dort auch hierfür.</string>
+    <string name="taskNoteStepPutOff">Du hast diesen Schritt mit „Nicht jetzt“ verschoben. %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">Du hast diesen Schritt mit „Nicht jetzt“ verschoben. Nichts ist eingestellt, um seine Karte zurückzubringen; „Karte anzeigen“ in dieser Aufgabe zeigt sie wieder an.</string>
     <string name="taskOverrideDirectionGone">Deine Vorgabe d:%1$s gilt nicht mehr, daher halten diese Punkte die Aufgabe wieder zurück: %2$s.</string>
     <string name="taskOverrideDirectionRevised">Deine Vorgabe d:%1$s hat eine neue Revision, daher halten diese Punkte die Aufgabe wieder zurück: %2$s.</string>
     <string name="taskOverrideDirectionTask">Wegen deiner Vorgabe d:%1$s halten diese Punkte die Aufgabe für den Rest ihrer Laufzeit nicht mehr zurück: %2$s. Das gilt, bis die Vorgabe eine neue Revision bekommt oder zurückgezogen wird: „%3$s“</string>
@@ -8104,6 +8106,11 @@
     <string name="taskStatusComputerRestarting">Wird neu gestartet: %1$s</string>
     <string name="taskStatusComputerUpdating">Wird aktualisiert: %1$s</string>
     <string name="taskStatusFirstmateOnStart">Dein erster Offizier erledigt sie, wenn du auf Starten drückst</string>
+    <string name="taskStatusStepBackOnAnyTag">Ihre Karte erscheint, sobald ein Tag ihre Arbeit enthält</string>
+    <string name="taskStatusStepBackOnEvent">Ihre Karte erscheint nach %1$s</string>
+    <string name="taskStatusStepBackOnTag">Ihre Karte erscheint, sobald ein Tag passend zu %1$s ihre Arbeit enthält</string>
+    <string name="taskStatusStepBackOnWork">Ihre Karte erscheint, sobald diese Arbeit erledigt ist: %1$s</string>
+    <string name="taskStatusStepPutOff">Verschoben · nichts ist eingestellt, um ihre Karte zurückzubringen</string>
     <string name="taskStatusStoppedByCrewmate">Von ihrem Crewmitglied gestoppt · %1$s</string>
     <string name="taskStatusStoppedByReview">Von ihrem Review %1$s gestoppt · %2$s</string>
     <string name="taskStatusSwitchingModel">Modell wird gewechselt</string>
