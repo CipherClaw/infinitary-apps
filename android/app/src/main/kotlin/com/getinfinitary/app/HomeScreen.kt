@@ -110,7 +110,6 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.scrollBy
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -1529,16 +1528,10 @@ private class CardSidesFocus {
 @Composable
 internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Boolean, onClose: () -> Unit) {
     PhoneSheet(frosted, onClose, onEnter = if (session.isSample) home::leaveSample else null) {
-        // The computer's page runs past a short phone's screen, so the sheet scrolls. A scroll by TalkBack or another
-        // accessibility service moves only the list, as in Settings: through the sheet's nested scrolling, what a scroll up
-        // past the top could not use would drag the sheet down and leave it there.
-        val scroll = rememberScrollState()
-        val scope = rememberCoroutineScope()
+        // The computer's page runs past a short phone's screen, so the sheet scrolls.
         Column(
-            Modifier.fillMaxWidth()
-                .semantics { scrollBy { _, y -> scope.launch { scroll.scrollBy(y) }; true } }
-                .verticalScroll(scroll).padding(horizontal = PhoneTheme.space4)
-                .padding(bottom = PhoneTheme.space5).testTag("computer-sheet"),
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = PhoneTheme.space4)
+                .padding(bottom = PhoneTheme.space5),
         ) {
             Text(PhoneMessages.`phoneComputerTitle`(), style = PhoneFonts.headline, color = LocalPalette.current.text)
             Spacer(Modifier.height(PhoneTheme.space3))
