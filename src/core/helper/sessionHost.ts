@@ -160,6 +160,8 @@ const SECRET_ASK_HOW = contractChange("secret-ask-how");
 const SECRET_ASK_STATUS = contractChange("secret-ask-status");
 /** A home that hands a bring's kept keys to its program here (`secret-bring-uses-elsewhere.md`). */
 const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere");
+/** A home that reads how many files a Secrets run left to be removed (`secret-run-files.md`). */
+const SECRET_RUN_FILES = contractChange("secret-run-files");
 
 type Held = OutboxTask & {
   session: ModelSession | null;
@@ -1423,6 +1425,8 @@ export class SessionHost {
       new SecretUsesThere({
         runsDir,
         environment: () => hostEnv(),
+        takesFilesRemoved: () =>
+          listsChange(this.options.homeChanges?.() ?? null, SECRET_RUN_FILES),
         kept: {
           read: () => this.options.tasks.secretReceipts(held.task),
           write: (receipts) => this.options.tasks.keepSecretReceipts(held.task, receipts),
