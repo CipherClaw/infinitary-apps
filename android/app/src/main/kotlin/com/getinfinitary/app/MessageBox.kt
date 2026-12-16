@@ -215,6 +215,14 @@ fun MessageBox(
         }
     }
     val input = remember { FocusRequester() }
+    val focusAsked by draft.focusAsked
+    LaunchedEffect(focusAsked) {
+        if (!focusAsked) return@LaunchedEffect
+        withFrameNanos { }
+        input.requestFocus()
+        // Answered once: the box leaves the composition on a tab switch, and a return to Home asks nothing again.
+        draft.focusAsked.value = false
+    }
     var edits by remember { mutableIntStateOf(0) }
     // Words put in from outside, such as a greeting starter, leave the box focused with its keyboard up, as on the iPhone.
     val puts = draft.puts.intValue
@@ -604,6 +612,9 @@ class MessageDraft(val text: TextFieldState, val replacing: MutableState<String?
         text.setTextAndPlaceCursorAtEnd(if (text.text.isEmpty()) words else "$words ${text.text}")
         puts.intValue++
     }
+
+    /** An ask for the box to take focus, such as the widget's message box's tap, held until the box answers it. */
+    val focusAsked = mutableStateOf(false)
 }
 
 @Composable

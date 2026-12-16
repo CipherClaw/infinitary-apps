@@ -65,6 +65,18 @@
             android:name=".CardAlertResync"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- The home screen widget (docs/android.md, "The home screen widget"). -->
+        <receiver
+            android:name=".InfinitaryWidgetReceiver"
+            android:exported="true"
+            android:label="Infinitary">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/glance_widget" />
+        </receiver>
     </application>
 
 </manifest>

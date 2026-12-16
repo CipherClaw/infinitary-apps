@@ -78,6 +78,25 @@ class PhonePushesTest {
         assertNull(reply.notice.subtitle)
     }
 
+    /** What the app writes to the widget's record of `studio` from the board the `glanced` pushes were read from, as of `at`. */
+    private fun written(at: Double): PhoneGlance {
+        val focus = iosFixture("PhoneProjectFocus.generated.json")
+        return PhoneGlance.of(PhoneGlance.Computer(studio.pin, studio.name), PhoneBoard.read(focus["board"]!!), PhoneCard.list(focus["cards"]!!), at, null)
+    }
+
+    // INF-7419 (docs/phone-push.md, "What the widget is told"): a card push and a withdrawal carry the widget's facts of
+    // their computer, which read as the app's own record of the same board, named for the computer whose key opened them;
+    // an older computer's push carries none.
+    @Test fun opensTheWidgetsFactsOfTheComputerThatSealedIt() {
+        val card = PhonePushSeal.arrival(sealed("glanced"), listOf(office, studio)) as PhonePushArrival.Card
+        assertEquals("card-5", card.notice.cardId)
+        assertEquals(written(1_793_984_400_000.0), card.notice.glance)
+        val withdrawal = PhonePushSeal.arrival(sealed("glancedWithdrawal"), listOf(office, studio)) as PhonePushArrival.Withdraw
+        assertEquals(written(1_793_984_460_000.0), withdrawal.glance)
+        assertNull((PhonePushSeal.arrival(sealed("card"), listOf(studio)) as PhonePushArrival.Card).notice.glance)
+        assertNull((PhonePushSeal.arrival(sealed("withdrawal"), listOf(studio)) as PhonePushArrival.Withdraw).glance)
+    }
+
     @Test fun aPushNoKeptKeyOpensStaysUnopened() {
         assertEquals(PhonePushArrival.Unopened, PhonePushSeal.arrival(sealed("otherKey"), listOf(studio, office)))
         assertEquals(PhonePushArrival.Unopened, PhonePushSeal.arrival(sealed("card"), emptyList()))

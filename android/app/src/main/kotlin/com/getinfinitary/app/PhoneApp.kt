@@ -4,6 +4,10 @@ import android.app.Application
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneWords
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /**
  * The process: the kit reads its words from the app's resources and its dates' patterns from Android's, and one
@@ -15,6 +19,9 @@ class PhoneApp : Application() {
     lateinit var appearance: PhoneAppearance
         private set
     lateinit var alerts: CardAlerts
+        private set
+    /** The home screen widget's record, which the app and sealed pushes write (docs/android.md, "The home screen widget"). */
+    lateinit var glance: PhoneGlanceWriter
         private set
     /** The system's question before each Secrets approval, asked in whichever window is on screen. */
     val approvalPrompt = ApprovalPrompt()
@@ -29,9 +36,16 @@ class PhoneApp : Application() {
         PhoneFormats.skeletons = { skeleton, locale -> android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton) }
         appearance = PhoneAppearance(PreferencesSaved(this))
         alerts = CardAlerts(this)
+        val scope = MainScope()
+        glance = PhoneGlanceWriter(PhoneGlanceStore(noBackupFilesDir)) { scope.launch { InfinitaryWidget.redraw(this@PhoneApp) } }
+        alerts.glanced = glance::pushed
+        val colors = combine(appearance.look, appearance.ownThemes) { look, _ -> PhoneGlanceWriter.colors(appearance, look) }
+            .stateIn(scope, SharingStarted.Eagerly, PhoneGlanceWriter.colors(appearance, appearance.look.value))
+        val version = packageManager.getPackageInfo(packageName, 0).versionName
+        scope.launch { InfinitaryWidget.publishPreview(this@PhoneApp, version) }
         home = PhoneHome(
-            this, MainScope(), packageManager.getPackageInfo(packageName, 0).versionName,
-            alerts = alerts, prompt = approvalPrompt, approvals = approvalKeys,
+            this, scope, version,
+            alerts = alerts, prompt = approvalPrompt, approvals = approvalKeys, glance = glance, glanceColors = colors,
         )
     }
 }

@@ -152,6 +152,17 @@ class PhoneSampleHome(now: Long = System.currentTimeMillis(), private val wall: 
         return true
     }
 
+    /**
+     * What the home screen widget would show of the sample, in the phone's language: the picker's preview draws it, so a
+     * person sees the widget's shape before joining a computer. The sample itself writes no record.
+     */
+    fun glance(): PhoneGlance = synchronized(lock) {
+        PhoneGlance.of(
+            PhoneGlance.Computer(mac.pin, mac.name), PhoneBoard.read(board()), cards.map { PhoneCard.read(JsonObject(it)) },
+            at = wall().toDouble(), colors = null,
+        )
+    }
+
     private fun board() = PhoneJson.obj(
         "seq" to JsonPrimitive(boardSeq), "tasks" to JsonArray(tasks.map(::JsonObject)), "links" to JsonArray(emptyList()),
         "projects" to JsonArray(listOf(PhoneJson.obj(

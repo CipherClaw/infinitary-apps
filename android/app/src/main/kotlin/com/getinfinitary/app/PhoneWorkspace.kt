@@ -280,6 +280,19 @@ fun PhoneWorkspace(
         tab = PhoneTab.Home
     }
     panels.onTask = { id -> tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = id; sceneRecord = null }
+    // A widget tap's place (`PhoneHome.open`): a working task's record in Tasks, Home ready to type, or Home.
+    val opening by home.opening.collectAsState()
+    LaunchedEffect(opening) {
+        val asked = opening ?: return@LaunchedEffect
+        home.took(asked)
+        sceneRecord = null
+        sheet = PhoneSheet.None
+        when (val place = asked.place) {
+            is PhoneHome.GlanceOpening.Place.Task -> { tab = PhoneTab.Tasks; rail = PhoneTab.Tasks; record = place.id }
+            PhoneHome.GlanceOpening.Place.Message -> { record = null; tab = PhoneTab.Home; draft.focusAsked.value = true }
+            PhoneHome.GlanceOpening.Place.Home -> { record = null; tab = PhoneTab.Home }
+        }
+    }
     // Android's Settings has its list, Appearance, Integrations and Devices among the desktop's sections; any other, or a
     // page whose row is hidden, opens nothing.
     panels.onSettings = { section ->

@@ -130,7 +130,7 @@ It sends `inf:devices:phone-tailscale`, a read, so a view-only phone sends it to
 
 The first screen says the app works with Infinitary on a computer, links the downloads page, and offers **Look around a sample**, which opens a made-up computer, as on the iPhone (`docs/ios.md`, "The sample").
 `PhoneSampleHome` in the kit answers the same connection a joined computer answers, in this process, through a `PhoneSocket` that stands in for the pinned WebSocket; the app's own views draw its cards, tasks and Activity.
-Its words are the catalog's `phoneSample*` messages in the phone's language, its data is the iPhone's three cards and four tasks, and it dials nothing and keeps nothing: no key in Android Keystore, no saved computer and no notification ask.
+Its words are the catalog's `phoneSample*` messages in the phone's language, its data is the iPhone's three cards and four tasks, and it dials nothing and keeps nothing: no key in Android Keystore, no saved computer, no notification ask and nothing in the home screen widget, which keeps saying no computer is joined.
 Answering a card takes it off the stack and moves its task to Done; a reply under a card joins its thread; a message to the first mate gets one fixed reply saying it stayed on the phone; a started task's Crewmate tab reads an empty session; any other ask is refused with a line saying the sample cannot do it.
 A line under the bar says it is a sample with **Leave the sample**, Settings' Your computer row reads Sample computer · Sample, and Your computer shows only the sample with the same control, which has focus as the page opens from a keyboard, while Enter or Space on the sheet itself leaves after a tap has put the phone in touch mode; leaving, or joining a computer, returns to the first screen, and opening it again starts over.
 The first screen itself holds focus as it opens, so a hardware keyboard's first Tab rings the downloads link, then the three ways in (scan, paste and join by its address) and the sample row.
@@ -409,6 +409,36 @@ A debuggable build writes each message FCM hands `CardAlertService` to `fcm-raw.
 Its `@After` runs `dumpsys deviceidle unforce` and `dumpsys battery reset`.
 The part is marked `live` in `scripts/android-test-plan.ts`: no request that names no part, and no affected request, deals it, so it runs only when a request names it (`parts: push-doze` on the Android check, a manual request that never runs on a pull request), because it sends through the live relay and Firebase on a Google APIs image.
 The gate passes once three such runs pass with no retries and every Phase 2 row of the ledger names a passing journey.
+
+### The home screen widget
+
+Infinitary's home screen widget shows what Home shows, as the iPhone's does (`docs/ios.md`, "The Home Screen widget"): the computer shown and the time its facts were true, how many tasks wait and how many crew work now, up to four waiting cards and up to three working tasks.
+It is drawn with Jetpack Glance 1.2 (`InfinitaryWidget`), in three sizes Android picks by the room the launcher gives it: small, two cells by two, with the count and the first waiting card in Home's order; medium, with two cards beside the count or the first mate beside two working tasks; and large, with three cards, three working tasks and the message box.
+At Android's largest text sizes, 130% and above, each size draws fewer rows so every word it draws stays whole and the time stays: small shows the count without a card, medium one card of one line, and large one card and, while cards wait, one working task, with the computer and the time on a line of their own under the count.
+With no card waiting it shows the first mate at rest with a dot for each working task, and before a join, with only the sample open or after Leave, it says to open Infinitary and join a computer.
+It draws in the phone's Theme and the computer's color theme, in light and dark as Android switches them, from the colors the record keeps; a record with none draws in the app's own palette.
+The widget picker shows a preview drawn from the sample's words on Android 15 and later (`setWidgetPreviews`), published once a version; earlier versions show the app's icon there.
+
+The record is the iPhone's `PhoneGlance`, ported to the kit with its version, limits, links and two slots: `app`, which the app writes, and `push`, written from the computer's sealed card pushes and withdrawals (`docs/phone-push.md`, "What the widget is told").
+The widget draws the app's record and takes the push record only when it names the same computer and its facts are newer (`PhoneGlance.shown`).
+`PhoneGlanceStore` keeps each slot as one file in the no-backup folder, `glance-app.sealed` and `glance-push.sealed`, sealed with AES-GCM under a key Android Keystore makes and never lets out (`KeystoreSeal`, alias `infinitary-glance`, as the card alerts' record uses it under its own alias), and writes each whole before it takes its place; a file the key no longer opens reads as none and is deleted.
+While a joined computer shows and its board is read, each change of what the record holds writes the app slot and redraws the widget (`PhoneGlanceWriter`); a widget whose Glance session is still open reads the record again on each write, since Glance only recomposes an open session, and going to the background writes it once more; a record equal to the last written asks for no redraw.
+Each write is stamped with the last time the computer was heard, never later than the write.
+Leaving or forgetting the computer shown, showing none at launch and the computer removing the phone write a record that names no computer and empty the push slot; forgetting a computer that is not shown empties only what names it.
+A card push or withdrawal that carries the computer's facts writes the push slot when its computer is the one shown and its facts are newer (`PhoneGlanceSlots.keepPushed`), and redraws the widget, so it stays current while the app is closed.
+On its own the widget reads the record again every 30 minutes (`updatePeriodMillis`), the shortest Android allows, and never more often.
+
+Each tap sends the app an explicit intent with a link that carries ids only (`PhoneGlanceLink`): `infinitary://open/card/<id>?computer=<pin>` opens that card on Home as an alert's tap does, `infinitary://open/task/<id>?computer=<pin>` shows its computer and opens that task's record in Tasks, `infinitary://open/message` opens Home with the message box ready to type, and `infinitary://open/home` opens Home.
+A link that names a computer the phone does not keep opens nothing of its own: a card stays where it was and a task opens Home.
+The small widget is one tap target, its first waiting card or Home; the medium and large sizes link each row.
+The app's activity is exported, so another app can send it such a link too; it opens nothing more than a tap would, since a link carries ids only and opens only on a kept computer.
+Titles must not show on a locked phone, so the widget is a home screen widget only, and on Android 16 and later it also declares `not_keyguard`, which keeps it off the lock screen's widget area.
+
+Glance draws at most ten children in a row or column and leaves the rest out without a word, so the large size nests its rows in columns of their own; it takes no tint on a background picture, so the message box's outline is a box in the line color around a box in the widget's color; and it has no canvas, so the first mate is three tinted bitmaps.
+`PhoneGlanceTest` covers the record's shape and version, its limits, what it holds of the recorded board and in what order, which slot the widget draws, that the push slot keeps only newer facts of the computer shown, and the links; `PhoneGlanceRulesTest` runs every case up to a small bound of which slot the widget draws, which push the slot keeps, and that each card and task link reads back as its ids; `PhonePushesTest` covers the facts a sealed push and withdrawal carry; `PhoneGlanceWriterTest` covers the sealed file, a key that no longer opens it, the stamp, one redraw for the same facts, and what Leave and forgetting another computer write.
+`WidgetPicturesTest` draws each size in light, dark, Arabic and 200% text, the first mate at rest, the join line and the picker's preview.
+The `widget` part (`WidgetJourney`) reads Android's record of the provider, places the widget through the emulator's own launcher, sees it say to join before a join and with the sample open, reads a waiting card's title and the waiting total from it once joined, opens that card with a tap, sees a new card reach it with no refresh, opens the card, task and message links, refuses a card link naming an unknown computer, checks that the sealed file holds no title, and sees Leave empty it.
+The launcher places the widget at its small size, so the journey opens the task and message links the medium and large sizes carry rather than tapping their rows.
 
 ### Secrets approvals
 
@@ -708,4 +738,4 @@ A journey back without some of its iPhone part's cards names them here with the 
 | `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
 | `rest` | `testCharacterAndPastChoices` | `CharacterAndPastChoicesJourney` |
 
-The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests in Phase 3, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone.
+The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts come in Phase 3.
