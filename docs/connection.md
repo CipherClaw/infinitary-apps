@@ -267,7 +267,7 @@ This lets a connected view hear `closing` before the app exits or its SSH connec
 A repeated `close()` waits behind the same drain, including one already underway for a changed address or the last pairing leaving.
 HTTP requests do not extend this grace.
 
-The home pings every device every 30 seconds and drops one that has answered no ping since the previous one (see "Pacing and liveness").
+The home pings every device every 30 seconds and drops one it has read nothing from since the previous one (see "Pacing and liveness").
 A frame may be up to `CONNECTION_MAX_FRAME_BYTES` (64 MiB); a request longer than that goes as several (see "A request longer than a frame").
 
 ### A request longer than a frame
@@ -316,7 +316,12 @@ A reading over bytes that never filled the window measures what there was to sen
 The end of what the window held back is named by a ping as soon as it is written, so its answer measures the link rather than the quiet that may follow.
 However fast the link, the window never passes half of the 32 MiB `behind` limit (`aheadBytes`), so what goes ahead and the one order that waits beside it stay under the limit together.
 A piece is a quarter of the window, never smaller than `pieceBytes`.
-The heartbeat's own ping is a mark too, and any pong counts as an answer for the heartbeat.
+The heartbeat's own ping is a mark too, but the heartbeat waits for no pong in particular: every byte the home reads from a device counts as hearing it (its socket's `bytesRead`, `src/core/connection/heartbeat.ts`), a pong, the device's own ping or part of a request still arriving, and the heartbeat cuts a device only when a whole heartbeat brought none.
+A pong alone would not do: a link that slows after a fast spell still carries what the faster one sent ahead of an answer, in pieces a quarter of that window long and up to 4 MiB, so the next pong waits a whole piece's time at the new rate.
+That is longer than a heartbeat below about 4 to 9 KB/s with a 1 MB window, and below about 140 KB/s with the largest.
+Every Infinitary device pings the home every 10 seconds (a Mac's `src/core/devices/homeLink.ts`, the iPhone's `ReadOnlySession.pingEvery`, Android's `PinnedTransport.PING_EVERY_MS`), and those pings travel the other way, behind none of it, so the home keeps a device that still pings while the pieces drain.
+A device that pings nothing of its own is heard only in its pongs and requests, so a link that slowed under it is cut once one piece takes longer than a heartbeat to arrive.
+A device that stops reading and sends nothing is still cut within two heartbeats; one whose own pings still arrive cuts the link itself once nothing reaches it (`homeLink.ts`; the phone's silence watch, `docs/ios.md`).
 
 Frames wait in the order they were sent, with one exception, so a click's answer does not wait behind long reads queued before it.
 The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, or a `result`.
@@ -353,7 +358,7 @@ Each order that carries a piece of a file - a source file, a seeded workspace, a
 Only one order waits in the outbox, so what waits never passes one order and the window, which stay under the limit together.
 An order may still be larger than half the limit, up to a whole frame: the personal set travels whole in one order (`docs/personal-resources.md`), about 42 MiB of text for a set of 31 MiB.
 So `behind` counts the order waiting in the outbox (`Outbox.waitingOrder`) for at most the half the window leaves it; the home holds that order whole either way, and an answer or push sent behind it is counted in full.
-A computer that stops reading is cut by the heartbeat.
+A computer that stops reading is cut: by the heartbeat when it sends nothing either, and otherwise by its own link once nothing reaches it.
 
 ## Where a device dials
 
@@ -393,7 +398,7 @@ The names are open strings: a client ignores one it does not know, and a newer h
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.
 - `src/core/connection/livePushes.test.ts`, "keeps streamed reply pieces and tool events out of the numbering" and "sends the computers' readings outside the numbering, and none to a phone": a returning device replays past a stream that outgrew the journal, a current view reads the stream and the readings live, a view from before the change under the newest number, and a phone none of it.
-- `src/core/connection/outbox.test.ts`: the outbox's pieces, window and marks on their own, the parts it sends a device that reads them, the order frames are written in and the whole lists a newer one replaces, the window over a simulated link, with answers now and then late, after its round trip grows and after a quiet stretch, waiting for the device to answer when frames go ahead or a whole list is replaced, and a check over every sequence of up to four sends, answers, waits and closes that pushes arrive in their numbered order, no frame's pieces are split, and a wait hears the device's answer only once every frame sent before it was read whole and answered for, and before the close; `frameParts.test.ts`: parts joined back into frames, and parts past their length refused; `connection.pacing.test.ts`, "pacing and liveness": a device receiving a long push through a slow link kept on one connection, one that stops reading still cut, and a long push sent in parts to a current device or an older one that lists `frame-parts`, and a short read's answer ahead of a long one that has not begun.
+- `src/core/connection/outbox.test.ts`: the outbox's pieces, window and marks on their own, the parts it sends a device that reads them, the order frames are written in and the whole lists a newer one replaces, the window over a simulated link, with answers now and then late, after its round trip grows and after a quiet stretch, waiting for the device to answer when frames go ahead or a whole list is replaced, and a check over every sequence of up to four sends, answers, waits and closes that pushes arrive in their numbered order, no frame's pieces are split, and a wait hears the device's answer only once every frame sent before it was read whole and answered for, and before the close; `frameParts.test.ts`: parts joined back into frames, and parts past their length refused; `connection.pacing.test.ts`, "pacing and liveness": a device receiving a long push through a slow link kept on one connection, one that stops reading still cut, a long push sent in parts to a current device or an older one that lists `frame-parts`, a short read's answer ahead of a long one that has not begun, and a device that pings the home kept on one connection while a link that slowed after a fast spell drains what went ahead; `heartbeat.test.ts`: in every order of eight heartbeat intervals that brought nothing, some bytes or the hello, a connection cut as silent at the first interval after a beat that brought nothing, or as hello first at the second beat still without a welcome, and at no other beat.
 - `tests/browser/devices-tab-read-overtaken.test.tsx` and `tests/browser/allowance-read-overtaken.test.tsx`: Settings' device list and allowance snapshot keep a push that overtook their read.
 - `src/core/core.connection.test.ts`, "the connection serves the core to paired devices": the real core, two devices, a dropped one caught up exactly, and every no-argument read a view may ask parsed against its own schema after the wire.
 - `src/core/core.contract.test.ts`, "a client that knows only the published contract": `scripts/contract-client.ts`, which reads only `docs/contract.json`, answers a card and reads the feed over the connection, and the version rule's window from both sides (`docs/contract.md`).

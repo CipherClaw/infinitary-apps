@@ -125,6 +125,12 @@ export async function connectClient(
      * hold no grant.
      */
     open?: () => Promise<WebSocket>;
+    /**
+     * Pings the home this often, as every Infinitary device does (a Mac's
+     * `homeLink.ts`, the phone's `pingEvery`), and cuts nothing for an
+     * unanswered one. Absent, it only answers the home's pings.
+     */
+    pingMs?: number;
   } = {},
 ): Promise<ConnectionClient> {
   const socket = options.open
@@ -197,6 +203,10 @@ export async function connectClient(
       reject(new Error(`refused: ${response.statusCode}`)),
     );
   });
+  if (options.pingMs !== undefined) {
+    const pinging = setInterval(() => socket.ping(), options.pingMs);
+    socket.once("close", () => clearInterval(pinging));
+  }
   if (options.hello !== false) {
     socket.send(
       JSON.stringify({
