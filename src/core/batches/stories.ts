@@ -110,7 +110,7 @@ export class BatchStories {
     trial = false,
   ): Promise<void> {
     if (!forge.updateChangeBody || open.number === undefined) return;
-    const held = await forge.changeFor(open.branch);
+    const held = await forge.changeFor(open.branch, { number: open.number });
     if (!held || held.number !== open.number || held.headSha !== open.head) return;
     const { body, comments, uncarried } = await this.body(open, forge, trial);
     const title = this.title(open.members);

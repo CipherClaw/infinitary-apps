@@ -531,7 +531,7 @@ export class CheckChangeTool {
       return `Absence declaration refused: ${forge.place ?? "where this project lives"} runs no checks, so there is nothing to declare; the reading already says so.`;
     let change: ForgeChange | null;
     try {
-      change = await forge.changeFor(branch);
+      change = await this.context.openRequest(forge, record, branch);
     } catch (caught) {
       if (isSignInForgeFailure(caught))
         return crewSignInText(this.context.signInFact(forge, record.repoId));
@@ -815,7 +815,7 @@ async function repairHeadIsCurrent(
   head: string,
 ): Promise<boolean> {
   if (target.prNumber === undefined) return (await forge.branchHead?.(target.branch)) === head;
-  const change = await forge.changeFor(target.branch);
+  const change = await forge.changeFor(target.branch, { number: target.prNumber });
   return (
     change?.number === target.prNumber &&
     change.branch === target.branch &&
