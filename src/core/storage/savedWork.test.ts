@@ -1,10 +1,14 @@
-import type { KeptWork } from "@shared/workCopies";
 import { expect, it, vi } from "vitest";
 import { retireClosedCopy } from "../computers/copyClose";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
-import { awayCopyRefFor, keptRefFor, OLDER_KEPT_REF_PREFIX } from "../workspace/workspaceService";
+import {
+  awayCopyRefFor,
+  type KeptWork,
+  keptRefFor,
+  OLDER_KEPT_REF_PREFIX,
+} from "../workspace/workspaceService";
 import { openInMemoryDatabase } from "./db";
 import { savedWorkPage } from "./savedWork";
 
@@ -53,7 +57,7 @@ it("reads every save the record names, a page at a time, from the saves alone", 
     expect(first.next).not.toBeNull();
     expect(first.saves).toEqual([
       { repoId: "shop", ref: "refs/infinitary/kept/twice", sha: sha("1") },
-      { repoId: "shop", ref: "refs/fm3000/kept/older", sha: sha("2") },
+      { repoId: "shop", ref: `${OLDER_KEPT_REF_PREFIX}older`, sha: sha("2") },
       { repoId: null, ref: "refs/infinitary/kept/alone", sha: sha("3") },
     ]);
     expect(second).toEqual({
