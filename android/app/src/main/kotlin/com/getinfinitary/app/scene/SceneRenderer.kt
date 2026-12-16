@@ -1,6 +1,5 @@
 package com.getinfinitary.app.scene
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.opengl.EGL14
@@ -18,6 +17,7 @@ import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import android.os.Trace
+import android.provider.Settings
 import android.util.Log
 import android.view.Choreographer
 import android.view.Display
@@ -260,7 +260,7 @@ class SceneRenderer(
 
     /** Draws again only when animations came back on; a still scene otherwise keeps its one settled frame. */
     private val stillCheck: Runnable = Runnable {
-        if (ValueAnimator.areAnimatorsEnabled() && visible) { lastReadingNanos = 0L; schedule() }
+        if (animationsOn() && visible) { lastReadingNanos = 0L; schedule() }
         else if (visible && surface != null) lookAgainLater()
     }
 
@@ -291,7 +291,7 @@ class SceneRenderer(
         if (lastReadingNanos != 0L && frameNanos - lastReadingNanos < 1_000_000_000L) return
         lastReadingNanos = frameNanos
         governor.batterySaver = power.isPowerSaveMode
-        governor.animatorsOn = ValueAnimator.areAnimatorsEnabled()
+        governor.animatorsOn = animationsOn()
         displays.getDisplay(Display.DEFAULT_DISPLAY)?.refreshRate?.takeIf { it > 0f }?.let { deliveredNanos = (1e9 / it).toLong() }
         val now = seconds()
         // A phone whose thermal service gives no forecast answers NaN; its status still tells heat, so the scene steps
@@ -300,6 +300,16 @@ class SceneRenderer(
         val headroom = if (forecast.isNaN()) SceneGovernor.headroomOfStatus(power.currentThermalStatus) else forecast.toDouble()
         governor.headroom(now, headroom)
     }
+
+    /**
+     * Whether the system's animator duration scale lets the scene move, read from the setting itself rather than
+     * `ValueAnimator`'s copy in this process. Android fills that copy when the process first reaches the window manager
+     * and later corrects it only for a process with a window open, or at a first window whose session opened before the
+     * change: a process that reached the window manager before the setting changed and opened its first window after
+     * keeps the old scale until it ends, and the scene would stand still with animations on.
+     */
+    private fun animationsOn(): Boolean =
+        Settings.Global.getFloat(appContext.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
     private fun vote(surface: Surface, level: SceneLevel) {
         val rate = level.rate(topRate)
