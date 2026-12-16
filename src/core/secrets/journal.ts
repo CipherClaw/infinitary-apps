@@ -122,6 +122,33 @@ export type HistoryItem = {
   counted?: { uses: number; first: number; states: Partial<Record<UseState, number>> };
 };
 
+/**
+ * The ends of a use whose secrets left for its program: running, finished, or
+ * cut off once started, which may have run. `invalidated` and `unavailable`
+ * can follow `consumed` too, but only where no value was handed over: the
+ * secret changed before its program started, or the clipboard or a computer
+ * that runs work never took it.
+ */
+const GAVE_OUT = new Set<UseState>(["executing", "completed", "unknown"]);
+
+/** A counted line gave its secrets out when any use it counts did. */
+function gaveOut(item: HistoryItem): boolean {
+  if (!item.counted) return GAVE_OUT.has(item.state);
+  return Object.entries(item.counted.states).some(
+    ([state, uses]) => uses && GAVE_OUT.has(state as UseState),
+  );
+}
+
+/**
+ * The newest use in `history` that gave `ref` out, which a secret's row on
+ * the Secrets page names (docs/secrets.md, "Trusted controller"): a request
+ * refused, cancelled, left to expire or stopped before its program started is
+ * passed over, though Use history keeps it.
+ */
+export function lastUseOf(history: readonly HistoryItem[], ref: string): HistoryItem | undefined {
+  return history.findLast((item) => item.secrets.includes(ref) && gaveOut(item));
+}
+
 const recoveredSchema = z.array(
   z.strictObject({
     id: z.uuid(),
