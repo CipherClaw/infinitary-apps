@@ -112,10 +112,10 @@ class CardsTurnPlaceJourney : CardLayoutJourney() {
      * after the wait name where it stands.
      */
     private fun remade(card: Listed, why: String, drawn: BySelector, remakes: Boolean = true, change: () -> Unit) {
-        val before = resumed()
+        val before = resumedActivity()
         val rotation = device.displayRotation
         change()
-        if (remakes && !CardNodes.waitUntil(REACH_MS) { resumed().let { it != null && it !== before } })
+        if (remakes && !CardNodes.waitUntil(REACH_MS) { resumedActivity().let { it != null && it !== before } })
             fail("The window was never made again after $why\n${dump()}")
         if (!remakes && !CardNodes.waitUntil(REACH_MS) { device.displayRotation != rotation })
             fail("The screen never turned after $why\n${dump()}")

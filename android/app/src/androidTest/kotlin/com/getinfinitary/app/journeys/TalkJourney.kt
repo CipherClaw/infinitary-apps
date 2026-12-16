@@ -126,11 +126,11 @@ abstract class TalkJourney : Journey() {
      */
     protected fun night(dark: Boolean) {
         val asked = if (dark) "yes" else "no"
-        val before = resumed()
+        val before = resumedActivity()
         val changes = !device.executeShellCommand("cmd uimode night").trim().endsWith(asked)
         device.executeShellCommand("cmd uimode night $asked")
         if (before != null && changes) {
-            requireSoon("The activity was never made again after night mode turned $asked") { resumed().let { it != null && it !== before } }
+            requireSoon("The activity was never made again after night mode turned $asked") { resumedActivity().let { it != null && it !== before } }
         }
         device.waitForIdle()
     }
