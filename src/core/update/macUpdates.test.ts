@@ -5,12 +5,14 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type ManagedPolicy, PolicyLocked, policyOf, UNMANAGED } from "../../shared/managedPolicy";
 import type { UpdateChannel } from "../../shared/update";
 import { UPDATE_LATER, UPDATE_NOTICES, UPDATE_PROBLEMS } from "../../shared/updateWords";
+import { appPathsFor } from "../paths";
 import { type ChannelPolicy, channelPolicyOf } from "./channelLock";
 import {
   DIRECT_MAC_INSTALLATION,
   homebrewInstallationReceipt,
   parseMacInstallation,
 } from "./macInstallation";
+import { updateFailureRecordAt } from "./macUpdateFailures";
 import {
   createMacUpdateChecker,
   type MacUpdateDriver,
@@ -813,6 +815,9 @@ describe("following the version of the computer this copy controls", () => {
     );
     expect(await f.follow("0.8.4")).toEqual({ ok: true });
     expect((await f.installFollowed("0.8.4", () => true)).ok).toBe(false);
+    // The failed install's own error is written after it answers; reading the record
+    // waits for that write, so it lands before this test's scratch folder goes.
+    await updateFailureRecordAt(appPathsFor(f.dataRoot).updateFailureRecordPath).read();
     expect(await f.follow("0.8.4")).toEqual({ ok: true });
     expect(f.driver.download.mock.calls.map((call) => call[0].version)).toEqual(["0.8.4", "0.8.4"]);
     expect(await f.installFollowed("0.8.4", () => true)).toEqual({ ok: true });
