@@ -5617,6 +5617,12 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsConnectionsTitle`() -> String { PhoneWords.format("settingsIntegrationsConnectionsTitle", []) }
     public static func `settingsIntegrationsCopying`() -> String { PhoneWords.format("settingsIntegrationsCopying", []) }
     public static func `settingsIntegrationsData`() -> String { PhoneWords.format("settingsIntegrationsData", []) }
+    public static func `settingsIntegrationsDirectionYesCount`(`count`: Int) -> String { PhoneWords.format("settingsIntegrationsDirectionYesCount", [`count`]) }
+    public static func `settingsIntegrationsDirectionYesEverywhere`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesEverywhere", []) }
+    public static func `settingsIntegrationsDirectionYesOpen`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesOpen", []) }
+    public static func `settingsIntegrationsDirectionYesProject`(`project`: String) -> String { PhoneWords.format("settingsIntegrationsDirectionYesProject", [`project`]) }
+    public static func `settingsIntegrationsDirectionYeses`() -> String { PhoneWords.format("settingsIntegrationsDirectionYeses", []) }
+    public static func `settingsIntegrationsDirectionYesesNote`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesesNote", []) }
     public static func `settingsIntegrationsHomeLine`(`count`: Int, `hosts`: String) -> String { PhoneWords.format("settingsIntegrationsHomeLine", [`count`, `hosts`]) }
     public static func `settingsIntegrationsHomeLineNone`() -> String { PhoneWords.format("settingsIntegrationsHomeLineNone", []) }
     public static func `settingsIntegrationsIntro`() -> String { PhoneWords.format("settingsIntegrationsIntro", []) }
@@ -13386,6 +13392,12 @@ extension PhoneWords {
         "settingsIntegrationsConnectionsTitle": [],
         "settingsIntegrationsCopying": [],
         "settingsIntegrationsData": [],
+        "settingsIntegrationsDirectionYesCount": ["count"],
+        "settingsIntegrationsDirectionYesEverywhere": [],
+        "settingsIntegrationsDirectionYesOpen": [],
+        "settingsIntegrationsDirectionYesProject": ["project"],
+        "settingsIntegrationsDirectionYeses": [],
+        "settingsIntegrationsDirectionYesesNote": [],
         "settingsIntegrationsHomeLine": ["count", "hosts"],
         "settingsIntegrationsHomeLineNone": [],
         "settingsIntegrationsIntro": [],
@@ -15756,6 +15768,7 @@ extension PhoneWords {
         "settingsGeneralResetOpenTasks": "count",
         "settingsGeneralTasksPurged": "count",
         "settingsIntegrationsActionCount": "count",
+        "settingsIntegrationsDirectionYesCount": "count",
         "settingsIntegrationsHomeLine": "count",
         "settingsPhoneAutomationActive": "count",
         "settingsPhoneAutomationPaused": "count",

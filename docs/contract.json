@@ -57388,6 +57388,34 @@
                 "yeses"
               ]
             }
+          },
+          "directions": {
+            "maxItems": 1024,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "count": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "scope",
+                "name",
+                "count"
+              ]
+            }
           }
         },
         "required": [
@@ -57567,6 +57595,34 @@
                 "task",
                 "title",
                 "yeses"
+              ]
+            }
+          },
+          "directions": {
+            "maxItems": 1024,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "count": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "scope",
+                "name",
+                "count"
               ]
             }
           }
@@ -145557,6 +145613,12 @@
                   },
                   "replaces": {
                     "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "standing": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -158606,6 +158668,7 @@
                                   "captain-once",
                                   "captain-task",
                                   "captain-always",
+                                  "words",
                                   "none"
                                 ]
                               },
