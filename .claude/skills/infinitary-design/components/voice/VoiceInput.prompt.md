@@ -99,8 +99,11 @@ Tab is never captured.
 There is no setting for the Enter key.
 
 Chips live in the chip row inside the shell, never above it.
-Every paste over 20 lines or 2,000 characters becomes a file chip: mono thumbnail, first non-blank line, “file · N lines · N KB”, and remove only (“Remove file, N lines”).
-The chip shows no path; clicking it does not restore text inline.
+Every paste over 20 lines or 2,000 characters becomes a file chip: mono thumbnail, first non-blank line, “file · N lines · N KB”, and Remove (“Remove file, N lines”).
+The chip's icon and words are one button named "Open" and the paste's first line, or a text file's name: a press, Enter or Space opens the whole text read-only over the window ([PictureViewer](../cards/PictureViewer.prompt.md), "Text not sent yet"), with Remove from message in its header; Esc returns the focus to the button.
+The focus ring goes around the button, inside the chip, with `--space-1` between the words and the ring.
+The chip shows no path, and nothing puts its text back inline.
+A file that is neither a picture nor text has no button: its chip only removes.
 Shorter pastes stay inline with normalized line endings.
 Files keep exact clipboard text in memory until send, when the app writes the whole text to its overflow folder and appends its first 2,000 characters and a full-text pointer to the typed words.
 Four files per message, 5 MB UTF-8 each; the same chips and caps apply in card replies.
