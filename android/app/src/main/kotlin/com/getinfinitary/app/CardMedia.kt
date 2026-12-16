@@ -3,6 +3,7 @@ package com.getinfinitary.app
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.SurfaceTexture
+import android.icu.text.NumberFormat
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.view.GestureDetector
@@ -84,6 +85,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.getinfinitary.kit.PhoneCardAssets
 import com.getinfinitary.kit.PhoneError
+import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSession
 import com.getinfinitary.kit.flag
@@ -223,7 +225,7 @@ fun CardPictureViewer(presentation: JsonElement, assets: PhoneCardAssets, onClos
                     Modifier.fillMaxWidth().padding(PhoneTheme.space3),
                 ) {
                     PhoneButton(PhoneMessages.`phoneMediaPreviousPicture`(), enabled = index > 0, tag = "picture-previous") { index -= 1 }
-                    Text(PhoneMessages.`phoneMediaPicturePosition`(`count` = pictures.size, `position` = (index + 1).toString()),
+                    Text(PhoneMessages.`phoneMediaPicturePosition`(`count` = pictures.size, `position` = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(index + 1)),
                         style = PhoneFonts.callout, color = palette.text, modifier = Modifier.testTag("picture-position"))
                     // The card's own name for the picture's column or section, such as After (INF-7148).
                     picture["where"].text?.let { Text(it, style = PhoneFonts.caption.ownDirection(), color = palette.secondary) }
