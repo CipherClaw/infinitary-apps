@@ -80,10 +80,7 @@ class FoldJourney : KeyboardJourney() {
             until("open like a book again") { sidebar()?.takeIf { near(it.right, middle) } }
 
             tap(By.res("settings-button"))
-            // Settings rises as a sheet, and a row tapped while it still moves sends the touch to whatever row sits there
-            // once it lands, Integrations among them; the row is tapped once its place has held between two reads.
-            until("Settings comes to rest") { bounds("settings-appearance")?.takeIf { rest -> SystemClock.sleep(300); rest == bounds("settings-appearance") } }
-            tap(By.res("settings-appearance"))
+            tapSettingsRow("settings-appearance")
             val split = until("Split at the fold shows once a fold was seen") { scrolledTo("phone-fold-split") }
             assertTrue("Split at the fold starts on", split.isChecked)
             split.click()
