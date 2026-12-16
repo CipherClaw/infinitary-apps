@@ -1,6 +1,7 @@
 package com.getinfinitary.app.journeys
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -48,12 +49,22 @@ class KeyboardScrollingJourney : KeyboardJourney() {
      * The captain's added ask: "scrolling a card should dismiss the keyboard if keyboard is up". One short flick up from
      * the card's lower part, as a person scrolls to read on, ending above the keyboard; records the flick that leaves the
      * keyboard up, then puts it down with Back so the next situation starts as the iPhone's does.
+     *
+     * A flick with no keyboard up closes nothing, yet would read as closing it, so the flick waits for a keyboard that is up
+     * and holds still, and the situation fails when that wait ends with none up.
      */
     private fun keyboardAfterScroll(situation: String) {
-        waitForLook("$situation: the keyboard is up before the flick") { it.keyTop != null && it.scroller != null }
         // The layout moves up for the keyboard after the first reading, so the flick starts from a reading taken once it is steady.
-        val look = steadyLook { listOf(it.keyTop, it.scroller) }.first!!
-        val scroller = look.scroller!!
+        val look = steadyWithKeyboard { it.scroller }.first
+        val scroller = look?.scroller
+        if (look?.keyTop == null || scroller == null) {
+            val lost = listOfNotNull(
+                "the keyboard is down".takeIf { look?.keyTop == null },
+                "the card's scroller is gone".takeIf { scroller == null },
+            )
+            fail("$situation: before the flick, ${lost.joinToString("; ")}\n${dump()}")
+            return
+        }
         val x = scroller.centerX()
         drag(x, scroller.top + scroller.height() * 7 / 10, x, scroller.top + scroller.height() * 2 / 10, millis = 80)
         val closed = waitForLookOrNull(5_000) { it.keyTop == null } != null
