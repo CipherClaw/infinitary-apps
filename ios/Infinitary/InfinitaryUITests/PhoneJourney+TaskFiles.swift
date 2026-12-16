@@ -173,8 +173,8 @@ extension PhoneJourney {
         waitForSteadyTarget(caption)
         // The pictures come before the count's check, so a failing run still shows what the count read.
         try await appearances("task-files-picture-viewer-arabic", showing: caption)
-        let count = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["٢ من ٣", "\u{2068}٢\u{2069} من ٣"])).firstMatch
-        XCTAssertTrue(count.waitForPresence(timeout: 10), "The count's place and total are not both in Arabic digits\n\(app.debugDescription)")
+        let position = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["٢ من ٣", "\u{2068}٢\u{2069} من ٣"])).firstMatch
+        XCTAssertTrue(position.waitForPresence(timeout: 10), "The count's place and total are not both in Arabic digits\n\(app.debugDescription)")
     }
 
     /// The record scrolls in its own scroller, not the card's, so `reveal` cannot reach into it: this drags the scroller
