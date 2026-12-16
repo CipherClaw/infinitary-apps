@@ -4217,6 +4217,7 @@
 "secretsApprovalAlwaysProject" = "To dokładne uruchomienie w tym projekcie, na dowolnym z twoich komputerów, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
 "secretsApprovalAskedApp" = "Prosi o to samo Infinitary, a nie zadanie.";
 "secretsApprovalCannotConfirm" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. W Linuksie to potwierdzanie instaluje pakiet .deb lub .rpm; AppImage tego nie potrafi.";
+"secretsApprovalCannotConfirmNoPassword" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. Twoje konto Windows nie ma hasła: ustaw je w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania.";
 "secretsApprovalChanged" = "Coś, czego użyłaby ta prośba, zmieniło się, więc nic nie uruchomiono. Członek załogi może poprosić ponownie.";
 "secretsApprovalChecked" = "Wszystko, co sprawdzono";
 "secretsApprovalComputer" = "Na komputerze";
@@ -6141,9 +6142,11 @@
 "settingsSecretsCountedEnded" = "%1$@: %2$@";
 "settingsSecretsCrewElsewhere" = "Ten komputer nie może potwierdzić, że to ty, więc zezwalaj na każde użycie przez członka załogi jednorazowo z: %1$@.";
 "settingsSecretsCrewOffAppImage" = "Zainstaluj Infinitary z pakietu .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) albo z pakietu dla Arch zamiast z AppImage: każdy z nich instaluje to potwierdzanie.";
+"settingsSecretsCrewOffApprover" = "Albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.";
 "settingsSecretsCrewOffBody" = "Nie może potwierdzić, że to ty, a tego wymaga zezwolenie na użycie. Użycia zapisane przyciskiem „Zawsze zezwalaj” nadal działają, to, co tu przechowujesz, zostaje, a twoje logowania w Integracjach działają dalej.";
 "settingsSecretsCrewOffNix" = "Zainstaluj Infinitary w konfiguracji systemu NixOS zamiast w profilu użytkownika: to instaluje potwierdzanie.";
 "settingsSecretsCrewOffNoDesktop" = "Ten komputer nie ma pulpitu przy własnym ekranie, gdzie polkit mógłby cię zapytać. Zamiast tego skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.";
+"settingsSecretsCrewOffNoPassword" = "Twoje konto Windows nie ma hasła, więc Windows nie ma o co cię zapytać. Ustaw hasło w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania, gdzie możesz też skonfigurować Windows Hello.";
 "settingsSecretsCrewOffNote" = "Wyłączone, dopóki ten komputer nie będzie mógł potwierdzić, że to ty";
 "settingsSecretsCrewOffNoteThere" = "Wyłączone, dopóki komputer %1$@ nie będzie mógł potwierdzić, że to ty";
 "settingsSecretsCrewOffOther" = "Uruchom Infinitary z własnej sesji pulpitu, w której jesteś zalogowany, bo tam może potwierdzić, że to ty.";
