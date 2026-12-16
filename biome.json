@@ -414,6 +414,7 @@
         "!src/core/dispatcher.panelReads.test.ts",
         "!src/core/dispatcher.placement.test.ts",
         "!src/core/core.contract.test.ts",
+        "!src/core/core.intelligence.test.ts",
         "!src/core/core.projects.test.ts",
         "!src/core/core.savedWork.test.ts",
         "!src/core/core.projectAccountChoices.integration.test.ts",
