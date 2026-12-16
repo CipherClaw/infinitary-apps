@@ -78,8 +78,10 @@ abstract class PhoneScreenFixture {
         /** The window's folds, in its pixels, as Jetpack WindowManager would report them, and this device's layout choices. */
         folds: List<WindowFold> = emptyList(),
         foldPrefs: PhoneFoldPrefs? = null,
+        /** The computer's end each dial opens: `computer` until a test hands the phone another after cutting it. */
+        dial: () -> StandInComputer = { computer },
     ): PhoneSession {
-        val session = PhoneSession(mac, { computer }, scope, "1.0.0", now = now, decoding = decoding)
+        val session = PhoneSession(mac, { dial() }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
         val workspace = @Composable {
             CompositionLocalProvider(LocalFolds provides folds, LocalFoldPrefs provides foldPrefs) {
