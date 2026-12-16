@@ -245,7 +245,7 @@ internal fun QuestionBubble(text: String, open: Boolean, onToggle: () -> Unit, t
  * A crewmate's browser on its card, as the iPhone's `PhoneBrowserStrip` (INF-1524 piece 4): Browser, the page's site and
  * who is driving, read from its task's record. The browser itself stays on the computer, so its button says where to open
  * it. The strip reads the record again as the task's activity or record moves (`PhoneRecord.browserLineRead`, INF-4578),
- * so a take and a return land on it.
+ * so a take and a return land on it, and each time the computer comes in reach (INF-14068).
  */
 @Composable
 internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment: JsonElement) {
@@ -255,7 +255,11 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
     val taskId = attachment["taskId"].text
     val read = PhoneRecord.browserLineRead(board?.tasks?.firstOrNull { it.id == taskId })
     var line by remember(attachment) { mutableStateOf<PhoneRecord.BrowserLine?>(null) }
-    LaunchedEffect(attachment, read) {
+    // Home draws the strip from the first cards read, and a record's read is refused until contact is In reach and cut off
+    // by a reconnect. The board can land before that reach, or come back unchanged, so neither it nor the reach words say
+    // when to ask again.
+    val reachCount by session.reachCount.collectAsState()
+    LaunchedEffect(attachment, read, reachCount) {
         if (attachment["kind"].text != "browser" || taskId == null) return@LaunchedEffect
         runCatching { session.readDetail(taskId) }.getOrNull()?.let { line = PhoneRecord.browserLine(attachment, it) }
     }

@@ -171,7 +171,8 @@ struct PhoneAfterMerge: View {
 
 /// INF-1524 piece 4: a crewmate's browser on its card, as the Mac's strip names it: Browser, the page's site and who is
 /// driving, read from its task's record. The browser itself stays on the computer. INF-4578 piece 2: a request stays up
-/// while the captain holds its page there, so the line reads the record again as the take and the return land.
+/// while the captain holds its page there, so the line reads the record again as the take and the return land, and each
+/// time the computer comes in reach (INF-14068).
 struct PhoneBrowserStrip: View {
     let attachment: PhoneJSON
     let session: ReadOnlySession
@@ -193,8 +194,14 @@ struct PhoneBrowserStrip: View {
             }
         }
         .accessibilityElement(children: .contain).accessibilityIdentifier("card-browser-strip")
-        .task(id: PhoneRecord.browserLineRead(session.board?.tasks.first { $0.id == attachment["taskId"].text })) { await read() }
+        // Home draws the strip from the first cards read, and a record's read is refused until contact is in reach and
+        // cut off by a reconnect. The board can land before that reach, or come back unchanged, so it alone does not say
+        // when to ask again.
+        .task(id: Reading(row: PhoneRecord.browserLineRead(session.board?.tasks.first { $0.id == attachment["taskId"].text }),
+                          inReach: session.contact == "in-reach")) { await read() }
     }
+
+    private struct Reading: Equatable { let row: String; let inReach: Bool }
 
     private func read() async {
         guard attachment["kind"].text == "browser", let id = attachment["taskId"].text,
