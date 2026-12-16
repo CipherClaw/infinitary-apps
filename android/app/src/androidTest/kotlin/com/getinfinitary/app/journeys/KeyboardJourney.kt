@@ -362,8 +362,12 @@ abstract class KeyboardJourney : CardBodyJourney() {
     protected fun viewportProbe(situation: String, tag: String) {
         waitForLookOrNull { it.keyTop != null && it.part(tag)?.focused == true }
         // A field can hold the keyboard for a moment before the screen lays itself out again without it, as a reply on
-        // a phone on its side does, so the verdict reads the screen once it holds still, never that first moment.
-        val (look, held) = steadyLook { listOf(it.keyTop, it.part(tag)?.whole, it.part(tag)?.focused, it.part("message-box")?.whole) }
+        // a phone on its side does, so the verdict reads the screen once it holds still, never that first moment. Android
+        // can also report a keyboard up that it never drew, and the app then asks for it again (`KeyboardComesUp`,
+        // INF-14149), so a screen without the keyboard is never still: one that stays without it fails when the wait ends.
+        val (look, held) = steadyLook { now ->
+            now.keyTop?.let { listOf(it, now.part(tag)?.whole, now.part(tag)?.focused, now.part("message-box")?.whole) }
+        }
         val field = look?.part(tag)
         val keyTop = look?.keyTop
         if (look == null || field == null || keyTop == null || !field.focused) {
