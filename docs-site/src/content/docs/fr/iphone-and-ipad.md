@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ La zone de message se trouve au bas de **Accueil**.
 Tapez, ou utilisez la dictée de votre clavier, et joignez des photos de votre photothèque.
 Un message prend des photos jusqu’à 25 Mo au total ; depuis un ordinateur doté d’une version plus ancienne d’Infinitary, il en prend quatre.
 Dans la fiche d’une tâche, la zone au pied de son onglet **Équipier** prend aussi des photos, et les envoie même sans rien taper.
+Touchez une photo en attente d’envoi pour la voir en plein écran et y parcourir les autres.
+**Retirer du message**, ou la croix au coin de la photo, retire une photo.
+Avec un clavier, appuyez sur Tab dans la zone pour atteindre les photos, sur Return pour en ouvrir une et sur Échap pour la fermer.
 Vos derniers messages et les réponses de votre second s’affichent au-dessus de la zone.
 
 ## Infinitary sur votre écran d’accueil {#infinitary-on-your-home-screen}

@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ iPhone 或 iPad 上的设置 → 外观 → “**主题**”只属于这台设�
 你可以输入文字，或使用键盘自带的听写，并从你的照片库添加照片。
 一条消息可以附带总计不超过 25 MB 的照片；电脑上的 Infinitary 版本较旧时，最多附带四张。
 在任务的记录里，它的 **船员** 标签页底部的输入框也能添加照片，不输入文字也能发送。
+轻点等待发送的照片，即可全屏查看，并在其中翻看其他照片。
+**从消息中移除** 或照片角上的叉号可以移除照片。
+使用键盘时，在输入框中按 Tab 移到照片，按 Return 打开，按 Esc 关闭。
 你最近的消息和大副的回复显示在消息框上方。
 
 ## 主屏幕上的 Infinitary {#infinitary-on-your-home-screen}

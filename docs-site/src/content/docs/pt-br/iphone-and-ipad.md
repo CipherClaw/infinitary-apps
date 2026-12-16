@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ A caixa de mensagem fica no pé de **Início**.
 Digite, ou use o ditado do próprio teclado, e anexe fotos da sua biblioteca.
 Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do Infinitary, leva quatro.
 No registro de uma tarefa, a caixa no pé da aba **Tripulante** também leva fotos e as envia mesmo sem nada digitado.
+Toque em uma foto que espera o envio para vê-la em tela cheia e passar pelas outras ali.
+**Remover da mensagem**, ou o X no canto da foto, tira uma foto.
+Com um teclado, pressione Tab na caixa para chegar às fotos, Return para abrir uma e Esc para fechá-la.
 Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
 
 ## Infinitary na sua tela de início {#infinitary-on-your-home-screen}

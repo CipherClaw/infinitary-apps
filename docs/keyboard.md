@@ -427,6 +427,7 @@ The main process's own commands, the size keys, are never refused by the page.
   Command search also lists Show your first mate on each kept one by its computer's name.
 - On the iPhone and iPad, ⇧⌘P opens the Filter sheet with focus on the checked row, where the arrows move, Return or Space picks and Escape closes, and Show all projects is a View menu command with no key; holding ⌘ on an iPad lists both, and ⌘I still opens Settings at Your computer (`docs/ios.md`, "The project filter").
   Android has no menu bar, so its app gives Show all projects Ctrl+Alt+Shift+P and lists it with the other commands in Android's own shortcut list (`docs/android.md`, "Keyboard").
+- On the iPhone and iPad, Tab in the message box, a card's field or a task's steer box goes to its first photo waiting to be sent; Tab and the arrows move between them, Return or Space opens one full screen, and Escape closes it, or goes back to the field from the row (`docs/ios.md`, "Talk and tasks").
 - While Keyboard settings records a key every shell command refuses ("Settings is recording a key"), after the dictation key's pick.
 
 ## Parts of the window

@@ -14,6 +14,10 @@ struct CardMediaView: View {
     /// The shown picture's place, for a caller that keeps the selection itself, as one paging a growing list does: the
     /// viewer then draws that place in the same update as the list and only reports a page through onIndex.
     var selected: Int? = nil
+    /// Takes the shown picture out of where it waits; only the pictures not sent yet offer it, and only they take the
+    /// keyboard: the arrows page, Tab rings Remove from message, Return presses it and Escape closes.
+    var remove: (() -> Void)? = nil
+    @State private var removeRinged = false
     @State private var index = 0
     private var at: Int { selected ?? index }
     @State private var recording: MemoryCardRecording?
@@ -72,12 +76,14 @@ struct CardMediaView: View {
                         // kept row's whole accessibility: neither its count nor its buttons can be found.
                         pager.opacity(0).allowsHitTesting(false).accessibilityRepresentation { Color.clear }
                     }
+                    if let remove { removal(remove) }
                 }
             }.background(PhoneTheme.background)
                 .phoneTitle(title ?? (presentation["type"].text == "demo" ? PhoneMessages.phoneMediaTitleRecording()
                     : (pictures.indices.contains(at) && pictures[at]["src"].text?.hasPrefix(CardDrawing.prefix) == true)
                         ? PhoneMessages.phoneMediaTitleDiagram() : PhoneMessages.phoneMediaTitlePicture()))
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { dismiss() } } }
+                .background { if let remove { keys(remove) } }
         }.onAppear { index = Int(presentation["index"].numeric ?? 0); playGif = presentation["play"].flag }
         .onChange(of: index) { _, now in onIndex?(now) }
             .task { if presentation["type"].text == "demo" { await loadRecording() } }
@@ -95,6 +101,34 @@ struct CardMediaView: View {
             if let place = pictures[at]["where"].text { Text(place).font(PhoneFont.caption) }
             Button(PhoneMessages.phoneMediaNextPicture()) { page(to: at + 1) }.disabled(at >= pictures.count - 1)
         }.padding()
+    }
+    private func removal(_ remove: @escaping () -> Void) -> some View {
+        Button(role: .destructive, action: remove) {
+            Label(PhoneMessages.uiPictureViewerRemove(), systemImage: "trash").font(PhoneFont.callout)
+                .foregroundStyle(PhoneTheme.danger)
+                .padding(.horizontal, PhoneTheme.space3).frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .overlay {
+            if removeRinged {
+                RoundedRectangle(cornerRadius: PhoneTheme.controlRadius)
+                    .strokeBorder(PhoneTheme.accent, lineWidth: 1.5).allowsHitTesting(false)
+            }
+        }
+        .padding(.bottom, PhoneTheme.space2)
+        .accessibilityIdentifier("remove-from-message")
+    }
+    private func keys(_ remove: @escaping () -> Void) -> some View {
+        PhoneBrowsingKeys(active: true, returnOpens: true, keys: [.left, .right, .next, .open, .stop]) { key in
+            switch key {
+            case .left: if at > 0 { page(to: at - 1) }
+            case .right: if at < pictures.count - 1 { page(to: at + 1) }
+            case .next: removeRinged.toggle()
+            case .open: if removeRinged { remove() }
+            case .stop: dismiss()
+            case .up, .down: break
+            }
+        }.frame(width: 0, height: 0).accessibilityHidden(true)
     }
     private func page(to place: Int) {
         if selected == nil { index = place } else { onIndex?(place) }

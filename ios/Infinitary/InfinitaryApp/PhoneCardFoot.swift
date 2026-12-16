@@ -200,7 +200,9 @@ extension PhoneCardPane {
                 PhoneQueuedNotes(notes: notes, disabled: host.changing, onEdit: editNote,
                                  onRemove: { note in notes.removeAll { PhoneCardNotes.same($0, note) } }, failures: noteFailures)
             }
-            if !photos.isEmpty { PhonePhotoChips(photos: $photos, identifier: "reply-photo-chip") }
+            if !photos.isEmpty {
+                PhonePhotoChips(photos: $photos, look: $look, identifier: "reply-photo-chip", typing: replyFocus != nil) { replyFocus = side }
+            }
             HStack(alignment: .bottom, spacing: 0) {
                 // INF-3296's phone piece: Point at, at the field's leading edge as on the Mac; while it is on, a tap on a
                 // part of the body opens its note. Words selected in the body offer Annotate in their menu either way.
@@ -241,6 +243,7 @@ extension PhoneCardPane {
                     .onAppear { if pendingFocus == side { replyFocus = side; pendingFocus = nil } }
                     // A copied picture goes in as Add photos' do, and not while the card is changing.
                     .pastesPhotos(when: !host.changing) { pictures in Task { await pastePhotos(pictures) } }
+                    .tabReachesPhotos(photos, $look) { replyFocus = nil }
                 // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {
                     Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))

@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ Das Nachrichtenfeld sitzt am Fuß von **Übersicht**.
 Tipp, oder nutz das Diktieren deiner Tastatur, und hänge Fotos aus deiner Mediathek an.
 Eine Nachricht nimmt Fotos bis zu 25 MB zusammen; von einem Computer mit einer älteren Version von Infinitary nimmt sie vier.
 Im Protokoll einer Aufgabe nimmt auch das Feld am Fuß ihres Tabs **Crewmitglied** Fotos und sendet sie auch ohne Text.
+Tipp auf ein Foto, das aufs Senden wartet, um es im Vollbild zu sehen und dort durch die übrigen zu blättern.
+**Aus der Nachricht entfernen** oder das Kreuz an der Ecke des Fotos nimmt ein Foto heraus.
+Mit einer Tastatur drückst du im Feld Tab, um zu den Fotos zu kommen, Return, um eines zu öffnen, und Esc, um es zu schließen.
 Deine letzten Nachrichten und die Antworten deines ersten Offiziers erscheinen über dem Feld.
 
 ## Infinitary auf deinem Home-Bildschirm {#infinitary-on-your-home-screen}

@@ -28,6 +28,7 @@ struct PhoneTaskRecord: View {
     @State private var steerPhotos: [PhonePhoto] = []
     @State private var steerSelection: [NSItemProvider] = []
     @State private var steerLibraryOpen = false
+    @State private var steerLook = PhonePhotoLook()
     @State private var steerLoading = false
     @FocusState private var steerFocused: Bool
     @Environment(\.phoneRecordInPlace) private var inPlace
@@ -706,7 +707,9 @@ struct PhoneTaskRecord: View {
         let sizes = steerPhotos.map(\.data.count)
         let sendable = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (photosOffered && !steerPhotos.isEmpty)
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            if photosOffered && !steerPhotos.isEmpty { PhonePhotoChips(photos: $steerPhotos, identifier: "steer-photo-chip") }
+            if photosOffered && !steerPhotos.isEmpty {
+                PhonePhotoChips(photos: $steerPhotos, look: $steerLook, identifier: "steer-photo-chip", typing: steerFocused) { steerFocused = true }
+            }
             HStack(alignment: .center, spacing: PhoneTheme.space2) {
                 if photosOffered {
                     Button { steerLibraryOpen = true } label: {
@@ -725,6 +728,7 @@ struct PhoneTaskRecord: View {
                     .pastesPhotos(when: photosOffered && !steerLoading && !busy && session.canChange) { pictures in
                         Task { await pasteSteerPhotos(pictures) }
                     }
+                    .tabReachesPhotos(photosOffered ? steerPhotos : [], $steerLook) { steerFocused = false }
                 Button { steer(photosOffered: photosOffered) } label: {
                     Label(PhoneMessages.phoneRecordSteer(), systemImage: "arrow.up.circle.fill").labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
@@ -743,6 +747,7 @@ struct PhoneTaskRecord: View {
             steerSelection = $0
         }
         .task(id: steerSelection) { await loadSteerPhotos() }
+        .waitingPhotoViewer($steerPhotos, $steerLook, session: session) { steerFocused = true }
     }
 
     /// The line goes with the box's photos beside its words, as the Mac's box sends them (`inf:task:steer`'s third value).

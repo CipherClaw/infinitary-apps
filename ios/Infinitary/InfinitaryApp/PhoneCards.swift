@@ -853,6 +853,7 @@ struct PhoneCardPane: View {
     @State var pending: String?
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
+    @State var look = PhonePhotoLook()
     @State var cameraOpen = false
     /// INF-3296's phone piece: Point at is on, so a tap on a part of the body picks it.
     @State var pointAt = false
@@ -1140,6 +1141,7 @@ struct PhoneCardPane: View {
             photoSelection = $0
         }
         .task(id: photoSelection) { await loadPhotos() }
+        .waitingPhotoViewer($photos, $look, session: session) { replyFocus = showsBack ? .back : .face }
         .fullScreenCover(isPresented: $cameraOpen) {
             PhoneCamera { image in
                 do {

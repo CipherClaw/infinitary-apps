@@ -25,6 +25,7 @@ extension PhoneCardPane {
         shown && visible && !card.isPast && !showsBack && pick == nil && replyFocus == nil
             && !messageContext.composerFocused && !messageContext.keyboardUp
             && !messageContext.panelFieldFocused && !messageContext.panelCardTyping
+            && !messageContext.waitingPhotosTakeKeys
             && !host.changing && session.canChange
     }
 

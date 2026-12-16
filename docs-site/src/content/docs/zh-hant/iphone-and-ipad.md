@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 可以打字，或用鍵盤本身的聽寫功能，也可以從相片圖庫附加照片。
 一則訊息可以附加合計最多 25 MB 的照片；電腦上的 Infinitary 版本較舊時，最多附加四張。
 在任務的紀錄裡，它 **船員** 分頁底部的方塊也能附加照片，不輸入文字也能傳送。
+點一下等待傳送的照片，即可全螢幕檢視，並在其中翻看其他照片。
+**從訊息中移除** 或照片角落的叉號可以移除照片。
+使用鍵盤時，在方塊中按 Tab 移到照片，按 Return 開啟，按 Esc 關閉。
 你最近的訊息和大副的回覆會顯示在訊息框上方。
 
 ## 主畫面上的 Infinitary {#infinitary-on-your-home-screen}

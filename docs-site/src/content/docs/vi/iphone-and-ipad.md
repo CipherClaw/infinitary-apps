@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ Thanh bên cũng quay lại khi cửa sổ đủ rộng.
 Hãy nhập, hoặc dùng tính năng đọc chính tả của bàn phím, và đính kèm ảnh từ thư viện của bạn.
 Một tin nhắn nhận ảnh với tổng dung lượng tối đa 25 MB; từ máy tính chạy phiên bản Infinitary cũ hơn, tin nhắn nhận bốn ảnh.
 Trong hồ sơ của một tác vụ, ô ở cuối thẻ mục **Thủy thủ** cũng nhận ảnh, và gửi chúng đi ngay cả khi chưa nhập gì.
+Chạm vào một ảnh đang chờ gửi để xem ảnh toàn màn hình và lướt qua các ảnh khác tại đó.
+**Gỡ khỏi tin nhắn**, hoặc dấu X ở góc ảnh, sẽ bỏ ảnh ra.
+Với bàn phím, nhấn Tab trong ô để đến các ảnh, Return để mở một ảnh và Esc để đóng ảnh.
 Các tin nhắn gần nhất của bạn và câu trả lời của thuyền phó hiển thị phía trên ô.
 
 ## Infinitary trên Màn hình chính {#infinitary-on-your-home-screen}

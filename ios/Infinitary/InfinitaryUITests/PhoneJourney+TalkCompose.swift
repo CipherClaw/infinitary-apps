@@ -344,6 +344,7 @@ extension PhoneJourney {
         XCTAssertEqual((afterDraft["writes"] as? [Any])?.count, (beforeDraft["writes"] as? [Any])?.count,
             "Command-Return behind the details sheet sends no hidden composer request")
         try await pastePhoneJourneyScreenshot(app: app, words: words)
+        try await verifyWaitingPhotos(words)
         // The completed keyboard/details interactions follow rotation's intermediate redraw.
         picture("draft-portrait-ready")
         tapOnPhone(app.buttons["send-message"])
@@ -372,6 +373,45 @@ extension PhoneJourney {
         if UIDevice.current.userInterfaceIdiom == .pad { try await pencilSteadyThenOff() }
         try await verifyConversationCards()
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
+    }
+
+    /// The approved plan to open a waiting photo, with two in the box: the viewer opens at the one tapped and pages the
+    /// box's photos, and Remove from message takes out the shown one and leaves the other open. On the iPad the keys do it
+    /// too. Data: the box's picked photo and pasted screenshot, two again when this ends. Resources: this part's simulator.
+    private func verifyWaitingPhotos(_ words: String) async throws {
+        let chips = app.buttons.matching(identifier: "photo-chip")
+        openPhoneWaitingPhoto(chips.element(boundBy: 1), app: app)
+        XCTAssertTrue(app.staticTexts["2 of 2"].waitForPresence(timeout: 10), "The viewer opens at the photo tapped\n\(app.debugDescription)")
+        try await appearances("waiting-photo-open", showing: app.webViews["card-picture"])
+        tapOnPhone(app.buttons["Previous picture"])
+        XCTAssertTrue(app.staticTexts["1 of 2"].waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(app.buttons["remove-from-message"])
+        XCTAssertTrue(app.staticTexts["1 of 2"].waitForAbsence(timeout: 10), "One photo is left, so nothing is left to page")
+        expectPhoneWaitingPhotos(app: app)
+        closePhoneWaitingPhotos(app: app)
+        XCTAssertEqual(chips.count, 1, "Only the shown photo left the box")
+        try await pastePhoneJourneyScreenshot(app: app, words: words)
+        if UIDevice.current.userInterfaceIdiom == .pad { try await verifyWaitingPhotoKeys(words) }
+    }
+
+    /// The same plan's iPad keys: Tab leaves the field for the first photo, Return opens it, and Escape closes the viewer
+    /// and keeps the photos. A Return that stayed in the field would add a line to the words, so they are read after.
+    private func verifyWaitingPhotoKeys(_ words: String) async throws {
+        let input = app.textFields["message-box"]
+        focusForPhoneTyping(input, in: app)
+        app.typeKey(XCUIKeyboardKey.tab.rawValue, modifierFlags: [])
+        app.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
+        expectPhoneWaitingPhotos(app: app)
+        XCTAssertTrue(app.staticTexts["1 of 2"].exists, "Tab reaches the first photo\n\(app.debugDescription)")
+        try await pressKeyThroughHome("escape")
+        XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), "Escape closes the viewer\n\(app.debugDescription)")
+        XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 2, "Escape keeps the photos")
+        // The row takes the keys back once the viewer is gone: it once tried while the viewer still covered it, and lost them.
+        app.typeKey(XCUIKeyboardKey.return.rawValue, modifierFlags: [])
+        expectPhoneWaitingPhotos(app: app)
+        try await pressKeyThroughHome("escape")
+        XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(input.value as? String, words, "The keys that open a photo type nothing")
     }
 
     /// INF-6763's plan, part 3, and the captain's words on it ("use a "revert" icon or something like that"): a long press

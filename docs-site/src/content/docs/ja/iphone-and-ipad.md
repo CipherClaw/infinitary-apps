@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ iPhone や iPad の設定 → 外観 → **テーマ** は、その端末だけ�
 入力するか、キーボード自体の音声入力を使い、ライブラリから写真を添付できます。
 1 通のメッセージには合計 25 MB までの写真を添付できます。古いバージョンの Infinitary を使っているコンピューターでは 4 枚までです。
 タスクの記録では、**乗組員** タブのいちばん下の欄にも写真を添付でき、何も入力せずに送れます。
+送信を待つ写真をタップすると、全画面で表示され、ほかの写真にも移れます。
+**メッセージから削除**、または写真の角の × で、写真を外せます。
+キーボードでは、欄で Tab を押すと写真に移り、Return で開き、Esc で閉じます。
 最近のメッセージと一等航海士の返信は、メッセージ欄の上に表示されます。
 
 ## ホーム画面の Infinitary {#infinitary-on-your-home-screen}

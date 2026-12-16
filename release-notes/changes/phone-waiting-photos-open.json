@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-waiting-photos-open",
+      "kind": "feature",
+      "area": "message-box",
+      "title": "See a photo before you send it from your phone",
+      "body": "On iPhone and iPad, tap a photo waiting in the message box, a card's field or a task's Crewmate tab to open it full screen, page through the others and remove one from your message. Only the cross on a photo's corner now removes it from the box. With a keyboard, Tab reaches the photos, Return opens one and Esc closes it.",
+      "picture": {
+        "dark": "phone-waiting-photos-open-dark.webp",
+        "light": "phone-waiting-photos-open-light.webp",
+        "alt": "An iPad showing an invoice picture full screen under the title Pictures not sent yet, with 2 of 3, Previous picture, Next picture and Remove from message below it"
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

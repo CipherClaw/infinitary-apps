@@ -9,6 +9,7 @@ struct MessageComposer: View {
     @State private var photos: [Photo] = []
     @State private var selection: [NSItemProvider] = []
     @State private var libraryOpen = false
+    @State private var look = PhonePhotoLook()
     @State private var loading = false
     @State private var problem: String?
     @State private var sent = 0
@@ -95,7 +96,8 @@ struct MessageComposer: View {
             // AnyLayout moves the same controls; neither rotation nor a tab creates a second draft.
             draftLayout {
                 if !photos.isEmpty {
-                    PhonePhotoChips(photos: $photos, identifier: "photo-chip").frame(maxWidth: compact ? 96 : .infinity)
+                    PhonePhotoChips(photos: $photos, look: $look, identifier: "photo-chip", typing: focused) { focused = true }
+                        .frame(maxWidth: compact ? PhonePhotoChips.pair : .infinity)
                 }
                 // INF-1517, the captain's pick from ChatGPT's input: 48 points tall, the photo glyph 16 points in,
                 // the words 52 points in, and send a 32-point circle 8 points from the end, each in a 44-point touch area.
@@ -119,6 +121,7 @@ struct MessageComposer: View {
                         .simultaneousGesture(TapGesture().onEnded { messageContext.replyTucked = false })
                         // A copied picture goes in as the Photos button's do, and not while only words can go.
                         .pastesPhotos(when: !session.messagesWhileReading) { pictures in Task { await pastePhotos(pictures) } }
+                        .tabReachesPhotos(photos, $look) { focused = false }
                     Button { send() } label: {
                         Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(PhoneTheme.onAccent)
@@ -161,6 +164,7 @@ struct MessageComposer: View {
                 selection = $0
             }
             .task(id: selection) { await loadPhotos() }
+            .waitingPhotoViewer($photos, $look, session: session) { focused = true }
             .onChange(of: focused) { _, focused in
                 messageContext.composerFocused = focused
                 if focused { messageContext.replyTucked = false }
@@ -607,10 +611,12 @@ private struct MarkDot: Shape {
 
 /// A photo the captain adds to a message or a card's reply: scaled to at most 2,048 pixels and sent as a JPEG.
 struct PhonePhoto: Identifiable {
+    /// Every photo goes by this name: the picker and the pasteboard hand over bytes, not the file's own name.
+    static let name = "Photo.jpg" // i18n-exempt: a file name
     let id = UUID()
     let data: Data
     let image: UIImage
-    var wire: [String: String] { ["mimeType": "image/jpeg", "data": data.base64EncodedString(), "name": "Photo.jpg"] }
+    var wire: [String: String] { ["mimeType": "image/jpeg", "data": data.base64EncodedString(), "name": Self.name] }
 
     init(bytes: Data) throws {
         guard let source = CGImageSourceCreateWithData(bytes as CFData, nil),

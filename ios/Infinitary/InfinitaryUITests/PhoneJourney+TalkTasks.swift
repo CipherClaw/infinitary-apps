@@ -336,6 +336,10 @@ extension PhoneJourney {
         focusForPhoneTyping(steerField, in: app); steerField.typeText(steer)
         // Both themes, for the change's hero picture (release-notes/pictures/).
         try await appearances("task-steer-photo", showing: app.buttons["steer-photo-chip"])
+        // The approved plan to open a waiting photo: the steer box's photo opens large and stays after closing.
+        openPhoneWaitingPhoto(app.buttons["steer-photo-chip"], app: app)
+        closePhoneWaitingPhotos(app: app)
+        XCTAssertEqual(app.buttons.matching(identifier: "steer-photo-chip").count, 1, "Closing the viewer keeps the photo in the steer box")
         // INF-2553: a steer the computer still holds already shows in the transcript, marked sending, and the box clears.
         _ = try await home("hold-card-action", body: #"{"channel":"inf:task:steer"}"#)
         tapOnPhone(app.buttons["steer-task"])

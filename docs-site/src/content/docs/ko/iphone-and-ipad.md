@@ -25,7 +25,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "06967864c42e18e7"
+    "0732e025768f9ecd"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -174,6 +174,9 @@ iPhone이나 iPad의 설정 → 모양 → **테마**는 그 기기만의 설정
 입력하거나 키보드의 받아쓰기를 쓰고, 사진 보관함에서 사진을 첨부하세요.
 메시지 하나에 사진을 합쳐서 25MB까지 첨부할 수 있어요. 이전 버전의 Infinitary를 쓰는 컴퓨터에는 4장까지예요.
 작업 기록의 **선원** 탭 아래쪽 상자에도 사진을 첨부할 수 있고, 아무것도 입력하지 않아도 보낼 수 있어요.
+보내기를 기다리는 사진을 탭하면 전체 화면으로 보이고, 거기서 다른 사진도 넘겨 볼 수 있어요.
+**메시지에서 제거**나 사진 모서리의 X로 사진을 뺄 수 있어요.
+키보드로는 상자에서 Tab을 눌러 사진으로 가고, Return으로 열고, Esc로 닫으세요.
 최근 메시지와 일등항해사의 답장이 상자 위에 보여요.
 
 ## 홈 화면의 Infinitary {#infinitary-on-your-home-screen}

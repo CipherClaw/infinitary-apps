@@ -290,22 +290,3 @@ private final class PhonePasteTouch: UIGestureRecognizer, UIGestureRecognizerDel
 @MainActor func phonePicturesBudgetWords(sets: Bool, failed: String) -> String {
     sets ? PhoneMessages.composerPicturesBudget(max: (PhoneLimits.messagePictures / (1024 * 1024)).formatted()) : failed
 }
-
-/// A box's photos as removable chips in one row that scrolls sideways, as the message box draws them.
-struct PhonePhotoChips: View {
-    @Binding var photos: [PhonePhoto]
-    let identifier: String
-    var body: some View {
-        ScrollView(.horizontal) {
-            HStack {
-                ForEach(photos) { photo in
-                    Button { photos.removeAll { $0.id == photo.id } } label: {
-                        Image(uiImage: photo.image).resizable().scaledToFill()
-                            .frame(width: 44, height: 44).clipped()
-                            .overlay(alignment: .topTrailing) { Image(systemName: "xmark.circle.fill").foregroundStyle(PhoneTheme.text, PhoneTheme.surface) }
-                    }.accessibilityLabel(PhoneMessages.phoneCommonRemovePhoto()).accessibilityIdentifier(identifier)
-                }
-            }
-        }
-    }
-}

@@ -54,6 +54,10 @@ extension PhoneJourney {
         XCTAssertTrue(keyboard.waitForAbsence(timeout: 10), app.debugDescription)
         // A library photo in the card's field.
         addPhoneCardPhoto(app: app)
+        // The approved plan to open a waiting photo: the card field's photo opens large and stays after closing.
+        openPhoneWaitingPhoto(app.buttons["reply-photo-chip"], app: app)
+        closePhoneWaitingPhotos(app: app)
+        XCTAssertEqual(app.buttons.matching(identifier: "reply-photo-chip").count, 1, "Closing the viewer keeps the photo in the card's field")
         // The footer names what goes with whichever choice is pressed, in the Mac's words, and the choices stay lit.
         let line = app.staticTexts["carried-line"]
         XCTAssertTrue(line.waitForPresence(timeout: 10), app.debugDescription)
