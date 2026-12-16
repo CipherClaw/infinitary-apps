@@ -58,7 +58,10 @@ export type TaskClose = {
     | "cancelled"
     | "finished"
     | "superseded";
-  /** Who closed it; a crewmate closes only the parts of a program it stopped. */
+  /**
+   * Who closed it; a crewmate closes only the parts of a program it stopped
+   * and the answer task it signed off (`DeclaredCloses.closeAnsweredTask`).
+   */
   actor: "captain" | "firstmate" | "crewmate" | "host";
   text?: string;
   /** Delivery facts learned by the close; a live close carries its posture. */

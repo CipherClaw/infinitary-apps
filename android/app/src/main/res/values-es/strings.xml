@@ -2404,6 +2404,7 @@
     <string name="feedRunsOnHere">%3$s ahora se ejecuta en %1$s. Su próxima tarea empieza %2$s.</string>
     <string name="feedRunsOnThere">%1$s ahora se ejecuta %2$s. Su próxima tarea empieza allí; una que ya se esté ejecutando termina donde empezó.</string>
     <string name="feedServerReason">%1$s · El servidor dijo: %2$s</string>
+    <string name="feedSignedOff">Su tripulante dio por cerrada la respuesta cuando contestaste debajo</string>
     <string name="feedStarted">Iniciada</string>
     <string name="feedStopped">Detenida</string>
     <plurals name="feedTagCheckFinished">

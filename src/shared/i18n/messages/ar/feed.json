@@ -175,6 +175,7 @@
   "feedRunsOnHere": "يعمل {name} الآن على {computer}. تبدأ مهمته التالية {here}.",
   "feedRunsOnThere": "يعمل {name} الآن {where}. تبدأ مهمته التالية هناك؛ والمهمة التي بدأت بالفعل تنتهي حيث بدأت.",
   "feedServerReason": "{line} · قال الخادم: {reason}",
+  "feedSignedOff": "اختتم فرد الطاقم الإجابة بعد ردّك تحتها",
   "feedStarted": "بدأت",
   "feedStopped": "توقفت",
   "feedTagCheckFinished": {

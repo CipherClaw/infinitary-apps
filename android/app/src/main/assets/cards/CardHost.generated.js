@@ -71929,6 +71929,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${line2} · The server said: ${reason}`;
   }
+  function feedSignedOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختتم فرد الطاقم الإجابة بعد ردّك تحتها`;
+      case "de":
+        return `Sein Crewmitglied hat die Antwort abgeschlossen, als du darunter geantwortet hast`;
+      case "es":
+        return `Su tripulante dio por cerrada la respuesta cuando contestaste debajo`;
+      case "fr":
+        return `Son équipier a clos la réponse quand vous y avez répondu`;
+      case "ja":
+        return `あなたの返信を受けて、担当の乗組員が回答を締めくくりました`;
+      case "ko":
+        return `선원이 선장 답장을 받고 답변을 마무리함`;
+      case "pt-BR":
+        return `Seu tripulante encerrou a resposta quando você respondeu abaixo dela`;
+      case "ru":
+        return `Член экипажа завершил ответ, когда вы ответили под ним`;
+      case "vi":
+        return `Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới`;
+      case "zh-Hans":
+        return `船员在你的回复下结束了这份回答`;
+      case "zh-Hant":
+        return `船員在你的回覆下結束了這份回答`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé šîĝñéð ţĥé áñšŵéŕ öƒƒ ûñðéŕ ýöûŕ ŕéþļý ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate signed the answer off under your reply‬`;
+    }
+    return `Its crewmate signed the answer off under your reply`;
+  }
   function feedStarted() {
     switch (currentLanguage()) {
       case "ar":
@@ -222080,6 +222111,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedRunsOnHere,
     feedRunsOnThere,
     feedServerReason,
+    feedSignedOff,
     feedStarted,
     feedStopped,
     feedTagCheckFinished,
@@ -228413,6 +228445,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedRunsOnHere": ["computer", "here", "name"],
     "feedRunsOnThere": ["name", "where"],
     "feedServerReason": ["line", "reason"],
+    "feedSignedOff": [],
     "feedStarted": [],
     "feedStopped": [],
     "feedTagCheckFinished": ["count", "project"],

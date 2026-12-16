@@ -32,6 +32,10 @@ export class DeclaredCloses {
    * Firstmate can settle the answer task `answered`. A marked saved answer
    * instead waits for explicit Done (`answer-done`), which receipts it and
    * closes the answer task `done/answered` without a `card-closed` steer.
+   * Its crewmate's sign-off (INF-2845) ends it as Done does, and the close is
+   * the crewmate's: `CardThreads.signOff` resolves under an action of its
+   * own, which the captain never chose, so no receipt, handoff or wake names
+   * a choice of theirs (INF-5563).
    * Interrupt, cancel and `update_task drop` keep their own closes.
    */
   closeAnsweredTask(
@@ -42,17 +46,18 @@ export class DeclaredCloses {
   ): boolean {
     const record = card.taskId ? this.host.tasks.get(card.taskId) : undefined;
     if (!taskResultResponse(card, record, action, by) || !record || !card.taskId) return false;
-    const choice = card.actions.find((entry) => entry.id === action);
+    const signedOff = action === SIGNED_OFF_ACTION_ID && by === "crewmate";
+    const choice = signedOff ? undefined : card.actions.find((entry) => entry.id === action);
     // A plain result choice is a receipt, never consent or a merge effect.
     // Change tasks still wait for an explicit answered settle and a clean-work check.
     if (choice && !choice.effect)
       this.host.tasks.capture.recordResultHandoff(record.id, { cardId: card.id, action });
     if (this.host.deliverableOf(record) !== "answer") return false;
     const settled = action === SETTLED_BY_REPLY_ACTION_ID ? this.settledWords(card) : undefined;
-    const text = choice
-      ? `chose "${choice.label}"`
-      : action === SIGNED_OFF_ACTION_ID
-        ? "signed off under the answer"
+    const text = signedOff
+      ? "signed off under the answer"
+      : choice
+        ? `chose "${choice.label}"`
         : "marked answer Done";
     const handoff = choice
       ? {
@@ -64,8 +69,9 @@ export class DeclaredCloses {
       .closeTask(card.taskId, {
         status: "done",
         reason: "answered",
-        actor: by === "host" ? "host" : "captain",
+        actor: signedOff ? "crewmate" : by === "host" ? "host" : "captain",
         text,
+        ...(signedOff ? { data: { signedOff: true } } : {}),
         ...(handoff ? { answerHandoff: handoff } : {}),
         ...(handoff && carried ? { answerCarried: carried } : {}),
         ...(handoff && readerWroteCard(this.host.tasks, card) ? { answerReader: true } : {}),

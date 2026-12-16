@@ -1996,6 +1996,7 @@
 "feedRunsOnHere" = "%3$@ は今後 %1$@ で実行されます。次のタスクは%2$@開始します。";
 "feedRunsOnThere" = "%1$@ は今後%2$@実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。";
 "feedServerReason" = "%1$@ · サーバーの説明：%2$@";
+"feedSignedOff" = "あなたの返信を受けて、担当の乗組員が回答を締めくくりました";
 "feedStarted" = "開始";
 "feedStopped" = "停止";
 "feedUndelivered" = "メッセージ未送達：%1$@";

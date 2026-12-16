@@ -159,6 +159,7 @@
   "feedRunsOnHere": "{name} läuft jetzt auf {computer}. Seine nächste Aufgabe startet {here}.",
   "feedRunsOnThere": "{name} läuft jetzt {where}. Seine nächste Aufgabe startet dort; eine bereits laufende endet dort, wo sie begonnen hat.",
   "feedServerReason": "{line} · Der Server meldete: {reason}",
+  "feedSignedOff": "Sein Crewmitglied hat die Antwort abgeschlossen, als du darunter geantwortet hast",
   "feedStarted": "Gestartet",
   "feedStopped": "Gestoppt",
   "feedTagCheckFinished": {

@@ -1996,6 +1996,7 @@
 "feedRunsOnHere" = "%3$@은(는) 이제 %1$@에서 실행돼요. 다음 작업은 %2$@ 시작해요.";
 "feedRunsOnThere" = "%1$@은(는) 이제 %2$@ 실행돼요. 다음 작업은 그곳에서 시작하고, 이미 실행 중인 작업은 시작한 곳에서 끝나요.";
 "feedServerReason" = "%1$@ · 서버 응답: %2$@";
+"feedSignedOff" = "선원이 선장 답장을 받고 답변을 마무리함";
 "feedStarted" = "시작함";
 "feedStopped" = "중지됨";
 "feedUndelivered" = "메시지 전달 안 됨: %1$@";

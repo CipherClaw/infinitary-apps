@@ -2647,6 +2647,7 @@
     <string name="feedRunsOnHere">يعمل %3$s الآن على %1$s. تبدأ مهمته التالية %2$s.</string>
     <string name="feedRunsOnThere">يعمل %1$s الآن %2$s. تبدأ مهمته التالية هناك؛ والمهمة التي بدأت بالفعل تنتهي حيث بدأت.</string>
     <string name="feedServerReason">%1$s · قال الخادم: %2$s</string>
+    <string name="feedSignedOff">اختتم فرد الطاقم الإجابة بعد ردّك تحتها</string>
     <string name="feedStarted">بدأت</string>
     <string name="feedStopped">توقفت</string>
     <plurals name="feedTagCheckFinished">
