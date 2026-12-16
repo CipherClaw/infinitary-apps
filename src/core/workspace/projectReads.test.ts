@@ -93,7 +93,6 @@ describe("reading a project's file", () => {
     expect(rest.total).toBe(count);
   });
 
-  // Fifty reads that stop before a file's end leave no file open.
   it("leaves no file open after reads that stop before the end", async () => {
     const { project } = layout();
     const before = readdirSync("/dev/fd").length;
