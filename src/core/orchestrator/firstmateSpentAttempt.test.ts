@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CutOff } from "@shared/authFailure";
 import type { Card } from "@shared/cards";
+import { formatResetText } from "@shared/quota";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { fakeBinding, fakeSessionFactory } from "../../../tests/helpers/fakeSession";
@@ -403,6 +404,23 @@ describe("a spent allowance on a login Infinitary does not read", () => {
     await tick();
     expect(run.vault.cutOff(ACCOUNT)).toBeUndefined();
     expect(refusals(run)).toHaveLength(1);
+    run.agent.dispose();
+  });
+
+  // Reported: with extra usage switched on and spent, the card said no reset
+  // times were known while the meter showed when the plan's window resets.
+  it("names the plan window's reset on the pause card while extra usage is switched on and spent", async () => {
+    week.extraUsed = 100;
+    const root = scratchDir("spent-attempt-app-");
+    const db = freshDatabase();
+    seedAccount(appPathsFor(root).accountsDir);
+    const run = await boot(root, db);
+    await run.agent.converse("hello");
+    await refusedTurn(run);
+    expect(run.settings.getFirstmatePaused()).toMatchObject({ class: "no_headroom" });
+    expect(pauseCard(run)?.body).toContain(
+      `No connected account has allowance left for your first mate right now (first@example.invalid ${formatResetText(WEEKLY_RESET, START)}).`,
+    );
     run.agent.dispose();
   });
 

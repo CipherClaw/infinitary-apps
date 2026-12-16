@@ -18,7 +18,7 @@ import {
   type QuotaSnapshotView,
   savedResetsNow,
 } from "@shared/quota";
-import { allowanceSpent } from "@shared/quotaSignals";
+import { allowanceSpent, boundsNothing } from "@shared/quotaSignals";
 import { usedOn } from "../../shared/accountUseOn";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import { claudeModelName } from "../claude/claudeModels";
@@ -562,12 +562,17 @@ export class Flagship {
     };
   }
 
-  /** When the flagship's quota resets, for user-facing ladder copy. */
+  /**
+   * When the flagship's quota resets, for user-facing ladder copy: the reset
+   * of the plan window with the least left. Overage and extra usage bound
+   * none of the plan's allowance and are left out: spent extra usage reads 0%
+   * with no reset, so it would hide the reset of a spent plan window.
+   */
   resetText(accountId: string): string | undefined {
     const row = this.snapshotRow(accountId);
     if (!row) return undefined;
     const bounding = [...row.windows]
-      .filter((window) => typeof window.percentRemaining === "number")
+      .filter((window) => typeof window.percentRemaining === "number" && !boundsNothing(window.id))
       .sort((a, b) => (a.percentRemaining ?? 0) - (b.percentRemaining ?? 0))[0];
     return bounding?.resetText;
   }
