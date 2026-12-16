@@ -122,7 +122,7 @@ A steer with no turn running goes back to its owner unread (`takeUndeliveredStee
 The program has no setting for a model request's output or the number of requests in a turn, so the session counts them: a turn stops at `maxModelTurns` model requests, counted from the first words, thinking or context report after each round of tool answers, and at `maxOutputTokens` times four characters of words and thinking in one request.
 The program names one request's calls one by one, each answered before the next, and reports its context use once in each request, so a call opens a request only in a conversation whose program has never reported its context; counting each call can only count too many, never let a turn past its cap.
 Such a stop is the turn's end whatever the program answers while its cancel is on the way, a finished turn or an error included.
-The only typed failure is the `refusal` stop, read as a spent plan; every other failure is prose.
+Every failure is prose: the program types no reached limit (see "A reached limit").
 Background work runs inside the program, out of the host's sight.
 The program cuts a tool answer longer than about 10,000 bytes to its two ends and saves the whole in its own folder, and it has no setting for that limit for an MCP server.
 
@@ -234,7 +234,19 @@ Its JSON names each model group (`command.data.groups`) with its limits (`bucket
 The Gemini group's weekly limit becomes the account's `seven_day` window in the pushed quota store (`usageReport.ts`, `docs/quota.md`), shown with its age like any pushed reading; the other group (Claude and GPT models) and a limit with any other window name are left out, and with no reading the row says nothing was read rather than drawing a meter.
 A report whose groups or limits are not lists reads as nothing, so the last reading stays.
 A running session is never asked: the report is a separate run of the program.
-A spent plan stops work through the typed `refusal` stop, above.
+A spent plan stops work as "A reached limit" says.
+
+## A reached limit
+
+The program never sends the protocol's `refusal` stop for a plan limit: agy 1.5's ACP server ends a prompt only with `end_turn` or `cancelled`, or answers it with a JSON-RPC `-32603` error carrying its message.
+A five-hour or weekly limit reached mid-turn ends the turn in one of two forms: a failed step's message as one message chunk, a newline, a warning sign, a space and the message (`PROGRAM_ERROR_STEP`), and then `end_turn`; or that `-32603` error.
+Either form makes the session ask the program's usage report for the turn's account at once (`AntigravityAllowance.spentUntil`), and the turn waits for that read.
+Only the report decides, never the turn's words: when a Gemini limit of any window, the five-hour one the meter does not show included, has nothing left and a reset still ahead, the turn fails with the spent words and a `no_headroom` cut-off naming the latest such reset (`spentUntil` in `usageReport.ts`).
+The host records that cut-off on the account as any spent allowance (`docs/quota.md`), so the account serves no crewmate work until the reset, its crewmates wait paused, and nothing is saved as a task's result.
+A reading that shows room, or that cannot be taken, leaves the turn as the program ended it: a finished turn with the message as its closing words, or an ordinary failure.
+A model's own words, even ones shaped like the program's message, start no read.
+A later reading ends the hold before its reset once every Gemini limit, the unshown five-hour one included, has room again (`AccountVault.noteReading`).
+The protocol's `refusal` stop, if a program ever sends it, is still read as a spent plan and held against the latest reading's limiting window.
 
 ## On a computer that runs work
 
