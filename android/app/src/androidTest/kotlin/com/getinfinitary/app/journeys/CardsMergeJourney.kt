@@ -498,7 +498,22 @@ class CardsMergeJourney : Journey() {
         val high = bounds.top + bounds.height() / 4
         if (direction == Direction.DOWN) device.swipe(x, low, x, high, 60) else device.swipe(x, high, x, low, 60)
         device.waitForIdle()
-        return shownWords(shownColumn() ?: return false) != before
+        return (restingWords() ?: return false) != before
+    }
+
+    /**
+     * The shown card's words once its column holds still. A swipe ends in a fling the column keeps running after the
+     * swipe returns, and a press during the fling only stops it, so a choice pressed then is never taken.
+     */
+    private fun restingWords(): List<String>? {
+        var last = shownWords(shownColumn() ?: return null)
+        repeat(REST_READS) {
+            SystemClock.sleep(REST_STEP_MS)
+            val now = shownWords(shownColumn() ?: return null)
+            if (now == last) return now
+            last = now
+        }
+        return last
     }
 
     /**
@@ -644,6 +659,8 @@ class CardsMergeJourney : Journey() {
         /** The redial's longest wait, 14 seconds, its 10-second dial and the catch-up after it. */
         const val BACK_IN_REACH_MS = 40_000L
         const val MOST_SCROLLS = 12
+        const val REST_READS = 20
+        const val REST_STEP_MS = 100L
         const val MOST_LEVELS = 4
         /** Tags that start like a card's id but name the pager and the scroller every card holds (HomeScreen.kt). */
         val LAYOUT_TAGS = setOf("card-row", "card-scroll")
