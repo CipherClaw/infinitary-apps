@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { _electron as electron, type FullConfig } from "@playwright/test";
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { startComputerAccounts } from "../src/core/helper/accounts";
 import { runGrokImage } from "../src/core/image/grokImage";
 import { startCore } from "../src/core/index";
@@ -196,10 +196,6 @@ describe.each(CASES)("$launch that names $names", ({ start, models, address, pic
     });
     run = await start(models);
   }, 120_000);
-
-  afterEach(() => {
-    asked.length = 0;
-  });
 
   afterAll(async () => {
     await run?.stop();

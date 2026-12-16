@@ -11,13 +11,9 @@ const XAI_API_URL = "https://api.x.ai/v1";
  */
 let standIn: string | undefined;
 
-/** Asks `url` from now on; the answer puts back the one before. */
-export function standInXai(url: string | undefined): () => void {
-  const before = standIn;
+/** Points every runtime made from now on, and every picture, at `url`, or at xAI without one. */
+export function standInXai(url: string | undefined): void {
   standIn = url;
-  return () => {
-    standIn = before;
-  };
 }
 
 export function xaiApiUrl(): string {
