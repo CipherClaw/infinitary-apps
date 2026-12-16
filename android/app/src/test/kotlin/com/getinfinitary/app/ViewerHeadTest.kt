@@ -38,6 +38,7 @@ class ViewerHeadTest(language: String) : PhoneScreenFixture() {
         val titles = listOf(
             PhoneMessages.`phoneMediaTitlePicture`(), PhoneMessages.`phoneMediaTitleDiagram`(), PhoneMessages.`phoneMediaTitleRecording`(),
             PhoneMessages.`sentPicturesViewerTitle`(), PhoneMessages.`uiLogReaderUntitled`(), PhoneMessages.`phoneCardRisk`(),
+            PhoneMessages.`composerPicturesNotSent`(),
         )
         compose.setContent {
             PhoneLook(dark = false) { Column(Modifier.verticalScroll(rememberScrollState())) { for (title in titles) ViewerHead(title, onDone = {}) } }
