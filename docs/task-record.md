@@ -419,8 +419,10 @@ A ref is made only when the folder has no ref of that name and git there holds t
 Git itself refuses to make a ref whose name is taken, so a ref that is there is never moved, even one another program made while the repair ran.
 A saved ref a person deletes comes back at the next launch while git still holds its commit.
 A save whose commit is gone, a project no longer here and a folder git cannot read are passed over, and each launch looks at them again.
+Git's cleanup deletes a commit no ref has named for two weeks, and a ref made midway through one may be left naming nothing, which fails every later cleanup there.
+So the app starts no cleanup of its own until the launch has named the saves again (`holdCleanups` in `src/core/workspace/git.ts`), and the repair passes over a project where one that anything else started is under way.
 The repair runs in the background once the query indexes are built, reads the record in the record's read process (`savedWorkPage`), and does not run while a move of the first mate waits.
-`savedWorkRefs.bounded.test.ts` runs every state of a save, and every pair of the main ones, on real git, and `core.savedWork.test.ts` launches the core over a project moved without its saved refs.
+`savedWorkRefs.bounded.test.ts` runs every state of a save, every pair of the main ones and every step of a cleanup under way, on real git, and `core.savedWork.test.ts` launches the core over projects moved without their saved refs, one of them due for a cleanup.
 
 ## Starting dropped work again
 

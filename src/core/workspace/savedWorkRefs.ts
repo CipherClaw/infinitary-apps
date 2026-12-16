@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { SavedWorkPage } from "../storage/savedWork";
 import { git, gitFailure } from "./git";
@@ -23,6 +23,15 @@ const PAGE = 2_000;
  */
 const MAX_REFUSED = 20;
 
+/**
+ * What git keeps in a repository's folder while it cleans up there: the first
+ * is `git gc`'s own, the second `git maintenance run`'s around any cleanup it starts.
+ */
+const CLEANUP_LOCKS = ["gc.pid", "objects/maintenance.lock"];
+
+/** The age at which `git gc` takes such a file as left by a cleanup that died. */
+const CLEANUP_LOCK_LEFT_MS = 12 * 60 * 60 * 1000;
+
 /** Where the record's saves live, and no other ref does. */
 const SAVED_WORK = [KEPT_REF_PREFIX, OLDER_KEPT_REF_PREFIX, AWAY_COPY_REF_PREFIX];
 /** A task's id and, on an away copy's ref, the moment it moved. */
@@ -32,7 +41,8 @@ const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
 /**
  * Reads every save the record names and makes again each ref its project's
  * folder lacks, one project after another. A project that is not here, or
- * whose folder git cannot read, is passed over until the next launch.
+ * whose folder git cannot read or is cleaning up, is passed over until the
+ * next launch.
  */
 export async function nameSavedWorkAgain(options: {
   page: (after: number, limit: number) => Promise<SavedWorkPage>;
@@ -90,8 +100,10 @@ function savesWork(ref: string): boolean {
  * else. Git itself refuses to make a ref whose name is taken, so one another
  * program makes meanwhile stays as it was made. A commit missing any file or
  * any part of its history gets no ref: a ref to it would fail every later
- * cleanup and copy of the person's repository. Answers how many it made, and
- * how many it left missing.
+ * cleanup and copy of the person's repository. So would one made midway
+ * through a cleanup, which read the refs before this one and deletes what none
+ * of them named, so it makes none while git cleans up there. Answers how many
+ * it made, and how many it left missing.
  */
 export async function makeMissingRefs(
   repoDir: string,
@@ -104,6 +116,7 @@ export async function makeMissingRefs(
   );
   const missing = [...refs].filter(([ref]) => !there.has(ref)).reverse();
   if (!missing.length) return { made: 0, left: 0 };
+  await refuseDuringCleanup(repoDir);
   // `--exclude-promisor-objects` also keeps git from asking a partial clone's
   // host for what is not here.
   const held = new Set(
@@ -140,6 +153,8 @@ export async function makeMissingRefs(
       ),
     signal,
   );
+  // Asked again: one may have started since, beside a check that takes seconds.
+  if (whole.length) await refuseDuringCleanup(repoDir);
   // No signal here: a transaction stopped halfway leaves git's lock files.
   const made = await taken(
     whole,
@@ -151,6 +166,21 @@ export async function makeMissingRefs(
     signal,
   );
   return { made: made.length, left: missing.length - made.length };
+}
+
+/** Throws while git cleans up in this repository, whoever started it. */
+async function refuseDuringCleanup(repoDir: string): Promise<void> {
+  const locks = await git(repoDir, [
+    "rev-parse",
+    "--path-format=absolute",
+    ...CLEANUP_LOCKS.flatMap((lock) => ["--git-path", lock]),
+  ]);
+  const cleaning = locks.split("\n").some((lock) => {
+    const madeAt = statSync(lock, { throwIfNoEntry: false })?.mtimeMs;
+    return madeAt !== undefined && Date.now() - madeAt < CLEANUP_LOCK_LEFT_MS;
+  });
+  // i18n-exempt: a log line
+  if (cleaning) throw new Error("git is cleaning up there");
 }
 
 const lines = (all: readonly string[]): string => all.map((line) => `${line}\n`).join("");

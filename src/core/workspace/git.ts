@@ -126,6 +126,9 @@ const cleanups = new GitCleanups({
     ),
 });
 
+/** Holds every project's cleanup after a fetch until the release it answers is called. */
+export const holdCleanups = (): (() => void) => cleanups.hold();
+
 /** Asks for the cleanup a fetch in `repoDir` would have started, and never fails the fetch. */
 async function cleanAfterFetch(repoDir: string): Promise<void> {
   const gitFolder = await gitFolderOf(repoDir).catch(() => undefined);

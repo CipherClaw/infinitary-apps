@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
@@ -165,4 +165,71 @@ it("makes the saved-work refs a move left behind again at launch, and never move
     async () => expect(await refs(shop)).toEqual({ ...wanted, [keptRefFor("twice")]: elsewhere }),
     { timeout: 20_000, interval: 50 },
   );
+});
+
+// INF-13489: each launch fetches, the app runs git's cleanup after a fetch,
+// and a cleanup deletes what no ref named for two weeks. The launch holds it
+// until the saves are named again.
+it("names a moved project's old saves before git's cleanup that its launch fetch is due", async () => {
+  const root = scratchDir("infinitary-saved-work-due-");
+  userDataDir = scratchDir("infinitary-saved-work-");
+  quotaDir = quotaFixture("infinitary-saved-work-quota-");
+  process.env.PI_OFFLINE = "1";
+  const before = join(root, "before");
+  const shop = join(root, "shop");
+  const origin = join(root, "origin");
+  const ref = keptRefFor("old");
+  const sha = (await projectWith(before, [ref])).get(ref)?.[0] ?? "";
+  await movedTo(shop, before);
+  await git(root, ["clone", "--quiet", shop, origin]);
+  for (const [name, value] of [
+    ["remote.origin.url", origin],
+    ["remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*"],
+    ["fetch.unpackLimit", "1"],
+    ["gc.autoPackLimit", "1"],
+    // Git 2.54's default one drops old history on a schedule of its own.
+    ["maintenance.strategy", "gc"],
+  ] as const)
+    await git(shop, ["config", name, value]);
+  await git(shop, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
+  const packs = join(shop, ".git", "objects", "pack");
+  const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  for (const name of readdirSync(packs)) utimesSync(join(packs, name), monthAgo, monthAgo);
+  /** Another person's commit, which the next fetch brings in a pack of its own. */
+  const pushed = async (message: string): Promise<string> => {
+    await git(origin, [
+      ...["-c", "user.name=Test", "-c", "user.email=test@localhost"],
+      ...["commit", "--quiet", "--allow-empty", "-m", message],
+    ]);
+    return git(origin, ["rev-parse", "HEAD"]);
+  };
+  const atLaunch = await pushed("second");
+
+  const db = openDatabase(userDataDir);
+  const tasks = new TaskService({ db });
+  seedProject(db, { id: "shop", name: "shop", path: shop, origin });
+  seedTask(tasks, { id: "old", title: "Work old", status: "idle", repoId: "shop" });
+  await retireClosedCopy(tasks, "old", async () => ({
+    outcome: "removed",
+    kept: { ref, sha, dirty: false, unlandedCommits: 1 },
+  }));
+  db.exec("DROP INDEX task_events_saved_work");
+  db.close();
+
+  core = await startCore(fakeHost(userDataDir).host);
+  await vi.waitFor(
+    async () =>
+      expect(await refs(shop)).toMatchObject({ [ref]: sha, "refs/remotes/origin/main": atLaunch }),
+    { timeout: 20_000, interval: 50 },
+  );
+
+  // A later fetch's cleanup is held no more, and keeps the save it finds named.
+  await pushed("third");
+  await git(shop, ["fetch", "--quiet", "origin"]);
+  await vi.waitFor(
+    () => expect(readdirSync(packs).filter((name) => name.endsWith(".pack"))).toHaveLength(1),
+    { timeout: 20_000, interval: 50 },
+  );
+  expect(await git(shop, ["log", "-1", "--format=%s", ref])).toBe("save 0");
+  await git(shop, ["gc", "--quiet"]);
 });

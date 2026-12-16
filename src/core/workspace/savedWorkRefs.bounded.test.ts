@@ -1,3 +1,4 @@
+import { execFileSync, spawn } from "node:child_process";
 import {
   cpSync,
   existsSync,
@@ -5,6 +6,8 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -22,6 +25,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 /** What another program does to a folder between the repair's read of its refs and its write. */
 const meanwhile = vi.hoisted(() => new Map<string, () => void>());
+/** What another program does to a folder while the repair checks that its saves are whole. */
+const whileChecked = vi.hoisted(() => new Map<string, () => void>());
 vi.mock("./git", async (importOriginal) => {
   const real = await importOriginal<typeof Git>();
   return {
@@ -31,6 +36,7 @@ vi.mock("./git", async (importOriginal) => {
         meanwhile.get(repoDir)?.();
         meanwhile.delete(repoDir);
       }
+      if (args.includes("--objects")) whileChecked.get(repoDir)?.();
       return real.git(repoDir, args, options);
     },
   };
@@ -293,4 +299,128 @@ describe("saved work named again", () => {
     expect(logged).toEqual([`[workspace] saved work named again in ${repo}: 1 made, 0 left`]);
     expect(existsSync(join(repo, ".git", "refs", "heads", "made"))).toBe(false);
   });
+});
+
+const DAY = 24 * 60 * 60 * 1000;
+const PROGRAMS = execFileSync("git", ["--exec-path"], { encoding: "utf8" }).trim();
+
+/**
+ * Git's programs, with a cleanup run from here stopped before the nth command
+ * of it, itself the first, until `go` is in the folder `RACE` names.
+ */
+function stoppableGit(): string {
+  const dir = scratchDir("infinitary-saved-refs-git-");
+  for (const name of readdirSync(PROGRAMS))
+    if (name !== "git") symlinkSync(join(PROGRAMS, name), join(dir, name));
+  const script = `#!/bin/sh
+n=$(($(cat "$RACE/count" 2>/dev/null || echo 0) + 1))
+echo $n > "$RACE/count"
+if [ "$n" = "$STOP_AT" ]; then
+  touch "$RACE/stopped"
+  while [ ! -e "$RACE/go" ]; do sleep 0.02; done
+fi
+exec "${join(PROGRAMS, "git")}" "$@"
+`;
+  writeFileSync(join(dir, "git"), script, { mode: 0o755 });
+  return dir;
+}
+
+/** A project whose cleanup is due, holding a save no ref has named for longer than git keeps one. */
+async function dueForCleanup(): Promise<{ project: string; save: string }> {
+  const project = scratchDir("infinitary-saved-refs-due-");
+  const run = (...args: string[]) => git(project, ["-c", "maintenance.auto=false", ...args]);
+  await run("init", "--quiet", "--initial-branch=main");
+  for (const [name, value] of [
+    ["user.name", "Test"],
+    ["user.email", "test@localhost"],
+    ["gc.autoPackLimit", "1"],
+    // Git 2.54's default one drops old history on a schedule of its own.
+    ["maintenance.strategy", "gc"],
+  ] as const)
+    await run("config", name, value);
+  await run("commit", "--quiet", "--allow-empty", "-m", "first");
+  const file = await git(project, ["hash-object", "-w", "--stdin"], { input: "saved\n" });
+  const tree = await git(project, ["mktree"], { input: `100644 blob ${file}\tfile\n` });
+  const save = await run("commit-tree", tree, "-p", "HEAD", "-m", "save");
+  await run("update-ref", refOf("a"), save);
+  await run("repack", "-a", "-d", "--quiet");
+  await run("update-ref", "-d", refOf("a"));
+  const packs = join(project, ".git", "objects", "pack");
+  const monthAgo = new Date(Date.now() - 30 * DAY);
+  for (const name of readdirSync(packs)) utimesSync(join(packs, name), monthAgo, monthAgo);
+  for (const message of ["second", "third"]) {
+    await run("commit", "--quiet", "--allow-empty", "-m", message);
+    await run("repack", "-d", "--quiet");
+  }
+  return { project, save };
+}
+
+// INF-13489: main came to run git's cleanup after each fetch, and a launch
+// fetches. A ref made midway through a cleanup named a commit git then
+// deleted, and every later cleanup of the project failed.
+describe("saved work named again beside git's cleanup", () => {
+  it("never leaves a ref whose commit a cleanup deletes, at whichever of its steps the repair comes", async () => {
+    const due = await dueForCleanup();
+    const programs = stoppableGit();
+    const ref = refOf("a");
+    const steps: string[] = [];
+    for (let stopAt = 1, stopped = true; stopped; stopAt += 1) {
+      const project = join(scratchDir("infinitary-saved-refs-"), "project");
+      cpSync(due.project, project, { recursive: true, preserveTimestamps: true });
+      const race = scratchDir("infinitary-saved-refs-race-");
+      const cleanup = spawn(
+        join(programs, "git"),
+        ["-C", project, "-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
+        {
+          env: { ...process.env, GIT_EXEC_PATH: programs, RACE: race, STOP_AT: `${stopAt}` },
+          stdio: "ignore",
+        },
+      );
+      const ended = new Promise((done) => cleanup.once("close", done));
+      await vi.waitFor(
+        () => expect(existsSync(join(race, "stopped")) || cleanup.exitCode !== null).toBe(true),
+        { timeout: 10_000, interval: 20 },
+      );
+      stopped = existsSync(join(race, "stopped"));
+      const said = await makeMissingRefs(project, new Map([[ref, due.save]])).then(
+        ({ made }) => `${made} made`,
+        (caught: Error) => caught.message,
+      );
+      writeFileSync(join(race, "go"), "");
+      await ended;
+      const kept = await git(project, ["cat-file", "-e", due.save]).then(
+        () => "kept",
+        () => "deleted",
+      );
+      const named = await git(project, ["for-each-ref", "--format=%(objectname)", ref]);
+      steps.push(`${said}, its commit ${kept}${named ? ` and named ${named}` : ""}`);
+      // Git's own cleanup reads every ref, and fails on one that names nothing.
+      await git(project, ["gc", "--quiet"]);
+    }
+    const during = steps.slice(1, -1);
+    expect(during.length).toBeGreaterThan(2);
+    expect(steps).toEqual([
+      `1 made, its commit kept and named ${due.save}`,
+      ...during.map(() => "git is cleaning up there, its commit deleted"),
+      "0 made, its commit deleted",
+    ]);
+  });
+
+  it.each(["gc.pid", "objects/maintenance.lock"])(
+    "passes over a project from the moment %s is there, and not once it is a day old",
+    async (lock) => {
+      const repo = join(scratchDir("infinitary-saved-refs-"), "project");
+      cpSync(template, repo, { recursive: true });
+      const named = new Map([[refOf("a"), shaOf("a", "whole")]]);
+      const path = join(repo, ".git", lock);
+      whileChecked.set(repo, () => writeFileSync(path, ""));
+      await expect(makeMissingRefs(repo, named)).rejects.toThrow("git is cleaning up there");
+      whileChecked.delete(repo);
+      await expect(makeMissingRefs(repo, named)).rejects.toThrow("git is cleaning up there");
+      expect(await git(repo, ["for-each-ref", "refs/infinitary"])).toBe("");
+      const dayAgo = new Date(Date.now() - DAY);
+      utimesSync(path, dayAgo, dayAgo);
+      expect(await makeMissingRefs(repo, named)).toEqual({ made: 1, left: 0 });
+    },
+  );
 });
