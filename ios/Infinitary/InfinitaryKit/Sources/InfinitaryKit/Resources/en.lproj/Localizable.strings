@@ -146,7 +146,7 @@
 "accountsCustomApiChooseFailed" = "Could not choose this model.";
 "accountsCustomApiChooseLater" = "Choose later";
 "accountsCustomApiChooseQuestion" = "Which model should your first mate answer with?";
-"accountsCustomApiColumnFirstmate" = "FIRSTMATE";
+"accountsCustomApiColumnFirstmate" = "FIRST MATE";
 "accountsCustomApiColumnModel" = "MODEL";
 "accountsCustomApiColumnStatus" = "STATUS";
 "accountsCustomApiCommandApproval" = "Save or Fetch from server runs this command to get a token. Infinitary runs it again after the refresh interval or one refusal.";

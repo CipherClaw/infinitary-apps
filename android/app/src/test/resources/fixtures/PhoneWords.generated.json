@@ -150,7 +150,7 @@
   {"said":{"m":"accountsCustomApiChooseFailed"},"words":"Could not choose this model."},
   {"said":{"m":"accountsCustomApiChooseLater"},"words":"Choose later"},
   {"said":{"m":"accountsCustomApiChooseQuestion"},"words":"Which model should your first mate answer with?"},
-  {"said":{"m":"accountsCustomApiColumnFirstmate"},"words":"FIRSTMATE"},
+  {"said":{"m":"accountsCustomApiColumnFirstmate"},"words":"FIRST MATE"},
   {"said":{"m":"accountsCustomApiColumnModel"},"words":"MODEL"},
   {"said":{"m":"accountsCustomApiColumnStatus"},"words":"STATUS"},
   {"said":{"m":"accountsCustomApiCommandApproval"},"words":"Save or Fetch from server runs this command to get a token. Infinitary runs it again after the refresh interval or one refusal."},

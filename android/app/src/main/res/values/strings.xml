@@ -153,7 +153,7 @@
     <string name="accountsCustomApiChooseFailed">Could not choose this model.</string>
     <string name="accountsCustomApiChooseLater">Choose later</string>
     <string name="accountsCustomApiChooseQuestion">Which model should your first mate answer with?</string>
-    <string name="accountsCustomApiColumnFirstmate">FIRSTMATE</string>
+    <string name="accountsCustomApiColumnFirstmate">FIRST MATE</string>
     <string name="accountsCustomApiColumnModel">MODEL</string>
     <string name="accountsCustomApiColumnStatus">STATUS</string>
     <string name="accountsCustomApiCommandApproval">Save or Fetch from server runs this command to get a token. Infinitary runs it again after the refresh interval or one refusal.</string>

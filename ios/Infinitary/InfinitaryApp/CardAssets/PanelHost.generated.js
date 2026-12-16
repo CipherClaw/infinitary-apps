@@ -11483,11 +11483,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "zh-Hant":
         return `大副`;
       case "en-XA":
-        return `[ƑÎŔŠŢṀÅŢÉ ~~~]`;
+        return `[ƑÎŔŠŢ ṀÅŢÉ ~~~~]`;
       case "ar-XB":
-        return `‮FIRSTMATE‬`;
+        return `‮FIRST MATE‬`;
     }
-    return `FIRSTMATE`;
+    return `FIRST MATE`;
   }
   function accountsCustomApiColumnModel() {
     switch (currentLanguage()) {
