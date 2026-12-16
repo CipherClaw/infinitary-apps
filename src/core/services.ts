@@ -903,6 +903,11 @@ export async function createServices(
     catalog: () => quota.latestModels()?.models ?? [],
     recordUsage,
   });
+  // The crew's restore draws each open merge card's project-files line, which
+  // names rules the scheduler keeps, but startHomeAutomation makes the
+  // scheduler only once the supervisor exists: until then the line names each
+  // rule by its file, and reading the scheduler itself would fail the start.
+  let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   const supervisor: CrewSupervisor = startHomeCrew({
     actionGate: actionGateAtHome(tasks, crewApproval, crewRecords, decisions),
     webSearch,
@@ -981,7 +986,7 @@ export async function createServices(
       projectContributions: () => projectContributions,
       secrets: () => secrets,
       secretBrings: () => secretBrings,
-      fileRules: (repoId) => scheduler.fileRules(repoId),
+      fileRules: (repoId) => automationScheduler?.fileRules(repoId) ?? [],
       port: () => computerPort,
       firstmate: () => firstmate,
     },
@@ -1178,6 +1183,9 @@ export async function createServices(
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
   });
+  automationScheduler = scheduler;
+  // Restored cards drew their project-files lines before the rules had names.
+  supervisor.cards.refreshSettleFacts();
   const decisionUses = { db, tasks, models: decisions, settings, ticker };
   const corrections = startCorrections({
     ...decisionUses,

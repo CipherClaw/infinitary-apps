@@ -420,6 +420,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.projectAccountChoices.integration.test.ts` | real project setup and account storage, with disposable local Git repositories | 60 s, including boot |
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |
 | `src/core/core.boot.test.ts` | the whole core, booted once per case, real git | 60 s default per boot |
+| `src/core/core.boot.projectFiles.test.ts` | the whole core booted twice on one home, real git in a scratch project, at the run's own priority | 60 s for both boots (Mac 3.6 s) |
 | `src/core/core.connection.test.ts` | the whole core and its connection on loopback, the e2e mock provider | 60 to 120 s on its boots |
 | `src/core/core.connection.phonePush.test.ts` | the whole core and its connection on loopback, a stand-in relay and a stand-in usage endpoint | 60 to 120 s on its boots |
 | `src/main/homeConnection.remoteAccess.test.ts` | the whole core and home connection on loopback, with disposable Tailscale, DNS-SD, SSH route and relay boundaries | 60 s including boot |
