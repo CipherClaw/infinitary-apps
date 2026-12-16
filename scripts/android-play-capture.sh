@@ -28,7 +28,8 @@ capture() {
         display="$(adb shell dumpsys SurfaceFlinger --display-id | awk -v n="$display_index" 'NR==n {print $2}')"
         [[ "$display" =~ ^[0-9]+$ ]]
     fi
-    while IFS=' ' read -r locale language catalog; do
+    # ADB forwards stdin to the device; keep the remaining locale rows on their own descriptor.
+    while IFS=' ' read -r -u 3 locale language catalog; do
         adb shell pm clear "$package"
         adb shell cmd locale set-app-locales "$package" --user 0 --locales "$language"
         # ADB can return success for a failed instrumentation case; the runner's completed case is the receipt.
@@ -43,7 +44,7 @@ capture() {
             adb exec-out run-as "$package" tar -C files/play-listing -cf - . | tar -xf - -C "$target"
         fi
         grep -q '^OK (1 test)' <<< "$result"
-    done <<< "$languages"
+    done 3<<< "$languages"
 }
 
 rotate() {
