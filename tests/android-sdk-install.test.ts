@@ -9,7 +9,14 @@ import {
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-type Step = { id?: string; name?: string; if?: string; uses?: string; run?: string; with?: Record<string, unknown> };
+type Step = {
+  id?: string;
+  name?: string;
+  if?: string;
+  uses?: string;
+  run?: string;
+  with?: Record<string, unknown>;
+};
 
 // What sdkmanager printed when the emulator action's download of the system image arrived corrupt (android.yml run
 // 49692494387, job 9 of 20); the emulator never booted and no journey ran. sdkmanager exits 1 on it.
@@ -63,7 +70,12 @@ it("fails after its last try when every download arrives corrupt", async () => {
   const stand = sdkmanager(3);
 
   await expect(
-    installSdkPackages({ sdkmanager: stand.path, packages: IMAGE_AND_EMULATOR, pauseMs: 0, log: () => {} }),
+    installSdkPackages({
+      sdkmanager: stand.path,
+      packages: IMAGE_AND_EMULATOR,
+      pauseMs: 0,
+      log: () => {},
+    }),
   ).rejects.toThrow(
     "sdkmanager exited with 1 on each of its 3 tries to install emulator system-images;android-36;google_apis;x86_64",
   );
@@ -85,7 +97,9 @@ it("installs the emulator action's packages before the action runs, whenever it 
   expect(avd).toBeLessThan(emulator);
   expect(steps[install]?.if).toBe(action?.if);
   // EMULATOR_PACKAGES copies this commit's install list; another commit may install other packages.
-  expect(action?.uses, "read the new commit's src/sdk-installer.ts into EMULATOR_PACKAGES").toBe(EMULATOR_ACTION);
+  expect(action?.uses, "read the new commit's src/sdk-installer.ts into EMULATOR_PACKAGES").toBe(
+    EMULATOR_ACTION,
+  );
   const level = action?.with?.["api-level"];
   expect(EMULATOR_PACKAGES).toContain(`platforms;android-${level}`);
   expect(EMULATOR_PACKAGES).toContain(
