@@ -329,6 +329,9 @@ A round's bubble reads as the iPhone's and the Mac's (`docs/composer.md`, "The l
 A card round is one row, clear of the first mate's 24 dp mark column: the card mark and title, 8 dp, then Chose “…” or the typed words in the bubble, which keeps up to 55% of the row; while the first mate works on a newest card round that was no message, its ember mark stands in that column with no words.
 Home's stage draws above the message box, so a round's touch area, which Android widens to 48 dp, never takes the bottom of the card pager's own.
 On a phone on its side the message box draws no rounds, as an iPhone on its side shows none, so the card keeps the little height there is.
+While a stylus is in use, the message box moves to the top of Home's column with room for four lines, as the iPad's does for Apple Pencil (`docs/ios.md`, "Native shell and component ownership"; `PhoneStylus.kt`): a stylus touching or held over the window moves it, and a finger on a field, or a hardware key that focuses one, puts it back at the foot.
+A field a stylus took for writing keeps the box where it is until the writing ends, and the box moves in one column and beside a tablet's sidebar, never while the layout heeds a fold or a card is maximized (`PhonePages.composerOnTop`).
+On Android 14 and later every text field takes handwriting, the message box, a card's reply and fields, the steer box and the Tasks search among them; a stylus stroke over Home's stage no longer puts the keyboard down, so a stroke that starts writing keeps its field (`KeyboardDown.kt`).
 It sends the words and up to the picture budget's photos, from the system Photo Picker or pasted, as JPEG of at most 2,048 px with 12 MB a set (`PhonePictureBudget.SET_BYTES`) rather than the iPhone's 25 MB: a message goes as one frame, and OkHttp closes the socket rather than send more than 16 MiB (`PhoneSocket.MOST_BYTES`), so a longer message is refused before it is sent and stays in the box.
 The app asks for Android's large heap, since encoding such a frame holds several copies of it at once; dictation is the keyboard's own.
 A paste, from the box's menu, Ctrl+V or the keyboard's own clipboard, adds each copied picture that carries no words as one more photo, weighed by the same budget, and pastes the rest as words, as the iPhone's box does; a picture dropped on the box or sent by the keyboard joins the photos the same way, and a computer that lets the phone only read takes words alone.
@@ -389,6 +392,7 @@ Text size follows the system font scale into cards through `text-scale`, and the
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
 Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide").
+Once the device has seen a stylus, Appearance ends with Move the message box for a stylus, this device's own switch, on from the start and never sent to the computer; off, the message box stays at the foot whatever the stylus does ("The message box and the Conversation").
 
 #### Google in Settings
 
@@ -538,8 +542,13 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+Shift+F | Search Tasks |
 | Ctrl+Shift+C on Home's crew scene | Browse the crew: Tab selects each crewmate in turn, Space opens its summary, Escape stops |
 | Ctrl+Shift+P | The project filter, on its checked row: the arrows move and Enter picks |
+| Ctrl+Alt+Shift+P | Show all projects, while a project is focused |
 | Ctrl+Shift+] and Ctrl+Shift+[ | The next and previous card on Home, going round past either end; held, each turns one card |
-| Ctrl+, | Settings |
+| Ctrl+Alt+Shift+] | The next new card on Home, as "N new" does |
+| Ctrl+Shift+M | Put the shown card aside, or hide the card a panel shows; on a compact window, close a record over Home or Tasks |
+| Ctrl+Shift+K | Put the on-screen keyboard down, keeping the words |
+| Ctrl+, | Settings; inside Settings, back to its list |
+| Up and Down arrows on the Settings list | Move among its rows, starting on Your computer |
 | Ctrl+I | Your computer: the arrows move among the kept computers and Enter shows one |
 | Ctrl+J, Ctrl+Shift+J | The shown card's next or previous question, with focus on it so its keys answer it |
 | Ctrl+Enter | Send the message box or the Steer box |
@@ -549,14 +558,31 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Context-menu key on a row | Open record, Pin and the row's moves |
 | Arrow keys on the theme tiles | Pick a theme |
 | Arrow keys, + and -, 0 on the crew scene | Pan, zoom, and back to the opening size |
-| Ctrl+[ in a task's record | Back to Tasks |
-| Escape | Close the record or the sheet on top |
+| Ctrl+[ | Back: from a task's record to Tasks, from a record over Home, and from a Settings page to its list |
+| Escape | Close the record or the sheet on top; with a record's drop question open, Cancel |
 
 The Meta key works in place of Ctrl, except for Stop, and every control is reached with Tab and pressed with Enter or Space.
+One table holds each command's keys and words (`PhoneKeyCommand`, `PhoneKeyCommands.kt`): the workspace matches presses against it, and the activity gives Android's own shortcut list, which Meta+/ or a keyboard's shortcut key opens, the same rows in the app's language (`onProvideKeyboardShortcuts`).
+A command never takes a key a text field needs: the new chords all hold Ctrl with Shift or Alt, which no field types, and Ctrl+Z stays the field's own undo while a field holds the focus.
 Tab leaves a field of several lines, such as a card's reply on its face or back, a note's comment, the message box or the Steer box, for the next control rather than typing a tab, and Shift+Tab leaves it for the one before (`TabLeavesField.kt`).
 The shortcuts keep working after the control holding the focus goes away, such as the Tasks search after Close search or Escape: Compose then focuses nothing, so the workspace takes the focus back (`PhoneWorkspace.kt`), while an open record keeps its own.
 A tap in a card's body gives its page the focus, and on a touch screen a body drawn again, as when one of a run card's rows leaves, hands it to no field: Compose would otherwise search down from the page it is removing and focus the reply field, opening the keyboard with nothing pressed (`focusLeavesPageOnPress`).
 A press on a field still takes the focus, and a hardware keyboard's arrow keys, which leave touch mode first, still move it out of the page.
+
+#### How Android's keys compare
+
+Each command the iPhone binds has the Android row above, with Ctrl or Meta for Command, and each row of `docs/keyboard.md` compares as below.
+
+| `docs/keyboard.md` and the iPhone | Android | Why they differ |
+| --- | --- | --- |
+| ⌘1 to ⌘4 press a card's choices on the Mac | Ctrl+1 to Ctrl+4 pick the tabs | The iPhone binds ⌘1 to ⌘4 to its tabs, and the phones keep the same keys for the same thing |
+| Show all projects, chosen by name on the Mac and from the View menu on the iPhone, with no key | Ctrl+Alt+Shift+P | Android has no menu bar to list it, so it takes Focus on a project's chord with Alt, as the next new card's chord adds Alt to Next |
+| ⇧⌘M on the iPhone's Tasks record sheet and crew record | Ctrl+Shift+M closes a record over a compact window's Home or Tasks | The same |
+| The iPhone's Appearance takes the up and down arrows between its rows | Android's own focus search moves among Appearance's rows with the arrows | Compose moves focus by the arrows already, so no key of the app's own is needed |
+| ⌘K, ⌘L, ⇧⌘L, F6, ⇧⌘U, ⌥⇧⌘M, ⇧⌘A, ⌘F and ⌘G, ⌘S, ⌥⌘P, ⌘+ ⌘- ⌘0, the cursor and visual modes, and every command chosen by name | None | The iPhone has none of these either: the phones have no command search, window parts, side views, card list, find field, cursor, ambient music or zoom of their own, and Android adds no feature the iPhone lacks ("The rules both phone apps keep") |
+| A panel's own commands (`docs/keyboard.md`, "A panel's commands") | None | A phone's panel is the computer's page read on the phone, and neither phone runs a panel's commands |
+| Two-key shortcuts and key changes | None | Neither phone keeps a keymap of its own; each phone's keys are fixed |
+
 
 ### The crew scene
 
