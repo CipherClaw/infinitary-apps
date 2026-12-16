@@ -108,7 +108,9 @@ export function phoneHeavyCards(core: Core, home: HeavyCardsHome) {
             throw new Error("The heavy archive card is not open");
           awayCards.splice(awayCards.indexOf(card), 1);
           archive = undefined;
-          await core.dispatch("inf:cards:close", [card]);
+          // Withdrawn by its author, unseen, so it leaves the list: `inf:cards:close` only puts a card aside, and the
+          // list would still carry its megabyte.
+          core.services.supervisor.closeCard(card, { kind: "firstmate" }, "Weak link test");
           return { ok: true };
         }
         default:
