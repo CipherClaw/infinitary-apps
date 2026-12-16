@@ -5,7 +5,7 @@ import {
   missedRequestNote,
   wholeResult,
 } from "../prompts/liveVoiceCall";
-import { HeardTurns } from "./heardTurns";
+import { HeardTurns, MID_REQUEST_MS } from "./heardTurns";
 import {
   parse,
   REFUSED_SETUP,
@@ -32,7 +32,8 @@ const APPEND_BYTES = 500;
 /**
  * How long a result waits for the voice to answer what the captain is saying.
  * One that lands first takes that answer's place: the voice tells the result
- * and never marks the new request.
+ * and never marks the new request. Past this it still waits for the captain
+ * to finish, so a request is never cut in two.
  */
 const ANSWER_MS = 4_000;
 /** How long the voice is quiet before an answer that marked nothing is over. */
@@ -152,7 +153,7 @@ export async function openGptLiveVoice(input: {
       const now = Date.now();
       const answered =
         markedAt >= captainEnd || (voiceEnd > captainEnd && now - lastVoice >= ANSWERED_MS);
-      if (!answered && now < next.until) {
+      if (!answered && now < Math.max(next.until, lastWords + MID_REQUEST_MS)) {
         telling = setTimeout(tellResults, 100);
         return;
       }

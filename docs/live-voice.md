@@ -64,7 +64,8 @@ A word heard goes into one request and never a second, so a mark with nothing ne
 A listening sound joins what the person said on either side of it only when they go on within two seconds (`MID_REQUEST_MS`).
 A result longer than one append takes goes in pieces that join back to it exactly (`appendPieces`).
 Each result the voice says carries a note that it is the whole result (`wholeResult`): without one, GPT-Live makes up details to go with it.
-A result that comes while the person asks for something else waits until the voice has answered or marked those words, four seconds at most (`ANSWER_MS`), because GPT-Live drops the words a result lands on.
+A result that comes while the person asks for something else waits until the voice has answered or marked those words, because GPT-Live drops the words a result lands on.
+That wait ends after four seconds (`ANSWER_MS`), or once the person has paused for two (`MID_REQUEST_MS`) when they are still talking then.
 Words it still let pass by then become a request of their own, so the first mate answers them rather than the voice guessing.
 The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
 The test call's typed words go in as the session opens, since GPT-Live reads a later typed note without starting work.

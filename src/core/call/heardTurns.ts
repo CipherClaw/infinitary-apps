@@ -14,7 +14,7 @@ type Turn = { who: Speaker; text: string; start: number; end: number; taken: boo
 const SAME_TURN_MS = 1_000;
 
 /** The captain stops no longer than this in the middle of one request. */
-const MID_REQUEST_MS = 2_000;
+export const MID_REQUEST_MS = 2_000;
 
 /** A voice turn this short, such as "mm-hmm" or "got it", never splits what the captain was saying. */
 const LISTENING_WORDS = 3;

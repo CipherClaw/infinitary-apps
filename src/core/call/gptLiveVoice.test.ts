@@ -114,6 +114,27 @@ it("starts the work itself when the voice lets the captain's words pass, then te
   ).toMatchObject({ content: wholeResult("Three tasks are open."), delegation_id: null });
 }, 15_000);
 
+it("waits for the captain to finish a long request before it starts that work itself", async () => {
+  standIn.askForWork("Start a fix for this one.");
+  await vi.waitFor(() => expect(work).toHaveLength(1), { timeout: 4_000 });
+  standIn.captainSays("Move");
+  await vi.waitFor(() => expect(heardFrom).toContain("Move"), { timeout: 4_000 });
+  session.sendResult(work[0]?.id ?? "", "The fix is under way.", true);
+  // One word each 400 ms, as slow speech arrives, goes on past the four seconds a result waits.
+  for (const word of "the dark mode task first then rename it and tell me who has it".split(" ")) {
+    standIn.captainSays(` ${word}`);
+    await new Promise((done) => setTimeout(done, 400));
+  }
+  expect(told()).toEqual([]);
+  await vi.waitFor(() => expect(told()).toEqual([wholeResult("The fix is under way.")]), {
+    timeout: 4_000,
+  });
+  expect(requests()).toEqual([
+    "Start a fix for this one.",
+    "Move the dark mode task first then rename it and tell me who has it",
+  ]);
+}, 15_000);
+
 it("keeps the session moving before the microphone starts, and takes none of its silence for speech", async () => {
   // The stand-in answers each piece of audio with silence, as OpenAI does.
   await vi.waitFor(
