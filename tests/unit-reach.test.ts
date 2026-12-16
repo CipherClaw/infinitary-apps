@@ -585,6 +585,7 @@ describe("local direct unit reach", () => {
         "src/core/devices/computerRestart.test.ts",
         "src/core/devices/pairing.test.ts",
         "src/core/devices/pairingRecords.test.ts",
+        "src/core/helper/helperSsh.test.ts",
         "src/core/placed/placedUpdateSave.test.ts",
       ],
       "src/core/devices/pairingSystems.ts": [
