@@ -647,9 +647,9 @@ class SettingsPagesJourney : TalkJourney() {
     }
 
     /**
-     * Waits until one window shows Settings and holds the keys. Dark and light make the activity again, and for a moment
-     * the leaving sheet's window still shows the page beside the new one; a key sent then goes to whichever window has
-     * the focus and can be lost with the one leaving.
+     * Waits until one window shows Settings and holds the keys. `night` returns once the activity made again is resumed,
+     * but the sheet is a window of its own that takes the focus a moment later, and the leaving sheet's window can still
+     * show the page beside it; a key sent before then is lost.
      */
     private fun settingsTakesKeys() {
         requireSoon("The Settings sheet never held the keys alone", 20_000) {
