@@ -1428,6 +1428,7 @@
   {"said":{"m":"composerPicturesBudget","a":{"max":"‹max›"}},"words":"A message takes up to ‹max› MB of pictures together."},
   {"said":{"m":"composerPicturesNotSent"},"words":"Pictures not sent yet"},
   {"said":{"m":"composerReplacesLast"},"words":"Replaces your last message"},
+  {"said":{"m":"composerTextNotSent"},"words":"Text not sent yet"},
   {"said":{"m":"composerTextTooBig","a":{"max":"‹max›"}},"words":"That text is too large, so it was not added. Pasted text can be up to ‹max› MB."},
   {"said":{"m":"composerTooLargeForHome"},"words":"This message is too long to send to the other computer at once. Send fewer pictures or shorter files with it, or update Infinitary there."},
   {"said":{"m":"composerTooLongShorten"},"words":"Too long to send. Shorten it first."},
