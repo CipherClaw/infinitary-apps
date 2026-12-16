@@ -2,7 +2,6 @@ package com.getinfinitary.app.journeys
 
 import android.content.ComponentName
 import android.content.Intent
-import android.content.pm.ActivityInfo
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.os.SystemClock
@@ -61,7 +60,7 @@ class ShortcutsJourney : CardLayoutJourney() {
         fixed.forEach { assertEquals(ShortcutActivity::class.java.name, it.intent!!.component!!.className) }
         // The panel never asks to show over the lock screen, and only the app's own shortcuts start it.
         val panel = context.packageManager.getActivityInfo(ComponentName(context, ShortcutActivity::class.java), 0)
-        assertEquals("The panel never shows over the lock screen", 0, panel.flags and ActivityInfo.FLAG_SHOW_WHEN_LOCKED)
+        assertEquals("The panel never shows over the lock screen", 0, panel.flags and SHOW_WHEN_LOCKED)
         assertFalse("Only the app's shortcuts start the panel", panel.exported)
 
         // Before any join, each says to open Infinitary and join a computer, started as a person starts it.
@@ -293,6 +292,11 @@ class ShortcutsJourney : CardLayoutJourney() {
         const val APP_NAME = "Infinitary"
         const val PAGES = 5
         const val ROUNDS = 4
+        /**
+         * `ActivityInfo.FLAG_SHOW_WHEN_LOCKED`, which a manifest's `android:showWhenLocked` sets; Android hides the name from
+         * apps but not the bit in the flags it hands them.
+         */
+        const val SHOW_WHEN_LOCKED = 0x800000
         /** How long the test home holds the answer: past the 15-second limit, so only the limit ends the wait. */
         const val HELD_MS = 20_000L
         /** A send can leave up to one look (100 ms) after the computer is in reach. */
