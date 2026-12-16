@@ -189,7 +189,7 @@ class CardsMergeJourney : Journey() {
         val dones = device.findObjects(By.clickable(true).hasAncestor(By.res(nextPage))).count { label(it) == DONE }
         assertEquals("The note draws one Done\n${dump()}", 1, dones)
         home("hold-card-action", body = """{"channel":"inf:cards:note-done"}""")
-        reveal(inCard(nextPage, "note-done"), "the note's Done").click()
+        pressable(nextPage, "note-done", "the note's Done").click()
         home("card-action-held")
         assertTrue("Done puts the answer away at the tap\n${dump()}", leftHome(nextPage))
         val pending = answerState(nextTaskId)
@@ -369,7 +369,7 @@ class CardsMergeJourney : Journey() {
             label(reveal(inCard(page, "note-done"), "the ended card's Close")))
         requireAbsent(inCard(page, "card-action-build"), "An ended card keeps none of its choices")
         picture("ended-card")
-        reveal(inCard(page, "note-done"), "the ended card's Close").click()
+        pressable(page, "note-done", "the ended card's Close").click()
         assertTrue("Close left the ended card on Home\n${dump()}", leftHome(page))
         homeUntil("ended-card-state", "Close took the ended card off the stack", body = JSONObject().put("id", id).toString()) {
             !it.optBoolean("ended", true) && !it.optBoolean("open", true)
