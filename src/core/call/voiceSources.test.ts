@@ -296,6 +296,18 @@ describe("a provider's own terms", () => {
     session.close();
   });
 
+  it("leaves nothing in usage for a voice that reports no tokens, as Grok does", async () => {
+    voice.countsTokens = false;
+    withEvery();
+    const models = new LiveVoiceModels(options);
+    await models.set({
+      pick: { source: "openrouter", model: "x-ai/grok-voice" },
+      approve: LIVE_VOICE_APPROVAL_VERSION,
+    });
+    expect(settings.getLiveVoice().pick).not.toBeNull();
+    expect(used).toEqual([]);
+  });
+
   it("counts the tokens Nova reports on the Bedrock account", async () => {
     withEvery();
     const models = new LiveVoiceModels(options);

@@ -16,6 +16,7 @@
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
+import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Calls } from "../src/core/call/calls.ts";
@@ -70,6 +71,8 @@ const VOICES: Record<string, Voice> = {
         .replaceAll("Delegate to the backend", "Generate <|SpawnThinking|>"),
   },
 };
+
+type Spoken = RequestRecord & { request: SpokenRequest };
 
 /** How long the first mate's turn takes to answer, about what a quick one does. */
 const TURN_MS = 2_500;
@@ -155,6 +158,17 @@ class ProtocolLog {
       send(message);
     }) as S["send"];
     socket.on("message", (data: Buffer) => this.note("got", data.toString("utf8")));
+    // ws leaves ending the attempt to whoever reads a refusal.
+    socket.once("unexpected-response", (_request: unknown, answer: IncomingMessage) => {
+      let body = "";
+      answer.on("data", (piece: Buffer) => {
+        body += piece.toString("utf8");
+      });
+      answer.on("end", () => {
+        this.note("end", `refused ${answer.statusCode} ${body}`);
+        socket.close();
+      });
+    });
     socket.on("close", (code: number, reason: Buffer) =>
       this.note("end", `closed ${code} ${reason?.toString("utf8") ?? ""}`),
     );
@@ -218,16 +232,21 @@ function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceM
   return new Models(options);
 }
 
-/** The spoken request that the voice's words are most likely about, newest first. */
-function meant(asked: readonly SpokenRequest[], words: string): SpokenRequest | undefined {
+/**
+ * The spoken request a start of work belongs to: the newest one fully spoken.
+ * Words choose only beside a request that was spoken over, since the voice may
+ * word a request from what "it" meant and so share no word with what was said.
+ */
+function meant(records: readonly Spoken[], words: string): Spoken | undefined {
+  const spoken = records.filter((record) => record.spokenAt > 0);
+  const newest = spoken.at(-1);
+  const before = spoken.at(-2);
+  if (!before?.request.overlap) return newest;
   const of = (text: string) => new Set(text.toLowerCase().match(/[a-z]{3,}/g) ?? []);
   const said = of(words);
-  let best: { request: SpokenRequest; shared: number } | undefined;
-  for (const request of asked.toReversed()) {
-    const shared = [...of(request.say)].filter((word) => said.has(word)).length;
-    if (!best || shared > best.shared) best = { request, shared };
-  }
-  return best?.request;
+  const shared = (record: Spoken) =>
+    [...of(record.say)].filter((word) => said.has(word)).length;
+  return newest && shared(before) > shared(newest) ? before : newest;
 }
 
 async function holdCall(
@@ -236,8 +255,7 @@ async function holdCall(
   transcript: string[],
   usage: unknown[],
 ): Promise<RequestRecord[]> {
-  const records: RequestRecord[] = [];
-  const asked: SpokenRequest[] = [];
+  const records: Spoken[] = [];
   const open = new Map<string, RequestRecord>();
   const listeners = new Set<(event: FmEvent) => void>();
   const speaker = new Speaker();
@@ -249,8 +267,6 @@ async function holdCall(
   const line = (who: string, text: string) =>
     transcript.push(`${((Date.now() - startedAt) / 1_000).toFixed(1).padStart(6)}s ${who} ${text}`);
   let turn = 0;
-  const recordOf = (request: SpokenRequest | undefined) =>
-    records.find((record) => record.say === request?.say) ?? records.at(-1);
 
   const service = new CallService({
     voices,
@@ -274,13 +290,12 @@ async function holdCall(
       converse: async ({ text, onAsk }) => {
         const askId = `ask-${++turn}`;
         onAsk(askId);
-        const request = meant(asked, text);
-        const record = recordOf(request);
+        const record = meant(records, text);
         line("  starts work:", text);
         record?.started.push({ request: text, at: Date.now() });
         if (record) open.set(askId, record);
         await wait(TURN_MS);
-        const reply = request?.reply ?? "Done.";
+        const reply = record?.request.reply ?? "Done.";
         line("  result:", reply);
         if (record) {
           record.resultAt ??= Date.now();
@@ -332,7 +347,8 @@ async function holdCall(
     await wait(800);
     for (const request of script.requests) {
       if (ended) break;
-      const record: RequestRecord = {
+      const record: Spoken = {
+        request,
         call: script.name,
         say: request.say,
         work: request.work,
@@ -342,7 +358,6 @@ async function holdCall(
         saidBefore: "",
         saidAfter: "",
       };
-      asked.push(request);
       records.push(record);
       line("SAYS", request.say);
       record.spokenAt = await microphone.say(speech(request.say, speechFolder));

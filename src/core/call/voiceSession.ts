@@ -303,14 +303,12 @@ export async function openRealtimeVoice(input: {
         responding = false;
         const response = message.response as Record<string, unknown> | undefined;
         const usage = response?.usage as Record<string, unknown> | undefined;
-        if (usage)
+        const tokens = { input: count(usage?.input_tokens), output: count(usage?.output_tokens) };
+        // Grok bills a call by its audio and reports every reply as zero tokens.
+        if (tokens.input || tokens.output)
           input.events.usage({
-            ...(count(usage.input_tokens) !== undefined
-              ? { input: count(usage.input_tokens) }
-              : {}),
-            ...(count(usage.output_tokens) !== undefined
-              ? { output: count(usage.output_tokens) }
-              : {}),
+            ...(tokens.input !== undefined ? { input: tokens.input } : {}),
+            ...(tokens.output !== undefined ? { output: tokens.output } : {}),
           });
         // Results that came while the voice spoke go in now, then one reply for them.
         for (const item of queued.splice(0)) send(JSON.parse(item));

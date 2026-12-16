@@ -37,6 +37,8 @@ export class VoiceStandIn {
   closeAtSetup: number | undefined;
   /** Answers typed words by speaking alone, never calling work, as a voice model without tool calls does. */
   speaksWithoutWork = false;
+  /** Reports each reply's tokens; Grok reports every one as zero. */
+  countsTokens = true;
 
   async start(): Promise<string> {
     const server = new WebSocketServer({
@@ -86,7 +88,7 @@ export class VoiceStandIn {
               call_id: callId,
               arguments: JSON.stringify({ request }),
             },
-            { type: "response.done", response: { usage: { input_tokens: 120, output_tokens: 8 } } },
+            this.done(120, 8),
           ],
     );
     return callId;
@@ -115,7 +117,7 @@ export class VoiceStandIn {
             { type: "response.created" },
             { type: "response.output_audio.delta", delta: SPEECH },
             { type: "response.output_audio_transcript.delta", delta: words },
-            { type: "response.done", response: { usage: { input_tokens: 30, output_tokens: 10 } } },
+            this.done(30, 10),
           ],
     );
   }
@@ -147,6 +149,13 @@ export class VoiceStandIn {
   /** A Live session says only that it needs work, at a moment on the timeline. */
   private mark(id: string): StandInMessage {
     return { type: "session.delegation.created", delegation: { id }, offset_ms: this.at };
+  }
+
+  private done(input: number, output: number): StandInMessage {
+    const usage = this.countsTokens
+      ? { input_tokens: input, output_tokens: output }
+      : { input_tokens: 0, output_tokens: 0 };
+    return { type: "response.done", response: { usage } };
   }
 
   private speak(messages: StandInMessage[]): void {
@@ -181,7 +190,7 @@ export class VoiceStandIn {
       this.speak([
         { type: "response.created" },
         { type: "response.output_audio.delta", delta: SPEECH },
-        { type: "response.done", response: { usage: { input_tokens: 40, output_tokens: 12 } } },
+        this.done(40, 12),
       ]);
       return;
     }
@@ -189,7 +198,7 @@ export class VoiceStandIn {
       { type: "response.created" },
       { type: "response.output_audio.delta", delta: SPEECH },
       { type: "response.output_audio_transcript.delta", delta: last?.output ?? "" },
-      { type: "response.done", response: { usage: { input_tokens: 60, output_tokens: 20 } } },
+      this.done(60, 20),
     ]);
   }
 }
