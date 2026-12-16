@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "アクティビティの行";
 "activitySearchedWebWith" = "%2$@ でウェブを検索：「%1$@」";
 "attachCancelled" = "%1$@ を取り消しました";
+"automationDaysEveryDay" = "毎日";
+"automationDaysFridays" = "毎週金曜日";
+"automationDaysMondays" = "毎週月曜日";
+"automationDaysSaturdays" = "毎週土曜日";
+"automationDaysSundays" = "毎週日曜日";
+"automationDaysThursdays" = "毎週木曜日";
+"automationDaysTuesdays" = "毎週火曜日";
+"automationDaysWednesdays" = "毎週水曜日";
+"automationDaysWeekdays" = "平日";
+"automationDaysWeekends" = "週末";
 "automationEventsSkipped" = "スキップしたイベント";
 "automationKeptOffer" = "自動化はこれから、「%2$@」にカードなしで「%1$@」と答えます - %3$@";
 "automationLooksFailing" = "%1$@ から新しいイベントの確認がすべて失敗しているため、一等航海士には何も届いていません。確認が成功すると自動的に再開します。";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "継続中のジョブ";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 設定で開く";
 "automationPanelListLabel" = "自動化";
+"automationPanelUnreadable" = "自動化を今は読み込めません。";
 "automationPanelUnreadableSummary" = "読み取れません";
 "automationRunAlsoSkipped" = "%1$@件スキップ";
 "automationRunFound" = "見つかったこと: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "条件";
 "automationWaitsForNote" = "一等航海士はこの条件に当てはまるイベントにだけ対応します。設定でイベントの選別がオンのあいだ、この条件に明らかに当てはまらないイベントは一等航海士に届かず、この自動化の履歴には残ります。";
 "automationWaitsForPlaceholder" = "すべてのイベント";
+"automationWhenDaily" = "毎日 %1$@";
+"automationWhenEventUnknown" = "現在接続されていない連携で何かが起きたとき";
+"automationWhenEveryHour" = "1時間ごと";
+"automationWhenOnce" = "1回、%1$@";
+"automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ は変更を一括プルリクエストで送っていないため、何もしていません。";
 "batchesControlStartEmpty" = "%1$@ には今一括プルリクエストに入れられる待機中の変更がないため、何も始めていません。";
 "batchesControlStartOpen" = "%2$@ ではすでに %1$@ が開いているため、新しい一括プルリクエストは始めていません。次はそれが終わってから始まります。";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "履歴";
 "settingsAutomationInsert" = "挿入";
 "settingsAutomationInsertDetail" = "スケジュールの詳細を挿入";
+"settingsAutomationInsertEvents" = "イベント";
+"settingsAutomationInsertMissedRuns" = "逃した実行";
+"settingsAutomationInsertScheduledTime" = "予定時刻";
+"settingsAutomationInsertTimeZone" = "タイムゾーン";
 "settingsAutomationKeptCheck" = "確認";
 "settingsAutomationKeptCheckUnfinished" = "確認が終わりませんでした · %1$@";
 "settingsAutomationKeptDescription" = "あなたの依頼で乗組員が設定し、タスクが閉じたあとも動き続けるジョブです。Infinitary を閉じていても、そのコンピューター上で動きます。";

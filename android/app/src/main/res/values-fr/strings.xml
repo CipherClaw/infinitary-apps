@@ -435,6 +435,16 @@
     <string name="activityPanelLinesLabel">Lignes d’activité</string>
     <string name="activitySearchedWebWith">A cherché sur le web avec %2$s : « %1$s »</string>
     <string name="attachCancelled">%1$s annulé</string>
+    <string name="automationDaysEveryDay">Tous les jours</string>
+    <string name="automationDaysFridays">Le vendredi</string>
+    <string name="automationDaysMondays">Le lundi</string>
+    <string name="automationDaysSaturdays">Le samedi</string>
+    <string name="automationDaysSundays">Le dimanche</string>
+    <string name="automationDaysThursdays">Le jeudi</string>
+    <string name="automationDaysTuesdays">Le mardi</string>
+    <string name="automationDaysWednesdays">Le mercredi</string>
+    <string name="automationDaysWeekdays">En semaine</string>
+    <string name="automationDaysWeekends">Le week-end</string>
     <string name="automationEventsSkipped">Événements ignorés</string>
     <string name="automationKeptOffer">L’automatisation répond désormais à « %2$s » par « %1$s », sans carte - %3$s</string>
     <string name="automationLooksFailing">Chaque vérification des nouveaux événements échoue depuis %1$s, donc rien de nouveau n’arrive à votre second. Elle reprend d’elle-même dès qu’une vérification réussit.</string>
@@ -459,6 +469,7 @@
         <item quantity="many">%1$s en pause</item>
         <item quantity="other">%1$s en pause</item>
     </plurals>
+    <string name="automationPanelUnreadable">Impossible de lire vos automatisations pour le moment.</string>
     <string name="automationPanelUnreadableSummary">illisible</string>
     <string name="automationRunAlsoSkipped">%1$s ignoré(s)</string>
     <string name="automationRunFound">Trouvé : %1$s</string>
@@ -477,6 +488,21 @@
     <string name="automationWaitsFor">Seulement si</string>
     <string name="automationWaitsForNote">Votre second n’agit que sur les événements qui remplissent cette condition. Tant que le tri des événements est activé dans les Réglages, un événement qui ne remplit clairement pas cette condition ne passe pas par votre second et reste listé dans l’historique de cette automatisation.</string>
     <string name="automationWaitsForPlaceholder">Chaque événement</string>
+    <string name="automationWhenDaily">Tous les jours à %1$s</string>
+    <string name="automationWhenEventUnknown">Quand quelque chose se produit dans une intégration non connectée pour l’instant</string>
+    <string name="automationWhenEveryHour">Toutes les heures</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="one">Toutes les %1$s heures</item>
+        <item quantity="many">Toutes les %1$s heures</item>
+        <item quantity="other">Toutes les %1$s heures</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="one">Toutes les minutes</item>
+        <item quantity="many">Toutes les %1$s minutes</item>
+        <item quantity="other">Toutes les %1$s minutes</item>
+    </plurals>
+    <string name="automationWhenOnce">Une fois, %1$s</string>
+    <string name="automationWhenWeekly">%1$s à %2$s</string>
     <string name="batchesControlNotBatched">%1$s n’envoie pas ses modifications par lots, donc rien n’a été fait.</string>
     <string name="batchesControlStartEmpty">%1$s n’a aucune modification en attente qui puisse entrer dans un lot maintenant, donc aucun lot n’a démarré.</string>
     <string name="batchesControlStartOpen">%2$s a déjà %1$s ouvert, donc aucun nouveau lot n’a démarré. Le suivant démarre une fois celui-ci terminé.</string>
@@ -5403,6 +5429,10 @@
     <string name="settingsAutomationHistory">Historique</string>
     <string name="settingsAutomationInsert">Insérer</string>
     <string name="settingsAutomationInsertDetail">Insérer un détail de planification</string>
+    <string name="settingsAutomationInsertEvents">Événements</string>
+    <string name="settingsAutomationInsertMissedRuns">Exécutions manquées</string>
+    <string name="settingsAutomationInsertScheduledTime">Heure prévue</string>
+    <string name="settingsAutomationInsertTimeZone">Fuseau horaire</string>
     <string name="settingsAutomationKeptCheck">Vérifier</string>
     <string name="settingsAutomationKeptCheckUnfinished">La vérification n’a pas abouti · %1$s</string>
     <string name="settingsAutomationKeptDescription">Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.</string>

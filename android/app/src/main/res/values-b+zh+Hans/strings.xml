@@ -419,6 +419,16 @@
     <string name="activityPanelLinesLabel">动态条目</string>
     <string name="activitySearchedWebWith">用 %2$s 在网上搜索了“%1$s”</string>
     <string name="attachCancelled">已取消 %1$s</string>
+    <string name="automationDaysEveryDay">每天</string>
+    <string name="automationDaysFridays">每周五</string>
+    <string name="automationDaysMondays">每周一</string>
+    <string name="automationDaysSaturdays">每周六</string>
+    <string name="automationDaysSundays">每周日</string>
+    <string name="automationDaysThursdays">每周四</string>
+    <string name="automationDaysTuesdays">每周二</string>
+    <string name="automationDaysWednesdays">每周三</string>
+    <string name="automationDaysWeekdays">工作日</string>
+    <string name="automationDaysWeekends">周末</string>
     <string name="automationEventsSkipped">已跳过的事件</string>
     <string name="automationKeptOffer">自动化现在会以“%1$s”答复“%2$s”，不出卡片 - %3$s</string>
     <string name="automationLooksFailing">自 %1$s 起，每次查看新事件都失败了，因此大副收不到任何新内容。一旦查看成功，它会自动恢复运行。</string>
@@ -437,6 +447,7 @@
     <plurals name="automationPanelPausedCount">
         <item quantity="other">%1$s 个已暂停</item>
     </plurals>
+    <string name="automationPanelUnreadable">目前无法读取你的自动化。</string>
     <string name="automationPanelUnreadableSummary">无法读取</string>
     <string name="automationRunAlsoSkipped">已跳过 %1$s 个</string>
     <string name="automationRunFound">发现：%1$s</string>
@@ -453,6 +464,17 @@
     <string name="automationWaitsFor">仅当</string>
     <string name="automationWaitsForNote">你的大副只会处理符合此条件的事件。在设置中开启事件筛选时，明显不符合此条件的事件不会交给你的大副，但仍列在此自动化的记录中。</string>
     <string name="automationWaitsForPlaceholder">每个事件</string>
+    <string name="automationWhenDaily">每天 %1$s</string>
+    <string name="automationWhenEventUnknown">当前未连接的集成中发生某事时</string>
+    <string name="automationWhenEveryHour">每小时</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="other">每 %1$s 小时</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="other">每 %1$s 分钟</item>
+    </plurals>
+    <string name="automationWhenOnce">一次，%1$s</string>
+    <string name="automationWhenWeekly">%1$s %2$s</string>
     <string name="batchesControlNotBatched">%1$s 不按批发送改动，所以什么也没做。</string>
     <string name="batchesControlStartEmpty">%1$s 现在没有可以放进一批的等待中的改动，所以没有开始新的一批。</string>
     <string name="batchesControlStartOpen">%2$s 已经有 %1$s 开着，所以没有开始新的一批。它结束后下一批才会开始。</string>
@@ -5019,6 +5041,10 @@
     <string name="settingsAutomationHistory">历史</string>
     <string name="settingsAutomationInsert">插入</string>
     <string name="settingsAutomationInsertDetail">插入计划详情</string>
+    <string name="settingsAutomationInsertEvents">事件</string>
+    <string name="settingsAutomationInsertMissedRuns">错过的运行</string>
+    <string name="settingsAutomationInsertScheduledTime">计划时间</string>
+    <string name="settingsAutomationInsertTimeZone">时区</string>
     <string name="settingsAutomationKeptCheck">检查</string>
     <string name="settingsAutomationKeptCheckUnfinished">检查没有完成 · %1$s</string>
     <string name="settingsAutomationKeptDescription">船员按你的要求设置、在任务关闭后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。</string>

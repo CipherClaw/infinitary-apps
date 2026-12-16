@@ -195,6 +195,38 @@
       <string>%1$ld events, %2$@</string>
     </dict>
   </dict>
+  <key>automationWhenEveryHours</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Every %1$ld hour</string>
+      <key>other</key>
+      <string>Every %1$ld hours</string>
+    </dict>
+  </dict>
+  <key>automationWhenEveryMinutes</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Every minute</string>
+      <key>other</key>
+      <string>Every %1$ld minutes</string>
+    </dict>
+  </dict>
   <key>batchesPanelBatchTitle</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

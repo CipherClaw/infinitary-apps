@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "動態項目";
 "activitySearchedWebWith" = "用 %2$@ 在網路上搜尋了「%1$@」";
 "attachCancelled" = "已取消 %1$@";
+"automationDaysEveryDay" = "每天";
+"automationDaysFridays" = "每週五";
+"automationDaysMondays" = "每週一";
+"automationDaysSaturdays" = "每週六";
+"automationDaysSundays" = "每週日";
+"automationDaysThursdays" = "每週四";
+"automationDaysTuesdays" = "每週二";
+"automationDaysWednesdays" = "每週三";
+"automationDaysWeekdays" = "平日";
+"automationDaysWeekends" = "週末";
 "automationEventsSkipped" = "已略過的事件";
 "automationKeptOffer" = "自動化現在會以「%1$@」答覆「%2$@」，不出卡片 - %3$@";
 "automationLooksFailing" = "自 %1$@ 起，每次查看新事件都失敗了，因此大副收不到任何新內容。一旦查看成功，它會自動恢復執行。";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "持續執行";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 在設定中開啟";
 "automationPanelListLabel" = "自動化";
+"automationPanelUnreadable" = "目前無法讀取你的自動化。";
 "automationPanelUnreadableSummary" = "無法讀取";
 "automationRunAlsoSkipped" = "已略過 %1$@ 個";
 "automationRunFound" = "發現：%1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "僅當";
 "automationWaitsForNote" = "你的大副只會處理符合此條件的事件。在設定中開啟事件篩選時，明顯不符合此條件的事件不會交給你的大副，但仍列在此自動化的紀錄中。";
 "automationWaitsForPlaceholder" = "每個事件";
+"automationWhenDaily" = "每天 %1$@";
+"automationWhenEventUnknown" = "目前未連結的整合中發生某件事時";
+"automationWhenEveryHour" = "每小時";
+"automationWhenOnce" = "一次，%1$@";
+"automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ 不以批次送出變更，所以沒有做任何事。";
 "batchesControlStartEmpty" = "%1$@ 現在沒有可以放進批次的等待中變更，所以沒有開始批次。";
 "batchesControlStartOpen" = "%2$@ 已經有 %1$@ 開著，所以沒有開始新的批次。它結束後下一個批次才會開始。";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "歷史紀錄";
 "settingsAutomationInsert" = "插入";
 "settingsAutomationInsertDetail" = "插入排程詳細資料";
+"settingsAutomationInsertEvents" = "事件";
+"settingsAutomationInsertMissedRuns" = "錯過的執行";
+"settingsAutomationInsertScheduledTime" = "預定時間";
+"settingsAutomationInsertTimeZone" = "時區";
 "settingsAutomationKeptCheck" = "檢查";
 "settingsAutomationKeptCheckUnfinished" = "檢查沒有完成 · %1$@";
 "settingsAutomationKeptDescription" = "船員依你的要求設定、在任務關閉後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。";

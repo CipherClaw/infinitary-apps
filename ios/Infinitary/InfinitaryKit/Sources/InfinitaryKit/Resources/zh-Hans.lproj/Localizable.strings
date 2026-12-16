@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "动态条目";
 "activitySearchedWebWith" = "用 %2$@ 在网上搜索了“%1$@”";
 "attachCancelled" = "已取消 %1$@";
+"automationDaysEveryDay" = "每天";
+"automationDaysFridays" = "每周五";
+"automationDaysMondays" = "每周一";
+"automationDaysSaturdays" = "每周六";
+"automationDaysSundays" = "每周日";
+"automationDaysThursdays" = "每周四";
+"automationDaysTuesdays" = "每周二";
+"automationDaysWednesdays" = "每周三";
+"automationDaysWeekdays" = "工作日";
+"automationDaysWeekends" = "周末";
 "automationEventsSkipped" = "已跳过的事件";
 "automationKeptOffer" = "自动化现在会以“%1$@”答复“%2$@”，不出卡片 - %3$@";
 "automationLooksFailing" = "自 %1$@ 起，每次查看新事件都失败了，因此大副收不到任何新内容。一旦查看成功，它会自动恢复运行。";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "持续运行";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 在设置中打开";
 "automationPanelListLabel" = "自动化";
+"automationPanelUnreadable" = "目前无法读取你的自动化。";
 "automationPanelUnreadableSummary" = "无法读取";
 "automationRunAlsoSkipped" = "已跳过 %1$@ 个";
 "automationRunFound" = "发现：%1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "仅当";
 "automationWaitsForNote" = "你的大副只会处理符合此条件的事件。在设置中开启事件筛选时，明显不符合此条件的事件不会交给你的大副，但仍列在此自动化的记录中。";
 "automationWaitsForPlaceholder" = "每个事件";
+"automationWhenDaily" = "每天 %1$@";
+"automationWhenEventUnknown" = "当前未连接的集成中发生某事时";
+"automationWhenEveryHour" = "每小时";
+"automationWhenOnce" = "一次，%1$@";
+"automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ 不按批发送改动，所以什么也没做。";
 "batchesControlStartEmpty" = "%1$@ 现在没有可以放进一批的等待中的改动，所以没有开始新的一批。";
 "batchesControlStartOpen" = "%2$@ 已经有 %1$@ 开着，所以没有开始新的一批。它结束后下一批才会开始。";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "历史";
 "settingsAutomationInsert" = "插入";
 "settingsAutomationInsertDetail" = "插入计划详情";
+"settingsAutomationInsertEvents" = "事件";
+"settingsAutomationInsertMissedRuns" = "错过的运行";
+"settingsAutomationInsertScheduledTime" = "计划时间";
+"settingsAutomationInsertTimeZone" = "时区";
 "settingsAutomationKeptCheck" = "检查";
 "settingsAutomationKeptCheckUnfinished" = "检查没有完成 · %1$@";
 "settingsAutomationKeptDescription" = "船员按你的要求设置、在任务关闭后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。";

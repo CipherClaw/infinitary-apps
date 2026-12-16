@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Linhas de atividade";
 "activitySearchedWebWith" = "Pesquisou na web com %2$@: \"%1$@\"";
 "attachCancelled" = "%1$@ cancelado";
+"automationDaysEveryDay" = "Todo dia";
+"automationDaysFridays" = "Às sextas";
+"automationDaysMondays" = "Às segundas";
+"automationDaysSaturdays" = "Aos sábados";
+"automationDaysSundays" = "Aos domingos";
+"automationDaysThursdays" = "Às quintas";
+"automationDaysTuesdays" = "Às terças";
+"automationDaysWednesdays" = "Às quartas";
+"automationDaysWeekdays" = "Em dias úteis";
+"automationDaysWeekends" = "Nos fins de semana";
 "automationEventsSkipped" = "Eventos ignorados";
 "automationKeptOffer" = "A automação agora responde a “%2$@” com “%1$@”, sem cartão - %3$@";
 "automationLooksFailing" = "Toda verificação de novos eventos falha desde %1$@, então nada novo chega ao seu imediato. Ela volta a funcionar sozinha assim que uma verificação der certo.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Continua rodando";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Abrir nos Ajustes";
 "automationPanelListLabel" = "Automações";
+"automationPanelUnreadable" = "Não é possível ler suas automações agora.";
 "automationPanelUnreadableSummary" = "não pode ser lida";
 "automationRunAlsoSkipped" = "%1$@ ignorados";
 "automationRunFound" = "Encontrado: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Somente se";
 "automationWaitsForNote" = "Seu imediato só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu imediato e continua no histórico desta automação.";
 "automationWaitsForPlaceholder" = "Todo evento";
+"automationWhenDaily" = "Todo dia às %1$@";
+"automationWhenEventUnknown" = "Quando algo acontece em uma integração não conectada agora";
+"automationWhenEveryHour" = "A cada hora";
+"automationWhenOnce" = "Uma vez, %1$@";
+"automationWhenWeekly" = "%1$@ às %2$@";
 "batchesControlNotBatched" = "%1$@ não envia suas alterações em lotes, então nada foi feito.";
 "batchesControlStartEmpty" = "%1$@ não tem nenhuma alteração esperando que possa entrar em um lote agora, então nenhum lote começou.";
 "batchesControlStartOpen" = "%2$@ já tem %1$@ aberto, então nenhum lote novo começou. O próximo começa quando ele terminar.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "Histórico";
 "settingsAutomationInsert" = "Inserir";
 "settingsAutomationInsertDetail" = "Inserir detalhe do agendamento";
+"settingsAutomationInsertEvents" = "Eventos";
+"settingsAutomationInsertMissedRuns" = "Execuções perdidas";
+"settingsAutomationInsertScheduledTime" = "Horário agendado";
+"settingsAutomationInsertTimeZone" = "Fuso horário";
 "settingsAutomationKeptCheck" = "Verificar";
 "settingsAutomationKeptCheckUnfinished" = "A verificação não terminou · %1$@";
 "settingsAutomationKeptDescription" = "Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.";

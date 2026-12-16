@@ -427,6 +427,16 @@
     <string name="activityPanelLinesLabel">Aktivitätszeilen</string>
     <string name="activitySearchedWebWith">Mit %2$s im Web nach „%1$s“ gesucht</string>
     <string name="attachCancelled">%1$s abgebrochen</string>
+    <string name="automationDaysEveryDay">Jeden Tag</string>
+    <string name="automationDaysFridays">Freitags</string>
+    <string name="automationDaysMondays">Montags</string>
+    <string name="automationDaysSaturdays">Samstags</string>
+    <string name="automationDaysSundays">Sonntags</string>
+    <string name="automationDaysThursdays">Donnerstags</string>
+    <string name="automationDaysTuesdays">Dienstags</string>
+    <string name="automationDaysWednesdays">Mittwochs</string>
+    <string name="automationDaysWeekdays">Werktags</string>
+    <string name="automationDaysWeekends">Am Wochenende</string>
     <string name="automationEventsSkipped">Übersprungene Ereignisse</string>
     <string name="automationKeptOffer">Automatisierung beantwortet „%2$s“ jetzt mit „%1$s“, ohne Karte - %3$s</string>
     <string name="automationLooksFailing">Jede Suche nach neuen Ereignissen schlägt seit %1$s fehl, daher erreicht deinen ersten Offizier nichts Neues. Sie läuft von selbst wieder, sobald eine Suche gelingt.</string>
@@ -448,6 +458,7 @@
         <item quantity="one">%1$s pausiert</item>
         <item quantity="other">%1$s pausiert</item>
     </plurals>
+    <string name="automationPanelUnreadable">Deine Automatisierungen können gerade nicht gelesen werden.</string>
     <string name="automationPanelUnreadableSummary">nicht lesbar</string>
     <string name="automationRunAlsoSkipped">%1$s übersprungen</string>
     <string name="automationRunFound">Gefunden: %1$s</string>
@@ -465,6 +476,19 @@
     <string name="automationWaitsFor">Nur wenn</string>
     <string name="automationWaitsForNote">Dein erster Offizier handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen ersten Offizier und steht weiter im Verlauf dieser Automatisierung.</string>
     <string name="automationWaitsForPlaceholder">Jedes Ereignis</string>
+    <string name="automationWhenDaily">Jeden Tag um %1$s</string>
+    <string name="automationWhenEventUnknown">Wenn etwas in einer gerade nicht verbundenen Integration passiert</string>
+    <string name="automationWhenEveryHour">Jede Stunde</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="one">Alle %1$s Stunde</item>
+        <item quantity="other">Alle %1$s Stunden</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="one">Jede Minute</item>
+        <item quantity="other">Alle %1$s Minuten</item>
+    </plurals>
+    <string name="automationWhenOnce">Einmal, %1$s</string>
+    <string name="automationWhenWeekly">%1$s um %2$s</string>
     <string name="batchesControlNotBatched">%1$s schickt seine Änderungen nicht in Bündeln, also wurde nichts getan.</string>
     <string name="batchesControlStartEmpty">%1$s hat keine wartende Änderung, die jetzt in ein Bündel kann, also wurde kein Bündel gestartet.</string>
     <string name="batchesControlStartOpen">%2$s hat %1$s schon offen, also wurde kein neues Bündel gestartet. Das nächste startet, sobald es endet.</string>
@@ -5211,6 +5235,10 @@
     <string name="settingsAutomationHistory">Verlauf</string>
     <string name="settingsAutomationInsert">Einfügen</string>
     <string name="settingsAutomationInsertDetail">Zeitplanangabe einfügen</string>
+    <string name="settingsAutomationInsertEvents">Ereignisse</string>
+    <string name="settingsAutomationInsertMissedRuns">Verpasste Läufe</string>
+    <string name="settingsAutomationInsertScheduledTime">Geplante Zeit</string>
+    <string name="settingsAutomationInsertTimeZone">Zeitzone</string>
     <string name="settingsAutomationKeptCheck">Prüfen</string>
     <string name="settingsAutomationKeptCheckUnfinished">Die Prüfung wurde nicht fertig · %1$s</string>
     <string name="settingsAutomationKeptDescription">Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.</string>

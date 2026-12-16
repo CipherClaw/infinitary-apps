@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Aktivitätszeilen";
 "activitySearchedWebWith" = "Mit %2$@ im Web nach „%1$@“ gesucht";
 "attachCancelled" = "%1$@ abgebrochen";
+"automationDaysEveryDay" = "Jeden Tag";
+"automationDaysFridays" = "Freitags";
+"automationDaysMondays" = "Montags";
+"automationDaysSaturdays" = "Samstags";
+"automationDaysSundays" = "Sonntags";
+"automationDaysThursdays" = "Donnerstags";
+"automationDaysTuesdays" = "Dienstags";
+"automationDaysWednesdays" = "Mittwochs";
+"automationDaysWeekdays" = "Werktags";
+"automationDaysWeekends" = "Am Wochenende";
 "automationEventsSkipped" = "Übersprungene Ereignisse";
 "automationKeptOffer" = "Automatisierung beantwortet „%2$@“ jetzt mit „%1$@“, ohne Karte - %3$@";
 "automationLooksFailing" = "Jede Suche nach neuen Ereignissen schlägt seit %1$@ fehl, daher erreicht deinen ersten Offizier nichts Neues. Sie läuft von selbst wieder, sobald eine Suche gelingt.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Läuft weiter";
 "automationPanelKeptRow" = "%2$@ · %1$@ · In den Einstellungen öffnen";
 "automationPanelListLabel" = "Automatisierungen";
+"automationPanelUnreadable" = "Deine Automatisierungen können gerade nicht gelesen werden.";
 "automationPanelUnreadableSummary" = "nicht lesbar";
 "automationRunAlsoSkipped" = "%1$@ übersprungen";
 "automationRunFound" = "Gefunden: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Nur wenn";
 "automationWaitsForNote" = "Dein erster Offizier handelt nur bei Ereignissen, die dies erfüllen. Solange die Ereignisprüfung in den Einstellungen an ist, überspringt ein Ereignis, das dies eindeutig nicht erfüllt, deinen ersten Offizier und steht weiter im Verlauf dieser Automatisierung.";
 "automationWaitsForPlaceholder" = "Jedes Ereignis";
+"automationWhenDaily" = "Jeden Tag um %1$@";
+"automationWhenEventUnknown" = "Wenn etwas in einer gerade nicht verbundenen Integration passiert";
+"automationWhenEveryHour" = "Jede Stunde";
+"automationWhenOnce" = "Einmal, %1$@";
+"automationWhenWeekly" = "%1$@ um %2$@";
 "batchesControlNotBatched" = "%1$@ schickt seine Änderungen nicht in Bündeln, also wurde nichts getan.";
 "batchesControlStartEmpty" = "%1$@ hat keine wartende Änderung, die jetzt in ein Bündel kann, also wurde kein Bündel gestartet.";
 "batchesControlStartOpen" = "%2$@ hat %1$@ schon offen, also wurde kein neues Bündel gestartet. Das nächste startet, sobald es endet.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "Verlauf";
 "settingsAutomationInsert" = "Einfügen";
 "settingsAutomationInsertDetail" = "Zeitplanangabe einfügen";
+"settingsAutomationInsertEvents" = "Ereignisse";
+"settingsAutomationInsertMissedRuns" = "Verpasste Läufe";
+"settingsAutomationInsertScheduledTime" = "Geplante Zeit";
+"settingsAutomationInsertTimeZone" = "Zeitzone";
 "settingsAutomationKeptCheck" = "Prüfen";
 "settingsAutomationKeptCheckUnfinished" = "Die Prüfung wurde nicht fertig · %1$@";
 "settingsAutomationKeptDescription" = "Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.";

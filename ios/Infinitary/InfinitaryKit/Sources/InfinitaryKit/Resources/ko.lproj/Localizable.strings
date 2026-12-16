@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "활동 줄";
 "activitySearchedWebWith" = "%2$@(으)로 웹에서 \"%1$@\" 검색";
 "attachCancelled" = "%1$@ 취소됨";
+"automationDaysEveryDay" = "매일";
+"automationDaysFridays" = "매주 금요일";
+"automationDaysMondays" = "매주 월요일";
+"automationDaysSaturdays" = "매주 토요일";
+"automationDaysSundays" = "매주 일요일";
+"automationDaysThursdays" = "매주 목요일";
+"automationDaysTuesdays" = "매주 화요일";
+"automationDaysWednesdays" = "매주 수요일";
+"automationDaysWeekdays" = "평일";
+"automationDaysWeekends" = "주말";
 "automationEventsSkipped" = "건너뛴 이벤트";
 "automationKeptOffer" = "이제 자동화가 \"%2$@\"에 카드 없이 \"%1$@\"(으)로 답해요 - %3$@";
 "automationLooksFailing" = "%1$@부터 새 이벤트 확인이 모두 실패해 일등항해사에게 새로운 내용이 전달되지 않습니다. 확인이 성공하면 자동으로 다시 실행됩니다.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "계속 실행 중";
 "automationPanelKeptRow" = "%2$@ · %1$@ · 설정에서 열기";
 "automationPanelListLabel" = "자동화";
+"automationPanelUnreadable" = "지금은 자동화를 읽을 수 없어요.";
 "automationPanelUnreadableSummary" = "읽을 수 없음";
 "automationRunAlsoSkipped" = "%1$@개 건너뜀";
 "automationRunFound" = "찾은 내용: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "조건";
 "automationWaitsForNote" = "일등항해사는 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 이 자동화의 기록에는 남아요.";
 "automationWaitsForPlaceholder" = "모든 이벤트";
+"automationWhenDaily" = "매일 %1$@";
+"automationWhenEventUnknown" = "지금 연결되지 않은 연동에서 어떤 일이 일어날 때";
+"automationWhenEveryHour" = "1시간마다";
+"automationWhenOnce" = "한 번, %1$@";
+"automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@은(는) 변경을 일괄 끌어오기 요청으로 보내지 않아서 아무것도 하지 않았어요.";
 "batchesControlStartEmpty" = "%1$@에는 지금 일괄 끌어오기 요청에 넣을 수 있는 대기 중인 변경이 없어서 시작하지 않았어요.";
 "batchesControlStartOpen" = "%2$@에 이미 %1$@이(가) 열려 있어서 새 일괄 끌어오기 요청을 시작하지 않았어요. 다음 요청은 그것이 끝나면 시작돼요.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "기록";
 "settingsAutomationInsert" = "넣기";
 "settingsAutomationInsertDetail" = "일정 정보 넣기";
+"settingsAutomationInsertEvents" = "이벤트";
+"settingsAutomationInsertMissedRuns" = "놓친 실행";
+"settingsAutomationInsertScheduledTime" = "예정 시간";
+"settingsAutomationInsertTimeZone" = "시간대";
 "settingsAutomationKeptCheck" = "확인";
 "settingsAutomationKeptCheckUnfinished" = "확인이 끝나지 않았어요 · %1$@";
 "settingsAutomationKeptDescription" = "요청에 따라 선원이 설정했고, 작업이 닫힌 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.";

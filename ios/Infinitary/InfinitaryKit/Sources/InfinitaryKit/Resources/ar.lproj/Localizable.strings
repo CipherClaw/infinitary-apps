@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "أسطر النشاط";
 "activitySearchedWebWith" = "بحث في الويب باستخدام %2$@ عن \"%1$@\"";
 "attachCancelled" = "أُلغي %1$@";
+"automationDaysEveryDay" = "كل يوم";
+"automationDaysFridays" = "كل يوم جمعة";
+"automationDaysMondays" = "كل يوم اثنين";
+"automationDaysSaturdays" = "كل يوم سبت";
+"automationDaysSundays" = "كل يوم أحد";
+"automationDaysThursdays" = "كل يوم خميس";
+"automationDaysTuesdays" = "كل يوم ثلاثاء";
+"automationDaysWednesdays" = "كل يوم أربعاء";
+"automationDaysWeekdays" = "أيام العمل";
+"automationDaysWeekends" = "عطلات نهاية الأسبوع";
 "automationEventsSkipped" = "أحداث متخطاة";
 "automationKeptOffer" = "الأتمتة تجيب الآن عن «%2$@» بـ«%1$@»، دون بطاقة - %3$@";
 "automationLooksFailing" = "فشلت كل محاولة للبحث عن أحداث جديدة منذ %1$@، لذا لا يصل أي جديد إلى نائب القبطان. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "يستمر في العمل";
 "automationPanelKeptRow" = "%2$@ · %1$@ · فتح في الإعدادات";
 "automationPanelListLabel" = "عمليات الأتمتة";
+"automationPanelUnreadable" = "تعذّرت قراءة عمليات الأتمتة الآن.";
 "automationPanelUnreadableSummary" = "تتعذّر قراءتها";
 "automationRunAlsoSkipped" = "تُخطّي %1$@";
 "automationRunFound" = "ما وُجد: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "فقط إذا";
 "automationWaitsForNote" = "لا يتصرف نائب القبطان إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى نائب القبطان ويبقى مدرجًا في سجل هذه الأتمتة.";
 "automationWaitsForPlaceholder" = "كل حدث";
+"automationWhenDaily" = "كل يوم الساعة %1$@";
+"automationWhenEventUnknown" = "عند حدوث شيء في تكامل غير متصل الآن";
+"automationWhenEveryHour" = "كل ساعة";
+"automationWhenOnce" = "مرة واحدة، %1$@";
+"automationWhenWeekly" = "%1$@ الساعة %2$@";
 "batchesControlNotBatched" = "لا يرسل %1$@ تغييراته في دفعات، لذا لم يُفعل شيء.";
 "batchesControlStartEmpty" = "لا يوجد لدى %1$@ تغيير منتظر يمكن أن يدخل دفعة الآن، لذا لم تبدأ أي دفعة.";
 "batchesControlStartOpen" = "لدى %2$@ بالفعل %1$@ مفتوحة، لذا لم تبدأ دفعة جديدة. تبدأ التالية حين تنتهي.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "السجل";
 "settingsAutomationInsert" = "إدراج";
 "settingsAutomationInsertDetail" = "إدراج تفصيلة من الجدول";
+"settingsAutomationInsertEvents" = "الأحداث";
+"settingsAutomationInsertMissedRuns" = "عمليات التشغيل الفائتة";
+"settingsAutomationInsertScheduledTime" = "الوقت المجدول";
+"settingsAutomationInsertTimeZone" = "المنطقة الزمنية";
 "settingsAutomationKeptCheck" = "تحقّق";
 "settingsAutomationKeptCheckUnfinished" = "لم يكتمل الفحص · %1$@";
 "settingsAutomationKeptDescription" = "مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.";

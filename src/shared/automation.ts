@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SERVED_LOCALE, servedNumber } from "./i18n/format.ts";
+import * as m from "./i18n/messages.generated.ts";
 import { fencedListReminder, fencedSpans } from "./outsideData";
 import { projectFileFaultSchema } from "./projectFiles";
 
@@ -355,13 +356,39 @@ export type AutomationPreview = z.infer<typeof automationPreviewSchema>;
 /**
  * Schedule details a saved prompt may hold, filled in when it runs (Insert
  * schedule detail in Settings → Automation): each is a fixed placeholder
- * replaced by a plain value, never an expression.
+ * replaced by a plain value, never an expression. Its label is worded in the
+ * person's language each time it is read; its token stays English, since the
+ * first mate reads it in the prompt.
  */
 export const SCHEDULE_DETAILS = [
-  { id: "time", label: "Scheduled time", token: "{{scheduled time}}" },
-  { id: "zone", label: "Time zone", token: "{{time zone}}" },
-  { id: "missed", label: "Missed runs", token: "{{missed runs}}" },
-  { id: "events", label: "Events", token: "{{events}}" },
+  {
+    id: "time",
+    get label() {
+      return m.settingsAutomationInsertScheduledTime();
+    },
+    token: "{{scheduled time}}",
+  },
+  {
+    id: "zone",
+    get label() {
+      return m.settingsAutomationInsertTimeZone();
+    },
+    token: "{{time zone}}",
+  },
+  {
+    id: "missed",
+    get label() {
+      return m.settingsAutomationInsertMissedRuns();
+    },
+    token: "{{missed runs}}",
+  },
+  {
+    id: "events",
+    get label() {
+      return m.settingsAutomationInsertEvents();
+    },
+    token: "{{events}}",
+  },
 ] as const;
 
 /** The details a rule of this kind fills: an event rule's events, a schedule's time. */

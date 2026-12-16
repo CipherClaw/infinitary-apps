@@ -443,6 +443,16 @@
     <string name="activityPanelLinesLabel">Строки активности</string>
     <string name="activitySearchedWebWith">Искал в интернете с помощью %2$s: «%1$s»</string>
     <string name="attachCancelled">Отменено: %1$s</string>
+    <string name="automationDaysEveryDay">Каждый день</string>
+    <string name="automationDaysFridays">По пятницам</string>
+    <string name="automationDaysMondays">По понедельникам</string>
+    <string name="automationDaysSaturdays">По субботам</string>
+    <string name="automationDaysSundays">По воскресеньям</string>
+    <string name="automationDaysThursdays">По четвергам</string>
+    <string name="automationDaysTuesdays">По вторникам</string>
+    <string name="automationDaysWednesdays">По средам</string>
+    <string name="automationDaysWeekdays">По будням</string>
+    <string name="automationDaysWeekends">По выходным</string>
     <string name="automationEventsSkipped">Пропущенные события</string>
     <string name="automationKeptOffer">Автоматизация теперь отвечает на «%2$s» вариантом «%1$s», без карточки — %3$s</string>
     <string name="automationLooksFailing">С %1$s все попытки найти новые события не удаются, поэтому до вашего старпома ничего нового не доходит. Автоматизация снова заработает сама, как только попытка удастся.</string>
@@ -470,6 +480,7 @@
         <item quantity="many">%1$s на паузе</item>
         <item quantity="other">%1$s на паузе</item>
     </plurals>
+    <string name="automationPanelUnreadable">Сейчас не удаётся прочитать ваши автоматизации.</string>
     <string name="automationPanelUnreadableSummary">не удаётся прочитать</string>
     <string name="automationRunAlsoSkipped">пропущено: %1$s</string>
     <string name="automationRunFound">Найдено: %1$s</string>
@@ -489,6 +500,23 @@
     <string name="automationWaitsFor">Только если</string>
     <string name="automationWaitsForNote">Ваш старпом реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего старпома, но всё равно попадает в историю этой автоматизации.</string>
     <string name="automationWaitsForPlaceholder">Любое событие</string>
+    <string name="automationWhenDaily">Каждый день в %1$s</string>
+    <string name="automationWhenEventUnknown">Когда что-то происходит в интеграции, которая сейчас не подключена</string>
+    <string name="automationWhenEveryHour">Каждый час</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="one">Каждый %1$s час</item>
+        <item quantity="few">Каждые %1$s часа</item>
+        <item quantity="many">Каждые %1$s часов</item>
+        <item quantity="other">Каждые %1$s часа</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="one">Каждую %1$s минуту</item>
+        <item quantity="few">Каждые %1$s минуты</item>
+        <item quantity="many">Каждые %1$s минут</item>
+        <item quantity="other">Каждые %1$s минуты</item>
+    </plurals>
+    <string name="automationWhenOnce">Один раз, %1$s</string>
+    <string name="automationWhenWeekly">%1$s в %2$s</string>
     <string name="batchesControlNotBatched">%1$s: изменения не отправляются пакетами, поэтому ничего не сделано.</string>
     <string name="batchesControlStartEmpty">%1$s: в очереди нет изменений, которые сейчас могут войти в пакет, поэтому пакет не запущен.</string>
     <string name="batchesControlStartOpen">%2$s: пакет %1$s уже открыт, поэтому новый пакет не запущен. Следующий запустится, когда этот завершится.</string>
@@ -5595,6 +5623,10 @@
     <string name="settingsAutomationHistory">История</string>
     <string name="settingsAutomationInsert">Вставить</string>
     <string name="settingsAutomationInsertDetail">Вставить данные расписания</string>
+    <string name="settingsAutomationInsertEvents">События</string>
+    <string name="settingsAutomationInsertMissedRuns">Пропущенные запуски</string>
+    <string name="settingsAutomationInsertScheduledTime">Запланированное время</string>
+    <string name="settingsAutomationInsertTimeZone">Часовой пояс</string>
     <string name="settingsAutomationKeptCheck">Проверить</string>
     <string name="settingsAutomationKeptCheckUnfinished">Проверка не завершилась · %1$s</string>
     <string name="settingsAutomationKeptDescription">Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.</string>

@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Lignes d’activité";
 "activitySearchedWebWith" = "A cherché sur le web avec %2$@ : « %1$@ »";
 "attachCancelled" = "%1$@ annulé";
+"automationDaysEveryDay" = "Tous les jours";
+"automationDaysFridays" = "Le vendredi";
+"automationDaysMondays" = "Le lundi";
+"automationDaysSaturdays" = "Le samedi";
+"automationDaysSundays" = "Le dimanche";
+"automationDaysThursdays" = "Le jeudi";
+"automationDaysTuesdays" = "Le mardi";
+"automationDaysWednesdays" = "Le mercredi";
+"automationDaysWeekdays" = "En semaine";
+"automationDaysWeekends" = "Le week-end";
 "automationEventsSkipped" = "Événements ignorés";
 "automationKeptOffer" = "L’automatisation répond désormais à « %2$@ » par « %1$@ », sans carte - %3$@";
 "automationLooksFailing" = "Chaque vérification des nouveaux événements échoue depuis %1$@, donc rien de nouveau n’arrive à votre second. Elle reprend d’elle-même dès qu’une vérification réussit.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Toujours en marche";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Ouvrir dans les Réglages";
 "automationPanelListLabel" = "Automatisations";
+"automationPanelUnreadable" = "Impossible de lire vos automatisations pour le moment.";
 "automationPanelUnreadableSummary" = "illisible";
 "automationRunAlsoSkipped" = "%1$@ ignoré(s)";
 "automationRunFound" = "Trouvé : %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Seulement si";
 "automationWaitsForNote" = "Votre second n’agit que sur les événements qui remplissent cette condition. Tant que le tri des événements est activé dans les Réglages, un événement qui ne remplit clairement pas cette condition ne passe pas par votre second et reste listé dans l’historique de cette automatisation.";
 "automationWaitsForPlaceholder" = "Chaque événement";
+"automationWhenDaily" = "Tous les jours à %1$@";
+"automationWhenEventUnknown" = "Quand quelque chose se produit dans une intégration non connectée pour l’instant";
+"automationWhenEveryHour" = "Toutes les heures";
+"automationWhenOnce" = "Une fois, %1$@";
+"automationWhenWeekly" = "%1$@ à %2$@";
 "batchesControlNotBatched" = "%1$@ n’envoie pas ses modifications par lots, donc rien n’a été fait.";
 "batchesControlStartEmpty" = "%1$@ n’a aucune modification en attente qui puisse entrer dans un lot maintenant, donc aucun lot n’a démarré.";
 "batchesControlStartOpen" = "%2$@ a déjà %1$@ ouvert, donc aucun nouveau lot n’a démarré. Le suivant démarre une fois celui-ci terminé.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "Historique";
 "settingsAutomationInsert" = "Insérer";
 "settingsAutomationInsertDetail" = "Insérer un détail de planification";
+"settingsAutomationInsertEvents" = "Événements";
+"settingsAutomationInsertMissedRuns" = "Exécutions manquées";
+"settingsAutomationInsertScheduledTime" = "Heure prévue";
+"settingsAutomationInsertTimeZone" = "Fuseau horaire";
 "settingsAutomationKeptCheck" = "Vérifier";
 "settingsAutomationKeptCheckUnfinished" = "La vérification n’a pas abouti · %1$@";
 "settingsAutomationKeptDescription" = "Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.";

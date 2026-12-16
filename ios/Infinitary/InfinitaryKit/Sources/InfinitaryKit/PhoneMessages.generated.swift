@@ -405,6 +405,16 @@ public enum PhoneMessages {
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
     public static func `activitySearchedWebWith`(`query`: String, `source`: String) -> String { PhoneWords.format("activitySearchedWebWith", [`query`, `source`]) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
+    public static func `automationDaysEveryDay`() -> String { PhoneWords.format("automationDaysEveryDay", []) }
+    public static func `automationDaysFridays`() -> String { PhoneWords.format("automationDaysFridays", []) }
+    public static func `automationDaysMondays`() -> String { PhoneWords.format("automationDaysMondays", []) }
+    public static func `automationDaysSaturdays`() -> String { PhoneWords.format("automationDaysSaturdays", []) }
+    public static func `automationDaysSundays`() -> String { PhoneWords.format("automationDaysSundays", []) }
+    public static func `automationDaysThursdays`() -> String { PhoneWords.format("automationDaysThursdays", []) }
+    public static func `automationDaysTuesdays`() -> String { PhoneWords.format("automationDaysTuesdays", []) }
+    public static func `automationDaysWednesdays`() -> String { PhoneWords.format("automationDaysWednesdays", []) }
+    public static func `automationDaysWeekdays`() -> String { PhoneWords.format("automationDaysWeekdays", []) }
+    public static func `automationDaysWeekends`() -> String { PhoneWords.format("automationDaysWeekends", []) }
     public static func `automationEventsSkipped`() -> String { PhoneWords.format("automationEventsSkipped", []) }
     public static func `automationKeptOffer`(`choice`: String, `offer`: String, `rule`: String) -> String { PhoneWords.format("automationKeptOffer", [`choice`, `offer`, `rule`]) }
     public static func `automationLooksFailing`(`since`: String) -> String { PhoneWords.format("automationLooksFailing", [`since`]) }
@@ -417,6 +427,7 @@ public enum PhoneMessages {
     public static func `automationPanelKeptRow`(`computer`: String, `label`: String) -> String { PhoneWords.format("automationPanelKeptRow", [`computer`, `label`]) }
     public static func `automationPanelListLabel`() -> String { PhoneWords.format("automationPanelListLabel", []) }
     public static func `automationPanelPausedCount`(`count`: Int) -> String { PhoneWords.format("automationPanelPausedCount", [`count`]) }
+    public static func `automationPanelUnreadable`() -> String { PhoneWords.format("automationPanelUnreadable", []) }
     public static func `automationPanelUnreadableSummary`() -> String { PhoneWords.format("automationPanelUnreadableSummary", []) }
     public static func `automationRunAlsoSkipped`(`count`: String) -> String { PhoneWords.format("automationRunAlsoSkipped", [`count`]) }
     public static func `automationRunFound`(`words`: String) -> String { PhoneWords.format("automationRunFound", [`words`]) }
@@ -431,6 +442,13 @@ public enum PhoneMessages {
     public static func `automationWaitsFor`() -> String { PhoneWords.format("automationWaitsFor", []) }
     public static func `automationWaitsForNote`() -> String { PhoneWords.format("automationWaitsForNote", []) }
     public static func `automationWaitsForPlaceholder`() -> String { PhoneWords.format("automationWaitsForPlaceholder", []) }
+    public static func `automationWhenDaily`(`times`: String) -> String { PhoneWords.format("automationWhenDaily", [`times`]) }
+    public static func `automationWhenEventUnknown`() -> String { PhoneWords.format("automationWhenEventUnknown", []) }
+    public static func `automationWhenEveryHour`() -> String { PhoneWords.format("automationWhenEveryHour", []) }
+    public static func `automationWhenEveryHours`(`count`: Int) -> String { PhoneWords.format("automationWhenEveryHours", [`count`]) }
+    public static func `automationWhenEveryMinutes`(`count`: Int) -> String { PhoneWords.format("automationWhenEveryMinutes", [`count`]) }
+    public static func `automationWhenOnce`(`date`: String) -> String { PhoneWords.format("automationWhenOnce", [`date`]) }
+    public static func `automationWhenWeekly`(`days`: String, `times`: String) -> String { PhoneWords.format("automationWhenWeekly", [`days`, `times`]) }
     public static func `batchesControlNotBatched`(`project`: String) -> String { PhoneWords.format("batchesControlNotBatched", [`project`]) }
     public static func `batchesControlStartEmpty`(`project`: String) -> String { PhoneWords.format("batchesControlStartEmpty", [`project`]) }
     public static func `batchesControlStartOpen`(`label`: String, `project`: String) -> String { PhoneWords.format("batchesControlStartOpen", [`label`, `project`]) }
@@ -4637,6 +4655,10 @@ public enum PhoneMessages {
     public static func `settingsAutomationHistory`() -> String { PhoneWords.format("settingsAutomationHistory", []) }
     public static func `settingsAutomationInsert`() -> String { PhoneWords.format("settingsAutomationInsert", []) }
     public static func `settingsAutomationInsertDetail`() -> String { PhoneWords.format("settingsAutomationInsertDetail", []) }
+    public static func `settingsAutomationInsertEvents`() -> String { PhoneWords.format("settingsAutomationInsertEvents", []) }
+    public static func `settingsAutomationInsertMissedRuns`() -> String { PhoneWords.format("settingsAutomationInsertMissedRuns", []) }
+    public static func `settingsAutomationInsertScheduledTime`() -> String { PhoneWords.format("settingsAutomationInsertScheduledTime", []) }
+    public static func `settingsAutomationInsertTimeZone`() -> String { PhoneWords.format("settingsAutomationInsertTimeZone", []) }
     public static func `settingsAutomationKeptCheck`() -> String { PhoneWords.format("settingsAutomationKeptCheck", []) }
     public static func `settingsAutomationKeptCheckUnfinished`(`time`: String) -> String { PhoneWords.format("settingsAutomationKeptCheckUnfinished", [`time`]) }
     public static func `settingsAutomationKeptDescription`() -> String { PhoneWords.format("settingsAutomationKeptDescription", []) }
@@ -8037,6 +8059,16 @@ extension PhoneWords {
         "activityPanelLinesLabel": [],
         "activitySearchedWebWith": ["query", "source"],
         "attachCancelled": ["name"],
+        "automationDaysEveryDay": [],
+        "automationDaysFridays": [],
+        "automationDaysMondays": [],
+        "automationDaysSaturdays": [],
+        "automationDaysSundays": [],
+        "automationDaysThursdays": [],
+        "automationDaysTuesdays": [],
+        "automationDaysWednesdays": [],
+        "automationDaysWeekdays": [],
+        "automationDaysWeekends": [],
         "automationEventsSkipped": [],
         "automationKeptOffer": ["choice", "offer", "rule"],
         "automationLooksFailing": ["since"],
@@ -8049,6 +8081,7 @@ extension PhoneWords {
         "automationPanelKeptRow": ["computer", "label"],
         "automationPanelListLabel": [],
         "automationPanelPausedCount": ["count"],
+        "automationPanelUnreadable": [],
         "automationPanelUnreadableSummary": [],
         "automationRunAlsoSkipped": ["count"],
         "automationRunFound": ["words"],
@@ -8063,6 +8096,13 @@ extension PhoneWords {
         "automationWaitsFor": [],
         "automationWaitsForNote": [],
         "automationWaitsForPlaceholder": [],
+        "automationWhenDaily": ["times"],
+        "automationWhenEventUnknown": [],
+        "automationWhenEveryHour": [],
+        "automationWhenEveryHours": ["count"],
+        "automationWhenEveryMinutes": ["count"],
+        "automationWhenOnce": ["date"],
+        "automationWhenWeekly": ["days", "times"],
         "batchesControlNotBatched": ["project"],
         "batchesControlStartEmpty": ["project"],
         "batchesControlStartOpen": ["label", "project"],
@@ -12269,6 +12309,10 @@ extension PhoneWords {
         "settingsAutomationHistory": [],
         "settingsAutomationInsert": [],
         "settingsAutomationInsertDetail": [],
+        "settingsAutomationInsertEvents": [],
+        "settingsAutomationInsertMissedRuns": [],
+        "settingsAutomationInsertScheduledTime": [],
+        "settingsAutomationInsertTimeZone": [],
         "settingsAutomationKeptCheck": [],
         "settingsAutomationKeptCheckUnfinished": ["time"],
         "settingsAutomationKeptDescription": [],
@@ -15279,6 +15323,8 @@ extension PhoneWords {
         "automationPanelKeptCount": "count",
         "automationPanelPausedCount": "count",
         "automationRunSkipped": "count",
+        "automationWhenEveryHours": "count",
+        "automationWhenEveryMinutes": "count",
         "batchesPanelBatchTitle": "count",
         "batchesPanelLeftOutCount": "count",
         "batchesPanelMinutes": "count",

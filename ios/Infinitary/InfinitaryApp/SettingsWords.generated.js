@@ -6832,6 +6832,316 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use your Google AI plan`;
   }
+  function automationDaysEveryDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "de":
+        return `Jeden Tag`;
+      case "es":
+        return `Todos los días`;
+      case "fr":
+        return `Tous les jours`;
+      case "ja":
+        return `毎日`;
+      case "ko":
+        return `매일`;
+      case "pt-BR":
+        return `Todo dia`;
+      case "ru":
+        return `Каждый день`;
+      case "vi":
+        return `Hằng ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[Éṽéŕý ðáý ~~~]`;
+      case "ar-XB":
+        return `‮Every day‬`;
+    }
+    return `Every day`;
+  }
+  function automationDaysFridays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم جمعة`;
+      case "de":
+        return `Freitags`;
+      case "es":
+        return `Los viernes`;
+      case "fr":
+        return `Le vendredi`;
+      case "ja":
+        return `毎週金曜日`;
+      case "ko":
+        return `매주 금요일`;
+      case "pt-BR":
+        return `Às sextas`;
+      case "ru":
+        return `По пятницам`;
+      case "vi":
+        return `Thứ Sáu hằng tuần`;
+      case "zh-Hans":
+        return `每周五`;
+      case "zh-Hant":
+        return `每週五`;
+      case "en-XA":
+        return `[Ƒŕîðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Fridays‬`;
+    }
+    return `Fridays`;
+  }
+  function automationDaysMondays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم اثنين`;
+      case "de":
+        return `Montags`;
+      case "es":
+        return `Los lunes`;
+      case "fr":
+        return `Le lundi`;
+      case "ja":
+        return `毎週月曜日`;
+      case "ko":
+        return `매주 월요일`;
+      case "pt-BR":
+        return `Às segundas`;
+      case "ru":
+        return `По понедельникам`;
+      case "vi":
+        return `Thứ Hai hằng tuần`;
+      case "zh-Hans":
+        return `每周一`;
+      case "zh-Hant":
+        return `每週一`;
+      case "en-XA":
+        return `[Ṁöñðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Mondays‬`;
+    }
+    return `Mondays`;
+  }
+  function automationDaysSaturdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم سبت`;
+      case "de":
+        return `Samstags`;
+      case "es":
+        return `Los sábados`;
+      case "fr":
+        return `Le samedi`;
+      case "ja":
+        return `毎週土曜日`;
+      case "ko":
+        return `매주 토요일`;
+      case "pt-BR":
+        return `Aos sábados`;
+      case "ru":
+        return `По субботам`;
+      case "vi":
+        return `Thứ Bảy hằng tuần`;
+      case "zh-Hans":
+        return `每周六`;
+      case "zh-Hant":
+        return `每週六`;
+      case "en-XA":
+        return `[Šáţûŕðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Saturdays‬`;
+    }
+    return `Saturdays`;
+  }
+  function automationDaysSundays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم أحد`;
+      case "de":
+        return `Sonntags`;
+      case "es":
+        return `Los domingos`;
+      case "fr":
+        return `Le dimanche`;
+      case "ja":
+        return `毎週日曜日`;
+      case "ko":
+        return `매주 일요일`;
+      case "pt-BR":
+        return `Aos domingos`;
+      case "ru":
+        return `По воскресеньям`;
+      case "vi":
+        return `Chủ Nhật hằng tuần`;
+      case "zh-Hans":
+        return `每周日`;
+      case "zh-Hant":
+        return `每週日`;
+      case "en-XA":
+        return `[Šûñðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Sundays‬`;
+    }
+    return `Sundays`;
+  }
+  function automationDaysThursdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم خميس`;
+      case "de":
+        return `Donnerstags`;
+      case "es":
+        return `Los jueves`;
+      case "fr":
+        return `Le jeudi`;
+      case "ja":
+        return `毎週木曜日`;
+      case "ko":
+        return `매주 목요일`;
+      case "pt-BR":
+        return `Às quintas`;
+      case "ru":
+        return `По четвергам`;
+      case "vi":
+        return `Thứ Năm hằng tuần`;
+      case "zh-Hans":
+        return `每周四`;
+      case "zh-Hant":
+        return `每週四`;
+      case "en-XA":
+        return `[Ţĥûŕšðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Thursdays‬`;
+    }
+    return `Thursdays`;
+  }
+  function automationDaysTuesdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم ثلاثاء`;
+      case "de":
+        return `Dienstags`;
+      case "es":
+        return `Los martes`;
+      case "fr":
+        return `Le mardi`;
+      case "ja":
+        return `毎週火曜日`;
+      case "ko":
+        return `매주 화요일`;
+      case "pt-BR":
+        return `Às terças`;
+      case "ru":
+        return `По вторникам`;
+      case "vi":
+        return `Thứ Ba hằng tuần`;
+      case "zh-Hans":
+        return `每周二`;
+      case "zh-Hant":
+        return `每週二`;
+      case "en-XA":
+        return `[Ţûéšðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Tuesdays‬`;
+    }
+    return `Tuesdays`;
+  }
+  function automationDaysWednesdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم أربعاء`;
+      case "de":
+        return `Mittwochs`;
+      case "es":
+        return `Los miércoles`;
+      case "fr":
+        return `Le mercredi`;
+      case "ja":
+        return `毎週水曜日`;
+      case "ko":
+        return `매주 수요일`;
+      case "pt-BR":
+        return `Às quartas`;
+      case "ru":
+        return `По средам`;
+      case "vi":
+        return `Thứ Tư hằng tuần`;
+      case "zh-Hans":
+        return `每周三`;
+      case "zh-Hant":
+        return `每週三`;
+      case "en-XA":
+        return `[Ŵéðñéšðáýš ~~~~]`;
+      case "ar-XB":
+        return `‮Wednesdays‬`;
+    }
+    return `Wednesdays`;
+  }
+  function automationDaysWeekdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيام العمل`;
+      case "de":
+        return `Werktags`;
+      case "es":
+        return `Entre semana`;
+      case "fr":
+        return `En semaine`;
+      case "ja":
+        return `平日`;
+      case "ko":
+        return `평일`;
+      case "pt-BR":
+        return `Em dias úteis`;
+      case "ru":
+        return `По будням`;
+      case "vi":
+        return `Các ngày trong tuần`;
+      case "zh-Hans":
+        return `工作日`;
+      case "zh-Hant":
+        return `平日`;
+      case "en-XA":
+        return `[Ŵééķðáýš ~~~]`;
+      case "ar-XB":
+        return `‮Weekdays‬`;
+    }
+    return `Weekdays`;
+  }
+  function automationDaysWeekends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عطلات نهاية الأسبوع`;
+      case "de":
+        return `Am Wochenende`;
+      case "es":
+        return `Los fines de semana`;
+      case "fr":
+        return `Le week-end`;
+      case "ja":
+        return `週末`;
+      case "ko":
+        return `주말`;
+      case "pt-BR":
+        return `Nos fins de semana`;
+      case "ru":
+        return `По выходным`;
+      case "vi":
+        return `Cuối tuần`;
+      case "zh-Hans":
+        return `周末`;
+      case "zh-Hant":
+        return `週末`;
+      case "en-XA":
+        return `[Ŵééķéñðš ~~~]`;
+      case "ar-XB":
+        return `‮Weekends‬`;
+    }
+    return `Weekends`;
+  }
   function automationEventsSkipped() {
     switch (currentLanguage()) {
       case "ar":
@@ -7348,6 +7658,385 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.‬`;
     }
     return `Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.`;
+  }
+  function automationWhenDaily(input) {
+    const times = input.times;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم الساعة ${times}`;
+      case "de":
+        return `Jeden Tag um ${times}`;
+      case "es":
+        return `Todos los días a las ${times}`;
+      case "fr":
+        return `Tous les jours à ${times}`;
+      case "ja":
+        return `毎日 ${times}`;
+      case "ko":
+        return `매일 ${times}`;
+      case "pt-BR":
+        return `Todo dia às ${times}`;
+      case "ru":
+        return `Каждый день в ${times}`;
+      case "vi":
+        return `Hằng ngày lúc ${times}`;
+      case "zh-Hans":
+        return `每天 ${times}`;
+      case "zh-Hant":
+        return `每天 ${times}`;
+      case "en-XA":
+        return `[Éṽéŕý ðáý áţ ${times} ~~~~~]`;
+      case "ar-XB":
+        return `‮Every day at ‬${times}`;
+    }
+    return `Every day at ${times}`;
+  }
+  function automationWhenEventUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند حدوث شيء في تكامل غير متصل الآن`;
+      case "de":
+        return `Wenn etwas in einer gerade nicht verbundenen Integration passiert`;
+      case "es":
+        return `Cuando pasa algo en una integración que ahora no está conectada`;
+      case "fr":
+        return `Quand quelque chose se produit dans une intégration non connectée pour l’instant`;
+      case "ja":
+        return `現在接続されていない連携で何かが起きたとき`;
+      case "ko":
+        return `지금 연결되지 않은 연동에서 어떤 일이 일어날 때`;
+      case "pt-BR":
+        return `Quando algo acontece em uma integração não conectada agora`;
+      case "ru":
+        return `Когда что-то происходит в интеграции, которая сейчас не подключена`;
+      case "vi":
+        return `Khi có sự kiện xảy ra trong một tích hợp hiện chưa kết nối`;
+      case "zh-Hans":
+        return `当前未连接的集成中发生某事时`;
+      case "zh-Hant":
+        return `目前未連結的整合中發生某件事時`;
+      case "en-XA":
+        return `[Ŵĥéñ šöɱéţĥîñĝ ĥáþþéñš îñ áñ îñţéĝŕáţîöñ ñöţ çöññéçţéð ñöŵ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When something happens in an integration not connected now‬`;
+    }
+    return `When something happens in an integration not connected now`;
+  }
+  function automationWhenEveryHour() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل ساعة`;
+      case "de":
+        return `Jede Stunde`;
+      case "es":
+        return `Cada hora`;
+      case "fr":
+        return `Toutes les heures`;
+      case "ja":
+        return `1時間ごと`;
+      case "ko":
+        return `1시간마다`;
+      case "pt-BR":
+        return `A cada hora`;
+      case "ru":
+        return `Каждый час`;
+      case "vi":
+        return `Mỗi giờ`;
+      case "zh-Hans":
+        return `每小时`;
+      case "zh-Hant":
+        return `每小時`;
+      case "en-XA":
+        return `[Éṽéŕý ĥöûŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Every hour‬`;
+    }
+    return `Every hour`;
+  }
+  function automationWhenEveryHours(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `كل ${count} ساعة`;
+          case "one":
+            return `كل ${count} ساعة`;
+          case "two":
+            return `كل ساعتين`;
+          case "few":
+            return `كل ${count} ساعات`;
+          case "many":
+            return `كل ${count} ساعة`;
+          default:
+            return `كل ${count} ساعة`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Alle ${count} Stunde`;
+          default:
+            return `Alle ${count} Stunden`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Cada ${count} hora`;
+          case "many":
+            return `Cada ${count} de horas`;
+          default:
+            return `Cada ${count} horas`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Toutes les ${count} heures`;
+          case "many":
+            return `Toutes les ${count} heures`;
+          default:
+            return `Toutes les ${count} heures`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}時間ごと`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}시간마다`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `A cada ${count} hora`;
+          case "many":
+            return `A cada ${count} horas`;
+          default:
+            return `A cada ${count} horas`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Каждый ${count} час`;
+          case "few":
+            return `Каждые ${count} часа`;
+          case "many":
+            return `Каждые ${count} часов`;
+          default:
+            return `Каждые ${count} часа`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Mỗi ${count} giờ`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 小时`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 小時`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Éṽéŕý ${count} ĥöûŕ ~~~~]`;
+          default:
+            return `[Éṽéŕý ${count} ĥöûŕš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Every ‬${count}‮ hour‬`;
+          default:
+            return `‮Every ‬${count}‮ hours‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Every ${count} hour`;
+      default:
+        return `Every ${count} hours`;
+    }
+  }
+  function automationWhenEveryMinutes(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `كل ${count} دقيقة`;
+          case "one":
+            return `كل دقيقة`;
+          case "two":
+            return `كل دقيقتين`;
+          case "few":
+            return `كل ${count} دقائق`;
+          case "many":
+            return `كل ${count} دقيقة`;
+          default:
+            return `كل ${count} دقيقة`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Jede Minute`;
+          default:
+            return `Alle ${count} Minuten`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Cada minuto`;
+          case "many":
+            return `Cada ${count} de minutos`;
+          default:
+            return `Cada ${count} minutos`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Toutes les minutes`;
+          case "many":
+            return `Toutes les ${count} minutes`;
+          default:
+            return `Toutes les ${count} minutes`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}分ごと`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `${count}분마다`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `A cada minuto`;
+          case "many":
+            return `A cada ${count} minutos`;
+          default:
+            return `A cada ${count} minutos`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Каждую ${count} минуту`;
+          case "few":
+            return `Каждые ${count} минуты`;
+          case "many":
+            return `Каждые ${count} минут`;
+          default:
+            return `Каждые ${count} минуты`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `Mỗi ${count} phút`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 分钟`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `每 ${count} 分鐘`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[Éṽéŕý ɱîñûţé ~~~~]`;
+          default:
+            return `[Éṽéŕý ${count} ɱîñûţéš ~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮Every minute‬`;
+          default:
+            return `‮Every ‬${count}‮ minutes‬`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `Every minute`;
+      default:
+        return `Every ${count} minutes`;
+    }
+  }
+  function automationWhenOnce(input) {
+    const date2 = input.date;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مرة واحدة، ${date2}`;
+      case "de":
+        return `Einmal, ${date2}`;
+      case "es":
+        return `Una vez, ${date2}`;
+      case "fr":
+        return `Une fois, ${date2}`;
+      case "ja":
+        return `1回、${date2}`;
+      case "ko":
+        return `한 번, ${date2}`;
+      case "pt-BR":
+        return `Uma vez, ${date2}`;
+      case "ru":
+        return `Один раз, ${date2}`;
+      case "vi":
+        return `Một lần, ${date2}`;
+      case "zh-Hans":
+        return `一次，${date2}`;
+      case "zh-Hant":
+        return `一次，${date2}`;
+      case "en-XA":
+        return `[Öñçé, ${date2} ~~]`;
+      case "ar-XB":
+        return `‮Once, ‬${date2}`;
+    }
+    return `Once, ${date2}`;
+  }
+  function automationWhenWeekly(input) {
+    const days = input.days;
+    const times = input.times;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${days} الساعة ${times}`;
+      case "de":
+        return `${days} um ${times}`;
+      case "es":
+        return `${days} a las ${times}`;
+      case "fr":
+        return `${days} à ${times}`;
+      case "ja":
+        return `${days} ${times}`;
+      case "ko":
+        return `${days} ${times}`;
+      case "pt-BR":
+        return `${days} às ${times}`;
+      case "ru":
+        return `${days} в ${times}`;
+      case "vi":
+        return `${days} lúc ${times}`;
+      case "zh-Hans":
+        return `${days} ${times}`;
+      case "zh-Hant":
+        return `${days} ${times}`;
+      case "en-XA":
+        return `[${days} áţ ${times} ~~]`;
+      case "ar-XB":
+        return `${days}‮ at ‬${times}`;
+    }
+    return `${days} at ${times}`;
   }
   function devicesAwayRestarting() {
     switch (currentLanguage()) {
@@ -8606,6 +9295,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate gets`;
   }
+  function settingsAutomationFri() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جمعة`;
+      case "de":
+        return `Fr`;
+      case "es":
+        return `Vie`;
+      case "fr":
+        return `Ven`;
+      case "ja":
+        return `金`;
+      case "ko":
+        return `금`;
+      case "pt-BR":
+        return `Sex`;
+      case "ru":
+        return `Пт`;
+      case "vi":
+        return `Th 6`;
+      case "zh-Hans":
+        return `周五`;
+      case "zh-Hant":
+        return `週五`;
+      case "en-XA":
+        return `[Ƒŕî ~]`;
+      case "ar-XB":
+        return `‮Fri‬`;
+    }
+    return `Fri`;
+  }
   function settingsAutomationHistory() {
     switch (currentLanguage()) {
       case "ar":
@@ -8636,6 +9356,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮History‬`;
     }
     return `History`;
+  }
+  function settingsAutomationInsertEvents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأحداث`;
+      case "de":
+        return `Ereignisse`;
+      case "es":
+        return `Eventos`;
+      case "fr":
+        return `Événements`;
+      case "ja":
+        return `イベント`;
+      case "ko":
+        return `이벤트`;
+      case "pt-BR":
+        return `Eventos`;
+      case "ru":
+        return `События`;
+      case "vi":
+        return `Sự kiện`;
+      case "zh-Hans":
+        return `事件`;
+      case "zh-Hant":
+        return `事件`;
+      case "en-XA":
+        return `[Éṽéñţš ~~]`;
+      case "ar-XB":
+        return `‮Events‬`;
+    }
+    return `Events`;
+  }
+  function settingsAutomationInsertMissedRuns() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عمليات التشغيل الفائتة`;
+      case "de":
+        return `Verpasste Läufe`;
+      case "es":
+        return `Ejecuciones perdidas`;
+      case "fr":
+        return `Exécutions manquées`;
+      case "ja":
+        return `逃した実行`;
+      case "ko":
+        return `놓친 실행`;
+      case "pt-BR":
+        return `Execuções perdidas`;
+      case "ru":
+        return `Пропущенные запуски`;
+      case "vi":
+        return `Lần chạy bị lỡ`;
+      case "zh-Hans":
+        return `错过的运行`;
+      case "zh-Hant":
+        return `錯過的執行`;
+      case "en-XA":
+        return `[Ṁîššéð ŕûñš ~~~~]`;
+      case "ar-XB":
+        return `‮Missed runs‬`;
+    }
+    return `Missed runs`;
+  }
+  function settingsAutomationInsertScheduledTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الوقت المجدول`;
+      case "de":
+        return `Geplante Zeit`;
+      case "es":
+        return `Hora programada`;
+      case "fr":
+        return `Heure prévue`;
+      case "ja":
+        return `予定時刻`;
+      case "ko":
+        return `예정 시간`;
+      case "pt-BR":
+        return `Horário agendado`;
+      case "ru":
+        return `Запланированное время`;
+      case "vi":
+        return `Thời gian đã lên lịch`;
+      case "zh-Hans":
+        return `计划时间`;
+      case "zh-Hant":
+        return `預定時間`;
+      case "en-XA":
+        return `[Šçĥéðûļéð ţîɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Scheduled time‬`;
+    }
+    return `Scheduled time`;
+  }
+  function settingsAutomationInsertTimeZone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المنطقة الزمنية`;
+      case "de":
+        return `Zeitzone`;
+      case "es":
+        return `Zona horaria`;
+      case "fr":
+        return `Fuseau horaire`;
+      case "ja":
+        return `タイムゾーン`;
+      case "ko":
+        return `시간대`;
+      case "pt-BR":
+        return `Fuso horário`;
+      case "ru":
+        return `Часовой пояс`;
+      case "vi":
+        return `Múi giờ`;
+      case "zh-Hans":
+        return `时区`;
+      case "zh-Hant":
+        return `時區`;
+      case "en-XA":
+        return `[Ţîɱé žöñé ~~~]`;
+      case "ar-XB":
+        return `‮Time zone‬`;
+    }
+    return `Time zone`;
   }
   function settingsAutomationLedTo() {
     switch (currentLanguage()) {
@@ -8950,6 +9794,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A missed time‬`;
     }
     return `A missed time`;
+  }
+  function settingsAutomationMon() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إثنين`;
+      case "de":
+        return `Mo`;
+      case "es":
+        return `Lun`;
+      case "fr":
+        return `Lun`;
+      case "ja":
+        return `月`;
+      case "ko":
+        return `월`;
+      case "pt-BR":
+        return `Seg`;
+      case "ru":
+        return `Пн`;
+      case "vi":
+        return `Th 2`;
+      case "zh-Hans":
+        return `周一`;
+      case "zh-Hant":
+        return `週一`;
+      case "en-XA":
+        return `[Ṁöñ ~]`;
+      case "ar-XB":
+        return `‮Mon‬`;
+    }
+    return `Mon`;
   }
   function settingsAutomationNextRuns() {
     switch (currentLanguage()) {
@@ -10035,6 +10910,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Each time new events arrive. Infinitary looks every ${count} minutes.`;
     }
   }
+  function settingsAutomationSat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سبت`;
+      case "de":
+        return `Sa`;
+      case "es":
+        return `Sáb`;
+      case "fr":
+        return `Sam`;
+      case "ja":
+        return `土`;
+      case "ko":
+        return `토`;
+      case "pt-BR":
+        return `Sáb`;
+      case "ru":
+        return `Сб`;
+      case "vi":
+        return `Th 7`;
+      case "zh-Hans":
+        return `周六`;
+      case "zh-Hant":
+        return `週六`;
+      case "en-XA":
+        return `[Šáţ ~]`;
+      case "ar-XB":
+        return `‮Sat‬`;
+    }
+    return `Sat`;
+  }
   function settingsAutomationStoppedWhen() {
     switch (currentLanguage()) {
       case "ar":
@@ -10066,6 +10972,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for its integration to be picked again`;
   }
+  function settingsAutomationSun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أحد`;
+      case "de":
+        return `So`;
+      case "es":
+        return `Dom`;
+      case "fr":
+        return `Dim`;
+      case "ja":
+        return `日`;
+      case "ko":
+        return `일`;
+      case "pt-BR":
+        return `Dom`;
+      case "ru":
+        return `Вс`;
+      case "vi":
+        return `CN`;
+      case "zh-Hans":
+        return `周日`;
+      case "zh-Hant":
+        return `週日`;
+      case "en-XA":
+        return `[Šûñ ~]`;
+      case "ar-XB":
+        return `‮Sun‬`;
+    }
+    return `Sun`;
+  }
+  function settingsAutomationThu() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خميس`;
+      case "de":
+        return `Do`;
+      case "es":
+        return `Jue`;
+      case "fr":
+        return `Jeu`;
+      case "ja":
+        return `木`;
+      case "ko":
+        return `목`;
+      case "pt-BR":
+        return `Qui`;
+      case "ru":
+        return `Чт`;
+      case "vi":
+        return `Th 5`;
+      case "zh-Hans":
+        return `周四`;
+      case "zh-Hant":
+        return `週四`;
+      case "en-XA":
+        return `[Ţĥû ~]`;
+      case "ar-XB":
+        return `‮Thu‬`;
+    }
+    return `Thu`;
+  }
   function settingsAutomationTimeZone() {
     switch (currentLanguage()) {
       case "ar":
@@ -10096,6 +11064,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Time zone‬`;
     }
     return `Time zone`;
+  }
+  function settingsAutomationTue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثلاثاء`;
+      case "de":
+        return `Di`;
+      case "es":
+        return `Mar`;
+      case "fr":
+        return `Mar`;
+      case "ja":
+        return `火`;
+      case "ko":
+        return `화`;
+      case "pt-BR":
+        return `Ter`;
+      case "ru":
+        return `Вт`;
+      case "vi":
+        return `Th 3`;
+      case "zh-Hans":
+        return `周二`;
+      case "zh-Hant":
+        return `週二`;
+      case "en-XA":
+        return `[Ţûé ~]`;
+      case "ar-XB":
+        return `‮Tue‬`;
+    }
+    return `Tue`;
   }
   function settingsAutomationTurnOn() {
     switch (currentLanguage()) {
@@ -10221,6 +11220,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮version ‬${version2}`;
     }
     return `version ${version2}`;
+  }
+  function settingsAutomationWed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أربعاء`;
+      case "de":
+        return `Mi`;
+      case "es":
+        return `Mié`;
+      case "fr":
+        return `Mer`;
+      case "ja":
+        return `水`;
+      case "ko":
+        return `수`;
+      case "pt-BR":
+        return `Qua`;
+      case "ru":
+        return `Ср`;
+      case "vi":
+        return `Th 4`;
+      case "zh-Hans":
+        return `周三`;
+      case "zh-Hant":
+        return `週三`;
+      case "en-XA":
+        return `[Ŵéð ~]`;
+      case "ar-XB":
+        return `‮Wed‬`;
+    }
+    return `Wed`;
   }
   function settingsAutomationWhatItSends() {
     switch (currentLanguage()) {
@@ -19309,7 +20339,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const PROJECT_FOLDER = ".infinitary";
   const PROJECT_SETTINGS_PATH = `${PROJECT_FOLDER}/settings.json`;
   const clock = string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-  const WEEKDAYS = [
+  const WEEKDAYS$1 = [
     "sunday",
     "monday",
     "tuesday",
@@ -19327,7 +20357,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     strictObject({
       kind: literal("weekly"),
-      days: array(_enum(WEEKDAYS)).min(1).max(7),
+      days: array(_enum(WEEKDAYS$1)).min(1).max(7),
       times: array(clock).min(1),
       timeZone: string().min(1).max(64).optional()
     }),
@@ -19632,10 +20662,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   strictObject({ rule: string().min(1) });
   strictObject({ dates: array(number()) });
   const SCHEDULE_DETAILS = [
-    { id: "time", label: "Scheduled time", token: "{{scheduled time}}" },
-    { id: "zone", label: "Time zone", token: "{{time zone}}" },
-    { id: "missed", label: "Missed runs", token: "{{missed runs}}" },
-    { id: "events", label: "Events", token: "{{events}}" }
+    {
+      id: "time",
+      get label() {
+        return settingsAutomationInsertScheduledTime();
+      },
+      token: "{{scheduled time}}"
+    },
+    {
+      id: "zone",
+      get label() {
+        return settingsAutomationInsertTimeZone();
+      },
+      token: "{{time zone}}"
+    },
+    {
+      id: "missed",
+      get label() {
+        return settingsAutomationInsertMissedRuns();
+      },
+      token: "{{missed runs}}"
+    },
+    {
+      id: "events",
+      get label() {
+        return settingsAutomationInsertEvents();
+      },
+      token: "{{events}}"
+    }
   ];
   function scheduledTimeWords(at, timeZone) {
     return new Date(at).toLocaleString(SERVED_LOCALE, {
@@ -19703,15 +20757,14 @@ ${events}` : prompt;
       automationLooksFailingAnswer({ reason: failing.reason })
     ];
   }
-  const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const WEEKDAYS_PLURAL = [
-    "Sundays",
-    "Mondays",
-    "Tuesdays",
-    "Wednesdays",
-    "Thursdays",
-    "Fridays",
-    "Saturdays"
+  const WEEKDAYS = [
+    { short: settingsAutomationSun, every: automationDaysSundays },
+    { short: settingsAutomationMon, every: automationDaysMondays },
+    { short: settingsAutomationTue, every: automationDaysTuesdays },
+    { short: settingsAutomationWed, every: automationDaysWednesdays },
+    { short: settingsAutomationThu, every: automationDaysThursdays },
+    { short: settingsAutomationFri, every: automationDaysFridays },
+    { short: settingsAutomationSat, every: automationDaysSaturdays }
   ];
   function hereZone$1() {
     return Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -19728,11 +20781,11 @@ ${events}` : prompt;
   }
   function automationDaysWords(days) {
     const set = [...new Set(days)].sort((a, b) => a - b);
-    if (set.length === 7) return "Every day";
-    if (set.join() === "1,2,3,4,5") return "Weekdays";
-    if (set.join() === "0,6") return "Weekends";
-    if (set.length === 1) return WEEKDAYS_PLURAL[set[0] ?? 0] ?? "";
-    return set.map((day) => WEEKDAYS_SHORT[day] ?? "").join(", ");
+    if (set.length === 7) return automationDaysEveryDay();
+    if (set.join() === "1,2,3,4,5") return automationDaysWeekdays();
+    if (set.join() === "0,6") return automationDaysWeekends();
+    if (set.length === 1) return WEEKDAYS[set[0] ?? 0]?.every() ?? "";
+    return formatList(set.map((day) => WEEKDAYS[day]?.short() ?? ""));
   }
   function automationZoneWords(zone) {
     const parts = zone.split("/");
@@ -19757,19 +20810,22 @@ ${events}` : prompt;
   function automationEventWords(label, integration) {
     return `When ${label.charAt(0).toLowerCase()}${label.slice(1)} in ${integration}`;
   }
-  const AUTOMATION_EVENT_UNKNOWN = "When something happens in an integration not connected now";
   function automationWhenWords(spec, when) {
     switch (spec.kind) {
       case "event":
-        return when ?? AUTOMATION_EVENT_UNKNOWN;
+        return when ?? automationWhenEventUnknown();
       case "every":
-        return spec.minutes % 60 === 0 ? spec.minutes === 60 ? "Every hour" : `Every ${spec.minutes / 60} hours` : `Every ${spec.minutes} minutes`;
+        if (spec.minutes === 60) return automationWhenEveryHour();
+        return spec.minutes % 60 === 0 ? automationWhenEveryHours({ count: spec.minutes / 60 }) : automationWhenEveryMinutes({ count: spec.minutes });
       case "daily":
-        return `Every day at ${automationClocksWords(spec)}`;
+        return automationWhenDaily({ times: automationClocksWords(spec) });
       case "weekly":
-        return `${automationDaysWords(spec.days)} at ${automationClocksWords(spec)}`;
+        return automationWhenWeekly({
+          days: automationDaysWords(spec.days),
+          times: automationClocksWords(spec)
+        });
       case "once":
-        return `Once, ${automationDateWords(spec.at)}`;
+        return automationWhenOnce({ date: automationDateWords(spec.at) });
     }
   }
   function automationRuleTitle(rule) {

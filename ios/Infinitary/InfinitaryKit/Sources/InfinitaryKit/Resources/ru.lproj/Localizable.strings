@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Строки активности";
 "activitySearchedWebWith" = "Искал в интернете с помощью %2$@: «%1$@»";
 "attachCancelled" = "Отменено: %1$@";
+"automationDaysEveryDay" = "Каждый день";
+"automationDaysFridays" = "По пятницам";
+"automationDaysMondays" = "По понедельникам";
+"automationDaysSaturdays" = "По субботам";
+"automationDaysSundays" = "По воскресеньям";
+"automationDaysThursdays" = "По четвергам";
+"automationDaysTuesdays" = "По вторникам";
+"automationDaysWednesdays" = "По средам";
+"automationDaysWeekdays" = "По будням";
+"automationDaysWeekends" = "По выходным";
 "automationEventsSkipped" = "Пропущенные события";
 "automationKeptOffer" = "Автоматизация теперь отвечает на «%2$@» вариантом «%1$@», без карточки — %3$@";
 "automationLooksFailing" = "С %1$@ все попытки найти новые события не удаются, поэтому до вашего старпома ничего нового не доходит. Автоматизация снова заработает сама, как только попытка удастся.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Продолжают работать";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Открыть в Настройках";
 "automationPanelListLabel" = "Автоматизации";
+"automationPanelUnreadable" = "Сейчас не удаётся прочитать ваши автоматизации.";
 "automationPanelUnreadableSummary" = "не удаётся прочитать";
 "automationRunAlsoSkipped" = "пропущено: %1$@";
 "automationRunFound" = "Найдено: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Только если";
 "automationWaitsForNote" = "Ваш старпом реагирует только на события, которые этому соответствуют. Пока в Настройках включён отбор событий, событие, которое явно этому не соответствует, минует вашего старпома, но всё равно попадает в историю этой автоматизации.";
 "automationWaitsForPlaceholder" = "Любое событие";
+"automationWhenDaily" = "Каждый день в %1$@";
+"automationWhenEventUnknown" = "Когда что-то происходит в интеграции, которая сейчас не подключена";
+"automationWhenEveryHour" = "Каждый час";
+"automationWhenOnce" = "Один раз, %1$@";
+"automationWhenWeekly" = "%1$@ в %2$@";
 "batchesControlNotBatched" = "%1$@: изменения не отправляются пакетами, поэтому ничего не сделано.";
 "batchesControlStartEmpty" = "%1$@: в очереди нет изменений, которые сейчас могут войти в пакет, поэтому пакет не запущен.";
 "batchesControlStartOpen" = "%2$@: пакет %1$@ уже открыт, поэтому новый пакет не запущен. Следующий запустится, когда этот завершится.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "История";
 "settingsAutomationInsert" = "Вставить";
 "settingsAutomationInsertDetail" = "Вставить данные расписания";
+"settingsAutomationInsertEvents" = "События";
+"settingsAutomationInsertMissedRuns" = "Пропущенные запуски";
+"settingsAutomationInsertScheduledTime" = "Запланированное время";
+"settingsAutomationInsertTimeZone" = "Часовой пояс";
 "settingsAutomationKeptCheck" = "Проверить";
 "settingsAutomationKeptCheckUnfinished" = "Проверка не завершилась · %1$@";
 "settingsAutomationKeptDescription" = "Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.";

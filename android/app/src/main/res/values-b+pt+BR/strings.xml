@@ -435,6 +435,16 @@
     <string name="activityPanelLinesLabel">Linhas de atividade</string>
     <string name="activitySearchedWebWith">Pesquisou na web com %2$s: \"%1$s\"</string>
     <string name="attachCancelled">%1$s cancelado</string>
+    <string name="automationDaysEveryDay">Todo dia</string>
+    <string name="automationDaysFridays">Às sextas</string>
+    <string name="automationDaysMondays">Às segundas</string>
+    <string name="automationDaysSaturdays">Aos sábados</string>
+    <string name="automationDaysSundays">Aos domingos</string>
+    <string name="automationDaysThursdays">Às quintas</string>
+    <string name="automationDaysTuesdays">Às terças</string>
+    <string name="automationDaysWednesdays">Às quartas</string>
+    <string name="automationDaysWeekdays">Em dias úteis</string>
+    <string name="automationDaysWeekends">Nos fins de semana</string>
     <string name="automationEventsSkipped">Eventos ignorados</string>
     <string name="automationKeptOffer">A automação agora responde a “%2$s” com “%1$s”, sem cartão - %3$s</string>
     <string name="automationLooksFailing">Toda verificação de novos eventos falha desde %1$s, então nada novo chega ao seu imediato. Ela volta a funcionar sozinha assim que uma verificação der certo.</string>
@@ -459,6 +469,7 @@
         <item quantity="many">%1$s pausadas</item>
         <item quantity="other">%1$s pausadas</item>
     </plurals>
+    <string name="automationPanelUnreadable">Não é possível ler suas automações agora.</string>
     <string name="automationPanelUnreadableSummary">não pode ser lida</string>
     <string name="automationRunAlsoSkipped">%1$s ignorados</string>
     <string name="automationRunFound">Encontrado: %1$s</string>
@@ -477,6 +488,21 @@
     <string name="automationWaitsFor">Somente se</string>
     <string name="automationWaitsForNote">Seu imediato só age nos eventos que atendem a isto. Enquanto o filtro de eventos estiver ativado nos Ajustes, um evento que claramente não atende a isto não chega ao seu imediato e continua no histórico desta automação.</string>
     <string name="automationWaitsForPlaceholder">Todo evento</string>
+    <string name="automationWhenDaily">Todo dia às %1$s</string>
+    <string name="automationWhenEventUnknown">Quando algo acontece em uma integração não conectada agora</string>
+    <string name="automationWhenEveryHour">A cada hora</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="one">A cada %1$s hora</item>
+        <item quantity="many">A cada %1$s horas</item>
+        <item quantity="other">A cada %1$s horas</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="one">A cada minuto</item>
+        <item quantity="many">A cada %1$s minutos</item>
+        <item quantity="other">A cada %1$s minutos</item>
+    </plurals>
+    <string name="automationWhenOnce">Uma vez, %1$s</string>
+    <string name="automationWhenWeekly">%1$s às %2$s</string>
     <string name="batchesControlNotBatched">%1$s não envia suas alterações em lotes, então nada foi feito.</string>
     <string name="batchesControlStartEmpty">%1$s não tem nenhuma alteração esperando que possa entrar em um lote agora, então nenhum lote começou.</string>
     <string name="batchesControlStartOpen">%2$s já tem %1$s aberto, então nenhum lote novo começou. O próximo começa quando ele terminar.</string>
@@ -5403,6 +5429,10 @@
     <string name="settingsAutomationHistory">Histórico</string>
     <string name="settingsAutomationInsert">Inserir</string>
     <string name="settingsAutomationInsertDetail">Inserir detalhe do agendamento</string>
+    <string name="settingsAutomationInsertEvents">Eventos</string>
+    <string name="settingsAutomationInsertMissedRuns">Execuções perdidas</string>
+    <string name="settingsAutomationInsertScheduledTime">Horário agendado</string>
+    <string name="settingsAutomationInsertTimeZone">Fuso horário</string>
     <string name="settingsAutomationKeptCheck">Verificar</string>
     <string name="settingsAutomationKeptCheckUnfinished">A verificação não terminou · %1$s</string>
     <string name="settingsAutomationKeptDescription">Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.</string>

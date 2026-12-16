@@ -419,6 +419,16 @@
     <string name="activityPanelLinesLabel">활동 줄</string>
     <string name="activitySearchedWebWith">%2$s(으)로 웹에서 \"%1$s\" 검색</string>
     <string name="attachCancelled">%1$s 취소됨</string>
+    <string name="automationDaysEveryDay">매일</string>
+    <string name="automationDaysFridays">매주 금요일</string>
+    <string name="automationDaysMondays">매주 월요일</string>
+    <string name="automationDaysSaturdays">매주 토요일</string>
+    <string name="automationDaysSundays">매주 일요일</string>
+    <string name="automationDaysThursdays">매주 목요일</string>
+    <string name="automationDaysTuesdays">매주 화요일</string>
+    <string name="automationDaysWednesdays">매주 수요일</string>
+    <string name="automationDaysWeekdays">평일</string>
+    <string name="automationDaysWeekends">주말</string>
     <string name="automationEventsSkipped">건너뛴 이벤트</string>
     <string name="automationKeptOffer">이제 자동화가 \"%2$s\"에 카드 없이 \"%1$s\"(으)로 답해요 - %3$s</string>
     <string name="automationLooksFailing">%1$s부터 새 이벤트 확인이 모두 실패해 일등항해사에게 새로운 내용이 전달되지 않습니다. 확인이 성공하면 자동으로 다시 실행됩니다.</string>
@@ -437,6 +447,7 @@
     <plurals name="automationPanelPausedCount">
         <item quantity="other">%1$s개 일시 정지됨</item>
     </plurals>
+    <string name="automationPanelUnreadable">지금은 자동화를 읽을 수 없어요.</string>
     <string name="automationPanelUnreadableSummary">읽을 수 없음</string>
     <string name="automationRunAlsoSkipped">%1$s개 건너뜀</string>
     <string name="automationRunFound">찾은 내용: %1$s</string>
@@ -453,6 +464,17 @@
     <string name="automationWaitsFor">조건</string>
     <string name="automationWaitsForNote">일등항해사는 이 조건에 맞는 이벤트에만 대응해요. 설정에서 이벤트 선별이 켜져 있는 동안, 이 조건에 분명히 맞지 않는 이벤트는 일등항해사에게 가지 않고 이 자동화의 기록에는 남아요.</string>
     <string name="automationWaitsForPlaceholder">모든 이벤트</string>
+    <string name="automationWhenDaily">매일 %1$s</string>
+    <string name="automationWhenEventUnknown">지금 연결되지 않은 연동에서 어떤 일이 일어날 때</string>
+    <string name="automationWhenEveryHour">1시간마다</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="other">%1$s시간마다</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="other">%1$s분마다</item>
+    </plurals>
+    <string name="automationWhenOnce">한 번, %1$s</string>
+    <string name="automationWhenWeekly">%1$s %2$s</string>
     <string name="batchesControlNotBatched">%1$s은(는) 변경을 일괄 끌어오기 요청으로 보내지 않아서 아무것도 하지 않았어요.</string>
     <string name="batchesControlStartEmpty">%1$s에는 지금 일괄 끌어오기 요청에 넣을 수 있는 대기 중인 변경이 없어서 시작하지 않았어요.</string>
     <string name="batchesControlStartOpen">%2$s에 이미 %1$s이(가) 열려 있어서 새 일괄 끌어오기 요청을 시작하지 않았어요. 다음 요청은 그것이 끝나면 시작돼요.</string>
@@ -5019,6 +5041,10 @@
     <string name="settingsAutomationHistory">기록</string>
     <string name="settingsAutomationInsert">넣기</string>
     <string name="settingsAutomationInsertDetail">일정 정보 넣기</string>
+    <string name="settingsAutomationInsertEvents">이벤트</string>
+    <string name="settingsAutomationInsertMissedRuns">놓친 실행</string>
+    <string name="settingsAutomationInsertScheduledTime">예정 시간</string>
+    <string name="settingsAutomationInsertTimeZone">시간대</string>
     <string name="settingsAutomationKeptCheck">확인</string>
     <string name="settingsAutomationKeptCheckUnfinished">확인이 끝나지 않았어요 · %1$s</string>
     <string name="settingsAutomationKeptDescription">요청에 따라 선원이 설정했고, 작업이 닫힌 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.</string>

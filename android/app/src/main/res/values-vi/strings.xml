@@ -419,6 +419,16 @@
     <string name="activityPanelLinesLabel">Các dòng hoạt động</string>
     <string name="activitySearchedWebWith">Đã tìm trên web bằng %2$s: \"%1$s\"</string>
     <string name="attachCancelled">Đã hủy %1$s</string>
+    <string name="automationDaysEveryDay">Hằng ngày</string>
+    <string name="automationDaysFridays">Thứ Sáu hằng tuần</string>
+    <string name="automationDaysMondays">Thứ Hai hằng tuần</string>
+    <string name="automationDaysSaturdays">Thứ Bảy hằng tuần</string>
+    <string name="automationDaysSundays">Chủ Nhật hằng tuần</string>
+    <string name="automationDaysThursdays">Thứ Năm hằng tuần</string>
+    <string name="automationDaysTuesdays">Thứ Ba hằng tuần</string>
+    <string name="automationDaysWednesdays">Thứ Tư hằng tuần</string>
+    <string name="automationDaysWeekdays">Các ngày trong tuần</string>
+    <string name="automationDaysWeekends">Cuối tuần</string>
     <string name="automationEventsSkipped">Sự kiện đã bỏ qua</string>
     <string name="automationKeptOffer">Tự động hóa hiện trả lời “%2$s” bằng “%1$s”, không hiện thẻ - %3$s</string>
     <string name="automationLooksFailing">Mọi lần kiểm tra sự kiện mới đều thất bại từ %1$s, nên không có gì mới đến được thuyền phó của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.</string>
@@ -437,6 +447,7 @@
     <plurals name="automationPanelPausedCount">
         <item quantity="other">%1$s đang tạm dừng</item>
     </plurals>
+    <string name="automationPanelUnreadable">Hiện không thể đọc các tự động hóa của bạn.</string>
     <string name="automationPanelUnreadableSummary">không thể đọc</string>
     <string name="automationRunAlsoSkipped">đã bỏ qua %1$s</string>
     <string name="automationRunFound">Tìm thấy: %1$s</string>
@@ -453,6 +464,17 @@
     <string name="automationWaitsFor">Chỉ khi</string>
     <string name="automationWaitsForNote">Thuyền phó của bạn chỉ xử lý các sự kiện đáp ứng điều kiện này. Khi bộ lọc sự kiện đang bật trong Cài đặt, sự kiện rõ ràng không đáp ứng sẽ bỏ qua thuyền phó của bạn nhưng vẫn được liệt kê trong lịch sử của tự động hóa này.</string>
     <string name="automationWaitsForPlaceholder">Mọi sự kiện</string>
+    <string name="automationWhenDaily">Hằng ngày lúc %1$s</string>
+    <string name="automationWhenEventUnknown">Khi có sự kiện xảy ra trong một tích hợp hiện chưa kết nối</string>
+    <string name="automationWhenEveryHour">Mỗi giờ</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="other">Mỗi %1$s giờ</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="other">Mỗi %1$s phút</item>
+    </plurals>
+    <string name="automationWhenOnce">Một lần, %1$s</string>
+    <string name="automationWhenWeekly">%1$s lúc %2$s</string>
     <string name="batchesControlNotBatched">%1$s không gửi thay đổi theo lô nên không có gì được thực hiện.</string>
     <string name="batchesControlStartEmpty">%1$s không có thay đổi nào trong hàng chờ có thể vào lô lúc này nên không có lô nào khởi chạy.</string>
     <string name="batchesControlStartOpen">%2$s đã có %1$s đang mở nên không có lô mới nào khởi chạy. Lô tiếp theo sẽ bắt đầu sau khi lô này kết thúc.</string>
@@ -5019,6 +5041,10 @@
     <string name="settingsAutomationHistory">Lịch sử</string>
     <string name="settingsAutomationInsert">Chèn</string>
     <string name="settingsAutomationInsertDetail">Chèn chi tiết lịch chạy</string>
+    <string name="settingsAutomationInsertEvents">Sự kiện</string>
+    <string name="settingsAutomationInsertMissedRuns">Lần chạy bị lỡ</string>
+    <string name="settingsAutomationInsertScheduledTime">Thời gian đã lên lịch</string>
+    <string name="settingsAutomationInsertTimeZone">Múi giờ</string>
     <string name="settingsAutomationKeptCheck">Kiểm tra</string>
     <string name="settingsAutomationKeptCheckUnfinished">Kiểm tra chưa hoàn tất · %1$s</string>
     <string name="settingsAutomationKeptDescription">Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.</string>

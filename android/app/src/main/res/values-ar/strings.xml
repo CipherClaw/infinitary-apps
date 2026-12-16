@@ -459,6 +459,16 @@
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
     <string name="activitySearchedWebWith">بحث في الويب باستخدام %2$s عن \"%1$s\"</string>
     <string name="attachCancelled">أُلغي %1$s</string>
+    <string name="automationDaysEveryDay">كل يوم</string>
+    <string name="automationDaysFridays">كل يوم جمعة</string>
+    <string name="automationDaysMondays">كل يوم اثنين</string>
+    <string name="automationDaysSaturdays">كل يوم سبت</string>
+    <string name="automationDaysSundays">كل يوم أحد</string>
+    <string name="automationDaysThursdays">كل يوم خميس</string>
+    <string name="automationDaysTuesdays">كل يوم ثلاثاء</string>
+    <string name="automationDaysWednesdays">كل يوم أربعاء</string>
+    <string name="automationDaysWeekdays">أيام العمل</string>
+    <string name="automationDaysWeekends">عطلات نهاية الأسبوع</string>
     <string name="automationEventsSkipped">أحداث متخطاة</string>
     <string name="automationKeptOffer">الأتمتة تجيب الآن عن «%2$s» بـ«%1$s»، دون بطاقة - %3$s</string>
     <string name="automationLooksFailing">فشلت كل محاولة للبحث عن أحداث جديدة منذ %1$s، لذا لا يصل أي جديد إلى نائب القبطان. ستعمل من جديد تلقائيًا بمجرد نجاح إحدى المحاولات.</string>
@@ -492,6 +502,7 @@
         <item quantity="many">موقوفة مؤقتًا: %1$s</item>
         <item quantity="other">موقوفة مؤقتًا: %1$s</item>
     </plurals>
+    <string name="automationPanelUnreadable">تعذّرت قراءة عمليات الأتمتة الآن.</string>
     <string name="automationPanelUnreadableSummary">تتعذّر قراءتها</string>
     <string name="automationRunAlsoSkipped">تُخطّي %1$s</string>
     <string name="automationRunFound">ما وُجد: %1$s</string>
@@ -513,6 +524,27 @@
     <string name="automationWaitsFor">فقط إذا</string>
     <string name="automationWaitsForNote">لا يتصرف نائب القبطان إلا في الأحداث التي تحقق هذا الشرط. ما دام فرز الأحداث مفعّلًا في الإعدادات، فإن الحدث الذي لا يحقق هذا الشرط بوضوح لا يصل إلى نائب القبطان ويبقى مدرجًا في سجل هذه الأتمتة.</string>
     <string name="automationWaitsForPlaceholder">كل حدث</string>
+    <string name="automationWhenDaily">كل يوم الساعة %1$s</string>
+    <string name="automationWhenEventUnknown">عند حدوث شيء في تكامل غير متصل الآن</string>
+    <string name="automationWhenEveryHour">كل ساعة</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="zero">كل %1$s ساعة</item>
+        <item quantity="one">كل %1$s ساعة</item>
+        <item quantity="two">كل ساعتين</item>
+        <item quantity="few">كل %1$s ساعات</item>
+        <item quantity="many">كل %1$s ساعة</item>
+        <item quantity="other">كل %1$s ساعة</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="zero">كل %1$s دقيقة</item>
+        <item quantity="one">كل دقيقة</item>
+        <item quantity="two">كل دقيقتين</item>
+        <item quantity="few">كل %1$s دقائق</item>
+        <item quantity="many">كل %1$s دقيقة</item>
+        <item quantity="other">كل %1$s دقيقة</item>
+    </plurals>
+    <string name="automationWhenOnce">مرة واحدة، %1$s</string>
+    <string name="automationWhenWeekly">%1$s الساعة %2$s</string>
     <string name="batchesControlNotBatched">لا يرسل %1$s تغييراته في دفعات، لذا لم يُفعل شيء.</string>
     <string name="batchesControlStartEmpty">لا يوجد لدى %1$s تغيير منتظر يمكن أن يدخل دفعة الآن، لذا لم تبدأ أي دفعة.</string>
     <string name="batchesControlStartOpen">لدى %2$s بالفعل %1$s مفتوحة، لذا لم تبدأ دفعة جديدة. تبدأ التالية حين تنتهي.</string>
@@ -5979,6 +6011,10 @@
     <string name="settingsAutomationHistory">السجل</string>
     <string name="settingsAutomationInsert">إدراج</string>
     <string name="settingsAutomationInsertDetail">إدراج تفصيلة من الجدول</string>
+    <string name="settingsAutomationInsertEvents">الأحداث</string>
+    <string name="settingsAutomationInsertMissedRuns">عمليات التشغيل الفائتة</string>
+    <string name="settingsAutomationInsertScheduledTime">الوقت المجدول</string>
+    <string name="settingsAutomationInsertTimeZone">المنطقة الزمنية</string>
     <string name="settingsAutomationKeptCheck">تحقّق</string>
     <string name="settingsAutomationKeptCheckUnfinished">لم يكتمل الفحص · %1$s</string>
     <string name="settingsAutomationKeptDescription">مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.</string>

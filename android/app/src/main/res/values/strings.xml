@@ -427,6 +427,16 @@
     <string name="activityPanelLinesLabel">Activity lines</string>
     <string name="activitySearchedWebWith">Searched the web with %2$s for \"%1$s\"</string>
     <string name="attachCancelled">Cancelled %1$s</string>
+    <string name="automationDaysEveryDay">Every day</string>
+    <string name="automationDaysFridays">Fridays</string>
+    <string name="automationDaysMondays">Mondays</string>
+    <string name="automationDaysSaturdays">Saturdays</string>
+    <string name="automationDaysSundays">Sundays</string>
+    <string name="automationDaysThursdays">Thursdays</string>
+    <string name="automationDaysTuesdays">Tuesdays</string>
+    <string name="automationDaysWednesdays">Wednesdays</string>
+    <string name="automationDaysWeekdays">Weekdays</string>
+    <string name="automationDaysWeekends">Weekends</string>
     <string name="automationEventsSkipped">Events skipped</string>
     <string name="automationKeptOffer">Automation now answers “%2$s” with “%1$s”, with no card - %3$s</string>
     <string name="automationLooksFailing">Every look for new events has failed since %1$s, so nothing new reaches your first mate. It runs again by itself once a look works.</string>
@@ -448,6 +458,7 @@
         <item quantity="one">%1$s paused</item>
         <item quantity="other">%1$s paused</item>
     </plurals>
+    <string name="automationPanelUnreadable">Your automations cannot be read right now.</string>
     <string name="automationPanelUnreadableSummary">cannot be read</string>
     <string name="automationRunAlsoSkipped">%1$s skipped</string>
     <string name="automationRunFound">Found: %1$s</string>
@@ -465,6 +476,19 @@
     <string name="automationWaitsFor">Only if</string>
     <string name="automationWaitsForNote">Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation\'s history.</string>
     <string name="automationWaitsForPlaceholder">Every event</string>
+    <string name="automationWhenDaily">Every day at %1$s</string>
+    <string name="automationWhenEventUnknown">When something happens in an integration not connected now</string>
+    <string name="automationWhenEveryHour">Every hour</string>
+    <plurals name="automationWhenEveryHours">
+        <item quantity="one">Every %1$s hour</item>
+        <item quantity="other">Every %1$s hours</item>
+    </plurals>
+    <plurals name="automationWhenEveryMinutes">
+        <item quantity="one">Every minute</item>
+        <item quantity="other">Every %1$s minutes</item>
+    </plurals>
+    <string name="automationWhenOnce">Once, %1$s</string>
+    <string name="automationWhenWeekly">%1$s at %2$s</string>
     <string name="batchesControlNotBatched">%1$s does not send its changes in batches, so nothing was done.</string>
     <string name="batchesControlStartEmpty">%1$s has no change in line that can go in a batch now, so no batch started.</string>
     <string name="batchesControlStartOpen">%2$s already has %1$s open, so no new batch started. The next one starts once it ends.</string>
@@ -5211,6 +5235,10 @@
     <string name="settingsAutomationHistory">History</string>
     <string name="settingsAutomationInsert">Insert</string>
     <string name="settingsAutomationInsertDetail">Insert schedule detail</string>
+    <string name="settingsAutomationInsertEvents">Events</string>
+    <string name="settingsAutomationInsertMissedRuns">Missed runs</string>
+    <string name="settingsAutomationInsertScheduledTime">Scheduled time</string>
+    <string name="settingsAutomationInsertTimeZone">Time zone</string>
     <string name="settingsAutomationKeptCheck">Check</string>
     <string name="settingsAutomationKeptCheckUnfinished">The check did not finish · %1$s</string>
     <string name="settingsAutomationKeptDescription">Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.</string>

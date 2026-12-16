@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Activity lines";
 "activitySearchedWebWith" = "Searched the web with %2$@ for \"%1$@\"";
 "attachCancelled" = "Cancelled %1$@";
+"automationDaysEveryDay" = "Every day";
+"automationDaysFridays" = "Fridays";
+"automationDaysMondays" = "Mondays";
+"automationDaysSaturdays" = "Saturdays";
+"automationDaysSundays" = "Sundays";
+"automationDaysThursdays" = "Thursdays";
+"automationDaysTuesdays" = "Tuesdays";
+"automationDaysWednesdays" = "Wednesdays";
+"automationDaysWeekdays" = "Weekdays";
+"automationDaysWeekends" = "Weekends";
 "automationEventsSkipped" = "Events skipped";
 "automationKeptOffer" = "Automation now answers “%2$@” with “%1$@”, with no card - %3$@";
 "automationLooksFailing" = "Every look for new events has failed since %1$@, so nothing new reaches your first mate. It runs again by itself once a look works.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Kept running";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Open in Settings";
 "automationPanelListLabel" = "Automations";
+"automationPanelUnreadable" = "Your automations cannot be read right now.";
 "automationPanelUnreadableSummary" = "cannot be read";
 "automationRunAlsoSkipped" = "%1$@ skipped";
 "automationRunFound" = "Found: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Only if";
 "automationWaitsForNote" = "Your first mate acts only on events that meet this. While the event screen is on in Settings, an event that plainly does not meet this skips your first mate and is still listed in this automation's history.";
 "automationWaitsForPlaceholder" = "Every event";
+"automationWhenDaily" = "Every day at %1$@";
+"automationWhenEventUnknown" = "When something happens in an integration not connected now";
+"automationWhenEveryHour" = "Every hour";
+"automationWhenOnce" = "Once, %1$@";
+"automationWhenWeekly" = "%1$@ at %2$@";
 "batchesControlNotBatched" = "%1$@ does not send its changes in batches, so nothing was done.";
 "batchesControlStartEmpty" = "%1$@ has no change in line that can go in a batch now, so no batch started.";
 "batchesControlStartOpen" = "%2$@ already has %1$@ open, so no new batch started. The next one starts once it ends.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "History";
 "settingsAutomationInsert" = "Insert";
 "settingsAutomationInsertDetail" = "Insert schedule detail";
+"settingsAutomationInsertEvents" = "Events";
+"settingsAutomationInsertMissedRuns" = "Missed runs";
+"settingsAutomationInsertScheduledTime" = "Scheduled time";
+"settingsAutomationInsertTimeZone" = "Time zone";
 "settingsAutomationKeptCheck" = "Check";
 "settingsAutomationKeptCheckUnfinished" = "The check did not finish · %1$@";
 "settingsAutomationKeptDescription" = "Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.";

@@ -392,6 +392,16 @@
 "activityPanelLinesLabel" = "Các dòng hoạt động";
 "activitySearchedWebWith" = "Đã tìm trên web bằng %2$@: \"%1$@\"";
 "attachCancelled" = "Đã hủy %1$@";
+"automationDaysEveryDay" = "Hằng ngày";
+"automationDaysFridays" = "Thứ Sáu hằng tuần";
+"automationDaysMondays" = "Thứ Hai hằng tuần";
+"automationDaysSaturdays" = "Thứ Bảy hằng tuần";
+"automationDaysSundays" = "Chủ Nhật hằng tuần";
+"automationDaysThursdays" = "Thứ Năm hằng tuần";
+"automationDaysTuesdays" = "Thứ Ba hằng tuần";
+"automationDaysWednesdays" = "Thứ Tư hằng tuần";
+"automationDaysWeekdays" = "Các ngày trong tuần";
+"automationDaysWeekends" = "Cuối tuần";
 "automationEventsSkipped" = "Sự kiện đã bỏ qua";
 "automationKeptOffer" = "Tự động hóa hiện trả lời “%2$@” bằng “%1$@”, không hiện thẻ - %3$@";
 "automationLooksFailing" = "Mọi lần kiểm tra sự kiện mới đều thất bại từ %1$@, nên không có gì mới đến được thuyền phó của bạn. Tự động hóa sẽ tự chạy lại khi một lần kiểm tra thành công.";
@@ -401,6 +411,7 @@
 "automationPanelKeptHeading" = "Đang giữ chạy";
 "automationPanelKeptRow" = "%2$@ · %1$@ · Mở trong Cài đặt";
 "automationPanelListLabel" = "Tự động hóa";
+"automationPanelUnreadable" = "Hiện không thể đọc các tự động hóa của bạn.";
 "automationPanelUnreadableSummary" = "không thể đọc";
 "automationRunAlsoSkipped" = "đã bỏ qua %1$@";
 "automationRunFound" = "Tìm thấy: %1$@";
@@ -414,6 +425,11 @@
 "automationWaitsFor" = "Chỉ khi";
 "automationWaitsForNote" = "Thuyền phó của bạn chỉ xử lý các sự kiện đáp ứng điều kiện này. Khi bộ lọc sự kiện đang bật trong Cài đặt, sự kiện rõ ràng không đáp ứng sẽ bỏ qua thuyền phó của bạn nhưng vẫn được liệt kê trong lịch sử của tự động hóa này.";
 "automationWaitsForPlaceholder" = "Mọi sự kiện";
+"automationWhenDaily" = "Hằng ngày lúc %1$@";
+"automationWhenEventUnknown" = "Khi có sự kiện xảy ra trong một tích hợp hiện chưa kết nối";
+"automationWhenEveryHour" = "Mỗi giờ";
+"automationWhenOnce" = "Một lần, %1$@";
+"automationWhenWeekly" = "%1$@ lúc %2$@";
 "batchesControlNotBatched" = "%1$@ không gửi thay đổi theo lô nên không có gì được thực hiện.";
 "batchesControlStartEmpty" = "%1$@ không có thay đổi nào trong hàng chờ có thể vào lô lúc này nên không có lô nào khởi chạy.";
 "batchesControlStartOpen" = "%2$@ đã có %1$@ đang mở nên không có lô mới nào khởi chạy. Lô tiếp theo sẽ bắt đầu sau khi lô này kết thúc.";
@@ -4440,6 +4456,10 @@
 "settingsAutomationHistory" = "Lịch sử";
 "settingsAutomationInsert" = "Chèn";
 "settingsAutomationInsertDetail" = "Chèn chi tiết lịch chạy";
+"settingsAutomationInsertEvents" = "Sự kiện";
+"settingsAutomationInsertMissedRuns" = "Lần chạy bị lỡ";
+"settingsAutomationInsertScheduledTime" = "Thời gian đã lên lịch";
+"settingsAutomationInsertTimeZone" = "Múi giờ";
 "settingsAutomationKeptCheck" = "Kiểm tra";
 "settingsAutomationKeptCheckUnfinished" = "Kiểm tra chưa hoàn tất · %1$@";
 "settingsAutomationKeptDescription" = "Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.";

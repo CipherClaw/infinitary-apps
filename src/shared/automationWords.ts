@@ -69,16 +69,16 @@ export function automationLooksFailingWords(
   ];
 }
 
-const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
-const WEEKDAYS_PLURAL = [
-  "Sundays",
-  "Mondays",
-  "Tuesdays",
-  "Wednesdays",
-  "Thursdays",
-  "Fridays",
-  "Saturdays",
-] as const;
+/** Each weekday's words by its number in a spec, 0 for Sunday. */
+const WEEKDAYS: readonly { short: () => string; every: () => string }[] = [
+  { short: m.settingsAutomationSun, every: m.automationDaysSundays },
+  { short: m.settingsAutomationMon, every: m.automationDaysMondays },
+  { short: m.settingsAutomationTue, every: m.automationDaysTuesdays },
+  { short: m.settingsAutomationWed, every: m.automationDaysWednesdays },
+  { short: m.settingsAutomationThu, every: m.automationDaysThursdays },
+  { short: m.settingsAutomationFri, every: m.automationDaysFridays },
+  { short: m.settingsAutomationSat, every: m.automationDaysSaturdays },
+];
 
 function hereZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -102,14 +102,14 @@ function automationClocksWords(
   return formatList(clocks);
 }
 
-/** Chosen weekdays: "Sundays", "Mon, Wed, Fri", "Weekdays", "Weekends". */
+/** Chosen weekdays: "Sundays", "Mon, Wed and Fri", "Weekdays", "Weekends". */
 export function automationDaysWords(days: readonly number[]): string {
   const set = [...new Set(days)].sort((a, b) => a - b);
-  if (set.length === 7) return "Every day";
-  if (set.join() === "1,2,3,4,5") return "Weekdays";
-  if (set.join() === "0,6") return "Weekends";
-  if (set.length === 1) return WEEKDAYS_PLURAL[set[0] ?? 0] ?? "";
-  return set.map((day) => WEEKDAYS_SHORT[day] ?? "").join(", ");
+  if (set.length === 7) return m.automationDaysEveryDay();
+  if (set.join() === "1,2,3,4,5") return m.automationDaysWeekdays();
+  if (set.join() === "0,6") return m.automationDaysWeekends();
+  if (set.length === 1) return WEEKDAYS[set[0] ?? 0]?.every() ?? "";
+  return formatList(set.map((day) => WEEKDAYS[day]?.short() ?? ""));
 }
 
 /** An IANA zone as a person reads it: "Los Angeles (America)". */
@@ -146,9 +146,6 @@ export function automationEventWords(label: string, integration: string): string
   return `When ${label.charAt(0).toLowerCase()}${label.slice(1)} in ${integration}`;
 }
 
-export const AUTOMATION_EVENT_UNKNOWN =
-  "When something happens in an integration not connected now";
-
 /**
  * A schedule in a few words: "Every hour", "Sundays at 7:00 AM", "Once, Sun,
  * Oct 11, 7:00 AM"; an event rule's `when`, the core's words for it.
@@ -156,19 +153,21 @@ export const AUTOMATION_EVENT_UNKNOWN =
 export function automationWhenWords(spec: AutomationSpec, when?: string): string {
   switch (spec.kind) {
     case "event":
-      return when ?? AUTOMATION_EVENT_UNKNOWN;
+      return when ?? m.automationWhenEventUnknown();
     case "every":
+      if (spec.minutes === 60) return m.automationWhenEveryHour();
       return spec.minutes % 60 === 0
-        ? spec.minutes === 60
-          ? "Every hour"
-          : `Every ${spec.minutes / 60} hours`
-        : `Every ${spec.minutes} minutes`;
+        ? m.automationWhenEveryHours({ count: spec.minutes / 60 })
+        : m.automationWhenEveryMinutes({ count: spec.minutes });
     case "daily":
-      return `Every day at ${automationClocksWords(spec)}`;
+      return m.automationWhenDaily({ times: automationClocksWords(spec) });
     case "weekly":
-      return `${automationDaysWords(spec.days)} at ${automationClocksWords(spec)}`;
+      return m.automationWhenWeekly({
+        days: automationDaysWords(spec.days),
+        times: automationClocksWords(spec),
+      });
     case "once":
-      return `Once, ${automationDateWords(spec.at)}`;
+      return m.automationWhenOnce({ date: automationDateWords(spec.at) });
   }
 }
 
