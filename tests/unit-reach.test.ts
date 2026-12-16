@@ -838,6 +838,24 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // The split of core.projects.test.ts keeps its project, panel and theme cases
+  // selected for every action module that selected them in the one file: they
+  // change settings through the started core's dispatcher, and only the
+  // Intelligence catalog case, now in core.intelligence.test.ts, imports the
+  // app action catalog itself.
+  it("keeps the projects test selected for the action modules the app action catalog gathers", () => {
+    const readers = ["src/core/core.projects.test.ts"];
+    for (const owner of [
+      "src/shared/panelActions.ts",
+      "src/shared/themeActions.ts",
+      "src/shared/appearanceActions.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the owners the protected Secrets owner keeps
   // behind its own methods select the tests that drive them, which reach them only through that hub.
   it("keeps the protected Secrets owner's readers selected for the owners behind its methods", () => {

@@ -301,7 +301,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
   // mcpIntegration.test.ts, which imports it itself: without this row a change
   // to signIn.ts selected none of the sign-in cases.
   {
-    owns: (path, root) => path === MCP_BINDING || mcpBindingImports(root).has(path),
+    owns: (path, root) => path === MCP_BINDING || moduleImports(root, MCP_BINDING).has(path),
     readers: [
       "src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
@@ -428,19 +428,27 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     ],
   },
   // The started core broadcasts through the services' presentation and
-  // notifications, three or more hops from core.projects.test.ts and the
-  // beside window's test.
+  // notifications, three or more hops from core.projects.test.ts,
+  // core.intelligence.test.ts and the beside window's test.
   {
     owns: (path) =>
       path === "src/core/tasks/homeTaskProtocol.ts" ||
       path === "src/core/tasks/homeCrewRecords.ts" ||
       path === "src/core/tasks/workPresentation.ts" ||
       path === "src/core/notifications.ts",
-    readers: ["src/core/core.projects.test.ts"],
+    readers: ["src/core/core.intelligence.test.ts", "src/core/core.projects.test.ts"],
   },
   {
     owns: (path) => path === "src/core/notifications.ts",
     readers: ["src/main/shell.beside.test.ts"],
+  },
+  // The project, panel, theme and repository policy cases change settings
+  // through the started core's dispatcher, which checks each change against
+  // the app action catalog, so the action modules the catalog gathers lie
+  // three or more hops from core.projects.test.ts.
+  {
+    owns: (path, root) => moduleImports(root, ACTION_CATALOG).has(path),
+    readers: ["src/core/core.projects.test.ts"],
   },
   // The thread migrations read cardThreadRows through cardStore and
   // tests/helpers/cardServiceHarness.ts (three hops).
@@ -910,6 +918,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/connection/livePushes.test.ts",
       "src/core/core.connection.test.ts",
       "src/core/core.contract.test.ts",
+      "src/core/core.intelligence.test.ts",
       "src/core/core.projects.test.ts",
       "src/core/decisions/correctionCases.test.ts",
       "src/core/firstRun.test.ts",
@@ -1217,6 +1226,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/core.connection.test.ts",
       "src/core/core.contract.test.ts",
       "src/core/core.feedback.test.ts",
+      "src/core/core.intelligence.test.ts",
       "src/core/core.lineWait.test.ts",
       "src/core/core.projectAccountChoices.integration.test.ts",
       "src/core/core.projects.test.ts",
@@ -1437,22 +1447,24 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
 ];
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
-const bindingImportsCache = new Map<string, ReadonlySet<string>>();
+const ACTION_CATALOG = "src/shared/actions.ts";
+const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 
 /**
- * The project files the MCP binding imports, type-only imports included as
- * the selector counts them, read from its text so a new import needs no edit
+ * The project files a module imports, type-only imports included as the
+ * selector counts them, read from its text so a new import needs no edit
  * here.
  */
-function mcpBindingImports(root: string): ReadonlySet<string> {
-  const known = bindingImportsCache.get(root);
+function moduleImports(root: string, module: string): ReadonlySet<string> {
+  const key = `${root}\0${module}`;
+  const known = moduleImportsCache.get(key);
   if (known) return known;
   const config = ts.readConfigFile(join(root, "tsconfig.node.json"), ts.sys.readFile);
   const options = ts.convertCompilerOptionsFromJson(config.config.compilerOptions, root).options;
-  const absolute = join(root, MCP_BINDING);
+  const absolute = join(root, module);
   const files = new Set<string>();
   const source = ts.createSourceFile(
-    MCP_BINDING,
+    module,
     readFileSync(absolute, "utf8"),
     ts.ScriptTarget.Latest,
     true,
@@ -1466,7 +1478,7 @@ function mcpBindingImports(root: string): ReadonlySet<string> {
     const file = resolved === undefined ? undefined : relative(root, resolved);
     if (file && !file.startsWith("..") && !file.includes("node_modules/")) files.add(file);
   }
-  bindingImportsCache.set(root, files);
+  moduleImportsCache.set(key, files);
   return files;
 }
 
