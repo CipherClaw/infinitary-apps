@@ -27,9 +27,11 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
+    "c7df588e2337db43"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#a-report-you-send-from-your-phone":
+    "8b92bca7ddb2db0f"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Ce qui quitte votre ordinateur
@@ -161,7 +163,7 @@ La première fois que vous l’utilisez, elle demande avant de télécharger une
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
 Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; la seule chose qui nous parvient sans lui est la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi.
+C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
 Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
 
 À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.
@@ -197,6 +199,23 @@ Votre clic sur **Envoyer l’avis** le publie, publiquement, sous votre propre c
 - Avant votre clic, une seule chose part vers GitHub : une recherche de tickets similaires, dont les mots passent le même contrôle.
 
 Voir [Obtenir de l’aide](/fr/get-help/#send-feedback-from-the-app).
+
+## Un signalement que vous envoyez depuis votre téléphone {#a-report-you-send-from-your-phone}
+
+Sur un iPhone, un iPad ou un téléphone Android, **Signaler** indique à Infinitary Labs qu’un modèle a écrit quelque chose d’offensant ou de nuisible.
+Il se trouve dans la barre du haut d’une carte, et dans le menu qu’ouvre un appui long sur une réponse de votre second.
+Avant que vous appuyiez sur **Envoyer le signalement**, le panneau énumère exactement ce qui part :
+
+- le motif que vous choisissez : offensant ou haineux, sexuel, violent ou dangereux, ou autre chose,
+- s’il s’agissait d’une carte ou d’une réponse, et si c’est votre second ou un équipier qui l’a écrit,
+- le type de modèle qui l’a écrit, comme Claude, ou seulement qu’il s’agissait d’une connexion personnalisée,
+- le type de votre téléphone et la version de l’app.
+
+Les mots eux-mêmes, votre travail, vos noms et l’identifiant d’installation ne partent jamais.
+Votre ordinateur envoie le signalement une seule fois, en privé, sous un identifiant aléatoire créé pour ce seul signalement, quel que soit l’interrupteur **Diagnostics**, puisque vous avez choisi de l’envoyer.
+Sur un ordinateur que gère votre organisation, avec Diagnostics désactivé, rien n’est envoyé, et le panneau le dit.
+Un signalement envoyé apparaît parmi ce qui a été envoyé, dans **Ce qui quitterait cet ordinateur**.
+Pour en dire plus, tapez `/feedback`.
 
 ## Secrets {#secrets}
 

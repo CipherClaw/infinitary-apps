@@ -316,7 +316,7 @@ Ordinary arrivals keep the shown card in place; a new `holdsPlace` card comes fo
 On Home, unread cards besides the shown one are counted beside the pager in the Mac's badge look ("1 NEW": accent mono capitals on the accent's dim fill, still 44 points tall to press), and a press shows the first of them in the pager's order, so each later press shows the next, passing over the cards earlier presses left or showed while one they have not shown waits, as the Mac's does; the new-card pill shows only on the other tabs, while a reply's pill shows on every tab.
 A card's picks, the words in its field and its queued notes are its draft, which survives paging and follows the captain to every other screen through a computer that keeps drafts ("Unsent picks on the phone" below); with a computer that does not, it lives only in the phone's memory.
 Native controls own the head, footer choices and reply field; a body cannot draw over or press them.
-The head draws the Mac's, in two parts: the top bar holds the kind (Attention in the danger color), Review finding, the task's key in mono and where the task runs, which shortens first on a narrow line, then the size control and the minus, all centred on one line; under it, scrolling with the body, come the model chip and the risk, the title, the revised line and the asked lines; it names no sender.
+The head draws the Mac's, in two parts: the top bar holds the kind (Attention in the danger color), Review finding, the task's key in mono and where the task runs, which shortens first on a narrow line, then Report's flag on a card the first mate or a crewmate wrote ("Reporting a model's words" below), the size control and the minus, all centred on one line; under it, scrolling with the body, come the model chip and the risk, the title, the revised line and the asked lines; it names no sender.
 The task's key opens its record on Tasks, or in the sidebar beside the stage.
 A merge card's risk, on a merge card, a past merge card or a self-merge note, is a row of seven dots in the levels' colors, and a press opens a sheet naming each dimension, its level's words and the crewmate's why.
 The card has one minimize minus, after Maximize card wherever a side panel shares the window (below), with ⇧⌘M from a keyboard; its label and rest words come from the core’s optional `corner` (`src/shared/cardLeave.ts`).
@@ -462,6 +462,18 @@ Assets and drafts are memory-only and are cleared when their owner goes away; a 
 The one exception is a card's file the captain opens, whose copy waits on disk only while its viewer shows it ("Files on a card" below).
 An out-of-reach session refuses changes, except a card's draft, which waits in memory and goes on return ("Unsent picks on the phone" below); a lost reply has an unknown result and is never retried or queued across reconnection.
 The phone containment review is in `docs/live-prototype-security.md`, “Phone cards”.
+
+### Reporting a model's words
+
+Report lets a person tell Infinitary Labs that a model wrote something offensive or harmful without leaving the app, as app stores ask of an app whose AI writes content (`docs/sharing.md`, "A report of a model's words").
+Report's flag, labeled Report this card (`card-report` on the face, `thread-report` on the back), stands before the size control on every card the first mate or a crewmate wrote, past cards included, and never on the app's own cards.
+A long press on the first mate's reply on the strip (`last-turn-reply`, `last-turn-older-reply`) offers Report this reply, unless the line is a problem or a withdrawn message; the Conversation sheet has no Report.
+A long press has no key, so on an iPad the View menu lists Report this card and Report this reply with no key of their own (`docs/keyboard.md`).
+The sheet (`PhoneReportSheet`) asks why with no reason picked, lists what is sent and what never is, and keeps Send report off until a reason is picked; the arrows move through the reasons, Return or Space picks, ⌘Return sends and Escape closes.
+One line under it says why Send waits: the computer is out of reach, needs an update because its welcome lacks `output-report` or it answers reads only, or cannot send because its organization turned Diagnostics off or it has no address.
+The kit holds the rules (`PhoneReport.swift`, `ReadOnlySession.homeTakesReports`): the preview names who wrote the words and the kind of model, read again when the computer comes back in reach, and the send carries the target, the reason and the device kind.
+A send that did not go through says so and Send works again; a sent one turns Send into Done and adds the line pointing to `/feedback`.
+The sample shows Report too, and its Send sends nothing and says so.
 
 ### Files on a card
 

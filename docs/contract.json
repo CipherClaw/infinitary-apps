@@ -120391,6 +120391,227 @@
         "type": "null"
       }
     },
+    "inf:settings:sharing:report-preview": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string",
+                    "const": "card"
+                  },
+                  "cardId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "place",
+                  "cardId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "place": {
+                    "type": "string",
+                    "const": "reply"
+                  }
+                },
+                "required": [
+                  "place"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "type": "string",
+            "enum": [
+              "card",
+              "reply"
+            ]
+          },
+          "writer": {
+            "type": "string",
+            "enum": [
+              "firstmate",
+              "crewmate"
+            ]
+          },
+          "model": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "named"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "kind",
+                  "name"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "custom"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            ]
+          },
+          "sends": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "off",
+              "nowhere"
+            ]
+          }
+        },
+        "required": [
+          "place",
+          "writer",
+          "model",
+          "sends"
+        ]
+      }
+    },
+    "inf:settings:sharing:report": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "target": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "place": {
+                        "type": "string",
+                        "const": "card"
+                      },
+                      "cardId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "place",
+                      "cardId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "place": {
+                        "type": "string",
+                        "const": "reply"
+                      }
+                    },
+                    "required": [
+                      "place"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "offensive",
+                  "sexual",
+                  "violent",
+                  "other"
+                ]
+              },
+              "device": {
+                "type": "string",
+                "enum": [
+                  "iphone",
+                  "ipad",
+                  "android_phone",
+                  "android_tablet"
+                ]
+              }
+            },
+            "required": [
+              "target",
+              "reason",
+              "device"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "sent",
+              "failed",
+              "off",
+              "nowhere"
+            ]
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      }
+    },
     "inf:settings:dictation:get": {
       "effect": "read",
       "reach": "home",

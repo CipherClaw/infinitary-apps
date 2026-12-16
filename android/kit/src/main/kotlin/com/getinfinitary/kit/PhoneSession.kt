@@ -258,6 +258,13 @@ class PhoneSession(
      * and Edit while changes are on (docs/android.md, "The message box and the Conversation").
      */
     val homeTakesBack: StateFlow<Boolean> = _homeTakesBack.asStateFlow()
+    private val _homeTakesReports = MutableStateFlow(false)
+    /**
+     * The computer takes a report of a model's words (`output-report`), so a Report sheet's Send can go there
+     * (docs/android.md, "Reporting a model's words"). The Report control shows whatever it says, and the sheet says why
+     * Send waits.
+     */
+    val homeTakesReports: StateFlow<Boolean> = _homeTakesReports.asStateFlow()
     private val _homeTakesChoiceAttachments = MutableStateFlow(false)
     /**
      * The computer takes a card button's press carrying the field's photos and queued notes (`choice-attachments`); one
@@ -891,6 +898,7 @@ class PhoneSession(
         homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
+        _homeTakesReports.value = PhoneContract.outputReport in changes
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
@@ -1400,6 +1408,52 @@ class PhoneSession(
             readTurn()
         }
         refold()
+    }
+
+    /**
+     * Why a Report sheet's Send waits now, or null when it can go: the computer is out of reach, or takes no report or lets
+     * this phone only read. The sample answers on the phone, so it waits on nothing.
+     */
+    val reportWaits: PhoneOutputReport.Line?
+        get() = when {
+            isSample -> null
+            contact != PhoneReach.InReach -> PhoneOutputReport.Line.OutOfReach
+            !_homeTakesReports.value || _access.value != "full" -> PhoneOutputReport.Line.Update
+            else -> null
+        }
+
+    /**
+     * What the computer would send of a report besides the reason and this phone's kind. The sample's comes from the
+     * phone, since it has no model. A preview it cannot ask, or one that fails, is null, and the sheet names the model
+     * as not known while Send still tries.
+     */
+    suspend fun reportPreview(target: PhoneOutputReport.Target): PhoneOutputReport.Preview? {
+        if (isSample) return PhoneOutputReport.Preview(target.writer, PhoneOutputReport.Model.Unknown, "yes")
+        if (reportWaits != null) return null
+        return try {
+            PhoneOutputReport.Preview.read(ask(PhoneRequest.`reportPreview`, listOf(target.json)))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Sends a report once, which the computer never queues: the line it says. The sample sends nothing. A refusal, or an
+     * answer lost on the way, reads as failed, and the person may send it again.
+     */
+    suspend fun report(target: PhoneOutputReport.Target, reason: PhoneOutputReport.Reason, device: PhoneDiagnosticDevice): PhoneOutputReport.Line {
+        if (isSample) return PhoneOutputReport.Line.Sample
+        reportWaits?.let { return it }
+        val request = PhoneJson.obj("target" to target.json, "reason" to JsonPrimitive(reason.raw), "device" to JsonPrimitive(device.raw))
+        return try {
+            PhoneOutputReport.outcome(ask(PhoneRequest.`report`, listOf(request)))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            PhoneOutputReport.Line.Failed
+        }
     }
 
     private fun readTurn() {

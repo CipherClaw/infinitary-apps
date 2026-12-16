@@ -27,9 +27,11 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
+    "c7df588e2337db43"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#a-report-you-send-from-your-phone":
+    "8b92bca7ddb2db0f"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Was deinen Computer verlässt
@@ -161,7 +163,7 @@ Bei der ersten Nutzung fragt es, bevor es einmalig sein Sprachmodell herunterlä
 ## Diagnose, der eine Schalter, der etwas an uns sendet {#diagnostics-the-one-switch-that-sends-to-us}
 
 Einstellungen → **Allgemein** → **Teilen** hat den Schalter **Diagnose**.
-Er ist der einzige Schalter, der etwas an uns sendet; das Einzige, was uns ohne ihn erreicht, ist der Hinweis zum ersten Tag und ersten Monat bei der Suche nach Updates oben, den **Teilen** ebenfalls beschreibt.
+Er ist der einzige Schalter, der etwas an uns sendet; ohne ihn erreichen uns nur der Hinweis zum ersten Tag und ersten Monat bei der Suche nach Updates oben, den **Teilen** ebenfalls beschreibt, und eine Meldung, die du von deinem Telefon sendest (siehe unten).
 Er ist eingeschaltet, solange du ihn nicht ausschaltest, und nichts in der App hängt von ihm ab.
 
 Beim ersten Start sagt ein Hinweis unter dem Nachrichtenfeld, was er sendet, mit **Ausschalten** und **OK**.
@@ -197,6 +199,23 @@ Dein Klick auf **Feedback absenden** veröffentlicht es, öffentlich, unter dein
 - Vor deinem Klick geht eines an GitHub: eine Suche nach ähnlichen Issues, deren Worte dieselbe Prüfung durchlaufen.
 
 Siehe [Hilfe bekommen](/de/get-help/#send-feedback-from-the-app).
+
+## Eine Meldung, die du von deinem Telefon sendest {#a-report-you-send-from-your-phone}
+
+Auf einem iPhone, iPad oder Android-Telefon teilt **Melden** Infinitary Labs mit, dass ein Modell etwas Anstößiges oder Schädliches geschrieben hat.
+Du findest es in der oberen Leiste einer Karte und in dem Menü, das ein langes Drücken auf eine Antwort deines ersten Offiziers öffnet.
+Bevor du **Meldung senden** drückst, listet das Fenster genau auf, was gesendet wird:
+
+- der Grund, den du wählst: beleidigend oder hasserfüllt, sexuell, gewalttätig oder gefährlich oder etwas anderes,
+- ob es eine Karte oder eine Antwort war und ob dein erster Offizier oder ein Crewmitglied es geschrieben hat,
+- die Art des Modells, das es geschrieben hat, etwa Claude, oder nur, dass es eine eigene Verbindung war,
+- die Art deines Telefons und die Version der App.
+
+Die Worte selbst, deine Arbeit, deine Namen und die Installations-ID gehen nie mit.
+Dein Computer sendet die Meldung einmal, vertraulich, unter einer zufälligen ID, die nur für diese Meldung erstellt wird, was auch immer der Schalter **Diagnose** sagt, denn du hast dich entschieden, sie zu senden.
+Auf einem Computer, den deine Organisation verwaltet, wird bei ausgeschalteter Diagnose nichts gesendet, und das Fenster sagt das.
+Eine gesendete Meldung erscheint in **Was dieser Computer verlassen würde** unter dem, was gesendet wurde.
+Wenn du mehr sagen möchtest, tippe `/feedback`.
 
 ## Geheimnisse {#secrets}
 

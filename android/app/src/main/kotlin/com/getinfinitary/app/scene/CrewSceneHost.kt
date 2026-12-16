@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.composed
-import com.getinfinitary.kit.PhoneDiagnosticDevice
+import com.getinfinitary.app.PhoneLayout
 import com.getinfinitary.kit.PhoneSession
 
 /**
@@ -22,8 +22,7 @@ import com.getinfinitary.kit.PhoneSession
  */
 class CrewSceneHost(context: Context, private val session: PhoneSession) {
     private val main = Handler(Looper.getMainLooper())
-    private val device = if (context.resources.configuration.smallestScreenWidthDp >= 600) PhoneDiagnosticDevice.`android_tablet`
-        else PhoneDiagnosticDevice.`android_phone`
+    private val device = PhoneLayout.device(context.resources.configuration.smallestScreenWidthDp)
 
     // The painter's character reads the catalog as it is made, so the catalog's source is set first.
     private val installed = context.applicationContext.assets.let { assets ->

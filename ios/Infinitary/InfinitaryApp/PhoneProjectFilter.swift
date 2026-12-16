@@ -123,7 +123,7 @@ struct PhoneFilterSheet: View {
 
 /// Runs `appeared` when the view controller showing this view has appeared, which for a sheet is once its
 /// presentation has ended; SwiftUI's onAppear runs before the sheet is on screen.
-private struct PhoneSheetAppeared: UIViewControllerRepresentable {
+struct PhoneSheetAppeared: UIViewControllerRepresentable {
     let appeared: @MainActor () -> Void
     func makeUIViewController(context: Context) -> Holder { Holder(appeared: appeared) }
     func updateUIViewController(_ holder: Holder, context: Context) { holder.appeared = appeared }

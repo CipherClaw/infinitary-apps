@@ -193,6 +193,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Remove (a device) | Entfernen | |
 | repair (the task repairing a held batch) | Reparatur | Feminine ("die Reparatur"); "{key} repariert es" for the task at work; the change it makes stays Korrektur. |
 | report | Bericht, berichten | |
+| report (flag a model's words, the phone's Report) | melden, Meldung | „Diese Karte melden“, „Meldung senden“. Not a crewmate's report (Bericht). |
 | repository (one of a project's) | Repository | Neuter, plural Repositorys; "Ein Repository hinzufügen", "2 Repositorys". Names one of a project's repositories; what work belongs to stays Projekt. |
 | reset (Infinitary on this computer) | zurücksetzen | Settings → General's row that deletes everything the app keeps on this computer; apart from "endgültig löschen", which clears tasks only. |
 | review | Review | Neuter ("das Review"), so it does not collide with "Überprüfungen". |

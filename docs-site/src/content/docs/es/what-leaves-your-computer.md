@@ -27,9 +27,11 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
+    "c7df588e2337db43"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#a-report-you-send-from-your-phone":
+    "8b92bca7ddb2db0f"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Lo que sale de tu computadora
@@ -161,7 +163,7 @@ La primera vez que lo usas, pregunta antes de una descarga única de su modelo d
 ## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}
 
 Configuración → **General** → **Compartir** tiene el interruptor **Diagnósticos**.
-Es el único interruptor que nos envía algo; lo único que nos llega sin él es el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe.
+Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, y una denuncia que envíes desde tu teléfono (abajo).
 Está activado a menos que lo desactives, y nada en la app depende de él.
 
 En tu primer inicio, un aviso debajo del cuadro de mensaje dice lo que envía, con **Desactivar** y **Aceptar**.
@@ -197,6 +199,23 @@ Tu clic en **Enviar comentarios** la publica, públicamente, con tu propia cuent
 - Antes de tu clic, una sola cosa va a GitHub: una búsqueda de incidencias parecidas, cuyas palabras pasan la misma comprobación.
 
 Consulta [Obtener ayuda](/es/get-help/#send-feedback-from-the-app).
+
+## Una denuncia que envías desde tu teléfono {#a-report-you-send-from-your-phone}
+
+En un iPhone, iPad o teléfono Android, **Denunciar** le indica a Infinitary Labs que un modelo escribió algo ofensivo o dañino.
+Está en la barra superior de una tarjeta y en el menú que se abre al mantener presionada una respuesta de tu primer oficial.
+Antes de que presiones **Enviar denuncia**, el panel enumera exactamente lo que se envía:
+
+- el motivo que elijas: ofensivo o de odio, sexual, violento o peligroso, u otra cosa,
+- si era una tarjeta o una respuesta, y si lo escribió tu primer oficial o un tripulante,
+- el tipo de modelo que lo escribió, como Claude, o solo que era una conexión propia,
+- el tipo de tu teléfono y la versión de la app.
+
+Las palabras en sí, tu trabajo, tus nombres y el identificador de instalación nunca se envían.
+Tu computadora envía la denuncia una sola vez, de forma privada, con un identificador aleatorio creado solo para esa denuncia, diga lo que diga el interruptor **Diagnósticos**, ya que elegiste enviarla.
+En una computadora que gestiona tu organización, con Diagnósticos desactivado, no se envía nada, y el panel lo indica.
+Una denuncia enviada aparece en lo que se envió, en **Lo que saldría de esta computadora**.
+Para contar más, escribe `/feedback`.
 
 ## Secretos {#secrets}
 

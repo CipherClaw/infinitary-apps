@@ -24,6 +24,12 @@
  *    events (`ios_*`) carry an install ID of their own, which the computer
  *    keeps for that phone and drops the same way, and when the phone leaves.
  *
+ * A report of a model's words (`output_reported`) is the one event that is
+ * not Diagnostics': the person sends it from a phone's Report sheet, so it
+ * goes whatever the switch says, once, under a random ID made for that
+ * report alone, never the install ID (docs/sharing.md, "A report of a
+ * model's words"). It keeps rules 1 and 2.
+ *
  * `diagnosticDataViolation` is the check (the wire refuses anything that
  * fails it, `src/core/telemetry.ts`). `diagnostics.test.ts` fails if an
  * entry ever declares a field outside the three types or an enum word that
@@ -31,6 +37,8 @@
  * the allowlist can produce and checks each key and value of it. Widening what leaves is an edit here, reviewed, and
  * the alpha notice and `docs/sharing.md` move with it.
  */
+
+import { PROVIDER_CATALOG } from "./providers.ts";
 
 export type DiagnosticFieldSpec =
   | { readonly type: "enum"; readonly values: readonly string[]; readonly description: string }
@@ -94,6 +102,38 @@ export type PhoneDevice = (typeof PHONE_DEVICES)[number];
  */
 export const PHONE_SCENE_LEVELS = ["full", "light", "lean"] as const;
 export type PhoneSceneLevel = (typeof PHONE_SCENE_LEVELS)[number];
+
+/**
+ * Why a person reported a model's words from a phone (docs/sharing.md, "A
+ * report of a model's words"): the reasons the phone's Report sheet offers.
+ */
+export const OUTPUT_REPORT_REASONS = ["offensive", "sexual", "violent", "other"] as const;
+export type OutputReportReason = (typeof OUTPUT_REPORT_REASONS)[number];
+
+/** Where the reported words appeared: a card, or the first mate's reply to a message. */
+export const OUTPUT_REPORT_PLACES = ["card", "reply"] as const;
+export type OutputReportPlace = (typeof OUTPUT_REPORT_PLACES)[number];
+
+/** Who wrote the reported words. A card the app itself wrote is never a model's, so never reported. */
+export const OUTPUT_REPORT_WRITERS = ["firstmate", "crewmate"] as const;
+export type OutputReportWriter = (typeof OUTPUT_REPORT_WRITERS)[number];
+
+/**
+ * The kind of model connection that wrote the reported words: a provider
+ * the app offers by its catalog id as a code word, a custom connection
+ * (whose own name can be anything a person typed, so it never goes), or
+ * unknown when the writer has no model on record.
+ */
+export const OUTPUT_REPORT_PROVIDERS = [
+  ...PROVIDER_CATALOG.map((entry) => reportProviderWord(entry.id)),
+  "custom",
+  "unknown",
+] as const;
+
+/** A catalog id as a code word: `anthropic-claude` goes as `anthropic_claude`. */
+export function reportProviderWord(providerId: string): string {
+  return providerId.replaceAll("-", "_");
+}
 
 const device = {
   type: "enum",
@@ -200,6 +240,38 @@ export const DIAGNOSTIC_EVENTS = {
         values: PHONE_SCENE_LEVELS,
         // i18n-exempt: documents the wire field; no view shows a field's description.
         description: "the quality level the phone kept up with",
+      },
+    },
+  },
+  output_reported: {
+    // i18n-exempt: Settings shows the catalog's settingsSharingEventOutputReported; this copy documents the allowlist.
+    description:
+      "Phone: a person reported a model's words with Report, sent once whatever Diagnostics says.",
+    fields: {
+      device,
+      reason: {
+        type: "enum",
+        values: OUTPUT_REPORT_REASONS,
+        // i18n-exempt: documents the wire field; no view shows a field's description.
+        description: "the reason the person picked",
+      },
+      place: {
+        type: "enum",
+        values: OUTPUT_REPORT_PLACES,
+        // i18n-exempt: documents the wire field; no view shows a field's description.
+        description: "a card or the first mate's reply",
+      },
+      writer: {
+        type: "enum",
+        values: OUTPUT_REPORT_WRITERS,
+        // i18n-exempt: documents the wire field; no view shows a field's description.
+        description: "the first mate or a crewmate",
+      },
+      provider: {
+        type: "enum",
+        values: OUTPUT_REPORT_PROVIDERS,
+        // i18n-exempt: documents the wire field; no view shows a field's description.
+        description: "the kind of model connection that wrote it",
       },
     },
   },

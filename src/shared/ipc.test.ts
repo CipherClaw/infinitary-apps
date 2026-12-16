@@ -817,6 +817,8 @@ describe("ipc contract", () => {
       "inf:settings:sharing:get",
       "inf:settings:sharing:phone",
       "inf:settings:sharing:preview",
+      "inf:settings:sharing:report",
+      "inf:settings:sharing:report-preview",
       "inf:settings:sharing:set",
       "inf:settings:sharing:viewed",
       "inf:settings:summary-point:get",

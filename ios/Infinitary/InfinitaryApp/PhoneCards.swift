@@ -1370,6 +1370,7 @@ struct PhoneCardPane: View {
                     Spacer(minLength: PhoneTheme.space2)
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
+                    reportButton(.back)
                     // The captain's ask: a card showing its thread still offers its minus, and its size control too.
                     PhoneCardSizeButton()
                     putAsideButton(.back)
@@ -1471,6 +1472,7 @@ struct PhoneCardPane: View {
                     .layoutPriority(-1).accessibilityIdentifier("card-place")
             }
             Spacer(minLength: 0)
+            reportButton(.face)
             PhoneCardSizeButton()
             putAsideButton(.face)
         }
@@ -1530,6 +1532,19 @@ struct PhoneCardPane: View {
             .accessibilityHint(rest(card.isPast ? PhoneCardWords.panelLeaveRest : (card.value["corner"]["restWords"].text ?? PhoneCardWords.putAsideRest)))
             .accessibilityIdentifier(side == .face ? "put-aside-card" : "thread-put-aside")
             .disabled(host.changing || (!card.isPast && !session.canChange))
+    }
+
+    /// Report, before the size control on both sides, on a card the first mate or a crewmate wrote, past ones too; the
+    /// app's own cards have no model's words to report. It opens whatever the computer's version, so the sheet can say
+    /// what waits for an update.
+    @ViewBuilder func reportButton(_ side: CardSide) -> some View {
+        if let opening = PhoneReportOpening.card(card) {
+            Button { messageContext.report = opening } label: {
+                Label(PhoneMessages.phoneReportCard(), systemImage: "flag")
+                    .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+            .accessibilityIdentifier(side == .face ? "card-report" : "thread-report")
+        }
     }
 
     /// The words after a control's name in the Mac's rest line ("Close · stays on INF-1's record"), as its VoiceOver hint.

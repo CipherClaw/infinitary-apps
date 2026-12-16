@@ -93,6 +93,7 @@ import type { RunNote } from "./runNote";
 import type { SearchKeys } from "./search/searchKeys";
 import type { SecretBrings } from "./secrets/bring";
 import type { SecretsSettings } from "./secrets/settings";
+import type { OutputReports } from "./sharing/outputReport";
 import type { SharingService } from "./sharing/sharingService";
 import type { SomeoneHere } from "./someoneHere";
 import type { SqlService } from "./sql/sqlService";
@@ -480,6 +481,8 @@ export type CoreServices = {
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
   sharing: SharingService;
+  /** A paired phone's report of a model's words (docs/sharing.md, "A report of a model's words"). */
+  reports: OutputReports;
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;

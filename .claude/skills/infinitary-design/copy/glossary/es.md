@@ -187,6 +187,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | repair (the task repairing a held batch) | reparación | "{key} lo está reparando" for the task at work; the change it makes stays corrección. |
 | repo (never said) | proyecto | The app's noun for what work belongs to stays proyecto. |
 | report | informar, informe | "Informó: …". |
+| report (flag a model's words, the phone's Report) | denunciar, denuncia | "Denunciar esta tarjeta", "Enviar denuncia". Not a crewmate's report (informe). |
 | repository (one of a project's) | repositorio | "Agregar un repositorio", "2 repositorios". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | restablecer | Settings → General's row that deletes everything the app keeps on this computer; apart from "eliminar", which clears tasks only. |
 | resets (an allowance) | se renueva | "se renueva: 14:32". |

@@ -268,6 +268,8 @@ import Observation
     public private(set) var homeTakesSignInReturn = false
     /// INF-4794: the computer takes this phone's push registration (`phone-push`), said in its welcome.
     public private(set) var homeTakesPushes = false
+    /// The computer takes a report of a model's words (`output-report`; docs/sharing.md, "A report of a model's words").
+    public private(set) var homeTakesReports = false
     /// The computer's welcome lists `phone-push-withdraw` (docs/phone-push.md, "Withdrawals").
     public private(set) var homeTakesWithdrawals = false
     /// The computer takes this phone's own Tailscale (`phone-tailscale`), said in its welcome (docs/ios.md, "Tailscale
@@ -1328,6 +1330,7 @@ import Observation
             if !homeGroupsCrew { crewGrouping = "computer" }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
+            homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
             homeTakesWithdrawals = homeChanges.contains(PhoneContract.phonePushWithdraw)
             homeTakesPhoneTailscale = homeChanges.contains(PhoneContract.phoneTailscale)
             homeKeepsGivenAddresses = homeChanges.contains(PhoneContract.homeAddedAddresses)

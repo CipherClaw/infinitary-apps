@@ -200,6 +200,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Remove (a device) | 削除 | At the computer where the first mate lives. |
 | repair (the task repairing a held batch) | 修復 | 「{key} が修復しています」 for the task at work; the change it makes stays 修正. |
 | report | 報告 | 「報告：{summary}」. |
+| report (flag a model's words, the phone's Report) | 報告 | 「このカードを報告」「報告を送信」. |
 | repository (one of a project's) | リポジトリ | 「リポジトリを追加」「2 個のリポジトリ」. Names one of a project's repositories, or GitHub's own; what work belongs to stays プロジェクト. |
 | reset (Infinitary on this computer) | リセット | Settings → General's row that deletes everything the app keeps on this computer; distinct from 消去, which clears tasks only. |
 | review (the reviewer's pass) | レビュー | 「慎重なレビュー」 for a careful review; the rigor level stays 慎重. |

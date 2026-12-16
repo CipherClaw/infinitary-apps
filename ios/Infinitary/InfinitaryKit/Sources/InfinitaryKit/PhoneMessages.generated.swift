@@ -3581,6 +3581,35 @@ public enum PhoneMessages {
     public static func `phoneRecordWhyFiled`() -> String { PhoneWords.format("phoneRecordWhyFiled", []) }
     public static func `phoneRecordWhyNoPlan`() -> String { PhoneWords.format("phoneRecordWhyNoPlan", []) }
     public static func `phoneRecordYouSaid`() -> String { PhoneWords.format("phoneRecordYouSaid", []) }
+    public static func `phoneReportCard`() -> String { PhoneWords.format("phoneReportCard", []) }
+    public static func `phoneReportFactCard`() -> String { PhoneWords.format("phoneReportFactCard", []) }
+    public static func `phoneReportFactCrewmate`() -> String { PhoneWords.format("phoneReportFactCrewmate", []) }
+    public static func `phoneReportFactDevice`(`computer`: String) -> String { PhoneWords.format("phoneReportFactDevice", [`computer`]) }
+    public static func `phoneReportFactFirstmate`() -> String { PhoneWords.format("phoneReportFactFirstmate", []) }
+    public static func `phoneReportFactModel`(`model`: String) -> String { PhoneWords.format("phoneReportFactModel", [`model`]) }
+    public static func `phoneReportFactModelCustom`() -> String { PhoneWords.format("phoneReportFactModelCustom", []) }
+    public static func `phoneReportFactModelUnknown`() -> String { PhoneWords.format("phoneReportFactModelUnknown", []) }
+    public static func `phoneReportFactReason`() -> String { PhoneWords.format("phoneReportFactReason", []) }
+    public static func `phoneReportFactReply`() -> String { PhoneWords.format("phoneReportFactReply", []) }
+    public static func `phoneReportFailed`() -> String { PhoneWords.format("phoneReportFailed", []) }
+    public static func `phoneReportLead`() -> String { PhoneWords.format("phoneReportLead", []) }
+    public static func `phoneReportMore`() -> String { PhoneWords.format("phoneReportMore", []) }
+    public static func `phoneReportNever`() -> String { PhoneWords.format("phoneReportNever", []) }
+    public static func `phoneReportNeverHeading`() -> String { PhoneWords.format("phoneReportNeverHeading", []) }
+    public static func `phoneReportNowhere`(`computer`: String) -> String { PhoneWords.format("phoneReportNowhere", [`computer`]) }
+    public static func `phoneReportOff`(`computer`: String) -> String { PhoneWords.format("phoneReportOff", [`computer`]) }
+    public static func `phoneReportOffensive`() -> String { PhoneWords.format("phoneReportOffensive", []) }
+    public static func `phoneReportOther`() -> String { PhoneWords.format("phoneReportOther", []) }
+    public static func `phoneReportOutOfReach`(`computer`: String) -> String { PhoneWords.format("phoneReportOutOfReach", [`computer`]) }
+    public static func `phoneReportReply`() -> String { PhoneWords.format("phoneReportReply", []) }
+    public static func `phoneReportSample`() -> String { PhoneWords.format("phoneReportSample", []) }
+    public static func `phoneReportSend`() -> String { PhoneWords.format("phoneReportSend", []) }
+    public static func `phoneReportSent`() -> String { PhoneWords.format("phoneReportSent", []) }
+    public static func `phoneReportSexual`() -> String { PhoneWords.format("phoneReportSexual", []) }
+    public static func `phoneReportUpdate`(`computer`: String) -> String { PhoneWords.format("phoneReportUpdate", [`computer`]) }
+    public static func `phoneReportViolent`() -> String { PhoneWords.format("phoneReportViolent", []) }
+    public static func `phoneReportWhatGoes`() -> String { PhoneWords.format("phoneReportWhatGoes", []) }
+    public static func `phoneReportWhy`() -> String { PhoneWords.format("phoneReportWhy", []) }
     public static func `phoneReviewBlocked`() -> String { PhoneWords.format("phoneReviewBlocked", []) }
     public static func `phoneReviewFindings`() -> String { PhoneWords.format("phoneReviewFindings", []) }
     public static func `phoneReviewWithRisk`(`risk`: String, `words`: String) -> String { PhoneWords.format("phoneReviewWithRisk", [`risk`, `words`]) }
@@ -6494,6 +6523,7 @@ public enum PhoneMessages {
     public static func `settingsSharingDiagnosticsSentTitle`() -> String { PhoneWords.format("settingsSharingDiagnosticsSentTitle", []) }
     public static func `settingsSharingDiagnosticsWaiting`() -> String { PhoneWords.format("settingsSharingDiagnosticsWaiting", []) }
     public static func `settingsSharingEventIosSceneLevel`() -> String { PhoneWords.format("settingsSharingEventIosSceneLevel", []) }
+    public static func `settingsSharingEventOutputReported`() -> String { PhoneWords.format("settingsSharingEventOutputReported", []) }
     public static func `settingsSharingHeading`() -> String { PhoneWords.format("settingsSharingHeading", []) }
     public static func `settingsSharingInstallId`() -> String { PhoneWords.format("settingsSharingInstallId", []) }
     public static func `settingsSharingInstallIdNote`(`place`: String) -> String { PhoneWords.format("settingsSharingInstallIdNote", [`place`]) }
@@ -6503,6 +6533,9 @@ public enum PhoneMessages {
     public static func `settingsSharingReading`() -> String { PhoneWords.format("settingsSharingReading", []) }
     public static func `settingsSharingRecordsWaiting`() -> String { PhoneWords.format("settingsSharingRecordsWaiting", []) }
     public static func `settingsSharingRecordsWaitingNewest`(`shown`: String, `total`: String) -> String { PhoneWords.format("settingsSharingRecordsWaitingNewest", [`shown`, `total`]) }
+    public static func `settingsSharingReportAppCard`() -> String { PhoneWords.format("settingsSharingReportAppCard", []) }
+    public static func `settingsSharingReportNoCard`() -> String { PhoneWords.format("settingsSharingReportNoCard", []) }
+    public static func `settingsSharingReportOnlyPhone`() -> String { PhoneWords.format("settingsSharingReportOnlyPhone", []) }
     public static func `settingsSharingTerms`() -> String { PhoneWords.format("settingsSharingTerms", []) }
     public static func `settingsSharingUpdateCheck`() -> String { PhoneWords.format("settingsSharingUpdateCheck", []) }
     public static func `settingsSharingWhatWouldLeave`(`place`: String) -> String { PhoneWords.format("settingsSharingWhatWouldLeave", [`place`]) }
@@ -11350,6 +11383,35 @@ extension PhoneWords {
         "phoneRecordWhyFiled": [],
         "phoneRecordWhyNoPlan": [],
         "phoneRecordYouSaid": [],
+        "phoneReportCard": [],
+        "phoneReportFactCard": [],
+        "phoneReportFactCrewmate": [],
+        "phoneReportFactDevice": ["computer"],
+        "phoneReportFactFirstmate": [],
+        "phoneReportFactModel": ["model"],
+        "phoneReportFactModelCustom": [],
+        "phoneReportFactModelUnknown": [],
+        "phoneReportFactReason": [],
+        "phoneReportFactReply": [],
+        "phoneReportFailed": [],
+        "phoneReportLead": [],
+        "phoneReportMore": [],
+        "phoneReportNever": [],
+        "phoneReportNeverHeading": [],
+        "phoneReportNowhere": ["computer"],
+        "phoneReportOff": ["computer"],
+        "phoneReportOffensive": [],
+        "phoneReportOther": [],
+        "phoneReportOutOfReach": ["computer"],
+        "phoneReportReply": [],
+        "phoneReportSample": [],
+        "phoneReportSend": [],
+        "phoneReportSent": [],
+        "phoneReportSexual": [],
+        "phoneReportUpdate": ["computer"],
+        "phoneReportViolent": [],
+        "phoneReportWhatGoes": [],
+        "phoneReportWhy": [],
         "phoneReviewBlocked": [],
         "phoneReviewFindings": [],
         "phoneReviewWithRisk": ["risk", "words"],
@@ -14263,6 +14325,7 @@ extension PhoneWords {
         "settingsSharingDiagnosticsSentTitle": [],
         "settingsSharingDiagnosticsWaiting": [],
         "settingsSharingEventIosSceneLevel": [],
+        "settingsSharingEventOutputReported": [],
         "settingsSharingHeading": [],
         "settingsSharingInstallId": [],
         "settingsSharingInstallIdNote": ["place"],
@@ -14272,6 +14335,9 @@ extension PhoneWords {
         "settingsSharingReading": [],
         "settingsSharingRecordsWaiting": [],
         "settingsSharingRecordsWaitingNewest": ["shown", "total"],
+        "settingsSharingReportAppCard": [],
+        "settingsSharingReportNoCard": [],
+        "settingsSharingReportOnlyPhone": [],
         "settingsSharingTerms": [],
         "settingsSharingUpdateCheck": [],
         "settingsSharingWhatWouldLeave": ["place"],

@@ -193083,6 +193083,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Android phone: the quality level the crew scene settled at.`;
   }
+  function settingsSharingEventOutputReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الهاتف: بلاغ عن كلمات نموذج أُرسل بزر الإبلاغ، مرة واحدة أيًّا كان إعداد التشخيص.`;
+      case "de":
+        return `Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose.`;
+      case "es":
+        return `Teléfono: una denuncia sobre las palabras de un modelo enviada con Denunciar, una vez, diga lo que diga Diagnósticos.`;
+      case "fr":
+        return `Téléphone : un signalement des mots d’un modèle envoyé avec Signaler, une seule fois, quel que soit le réglage de Diagnostics.`;
+      case "ja":
+        return `スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られます。`;
+      case "ko":
+        return `휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내요.`;
+      case "pt-BR":
+        return `Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico.`;
+      case "ru":
+        return `Телефон: жалоба на слова модели, отправленная кнопкой «Пожаловаться», один раз, независимо от «Диагностики».`;
+      case "vi":
+        return `Điện thoại: một báo cáo về lời của một mô hình được gửi bằng Báo cáo, gửi một lần dù Chẩn đoán đang bật hay tắt.`;
+      case "zh-Hans":
+        return `手机：用举报按钮发送的对模型文字的举报，无论诊断是否开启，只发送一次。`;
+      case "zh-Hant":
+        return `手機：用檢舉按鈕傳送的對模型文字的檢舉，無論診斷是否開啟，只傳送一次。`;
+      case "en-XA":
+        return `[Þĥöñé: á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš šöɱéöñé šéñţ ŵîţĥ Ŕéþöŕţ, šéñţ öñçé ŵĥáţéṽéŕ Ðîáĝñöšţîçš šáýš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.‬`;
+    }
+    return `Phone: a report of a model’s words someone sent with Report, sent once whatever Diagnostics says.`;
+  }
   function settingsSharingHeading() {
     switch (currentLanguage()) {
       case "ar":
@@ -193382,6 +193413,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Decision records waiting to send (newest ‬${shown}‮ of ‬${total}‮)‬`;
     }
     return `Decision records waiting to send (newest ${shown} of ${total})`;
+  }
+  function settingsSharingReportAppCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتب Infinitary هذه البطاقة بنفسه، لا نموذج.`;
+      case "de":
+        return `Infinitary hat diese Karte selbst geschrieben, kein Modell.`;
+      case "es":
+        return `Infinitary escribió esta tarjeta, no un modelo.`;
+      case "fr":
+        return `Infinitary a écrit cette carte lui-même, pas un modèle.`;
+      case "ja":
+        return `このカードはモデルではなく Infinitary 自身が書いたものです。`;
+      case "ko":
+        return `이 카드는 모델이 아니라 Infinitary가 직접 썼어요.`;
+      case "pt-BR":
+        return `O próprio Infinitary escreveu este cartão, não um modelo.`;
+      case "ru":
+        return `Эту карточку написал сам Infinitary, а не модель.`;
+      case "vi":
+        return `Chính Infinitary đã viết thẻ này, không phải một mô hình.`;
+      case "zh-Hans":
+        return `这张卡片由 Infinitary 自己写成，而不是模型。`;
+      case "zh-Hant":
+        return `這張卡片由 Infinitary 自己寫成，而不是模型。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŵŕöţé ţĥîš çáŕð îţšéļƒ, ñöţ á ɱöðéļ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary wrote this card itself, not a model.‬`;
+    }
+    return `Infinitary wrote this card itself, not a model.`;
+  }
+  function settingsSharingReportNoCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ هذا الحاسوب بهذه البطاقة.`;
+      case "de":
+        return `Dieser Computer hat keine solche Karte.`;
+      case "es":
+        return `Esta computadora no guarda esa tarjeta.`;
+      case "fr":
+        return `Cet ordinateur ne garde aucune carte de ce nom.`;
+      case "ja":
+        return `このコンピューターにはそのカードがありません。`;
+      case "ko":
+        return `이 컴퓨터에는 그런 카드가 없어요.`;
+      case "pt-BR":
+        return `Este computador não guarda esse cartão.`;
+      case "ru":
+        return `На этом компьютере нет такой карточки.`;
+      case "vi":
+        return `Máy tính này không có thẻ đó.`;
+      case "zh-Hans":
+        return `这台电脑没有这张卡片。`;
+      case "zh-Hant":
+        return `這台電腦沒有這張卡片。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ķééþš ñö šûçĥ çáŕð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer keeps no such card.‬`;
+    }
+    return `This computer keeps no such card.`;
+  }
+  function settingsSharingReportOnlyPhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يرسل البلاغ عن كلمات نموذج إلا هاتف مقترن.`;
+      case "de":
+        return `Nur ein verbundenes Telefon sendet eine Meldung zu den Worten eines Modells.`;
+      case "es":
+        return `Solo un teléfono vinculado envía una denuncia sobre las palabras de un modelo.`;
+      case "fr":
+        return `Seul un téléphone associé envoie un signalement des mots d’un modèle.`;
+      case "ja":
+        return `モデルの言葉の報告を送れるのは、ペアリングしたスマートフォンだけです。`;
+      case "ko":
+        return `모델이 쓴 말에 대한 신고는 페어링된 휴대폰에서만 보낼 수 있어요.`;
+      case "pt-BR":
+        return `Só um celular pareado envia uma denúncia sobre as palavras de um modelo.`;
+      case "ru":
+        return `Жалобу на слова модели отправляет только подключённый телефон.`;
+      case "vi":
+        return `Chỉ điện thoại đã ghép nối mới gửi được báo cáo về lời của một mô hình.`;
+      case "zh-Hans":
+        return `只有已配对的手机可以发送对模型文字的举报。`;
+      case "zh-Hant":
+        return `只有已配對的手機可以傳送對模型文字的檢舉。`;
+      case "en-XA":
+        return `[Öñļý á þáîŕéð þĥöñé šéñðš á ŕéþöŕţ öƒ á ɱöðéļ’š ŵöŕðš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only a paired phone sends a report of a model’s words.‬`;
+    }
+    return `Only a paired phone sends a report of a model’s words.`;
   }
   function settingsSharingTerms() {
     switch (currentLanguage()) {
@@ -243297,6 +243421,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingDiagnosticsSentTitle,
     settingsSharingDiagnosticsWaiting,
     settingsSharingEventIosSceneLevel,
+    settingsSharingEventOutputReported,
     settingsSharingHeading,
     settingsSharingInstallId,
     settingsSharingInstallIdNote,
@@ -243306,6 +243431,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingReading,
     settingsSharingRecordsWaiting,
     settingsSharingRecordsWaitingNewest,
+    settingsSharingReportAppCard,
+    settingsSharingReportNoCard,
+    settingsSharingReportOnlyPhone,
     settingsSharingTerms,
     settingsSharingUpdateCheck,
     settingsSharingWhatWouldLeave,
@@ -249736,6 +249864,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingDiagnosticsSentTitle": [],
     "settingsSharingDiagnosticsWaiting": [],
     "settingsSharingEventIosSceneLevel": [],
+    "settingsSharingEventOutputReported": [],
     "settingsSharingHeading": [],
     "settingsSharingInstallId": [],
     "settingsSharingInstallIdNote": ["place"],
@@ -249745,6 +249874,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingReading": [],
     "settingsSharingRecordsWaiting": [],
     "settingsSharingRecordsWaitingNewest": ["shown", "total"],
+    "settingsSharingReportAppCard": [],
+    "settingsSharingReportNoCard": [],
+    "settingsSharingReportOnlyPhone": [],
     "settingsSharingTerms": [],
     "settingsSharingUpdateCheck": [],
     "settingsSharingWhatWouldLeave": ["place"],

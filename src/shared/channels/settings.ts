@@ -6,6 +6,12 @@ import { dictationSettingsSchema } from "../dictation";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
 import { managedPolicySchema } from "../managedPolicy";
+import {
+  outputReportAnswerSchema,
+  outputReportPreviewSchema,
+  outputReportRequestSchema,
+  outputReportTargetSchema,
+} from "../outputReport";
 import { workedOwnThemeSchema } from "../ownColorThemes";
 import {
   ownListChangeSchema,
@@ -303,6 +309,26 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([phoneDiagnosticSchema]),
     response: z.null(),
+  },
+  // A paired phone's Report sheet (docs/sharing.md, "A report of a model's
+  // words"): the facts a report of a card or the first mate's reply would
+  // carry, read before the person sends it, and whether this computer can
+  // send one now.
+  "inf:settings:sharing:report-preview": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([outputReportTargetSchema]),
+    response: outputReportPreviewSchema,
+  },
+  // The person pressed Send on a paired phone's Report sheet: the computer
+  // sends the report once, whatever Diagnostics says, and answers how it went.
+  "inf:settings:sharing:report": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([outputReportRequestSchema]),
+    response: outputReportAnswerSchema,
   },
   "inf:settings:dictation:get": {
     effect: "read",

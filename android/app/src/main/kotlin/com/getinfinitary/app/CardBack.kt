@@ -71,6 +71,7 @@ import com.getinfinitary.kit.PhoneLinkedWords
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSentFile
@@ -186,6 +187,8 @@ internal fun CardBack(
     onAside: () -> Unit,
     onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?,
     modifier: Modifier,
+    /** The card the back turns from, which Report beside the size names. */
+    card: PhoneCard? = null,
     foot: @Composable () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -222,6 +225,7 @@ internal fun CardBack(
                 Text(PhoneCardWords.threadCount(messages.size).uppercase(), style = PhoneFonts.micro, color = palette.muted,
                     modifier = Modifier.testTag("thread-count"))
                 CardSizeButton()
+                card?.let { CardReportButton(session, it) }
                 // A tap the back's scroll or the row took still puts the card aside, as on the face (`tapThroughScroll`).
                 IconButton(onClick = onAside, enabled = asideEnabled, modifier = Modifier.size(48.dp)
                     .tapThroughScroll(enabled = asideEnabled, onTap = onAside).testTag("card-aside")

@@ -136,6 +136,34 @@ extension PhoneJourney {
         XCTAssertEqual((after["writes"] as? [Any])?.count, (before["writes"] as? [Any])?.count,
                        "Reading and closing the Conversation sends nothing")
         XCTAssertEqual((after["lastTurn"] as? [String: Any])?["you"] as? String, question)
+        try await verifyReplyReport()
+    }
+
+    /// INF-14415 (docs/sharing.md, "A report of a model's words"): a long press on the first mate's reply offers Report,
+    /// whose sheet names a reply the first mate wrote; this test home's build has no address to send reports to, so Send
+    /// stays off with a reason picked and says so, and Cancel closes it.
+    private func verifyReplyReport() async throws {
+        let line = app.buttons["last-turn-reply"]
+        waitForSteadyTarget(line)
+        line.press(forDuration: 1.2)
+        let report = app.buttons["last-turn-reply-report"]
+        XCTAssertTrue(report.waitForPresence(timeout: 10), "A long press on the reply offers Report: \(app.debugDescription)")
+        XCTAssertEqual(report.label, "Report this reply")
+        tapOnPhone(report)
+        let send = app.buttons["report-send"]
+        XCTAssertTrue(send.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(app.staticTexts["report-fact-1"].label, "That it was a reply to your message")
+        XCTAssertEqual(app.staticTexts["report-fact-2"].label, "That your first mate wrote it")
+        let reason = app.buttons["report-reason-other"]
+        tapOnPhone(reason)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: reason, timeout: 10), .completed,
+                       app.debugDescription)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label ENDSWITH %@", "has no address to send reports to."),
+                                             object: app.staticTexts["report-line"], timeout: 10), .completed, app.debugDescription)
+        XCTAssertFalse(send.isEnabled, "A computer with no address to send to keeps Send off")
+        picture("reply-report")
+        tapOnPhone(app.buttons["report-cancel"])
+        XCTAssertTrue(send.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     /// INF-2218, kept for the Conversation: realistic saved long and picture-only rounds through the task owner. The

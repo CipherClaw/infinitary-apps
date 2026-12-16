@@ -57,6 +57,7 @@ object PhoneContract {
     const val planStepsInBody = "plan-steps-in-body"
     const val androidSystem = "android-system"
     const val phoneSceneLevel = "phone-scene-level"
+    const val outputReport = "output-report"
     const val takeBackWindowMs: Double = 60000.0
     const val cards = "inf:cards:list"
     const val feed = "inf:feed:recent"
@@ -190,11 +191,13 @@ enum class PhoneRequest(val raw: String) {
     `firstRun`("inf:app:first-run"),
     `viewAnswer`("inf:view:answer"),
     `devicesAddedAddressAdd`("inf:devices:added-address:add"),
+    `reportPreview`("inf:settings:sharing:report-preview"),
+    `report`("inf:settings:sharing:report"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `crewGroupingSet`, `viewAnswer`, `devicesAddedAddressAdd` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `crewGroupingSet`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
             else -> false
         }
 

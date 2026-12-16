@@ -9,6 +9,7 @@ import {
 } from "@shared/diagnostics";
 import type { FmEvent } from "@shared/events";
 import { PolicyLocked } from "@shared/managedPolicy";
+import type { OutputReportOutcome, OutputReportSends } from "@shared/outputReport";
 import {
   DATA_TERMS,
   type DiagnosticRecord,
@@ -288,8 +289,9 @@ export class SharingService {
    * accepts it, which needs the person to have been told.
    */
   record(event: DiagnosticEvent): void {
-    // A phone's event goes only through `recordPhone`, under the phone's own ID.
-    if (isPhoneDiagnosticEvent(event.name)) return;
+    // A phone's event goes only through `recordPhone`, under the phone's own ID,
+    // and a report only through `sendReport`, under an ID of its own.
+    if (isPhoneDiagnosticEvent(event.name) || event.name === "output_reported") return;
     let state = this.state();
     if (FTUE_MILESTONES.includes(event.name)) {
       if (state.diagnostics.milestones.includes(event.name)) return;
@@ -351,6 +353,39 @@ export class SharingService {
       }),
     );
     this.flushDiagnostics();
+  }
+
+  /**
+   * Whether a report can go from here now (docs/sharing.md, "A report of a
+   * model's words"): never while the administrator's policy turns
+   * Diagnostics off, and nowhere from a build with no destination. The
+   * switch itself does not stop a report, since the person sends it.
+   */
+  reportSends(): OutputReportSends {
+    if (this.diagnosticsLocked()) return "off";
+    return this.destination === null ? "nowhere" : "yes";
+  }
+
+  /**
+   * A report the person sent from a phone's Report sheet: one body, built
+   * now under a random ID made for it alone, never an install ID, so it
+   * ties to no other event. It goes at once and is never kept to try again:
+   * the phone says it failed and the person may send it again. A sent
+   * report joins the viewer's sent list.
+   */
+  async sendReport(
+    event: Extract<DiagnosticEvent, { name: "output_reported" }>,
+  ): Promise<OutputReportOutcome> {
+    const sends = this.reportSends();
+    if (sends !== "yes") return sends;
+    const at = this.now();
+    const body = buildDiagnosticBody(this.telemetryConfig, event, this.newInstallId(), at);
+    if (!(await this.raw.send(body))) return "failed";
+    this.sentDiagnostics = [...this.sentDiagnostics, { at, name: event.name, body }].slice(
+      -DIAGNOSTICS_SENT_KEEP,
+    );
+    this.emit("inf:sharing", this.get());
+    return "sent";
   }
 
   /**

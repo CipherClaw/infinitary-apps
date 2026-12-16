@@ -1141,6 +1141,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:settings:sharing:ask": (answer) => services.sharing.answerAsk(answer),
 
     "inf:settings:sharing:phone": phoneOnly("inf:settings:sharing:phone"),
+    "inf:settings:sharing:report-preview": phoneOnly("inf:settings:sharing:report-preview"),
+    "inf:settings:sharing:report": phoneOnly("inf:settings:sharing:report"),
 
     "inf:settings:dictation:get": () => services.settings.getDictation(),
     "inf:settings:dictation:set": (setting) => {

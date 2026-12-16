@@ -22,6 +22,7 @@ The one other thing that reaches a service of ours is a card notification for a 
 That relay is the one service of ours a person's work passes through, and it cannot open what it forwards.
 When built-in Tailscale is turned on in Settings → Devices (off by default), Tailscale's log upload stays off (`ts_omit_logtail`), while Tailscale's coordination server learns the device's name, addresses and online times.
 A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue on Infinitary's own project (`docs/feedback.md`).
+A phone's Report is not a switch either: the person sends one report of a model's words, as typed facts and never the words ("A report of a model's words" below).
 
 ### The policy: no personal data, no user content
 
@@ -85,6 +86,7 @@ Every event also carries `version` (the app version) and the install ID.
 | `ios_message_sent` | `device` | The phone sent the first mate a message |
 | `ios_card_answered` | `device` | The phone chose an action on a card |
 | `ios_scene_level` | `device`; `level`: `full` \| `light` \| `lean` | An Android phone's crew scene settled at a quality level |
+| `output_reported` | `device`; `reason`: `offensive` \| `sexual` \| `violent` \| `other`; `place`: `card` \| `reply`; `writer`: `firstmate` \| `crewmate`; `provider`: a catalog provider id as a code word \| `custom` \| `unknown` | A person sent a report of a model's words from a phone's Report sheet; it goes whatever the switch says ("A report of a model's words") |
 
 The `ftue_*` events are the first-run funnel: each goes at most once per install, the first time it happens.
 The milestone is kept on the row even while Diagnostics is off - a local fact - so turning it on later never reports an old step as new.
@@ -103,10 +105,28 @@ Nothing about this shows on the phone.
   It is the one phone event with a field besides the kind; it carries nothing about the crew, the cards or the work.
 - A phone event goes out with hostname `ios`, title `Infinitary`, the url `app://infinitary-ios/<event>`, the phone app's version and the phone's install ID; the `ios_ftue_*` steps go once per phone ID.
 
+### A report of a model's words
+
+The captain's choice on INF-14415 ("Privately to Infinitary Labs, typed facts only, no words"): Google Play asks an app whose AI writes content to let a person report offensive output without leaving the app, so the phone apps offer Report, and a report reaches Infinitary Labs as a few typed facts.
+
+- On Android, iPhone and iPad, Report sits in a card's top bar, on a card the first mate or a crewmate wrote, and in the long-press menu of the first mate's reply on the home screen; the app's own cards have none.
+  The desktop app has no Report and keeps `/feedback`.
+- The sheet asks why (Offensive or hateful, Sexual, Violent or dangerous, Something else) and lists, before Send, exactly what goes and what never does; Send waits, saying why, while the computer is out of reach, needs an update, or cannot send.
+- The phone asks its computer for the preview on `inf:settings:sharing:report-preview` and sends on `inf:settings:sharing:report`; only a paired phone may ask either (`src/core/phoneAsks.ts`), and only of a computer that lists `output-report` (`src/shared/contract-changes/output-report.md`).
+- The computer adds who wrote the words and the kind of model connection (`src/core/sharing/outputReport.ts`): `firstmate` for a reply or a first mate card, with the first mate's model now; `crewmate` for a crewmate's card, with its task's newest session; the provider as its catalog id in code words, `custom` for a custom connection, whose own name never goes, or `unknown`.
+- `SharingService.sendReport` sends one `output_reported` event at once: the device kind, the reason, the place (`card` or `reply`), the writer, the provider and the app version, under a random ID made for that report alone, never an install ID, so it ties to no other event.
+  It goes whatever the Diagnostics switch says, since the person read it and pressed Send; `disableDiagnostics` stops it ("The administrator's policy"), and a build with no destination sends nowhere; the sheet says which.
+- A report the endpoint refuses is never kept to go later: the sheet says it did not go through, and Send works again.
+  A sent report joins the computer's viewer under "sent".
+- The words, the card, its task, the person's work and names, and every install ID never go.
+- The sent sheet points to `/feedback` for anyone who wants to say more, which they write and publish themselves.
+- The sample shows Report as well, and its Send says the sample sends nothing.
+- Reports land on the same endpoint as Diagnostics, where Infinitary Labs reads them by reason, writer and kind of model.
+
 ### The administrator's policy
 
 An organization's administrator can turn Diagnostics off on a computer it manages with `disableDiagnostics` (`docs/managed-policy.md`), read from that computer's own policy, since Diagnostics leave only from the computer that keeps the first mate.
-While it holds, `SharingService` drops the install ID, every phone's ID and everything waiting, keeps and sends nothing, and refuses turning the switch on with a reason naming the organization (`PolicyLocked`), while turning it off is taken and holds after the policy lets go; first-run milestones are still kept, as local facts.
+While it holds, `SharingService` drops the install ID, every phone's ID and everything waiting, keeps and sends nothing, a phone's report included, and refuses turning the switch on with a reason naming the organization (`PolicyLocked`), while turning it off is taken and holds after the policy lets go; first-run milestones are still kept, as local facts.
 The view says Diagnostics is off with no ID (`diagnosticsLocked`), so the first-launch notice does not show, and Settings > General's row shows Off with the policy's source in place of the switch.
 The switch keeps the person's own choice: once the policy lets go, a switch they left on sends again under a new install ID, unrelated to the old one.
 
@@ -171,7 +191,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
    Off, `record` builds and keeps nothing, the install ID is gone and what waited is dropped.
    A row someone wrote "off" stays off across upgrades and relaunches, and a `sharing` row that exists but cannot be read counts as off, never as the default (`SettingsStore.getSharing`).
    Setting `INFINITARY_TELEMETRY` to `0`, `false` or `off` in the app's environment (`resolveTelemetryConfig` in `src/core/telemetry.ts`) also empties the destination, so nothing is built or sent whatever the switch says; this is the opt-out for a person who wants it fixed before the first launch, and a build with no destination keeps nothing either.
-   It does not stop the update check's active mark, which has no switch ("The update check's active mark").
+   It does not stop the update check's active mark, which has no switch ("The update check's active mark"), or a report a person sends from a phone, which is not Diagnostics ("A report of a model's words"); the environment opt-out stops a report too, since it empties the destination.
 4. **The switch is the core's.**
    The `sharing` settings row is written only by `SharingService` (`src/core/sharing/sharingService.ts`) and pushed whole as `inf:sharing` on every write, the way the captain's preferences travel.
    A relaunch reads the row; a fresh window profile cannot forget it.
@@ -185,7 +205,7 @@ The address a request comes from is the endpoint's configuration to drop, not th
   The last `DIAGNOSTICS_SENT_KEEP` sent events stay inspectable for the session.
 - The events come from three seams, each passing no content: the first mate's `onTurnSettled` (who the turn answered and, failed, only `turnFailureReason`'s kind, classified from the raw message in `firstmateTurn.ts`); `FirstRunService`'s `onStep` (gate shown, first sign-in, first turn); and `crewMilestoneFor` on the `broadcastEvent` seam (a crewmate's `task_started`, its first `task_report`, its work task closing).
   The contribution backlog is `TaskService.decisionBacklog` (the `decided` events newer than the last send), redacted with `redactDeep` on the way to the viewer and the sender alike.
-- The channels are `inf:settings:sharing:get|set|viewed|preview|ask|phone` on the core surface (`phone` is reached only by a paired phone); the push is `inf:sharing`.
+- The channels are `inf:settings:sharing:get|set|viewed|preview|ask|phone|report-preview|report` on the core surface (`phone`, `report-preview` and `report` are reached only by a paired phone); the push is `inf:sharing`.
 - The window is `src/renderer/src/settings/SharingSection.tsx`: the rows, the "What would leave this computer" viewer (the install ID, what waits, what went, and every event and field the allowlist has, read from the allowlist itself), "The terms" (the file this build ships, bundled with `?raw`, shown only once `DATA_TERMS.published` is true - the draft is not in force, so an alpha build shows no terms and the row, the viewer and the alpha notice describe it), and the ask panel `SharingAsk` at the top of Settings while an ask is pending.
   The first-launch notice is `DiagnosticsNotice`, in the design skill's strip under the input (`components/voice/VoiceInput.prompt.md`, "Under the pill").
 - The ask (terms §6) is `SharingService.noteLocalModelEnabled()`: the seam the local model's own enablement calls, once, under published terms.
@@ -197,6 +217,9 @@ The address a request comes from is the endpoint's configuration to drop, not th
 - `src/shared/diagnostics.test.ts`: the policy over the allowlist - only enum/boolean/number fields, code words for every name and value, the exact event set field by field, and refusals of free text, unknown fields and events, and an odd version.
 - `src/core/telemetry.test.ts`: every body the allowlist can produce (every event, every value) checked key by key; the builder's refusals; the wire refusing a widened body unsent.
 - `src/core/core.connection.phonePush.test.ts`: a paired phone's event reaching a stand-in endpoint under its own ID, nothing while off, a new ID after, the window refused, and removal dropping the ID.
+- `src/core/core.connection.outputReport.test.ts`: a paired phone previewing and sending a crewmate card's report, which reaches a stand-in endpoint as typed facts with Diagnostics off; the app's own card, a card never kept, a request carrying words and the window refused.
+- `src/core/sharing/outputReport.bounded.test.ts`: every order of up to four of a report, the switch, the notice, other events, the policy and the endpoint's answer, with an address and without, sends a report once, as typed facts, under an ID never carried before, unless the policy stops it, and keeps nothing for later.
+- `src/core/sharing/outputReport.test.ts`: the writer and kind of model a report names, a custom connection named only as custom, and the app's own card refused.
 - `src/core/sharing/sharingService.test.ts`: on by default and silent until told, the launch minting the ID, sends in order and only once accepted, a refused send surviving a relaunch, each first-run step once even across an off stretch, the opt-out dropping the ID and a new one on return, a policy-refused entry dropped unsent, an older row parsing, the destination rule, the cap, the retry timer, the crew milestones, the unpublished refusal, the ask.
 - `src/core/firstRun.test.ts` and `src/core/orchestrator/firstmateAgent.flagship.test.ts`: the first-run steps, and each turn's trigger and failure kind (never its message).
 - `src/renderer/src/settings/SharingSection.test.tsx` and `src/renderer/src/app/DiagnosticsNotice.test.tsx`: the rows, the viewer with the install ID and the whole catalog, the notice's words and when it is owed, the words that reach no surface.

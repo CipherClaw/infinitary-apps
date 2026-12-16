@@ -1,5 +1,7 @@
 package com.getinfinitary.app
 
+import com.getinfinitary.kit.PhoneDiagnosticDevice
+
 /**
  * Where the workspace puts its parts by window size, as the iPhone's `PhoneLayout` does. Android's window size classes
  * stand in for iOS's: regular width from 600 dp, regular height from 480 dp.
@@ -14,6 +16,13 @@ object PhoneLayout {
      */
     fun wide(widthDp: Int, heightDp: Int): Boolean =
         widthDp >= REGULAR_WIDTH && heightDp >= REGULAR_HEIGHT && widthDp > heightDp
+
+    /**
+     * The kind of device this phone tells the computer it is, in its usage events and reports: a tablet from a regular
+     * smallest width.
+     */
+    fun device(smallestWidthDp: Int): PhoneDiagnosticDevice =
+        if (smallestWidthDp >= REGULAR_WIDTH) PhoneDiagnosticDevice.`android_tablet` else PhoneDiagnosticDevice.`android_phone`
 }
 
 /**

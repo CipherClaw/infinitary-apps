@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-report-model-words",
+      "kind": "feature",
+      "title": "Report what a model wrote, from your phone",
+      "body": "On iPhone, iPad and Android, Report in a card's top bar, or in the menu a long press on your first mate's reply opens, tells Infinitary Labs that a model wrote something offensive or harmful. You pick a reason, and the sheet lists exactly what goes before you press Send report: the reason, whether it was a card or a reply, whether your first mate or a crewmate wrote it, the kind of model, your phone's kind and the app's version. The words, your work and your names never go. Your computer sends it once, whatever the Diagnostics switch says, and it shows in Settings → General → Sharing under what was sent.",
+      "area": "devices",
+      "noPicture": "A release review takes the phone's Report sheet from the phone checks' pictures if this becomes a highlight.",
+      "docsSite": [
+        "what-leaves-your-computer"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

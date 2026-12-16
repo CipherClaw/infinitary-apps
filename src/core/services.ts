@@ -109,6 +109,7 @@ import { JobEnds, type Told } from "./session/conversationRules";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import type { SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
+import { newestProvider, OutputReports } from "./sharing/outputReport";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -1631,6 +1632,11 @@ export async function createServices(
     runbooks,
     preferences,
     sharing,
+    reports: new OutputReports(sharing, {
+      card: (cardId) => cardStore.get(cardId) ?? cardStore.past(cardId) ?? null,
+      taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
+      firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
+    }),
     activity,
     knowledge,
     updateChecker,

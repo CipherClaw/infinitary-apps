@@ -27,9 +27,11 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
+    "c7df588e2337db43"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#a-report-you-send-from-your-phone":
+    "8b92bca7ddb2db0f"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: Những gì rời khỏi máy tính của bạn
@@ -161,7 +163,7 @@ Lần đầu bạn dùng, tính năng này hỏi trước khi tải xuống mộ
 ## Chẩn đoán, công tắc duy nhất gửi đến chúng tôi {#diagnostics-the-one-switch-that-sends-to-us}
 
 Cài đặt → **Chung** → **Chia sẻ** có công tắc **Chẩn đoán**.
-Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; thứ duy nhất đến với chúng tôi khi không có nó là ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả.
+Đây là công tắc duy nhất gửi bất cứ thứ gì đến chúng tôi; khi không có nó, chỉ có ghi chú lần đầu trong ngày và lần đầu trong tháng của lần kiểm tra bản cập nhật ở trên, điều mà **Chia sẻ** cũng mô tả, cùng một báo cáo bạn gửi từ điện thoại (bên dưới) đến được với chúng tôi.
 Công tắc này bật trừ khi bạn tắt, và không có gì trong ứng dụng phụ thuộc vào nó.
 
 Ở lần khởi chạy đầu tiên, một thông báo dưới ô tin nhắn cho biết công tắc này gửi những gì, kèm **Tắt** và **OK**.
@@ -197,6 +199,23 @@ Cú nhấn **Gửi phản hồi** của bạn sẽ đăng nó, công khai, dư�
 - Trước cú nhấn của bạn, có một thứ được gửi đến GitHub: một lần tìm kiếm các vấn đề tương tự, với các từ khóa qua cùng bước kiểm tra đó.
 
 Xem [Nhận trợ giúp](/vi/get-help/#send-feedback-from-the-app).
+
+## Báo cáo bạn gửi từ điện thoại {#a-report-you-send-from-your-phone}
+
+Trên iPhone, iPad hoặc điện thoại Android, **Báo cáo** cho Infinitary Labs biết rằng một mô hình đã viết nội dung xúc phạm hoặc có hại.
+Nút này nằm trên thanh trên cùng của một thẻ, và trong menu mở ra khi bạn nhấn giữ một câu trả lời của thuyền phó.
+Trước khi bạn nhấn **Gửi báo cáo**, bảng hiện ra liệt kê chính xác những gì được gửi:
+
+- lý do bạn chọn: xúc phạm hoặc thù ghét, tình dục, bạo lực hoặc nguy hiểm, hoặc lý do khác,
+- đó là một thẻ hay một câu trả lời, và thuyền phó của bạn hay một thủy thủ đã viết nó,
+- loại mô hình đã viết nó, chẳng hạn Claude, hoặc chỉ việc đó là một kết nối tùy chỉnh,
+- loại điện thoại của bạn và phiên bản ứng dụng.
+
+Chính những lời đã viết, công việc của bạn, tên của bạn và ID cài đặt không bao giờ được gửi.
+Máy tính của bạn gửi báo cáo một lần, một cách riêng tư, dưới một ID ngẫu nhiên tạo riêng cho báo cáo đó, bất kể công tắc **Chẩn đoán** đang thế nào, vì bạn đã chọn gửi nó.
+Trên máy tính do tổ chức của bạn quản lý, khi Chẩn đoán bị tắt, không có gì được gửi, và bảng sẽ cho biết điều đó.
+Một báo cáo đã gửi hiển thị dưới mục những gì đã gửi trong **Những gì sẽ rời khỏi máy tính này**.
+Để nói thêm, hãy gõ `/feedback`.
 
 ## Bí mật {#secrets}
 

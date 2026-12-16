@@ -339,7 +339,7 @@
     {
       "name": "sharing",
       "path": "src/core/sharing",
-      "about": "Diagnostics and contribution: what leaves the computer",
+      "about": "Diagnostics, contribution and a phone's report of a model's words: what leaves the computer",
       "group": "The app's upkeep"
     },
     {
@@ -1756,7 +1756,7 @@
     {
       "from": "sharing",
       "to": "shared",
-      "why": "reads the diagnostic events and data terms"
+      "why": "reads the diagnostic events, data terms and provider catalog"
     },
     {
       "from": "sql",

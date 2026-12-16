@@ -128,7 +128,7 @@ The first time you use it, it asks before a one-time download of its speech mode
 ## Diagnostics, the one switch that sends to us
 
 Settings → **General** → **Sharing** has the **Diagnostics** switch.
-It is the only switch that sends anything to us; the one thing that reaches us without it is the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes.
+It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, and a report you send from your phone (below) reach us.
 It is on unless you turn it off, and nothing in the app depends on it.
 
 On your first launch, a notice under the message box says what it sends, with **Turn off** and **OK**.
@@ -164,6 +164,23 @@ Your click on **Submit feedback** publishes it, publicly, under your own GitHub 
 - Before your click, one thing goes to GitHub: a search for similar issues, whose words pass the same check.
 
 See [Get help](/get-help/#send-feedback-from-the-app).
+
+## A report you send from your phone
+
+On an iPhone, iPad or Android phone, **Report** tells Infinitary Labs that a model wrote something offensive or harmful.
+It sits in a card's top bar, and in the menu a long press on your first mate's reply opens.
+Before you press **Send report**, the sheet lists exactly what goes:
+
+- the reason you pick: offensive or hateful, sexual, violent or dangerous, or something else,
+- whether it was a card or a reply, and whether your first mate or a crewmate wrote it,
+- the kind of model that wrote it, such as Claude, or only that it was a custom connection,
+- your phone's kind and the app's version.
+
+The words themselves, your work, your names and the install ID never go.
+Your computer sends the report once, privately, under a random ID made for that report alone, whatever the **Diagnostics** switch says, since you chose to send it.
+On a computer your organization manages with Diagnostics turned off, nothing is sent, and the sheet says so.
+A sent report shows under what was sent in **What would leave this computer**.
+To tell us more, type `/feedback`.
 
 ## Secrets
 

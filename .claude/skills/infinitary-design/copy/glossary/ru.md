@@ -217,6 +217,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Remove (a device) | Удалить | |
 | repair (the task repairing a held batch) | починка | Feminine ("починка"); "{key} чинит его" for the task at work; the change it makes stays "исправление". |
 | report | отчёт, сообщить | |
+| report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a crewmate's report (отчёт). |
 | repository (one of a project's) | репозиторий | Masculine, plural "репозитории"; "Добавить репозиторий", "2 репозитория". Names one of a project's repositories; what work belongs to stays "проект". |
 | reset (Infinitary on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |

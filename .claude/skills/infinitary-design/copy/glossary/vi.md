@@ -207,6 +207,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | repair (the task repairing a held batch) | sửa chữa | "{key} đang sửa" for the task at work; the change it makes stays bản sửa. |
 | repo (never said) | dự án | The app's noun for what work belongs to stays dự án. |
 | report | báo cáo | "báo cáo lại", "Báo cáo: …". |
+| report (flag a model's words, the phone's Report) | báo cáo | "Báo cáo thẻ này", "Gửi báo cáo". |
 | repository (one of a project's) | kho lưu trữ | "Thêm kho lưu trữ", "{count} kho lưu trữ". |
 | reset (Infinitary on this computer) | đặt lại | Settings → General's row that deletes everything the app keeps on this computer; apart from "xóa sạch" (purge tasks). |
 | resets | đặt lại | "đặt lại vào Th 6" for an allowance. |

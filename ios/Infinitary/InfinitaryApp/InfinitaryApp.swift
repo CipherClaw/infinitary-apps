@@ -57,6 +57,7 @@ import SwiftUI
                 Button(PhoneMessages.phoneAppHideKeyboard(), action: dismissPhoneKeyboard).keyboardShortcut("k", modifiers: [.command, .shift])
             }
             PhoneFilterCommands()
+            PhoneReportCommands()
         }
     }
 }

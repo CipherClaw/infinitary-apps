@@ -398,6 +398,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A paired phone handing its own usage events to Diagnostics; not an app setting",
   ],
+  "inf:settings:sharing:report-preview": [
+    "other-computer",
+    "A paired phone's Report sheet reading what a report of a model's words would carry; not an app setting",
+  ],
+  "inf:settings:sharing:report": [
+    "other-computer",
+    "A paired phone sending the report the person read and pressed Send on; not an app setting",
+  ],
   "inf:app:first-run:crew-word": ["not-a-setting", "First-run view stamp"],
   "inf:plugins:fetch": ["crew-only", "Panel internal operation"],
   "inf:plugins:invoke": ["crew-only", "Panel internal operation"],

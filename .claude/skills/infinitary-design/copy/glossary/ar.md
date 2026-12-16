@@ -205,6 +205,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | repair (the task repairing a held batch) | الإصلاح | "{key} يصلحها" for the task at work; a fix it makes stays تصحيح. |
 | repo (never said) | مشروع | The app's noun for what work belongs to stays مشروع. |
 | report | تقرير | |
+| report (flag a model's words, the phone's Report) | إبلاغ، بلاغ | "الإبلاغ عن هذه البطاقة", "إرسال البلاغ". Not a crewmate's report (تقرير). |
 | repository (one of a project's) | مستودع | Plural مستودعات; "إضافة مستودع", "{count} مستودعات". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | إعادة تعيين | Settings → General's row that deletes everything the app keeps on this computer; stronger than محو, which clears tasks only. |
 | review | المراجعة | |

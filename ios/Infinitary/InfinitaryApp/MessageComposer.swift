@@ -276,6 +276,14 @@ struct MessageComposer: View {
                                 .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading).contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityHint(PhoneMessages.phoneComposerConversationHint())
                             .accessibilityIdentifier("\(id)-reply")
+                            .contextMenu {
+                                // A long press on words a model wrote offers Report; a tap still opens the Conversation.
+                                if PhoneReportWriter.wrote(reply) {
+                                    Button { messageContext.report = .reply } label: {
+                                        Label(PhoneMessages.phoneReportReply(), systemImage: "flag")
+                                    }.accessibilityIdentifier("\(id)-reply-report")
+                                }
+                            }
                     } else if newest && session.messageSending {
                         // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
                         Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)

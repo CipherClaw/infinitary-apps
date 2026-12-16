@@ -27,9 +27,11 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "725af5d6bf7195e8"
+    "c7df588e2337db43"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
+  "#a-report-you-send-from-your-phone":
+    "8b92bca7ddb2db0f"
   "#secrets":
     "26a4b6c8e6cbe564"
 title: O que sai do seu computador
@@ -161,7 +163,7 @@ Na primeira vez que você o usa, ele pergunta antes de baixar, uma única vez, o
 ## Diagnóstico, o único botão que envia para nós {#diagnostics-the-one-switch-that-sends-to-us}
 
 Ajustes → **Geral** → **Compartilhamento** tem o botão **Diagnóstico**.
-É o único botão que envia algo para nós; a única coisa que chega até nós sem ele é o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica.
+É o único botão que envia algo para nós; sem ele, só chegam até nós o aviso de primeira do dia e primeira do mês da verificação de atualização, descrito acima, que **Compartilhamento** também explica, e uma denúncia que você envia do seu celular (abaixo).
 Ele fica ligado a menos que você o desligue, e nada no app depende dele.
 
 Na sua primeira abertura, um aviso abaixo da caixa de mensagem diz o que ele envia, com **Desativar** e **OK**.
@@ -197,6 +199,23 @@ Seu clique em **Enviar feedback** a publica, publicamente, na sua própria conta
 - Antes do seu clique, uma única coisa vai para o GitHub: uma busca por issues parecidas, cujas palavras passam pela mesma verificação.
 
 Veja [Obter ajuda](/pt-br/get-help/#send-feedback-from-the-app).
+
+## Uma denúncia que você envia do seu celular {#a-report-you-send-from-your-phone}
+
+Em um iPhone, iPad ou celular Android, **Denunciar** avisa à Infinitary Labs que um modelo escreveu algo ofensivo ou prejudicial.
+Ele fica na barra superior de um cartão e no menu que se abre com um toque longo em uma resposta do seu imediato.
+Antes de você pressionar **Enviar denúncia**, o painel lista exatamente o que vai:
+
+- o motivo que você escolher: ofensivo ou de ódio, sexual, violento ou perigoso, ou outra coisa,
+- se era um cartão ou uma resposta, e se quem escreveu foi seu imediato ou um tripulante,
+- o tipo de modelo que escreveu, como Claude, ou apenas que era uma conexão personalizada,
+- o tipo do seu celular e a versão do app.
+
+As próprias palavras, seu trabalho, seus nomes e o ID de instalação nunca vão.
+Seu computador envia a denúncia uma vez, de forma privada, com um ID aleatório criado só para essa denúncia, seja qual for a posição do botão **Diagnóstico**, já que você escolheu enviá-la.
+Em um computador que a sua organização gerencia, com o Diagnóstico desativado, nada é enviado, e o painel avisa isso.
+Uma denúncia enviada aparece no que foi enviado, em **O que sairia deste computador**.
+Para contar mais, digite `/feedback`.
 
 ## Segredos {#secrets}
 

@@ -314,6 +314,7 @@ function InstallId({ installId }: { installId: string | null }) {
  */
 const CATALOG_DESCRIPTIONS: Partial<Record<DiagnosticEventName, () => string>> = {
   ios_scene_level: m.settingsSharingEventIosSceneLevel,
+  output_reported: m.settingsSharingEventOutputReported,
 };
 
 /**

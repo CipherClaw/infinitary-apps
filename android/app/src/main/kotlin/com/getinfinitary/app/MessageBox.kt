@@ -93,6 +93,7 @@ import com.getinfinitary.kit.PhoneConversation
 import com.getinfinitary.kit.PhoneConversationRound
 import com.getinfinitary.kit.PhoneLimits
 import com.getinfinitary.kit.PhoneMessages
+import com.getinfinitary.kit.PhoneOutputReport
 import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
@@ -164,6 +165,8 @@ fun MessageBox(
     val loading = adding > 0
     var sending by remember { mutableStateOf<String?>(null) }
     var focused by remember { mutableStateOf(false) }
+    // Report on the first mate's reply opens its sheet over the box (docs/sharing.md, "A report of a model's words").
+    var reportingReply by rememberSaveable { mutableStateOf(false) }
     val hides = focused && WindowInsets.isImeVisible
 
     val rounds by session.stripRounds.collectAsState()
@@ -311,7 +314,10 @@ fun MessageBox(
         Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space2),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        if (!onItsSide) LastRounds(rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit)
+        if (!onItsSide) LastRounds(
+            rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit,
+            report = { reportingReply = true },
+        )
         // The Mac's mark on a recalled draft: an Edit put the newest message's words back, and the next send replaces it;
         // the cross drops the mark and keeps the words, so the next send goes as a new message.
         if (replaces != null) {
@@ -390,6 +396,7 @@ fun MessageBox(
         // The computer's own update, while the versions differ or it moves on (docs/android.md, "Updating the computer").
         if (!session.isSample && !short) HomeUpdateControls(session)
     }
+    if (reportingReply) ReportSheet(session, PhoneOutputReport.Target.Reply) { reportingReply = false }
 }
 
 /**
@@ -422,6 +429,7 @@ private fun LastRounds(
     revertible: String?,
     revert: (String) -> Unit,
     edit: (PhoneConversationRound, String) -> Unit,
+    report: () -> Unit,
 ) {
     val newest = sending?.let { PhoneConversationRound.held(PhoneLastRound(it, null), "sending") } ?: rounds.firstOrNull() ?: return
     val older = when {
@@ -438,10 +446,14 @@ private fun LastRounds(
     }
     val olderAlpha by animateFloatAsState(if (faded) 0f else 0.5f, tween(700), label = "older-round")
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
-        older?.let { Round(it, "last-turn-older", Modifier.alpha(olderAlpha), busy = false, sending = false, open = if (faded) null else open) }
+        older?.let {
+            Round(it, "last-turn-older", Modifier.alpha(olderAlpha), busy = false, sending = false, open = if (faded) null else open,
+                report = report.takeIf { _ -> !faded && PhoneOutputReport.reportable(it.reply) })
+        }
         val moves = revertible?.takeIf { sending == null && newest.card == null && it == newest.askId }
             ?.let { ask -> TakeBackMoves(revert = { revert(ask) }, edit = { edit(newest, ask) }) }
-        Round(newest, "last-turn", Modifier, busy = busy && sending == null, sending = sending != null, open = open, moves = moves)
+        Round(newest, "last-turn", Modifier, busy = busy && sending == null, sending = sending != null, open = open, moves = moves,
+            report = report.takeIf { sending == null && PhoneOutputReport.reportable(newest.reply) })
     }
 }
 
@@ -462,14 +474,18 @@ private fun Round(
     sending: Boolean,
     open: (() -> Unit)?,
     moves: TakeBackMoves? = null,
+    report: (() -> Unit)? = null,
 ) {
     val palette = LocalPalette.current
     var menu by remember { mutableStateOf(false) }
+    var replyMenu by remember { mutableStateOf(false) }
     val press = if (open != null) Modifier.clickable(onClick = open) else Modifier
-    // The context-menu key, and Shift+F10, open the newest message's Revert and Edit from a keyboard.
-    val keys = if (moves == null) Modifier else Modifier.onPreviewKeyEvent { event ->
+    // The context-menu key, and Shift+F10, open the newest message's Revert and Edit from a keyboard, with Report beside
+    // them for its reply; a round with only a reply to report opens Report alone.
+    val keys = if (moves == null && report == null) Modifier else Modifier.onPreviewKeyEvent { event ->
         if (event.type == KeyEventType.KeyDown && (event.key == Key.Menu || (event.key == Key.F10 && event.isShiftPressed))) {
-            menu = true; true
+            if (moves != null) menu = true else replyMenu = true
+            true
         } else false
     }
     val card = round.card
@@ -497,7 +513,7 @@ private fun Round(
                             maxLines = 1, softWrap = false, modifier = Modifier.testTag("$tag-reverted"))
                         Box(Modifier.weight(1f, fill = false)) {
                             Bubble(round, tag, open, moves?.let { { menu = true } })
-                            moves?.let { TakeBackMenu(menu, { menu = false }, it) }
+                            moves?.let { TakeBackMenu(menu, { menu = false }, it, report) }
                         }
                     }
                 }
@@ -508,17 +524,25 @@ private fun Round(
             Row(Modifier.fillMaxWidth().heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
                 Spacer(Modifier.size(PhoneTheme.space2))
-                Text(
-                    when {
-                        reply != null -> reply.shown
-                        sending -> PhoneMessages.`phoneCommonSendingEllipsis`()
-                        else -> PhoneMessages.`phoneComposerWorking`()
-                    },
-                    style = PhoneFonts.subheadline,
-                    color = when { reply?.problem == true -> palette.danger; reply != null -> palette.secondary; else -> palette.muted },
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag(if (sending && reply == null) "last-turn-sending" else "$tag-reply"),
-                )
+                Box {
+                    val tap by rememberUpdatedState(open)
+                    // A long press on words a model wrote offers Report; a tap still opens the Conversation.
+                    val reports = if (report == null) Modifier else Modifier
+                        .pointerInput(Unit) { detectTapGestures(onTap = { tap?.invoke() }, onLongPress = { replyMenu = true }) }
+                        .semantics { onLongClick { replyMenu = true; true } }
+                    Text(
+                        when {
+                            reply != null -> reply.shown
+                            sending -> PhoneMessages.`phoneCommonSendingEllipsis`()
+                            else -> PhoneMessages.`phoneComposerWorking`()
+                        },
+                        style = PhoneFonts.subheadline,
+                        color = when { reply?.problem == true -> palette.danger; reply != null -> palette.secondary; else -> palette.muted },
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.then(reports).testTag(if (sending && reply == null) "last-turn-sending" else "$tag-reply"),
+                    )
+                    report?.let { ReplyMenu(replyMenu, { replyMenu = false }, it, tag) }
+                }
             }
         } else if (card == null) {
             Spacer(Modifier.fillMaxWidth().height(24.dp))
@@ -601,9 +625,9 @@ private fun Bubble(round: PhoneConversationRound, tag: String, open: (() -> Unit
     )
 }
 
-/** The long press's menu on the newest message: Revert, then Edit, as the iPhone's. */
+/** The long press's menu on the newest message: Revert, then Edit, as the iPhone's, then Report for its reply when it has one. */
 @Composable
-private fun TakeBackMenu(open: Boolean, close: () -> Unit, moves: TakeBackMoves) {
+private fun TakeBackMenu(open: Boolean, close: () -> Unit, moves: TakeBackMoves, report: (() -> Unit)?) {
     val palette = LocalPalette.current
     // A menu is a window of its own, so it says again that its tags are its views' names.
     DropdownMenu(open, onDismissRequest = close, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
@@ -619,7 +643,29 @@ private fun TakeBackMenu(open: Boolean, close: () -> Unit, moves: TakeBackMoves)
             onClick = { close(); moves.edit() },
             modifier = Modifier.testTag("last-turn-menu-edit"),
         )
+        report?.let { ReportItem(close, it, "last-turn-menu-report") }
     }
+}
+
+/** The long press's menu on the first mate's reply: Report, as the iPhone's. */
+@Composable
+private fun ReplyMenu(open: Boolean, close: () -> Unit, report: () -> Unit, tag: String) {
+    val palette = LocalPalette.current
+    // A menu is a window of its own, so it says again that its tags are its views' names.
+    DropdownMenu(open, onDismissRequest = close, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        ReportItem(close, report, "$tag-reply-report")
+    }
+}
+
+@Composable
+private fun ReportItem(close: () -> Unit, report: () -> Unit, tag: String) {
+    val palette = LocalPalette.current
+    DropdownMenuItem(
+        text = { Text(PhoneMessages.`phoneReportReply`(), style = PhoneFonts.body, color = palette.text) },
+        leadingIcon = { Icon(PhoneIcons.flag, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp)) },
+        onClick = { close(); report() },
+        modifier = Modifier.testTag(tag),
+    )
 }
 
 /**

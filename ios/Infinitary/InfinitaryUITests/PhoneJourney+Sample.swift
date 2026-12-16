@@ -36,6 +36,32 @@ extension PhoneJourney {
         waitUntilEnabled(choose)
         picture("sample-home")
 
+        // INF-14415 (docs/sharing.md, "A report of a model's words"): the sample shows Report too, and its Send, once a
+        // reason is picked, says the sample sends nothing; on an iPad, Command-Return sends.
+        let flag = app.buttons["card-report"]
+        XCTAssertTrue(flag.waitForPresence(timeout: 10), "The sample's first mate card offers Report: \(app.debugDescription)")
+        tapOnPhone(flag)
+        let reportSend = app.buttons["report-send"]
+        XCTAssertTrue(reportSend.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(reportSend.isEnabled, "Send waits for a reason")
+        XCTAssertEqual(app.staticTexts["report-fact-2"].label, "That your first mate wrote it")
+        XCTAssertEqual(app.staticTexts["report-fact-4"].label, "This phone’s kind and the version of Infinitary on Sample computer")
+        let offensive = app.buttons["report-reason-offensive"]
+        tapOnPhone(offensive)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == true"), object: reportSend, timeout: 10), .completed,
+                       "The sample's Send works once a reason is picked: \(app.debugDescription)")
+        if pad { try await pressPhoneKey(XCUIKeyboardKey.return.rawValue, modifiers: .command, in: app) } else { tapOnPhone(reportSend) }
+        let reportLine = app.staticTexts["report-line"]
+        XCTAssertTrue(reportLine.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(reportLine.label, "This is the sample, so nothing was sent.")
+        XCTAssertEqual(app.staticTexts["report-more"].label, "To say more, type /feedback in the message box.")
+        let reportDone = app.buttons["report-done"]
+        XCTAssertTrue(reportDone.exists, "Done takes Send's place: \(app.debugDescription)")
+        picture("sample-report-sent")
+        tapOnPhone(reportDone)
+        XCTAssertTrue(reportDone.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(photo.exists, "Reporting leaves the card where it was")
+
         // A message gets the sample's one fixed reply, and stays on this phone; sending closes the keyboard (MessageComposer).
         let input = app.textFields["message-box"]
         focusForPhoneTyping(input, in: app); input.typeText("When is the plant swap?")

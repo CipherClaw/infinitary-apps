@@ -25,6 +25,7 @@ extension PhoneJourney {
         problems += topBarProblems("1 first shown")
         // The release note's hero pair: the card at rest, its bar, title and body's start, in both appearances.
         try await appearances("top-bar-hero", showing: app.buttons["put-aside-card"])
+        try await verifyCardReport()
 
         // The thread, the crewmate's revision while it shows, then Card back to the face.
         let cue = app.buttons["thread-cue"]
@@ -69,6 +70,35 @@ extension PhoneJourney {
         problems += topBarProblems("5 turned on its side and back")
 
         XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
+    }
+
+    /// INF-14415, the captain's choice "Privately to Infinitary Labs, typed facts only, no words" (docs/sharing.md, "A
+    /// report of a model's words"): the crewmate's card offers Report in its bar, whose sheet asks why and lists what
+    /// would go, the writer as the computer's preview names it. This test home's build has no address to send reports to,
+    /// so with a reason picked Send stays off and the line under it says so; Cancel leaves the card as it was.
+    private func verifyCardReport() async throws {
+        let flag = app.buttons["card-report"]
+        XCTAssertTrue(flag.waitForPresence(timeout: 10), "A crewmate's card offers Report: \(app.debugDescription)")
+        XCTAssertEqual(flag.label, "Report this card")
+        tapOnPhone(flag)
+        let send = app.buttons["report-send"]
+        XCTAssertTrue(send.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(send.isEnabled, "Send waits for a reason")
+        XCTAssertEqual(app.staticTexts["report-fact-1"].label, "That it was a card")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "That a crewmate wrote it"),
+                                             object: app.staticTexts["report-fact-2"], timeout: 10), .completed, app.debugDescription)
+        let reason = app.buttons["report-reason-violent"]
+        tapOnPhone(reason)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: reason, timeout: 10), .completed,
+                       app.debugDescription)
+        let line = app.staticTexts["report-line"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label ENDSWITH %@", "has no address to send reports to."),
+                                             object: line, timeout: 10), .completed, app.debugDescription)
+        XCTAssertFalse(send.isEnabled, "A computer with no address to send to keeps Send off")
+        XCTAssertTrue(app.staticTexts["report-never"].exists, app.debugDescription)
+        try await appearances("report-sheet", showing: reason)
+        tapOnPhone(app.buttons["report-cancel"])
+        XCTAssertTrue(send.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     /// The shown card's layout after one step: what stays in place, where the minus sits and whether every choice can be

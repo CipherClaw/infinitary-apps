@@ -46,8 +46,9 @@ internal val CARD_BAR = 48.dp
 
 /**
  * INF-6136 on Android, the iPhone's `bar`: the one line of a card that stays in place on an upright phone, holding the
- * kind of card, its review and quick marks, its task's key and where the task runs, which shortens first, then the
- * minus, all centred on one line. The title, body, thread, reply and choices scroll beneath it.
+ * kind of card, its review and quick marks, its task's key and where the task runs, which shortens first, then Report
+ * on a card a model wrote and the minus, all centred on one line. The title, body, thread, reply and choices scroll
+ * beneath it.
  */
 @Composable
 internal fun CardBar(session: PhoneSession, card: PhoneCard, enabled: Boolean, onPutAside: () -> Unit) {
@@ -91,6 +92,7 @@ internal fun CardBar(session: PhoneSession, card: PhoneCard, enabled: Boolean, o
             }
         }
         CardSizeButton()
+        CardReportButton(session, card)
         // The card's one leave control: it puts the card aside, waiting on its task's row, or hides a past card. A tap
         // the card's scroll or the row took still lands (`tapThroughScroll`).
         IconButton(
