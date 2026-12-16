@@ -93,11 +93,12 @@ abstract class PhoneScreenFixture {
         foldPrefs: PhoneFoldPrefs? = null,
         /** The computer's end each dial opens: `computer` until a test hands the phone another after cutting it. */
         dial: () -> StandInComputer = { computer },
+        secrets: com.getinfinitary.kit.PhoneSecrets? = null,
     ): PhoneSession {
         val session = PhoneSession(mac, { dial() }, scope, "1.0.0", now = now, decoding = decoding)
         val host = scene?.invoke(session)
         val workspace = @Composable {
-            CompositionLocalProvider(LocalFolds provides folds, LocalFoldPrefs provides foldPrefs) {
+            CompositionLocalProvider(LocalFolds provides folds, LocalFoldPrefs provides foldPrefs, LocalSecrets provides secrets) {
                 PhoneLook(dark = dark, appearance = appearance) {
                     val home = PhoneHome(context, scope, "1.0.0")
                     if (host == null) PhoneWorkspace(home, session, appearance) else PhoneWorkspace(home, session, appearance, host)
