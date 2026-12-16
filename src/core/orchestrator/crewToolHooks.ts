@@ -35,7 +35,7 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
-import { forOlderComputer } from "../secrets/elsewhere";
+import { forOlderComputer, withoutRunFiles } from "../secrets/elsewhere";
 import { followCompletions } from "../session/followCompletions";
 import {
   type LimitedRequest,
@@ -69,12 +69,15 @@ import { deliverableOf } from "./workShape";
 const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
 /** Allow for this task on a computer that runs work (`secret-task-yes-elsewhere.md`). */
 const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
+/** A receipt's count of removed files, and an in-place pre-check (`secret-run-files.md`). */
+const SECRET_RUN_FILES = contractChange("secret-run-files");
 
 /**
  * A task's uses as `machine` reads them: the typed confirmation refusal only
  * where that computer listed `secret-use-confirmation`, `forOlderComputer`'s
  * answer otherwise; and the computer marked `inPlace`, so its runs can be
- * allowed for their task, only where it listed `secret-task-yes-elsewhere`.
+ * allowed for their task, only where it listed `secret-task-yes-elsewhere`;
+ * and where a run's files go only where it listed `secret-run-files`.
  */
 export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
   uses: T,
@@ -83,12 +86,14 @@ export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
 ): T {
   const inPlace = machines?.listsChange?.(machine, SECRET_TASK_YES_ELSEWHERE) === true;
   const confirmation = machines?.listsChange?.(machine, SECRET_USE_CONFIRMATION) === true;
-  if (!inPlace && confirmation) return uses;
+  const runFiles = machines?.listsChange?.(machine, SECRET_RUN_FILES) === true;
+  if (!inPlace && confirmation && runFiles) return uses;
   return {
     ...uses,
     use: async (computer, input) => {
       const answer = await uses.use(inPlace ? { ...computer, inPlace: true } : computer, input);
-      return confirmation ? answer : forOlderComputer(answer);
+      const read = confirmation ? answer : forOlderComputer(answer);
+      return runFiles ? read : withoutRunFiles(read);
     },
   };
 }

@@ -149958,6 +149958,11 @@
                                 "type": "integer",
                                 "minimum": -9007199254740991,
                                 "maximum": 9007199254740991
+                              },
+                              "filesRemoved": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
                               }
                             },
                             "required": [
@@ -149970,6 +149975,11 @@
                             "properties": {
                               "signal": {
                                 "type": "string"
+                              },
+                              "filesRemoved": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
                               }
                             },
                             "required": [
@@ -150052,6 +150062,10 @@
                           "ask",
                           "allow"
                         ]
+                      },
+                      "inPlace": {
+                        "type": "boolean",
+                        "const": true
                       }
                     },
                     "required": [
@@ -150094,6 +150108,11 @@
                       "exitCode": {
                         "type": "integer",
                         "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "filesRemoved": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
                         "maximum": 9007199254740991
                       },
                       "reason": {
