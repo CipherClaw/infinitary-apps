@@ -245,7 +245,8 @@ object PhoneSwipeDecision {
             return when (side) {
                 PhoneSwipeSide.TowardMain -> {
                     val label = card.value["noteDone"]["label"].text ?: return PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.TakesATap)
-                    if (state.carryHolds) PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.Unavailable) else PhoneSwipeOutcome.PressNote(label)
+                    // The note's button takes no tap until the body draws (docs/android.md, "Home"), so neither does a throw.
+                    if (!state.revealed || state.carryHolds) PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.Unavailable) else PhoneSwipeOutcome.PressNote(label)
                 }
                 PhoneSwipeSide.TowardOther -> PhoneSwipeOutcome.PutAside
             }
@@ -448,14 +449,14 @@ enum class PhoneSwipeWait {
     companion object {
         /**
          * In the order `PhoneSwipeDecision.resolve` checks; null for a card that cannot change by waiting, such as a past
-         * card, a panel's card, one held by photos, or a phone in reach that may only read. A live note takes a throw
-         * before its body draws.
+         * card, a panel's card, one held by photos, or a phone in reach that may only read. A note with no button has
+         * nothing to wait for.
          */
         fun of(card: PhoneCard, state: PhoneSwipeCardState, inReach: Boolean): PhoneSwipeWait? {
             if (card.isPast || card.panelEntryId != null) return null
             if (!state.canChange) return if (inReach) null else OutOfReach
             if (state.changing) return Sending
-            if (card.actions.isNotEmpty() && !state.revealed) return Loading
+            if (!state.revealed && (card.actions.isNotEmpty() || card.value["noteDone"]["label"].text != null)) return Loading
             return null
         }
     }

@@ -125,6 +125,15 @@ class PhoneSwipeToDecideTest {
         assertEquals(PhoneSwipeOutcome.PutAside, PhoneSwipeDecision.resolve(note, other, PhoneSwipeCardState()))
     }
 
+    /** INF-14156: a note's button takes no press until its body draws, so a throw toward it waits too and says why. */
+    @Test fun aNoteThrowWaitsForItsBody() {
+        val note = card(noteDone = "Got it")
+        val undrawn = PhoneSwipeCardState(revealed = false)
+        assertEquals(PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.Unavailable), PhoneSwipeDecision.resolve(note, main, undrawn))
+        assertEquals(PhoneSwipeWait.Loading, PhoneSwipeWait.of(note, undrawn, inReach = true))
+        assertEquals(PhoneSwipeOutcome.PutAside, PhoneSwipeDecision.resolve(note, other, undrawn))
+    }
+
     /** The thread's foot leaves out Save secret, so a throw from the back and its menu leave it out too. */
     @Test fun aThrowFromTheThreadLeavesOutSaveSecret() {
         val keep = action("keep-pass", "Save secret",
@@ -253,7 +262,7 @@ class PhoneSwipeToDecideTest {
                     assertFalse("$name: pressed the default with a required question unanswered", kind.default && state.requiredUnanswered)
                 }
                 is PhoneSwipeOutcome.PressNote ->
-                    assertTrue("$name: pressed a note's button it could not", !past && f.noteDone && f.kinds.isEmpty() && state.canChange && !state.changing && !state.carryHolds)
+                    assertTrue("$name: pressed a note's button it could not", !past && f.noteDone && f.kinds.isEmpty() && state.canChange && !state.changing && state.revealed && !state.carryHolds)
                 PhoneSwipeOutcome.PutAside ->
                     assertTrue("$name: put aside a card it could not", !past && f.kinds.isEmpty() && state.canChange && !state.changing)
                 is PhoneSwipeOutcome.OpenMenu -> {

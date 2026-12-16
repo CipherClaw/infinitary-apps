@@ -542,10 +542,20 @@ class CardsMergeJourney : Journey() {
 
     private fun dp(value: Int): Int = (value * instrumentation.targetContext.resources.displayMetrics.density).toInt()
 
-    /** The control on the shown card once it can be pressed: a choice waits while the card is busy or changes are off. */
+    /**
+     * The control on the shown card once it can be pressed, its middle on the card (`onCard`): a choice waits while the
+     * card is busy, changes are off or its body has not drawn, and the drawn body moves the foot down, so the control is
+     * read again once it can be pressed and the card is scrolled toward it until its middle is back on the card.
+     */
     private fun pressable(page: String, tag: String, what: String): UiObject2 {
         reveal(inCard(page, tag), what)
-        return eventually("$what never became pressable") { onCard(inCard(page, tag).enabled(true)) }
+        return eventually("$what never became pressable on the card") {
+            onCard(inCard(page, tag).enabled(true))?.let { return@eventually it }
+            val control = device.findObject(inCard(page, tag).enabled(true)) ?: return@eventually null
+            val scroll = shownColumn()?.visibleBounds ?: return@eventually null
+            scrollCard(if (control.visibleBounds.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
+            null
+        }
     }
 
     private fun putAside(page: String, title: String) {
