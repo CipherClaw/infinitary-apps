@@ -51,7 +51,9 @@ extension PhoneJourney {
         let state = app.staticTexts["push-state"]
         XCTAssertTrue(state.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(state.label.hasPrefix("On."), state.label)
-        reveal(state)
+        // The Notifications page opens on this line, so nothing needs scrolling. `reveal` reads the card under the sheet
+        // and takes a sheet line over that card's body for a stale part of the body.
+        XCTAssertTrue(state.isHittable, app.debugDescription)
         // Both appearances of the Notifications page supply the release note's hero pair.
         try await appearances("push-settings-on", showing: state)
         let close = app.buttons["close-phone-settings"]
