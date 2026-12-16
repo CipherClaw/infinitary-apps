@@ -9,7 +9,7 @@ import {
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
-type Step = { id?: string; name?: string; if?: string; uses?: string; with?: Record<string, unknown> };
+type Step = { id?: string; name?: string; if?: string; uses?: string; run?: string; with?: Record<string, unknown> };
 
 // What sdkmanager printed when the emulator action's download of the system image arrived corrupt (android.yml run
 // 49692494387, job 9 of 20); the emulator never booted and no journey ran. sdkmanager exits 1 on it.
