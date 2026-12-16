@@ -804,6 +804,7 @@ Regular cards now fold panels when they cannot retain their requested width (FI3
 The fold is temporary and restores the saved panel choices when the card leaves.
 A lone card offers Show panels edge tabs only when returning it to regular would unfold the panels, using the same placement rule and measured docked clearance.
 At narrower widths, including the minimum window with expanded panels, the tabs are absent rather than offering a click that leaves the panels folded.
+A panel command that asks a panel, such as Find a task, makes the same moves without the click, collapsing an open thread first, wherever they would unfold the panels (`docs/keyboard.md`, "A panel's commands").
 Dragging from 480px to full and double-click reset are unchanged.
 Full is capped at 1,040px.
 The prompt stays 560px.
