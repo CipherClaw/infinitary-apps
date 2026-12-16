@@ -125,6 +125,31 @@ describe("moving the first mate to a computer that runs work", () => {
     expect(existsSync(join(to.homeData, "work", HOME_ARRIVING_DIR))).toBe(true);
   });
 
+  // Bug: a moved folder's refs/remotes/origin/HEAD landed as a plain commit, so the new home
+  // read no default branch and could not bring the folder up to date at start or after a merge.
+  it("keeps each remote's HEAD naming the default branch in a moved project folder", async () => {
+    const old = oldHome();
+    // As a clone leaves it: origin's HEAD names origin/main. A second remote's HEAD is a plain
+    // commit, as a folder an older version moved before keeps it, and names no branch to carry.
+    sh(old.project, "update-ref", "refs/remotes/origin/main", "HEAD");
+    sh(old.project, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main");
+    sh(old.project, "remote", "add", "github", "https://example.com/acme/website-github.git");
+    sh(old.project, "update-ref", "refs/remotes/github/main", "HEAD");
+    sh(old.project, "update-ref", "refs/remotes/github/HEAD", "HEAD");
+    const to = destination();
+    const { outgoing, progress } = move(old, to);
+    await outgoing.ready("mini");
+    await outgoing.start("mini");
+    expect(await finished(progress)).toMatchObject({ stage: "moved" });
+
+    const landed = join(to.homeData, "fleet", "website");
+    expect(sh(landed, "symbolic-ref", "refs/remotes/origin/HEAD")).toBe("refs/remotes/origin/main");
+    // No plain commit stays in its place, so the next `git fetch github` names the branch again.
+    expect(sh(landed, "for-each-ref", "--format=%(refname)", "refs/remotes/github/")).toBe(
+      "refs/remotes/github/main",
+    );
+  });
+
   it("carries no way back and no takeover: the new home lists the old one once, as the Mac it joins as", async () => {
     const old = oldHome();
     rmSync(join(old.userData, "devices", "devices.json"));

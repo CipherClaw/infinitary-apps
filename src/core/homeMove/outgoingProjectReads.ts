@@ -47,7 +47,14 @@ export async function readRemotes(path: string): Promise<MovedProject["remotes"]
     const url =
       saved ||
       (await git(path, ["remote", "get-url", name], { timeoutMs: 10_000 }).catch(() => "")).trim();
-    if (url) remotes.push({ name, url });
+    // The branch the remote's HEAD names, which a bundle can only carry as a commit.
+    const head = (
+      await git(path, ["symbolic-ref", "--quiet", "--short", `refs/remotes/${name}/HEAD`], {
+        timeoutMs: 10_000,
+      }).catch(() => "")
+    ).trim();
+    const branch = head.startsWith(`${name}/`) ? head.slice(name.length + 1) : "";
+    if (url) remotes.push({ name, url, ...(branch ? { head: branch } : {}) });
   }
   return remotes;
 }
