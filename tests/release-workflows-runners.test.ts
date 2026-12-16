@@ -631,6 +631,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "android-release.yml:internal",
     "android-release.yml:tag",
     "android-release.yml:move",
+    "android-play-pictures.yml:build",
+    "android-play-pictures.yml:capture",
+    "android-play-pictures.yml:listing",
     // The App Store step, its watch and its preflight hold the Apple key and the release settings, as the readiness job does.
     "app-store.yml:prepare",
     "app-store.yml:apple",

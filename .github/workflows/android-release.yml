@@ -210,10 +210,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/android-release.ts tag
 
+  play-pictures:
+    needs: resolve
+    if: needs.resolve.outputs.mode == 'closed' || needs.resolve.outputs.mode == 'production'
+    name: Requested Play move · Play listing pictures
+    uses: ./.github/workflows/android-play-pictures.yml
+    with:
+      ref: ${{ needs.resolve.outputs.source_commit }}
+      trigger: Requested Play move
+
   move:
     # scripts/phone-order.ts reads this job, in a run titled "to production", as the build Play offers people.
     name: Requested Play move · Publish the listing and move the build
-    needs: resolve
+    needs: [resolve, play-pictures]
     if: needs.resolve.outputs.mode == 'closed' || needs.resolve.outputs.mode == 'production'
     environment: android-release
     runs-on: ubuntu-24.04
@@ -240,6 +249,10 @@ jobs:
         with:
           cache-read-only: true
       - *retries
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: play-store-listing
+          path: packaging/play-store/listings
       - name: Check the listing
         run: node scripts/android-release.ts check-listing packaging/play-store --move
       # Gradle Play Publisher reads a listing only from the app's src/main/play folder, which git ignores.
@@ -249,6 +262,9 @@ jobs:
           rm -rf app/src/main/play
           mkdir -p app/src/main/play
           cp -R ../packaging/play-store/listings app/src/main/play/listings
+          # The Android Publisher API has no foldable slot; keep those PNGs in the Console staging artifact.
+          find app/src/main/play/listings -type d -name foldable-screenshots -prune -exec rm -r {} +
+          find app/src/main/play/listings -path '*/graphics/*' -name '*.txt' -delete
           ./gradlew --stacktrace :app:publishListing
       - name: Move the build
         env:
