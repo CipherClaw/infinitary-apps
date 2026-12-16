@@ -309,8 +309,12 @@ const CHIP_FACE: React.CSSProperties = {
 const CHIP_OPENER: React.CSSProperties = {
   ...CHIP_FACE,
   // Room between the words and the focus ring, taken from the chip's own gap.
-  padding: "0 var(--space-1) 0 0",
-  margin: "0 calc(-1 * var(--space-1)) 0 0",
+  paddingBlock: 0,
+  paddingInlineStart: 0,
+  paddingInlineEnd: "var(--space-1)",
+  marginBlock: 0,
+  marginInlineStart: 0,
+  marginInlineEnd: "calc(-1 * var(--space-1))",
   border: 0,
   background: "none",
   color: "inherit",
