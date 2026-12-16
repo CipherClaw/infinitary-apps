@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "開始済みのタスク 1 件を先に %1$@ へ移しています。";
 "devicesMoveTasks" = "開始済みのタスクを先に %1$@ へ移しています。%3$@ 件中 %2$@ 件が移動済みです。";
 "devicesMoveWaitingInCopy" = "%1$@ に接続できないため、コピーは待機しています。%1$@ が戻ると、止まったところから続けます。";
+"devicesMovedAtLogin" = "一等航海士が %2$@ から %1$@ へ移りました。%1$@ へのサインイン時に起動します";
+"devicesMovedNotAtLogin" = "一等航海士が %2$@ から %1$@ へ移りました。%1$@ へのサインイン時には起動しません。変更するには、%1$@ の 設定 → 一般 で「サインイン時に起動」をオンにしてください";
 "devicesNearbyPort" = "ポート";
 "devicesNearbyPortPlaceholder" = "ポート 22";
 "devicesNearbyRemoteLoginOn" = "そのコンピューターで「リモートログイン」をオンにする必要があります。";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "このコンピューターには本人確認の手段がないため、シークレットはここに残ります。移した後に %1$@ でもう一度追加してください。";
 "settingsDevicesMoveSecretsStayNoLock" = "シークレットはこのコンピューターに残ります。%1$@ には保管できるキーチェーンがありません。移した後に %1$@ でもう一度追加してください。";
 "settingsDevicesMoveSecretsStayOlder" = "シークレットはこのコンピューターに残ります。%1$@ の Infinitary は古く、受け取れません。移す前にそちらで更新するか、移した後に %1$@ でもう一度追加してください。";
+"settingsDevicesMoveStartAtLogin" = "%1$@ へのサインイン時に一等航海士を起動する";
 "settingsDevicesMoveStartHere" = "一等航海士をここでもう一度起動";
 "settingsDevicesMoveStartHereConfirm" = "ここで起動";
 "settingsDevicesMoveStartHereSure" = "%1$@ が戻ってくると、そちらでも一等航海士が動くかもしれません。デバイスはこのコンピューターに留まり、%1$@ を拒否します。";

@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "Moviendo primero una tarea iniciada a %1$@.";
 "devicesMoveTasks" = "Moviendo primero las tareas iniciadas a %1$@: %2$@ de %3$@ movidas hasta ahora.";
 "devicesMoveWaitingInCopy" = "%1$@ está fuera de alcance, así que la copia lo espera. Sigue donde se quedó en cuanto %1$@ vuelva.";
+"devicesMovedAtLogin" = "Tu primer oficial se mudó de %2$@ a %1$@ y se inicia al iniciar sesión en %1$@";
+"devicesMovedNotAtLogin" = "Tu primer oficial se mudó de %2$@ a %1$@ y no se inicia al iniciar sesión en %1$@. Para cambiarlo, activa «Abrir al iniciar sesión» en Configuración → General en %1$@";
 "devicesNearbyPort" = "Puerto";
 "devicesNearbyPortPlaceholder" = "Puerto 22";
 "devicesNearbyRemoteLoginOn" = "Allí debe estar activada la Sesión remota.";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "Tus Secretos se quedan en esta computadora porque no tiene forma de confirmar que eres tú. Vuelve a añadirlos en %1$@ después de la mudanza.";
 "settingsDevicesMoveSecretsStayNoLock" = "Tus Secretos se quedan en esta computadora: %1$@ no tiene un llavero donde guardarlos. Vuelve a añadirlos en %1$@ después de la mudanza.";
 "settingsDevicesMoveSecretsStayOlder" = "Tus Secretos se quedan en esta computadora: %1$@ tiene un Infinitary más antiguo que no puede recibirlos. Actualízalo allí antes de la mudanza, o vuelve a añadirlos en %1$@ después.";
+"settingsDevicesMoveStartAtLogin" = "Iniciar el primer oficial al iniciar sesión en %1$@";
 "settingsDevicesMoveStartHere" = "Volver a iniciar mi primer oficial aquí";
 "settingsDevicesMoveStartHereConfirm" = "Iniciarlo aquí";
 "settingsDevicesMoveStartHereSure" = "Si %1$@ vuelve, puede que también ejecute tu primer oficial. Tus dispositivos se quedan con esta computadora y rechazan %1$@.";

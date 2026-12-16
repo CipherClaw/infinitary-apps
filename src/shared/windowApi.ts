@@ -644,11 +644,16 @@ export type FirstmateApi = {
       /** The Ready list: each gap on that computer before the move. */
       ready: (deviceId: string, leave?: MoveLeave, address?: string) => Promise<HomeMoveReady>;
       /** The captain's click: answers at once, and progress pushes say the rest. */
-      /** `leave` is what this computer keeps on once the first mate left (`MoveLeave`); both when absent. */
+      /**
+       * `leave` is what this computer keeps on once the first mate left (`MoveLeave`); both when
+       * absent. `startAtLogin` is whether the first mate starts when that computer signs in,
+       * asked only where its Ready list offers it (`canStartAtLogin`).
+       */
       start: (
         deviceId: string,
         leave?: MoveLeave,
         address?: string,
+        startAtLogin?: boolean,
       ) => Promise<{ ok: boolean; text: string }>;
       /** Where the running move stands, as its last push said; null with no move running. */
       now: () => Promise<HomeMoveProgress | null>;

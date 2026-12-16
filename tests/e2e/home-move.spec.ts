@@ -31,6 +31,7 @@ import { appVersion, MACBOOK, moveNow, projectRepository } from "./homeMoveFixtu
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
+import { activityFrame } from "./rails";
 import { readyAddressRoutes } from "./scenarios/readyAddressRoutes";
 import { pressKey } from "./windowKeys";
 
@@ -105,6 +106,8 @@ test("the captain moves the live first mate to a computer that runs work: the ol
   const startAsked = new Promise<void>((resolve) => {
     starting = resolve;
   });
+  // Start at login on the computer it moves to, off there until the move arrives.
+  let atLogin = false;
   let releaseStart = () => {};
   const startHeld = new Promise<void>((resolve) => {
     releaseStart = resolve;
@@ -134,6 +137,12 @@ test("the captain moves the live first mate to a computer that runs work: the ol
       void mini.then((app) => apps.push(app));
       return true;
     },
+    homeAtLogin: {
+      get: () => atLogin,
+      set: async (on) => {
+        atLogin = on;
+      },
+    },
   });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
@@ -153,6 +162,12 @@ test("the captain moves the live first mate to a computer that runs work: the ol
     await expect(ready.getByRole("button", { name: m.settingsDevicesMoveNow() })).toBeEnabled();
     // Nothing blocks: every line is a note.
     await expect(ready.locator('[data-level="blocks"]')).toHaveCount(0);
+    // INF-13729's finding 2, the captain's answer: one choice, on by default.
+    await expect(
+      ready.getByRole("checkbox", {
+        name: m.settingsDevicesMoveStartAtLogin({ device: "Mac mini" }),
+      }),
+    ).toBeChecked();
     // The Ready list as the captain sees it, kept with the run's evidence.
     await regionShot(ready, test.info().outputPath("home-move-ready.png"));
   });
@@ -202,6 +217,16 @@ test("the captain moves the live first mate to a computer that runs work: the ol
       encoding: "utf8",
     });
     expect(branches.split("\n")).toContain("footer");
+  });
+
+  // INF-13729's finding 2: the arrival turns Start at login on there, and Activity says so.
+  await test.step("the new home starts at login there, and its Activity says so", async () => {
+    if (!mini) throw new Error("The work mode never started the first mate.");
+    const home = await mini;
+    expect(atLogin).toBe(true);
+    await expect(activityFrame(home.page).locator("[data-feed-row]")).toContainText([
+      m.devicesMovedAtLogin({ from: MACBOOK.INFINITARY_DEVICE_NAME, computer: "Mac mini" }),
+    ]);
   });
 
   // #341, part 3: "The computer the first mate left keeps Can run on", and Runs turned on

@@ -33,6 +33,8 @@ export type Running = {
   /** The destination's addresses that answered the reach check before the stop, in its own order. */
   reached?: string[];
   givenAddress?: string;
+  /** Whether the first mate starts when `to` signs in, as the Ready list's choice said; absent, left as it is there. */
+  startAtLogin?: boolean;
   /** The destination went out of reach before the stop: the copy waits for it to be back. */
   away?: Promise<void>;
   /** Where each step stands, which every push carries (`MoveSteps`). */

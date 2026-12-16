@@ -1727,6 +1727,8 @@
 "devicesMoveTask" = "正在先把一个已开始的任务移到 %1$@。";
 "devicesMoveTasks" = "正在先把已开始的任务移到 %1$@：目前已移动 %3$@ 个中的 %2$@ 个。";
 "devicesMoveWaitingInCopy" = "%1$@ 无法连接，复制正在等待它。%1$@ 恢复后，会从中断的地方继续。";
+"devicesMovedAtLogin" = "你的大副已从 %2$@ 搬到 %1$@，会在登录 %1$@ 时启动";
+"devicesMovedNotAtLogin" = "你的大副已从 %2$@ 搬到 %1$@，不会在登录 %1$@ 时启动。如需更改，请在 %1$@ 的 设置 → 通用 中打开“登录时启动”";
 "devicesNearbyPort" = "端口";
 "devicesNearbyPortPlaceholder" = "端口 22";
 "devicesNearbyRemoteLoginOn" = "那台电脑必须打开“远程登录”。";
@@ -4965,6 +4967,7 @@
 "settingsDevicesMoveSecretsStayNoConfirm" = "你的机密会留在这台电脑上，因为它无法确认你的身份。请在搬移后在 %1$@ 上重新添加。";
 "settingsDevicesMoveSecretsStayNoLock" = "你的机密会留在这台电脑上：%1$@ 没有可保存它们的钥匙串。请在搬移后在 %1$@ 上重新添加。";
 "settingsDevicesMoveSecretsStayOlder" = "你的机密会留在这台电脑上：%1$@ 运行的 Infinitary 版本较旧，无法接收它们。请在搬移前在那里更新，或在搬移后在 %1$@ 上重新添加。";
+"settingsDevicesMoveStartAtLogin" = "登录 %1$@ 时启动大副";
 "settingsDevicesMoveStartHere" = "在这里重新启动我的大副";
 "settingsDevicesMoveStartHereConfirm" = "在这里启动";
 "settingsDevicesMoveStartHereSure" = "如果 %1$@ 回来，它也可能运行你的大副。你的设备会留在这台电脑上并拒绝 %1$@。";

@@ -62973,6 +62973,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} is out of reach, so the copy waits for it. It carries on where it stopped once ${computer} is back.`;
   }
+  function devicesMovedAtLogin(input2) {
+    const computer = input2.computer;
+    const from = input2.from;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل نائب القبطان من ${from} إلى ${computer}، ويبدأ عند تسجيل الدخول إلى ${computer}`;
+      case "de":
+        return `Dein erster Offizier ist von ${from} auf ${computer} umgezogen und startet bei der Anmeldung auf ${computer}`;
+      case "es":
+        return `Tu primer oficial se mudó de ${from} a ${computer} y se inicia al iniciar sesión en ${computer}`;
+      case "fr":
+        return `Votre second est passé de ${from} à ${computer} et démarre à la connexion sur ${computer}`;
+      case "ja":
+        return `一等航海士が ${from} から ${computer} へ移りました。${computer} へのサインイン時に起動します`;
+      case "ko":
+        return `일등항해사가 ${from}에서 ${computer}(으)로 옮겨졌으며, ${computer}에 로그인할 때 시작됩니다`;
+      case "pt-BR":
+        return `Seu imediato se mudou de ${from} para ${computer} e inicia quando você faz login em ${computer}`;
+      case "ru":
+        return `Старпом перешёл с компьютера ${from} на компьютер ${computer} и запускается при входе в систему на компьютере ${computer}`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển từ ${from} sang ${computer} và khởi chạy khi đăng nhập vào ${computer}`;
+      case "zh-Hans":
+        return `你的大副已从 ${from} 搬到 ${computer}，会在登录 ${computer} 时启动`;
+      case "zh-Hant":
+        return `你的大副已從 ${from} 搬到 ${computer}，會在登入 ${computer} 時啟動`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð šţáŕţš ŵĥéñ ${computer} šîĝñš îñ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved from ‬${from}‮ to ‬${computer}‮, and starts when ‬${computer}‮ signs in‬`;
+    }
+    return `Your first mate moved from ${from} to ${computer}, and starts when ${computer} signs in`;
+  }
+  function devicesMovedNotAtLogin(input2) {
+    const computer = input2.computer;
+    const from = input2.from;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل نائب القبطان من ${from} إلى ${computer}، ولا يبدأ عند تسجيل الدخول إلى ${computer}. لتغيير ذلك، شغّل «البدء عند تسجيل الدخول» في الإعدادات ← عام على ${computer}`;
+      case "de":
+        return `Dein erster Offizier ist von ${from} auf ${computer} umgezogen und startet nicht bei der Anmeldung auf ${computer}. Um das zu ändern, schalte auf ${computer} unter Einstellungen → Allgemein „Bei Anmeldung starten“ ein`;
+      case "es":
+        return `Tu primer oficial se mudó de ${from} a ${computer} y no se inicia al iniciar sesión en ${computer}. Para cambiarlo, activa «Abrir al iniciar sesión» en Configuración → General en ${computer}`;
+      case "fr":
+        return `Votre second est passé de ${from} à ${computer} et ne démarre pas à la connexion sur ${computer}. Pour changer cela, activez « Ouvrir à la connexion » dans Réglages → Général sur ${computer}`;
+      case "ja":
+        return `一等航海士が ${from} から ${computer} へ移りました。${computer} へのサインイン時には起動しません。変更するには、${computer} の 設定 → 一般 で「サインイン時に起動」をオンにしてください`;
+      case "ko":
+        return `일등항해사가 ${from}에서 ${computer}(으)로 옮겨졌으며, ${computer}에 로그인할 때 시작되지 않습니다. 바꾸려면 ${computer}의 설정 → 일반에서 ‘로그인 시 시작’을 켜세요`;
+      case "pt-BR":
+        return `Seu imediato se mudou de ${from} para ${computer} e não inicia quando você faz login em ${computer}. Para mudar isso, ative “Abrir ao fazer login” em Ajustes → Geral em ${computer}`;
+      case "ru":
+        return `Старпом перешёл с компьютера ${from} на компьютер ${computer} и не запускается при входе в систему на компьютере ${computer}. Чтобы изменить это, включите «Запускать при входе в систему» в разделе Настройки → Основные на компьютере ${computer}`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển từ ${from} sang ${computer} và không khởi chạy khi đăng nhập vào ${computer}. Để thay đổi, hãy bật “Khởi chạy khi đăng nhập” trong Cài đặt → Chung trên ${computer}`;
+      case "zh-Hans":
+        return `你的大副已从 ${from} 搬到 ${computer}，不会在登录 ${computer} 时启动。如需更改，请在 ${computer} 的 设置 → 通用 中打开“登录时启动”`;
+      case "zh-Hant":
+        return `你的大副已從 ${from} 搬到 ${computer}，不會在登入 ${computer} 時啟動。如要變更，請在 ${computer} 的 設定 → 一般 中開啟「登入時啟動」`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ƒŕöɱ ${from} ţö ${computer}, áñð ðöéš ñöţ šţáŕţ ŵĥéñ ${computer} šîĝñš îñ. Ţö çĥáñĝé ţĥáţ, ţûŕñ öñ Šţáŕţ áţ ļöĝîñ îñ Šéţţîñĝš → Ĝéñéŕáļ öñ ${computer} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved from ‬${from}‮ to ‬${computer}‮, and does not start when ‬${computer}‮ signs in. To change that, turn on Start at login in Settings → General on ‬${computer}`;
+    }
+    return `Your first mate moved from ${from} to ${computer}, and does not start when ${computer} signs in. To change that, turn on Start at login in Settings → General on ${computer}`;
+  }
   function devicesNearbyPort() {
     switch (currentLanguage()) {
       case "ar":
@@ -137405,6 +137471,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your Secrets stay on this computer: ‬${device}‮ runs an older Infinitary that cannot take them. Update it there before the move, or add them again on ‬${device}‮ afterwards.‬`;
     }
     return `Your Secrets stay on this computer: ${device} runs an older Infinitary that cannot take them. Update it there before the move, or add them again on ${device} afterwards.`;
+  }
+  function settingsDevicesMoveStartAtLogin(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدء نائب القبطان عند تسجيل الدخول إلى ${device}`;
+      case "de":
+        return `Den ersten Offizier bei der Anmeldung auf ${device} starten`;
+      case "es":
+        return `Iniciar el primer oficial al iniciar sesión en ${device}`;
+      case "fr":
+        return `Démarrer le second à la connexion sur ${device}`;
+      case "ja":
+        return `${device} へのサインイン時に一等航海士を起動する`;
+      case "ko":
+        return `${device}에 로그인할 때 일등항해사 시작`;
+      case "pt-BR":
+        return `Iniciar o imediato ao fazer login em ${device}`;
+      case "ru":
+        return `Запускать старпома при входе в систему на компьютере ${device}`;
+      case "vi":
+        return `Khởi chạy thuyền phó khi đăng nhập vào ${device}`;
+      case "zh-Hans":
+        return `登录 ${device} 时启动大副`;
+      case "zh-Hant":
+        return `登入 ${device} 時啟動大副`;
+      case "en-XA":
+        return `[Šţáŕţ ţĥé ƒîŕšţ ɱáţé ŵĥéñ ${device} šîĝñš îñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start the first mate when ‬${device}‮ signs in‬`;
+    }
+    return `Start the first mate when ${device} signs in`;
   }
   function settingsDevicesMoveStartHere() {
     switch (currentLanguage()) {
@@ -223650,6 +223748,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesMoveTask,
     devicesMoveTasks,
     devicesMoveWaitingInCopy,
+    devicesMovedAtLogin,
+    devicesMovedNotAtLogin,
     devicesNearbyPort,
     devicesNearbyPortPlaceholder,
     devicesNearbyRemoteLoginOn,
@@ -225846,6 +225946,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesMoveSecretsStayNoConfirm,
     settingsDevicesMoveSecretsStayNoLock,
     settingsDevicesMoveSecretsStayOlder,
+    settingsDevicesMoveStartAtLogin,
     settingsDevicesMoveStartHere,
     settingsDevicesMoveStartHereConfirm,
     settingsDevicesMoveStartHereSure,
@@ -230039,6 +230140,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesMoveTask": ["computer"],
     "devicesMoveTasks": ["computer", "done", "total"],
     "devicesMoveWaitingInCopy": ["computer"],
+    "devicesMovedAtLogin": ["computer", "from"],
+    "devicesMovedNotAtLogin": ["computer", "from"],
     "devicesNearbyPort": [],
     "devicesNearbyPortPlaceholder": [],
     "devicesNearbyRemoteLoginOn": [],
@@ -232235,6 +232338,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesMoveSecretsStayNoConfirm": ["device"],
     "settingsDevicesMoveSecretsStayNoLock": ["device"],
     "settingsDevicesMoveSecretsStayOlder": ["device"],
+    "settingsDevicesMoveStartAtLogin": ["device"],
     "settingsDevicesMoveStartHere": [],
     "settingsDevicesMoveStartHereConfirm": [],
     "settingsDevicesMoveStartHereSure": ["device"],

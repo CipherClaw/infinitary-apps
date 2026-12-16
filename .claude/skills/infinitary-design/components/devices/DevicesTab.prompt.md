@@ -363,6 +363,8 @@ Your other connected computers, windows and phones dial the same addresses meanw
 Move now still goes.", with the same mono rows of each address and why under it; and "Not checked: iPhone and Old laptop.
 Each is not connected now, or runs an Infinitary that cannot check whether it reaches Mac mini."
 Move now stays enabled whatever those notes say.
+Under the lines, `--space-3` apart, one native checkbox in `--accent`, ticked, with its label at `--text-sm --fg-1`: "Start the first mate when Mac mini signs in".
+It stands above the actions, also in the panel of a move that failed or was cancelled, and is left out for a computer that cannot set it; Space toggles it, and the pick goes with Move now.
 The actions are a primary "Move now", disabled while any gap blocks, and a ghost "Not now", focused so Enter never moves.
 Where the Secrets go along, their note says so before the click ("Your Secrets go along, sealed with Mac mini's own lock, once you confirm on this computer at Move now."), adding where Mac mini takes the approving devices too "Your approving devices go along, and this computer becomes one.
 Saved choices start empty there.", and Move now asks this computer's own Touch ID, password or polkit prompt once, naming Mac mini, before anything crosses; nothing is asked on Mac mini.

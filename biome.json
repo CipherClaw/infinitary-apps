@@ -577,6 +577,7 @@
         "!src/core/homeMove/handOverObjects.property.test.ts",
         "!src/core/homeMove/handOverRepair.test.ts",
         "!src/core/homeMove/joinHere.test.ts",
+        "!src/core/homeMove/startAtLogin.test.ts",
         "!src/core/standby/standby.test.ts",
         "!src/core/standby/sealedSecrets.integration.test.ts",
         "!src/core/tasks/taskTemp.integration.test.ts",

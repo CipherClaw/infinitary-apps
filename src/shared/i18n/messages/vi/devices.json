@@ -257,6 +257,8 @@
   "devicesMoveTask": "Đang chuyển trước một tác vụ đã khởi chạy sang {computer}.",
   "devicesMoveTasks": "Đang chuyển trước các tác vụ đã khởi chạy sang {computer}: đến giờ đã chuyển {done} trong số {total}.",
   "devicesMoveWaitingInCopy": "{computer} nằm ngoài tầm với, nên bản sao đang chờ nó. Bản sao tiếp tục từ chỗ đã dừng ngay khi {computer} quay lại.",
+  "devicesMovedAtLogin": "Thuyền phó của bạn đã chuyển từ {from} sang {computer} và khởi chạy khi đăng nhập vào {computer}",
+  "devicesMovedNotAtLogin": "Thuyền phó của bạn đã chuyển từ {from} sang {computer} và không khởi chạy khi đăng nhập vào {computer}. Để thay đổi, hãy bật “Khởi chạy khi đăng nhập” trong Cài đặt → Chung trên {computer}",
   "devicesNearbyPort": "Cổng",
   "devicesNearbyPortPlaceholder": "Cổng 22",
   "devicesNearbyRemoteLoginOn": "Đăng nhập từ xa phải được bật ở đó.",
