@@ -1,4 +1,6 @@
-import { relative, resolve } from "node:path";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONTRACTS_PATH } from "../scripts/generate-personal-env.ts";
 import { directUnitReach, TWO_HOP_IMPORTER_CAP, unitFiles } from "../scripts/unit-reach.ts";
@@ -990,5 +992,31 @@ describe("local direct unit reach", () => {
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {
     const reader = "tests/phone-order.test.ts";
     expect(directUnitReach(["src/shared/ipc.ts", reader], [reader], root)).toEqual([]);
+  });
+});
+
+describe("every Vitest file", () => {
+  // A failed browser test leaves its picture in a git-ignored folder named
+  // like its test file; tests/mac-unit-gates.test.ts reads every file listed
+  // here, so listing that folder fails it with EISDIR.
+  it("lists a failed browser test's screenshot folder as no test file", () => {
+    const fixture = mkdtempSync(join(tmpdir(), "unit-files-"));
+    try {
+      const pictures = join(fixture, "tests/browser/__screenshots__/account-arrival.test.tsx");
+      mkdirSync(join(fixture, "src"));
+      mkdirSync(pictures, { recursive: true });
+      writeFileSync(join(fixture, "tests/browser/account-arrival.test.tsx"), "");
+      // Vitest names a failure picture by its test, each character but a letter or digit a dash, and a count.
+      writeFileSync(
+        join(
+          pictures,
+          "a-card-s-Sign-in-for-a-new-account-lands-on-the-Add-account-foot-and-starts-it-there-1.png",
+        ),
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      );
+      expect(unitFiles(fixture)).toEqual(["tests/browser/account-arrival.test.tsx"]);
+    } finally {
+      rmSync(fixture, { recursive: true, force: true });
+    }
   });
 });
