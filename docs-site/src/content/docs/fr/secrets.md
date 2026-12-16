@@ -25,7 +25,7 @@ source:
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
-    "3bf47f825753907a"
+    "12f606c592455d0d"
   "#when-secrets-cannot-open":
     "8afb7d7f8c1f1271"
   "#signed-in-sites":
@@ -232,6 +232,7 @@ Là, Secrets garde toujours les connexions d’**Intégrations**, mais aucune no
 Un avis en haut de la section Secrets le dit, et comment changer cela, par exemple en installant le paquet .deb, .rpm ou Arch.
 Sur un ordinateur Linux avec le paquet .deb, .rpm ou Arch qui n’a pas de bureau sur son propre écran, ou auquel vous accédez par un bureau à distance ou SSH, l’avis indique plutôt de configurer un appareil qui approuve l’utilisation des secrets, comme décrit ci-dessous.
 Sur un tel PC Windows, l’avis indique de définir un mot de passe dans Paramètres Windows, sous Comptes → Options de connexion, où vous pouvez aussi configurer Windows Hello.
+Après chaque démarrage d’Infinitary, il apparaît dès que vous cliquez sur OK dans Sécurité Windows sans saisir de mot de passe.
 **Ajouter un secret** et **Importer d’un autre outil** sont désactivés, tout comme **Approuve l’utilisation des secrets** dans Réglages → **Appareils** sur cet ordinateur, **Retirer** dans **Décisions enregistrées** et **Arrêter les approbations**.
 Une utilisation que vous avez enregistrée avec **Toujours autoriser** s’exécute toujours.
 Si un téléphone, un Mac ou un PC Windows approuve déjà l’utilisation des secrets, la section le nomme, tout comme chaque utilisation en attente : autorisez chaque utilisation depuis celui-ci, une fois ou pour sa tâche, et **Ajouter un secret** et **Importer d’un autre outil** restent activés.

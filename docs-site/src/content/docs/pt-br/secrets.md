@@ -25,7 +25,7 @@ source:
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
-    "3bf47f825753907a"
+    "12f606c592455d0d"
   "#when-secrets-cannot-open":
     "8afb7d7f8c1f1271"
   "#signed-in-sites":
@@ -232,6 +232,7 @@ Nele, Segredos continua guardando os logins de **Integrações**, mas nenhum nov
 Um aviso no topo da seção Segredos diz isso e como mudar, por exemplo instalando o pacote .deb, .rpm ou Arch.
 Em um computador Linux com o pacote .deb, .rpm ou Arch que não tem desktop na própria tela, ou que você acessa por área de trabalho remota ou SSH, o aviso indica configurar um dispositivo que aprova usos de segredos, como descrito abaixo.
 Em um PC com Windows assim, o aviso indica definir uma senha nas Configurações do Windows, em Contas → Opções de entrada, onde você também pode configurar o Windows Hello.
+Depois de cada início do Infinitary, ele aparece quando você clica em OK em Segurança do Windows sem digitar uma senha.
 **Adicionar segredo** e **Trazer de outra ferramenta** ficam desativados, assim como **Aprova usos de segredos** em Ajustes → **Dispositivos** nesse computador, **Remover** em **Decisões salvas** e **Parar aprovações**.
 Um uso que você salvou com **Sempre permitir** continua rodando.
 Se um celular, Mac ou PC com Windows já aprova usos de segredos, a seção diz o nome dele, assim como cada uso em espera: permita cada uso a partir dele, uma vez ou para a tarefa dele, e **Adicionar segredo** e **Trazer de outra ferramenta** continuam ativados.

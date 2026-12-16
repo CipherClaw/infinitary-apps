@@ -199,6 +199,7 @@ There, Secrets still keeps the sign-ins in **Integrations**, but no new use by y
 A notice at the top of the Secrets section says so, and how to change it, such as installing the .deb, .rpm or Arch package.
 On a Linux computer with the .deb, .rpm or Arch package that has no desktop at its own screen, or that you reach through a remote desktop or SSH, the notice names setting up an approving device instead, as described below.
 On such a Windows PC, the notice names setting a password in Windows Settings, under Accounts → Sign-in options, where you can set up Windows Hello too.
+After each start of Infinitary, it appears once you press OK in Windows Security without typing a password.
 **Add secret** and **Move from another tool** are off, and so are **Approves secret uses** in Settings → **Devices** on that computer, **Remove** in **Saved decisions** and **Stop approvals**.
 A use you saved with **Always allow** still runs.
 If a phone, Mac or Windows PC already approves secret uses, the section names it, and so does each waiting use: allow each use from there, once or for its task, and **Add secret** and **Move from another tool** stay on.

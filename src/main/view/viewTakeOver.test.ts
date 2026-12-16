@@ -150,9 +150,7 @@ describe("the window's Take over on a Windows PC", () => {
           asked.push(`password: ${reason}`);
           return answers.password;
         },
-        // A domain's account, whose password the app never tries itself.
-        localAccount: async () => undefined,
-        signInWithoutPassword: async () => Promise.reject(new Error("tried a domain's password")),
+        passwordSet: async () => undefined,
       },
     );
     return { asked, authentication };
