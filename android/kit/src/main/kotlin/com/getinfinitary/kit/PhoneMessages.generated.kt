@@ -1973,6 +1973,7 @@ object PhoneMessages {
     fun `feedBatchQueuedHost`(`label`: String, `project`: String): String = PhoneWords.format("feedBatchQueuedHost", listOf(`label`, `project`))
     fun `feedBatchRetried`(`label`: String, `project`: String): String = PhoneWords.format("feedBatchRetried", listOf(`label`, `project`))
     fun `feedBatchSentBack`(`project`: String, `reason`: String, `title`: String): String = PhoneWords.format("feedBatchSentBack", listOf(`project`, `reason`, `title`))
+    fun `feedBatchStoryTooLong`(`label`: String, `project`: String, `titles`: String): String = PhoneWords.format("feedBatchStoryTooLong", listOf(`label`, `project`, `titles`))
     fun `feedBatchTrial`(`label`: String, `project`: String): String = PhoneWords.format("feedBatchTrial", listOf(`label`, `project`))
     fun `feedBatchTrialFailed`(`checks`: String, `label`: String, `project`: String): String = PhoneWords.format("feedBatchTrialFailed", listOf(`checks`, `label`, `project`))
     fun `feedBatchTrialFailedUnnamed`(`label`: String, `project`: String): String = PhoneWords.format("feedBatchTrialFailedUnnamed", listOf(`label`, `project`))

@@ -2129,6 +2129,7 @@
     <string name="feedBatchQueuedHost">%2$s：プロジェクトのホストが %1$s をメインブランチのマージキューに入れました。キューのチェックに合格すると、そこでマージされます。</string>
     <string name="feedBatchRetried">%2$s：%1$s をまとめ直し、チェックを再び実行しています。</string>
     <string name="feedBatchSentBack">%1$s：「%3$s」が一括プルリクエストから差し戻されました：%2$s</string>
+    <string name="feedBatchStoryTooLong">%2$s：%1$s は %3$s のストーリーなしで開いています。ストーリーがプロジェクトの保管先で説明やコメント1件に収まる長さを超えているため、この一括プルリクエストには含められません。</string>
     <string name="feedBatchTrial">%2$s：%1$s は、宣言された修正が承認される前に、その修正を含めてチェックを実行しています。修正がこのバージョンで承認され、これらのチェックが通れば、バッチはそのままマージされます。</string>
     <string name="feedBatchTrialFailed">%3$s：宣言された修正を含めて次のチェックが失敗したため、%2$s は保留のままです：%1$s。修正の乗組員が新しいバージョンで直します。</string>
     <string name="feedBatchTrialFailedUnnamed">%2$s：宣言された修正を含めてチェックが失敗したため、%1$s は保留のままです。修正の乗組員が新しいバージョンで直します。</string>

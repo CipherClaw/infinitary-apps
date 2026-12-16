@@ -1889,6 +1889,7 @@
 "feedBatchQueuedHost" = "%2$@: máy chủ dự án đã đưa %1$@ vào hàng chờ gộp của nhánh chính. Lô sẽ được gộp ở đó khi các kiểm tra của hàng chờ đạt.";
 "feedBatchRetried" = "%2$@: %1$@ đã được gom lại và các kiểm tra đang chạy lại.";
 "feedBatchSentBack" = "%1$@: “%3$@” đã bị gửi trả lại từ lô của nó: %2$@";
+"feedBatchStoryTooLong" = "%2$@: %1$@ đang mở mà chưa có bản mô tả của %3$@: bản mô tả này dài hơn mức một phần mô tả hoặc một nhận xét tại nơi lưu trữ dự án có thể chứa, nên lô không thể mang theo nó.";
 "feedBatchTrial" = "%2$@: %1$@ đang chạy các kiểm tra cùng bản sửa đã khai báo trước khi bản sửa được duyệt. Khi bản sửa được duyệt ở phiên bản này và các kiểm tra này đạt, lô sẽ được gộp nguyên trạng.";
 "feedBatchTrialFailed" = "%3$@: %2$@ vẫn đang tạm giữ vì %1$@ thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.";
 "feedBatchTrialFailedUnnamed" = "%2$@: %1$@ vẫn đang tạm giữ vì các kiểm tra thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.";

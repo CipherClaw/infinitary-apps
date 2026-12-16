@@ -2129,6 +2129,7 @@
     <string name="feedBatchQueuedHost">%2$s：项目的托管平台已把 %1$s 放入主分支的合并队列。队列的检查通过后，它会在那里合并。</string>
     <string name="feedBatchRetried">%2$s：%1$s 已重新合成，检查会再次运行。</string>
     <string name="feedBatchSentBack">%1$s：“%3$s”已从这批改动中退回：%2$s</string>
+    <string name="feedBatchStoryTooLong">%2$s：%1$s 已打开，但缺少 %3$s 的改动说明：它超出了项目托管处一条描述或评论能容纳的长度，因此这批改动无法带上它。</string>
     <string name="feedBatchTrial">%2$s：%1$s 在声明的修正获批前，就带着这个修正运行检查。修正在这个版本获批且这些检查通过后，这批改动会原样合并。</string>
     <string name="feedBatchTrialFailed">%3$s：带着声明的修正，以下检查失败，所以 %2$s 仍暂缓：%1$s。修正的船员会用新版本修好它。</string>
     <string name="feedBatchTrialFailedUnnamed">%2$s：带着声明的修正，检查失败，所以 %1$s 仍暂缓。修正的船员会用新版本修好它。</string>
