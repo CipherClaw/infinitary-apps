@@ -232,6 +232,14 @@ export type ConnectionOptions = {
    */
   heartbeatMs?: number;
   /**
+   * Runs the heartbeat's `beat` every `ms` until the answer is called: an
+   * unref'd interval on the wall clock by default. A test whose devices run in
+   * the home's own process times it on the time that process ran
+   * (`tests/helpers/runningBeat.ts`), since a stall of the process holds its
+   * devices too and is no silence of theirs.
+   */
+  beatEvery?: (beat: () => void, ms: number) => () => void;
+  /**
    * How long the home waits, once a removed device answered for its
    * `unpaired` frame (`removal-notice`), for the device to close the
    * connection itself before the home closes it. Defaults to one second.

@@ -106,5 +106,5 @@ export type Run = {
   readonly listen: (listed: { key: string; addresses: string[] }) => Promise<void>;
   readonly clients: Set<Client>;
   readonly detach: () => void;
-  readonly heartbeat: NodeJS.Timeout;
+  readonly stopHeartbeat: () => void;
 };

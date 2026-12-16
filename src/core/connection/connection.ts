@@ -331,6 +331,13 @@ const WHOLE_LIST_READS: Partial<Record<string, (typeof RELOAD_READS)[number]>> =
 const asksLightBoard = (args: unknown): boolean =>
   Array.isArray(args) && (args[0] as { closed?: unknown } | null)?.closed === false;
 
+/** The heartbeat's own timer: an interval that never keeps the process running. */
+function beatOnWallClock(beat: () => void, ms: number): () => void {
+  const timer = setInterval(beat, ms);
+  timer.unref();
+  return () => clearInterval(timer);
+}
+
 /**
  * The home's side of the connection (docs/connection.md): the core's
  * requests and pushes served to paired devices over WebSocket. Like the
@@ -360,6 +367,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   const remoteServers = new Set<NetServer>();
   let remoteEpoch = 0;
   const heartbeatMs = options.heartbeatMs ?? 30_000;
+  const beatEvery = options.beatEvery ?? beatOnWallClock;
   const removalGraceMs = options.removalGraceMs ?? 1_000;
   const maxBufferedBytes = options.maxBufferedBytes ?? 32 * 1024 * 1024;
   // Half the limit goes ahead of an answer at most, leaving the other half
@@ -1426,7 +1434,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       }
     }
 
-    const heartbeat = setInterval(() => {
+    const stopHeartbeat = beatEvery(() => {
       for (const client of clients) {
         const heard = beat(client.heart, client.wire.bytesRead, client.welcomed);
         if (heard === "silent") {
@@ -1436,7 +1444,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         else client.out.mark();
       }
     }, heartbeatMs);
-    heartbeat.unref();
 
     const started: Run = {
       servers: [],
@@ -1445,7 +1452,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       local: localPart,
       clients,
       detach,
-      heartbeat,
+      stopHeartbeat,
       listen: async (want) => {
         const was = started.servers;
         started.servers = [];
@@ -1489,7 +1496,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     await started.listen(listed);
     // Without the local door, a run that could not listen for devices is none.
     if (!localPart && started.servers.length === 0) {
-      clearInterval(heartbeat);
+      stopHeartbeat();
       detach();
       sockets.close();
       return null;
@@ -1534,7 +1541,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     run = null;
     if (!ending) return;
     ending.detach();
-    clearInterval(ending.heartbeat);
+    ending.stopHeartbeat();
     // Stop accepting at once. HTTP requests do not hold quit open; upgraded
     // device sockets get their own bounded close handshake below.
     for (const server of ending.servers) server.close();
