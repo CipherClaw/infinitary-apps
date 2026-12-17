@@ -123,9 +123,9 @@ const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
 
-const { MUTE_TAIL_MS } = await runner.import<
-  typeof import("../src/renderer/src/call/callAudio.ts")
->("/src/renderer/src/call/callAudio.ts");
+const { MUTE_TAIL_MS } = await runner.import<{ MUTE_TAIL_MS: number }>(
+  "/src/renderer/src/call/callAudio.ts",
+);
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
