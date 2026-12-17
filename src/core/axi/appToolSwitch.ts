@@ -1,7 +1,7 @@
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
 import { estimateTokens } from "../routing/capability";
-import { type JsonSchema, verbCallTemplate } from "./appToolCommands";
+import { firstSentence, type JsonSchema, verbCallTemplate } from "./appToolCommands";
 import {
   APP_TOOL_COMMANDS,
   type AppToolVerbDef,
@@ -137,11 +137,30 @@ export function appCommandLines(held: readonly HeldAppTool[]): string[] {
     );
     const templates = verbs.map(({ entry, tool }) => {
       const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows, entry.showsWhenNeeded)}\``;
-      return entry.describedWhole ? `${template}\n    ${tool.description}` : template;
+      const under = [
+        ...(entry.describedWhole ? [tool.description] : []),
+        ...(entry.rulesUnder ?? []).flatMap((rule) => ruleSentence(tool, rule) ?? []),
+      ];
+      return [template, ...under.map((line) => `    ${line}`)].join("\n");
     });
     // i18n-exempt: served to the crew in English
     return [[`- \`${def.command}\`: ${description}`, ...templates].join("\n")];
   });
+}
+
+/**
+ * The sentence of a held tool's own text that opens with `rule.opens`, in its description or in
+ * the named field's: the rule's one home stays the tool, so both modes read the same words.
+ */
+function ruleSentence(
+  tool: HeldAppTool,
+  rule: NonNullable<AppToolVerbDef["rulesUnder"]>[number],
+): string | undefined {
+  const parameters = tool.parameters as { properties?: Record<string, { description?: unknown }> };
+  const text = rule.field ? parameters.properties?.[rule.field]?.description : tool.description;
+  if (typeof text !== "string") return undefined;
+  const at = text.indexOf(rule.opens);
+  return at < 0 ? undefined : firstSentence(text.slice(at));
 }
 
 /** The prompt's block for a session served commands, led by what they are. */

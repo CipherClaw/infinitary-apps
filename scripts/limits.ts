@@ -366,6 +366,15 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     TEMPLATE_PLACEHOLDER_MAX: record(
       "a longer description shows the field's name in the call template; <command> <verb> --help --full reads the description whole",
     ),
+    // The approved plan's "small object field" (INF-9709, part command-templates); check_back, the
+    // object the alpha day's refusals named, has two fields.
+    FLAT_OBJECT_MAX_FIELDS: record(
+      "a bigger object takes its JSON, inline, from @file or --<flag>-file, as every object does",
+    ),
+    // The approved plan's templates (INF-9709, part command-templates): a shape past it is help's.
+    TEMPLATE_SHAPE_MAX: record(
+      "a longer shape shows as <json|@file> in the call template; <command> <verb> --help gives it whole",
+    ),
   },
   "src/core/axi/cli.ts": {
     // axi.md's truncation principle, in the plan the captain approved and docs/axi-commands.md records.

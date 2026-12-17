@@ -99,15 +99,17 @@ describe("appCommandLines", () => {
     ).toEqual([
       [
         "- `infinitary-task-axi`: Report finished work, note timeline progress, start programs, and query the task record.",
-        '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--needs-firstmate "<needs_firstmate>"]`',
+        '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified; plain prose>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
         "  - `infinitary-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `infinitary-task-axi program`",
-        '  - `infinitary-task-axi tasks --key "<One task by key or id>"`',
+        '  - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--limit <limit>]`',
       ].join("\n"),
       [
         "- `infinitary-card-axi`: Show cards to the captain.",
-        '  - `infinitary-card-axi emit --title "<Short sentence-case title>"`',
+        '  - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions-json <json|@file>] [--asking]`',
+        "    A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.",
+        '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
       ].join("\n"),
     ]);
   });
@@ -123,8 +125,8 @@ describe("appCommandLines", () => {
       [
         "- `infinitary-forge-axi`: Read where your project lives, write where your project lives, and inspect CI workflow runs and logs.",
         '  - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`',
-        '  - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>"`',
-        "  - `infinitary-forge-axi workflow --run-id <runId>`",
+        '  - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request\'s JSON text>"] [--allowance "<allowance>"]`',
+        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--limit <limit>]`",
       ].join("\n"),
     ]);
   });
@@ -149,6 +151,53 @@ describe("appCommandLines", () => {
     expect(verbCallTemplate("cmd", "go", parameters, [], ["listed"])).toContain(
       '[--listed "<One name>" --listed "<One name>"]',
     );
+  });
+
+  // INF-9709's approved plan, part `command-templates`: on the alpha day 177 of 206 Claude build
+  // sessions read help, most often for report, tasks, the change verbs and forge's workflow and
+  // write; the flags their next call added now sit in brackets after the ones every call sends.
+  it("writes a shown small object as a flag per field, a shown switch bare and a long shape as JSON", () => {
+    const parameters = {
+      type: "object",
+      properties: {
+        wait: {
+          type: "object",
+          properties: { minutes: { type: "number" }, why: { type: "string", description: "Why" } },
+          required: ["minutes", "why"],
+        },
+        quiet: { type: "boolean" },
+        story: {
+          type: "object",
+          properties: Object.fromEntries(
+            Array.from({ length: 12 }, (_, i) => [`part_${i}`, { type: "string" }]),
+          ),
+        },
+        name: { type: "string", description: "Name" },
+      },
+      required: ["name"],
+    };
+    expect(verbCallTemplate("cmd", "go", parameters, [], ["wait", "quiet", "story"])).toBe(
+      'cmd go --name "<Name>" [--wait-minutes <minutes> --wait-why "<Why>"] [--quiet] [--story <json|@file>]',
+    );
+  });
+
+  it("puts emit's action rules under its template, and the hand-off's only where the card can hand off", () => {
+    const emit = CREWMATE_TOOLS.find((tool) => tool.name === "emit_card");
+    if (!emit) throw new Error("emit_card missing");
+    const rules = (lines: string[]) =>
+      (lines[0] ?? "").split("\n").filter((line) => line.startsWith("    "));
+    const decision =
+      "    A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.";
+    expect(rules(appCommandLines([emit]))).toEqual([
+      decision,
+      '    A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.',
+    ]);
+    // A crewmate whose task has no browser is bound emit_card without browser_handoff.
+    const { browser_handoff: _handoff, ...properties } = (
+      emit.parameters as unknown as { properties: Record<string, unknown> }
+    ).properties;
+    const plain = { ...emit, parameters: { ...emit.parameters, properties } };
+    expect(rules(appCommandLines([plain]))).toEqual([decision]);
   });
 
   // INF-13683's baseline: 58 of Claude's 81 failed commands lines were `tasks --key <key> --full`,

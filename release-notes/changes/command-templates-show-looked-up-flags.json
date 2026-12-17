@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "command-templates-show-looked-up-flags",
+      "reason": "Changes only what a crewmate served commands is told about its task commands and the flag forms those commands take; no person sees a result of it."
+    }
+  ]
+}

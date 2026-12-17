@@ -77,7 +77,26 @@ type FieldDescriptor = {
   readonly schema: JsonSchema;
   readonly description?: string;
   readonly values?: readonly string[];
+  /** A small object's fields, each also taken as a flag of its own (`flatFields`). */
+  readonly flat?: readonly FlatField[];
 };
+
+/** One field of a small object given as a flag of its own, such as `--check-back-minutes`. */
+type FlatField = {
+  readonly name: string;
+  readonly flag: string;
+  readonly kind: "string" | "integer" | "number" | "boolean";
+  readonly required: boolean;
+  readonly description?: string;
+  readonly values?: readonly string[];
+};
+
+/**
+ * The most fields an object may have and still take one flag per field. A session wrote
+ * report's check_back as `--check-back-minutes` or sent JSON that did not parse (INF-9709's
+ * alpha day); a bigger object, such as a story, is written as JSON.
+ */
+export const FLAT_OBJECT_MAX_FIELDS = 3;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -330,6 +349,41 @@ export function collectFieldDescriptions(
   return out;
 }
 
+/**
+ * A small object field's fields as flags of their own, `--<field>-<key>`: an object of at most
+ * `FLAT_OBJECT_MAX_FIELDS` named fields, each a plain value, whose flags are all free. Any other
+ * field, or one whose flags would take another's name, takes JSON alone.
+ */
+function flatFields(
+  kebab: string,
+  schema: JsonSchema,
+  takenFlags: ReadonlySet<string>,
+): FlatField[] | undefined {
+  if (schema.type !== "object" || !isRecord(schema.properties)) return undefined;
+  if (isRecord(schema.additionalProperties) || isRecord(schema.patternProperties)) return undefined;
+  const entries = Object.entries(schema.properties);
+  if (entries.length === 0 || entries.length > FLAT_OBJECT_MAX_FIELDS) return undefined;
+  const required = requiredNames(schema);
+  const flat: FlatField[] = [];
+  for (const [name, child] of entries) {
+    if (!isRecord(child)) return undefined;
+    const kind = scalarItemKind(child);
+    if (!kind) return undefined;
+    const flag = `--${kebab}-${fieldToKebab(name)}`;
+    if (takenFlags.has(flag)) return undefined;
+    const values = allowedValues(child);
+    flat.push({
+      name,
+      flag,
+      kind,
+      required: required.has(name),
+      ...(typeof child.description === "string" ? { description: child.description } : {}),
+      ...(values ? { values } : {}),
+    });
+  }
+  return flat;
+}
+
 function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescriptor[] {
   const properties = isRecord(parameters.properties) ? parameters.properties : {};
   const requiredSet = new Set(
@@ -354,6 +408,11 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
     let noFlag: string | undefined;
     let fileFlag: string | undefined;
     let jsonFlag: string | undefined;
+    let flat: FlatField[] | undefined;
+    if (kind === "json") {
+      flat = flatFields(kebab, schema, takenFlags);
+      for (const entry of flat ?? []) takenFlags.add(entry.flag);
+    }
     if (kind === "boolean") {
       const candidate = `--no-${kebab}`;
       if (!takenFlags.has(candidate)) {
@@ -391,6 +450,7 @@ function buildFieldDescriptors(parameters: JsonSchema, files = true): FieldDescr
       schema,
       ...(description ? { description } : {}),
       ...(values ? { values } : {}),
+      ...(flat ? { flat } : {}),
     });
   }
   return fields;
@@ -434,7 +494,9 @@ function flagLine(field: FieldDescriptor): string {
         `JSON ${shapeName(field.schema)}`
       : typeWords(field.schema);
   // i18n-exempt: served to the crew in English
-  return `${field.flag} ${type}${field.required ? " (required)" : ""}`;
+  const flat = field.flat ? ` (or ${field.flat.map((entry) => entry.flag).join(", ")})` : "";
+  // i18n-exempt: served to the crew in English
+  return `${field.flag} ${type}${flat}${field.required ? " (required)" : ""}`;
 }
 
 /**
@@ -698,15 +760,29 @@ export function parseAppToolParams(
     }
 
     // Object or array-of-objects: accepts inline JSON, @file and --<flag>-file
-    // where the seat has files, and --<flag>-json where it takes one.
-    if (Number(hasMain) + Number(hasJson) + Number(hasFile) > 1) {
+    // where the seat has files, and --<flag>-json where it takes one; a small object also takes
+    // one flag per field, all of which together are one form.
+    const flatGiven = (field.flat ?? []).filter((entry) => Object.hasOwn(args.flags, entry.flag));
+    const hasFlat = flatGiven.length > 0;
+    if (Number(hasMain) + Number(hasJson) + Number(hasFile) + Number(hasFlat) > 1) {
+      const flatFlags = field.flat?.map((entry) => entry.flag).join(" with ");
       // i18n-exempt: served to the crew in English
       invalid(
-        `Pass only one of ${[field.flag, field.jsonFlag, field.fileFlag].filter(Boolean).join(", ")}`,
+        `Pass only one of ${[field.flag, field.jsonFlag, field.fileFlag, flatFlags].filter(Boolean).join(", ")}`,
         help,
       );
     }
-    if (hasJson && field.jsonFlag) {
+    if (hasFlat) {
+      const value: Record<string, unknown> = {};
+      for (const entry of flatGiven) {
+        const raw = args.flags[entry.flag];
+        value[entry.name] =
+          entry.kind === "boolean"
+            ? raw !== false && raw !== "false"
+            : parseScalar(String(raw), entry.kind, { ...field, flag: entry.flag }, help);
+      }
+      params[field.name] = value;
+    } else if (hasJson && field.jsonFlag) {
       const raw = String(args.flags[field.jsonFlag]);
       let parsed: unknown;
       try {
@@ -876,13 +952,14 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[], files: b
 /**
  * A verb's call template for the prompt: the command, the verb and each
  * required flag with a placeholder, then each optional field the verb's entry
- * `shows`, the form a first call is written in without a help read, and in
- * brackets each it `showsWhenNeeded`. A text placeholder sits in double quotes,
+ * `shows`, the form a first call is written in without a help read, and after
+ * them, in brackets, each it `showsWhenNeeded`. A text placeholder sits in double quotes,
  * as the shell needs for words with spaces (`templatePlaceholder`);
  * a field with allowed values names them. A shown JSON field gives its JSON
- * flag and its shape as help writes it, and a shown list its flag twice, since
- * a session that copies the template has no help read to learn either form
- * from.
+ * flag and its shape as help writes it, up to `TEMPLATE_SHAPE_MAX`; a shown
+ * small object its flag per field; a shown switch its bare flag; and a shown
+ * list its flag twice, since a session that copies the template has no help
+ * read to learn any of these forms from.
  */
 export function verbCallTemplate(
   commandName: string,
@@ -892,6 +969,7 @@ export function verbCallTemplate(
   showsWhenNeeded: readonly string[] = [],
 ): string {
   const parts = [commandName, verb];
+  const bracketed: string[] = [];
   // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
   // version of each tool, which may predate the field.
   for (const field of buildFieldDescriptors(parameters)) {
@@ -899,8 +977,16 @@ export function verbCallTemplate(
     const shown = !field.required && (needed || shows.includes(field.name));
     if (!field.required && !shown) continue;
     const flags: string[] = [];
-    if (shown && field.kind === "json") {
-      flags.push(`${field.jsonFlag ?? field.flag} <${shapeText(field.schema)}>`);
+    if (shown && field.flat) {
+      // A small object shows its flag per field, which needs no JSON quoting in the shell.
+      for (const entry of field.flat) flags.push(`${entry.flag} ${templatePlaceholder(entry)}`);
+    } else if (shown && field.kind === "json") {
+      const shape = shapeText(field.schema);
+      // A shape past the cap, such as a story's or a card action's, is help's to give whole.
+      const written = shape.length <= TEMPLATE_SHAPE_MAX ? shape : "json|@file";
+      flags.push(`${field.jsonFlag ?? field.flag} <${written}>`);
+    } else if (shown && field.kind === "boolean") {
+      flags.push(field.flag);
     } else {
       const placeholder = templatePlaceholder(field);
       flags.push(`${field.flag} ${placeholder}`);
@@ -910,9 +996,11 @@ export function verbCallTemplate(
     }
     // Brackets mark a flag passed only when it applies: shown bare, a session sent report's
     // needs_firstmate as a switch with no value and sent the whole report again (INF-13677).
-    parts.push(needed ? `[${flags.join(" ")}]` : flags.join(" "));
+    if (needed) bracketed.push(`[${flags.join(" ")}]`);
+    else parts.push(flags.join(" "));
   }
-  return parts.join(" ");
+  // Flags passed only when they apply follow the ones every call sends.
+  return [...parts, ...bracketed].join(" ");
 }
 
 /**
@@ -922,13 +1010,21 @@ export function verbCallTemplate(
 export const TEMPLATE_PLACEHOLDER_MAX = 64;
 
 /**
+ * The longest JSON shape a template shows; a longer one is `<json|@file>`, so one rarely passed
+ * field, such as merge-card's story, does not lengthen every turn's prompt by its whole schema.
+ */
+export const TEMPLATE_SHAPE_MAX = 200;
+
+/**
  * A flag's placeholder in a call template. A text or number placeholder is the field's own
  * description, word for word, when it fits in `TEMPLATE_PLACEHOLDER_MAX` characters and has no
  * character the double-quoted shell word or the angle brackets around it would change; otherwise
  * the field's name. A tools session reads that description in the schema, and a commands session
  * shown only `<text>` wrote progress's first note at three times the tools length (INF-13677).
  */
-function templatePlaceholder(field: FieldDescriptor): string {
+function templatePlaceholder(
+  field: Pick<FieldDescriptor, "kind" | "name" | "description" | "values">,
+): string {
   if (field.kind === "boolean") return "<true|false>";
   const values = field.kind !== "json" ? field.values?.join("|") : undefined;
   if (values) return `<${values}>`;
@@ -974,7 +1070,7 @@ const FLAG_FORMS_WITHOUT_FILES: Partial<Record<FlagForm, string>> = {
  * field's name in lower case (`mark is the newest...`). An ellipsis ends
  * none, nor does a mark before an opening bracket, as in `repo? (project`.
  */
-function firstSentence(text: string): string {
+export function firstSentence(text: string): string {
   const end = /(?<=[^.][.!?])\s+(?=[^\s(])|\n/.exec(text);
   return (end ? text.slice(0, end.index) : text).trim();
 }
@@ -1010,6 +1106,11 @@ function verbForms(
   for (const [form, words] of Object.entries(APP_TOOL_FLAG_FORMS))
     if (used.has(form as FlagForm))
       forms[form] = (files ? undefined : FLAG_FORMS_WITHOUT_FILES[form as FlagForm]) ?? words;
+  const small = fields.find((field) => field.flat?.[0]);
+  const example = small?.flat?.[0];
+  if (small && example)
+    // i18n-exempt: served to the crew in English
+    forms.flat = `a small object's fields also take a flag each, ${small.flag}-<field>, such as ${example.flag}, in place of its JSON`;
   return forms;
 }
 
@@ -1208,6 +1309,12 @@ function buildVerbCommand(
         field.kind === "json" && field.schema.type !== "array"
           ? `Supply ${field.name} as JSON.`
           : `Supply ${field.name} as a JSON array.`;
+    }
+    for (const entry of field.flat ?? []) {
+      flags[entry.flag] = entry.kind === "boolean" ? "boolean" : "value";
+      // i18n-exempt: served to the crew in English
+      flagHelp[entry.flag] =
+        `${field.name}.${entry.name}${entry.description ? `: ${entry.description}` : ""}`;
     }
   }
 
