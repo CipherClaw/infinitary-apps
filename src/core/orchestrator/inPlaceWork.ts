@@ -22,6 +22,7 @@ import { nearestFolderAbove } from "../workspace/workspaceService";
 import type { CardService } from "./cardService";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { fetchFailureWords } from "./inPlaceBriefs";
 import {
   FOLDER_REPAIR_TITLE,
   PULL_REPAIR_TITLE,
@@ -89,12 +90,13 @@ export class InPlaceWork {
       ...(refusal.branch ? { branch: refusal.branch } : {}),
       ...(refusal.reach ? { reach: refusal.reach } : {}),
       ...(refusal.remote ? { remote: refusal.remote } : {}),
+      ...(refusal.fetch ? { fetch: refusal.fetch } : {}),
       ...(merged.key ? { after: merged.key } : {}),
     };
     return this.fileRepairFor(
       repo,
       facts,
-      `Another merge, ${merged.key || merged.id}, could not bring the folder up to date either: ${folderRefreshWords(facts.cause)}. The folder must now reach ${facts.reach ?? `origin's ${facts.branch ?? "the branch work goes into"}`}.`,
+      `Another merge, ${merged.key || merged.id}, could not bring the folder up to date either: ${folderRefreshWords(facts.cause)}${facts.fetch ? ` (${fetchFailureWords(facts.fetch)})` : ""}. The folder must now reach ${facts.reach ?? `origin's ${facts.branch ?? "the branch work goes into"}`}.`,
     );
   }
 

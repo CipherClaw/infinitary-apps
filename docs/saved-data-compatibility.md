@@ -1178,3 +1178,10 @@ A merge question's answer row in `decisions.facts_json` may carry an optional `c
 Both are optional keys in JSON the column already holds, so no migration adds them, and an answer saved before them asks again with nothing to compare: an approval the app took under a direction on such an answer ends when its facts change, in words saying its directions could not be read again (`MergeDirections.recheck`).
 An older build's receipt schema strips both on read and reads the row as before; the hash over all the facts that decides whether an answer is current is unchanged, so neither build asks again for an answer the other recorded at the same facts.
 The format revision stays at 1.
+
+## How a folder's fetch failed
+
+A folder repair's `in_place` facts and the merged task's `data.folderRefresh` note may carry an optional `fetch`: how the folder's fetch failed after a merge, its kind and git's own line with any sign-in taken out (`docs/task-record.md`, "A folder a merge left behind").
+Both live in JSON the records already hold, so no migration adds it, and a repair filed before it has none and its brief says nothing of the fetch.
+An older build's shape schema strips `fetch` on read and reads the repair as before; a later refusal it records writes the facts without it.
+The format revision stays at 1.

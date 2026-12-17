@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "folder-fetch-failure-cause",
+      "kind": "fix",
+      "area": "projects",
+      "title": "After a merge, the task that brings your project's folder up to date says why fetching failed",
+      "body": "When Infinitary could not fetch the newest version into your project's folder after a merge, the task it starts to bring the folder up to date only knew that fetching failed or timed out. It now knows which: the fetch ran out of time, the folder's copy of the branch could not be updated, or where the project lives could not be reached, with the error message and no sign-in or token in it. A batch of several changes now fetches into the folder once instead of once for each change, unless that fetch fails.",
+      "noPicture": "Nothing on screen changes: the reason reaches the crewmate's instructions and the task's record.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
