@@ -832,7 +832,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     // announcement on the local network.
     dial:
       options.dial ??
-      ((grant, reached) =>
+      ((grant, reached, signal) =>
         dialHome(
           routesFor(grant)
             ? withWindowKept(grant, joinedHome.read()?.grant)
@@ -840,8 +840,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           {
             ...homeDialOptions(dataDir, grant, options.now),
             reached,
-            ...(remoteSignal ? { signal: remoteSignal } : {}),
-            ...(findHome && routesFor(grant) ? { find: () => findHome(remoteSignal) } : {}),
+            signal: signal ? AbortSignal.any([remoteSignal, signal]) : remoteSignal,
+            ...(findHome && routesFor(grant) ? { find: findHome } : {}),
             ...(options.dialTailscale && routesFor(grant)
               ? { dialTailscale: options.dialTailscale }
               : {}),
