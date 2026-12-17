@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f5122f691251beba"
+    "e2988e034ddbc231"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -262,7 +262,7 @@ X berechnet jeden Aufruf zu eigenen Preisen vom nutzungsabhängigen Guthaben die
 6. Drück **Verbinden**, melde dich im Browser mit dem Konto, das du verbinden willst, bei X an und drück **Authorize app**.
 
 Die Zeile für X zeigt das @Handle des Kontos.
-Dein erster Offizier und deine Crew erreichen nur diese Aktionen von X: zum Lesen aktuelle Posts suchen, einen Post lesen, deine Erwähnungen, eine Person und ihre Posts sowie Direktnachrichten lesen; zum Senden posten, antworten und eine Direktnachricht senden.
+Dein erster Offizier und deine Crew erreichen nur diese Aktionen von X: zum Lesen Posts suchen, einen Post lesen, deine Erwähnungen, eine Person und ihre Posts sowie Direktnachrichten lesen; zum Senden posten, antworten und eine Direktnachricht senden.
 Die übrigen Werkzeuge von X bleiben aus.
 **Für diese Aufgabe erlauben** und **Hier immer erlauben** gelten bei einer Antwort für Antworten auf diesen einen Post, bei einer Direktnachricht für diese Unterhaltung oder Person und bei einem neuen Post nur für genau diesen Post.
 X lässt dich nur auf einen Post antworten, der dich erwähnt oder zitiert, und eine Direktnachricht nur an jemanden senden, der dir zuerst geschrieben hat.

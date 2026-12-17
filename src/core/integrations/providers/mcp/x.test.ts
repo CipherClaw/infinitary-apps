@@ -211,6 +211,24 @@ describe("X through the person's own app", () => {
     ]);
   });
 
+  it("covers an edit of a post only as itself, even beside a reply a yes already covers", async () => {
+    const world = await xWorld();
+    await world.add("X", X_MCP_ADDRESS);
+    const reply = { in_reply_to_tweet_id: "1869000000000000001" };
+    expect((await world.send("create_posts", { text: "First", reply })).refused).toBe("refused");
+    await world.service.sendAsk("task-1", world.latest().id, "task");
+    const edit = {
+      text: "Edited",
+      reply,
+      edit_options: { previous_post_id: "1869000000000000777" },
+    };
+    expect((await world.send("create_posts", edit)).refused).toBe("refused");
+    expect(world.latest().scope).toEqual({
+      key: `exact ${JSON.stringify(edit)}`,
+      words: "exactly this call, which edits the X post 1869000000000000777",
+    });
+  });
+
   it("lets a yes to a new post cover only that exact post", async () => {
     const world = await xWorld();
     await world.add("X", X_MCP_ADDRESS);

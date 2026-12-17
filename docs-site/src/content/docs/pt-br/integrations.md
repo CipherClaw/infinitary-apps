@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f5122f691251beba"
+    "e2988e034ddbc231"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -262,7 +262,7 @@ O X cobra cada chamada dos créditos de pagamento por uso dessa conta de desenvo
 6. Pressione **Conectar**, faça login no X no navegador com a conta que quer conectar e pressione **Authorize app**.
 
 A linha do X mostra o @usuário da conta.
-Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts recentes, ler um post, suas menções, uma pessoa e os posts dela, e ler mensagens diretas, que leem; e publicar, responder e enviar uma mensagem direta, que enviam.
+Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts, ler um post, suas menções, uma pessoa e os posts dela, e ler mensagens diretas, que leem; e publicar, responder e enviar uma mensagem direta, que enviam.
 As outras ferramentas do X ficam desligadas.
 **Permitir nesta tarefa** e **Sempre permitir aqui** em uma resposta cobrem as respostas àquele post, em uma mensagem direta aquela conversa ou pessoa, e em um post novo só aquele post exato.
 O X só deixa você responder a um post que menciona ou cita você, e enviar uma mensagem direta só para alguém que escreveu para você primeiro.

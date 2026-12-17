@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f5122f691251beba"
+    "e2988e034ddbc231"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -262,7 +262,7 @@ X facture chaque appel sur les crédits à l’usage de ce compte développeur, 
 6. Appuyez sur **Connecter**, connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur **Authorize app**.
 
 La ligne X affiche le @nom d’utilisateur du compte.
-Votre second et votre équipage n’atteignent que ces actions de X : chercher les publications récentes, lire une publication, vos mentions, une personne et ses publications, et lire les messages privés, qui lisent ; publier, répondre et envoyer un message privé, qui envoient.
+Votre second et votre équipage n’atteignent que ces actions de X : chercher des publications, lire une publication, vos mentions, une personne et ses publications, et lire les messages privés, qui lisent ; publier, répondre et envoyer un message privé, qui envoient.
 Les autres outils de X restent désactivés.
 **Autoriser pour cette tâche** et **Toujours autoriser ici** couvrent, sur une réponse, les réponses à cette seule publication, sur un message privé, cette conversation ou cette personne, et sur une nouvelle publication, uniquement cette publication exacte.
 X ne vous laisse répondre qu’à une publication qui vous mentionne ou vous cite, et envoyer un message privé qu’à quelqu’un qui vous a écrit en premier.

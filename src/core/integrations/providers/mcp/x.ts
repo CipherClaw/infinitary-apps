@@ -124,7 +124,7 @@ function exactly(input: unknown, what: string): IntegrationScope {
 /**
  * What one yes to an X send covers (the X plan): a reply covers replies to
  * the post it answers, a direct message its conversation or the person it
- * goes to, and a new post only that exact post. A call naming its target
+ * goes to, and a new post or an edit only that exact call. A call naming its target
  * in two ways, anywhere `fieldsOf` does not read, or in a shape the table
  * does not know, is covered only as exactly that call, so a yes never stretches past what the captain read.
  */
@@ -135,6 +135,18 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
       : {};
   const key = tableKey(tool);
   if (key === "create_posts") {
+    // X's create_posts edits the post `edit_options.previous_post_id` names
+    // instead of posting: its target is that post, never the reply's.
+    if (namedTimes(input, "edit_options") + namedTimes(input, "previous_post_id") > 0) {
+      const edits = fieldsOf(fields, "edit_options").map((edit) =>
+        edit && typeof edit === "object" && !Array.isArray(edit)
+          ? (edit as Record<string, unknown>).previous_post_id
+          : undefined,
+      );
+      const edited = namedTimes(input, "previous_post_id") === edits.length ? oneId(edits) : undefined;
+      // i18n-exempt: words of a scope, served to the crew, which stay English
+      return exactly(input, edited ? `which edits the X post ${edited}` : "which edits a post");
+    }
     const replies = fieldsOf(fields, "reply");
     // i18n-exempt: words of a scope, served to the crew, which stay English
     if (replies.length === 0) return exactly(input, "a new post");
@@ -185,7 +197,7 @@ export const X_ABOUT =
   "Read mentions with get_users_mentions and your own user id, which get_users_me answers. " +
   "Post with create_posts; a reply names reply.in_reply_to_tweet_id, and X takes a reply only to a post that mentions or quotes the person. " +
   "Send a direct message only to someone who wrote to the person first. " +
-  "A yes to reply covers replies to that one post, a yes to a direct message covers that conversation or person, and a yes to a new post covers only that exact post.";
+  "A yes to reply covers replies to that one post, a yes to a direct message covers that conversation or person, and a yes to a new post or an edit covers only that exact call.";
 
 /**
  * Whether a tool's failed answer is X saying the person's credits ran out:
