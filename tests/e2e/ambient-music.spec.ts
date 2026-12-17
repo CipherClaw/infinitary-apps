@@ -423,7 +423,8 @@ function lockScreen(app: ElectronApplication, requiresPassword: boolean) {
   });
   return app.evaluate(({ powerMonitor }, registry) => {
     const childProcess = process.getBuiltinModule("node:child_process");
-    if (!childProcess) throw new Error("the Electron main process cannot load child_process");
+    const nodeModule = process.getBuiltinModule("node:module");
+    if (!childProcess || !nodeModule) throw new Error("the Electron process cannot load built-ins");
     const original = childProcess.execFile;
     Object.assign(childProcess, {
       execFile(file: string, ...args: unknown[]) {
@@ -435,10 +436,13 @@ function lockScreen(app: ElectronApplication, requiresPassword: boolean) {
         queueMicrotask(() => done(null, registry, ""));
       },
     });
+    // The bundled main process imports the ESM binding, not the CommonJS property.
+    nodeModule.syncBuiltinESMExports();
     try {
       powerMonitor.emit("lock-screen");
     } finally {
       childProcess.execFile = original;
+      nodeModule.syncBuiltinESMExports();
     }
   }, listing);
 }
