@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "branch-check-constant-path-readers",
+      "reason": "A branch check now runs a unit test that reads a file through a path constant, or a small constant folder joined with a file name, when a change edits that file, so a change to a phone font, the phone app icon, the phone app's Info.plist or a phone test fixture fails its own check instead of the merge batch; only how the project checks its changes."
+    }
+  ]
+}
