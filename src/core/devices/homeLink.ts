@@ -266,7 +266,8 @@ export type HomeLinkOptions = {
    * Opens the WebSocket; `dialHome` unless a test stands in its own. It is
    * told the grant's addresses as they stand, and tells `reached` the
    * address that answered when it is not the grant's `at`. `signal` ends a
-   * dial still under way, as when `reachAt` gives it another address.
+   * dial still under way, as when `reachAt` gives it another address or the
+   * link closes.
    */
   dial?: (
     grant: DeviceGrant,
@@ -632,6 +633,10 @@ export class HomeLink {
     this.stopOnAbort = undefined;
     this.stopped = true;
     if (this.retryTimer) clearTimeout(this.retryTimer);
+    // A dial under way may be listening for the home on the local network
+    // through a dns-sd or avahi-browse run; ending the dial stops that run
+    // with the link, so none outlives an app that quit mid-dial.
+    this.dialing?.abort();
     const socket = this.socket;
     this.socket = null;
     this.open = null;

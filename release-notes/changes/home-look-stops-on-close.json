@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "home-look-stops-on-close",
+      "reason": "A window or work computer that closes while it listens for its home on the local network now stops that dns-sd or avahi-browse run at once instead of leaving it to end a few seconds later; nothing a person sees changes."
+    }
+  ]
+}

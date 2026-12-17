@@ -154,7 +154,7 @@ export type ShellOptions = {
   /** This computer's own system confirmation (`ViewBackendOptions.ownAuthentication`). */
   ownAuthentication?: ViewBackendOptions["ownAuthentication"];
   /** How a view hears its home's announcement (`ViewBackendOptions.find`). */
-  findHome?: () => Promise<readonly string[]>;
+  findHome?: (signal?: AbortSignal) => Promise<readonly string[]>;
   now?: () => number;
   /** Opens a view; tests stand in their own link. */
   view?: Pick<ViewBackendOptions, "link">;
