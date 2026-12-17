@@ -16,7 +16,8 @@ import { RUN_ROOT_ENV, readScratchFolders, SCRATCH_FOLDERS_FILE } from "./runScr
  *
  * At the end of a run the root must be empty: `closeRunTempRoot` names
  * leftover files, ends programs holding the run's folders, and reports
- * every program even when it ended successfully.
+ * every program still running when its stop reached it, even one the end
+ * request ended.
  */
 
 /** The one shared-temp entry every run root lives under. */
@@ -184,12 +185,15 @@ export async function closeRunTempRoot(
 }
 
 /**
- * The failure message for a run that left entries behind: every entry is
- * named, grouped by its prefix (the name without mkdtemp's random suffix)
- * so the creator is easy to find.
+ * The failure message for a run that left entries or programs behind: every
+ * entry is named, grouped by its prefix (the name without mkdtemp's random
+ * suffix) so the creator is easy to find.
  */
 export function leakReport(kind: string, leaks: RunLeaks): string {
   const leaked = leaks.entries;
+  // A program that had ended on its own before its stop reached it was not left
+  // running: whether the scan listed it at all turned only on when the scan read.
+  const programs = leaks.programs.filter((program) => program.outcome !== "gone");
   const groups = new Map<string, string[]>();
   for (const name of leaked) {
     const prefix = name.replace(/[A-Za-z0-9]{6}$/, "");
@@ -206,10 +210,10 @@ export function leakReport(kind: string, leaks: RunLeaks): string {
           ...lines,
         ]
       : []),
-    ...(leaks.programs.length
+    ...(programs.length
       ? [
-          `The ${kind} run left ${leaks.programs.length} program(s) behind. Stop and await each child before its test finishes:`,
-          ...leaks.programs.map((p) => `  ${p.name} (pid ${p.pid}): ${p.outcome}`),
+          `The ${kind} run left ${programs.length} program(s) behind. Stop and await each child before its test finishes:`,
+          ...programs.map((p) => `  ${p.name} (pid ${p.pid}): ${p.outcome}`),
         ]
       : []),
     ...leaks.unreadable.map(
