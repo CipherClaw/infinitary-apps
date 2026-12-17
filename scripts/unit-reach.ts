@@ -3,6 +3,7 @@ import { basename, dirname, join, normalize, relative, resolve } from "node:path
 import ts from "typescript";
 import { CODE_FILE, unitFiles, VITEST_FILE } from "./unit-files.ts";
 import { CONTRACT_DEPENDENCIES } from "./unit-reach-links.ts";
+import { foldedPaths, HOLE, holeMatcher } from "./unit-reach-paths.ts";
 
 /**
  * INF-9437's audit, the captain's pick "4. Capped two-hop reach, replacing reactive rows":
@@ -211,6 +212,7 @@ export function directUnitReach(
     }
     return (importerCounts.get(mid) ?? 0) <= TWO_HOP_IMPORTER_CAP;
   };
+  const holeMatches = holeMatcher(root);
   return files
     .filter((file) => {
       if (changedSet.has(file)) return false;
@@ -231,6 +233,14 @@ export function directUnitReach(
               )),
         );
       };
+      if (
+        foldedPaths(root, file, source, target, isLocalSpecifier).some((path) =>
+          path.includes(HOLE)
+            ? [...subjects].some((subject) => holeMatches(path, subject))
+            : pathMatches(path),
+        )
+      )
+        return true;
       const visit = (node: ts.Node): void => {
         if (reached) return;
         const specifier = specifiers(node);
