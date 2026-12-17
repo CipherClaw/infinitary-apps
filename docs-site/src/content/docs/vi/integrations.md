@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "e2988e034ddbc231"
+    "f407e1b53575bf10"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -256,16 +256,16 @@ X trừ phí mỗi lệnh gọi vào tín dụng trả theo mức dùng của t�
 
 1. Nhấn **X**, mục **Kết nối X qua ứng dụng của riêng bạn** sẽ mở ra.
 2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho Infinitary, trong gói **Pay-per-use** và môi trường **Production**.
-3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write** và **Direct message**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
+3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
 4. Mua tín dụng trên bảng điều khiển. Chẳng hạn, X tính 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết.
 5. Sao chép **OAuth 2.0 Client ID** của ứng dụng vào phần thiết lập. Native App không có Client Secret; chỉ nhập Client Secret cho ứng dụng bảo mật.
 6. Nhấn **Kết nối**, đăng nhập X trong trình duyệt bằng tài khoản cần kết nối rồi nhấn **Authorize app**.
 
 Hàng X hiển thị @tên người dùng của tài khoản.
-Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các thao tác X sau: tìm bài đăng, đọc một bài đăng, lượt nhắc bạn, một người và bài đăng của họ, và đọc tin nhắn trực tiếp là đọc; còn đăng bài, trả lời và gửi tin nhắn trực tiếp là gửi.
-Các công cụ khác của X vẫn tắt.
-**Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một câu trả lời áp dụng cho các câu trả lời vào đúng bài đăng đó, cho một tin nhắn trực tiếp là cuộc trò chuyện hoặc người đó, và cho một bài đăng mới chỉ đúng bài đăng đó.
-X chỉ cho bạn trả lời một bài đăng có nhắc tới hoặc trích dẫn bạn, và chỉ gửi tin nhắn trực tiếp cho người đã nhắn bạn trước.
+Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các thao tác X sau: tìm bài đăng, đọc một bài đăng, lượt nhắc bạn, và một người và bài đăng của họ là đọc; còn đăng bài và trả lời là gửi.
+Các công cụ khác của X vẫn tắt, trong đó có tin nhắn trực tiếp: X mã hóa đầu cuối các tin nhắn này, nên thuyền phó của bạn không thể đọc hay gửi chúng.
+**Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một câu trả lời áp dụng cho các câu trả lời vào đúng bài đăng đó, và cho một bài đăng mới hoặc một lần chỉnh sửa chỉ đúng bài đăng đó.
+X chỉ cho bạn trả lời một bài đăng có nhắc tới hoặc trích dẫn bạn.
 Tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn **Automated** của X.
 X cấm huấn luyện mô hình nền tảng trên các bài đăng của X; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
 Phần thiết lập nêu các quy tắc này và giá của X trước khi bạn nhấn **Kết nối**.

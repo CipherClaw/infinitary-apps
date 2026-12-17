@@ -50,8 +50,12 @@ export const X_LISTED_SCOPES = [
   "media.write",
 ] as const;
 
-/** Tools X lists that an X row leaves off. */
-export const X_UNOFFERED_TOOLS = ["article_publish", "delete_posts", "like_post"] as const;
+/** Tools X lists that an X row leaves off, by the names X's server gives them. */
+export const X_UNOFFERED_TOOLS = [
+  "article_create_draft",
+  "send_chat_message",
+  "get_chat_conversation_events",
+] as const;
 
 /** X's problem answer when the developer account's credits ran out. */
 export const X_CREDITS_DEPLETED = {
@@ -66,7 +70,7 @@ export type XMcp = {
   url: string;
   /** Who the key is, by handle without its @, and the id X gives them. */
   me: { username: string; id: string };
-  /** Each post and direct message sent, in order. */
+  /** Each post sent, in order. */
   sent: { tool: string; target: string; text: string }[];
   /** Every tool call that reached the server, by tool name, in order. */
   calls: string[];
@@ -149,36 +153,6 @@ function xTools(x: Pick<XMcp, "me" | "sent" | "creditsGone">): McpServer {
     async ({ text, reply }) => {
       x.sent.push({ tool: "create_posts", target: reply?.in_reply_to_tweet_id ?? "", text });
       return json({ data: { id: "1869000000000000099", text } });
-    },
-  );
-  server.registerTool(
-    "create_direct_messages_by_conversation_id",
-    {
-      description: "Send a direct message to a conversation.",
-      inputSchema: z.object({ dm_conversation_id: z.string(), text: z.string() }),
-    },
-    async ({ dm_conversation_id, text }) => {
-      x.sent.push({
-        tool: "create_direct_messages_by_conversation_id",
-        target: dm_conversation_id,
-        text,
-      });
-      return json({ data: { dm_conversation_id, dm_event_id: "1869000000000000100" } });
-    },
-  );
-  server.registerTool(
-    "create_direct_messages_by_participant_id",
-    {
-      description: "Send a direct message to a person.",
-      inputSchema: z.object({ participant_id: z.string(), text: z.string() }),
-    },
-    async ({ participant_id, text }) => {
-      x.sent.push({
-        tool: "create_direct_messages_by_participant_id",
-        target: participant_id,
-        text,
-      });
-      return json({ data: { dm_conversation_id: `${x.me.id}-${participant_id}` } });
     },
   );
   for (const tool of X_UNOFFERED_TOOLS)

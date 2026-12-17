@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Connect X through an X app of your own",
-      "body": "An X button in Settings → Integrations opens a short setup: make an X app on X's developer console, paste its Client ID, and sign in. Your first mate and crew can then search posts, read posts and your mentions, look people up, post, reply and send direct messages as you, each send asking you first. A yes to reply covers that one post, and a yes to a new post covers only that post. Each call uses your own X credits, and the X row says when they run out. Another X account can sign in with the same app.",
+      "body": "An X button in Settings → Integrations opens a short setup: make an X app on X's developer console, paste its Client ID, and sign in. Your first mate and crew can then search posts, read posts and your mentions, look people up, post and reply as you, each send asking you first. A yes to reply covers that one post, and a yes to a new post covers only that post. Each call uses your own X credits, and the X row says when they run out. Another X account can sign in with the same app.",
       "picture": {
         "dark": "x-integration-dark.webp",
         "light": "x-integration-light.webp",

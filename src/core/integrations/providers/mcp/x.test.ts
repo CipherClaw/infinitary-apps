@@ -15,8 +15,8 @@ import { mcpIntegration } from "./mcpIntegration";
  * X through the person's own X app (docs/integrations.md, "X"; the approved
  * X plan): X's MCP server, reached at its address and signed in with the
  * person's own app, offers only the plan's tools with effects from a known
- * table, a send's yes covers the post it answers or the conversation or
- * person it writes to, spent credits and a 429 are told apart from a failure,
+ * table, a reply's yes covers the post it answers and an edit only itself,
+ * spent credits and a 429 are told apart from a failure,
  * X's words are fenced and kept 30 days, and a second account may reuse the
  * app the first kept. The stand-in X (`tests/helpers/xStandIn.ts`) stands at
  * X's address through the binding's `xReach`, as `INFINITARY_X_URL` puts it
@@ -156,8 +156,6 @@ describe("X through the person's own app", () => {
       get_users_me: "reads",
       get_users_mentions: "reads",
       create_posts: "sends",
-      create_direct_messages_by_conversation_id: "sends",
-      create_direct_messages_by_participant_id: "sends",
     });
     // A tool X lists but the row leaves off cannot be called, and never reaches X.
     world.allowAll();
@@ -172,7 +170,7 @@ describe("X through the person's own app", () => {
     await world.add("X", X_MCP_ADDRESS);
     // The X plan's scopes: what the row's tools need, and offline.access to stay signed in.
     expect(world.x.scopesAsked.map((asked) => asked.split(" ").sort())).toEqual([
-      ["dm.read", "dm.write", "offline.access", "tweet.read", "tweet.write", "users.read"],
+      ["offline.access", "tweet.read", "tweet.write", "users.read"],
     ]);
     expect(world.x.tokenHosts).toEqual([new URL(world.x.tokenAddress).host]);
     expect(world.row("X")?.account).toBe("@standin_person");
@@ -239,37 +237,6 @@ describe("X through the person's own app", () => {
       kind: "ran",
     });
     expect((await world.send("create_posts", { text: "Shipped again." })).refused).toBe("refused");
-  });
-
-  it("lets a yes to a direct message cover its conversation, or the person it goes to", async () => {
-    const world = await xWorld();
-    await world.add("X", X_MCP_ADDRESS);
-    const toConversation = (id: string) =>
-      world.send("create_direct_messages_by_conversation_id", {
-        dm_conversation_id: id,
-        text: "On it.",
-      });
-    expect((await toConversation("1600000000000000001-1700000000000000002")).refused).toBe(
-      "refused",
-    );
-    const ask = world.latest();
-    expect(ask.scope?.key).toBe("conversation 1600000000000000001-1700000000000000002");
-    await world.service.sendAsk("task-1", ask.id, "task");
-    expect(
-      (await toConversation("1600000000000000001-1700000000000000002")).refused,
-    ).toBeUndefined();
-    expect((await toConversation("1600000000000000001-1700000000000000003")).refused).toBe(
-      "refused",
-    );
-    expect(
-      (
-        await world.send("create_direct_messages_by_participant_id", {
-          participant_id: "1700000000000000002",
-          text: "Hello.",
-        })
-      ).refused,
-    ).toBe("refused");
-    expect(world.latest().scope?.key).toBe("person 1700000000000000002");
   });
 
   it.each(["tool", "http"] as const)(

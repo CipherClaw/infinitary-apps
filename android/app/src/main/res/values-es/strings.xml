@@ -2755,8 +2755,8 @@
     <string name="integrationsXSetupReuse">La app que usa %1$s</string>
     <string name="integrationsXSetupRules">Se aplican las reglas de automatización de X: una respuesta solo va a una publicación que te menciona o te cita, y una cuenta que publica sin tu clic necesita la etiqueta Automated de X.</string>
     <string name="integrationsXSetupSecretHint">Una Native App no tiene. Infinitary guarda un secreto en Secretos en esta computadora y solo lo envía a X.</string>
-    <string name="integrationsXSetupStays">Tu primer oficial y tu tripulación solo llegan a las herramientas de X que Infinitary indica: buscar, leer publicaciones y menciones, publicar, responder y mensajes directos.</string>
-    <string name="integrationsXSetupStepApp">En los ajustes de inicio de sesión de la app, elige Native App, dale acceso Read and write y Direct message, y pon esta como su dirección de vuelta:</string>
+    <string name="integrationsXSetupStays">Tu primer oficial y tu tripulación solo llegan a las herramientas de X que Infinitary indica: buscar, leer publicaciones y menciones, publicar y responder.</string>
+    <string name="integrationsXSetupStepApp">En los ajustes de inicio de sesión de la app, elige Native App, dale acceso Read and write y pon esta como su dirección de vuelta:</string>
     <string name="integrationsXSetupStepConnect">Pulsa Conectar, luego inicia sesión en X en tu navegador con la cuenta que quieres conectar y pulsa Authorize app.</string>
     <string name="integrationsXSetupStepCopy">Copia aquí el OAuth 2.0 Client ID de la app.</string>
     <string name="integrationsXSetupStepCredits">Compra créditos en la consola. X cobra cada llamada a sus propios precios, como 0,005 $ por leer una publicación, 0,015 $ por publicar y 0,20 $ por publicar con un enlace, y la fila de X aquí avisa cuando se acaban los créditos.</string>

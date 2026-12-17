@@ -223,16 +223,16 @@ X charges each call to that developer account's pay-per-use credits, at X's own 
 
 1. Press **X**, which opens **Connect X through an app of your own**.
 2. Press **Open X's developer console**, sign in, and create an app used only for Infinitary, in the **Pay-per-use** package and the **Production** environment.
-3. In the app's sign-in settings, choose **Native App**, give it **Read and write** and **Direct message** access, and set its callback address to `http://localhost:47613/callback`; **Copy** copies it.
+3. In the app's sign-in settings, choose **Native App**, give it **Read and write** access, and set its callback address to `http://localhost:47613/callback`; **Copy** copies it.
 4. Buy credits on the console. X charges, for example, $0.005 to read a post, $0.015 to post and $0.20 to post with a link.
 5. Copy the app's **OAuth 2.0 Client ID** into the setup. A Native App has no Client Secret; enter one only for a confidential app.
 6. Press **Connect**, sign in to X in your browser with the account to connect, and press **Authorize app**.
 
 The X row shows the account's @handle.
-Your first mate and crew reach only these X actions: searching posts, reading a post, your mentions, a person and their posts, and reading direct messages, which read; and posting, replying and sending a direct message, which send.
-X's other tools stay off.
-**Allow for this task** and **Always allow here** on a reply cover replies to that one post, on a direct message that conversation or person, and on a new post only that exact post.
-X lets you reply only to a post that mentions or quotes you, and send a direct message only to someone who wrote to you first.
+Your first mate and crew reach only these X actions: searching posts, reading a post, your mentions, and a person and their posts, which read; and posting and replying, which send.
+X's other tools stay off, direct messages among them: X encrypts them end to end, so your first mate could not read or send them.
+**Allow for this task** and **Always allow here** on a reply cover replies to that one post, and on a new post or an edit only that exact post.
+X lets you reply only to a post that mentions or quotes you.
 An account that posts without your click needs X's **Automated** label.
 X forbids training a foundation model on its posts; what your AI provider trains on is decided by that provider's own terms.
 The setup says these rules and X's prices before **Connect**.

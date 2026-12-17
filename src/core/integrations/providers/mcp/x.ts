@@ -13,9 +13,10 @@ import { actionName } from "./mcpActions";
 /**
  * The tools an X row offers, by the name X gives each, and what each does:
  * the smallest set the X plan settled - search posts, read a post
- * and its thread, read your mentions, look up a person and their posts,
- * and read your direct messages read; posting, replying and sending a
- * direct message send. X names its tools after its API's operations
+ * and its thread, read your mentions, look up a person and their posts
+ * read; posting and replying send. X's direct messages are X Chat, which
+ * X encrypts end to end, so a model could neither read nor send them, and
+ * the table leaves them off. X names its tools after its API's operations
  * (`searchPostsAll` in X's OpenAPI document), so the table keys each by
  * its name in lowercase words joined by underscores, which matches X's
  * name written either way. Every other tool X lists is left off the row
@@ -31,12 +32,7 @@ export const X_TOOL_EFFECTS: Readonly<Record<string, IntegrationEffect>> = {
   get_users_by_username: "reads",
   get_users_by_id: "reads",
   get_users_posts: "reads",
-  get_direct_messages_events: "reads",
-  get_direct_messages_events_by_conversation_id: "reads",
-  get_direct_messages_events_by_participant_id: "reads",
   create_posts: "sends",
-  create_direct_messages_by_conversation_id: "sends",
-  create_direct_messages_by_participant_id: "sends",
 };
 
 /** The table's key for a tool X lists: its name in lowercase words joined by underscores. */
@@ -58,7 +54,7 @@ export function xEffect(tool: string): IntegrationEffect {
 /** The one tool whose answer names who signed in. */
 export const X_WHO_TOOL = "get_users_me";
 
-/** An X id: a post's, a person's, or a direct message conversation's (`123-456`). */
+/** An X id: a post's or a person's. */
 const X_ID = /^[0-9A-Za-z_-]{1,64}$/;
 
 /**
@@ -109,12 +105,6 @@ function idOf(value: unknown): string | undefined {
   return typeof value === "string" && X_ID.test(value) ? value : undefined;
 }
 
-/** The one id a call names for a field, only when every place it names that field is one `fieldsOf` reads. */
-function readAlone(input: unknown, fields: Record<string, unknown>, name: string) {
-  const values = fieldsOf(fields, name);
-  return namedTimes(input, name) === values.length ? oneId(values) : undefined;
-}
-
 function exactly(input: unknown, what: string): IntegrationScope {
   const exact = JSON.stringify(input ?? null);
   // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
@@ -123,8 +113,7 @@ function exactly(input: unknown, what: string): IntegrationScope {
 
 /**
  * What one yes to an X send covers (the X plan): a reply covers replies to
- * the post it answers, a direct message its conversation or the person it
- * goes to, and a new post or an edit only that exact call. A call naming its target
+ * the post it answers, and a new post or an edit only that exact call. A call naming its target
  * in two ways, anywhere `fieldsOf` does not read, or in a shape the table
  * does not know, is covered only as exactly that call, so a yes never stretches past what the captain read.
  */
@@ -163,23 +152,6 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
     return { key: `reply ${post}`, words: `replies to the X post ${post}` };
   }
-  if (key === "create_direct_messages_by_conversation_id") {
-    const conversation = readAlone(input, fields, "dm_conversation_id");
-    // i18n-exempt: words of a scope, served to the crew, which stay English
-    if (!conversation) return exactly(input, "which names no conversation");
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
-    return {
-      key: `conversation ${conversation}`,
-      words: `direct messages in the X conversation ${conversation}`,
-    };
-  }
-  if (key === "create_direct_messages_by_participant_id") {
-    const person = readAlone(input, fields, "participant_id");
-    // i18n-exempt: words of a scope, served to the crew, which stay English
-    if (!person) return exactly(input, "which names no person");
-    // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
-    return { key: `person ${person}`, words: `direct messages to the X user ${person}` };
-  }
   // i18n-exempt: words of a scope, served to the crew, which stay English
   return exactly(input, "which the X table does not scope");
 }
@@ -187,7 +159,7 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
 /**
  * What the crew reads about an X row before its actions: how an X link
  * names a post, how to read a thread and mentions, X's own rules on
- * replies and direct messages, and that every action is the person's own
+ * replies, and that every action is the person's own
  * and costs their X credits.
  */
 // i18n-exempt: words served to the crew, which stay English
@@ -197,8 +169,7 @@ export const X_ABOUT =
   "Read a post with get_posts_by_id; read its thread with search_posts_all and the query conversation_id:<id>. " +
   "Read mentions with get_users_mentions and your own user id, which get_users_me answers. " +
   "Post with create_posts; a reply names reply.in_reply_to_tweet_id, and X takes a reply only to a post that mentions or quotes the person. " +
-  "Send a direct message only to someone who wrote to the person first. " +
-  "A yes to reply covers replies to that one post, a yes to a direct message covers that conversation or person, and a yes to a new post or an edit covers only that exact call.";
+  "A yes to reply covers replies to that one post, and a yes to a new post or an edit covers only that exact call.";
 
 /**
  * Whether a tool's failed answer is X saying the person's credits ran out:

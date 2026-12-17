@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "e2988e034ddbc231"
+    "f407e1b53575bf10"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -256,16 +256,16 @@ X cobra cada llamada de los créditos de pago por uso de esa cuenta de desarroll
 
 1. Pulsa **X**, que abre **Conectar X con una app propia**.
 2. Pulsa **Abrir la consola de desarrolladores de X**, inicia sesión y crea una app que se use solo para Infinitary, en el paquete **Pay-per-use** y el entorno **Production**.
-3. En los ajustes de inicio de sesión de la app, elige **Native App**, dale acceso **Read and write** y **Direct message**, y pon `http://localhost:47613/callback` como su dirección de vuelta; **Copiar** la copia.
+3. En los ajustes de inicio de sesión de la app, elige **Native App**, dale acceso **Read and write**, y pon `http://localhost:47613/callback` como su dirección de vuelta; **Copiar** la copia.
 4. Compra créditos en la consola. X cobra, por ejemplo, 0,005 $ por leer una publicación, 0,015 $ por publicar y 0,20 $ por publicar con un enlace.
 5. Copia el **OAuth 2.0 Client ID** de la app en la configuración. Una Native App no tiene Client Secret; escribe uno solo para una app confidencial.
 6. Pulsa **Conectar**, inicia sesión en X en tu navegador con la cuenta que quieres conectar y pulsa **Authorize app**.
 
 La fila de X muestra el @usuario de la cuenta.
-Tu primer oficial y tu tripulación solo llegan a estas acciones de X: buscar publicaciones, leer una publicación, tus menciones, una persona y sus publicaciones, y leer mensajes directos, que leen; y publicar, responder y enviar un mensaje directo, que envían.
-Las demás herramientas de X quedan desactivadas.
-**Permitir para esta tarea** y **Permitir siempre aquí** en una respuesta cubren las respuestas a esa publicación, en un mensaje directo esa conversación o persona, y en una publicación nueva solo esa publicación exacta.
-X solo te deja responder a una publicación que te menciona o te cita, y enviar un mensaje directo solo a alguien que te escribió primero.
+Tu primer oficial y tu tripulación solo llegan a estas acciones de X: buscar publicaciones, leer una publicación, tus menciones, y una persona y sus publicaciones, que leen; y publicar y responder, que envían.
+Las demás herramientas de X quedan desactivadas, entre ellas los mensajes directos: X los cifra de extremo a extremo, así que tu primer oficial no podría leerlos ni enviarlos.
+**Permitir para esta tarea** y **Permitir siempre aquí** en una respuesta cubren las respuestas a esa publicación, y en una publicación nueva o una edición solo esa publicación exacta.
+X solo te deja responder a una publicación que te menciona o te cita.
 Una cuenta que publica sin tu clic necesita la etiqueta **Automated** de X.
 X prohíbe entrenar un modelo fundacional con sus publicaciones; con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.
 La configuración indica estas reglas y los precios de X antes de que pulses **Conectar**.

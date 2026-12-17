@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "e2988e034ddbc231"
+    "f407e1b53575bf10"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -256,16 +256,16 @@ O X cobra cada chamada dos créditos de pagamento por uso dessa conta de desenvo
 
 1. Pressione **X**, que abre **Conectar o X por um app seu**.
 2. Pressione **Abrir o console de desenvolvedor do X**, faça login e crie um app usado só para o Infinitary, no pacote **Pay-per-use** e no ambiente **Production**.
-3. Nos ajustes de login do app, escolha **Native App**, dê a ele acesso **Read and write** e **Direct message** e defina o endereço de retorno dele como `http://localhost:47613/callback`; **Copiar** copia o endereço.
+3. Nos ajustes de login do app, escolha **Native App**, dê a ele acesso **Read and write** e defina o endereço de retorno dele como `http://localhost:47613/callback`; **Copiar** copia o endereço.
 4. Compre créditos no console. O X cobra, por exemplo, US$ 0,005 para ler um post, US$ 0,015 para postar e US$ 0,20 para postar com um link.
 5. Copie o **OAuth 2.0 Client ID** do app para a configuração. Um Native App não tem Client Secret; informe um só para um app confidencial.
 6. Pressione **Conectar**, faça login no X no navegador com a conta que quer conectar e pressione **Authorize app**.
 
 A linha do X mostra o @usuário da conta.
-Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts, ler um post, suas menções, uma pessoa e os posts dela, e ler mensagens diretas, que leem; e publicar, responder e enviar uma mensagem direta, que enviam.
-As outras ferramentas do X ficam desligadas.
-**Permitir nesta tarefa** e **Sempre permitir aqui** em uma resposta cobrem as respostas àquele post, em uma mensagem direta aquela conversa ou pessoa, e em um post novo só aquele post exato.
-O X só deixa você responder a um post que menciona ou cita você, e enviar uma mensagem direta só para alguém que escreveu para você primeiro.
+Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts, ler um post, suas menções, e uma pessoa e os posts dela, que leem; e publicar e responder, que enviam.
+As outras ferramentas do X ficam desligadas, entre elas as mensagens diretas: o X as criptografa de ponta a ponta, então seu imediato não conseguiria lê-las nem enviá-las.
+**Permitir nesta tarefa** e **Sempre permitir aqui** em uma resposta cobrem as respostas àquele post, e em um post novo ou uma edição só aquele post exato.
+O X só deixa você responder a um post que menciona ou cita você.
 Uma conta que posta sem o seu clique precisa do rótulo **Automated** do X.
 O X proíbe treinar um modelo de base com os posts dele; com o que o seu provedor de IA treina é decidido pelos termos desse provedor.
 A configuração mostra essas regras e os preços do X antes de você pressionar **Conectar**.

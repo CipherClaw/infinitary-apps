@@ -2,22 +2,22 @@ import { describe, expect, it } from "vitest";
 import { xSendScope } from "./x";
 
 /**
- * The rule (the approved X plan, "what one yes covers"): a yes to an X send
- * covers another call only when both name one and the same target - the
- * post a reply answers, the direct message conversation, or the person -
- * and every place each call names it holds that one valid id; every other
- * call, a new post among them, is covered only by the identical call.
+ * The rule (the approved X plan, "what one yes covers"): a yes to an X
+ * reply covers another call only when both name one and the same post they
+ * answer, every place each call names it holds that one valid id, and
+ * neither edits a post; every other call, a new post or an edit among them,
+ * is covered only by the identical call.
  *
- * A bounded check: for each of X's three sends, the target placed at none,
- * one or two of the four places the scope reads (the call's top, or under
- * `path`, `params` or `body`), with every value below at each, plus the
- * same with other words, run through the real `xSendScope`. Every pair of
- * calls to one tool is compared, since a yes is kept for its own action.
- * Then every read placement beside one more naming of the target where the
- * scope does not read (under `requestBody`, two levels down, a reply's id
- * outside its `reply` or a message's under `query`, or in camel case), each of which must leave the call
- * covered only as itself. The expected target is worked out here from how
- * each call was built, never from the scope itself.
+ * A bounded check: X's one targeted send, a reply, with its post placed at
+ * none, one or two of the four places the scope reads (the call's top, or
+ * under `path`, `params` or `body`), with every value below at each, plus
+ * the same with other words, run through the real `xSendScope`, comparing
+ * every pair. Then every read placement beside one more naming of the post
+ * where the scope does not read (under `requestBody`, two levels down,
+ * outside its `reply`, or in camel case), and beside an edit of a post
+ * named at any of those places, each of which must leave the call covered
+ * only as itself. The expected target is worked out here from how each
+ * call was built, never from the scope itself.
  */
 
 const PLACES = ["top", "path", "params", "body"] as const;
@@ -48,18 +48,6 @@ const SENDS = [
     camel: "inReplyToTweetId",
     wrap: "reply",
   },
-  {
-    tool: "create_direct_messages_by_conversation_id",
-    kind: "conversation",
-    field: "dm_conversation_id",
-    camel: "dmConversationId",
-  },
-  {
-    tool: "create_direct_messages_by_participant_id",
-    kind: "person",
-    field: "participant_id",
-    camel: "participantId",
-  },
 ] as const;
 type Send = (typeof SENDS)[number];
 
@@ -72,14 +60,11 @@ function placeUnread(
   send: Send,
   value: unknown,
 ) {
-  const named = "wrap" in send ? { [send.wrap]: { [send.field]: value } } : { [send.field]: value };
+  const named = { [send.wrap]: { [send.field]: value } };
   if (where === "requestBody") input.requestBody = named;
   else if (where === "deep") input.body = { ...((input.body as object) ?? {}), data: named };
-  else if (where === "flat")
-    if ("wrap" in send)
-      // A reply's id outside its reply object; a direct message's under a query of its own.
-      input[send.field] = value;
-    else input.query = { [send.field]: value };
+  // A reply's id outside its reply object.
+  else if (where === "flat") input[send.field] = value;
   else input[send.camel] = value;
 }
 
@@ -112,8 +97,7 @@ function calls(): Built[] {
         const input: Record<string, unknown> = { text };
         for (const [where, index] of named) {
           const value = VALUES[index]?.[0];
-          if ("wrap" in send) place(input, where, send.wrap, { [send.field]: value });
-          else place(input, where, send.field, value);
+          place(input, where, send.wrap, { [send.field]: value });
         }
         const ids = named.map(([, index]) => VALUES[index]?.[1]);
         const one = ids.every((id) => id !== undefined && id === ids[0]) ? ids[0] : undefined;
@@ -153,9 +137,8 @@ describe("what one yes to an X send covers", () => {
     // Every call with one target named one way gets that target's scope.
     for (const [index, call] of all.entries())
       if (call.target !== undefined) expect(keys[index]).toBe(call.target);
-    expect(all.length).toBe(3 * 2 * (1 + 4 * 13 + 6 * 13 * 13));
-    const perTool = all.length / 3;
-    expect(pairs).toBe((3 * perTool * (perTool + 1)) / 2);
+    expect(all.length).toBe(2 * (1 + 4 * 13 + 6 * 13 * 13));
+    expect(pairs).toBe((all.length * (all.length + 1)) / 2);
   });
 
   it("covers a call only as itself when it also names its target where the scope does not read", () => {
@@ -167,8 +150,7 @@ describe("what one yes to an X send covers", () => {
           for (const unread of UNREAD)
             for (const [other] of VALUES) {
               const input: Record<string, unknown> = { text: "On it." };
-              if ("wrap" in send) place(input, where, send.wrap, { [send.field]: value });
-              else place(input, where, send.field, value);
+              place(input, where, send.wrap, { [send.field]: value });
               placeUnread(input, unread, send, other);
               tried++;
               const key = xSendScope(send.tool, input).key;
@@ -176,6 +158,28 @@ describe("what one yes to an X send covers", () => {
                 wrong.push(`${send.tool} ${JSON.stringify(input)} -> ${key}`);
             }
     expect(wrong).toEqual([]);
-    expect(tried).toBe(3 * 4 * 13 * 4 * 13);
+    expect(tried).toBe(4 * 13 * 4 * 13);
+  });
+
+  it("covers a reply that also edits a post only as itself, wherever the edit is named", () => {
+    let tried = 0;
+    const wrong: string[] = [];
+    const [send] = SENDS;
+    for (const where of PLACES)
+      for (const [value] of VALUES)
+        for (const edit of [...PLACES, "flat", "camel"] as const)
+          for (const [post] of VALUES) {
+            const input: Record<string, unknown> = { text: "On it." };
+            place(input, where, send.wrap, { [send.field]: value });
+            if (edit === "flat") input.previous_post_id = post;
+            else if (edit === "camel") input.editOptions = { previousPostId: post };
+            else place(input, edit, "edit_options", { previous_post_id: post });
+            tried++;
+            const key = xSendScope(send.tool, input).key;
+            if (key !== `exact ${JSON.stringify(input)}` && wrong.length < 5)
+              wrong.push(`${JSON.stringify(input)} -> ${key}`);
+          }
+    expect(wrong).toEqual([]);
+    expect(tried).toBe(4 * 13 * 6 * 13);
   });
 });

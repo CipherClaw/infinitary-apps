@@ -36,15 +36,13 @@ export const X_NAME = "X";
 /**
  * The scopes an X sign-in asks for, of those X's server names in its
  * documents' `scopes_supported`: reading posts and people, posting and
- * replying, and direct messages (the captain's answer C on the X plan),
- * with `offline.access` for a lasting key that renews. Nothing else.
+ * replying (the captain's answer on the X plan; X Chat, X's direct
+ * messages, is encrypted end to end and stays out), with `offline.access` for a lasting key that renews. Nothing else.
  */
 export const X_SCOPES: readonly string[] = [
   "tweet.read",
   "tweet.write",
   "users.read",
-  "dm.read",
-  "dm.write",
   "offline.access",
 ];
 

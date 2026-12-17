@@ -413,7 +413,7 @@ Settings offers the X chip beside Slack's on a home that lists the `x-integratio
 It opens X's setup in the MCP form's place (`XSetup.tsx`):
 
 1. Open X's developer console and create an app used only for Infinitary, in the Pay-per-use package and the Production environment; X refuses a sign-in with an app outside them.
-2. Choose Native App, give it Read and write and Direct message, and set its callback address to `http://localhost:47613/callback`, with Copy.
+2. Choose Native App, give it Read and write, and set its callback address to `http://localhost:47613/callback`, with Copy.
 3. Buy credits on the console; the step names X's price to read a post, to post and to post with a link.
 4. Paste the app's OAuth 2.0 Client ID; a confidential app's Client Secret is optional and goes to X as Basic, since X's documents offer it.
 5. Connect opens X's sign-in in the browser; X's sign-in page is on `x.com` and its token address on `api.x.com`, so the wait names `api.x.com`.
@@ -421,16 +421,17 @@ It opens X's setup in the MCP form's place (`XSetup.tsx`):
 Before Connect, whichever app is used, the setup states X's automation rules (a reply only to a post that mentions or quotes the account, and X's Automated label for an account that posts without a click) and that X forbids training a foundation model on its posts while the AI provider's own terms decide what it trains on.
 
 When an X row is already there, the setup offers the app it signed in with first (`{ keptFrom }`, "An app of the person's own"), so a second account needs no second app.
-A sign-in at X's address asks only `tweet.read tweet.write users.read dm.read dm.write offline.access` (`X_SCOPES`), whatever more X's document lists.
+A sign-in at X's address asks only `tweet.read tweet.write users.read offline.access` (`X_SCOPES`), whatever more X's document lists.
 As the sign-in is kept, the binding calls X's `get_users_me` once and keeps the @handle it answers as the row's account; a sign-in whose answer names none keeps no account.
 X keeps one live grant for each app and person, so signing the same X account in twice with one app ends the first row's keys.
-An X row offers only the tools in `X_TOOL_EFFECTS`, by the names X gives its API's operations in lowercase words joined by underscores: searching posts, reading a post or several, who the key is, mentions, looking up a person by handle or id and their posts, and reading direct messages read; `create_posts` and the two direct-message sends send.
+An X row offers only the tools in `X_TOOL_EFFECTS`, by the names X gives its API's operations in lowercase words joined by underscores: searching posts, reading a post or several, who the key is, mentions, and looking up a person by handle or id and their posts read; `create_posts` sends.
+X's direct messages are X Chat, which X encrypts end to end with keys the app would hold, so a model could neither read nor send them, and the table leaves X's chat tools off.
 Every other tool X lists is left off the row, off `show`, and refused as unknown, so a tool X adds stays off until the table names it.
-A send's yes covers one target: a reply covers replies to the one post its `reply.in_reply_to_tweet_id` names, a direct message its `dm_conversation_id` or the person its `participant_id` names, and a new post only that exact post; a call naming its target in two places with different ids, or an id that is not plain digits, letters, `_` and `-`, is covered only as that exact call.
+A send's yes covers one target: a reply covers replies to the one post its `reply.in_reply_to_tweet_id` names, and a new post, or an edit naming `edit_options.previous_post_id`, only that exact call; a call naming its target in two places with different ids, or an id that is not plain digits, letters, `_` and `-`, is covered only as that exact call.
 X's tools run under the same rules as every integration, Always allow included.
 A 402 from X, as the HTTP answer or a tool's answer of the problem type `credits-depleted`, means the credits ran out: the call answers that nothing ran and names the console, and the row says so with a button to the console (`outOfCredits`, the `x-integration` change) until a call goes through; the mark is held in memory, so a restart clears it until X refuses again.
 A 429 holds that tool alone on that row for its `Retry-After`, or a minute, as Slack's does.
-The row's `about` says how an X link names a post, how to read a thread and mentions, X's own limits on replies and direct messages, and that every call spends the person's credits.
+The row's `about` says how an X link names a post, how to read a thread and mentions, X's own limit on replies, and that every call spends the person's credits.
 Answers are fenced as `x-data` and kept 30 days, the connection's own fence and days (`IntegrationConnection.kept`); the binding declares the label (`keptLabels`), so the sweep and the Data section's delete still reach X's words once every X row is removed, while the Data row names X content only while an X row is there (`keptShown`), and Settings reads that list again as rows come and go.
 Removing an X row revokes nothing at X, which offers no revocation to a Native App: it forgets the keys in Secrets, deletes X's words from saved conversations, and Settings says to remove the app's access in X's connected apps, `https://x.com/settings/connected_apps`.
 Removing a row deletes only its own kind's words, by the row's kept label (`deleteOutside(label)`, `SavedOutsideData.deleteNow(label)`): removing an X row leaves Google's words to their days, and removing Google leaves X's, while removing one of two X rows deletes what both read.

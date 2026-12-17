@@ -149,8 +149,6 @@ test("X connects through the person's own app from its setup by keys, and its ro
         get_users_me: "reads",
         get_users_mentions: "reads",
         create_posts: "sends",
-        create_direct_messages_by_conversation_id: "sends",
-        create_direct_messages_by_participant_id: "sends",
       });
       const written = ["mcp.json", "mcp-sign-ins.json", "mcp-sign-in-accounts.json"]
         .map((file) => readFileSync(join(userDataDir, "integrations", file), "utf8"))
