@@ -97,8 +97,8 @@ export class AntigravityHome {
       ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
       ...(standIns.program ? { program: standIns.program } : {}),
       ...(standIns.checkTimeoutMs !== undefined ? { checkTimeoutMs: standIns.checkTimeoutMs } : {}),
-      onOffered: (accountId, models) => {
-        this.offers.note(accountId, models);
+      onOffered: (accountId, models, levels) => {
+        this.offers.note(accountId, models, levels);
       },
       // A check that failed before the sign-in says nothing about the new one,
       // so the next opening of Settings checks again unless the sign-in's own
@@ -190,6 +190,10 @@ export class AntigravityHome {
       log: (line) => console.warn(`[antigravity-session] ${line}`),
       onOffered: (accountId: string, models: readonly OfferedModel[]) => {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
+      },
+      onLevels: (accountId, modelId, capabilities) => {
+        if (this.offers.noteLevels(accountId, modelId, capabilities))
+          void served.refresh(accountId);
       },
       onTurn: (running) => this.allowance?.onTurn(running),
       spentUntil: async (accountId) => this.allowance?.spentUntil(accountId),
@@ -326,7 +330,8 @@ export class AntigravityHome {
       return checked;
     }
     this.loggedFailure.delete(id);
-    if (this.offers.note(id, checked.offered)) await this.served?.refresh(id).catch(() => {});
+    if (this.offers.note(id, checked.offered, checked.levels))
+      await this.served?.refresh(id).catch(() => {});
     if (checked.tierChanged) await vault.health(id, { refresh: true }).catch(() => {});
     return checked;
   }

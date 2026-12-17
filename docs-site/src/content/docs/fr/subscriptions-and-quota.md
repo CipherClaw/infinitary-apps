@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "0f1ee4afce33df51"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -139,6 +139,7 @@ Arrêtez d’abord tout travail Antigravity sur cet ordinateur, car un Antigravi
 Si vous aviez connecté plus d'un compte Antigravity sur un ordinateur, Infinitary garde le compte actif, retire les autres, supprime les connexions Antigravity qu'il avait enregistrées, et une carte vous le dit.
 Infinitary demande à Antigravity quels modèles Gemini votre forfait propose juste après votre connexion, au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
 Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
+Sur le tableau **Modèles**, le menu de raisonnement de chaque modèle Antigravity liste les niveaux qu’Antigravity propose pour ce modèle, **Très élevé** et **Max.** compris, et un modèle qui n’en propose aucun affiche **Celui du modèle**.
 Son quota est lu toutes les cinq minutes pendant que votre équipage travaille dessus, et quand vous ouvrez **Intelligence** ou appuyez sur **Actualiser**.
 
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}

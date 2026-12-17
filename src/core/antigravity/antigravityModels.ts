@@ -33,17 +33,18 @@ export function antigravityAvailableModels(): { provider: string; id: string; na
 }
 
 /**
- * The thinking levels an Antigravity crewmate opens at: the program offers
- * Low, Medium and High as its own choice beside the model, and the session
- * picks among what it offers when it opens (`openingThinking`).
+ * An Antigravity model's thinking menu until the program has named the
+ * levels it offers that model (`AntigravityOffers.capabilities`): Low,
+ * Medium and High, which a session opening on it clips to what it offers.
  */
 export function antigravityReasoningCapabilities(): ReasoningCapabilities {
   return { levels: ["low", "medium", "high"] };
 }
 
 /**
- * The models the program last offered each account, Gemini only. A session
- * hands them over when its conversation opens, as do the sign-in and the
+ * The models the program last offered each account, Gemini only, and the
+ * thinking levels it named for each model (docs/antigravity-client.md,
+ * "Thinking levels"). A session hands them over when its conversation opens, as do the sign-in and the
  * background offer check, which open a session with no prompt
  * (`AntigravityAuthBackend.login`, `AntigravityHome.checkOffers`), so the
  * list is the program's own answer on that sign-in
@@ -52,20 +53,50 @@ export function antigravityReasoningCapabilities(): ReasoningCapabilities {
 export class AntigravityOffers {
   private readonly offered = new Map<string, ServedModel[]>();
   private readonly heard = new Map<string, number>();
+  private readonly levels = new Map<string, Map<string, ReasoningCapabilities>>();
 
   constructor(private readonly now: () => number = Date.now) {}
 
-  /** Keeps what a session saw; true when it changed what the account offers. */
-  note(accountId: string, models: readonly OfferedModel[]): boolean {
+  /**
+   * Keeps what a session or check saw, with any thinking menus it read by
+   * model id; true when it changed what the account offers or a menu.
+   */
+  note(
+    accountId: string,
+    models: readonly OfferedModel[],
+    levels: ReadonlyMap<string, ReasoningCapabilities> = new Map(),
+  ): boolean {
     const gemini = models
       .filter(isOfferedAntigravityModel)
       .map((model) => ({ id: model.id, name: model.name }));
     if (gemini.length === 0) return false;
+    let changed = false;
+    for (const [modelId, capabilities] of levels) {
+      if (this.noteLevels(accountId, modelId, capabilities)) changed = true;
+    }
     this.heard.set(accountId, this.now());
     const before = this.offered.get(accountId);
-    if (before && sameModels(before, gemini)) return false;
+    if (before && sameModels(before, gemini)) return changed;
     this.offered.set(accountId, gemini);
     return true;
+  }
+
+  /**
+   * Keeps the thinking menu the program named for one of the account's
+   * models; true when it changed that model's menu.
+   */
+  noteLevels(accountId: string, modelId: string, capabilities: ReasoningCapabilities): boolean {
+    const byModel = this.levels.get(accountId) ?? new Map<string, ReasoningCapabilities>();
+    this.levels.set(accountId, byModel);
+    const before = byModel.get(modelId);
+    if (before && sameCapabilities(before, capabilities)) return false;
+    byModel.set(modelId, capabilities);
+    return true;
+  }
+
+  /** A model's thinking menu as the program last named it, else the shipped one. */
+  capabilities(accountId: string, modelId: string): ReasoningCapabilities {
+    return this.levels.get(accountId)?.get(modelId) ?? antigravityReasoningCapabilities();
   }
 
   /** When the program last named this account's offers, changed or not. */
@@ -80,6 +111,10 @@ export class AntigravityOffers {
       return models ? { status: "ok", models: [...models] } : { status: "skipped" };
     };
   }
+}
+
+function sameCapabilities(a: ReasoningCapabilities, b: ReasoningCapabilities): boolean {
+  return a.fixed === b.fixed && a.levels.join() === b.levels.join();
 }
 
 function sameModels(a: readonly ServedModel[], b: readonly ServedModel[]): boolean {

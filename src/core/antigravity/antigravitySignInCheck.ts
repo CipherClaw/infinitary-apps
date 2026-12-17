@@ -1,6 +1,13 @@
 import { mkdirSync, rmSync } from "node:fs";
+import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, isRecord } from "./acpConnection";
-import { modelChoiceOf, type OfferedModel } from "./acpReading";
+import {
+  isOfferedAntigravityModel,
+  modelChoiceOf,
+  type OfferedModel,
+  thinkingCapabilitiesOf,
+  thinkingChoiceOf,
+} from "./acpReading";
 import {
   buildAgyFolderLaunch,
   dropAgyOwnSignInLink,
@@ -13,7 +20,9 @@ import {
  * program itself over its own protocol (INF-8539's approved plan,
  * docs/antigravity-client.md "Signing in"): `initialize`, then
  * `session/new` with no tool servers, then `session/close`, and the program
- * is stopped. No prompt is sent, so nothing of the plan is spent, and the
+ * is stopped. Before the close it switches the session through each offered
+ * model to read the thinking levels the program names for it. No prompt is
+ * sent, so nothing of the plan is spent, and the
  * program runs in a folder the app owns (`--gemini-dir`), never the
  * person's own Antigravity folder, so their rules, hooks and servers stay
  * out.
@@ -34,6 +43,8 @@ export type SignInCheck =
       tier?: string;
       /** The models the opened session offered. */
       offered: OfferedModel[];
+      /** Each offered model's thinking menu the program named, by model id. */
+      levels: Map<string, ReasoningCapabilities>;
     }
   | { signedIn: false; why: "signed-out" | "timed-out" | "stopped" | "other" };
 
@@ -115,15 +126,13 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
     if (!isRecord(opened) || typeof opened.sessionId !== "string" || !opened.sessionId) {
       return { signedIn: false, why: "other" };
     }
+    const choice = modelChoiceOf(opened);
+    const levels = await readLevels(acp, opened.sessionId, opened);
     // The session opened: that is the answer. Closing it is good manners,
     // and a program that refuses or never answers the close changes nothing.
     await acp.request("session/close", { sessionId: opened.sessionId }, 2_000).catch(() => {});
     const tier = tierOf(opened);
-    return {
-      signedIn: true,
-      ...(tier ? { tier } : {}),
-      offered: modelChoiceOf(opened).offered,
-    };
+    return { signedIn: true, ...(tier ? { tier } : {}), offered: choice.offered, levels };
   } catch (caught) {
     if (timedOut) return { signedIn: false, why: "timed-out" };
     if (caught instanceof AcpError && caught.code === ACP_AUTH_REQUIRED) {
@@ -144,6 +153,55 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
       } catch {}
     }
   }
+}
+
+/** How long one model switch may take while the check reads levels. */
+const SWITCH_WAIT_MS = 5_000;
+
+/**
+ * Each offered model's thinking menu: `session/new` names the current
+ * model's, and each other model's comes from the full option list the
+ * program sends when the session switches to it, attributed to the model
+ * that list names as current. A switch that fails or runs out of time ends
+ * the reading with what it has: the session already opened, which is the
+ * check's answer.
+ */
+async function readLevels(
+  acp: AcpConnection,
+  sessionId: string,
+  opened: Record<string, unknown>,
+): Promise<Map<string, ReasoningCapabilities>> {
+  const levels = new Map<string, ReasoningCapabilities>();
+  const heard = (answer: unknown, asked?: string) => {
+    if (!isRecord(answer) || !Array.isArray(answer.configOptions)) return;
+    const model = modelChoiceOf(answer).current ?? asked;
+    if (model) levels.set(model, thinkingCapabilitiesOf(thinkingChoiceOf(answer)));
+  };
+  heard(opened);
+  const choice = modelChoiceOf(opened);
+  // Without a model selector the program sends no option list on a switch.
+  if (!choice.configId) return levels;
+  const stopListening = acp.onNotification((method, params) => {
+    if (method !== "session/update" || !isRecord(params) || params.sessionId !== sessionId) return;
+    const update = isRecord(params.update) ? params.update : undefined;
+    if (update?.sessionUpdate === "config_option_update") heard(update);
+  });
+  try {
+    for (const model of choice.offered.filter(isOfferedAntigravityModel)) {
+      if (levels.has(model.id)) continue;
+      const reply = await acp.request(
+        "session/set_config_option",
+        { sessionId, configId: choice.configId, value: model.id },
+        SWITCH_WAIT_MS,
+      );
+      heard(reply, model.id);
+    }
+  } catch {
+    // The levels read so far stand; the rest keep the shipped menu.
+  } finally {
+    stopListening();
+  }
+  return levels;
 }
 
 /** The plan tier a `session/new` answer names, as the program 1.5.20 names it. */

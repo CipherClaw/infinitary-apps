@@ -8,6 +8,7 @@ import {
   isOfferedAntigravityModel,
   type OfferedModel,
   openingThinking,
+  thinkingCapabilitiesOf,
   thinkingChoiceOf,
   toolNameOf,
 } from "./acpReading";
@@ -291,5 +292,60 @@ describe("the thinking level a session opens at", () => {
     expect(openingThinking(thinkingChoiceOf({}), "high", false)).toEqual({
       reasoning: { level: "default" },
     });
+  });
+});
+
+/**
+ * Intent: outside issue #997 and #982's thinking-level ask (INF-11388 part 2).
+ * agy names a model's levels None, Low, Medium, High, Extra and Max; Extra is
+ * Extra high and Max a rung of its own, where Max used to read as Extra high.
+ */
+describe("a model's thinking menu", () => {
+  const named = (options: { value: string; name: string }[]) => ({
+    configOptions: [
+      {
+        id: "thought_level",
+        name: "Thinking Level",
+        category: "thought_level",
+        type: "select",
+        currentValue: options[0]?.value,
+        options,
+      },
+    ],
+  });
+
+  it("lists Extra as Extra high and Max as Max, and leaves out None", () => {
+    const choice = thinkingChoiceOf(
+      named([
+        { value: "none", name: "None" },
+        { value: "low", name: "Low" },
+        { value: "medium", name: "Medium" },
+        { value: "high", name: "High" },
+        { value: "xhigh", name: "Extra" },
+        { value: "max", name: "Max" },
+      ]),
+    );
+    expect(thinkingCapabilitiesOf(choice)).toEqual({
+      levels: ["low", "medium", "high", "xhigh", "max"],
+    });
+    expect(openingThinking(choice, "max", false).value).toBe("max");
+    expect(openingThinking(choice, "xhigh", false).value).toBe("xhigh");
+  });
+
+  it("reads a level named Extra high as Extra high, never High", () => {
+    const choice = thinkingChoiceOf(
+      named([
+        { value: "high", name: "High" },
+        { value: "extra_high", name: "Extra high" },
+      ]),
+    );
+    expect(thinkingCapabilitiesOf(choice)).toEqual({ levels: ["high", "xhigh"] });
+    expect(openingThinking(choice, "xhigh", false).value).toBe("extra_high");
+  });
+
+  it("shows the model's own fixed entry when it offers no level", () => {
+    expect(
+      thinkingCapabilitiesOf(thinkingChoiceOf(named([{ value: "none", name: "None" }]))),
+    ).toEqual({ levels: [], fixed: "default" });
   });
 });

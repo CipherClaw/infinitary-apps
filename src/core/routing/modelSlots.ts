@@ -21,6 +21,7 @@ import {
 import { catalogEntry, providerServesRole, speedOfferFor } from "@shared/providers";
 import type { ModelsCatalogView } from "@shared/quota";
 import { servedModelKey } from "@shared/quota";
+import type { Reasoning } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import { isOfferedAntigravityModel } from "../antigravity/acpReading";
 import { openingReasoning } from "../session/session";
@@ -552,16 +553,9 @@ export class ModelSlots {
                 SLOTS.map((slot) => {
                   const chosen = choices?.[slot];
                   const requested = chosen ?? levelDefaultReasoning(slot);
-                  const effective = !capabilities
-                    ? undefined
-                    : capabilities.fixed
-                      ? { level: capabilities.fixed }
-                      : (openingReasoning(
-                          ["low", "medium", "high", "xhigh", "max"],
-                          capabilities.levels,
-                          requested,
-                          false,
-                        ) ?? { level: "default" });
+                  const effective = capabilities
+                    ? effectiveReasoning(capabilities, requested)
+                    : undefined;
                   return [
                     slot,
                     { ...(chosen ? { chosen } : {}), ...(effective ? { effective } : {}) },
@@ -741,4 +735,26 @@ function listedKeysIn(models: readonly PiModelRef[], kept: ReadonlySet<string>):
     for (const id of listedIds(provider, ids, keptIds)) listed.add(offeringKey({ provider, id }));
   }
   return listed;
+}
+
+/**
+ * The reasoning a level's row shows a model running at for the level it
+ * asks for: the model's fixed entry, else the asked level or the nearest
+ * below it the model offers, as a session opening on it sends.
+ */
+export function effectiveReasoning(
+  capabilities: ReasoningCapabilities,
+  requested: ReasoningChoice,
+): Reasoning {
+  if (capabilities.fixed) return { level: capabilities.fixed };
+  return (
+    openingReasoning(
+      ["low", "medium", "high", "xhigh", "max"],
+      capabilities.levels,
+      requested,
+      false,
+    ) ?? {
+      level: "default",
+    }
+  );
 }

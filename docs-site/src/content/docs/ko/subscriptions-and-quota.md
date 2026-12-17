@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "0f1ee4afce33df51"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -139,6 +139,7 @@ Antigravity CLI가 아직 로그인되어 있지 않으면 **Google로 로그인
 한 컴퓨터에 Antigravity 계정을 둘 이상 연결했다면, Infinitary는 활성 계정을 남기고 나머지는 제거하며, 저장해 두었던 Antigravity 로그인을 삭제하고 카드로 알려 줘요.
 Infinitary는 로그인한 직후, 시작할 때, 몇 시간마다, 그리고 설정에서 **인텔리전스**를 열 때 메시지를 보내지 않고 요금제가 제공하는 Gemini 모델을 Antigravity에 물어보므로, Google이 요금제에 추가한 모델이 저절로 나타나요.
 Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제외돼요.
+**모델** 보드에서 각 Antigravity 모델의 추론 메뉴에는 Antigravity가 그 모델에 제공하는 수준이 **매우 높음**과 **최대**까지 포함해 나와요. 수준을 제공하지 않는 모델은 **모델 기본값**으로 보여 줘요.
 사용량은 크루가 작업하는 동안 5분마다, 그리고 **인텔리전스**를 열거나 **새로 고침**을 누를 때 읽어요.
 
 ## 요금제의 사용 한도 읽기 {#read-your-plans-allowance}

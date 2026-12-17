@@ -10,6 +10,7 @@ import {
 } from "@shared/antigravity";
 import { CLIENT_MISSING } from "@shared/claudeClient";
 import * as m from "@shared/i18n/messages.generated";
+import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { keepsOneAccount, type ProviderUnavailable } from "@shared/providers";
 import {
   type AccountBackend,
@@ -140,7 +141,13 @@ const SIGN_IN_CHECK_FOLDER = "check";
  * offered no Gemini model (`no-gemini`).
  */
 export type OfferCheck =
-  | { outcome: "opened"; offered: OfferedModel[]; tierChanged: boolean }
+  | {
+      outcome: "opened";
+      offered: OfferedModel[];
+      /** Each offered model's thinking menu the check read (`checkSignIn`). */
+      levels?: Map<string, ReasoningCapabilities>;
+      tierChanged: boolean;
+    }
   | { outcome: "skipped"; why: "missing" | "signing-in" }
   | { outcome: "failed"; why: "signed-out" | "timed-out" | "stopped" | "other" | "no-gemini" };
 
@@ -156,8 +163,12 @@ export type AntigravityAuthBackendOptions = {
   clientVersion?: string;
   /** Whether Google's Antigravity app or IDE is here; `antigravityAppFound` by default. */
   appFound?: (env: NodeJS.ProcessEnv) => boolean;
-  /** Hears the models a check's opened session offered, as each session's are heard. */
-  onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
+  /** Hears the models a check's opened session offered and their thinking menus, as each session's are heard. */
+  onOffered?: (
+    accountId: string,
+    models: readonly OfferedModel[],
+    levels: ReadonlyMap<string, ReasoningCapabilities>,
+  ) => void;
   /** Hears each sign-in that ended signed in, once it has read what the program offers. */
   onSignedIn?: (accountId: string) => void;
 };
@@ -342,7 +353,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     if (bridge.signal?.aborted) throw new Error("The sign-in was stopped.");
     if (!checked.signedIn) return false;
     writeTier(request.dir, checked.tier ?? null);
-    this.options.onOffered?.(request.accountId, checked.offered);
+    this.options.onOffered?.(request.accountId, checked.offered, checked.levels);
     return true;
   }
 
@@ -361,7 +372,7 @@ export class AntigravityAuthBackend implements AccountBackend {
   ): Promise<void> {
     const checked = await this.ask(request, env, program, where);
     if (!checked.signedIn) return;
-    this.options.onOffered?.(request.accountId, checked.offered);
+    this.options.onOffered?.(request.accountId, checked.offered, checked.levels);
     try {
       writeTier(request.dir, checked.tier ?? null);
     } catch {
@@ -452,7 +463,7 @@ export class AntigravityAuthBackend implements AccountBackend {
         // The row keeps the tier it named; the next check writes again.
       }
     }
-    return { outcome: "opened", offered: checked.offered, tierChanged };
+    return { outcome: "opened", offered: checked.offered, levels: checked.levels, tierChanged };
   }
 
   /**

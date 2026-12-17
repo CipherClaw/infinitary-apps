@@ -147,15 +147,23 @@ export function createAccountStore(
     pi,
     modelsForAccount: ({ accountId, providerId }) => {
       const read = served?.read(accountId);
-      if (read)
-        return read.models.map((model) => ({
-          provider: providerId,
-          id: model.id,
-          ...(model.name ? { name: model.name } : {}),
-        }));
-      if (providerId === CLAUDE_PROVIDER_ID) return claudeAvailableModels();
-      if (providerId === ANTIGRAVITY_PROVIDER_ID) return antigravityAvailableModels();
-      return [];
+      const models: { provider: string; id: string; name?: string }[] = read
+        ? read.models.map((model) => ({
+            provider: providerId,
+            id: model.id,
+            ...(model.name ? { name: model.name } : {}),
+          }))
+        : providerId === CLAUDE_PROVIDER_ID
+          ? claudeAvailableModels()
+          : providerId === ANTIGRAVITY_PROVIDER_ID
+            ? antigravityAvailableModels()
+            : [];
+      if (providerId !== ANTIGRAVITY_PROVIDER_ID || !antigravityOffers) return models;
+      // Each model's own thinking menu, as the program last named it on this sign-in.
+      return models.map((model) => ({
+        ...model,
+        reasoningCapabilities: antigravityOffers.capabilities(accountId, model.id),
+      }));
     },
     ...(rail === "home"
       ? {}

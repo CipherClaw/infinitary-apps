@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "0f1ee4afce33df51"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -139,6 +139,7 @@ Infinitary 在每台電腦上使用 Antigravity CLI 已登入的 Google 帳號�
 如果你在一台電腦上連接過多個 Antigravity 帳號，Infinitary 會保留目前使用的那個，移除其他帳號，刪除它先前儲存的 Antigravity 登入，並用一張卡片告訴你。
 Infinitary 會在你登入後、啟動時、每隔幾小時以及你在設定中開啟 **智慧** 時詢問 Antigravity 你的方案提供哪些 Gemini 模型，不傳送任何訊息，因此 Google 新增到你方案中的模型會自動出現。
 Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內。
+在 **模型** 看板上，每個 Antigravity 模型的推理選單列出 Antigravity 為該模型提供的級別，包括 **極高** 和 **最大**；不提供任何級別的模型顯示 **模型預設**。
 它的額度在你的船員使用它時每五分鐘讀取一次，你開啟 **智慧** 或按 **重新整理** 時也會讀取。
 
 ## 查看方案額度 {#read-your-plans-allowance}

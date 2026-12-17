@@ -169,11 +169,14 @@ describe("Antigravity's background offer check", () => {
     expect(app.listed()).toEqual([B.id]);
 
     // Each check opened one session with no tool servers, sent no prompt and closed it,
-    // in a folder inside the account's own, which it removed.
+    // in a folder inside the account's own, which it removed. The check offering
+    // A and B switched to B to read its thinking levels (INF-11388 part 2).
     const log = app.agy.log();
-    expect(methods(log)).toEqual(
-      Array(3).fill(["initialize", "session/new", "session/close"]).flat(),
-    );
+    expect(methods(log)).toEqual([
+      ...["initialize", "session/new", "session/close"],
+      ...["initialize", "session/new", "session/set_config_option", "session/close"],
+      ...["initialize", "session/new", "session/close"],
+    ]);
     for (const start of starts(log)) {
       expect(start.args).toEqual(["acp", "--gemini-dir", join(app.folder, "offer-check")]);
     }
@@ -182,6 +185,51 @@ describe("Antigravity's background offer check", () => {
     }
     expect(existsSync(join(app.folder, "offer-check"))).toBe(false);
     expect(app.settled.filter((id) => id === ACCOUNT_ID)).toHaveLength(3);
+  });
+
+  /**
+   * Intent: outside issue #997 and #982's thinking-level ask (INF-11388
+   * part 2): each Antigravity model's thinking menu lists the levels the
+   * program offers that model, read at the offer check by switching through
+   * the offered models with no prompt; Extra high and Max are separate rungs;
+   * a model offering none shows its own fixed entry; until read, Low, Medium
+   * and High stay.
+   */
+  it("gives each offered model the thinking menu the program names for it", async () => {
+    const C = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
+    const app = await setUp({
+      models: [A, B, C],
+      thoughtLevelsByModel: {
+        [A.id]: ["low", "medium", "high", "xhigh", "max"],
+        [B.id]: ["low", "high"],
+      },
+      turns: [],
+    });
+    const menus = () =>
+      Object.fromEntries(
+        (
+          app.vault.availableModelsByAccount().find((row) => row.accountId === ACCOUNT_ID)
+            ?.models ?? []
+        ).map((model) => [model.id, model.reasoningCapabilities]),
+      );
+    expect(menus()).toEqual({ [A.id]: { levels: ["low", "medium", "high"] } });
+
+    await app.home.checkOffers();
+    expect(menus()).toEqual({
+      [A.id]: { levels: ["low", "medium", "high", "xhigh", "max"] },
+      [B.id]: { levels: ["low", "high"] },
+      [C.id]: { levels: [], fixed: "default" },
+    });
+    const log = app.agy.log();
+    expect(
+      log
+        .filter((entry) => entry.method === "session/set_config_option")
+        .map((entry) => entry.params),
+    ).toEqual([
+      expect.objectContaining({ configId: "model", value: B.id }),
+      expect.objectContaining({ configId: "model", value: C.id }),
+    ]);
+    expect(methods(log)).not.toContain("session/prompt");
   });
 
   it("shows the plan tier the program names on the account's row", async () => {
@@ -427,8 +475,15 @@ describe("An Antigravity sign-in", () => {
       expect(
         starts(log).filter((entry) => (entry.args as string[]).includes("--login")),
       ).toHaveLength(1);
+      // The read switched to Carbon and Hydrogen to read their thinking levels (INF-11388 part 2).
       const signedIn = log.findIndex((entry) => entry.code === "4/0Abc-code");
-      expect(methods(log.slice(signedIn))).toEqual(["initialize", "session/new", "session/close"]);
+      expect(methods(log.slice(signedIn))).toEqual([
+        "initialize",
+        "session/new",
+        "session/set_config_option",
+        "session/set_config_option",
+        "session/close",
+      ]);
     },
   );
 
@@ -468,9 +523,11 @@ describe("Check for new models on an Antigravity account", () => {
 
     expect(await app.home.checkAccount(ACCOUNT_ID)).toBe("checked");
     expect(app.listed()).toEqual([A.id, B.id]);
-    expect(methods(app.agy.log())).toEqual(
-      Array(2).fill(["initialize", "session/new", "session/close"]).flat(),
-    );
+    // The second check switched to B to read its thinking levels (INF-11388 part 2).
+    expect(methods(app.agy.log())).toEqual([
+      ...["initialize", "session/new", "session/close"],
+      ...["initialize", "session/new", "session/set_config_option", "session/close"],
+    ]);
   });
 
   it.each([

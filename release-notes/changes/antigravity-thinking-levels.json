@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-thinking-levels",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Each Antigravity model's reasoning menu lists the levels it offers",
+      "body": "On the Models board, an Antigravity model's reasoning menu now lists the levels Antigravity offers that model, Extra high and Max included. Before, every Antigravity model listed Low, Medium and High, and Max was sent as Extra high. A model that offers no levels shows Model's own, and the level Auto shows is the one your crewmate runs at.",
+      "picture": {
+        "dark": "antigravity-thinking-levels-dark.webp",
+        "light": "antigravity-thinking-levels-light.webp",
+        "alt": "The Models board's four levels, where the Antigravity model Gemini 4 Neon shows Model's own and Gemini 4 Hydrogen is set to Max reasoning"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

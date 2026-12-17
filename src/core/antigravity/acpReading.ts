@@ -1,5 +1,6 @@
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
+import type { ReasoningCapabilities } from "@shared/modelSlots";
 import type { Reasoning } from "@shared/reasoning";
 import { openingReasoning, type ThinkingLevel } from "../session/session";
 import { isRecord } from "./acpConnection";
@@ -186,15 +187,23 @@ export function chooseGeminiModel(
 /** The thinking levels a session offers, by the config option that sets them. */
 export type ThinkingChoice = { configId: string; levels: Map<ThinkingLevel, string> };
 
+/**
+ * The rung each of the program's thinking words reads as, checked in this
+ * order so that "Extra high" is never read as High. Google's ACP guide names
+ * the program's levels None, Low, Medium, High, Extra and Max: None is no
+ * rung, Extra is Extra high and Max is a rung of its own above it.
+ */
 const LEVEL_WORDS: readonly [ThinkingLevel, RegExp][] = [
-  ["low", /\blow\b/i],
-  ["medium", /\bmedium\b/i],
+  ["max", /\bmax(?:imum)?\b/i],
+  ["xhigh", /\b(?:xhigh|extra(?:[ _-]?high)?)\b/i],
   ["high", /\bhigh\b/i],
-  ["xhigh", /\b(?:max|xhigh|extra high)\b/i],
+  ["medium", /\bmedium\b/i],
+  ["low", /\blow\b/i],
 ];
 
-const LEVEL_ORDER: readonly ThinkingLevel[] = ["low", "medium", "high", "xhigh"];
+const LEVEL_ORDER: readonly ThinkingLevel[] = ["low", "medium", "high", "xhigh", "max"];
 
+/** The thinking levels a full option list offers, or undefined when it offers none. */
 export function thinkingChoiceOf(response: unknown): ThinkingChoice | undefined {
   if (!isRecord(response)) return undefined;
   const option = selectOptions(response.configOptions).find(
@@ -209,6 +218,15 @@ export function thinkingChoiceOf(response: unknown): ThinkingChoice | undefined 
     if (level && !levels.has(level)) levels.set(level, value.id);
   }
   return levels.size > 0 ? { configId: option.id, levels } : undefined;
+}
+
+/**
+ * A model's thinking menu from the levels its option list offered: those
+ * rungs, lowest first, or the model's own fixed entry when it offers none.
+ */
+export function thinkingCapabilitiesOf(choice: ThinkingChoice | undefined): ReasoningCapabilities {
+  const levels = LEVEL_ORDER.filter((rung) => choice?.levels.has(rung));
+  return levels.length > 0 ? { levels } : { levels: [], fixed: "default" };
 }
 
 /**
