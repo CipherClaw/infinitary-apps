@@ -155,6 +155,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | passcode (iOS) | code | As French iOS says "Face ID et code". |
 | phone | téléphone | |
 | plan | forfait | The word on a French bill. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | planificateur / exécutant | Masculine. |
 | plugin, extension (never said) | panneau | |
 | Point at | Désigner | The button; "désignez-la" in a sentence. |
 | policy (an organization's, set by an administrator) | stratégie | As the catalog's Set by your organization rows say, and as Windows French names a policy; feminine. |

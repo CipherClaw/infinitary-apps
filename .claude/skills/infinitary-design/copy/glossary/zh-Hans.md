@@ -163,6 +163,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | pin (a task) | 固定 | As for a pinned model. |
 | plan | 套餐 | A subscription plan, distinct from a task's 计划. |
 | plan (a task's list of steps) | 计划 | |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | 规划模型 / 执行模型 | Said as models; kept apart from a task's 计划. |
 | Point at | 指向 | The button and the verb alike. |
 | policy (an organization's, on a managed computer) | 策略 | As Settings → General's “由你的组织设置” names it. |
 | policy address | 策略地址 | The HTTPS address an administrator serves a signed policy from. |

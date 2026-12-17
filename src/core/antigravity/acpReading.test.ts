@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { narrowServedThere } from "../models/piAccountLists";
 import {
-  chooseGeminiModel,
+  chooseAntigravityModel,
   isOfferedAntigravityModel,
   type OfferedModel,
   openingThinking,
@@ -45,32 +45,38 @@ describe("the model a session runs on", () => {
   const flash = { id: "gemini-3-flash", name: "Gemini 3 Flash" };
   const other = { id: "gpt-oss-120b", name: "GPT-OSS 120B" };
 
-  it("keeps the program's current model when it is Gemini, else takes the first Gemini one", () => {
+  // #982: every offered model but Orchestrator runs, Claude and GPT included.
+  const orch = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
+
+  it("keeps the program's current model when the app runs it, else takes the first one it runs", () => {
     expect(
-      chooseGeminiModel({ current: flash.id, offered: [other, gemini, flash] }, undefined),
-    ).toBe(flash);
+      chooseAntigravityModel({ current: other.id, offered: [orch, other, gemini] }, undefined),
+    ).toBe(other);
     expect(
-      chooseGeminiModel({ current: other.id, offered: [other, gemini, flash] }, undefined),
-    ).toBe(gemini);
+      chooseAntigravityModel({ current: orch.id, offered: [orch, other, gemini] }, undefined),
+    ).toBe(other);
+    expect(chooseAntigravityModel({ current: flash.id, offered: [gemini, flash] }, undefined)).toBe(
+      flash,
+    );
   });
 
-  it("keeps the program's own model when it lists none, only when that one is Gemini", () => {
-    expect(chooseGeminiModel({ current: gemini.id, offered: [] }, undefined)).toEqual({
-      id: gemini.id,
-      name: gemini.id,
+  it("keeps the program's own model when it lists none, unless that one is an Orchestrator", () => {
+    expect(chooseAntigravityModel({ current: other.id, offered: [] }, undefined)).toEqual({
+      id: other.id,
+      name: other.id,
     });
     // A reattach asks for the model it ran on, the program's own here.
-    expect(chooseGeminiModel({ current: gemini.id, offered: [] }, gemini.id)).toEqual({
+    expect(chooseAntigravityModel({ current: gemini.id, offered: [] }, gemini.id)).toEqual({
       id: gemini.id,
       name: gemini.id,
     });
-    expect(chooseGeminiModel({ current: other.id, offered: [] }, undefined)).toBe(
-      `Infinitary runs Antigravity on Gemini models only, and ${other.id} is not one.`,
+    expect(chooseAntigravityModel({ current: orch.id, offered: [] }, undefined)).toBe(
+      `${orch.id} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`,
     );
   });
 
   it("refuses a model the sign-in does not offer", () => {
-    expect(chooseGeminiModel({ current: gemini.id, offered: [gemini] }, "gemini-9")).toBe(
+    expect(chooseAntigravityModel({ current: gemini.id, offered: [gemini] }, "gemini-9")).toBe(
       "Antigravity does not offer the model gemini-9 on this sign-in.",
     );
   });
@@ -111,19 +117,20 @@ describe("the model a session runs on", () => {
   });
 
   it("refuses a wanted Orchestrator with Orchestrator words and moves off an Orchestrator default", () => {
-    const orch = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
     const neon = { id: "gemini-4-neon", name: "Gemini 4 Neon" };
-    expect(chooseGeminiModel({ current: orch.id, offered: recordedOffer }, orch.id)).toBe(
-      "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+    const refused = (name: string) =>
+      `${name} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`;
+    expect(chooseAntigravityModel({ current: orch.id, offered: recordedOffer }, orch.id)).toBe(
+      refused("Orchestrator (Neon)"),
     );
     expect(
-      chooseGeminiModel({ current: neon.id, offered: recordedOffer.slice(0, 3) }, orch.id),
-    ).toBe(`${orch.id} works only inside Antigravity, so Infinitary cannot run it.`);
-    expect(chooseGeminiModel({ current: orch.id, offered: recordedOffer }, undefined)).toEqual(
+      chooseAntigravityModel({ current: neon.id, offered: recordedOffer.slice(0, 3) }, orch.id),
+    ).toBe(refused(orch.id));
+    expect(chooseAntigravityModel({ current: orch.id, offered: recordedOffer }, undefined)).toEqual(
       neon,
     );
-    expect(chooseGeminiModel({ current: orch.id, offered: [] }, undefined)).toBe(
-      `${orch.id} works only inside Antigravity, so Infinitary cannot run it.`,
+    expect(chooseAntigravityModel({ current: orch.id, offered: [] }, undefined)).toBe(
+      refused(orch.id),
     );
   });
 
@@ -215,13 +222,13 @@ describe("the model a session runs on", () => {
       }
 
       // 2. Session model choice (default and explicit wanted)
-      const pickedDefault = chooseGeminiModel({ current, offered }, undefined);
+      const pickedDefault = chooseAntigravityModel({ current, offered }, undefined);
       if (typeof pickedDefault !== "string") {
         expect(hasOrch(pickedDefault)).toBe(false);
       }
       const wantedCandidate =
         offered.length > 0 && next() < 0.7 ? pickFrom(next, offered) : makeModel();
-      const pickedWanted = chooseGeminiModel({ current, offered }, wantedCandidate.id);
+      const pickedWanted = chooseAntigravityModel({ current, offered }, wantedCandidate.id);
       if (typeof pickedWanted !== "string") {
         expect(hasOrch(pickedWanted)).toBe(false);
       }

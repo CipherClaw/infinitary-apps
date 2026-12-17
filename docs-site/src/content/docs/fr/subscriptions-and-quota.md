@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "8123fd7738f6ec2e"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -120,7 +120,7 @@ Infinitary exécute Antigravity CLI tel que Google le distribue et confie à cha
 Sa puce figure parmi les abonnements marqués **équipage seulement**, et votre second tourne sur un autre abonnement.
 Si votre second était sur un modèle Antigravity, Infinitary le passe à son prochain démarrage au choix automatique parmi vos autres abonnements, et une carte nomme le nouveau modèle ; sans autre abonnement connecté, le premier écran vous demande d’en connecter un.
 
-Si Antigravity CLI (`agy`) de Google est installé sur votre ordinateur, **Ajouter un compte** propose aussi **Antigravity**, pour que vos équipiers travaillent avec les modèles Gemini de votre forfait Google AI.
+Si Antigravity CLI (`agy`) de Google est installé sur votre ordinateur, **Ajouter un compte** propose aussi **Antigravity**, pour que vos équipiers travaillent avec les modèles de votre forfait Google AI, modèles Claude compris.
 Infinitary lance Antigravity CLI, que Google installe à part de son app et de son IDE Antigravity.
 Sans lui, la puce **Antigravity** est grisée avec **installez d’abord Antigravity CLI**, et le lien **Installer Antigravity CLI** à côté ouvre [la page d’installation de Google](https://antigravity.google/docs/getting-started/?tab=cli).
 Sur un Mac doté de l’app ou de l’IDE Antigravity sans Antigravity CLI, la puce le dit quand vous vous y arrêtez.
@@ -135,9 +135,13 @@ Chaque ordinateur connecte un seul compte Antigravity, qui doit être votre prop
 Pour utiliser un autre compte Google, connectez Antigravity CLI à ce compte sur l'ordinateur ; Infinitary le suit.
 Arrêtez d’abord tout travail Antigravity sur cet ordinateur, car un Antigravity CLI en cours peut réécrire le compte précédent.
 Si vous aviez connecté plus d'un compte Antigravity sur un ordinateur, Infinitary garde le compte actif, retire les autres, supprime les connexions Antigravity qu'il avait enregistrées, et une carte vous le dit.
-Infinitary demande à Antigravity quels modèles Gemini votre forfait propose juste après votre connexion, au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
-Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
+Infinitary demande à Antigravity quels modèles votre forfait propose juste après votre connexion, au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
+Les modèles Orchestrator d’Antigravity sont écartés, car les réglages propres à Antigravity choisissent leur planificateur, leur exécutant et leurs niveaux de raisonnement, et Infinitary ne peut ni les choisir ni les afficher.
+Quand votre forfait propose Claude, Claude Opus démarre en **Difficile** et Claude Sonnet en **Normale**, donc vos équipiers dépensent l’allocation Claude de votre forfait dès votre connexion, avant que vous ne placiez vous-même un modèle.
+Pour tenir votre équipage à l’écart de Claude, déplacez ces lignes vers **Inutilisés** dans **Modèles**.
 Son quota est lu toutes les cinq minutes pendant que votre équipage travaille dessus, et quand vous ouvrez **Intelligence** ou appuyez sur **Actualiser**.
+Google donne à chaque groupe de modèles sa propre allocation hebdomadaire, donc la ligne affiche une jauge pour les modèles Gemini et une pour les modèles Claude et GPT.
+Quand un groupe est épuisé, seuls les équipiers sur les modèles de ce groupe se mettent en pause jusqu’à sa réinitialisation, et l’autre groupe continue de travailler.
 
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}
 

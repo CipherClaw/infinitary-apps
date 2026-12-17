@@ -41,7 +41,9 @@ function allowance(
       () => accounts,
       (id) => signedOut.has(id),
     ),
-    record: (accountId, window) => recorded.push([accountId, window]),
+    record: (accountId, windows) => {
+      for (const window of windows) recorded.push([accountId, window]);
+    },
     read,
     ...extra,
   });
@@ -173,7 +175,9 @@ describe("the Antigravity allowance", () => {
         () => false,
       ),
       activeAccountId: () => active,
-      record: (id, window) => recorded.push([id, window]),
+      record: (id, windows) => {
+        for (const window of windows) recorded.push([id, window]);
+      },
       onWorkingRead,
       read: async (account) => {
         if (account) called.push(account.id);

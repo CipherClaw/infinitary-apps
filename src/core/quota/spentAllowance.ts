@@ -174,6 +174,13 @@ export function recordCutOff(
   cutOff: CutOff,
   now: number,
 ): void {
+  if (cutOff.class === "no_headroom" && cutOff.model && cutOff.limit !== undefined) {
+    // A spent model-group limit (Antigravity's usage report, read when the
+    // turn failed) holds that model alone, whatever room the account's other
+    // groups have: no account-wide window bounds it.
+    if (cutOff.resetsAt !== undefined) seams.hold(accountId, cutOff);
+    return;
+  }
   const spent = heldAgainst(cutOff, seams.providerOf(accountId), seams.latest(), accountId, now);
   const held = spentAllowanceHold(
     cutOff,

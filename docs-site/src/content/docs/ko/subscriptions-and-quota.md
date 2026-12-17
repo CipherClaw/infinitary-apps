@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "8123fd7738f6ec2e"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -120,7 +120,7 @@ Infinitary는 Antigravity CLI를 Google이 배포한 그대로 실행하고 각 
 칩은 **선원 전용** 구독들과 함께 있고, 일등항해사는 다른 구독에서 실행돼요.
 일등항해사가 Antigravity 모델을 쓰고 있었다면, Infinitary가 다음 시작 때 다른 구독 중 자동 선택으로 옮기고 카드로 새 모델을 알려 줘요. 연결된 다른 구독이 없으면 첫 화면에서 하나를 연결하라고 해요.
 
-컴퓨터에 Google의 Antigravity CLI(`agy`)가 설치되어 있으면 **계정 추가**에 **Antigravity**도 나타나서, 선원이 Google AI 요금제의 Gemini 모델로 일할 수 있어요.
+컴퓨터에 Google의 Antigravity CLI(`agy`)가 설치되어 있으면 **계정 추가**에 **Antigravity**도 나타나서, 선원이 Claude 모델을 포함해 Google AI 요금제의 모델로 일할 수 있어요.
 Infinitary는 Antigravity CLI를 실행하고, Google은 이를 Antigravity 앱이나 IDE와 따로 설치해요.
 없으면 **Antigravity** 칩이 **먼저 Antigravity CLI 설치 필요**와 함께 흐리게 표시되고, 옆의 **Antigravity CLI 설치** 링크가 [Google 설치 페이지](https://antigravity.google/docs/getting-started/?tab=cli)를 열어요.
 Antigravity 앱이나 IDE는 있지만 Antigravity CLI가 없는 Mac에서는 칩에 포인터를 올리면 그렇게 알려 줘요.
@@ -135,9 +135,13 @@ Antigravity CLI가 아직 로그인되어 있지 않으면 **Google로 로그인
 다른 Google 계정을 쓰려면 그 컴퓨터에서 Antigravity CLI를 그 계정으로 로그인하세요. Infinitary가 그대로 따라가요.
 먼저 그 컴퓨터의 Antigravity 작업을 모두 멈추세요. 실행 중인 Antigravity CLI가 이전 계정을 다시 써 넣을 수 있어요.
 한 컴퓨터에 Antigravity 계정을 둘 이상 연결했다면, Infinitary는 활성 계정을 남기고 나머지는 제거하며, 저장해 두었던 Antigravity 로그인을 삭제하고 카드로 알려 줘요.
-Infinitary는 로그인한 직후, 시작할 때, 몇 시간마다, 그리고 설정에서 **인텔리전스**를 열 때 메시지를 보내지 않고 요금제가 제공하는 Gemini 모델을 Antigravity에 물어보므로, Google이 요금제에 추가한 모델이 저절로 나타나요.
-Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제외돼요.
+Infinitary는 로그인한 직후, 시작할 때, 몇 시간마다, 그리고 설정에서 **인텔리전스**를 열 때 메시지를 보내지 않고 요금제가 제공하는 모델을 Antigravity에 물어보므로, Google이 요금제에 추가한 모델이 저절로 나타나요.
+Antigravity의 Orchestrator 모델은 플래너, 실행기, 추론 수준을 Antigravity 자체 설정이 고르고 Infinitary는 이를 고르거나 보여 줄 수 없어서 제외돼요.
+요금제가 Claude를 제공하면 Claude Opus는 **어려움**에서, Claude Sonnet은 **보통**에서 시작하므로, 직접 모델을 배치하기 전에도 로그인한 순간부터 선원이 요금제의 Claude 사용 한도를 써요.
+선원들이 Claude를 쓰지 않게 하려면 **모델**에서 그 행들을 **사용 안 함**으로 옮기세요.
 사용량은 크루가 작업하는 동안 5분마다, 그리고 **인텔리전스**를 열거나 **새로 고침**을 누를 때 읽어요.
+Google은 모델 그룹마다 주간 사용 한도를 따로 두기 때문에, 행에는 Gemini 모델용 측정기 하나와 Claude 및 GPT 모델용 측정기 하나가 보여요.
+한 그룹의 한도를 다 쓰면 그 그룹의 모델을 쓰는 선원만 다시 채워질 때까지 일시 중지되고, 다른 그룹은 계속 일해요.
 
 ## 요금제의 사용 한도 읽기 {#read-your-plans-allowance}
 

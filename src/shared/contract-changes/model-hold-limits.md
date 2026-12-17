@@ -1,0 +1,3 @@
+Adds the optional `limit` field to a typed cut-off and to each of an account view's `modelHolds`: the name of the model group whose own spent limit holds that one model, as the provider names it (an Antigravity usage report's "Claude and GPT models"), when that and not usage credits is what is spent.
+A computer that runs work sends it on its rows and its turns' cut-offs, and a home that lists this change tells the first mate that the group's limit is spent rather than usage credits.
+An older side ignores the field and reads the hold as one for usage credits, as before; the hold itself is the same.

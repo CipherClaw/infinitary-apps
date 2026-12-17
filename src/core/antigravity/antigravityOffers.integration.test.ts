@@ -112,7 +112,7 @@ async function setUp(
   );
   home.connect(
     vault,
-    { record: () => {} },
+    { replace: () => {} },
     { latest: () => undefined, refresh: async () => undefined },
     (accountId, cutOff) => vault.noteCutOff(accountId, cutOff),
     { served, accountsDir },
@@ -197,9 +197,9 @@ describe("Antigravity's background offer check", () => {
     ["exiting", { exitAt: "session/new", turns: [] }, "stopped"],
     ["malformed", { malformedAt: "session/new", turns: [] }, "other"],
     [
-      "offering no Gemini model",
-      { models: [{ id: "claude-sonnet", name: "Claude Sonnet" }], turns: [] },
-      "no-gemini",
+      "offering only Orchestrator models",
+      { models: [{ id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" }], turns: [] },
+      "none-to-run",
     ],
   ] satisfies [string, AgyScenario, string][])(
     "keeps the offers and tier, records no sign-out and logs once when the program is %s",
@@ -568,7 +568,7 @@ describe("Check for new models on an Antigravity account", () => {
     );
     home.connect(
       vault,
-      { record: () => {} },
+      { replace: () => {} },
       { latest: () => undefined, refresh: async () => undefined },
       (accountId, cutOff) => vault.noteCutOff(accountId, cutOff),
       { served, accountsDir },

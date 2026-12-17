@@ -27,7 +27,7 @@ import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
 import {
   antigravityModelRefusal,
-  chooseGeminiModel,
+  chooseAntigravityModel,
   contentText,
   isOfferedAntigravityModel,
   type ModelChoice,
@@ -70,7 +70,8 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * Client Protocol over its stdin and stdout), on the person's own Google
  * sign-in, which only the program holds (INF-3776, the captain's approved
  * plan). Infinitary never reads that sign-in, never calls Google itself,
- * names itself as itself and offers Gemini models only.
+ * names itself as itself and runs every model the program offers that
+ * sign-in but its Orchestrator pairings (#982).
  *
  * The program runs its own coding tools; the app's tools reach it as a
  * loopback MCP server with a key of its own (`AcpToolServer`). A
@@ -93,8 +94,10 @@ export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
  * a failure is prose. The program types no reached limit: it ends the turn
  * with a step of its own, its message as `PROGRAM_ERROR_STEP` words and
  * then `end_turn`, or answers the prompt with a -32603 error. Either form
- * asks the program's own usage report, and only a Gemini limit that report
- * reads as spent holds the account (`spentUntil`, INF-11837).
+ * asks the program's own usage report, and only a limit that report reads
+ * as spent holds (`spentUntil`, INF-11837): the turn's model, with the
+ * rest of its model group, when the report names the model's group, else
+ * the account.
  */
 
 /** A steer waits for the next turn: nothing proved one into a running crewmate's turn. */
@@ -189,12 +192,16 @@ export type AntigravitySessionDeps = {
    */
   onCutOff?: (accountId: string, cutOff: CutOff) => void;
   /**
-   * A turn on the account ended as the program ends a failed one: read the
-   * account's usage report now and answer when its spent Gemini allowance
-   * resets, or undefined when the report shows room or cannot be read
+   * A turn on the account, on `model`, ended as the program ends a failed
+   * one: read the account's usage report now and answer when what it holds
+   * resets, with `limit` naming the model group whose spent limit holds the
+   * model alone; undefined when the report shows room or cannot be read
    * (`AntigravityAllowance.spentUntil`). Absent, no turn is held on it.
    */
-  spentUntil?: (accountId: string) => Promise<number | undefined>;
+  spentUntil?: (
+    accountId: string,
+    model?: { id: string },
+  ) => Promise<{ resetsAt: number; limit?: string } | undefined>;
   /** Platform override for tests; defaults to `hostPlatform()`. */
   platform?: NodeJS.Platform;
 };
@@ -695,7 +702,7 @@ export class AntigravitySession implements ModelSession {
     return live;
   }
 
-  /** The Gemini model and the thinking level the conversation runs at, set once per attachment. */
+  /** The model and the thinking level the conversation runs at, set once per attachment. */
   private async chooseModel(live: Live, opened: unknown): Promise<void> {
     const choice: ModelChoice = modelChoiceOf(opened);
     // The models the program offers this sign-in, the account's own list.
@@ -703,7 +710,7 @@ export class AntigravitySession implements ModelSession {
       this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
     }
     const wanted = this.spec.model?.id ?? this.model?.id;
-    const chosen = chooseGeminiModel(choice, wanted);
+    const chosen = chooseAntigravityModel(choice, wanted);
     if (typeof chosen === "string") throw new Error(chosen);
     this.modelConfigId = choice.configId;
     const models =
@@ -759,8 +766,8 @@ export class AntigravitySession implements ModelSession {
         },
       );
     }
-    // Gemini only: the model the program said last, by any reply or update
-    // during startup, is the one the prompt runs on; anything else sends none.
+    // The model the program said last, by any reply or update during
+    // startup, is the one the prompt runs on; anything else sends none.
     if (said.current !== chosen.id) {
       const other = said.current
         ? (choice.offered.find((model) => model.id === said.current) ?? {
@@ -1015,7 +1022,7 @@ export class AntigravitySession implements ModelSession {
     }
   }
 
-  /** The program said which model answers now; a non-Gemini one is never asked for. */
+  /** The program said which model answers now; an Orchestrator is never asked for. */
   private noteModel(update: Record<string, unknown>): void {
     const choice = updatedModelChoice(update);
     if (!choice?.current) return;
@@ -1027,10 +1034,9 @@ export class AntigravitySession implements ModelSession {
       this.serve(known);
       return;
     }
-    // Gemini only (INF-3776, kept by INF-7957): no work goes on off Gemini.
-    // A running turn ends at once and the program is stopped, so the next
-    // prompt reattaches and chooses a Gemini model again or refuses
-    // (`chooseModel`).
+    // No work goes on an Orchestrator (INF-9508). A running turn ends at
+    // once and the program is stopped, so the next prompt reattaches and
+    // chooses a model it runs again or refuses (`chooseModel`).
     // i18n-exempt: a log line for developers
     this.note(`the program moved the conversation to ${known.id}; stopping it`);
     const live = this.live;
@@ -1090,12 +1096,9 @@ export class AntigravitySession implements ModelSession {
         return false;
       }
       if (caught instanceof AcpError && caught.code === ACP_INTERNAL_ERROR) {
-        const resetsAt = await this.spentUntil(turn);
-        if (resetsAt !== undefined) {
-          this.finish(turn, {
-            error: ANTIGRAVITY_WORDS.spent,
-            cutOff: { class: "no_headroom", resetsAt },
-          });
+        const cutOff = await this.spentUntil(turn);
+        if (cutOff) {
+          this.finish(turn, { error: ANTIGRAVITY_WORDS.spent, cutOff });
           return false;
         }
       }
@@ -1106,14 +1109,10 @@ export class AntigravitySession implements ModelSession {
     turn.usage = usageOf(answer);
     const stop = isRecord(answer) ? answer.stopReason : undefined;
     if (stop === "end_turn" && turn.programError) {
-      const resetsAt = await this.spentUntil(turn);
-      if (resetsAt !== undefined) {
+      const cutOff = await this.spentUntil(turn);
+      if (cutOff) {
         this.read(turn);
-        this.finish(turn, {
-          usage: turn.usage,
-          error: ANTIGRAVITY_WORDS.spent,
-          cutOff: { class: "no_headroom", resetsAt },
-        });
+        this.finish(turn, { usage: turn.usage, error: ANTIGRAVITY_WORDS.spent, cutOff });
         return true;
       }
     }
@@ -1122,15 +1121,23 @@ export class AntigravitySession implements ModelSession {
   }
 
   /**
-   * When the turn's account comes back, by a usage report read now, for a
-   * turn that ended as the program ends a failed one; undefined when the
-   * report shows room or cannot be read, or the turn was cancelled meanwhile.
+   * What a turn that ended as the program ends a failed one holds, by a
+   * usage report read now: the turn's model until its group's spent limit
+   * resets, when the report names that group, else the account; undefined
+   * when the report shows room or cannot be read, or the turn was cancelled
+   * meanwhile.
    */
-  private async spentUntil(turn: Running): Promise<number | undefined> {
+  private async spentUntil(turn: Running): Promise<CutOff | undefined> {
     const binding = this.spec.binding;
     if (binding.backend !== "antigravity" || !this.deps.spentUntil) return undefined;
-    const resetsAt = await this.deps.spentUntil(binding.accountId).catch(() => undefined);
-    return this.turn === turn && !turn.cancel ? resetsAt : undefined;
+    const model = this.model;
+    const held = await this.deps
+      .spentUntil(binding.accountId, model ? { id: model.id } : undefined)
+      .catch(() => undefined);
+    if (!held || this.turn !== turn || turn.cancel) return undefined;
+    return held.limit && model
+      ? { class: "no_headroom", resetsAt: held.resetsAt, model: model.id, limit: held.limit }
+      : { class: "no_headroom", resetsAt: held.resetsAt };
   }
 
   /** Ends a turn on the answer that carries its end. */

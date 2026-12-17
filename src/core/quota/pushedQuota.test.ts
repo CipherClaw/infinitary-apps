@@ -59,6 +59,30 @@ describe("PushedQuotaStore", () => {
     ]);
   });
 
+  // #982: an Antigravity usage report names every group's window, and the
+  // window an older build kept for the whole account ("seven_day") leaves.
+  it("drops a window a whole reading no longer names, across a restart", () => {
+    const db = openInMemoryDatabase();
+    const store = new PushedQuotaStore(db);
+    store.record("acct_a", { windowId: "seven_day", utilization: 0.4, at: NOW });
+    store.record("acct_b", { windowId: "seven_day", utilization: 0.4, at: NOW });
+    store.replace("acct_a", [
+      { windowId: "model:gemini:7d", utilization: 0.1, at: NOW + 60 },
+      { windowId: "model:claude+gpt:7d", utilization: 0.5, at: NOW + 60 },
+    ]);
+
+    const ids = (from: PushedQuotaStore, accountId: string) =>
+      from
+        .windowsFor(accountId)
+        .map((window) => window.windowId)
+        .sort();
+    expect(ids(new PushedQuotaStore(db), "acct_a")).toEqual([
+      "model:claude+gpt:7d",
+      "model:gemini:7d",
+    ]);
+    expect(ids(new PushedQuotaStore(db), "acct_b")).toEqual(["seven_day"]);
+  });
+
   it("never lets one account's reading colour a sibling's", () => {
     const store = new PushedQuotaStore(openInMemoryDatabase());
     store.record("acct_a", { windowId: "five_hour", utilization: 1, at: NOW });
@@ -119,6 +143,22 @@ describe("pushedProviderViews", () => {
     );
     expect(row?.windows[0]?.percentRemaining).toBe(0);
     expect(row?.windows[0]?.label).toBe("weekly");
+  });
+
+  // #982: one meter per Antigravity model group, named by the families it bounds.
+  it("names a model group's weekly window by the families it bounds", () => {
+    const [row] = pushedProviderViews(
+      accounts,
+      () => [
+        { windowId: "model:gemini:7d", utilization: 0, at: NOW },
+        { windowId: "model:claude+gpt:7d", utilization: 0, at: NOW },
+      ],
+      NOW,
+    );
+    expect(row?.windows.map((window) => window.label)).toEqual([
+      "weekly (Claude and GPT)",
+      "weekly (Gemini)",
+    ]);
   });
 
   it("names a window it has never seen before rather than dropping it", () => {

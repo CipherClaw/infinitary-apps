@@ -137,12 +137,12 @@ const SIGN_IN_CHECK_FOLDER = "check";
  * What one background offer check found (`checkOffers`): the models and
  * tier of the session it opened, why it did not run, or why its answer
  * changes nothing: the program opened no session, or the session it opened
- * offered no Gemini model (`no-gemini`).
+ * offered only models Infinitary does not run (`none-to-run`).
  */
 export type OfferCheck =
   | { outcome: "opened"; offered: OfferedModel[]; tierChanged: boolean }
   | { outcome: "skipped"; why: "missing" | "signing-in" }
-  | { outcome: "failed"; why: "signed-out" | "timed-out" | "stopped" | "other" | "no-gemini" };
+  | { outcome: "failed"; why: "signed-out" | "timed-out" | "stopped" | "other" | "none-to-run" };
 
 export type AntigravityAuthBackendOptions = {
   /** Where the program is; the installed `agy` by default. */
@@ -412,8 +412,8 @@ export class AntigravityAuthBackend implements AccountBackend {
    * docs/antigravity-client.md, "The model list"): the sign-in check's
    * exchange with no sign-in after it. A session it opened names the models
    * the program offers this sign-in and the plan tier, which it saves for
-   * the row when the program named one beside a Gemini model. Any other
-   * answer, a session offering no Gemini model included, changes nothing:
+   * the row when the program named one beside a model Infinitary runs. Any
+   * other answer, a session offering none it runs included, changes nothing:
    * a background check never runs the program's own sign-in, never opens a
    * browser and never records a sign-out, since sessions and the person's
    * press stay the only judges of the sign-in. It runs in a folder of the
@@ -440,7 +440,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     });
     if (!checked.signedIn) return { outcome: "failed", why: checked.why };
     if (!checked.offered.some(isOfferedAntigravityModel))
-      return { outcome: "failed", why: "no-gemini" };
+      return { outcome: "failed", why: "none-to-run" };
     // A sign-in that began while the program answered may be another
     // Google account's, so its tier is the sign-in's to write.
     let tierChanged = false;

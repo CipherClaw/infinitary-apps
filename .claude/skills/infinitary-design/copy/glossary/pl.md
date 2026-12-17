@@ -185,6 +185,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | pin / unpin (a task) | przypiąć / odpiąć | |
 | plan (a task's steps) | plan | |
 | plan (subscription) | plan subskrypcji | "Plan" alone where no task's plan is near; "pakiet" already names a batch. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | planista / wykonawca | Masculine. |
 | Point at | Wskaż | The button; in a sentence "wskaż go". |
 | policy (an organization's) | zasady | Plural: "zasady twojej organizacji"; the Settings block is **Ustawione przez twoją organizację**. |
 | policy address | adres zasad | The HTTPS address an administrator serves a signed policy from. |

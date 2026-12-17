@@ -184,6 +184,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | pin / unpin (a task) | закрепить / открепить | |
 | plan (a task's steps) | план | |
 | plan (subscription) | тариф | Kept apart from a task's "план". |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | планировщик / исполнитель | Masculine. |
 | Point at | Указать | The button; in a sentence "укажите на него". |
 | policy (an organization's) | политика | "политика вашей организации"; the Settings block is **Задано вашей организацией**. |
 | policy address | адрес политики | The HTTPS address an administrator serves a signed policy from. |

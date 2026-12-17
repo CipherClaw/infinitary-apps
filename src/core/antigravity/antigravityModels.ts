@@ -7,8 +7,9 @@ import { isOfferedAntigravityModel, type OfferedModel } from "./acpReading";
  * Infinitary's shipped Antigravity catalog (docs/model-lists.md): what an
  * Antigravity account serves until a session, the sign-in or the offer check
  * has named the models the program offers this sign-in, and again whenever
- * that list is not in hand. Gemini models only (INF-3776, kept by INF-7957): Google's
- * ACP page offers its other models only to the editors it lists. The program names a model by its family in its model
+ * that list is not in hand. Only a Gemini model is shipped: which other models a
+ * sign-in gets, such as Claude's on a paid Google AI plan, only the program's
+ * own answer says. The program names a model by its family in its model
  * choice and sets the thinking level apart, so ids carry no level.
  *
  * The program asks Google which models a sign-in may use, whatever its own
@@ -42,7 +43,8 @@ export function antigravityReasoningCapabilities(): ReasoningCapabilities {
 }
 
 /**
- * The models the program last offered each account, Gemini only. A session
+ * The models the program last offered each account, every one but its
+ * Orchestrator pairings (`isOfferedAntigravityModel`). A session
  * hands them over when its conversation opens, as do the sign-in and the
  * background offer check, which open a session with no prompt
  * (`AntigravityAuthBackend.login`, `AntigravityHome.checkOffers`), so the
@@ -57,15 +59,20 @@ export class AntigravityOffers {
 
   /** Keeps what a session saw; true when it changed what the account offers. */
   note(accountId: string, models: readonly OfferedModel[]): boolean {
-    const gemini = models
+    const kept = models
       .filter(isOfferedAntigravityModel)
       .map((model) => ({ id: model.id, name: model.name }));
-    if (gemini.length === 0) return false;
+    if (kept.length === 0) return false;
     this.heard.set(accountId, this.now());
     const before = this.offered.get(accountId);
-    if (before && sameModels(before, gemini)) return false;
-    this.offered.set(accountId, gemini);
+    if (before && sameModels(before, kept)) return false;
+    this.offered.set(accountId, kept);
     return true;
+  }
+
+  /** The models the program last offered the account; none before it named any. */
+  models(accountId: string): readonly ServedModel[] {
+    return this.offered.get(accountId) ?? [];
   }
 
   /** When the program last named this account's offers, changed or not. */

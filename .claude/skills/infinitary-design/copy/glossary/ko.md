@@ -161,6 +161,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | pin / unpin (a task) | 고정 / 고정 해제 | |
 | plan (a task's steps) | 계획 | "Why there was no plan" is 계획이 없었던 이유 |
 | plan (billing) | 요금제 | |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | 플래너 / 실행기 | Kept apart from a task's 계획. |
 | plugin, extension | (not used) | 패널 instead |
 | Point at | 가리키기 | The button, as a noun phrase. |
 | policy (an organization's, set by an administrator) | 정책 |  |

@@ -147,10 +147,19 @@ export const accountViewSchema = z.object({
    * each model id, when the hold began and when it resets (epoch ms). A
    * computer that runs work tells its home this with its sign-ins, so a
    * task there on that model waits as one on the home's own accounts does.
-   * Absent when none stands.
+   * Absent when none stands. `limit` names the model group whose own spent
+   * limit holds the model, as the provider names it, when that and not
+   * usage credits is what is spent (`model-hold-limits.md`).
    */
   modelHolds: z
-    .array(z.object({ model: z.string(), since: z.number(), resetsAt: z.number() }))
+    .array(
+      z.object({
+        model: z.string(),
+        since: z.number(),
+        resetsAt: z.number(),
+        limit: z.string().optional(),
+      }),
+    )
     .optional(),
 });
 export type AccountView = z.infer<typeof accountViewSchema>;

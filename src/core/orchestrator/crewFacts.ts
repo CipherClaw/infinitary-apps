@@ -652,7 +652,11 @@ export class CrewFacts {
     });
     if (held)
       return held.cutOff.model
-        ? { kind: "account", model: held.cutOff.model }
+        ? {
+            kind: "account",
+            model: held.cutOff.model,
+            ...(held.cutOff.limit !== undefined ? { limit: held.cutOff.limit } : {}),
+          }
         : { kind: "account" };
     // This computer's update, or the update of the computer the task runs on.
     if (this.core.updates.heldForUpdate(taskId)) return { kind: "update" };

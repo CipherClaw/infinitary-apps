@@ -18,7 +18,13 @@ import {
   removeAntigravityReadHome,
   usageEnv,
 } from "./antigravityFolder";
-import { type GeminiLimit, parseGeminiLimits, parseUsageReport, spentUntil } from "./usageReport";
+import {
+  parseUsageGroups,
+  parseUsageReport,
+  spentHold,
+  type UsageGroup,
+  type UsageLimit,
+} from "./usageReport";
 
 export { usageEnv };
 
@@ -84,8 +90,8 @@ export const defaultAgyUsageLaunch: AgyUsageLaunch = (env) => {
 
 /** What one read found: the plan's windows, or why there are none. */
 export type UsageRead =
-  /** `limits`: every Gemini limit the report names, of any window (`parseGeminiLimits`). */
-  | { status: "ok"; windows: PushedWindow[]; limits?: GeminiLimit[] }
+  /** `groups`: every model group the report names, with its limits of any window (`parseUsageGroups`). */
+  | { status: "ok"; windows: PushedWindow[]; groups?: UsageGroup[] }
   | { status: "missing" }
   | { status: "unreadable"; detail: string };
 
@@ -159,10 +165,10 @@ export async function readUsageReport(options: {
     if (output.code !== 0)
       return { status: "unreadable", detail: `exit ${output.code ?? "signal"}` };
     const windows = parseUsageReport(output.stdout, (options.now ?? Date.now)());
-    const limits = parseGeminiLimits(output.stdout);
+    const groups = parseUsageGroups(output.stdout);
     // i18n-exempt: a log detail for developers
     return windows
-      ? { status: "ok", windows, ...(limits ? { limits } : {}) }
+      ? { status: "ok", windows, ...(groups ? { groups } : {}) }
       : { status: "unreadable", detail: "no plan windows" };
   } finally {
     if (!options.geminiDir && options.readHome) {
@@ -314,17 +320,21 @@ export type AntigravityAllowanceDeps = {
    * enabled signed-in account stands in as active.
    */
   activeAccountId?: () => string | undefined;
-  /** Keeps one window's reading for the account (`PushedQuotaStore.record`). */
-  record: (accountId: string, window: PushedWindow) => void;
+  /**
+   * Keeps a reading's windows for the account, dropping any it no longer
+   * names (`PushedQuotaStore.replace`): the report names every window.
+   */
+  record: (accountId: string, windows: readonly PushedWindow[]) => void;
   /**
    * Called once per successful reading after its windows are recorded, so a
-   * hold can end when room returns: `limits` holds every Gemini limit the
-   * report named, the five-hour one too, when the read gave them.
+   * hold can end when room returns: `groups` holds every model group the
+   * report named with all its limits, the five-hour one too, when the read
+   * gave them.
    */
   onReading?: (
     accountId: string,
     windows: readonly PushedWindow[],
-    limits?: readonly GeminiLimit[],
+    groups?: readonly UsageGroup[],
   ) => void;
   /** A background read (working turn or active run-out) kept a new reading, so the shown allowance can move. */
   onWorkingRead?: () => void;
@@ -364,6 +374,8 @@ export class AntigravityAllowance {
   private stopTimer: (() => void) | undefined;
   /** Active account ids whose current run-out episode already read other accounts. */
   private readonly runOutRead = new Set<string>();
+  /** The model groups each account's latest reading named. */
+  private readonly groups = new Map<string, UsageGroup[]>();
 
   constructor(private readonly deps: AntigravityAllowanceDeps) {}
 
@@ -423,13 +435,18 @@ export class AntigravityAllowance {
   }
 
   /**
-   * A crewmate's turn on the account ended the way the program ends a failed
-   * one: read that account now and answer when its spent Gemini allowance
-   * resets (`spentUntil`), or undefined when the reading shows room, names no
-   * reset ahead or cannot be taken. Only the reading decides, never the
-   * turn's words (docs/antigravity-client.md, "A reached limit").
+   * A crewmate's turn on the account, on `model`, ended the way the program
+   * ends a failed one: read that account now and answer what the reading
+   * holds (`spentHold`): when the model's group's spent limit resets, with
+   * the group's name, or for a model no group names when the account's
+   * does; undefined when the reading shows room, names no reset ahead or
+   * cannot be taken. Only the reading decides, never the turn's words
+   * (docs/antigravity-client.md, "A reached limit").
    */
-  spentUntil(accountId: string): Promise<number | undefined> {
+  spentUntil(
+    accountId: string,
+    model?: { id: string },
+  ): Promise<{ resetsAt: number; limit?: string } | undefined> {
     const account = this.deps
       .accounts()
       .find((candidate) => candidate.id === accountId && candidate.enabled && !candidate.signedOut);
@@ -440,8 +457,13 @@ export class AntigravityAllowance {
       const now = (this.deps.now ?? Date.now)();
       if (this.activeCandidate()?.id === accountId) this.lastReadAt = now;
       this.deps.onWorkingRead?.();
-      return spentUntil(read.limits ?? limitsOf(read.windows), now);
+      return spentHold(read.groups ?? groupsOf(read.windows), model, now);
     });
+  }
+
+  /** The model groups the account's latest reading named; undefined before one named any. */
+  lastGroups(accountId: string): readonly UsageGroup[] | undefined {
+    return this.groups.get(accountId);
   }
 
   /** Clears the run-out read guard once an account is no longer cut off with `no_headroom`. */
@@ -557,8 +579,9 @@ export class AntigravityAllowance {
       (): UsageRead => ({ status: "unreadable", detail: "the read failed" }),
     );
     if (read.status !== "ok") return undefined;
-    for (const window of read.windows) this.deps.record(account.id, window);
-    this.deps.onReading?.(account.id, read.windows, read.limits);
+    if (read.groups) this.groups.set(account.id, read.groups);
+    this.deps.record(account.id, read.windows);
+    this.deps.onReading?.(account.id, read.windows, read.groups);
     return read;
   }
 }
@@ -586,9 +609,13 @@ export function antigravityAccounts(
       });
 }
 
-/** A reading's limits when its read named none of its own: its windows' own left and reset. */
-function limitsOf(windows: readonly PushedWindow[]): GeminiLimit[] {
-  return windows.flatMap((window) =>
+/**
+ * A reading's groups when its read named none of its own: one group of
+ * every window's own left and reset, naming no family, so it holds the
+ * account as a whole.
+ */
+function groupsOf(windows: readonly PushedWindow[]): UsageGroup[] {
+  const limits: UsageLimit[] = windows.flatMap((window) =>
     window.utilization === undefined
       ? []
       : [
@@ -598,4 +625,5 @@ function limitsOf(windows: readonly PushedWindow[]): GeminiLimit[] {
           },
         ],
   );
+  return [{ name: "", families: [], limits }];
 }

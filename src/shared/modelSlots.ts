@@ -184,10 +184,14 @@ export const STARTER_SLOTS: StarterMap = {
   // Antigravity's Gemini 4 models start one per crewmate level (captain,
   // INF-9032: "hydrogen on simple, neon on normal, carbon on hard"). A
   // plan that offers only Hydrogen seeds only that row; the Orchestrator
-  // models start in no level.
+  // models are never offered. The Claude models a paid Google AI plan
+  // offers start beside them (captain, #982's plan: "Opus 5.5 in Hard and
+  // Sonnet 5.5 in Normal from sign-in").
   "google-antigravity": {
     "gemini-4-carbon": ["high"],
+    "claude-opus-5-5": ["high"],
     "gemini-4-neon": ["medium"],
+    "claude-sonnet-5-5": ["medium"],
     "gemini-4-hydrogen": ["low"],
   },
   // OpenCode Go starts each model where the captain already placed it
@@ -221,9 +225,10 @@ export const TRACKED_FAMILIES: Readonly<
   // Kimi Code lists only its two starter rows; k3-256k and the highspeed
   // row stay reachable by name.
   "kimi-coding": { ids: ["k3", "kimi-for-coding"] },
-  // Antigravity serves the Gemini models the person's plan offers, and
-  // Infinitary runs only those (INF-3776): each family's newest generation
-  // is its row, so a person can place one.
+  // Antigravity serves the models the person's plan offers, Claude's on a
+  // paid plan included, and Infinitary runs every one but its Orchestrator
+  // pairings: each family's newest generation is its row, so a person can
+  // place one.
   "google-antigravity": "every",
   // Copilot serves several makers' families, filtered to what the account
   // may use; each family's newest generation is its row, as elsewhere.

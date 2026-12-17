@@ -167,6 +167,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | phone | điện thoại | |
 | picture | ảnh | |
 | plan | gói | The word on a subscription bill. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | mô hình lập kế hoạch / mô hình thực thi | Said as models, since both are models. |
 | plugin, extension (never said) | bảng | |
 | Point at | Chỉ vào | The button; "chỉ vào đó" in a sentence. |
 | policy (an organization's) | chính sách | "chính sách của tổ chức bạn"; the Settings group is **Do tổ chức của bạn đặt**. |

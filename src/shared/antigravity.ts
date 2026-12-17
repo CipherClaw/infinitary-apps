@@ -46,6 +46,7 @@ export const ANTIGRAVITY_SIGN_IN_WORDS = {
   sentencesAt(here: string = HERE.this): readonly string[] {
     return [
       m.accountsAntigravityWarningRuns({ here }),
+      m.accountsAntigravityWarningClaude(),
       m.accountsAntigravityWarningSignIn(),
       m.accountsAntigravityWarningAllowed(),
       m.accountsAntigravityWarningCrewOnly(),

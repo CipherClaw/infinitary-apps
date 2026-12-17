@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-claude-models",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Antigravity crewmates can work on the Claude models in your Google AI plan",
+      "body": "Crewmates on Antigravity now run every model your Google AI plan offers, Claude included. When your plan offers Claude, Claude Opus starts in Hard and Claude Sonnet in Normal, so your crew spends your Claude allowance from sign-in; move them to Not in use in Models to keep your crew off Claude. The row shows one weekly meter for Gemini and one for Claude and GPT, and when one runs out only that group's crewmates pause. Orchestrator models stay left out, since Infinitary can neither choose nor show their parts.",
+      "picture": {
+        "dark": "antigravity-claude-models-dark.webp",
+        "light": "antigravity-claude-models-light.webp",
+        "alt": "Settings, AI subscriptions: the new Antigravity row with two weekly meters, Claude and GPT at 100% and Gemini at 98%, above its Use Personal on question and the OpenRouter row."
+      },
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

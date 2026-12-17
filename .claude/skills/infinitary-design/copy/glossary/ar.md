@@ -171,6 +171,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | pin / unpin (a task) | تثبيت / إلغاء التثبيت | |
 | plan (a task's plan) | خطة | |
 | plan (what the person subscribes to) | باقة | Kept apart from a task's "خطة" so one word never names two things. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | مخطِّط / منفِّذ | Antigravity's own parts, never a task's "خطة". |
 | plugin, extension (never said) | لوحة | |
 | Point at | الإشارة إلى | The button's verbal noun; the imperative in a sentence is "أشر إليه". |
 | policy (an organization's managed settings) | سياسة | "ملف السياسة", "عنوان السياسة" as Settings shows it. |

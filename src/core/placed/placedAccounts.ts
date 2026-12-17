@@ -166,12 +166,21 @@ export class PlacedAccounts
     return this.accountRow(account)?.access;
   }
 
-  modelHeldOf(account: string, model: string): { since: number; resetsAt: number } | undefined {
+  modelHeldOf(
+    account: string,
+    model: string,
+  ): { since: number; resetsAt: number; limit?: string } | undefined {
     const now = this.options.now();
     const hold = this.accountRow(account)?.modelHolds?.find(
       (held) => held.model === model && held.resetsAt > now,
     );
-    return hold ? { since: hold.since, resetsAt: hold.resetsAt } : undefined;
+    return hold
+      ? {
+          since: hold.since,
+          resetsAt: hold.resetsAt,
+          ...(hold.limit !== undefined ? { limit: hold.limit } : {}),
+        }
+      : undefined;
   }
 
   knows(account: string): boolean {

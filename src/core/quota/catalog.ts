@@ -81,10 +81,18 @@ export function heldReadingNote(heldReadingAt: number, nowMs: number): string {
  * catalog model? Conservative on purpose: the slug's normalized tokens must
  * appear contiguously inside the model id's ("fable" in claude-fable-5;
  * "opus" in claude-opus-4-5). A vendor codename that matches nothing falls
- * back to the account-wide scope rather than a guessed narrowing.
+ * back to the account-wide scope rather than a guessed narrowing. A slug
+ * of several families joined by "+" (an Antigravity group's limit,
+ * `groupWindowId`, "claude+gpt") applies when any one of them does.
  */
 export function scopeAppliesToModel(scope: string, modelId: string): boolean {
-  const slug = scope.replace(/^model:/, "");
+  return scope
+    .replace(/^model:/, "")
+    .split("+")
+    .some((slug) => slugAppliesToModel(slug, modelId));
+}
+
+function slugAppliesToModel(slug: string, modelId: string): boolean {
   const tokens = (value: string) =>
     value.toLowerCase().replace(/[._:]/g, "-").split("-").filter(Boolean);
   const slugTokens = tokens(slug);

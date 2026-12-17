@@ -3,14 +3,60 @@ import type { PushedWindow } from "../quota/pushedQuota";
 /**
  * Reads the Antigravity program's print-mode usage report
  * (`agy -p /usage --output-format json`): one JSON document whose
- * `command.data.groups` each name a family of models and hold its limits
+ * `command.data.groups` each name a group of models and hold its limits
  * (`buckets`), each with a `window` ("weekly"), the `remaining_fraction`
- * of it and its `reset_time`. Only the Gemini group counts, since crewmates
- * run on Gemini models only; its weekly limit becomes the `seven_day` plan
- * window the rest of the app already reads (docs/quota.md). A limit of
- * another length is left out, and a report with no Gemini limit, or one
- * whose groups or limits are not lists, reads as nothing, never as an empty
- * allowance, so the last reading stays.
+ * of it and its `reset_time`. Within a group the models share its limits,
+ * and each group's limits are its own (Google's "Gemini Models" and
+ * "Claude and GPT models"), so each group's weekly limit becomes a window
+ * scoped to that group's models (`groupWindowId`), never one window for
+ * the whole account (docs/quota.md, "A hold on one model"). A limit of
+ * another length is left out of the windows, and a report with no weekly
+ * limit, or one whose groups or limits are not lists, reads as nothing,
+ * never as an empty allowance, so the last reading stays.
+ */
+
+/**
+ * One limit the report names, whatever its window: how much of it is left,
+ * as a percent, and when it resets. Paid Google AI plans add a five-hour
+ * limit beside the weekly one, under a window name no report this app has
+ * seen yet, so a limit is kept here by its numbers alone.
+ */
+export type UsageLimit = { leftPercent: number; resetsAt?: number };
+
+/**
+ * One group of the report: its name as the report gives it, the model
+ * families it names (`familiesOf`), and every limit it holds, of any window.
+ */
+export type UsageGroup = { name: string; families: string[]; limits: UsageLimit[] };
+
+/**
+ * Every group the report names that names at least one model family, or
+ * undefined when the answer is not the usage report or names no such group.
+ */
+export function parseUsageGroups(stdout: string): UsageGroup[] | undefined {
+  const report = parse(stdout);
+  if (report?.command?.name !== "usage") return undefined;
+  const out: UsageGroup[] = [];
+  const groups = report.command.data?.groups;
+  for (const group of (Array.isArray(groups) ? groups : []) as (Group | null)[]) {
+    if (typeof group?.name !== "string") continue;
+    const families = familiesOf(group.name, group.description);
+    if (families.length === 0) continue;
+    const limits: UsageLimit[] = [];
+    for (const value of Array.isArray(group.buckets) ? group.buckets : []) {
+      const limit = readLimit(value);
+      if (limit) limits.push(limit);
+    }
+    out.push({ name: group.name, families, limits });
+  }
+  return out.length > 0 ? out : undefined;
+}
+
+/**
+ * Each group's weekly limit as a window scoped to the group's models, so
+ * the Antigravity row shows one meter per group, named by the families it
+ * bounds (`pushedProviderViews`), and routing reads a model by its own
+ * group's room.
  */
 export function parseUsageReport(stdout: string, now: number): PushedWindow[] | undefined {
   const report = parse(stdout);
@@ -18,9 +64,11 @@ export function parseUsageReport(stdout: string, now: number): PushedWindow[] | 
   const windows = new Map<string, PushedWindow>();
   const groups = report.command.data?.groups;
   for (const group of (Array.isArray(groups) ? groups : []) as (Group | null)[]) {
-    if (typeof group?.name !== "string" || !/gemini/i.test(group.name)) continue;
+    if (typeof group?.name !== "string") continue;
+    const families = familiesOf(group.name, group.description);
+    if (families.length === 0) continue;
     for (const bucket of Array.isArray(group.buckets) ? group.buckets : []) {
-      const window = readBucket(bucket, now);
+      const window = readBucket(bucket, groupWindowId(families), now);
       if (window && !windows.has(window.windowId)) windows.set(window.windowId, window);
     }
   }
@@ -28,48 +76,42 @@ export function parseUsageReport(stdout: string, now: number): PushedWindow[] | 
 }
 
 /**
- * One Gemini limit the report names, whatever its window: how much of it is
- * left, as a percent, and when it resets. Paid Google AI plans add a
- * five-hour limit beside the weekly one, under a window name no report this
- * app has seen yet, so a limit is kept here by its numbers alone.
+ * The window id a group's weekly limit is kept under: a model scope naming
+ * the group's families, `model:claude+gpt:7d`, which the quota scopes read
+ * as bounding only models of those families (`scopeAppliesToModel`).
  */
-export type GeminiLimit = { leftPercent: number; resetsAt?: number };
-
-/**
- * Every limit in the report's Gemini group, of any window, or undefined when
- * the report names none (as `parseUsageReport` reads nothing from it).
- */
-export function parseGeminiLimits(stdout: string): GeminiLimit[] | undefined {
-  const report = parse(stdout);
-  if (report?.command?.name !== "usage") return undefined;
-  const limits: GeminiLimit[] = [];
-  const groups = report.command.data?.groups;
-  for (const group of (Array.isArray(groups) ? groups : []) as (Group | null)[]) {
-    if (typeof group?.name !== "string" || !/gemini/i.test(group.name)) continue;
-    for (const value of Array.isArray(group.buckets) ? group.buckets : []) {
-      if (typeof value !== "object" || value === null) continue;
-      const bucket = value as Bucket;
-      const remaining = bucket.remaining_fraction;
-      if (typeof remaining !== "number" || !Number.isFinite(remaining)) continue;
-      const resetsAt =
-        typeof bucket.reset_time === "string" ? Date.parse(bucket.reset_time) : Number.NaN;
-      limits.push({
-        leftPercent: 100 * Math.min(1, Math.max(0, remaining)),
-        ...(Number.isNaN(resetsAt) ? {} : { resetsAt }),
-      });
-    }
-  }
-  return limits.length > 0 ? limits : undefined;
+export function groupWindowId(families: readonly string[]): string {
+  return `model:${[...families].sort().join("+")}:7d`;
 }
 
 /**
- * When the account's Gemini allowance comes back, by its own report: the
- * latest reset among the limits with nothing left whose reset is still
- * ahead, since work runs again only once each spent limit has reset.
- * Undefined while every limit has room, or a spent one names no reset ahead,
- * so there is nothing to end a hold.
+ * A model's family: the first word of its id (`claude` in
+ * `claude-opus-5-5`, `gemini` in `gemini-4-hydrogen`), lower case.
  */
-export function spentUntil(limits: readonly GeminiLimit[], now: number): number | undefined {
+export function familyOf(model: { id: string }): string {
+  return words(model.id)[0] ?? "";
+}
+
+/**
+ * The group a model belongs to: the first whose name or "Models within this
+ * group" line names the model's family; undefined when none does.
+ */
+export function groupOf(
+  model: { id: string },
+  groups: readonly UsageGroup[],
+): UsageGroup | undefined {
+  const family = familyOf(model);
+  return family ? groups.find((group) => group.families.includes(family)) : undefined;
+}
+
+/**
+ * When a spent allowance comes back, by the report: the latest reset among
+ * the limits with nothing left whose reset is still ahead, since work runs
+ * again only once each spent limit has reset. Undefined while every limit
+ * has room, or a spent one names no reset ahead, so there is nothing to end
+ * a hold.
+ */
+export function spentUntil(limits: readonly UsageLimit[], now: number): number | undefined {
   let until: number | undefined;
   for (const limit of limits) {
     if (limit.leftPercent > 0 || limit.resetsAt === undefined || limit.resetsAt <= now) continue;
@@ -78,7 +120,59 @@ export function spentUntil(limits: readonly GeminiLimit[], now: number): number 
   return until;
 }
 
-type Group = { name?: unknown; buckets?: unknown };
+/**
+ * What a turn that ended the way the program ends a failed one holds, by
+ * the report: a model of a group the report names is held on that group's
+ * own limits alone, with the group's name (`limit`), so a spent group never
+ * holds a model of another; a model no group names, or no model, holds the
+ * account on every limit the report names. Undefined when what it is read
+ * against has room or names no reset ahead.
+ */
+export function spentHold(
+  groups: readonly UsageGroup[],
+  model: { id: string } | undefined,
+  now: number,
+): { resetsAt: number; limit?: string } | undefined {
+  const group = model ? groupOf(model, groups) : undefined;
+  if (group) {
+    const resetsAt = spentUntil(group.limits, now);
+    return resetsAt === undefined ? undefined : { resetsAt, limit: group.name };
+  }
+  const resetsAt = spentUntil(
+    groups.flatMap((each) => each.limits),
+    now,
+  );
+  return resetsAt === undefined ? undefined : { resetsAt };
+}
+
+/** Words of a group's name and its listing line that name no family. */
+const NOT_FAMILIES: ReadonlySet<string> = new Set(["models", "model", "and", "group"]);
+
+/**
+ * The families a group names: the words of its name, and the first word of
+ * each model its description lists after "Models within this group:"
+ * ("Claude Opus, Claude Sonnet, GPT-OSS" names claude and gpt).
+ */
+function familiesOf(name: string, description: unknown): string[] {
+  const families = new Set(words(name).filter((word) => !NOT_FAMILIES.has(word)));
+  if (typeof description === "string") {
+    const listed = /models within this group:(.*)$/im.exec(description)?.[1] ?? "";
+    for (const item of listed.split(",")) {
+      const first = words(item)[0];
+      if (first && !NOT_FAMILIES.has(first)) families.add(first);
+    }
+  }
+  return [...families].filter((word) => /^[a-z]/.test(word));
+}
+
+function words(text: string): string[] {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+type Group = { name?: unknown; description?: unknown; buckets?: unknown };
 
 type Bucket = { window?: unknown; remaining_fraction?: unknown; reset_time?: unknown };
 
@@ -98,20 +192,32 @@ function parse(stdout: string): UsageReport | undefined {
   }
 }
 
-/**
- * The program's window names, as the plan windows the app reads. A Map, so
- * a name such as "constructor" finds nothing rather than an object's own
- * inherited member.
- */
-const WINDOWS: ReadonlyMap<string, string> = new Map([["weekly", "seven_day"]]);
+function readLimit(value: unknown): UsageLimit | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const bucket = value as Bucket;
+  const remaining = bucket.remaining_fraction;
+  if (typeof remaining !== "number" || !Number.isFinite(remaining)) return undefined;
+  const resetsAt =
+    typeof bucket.reset_time === "string" ? Date.parse(bucket.reset_time) : Number.NaN;
+  return {
+    leftPercent: 100 * Math.min(1, Math.max(0, remaining)),
+    ...(Number.isNaN(resetsAt) ? {} : { resetsAt }),
+  };
+}
 
-function readBucket(value: unknown, now: number): PushedWindow | undefined {
+/**
+ * The program's window names the meters show. A Set, so a name such as
+ * "constructor" finds nothing rather than an object's own inherited member.
+ */
+const WINDOWS: ReadonlySet<string> = new Set(["weekly"]);
+
+function readBucket(value: unknown, windowId: string, now: number): PushedWindow | undefined {
   if (typeof value !== "object" || value === null) return undefined;
   const bucket = value as Bucket;
   if (typeof bucket.window !== "string") return undefined;
-  const windowId = WINDOWS.get(bucket.window);
   const remaining = bucket.remaining_fraction;
-  if (!windowId || typeof remaining !== "number" || !Number.isFinite(remaining)) return undefined;
+  if (!WINDOWS.has(bucket.window) || typeof remaining !== "number" || !Number.isFinite(remaining))
+    return undefined;
   const utilization = Math.min(1, Math.max(0, 1 - remaining));
   const resetsAt =
     typeof bucket.reset_time === "string" ? Date.parse(bucket.reset_time) : Number.NaN;

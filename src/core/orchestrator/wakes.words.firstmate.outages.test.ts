@@ -250,6 +250,24 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
       words:
         '[fm-op] Claude needs usage credits for claude-fable-5-2, and they are used up, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to claude-fable-5-2 until a reading shows usage credits again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
     },
+    {
+      // #982: an Antigravity model group's own weekly limit, spent.
+      name: "one model group's own limit used up",
+      wake: {
+        facts: {
+          kind: "provider-cut-off",
+          provider: "Antigravity",
+          class: "no_headroom",
+          since: AT,
+          resetsAt: AT + 7_200_000,
+          model: "claude-opus-5-5",
+          limit: "Claude and GPT models",
+          tasks: [TASK],
+        },
+      },
+      words:
+        "[fm-op] Antigravity's own limit for its Claude and GPT models group, which claude-opus-5-5 is in, is used up, so the crewmates on that group's models are paused while its other models serve: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to claude-opus-5-5 until a reading shows room in that limit again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.",
+    },
   ],
   "provider-back": [
     {

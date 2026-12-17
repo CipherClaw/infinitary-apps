@@ -154,6 +154,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | passcode (iOS) | código | As in Apple's "Face ID y código". |
 | phone | teléfono | |
 | plan | plan | |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | planificador / ejecutor | Masculine. |
 | plugin, extension (never said) | panel | |
 | Point at | Señalar | The button; in a sentence "señálala". |
 | policy (an organization's managed settings) | directiva | Feminine, as Windows says it; "archivo de directiva", "dirección de directiva" as Settings shows it. |

@@ -625,6 +625,16 @@ describe("crew tools", () => {
       "Task ab12's model claude-fable-5-2 needs usage credits that are used up",
     );
     expect(held).not.toContain("account is not answering");
+    // A model held for its group's own spent limit names the group (#982).
+    const group = await answer({
+      kind: "account",
+      model: "claude-opus-5-5",
+      limit: "Claude and GPT models",
+    });
+    expect(group).toContain(
+      "Task ab12's model claude-opus-5-5 is in its provider's Claude and GPT models group, whose own limit is used up",
+    );
+    expect(group).not.toContain("usage credits");
     expect(await answer({ kind: "out-of-reach" })).toContain("out of reach");
     expect(await answer({ kind: "update" })).toContain("being updated");
     expect(await answer({ kind: "move" })).toContain("moving to another computer");

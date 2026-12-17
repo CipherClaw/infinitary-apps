@@ -164,6 +164,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | pin / unpin (a task) | anheften / nicht mehr angeheftet | |
 | plan (a task's steps) | Plan | |
 | plan (subscription) | Tarif | Kept apart from a task's "Plan". |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | Planer / Ausführer | Masculine; kept apart from a task's "Plan". |
 | Point at | Zeigen auf | The button; in a sentence "zeig darauf". |
 | policy (an organization's managed settings) | Richtlinie | Feminine; "Richtliniendatei", "Richtlinienadresse" as Settings shows it. |
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit-Authentifizierungsagent | The technical name Linux guides use; never an AI agent ("KI-Agent"). |

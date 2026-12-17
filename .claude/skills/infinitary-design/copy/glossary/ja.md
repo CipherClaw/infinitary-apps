@@ -167,6 +167,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | phone | スマートフォン | 電話 would read as a call. |
 | pin (a task) | 固定 | 「タスクの先頭に固定」, as for a pinned model. |
 | plan | プラン | Standard billing word. |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | プランナー / エグゼキューター | Katakana, as Antigravity's own parts; never 計画. |
 | plugin / extension (avoided) | パネル | Vocabulary rule. |
 | Point at | 指し示す | The button, in dictionary form. |
 | policy (an organization's, set by an administrator) | ポリシー |  |

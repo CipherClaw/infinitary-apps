@@ -581,7 +581,10 @@ export type CrewMachines = {
    * `accountOf` keyed (docs/quota.md, "A hold on one model"), until its
    * reset; undefined for none, and for a key of this Mac's own.
    */
-  modelHeldOf?(account: string, model: string): { since: number; resetsAt: number } | undefined;
+  modelHeldOf?(
+    account: string,
+    model: string,
+  ): { since: number; resetsAt: number; limit?: string } | undefined;
   /**
    * Whether that computer has said anything of its sign-ins since this Mac
    * started, so a cut-off on the account is known to stand or to be over;

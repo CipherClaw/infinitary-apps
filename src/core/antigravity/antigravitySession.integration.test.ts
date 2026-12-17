@@ -34,8 +34,9 @@ import { createAntigravitySessionFactory } from "./session";
  * Intent: INF-3776's approved plan, its first pull request - "Crewmates:
  * find the installed program, talk to it, serve Infinitary's tools, keep
  * the transcript, and test against a scripted stand-in" - under the
- * captain's constraints: Infinitary names itself as itself, offers Gemini
- * models only, and never reads the program's sign-in. The stand-in
+ * captain's constraints: Infinitary names itself as itself, offers every
+ * model but Orchestrator pairings (INF-9508, #982), and never reads the
+ * program's sign-in. The stand-in
  * (`tests/helpers/agyStandIn.ts`) speaks the program's protocol over a
  * real child process; no Google sign-in or network service is used.
  */
@@ -43,6 +44,10 @@ import { createAntigravitySessionFactory } from "./session";
 const STAND_IN = join(import.meta.dirname, "../../../tests/helpers/agyStandIn.ts");
 const GEMINI = { id: "gemini-3-pro", name: "Gemini 3 Pro" };
 const OTHER = { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5" };
+/** A pairing the app never runs (INF-9508): Antigravity's own settings choose its parts. */
+const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
+const ORCH_REFUSED =
+  "Orchestrator (Neon) pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.";
 const ACCOUNT = { accountId: "antigravity", providerId: ANTIGRAVITY_PROVIDER_ID };
 
 const open: ModelSession[] = [];
@@ -338,8 +343,8 @@ describe("an Antigravity crewmate", () => {
   it("runs a turn through the program, serves the app's tools and keeps a record the app reads", async () => {
     const run = setUp({
       version: "1.5.4",
-      models: [OTHER, GEMINI],
-      currentModel: OTHER.id,
+      models: [ORCH, GEMINI],
+      currentModel: ORCH.id,
       turns: [
         [
           { think: "Check the tests first." },
@@ -354,7 +359,7 @@ describe("an Antigravity crewmate", () => {
     });
     const session = await run.start();
 
-    // It named itself as itself, and moved off the program's non-Gemini default.
+    // It named itself as itself, and moved off the program's Orchestrator default.
     const init = run.log().find((entry) => entry.method === "initialize");
     expect((init?.params as { clientInfo: unknown } | undefined)?.clientInfo).toEqual({
       name: "infinitary",
@@ -475,16 +480,21 @@ describe("an Antigravity crewmate", () => {
     ).toEqual(saved.map((entry) => `id:${sessionId}/${entry.id}`));
   });
 
-  it("gives the account the Gemini models the program offered when a conversation opened", async () => {
-    // Intent: INF-3776's approved plan - Gemini models only, listed from the
-    // program's own answer on that sign-in, with nothing started just to ask.
+  it("gives the account every model but Orchestrator the program offered when a conversation opened", async () => {
+    // Intent: INF-3776's approved plan - the models listed from the
+    // program's own answer on that sign-in, with nothing started just to ask;
+    // #982 adds its Claude models, and INF-9508 leaves out Orchestrator.
     const offers = new AntigravityOffers();
     const read = offers.reader();
     expect(await read(ACCOUNT)).toEqual({
       status: "skipped",
     });
     const run = setUp(
-      { models: [OTHER, GEMINI], currentModel: GEMINI.id, turns: [[{ say: "Ready." }]] },
+      {
+        models: [ORCH, OTHER, GEMINI],
+        currentModel: GEMINI.id,
+        turns: [[{ say: "Ready." }]],
+      },
       { offers },
     );
     const session = await run.start();
@@ -492,27 +502,35 @@ describe("an Antigravity crewmate", () => {
 
     expect(await read(ACCOUNT)).toEqual({
       status: "ok",
-      models: [GEMINI],
+      models: [OTHER, GEMINI],
     });
   });
 
-  it("refuses a model that is not Gemini, and a program that offers none", async () => {
-    await expect(
-      setUp({ models: [OTHER, GEMINI], turns: [] }, { model: OTHER.id }).start(),
-    ).rejects.toThrow("Infinitary runs Antigravity on Gemini models only");
-    await expect(setUp({ models: [OTHER], turns: [] }).start()).rejects.toThrow(
-      "Antigravity offers no Gemini model on this sign-in.",
+  // Intent: #982 - a crewmate runs a Claude model the program offers.
+  it("runs a Claude model it is asked for, and refuses a program that offers only Orchestrator models", async () => {
+    const claude = setUp(
+      { models: [GEMINI, OTHER], currentModel: GEMINI.id, turns: [[{ say: "On Claude." }]] },
+      { model: OTHER.id },
+    );
+    const session = await claude.start();
+    expect(claude.log()).toContainEqual({
+      method: "session/set_config_option",
+      params: expect.objectContaining({ configId: "model", value: OTHER.id }),
+    });
+    expect(session.modelRef()).toEqual({ provider: "google-antigravity", id: OTHER.id });
+    await session.prompt("Go.");
+    expect(claude.events.at(-1)).toEqual({ type: "turn_closed", text: "On Claude." });
+
+    await expect(setUp({ models: [ORCH], turns: [] }).start()).rejects.toThrow(
+      "Antigravity offers only Orchestrator models on this sign-in, and Infinitary does not run those.",
     );
   });
 
   // Intent: INF-9508 - Orchestrator models work only inside Antigravity.
   it("refuses a wanted Orchestrator model and stops a turn moved to one", async () => {
-    const ORCH = { id: "gemini-pro-orchestrator-neon", name: "Orchestrator (Neon)" };
     await expect(
       setUp({ models: [ORCH, GEMINI], turns: [] }, { model: ORCH.id }).start(),
-    ).rejects.toThrow(
-      "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
-    );
+    ).rejects.toThrow(ORCH_REFUSED);
     const run = setUp({
       models: [GEMINI, ORCH],
       resume: true,
@@ -523,7 +541,7 @@ describe("an Antigravity crewmate", () => {
     expect(run.events).toContainEqual({
       type: "turn_failed",
       taskId: "task-1",
-      error: "Orchestrator (Neon) works only inside Antigravity, so Infinitary cannot run it.",
+      error: ORCH_REFUSED,
     });
     expect(run.events).not.toContainEqual({
       type: "model_served",
@@ -531,24 +549,24 @@ describe("an Antigravity crewmate", () => {
     });
   });
 
-  it("ends a turn at once when the program moves it off Gemini, and the next prompt chooses Gemini", async () => {
-    // INF-7957's approved plan keeps Gemini-only work: no step of a turn runs
-    // on another model while a move back is pending.
+  it("ends a turn at once when the program moves it to an Orchestrator model, and the next prompt chooses Gemini", async () => {
+    // INF-7957's approved plan: no step of a turn runs on a model the app
+    // does not run while a move back is pending.
     const run = setUp({
-      models: [GEMINI, OTHER],
+      models: [GEMINI, ORCH],
       resume: true,
-      turns: [[{ moveModel: OTHER.id }, { wait: "cancel" }], [{ say: "Back on Gemini." }]],
+      turns: [[{ moveModel: ORCH.id }, { wait: "cancel" }], [{ say: "Back on Gemini." }]],
     });
     const session = await run.start();
     await session.prompt("Go.");
     expect(run.events).toContainEqual({
       type: "turn_failed",
       taskId: "task-1",
-      error: `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
+      error: ORCH_REFUSED,
     });
     expect(run.events).not.toContainEqual({
       type: "model_served",
-      model: { provider: "google-antigravity", id: OTHER.id },
+      model: { provider: "google-antigravity", id: ORCH.id },
     });
 
     // The next prompt starts the program again and chooses Gemini.
@@ -558,18 +576,26 @@ describe("an Antigravity crewmate", () => {
     expect(run.events.at(-1)).toEqual({ type: "turn_closed", text: "Back on Gemini." });
   });
 
-  it("sends no prompt when the program answers a Gemini choice but keeps another model", async () => {
+  it("sends no prompt when the program answers a model choice but keeps another model", async () => {
     const run = setUp({
-      models: [OTHER, GEMINI],
-      currentModel: OTHER.id,
+      models: [ORCH, GEMINI],
+      currentModel: ORCH.id,
       ignoreModelSets: 1,
       turns: [[{ say: "Never." }]],
     });
-    await expect(run.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
-    );
+    await expect(run.start()).rejects.toThrow(ORCH_REFUSED);
     expect(run.log()).toContainEqual({ ignoredModelSet: GEMINI.id });
     expect(run.prompts()).toEqual([]);
+
+    // A kept model the app runs is still not the one asked for.
+    const kept = setUp(
+      { models: [OTHER, GEMINI], currentModel: OTHER.id, ignoreModelSets: 1, turns: [] },
+      { model: GEMINI.id },
+    );
+    await expect(kept.start()).rejects.toThrow(
+      "Antigravity did not confirm the model, so Infinitary sent it no work.",
+    );
+    expect(kept.prompts()).toEqual([]);
   });
 
   it("serves the person's own instructions and skills only under the personal opt-in", async () => {
@@ -712,56 +738,52 @@ describe("an Antigravity crewmate", () => {
     expect(run.events.at(-1)).toEqual({ type: "turn_closed", text: "Noted." });
   });
 
-  it("sends no prompt when the program confirms no model, or says during startup it moved off Gemini", async () => {
-    // Gemini only, confirmed at the end of startup: a setting change that
+  it("sends no prompt when the program confirms no model, or says during startup it moved to an Orchestrator model", async () => {
+    // The asked model, confirmed at the end of startup: a setting change that
     // names no model confirms nothing.
     const bare = setUp({
-      models: [OTHER, GEMINI],
-      currentModel: OTHER.id,
+      models: [ORCH, GEMINI],
+      currentModel: ORCH.id,
       bareConfigReplies: true,
       turns: [[{ say: "Never." }]],
     });
     await expect(bare.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Infinitary sent it no work.",
     );
     expect(bare.prompts()).toEqual([]);
 
     const moved = setUp({
-      models: [OTHER, GEMINI],
-      currentModel: OTHER.id,
+      models: [ORCH, GEMINI],
+      currentModel: ORCH.id,
       bareConfigReplies: true,
-      modelUpdateOnSet: OTHER.id,
+      modelUpdateOnSet: ORCH.id,
       turns: [[{ say: "Never." }]],
     });
-    await expect(moved.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
-    );
+    await expect(moved.start()).rejects.toThrow(ORCH_REFUSED);
     expect(moved.prompts()).toEqual([]);
   });
 
-  it("sends no prompt when the program confirms Gemini and says it moved off in the same read", async () => {
+  it("sends no prompt when the program confirms the model and says it moved off in the same read", async () => {
     // Replies and updates count in the order their lines arrive, even when
     // one read carries both.
     const run = setUp({
-      models: [OTHER, GEMINI],
-      currentModel: OTHER.id,
-      moveAfterConfirm: OTHER.id,
+      models: [ORCH, GEMINI],
+      currentModel: ORCH.id,
+      moveAfterConfirm: ORCH.id,
       turns: [[{ say: "Never." }]],
     });
-    await expect(run.start()).rejects.toThrow(
-      `Infinitary runs Antigravity on Gemini models only, and ${OTHER.name} is not one.`,
-    );
+    await expect(run.start()).rejects.toThrow(ORCH_REFUSED);
     expect(run.prompts()).toEqual([]);
   });
 
-  it("sends no prompt when only a conversation it failed to reopen, or another one, said Gemini", async () => {
-    // Gemini only: the conversation opened confirms its own model; a Gemini
-    // model said for any other conversation confirms nothing.
+  it("sends no prompt when only a conversation it failed to reopen, or another one, said the model", async () => {
+    // The conversation opened confirms its own model; the model said for any
+    // other conversation confirms nothing.
     const failedReopen = setUp(
       {
         resume: true,
         resumeRefusalSays: GEMINI.id,
-        models: [OTHER, GEMINI],
+        models: [ORCH, GEMINI],
         newNamesNoModel: true,
         bareConfigReplies: true,
         turns: [[{ say: "Never." }]],
@@ -769,7 +791,7 @@ describe("an Antigravity crewmate", () => {
       { resume: { backend: "antigravity", sessionId: "standin-forgotten" } },
     );
     await expect(failedReopen.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Infinitary sent it no work.",
     );
     expect(failedReopen.log()).toContainEqual(
       expect.objectContaining({ method: "session/resume" }),
@@ -777,21 +799,21 @@ describe("an Antigravity crewmate", () => {
     expect(failedReopen.prompts()).toEqual([]);
 
     const another = setUp({
-      models: [OTHER, GEMINI],
+      models: [ORCH, GEMINI],
       otherConversationSays: GEMINI.id,
       newNamesNoModel: true,
       bareConfigReplies: true,
       turns: [[{ say: "Never." }]],
     });
     await expect(another.start()).rejects.toThrow(
-      "Antigravity did not confirm the Gemini model, so Infinitary sent it no work.",
+      "Antigravity did not confirm the model, so Infinitary sent it no work.",
     );
     expect(another.prompts()).toEqual([]);
   });
 
   it("reads a sign-in refused at any startup step as signed out", async () => {
     for (const authAt of ["initialize", "session/set_config_option"] as const) {
-      const run = setUp({ models: [OTHER, GEMINI], currentModel: OTHER.id, authAt, turns: [] });
+      const run = setUp({ models: [ORCH, GEMINI], currentModel: ORCH.id, authAt, turns: [] });
       await expect(run.start()).rejects.toThrow(ANTIGRAVITY_WORDS.signedOut);
       expect(run.cutOffs).toEqual([["antigravity", { class: "signed_out" }]]);
     }

@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
-    "477c93a7179ac950"
+    "8123fd7738f6ec2e"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -120,7 +120,7 @@ Infinitary 依 Google 發布的原樣執行 Antigravity CLI，並把一整項任
 它的按鈕和標示 **僅限船員** 的訂閱方案放在一起，你的大副在另一個訂閱方案上執行。
 如果你的大副用的是 Antigravity 模型，Infinitary 會在它下次啟動時把它換到你其他訂閱方案中的自動選擇，並用一張卡片說明新模型；如果沒有連接其他訂閱方案，首頁畫面會請你連接一個。
 
-如果你的電腦上安裝了 Google 的 Antigravity CLI（`agy`），**新增帳號** 也會提供 **Antigravity**，讓你的船員使用你 Google AI 方案裡的 Gemini 模型工作。
+如果你的電腦上安裝了 Google 的 Antigravity CLI（`agy`），**新增帳號** 也會提供 **Antigravity**，讓你的船員使用你 Google AI 方案裡的模型工作，包括 Claude 模型。
 Infinitary 執行的是 Antigravity CLI，Google 將它與 Antigravity 應用程式和 IDE 分開安裝。
 沒有它時，**Antigravity** 按鈕會顯示為灰色並標示 **請先安裝 Antigravity CLI**，旁邊的 **安裝 Antigravity CLI** 連結會開啟 [Google 的安裝頁面](https://antigravity.google/docs/getting-started/?tab=cli)。
 在裝有 Antigravity 應用程式或 IDE 但沒有 Antigravity CLI 的 Mac 上，將指標停在按鈕上即可看到這項說明。
@@ -135,9 +135,13 @@ Infinitary 在每台電腦上使用 Antigravity CLI 已登入的 Google 帳號�
 要使用其他 Google 帳號，請在這台電腦上用該帳號登入 Antigravity CLI；Infinitary 會跟隨它。
 請先停止那台電腦上的所有 Antigravity 工作，因為正在執行的 Antigravity CLI 可能會把先前的帳號寫回去。
 如果你在一台電腦上連接過多個 Antigravity 帳號，Infinitary 會保留目前使用的那個，移除其他帳號，刪除它先前儲存的 Antigravity 登入，並用一張卡片告訴你。
-Infinitary 會在你登入後、啟動時、每隔幾小時以及你在設定中開啟 **智慧** 時詢問 Antigravity 你的方案提供哪些 Gemini 模型，不傳送任何訊息，因此 Google 新增到你方案中的模型會自動出現。
-Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內。
+Infinitary 會在你登入後、啟動時、每隔幾小時以及你在設定中開啟 **智慧** 時詢問 Antigravity 你的方案提供哪些模型，不傳送任何訊息，因此 Google 新增到你方案中的模型會自動出現。
+Antigravity 的 Orchestrator 模型不包含在內，因為它們的規劃模型、執行模型和推理強度由 Antigravity 自己的設定選擇，Infinitary 既不能選擇，也無法顯示。
+如果你的方案提供 Claude，Claude Opus 一開始在 **困難**，Claude Sonnet 在 **普通**，因此從你登入那一刻起，在你自己放置模型之前，你的船員就會花用方案裡的 Claude 額度。
+如果不想讓船員使用 Claude，請在 **模型** 中把這些列移到 **未使用**。
 它的額度在你的船員使用它時每五分鐘讀取一次，你開啟 **智慧** 或按 **重新整理** 時也會讀取。
+Google 為每組模型分別設定每週額度，因此該列會為 Gemini 模型顯示一個量表，為 Claude 和 GPT 模型顯示另一個。
+當一組額度用完時，只有使用該組模型的船員會暫停，直到它重設，另一組則繼續工作。
 
 ## 查看方案額度 {#read-your-plans-allowance}
 

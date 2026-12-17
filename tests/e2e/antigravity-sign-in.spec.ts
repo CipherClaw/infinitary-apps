@@ -30,7 +30,7 @@ import { focusOn, pressKey } from "./windowKeys";
  * journey and needs no Mac. Its completion signal is the Antigravity
  * account's row in the tab, with the stand-in's log holding the one sign-in
  * the person started, the code they pasted, the read of what the new
- * sign-in offers and the one allowance read that follows it, whose Gemini weekly limit becomes the account's allowance,
+ * sign-in offers and the one allowance read that follows it, each of whose model groups' weekly limits becomes a meter of the account's allowance,
  * and the first mate's model picker, once loaded, never offering the
  * account's model, since Antigravity runs crewmates only (INF-11256's plan).
  */
@@ -196,7 +196,8 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
           ["usage", "--json"],
           ["-p", "/usage"],
         ]);
-      // The report's Gemini weekly limit, 98% left, is the account's allowance.
+      // Each model group's weekly limit in the report is a meter of its own (#982):
+      // Gemini at 98% left, Claude and GPT at 100%.
       await expect
         .poll(async () => {
           const snapshot = await page.evaluate(() => window.infinitary.quota.snapshot());
@@ -206,7 +207,10 @@ test("an Antigravity chip shows Google's terms first, and Sign in with Google ad
             Math.round(window.percentRemaining ?? -1),
           ]);
         })
-        .toEqual([["seven_day", 98]]);
+        .toEqual([
+          ["model:claude+gpt:7d", 100],
+          ["model:gemini:7d", 98],
+        ]);
       await regionShot(list, picture("antigravity-connected"));
     });
 

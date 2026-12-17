@@ -208,7 +208,7 @@ describe("bounded formal verification: Antigravity multi-account read isolation"
           const snap = snapshotWithWeekly(accounts);
           home.connect(
             vault,
-            { record: () => {} },
+            { replace: () => {} },
             { latest: () => snap, refresh: async () => snap },
             (accountId, cutOff) => vault.noteCutOff(accountId, cutOff),
             { served, accountsDir },

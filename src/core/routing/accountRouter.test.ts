@@ -103,6 +103,53 @@ describe("AccountSelector", () => {
     expect(selector.servesNow("acct_a", terra, null)).toBe(true);
   });
 
+  // #982: each model group in an Antigravity usage report has its own limit,
+  // so a model is ranked by its own group's room (`groupWindowId` names the
+  // windows `model:gemini:7d` and `model:claude+gpt:7d`).
+  it("ranks a model by the room left in its own group's limit", async () => {
+    // Each group's weekly limit, three days into its week, as the report reads.
+    const week = { resetsAtMs: Date.now() + 4 * 86_400_000, windowSeconds: 7 * 86_400 };
+    const groups = (gemini: number, claude: number): QuotaSnapshotView["providers"][number] => ({
+      provider: "codex",
+      label: "Codex",
+      accountId: "",
+      accountLabel: "",
+      status: "ok",
+      stale: false,
+      windows: [
+        { id: "model:gemini:7d", label: "weekly (Gemini)", percentRemaining: gemini, ...week },
+        {
+          id: "model:claude+gpt:7d",
+          label: "weekly (Claude and GPT)",
+          percentRemaining: claude,
+          ...week,
+        },
+      ],
+    });
+    const view: QuotaSnapshotView = {
+      ...snapshot([]),
+      providers: [
+        { ...groups(90, 30), accountId: "acct_a", accountLabel: "acct_a" },
+        { ...groups(20, 60), accountId: "acct_b", accountLabel: "acct_b" },
+      ],
+    };
+    const selector = new AccountSelector({
+      pool: pool([{ id: "acct_a" }, { id: "acct_b" }]),
+      quota: { latest: () => view },
+      flagshipAccountId: () => null,
+      decisions: new DecisionStore(openInMemoryDatabase()),
+    });
+    expect(
+      await selector.selectForSpawn("task-1", "openai-codex", { model: "claude-opus-5-5" }),
+    ).toBe("acct_b");
+    expect(await selector.selectForSpawn("task-2", "openai-codex", { model: "gpt-oss-120b" })).toBe(
+      "acct_b",
+    );
+    expect(
+      await selector.selectForSpawn("task-3", "openai-codex", { model: "gemini-4-hydrogen" }),
+    ).toBe("acct_a");
+  });
+
   it("selects the best-headroom account at spawn and records the decision", async () => {
     const db = openInMemoryDatabase();
     const accounts = pool([{ id: "acct_a" }, { id: "acct_b" }]);

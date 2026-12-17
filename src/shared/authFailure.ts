@@ -116,10 +116,20 @@ export type CutOffClass = (typeof CUT_OFF_CLASSES)[number];
  * `model` rides a `no_headroom` the provider gave one model alone: it needs
  * usage credits, which are spent, while the plan's own allowance may have
  * room (a Claude credits-only model). It is held on that model, not the account.
+ * `limit` rides such a `model` when what is spent is a limit the model
+ * shares with a group of the account's models, named as the provider names
+ * the group (an Antigravity usage report's "Claude and GPT models"), not
+ * usage credits.
  * `credits` rides a `refused` the provider gave because this sign-in has too
  * few usage credits for what it sent, not because it declines the sign-in.
  */
-export type CutOff = { class: CutOffClass; resetsAt?: number; model?: string; credits?: true };
+export type CutOff = {
+  class: CutOffClass;
+  resetsAt?: number;
+  model?: string;
+  limit?: string;
+  credits?: true;
+};
 
 /** Bedrock's named refusal, never its HTTP status or message. */
 export function classifyBedrockCode(code: string | undefined): { error: string; cutOff?: CutOff } {

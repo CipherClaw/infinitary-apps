@@ -154,6 +154,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | phone | celular | The Brazilian everyday word. |
 | picture | imagem | |
 | plan | plano | |
+| planner / executor (the two models an Antigravity Orchestrator model pairs) | planejador / executor | Masculine. |
 | Point at | Apontar para | The button; "aponte para ela" in a sentence. |
 | policy (an organization's) | política | "a política da sua organização"; the Settings group is **Definido pela sua organização**. |
 | policy address | endereço da política | The HTTPS address an administrator serves a signed policy from. |

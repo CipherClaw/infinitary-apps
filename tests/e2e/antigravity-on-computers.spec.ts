@@ -145,7 +145,10 @@ test("a paired computer receives Google's code from home for its Antigravity fol
             Math.round(window.percentRemaining ?? -1),
           ]);
         })
-        .toEqual([["seven_day", 98]]);
+        .toEqual([
+          ["model:claude+gpt:7d", 100],
+          ["model:gemini:7d", 98],
+        ]);
       const dir = process.env.INFINITARY_ANTIGRAVITY_EVIDENCE;
       if (dir) await heroShot(app, page, { region: group, name: "antigravity-on-computers", dir });
       // Approved work-computer plan, part 2: the row's menu signs in with another
