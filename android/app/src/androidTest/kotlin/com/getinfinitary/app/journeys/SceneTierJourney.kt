@@ -67,8 +67,8 @@ class SceneTierJourney : Journey() {
         val final = windows.last().level
         if (levels.indexOf(final) !in 0..levels.indexOf(floor)) problems += "$shape kept $final; its floor is $floor (changes $kept)"
         // The first two windows after the press hold the scene's start back on the stage, the first frames on its new
-        // surface among them, where measured runs reach 1.7 s; when the scene drew before the card, the first of them
-        // is the window the card's time on the stage split.
+        // surface among them, where windows on the emulators reach 2.1 s; when the scene drew before the card, the
+        // first of them is the window the card's time on the stage split.
         val steady = back.drop(2)
         val slowest = steady.maxOf { it.workP95Us }
         val budget = argument("workP95BudgetUs")?.toLongOrNull()
