@@ -426,8 +426,10 @@ internal fun CardDeck(
     var walk by remember { mutableStateOf(PhoneNewWalk()) }
     val isNew: (PhoneCard) -> Boolean = { card -> card.panelEntryId?.let { panels?.isNew(it) == true } ?: !card.currentUpdateSeen }
     fun showNew() { walk.press(showable, top, isNew)?.let { press -> walk = press.walk; show(press.card.id) } }
+    // A lambda, never `::showNew`, as in Home's row (`CardRow`): that reference kept the cards the deck first drew.
+    val pressNew: () -> Unit = { showNew() }
     // Ctrl+Alt+Shift+] shows the next new card, as the row's New does and as ⌥⇧⌘] does on the desktop.
-    val freshPress by rememberUpdatedState(::showNew)
+    val freshPress by rememberUpdatedState(pressNew)
     DisposableEffect(pagerKeys) {
         val mine: () -> Unit = { freshPress() }
         pagerKeys?.fresh = mine
@@ -631,7 +633,7 @@ internal fun CardDeck(
                     }
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size, ::showNew)
+                    if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size, pressNew)
                 }
             }
         }
