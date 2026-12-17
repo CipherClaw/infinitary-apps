@@ -987,6 +987,7 @@ test("a run started at login brings an earlier version's unit up to this version
     standIn.stopAll();
     const current = readFileSync(unit, "utf8");
     expect(current).toContain("OOMPolicy=continue\n");
+    // e2e-fixture: mutation -- the unit as the version before this one wrote it, which a login finds.
     writeFileSync(unit, current.replace("OOMPolicy=continue\n", ""));
     const asked = standIn.asks().length;
 
