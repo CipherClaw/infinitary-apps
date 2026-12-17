@@ -150,10 +150,12 @@ import Observation
     public private(set) var homeTakesBack = false
     /// The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone").
     public let call = PhoneCall()
-    /// The computer holds a call for a phone (`live-voice-calls`), said in its welcome.
-    public private(set) var homeHoldsCalls = false
+    /// The first mate's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"): asked
+    /// each time it is in reach, of a computer whose welcome lists `calls-offered`, and false until one says so.
+    public private(set) var homeOffersCalls = false
+    @ObservationIgnored private var homeSaysCalls = false
     /// Whether the message box offers a call now.
-    public var offersCall: Bool { homeHoldsCalls && canChange && !isSample }
+    public var offersCall: Bool { homeOffersCalls && canChange && !isSample }
     /// Whether the revert icon and Edit may stand beside the newest message now.
     public var canTakeBack: Bool { homeTakesBack && canChange }
     /// How the computer's crew animation groups the crew (`crew-grouping`, docs/ios.md, "Grouping the crew by
@@ -444,6 +446,11 @@ import Observation
         ownThemes = answer.themes
     }
 
+    private func readCallsOffered() async throws {
+        let answer = try await request(.callShown, as: PhoneCallsShown.self)
+        homeOffersCalls = answer.shown
+    }
+
     public func readHomeUpdate() async throws {
         guard homeUpdates else { return }
         homeUpdate = try await request(.homeUpdate, as: PhoneHomeUpdate.self)
@@ -471,6 +478,7 @@ import Observation
             homeRestartingSince = nil; homeNotBack = false
             if homeUpdates { Task { [weak self] in try? await self?.readHomeUpdate() } }
             if homeWorksOutOwnThemes { Task { [weak self] in try? await self?.readOwnThemes() } }
+            if homeSaysCalls { Task { [weak self] in try? await self?.readCallsOffered() } }
             return
         }
         guard was == "in-reach", homeRestartingSince == nil, homeUpdate?.aboutToRestart == true else { return }
@@ -1333,7 +1341,8 @@ import Observation
             homeHoldsTranscripts = homeChanges.contains(PhoneContract.crewmateTranscriptHeld)
             homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown)
             homeTakesBack = homeChanges.contains(PhoneContract.takeBackMessage)
-            homeHoldsCalls = homeChanges.contains(PhoneContract.liveVoiceCalls)
+            homeSaysCalls = homeChanges.contains(PhoneContract.callsOffered)
+            if !homeSaysCalls { homeOffersCalls = false }
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             if !homeGroupsCrew { crewGrouping = "computer" }

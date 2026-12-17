@@ -261,9 +261,14 @@ class PhoneSession(
      * and Edit while changes are on (docs/android.md, "The message box and the Conversation").
      */
     val homeTakesBack: StateFlow<Boolean> = _homeTakesBack.asStateFlow()
-    private val _homeHoldsCalls = MutableStateFlow(false)
-    /** The computer holds a call for a phone (`live-voice-calls`), so the message box offers one while changes are on. */
-    val homeHoldsCalls: StateFlow<Boolean> = _homeHoldsCalls.asStateFlow()
+    private val _homeOffersCalls = MutableStateFlow(false)
+    private var homeSaysCalls = false
+    /**
+     * The first mate's computer runs a build that offers calls (docs/live-voice.md, "Where calls are offered"), so the
+     * message box offers one while changes are on: asked each time it is in reach, of a computer whose welcome lists
+     * `calls-offered`, and false until one says so.
+     */
+    val homeOffersCalls: StateFlow<Boolean> = _homeOffersCalls.asStateFlow()
     private val _homeTakesChoiceAttachments = MutableStateFlow(false)
     /**
      * The computer takes a card button's press carrying the field's photos and queued notes (`choice-attachments`); one
@@ -782,6 +787,10 @@ class PhoneSession(
         refreshChangesOff()
         settleReach()
         if (value != was) update.noteHomeContact(was)
+        if (value == PhoneReach.InReach && was != value && homeSaysCalls) scope.launch {
+            runCatching { _homeOffersCalls.value = ask(PhoneRequest.`callShown`)["shown"].flag }
+                .onFailure { if (it is CancellationException) throw it }
+        }
     }
 
     /** Reads the computer's own update; a computer that does not answer it leaves nothing to read. */
@@ -898,7 +907,8 @@ class PhoneSession(
         homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
-        _homeHoldsCalls.value = PhoneContract.liveVoiceCalls in changes && !isSample
+        homeSaysCalls = PhoneContract.callsOffered in changes && !isSample
+        if (!homeSaysCalls) _homeOffersCalls.value = false
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
