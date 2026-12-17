@@ -730,6 +730,61 @@ describe("incremental completed-operation repetition", () => {
     expect(stop()).toBe(stop());
   });
 
+  // INF-14708: on a slow disk the app stalled inside the follower's record copy
+  // and read, which ran once per streamed piece of a reply. A piece adds no
+  // line to the record, so the tool event after the pieces reads the line.
+  it("reads the record at each recorded boundary, never once per streamed piece", async () => {
+    const dir = scratchDir("infinitary-repetition-pieces-");
+    const path = join(dir, "source.jsonl");
+    writeFileSync(path, "");
+    const session = fakeSession({ recordPath: path });
+    let reads = 0;
+    function recordPath(): string;
+    function recordPath(options: { refresh?: boolean }): string | Promise<string>;
+    function recordPath(options?: { refresh?: boolean }): string | Promise<string> {
+      if (options?.refresh) reads++;
+      return path;
+    }
+    session.recordPath = recordPath;
+    const seen: ToolObservation[] = [];
+    const stop = await followCompletions(
+      session,
+      (event) => {
+        if (event.type === "tool_observation") seen.push(event);
+      },
+      () => 2000,
+    );
+    const nextTask = () => new Promise<void>((done) => setImmediate(done));
+    try {
+      await nextTask();
+      const opened = reads;
+      // A reply streams in pieces of a few characters, each in its own read.
+      const guide = readFileSync("CONTRIBUTING.md", "utf8");
+      for (let at = 0; at < 240; at += 12) {
+        session.emit({ type: "thinking_delta", taskId: "task", text: guide.slice(at, at + 12) });
+        await nextTask();
+      }
+      session.emit({ type: "thinking_delta", taskId: "task", text: "" });
+      await nextTask();
+      session.emit({ type: "assistant_delta", taskId: "task", text: "Reading the guide." });
+      await nextTask();
+      expect(reads).toBe(opened);
+      append(path, ...pi("read", { path: "CONTRIBUTING.md" }, [{ type: "text", text: guide }]));
+      session.emit({
+        type: "tool_end",
+        taskId: "task",
+        callId: "read",
+        toolName: "read",
+        isError: false,
+      });
+      await nextTask();
+      expect(reads).toBe(opened + 1);
+      expect(seen.map((observation) => observation.source)).toEqual(["source.jsonl:read-end"]);
+    } finally {
+      await stop();
+    }
+  });
+
   it("uses an indexed available usage reading without treating missing cost or tokens as zero", () => {
     const e = environment();
     try {

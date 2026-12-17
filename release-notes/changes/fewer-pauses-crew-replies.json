@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "fewer-pauses-crew-replies",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Fewer pauses while crewmates write their replies",
+      "body": "While a crewmate wrote a reply, the app read its conversation record again for every few words that arrived. It now reads the record once each message or tool step ends, so the app uses less of the processor and stops answering less often when the disk is busy.",
+      "noPicture": "This changes how often the app reads a crewmate's record in the background, with no changed view or control.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

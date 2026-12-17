@@ -13,6 +13,8 @@ There is no automatic interruption, no-edit judgment, spending cap or quiet-time
 The work-side session owner follows the original durable transcript through `followCompletions`, for Pi and Claude alike, before deriving compact facts for delivery.
 Pi persists messages after notifying display listeners, so observation runs after that notification rather than trying to recover arguments or pictures from display events.
 Claude refreshes its existing incremental transcript copy before observation.
+Observation runs after each session event except a streamed piece of a reply or its thinking: a piece adds no line to the transcript, and the tool event, next request start or turn end after it reads the line it closed.
+Reading once per piece would copy and read the transcript on the main thread for every few words, and a slow disk holds the app inside each of those reads.
 `readSessionDelta` in the existing session reader visits only appended whole lines and retains only an incomplete current line, not accumulated history.
 A first activation checkpoints completed existing history without scanning it; later activations recover the uncheckpointed suffix.
 An incomplete or unavailable source supplies no positive repetition evidence.
