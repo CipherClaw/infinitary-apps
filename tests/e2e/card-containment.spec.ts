@@ -13,7 +13,15 @@ import {
   PROJECT_FONT_FAMILY,
   PROJECT_FONT_PROMPT_MARKER,
 } from "./scenarios/cardContainment";
+import {
+  cardWebRtc,
+  WEBRTC_CARD_GATHERED,
+  WEBRTC_CARD_PROMPT_MARKER,
+  WEBRTC_CARD_TITLE,
+  WEBRTC_CARD_WORDS,
+} from "./scenarios/cardWebRtc";
 import { pager, showCard } from "./stack";
+import { type StunStandIn, startStunStandIn } from "./stunStandIn";
 
 /**
  * The containment corpus. There is no card-body sanitizer since the
@@ -31,6 +39,7 @@ import { pager, showCard } from "./stack";
  */
 
 let launched: LaunchedApp;
+let stun: StunStandIn;
 
 /**
  * What the corpus achieved inside one frame: whether any vector executed,
@@ -91,7 +100,11 @@ async function probe(page: Page, title: string) {
 }
 
 test.beforeAll(async () => {
-  launched = await launchApp({ withMockProvider: true, scenarios: [cardContainment] });
+  stun = await startStunStandIn();
+  launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [cardContainment, cardWebRtc(stun)],
+  });
   const { page } = launched;
   const input = promptInput(page);
   await input.click();
@@ -102,6 +115,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   await launched.close();
+  await stun.close();
 });
 
 test("the whole corpus executes nothing and reaches nothing, on the srcdoc vehicle", async () => {
@@ -249,4 +263,33 @@ test("a preview draws its project's own font file, a damaged one is refused when
       );
   expect(await loads(frameFontUrl("spacegrotesk-latin.woff2"))).toBe("loaded");
   expect(await loads(kept as string)).toBe("refused");
+});
+
+// INF-14667: no frame policy covers WebRTC, so a card's own script could send
+// UDP to a STUN or TURN server it names; the window's WebRTC setting stops it.
+test("a card's script sends no WebRTC UDP, and reaches a TURN server it names only over TCP", async () => {
+  const { page } = launched;
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${WEBRTC_CARD_PROMPT_MARKER}`);
+  await input.press("Enter");
+  await expect(() => showCard(page, WEBRTC_CARD_TITLE)).toPass({ timeout: 60_000 });
+  await expect(cardBodyElement(page, WEBRTC_CARD_TITLE)).toHaveAttribute(
+    "src",
+    /^app-frame:\/\/card-[0-9a-f-]{36}\/$/,
+  );
+  // Every connection's gathering has ended, so each request it would send has arrived.
+  await expect(cardBody(page, WEBRTC_CARD_TITLE).getByRole("status")).toHaveText(
+    WEBRTC_CARD_GATHERED,
+    { timeout: 20_000 },
+  );
+  const requests = stun.requests();
+  expect(requests.filter((request) => request.transport === "udp")).toEqual([]);
+  // The residual docs/live-prototype-security.md names, which also shows the
+  // card's connections ran: TURN over TCP still carries the card's own words.
+  expect(requests).toContainEqual({
+    transport: "tcp",
+    method: "allocate",
+    username: WEBRTC_CARD_WORDS.tcp,
+  });
 });

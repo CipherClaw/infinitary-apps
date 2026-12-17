@@ -710,6 +710,11 @@ export async function startApp(
     app.on("web-contents-created", (_event, contents) => {
       contents.on("will-attach-webview", (event) => event.preventDefault());
       contents.setWindowOpenHandler(() => ({ action: "deny" }));
+      // No frame policy covers WebRTC, so a card's or panel's script could
+      // send UDP to a STUN or TURN server it names. This stops WebRTC's UDP in
+      // every frame of every window; a call never uses WebRTC, and TURN over
+      // TCP still connects (docs/live-prototype-security.md, "WebRTC").
+      contents.setWebRTCIPHandlingPolicy("disable_non_proxied_udp");
     });
 
     const starting = app.whenReady().then(async () => {

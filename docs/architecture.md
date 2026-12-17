@@ -203,6 +203,7 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   The wasm/worker/model allowances exist solely for the voice stack; `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
 - **Card bodies** (decision D-9) render agent-authored HTML VERBATIM inside `<iframe sandbox="allow-scripts">` - never `allow-same-origin`, no network beyond `data:` images, and only hash-pinned scripts execute (the bridge and a card's own inline scripts on the mount path).
   There is no sanitizer and no body profile since the captain's decision of 2026-09-15: the sandbox, the CSP and the host's bridge validation are the boundary, and an effect-bearing action is never declared to a body's frame, so a card script cannot settle a task (`docs/live-prototype-security.md`).
+  No frame policy covers WebRTC, so every web contents the app creates sets `disable_non_proxied_udp`: a body's script sends no WebRTC UDP, and TURN over TCP is the one WebRTC path left (`docs/live-prototype-security.md`, "WebRTC").
   Card chrome (chip, title, close, pager, and footer actions) is app-owned React; only the body is freeform.
 - **Navigation lockdown**: `will-navigate` prevented; `setWindowOpenHandler` denies, routing vetted `https:` URLs through `shell.openExternal` behind a github-only allowlist.
   Plain-text card links call `inf:app:open-external` (any `https:` plus `http` loopback) so they do not depend on that host list.

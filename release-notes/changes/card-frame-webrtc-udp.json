@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-frame-webrtc-udp",
+      "reason": "Security hardening: a card's or panel's own script in the desktop app can no longer send WebRTC packets over UDP to a STUN or TURN server it names. No card, panel or call uses WebRTC, so nothing a person sees changes."
+    }
+  ]
+}

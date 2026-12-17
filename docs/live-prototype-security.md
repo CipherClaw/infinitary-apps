@@ -1,7 +1,7 @@
 # Live-prototype sandbox security review
 
 The checklist for the agent-authored-HTML surface (decision D-9).
-Re-run this review whenever `prototypeSrcdoc.ts`, `PrototypeBody.tsx`, the frame bridge (`src/shared/plugins/frameScript.ts` with the `frame*Script.ts` fragments it splices in, and its messages in `src/shared/plugins/bridge.ts`), the frame document builder (`src/shared/plugins/frameDocument.ts`), the frame scheme (`src/main/frames/`), the frame watchdog (`FrameController`), the frame realm's lib or runtime (`scripts/frame-lib.ts`, `src/renderer/src/frameRealm/`), the project-font check (`src/core/fontFormat.ts`, `src/core/pi/fontFaces.ts`, the font probe in `src/main/mediaProbe.ts`), or the frame CSP changes.
+Re-run this review whenever `prototypeSrcdoc.ts`, `PrototypeBody.tsx`, the frame bridge (`src/shared/plugins/frameScript.ts` with the `frame*Script.ts` fragments it splices in, and its messages in `src/shared/plugins/bridge.ts`), the frame document builder (`src/shared/plugins/frameDocument.ts`), the frame scheme (`src/main/frames/`), the frame watchdog (`FrameController`), the frame realm's lib or runtime (`scripts/frame-lib.ts`, `src/renderer/src/frameRealm/`), the project-font check (`src/core/fontFormat.ts`, `src/core/pi/fontFaces.ts`, the font probe in `src/main/mediaProbe.ts`), the windows' WebRTC setting (`web-contents-created` in `src/main/app.ts`), or the frame CSP changes.
 The sandbox token list, the focus policy and the frame CSP are one shared definition (`src/shared/plugins/containment.ts`, UI plugin system phases 0 and 1, `docs/ui-plugins.md`); a change there is a change here.
 Template mounts share the sandbox, CSP sources, bridge validation, and served-document vehicle.
 Their script contract differs: a plugin runs only its single `template.script`, while a card mount hash-pins each inline script in its markup.
@@ -228,6 +228,19 @@ The native test home carries an ordinary interactive form beside attempted fetch
 Its journey checks the boundary result and the real home’s received calls and saved card outcomes; an answer sent on the phone is checked through the home’s past-card and thread readers.
 An out-of-reach attempt must add no action after reconnection.
 
+## WebRTC (INF-14667)
+
+No frame policy covers WebRTC: under the sandbox and `default-src 'none'`, a body's own script can still make an `RTCPeerConnection` that names a STUN or TURN server, and neither Chromium nor WebKit honours a CSP `webrtc 'block'`.
+Its packets carry the computer's address out, and a TURN server's challenge makes the next request carry a user name the script chose, so words the card shows or reads could leave with them.
+The main process sets `disable_non_proxied_udp` on every web contents the app creates (`web-contents-created` in `src/main/app.ts`), as the task browser does for its own page, so no page or frame in the app's windows, a card's, a panel's or the shell's own, sends WebRTC over UDP.
+Residual on the desktop: Chromium still opens TURN over TCP straight to the server when no proxy is set, so a body's script reaches a TURN server it names over TCP, user name included.
+The window has no proxy to send that through, and a proxy on its session would carry the app's own requests too.
+Residual on the phones: neither WKWebView nor Android's WebView has a public setting for WebRTC, so a card's or panel's script on an iPhone, iPad or Android device reaches the STUN and TURN servers it names over UDP and TCP.
+The web view setting of Lockdown Mode on iOS turns WebRTC off only together with WebAudio, WebGL and other features card bodies use, so the card views do not set it.
+A frame a body's script makes inside the body gets an opaque origin of its own, so the body's script cannot reach into it for that frame's `RTCPeerConnection`, and the window's setting holds for that frame as for the body.
+Calls use no WebRTC: the window captures the microphone with `getUserMedia` and the core carries the audio over its own sockets (`docs/live-voice.md`, "Audio"), so the setting leaves them as they are.
+`tests/e2e/card-containment.spec.ts` shows a card whose script asks a local stand-in STUN and TURN server (`tests/e2e/stunStandIn.ts`) over UDP and TCP: no UDP reaches the stand-in, and the TCP request carrying the card's user name is the desktop residual above.
+
 ## The frame realm (one plugin vehicle, Phase A item 4)
 
 The captain's A1a, reviewed here as the plan requires: a panel the captain ADDED from elsewhere - someone else's code, the first the app runs - is drawn in a sandboxed frame that loads React, the JSX runtime, the design library and a small runtime from the shell, and reaches its data only through the host.
@@ -353,7 +366,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
 - Frame CSP: `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '<bridge hash>'` plus, for a mount that runs scripts, that mount's own script hashes; a card body on the srcdoc vehicle has `font-src app-frame://fonts` instead.
   The bridge hash permits exactly the injected bridge (v2: actions, reads, fetch, theme, resize, links, drafts, pictures, demos, task keys, watchdog pong, focus notices).
   A card body's own inline script runs only on the mount path above, by the hash the host computed; on srcdoc nothing of the body's executes.
-  Every network-capable source (connect, media, frame, worker) remains at none; `font-src` admits only the shell's own scheme, which serves the vendored typefaces in-process and, at its `typefaces` host, a preview's checked project fonts, and `img-src` only `data:`, which names no host, and that same scheme, whose `images` host serves only verified card pictures (`containment.test.ts` pins both).
+  Every network-capable source (connect, media, frame, worker) remains at none, and WebRTC, which no source covers, is the window's own setting ("WebRTC", above); `font-src` admits only the shell's own scheme, which serves the vendored typefaces in-process and, at its `typefaces` host, a preview's checked project fonts, and `img-src` only `data:`, which names no host, and that same scheme, whose `images` host serves only verified card pictures (`containment.test.ts` pins both).
 - Bridge channel: postMessage only.
   The parent accepts messages exclusively from the frame's own contentWindow and zod-parses the closed envelope (`FrameController`).
   It clamps resize requests, checks links against the safe external-link policy, shows a clicked picture only when its source is one of the host's own `images` copies exactly as minted or a `data:` PNG, JPEG, GIF or WebP (`viewablePictures`, `src/shared/cardPictures.ts`) - the app page then draws it with a plain `<img>`, which runs nothing, under the app CSP's own `img-src 'self' data: app-frame:` - plays a demo only when its recording is one of the host's own `media` copies that the card's own verified body names (`demoSources`, `isPlayableDemoSource`) with a viewable poster, and starts it at once only when the window holds user activation, which a body's script cannot give - the app page plays it in its own `<video>` under the app CSP's `media-src 'self' app-frame://media`, a card's frame still loading no media - drops any action id the card did not declare, takes a task-key gesture (`rest`, `leave`, `open`) only on a key matching `TASK_KEY_EXACT` that it told that very document - so a body points only at tasks it names, and opening one is the Tasks panel's own open path, with no effect - bounds action values, refuses reads the plugin did not declare, caps subscriptions and in-flight requests per frame, and forwards `fetch` to the core's mediated seam, which refuses every call until a grant is served.
@@ -369,6 +382,7 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
     A card's own script that calls `fetch` against a live local server fails, and the server records zero requests (`tests/e2e/card-containment.spec.ts`, its scripted corpus).
   - A run-time-injected `<script>` never executes inside a template or card mount: only the bridge, a plugin mount's single `template.script`, and a card mount's original inline scripts are hash-pinned (e2e-tested for both).
   - No websocket, beacon, or form submission targets resolve (`default-src 'none'`, no `allow-forms`).
+  - WebRTC sends no UDP from a desktop frame (`disable_non_proxied_udp` on every web contents, e2e-tested); TURN over TCP on the desktop and WebRTC on the phones stay open ("WebRTC", above).
 - [x] postMessage spoofing
   - Messages from other windows/frames are ignored (source identity check).
   - Malformed payloads are dropped by schema validation.
