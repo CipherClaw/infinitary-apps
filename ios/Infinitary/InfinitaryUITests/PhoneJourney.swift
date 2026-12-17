@@ -124,15 +124,37 @@ import XCTest
     /// Settings → Appearance → Theme, the group of tiles holding one button per choice.
     var phoneThemeTiles: XCUIElement { app.descendants(matching: .any)["phone-theme"].firstMatch }
 
-    /// INF-2820 piece 1: the computer's page is Settings' first row, Your computer, which names the computer shown and
-    /// its reach; piece 2 takes the top bar's computer button away, so a step reaches the page through Settings.
+    /// INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's
+    /// rows) as it opens and This phone or This iPad (this device's own Notifications, Appearance, Secrets approvals
+    /// and About).
+    var phoneSettingsSides: XCUIElement { app.segmentedControls["phone-settings-sides"] }
+
+    /// Shows the This phone side of the open Settings list, where this device's own pages are. It presses the side not
+    /// shown, read by its state rather than its words, so it works in every language and either direction.
+    func showThisPhoneSide() {
+        let sides = phoneSettingsSides
+        XCTAssertTrue(sides.waitForPresence(timeout: 10), app.debugDescription)
+        let about = app.buttons["phone-settings-about"]
+        if !about.exists {
+            let other = sides.buttons.matching(NSPredicate(format: "selected == false")).firstMatch
+            XCTAssertTrue(other.exists, app.debugDescription)
+            tapOnPhone(other)
+        }
+        XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
+    }
+
+    /// INF-2820 piece 1: the computer's page is Settings' first row, titled with the computer shown (INF-14041), which
+    /// the Settings button's value names before its reach; piece 2 takes the top bar's computer button away, so a step
+    /// reaches the page through Settings.
     func computerDetails(repeatDiscarded: Bool = true) {
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
+        let shown = (settings.value as? String)?.components(separatedBy: " · ").first ?? ""
+        XCTAssertFalse(shown.isEmpty, "The Settings button names the computer shown: \(settings.value ?? "")")
         tapOnPhone(settings, repeatDiscarded: repeatDiscarded)
         let row = app.buttons["phone-settings-computer"]
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(row.label.hasPrefix("Your computer"), row.label)
+        XCTAssertTrue(row.label.hasPrefix(shown), "The row names \(shown): \(row.label)")
         tapOnPhone(row, repeatDiscarded: repeatDiscarded)
         XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 10), app.debugDescription)
     }
@@ -577,10 +599,11 @@ import XCTest
         func openSettings() {
             let settings = app.buttons["phone-settings"]
             tapOnPhone(settings, repeatDiscarded: false)
-            // The accepted Settings section plan keeps the same approvals under Devices → This phone.
-            let devices = app.buttons["phone-settings-devices"]
-            XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription)
-            tapOnPhone(devices, repeatDiscarded: false)
+            // INF-14041 gives the same approvals their own page, Secrets approvals, under This phone.
+            showThisPhoneSide()
+            let approvals = app.buttons["phone-settings-approvals"]
+            XCTAssertTrue(approvals.waitForPresence(timeout: 10), app.debugDescription)
+            tapOnPhone(approvals, repeatDiscarded: false)
         }
 
         // INF-1109: an enrolled label can appear before Settings finishes entering, while UIKit still ignores

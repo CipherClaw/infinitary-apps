@@ -42,14 +42,19 @@ extension PhoneJourney {
         XCTAssertEqual(lettered["letters"] as? Int, 1, "One letter for one computer: \(lettered)")
 
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
-        let devices = app.buttons["phone-settings-devices"]
-        XCTAssertTrue(devices.waitForPresence(timeout: 20), app.debugDescription)
-        tapOnPhone(devices, repeatDiscarded: false)
+        // INF-14041: Notifications is its own row under This phone, whose line says On once this phone gets them.
+        showThisPhoneSide()
+        let notifications = app.buttons["phone-settings-notifications"]
+        XCTAssertTrue(notifications.waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(notifications.staticTexts["On"].exists, "The Notifications row says On: \(app.debugDescription)")
+        tapOnPhone(notifications, repeatDiscarded: false)
         let state = app.staticTexts["push-state"]
         XCTAssertTrue(state.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(state.label.hasPrefix("On."), state.label)
-        reveal(state)
-        // Both appearances of the Devices section supply the release note's hero pair.
+        // The Notifications page opens on this line, so nothing needs scrolling. `reveal` reads the card under the sheet
+        // and takes a sheet line over that card's body for a stale part of the body.
+        XCTAssertTrue(state.isHittable, app.debugDescription)
+        // Both appearances of the Notifications page supply the release note's hero pair.
         try await appearances("push-settings-on", showing: state)
         let close = app.buttons["close-phone-settings"]
         tapOnPhone(close, repeatDiscarded: false)

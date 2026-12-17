@@ -53,15 +53,18 @@ class TailscaleJourney : Journey() {
         requireVisible(By.res("settings-button"), "Home shows once the link joins through the device", REACH_MS)
         assertTrue("The connection went through the device's SOCKS5 port", socks.forwarded > 0)
         tap(By.res("settings-button"))
-        says("settings-computer", "Test Mac mini · Live over Tailscale", "Settings says the computer is in reach over Tailscale", REACH_MS)
+        says("settings-computer", "Test Mac mini", "Settings names the computer", REACH_MS)
+        says("settings-computer", "Live over Tailscale", "Settings says the computer is in reach over Tailscale", REACH_MS)
         phoneOnTailscaleInApp()
 
-        // Your computer: the device's own address while on, and the free account's link while off.
+        // The computer's page: the device's own address while on, and the free account's link while off. Tailscale in this
+        // app ends the page, below the fold on a small phone, so each control is paged into view before it is read.
         tapSettingsRow("settings-computer")
+        settingsReveal(By.res("tailscale-toggle"), "Tailscale in this app on the computer's page")
         says("tailscale-state", "100.64.0.42", "Tailscale in this app names the signed-in device's address")
         picture("tailscale-settings-on")
         tap(By.res("tailscale-toggle"))
-        requireVisible(By.res("tailscale-signup"), "Off, it offers a free Tailscale account")
+        settingsReveal(By.res("tailscale-signup"), "Off, it offers a free Tailscale account")
         says("tailscale-state", "Join your Tailscale network inside Infinitary", "Off, it says what it does")
         picture("tailscale-settings-off")
         tap(By.res("tailscale-toggle"))
@@ -69,20 +72,22 @@ class TailscaleJourney : Journey() {
 
         // A link that answers directly as well joins and connects directly, before the device's turn, with nothing through it.
         val through = socks.forwarded
+        settingsReveal(By.res("add-computer"), "Add another computer under the computer's row")
         tap(By.res("add-computer"))
         submitLink(directAndTailscale(linkFrom("link")))
         reach()
         tap(By.res("settings-button"))
-        says("settings-computer", "Test Mac mini · Live", "Settings says the computer is in reach", REACH_MS)
+        says("settings-computer", "Live", "Settings says the computer is in reach", REACH_MS)
         requireAbsent(By.textContains("Live over Tailscale"), "A direct answer wins before the device's turn")
         assertEquals("Nothing went through the device", through, socks.forwarded)
 
         // An expired key asks for a new sign-in.
         tailscale.current = PhoneTailscaleState.KeyExpired(null)
         tapSettingsRow("settings-computer")
+        settingsReveal(By.res("tailscale-toggle"), "Tailscale in this app on the computer's page")
         tap(By.res("tailscale-toggle"))
         tap(By.res("tailscale-toggle"))
-        requireVisible(By.res("tailscale-sign-in-again"), "An expired key offers Sign in again")
+        settingsReveal(By.res("tailscale-sign-in-again"), "An expired key offers Sign in again")
         picture("tailscale-settings-expired")
     }
 

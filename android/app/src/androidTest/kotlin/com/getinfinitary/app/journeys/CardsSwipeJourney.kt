@@ -343,6 +343,7 @@ class CardsSwipeJourney : CardBodyJourney() {
 
     private fun openTheSwitch(): UiObject2 {
         tap(By.res("settings-button"))
+        showThisPhoneSide()
         tapSettingsRow("settings-appearance")
         repeat(MOST_SCROLLS) {
             switch()?.let { return it }

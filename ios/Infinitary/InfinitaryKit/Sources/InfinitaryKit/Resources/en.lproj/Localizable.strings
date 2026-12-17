@@ -3541,6 +3541,7 @@
 "phoneSessionRequestRefused" = "Your computer refused this request.";
 "phoneSessionUpdateComputer" = "Update Infinitary on your computer to make changes.";
 "phoneSessionUpdatePhone" = "Update Infinitary on this phone to make changes.";
+"phoneSettingsAbout" = "About";
 "phoneSettingsAppStore" = "Infinitary on the App Store";
 "phoneSettingsAppearance" = "Appearance";
 "phoneSettingsApprovalCode" = "Code %1$@";
@@ -3561,11 +3562,9 @@
 "phoneSettingsConversationStays" = "Conversation stays on your computer.";
 "phoneSettingsCrewGrouping" = "Group crew animation by project";
 "phoneSettingsCrewGroupingScope" = "Each project's crew orbit together in the crew animation, whichever computer runs them. Set on %1$@, so its windows follow it too.";
-"phoneSettingsDevices" = "Devices";
 "phoneSettingsFoldSplit" = "Split at the fold";
 "phoneSettingsFoldSplitScope" = "Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as an iPad does.";
 "phoneSettingsFoldSplitScopeAndroid" = "Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as a tablet does.";
-"phoneSettingsGeneral" = "General";
 "phoneSettingsGoogleSignedIn" = "Signed in";
 "phoneSettingsGoogleSignedOut" = "Not signed in";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3585,6 +3584,11 @@
 "phoneSettingsPrivacy" = "Privacy policy";
 "phoneSettingsSecretsApprovals" = "Secrets approvals";
 "phoneSettingsSetUpAgain" = "Set up approvals again";
+"phoneSettingsSideFirstMate" = "First mate";
+"phoneSettingsSides" = "Whose settings";
+"phoneSettingsStateConfirm" = "Confirm on %1$@";
+"phoneSettingsStateOff" = "Off";
+"phoneSettingsStateOn" = "On";
 "phoneSettingsStylusTop" = "Move the message box for a stylus";
 "phoneSettingsStylusTopScope" = "With a stylus, this device moves the message box to the top with room to write. A finger or keyboard puts it back. Set on this device only.";
 "phoneSettingsSwipeToDecide" = "Swipe to decide";
@@ -5126,8 +5130,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale on %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "On another Tailscale network, %3$@. On another network, %1$@ cannot reach %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "On Tailscale in Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "Turn it on in Infinitary on %1$@, under Settings, Devices.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "Turn it on in Infinitary on %1$@, under Settings, Your computer.";
+"settingsDevicesTailscalePhoneTurnOn" = "Turn it on in Infinitary on %1$@, on the page for %2$@ in Settings.";
 "settingsDevicesTailscaleSignIn" = "Sign in to Tailscale";
 "settingsDevicesTailscaleSignOut" = "Sign out";
 "settingsDevicesTailscaleStarting" = "Starting Tailscale…";

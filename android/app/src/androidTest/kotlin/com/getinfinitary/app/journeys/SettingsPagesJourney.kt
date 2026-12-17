@@ -55,16 +55,17 @@ class SettingsPagesJourney : TalkJourney() {
         val books = start.getJSONObject("runbooks")
         val on = books.keys().asSequence().count { books.getBoolean(it) }
 
-        // The list: the computer's five sections between Appearance and Integrations, each row saying its state in the
-        // computer's words.
+        // The list opens on its First mate side: the computer's row, then its five sections, each row saying its state
+        // in the computer's words; Appearance waits on the This phone side (INF-14041).
         tap(By.res("settings-button"))
-        val names = listOf("computer", "appearance", "projects", "intelligence", "runbooks", "usage", "automation")
+        val names = listOf("computer", "projects", "intelligence", "runbooks", "usage", "automation")
         val rows = names.map { By.res("settings-$it") }
         fact("The list shows the computer's sections in the computer's order") {
             for (row in rows) settingsReveal(row, "the $row row", 30_000)
             settingsToTop()
             val tops = rows.map { settingsReveal(it, "$it").visibleBounds.top }
             requireThat(tops == tops.sorted(), "The rows stand in the order ${names.zip(tops)}")
+            requireThat(!exists(By.res("settings-appearance")), "Appearance shows on the First mate side")
         }
         rowSays("projects", "2 projects")
         rowSays("intelligence", "4 accounts · 1 needs a sign-in")
@@ -243,6 +244,7 @@ class SettingsPagesJourney : TalkJourney() {
         settingsToTop()
         appearances("settings-rule", By.res("rule-state"), "the rule's state")
         // Escape from a keyboard leaves the page, as Back does.
+        settingsTakesKeys()
         key(KeyEvent.KEYCODE_ESCAPE)
         settingsReveal(pauseAll, "Automation after Escape")
 
@@ -634,14 +636,25 @@ class SettingsPagesJourney : TalkJourney() {
         settingsReveal(By.res("settings-computer"), "the Settings list")
     }
 
-    private fun sheetPart(id: String): AccessibilityNodeInfo? {
-        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            node ?: return null
-            if (node.viewIdResourceName == id) return node
-            for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
-            return null
+    private fun sheetPart(id: String): AccessibilityNodeInfo? =
+        instrumentation.uiAutomation.windows.firstNotNullOfOrNull { partIn(it.root, id) }
+
+    private fun partIn(node: AccessibilityNodeInfo?, id: String): AccessibilityNodeInfo? {
+        node ?: return null
+        if (node.viewIdResourceName == id) return node
+        for (index in 0 until node.childCount) partIn(node.getChild(index), id)?.let { return it }
+        return null
+    }
+
+    /**
+     * Waits until one window shows Settings and holds the keys. `night` returns once the activity made again is resumed,
+     * but the sheet is a window of its own that takes the focus a moment later, and the leaving sheet's window can still
+     * show the page beside it; a key sent before then is lost.
+     */
+    private fun settingsTakesKeys() {
+        requireSoon("The Settings sheet never held the keys alone", 20_000) {
+            instrumentation.uiAutomation.windows.filter { partIn(it.root, "settings-sheet") != null }.singleOrNull()?.isFocused == true
         }
-        return instrumentation.uiAutomation.windows.firstNotNullOfOrNull { find(it.root) }
     }
 
     /** The ids of the open Settings page's parts, in the order the sheet lists them. */

@@ -3541,6 +3541,7 @@
 "phoneSessionRequestRefused" = "Máy tính của bạn đã từ chối yêu cầu này.";
 "phoneSessionUpdateComputer" = "Cập nhật Infinitary trên máy tính của bạn để thực hiện thay đổi.";
 "phoneSessionUpdatePhone" = "Cập nhật Infinitary trên điện thoại này để thực hiện thay đổi.";
+"phoneSettingsAbout" = "Giới thiệu";
 "phoneSettingsAppStore" = "Infinitary trên App Store";
 "phoneSettingsAppearance" = "Giao diện";
 "phoneSettingsApprovalCode" = "Mã %1$@";
@@ -3561,11 +3562,9 @@
 "phoneSettingsConversationStays" = "Cuộc trò chuyện vẫn nằm trên máy tính của bạn.";
 "phoneSettingsCrewGrouping" = "Nhóm hoạt ảnh thủy thủ đoàn theo dự án";
 "phoneSettingsCrewGroupingScope" = "Thủy thủ đoàn của từng dự án sẽ xoay quanh nhau trong hoạt ảnh, bất kể máy tính nào đang chạy. Thiết lập này lưu trên %1$@, nên các cửa sổ trên máy đó cũng áp dụng theo.";
-"phoneSettingsDevices" = "Thiết bị";
 "phoneSettingsFoldSplit" = "Chia đôi tại nếp gấp";
 "phoneSettingsFoldSplitScope" = "Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên iPad.";
 "phoneSettingsFoldSplitScopeAndroid" = "Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên máy tính bảng.";
-"phoneSettingsGeneral" = "Cài đặt chung";
 "phoneSettingsGoogleSignedIn" = "Đã đăng nhập";
 "phoneSettingsGoogleSignedOut" = "Chưa đăng nhập";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3585,6 +3584,11 @@
 "phoneSettingsPrivacy" = "Chính sách quyền riêng tư";
 "phoneSettingsSecretsApprovals" = "Quyền duyệt Bí mật";
 "phoneSettingsSetUpAgain" = "Thiết lập lại quyền duyệt";
+"phoneSettingsSideFirstMate" = "Thuyền phó";
+"phoneSettingsSides" = "Cài đặt của ai";
+"phoneSettingsStateConfirm" = "Xác nhận trên %1$@";
+"phoneSettingsStateOff" = "Tắt";
+"phoneSettingsStateOn" = "Bật";
 "phoneSettingsStylusTop" = "Di chuyển ô tin nhắn lên trên cho bút cảm ứng";
 "phoneSettingsStylusTopScope" = "Với bút cảm ứng, thiết bị này sẽ chuyển ô tin nhắn lên trên cùng để có không gian viết. Chạm bằng ngón tay hoặc bàn phím sẽ đưa ô về chỗ cũ. Chỉ áp dụng trên thiết bị này.";
 "phoneSettingsSwipeToDecide" = "Vuốt để quyết định";
@@ -5126,8 +5130,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale trên %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "Đang ở mạng Tailscale khác, %3$@. Ở mạng khác, %1$@ không thể kết nối tới %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "Đang dùng Tailscale trong Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "Hãy bật trong Infinitary trên %1$@, ở Cài đặt, Thiết bị.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "Hãy bật trong Infinitary trên %1$@, ở Cài đặt, Máy tính của bạn.";
+"settingsDevicesTailscalePhoneTurnOn" = "Hãy bật trong Infinitary trên %1$@, ở trang %2$@ trong Cài đặt.";
 "settingsDevicesTailscaleSignIn" = "Đăng nhập Tailscale";
 "settingsDevicesTailscaleSignOut" = "Đăng xuất";
 "settingsDevicesTailscaleStarting" = "Đang khởi động Tailscale…";

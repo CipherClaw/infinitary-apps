@@ -80,6 +80,7 @@ class FoldJourney : KeyboardJourney() {
             until("open like a book again") { sidebar()?.takeIf { near(it.right, middle) } }
 
             tap(By.res("settings-button"))
+            showThisPhoneSide()
             tapSettingsRow("settings-appearance")
             val split = until("Split at the fold shows once a fold was seen") { scrolledTo("phone-fold-split") }
             assertTrue("Split at the fold starts on", split.isChecked)

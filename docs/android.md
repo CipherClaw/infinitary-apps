@@ -102,7 +102,7 @@ The `address` part (`AddressJourney`) signs in to the test home's own OpenSSH se
 
 ### Tailscale in this app
 
-Your computer in Settings holds **Tailscale in this app**, off by default, as the iPhone's Settings → Devices does (`docs/ios.md`, "Tailscale in this app"; `TailscaleSection`, `PhoneTailscaleController` in the kit).
+The computer's page in Settings ends with **Tailscale in this app**, off by default, as the iPhone's does (`docs/ios.md`, "Tailscale in this app"; `TailscaleSection`, `PhoneTailscaleController` in the kit).
 Turning it on joins the person's Tailscale network from inside Infinitary with an embedded Tailscale device (`android/tailscale`, `tsnet` in user space, BSD-3-Clause, with Tailscale's log upload compiled out), so a phone needs neither the Tailscale app nor Android's one VPN slot.
 Sign-in opens Tailscale's own page in a Custom Tab, never a typed key, and names the device `infinitary-` plus the phone's name; its state lives in the app's no-backup folder, `InfinitaryTailscale`, so a backup or a new phone never carries the device along.
 A person without an account sees that a free Tailscale account is needed with a link to `https://login.tailscale.com/start`, and an expired key shows **Sign in again**.
@@ -388,7 +388,7 @@ The parent page reaches native code only through a web message listener (`WebVie
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: a panel's page is drawn afresh as a page that stopped answering is, and card bodies and pictures are drawn afresh at once.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
-A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens the list for `general`, Appearance, Integrations while the computer's Google row shows, Devices while its row shows, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
+A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens About for `general`, Appearance, Integrations while the computer's Google row shows, the computer's page for `devices`, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
 An item opens an automation's own page in Automation or a project's in Projects, and any other item, a kept job's included, is ignored; one of the computer's pages opened before Settings read it waits for its answer.
 Any other section, such as Secrets or a plugin's, a page whose row is hidden, or one of the computer's pages on the sample, opens nothing and answers false.
 
@@ -399,9 +399,13 @@ The strip under the panel, or under its card on Home, shows Waiting for your com
 
 ### Settings
 
-Settings opens from the bar's leading button: your computers with Leave and Forget and Add another computer ("Several computers"), Appearance, the computer's own Projects, Intelligence, Runbooks, Usage and Automation once it has answered them ("Settings pages in the computer's words"), Notifications ("Card alerts"), Integrations once the computer in use answered its connections, Devices, and General, with the app's version and that computer's own update under it.
-General ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's General does (`docs/ios.md`, "Native shell and component ownership"); Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
-Devices holds This phone, what it can do, and the Approves secret uses switch while the computer offers it, as the iPhone's does: a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
+Settings opens from the bar's leading button and shows one of two sides under a switch at its top, as the iPhone's does (INF-14041; `docs/ios.md`, "Native shell and component ownership").
+**First mate** opens first: the computer's row, titled with its name, saying its reach and how many other computers the phone keeps, then the computer's own Projects, Intelligence, Runbooks, Usage and Automation once it has answered them ("Settings pages in the computer's words"), and Integrations once the computer in use answered its connections.
+**This phone** holds Notifications ("Card alerts"), saying On or Off, Appearance, Secrets approvals while the computer offers it, and About, with the app's version.
+No row carries an icon save the computer's.
+The computer's page holds your computers with Leave and Forget and Add another computer ("Several computers"), then what this phone can do there, then that computer's own update, then Tailscale in this app; a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
+About ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's About does; Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
+A panel's link to the desktop's General opens About, and one to Devices opens the computer's page (`PhoneSettingsPlace`).
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
 Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
 On a device that has reported a fold, Appearance ends with Split at the fold, this device's own switch, saved on the phone and never sent to the computer: it starts on, and off the layout heeds no fold, so an open foldable lays out as a tablet of its shape does ("Tablets and foldables").
@@ -439,7 +443,7 @@ Back from Google Cloud the app's next resume asks the computer to check Google a
 
 #### Updating the computer
 
-Settings → General shows Infinitary on the computer, with where its update stands and Update or Update later, and the line under the message box shows the same while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
+The computer's page in Settings shows Infinitary on the computer, with where its update stands and Update or Update later, and the line under the message box shows the same while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
 Update asks first, naming the running work that finishes before the restart; a phone that only reads still sends Update and Update later.
 
 ### Card alerts
@@ -543,7 +547,7 @@ Its approval key is a P-256 key in Android Keystore, made for this one purpose, 
 Each signature needs the person now: a Class 3 fingerprint or face, or the screen lock, through androidx.biometric's prompt, one prompt per decision.
 Android 10 cannot tie the screen lock to one signature, so there the key signs only within a few seconds of the screen lock's own question, asked for that decision.
 A phone with no screen lock keeps no key and says to set one; removing the screen lock makes Android drop the key, and turning approvals on again offers a new one.
-Settings → Devices holds, while the computer's Secrets are set up and open, the Approves secret uses switch, the eight-digit code to compare with the computer's card, or that this phone can allow uses; turning it off is the computer's, so the phone says where.
+Settings → This phone → Secrets approvals holds, while the computer's Secrets are set up and open, the Approves secret uses switch, the eight-digit code to compare with the computer's card, or that this phone can allow uses; turning it off is the computer's, so the phone says where.
 The enrollment card's Confirm stays the computer's: the phone says to do it there and sends nothing (`PhoneSecrets.onComputer`).
 On a use's card the phone keeps Only this time, Not now and Allow for this task, signs every row its press did not read unticked in `infinitary-secrets-decision/2`, and a cancelled prompt leaves the use waiting with a line saying nothing was confirmed.
 An ask to keep a secret draws one masked field per secret on the card's face, and a bring card one tick row per secret, sending only the pass and the ticked ids; a bring that hands kept keys to its program is signed as an Only this time is (`PhoneSecretAsk.kt`, `PhoneSecretBring.kt`).
@@ -581,7 +585,7 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+Shift+M | Put the shown card aside, or hide the card a panel shows; on a compact window, close a record over Home or Tasks |
 | Ctrl+Shift+K | Put the on-screen keyboard down, keeping the words |
 | Ctrl+, | Settings; inside Settings, back to its list |
-| Up and Down arrows on the Settings list | Move among its rows, starting on Your computer |
+| Up and Down arrows on the Settings list | Move among its rows, starting on the first row of the side shown: Your computer on First mate, the first row on This phone |
 | Ctrl+I | Your computer: the arrows move among the kept computers and Enter shows one |
 | Ctrl+J, Ctrl+Shift+J | The shown card's next or previous question, with focus on it so its keys answer it |
 | Ctrl+Enter | Send the message box or the Steer box |

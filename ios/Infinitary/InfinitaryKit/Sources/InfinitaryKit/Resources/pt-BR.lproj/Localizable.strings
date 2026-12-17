@@ -3541,6 +3541,7 @@
 "phoneSessionRequestRefused" = "Seu computador recusou este pedido.";
 "phoneSessionUpdateComputer" = "Atualize o Infinitary no seu computador para fazer alterações.";
 "phoneSessionUpdatePhone" = "Atualize o Infinitary neste celular para fazer alterações.";
+"phoneSettingsAbout" = "Sobre";
 "phoneSettingsAppStore" = "Infinitary na App Store";
 "phoneSettingsAppearance" = "Aparência";
 "phoneSettingsApprovalCode" = "Código %1$@";
@@ -3561,11 +3562,9 @@
 "phoneSettingsConversationStays" = "A conversa fica no seu computador.";
 "phoneSettingsCrewGrouping" = "Agrupar a animação da tripulação por projeto";
 "phoneSettingsCrewGroupingScope" = "Na animação da tripulação, os tripulantes de cada projeto orbitam juntos, seja qual for o computador que os executa. Definido em %1$@, então as janelas dele também seguem.";
-"phoneSettingsDevices" = "Dispositivos";
 "phoneSettingsFoldSplit" = "Dividir na dobra";
 "phoneSettingsFoldSplitScope" = "Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um iPad.";
 "phoneSettingsFoldSplitScopeAndroid" = "Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um tablet.";
-"phoneSettingsGeneral" = "Geral";
 "phoneSettingsGoogleSignedIn" = "Login feito";
 "phoneSettingsGoogleSignedOut" = "Sem login";
 "phoneSettingsGoogleSummary" = "Google: %1$@";
@@ -3585,6 +3584,11 @@
 "phoneSettingsPrivacy" = "Política de privacidade";
 "phoneSettingsSecretsApprovals" = "Aprovações de Segredos";
 "phoneSettingsSetUpAgain" = "Configurar aprovações de novo";
+"phoneSettingsSideFirstMate" = "Imediato";
+"phoneSettingsSides" = "De quem são os ajustes";
+"phoneSettingsStateConfirm" = "Confirme em %1$@";
+"phoneSettingsStateOff" = "Desativado";
+"phoneSettingsStateOn" = "Ativado";
 "phoneSettingsStylusTop" = "Mover a caixa de mensagem para uma caneta";
 "phoneSettingsStylusTopScope" = "Com uma caneta, este aparelho leva a caixa de mensagem para o topo, com espaço para escrever. Um dedo ou o teclado a devolve ao lugar. Definido só neste aparelho.";
 "phoneSettingsSwipeToDecide" = "Deslizar para decidir";
@@ -5126,8 +5130,7 @@
 "settingsDevicesTailscaleOnPlace" = "Tailscale em %1$@";
 "settingsDevicesTailscaleOtherTailnet" = "Em outra rede Tailscale, %3$@. Em outra rede, %1$@ não consegue alcançar %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "No Tailscale dentro do Infinitary.";
-"settingsDevicesTailscalePhoneTurnOn" = "Ative no Infinitary em %1$@, em Ajustes, Dispositivos.";
-"settingsDevicesTailscalePhoneTurnOnAndroid" = "Ative no Infinitary em %1$@, em Ajustes, Seu computador.";
+"settingsDevicesTailscalePhoneTurnOn" = "Ative no Infinitary em %1$@, na página de %2$@ em Ajustes.";
 "settingsDevicesTailscaleSignIn" = "Entrar no Tailscale";
 "settingsDevicesTailscaleSignOut" = "Sair";
 "settingsDevicesTailscaleStarting" = "Iniciando Tailscale…";

@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -15,13 +14,18 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import com.getinfinitary.kit.ApprovalKey
+import com.getinfinitary.kit.ApprovalKeys
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneJson
 import com.getinfinitary.kit.PhoneKeptMacs
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneRequest
+import com.getinfinitary.kit.PhoneSecrets
+import com.getinfinitary.kit.SecretsHome
 import com.getinfinitary.kit.StandInComputer
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,13 +38,20 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PhoneSettingsScreensTest : PhoneScreenFixture() {
+    /** INF-14041: the list opens on its First mate side with the computer; This phone holds Appearance and About's version. */
     @Test fun settingsOffersTheComputerAppearanceAndVersion() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-sheet").assertIsDisplayed()
         compose.onNodeWithTag("settings-computer").assertIsDisplayed()
-        compose.onNodeWithTag("settings-version").assertExists()
+        compose.onNodeWithTag("settings-appearance").assertDoesNotExist()
         picture("settings")
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-computer").assertDoesNotExist()
+        picture("settings-this-phone")
+        compose.onNodeWithTag("settings-about").performClick()
+        compose.onNodeWithTag("settings-version").assertExists()
+        compose.onNodeWithTag("settings-back").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("phone-theme").assertExists()
         picture("settings-appearance")
@@ -48,8 +59,8 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
     /**
      * docs/android.md, "Google in Settings" and "Updating the computer": Settings names the computer's Google sign-in
-     * under Integrations, General shows the computer's own update, and the line under the message box says what the
-     * update waits on, with Update later.
+     * under Integrations, the computer's page shows the computer's own update, and the line under the message box says
+     * what the update waits on, with Update later.
      */
     @Test fun settingsShowsTheComputersGoogleSignInAndItsUpdate() {
         val computer = StandInComputer(mapOf(
@@ -69,9 +80,12 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
         compose.onNodeWithTag("settings-button").performClick()
         until { computer.answer(); compose.onAllNodesWithText("Google: ada@example.com").fetchSemanticsNodes().isNotEmpty() }
+        picture("settings-integrations")
+        compose.onNodeWithTag("settings-computer").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-status"))
         compose.onNodeWithTag("home-update-status").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
-        picture("settings-integrations-and-update")
+        picture("settings-computer-update")
+        compose.onNodeWithTag("settings-back").performClick()
 
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-integrations"))
         compose.onNodeWithTag("settings-integrations").performClick()
@@ -83,26 +97,20 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
 
     /**
      * INF-13058: Google Play's Privacy policy declaration asks for a link to the policy within the app, and the iPhone's
-     * General ends with one (docs/ios.md, "Settings"). Android's General ends with Privacy policy too, under the computer's
-     * update; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens the published policy in
-     * the phone's browser.
+     * About ends with one (docs/ios.md, "Settings"). Android's About, on This phone's side (INF-14041), ends with Privacy
+     * policy too, under the version; Tab reaches it from the keyboard (docs/keyboard.md, "A new feature") and Enter opens
+     * the published policy in the phone's browser.
      */
-    @Test fun settingsGeneralEndsWithThePrivacyPolicy() {
-        val computer = StandInComputer(mapOf(
-            // The computer's answer, as src/shared/homeUpdate.ts shapes it, while it saves work before the restart.
-            PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(
-                """{"version":"0.7.2-alpha.585","channel":"alpha","offered":"0.7.2-alpha.590","step":"saving","waitingFor":["Fix the footer"],"stops":{"tasks":["Fix the footer"],"jobs":0},"problem":null}""",
-            ),
-        ))
-        inReach(computer, changes = listOf(PhoneContract.homeUpdate))
+    @Test fun settingsAboutEndsWithThePrivacyPolicy() {
+        inReach(StandInComputer())
         compose.onNodeWithTag("settings-button").performClick()
-        val later = hasTestTag("home-update-later") and hasAnyAncestor(hasTestTag("settings-sheet"))
-        until { computer.answer(); compose.onAllNodes(later).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-about").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("privacy-policy"))
         val link = compose.onNodeWithTag("privacy-policy").assertIsDisplayed().assertTextEquals("Privacy policy")
         assertTrue(
-            "Privacy policy sits under the computer's update",
-            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNode(later).fetchSemanticsNode().boundsInRoot.bottom,
+            "Privacy policy sits under the version",
+            link.fetchSemanticsNode().boundsInRoot.top >= compose.onNodeWithTag("settings-version").fetchSemanticsNode().boundsInRoot.bottom,
         )
         picture("settings-privacy-policy")
 
@@ -118,12 +126,50 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         assertEquals("https://getinfinitary.com/privacy/", opened?.dataString)
     }
 
+    /**
+     * INF-14041: Secrets approvals sits on This phone's side while the computer offers them, and its page goes back to the
+     * list once the computer stops offering them, as Integrations and the computer's own pages do, never left blank.
+     * The home stand-in answers as SecretsSettings.approvals does (src/core/secrets/settings.ts).
+     */
+    @Test fun secretsApprovalsLeavesForTheListOnceTheComputerStopsOfferingThem() {
+        var available = true
+        val home = SecretsHome { channel, _ ->
+            require(channel == PhoneRequest.`secretApprovals`) { "No answer for $channel" }
+            PhoneJson.parse(
+                if (available) """{"availability":"available","home":"c41a5779-70bc-400b-929d-19f4c4ed06ea","offered":false,"waiting":[]}"""
+                else """{"availability":"locked","home":"c41a5779-70bc-400b-929d-19f4c4ed06ea","offered":false,"waiting":[]}""",
+            )
+        }
+        // No key kept yet: the phone has not offered one, so nothing here makes or signs with a key.
+        val keys = object : ApprovalKeys {
+            override suspend fun load(): ApprovalKey? = null
+            override suspend fun create(): ApprovalKey = error("The test offers no key")
+            override suspend fun replace(damage: ApprovalKey.Damage): ApprovalKey = error("The test offers no key")
+            override val confirmation: String get() = "your fingerprint, face or screen lock"
+        }
+        val secrets = PhoneSecrets(home, "Pixel", keys, scope)
+        runBlocking { secrets.read() }
+        inReach(StandInComputer(), secrets = secrets)
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-approvals").assertTextContains(PhoneMessages.`phoneSettingsStateOff`()).performClick()
+        compose.onNodeWithTag("approval-switch").assertExists()
+        available = false
+        runBlocking { secrets.read() }
+        until { compose.onAllNodesWithTag("settings-about").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("settings-approvals").assertDoesNotExist()
+        compose.onNodeWithTag("approval-switch").assertDoesNotExist()
+    }
+
     /** Settings, then its Appearance page. */
     private fun pictureSettings(look: String, dark: Boolean = false) {
         inReach(StandInComputer(), dark = dark, appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
         compose.onNodeWithTag("settings-computer").assertIsDisplayed()
         picture("settings-$look")
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-about").assertIsDisplayed()
+        picture("settings-this-phone-$look")
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("phone-theme").assertExists()
         picture("settings-appearance-$look")
@@ -172,6 +218,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     private fun languageRowNames(name: String, look: String) {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
         compose.onNodeWithTag("settings-appearance").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("settings-language"))
         picture("settings-language-$look")

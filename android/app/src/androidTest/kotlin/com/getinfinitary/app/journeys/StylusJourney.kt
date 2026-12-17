@@ -106,6 +106,9 @@ class StylusJourney {
     private fun openAppearance() {
         windowHoldsFocus()
         key(KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON)
+        // Settings opens on its First mate side; Appearance is on the This phone side (INF-14041).
+        waitFor("Settings' side switch") { exists(hasTestTag("settings-side-phone")) }
+        compose.onNodeWithTag("settings-side-phone").performClick()
         waitFor("Settings' Appearance row") { exists(hasTestTag("settings-appearance")) }
         compose.onNodeWithTag("settings-appearance").performClick()
     }

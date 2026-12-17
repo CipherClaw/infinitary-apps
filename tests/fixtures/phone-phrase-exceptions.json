@@ -37,6 +37,10 @@
       ]
     },
     {
+      "reason": "SwiftUI’s Picker needs a title for Settings’ side switch, hidden on screen and read by VoiceOver; Android’s segmented row takes none.",
+      "phrases": ["phoneSettingsSides"]
+    },
+    {
       "reason": "Apple App Intents and Siri expose native action descriptions, parameters, return types and spoken phrases. Android launcher shortcuts do not expose those APIs.",
       "phrases": [
         "phoneShortcutCardType",

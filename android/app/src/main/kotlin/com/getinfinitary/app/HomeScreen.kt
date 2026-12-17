@@ -148,6 +148,7 @@ import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
 import com.getinfinitary.kit.secretsHome
+import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.isNull
@@ -1527,7 +1528,7 @@ private class CardSidesFocus {
 @Composable
 internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Boolean, onClose: () -> Unit) {
     PhoneSheet(frosted, onClose, onEnter = if (session.isSample) home::leaveSample else null) {
-        // Tailscale in this app and Take over can together run past a short phone's screen, so the sheet scrolls.
+        // The computer's page runs past a short phone's screen, so the sheet scrolls.
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = PhoneTheme.space4)
                 .padding(bottom = PhoneTheme.space5),
@@ -1544,7 +1545,7 @@ internal fun ComputerSheet(home: PhoneHome, session: PhoneSession, frosted: Bool
  * focus as the page opens, so from a keyboard Enter or Space leaves at once.
  */
 @Composable
-private fun SamplePanel(home: PhoneHome) {
+private fun SamplePanel(home: PhoneHome, session: PhoneSession) {
     val palette = LocalPalette.current
     val leave = remember { FocusRequester() }
     // Asked once the sheet's window is focused, since a focus asked before then is lost.
@@ -1566,17 +1567,30 @@ private fun SamplePanel(home: PhoneHome) {
             PhoneButton(PhoneMessages.`phoneSampleLeave`(), tag = "computer-leave-sample", onClick = home::leaveSample)
         }
     }
+    // The sample's page says what this phone may do too; it offers no update and no Tailscale (INF-14041).
+    ThisPhoneLines(session)
+}
+
+/** What this phone may do on the computer and that the conversation stays there, under the computers on their page. */
+@Composable
+private fun ThisPhoneLines(session: PhoneSession) {
+    val palette = LocalPalette.current
+    val changesOff by session.changesOff.collectAsState()
+    Spacer(Modifier.height(PhoneTheme.space2))
+    Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
+    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
 }
 
 /**
  * Your computer's one list, which Settings shows too: the computer shown with its reach and address and Leave, or Forget
  * while it is out of reach, behind one question; the other kept computers, each with whether it answered the phone's
- * last look; and Add another computer last. A press on another computer shows it: the phone never switches by itself.
+ * last look; and Add another computer last. Under it, what this phone may do there, the computer's own update and
+ * Tailscale in this app. A press on another computer shows it: the phone never switches by itself.
  * A choice there closes the sheet before it acts (`onClose`), so the computer shown next opens with no sheet over it.
  */
 @Composable
 internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -> Unit) {
-    if (session.isSample) { SamplePanel(home); return }
+    if (session.isSample) { SamplePanel(home, session); return }
     val palette = LocalPalette.current
     val mac by session.mac.collectAsState()
     val reach by session.reach.collectAsState()
@@ -1647,14 +1661,22 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             KeptRow(PhoneIcons.plus, PhoneMessages.`phoneComputerAddTitle`(), PhoneMessages.`phoneComputerAddLine`(), "add-computer") {
                 onClose(); home.addAnother()
             }
-            TailscaleSection(home)
-            // While the home is out of reach, a computer that keeps a copy can take over. It stays through a reopen's
-            // Reaching, as the screen lock's question makes, so a takeover under way keeps its row.
+            // While the home is out of reach, a computer that keeps a copy can take over, right under the list as on the
+            // iPhone, ahead of the lines below that only inform. It stays through a reopen's Reaching, as the screen
+            // lock's question makes, so a takeover under way keeps its row.
             val standbys = PhoneStandby.of(mac)
             if (lost && standbys.isNotEmpty()) {
                 Spacer(Modifier.height(PhoneTheme.space3))
                 TakeOverSection(home, mac.name, standbys)
             }
+            // INF-14041: what this phone may do on the computer, then Infinitary on the computer and its update where it
+            // answers them, then Tailscale in this app, which exists only to reach the computer.
+            ThisPhoneLines(session)
+            if (session.homeUpdates) {
+                Spacer(Modifier.height(PhoneTheme.space2))
+                HomeUpdateControls(session, row = true)
+            }
+            TailscaleSection(home)
     }
     if (asking) {
         AlertDialog(

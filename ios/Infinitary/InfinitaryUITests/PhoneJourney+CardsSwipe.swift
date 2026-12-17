@@ -32,6 +32,7 @@ extension PhoneJourney {
 
         // 2. Settings -> Appearance: Swipe to decide starts off; turn it on via tap, verify keyboard toggle, and verify persistence across relaunch.
         tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
         let appearanceRow = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearanceRow)
@@ -67,6 +68,7 @@ extension PhoneJourney {
         try await launchPhoneApp(app)
         reach("Live", timeout: 20)
         tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
         XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearanceRow)
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)

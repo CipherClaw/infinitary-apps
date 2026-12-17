@@ -61,6 +61,8 @@ class PlayListingCapture {
                 photo("07-computer", "home-name", Words.`phoneAppYourComputer`())
                 key(KeyEvent.KEYCODE_ESCAPE, 0)
                 shown("settings-button").performClick()
+                // Settings opens on its First mate side; Appearance is on the This phone side.
+                shown("settings-side-phone").performClick()
                 shown("settings-appearance").performClick()
                 photo("08-settings", "phone-theme", Words.`phoneSettingsAppearance`())
             }

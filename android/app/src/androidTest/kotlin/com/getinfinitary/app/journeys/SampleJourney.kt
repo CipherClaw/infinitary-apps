@@ -30,6 +30,7 @@ import com.getinfinitary.app.JoinedStore
 import com.getinfinitary.app.MainActivity
 import com.getinfinitary.app.PhoneKeys
 import com.getinfinitary.kit.PhoneKeptMacs
+import com.getinfinitary.kit.PhoneMessages
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -151,9 +152,16 @@ class SampleJourney {
         // Settings' Your computer row names the sample and says it is one, rather than a reach.
         key(KeyEvent.KEYCODE_COMMA, KeyEvent.META_CTRL_ON)
         waitFor("Settings' Your computer row") { exists(hasTestTag("settings-computer")) }
-        assertTrue("The row names the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample computer · Sample", substring = true)))
+        assertTrue("The row names the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample computer")))
+        assertTrue("The row says it is the sample", exists(hasAnyAncestor(hasTestTag("settings-computer")) and hasText("Sample")))
         // The sheet's window takes focus a moment after the sheet composes; a key sent before then reaches the workspace.
         waitFor("the Settings sheet to hold focus") { exists(isFocused() and hasAnyDescendant(hasTestTag("settings-computer"))) }
+        // The sample sets up no notifications, so This phone's side has no Notifications row (INF-14041).
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        waitFor("This phone's side") { exists(hasTestTag("settings-about")) }
+        assertFalse("The sample offers no Notifications", exists(hasTestTag("settings-notifications")))
+        compose.onNodeWithTag("settings-side-computer").performClick()
+        waitFor("the First mate side") { exists(hasTestTag("settings-computer")) }
         key(KeyEvent.KEYCODE_ESCAPE)
         waitFor("Settings to close") { !exists(hasTestTag("settings-computer")) }
         // The sheet's window leaves a moment after its content does; a key sent before the workspace's window takes focus
@@ -164,6 +172,10 @@ class SampleJourney {
         key(KeyEvent.KEYCODE_I, KeyEvent.META_CTRL_ON)
         waitFor("Your computer") { exists(hasTestTag("home-name")) }
         compose.onNode(hasTestTag("home-name") and hasText("Sample computer")).assertExists()
+        // Under the sample, what this phone may do and that the conversation stays there, with no Tailscale (INF-14041).
+        compose.onNodeWithTag("this-phone-capability").assertExists()
+        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`()).assertExists()
+        assertFalse("The sample offers no Tailscale", exists(hasTestTag("tailscale-section")))
         assertFalse("The sample's page leaves no computer", exists(hasTestTag("computer-leave")))
         waitFor("Leave the sample to take focus") { exists(hasTestTag("computer-leave-sample") and isFocused()) }
         key(KeyEvent.KEYCODE_ENTER)

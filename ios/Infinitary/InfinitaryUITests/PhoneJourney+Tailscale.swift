@@ -12,7 +12,7 @@ extension PhoneJourney {
     ///    the unspent link through the real authenticated SOCKS5 proxy once enabled, and reaches "Live over Tailscale"
     ///    with confirmed proxy traffic, and the test home's device list then shows the phone on Tailscale in this app
     ///    (`phone-tailscale`; docs/ios.md, "Tailscale in this app").
-    /// 2. Settings -> Devices -> Tailscale in this app shows the signed-in device and IP when on, the free-account
+    /// 2. Settings -> the computer's page -> Tailscale in this app shows the signed-in device and IP when on, the free-account
     ///    sign-up link when toggled off, and "Sign in again" when the key expires.
     /// 3. Rejoining with both a reachable direct address and a forwarded 100.64.x.x Tailscale address connects
     ///    directly ("Live") without touching the SOCKS5 proxy, proving direct-first precedence on reconnect.
@@ -49,13 +49,13 @@ extension PhoneJourney {
         XCTAssertGreaterThan(proxy.forwardedCount, 0, "Connection must have traversed the authenticated SOCKS5 proxy")
         try await waitForPhoneOnTailscaleInApp()
 
-        // Leg 2: Settings -> Devices -> Tailscale in this app (on -> off -> on).
+        // Leg 2: Settings -> the computer's row -> Tailscale in this app (on -> off -> on), where INF-14041 put it.
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(settings)
-        let devices = app.buttons["phone-settings-devices"]
-        XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(devices)
+        let computer = app.buttons["phone-settings-computer"]
+        XCTAssertTrue(computer.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(computer)
 
         let section = app.otherElements["tailscale-section"]
         XCTAssertTrue(section.waitForPresence(timeout: 10), app.debugDescription)
@@ -109,8 +109,8 @@ extension PhoneJourney {
         app.launch()
         XCTAssertTrue(settings.waitForPresence(timeout: 15), app.debugDescription)
         tapOnPhone(settings)
-        XCTAssertTrue(devices.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(devices)
+        XCTAssertTrue(computer.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(computer)
         let signInAgain = app.buttons["tailscale-sign-in-again"]
         XCTAssertTrue(signInAgain.waitForPresence(timeout: 10), "Expired key must offer Sign in again: \(app.debugDescription)")
         picture("tailscale-settings-expired")
