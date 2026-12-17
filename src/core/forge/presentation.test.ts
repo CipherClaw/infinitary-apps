@@ -261,6 +261,23 @@ it("supplies the recording's measured duration and poster dimensions to the card
   ).toEqual(Array(4).fill([DEMO_POSTER.width, DEMO_POSTER.height]));
 });
 
+// INF-14580: the app says its note on a moved story once, and an older story's reader still sees it.
+it("draws the app's one note on a moved version-one story once, after its After pictures", () => {
+  const note = `The accepted repair from ${head} to 5ca2d466ee21f9733827383f23df81f3874e0d10 leaves every view unchanged.`;
+  const moved = { ...story(["picture", "picture"], "public"), afterApplicability: note };
+  const markdown = presentationMarkdown(moved, urls, "passed");
+  const card = presentationCardBody(moved);
+  for (const [rendered, after, verified] of [
+    [markdown, "## After", "### Verified"],
+    [card, "<h3>After</h3>", "<h4>Verified</h4>"],
+  ] as const) {
+    const [, notes] = rendered.split(after);
+    expect(notes?.split(verified)[0]?.split("Evidence applicability: ")).toHaveLength(2);
+    expect(rendered.split("Evidence applicability: ")).toHaveLength(2);
+  }
+  expect(card).toContain(`<p>Evidence applicability: ${note}</p>`);
+});
+
 // INF-223 / accepted INF-132: gitlab.com plays an image link to an MP4 in its own player,
 // and its project-relative upload references resolve inside the merge request's project.
 describe("the layout GitLab can actually display", () => {

@@ -1005,7 +1005,7 @@ describe("deliberate publication recovery", () => {
       checked: at.draft.checked,
       verification: at.draft.verification,
     });
-    expect(record?.revisions.at(-1)?.views[0]?.after[0]?.applicability).toBe(
+    expect(record?.revisions.at(-1)?.afterApplicability).toBe(
       "Captured on an earlier version of this pull request; the story's words did not change.",
     );
     // The confirmed attachments are reused, not sent again.

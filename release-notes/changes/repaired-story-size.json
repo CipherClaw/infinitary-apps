@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "repaired-story-size",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "An approved change no longer stops when a repair moves its long story",
+      "body": "When a change you approved is repaired without changing your approved work, its merge now goes on even if its story was close to the size limit. Before, the note the app added under each picture could push a long story over the limit, and the merge stopped until the crewmate shortened the app's own words.",
+      "noPicture": "No screen changes: the merge goes on where it used to stop.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

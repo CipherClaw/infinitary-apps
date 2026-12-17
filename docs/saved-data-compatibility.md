@@ -368,6 +368,13 @@ A task's delivery may also carry `servedSectionAsks`, the card sections its crew
 An older build refuses to show or republish a saved story with `cardSections`, because its schema is strict, so such a change waits for a build that knows the field, or for a new story revision without it.
 The format revision therefore stays at 1.
 
+## One note for a moved story's After pictures
+
+A saved change story may carry an optional `afterApplicability` (`docs/forge.md`, "Saved change stories"): the app's one note, written when it moves the story to a later version, for every After picture without an applicability declaration of its own.
+The story is saved in the task's delivery JSON, so no migration adds it, and a story moved before it keeps a note on each picture and reads the same.
+An older build refuses to show or republish a saved story with `afterApplicability`, because its schema is strict, so such a change waits for a build that knows the field, or for a new story revision without it.
+The format revision therefore stays at 1.
+
 ## Decision cards on a repository and a task
 
 A repository's Decision cards value is the nullable `repos.decision_cards` column (`docs/fleet.md`, "Decision cards"), added null on every existing row, which reads Ask me.

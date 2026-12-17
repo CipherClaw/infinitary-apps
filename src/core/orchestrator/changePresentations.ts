@@ -1429,7 +1429,7 @@ export class ChangePresentations {
             this.proof.atRepairVersion(
               story,
               toHead,
-              `The accepted repair from ${ready.head} to ${toHead} leaves this view unchanged.`,
+              `The accepted repair from ${ready.head} to ${toHead} leaves every view unchanged.`,
             ),
             branch,
           ),
@@ -1560,7 +1560,7 @@ export class ChangePresentations {
     const latest = record.revisions.at(-1) as ChangePresentation;
     const applicability =
       how.fromHead !== undefined
-        ? `The accepted repair from ${how.fromHead} to ${toHead} leaves this view unchanged.`
+        ? `The accepted repair from ${how.fromHead} to ${toHead} leaves every view unchanged.`
         : "Captured on an earlier version of this pull request; the story's words did not change.";
     const refreshed = {
       ...(await this.withFilesAt(

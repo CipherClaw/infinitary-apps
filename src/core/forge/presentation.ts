@@ -201,6 +201,8 @@ function legacyPresentationMarkdown(
     "## After",
     paragraphs(story.after),
     views("after"),
+    // i18n-exempt: a story line, published where the project lives as its other lines are
+    story.afterApplicability ? `Evidence applicability: ${markdown(story.afterApplicability)}` : "",
     story.noPicture ? `No pictures: ${markdown(story.noPicture)}` : "",
     "### Verified",
     paragraphs(story.verification),
@@ -302,6 +304,9 @@ function legacyPresentationCardBody(story: ChangePresentation): string {
     "<h3>After</h3>",
     paragraphs(story.after),
     views("after"),
+    story.afterApplicability
+      ? `<p>Evidence applicability: ${text(story.afterApplicability)}</p>`
+      : "",
     story.noPicture ? `<p data-inf-no-picture>${text(story.noPicture)}</p>` : "",
     "<h4>Verified</h4>",
     paragraphs(story.verification),

@@ -39,7 +39,8 @@ export function sameStoryWords(saved: ChangePresentation, next: ChangePresentati
 
 /**
  * A story again at a later version of its change, its words unchanged, as the
- * next revision: After media that declares no applicability gets `applicability`.
+ * next revision: unless an earlier move already said it, `applicability` is
+ * said once for every After picture that declares none of its own.
  */
 export function atVersion(
   story: ChangePresentation,
@@ -52,13 +53,7 @@ export function atVersion(
       ...story,
       revision: story.revision + 1,
       head: toHead,
-      views: story.views.map((view) => ({
-        ...view,
-        after: view.after.map((media) => ({
-          ...media,
-          applicability: media.applicability ?? applicability,
-        })),
-      })),
+      afterApplicability: story.afterApplicability ?? applicability,
     },
     // i18n-exempt: refusal served only to the crewmate
     { prefix: "story", lead: "Story refused" },
