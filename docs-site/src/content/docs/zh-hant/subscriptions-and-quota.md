@@ -47,7 +47,7 @@ source:
   "#web-search":
     "10c7499e6c2c21a0"
   "#image-generation":
-    "c71828a1d99f3fb1"
+    "64ceed9b489525de"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: 訂閱方案與額度
