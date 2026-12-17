@@ -17,7 +17,7 @@ source:
   "#a-subject-learned-across-days":
     "7c1f1eb180129934"
   "#a-small-project-for-fun":
-    "6bc246a97c6ec24d"
+    "4ce25f7942517b2e"
   "#a-look-at-a-computer-under-strain":
     "902958c7348accca"
   "#a-job-kept-running":
@@ -108,7 +108,7 @@ Sau lượt đầu tiên bạn hoàn thành, môn học có một bảng với m
 “Làm cho tôi một trò chơi nhỏ trong đó một con mèo bắt những con cá đang rơi.”
 
 Thuyền phó thiết lập nó thành một dự án riêng, trên một thẻ mở đầu bằng yêu cầu của bạn và gói các cài đặt được đề xuất dưới một dòng cho đến khi bạn nhấn **Bắt đầu**.
-Thuyền phó đề xuất giữ dự án trên máy tính này và cho công việc đã xong được gộp mà không cần hỏi.
+Thuyền phó đề xuất giữ dự án trên máy tính nơi thuyền phó của bạn sống và cho công việc đã xong được gộp mà không cần hỏi.
 Thủy thủ xây dựng nó thành một trang web đơn giản, mở được mà không cần cài đặt.
 Thủy thủ chơi thử trò chơi trước, rồi mang đến một ghi chú kèm một ảnh và một nút **Mở**.
 

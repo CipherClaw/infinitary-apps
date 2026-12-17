@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "2ade03fdccdd052d"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +38,8 @@ description: GitHub、GitLab、Bitbucket、Google、MCP サーバーを接続し
 どの連携も、あなたとしてサインインしています。
 一等航海士、乗組員、自動化、パネルは、同じサインインと同じルールを通じて、どれも同じ方法でそこにアクセスします。
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、このコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、このコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、このコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、このコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、一等航海士がいるコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、そのコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="設定の「連携」セクション：「プロジェクトの保管先」に、一等航海士がいるコンピューターのグループがあり、GitHub サインイン、その「コミットの作成者」の行、GitHub Enterprise、GitLab、Bitbucket を追加するボタンがあります。続いて、独自の GitHub サインインを持つ別のコンピューターのグループがあります。その下の「接続」には、そのコンピューターで動く Notes サーバーと、Google、MCP サーバー、Notion、Linear、Atlassian、Slack を追加するボタンがあります。" width="1100" height="665" />
 
 ## 連携の場所 {#where-integrations-live}
 
@@ -72,7 +72,7 @@ description: GitHub、GitLab、Bitbucket、Google、MCP サーバーを接続し
 Infinitary がこのサインインを使ってプロジェクトをクローンし、変更を提案する仕組みについては、[プロジェクト](/ja/projects/#your-github-gitlab-or-bitbucket-sign-in)を参照してください。
 
 - **GitHub**：ブラウザで開いた GitHub のページにコードを入力します。
-  このコンピューターに GitHub CLI があり、組織が Infinitary のようなアプリをブロックしている場合は、**GitHub CLI を使う** で GitHub CLI がすでに持っているサインインを使います。
+  一等航海士がいるコンピューターに GitHub CLI があり、組織が Infinitary のようなアプリをブロックしている場合は、**GitHub CLI を使う** で GitHub CLI がすでに持っているサインインを使います。
 - **GitLab**：gitlab.com またはあなた自身の GitLab サーバーで、ブラウザでサインインするか、キーを貼り付けます。
 - **GitHub Enterprise**：あなた自身のサーバーでキーを作成し、ここに貼り付けます。
 - **Bitbucket**：bitbucket.org 用に、Atlassian アカウントで API トークンを作成し、ここに貼り付けます。
@@ -111,7 +111,7 @@ Google による審査や警告はなく、サインインが 7 日で切れる�
 7. ブラウザで開いた Google のページで、クライアントを作成した Google アカウントを使ってサインインを完了し、一覧にあるすべての権限を許可します。
    ドライブの権限は、フォルダを含むドライブ全体に及びます。
 
-Infinitary はクライアントのシークレットをこのコンピューターの[シークレット](/ja/secrets/)に保管します。一等航海士と乗組員がそれを目にすることはありません。
+Infinitary はクライアントのシークレットを一等航海士がいるコンピューターの[シークレット](/ja/secrets/)に保管します。一等航海士と乗組員がそれを目にすることはありません。
 クライアントは、それを作成した Google アカウントでしか使えません。
 設定するのは 1 回だけです。それ以降、Google へのサインインは **Google に接続する前に** の説明から始まります。
 Gmail またはカレンダーの権限のチェックを外したままにすると、Infinitary は何も保存しないので、もう一度サインインできます。
@@ -179,7 +179,7 @@ MCP サーバーは、AI アプリに操作を提供するプログラムまた�
 3. **実行** に、プログラムとその引数、またはサーバーの https アドレスを入力します。
 4. **接続** を押します。
 
-プログラムは、誰かが使うときにこのコンピューターで起動します。
+プログラムは、誰かが使うときに一等航海士がいるコンピューターで起動します。
 Infinitary はすぐに接続し、新しい行をサーバー自身の操作一覧が見える状態で開きます。
 接続できない場合は、フォームにその理由が表示されます。
 
@@ -199,11 +199,11 @@ Infinitary は保存済みのキーを保持し、新しいプログラムのア
 
 ### 組織が管理するコンピューターでは {#on-a-computer-your-organization-manages}
 
-組織は、このコンピューター上の MCP サーバーを `localhost` または `127.0.0.1` に、アドレスに 1024 から 65535 のポートを書いたもの（例: `http://localhost:3000/mcp`）に限ることができます。
+組織は、そのコンピューター上の MCP サーバーを `localhost` または `127.0.0.1` に、アドレスに 1024 から 65535 のポートを書いたもの（例: `http://localhost:3000/mcp`）に限ることができます。
 そのとき **設定**、**一般** の **組織による設定** に **このコンピューター上の MCP サーバー** が表示されます。
-このコンピューター上のほかのアドレス（`http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp`、`http://localhost/mcp` など）は拒否され、フォームに理由が表示されます。
+そのコンピューター上のほかのアドレス（`http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp`、`http://localhost/mcp` など）は拒否され、フォームに理由が表示されます。
 以前にそのようなアドレスで追加したサーバーは、削除するか組織が制限を解除するまで、保留されたまま一覧に残ります。
-同じ制限は、このコンピューター上のサインインページにも適用されます。
+同じ制限は、そのコンピューター上のサインインページにも適用されます。
 
 組織は、許可する MCP サーバーを限り、そのツールの一部をブロックすることもできます。
 これは MCP サーバーを通じて接続する Notion、Linear、Atlassian、Slack、Google にも適用されます。
@@ -260,7 +260,7 @@ Slack、Asana、HubSpot、GitHub などの一部のサービスでは、Infinita
 
 Infinitary はアプリのシークレットを[シークレット](/ja/secrets/)に保管し、**もう一度サインイン** でも同じアプリを使います。
 サーバーを削除すると、シークレットも消去されます。
-このコンピューターで別のプログラムがポート 47613 を使っている場合は、フォームにそう表示されます。そのプログラムを閉じて、もう一度接続してください。
+一等航海士がいるコンピューターで別のプログラムがポート 47613 を使っている場合は、フォームにそう表示されます。そのプログラムを閉じて、もう一度接続してください。
 アプリのコードとシークレットを受け取るアドレスが、X、Box、Google のようにサービスのサインインページとは別のサイトにある場合、ブラウザーが開いている間、アプリを承認する前にフォームがそのサイトを示します。
 
 一等航海士は、あなたのブラウザを開けません。
@@ -354,7 +354,7 @@ Gmail の自動化には、新しいメールが届いた会話がどれかが�
 
 ## Infinitary コマンド {#the-infinitary-command}
 
-**Infinitary コマンド** の枠は、このコンピューターで実行するプログラムや、あなた自身の AI エージェントのためのものです。
+**Infinitary コマンド** の枠は、一等航海士がいるコンピューターで実行するプログラムや、あなた自身の AI エージェントのためのものです。
 1 つのコマンドで、それらはカードやタスクを読んで操作し、あなたとして一等航海士と話すことができます。
 乗組員がこれを受け取ることはありません。
 

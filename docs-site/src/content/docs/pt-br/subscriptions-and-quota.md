@@ -7,7 +7,7 @@ source:
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
-    "4d8701f23ec98b6f"
+    "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "477c93a7179ac950"
   "#read-your-plans-allowance":
@@ -15,9 +15,9 @@ source:
   "#claude-code-access-through-a-hub":
     "d07234a332419e52"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "8464fa1f5f52c2cd"
   "#choose-which-account-does-what":
-    "6a1e6a723f6a7bfc"
+    "1a1ef5874691e74d"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#crew-speed":
@@ -37,11 +37,11 @@ source:
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "1394d738e506ba7f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "a9227c279d801e6a"
   "#on-your-other-computers":
-    "4687a2d45ad0cb59"
+    "f3ad5a719e688fde"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
@@ -93,7 +93,7 @@ Quando seu imediato oferece num cartão mover o trabalho do Claude em espera par
 
 ## Mais de uma assinatura do Claude {#more-than-one-claude-subscription}
 
-Neste computador, adicione uma conta do Claude para cada assinatura do Claude que você tem: cada uma faz login em uma pasta própria, como explicado acima, e assim sua tripulação pode usá-las lado a lado.
+No computador onde seu imediato mora, adicione uma conta do Claude para cada assinatura do Claude que você tem: cada uma faz login em uma pasta própria, como explicado acima, e assim sua tripulação pode usá-las lado a lado.
 
 Um computador que roda trabalho para você guarda as contas do Claude dele do mesmo jeito.
 Abaixo desse computador em **Ajustes → Inteligência**, aperte **Claude** em **Adicionar conta**, abra o link, faça login no Claude no seu navegador e cole na caixa o código que o Claude mostra: ele vai para esse computador uma vez só.
@@ -189,7 +189,7 @@ Quando o comando falha ou imprime outra coisa, a linha mantém a última leitura
 ## Amazon Bedrock pela sua organização {#amazon-bedrock-through-your-organization}
 
 Quando você adiciona o Amazon Bedrock, o Infinitary pergunta para onde as solicitações devem ir: **Direto para a AWS** ou **O endereço da minha organização**.
-Digite o endereço da sua organização, e o Infinitary mostra o host e a rede em que ele está: este computador, a rede da sua organização ou a internet pública.
+Digite o endereço da sua organização, e o Infinitary mostra o host e a rede em que ele está: o computador onde seu imediato mora, a rede da sua organização ou a internet pública.
 Pressione **Enviar solicitações para lá** para aprová-lo.
 As solicitações então vão só para esse endereço, só enquanto o nome dele ainda apontar para essa rede, e só quando o seu computador confia no certificado dele.
 As solicitações do Amazon Bedrock, incluindo as enviadas direto para a AWS, não passam mais por um proxy definido no ambiente do seu computador.
@@ -210,7 +210,7 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
   Busque pelo nome ou pela chave de um projeto, ou use **Escolher todos os mostrados**.
 - **Desconectar** remove a conta do Infinitary.
 
-O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, neste computador e nos seus outros computadores.
+O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, no computador onde seu imediato mora e nos seus outros computadores.
 O trabalho que não é de nenhum projeto, como a conversa do seu imediato, usa só contas em **Todos os projetos**, e seu imediato fica na conta que você escolhe para ele.
 Quando nenhuma conta pode rodar um projeto, o trabalho dele espera, e uma linha no seu feed avisa qual projeto e onde liberar uma conta.
 
@@ -331,7 +331,7 @@ Sem leitor, a franquia da conexão continua desconhecida.
 
 O OpenRouter, o Amazon Bedrock e uma API personalizada sem leitor de franquia podem ter um orçamento de gastos no lugar dela: um valor em dólares americanos por dia, semana ou mês.
 Defina-o no menu da conta com **Orçamento de gastos**, pelo botão **Orçamento** ou por **Editar** de uma API personalizada, ou com **Definir um orçamento de gastos** na busca de comandos.
-Um dia começa à meia-noite, uma semana na segunda-feira e um mês no dia 1º, no horário deste computador.
+Um dia começa à meia-noite, uma semana na segunda-feira e um mês no dia 1º, no horário do computador onde seu imediato mora.
 O Infinitary conta o que a conta gastou nesse período pelo preço de cada modelo, em qualquer um dos seus computadores, e sua tripulação pesa a conta como pesa a franquia de uma assinatura.
 Enquanto o gasto está abaixo de um ritmo uniforme até o fim do período, a tripulação usa mais a conta; quando passa à frente, a tripulação usa outras contas primeiro.
 Quando o orçamento acaba, a conta fica pausada até começar o próximo dia, semana ou mês.
@@ -348,7 +348,7 @@ Na linha **Arquivo de conexões**, em **Assinaturas de IA**, pressione **Escolhe
 O Infinitary só lê o arquivo: nunca o altera e nunca usa uma chave escrita nele.
 
 Cada conexão que o arquivo define aparece marcada com **Do seu arquivo** e **Ainda não aprovada**.
-Pressione **Aprovar**, digite a chave própria deste computador e qualquer tamanho de modelo que o arquivo omita, e depois **Salvar**, que verifica cada modelo.
+Pressione **Aprovar**, digite a chave que o computador onde seu imediato mora usa e qualquer tamanho de modelo que o arquivo omita, e depois **Salvar**, que verifica cada modelo.
 
 Depois disso, o Infinitary acompanha o arquivo.
 Um nome ou preço novo vale na hora, e um limite alterado faz esse modelo ser verificado de novo.
@@ -359,8 +359,8 @@ Uma conexão que sai do arquivo é pausada, nunca excluída.
 ### Nos seus outros computadores {#on-your-other-computers}
 
 Quando outro computador roda trabalho para você, a linha de uma conexão personalizada oferece **Usar**, com o nome desse computador.
-Você digita a chave própria desse computador, e ele guarda a chave ele mesmo; este computador não guarda nenhuma cópia.
-Com essa chave ele verifica o primeiro modelo que este computador já verificou e depois reaproveita as verificações deste computador para os outros modelos que a própria lista de modelos dele nomeia; qualquer outro modelo ele verifica sozinho.
+Você digita a chave própria desse computador, e ele guarda a chave ele mesmo; o computador onde seu imediato mora não guarda nenhuma cópia.
+Com essa chave ele verifica o primeiro modelo que o computador do seu imediato já verificou e depois reaproveita as verificações dele para os outros modelos que a própria lista de modelos dele nomeia; qualquer outro modelo ele verifica sozinho.
 Mudanças feitas depois na conexão também chegam lá.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
@@ -418,8 +418,8 @@ Para remover um serviço, escolha **Remover** na linha dele e depois **Remover s
 
 Em **Inteligência**, depois de **Pesquisa na web**, **Geração de imagens** lista com o que sua tripulação pode criar imagens, cada um com um botão.
 
-- **Codex** cria imagens com o modelo de imagens da OpenAI pelo seu plano do Codex e conta na franquia dele; o prompt do tripulante e as imagens que ele indica vão para a OpenAI. Ele aparece enquanto uma assinatura do Codex com plano pago está conectada, neste computador ou em um que executa o seu trabalho.
-- **Grok** cria imagens com o Grok Imagine da xAI pela sua assinatura do Grok e conta na franquia dela; o prompt do tripulante e as imagens que ele indica vão para a xAI. Ele aparece enquanto uma assinatura do Grok está conectada, neste computador ou em um que executa o seu trabalho; uma chave de API do Grok nunca cria imagens.
+- **Codex** cria imagens com o modelo de imagens da OpenAI pelo seu plano do Codex e conta na franquia dele; o prompt do tripulante e as imagens que ele indica vão para a OpenAI. Ele aparece enquanto uma assinatura do Codex com plano pago está conectada, no computador onde seu imediato mora ou em um que executa o seu trabalho.
+- **Grok** cria imagens com o Grok Imagine da xAI pela sua assinatura do Grok e conta na franquia dela; o prompt do tripulante e as imagens que ele indica vão para a xAI. Ele aparece enquanto uma assinatura do Grok está conectada, no computador onde seu imediato mora ou em um que executa o seu trabalho; uma chave de API do Grok nunca cria imagens.
 
 Cada um começa ligado.
 Um tripulante cria uma imagem quando o trabalho precisa de uma, como um ícone, um sprite ou uma ilustração, e a salva como um PNG ou JPEG novo na cópia de trabalho ou na pasta da tarefa, nunca por cima de um arquivo.

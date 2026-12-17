@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ Infinitary가 시작을 마치기 전에 두 번 멈추면, "Infinitary를 시�
 - **다시 시도**는 Infinitary를 한 번 더 시작해요.
 - **Infinitary 재설정**은 처음 설치한 것처럼 새로 시작해요.
   먼저 물어보고, **모두 유지**를 누르면 돌아가요. 그다음 컴퓨터가 본인임을 확인해요.
-  Infinitary가 이 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
+  Infinitary가 지금 사용하는 컴퓨터에 보관한 모든 것을 지우지만, 내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요.
 - **종료**는 화면을 닫고, 다음에 Infinitary를 시작하면 이 화면이 다시 나타나요.
 
 저장된 작업을 열 수 없을 때 Infinitary가 보여 주는 화면에도 **Infinitary 재설정**이 있어요.
@@ -150,7 +150,7 @@ infinitary reset
 
 Mac에서는 `/Applications/Infinitary.app/Contents/MacOS/Infinitary`를 `infinitary` 대신 입력하고, AppImage라면 파일의 경로를 입력하세요.
 컴퓨터가 본인임을 확인하면, 명령이 "Infinitary를 재설정했어요. 다음에 열면 환영 화면이 나와요."라고 답해요.
-이 컴퓨터에서 Infinitary가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
+그 컴퓨터에서 Infinitary가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
 
 ## macOS가 다른 앱의 데이터에 대해 물을 때 {#macos-asks-about-other-apps-data}
 

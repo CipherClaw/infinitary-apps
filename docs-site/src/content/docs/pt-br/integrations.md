@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "2ade03fdccdd052d"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +38,8 @@ Uma integração é uma conexão com algo fora dos seus projetos, como o GitHub,
 Cada uma tem o login feito em seu nome.
 Seu imediato, sua tripulação, suas automações e seus painéis a alcançam do mesmo jeito, pelo mesmo login e com as mesmas regras.
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo deste computador, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda neste computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo deste computador, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda neste computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo do computador onde seu imediato mora, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda nesse computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="Ajustes, seção Integrações: Onde seus projetos ficam, com o grupo do computador onde seu imediato mora, que tem um login do GitHub, sua linha Commits como e botões para adicionar GitHub Enterprise, GitLab ou Bitbucket, depois o grupo de outro computador com o próprio login do GitHub, depois Conexões com um servidor Notes que roda nesse computador e botões para adicionar Google, um servidor MCP, Notion, Linear, Atlassian ou Slack." width="1100" height="665" />
 
 ## Onde ficam as integrações {#where-integrations-live}
 
@@ -72,7 +72,7 @@ Seu login no lugar onde seus projetos ficam é guardado aqui.
 Veja em [Projetos](/pt-br/projects/#your-github-gitlab-or-bitbucket-sign-in) como o Infinitary o usa para clonar um projeto e oferecer as alterações dele.
 
 - **GitHub**: você digita um código na página do GitHub no seu navegador.
-  Se o GitHub CLI estiver neste computador e a sua organização bloquear apps como o Infinitary, **Usar o GitHub CLI** usa o login que o GitHub CLI já tem.
+  Se o GitHub CLI estiver no computador onde seu imediato mora e a sua organização bloquear apps como o Infinitary, **Usar o GitHub CLI** usa o login que o GitHub CLI já tem.
 - **GitLab**: você faz login no navegador ou cola uma chave, no gitlab.com ou no seu próprio servidor GitLab.
 - **GitHub Enterprise**: você cria uma chave no seu próprio servidor e a cola aqui.
 - **Bitbucket**: você cria um token de API na sua conta da Atlassian e o cola aqui, para o bitbucket.org.
@@ -111,7 +111,7 @@ O Google não o revisa, não mostra nenhum alerta e não encerra o login dele de
 7. Termine o login na página do Google no seu navegador, com a conta do Google que criou seu cliente, e permita todas as permissões que ela listar.
    A permissão do Drive cobre todo o seu Drive, incluindo as pastas.
 
-O Infinitary guarda a chave secreta do cliente em [Segredos](/pt-br/secrets/) neste computador, e seu imediato e sua tripulação nunca a veem.
+O Infinitary guarda a chave secreta do cliente em [Segredos](/pt-br/secrets/) no computador onde seu imediato mora, e seu imediato e sua tripulação nunca a veem.
 Seu cliente só atende a conta do Google que o criou.
 Você o configura uma única vez: depois disso, fazer login no Google começa pelo aviso.
 Se você deixar desmarcada uma permissão do Gmail ou da Agenda, o Infinitary não guarda nada e você pode fazer login de novo.
@@ -179,7 +179,7 @@ Um servidor MCP é um programa ou um endereço da web que oferece ações para a
 3. Em **Executa**, digite um programa e os argumentos dele, ou o endereço https do servidor.
 4. Aperte **Conectar**.
 
-Um programa é iniciado neste computador quando alguém o usa.
+Um programa é iniciado no computador onde seu imediato mora quando alguém o usa.
 O Infinitary se conecta na hora e abre a nova linha na lista de ações do próprio servidor.
 Se não conseguir se conectar, o formulário diz por quê.
 
@@ -199,11 +199,11 @@ Se você usa um app emparelhado antigo para abrir os Ajustes, atualize-o antes d
 
 ### Em um computador gerenciado pela sua organização {#on-a-computer-your-organization-manages}
 
-Sua organização pode limitar os servidores MCP deste computador a `localhost` ou `127.0.0.1`, com uma porta de 1024 a 65535 escrita no endereço, como `http://localhost:3000/mcp`.
+Sua organização pode limitar os servidores MCP desse computador a `localhost` ou `127.0.0.1`, com uma porta de 1024 a 65535 escrita no endereço, como `http://localhost:3000/mcp`.
 **Ajustes**, **Geral** passa a mostrar **Servidores MCP neste computador** em **Definido pela sua organização**.
-Outro endereço neste computador, como `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` ou `http://localhost/mcp`, é recusado, e o formulário diz por quê.
+Outro endereço nesse computador, como `http://[::1]:3000/mcp`, `http://127.0.0.2:3000/mcp` ou `http://localhost/mcp`, é recusado, e o formulário diz por quê.
 Um servidor que você adicionou antes em um endereço assim continua na lista, parado, até você removê-lo ou sua organização retirar o limite.
-O mesmo limite vale para uma página de login neste computador.
+O mesmo limite vale para uma página de login nesse computador.
 
 Sua organização também pode permitir somente alguns servidores MCP e bloquear algumas das ferramentas deles.
 Isso vale também para Notion, Linear, Atlassian, Slack e Google, que se conectam por servidores MCP.
@@ -260,7 +260,7 @@ Para esses, registre um app seu no site para desenvolvedores do serviço e depoi
 
 O Infinitary guarda o segredo do app em [Segredos](/pt-br/secrets/), e **Fazer login de novo** usa o mesmo app.
 Remover o servidor também esquece o segredo.
-Se outro programa usar a porta 47613 neste computador, o formulário avisa isso; feche esse programa e conecte de novo.
+Se outro programa usar a porta 47613 no computador onde seu imediato mora, o formulário avisa isso; feche esse programa e conecte de novo.
 Quando o endereço que recebe o código e o segredo do seu app fica em outro site que não o da página de entrada do serviço, como no X, no Box e no Google, o formulário mostra esse site enquanto o navegador está aberto, antes de você aprovar o app.
 
 Seu imediato não pode abrir seu navegador.
@@ -354,7 +354,7 @@ Veja [Automação](/pt-br/automation/#when-it-runs).
 
 ## O comando Infinitary {#the-infinitary-command}
 
-A caixa **Comando Infinitary** serve para programas que você roda neste computador e para seus próprios agentes de IA.
+A caixa **Comando Infinitary** serve para programas que você roda no computador onde seu imediato mora e para seus próprios agentes de IA.
 Com um único comando, eles podem ler e agir sobre seus cartões e tarefas e falar com seu imediato em seu nome.
 Um tripulante nunca o recebe.
 

@@ -15,13 +15,13 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "47feb8e1e1005954"
+    "25f753e1ca7bb333"
   "#remove-infinitary":
-    "6e29f8f528dc984c"
+    "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
     "349e8a9a01aed78c"
   "#reset-infinitary":
-    "a7ac295a17a2ec48"
+    "bf371e77913486ab"
 title: Cập nhật và gỡ bỏ Infinitary
 description: Cách từng kiểu cài đặt nhận phiên bản ổn định mới, và cách gỡ bỏ Infinitary mà vẫn giữ công việc đã lưu của bạn.
 ---
@@ -117,7 +117,7 @@ Khi máy không thể tự cập nhật, chẳng hạn khi bản cập nhật h�
 Một máy tính Ubuntu hoặc Fedora có bản cập nhật cài đặt không cần mật khẩu, như trong phần Linux ở trên, sẽ tự cập nhật.
 Cho đến khi máy được cập nhật, một tác vụ cần phiên bản mới hơn ở đó sẽ chờ: tác vụ vẫn mở, Hoạt động báo một lần rằng nó chờ máy tính đó cập nhật, và nó tự tiếp tục khi máy đã cập nhật.
 Trong Cài đặt → **Thiết bị**, một máy tính đang ở phiên bản khác sẽ hiển thị **Khớp** trên hàng của nó.
-Hãy nhấn nút đó để đưa máy tính kia về phiên bản của máy tính này, dù phiên bản đó mới hơn hay cũ hơn.
+Hãy nhấn nút đó để đưa máy tính kia về phiên bản của máy tính nơi thuyền phó của bạn sống, dù phiên bản đó mới hơn hay cũ hơn.
 
 Ứng dụng đang mở trên một máy tính điều khiển thuyền phó của bạn cũng theo cùng phiên bản.
 Khi ứng dụng cũ hơn, nó tự nhận phiên bản đó, và khởi chạy lại trên phiên bản mới khi không còn ai dùng nó tại đó.
@@ -138,7 +138,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone v
 ## Gỡ bỏ Infinitary {#remove-infinitary}
 
 Gỡ bỏ ứng dụng vẫn để nguyên công việc đã lưu của bạn, nên khi cài lại Infinitary, bạn sẽ tiếp tục từ chỗ đã dừng.
-Nếu máy tính này chạy công việc cho một máy khác, hãy nhấn **Rời khỏi** trong Cài đặt → **Thiết bị** trước.
+Nếu máy tính bạn đang gỡ Infinitary chạy công việc cho một máy khác, hãy nhấn **Rời khỏi** trong Cài đặt → **Thiết bị** trước.
 
 - **Bản cho Mac tải từ trang tải xuống**: thoát Infinitary và chuyển ứng dụng từ Ứng dụng vào Thùng rác.
 - **Bản cho Mac cài bằng Homebrew**: chạy `brew uninstall --cask infinitary` trong Terminal.
@@ -164,8 +164,8 @@ Xem [Một máy tính xuất hiện hai lần](/vi/troubleshooting/#a-computer-i
 
 ## Đặt lại Infinitary {#reset-infinitary}
 
-**Đặt lại Infinitary**, một hàng trong Cài đặt → **Chung**, đưa Infinitary trên máy tính này về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
-Thao tác này xóa mọi thứ Infinitary giữ trên máy tính này, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
+**Đặt lại Infinitary**, một hàng trong Cài đặt → **Chung**, đưa Infinitary trên máy tính bạn đang dùng về trạng thái như vừa cài đặt, và vẫn giữ ứng dụng.
+Thao tác này xóa mọi thứ Infinitary giữ trên máy tính đó, gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và các thiết bị đã ghép nối.
 Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 Để chỉ xóa tác vụ, hãy dùng **Xóa sạch dữ liệu tác vụ**, hàng nằm ngay trên.
 

@@ -5,11 +5,11 @@ source:
   "#the-computer-where-your-first-mate-lives":
     "4b2f3b5445024d6a"
   "#add-a-computer":
-    "4c6a82734bedff90"
+    "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "c2534d300cf2cdb3"
+    "a13a3db7be571d91"
   "#keep-several-first-mates":
-    "c68466f31df2f3f3"
+    "017bd29577dda77d"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#choose-what-a-computer-can-do":
@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "356750b387362295"
+    "2c794a85692c30a0"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "9784686e5f63c0e8"
+    "b4262d55b97ef36c"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -33,11 +33,11 @@ source:
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
-    "cab0d4fde406a671"
+    "ad34814b06cb5570"
   "#reach-your-first-mate-at-another-address":
     "a353ca76b8c6dcc7"
   "#built-in-tailscale":
-    "63ac9f52dd4d636a"
+    "00ac164c668af6a7"
 title: Seus outros computadores
 description: Adicione seus outros computadores para controlar seu imediato de qualquer um deles, deixar que eles rodem o trabalho dos seus projetos e manter uma cópia que possa assumir.
 ---
@@ -69,14 +69,14 @@ Enquanto ele estiver em repouso ou fora de alcance:
 2. Pressione **+ Um computador**.
 3. Digite o endereço do outro computador e pressione **Adicionar**.
 
-Adicionar um computador pelo endereço é o jeito de começar: este computador depois mantém o outro atualizado e chega até ele sozinho, sem precisar ir até lá depois da configuração.
+Adicionar um computador pelo endereço é o jeito de começar: o computador onde seu imediato mora depois mantém o outro atualizado e chega até ele sozinho, sem precisar ir até lá depois da configuração.
 Digite o endereço que você usa com SSH para o outro computador, como `you@mini.local`.
 O Login Remoto precisa estar ativado lá; no Linux, o servidor SSH dele.
 Os computadores da mesma rede aparecem em **Nesta rede**, para você escolher um.
 Você também pode pedir ao seu imediato para adicionar um computador, e ele recomenda o endereço.
 
 Em um Mac novo ou em um computador Linux x64 ou ARM64 novo, a primeira abertura do Infinitary mostra o endereço a digitar: escolha **Configurar pelo computador do seu imediato**.
-Ela mostra primeiro o endereço deste computador na rede privada, como o do Tailscale, e depois o endereço dele na rede local, cada um com **Copiar**.
+Ela mostra primeiro o endereço do computador que você está usando na rede privada, como o do Tailscale, e depois o endereço dele na rede local, cada um com **Copiar**.
 Assim que o computador onde seu imediato mora adicioná-lo, essa janela abre seu imediato sozinha, desde que nada tenha sido configurado nela ainda.
 Uma janela em que você já fez login, adicionou um projeto ou conversou com o imediato dela mantém o próprio imediato, e o mesmo vale para uma janela ao lado de um Infinitary que você mesmo iniciou pelo Terminal.
 Se o Infinitary estava fechado naquele computador quando ele foi adicionado, ele abre seu imediato na próxima vez que iniciar, seja o que for que tenha sido configurado nele.
@@ -92,7 +92,7 @@ O Infinitary pergunta uma vez se você quer controlar seu imediato de lá; press
 
 **Executar um comando lá**, quando você consegue digitar no Terminal de lá, mas o Login Remoto está desativado.
 Copie o comando e rode-o uma vez no Terminal do outro computador, como o usuário que deve rodar o trabalho dele.
-Ele baixa o Infinitary deste computador, então os dois precisam estar na mesma rede.
+Ele baixa o Infinitary do computador onde seu imediato mora, então os dois precisam estar na mesma rede.
 
 Quando seu imediato mora em um PC com Windows, **+ Um computador** oferece só o link e o comando.
 
@@ -109,7 +109,7 @@ Cada computador mantém sua própria Aparência, seu Teclado e seus Painéis.
 Seus próprios temas e estilos de música são a exceção: todos os computadores mostram os mesmos, guardados no computador onde seu imediato vive, e cada computador continua escolhendo qual usa e qual toca.
 Quando você pede ao seu imediato para mudar um desses ajustes a partir de um computador, ele lê e muda nesse computador, a menos que você cite outro.
 As outras seções dos Ajustes são lidas e alteradas no computador onde seu imediato mora.
-Um painel que muda ajustes, como **Lotes**, também funciona lá: os ajustes do seu imediato mudam no computador onde ele mora, e a aparência própria deste computador muda neste computador.
+Um painel que muda ajustes, como **Lotes**, também funciona lá: os ajustes do seu imediato mudam no computador onde ele mora, e a aparência do computador que você está usando muda nele.
 Ajustes que só o computador onde seu imediato mora tem, como abrir ao iniciar a sessão, ficam de fora lá.
 
 Para parar, abra Ajustes → **Dispositivos** nesse computador e pressione **Sair**.
@@ -120,8 +120,8 @@ Um computador que só controla seu imediato precisa de um novo link para voltar.
 
 Um computador pode manter vários imediatos, como o seu e um em outro computador, e a janela mostra um de cada vez.
 Para adicionar um, abra os Ajustes → **Dispositivos** e, em **Adicionar outro imediato**, escolha **Colar o link dele** ou **Entrar pelo endereço**.
-Seus outros imediatos continuam, e um imediato neste computador segue rodando.
-Na primeira abertura, quando nada foi configurado ainda, entrar substitui o imediato próprio deste computador, e a pergunta antes de entrar diz o que acontece.
+Seus outros imediatos continuam, e um imediato mantido no computador que você está usando segue rodando.
+Na primeira abertura, quando nada foi configurado ainda, entrar substitui o imediato próprio do computador que você está usando, e a pergunta antes de entrar diz o que acontece.
 Um computador que tem seu próprio imediato, ou executa trabalho para um, só controla os imediatos que adiciona, e o trabalho deles não roda ali.
 
 Com mais de um, o canto superior esquerdo da janela mostra o nome do imediato exibido.
@@ -179,8 +179,8 @@ Ele faz login nas próprias assinaturas, e uma tarefa que roda lá usa só essas
 Faça login dele em uma assinatura em Ajustes → **Inteligência**, onde os logins de cada computador aparecem sob o nome dele.
 Depois dê um projeto a ele.
 
-Em Ajustes → **Projetos**, abra um projeto e defina **Roda em**: **Automático**, **Este computador** ou um de **Seus computadores**.
-Enquanto aquele computador estiver fora de alcance, as tarefas do projeto esperam, e nunca rodam neste computador no lugar dele.
+Em Ajustes → **Projetos**, abra um projeto e defina **Roda em**: **Automático**, **Este computador**, que é o computador onde seu imediato mora, ou um de **Seus computadores**.
+Enquanto aquele computador estiver fora de alcance, as tarefas do projeto esperam, e nunca rodam no computador onde seu imediato mora no lugar dele.
 
 Um computador também pode rodar trabalho como outro usuário no computador onde seu imediato mora.
 Pressione **+ Rodando como outro usuário** para criar o comando dele.
@@ -228,8 +228,8 @@ Cada cópia acrescenta uma linha à Atividade da tarefa, com o nome do arquivo e
 
 Ative **Executa seu imediato** na linha de um computador que roda trabalho para levar seu imediato para lá.
 Uma lista mostra antes qualquer coisa que esteja no caminho, e só **Mudar agora** começa a mudança.
-A lista também verifica se seus outros dispositivos alcançariam seu imediato lá: aquele computador escuta por um momento em cada endereço que daria a eles, e este o chama lá.
-Com o Tailscale integrado ligado lá, ele também escuta pelo Tailscale, e este computador tenta esse endereço pelo próprio Tailscale integrado; quando um endereço responde, a lista o nomeia e diz se respondeu pelo Tailscale.
+A lista também verifica se seus outros dispositivos alcançariam seu imediato lá: aquele computador escuta por um momento em cada endereço que daria a eles, e o computador onde seu imediato mora o chama lá.
+Com o Tailscale integrado ligado lá, ele também escuta pelo Tailscale, e o computador onde seu imediato mora tenta esse endereço pelo próprio Tailscale integrado; quando um endereço responde, a lista o nomeia e diz se respondeu pelo Tailscale.
 Quando nenhum responde, a lista nomeia cada endereço e o motivo, e **Mudar agora** fica desligado; se o firewall daquele computador pode bloquear seus dispositivos, a lista mostra o comando que os deixa entrar.
 Se você souber outro endereço para esse computador, como uma porta encaminhada, escolha **Informar outro endereço**, digite-o e selecione **Verificar**.
 Se o novo computador responder nesse endereço, seus dispositivos o tentam primeiro após a mudança.
@@ -283,13 +283,13 @@ Se esse computador não puder controlar seu imediato, **Assumir** aparece no mei
 Se a janela dele mostrar outro imediato, **Assumir** aparece na linha do imediato que ele não pode controlar, no menu no topo da janela e em Ajustes → **Dispositivos**.
 Em **Controlando**, **Assumir** diz de quando é esta cópia, e se o computador do seu imediato avisou que ia entrar em repouso ou que o Infinitary foi encerrado lá.
 Ele lista também cada outra cópia, marcada com **pode ser mais recente** quando ela pode ter mais mudanças.
-Se uma cópia mais recente estiver ao alcance, este computador a traz primeiro.
+Se uma cópia mais recente estiver ao alcance, o computador que você está usando a traz primeiro.
 
 1. Pressione **Assumir**.
 2. Pressione **Assumir** de novo para confirmar, ou **Ficar** para deixar tudo como está.
 3. No Mac, confirme com Touch ID ou sua senha; em um PC com Windows, com o Windows Hello ou sua senha do Windows.
 
-Seu imediato então começa neste computador, que agora executa seu imediato.
+Seu imediato então começa no computador que você está usando, que agora executa seu imediato.
 Seus outros computadores e seu celular o encontram lá sozinhos, sem um novo link.
 Um cartão lá pede cada login que falta, e você adiciona seus Segredos de novo, a menos que ele os tenha guardado.
 
@@ -308,7 +308,7 @@ Mesclagens, pushes e usos de um segredo esperam até você escolher, e aquele qu
 
 ## Como os computadores se encontram {#how-computers-find-each-other}
 
-Ajustes → **Dispositivos** mostra **Como outros dispositivos encontram este computador**: **Nesta rede** e **Na sua rede privada**.
+No computador onde seu imediato mora, Ajustes → **Dispositivos** mostra **Como outros dispositivos encontram este computador**: **Nesta rede** e **Na sua rede privada**.
 **Pela internet** diz “Nunca. O Infinitary não abre este computador para a internet.”
 Para controlar seu imediato de outro lugar, coloque os dois computadores na mesma rede privada.
 
@@ -324,12 +324,12 @@ Seu imediato então oferece esse endereço aos seus outros dispositivos depois d
 ## Tailscale integrado {#built-in-tailscale}
 
 Você também pode conectar um computador com o Infinitary diretamente à sua rede Tailscale sem instalar o app separado do Tailscale nele. Abra **Ajustes → Dispositivos**, ative **Tailscale** e entre na página do Tailscale. No computador onde seu imediato mora ou em qualquer computador de controle, você também pode ativar, entrar e sair do Tailscale integrado na linha de cada computador conectado em **Ajustes → Dispositivos**.
-Em um computador que controla seu imediato, o botão do próprio computador fica na linha dele em **Seus dispositivos**, com o título **Tailscale neste computador**. Ele continua ali enquanto o computador do seu imediato está fora de alcance, na linha deste computador sozinha.
+Em um computador que controla seu imediato, o botão do computador que você está usando fica na linha dele em **Seus dispositivos**, com o título **Tailscale neste computador**. Ele continua ali enquanto o computador onde seu imediato mora está fora de alcance, só nessa linha.
 
 **Seus dispositivos** mostra quais dos seus dispositivos estão no Tailscale. Cada linha entre dois dispositivos diz **Sem Tailscale** em laranja quando uma das pontas está fora do Tailscale, e a barra conta quantos dos seus dispositivos estão nele. Um computador fora do Tailscale diz na linha dele que, de outra rede, não consegue alcançar o computador onde seu imediato mora. Um computador com o app separado do Tailscale conta como conectado. Um iPhone ou iPad diz se está no Tailscale, no Infinitary ou pelo app do Tailscale, e um que está fora diz na linha dele para ativar lá no Infinitary, em **Ajustes → Dispositivos**. Um telefone com uma versão mais antiga do Infinitary nunca avisa por conta própria.
 
-Enquanto o Tailscale integrado estiver ativo, este computador aparece na sua tailnet como `infinitary-<computer>`, novos links de pareamento incluem seu endereço Tailscale e um computador de controle ou de trabalho com o Tailscale integrado ativado disca diretamente pelo seu próprio dispositivo quando os endereços locais não respondem. O acesso continua exigindo o pareamento do Infinitary e as chaves fixadas; o nome no Tailscale é exibido apenas como referência.
+Enquanto o Tailscale integrado estiver ativo, o computador aparece na sua tailnet como `infinitary-<computer>`, novos links de pareamento incluem seu endereço Tailscale e um computador de controle ou de trabalho com o Tailscale integrado ativado disca diretamente pelo seu próprio dispositivo quando os endereços locais não respondem. O acesso continua exigindo o pareamento do Infinitary e as chaves fixadas; o nome no Tailscale é exibido apenas como referência.
 
-O Tailscale vê apenas que este computador está online na sua tailnet e retransmite pacotes WireGuard criptografados quando a conexão direta falha; ele nunca vê suas tarefas, mensagens, arquivos ou chaves, e o envio de logs do Tailscale é excluído na compilação.
+O Tailscale vê apenas que o computador está online na sua tailnet e retransmite pacotes WireGuard criptografados quando a conexão direta falha; ele nunca vê suas tarefas, mensagens, arquivos ou chaves, e o envio de logs do Tailscale é excluído na compilação.
 
 Veja também [iPhone e iPad](/pt-br/iphone-and-ipad/) e [Solução de problemas](/pt-br/troubleshooting/).

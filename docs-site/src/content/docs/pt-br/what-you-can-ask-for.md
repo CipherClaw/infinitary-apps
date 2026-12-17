@@ -17,7 +17,7 @@ source:
   "#a-subject-learned-across-days":
     "7c1f1eb180129934"
   "#a-small-project-for-fun":
-    "6bc246a97c6ec24d"
+    "4ce25f7942517b2e"
   "#a-look-at-a-computer-under-strain":
     "902958c7348accca"
   "#a-job-kept-running":
@@ -108,7 +108,7 @@ Depois da sua primeira rodada concluída, o assunto ganha um painel com sua meta
 “Faça um joguinho em que um gato pega peixes caindo.”
 
 Seu imediato o monta como um projeto próprio, em um cartão que coloca o seu pedido em destaque e recolhe as configurações sugeridas em uma linha até você pressionar **Iniciar**.
-Ele propõe manter o projeto neste computador e deixar o trabalho terminado ser mesclado sem perguntar.
+Ele propõe manter o projeto no computador onde seu imediato mora e deixar o trabalho terminado ser mesclado sem perguntar.
 O tripulante o constrói como uma página da web simples, que abre sem instalar nada.
 Ele joga o jogo primeiro e depois traz uma nota com uma imagem e um botão **Abrir**.
 

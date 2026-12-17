@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ description: Infinitary 的常見問題、程式為每個問題顯示的字詞�
 - **再試一次** 會再啟動一次 Infinitary。
 - **重設 Infinitary** 會像剛安裝時一樣重新開始。
   它會先問你，按 **全部保留** 可以返回，接著你的電腦會確認是你本人。
-  它會刪除 Infinitary 在這台電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
+  它會刪除 Infinitary 在你正在使用的電腦上保存的一切，而你自己資料夾中的專案會保留所有檔案和提交。
 - **結束** 會關閉這個畫面，下次啟動 Infinitary 時它會再次出現。
 
 Infinitary 在無法開啟你保存的工作時顯示的畫面，也提供 **重設 Infinitary**。
@@ -150,7 +150,7 @@ infinitary reset
 
 在 Mac 上，請輸入 `/Applications/Infinitary.app/Contents/MacOS/Infinitary` 來取代 `infinitary`；如果是 AppImage，請輸入該檔案的路徑。
 你的電腦確認是你本人後，指令會回答：「Infinitary 已重設。下次開啟時會顯示歡迎畫面。」
-如果 Infinitary 正在這台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
+如果 Infinitary 正在那台電腦上開著，或你沒有確認，指令會說明沒有重設任何內容。
 
 ## macOS 詢問其他 App 的資料 {#macos-asks-about-other-apps-data}
 

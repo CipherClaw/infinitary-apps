@@ -3,15 +3,15 @@ source:
   start:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "a42188c82c0713ad"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
     "7d5b8745b4e7e204"
   "#with-commands":
-    "786a954212f936e8"
+    "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "d8878be2e3628b82"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -44,7 +44,7 @@ Infinitary를 처음 열면 창 가운데에서 일등항해사가 인사해요.
 
 그 아래에 선택지 세 개가 있고, 각각 무엇을 하는지 적혀 있어요:
 
-- **이 컴퓨터**: 여기서 구독에 로그인하고, 일등항해사는 이 컴퓨터에서 지내며 일해요.
+- **이 컴퓨터**: 지금 사용하는 컴퓨터에서 구독에 로그인하고, 일등항해사는 그곳에서 지내며 일해요.
 - **다른 컴퓨터**: 일등항해사가 다른 컴퓨터에서 실행되고, 이 컴퓨터에서 제어해요.
 - **이미 실행 중인 컴퓨터**: 이미 다른 컴퓨터에서 실행 중인 일등항해사에게 연결하고, 여기서 제어해요.
 
@@ -61,7 +61,7 @@ Infinitary를 처음 열면 창 가운데에서 일등항해사가 인사해요.
 
 ## 구독 연결하기 {#connect-a-subscription}
 
-일등항해사를 여기에 두려면 **이 컴퓨터**를 고르세요.
+일등항해사를 지금 사용하는 컴퓨터에 두려면 **이 컴퓨터**를 고르세요.
 일등항해사가 쓸 수 있는 제공자마다 버튼이 나타나요: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter, Amazon Bedrock, 사용자 지정 API예요.
 
 1. 제공자의 버튼을 고르세요.
@@ -70,12 +70,12 @@ Infinitary를 처음 열면 창 가운데에서 일등항해사가 인사해요.
    Copilot과 Kimi Code는 코드를 보여 줘요: **코드 복사**를 누르고 제공자의 사이트에 입력하세요.
    OpenRouter는 붙여 넣는 API 키를 받아요.
    OpenCode Go는 OpenCode Console에서 복사해 붙여 넣는 키를 받아요.
-   Amazon Bedrock은 지역을 고르고, 이 컴퓨터의 AWS 프로필을 쓰거나 Bedrock API 키를 붙여 넣어요.
+   Amazon Bedrock은 지역을 고르고, 지금 사용하는 컴퓨터의 AWS 프로필을 쓰거나 Bedrock API 키를 붙여 넣어요.
    두 가지를 모두 제공하는 제공자는 **브라우저로 로그인**할지 **API 키**를 붙여 넣을지 물어봐요.
 3. 창에 연결 중이라고 표시되는 동안 기다리세요.
    구독이 답할 수 있게 되면 환영 화면이 사라지고 메시지 상자가 열려요.
 
-Claude를 쓴다면 Infinitary는 이 컴퓨터에 설치된 Claude Code를 사용해요.
+Claude를 쓴다면 Infinitary는 일등항해사가 있는 컴퓨터에 설치된 Claude Code를 사용해요.
 Claude Code가 없으면 Claude 버튼에 먼저 Claude Code를 설치하라고 표시돼요.
 
 구독이 연결되었는데도 답하지 못하면 창에 **이 컴퓨터에 일등항해사를 설정하세요**라고 표시되고, 이 컴퓨터 선택지가 열린 채로 아직 무엇이 빠졌는지 알려 줘요.
@@ -120,7 +120,7 @@ root로 로그인되는 Linux 컴퓨터에서는 Infinitary가 root로 실행되
    infinitary start-at-boot
    ```
 
-3. 그곳에서 이 컴퓨터용 링크를 만드세요:
+3. 그곳에서 지금 사용하는 컴퓨터용 링크를 만드세요:
 
    ```sh
    infinitary link
@@ -138,7 +138,7 @@ SSH로만 접속할 수 있는 서버는 [화면이 없는 컴퓨터](/ko/a-comp
 “일등항해사가 다른 컴퓨터에 있어요”라는 묶음이 다음 방법들을 보여 줘요:
 
 - Mac이나 x64 또는 ARM64 Linux 컴퓨터에서는 **일등항해사의 컴퓨터에서 설정**이 먼저 나와요.
-  일등항해사가 있는 컴퓨터에서 입력할 이 컴퓨터의 주소를 보여 줘요.
+  일등항해사가 있는 컴퓨터에서 입력할, 지금 사용하는 컴퓨터의 주소를 보여 줘요.
   그 컴퓨터가 이 컴퓨터를 추가하면, 로그인이나 프로젝트처럼 이 창에서 아직 설정한 것이 없는 한 이 창이 알아서 일등항해사를 열어요.
 - **링크 붙여넣기**: 일등항해사가 있는 컴퓨터의 설정 → 기기에서 만들거나 일등항해사에게 부탁해 만든 링크를 붙여 넣고 **계속**을 누르세요.
 - **주소로 참여**: 그 컴퓨터에 SSH로 접속할 때 쓰는 주소를 입력하세요.

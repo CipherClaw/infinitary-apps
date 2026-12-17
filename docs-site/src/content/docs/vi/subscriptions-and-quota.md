@@ -7,7 +7,7 @@ source:
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
-    "4d8701f23ec98b6f"
+    "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "477c93a7179ac950"
   "#read-your-plans-allowance":
@@ -15,9 +15,9 @@ source:
   "#claude-code-access-through-a-hub":
     "d07234a332419e52"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "8464fa1f5f52c2cd"
   "#choose-which-account-does-what":
-    "6a1e6a723f6a7bfc"
+    "1a1ef5874691e74d"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#crew-speed":
@@ -37,11 +37,11 @@ source:
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "1394d738e506ba7f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "a9227c279d801e6a"
   "#on-your-other-computers":
-    "4687a2d45ad0cb59"
+    "f3ad5a719e688fde"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
@@ -93,7 +93,7 @@ Khi thuyền phó của bạn đề nghị trên một thẻ chuyển công vi�
 
 ## Nhiều hơn một gói đăng ký Claude {#more-than-one-claude-subscription}
 
-Trên máy tính này, hãy thêm một tài khoản Claude cho mỗi gói đăng ký Claude bạn có: mỗi tài khoản đăng nhập vào một thư mục riêng, như ở trên, để thủy thủ đoàn có thể dùng chúng song song.
+Trên máy tính nơi thuyền phó của bạn sống, hãy thêm một tài khoản Claude cho mỗi gói đăng ký Claude bạn có: mỗi tài khoản đăng nhập vào một thư mục riêng, như ở trên, để thủy thủ đoàn có thể dùng chúng song song.
 
 Một máy tính chạy công việc cho bạn cũng giữ các tài khoản Claude của nó theo cách tương tự.
 Dưới máy tính đó trong **Cài đặt → Trí tuệ**, nhấn **Claude** dưới **Thêm tài khoản**, mở liên kết, đăng nhập Claude trong trình duyệt của bạn, rồi dán mã Claude hiển thị vào ô: mã được gửi đến máy tính đó một lần.
@@ -189,7 +189,7 @@ Khi lệnh thất bại hoặc in ra bất cứ thứ gì khác, hàng giữ l�
 ## Amazon Bedrock qua tổ chức của bạn {#amazon-bedrock-through-your-organization}
 
 Khi bạn thêm Amazon Bedrock, Infinitary hỏi các yêu cầu của nó nên đi đâu: **Trực tiếp đến AWS** hay **Địa chỉ của tổ chức tôi**.
-Gõ địa chỉ của tổ chức bạn, và Infinitary hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính này, mạng của tổ chức bạn hay internet công cộng.
+Gõ địa chỉ của tổ chức bạn, và Infinitary hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính nơi thuyền phó của bạn sống, mạng của tổ chức bạn hay internet công cộng.
 Nhấn **Gửi yêu cầu đến đó** để chấp thuận.
 Sau đó các yêu cầu chỉ đi đến địa chỉ đó, chỉ khi tên của nó vẫn trỏ đến mạng đó, và chỉ khi chứng chỉ của nó là chứng chỉ máy tính của bạn tin cậy.
 Các yêu cầu Amazon Bedrock, kể cả những yêu cầu gửi trực tiếp đến AWS, không còn đi qua proxy được đặt trong môi trường máy tính của bạn.
@@ -210,7 +210,7 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
   Tìm theo tên hoặc mã của dự án, hoặc dùng **Chọn tất cả đang hiện**.
 - **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
 
-Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính này và trên các máy tính khác của bạn.
+Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính nơi thuyền phó của bạn sống và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.
 Khi không tài khoản nào được phép chạy một dự án, công việc của dự án đó sẽ chờ, và một dòng trong Hoạt động cho biết dự án nào và nơi để cho phép một tài khoản.
 
@@ -331,7 +331,7 @@ Không có trình đọc, hạn mức của kết nối vẫn chưa biết.
 
 OpenRouter, Amazon Bedrock và một API tùy chỉnh không có trình đọc hạn mức có thể dùng ngân sách chi tiêu thay thế: một số tiền bằng đô la Mỹ mỗi ngày, mỗi tuần hoặc mỗi tháng.
 Đặt ngân sách từ menu của tài khoản bằng **Ngân sách chi tiêu**, từ nút **Ngân sách** hoặc **Sửa** của một API tùy chỉnh, hoặc bằng **Đặt ngân sách chi tiêu** trong tìm kiếm lệnh.
-Một ngày bắt đầu lúc nửa đêm, một tuần vào thứ Hai và một tháng vào ngày 1, theo giờ của máy tính này.
+Một ngày bắt đầu lúc nửa đêm, một tuần vào thứ Hai và một tháng vào ngày 1, theo giờ của máy tính nơi thuyền phó của bạn sống.
 Infinitary tính số tiền tài khoản đã tiêu trong khoảng thời gian đó từ giá của từng mô hình, trên bất kỳ máy tính nào của bạn, và thủy thủ đoàn cân nhắc tài khoản đó giống như cân nhắc hạn mức của một gói đăng ký.
 Khi mức chi tiêu còn chậm hơn nhịp đều đến cuối kỳ, thủy thủ đoàn dùng tài khoản đó nhiều hơn; khi đã vượt nhịp, thủy thủ đoàn dùng các tài khoản khác trước.
 Khi ngân sách đã tiêu hết, tài khoản tạm dừng cho đến khi ngày, tuần hoặc tháng tiếp theo bắt đầu.
@@ -348,7 +348,7 @@ Trên hàng **Tệp kết nối** dưới **Gói đăng ký AI**, nhấn **Chọ
 Infinitary chỉ đọc tệp: không bao giờ thay đổi tệp, và không bao giờ dùng khóa được ghi trong tệp.
 
 Mỗi kết nối mà tệp định nghĩa xuất hiện với dấu **Từ tệp của bạn** và **Chưa được chấp thuận**.
-Nhấn **Chấp thuận**, gõ khóa riêng của máy tính này và mọi kích thước mô hình mà tệp bỏ trống, rồi nhấn **Lưu**, thao tác này kiểm tra từng mô hình.
+Nhấn **Chấp thuận**, gõ khóa mà máy tính nơi thuyền phó của bạn sống dùng và mọi kích thước mô hình mà tệp bỏ trống, rồi nhấn **Lưu**, thao tác này kiểm tra từng mô hình.
 
 Sau đó Infinitary theo dõi tệp.
 Một tên hoặc giá mới được áp dụng ngay, và một giới hạn thay đổi sẽ khiến mô hình đó được kiểm tra lại.
@@ -359,8 +359,8 @@ Một kết nối bị xóa khỏi tệp sẽ được tạm dừng, không bao 
 ### Trên các máy tính khác của bạn {#on-your-other-computers}
 
 Khi một máy tính khác chạy công việc cho bạn, hàng của một kết nối tùy chỉnh có nút **Dùng**, kèm tên máy tính đó.
-Bạn gõ khóa riêng của máy tính đó, và máy tính đó tự giữ khóa; máy tính này không giữ bản sao nào.
-Với khóa đó, máy tính kia kiểm tra mô hình đầu tiên mà máy tính này đã kiểm tra, rồi dùng lại các lần kiểm tra của máy tính này cho những mô hình khác có trong danh sách mô hình của chính nó; mọi mô hình khác nó tự kiểm tra.
+Bạn gõ khóa riêng của máy tính đó, và máy tính đó tự giữ khóa; máy tính nơi thuyền phó của bạn sống không giữ bản sao nào.
+Với khóa đó, máy tính kia kiểm tra mô hình đầu tiên mà máy tính của thuyền phó đã kiểm tra, rồi dùng lại các lần kiểm tra đó cho những mô hình khác có trong danh sách mô hình của chính nó; mọi mô hình khác nó tự kiểm tra.
 Những thay đổi sau này của kết nối cũng được áp dụng ở đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
@@ -418,8 +418,8 @@ Nếu dịch vụ từ chối khóa của bạn, hàng của nó sẽ báo: gỡ
 
 Dưới **Trí tuệ**, sau **Tìm kiếm trên web**, **Tạo hình ảnh** liệt kê những gì thủy thủ đoàn của bạn có thể dùng để tạo hình ảnh, mỗi mục có một công tắc.
 
-- **Codex** tạo hình ảnh bằng mô hình hình ảnh của OpenAI qua gói Codex của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới OpenAI. Mục này hiện khi có một gói đăng ký Codex trả phí được kết nối, trên máy tính này hoặc trên một máy tính chạy công việc của bạn.
-- **Grok** tạo hình ảnh bằng Grok Imagine của xAI qua gói đăng ký Grok của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới xAI. Mục này hiện khi có một gói đăng ký Grok được kết nối, trên máy tính này hoặc trên một máy tính chạy công việc của bạn; một khóa API Grok không bao giờ tạo hình ảnh.
+- **Codex** tạo hình ảnh bằng mô hình hình ảnh của OpenAI qua gói Codex của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới OpenAI. Mục này hiện khi có một gói đăng ký Codex trả phí được kết nối, trên máy tính nơi thuyền phó của bạn sống hoặc trên một máy tính chạy công việc của bạn.
+- **Grok** tạo hình ảnh bằng Grok Imagine của xAI qua gói đăng ký Grok của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới xAI. Mục này hiện khi có một gói đăng ký Grok được kết nối, trên máy tính nơi thuyền phó của bạn sống hoặc trên một máy tính chạy công việc của bạn; một khóa API Grok không bao giờ tạo hình ảnh.
 
 Ban đầu mỗi mục đều được bật.
 Thủy thủ tạo một hình ảnh khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa, và lưu nó thành một tệp PNG hoặc JPEG mới trong bản sao làm việc hoặc thư mục tác vụ, không bao giờ ghi đè lên một tệp.

@@ -23,7 +23,7 @@ source:
   "#files-and-downloads":
     "e5a532ba7dfc59d5"
   "#on-your-other-computers":
-    "74cb53fc5e7c75ef"
+    "3c5b77fe6edff70f"
 title: Trình duyệt của thủy thủ đoàn
 description: Một thủy thủ có thể mở trang web trong trình duyệt riêng cho tác vụ của mình. Hãy theo dõi nó, tiếp quản khi một trang cần bạn, và quyết định những đăng nhập nào của bạn mà các tác vụ sau được dùng.
 ---
@@ -222,7 +222,7 @@ Một tệp thủy thủ không có là việc bạn đưa: thủy thủ hỏi b
 ## Trên các máy tính khác của bạn {#on-your-other-computers}
 
 Một tác vụ chạy trên máy tính khác của bạn có trình duyệt ở đó.
-Bạn theo dõi và tiếp quản nó từ bất kỳ cửa sổ nào, như với một trình duyệt trên máy tính này.
+Bạn theo dõi và tiếp quản nó từ bất kỳ cửa sổ nào, như với một trình duyệt trên máy tính bạn đang dùng.
 Máy tính đó giữ các trang đã đăng nhập riêng, và danh sách [trang riêng tư](#private-sites) cũng áp dụng ở đó.
 Một trang ở đó yêu cầu một tệp khi bạn đang điều khiển sẽ chờ thủy thủ, vì trình chọn tệp của Infinitary không đến được máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).

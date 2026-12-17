@@ -9,7 +9,7 @@ source:
   "#pictures-your-crew-makes":
     "1927d8d00f5b0645"
   "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
+    "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
   "#integrations-you-connect":
@@ -19,9 +19,9 @@ source:
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
-    "d2c1673e20be1e05"
+    "20c54be22b1f0804"
   "#your-organizations-policy-address":
-    "6feac234b8e86d24"
+    "7ce905f7ff0efbf8"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
@@ -70,7 +70,7 @@ Veja [Geração de imagens](/pt-br/subscriptions-and-quota/#image-generation).
 
 Um tripulante trabalha em uma cópia de trabalho do seu projeto no seu computador.
 Quando uma tarefa é oferecida como solicitação de pull, o branch dela recebe um push para onde seu projeto fica, como o GitHub, o GitLab ou o Bitbucket, e a solicitação de pull é aberta lá.
-Um projeto guardado só neste computador fica só neste computador.
+Um projeto guardado só no computador onde seu imediato mora fica lá.
 
 Quando um tripulante prepara uma cópia de trabalho ou faz a tarefa dele, ele pode buscar o que seu projeto precisa, como você faria à mão.
 
@@ -125,7 +125,7 @@ Ajustes → **Geral** mostra esse lugar em **Definido pela sua organização**, 
 
 Uma conexão de relatórios que você adiciona em Ajustes → **Inteligência** envia o uso da sua tripulação para a ferramenta de monitoramento ou rastreamento que você indicar, como Grafana, Datadog ou Langfuse, assim que você salva.
 Ela envia os mesmos registros: tempos, modelos, tokens e custo estimado, se o trabalho foi do seu imediato ou de um tripulante e o tipo de trabalho, nunca títulos de tarefas ou nomes de projetos.
-Cada registro leva também o e-mail do seu login no Claude Code, quando este computador tem um, para que a ferramenta conte o seu trabalho por pessoa.
+Cada registro leva também o e-mail do seu login no Claude Code, quando o computador onde seu imediato mora tem um, para que a ferramenta conte o seu trabalho por pessoa.
 Suas palavras só vão junto se você ligar **Enviar também prompts e respostas**: os prompts que sua tripulação recebe, as respostas dela e o que ela passa às ferramentas, com as chaves e senhas que o Infinitary reconhece ocultadas antes.
 A configuração de relatórios de uma empresa nunca recebe suas palavras.
 Ela envia a cada dez minutos, e mais uma vez ao sair.
@@ -138,8 +138,8 @@ Em um computador que a sua organização gerencia, o administrador dela pode des
 
 Em um computador que sua organização gerencia, o administrador pode servir a política de um endereço próprio.
 O Infinitary então pede a política a esse endereço ao iniciar e de novo com a frequência que o administrador definiu, a cada hora se ele não escolheu outra.
-O pedido leva a versão do app e nada sobre você, este computador ou seu trabalho.
-O Infinitary só aplica uma política assinada com uma chave que o administrador definiu neste computador, e guarda a última que aplicou para que ela continue valendo enquanto o endereço não puder ser alcançado.
+O pedido leva a versão do app e nada sobre você, o computador ou seu trabalho.
+O Infinitary só aplica uma política assinada com uma chave que o administrador definiu nesse computador, e guarda a última que aplicou para que ela continue valendo enquanto o endereço não puder ser alcançado.
 Ajustes → **Geral** mostra o endereço em **Definido pela sua organização**, com quando ele respondeu pela última vez.
 Os administradores configuram isso como descrito em [Gerenciar o Infinitary na sua organização](/pt-br/manage-in-your-organization/#serve-the-policy-from-your-own-address).
 

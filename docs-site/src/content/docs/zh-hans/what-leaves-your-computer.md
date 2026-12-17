@@ -9,7 +9,7 @@ source:
   "#pictures-your-crew-makes":
     "1927d8d00f5b0645"
   "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
+    "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
   "#integrations-you-connect":
@@ -19,9 +19,9 @@ source:
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
-    "d2c1673e20be1e05"
+    "20c54be22b1f0804"
   "#your-organizations-policy-address":
-    "6feac234b8e86d24"
+    "7ce905f7ff0efbf8"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
@@ -70,7 +70,7 @@ Infinitary 在你的电脑上运行，使用的是你已有的订阅。
 
 船员在你电脑上的项目工作副本中工作。
 当任务以拉取请求的形式提交时，它的分支会被推送到你的项目托管处，例如 GitHub、GitLab 或 Bitbucket，拉取请求也在那里创建。
-保存在这台电脑上的项目只会留在这台电脑上。
+只保存在大副所在的电脑上的项目会留在那里。
 
 当船员准备工作副本或执行任务时，它可能会获取你的项目所需的内容，就像你手动操作那样。
 
@@ -125,7 +125,7 @@ Infinitary 还会把大副和船员工作中每个失败的步骤、每个以失
 
 你在设置 → “**智能**”中添加的报告连接，保存后会把船员的用量发送到你指定的监控或追踪工具，例如 Grafana、Datadog 或 Langfuse。
 它发送同样的记录：时间、模型、令牌和估算费用、工作是大副还是船员做的，以及工作类型，从不包含任务标题或项目名称。
-如果这台电脑登录了 Claude Code，每条记录还会带上该登录的邮箱，让工具按人统计你的工作。
+如果大副所在的电脑登录了 Claude Code，每条记录还会带上该登录的邮箱，让工具按人统计你的工作。
 只有打开“**同时发送提示和回复**”后，你的话语才会一并发送：船员收到的提示、它的回复以及交给工具的内容，Infinitary 识别出的密钥和密码会先被隐去。
 公司的报告设置永远不会收到你的话语。
 它每十分钟发送一次，退出时再发送一次。
@@ -138,8 +138,8 @@ Infinitary 还会把大副和船员工作中每个失败的步骤、每个以失
 
 在你的组织管理的电脑上，管理员可以从自己的地址提供策略。
 Infinitary 会在启动时向这个地址请求策略，之后按管理员设定的频率再次请求，未设定时每小时一次。
-请求只带有应用的版本，不含关于你、这台电脑或你的工作的任何信息。
-Infinitary 只应用由管理员在这台电脑上设定的密钥签名的策略，并保留最近一次应用的策略，在地址无法访问时继续生效。
+请求只带有应用的版本，不含关于你、电脑或你的工作的任何信息。
+Infinitary 只应用由管理员在那台电脑上设定的密钥签名的策略，并保留最近一次应用的策略，在地址无法访问时继续生效。
 设置 → **通用** 在 **由你的组织设置** 下列出这个地址，以及它最近一次回应的时间。
 管理员按[在你的组织中管理 Infinitary](/zh-hans/manage-in-your-organization/#serve-the-policy-from-your-own-address)中的说明进行设置。
 

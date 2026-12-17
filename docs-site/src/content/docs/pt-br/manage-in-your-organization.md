@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ Cada ajuste é um interruptor: `true` desativa a parte dele, e `false`, ou deix�
 | Chave | O que `true` desativa |
 | --- | --- |
 | `disableBrowser` | O navegador da tripulação. Nenhuma tarefa abre uma página da web em um navegador próprio, e uma tarefa não tem a aba **Navegador**. Um navegador já aberto é fechado. |
-| `disableRemoteAccess` | Toda conexão vinda de outro dispositivo ou para ele. Celulares, tablets e outros computadores não conseguem parear nem se conectar, e o Tailscale integrado, as conexões por SSH, as cópias do imediato mantidas em outro computador e os avisos no celular param. Só a própria janela e a linha de comando deste computador alcançam o imediato dele. |
-| `disableDiagnostics` | O Diagnóstico. O Infinitary não guarda nem envia Diagnóstico deste computador nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
+| `disableRemoteAccess` | Toda conexão vinda de outro dispositivo ou para ele. Celulares, tablets e outros computadores não conseguem parear nem se conectar, e o Tailscale integrado, as conexões por SSH, as cópias do imediato mantidas em outro computador e os avisos no celular param. Só a própria janela e a linha de comando do computador gerenciado alcançam o imediato dele. |
+| `disableDiagnostics` | O Diagnóstico. O Infinitary não guarda nem envia Diagnóstico do computador gerenciado nem dos celulares pareados com ele, e esquece seu ID de instalação e os eventos que aguardavam envio. |
 | `disableUsageConnection` | Os relatórios de uso próprios da pessoa. Nenhuma conexão de relatórios pode ser adicionada ou editada nos Ajustes, e uma já salva não envia nada, enquanto **Remover** continua disponível. Uma configuração de relatórios da empresa nos ajustes gerenciados do Claude Code não é essa conexão e continua enviando relatórios. |
 
 Cada computador lê a própria política.
@@ -104,9 +104,9 @@ Em vez de desativar toda conexão remota, `allowRemoteAccess` lista os tipos que
 | Tipo | O que ele permite |
 | --- | --- |
 | `phones` | Celulares e tablets: parear com eles, a conexão deles, o Tailscale integrado para um celular longe do computador e os avisos no celular. |
-| `computer-windows` | A janela de outro computador controlando este imediato, e a janela deste computador controlando o de outro. |
+| `computer-windows` | A janela de outro computador controlando o imediato do computador gerenciado, e a janela do computador gerenciado controlando o de outro. |
 | `work-computers` | Outros computadores que rodam trabalho: parear com eles por um link, um comando ou o endereço deles, encontrar computadores por perto, o Tailscale integrado, as cópias do imediato mantidas lá, e assumir e mover o imediato. |
-| `this-computer-users` | Outra conta neste computador que roda trabalho. Ela se conecta pelo loopback do próprio computador, então este tipo sozinho não abre nada para a rede. |
+| `this-computer-users` | Outra conta no computador gerenciado que roda trabalho. Ela se conecta pelo loopback do próprio computador, então este tipo sozinho não abre nada para a rede. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Um login do Google sem o Drive alcança só o Gmail e o Calendar, e a linha dele
 
 ### Servidores MCP neste computador {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp` definido como `true` limita um servidor MCP neste computador a um endereço escrito com `localhost` ou `127.0.0.1` e uma porta de 1024 a 65535, como `http://localhost:3000/mcp`.
-Qualquer outra forma de escrever um endereço neste computador é recusada antes de qualquer conexão: `[::1]`, outro endereço `127.`, `0.0.0.0`, outro nome para este computador, um endereço sem porta e uma porta abaixo de 1024.
+`restrictLoopbackMcp` definido como `true` limita um servidor MCP no computador gerenciado a um endereço escrito com `localhost` ou `127.0.0.1` e uma porta de 1024 a 65535, como `http://localhost:3000/mcp`.
+Qualquer outra forma de escrever um endereço nesse computador é recusada antes de qualquer conexão: `[::1]`, outro endereço `127.`, `0.0.0.0`, outro nome para esse computador, um endereço sem porta e uma porta abaixo de 1024.
 Um servidor adicionado antes em um endereço assim continua listado com **Remover**, mas não inicia, e um que já está rodando para, até a pessoa removê-lo ou a chave sair.
-Uma página de login neste computador que um servidor indica segue a mesma regra.
+Uma página de login nesse computador que um servidor indica segue a mesma regra.
 Um servidor que o Infinitary inicia como programa não é alcançado por um endereço, então esta chave não mexe nele; `allowedMcpServers` o limita.
-As escutas do próprio Infinitary neste computador, como aquela para onde um login volta, não são servidores MCP e continuam como estão.
+As escutas do próprio Infinitary nesse computador, como aquela para onde um login volta, não são servidores MCP e continuam como estão.
 
 ## Desative as habilidades e os recursos próprios da pessoa {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Um endereço com uma consulta, ou um endereço `file:`, aparece nos Ajustes como
 As listas julgam as páginas e os quadros que o navegador abre, como a lista do Chrome faz: uma imagem ou um script que uma página carrega de um endereço bloqueado continua carregando.
 Quando vários lugares definem uma lista de bloqueio, todo endereço que qualquer um deles lista fica bloqueado.
 Quando vários lugares definem uma lista de permitidos, só continuam permitidos os endereços que todos eles listam, então escreva as mesmas entradas em cada um.
-Uma lista de permitidos também impede o navegador de abrir as próprias páginas deste computador, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
+Uma lista de permitidos também impede o navegador de abrir as próprias páginas do computador gerenciado, como um servidor de desenvolvimento ou uma prévia que uma tarefa serve; liste `localhost` e `127.0.0.1` para mantê-las.
 O Chrome costuma ser configurado com uma `URLBlocklist` de `*` e exceções em `URLAllowlist`; aqui um endereço que uma lista de bloqueio nomeia continua bloqueado, então coloque essas exceções só em `browserAllowedUrls` e deixe `*` fora de `browserBlockedUrls`.
 Um lugar que não pode ser lido desativa o navegador da tripulação.
 
@@ -514,7 +514,7 @@ Um lugar que não pode ser lido, e chaves ou valores que esta versão não conhe
   Os logins em sites guardados de antes continuam listados nos Ajustes, com **Remover** ainda disponível.
 - Com o acesso remoto desativado, Ajustes → **Dispositivos** diz que sua organização o desativou e não oferece nenhuma forma de parear.
   Os dispositivos pareados continuam listados e se conectam de novo quando a política é suspensa, sem parear outra vez.
-  O iPhone ou iPad da pessoa mostra este computador como fora de alcance.
+  O iPhone ou iPad da pessoa mostra o computador gerenciado como fora de alcance.
 - Com só alguns tipos de conexão remota permitidos, Ajustes → **Dispositivos** mostra os tipos que sua organização permite e oferece adicionar só esses.
   O interruptor **Pode controlar seu imediato** ou **Pode aceitar trabalho** de um computador pareado aparece desativado quando o tipo dele fica de fora, com sua organização como motivo.
 - Com o Diagnóstico desativado, a linha dele em Ajustes → **Geral** mostra **Desativado**, com o lugar que o define, no lugar do interruptor.

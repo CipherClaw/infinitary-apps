@@ -23,7 +23,7 @@ source:
   "#files-and-downloads":
     "e5a532ba7dfc59d5"
   "#on-your-other-computers":
-    "74cb53fc5e7c75ef"
+    "3c5b77fe6edff70f"
 title: O navegador da tripulação
 description: Um tripulante pode abrir sites em um navegador próprio para a tarefa dele. Acompanhe o trabalho, assuma o controle quando uma página precisar de você e decida quais dos seus logins as próximas tarefas podem usar.
 ---
@@ -222,7 +222,7 @@ Um arquivo que ele não tem é você quem entrega: ele pergunta a você em um ca
 ## Nos seus outros computadores {#on-your-other-computers}
 
 Uma tarefa que roda em outro dos seus computadores tem o navegador dela lá.
-Você a acompanha e assume o controle de qualquer janela, como faria com um navegador neste computador.
+Você a acompanha e assume o controle de qualquer janela, como faria com um navegador no computador que você está usando.
 Aquele computador guarda os próprios sites com login feito, e a lista de [sites privados](#private-sites) também vale lá.
 Uma página de lá que pede um arquivo enquanto você tem o controle espera pelo tripulante, já que o seletor de arquivos do Infinitary não alcança aquele computador.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).

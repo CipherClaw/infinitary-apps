@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우�
 | 키 | `true`가 끄는 것 |
 | --- | --- |
 | `disableBrowser` | 선원들의 브라우저. 어떤 작업도 자체 브라우저로 웹 페이지를 열지 않고, 작업에 **브라우저** 탭이 없어요. 이미 열린 브라우저는 닫혀요. |
-| `disableRemoteAccess` | 다른 기기와 주고받는 모든 연결. 휴대폰, 태블릿, 다른 컴퓨터는 페어링하거나 연결할 수 없고, 내장 Tailscale, SSH 연결, 다른 컴퓨터에 둔 일등항해사의 사본, 휴대폰 알림이 멈춰요. 이 컴퓨터 자체의 창과 명령줄만 일등항해사에게 닿아요. |
-| `disableDiagnostics` | 진단. Infinitary는 이 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
+| `disableRemoteAccess` | 다른 기기와 주고받는 모든 연결. 휴대폰, 태블릿, 다른 컴퓨터는 페어링하거나 연결할 수 없고, 내장 Tailscale, SSH 연결, 다른 컴퓨터에 둔 일등항해사의 사본, 휴대폰 알림이 멈춰요. 관리되는 컴퓨터 자체의 창과 명령줄만 일등항해사에게 닿아요. |
+| `disableDiagnostics` | 진단. Infinitary는 관리되는 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
 | `disableUsageConnection` | 그 사람이 직접 설정하는 사용량 보고. 설정에서 보고 연결을 추가하거나 편집할 수 없고, 이미 저장된 연결은 아무것도 보내지 않지만, **제거**는 계속 제공돼요. Claude Code 관리형 설정에 있는 회사의 보고 설정은 이 연결이 아니며 계속 보고해요. |
 
 각 컴퓨터는 자기 정책을 읽어요.
@@ -104,9 +104,9 @@ description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우�
 | 종류 | 허용하는 것 |
 | --- | --- |
 | `phones` | 휴대폰과 태블릿: 페어링, 연결, 컴퓨터에서 떨어진 휴대폰을 위한 내장 Tailscale, 휴대폰 알림. |
-| `computer-windows` | 다른 컴퓨터의 창에서 이 일등항해사를 조작하는 것, 그리고 이 컴퓨터의 창에서 다른 컴퓨터의 일등항해사를 조작하는 것. |
+| `computer-windows` | 다른 컴퓨터의 창에서 관리되는 컴퓨터의 일등항해사를 조작하는 것, 그리고 관리되는 컴퓨터의 창에서 다른 컴퓨터의 일등항해사를 조작하는 것. |
 | `work-computers` | 작업을 실행하는 다른 컴퓨터: 링크, 명령 또는 주소로 페어링하기, 주변 컴퓨터 찾기, 내장 Tailscale, 거기에 둔 일등항해사의 사본, 일등항해사 이어받기와 옮기기. |
-| `this-computer-users` | 이 컴퓨터에서 작업을 실행하는 다른 계정. 컴퓨터 자체의 루프백으로 연결하므로, 이 종류만으로는 네트워크에 아무것도 열지 않아요. |
+| `this-computer-users` | 관리되는 컴퓨터에서 작업을 실행하는 다른 계정. 컴퓨터 자체의 루프백으로 연결하므로, 이 종류만으로는 네트워크에 아무것도 열지 않아요. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Drive 없이 로그인한 Google 계정은 Gmail과 Calendar에만 닿고, 목�
 
 ### 이 컴퓨터의 MCP 서버 {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp`를 `true`로 설정하면 이 컴퓨터의 MCP 서버는 `localhost`나 `127.0.0.1`과 1024부터 65535까지의 포트로 적은 주소(예: `http://localhost:3000/mcp`)로만 제한돼요.
-이 컴퓨터를 가리키는 다른 모든 주소 표기는 연결하기 전에 거부돼요. `[::1]`, 다른 `127.` 주소, `0.0.0.0`, 이 컴퓨터의 다른 이름, 포트가 없는 주소, 1024보다 낮은 포트가 그래요.
+`restrictLoopbackMcp`를 `true`로 설정하면 관리되는 컴퓨터의 MCP 서버는 `localhost`나 `127.0.0.1`과 1024부터 65535까지의 포트로 적은 주소(예: `http://localhost:3000/mcp`)로만 제한돼요.
+그 컴퓨터를 가리키는 다른 모든 주소 표기는 연결하기 전에 거부돼요. `[::1]`, 다른 `127.` 주소, `0.0.0.0`, 그 컴퓨터의 다른 이름, 포트가 없는 주소, 1024보다 낮은 포트가 그래요.
 그 사람이 서버를 제거하거나 키가 없어질 때까지, 이전에 그런 주소로 추가한 서버는 **제거**와 함께 목록에 남지만 시작되지 않고, 이미 실행 중인 서버는 멈춰요.
-서버가 지정한 이 컴퓨터의 로그인 페이지에도 같은 규칙이 적용돼요.
+서버가 지정한 그 컴퓨터의 로그인 페이지에도 같은 규칙이 적용돼요.
 Infinitary가 프로그램으로 시작하는 서버는 주소로 연결하지 않으므로 이 키와 상관없고, 그런 서버는 `allowedMcpServers`가 제한해요.
-로그인이 돌아오는 곳처럼 이 컴퓨터에서 Infinitary 자체가 연결을 받는 곳은 MCP 서버가 아니므로 그대로 유지돼요.
+로그인이 돌아오는 곳처럼 그 컴퓨터에서 Infinitary 자체가 연결을 받는 곳은 MCP 서버가 아니므로 그대로 유지돼요.
 
 ## 스킬과 그 사람의 리소스 끄기 {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Chrome용으로 관리하는 목록을 그대로 붙여 넣을 수 있도록, �
 목록은 Chrome의 목록처럼 브라우저가 여는 페이지와 프레임을 판단해요. 페이지가 차단된 주소에서 불러오는 이미지나 스크립트는 그대로 불러와져요.
 여러 위치에서 차단 목록을 설정하면, 어느 위치든 나열한 주소는 모두 차단돼요.
 여러 위치에서 허용 목록을 설정하면, 모든 위치가 나열한 주소만 계속 허용되므로 각 위치에 같은 항목을 적으세요.
-허용 목록은 개발 서버나 작업이 제공하는 미리 보기처럼 이 컴퓨터 자체의 페이지도 브라우저가 열지 못하게 해요. 그런 페이지를 열려면 `localhost`와 `127.0.0.1`을 나열하세요.
+허용 목록은 개발 서버나 작업이 제공하는 미리 보기처럼 관리되는 컴퓨터 자체의 페이지도 브라우저가 열지 못하게 해요. 그런 페이지를 열려면 `localhost`와 `127.0.0.1`을 나열하세요.
 Chrome은 흔히 `*`로 된 `URLBlocklist`와 `URLAllowlist` 예외로 설정해요. 여기서는 차단 목록이 나열한 주소는 계속 차단되므로, 그 예외는 `browserAllowedUrls`에만 적고 `browserBlockedUrls`에는 `*`를 넣지 마세요.
 읽을 수 없는 위치가 있으면 선원들의 브라우저가 꺼져요.
 
@@ -514,7 +514,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
   예전부터 보관된 웹사이트 로그인은 설정에 계속 표시되고, **제거**도 계속 제공돼요.
 - 원격 접근이 꺼져 있으면 설정 → **기기**에 조직이 이를 껐다고 표시되고, 페어링할 방법은 제공되지 않아요.
   페어링된 기기는 목록에 남고, 정책이 풀리면 다시 페어링하지 않고 다시 연결돼요.
-  그 사람의 iPhone이나 iPad에는 이 컴퓨터가 연락 닿지 않음으로 표시돼요.
+  그 사람의 iPhone이나 iPad에는 관리되는 컴퓨터가 연락 닿지 않음으로 표시돼요.
 - 일부 종류의 원격 연결만 허용되어 있으면 설정 → **기기**에 조직이 허용하는 종류가 표시되고, 그 종류만 추가할 수 있어요.
   페어링된 컴퓨터의 **일등항해사를 조작할 수 있음** 또는 **작업을 맡을 수 있음** 스위치는 그 종류가 빠져 있으면 꺼짐으로 표시되고, 이유로 조직이 표시돼요.
 - 진단이 꺼져 있으면 설정 → **일반**의 해당 줄에 스위치 대신 **꺼짐**과 그것을 설정한 위치가 표시돼요.

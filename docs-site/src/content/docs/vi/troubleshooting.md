@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ Màn hình cho biết “Ứng dụng đã dừng hai lần trước khi khởi 
 - **Thử lại** khởi chạy Infinitary thêm một lần.
 - **Đặt lại Infinitary** bắt đầu lại như vừa cài đặt.
   Ứng dụng hỏi trước, kèm **Giữ lại mọi thứ** để quay lại, rồi máy tính của bạn xác nhận đó là bạn.
-  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính này, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
+  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính bạn đang dùng, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 - **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Infinitary khởi chạy.
 
 Các màn hình Infinitary hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Infinitary**.
@@ -150,7 +150,7 @@ infinitary reset
 
 Trên Mac, hãy gõ `/Applications/Infinitary.app/Contents/MacOS/Infinitary` thay cho `infinitary`, và với AppImage, hãy gõ đường dẫn của tệp.
 Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
-Trong khi Infinitary đang mở trên máy tính này, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
+Trong khi Infinitary đang mở trên máy tính đó, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
 
 ## macOS hỏi về dữ liệu của ứng dụng khác {#macos-asks-about-other-apps-data}
 

@@ -5,11 +5,11 @@ source:
   "#the-computer-where-your-first-mate-lives":
     "4b2f3b5445024d6a"
   "#add-a-computer":
-    "4c6a82734bedff90"
+    "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "c2534d300cf2cdb3"
+    "a13a3db7be571d91"
   "#keep-several-first-mates":
-    "c68466f31df2f3f3"
+    "017bd29577dda77d"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#choose-what-a-computer-can-do":
@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "356750b387362295"
+    "2c794a85692c30a0"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -25,7 +25,7 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "9784686e5f63c0e8"
+    "b4262d55b97ef36c"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
@@ -33,11 +33,11 @@ source:
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
-    "cab0d4fde406a671"
+    "ad34814b06cb5570"
   "#reach-your-first-mate-at-another-address":
     "a353ca76b8c6dcc7"
   "#built-in-tailscale":
-    "63ac9f52dd4d636a"
+    "00ac164c668af6a7"
 title: Các máy tính khác của bạn
 description: Thêm các máy tính khác của bạn để điều khiển thuyền phó từ bất kỳ máy nào trong số đó, để chúng chạy công việc của các dự án, và giữ một bản sao có thể tiếp quản.
 ---
@@ -69,14 +69,14 @@ Khi máy đó ngủ hoặc ở ngoài tầm với:
 2. Nhấn **+ Một máy tính**.
 3. Gõ địa chỉ của máy tính kia và nhấn **Thêm máy này**.
 
-Thêm một máy tính bằng địa chỉ của nó là cách nên bắt đầu: khi đó máy tính này tự cập nhật cho máy kia và tự liên lạc với nó, không cần bạn đến máy đó sau khi thiết lập.
+Thêm một máy tính bằng địa chỉ của nó là cách nên bắt đầu: khi đó máy tính nơi thuyền phó của bạn sống tự cập nhật cho máy kia và tự liên lạc với nó, không cần bạn đến máy đó sau khi thiết lập.
 Hãy gõ địa chỉ bạn dùng với SSH cho máy tính kia, chẳng hạn `you@mini.local`.
 Đăng nhập từ xa phải được bật ở máy đó; trên Linux là máy chủ SSH của nó.
 Các máy tính trên cùng mạng được liệt kê dưới **Trên mạng này**, để bạn có thể chọn một máy.
 Bạn cũng có thể nhờ thuyền phó thêm một máy tính, và thuyền phó sẽ đề xuất địa chỉ.
 
 Trên một máy Mac hoặc máy tính Linux x64 hoặc ARM64 mới, lần mở Infinitary đầu tiên hiển thị địa chỉ cần gõ: hãy chọn **Thiết lập từ máy tính của thuyền phó**.
-Nó hiển thị trước tiên địa chỉ mạng riêng của máy tính này, chẳng hạn của Tailscale, rồi đến địa chỉ trên mạng cục bộ, mỗi địa chỉ kèm **Sao chép**.
+Nó hiển thị trước tiên địa chỉ mạng riêng của máy tính bạn đang dùng, chẳng hạn của Tailscale, rồi đến địa chỉ trên mạng cục bộ, mỗi địa chỉ kèm **Sao chép**.
 Khi máy tính nơi thuyền phó của bạn sống thêm máy này, cửa sổ đó tự mở thuyền phó của bạn, miễn là trong đó chưa có gì được thiết lập.
 Một cửa sổ mà bạn đã đăng nhập, đã thêm một dự án hoặc đã trò chuyện với thuyền phó của nó thì giữ thuyền phó riêng của nó, và một cửa sổ cạnh một Infinitary mà bạn tự khởi động từ Terminal cũng vậy.
 Nếu Infinitary đang đóng trên máy tính đó khi nó được thêm, Infinitary sẽ mở thuyền phó của bạn vào lần khởi động tiếp theo, bất kể trong đó đã thiết lập gì.
@@ -92,7 +92,7 @@ Infinitary hỏi một lần có điều khiển thuyền phó của bạn từ 
 
 **Chạy một lệnh ở máy đó**, khi bạn có thể gõ trong Terminal ở máy đó nhưng Đăng nhập từ xa đang tắt.
 Sao chép lệnh và chạy nó một lần trong Terminal trên máy tính kia, dưới tên người dùng sẽ chạy công việc của máy đó.
-Lệnh này lấy Infinitary từ máy tính này, nên cả hai cần cùng một mạng.
+Lệnh này lấy Infinitary từ máy tính nơi thuyền phó của bạn sống, nên cả hai cần cùng một mạng.
 
 Khi thuyền phó của bạn sống trên một PC Windows, **+ Một máy tính** chỉ đưa ra liên kết và lệnh.
 
@@ -109,7 +109,7 @@ Mỗi máy tính giữ Giao diện, Bàn phím và Bảng riêng của mình.
 Các chủ đề và phong cách nhạc riêng của bạn là ngoại lệ: mọi máy tính đều hiển thị cùng những chủ đề và phong cách đó, được giữ trên máy tính nơi thuyền phó của bạn sống, và mỗi máy tính vẫn tự chọn cái nó dùng và phát.
 Khi bạn nhờ thuyền phó đổi một trong các cài đặt đó từ một máy tính, thuyền phó đọc và đổi cài đặt trên chính máy tính đó, trừ khi bạn nêu tên máy khác.
 Các mục Cài đặt khác được đọc và thay đổi trên máy tính nơi thuyền phó của bạn sống.
-Một bảng thay đổi cài đặt, như **Lô**, cũng hoạt động ở đó: cài đặt của thuyền phó thay đổi trên máy tính nơi thuyền phó sống, còn giao diện riêng của máy tính này thay đổi trên chính máy tính này.
+Một bảng thay đổi cài đặt, như **Lô**, cũng hoạt động ở đó: cài đặt của thuyền phó thay đổi trên máy tính nơi thuyền phó sống, còn giao diện của máy tính bạn đang dùng thay đổi trên chính máy đó.
 Những cài đặt chỉ máy tính nơi thuyền phó sống mới có, như mở khi đăng nhập, không có ở đó.
 
 Để dừng, mở Cài đặt → **Thiết bị** trên máy tính đó và nhấn **Rời khỏi**.
@@ -120,8 +120,8 @@ Một máy tính chỉ dùng để điều khiển thuyền phó cần một li�
 
 Một máy tính có thể giữ nhiều thuyền phó, chẳng hạn thuyền phó của chính nó và một thuyền phó trên máy tính khác, và cửa sổ của nó hiển thị từng thuyền phó một.
 Để thêm một thuyền phó, mở Cài đặt → **Thiết bị** và, dưới **Thêm một thuyền phó khác**, chọn **Dán liên kết** hoặc **Tham gia bằng địa chỉ**.
-Các thuyền phó khác của bạn vẫn ở lại, và thuyền phó trên máy tính này vẫn tiếp tục chạy.
-Ở lần mở đầu tiên khi chưa có gì được thiết lập, việc tham gia sẽ thay thế thuyền phó riêng của máy tính này, và câu hỏi trước khi tham gia cho biết điều nào sẽ xảy ra.
+Các thuyền phó khác của bạn vẫn ở lại, và thuyền phó được giữ trên máy tính bạn đang dùng vẫn tiếp tục chạy.
+Ở lần mở đầu tiên khi chưa có gì được thiết lập, việc tham gia sẽ thay thế thuyền phó riêng của máy tính bạn đang dùng, và câu hỏi trước khi tham gia cho biết điều nào sẽ xảy ra.
 Một máy tính có thuyền phó riêng, hoặc chạy công việc cho một thuyền phó, chỉ điều khiển các thuyền phó mà nó thêm, và công việc của các thuyền phó đó không chạy ở đó.
 
 Khi có nhiều hơn một thuyền phó, góc trên bên trái của cửa sổ ghi tên thuyền phó đang hiển thị.
@@ -179,8 +179,8 @@ Máy đó đăng nhập vào các gói đăng ký riêng của nó, và một t�
 Hãy đăng nhập cho máy đó vào một gói đăng ký trong Cài đặt → **Trí tuệ**, nơi các đăng nhập của mỗi máy tính được liệt kê dưới tên của máy.
 Sau đó giao cho nó một dự án.
 
-Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, hoặc một trong **Máy tính của bạn**.
-Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính này thay thế.
+Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, tức là máy tính nơi thuyền phó của bạn sống, hoặc một trong **Máy tính của bạn**.
+Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính nơi thuyền phó của bạn sống thay thế.
 
 Một máy tính cũng có thể chạy công việc dưới tên một người dùng khác trên máy tính nơi thuyền phó của bạn sống.
 Nhấn **+ Chạy dưới tên người dùng khác** để tạo lệnh của nó.
@@ -228,8 +228,8 @@ Mỗi bản sao thêm một dòng vào Hoạt động của tác vụ, nêu tên
 
 Bật **Chạy thuyền phó của bạn** trên hàng của một máy tính chạy công việc để chuyển thuyền phó của bạn sang đó.
 Trước tiên, một danh sách hiển thị bất cứ điều gì cản trở, và chỉ **Chuyển ngay** mới bắt đầu việc chuyển.
-Danh sách cũng kiểm tra rằng các thiết bị khác của bạn có thể kết nối tới thuyền phó ở đó: máy tính đó lắng nghe một lát ở từng địa chỉ nó sẽ đưa cho chúng, và máy tính này gọi tới đó.
-Khi Tailscale tích hợp đang bật ở đó, máy đó cũng lắng nghe trên Tailscale, và máy tính này thử địa chỉ đó qua Tailscale tích hợp của chính nó; khi một địa chỉ phản hồi, danh sách nêu địa chỉ đó và cho biết nếu nó phản hồi qua Tailscale.
+Danh sách cũng kiểm tra rằng các thiết bị khác của bạn có thể kết nối tới thuyền phó ở đó: máy tính đó lắng nghe một lát ở từng địa chỉ nó sẽ đưa cho chúng, và máy tính nơi thuyền phó của bạn sống gọi tới đó.
+Khi Tailscale tích hợp đang bật ở đó, máy đó cũng lắng nghe trên Tailscale, và máy tính nơi thuyền phó của bạn sống thử địa chỉ đó qua Tailscale tích hợp của chính nó; khi một địa chỉ phản hồi, danh sách nêu địa chỉ đó và cho biết nếu nó phản hồi qua Tailscale.
 Khi không địa chỉ nào phản hồi, danh sách nêu từng địa chỉ và lý do, và **Chuyển ngay** vẫn tắt; nếu tường lửa của máy tính đó có thể chặn thiết bị của bạn, danh sách hiển thị lệnh cho phép chúng vào.
 Nếu bạn biết một địa chỉ khác của máy tính đó, chẳng hạn như một cổng được chuyển tiếp, hãy chọn **Nhập địa chỉ khác**, nhập địa chỉ rồi chọn **Kiểm tra**.
 Nếu máy tính mới phản hồi tại địa chỉ đó, các thiết bị của bạn sẽ thử địa chỉ này trước sau khi chuyển.
@@ -283,13 +283,13 @@ Nếu máy tính đó không thể điều khiển thuyền phó của bạn, **
 Nếu cửa sổ của nó đang hiện một thuyền phó khác, **Tiếp quản** sẽ hiện trên dòng của thuyền phó mà nó không thể điều khiển, trong menu ở đầu cửa sổ và trong Cài đặt → **Thiết bị**.
 Dưới **Đang điều khiển**, **Tiếp quản** cho biết bản sao này từ lúc nào, và liệu máy tính của thuyền phó có báo rằng nó sắp ngủ hoặc rằng Infinitary đã thoát ở đó hay không.
 Nó cũng liệt kê từng bản sao khác, đánh dấu **có thể mới hơn** khi bản sao đó có thể chứa nhiều thay đổi hơn.
-Nếu có một bản sao mới hơn trong tầm với, máy tính này lấy bản sao đó về trước.
+Nếu có một bản sao mới hơn trong tầm với, máy tính bạn đang dùng lấy bản sao đó về trước.
 
 1. Nhấn **Tiếp quản**.
 2. Nhấn **Tiếp quản** lần nữa để xác nhận, hoặc **Ở lại** để giữ mọi thứ như cũ.
 3. Trên máy Mac, xác nhận bằng Touch ID hoặc mật khẩu của bạn; trên PC Windows, bằng Windows Hello hoặc mật khẩu Windows của bạn.
 
-Thuyền phó của bạn sau đó khởi động trên máy tính này, và giờ máy này chạy thuyền phó của bạn.
+Thuyền phó của bạn sau đó khởi động trên máy tính bạn đang dùng, và giờ máy này chạy thuyền phó của bạn.
 Các máy tính khác và điện thoại của bạn tự tìm thấy thuyền phó ở đó, không cần liên kết mới.
 Một thẻ ở đó hỏi từng đăng nhập mà máy còn thiếu, và bạn thêm lại Bí mật của mình trừ khi máy đã giữ chúng.
 
@@ -308,7 +308,7 @@ Các lần gộp, lần đẩy lên và lần dùng bí mật sẽ chờ cho đ�
 
 ## Cách các máy tính tìm thấy nhau {#how-computers-find-each-other}
 
-Cài đặt → **Thiết bị** hiển thị **Cách các thiết bị khác tìm thấy máy tính này**: **Trên mạng này** và **Trên mạng riêng của bạn**.
+Trên máy tính nơi thuyền phó của bạn sống, Cài đặt → **Thiết bị** hiển thị **Cách các thiết bị khác tìm thấy máy tính này**: **Trên mạng này** và **Trên mạng riêng của bạn**.
 **Qua internet** ghi “Không bao giờ. Infinitary không mở máy tính này ra internet.”
 Để điều khiển thuyền phó từ nơi khác, hãy đặt cả hai máy tính trên cùng một mạng riêng.
 
@@ -324,12 +324,12 @@ Sau đó thuyền phó đưa địa chỉ này cho các thiết bị khác của
 ## Tailscale tích hợp {#built-in-tailscale}
 
 Bạn cũng có thể đưa một máy tính chạy Infinitary tham gia trực tiếp vào mạng Tailscale của mình mà không cần cài ứng dụng Tailscale riêng trên máy đó. Mở **Cài đặt → Thiết bị** và bật **Tailscale**, rồi đăng nhập trên trang của Tailscale. Từ máy tính nơi thuyền phó của bạn sống hoặc bất kỳ máy tính điều khiển nào, bạn cũng có thể bật, đăng nhập và đăng xuất Tailscale tích hợp ngay trên hàng riêng của từng máy tính đã kết nối trong **Cài đặt → Thiết bị**.
-Trên máy tính điều khiển thuyền phó của bạn, công tắc của chính máy tính này nằm trên hàng riêng của nó trong **Thiết bị của bạn**, với tiêu đề **Tailscale trên máy tính này**. Nó vẫn ở đó khi máy tính của thuyền phó ngoài tầm với, trên riêng hàng của máy tính này.
+Trên máy tính điều khiển thuyền phó của bạn, công tắc của máy tính bạn đang dùng nằm trên hàng riêng của nó trong **Thiết bị của bạn**, với tiêu đề **Tailscale trên máy tính này**. Nó vẫn ở đó khi máy tính nơi thuyền phó của bạn sống ngoài tầm với, trên riêng hàng đó.
 
 **Thiết bị của bạn** cho biết thiết bị nào của bạn đang dùng Tailscale. Mỗi đường nối giữa hai thiết bị hiện **Không có Tailscale** màu cam khi một trong hai đầu không dùng Tailscale, và thanh trên cùng đếm số thiết bị đang dùng. Một máy tính không dùng Tailscale cho biết trên hàng của nó rằng, ở mạng khác, nó không thể kết nối tới máy tính nơi thuyền phó của bạn ở. Một máy tính dùng ứng dụng Tailscale riêng được tính là đang dùng. iPhone hoặc iPad cho biết nó có đang dùng Tailscale không, trong Infinitary hay qua ứng dụng Tailscale, và thiết bị chưa dùng sẽ ghi trên hàng của nó là hãy bật trong Infinitary ở đó, tại **Cài đặt → Thiết bị**. Điện thoại dùng Infinitary cũ hơn không bao giờ tự cảnh báo.
 
-Khi Tailscale tích hợp đang bật, máy tính này xuất hiện trong tailnet của bạn với tên `infinitary-<computer>`, các liên kết ghép nối mới kèm theo địa chỉ Tailscale của máy, và máy tính điều khiển hoặc máy chạy công việc có bật Tailscale tích hợp sẽ gọi trực tiếp qua thiết bị riêng của nó khi các địa chỉ cục bộ không phản hồi. Quyền truy cập vẫn yêu cầu ghép nối riêng của Infinitary và khóa thiết bị đã ghim; tên người gọi Tailscale chỉ hiển thị để làm ngữ cảnh.
+Khi Tailscale tích hợp đang bật, máy tính xuất hiện trong tailnet của bạn với tên `infinitary-<computer>`, các liên kết ghép nối mới kèm theo địa chỉ Tailscale của máy, và máy tính điều khiển hoặc máy chạy công việc có bật Tailscale tích hợp sẽ gọi trực tiếp qua thiết bị riêng của nó khi các địa chỉ cục bộ không phản hồi. Quyền truy cập vẫn yêu cầu ghép nối riêng của Infinitary và khóa thiết bị đã ghim; tên người gọi Tailscale chỉ hiển thị để làm ngữ cảnh.
 
-Tailscale chỉ thấy máy tính này đang trực tuyến trên tailnet của bạn và chuyển tiếp các gói WireGuard đã mã hóa khi kết nối ngang hàng trực tiếp không thực hiện được; Tailscale không bao giờ thấy tác vụ, tin nhắn, tệp hay khóa của bạn, và tính năng tải nhật ký của Tailscale đã được biên dịch bỏ.
+Tailscale chỉ thấy máy tính đang trực tuyến trên tailnet của bạn và chuyển tiếp các gói WireGuard đã mã hóa khi kết nối ngang hàng trực tiếp không thực hiện được; Tailscale không bao giờ thấy tác vụ, tin nhắn, tệp hay khóa của bạn, và tính năng tải nhật ký của Tailscale đã được biên dịch bỏ.
 
 Xem thêm [iPhone và iPad](/vi/iphone-and-ipad/) và [Khắc phục sự cố](/vi/troubleshooting/).

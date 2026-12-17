@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
     "46958703c01b58fd"
   "#appearance":
@@ -53,7 +53,7 @@ Các từ như hộp thư, chế độ tối hay chi tiêu tìm được cài đ
 | **Tự động hóa** | Các yêu cầu chạy theo lịch hoặc khi có sự kiện xảy ra, và các công việc được giữ chạy | [Tự động hóa](/vi/automation/) |
 | **Tích hợp** | Đăng nhập GitHub, GitLab và Bitbucket của bạn, các dịch vụ bạn kết nối như Google, và những gì mỗi thứ được làm mà không cần hỏi bạn | [Tích hợp](/vi/integrations/) |
 | **Bí mật** | Các giá trị thủy thủ đoàn dùng nhưng không bao giờ nhìn thấy, và các trang bạn đã đăng nhập trong trình duyệt của một tác vụ | [Bí mật](/vi/secrets/) |
-| **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính này | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
+| **Thiết bị** | Các máy tính và điện thoại khác của bạn, và cách chúng tìm thấy máy tính nơi thuyền phó của bạn sống | [Các máy tính khác của bạn](/vi/your-other-computers/), [iPhone và iPad](/vi/iphone-and-ipad/) |
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, Giao diện, Bàn phím và Bảng thuộc về máy tính đó, còn các mục khác thuộc về máy tính nơi thuyền phó của bạn sống.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
@@ -87,8 +87,8 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Xóa sạch dữ liệu tác vụ** xóa mọi tác vụ, cùng bản sao làm việc, ghi chú, thẻ và tệp làm việc đã giữ của nó, và kiến thức thủy thủ đoàn đã ghi nhận.
   Các dự án, thông tin đăng nhập và cài đặt của bạn vẫn được giữ nguyên.
   Nhấn **Xóa sạch**, rồi **Xác nhận xóa sạch**.
-- **Đặt lại Infinitary** đưa Infinitary trên máy tính này về trạng thái như vừa cài đặt.
-  Nó xóa mọi thứ Infinitary giữ ở đây, bao gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và thiết bị đã ghép nối, còn các dự án trong thư mục của riêng bạn vẫn giữ mọi tệp và commit.
+- **Đặt lại Infinitary** đưa Infinitary trên máy tính bạn đang dùng về trạng thái như vừa cài đặt, và trên máy tính điều khiển thuyền phó của bạn, cả máy tính nơi thuyền phó của bạn sống.
+  Nó xóa mọi thứ Infinitary giữ ở đó, bao gồm tác vụ, thông tin đăng nhập, Bí mật, cài đặt và thiết bị đã ghép nối, còn các dự án trong thư mục của riêng bạn vẫn giữ mọi tệp và commit.
   Nhấn **Đặt lại**, rồi **Đặt lại Infinitary**, và xác nhận đó là bạn theo cách máy tính của bạn yêu cầu.
   Xem [Đặt lại Infinitary](/vi/update-and-remove/#reset-infinitary).
 - **Chia sẻ** chứa công tắc **Chẩn đoán**, một dòng về những gì lần kiểm tra cập nhật cho chúng tôi biết bất kể công tắc đó ở trạng thái nào, và **Những gì sẽ rời khỏi máy tính này**.

@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ A tela diz “Ele parou duas vezes antes de terminar de iniciar. Seu trabalho sa
 - **Tentar de novo** inicia o Infinitary mais uma vez.
 - **Redefinir o Infinitary** recomeça como se ele tivesse acabado de ser instalado.
   Ele pergunta primeiro, com **Manter tudo** para voltar, e depois seu computador confirma que é você.
-  Ele apaga tudo o que o Infinitary guarda neste computador, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+  Ele apaga tudo o que o Infinitary guarda no computador que você está usando, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
 - **Sair** fecha a tela, que aparece de novo na próxima vez que o Infinitary iniciar.
 
 As telas que o Infinitary mostra quando não consegue abrir seu trabalho salvo também oferecem **Redefinir o Infinitary**.
@@ -150,7 +150,7 @@ infinitary reset
 
 Em um Mac, digite `/Applications/Infinitary.app/Contents/MacOS/Infinitary` no lugar de `infinitary`, e para um AppImage, digite o caminho do arquivo.
 Seu computador confirma que é você, e o comando responde “O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.”
-Enquanto o Infinitary está aberto neste computador, ou quando você não confirma, o comando diz que nada foi redefinido.
+Enquanto o Infinitary está aberto nesse computador, ou quando você não confirma, o comando diz que nada foi redefinido.
 
 ## O macOS pergunta sobre dados de outros apps {#macos-asks-about-other-apps-data}
 

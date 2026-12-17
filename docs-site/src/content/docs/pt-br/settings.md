@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
     "46958703c01b58fd"
   "#appearance":
@@ -53,7 +53,7 @@ Palavras como caixa de entrada, tema ou gastos encontram o ajuste mesmo quando o
 | **Automação** | Pedidos que rodam em um horário marcado ou quando algo acontece, e serviços mantidos em execução | [Automação](/pt-br/automation/) |
 | **Integrações** | Seus logins do GitHub, do GitLab e do Bitbucket, serviços que você conecta, como o Google, e o que cada um pode fazer sem perguntar a você | [Integrações](/pt-br/integrations/) |
 | **Segredos** | Valores que sua tripulação usa mas nunca vê, e os sites em que você fez login no navegador de uma tarefa | [Segredos](/pt-br/secrets/) |
-| **Dispositivos** | Seus outros computadores e celulares, e como eles encontram este computador | [Seus outros computadores](/pt-br/your-other-computers/), [iPhone e iPad](/pt-br/iphone-and-ipad/) |
+| **Dispositivos** | Seus outros computadores e celulares, e como eles encontram o computador onde seu imediato mora | [Seus outros computadores](/pt-br/your-other-computers/), [iPhone e iPad](/pt-br/iphone-and-ipad/) |
 
 Em um computador que controla seu imediato de outro lugar, Aparência, Teclado e Painéis pertencem a esse computador, e as outras seções ao computador em que seu imediato vive.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
@@ -86,8 +86,8 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
 - **Excluir dados das tarefas** remove todas as tarefas, com a cópia de trabalho, as notas, os cartões e os arquivos de trabalho mantidos de cada uma, e o conhecimento que sua tripulação registrou.
   Seus projetos, logins e ajustes ficam.
   Pressione **Excluir** e depois **Confirmar exclusão**.
-- **Redefinir o Infinitary** deixa o Infinitary neste computador como estava logo depois de instalado.
-  Ele apaga tudo o que o Infinitary guarda aqui, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
+- **Redefinir o Infinitary** deixa o Infinitary no computador que você está usando como estava logo depois de instalado, e, em um computador que controla seu imediato, também no computador onde seu imediato mora.
+  Ele apaga tudo o que o Infinitary guarda lá, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados, enquanto os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
   Pressione **Redefinir**, depois **Redefinir o Infinitary**, e confirme que é você do jeito que seu computador pedir.
   Veja [Redefinir o Infinitary](/pt-br/update-and-remove/#reset-infinitary).
 - **Compartilhamento** contém o interruptor **Diagnóstico**, uma linha sobre o que a verificação de atualizações nos informa seja qual for a posição desse interruptor, e **O que sairia deste computador**.

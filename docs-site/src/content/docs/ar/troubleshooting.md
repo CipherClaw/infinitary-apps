@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ description: مشكلات شائعة في Infinitary، والكلمات التي
 - **إعادة المحاولة** يشغّل Infinitary مرة أخرى.
 - **إعادة تعيين Infinitary** يبدأ من جديد كأن Infinitary ثُبّت للتو.
   يسألك أولًا، مع **الاحتفاظ بكل شيء** للرجوع، ثم يتأكد حاسوبك أنك أنت.
-  يحذف كل ما يحتفظ به Infinitary على هذا الحاسوب، بينما تحتفظ المشاريع الموجودة في مجلداتك بكل ملفاتها وإيداعاتها.
+  يحذف كل ما يحتفظ به Infinitary على الحاسوب الذي تستخدمه، بينما تحتفظ المشاريع الموجودة في مجلداتك بكل ملفاتها وإيداعاتها.
 - **إنهاء** يغلق الشاشة، وتظهر مجددًا عند تشغيل Infinitary في المرة القادمة.
 
 الشاشات التي يعرضها Infinitary حين يتعذّر عليه فتح عملك المحفوظ تعرض **إعادة تعيين Infinitary** أيضًا.
@@ -150,7 +150,7 @@ infinitary reset
 
 على Mac، اكتب `/Applications/Infinitary.app/Contents/MacOS/Infinitary` بدل `infinitary`، ومع ملف AppImage اكتب مسار الملف.
 يتأكد حاسوبك أنك أنت، ويجيب الأمر: «أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.»
-ما دام Infinitary مفتوحًا على هذا الحاسوب، أو حين لا تؤكد أنك أنت، يقول الأمر إنه لم يُعَد تعيين أي شيء.
+ما دام Infinitary مفتوحًا على ذلك الحاسوب، أو حين لا تؤكد أنك أنت، يقول الأمر إنه لم يُعَد تعيين أي شيء.
 
 ## macOS يسأل عن بيانات تطبيقات أخرى {#macos-asks-about-other-apps-data}
 

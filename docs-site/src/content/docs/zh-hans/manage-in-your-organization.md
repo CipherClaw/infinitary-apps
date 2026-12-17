@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 | 键 | `true` 关闭的内容 |
 | --- | --- |
 | `disableBrowser` | 船员的浏览器。任何任务都不会在自己的浏览器中打开网页，任务也没有“**浏览器**”标签页。已经打开的浏览器会关闭。 |
-| `disableRemoteAccess` | 与其他设备之间的所有连接。手机、平板电脑和其他电脑都无法配对或连接，内置的 Tailscale、通过 SSH 的连接、保存在另一台电脑上的大副副本和手机通知都会停止。只有这台电脑自己的窗口和命令行能连到它的大副。 |
-| `disableDiagnostics` | 诊断。Infinitary 不会保留或发送来自这台电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
+| `disableRemoteAccess` | 与其他设备之间的所有连接。手机、平板电脑和其他电脑都无法配对或连接，内置的 Tailscale、通过 SSH 的连接、保存在另一台电脑上的大副副本和手机通知都会停止。只有被管理的电脑自己的窗口和命令行能连到它的大副。 |
+| `disableDiagnostics` | 诊断。Infinitary 不会保留或发送来自被管理的电脑或与它配对的手机的诊断，并会忘记它的安装 ID 和等待发送的事件。 |
 | `disableUsageConnection` | 个人自己的用量报告。无法在设置中添加或编辑报告连接，已保存的连接不再发送任何内容，但仍提供“**移除**”。Claude Code 托管设置中的公司报告设置不属于这种连接，会继续报告。 |
 
 每台电脑读取自己的策略。
@@ -104,9 +104,9 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 | 类型 | 允许的内容 |
 | --- | --- |
 | `phones` | 手机和平板电脑：配对它们、它们的连接、供不在电脑旁的手机使用的内置 Tailscale，以及手机通知。 |
-| `computer-windows` | 另一台电脑的窗口控制这里的大副，以及这台电脑的窗口控制另一台电脑的大副。 |
+| `computer-windows` | 另一台电脑的窗口控制被管理的电脑的大副，以及被管理的电脑的窗口控制另一台电脑的大副。 |
 | `work-computers` | 运行工作的其他电脑：通过链接、命令或地址配对它们、查找附近的电脑、内置的 Tailscale、保存在那里的大副副本，以及接手和移动大副。 |
-| `this-computer-users` | 这台电脑上运行工作的另一个账户。它通过电脑自己的环回接口连接，所以仅凭这种类型不会向网络开放任何内容。 |
+| `this-computer-users` | 被管理的电脑上运行工作的另一个账户。它通过电脑自己的环回接口连接，所以仅凭这种类型不会向网络开放任何内容。 |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Slack、Google 的服务，以及设置中可选的 Notion、Linear 和 Atlassia
 
 ### 这台电脑上的 MCP 服务器 {#mcp-servers-on-this-computer}
 
-把 `restrictLoopbackMcp` 设为 `true`，会把这台电脑上的 MCP 服务器限制为用 `localhost` 或 `127.0.0.1` 加上 1024 到 65535 之间的端口写成的地址，例如 `http://localhost:3000/mcp`。
-这台电脑上地址的其他任何写法都会在连接之前被拒绝：`[::1]`、其他 `127.` 地址、`0.0.0.0`、这台电脑的其他名称、没有端口的地址，以及低于 1024 的端口。
+把 `restrictLoopbackMcp` 设为 `true`，会把被管理的电脑上的 MCP 服务器限制为用 `localhost` 或 `127.0.0.1` 加上 1024 到 65535 之间的端口写成的地址，例如 `http://localhost:3000/mcp`。
+那台电脑上地址的其他任何写法都会在连接之前被拒绝：`[::1]`、其他 `127.` 地址、`0.0.0.0`、那台电脑的其他名称、没有端口的地址，以及低于 1024 的端口。
 之前在这类地址上添加的服务器仍会带着“**移除**”留在列表中，但不会启动，已经在运行的会停止，直到这个人移除它或这个键被删除。
-服务器指定的这台电脑上的登录页面也遵守同样的规则。
+服务器指定的那台电脑上的登录页面也遵守同样的规则。
 Infinitary 以程序方式启动的服务器不通过地址连接，所以这个键不影响它；限制它的是 `allowedMcpServers`。
-Infinitary 自己在这台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
+Infinitary 自己在那台电脑上的监听端，例如登录完成后返回的那个，不是 MCP 服务器，保持不变。
 
 ## 关闭技能和这个人自己的资源 {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Antigravity 会自行加载项目自己的技能，所以在 `disableRepositoryS
 与 Chrome 的列表一样，列表判断的是浏览器打开的页面和框架：页面从被阻止的地址加载的图片或脚本仍会加载。
 多个位置都设置了阻止列表时，其中任何一个列出的每个地址都会被阻止。
 多个位置都设置了允许列表时，只有每个位置都列出的地址仍然允许，所以请在每个位置写相同的条目。
-允许列表也会让浏览器打不开这台电脑自己的页面，例如开发服务器或任务提供的预览；列出 `localhost` 和 `127.0.0.1` 即可保留它们。
+允许列表也会让浏览器打不开被管理的电脑自己的页面，例如开发服务器或任务提供的预览；列出 `localhost` 和 `127.0.0.1` 即可保留它们。
 Chrome 常被设置为 `URLBlocklist` 为 `*`、例外写在 `URLAllowlist` 中；而这里阻止列表列出的地址始终被阻止，所以请只把这些例外写在 `browserAllowedUrls` 中，不要把 `*` 写进 `browserBlockedUrls`。
 无法读取的位置会关闭船员的浏览器。
 
@@ -514,7 +514,7 @@ printf '{"policy":"%s","signature":"%s"}' "$(base64 < policy.json | tr -d '\n')"
   之前保留的网站登录仍会列在设置中，并且仍提供“**移除**”。
 - 远程访问关闭后，设置 → “**设备**”会说明你的组织已关闭它，并且不提供任何配对方式。
   已配对的设备仍会列出，策略解除后会重新连接，无需再次配对。
-  这个人的 iPhone 或 iPad 会把这台电脑显示为无法联系。
+  这个人的 iPhone 或 iPad 会把被管理的电脑显示为无法联系。
 - 只允许部分类型的远程连接时，设置 → “**设备**”会列出你的组织允许的类型，并且只提供添加这些类型。
   已配对电脑的类型被排除在外时，它的“**可以控制你的大副**”或“**可以接工作**”开关显示为关闭，并注明原因是你的组织。
 - 诊断关闭后，它在设置 → “**通用**”中的那一行会显示“**关闭**”以及设置它的位置，取代开关。

@@ -3,9 +3,9 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "8b807317fe0ac828"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -17,11 +17,11 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "0c6be2c8b5eaf323"
+    "6d56aec8addb1f46"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
-    "a5e960276b4c3c6e"
+    "6b0171e915a198d4"
   "#remove-a-project":
     "075fb61057ceb150"
   "#next":
@@ -48,7 +48,8 @@ description: 如何把專案加入 Infinitary、在一個專案裡放進多個�
 
 **加入專案** 這一列有四個按鈕：
 
-1. **這台電腦上的資料夾** 會加入你已經有的資料夾。
+1. **這台電腦上的資料夾** 會加入你在大副所在的電腦上已經有的資料夾。
+   在控制大副的電腦上，它會寫出那台電腦的名稱，例如 **Mac mini 上的資料夾**，並取用資料夾在那台電腦上的路徑。
    如果這個資料夾還沒有使用 git，Infinitary 會在裡面啟用 git，並建立一個空白的第一次提交。
 2. **GitHub 存放庫**、**GitLab 存放庫** 或 **Bitbucket 存放庫** 會從專案所在處複製專案。
    從 **你的 GitHub 存放庫** 裡挑選、用 **尋找存放庫** 搜尋，或貼上它的連結。
@@ -87,7 +88,7 @@ Bitbucket 專案的變更會以 pull request 提出，和 GitHub、GitLab 一樣
 Bitbucket pull request 的說明會以文字承載變更故事，圖片則留在卡片上。
 Bitbucket 專案也可以選擇批次 pull request，它的合併會遵循它在 bitbucket.org 上主要分支的合併策略和合併佇列。
 在 Bitbucket 專案上，船員也能讀取專案的 pipeline 和某個步驟的記錄、把發布檔案放進它的 Downloads，並在它的 pull request 有新留言時醒來，和 GitHub、GitLab 一樣；Bitbucket 不提供下載 pipeline 的成品。
-你的登入只留在這台電腦上。
+你的登入只留在大副所在的電腦上。
 
 如果某個登入失效了，會有一張卡片請你重新登入。
 需要這個登入的工作會等到你登入為止。
@@ -202,9 +203,9 @@ Infinitary 重新啟動後會記得你的聚焦設定。
 
 - **pull request**：每個變更都會在 GitHub、GitLab 或 Bitbucket 上以 pull request 提出。
 - **批次 pull request**：你核准的變更會合成一個批次 pull request，每個變更各一個提交，並在檢查通過後合併。
-- **本機合併**：變更會直接合併到這台電腦上的專案，不經過 pull request。
+- **本機合併**：變更會直接合併到大副所在的電腦上的專案，不經過 pull request。
 
-只存在這台電腦上的專案只提供 **本機合併**。
+只存在大副所在的電腦上的專案只提供 **本機合併**。
 
 變更準備好時，負責的船員會帶來一張合併卡片。
 卡片上的按鈕會說明它做什麼，例如 **合併 pull request**、**合併分支** 或 **隨下一個批次合併**。
@@ -266,7 +267,7 @@ pull request 的描述包含變更說明，沒有隱藏的行。
 
 ## 專案使用的帳號 {#the-accounts-a-project-uses}
 
-一旦有帳號用 **用於** 設了限制，**設定 → 專案** 中的專案頁面會顯示一行 **帳號**：列出它的工作可以執行的帳號，包括這台電腦和你的其他電腦上的。
+一旦有帳號用 **用於** 設了限制，**設定 → 專案** 中的專案頁面會顯示一行 **帳號**：列出它的工作可以執行的帳號，包括大副所在的電腦和你的其他電腦上的。
 要變更，請在 **設定 → 智慧等級** 中開啟該帳號的選單並選擇 **用於**；參見[選擇每個帳號做什麼](/zh-hant/subscriptions-and-quota/#choose-which-account-does-what)。
 如果沒有帳號可以執行該專案，它的工作會等到有帳號可以為止。
 

@@ -15,13 +15,13 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "47feb8e1e1005954"
+    "25f753e1ca7bb333"
   "#remove-infinitary":
-    "6e29f8f528dc984c"
+    "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
     "349e8a9a01aed78c"
   "#reset-infinitary":
-    "a7ac295a17a2ec48"
+    "bf371e77913486ab"
 title: Atualizar e remover o Infinitary
 description: Como cada tipo de instalação recebe uma nova versão estável e como remover o Infinitary mantendo seu trabalho salvo.
 ---
@@ -117,7 +117,7 @@ Quando ele não consegue se atualizar sozinho, por exemplo porque a atualizaçã
 Um computador Ubuntu ou Fedora cujas atualizações são instaladas sem senha, como em Linux acima, se atualiza sozinho.
 Até ele ser atualizado, uma tarefa que precisa da versão mais nova lá espera: ela continua aberta, a Atividade diz uma vez que ela espera a atualização desse computador, e ela continua sozinha assim que ele for atualizado.
 Em Ajustes → **Dispositivos**, um computador em outra versão mostra **Igualar** na linha dele.
-Aperte para levar esse computador à versão deste computador, seja ela mais nova ou mais antiga.
+Aperte para levar esse computador à versão do computador onde seu imediato mora, seja ela mais nova ou mais antiga.
 
 O app aberto em um computador que controla o seu imediato segue a mesma versão.
 Quando ele é mais antigo, obtém essa versão sozinho e reinicia nela quando ninguém o estiver usando lá.
@@ -138,7 +138,7 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](
 ## Remover o Infinitary {#remove-infinitary}
 
 Remover o app deixa seu trabalho salvo no lugar, então instalar o Infinitary de novo retoma de onde você parou.
-Se este computador roda trabalho para outro, aperte **Sair** em Ajustes → **Dispositivos** primeiro.
+Se o computador de onde você o remove roda trabalho para outro, aperte **Sair** em Ajustes → **Dispositivos** primeiro.
 
 - **Uma cópia para Mac da página de downloads**: feche o Infinitary e mova-o de Aplicativos para o Lixo.
 - **Uma cópia para Mac do Homebrew**: execute `brew uninstall --cask infinitary` no Terminal.
@@ -164,8 +164,8 @@ Veja [Um computador aparece duas vezes](/pt-br/troubleshooting/#a-computer-is-li
 
 ## Redefinir o Infinitary {#reset-infinitary}
 
-**Redefinir o Infinitary**, uma linha em Ajustes → **Geral**, deixa o Infinitary neste computador como estava logo depois de instalado, e mantém o app.
-Ele apaga tudo o que o Infinitary guarda neste computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
+**Redefinir o Infinitary**, uma linha em Ajustes → **Geral**, deixa o Infinitary no computador que você está usando como estava logo depois de instalado, e mantém o app.
+Ele apaga tudo o que o Infinitary guarda nesse computador, incluindo tarefas, logins, Segredos, ajustes e dispositivos pareados.
 Os projetos nas suas próprias pastas mantêm todos os arquivos e commits.
 Para apagar só as tarefas, use **Excluir dados das tarefas**, a linha acima dela.
 

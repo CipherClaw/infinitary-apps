@@ -1,17 +1,17 @@
 ---
 source:
   start:
-    "81e781a2166fb061"
+    "3d136546609fb933"
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+    "8b77b7cf6949d4c9"
   "#mcp-servers":
-    "c0484ebbf4f55513"
+    "85b4183bd4e027f3"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "2ade03fdccdd052d"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "6291c4b87bb99d59"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "0b08355cc6ce93f7"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -38,8 +38,8 @@ description: 连接 GitHub、GitLab、Bitbucket、Google 和 MCP 服务器，让
 每一项都以你的身份登录。
 你的大副、船员、自动化和面板都以同样的方式访问它，使用同一个登录、遵守同样的规则。
 
-<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="设置中的“集成”部分：“项目托管处”里有这台电脑的一组，包含一个 GitHub 登录、它的“提交身份”一行，以及添加 GitHub Enterprise、GitLab 或 Bitbucket 的按钮；接着是另一台电脑的一组，带有它自己的 GitHub 登录；然后是“连接”，其中有一个在这台电脑上运行的 Notes 服务器，以及添加 Google、MCP 服务器、Notion、Linear、Atlassian 或 Slack 的按钮。" width="1100" height="665" />
-<img class="picture-light" src="/pictures/integrations-light.webp" alt="设置中的“集成”部分：“项目托管处”里有这台电脑的一组，包含一个 GitHub 登录、它的“提交身份”一行，以及添加 GitHub Enterprise、GitLab 或 Bitbucket 的按钮；接着是另一台电脑的一组，带有它自己的 GitHub 登录；然后是“连接”，其中有一个在这台电脑上运行的 Notes 服务器，以及添加 Google、MCP 服务器、Notion、Linear、Atlassian 或 Slack 的按钮。" width="1100" height="665" />
+<img class="picture-dark" src="/pictures/integrations-dark.webp" alt="设置中的“集成”部分：“项目托管处”里有大副所在的电脑的一组，包含一个 GitHub 登录、它的“提交身份”一行，以及添加 GitHub Enterprise、GitLab 或 Bitbucket 的按钮；接着是另一台电脑的一组，带有它自己的 GitHub 登录；然后是“连接”，其中有一个在那台电脑上运行的 Notes 服务器，以及添加 Google、MCP 服务器、Notion、Linear、Atlassian 或 Slack 的按钮。" width="1100" height="665" />
+<img class="picture-light" src="/pictures/integrations-light.webp" alt="设置中的“集成”部分：“项目托管处”里有大副所在的电脑的一组，包含一个 GitHub 登录、它的“提交身份”一行，以及添加 GitHub Enterprise、GitLab 或 Bitbucket 的按钮；接着是另一台电脑的一组，带有它自己的 GitHub 登录；然后是“连接”，其中有一个在那台电脑上运行的 Notes 服务器，以及添加 Google、MCP 服务器、Notion、Linear、Atlassian 或 Slack 的按钮。" width="1100" height="665" />
 
 ## 集成在哪里 {#where-integrations-live}
 
@@ -72,7 +72,7 @@ description: 连接 GitHub、GitLab、Bitbucket、Google 和 MCP 服务器，让
 Infinitary 如何用它克隆项目和提交改动，请参阅[项目](/zh-hans/projects/#your-github-gitlab-or-bitbucket-sign-in)。
 
 - **GitHub**：你在浏览器中打开的 GitHub 页面上输入一个代码。
-  如果这台电脑上装有 GitHub CLI，而你的组织阻止 Infinitary 这类应用，“**使用 GitHub CLI**”会使用 GitHub CLI 已有的登录。
+  如果大副所在的电脑上装有 GitHub CLI，而你的组织阻止 Infinitary 这类应用，“**使用 GitHub CLI**”会使用 GitHub CLI 已有的登录。
 - **GitLab**：你在浏览器中登录或粘贴密钥，可以在 gitlab.com 上，也可以在你自己的 GitLab 服务器上。
 - **GitHub Enterprise**：你在自己的服务器上生成一个密钥并粘贴到这里。
 - **Bitbucket**：你在 Atlassian 账户中生成一个 API 令牌并粘贴到这里，用于 bitbucket.org。
@@ -111,7 +111,7 @@ Google 不会审核它，不显示警告，也不会在 7 天后结束它的登�
 7. 在浏览器中打开的 Google 页面上，用创建客户端的那个 Google 账户完成登录，并允许它列出的每一项权限。
    云端硬盘的权限覆盖你的整个云端硬盘，包括其中的文件夹。
 
-Infinitary 把客户端的密钥保存在这台电脑的[机密](/zh-hans/secrets/)中，你的大副和船员永远看不到它。
+Infinitary 把客户端的密钥保存在大副所在的电脑的[机密](/zh-hans/secrets/)中，你的大副和船员永远看不到它。
 你的客户端只为创建它的那个 Google 账户服务。
 设置只需做一次：此后登录 Google 时，会从这份说明开始。
 如果你有某项 Gmail 或 Calendar 权限没有勾选，Infinitary 不会保留任何内容，你可以重新登录。
@@ -179,7 +179,7 @@ MCP 服务器是向 AI 应用提供操作的程序或网址。
 3. 在“**运行**”下，输入一个程序及其参数，或服务器的 https 地址。
 4. 点击“**连接**”。
 
-程序会在有人使用它时在这台电脑上启动。
+程序会在有人使用它时在大副所在的电脑上启动。
 Infinitary 会立即连接，并打开新的一行，显示服务器自己的操作列表。
 如果无法连接，表单会说明原因。
 
@@ -199,11 +199,11 @@ Infinitary 会保留已保存的密钥，检查新程序的操作，并在新程
 
 ### 在你的组织管理的电脑上 {#on-a-computer-your-organization-manages}
 
-你的组织可以把这台电脑上的 MCP 服务器限制为 `localhost` 或 `127.0.0.1`，并在地址中写明 1024 到 65535 之间的端口，例如 `http://localhost:3000/mcp`。
+你的组织可以把那台电脑上的 MCP 服务器限制为 `localhost` 或 `127.0.0.1`，并在地址中写明 1024 到 65535 之间的端口，例如 `http://localhost:3000/mcp`。
 这时 **设置**、**通用** 会在 **由你的组织设置** 下列出 **这台电脑上的 MCP 服务器**。
-这台电脑上的其他地址，例如 `http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp` 或 `http://localhost/mcp`，会被拒绝，表单会说明原因。
+那台电脑上的其他地址，例如 `http://[::1]:3000/mcp`、`http://127.0.0.2:3000/mcp` 或 `http://localhost/mcp`，会被拒绝，表单会说明原因。
 你之前用这类地址添加的服务器会保留在列表中并处于暂停状态，直到你移除它或你的组织取消限制。
-同样的限制也适用于这台电脑上的登录页面。
+同样的限制也适用于那台电脑上的登录页面。
 
 你的组织还可以只允许部分 MCP 服务器，并阻止它们的部分工具。
 这也适用于通过 MCP 服务器连接的 Notion、Linear、Atlassian、Slack 和 Google。
@@ -260,7 +260,7 @@ Slack 的操作在 Slack 中以你的身份进行。
 
 Infinitary 把应用的密钥保存在[机密](/zh-hans/secrets/)中，“**重新登录**”也会使用同一个应用。
 移除服务器也会忘记这个密钥。
-如果这台电脑上有别的程序在使用 47613 端口，表单会说明这一点；关闭那个程序后再连接一次。
+如果大副所在的电脑上有别的程序在使用 47613 端口，表单会说明这一点；关闭那个程序后再连接一次。
 当接收你应用代码和密钥的地址与服务的登录页面不在同一个站点上时（例如 X、Box 和 Google），在你的浏览器打开期间、你批准应用之前，表单会列出那个站点。
 
 大副无法打开你的浏览器。
@@ -354,7 +354,7 @@ Gmail 自动化会在邮件到达后约六分钟内得知哪个会话收到了�
 
 ## Infinitary 命令 {#the-infinitary-command}
 
-“**Infinitary 命令**”框适用于你在这台电脑上运行的程序，以及你自己的 AI 智能体。
+“**Infinitary 命令**”框适用于你在大副所在的电脑上运行的程序，以及你自己的 AI 智能体。
 只需一条命令，它们就能以你的身份读取和处理你的卡片和任务，并与你的大副交谈。
 船员永远得不到它。
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-site-name-first-mates-computer",
+      "reason": "Docs site wording only: pages name the computer where the first mate lives and the one the reader is using instead of an unanchored this computer, in every shipped language; the app does not change."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
     "46958703c01b58fd"
   "#appearance":
@@ -53,7 +53,7 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
 | **自动化** | 按计划或在某件事发生时运行的提示，以及持续运行的任务 | [自动化](/zh-hans/automation/) |
 | **集成** | 你的 GitHub、GitLab 和 Bitbucket 登录、你连接的 Google 等服务，以及每项服务无需询问你就可以做什么 | [集成](/zh-hans/integrations/) |
 | **机密** | 船员使用但从不会看到的值，以及你在任务浏览器中登录过的网站 | [机密](/zh-hans/secrets/) |
-| **设备** | 你的其他电脑和手机，以及它们如何找到这台电脑 | [你的其他电脑](/zh-hans/your-other-computers/)、[iPhone 和 iPad](/zh-hans/iphone-and-ipad/) |
+| **设备** | 你的其他电脑和手机，以及它们如何找到大副所在的电脑 | [你的其他电脑](/zh-hans/your-other-computers/)、[iPhone 和 iPad](/zh-hans/iphone-and-ipad/) |
 
 在从别处控制大副的电脑上，外观、键盘和面板属于那台电脑，其他分区则属于大副所在的电脑。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)。
@@ -86,8 +86,8 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
 - “**清除任务数据**”会移除每个任务及其工作副本、笔记、卡片和保留的工作文件，以及船员记录的知识。
   你的项目、登录和设置会保留。
   点击“**清除**”，再点击“**确认清除**”。
-- “**重置 Infinitary**”让这台电脑上的 Infinitary 回到刚安装时的样子。
-  它会删除 Infinitary 在这里保存的一切，包括任务、登录、机密、设置和已配对的设备，而你自己文件夹中的项目会保留所有文件和提交。
+- “**重置 Infinitary**”让你正在使用的电脑上的 Infinitary 回到刚安装时的样子；在控制大副的电脑上，也会让大副所在的电脑上的 Infinitary 回到刚安装时的样子。
+  它会删除 Infinitary 在那里保存的一切，包括任务、登录、机密、设置和已配对的设备，而你自己文件夹中的项目会保留所有文件和提交。
   点击“**重置**”，再点击“**重置 Infinitary**”，然后按电脑要求的方式确认是你本人。
   请参阅[重置 Infinitary](/zh-hans/update-and-remove/#reset-infinitary)。
 - “**共享**”中有“**诊断**”开关、一行说明无论该开关如何设置检查更新都会告诉我们什么的文字，以及“**哪些内容会离开这台电脑**”。

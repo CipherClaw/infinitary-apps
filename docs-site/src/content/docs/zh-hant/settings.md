@@ -3,7 +3,7 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
     "46958703c01b58fd"
   "#appearance":
@@ -53,7 +53,7 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
 | **自動化** | 依排程或在某件事發生時執行的提示，以及持續執行的工作 | [自動化](/zh-hant/automation/) |
 | **整合** | 你的 GitHub、GitLab 和 Bitbucket 登入、你連接的服務（例如 Google），以及每一項不必問你就能做什麼 | [整合](/zh-hant/integrations/) |
 | **機密** | 船員會使用但永遠看不到的值，以及你在任務的瀏覽器裡登入過的網站 | [機密](/zh-hant/secrets/) |
-| **裝置** | 你的其他電腦和手機，以及它們怎麼找到這台電腦 | [你的其他電腦](/zh-hant/your-other-computers/)、[iPhone 和 iPad](/zh-hant/iphone-and-ipad/) |
+| **裝置** | 你的其他電腦和手機，以及它們怎麼找到大副所在的電腦 | [你的其他電腦](/zh-hant/your-other-computers/)、[iPhone 和 iPad](/zh-hant/iphone-and-ipad/) |
 
 在從別處控制大副的電腦上，外觀、鍵盤和面板屬於那台電腦，其他部分則屬於大副所在的電腦。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
@@ -86,8 +86,8 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
 - **清除任務資料** 會移除每一項任務，連同它的工作副本、筆記、卡片和保留的工作檔案，以及船員記錄下來的知識。
   你的專案、登入和設定會保留。
   按 **清除**，再按 **確認清除**。
-- **重設 Infinitary** 讓這台電腦上的 Infinitary 回到剛安裝時的樣子。
-  它會刪除 Infinitary 在這裡保存的一切，包括任務、登入、機密、設定和已配對的裝置，而你自己資料夾中的專案會保留所有檔案和提交。
+- **重設 Infinitary** 讓你正在使用的電腦上的 Infinitary 回到剛安裝時的樣子，而在控制大副的電腦上，大副所在的電腦也會如此。
+  它會刪除 Infinitary 在那裡保存的一切，包括任務、登入、機密、設定和已配對的裝置，而你自己資料夾中的專案會保留所有檔案和提交。
   按 **重設**，再按 **重設 Infinitary**，然後依照電腦要求的方式確認是你本人。
   請看 [重設 Infinitary](/zh-hant/update-and-remove/#reset-infinitary)。
 - **分享** 裡有 **診斷** 開關、一行說明無論那個開關怎麼設定更新檢查都會告訴我們什麼，以及 **哪些東西會離開這台電腦**。

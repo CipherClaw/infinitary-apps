@@ -3,15 +3,15 @@ source:
   start:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "a42188c82c0713ad"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
     "7d5b8745b4e7e204"
   "#with-commands":
-    "786a954212f936e8"
+    "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "d8878be2e3628b82"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -44,7 +44,7 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
 
 下面是三个选项，每个都说明了它的作用：
 
-- “**这台电脑**”：你在这里登录一个订阅，大副在这台电脑上生活和工作。
+- “**这台电脑**”：你在你正在使用的电脑上登录一个订阅，大副在那里生活和工作。
 - “**另一台电脑**”：大副在另一台电脑上运行，你在这台电脑上控制它。
 - “**一台已在运行的电脑**”：你连接到已经在另一台电脑上运行的大副，并在这里控制它。
 
@@ -61,7 +61,7 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
 
 ## 连接订阅 {#connect-a-subscription}
 
-选择“**这台电脑**”，让大副留在这里。
+选择“**这台电脑**”，让大副留在你正在使用的电脑上。
 随后会出现大副可以使用的每个服务商的按钮：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter、Amazon Bedrock 和自定义 API。
 
 1. 点击你的服务商的按钮。
@@ -70,12 +70,12 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
    Copilot 和 Kimi Code 会显示一个代码：点击“**复制代码**”，然后在服务商的网站上输入它。
    OpenRouter 需要你粘贴一个 API 密钥。
    OpenCode Go 需要你粘贴来自 OpenCode Console 的密钥。
-   使用 Amazon Bedrock 时，选择一个区域，并使用这台电脑上的 AWS 配置文件，或粘贴一个 Bedrock API 密钥。
+   使用 Amazon Bedrock 时，选择一个区域，并使用你正在使用的电脑上的 AWS 配置文件，或粘贴一个 Bedrock API 密钥。
    两种方式都支持的服务商会询问你是“**用浏览器登录**”，还是粘贴“**API 密钥**”。
 3. 等待窗口显示正在连接。
    当订阅可以回答时，欢迎界面会淡出，消息框随即打开。
 
-如果你使用 Claude，Infinitary 会使用你在这台电脑上安装的 Claude Code。
+如果你使用 Claude，Infinitary 会使用你在大副所在的电脑上安装的 Claude Code。
 没有它的话，Claude 按钮会提示你先安装 Claude Code。
 
 如果订阅已经连接，但仍然无法回答，窗口会显示“**在这台电脑上设置你的大副**”，打开“这台电脑”选项，并说明还缺少什么。
@@ -120,7 +120,7 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
    infinitary start-at-boot
    ```
 
-3. 在那里为这台电脑生成链接：
+3. 在那里为你正在使用的电脑生成链接：
 
    ```sh
    infinitary link
@@ -138,7 +138,7 @@ description: 你第一次打开 Infinitary 时会看到什么，如何选择大�
 一组选项写着“你的大副在另一台电脑上”，并提供以下几种接入方式：
 
 - “**从你大副的电脑上设置**”排在最前，适用于 Mac 或 x64、ARM64 Linux 电脑。
-  它会显示这台电脑的地址，供你在大副所在的电脑上输入。
+  它会显示你正在使用的电脑的地址，供你在大副所在的电脑上输入。
   那台电脑添加这台电脑后，只要这个窗口里还没有设置过任何东西（例如登录或项目），它就会自己打开你的大副。
 - “**粘贴它的链接**”：粘贴在大副所在电脑上生成的链接（在设置 → 设备中生成，或让大副生成），然后点击“**继续**”。
 - “**通过地址加入**”：输入你用 SSH 登录那台电脑时所用的地址。

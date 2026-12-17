@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | Khóa | Những gì `true` tắt |
 | --- | --- |
 | `disableBrowser` | Trình duyệt của thủy thủ đoàn. Không tác vụ nào mở trang web trong trình duyệt riêng của nó, và tác vụ không có thẻ mục **Trình duyệt**. Trình duyệt đang mở sẽ đóng lại. |
-| `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính này tới được thuyền phó của nó. |
-| `disableDiagnostics` | Chẩn đoán. Infinitary không giữ và không gửi Chẩn đoán từ máy tính này hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
+| `disableRemoteAccess` | Mọi kết nối từ hoặc tới thiết bị khác. Điện thoại, máy tính bảng và máy tính khác không thể ghép nối hay kết nối, và Tailscale tích hợp, kết nối qua SSH, bản sao thuyền phó giữ trên máy tính khác cùng thông báo trên điện thoại đều dừng. Chỉ cửa sổ và dòng lệnh của chính máy tính được quản lý tới được thuyền phó của nó. |
+| `disableDiagnostics` | Chẩn đoán. Infinitary không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
 
 Mỗi máy tính đọc chính sách của riêng nó.
@@ -104,9 +104,9 @@ Thay vì tắt mọi kết nối từ xa, `allowRemoteAccess` liệt kê các lo
 | Loại | Những gì nó cho phép |
 | --- | --- |
 | `phones` | Điện thoại và máy tính bảng: ghép nối chúng, kết nối của chúng, Tailscale tích hợp cho điện thoại ở xa máy tính, và thông báo trên điện thoại. |
-| `computer-windows` | Cửa sổ của máy tính khác điều khiển thuyền phó này, và cửa sổ của máy tính này điều khiển thuyền phó của máy khác. |
+| `computer-windows` | Cửa sổ của máy tính khác điều khiển thuyền phó của máy tính được quản lý, và cửa sổ của máy tính được quản lý điều khiển thuyền phó của máy khác. |
 | `work-computers` | Các máy tính khác chạy công việc: ghép nối chúng bằng liên kết, lệnh hoặc địa chỉ của chúng, tìm máy tính ở gần, Tailscale tích hợp, bản sao thuyền phó giữ ở đó, tiếp quản và di chuyển thuyền phó. |
-| `this-computer-users` | Một tài khoản khác trên máy tính này chạy công việc. Nó kết nối qua loopback của chính máy tính, nên riêng loại này không mở gì ra mạng. |
+| `this-computer-users` | Một tài khoản khác trên máy tính được quản lý chạy công việc. Nó kết nối qua loopback của chính máy tính, nên riêng loại này không mở gì ra mạng. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Một tài khoản đăng nhập Google không có Drive chỉ kết nối tới
 
 ### Máy chủ MCP trên máy tính này {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp` đặt thành `true` giới hạn một máy chủ MCP trên máy tính này ở một địa chỉ viết bằng `localhost` hoặc `127.0.0.1` và một cổng từ 1024 đến 65535, chẳng hạn `http://localhost:3000/mcp`.
-Mọi cách viết khác cho một địa chỉ trên máy tính này đều bị từ chối trước khi có bất kỳ kết nối nào: `[::1]`, một địa chỉ `127.` khác, `0.0.0.0`, một tên khác của máy tính này, một địa chỉ không có cổng, và một cổng dưới 1024.
+`restrictLoopbackMcp` đặt thành `true` giới hạn một máy chủ MCP trên máy tính được quản lý ở một địa chỉ viết bằng `localhost` hoặc `127.0.0.1` và một cổng từ 1024 đến 65535, chẳng hạn `http://localhost:3000/mcp`.
+Mọi cách viết khác cho một địa chỉ trên máy tính đó đều bị từ chối trước khi có bất kỳ kết nối nào: `[::1]`, một địa chỉ `127.` khác, `0.0.0.0`, một tên khác của máy tính đó, một địa chỉ không có cổng, và một cổng dưới 1024.
 Một máy chủ đã được thêm trước đó tại một địa chỉ như vậy vẫn nằm trong danh sách với **Gỡ bỏ** nhưng không khởi động, và máy chủ đang chạy sẽ dừng, cho tới khi người dùng gỡ bỏ nó hoặc khóa không còn.
-Một trang đăng nhập trên máy tính này mà một máy chủ nêu ra cũng tuân theo cùng quy tắc.
+Một trang đăng nhập trên máy tính đó mà một máy chủ nêu ra cũng tuân theo cùng quy tắc.
 Một máy chủ mà Infinitary khởi động dưới dạng chương trình không được kết nối qua địa chỉ, nên khóa này không ảnh hưởng tới nó; `allowedMcpServers` giới hạn nó.
-Các điểm lắng nghe riêng của Infinitary trên máy tính này, chẳng hạn điểm mà một lần đăng nhập quay về, không phải máy chủ MCP và vẫn giữ nguyên.
+Các điểm lắng nghe riêng của Infinitary trên máy tính đó, chẳng hạn điểm mà một lần đăng nhập quay về, không phải máy chủ MCP và vẫn giữ nguyên.
 
 ## Tắt kỹ năng và tài nguyên riêng của người dùng {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Một địa chỉ có chuỗi truy vấn, hoặc một địa chỉ `file:`, đ
 Các danh sách xét các trang và khung mà trình duyệt mở, giống như danh sách của Chrome: một hình ảnh hay tập lệnh mà một trang tải từ một địa chỉ bị chặn vẫn được tải.
 Khi nhiều nơi đặt danh sách chặn, mọi địa chỉ mà bất kỳ nơi nào liệt kê đều bị chặn.
 Khi nhiều nơi đặt danh sách cho phép, chỉ những địa chỉ mà nơi nào cũng liệt kê mới vẫn được cho phép, nên hãy viết cùng các mục ở mỗi nơi.
-Danh sách cho phép cũng khiến trình duyệt không mở được các trang của chính máy tính này, chẳng hạn một máy chủ phát triển hay một bản xem trước mà một tác vụ phục vụ; hãy liệt kê `localhost` và `127.0.0.1` để giữ chúng.
+Danh sách cho phép cũng khiến trình duyệt không mở được các trang của chính máy tính được quản lý, chẳng hạn một máy chủ phát triển hay một bản xem trước mà một tác vụ phục vụ; hãy liệt kê `localhost` và `127.0.0.1` để giữ chúng.
 Chrome thường được đặt với một `URLBlocklist` là `*` cùng các ngoại lệ trong `URLAllowlist`; ở đây một địa chỉ mà danh sách chặn nêu tên vẫn bị chặn, nên hãy chỉ đặt các ngoại lệ đó trong `browserAllowedUrls` và đừng đưa `*` vào `browserBlockedUrls`.
 Một nơi không đọc được sẽ tắt trình duyệt của thủy thủ đoàn.
 
@@ -514,7 +514,7 @@ Một nơi không đọc được, và các khóa hay giá trị mà phiên bả
   Các đăng nhập trang web giữ từ trước vẫn được liệt kê trong Cài đặt, và **Gỡ bỏ** vẫn còn.
 - Khi quyền truy cập từ xa bị tắt, Cài đặt → **Thiết bị** cho biết tổ chức của bạn đã tắt nó, và không có cách nào để ghép nối.
   Các thiết bị đã ghép nối vẫn được liệt kê, và kết nối lại khi chính sách được gỡ, không cần ghép nối lại.
-  iPhone hoặc iPad của người dùng hiển thị máy tính này là ngoài tầm với.
+  iPhone hoặc iPad của người dùng hiển thị máy tính được quản lý là ngoài tầm với.
 - Khi chỉ một số loại kết nối từ xa được cho phép, Cài đặt → **Thiết bị** nêu tên các loại mà tổ chức của bạn cho phép và chỉ cho thêm những loại đó.
   Công tắc **Có thể điều khiển thuyền phó của bạn** hoặc **Có thể nhận công việc** của máy tính đã ghép nối hiển thị là tắt khi loại của nó bị bỏ ra ngoài, với lý do là tổ chức của bạn.
 - Khi Chẩn đoán bị tắt, hàng của nó trong Cài đặt → **Chung** hiển thị **Tắt**, cùng nơi đặt nó, thay cho công tắc.
