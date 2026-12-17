@@ -454,18 +454,18 @@ function screensSlept(app: ElectronApplication) {
   );
 }
 
-/**
- * The system's idle time as the app reads it from now on: untouched for ten
- * minutes and counting, or someone back at the computer touching it every
- * few seconds.
- */
-function idleTime(app: ElectronApplication, someoneBack: boolean) {
-  return app.evaluate(({ powerMonitor }, back) => {
-    const since = Date.now();
-    powerMonitor.getSystemIdleTime = back
-      ? () => Math.floor(((Date.now() - since) % 3_000) / 1_000)
-      : () => 600 + Math.floor((Date.now() - since) / 1_000);
-  }, someoneBack);
+function idleTime(app: ElectronApplication, seconds: number, waitForRead = false) {
+  return app.evaluate(
+    ({ powerMonitor }, reading) =>
+      new Promise<void>((resolve) => {
+        powerMonitor.getSystemIdleTime = () => {
+          resolve();
+          return reading.seconds;
+        };
+        if (!reading.waitForRead) resolve();
+      }),
+    { seconds, waitForRead },
+  );
 }
 
 // INF-5528's answer and the captain's choice ("As the default, with a switch
@@ -542,14 +542,16 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
     await settingRow(page, "ambient-music").getByRole("switch").click();
     await expect.poll(() => player(page)).toBe("playing");
 
-    await idleTime(app, false);
+    await idleTime(app, 600);
     await screensSlept(app);
     await lockScreen(app, false);
     await expect.poll(() => player(page)).toBe("away");
-    await idleTime(app, true);
+    // A touch must follow the watch's first idle reading, not just the display notification.
+    await idleTime(app, 600, true);
+    await idleTime(app, 0);
     await expect.poll(() => player(page)).toBe("playing");
 
-    await idleTime(app, false);
+    await idleTime(app, 600);
     await screensSlept(app);
     await lockScreen(app, true);
     await expect.poll(() => player(page)).toBe("away");
