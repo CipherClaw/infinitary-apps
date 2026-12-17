@@ -17,9 +17,9 @@ Homes: the template is built by the crew's template code (`verbCallTemplate`) ov
 A verb the crew holds too shows what the crew's template shows; the first mate's own choices, fields and the rule lines' opening words, sit in its command table (`SEAT_COMMANDS`).
 No rule is dropped or moved: each stays in the core, its tool's description or field, or the refusal that states it, and the help still serves every field's rule whole.
 
-Cost: in one round of the command evaluation on each version at the same base, 342 trials each, the templates and rule lines add about 1,300 tokens to every request (a first request of 13,810 tokens became 15,109). Help reads fell from 344 to 9 and requests per trial from 3.62 to 3.00, so input per trial fell from 60,153 to 49,075 tokens, 18% less, and refused calls from 79 to 39.
+Cost: in one round of the command evaluation on each version at the same base, 366 trials each, the templates and rule lines add about 1,000 tokens to every request (a first request of 13,811 tokens became 14,829). Help reads fell from 383 to 12 and requests per trial from 3.81 to 3.15, so input per trial fell from 66,065 to 52,751 tokens, 20% less, and refused calls from 115 to 49.
 
-Served sentences altered (`node scripts/served-sentences.ts`, based on the templates change this builds on), each marked kept, since it says all it did:
+Served sentences altered (`node scripts/served-sentences.ts`), each marked kept, since it says all it did:
 
 - First mate, create_task's title: "Sentence-case title saying what it does (max 64 chars), e.g." with "\"Ship the bridge to alpha\", not its place in a plan" is now "Sentence-case title saying what it does (max 64 chars), such as \"Ship the bridge to alpha\", not its place in a plan." Kept.
 - First mate, create_task's short title, and the crew's file_followup and start_program short titles, as tools and as commands: "Its name in at most 3 words and 24 chars, in the title's language, where a label holds only a few words, e.g." with "\"Bridge alpha\"." is now "Its name in at most 3 words and 24 chars, in the title's language, where a label holds only a few words, such as \"Bridge alpha\"." Kept.
