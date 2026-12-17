@@ -983,8 +983,14 @@ export function verbCallTemplate(
     } else if (shown && field.kind === "json") {
       const shape = shapeText(field.schema);
       // A shape past the cap, such as a story's or a card action's, is help's to give whole.
-      const written = shape.length <= TEMPLATE_SHAPE_MAX ? shape : "json|@file";
-      flags.push(`${field.jsonFlag ?? field.flag} <${written}>`);
+      // Past the cap the field's own flag, whose value may be @file; --<flag>-json reads no @file,
+      // and shown `--actions-json <json|@file>`, sessions sent `--parts-json @parts.json` and were
+      // refused.
+      flags.push(
+        shape.length <= TEMPLATE_SHAPE_MAX
+          ? `${field.jsonFlag ?? field.flag} <${shape}>`
+          : `${field.flag} <json|@file>`,
+      );
     } else if (shown && field.kind === "boolean") {
       flags.push(field.flag);
     } else {

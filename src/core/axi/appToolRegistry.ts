@@ -133,7 +133,6 @@ export const APP_TOOL_COMMANDS = [
         verb: "merge-card",
         tool: "show_merge_card",
         does: "show merge cards",
-        showsWhenNeeded: ["story"],
       },
     ],
   },

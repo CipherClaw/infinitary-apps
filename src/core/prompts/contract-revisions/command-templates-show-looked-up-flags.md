@@ -4,9 +4,9 @@ INF-9709's approved plan, part `command-templates` (the captain chose "Fix the c
 
 ## What a crewmate served commands now reads
 
-- Each verb's call template shows, in brackets after the flags every call sends, the optional flags the next call after a help read most often added on that day: report's check_back, tasks' `--field` and `--limit`, emit's `--actions-json` and `--asking`, check's `--diagnosis`, merge-card's `--story`, write's `--body` and `--allowance`, workflow's `--job-id` and `--limit`, and artifact's `--list`; followup's `--short-title`, open's `--presentation` and emit's `--id` and `--body-file` sit unbracketed, since most calls send them.
+- Each verb's call template shows, in brackets after the flags every call sends, the optional flags the next call after a help read most often added on that day: report's check_back, tasks' `--field` and `--limit`, emit's `--actions` and `--asking`, check's `--diagnosis`, write's `--body` and `--allowance`, workflow's `--job-id` and `--limit`, and artifact's `--list`; followup's `--short-title`, open's `--presentation` and emit's `--id` and `--body-file` sit unbracketed, since most calls send them.
   Home: the verb's entry in `APP_TOOL_COMMANDS` (`src/core/axi/appToolRegistry.ts`).
-- A JSON shape longer than 200 characters shows as `<json|@file>`, a small object as one flag per field and a switch bare (`verbCallTemplate`).
+- A JSON shape longer than 200 characters shows as the field's own flag with `<json|@file>`, never its `--<flag>-json`, which reads no `@file`; a small object shows as one flag per field and a switch bare (`verbCallTemplate`).
 - Under emit's template sit two sentences of emit_card's own text: the card mechanics' "A decision gives 2 or 3 actions and marks exactly one default, ..." and, where emit_card takes browser_handoff, the hand-off's rule below.
   Home: the tool's description and its browser_handoff field; the registry names each by its opening words (`rulesUnder`), so neither is written a second time.
 - An object of at most three plain fields also takes one flag per field, `--<flag>-<field>`, such as `--check-back-minutes` and `--check-back-waiting-for`, and help's `forms` says so once (`flatFields`).
