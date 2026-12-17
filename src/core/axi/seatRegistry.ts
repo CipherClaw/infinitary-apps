@@ -99,9 +99,10 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
  * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
  * a template are the field rules whose absence its calls were refused for once that read was gone:
  * an action without an id, a title or short title past its limit, a free constraint with no text
- * and queued work with no blocked_by. Update shows the fields that file an unstarted task as an
+ * and queued work with no blocked_by. Update shows the title that makes an unstarted task an
  * approved plan's piece: shown only its start fields, a first mate filed a new first piece beside
- * the plan's waiting build where, after update's help, it retitled and queued that build.
+ * the plan's waiting build where, after update's help, it retitled that build. Shown its start
+ * policy too, it queued the build with --start-now and no blocked_by, which is refused.
  */
 const TITLE_RULES: readonly SeatRule[] = [
   { field: "title", opens: "Sentence-case title saying" },
@@ -155,15 +156,8 @@ export const SEAT_COMMANDS = [
     },
     update: {
       tool: "update_task",
-      showsWhenNeeded: [
-        "start_now",
-        "start_plan",
-        "title",
-        "short_title",
-        "start_policy",
-        "blocked_by",
-      ],
-      rulesUnder: [...TITLE_RULES, BLOCKED_BY_RULE],
+      showsWhenNeeded: ["start_now", "start_plan", "title", "short_title"],
+      rulesUnder: TITLE_RULES,
     },
     link: "link_tasks",
     move: "move_task",
