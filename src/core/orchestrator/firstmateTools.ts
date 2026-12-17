@@ -28,6 +28,7 @@ import { createLocateProjectTool } from "../pi/locateTool";
 import { createOpenWorkTool } from "../pi/openWorkTool";
 import { createPersonalizeTool } from "../pi/personalizeTool";
 import { createInstallPluginTool } from "../pi/pluginTools";
+import { createProjectReadTools, projectFolders } from "../pi/projectReadTools";
 import { createScheduleTools } from "../pi/scheduleTools";
 import { createSecretTools } from "../pi/secretTools";
 import {
@@ -105,10 +106,15 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
 
 // Inferred, never annotated `BoundTool[]`: the e2e stand-ins type their
 // scripted calls from this list (`tests/helpers/scriptedCalls.ts`).
+/**
+ * `commands`: the seat serves its tools as commands, and only then holds
+ * the reads of a project's folder (`projectReadTools.ts`).
+ */
 export function buildFirstmateTools(
   host: FirstmateToolHost,
   answerWhole: number | undefined,
   writingModel: () => WritingModel | undefined,
+  commands = false,
 ) {
   const supervisor = host.options.supervisor;
   // Knowledge (docs/knowledge.md) runs in every build.
@@ -1030,6 +1036,7 @@ export function buildFirstmateTools(
           },
         )
       : []),
+    ...(commands ? createProjectReadTools(projectFolders(host.options.repos)) : []),
   ];
   // The one retry only shows an answer, and nothing more is done for a
   // message the captain took back: every work-changing tool answers with a

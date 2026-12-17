@@ -735,6 +735,7 @@
         "!tests/plan-steps-eval.test.ts",
         "!tests/plan-fit-eval.test.ts",
         "!tests/everyday-model-names-eval.test.ts",
+        "!tests/firstmate-reads-eval.test.ts",
         "!tests/split-homework-eval.test.ts",
         "!tests/bench-patch-pool.test.ts",
         "!tests/cask-consumers.test.ts",

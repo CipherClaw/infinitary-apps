@@ -329,8 +329,8 @@ describe("what each arm serves", () => {
     expect(builder(commands.sheet).calls).toBe(builder(tools.sheet).calls + 2);
     expect(builder(tools.sheet).firstUseReads).toBeUndefined();
     const firstmate = commands.sheet.cases.find((row) => row.role === "firstmate")!;
-    // Its tools belong to four commands: cards, crew, tasks and the app.
-    expect(firstmate.firstUseReads).toBe(4);
+    // Its tools belong to five commands: cards, crew, tasks, the app and the project's reads.
+    expect(firstmate.firstUseReads).toBe(5);
   });
 
   it("puts the attempt driver's arm on the environment the switch reads", () => {

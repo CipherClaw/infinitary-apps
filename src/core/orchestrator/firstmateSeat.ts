@@ -111,6 +111,7 @@ type FirstmateSeatHost = {
   tools(
     answerWhole: number | undefined,
     writingModel: () => WritingModel | undefined,
+    commands: boolean,
   ): ReturnType<typeof buildFirstmateTools>;
   sequences(): ServedSequences;
   /** A new session read no context of this app's: the next input is complete. */
@@ -392,8 +393,10 @@ export class FirstmateSeat {
     const commands = this.options.appToolCommands?.(binding.backend) ?? false;
     // Set before the tools and instructions are built, whose words follow it.
     this.commands = commands;
-    const typed = this.host.tools(commands ? undefined : answerWhole, () =>
-      writer?.writingModel?.(),
+    const typed = this.host.tools(
+      commands ? undefined : answerWhole,
+      () => writer?.writingModel?.(),
+      commands,
     );
     const serving = commands
       ? seatServing(typed, answerWhole, (event) => {

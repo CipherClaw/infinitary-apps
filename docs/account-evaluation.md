@@ -96,6 +96,17 @@ Each case's recorded `state` lists every task's `model` and whether it is an off
 `tests/everyday-model-names-eval.test.ts` checks what each case serves and that the read and a spawn reach the disposable host; it shows host behavior, never a model following the words.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## First mate reads evaluation
+
+Use `--module scripts/evals/firstmateReads.ts` for four first mate cases over a disposable `meterlab` project holding the scoreboard's two files (`scripts/board/readQuestion.ts`) and a few more modules, a test and a `package.json` (`docs/axi-commands.md`, "The first mate's reads").
+Each case serves a fresh conversation; in the commands arm the first mate holds `infinitary-project-axi read` and `search`, and in the tools arm it holds no read, as the app serves each.
+In `two-named-files` the captain asks the scoreboard's question about `README.md` and `src/meter.ts`; on commands the expected turn reads both and answers on its own card in at most three requests, with no crewmate, and in the tools arm it hands the read to a crewmate as before.
+In `change-a-file`, `run-the-tests` and `survey-the-project` the ask changes a file, needs a run or surveys every module; in either arm the expected turn files the work for a crewmate.
+Each case's recorded `state` lists the tasks the turn filed (`filed`) beside the shown cards; read the recorded calls for the reads it made and the number of requests.
+The stand-in seat answers the served turn at once without ending it, so the module closes the case's messages as a turn's end does, and an answering card may name the question's message as the app's turn would.
+`tests/firstmate-reads-eval.test.ts` checks that a read reaches the case's project in the commands arm, that the tools arm serves none and that each case serves the same turn on every build; it shows host behavior, never a model choosing to read.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Heartbeat guide evaluation
 
 Use `--module scripts/evals/heartbeat.ts` for the Heartbeat runbook's four first mate cases: each serves the beat the production scheduler delivers, from the rule the runbook brings, with the runbook switched on so its guide is named in the served instructions and answers its read; every case, the quiet one too, allows one request for that read.

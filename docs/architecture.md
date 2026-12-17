@@ -116,7 +116,8 @@ flowchart TB
 **The loop.**
 Every user turn goes to the **first mate agent** - one persistent model session (a rolling record under `userData/firstmate/`, resumed across restarts) whose system prompt decides per turn: **answer** (a note card), **ask** (one concise decision card), **steer** (route feedback to a running crewmate), or **spawn** (write a brief and commission a crewmate).
 One message skips it (rev-16): `/feedback` while the first mate cannot answer, which the app turns into a feedback task itself (`docs/feedback.md`, "When the first mate cannot answer").
-The backend's built-ins stay off structurally (`builtins: "none"` on the seat's spec); every capability is an app-owned typed tool from the one tool spec (`FIRSTMATE_TOOLS`, `src/core/session/tools.ts`): `emit_card`, `close_card`, the crew tools (`spawn_crewmate` with queue gates, `steer_crewmate`, `interrupt_crewmate`, `settle_task`, `crew_status`), the task graph, the schedule tools (`schedule_prompt`, `cancel_schedule`) and typed lookups - no bash and no file reads since contract v2; reading is a crewmate's job (`docs/orchestrator-contract.md`).
+The backend's built-ins stay off structurally (`builtins: "none"` on the seat's spec); every capability is an app-owned typed tool from the one tool spec (`FIRSTMATE_TOOLS`, `src/core/session/tools.ts`): `emit_card`, `close_card`, the crew tools (`spawn_crewmate` with queue gates, `steer_crewmate`, `interrupt_crewmate`, `settle_task`, `crew_status`), the task graph, the schedule tools (`schedule_prompt`, `cancel_schedule`) and typed lookups - no bash and no built-in file reads since contract v2.
+With its commands on, two read-only verbs, `infinitary-project-axi read` and `search`, read inside one project's folder; any wider reading is a crewmate's job (`docs/orchestrator-contract.md`, `docs/axi-commands.md`, "The first mate's reads").
 Its model is one fixed user-visible setting with a subscription-derived default, never dynamic routing.
 
 **One model session for three roles** (captain-approved design `fm3000-one-session-three-roles-s1`, 2026-09-27; built in eight steps).
@@ -234,13 +235,14 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   INF-2308's approved full slim supersedes CD-5=B's in-process-first reader: an unlocked Claude item uses Apple's tool first when its exact access rules already permit that tool, with Security.framework as the guarded fallback.
   INF-2321's accepted amendment retains the exact-item permission check; Apple-first alone cannot guarantee a silent background read.
   The core never shells out to `/usr/bin/security`, and no credential reaches the reader process’s stdout, logs or the renderer.
-- **First mate filesystem jail**: the seat does not roam, and it does not read.
+- **First mate filesystem jail**: the seat does not roam, and it reads only inside a project's folder.
   `seatSessionSpec` (`src/core/orchestrator/seat.ts`) sets `builtins: "none"`; Pi maps that to `noTools: "builtin"` and serves only the spec's typed tools (`openRolling` in `src/core/pi/session.ts`), and the Claude seat passes `tools: []` (`claudeSessionOptions` in `src/core/claude/claudeSessionOptions.ts`).
-  There is no `read`, `grep`, `find`, or `ls`.
-  Reading is a crewmate's job (`docs/orchestrator-contract.md`). rev-4's Q1 jailed read-only tools are not what production runs.
+  There is no built-in `read`, `grep`, `find`, or `ls`.
+  With its commands on, the seat holds two read-only verbs, `infinitary-project-axi read` and `search`, which take every path to its real location and answer nothing outside the named project's folder (`src/core/workspace/projectReads.ts`); with them off it holds no read.
+  Reading beyond those is a crewmate's job (`docs/orchestrator-contract.md`). rev-4's Q1 jailed read-only tools are not what production runs.
   Packaged builds ship the git-tracked tree, excluding test fixtures, the draft data terms and the README's pictures, as `Contents/Resources/self-source/` plus `self-map.json` (`scripts/generate-self-source.mjs`, extraResources); unpackaged/dev uses the checkout.
   The tree is data: nothing executes from it, and its output is generated, never edited by hand.
-  The first mate's context distinguishes its own machine-local path from its source facts (`self_source_facts`); the seat has no write tools and no read tools.
+  The first mate's context distinguishes its own machine-local path from its source facts (`self_source_facts`); the seat has no write tools, and it holds reads only with its commands on, which reach only a project's folder.
   `selfSource/resolve.ts` reads app-relative source facts anew when a conversation opens, checks both installed maps against the running app version and verifies indexed files are readable within the source root.
   Session opening and the drains of the first mate's lane (wakes, card clicks and messages kept for later) await its asynchronous filesystem checks, a bounded number of files at a time, instead of walking every indexed file synchronously on the main thread.
   A captain's message does not wait on the walk (`SourceFactsRead`): the app reads the facts at launch, a captain's turn carries the newest read's facts while the source's stamp (`selfSourceStamp`: version, root, commit and each index file's size, time and inode) is the one that read was taken under, and the read runs again when that turn ends; with no read yet or a changed stamp, the turn waits for a read.

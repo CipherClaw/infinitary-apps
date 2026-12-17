@@ -74,6 +74,32 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer command is listed as Not run, shown cut; the person moves it into a script the command names",
     ),
   },
+  // One read or search answer is one tool result in the first mate's context
+  // (docs/axi-commands.md, "The first mate's reads"); each answer says where it
+  // stopped and how to narrow or read on.
+  "src/core/workspace/projectReads.ts": {
+    READ_MAX_LINES: physical(
+      "the read stops there and its answer names the next line; the first mate reads on with from and to, or hands a long file to a crewmate",
+    ),
+    READ_MAX_CHARS: physical(
+      "the read stops at the last whole line under 60,000 characters and names the next one; the first mate reads on with from",
+    ),
+    READ_LINE_MAX_CHARS: physical(
+      "a longer line shows its first 2,000 characters and its whole length; a crewmate reads the whole line",
+    ),
+    SEARCH_MAX_ENTRIES: physical(
+      "the search stops after 20,000 entries and says so; the first mate gives under or a names pattern to search less",
+    ),
+    SEARCH_MAX_RESULTS: physical(
+      "the search lists the first 100 results and says more matched; the first mate narrows with under, names or a stricter expression",
+    ),
+    SEARCH_FILE_MAX_BYTES: physical(
+      "a file over 1 MB is counted as skipped in the answer; the first mate reads it with the read verb or hands it to a crewmate",
+    ),
+    SEARCH_LINE_MAX_CHARS: physical(
+      "a matching line shows its first 200 characters; the first mate reads the file for the whole line",
+    ),
+  },
   "src/core/hooks/hookRunner.ts": {
     OUTPUT_MAX: physical(
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",

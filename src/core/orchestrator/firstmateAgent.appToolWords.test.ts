@@ -1,10 +1,14 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import { setupWithFlagship } from "../../../tests/helpers/firstmateFlagship";
 import { fakeClockEachTest, setup, tick } from "../../../tests/helpers/firstmateHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import type { SessionSpec } from "../session/session";
+import { seedProject } from "../workspace/seedProject";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`): the first mate keeps
 // its tools. A wake reaching it from a call chain that began in a crewmate's
@@ -178,5 +182,40 @@ describe("a first mate whose runtime's switch is on", () => {
         .replaceAll(/infinitary-agent-\w+/g, "<home>");
     };
     expect(await start(true)).toBe(await start(false));
+  });
+});
+
+// Intent: INF-10069's approved plan, part `firstmate-reads`: "two read-only commands inside the
+// project, read a file and search", built "as command verbs, not typed tools"; "where the first
+// mate's commands are off it hands reads to a crewmate as today, and no typed tool is added".
+describe("the first mate's reads of a project", () => {
+  it("are verbs of its command tool that read the project's folder, and absent without commands", async () => {
+    const on = setup({ appToolCommands: () => true });
+    const repo = seedProject(on.db, {
+      id: "repo-meterlab",
+      name: "meterlab",
+      path: scratchDir("infinitary-meterlab-"),
+    });
+    writeFileSync(join(repo.path, "README.md"), "# meterlab\n\nReads a water meter's pulses.\n");
+    await on.agent.converse("what does meterlab's README say?");
+    const spec = on.specs[0] as SessionSpec;
+    expect(spec.instructions.base).toContain("`infinitary-project-axi read`");
+    expect(spec.instructions.base).toContain("`infinitary-project-axi search`");
+    const command = spec.tools.find((tool) => tool.name === "app_command");
+    const read = await command?.run({
+      command: "infinitary-project-axi read --project meterlab --path README.md",
+    });
+    expect(read?.text).toContain("3\tReads a water meter's pulses.");
+    const search = await command?.run({
+      command: `infinitary-project-axi search --project ${repo.id} --text 'water meter'`,
+    });
+    expect(search?.text).toContain("README.md,3,Reads a water meter's pulses.");
+
+    const off = setup({ appToolCommands: () => false });
+    await off.agent.converse("what does meterlab's README say?");
+    const typed = off.specs[0] as SessionSpec;
+    expect(typed.tools.map((tool) => tool.name)).not.toContain("read_project_file");
+    expect(typed.tools.map((tool) => tool.name)).not.toContain("search_project");
+    expect(typed.instructions.base).not.toContain("infinitary-project-axi");
   });
 });
