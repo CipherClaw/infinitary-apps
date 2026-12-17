@@ -1156,12 +1156,14 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path.startsWith("src/core/"),
     readers: ["src/core/core.capture.test.ts"],
   },
-  // The owners split out of services.ts (INF-10972) are imported by it alone,
-  // so the tests that boot the core through src/core/index.ts lie three hops
-  // away: these are the tests a change to services.ts itself reaches, less
+  // The tests that boot the core through src/core/index.ts, less
   // core.capture.test.ts, which the row above already gives every core file.
+  // index.ts is a hub over TWO_HOP_IMPORTER_CAP, so what it imports reaches
+  // them only through this row; the owners split out of services.ts
+  // (INF-10972) are imported by services.ts alone, three hops away.
   {
-    owns: (path) =>
+    owns: (path, root) =>
+      moduleImports(root, CORE_INDEX).has(path) ||
       [
         "src/core/accounts/homeAccountCards.ts",
         "src/core/accounts/homeAccountUpkeep.ts",
@@ -1444,6 +1446,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
+const CORE_INDEX = "src/core/index.ts";
 const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 
 /**
