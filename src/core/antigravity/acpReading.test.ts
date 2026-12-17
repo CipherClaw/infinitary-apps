@@ -16,8 +16,9 @@ import { AntigravityOffers } from "./antigravityModels";
 /**
  * Intent: INF-3776's approved plan - an Antigravity crewmate's Activity
  * names the app's own tools as the app names them, however the program
- * prefixes an MCP tool, and the crewmate runs on Gemini models only at the
- * thinking level its care asks for.
+ * prefixes an MCP tool, and the crewmate runs at the thinking level its care
+ * asks for; INF-11388's approved plan (#982) - on any model the program
+ * offers but Orchestrator models.
  */
 
 const OWN = new Set(["report", "emit_card", "card", "note_progress"]);

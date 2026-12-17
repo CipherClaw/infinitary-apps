@@ -337,8 +337,10 @@ describe("an Antigravity account that reaches a plan limit", () => {
     left: Left,
     resets: Resets,
   ) {
-    group.buckets[0].remaining_fraction = left.weekly;
-    group.buckets[0].reset_time = printed(resets.weekly);
+    const [weekly] = group.buckets;
+    if (!weekly) throw new Error("The captured report's group has no weekly limit");
+    weekly.remaining_fraction = left.weekly;
+    weekly.reset_time = printed(resets.weekly);
     if (left.fiveHour !== undefined) {
       group.buckets.push({
         id: `${id}-five-hour`,
@@ -372,7 +374,11 @@ describe("an Antigravity account that reaches a plan limit", () => {
    * on `opens` when given, with the program offering its captured Gemini row
    * and a Claude row.
    */
-  async function limitWorld(scenario: AgyScenario, first: string, opens?: { id: string }) {
+  async function limitWorld(
+    scenario: AgyScenario,
+    first: string,
+    opens?: { id: string; name: string },
+  ) {
     const vault = accountVault();
     await vault.status(SAVED_ID);
     const { quota, selector, placed, router } = routing(vault);
@@ -384,6 +390,7 @@ describe("an Antigravity account that reaches a plan limit", () => {
         ...offered.options.map((option) => ({ id: option.value, name: option.name })),
         GEMINI_NEON,
         CLAUDE_SONNET,
+        ...(opens && opens !== CLAUDE_SONNET && opens !== GEMINI_NEON ? [opens] : []),
       ],
       currentModel: offered.currentValue,
       ...scenario,
@@ -562,6 +569,32 @@ describe("an Antigravity account that reaches a plan limit", () => {
     expect(world.events.some((event) => event.type === "turn_failed" && event.cutOff)).toBe(false);
     expect(world.held(world.model)).toBeUndefined();
     expect(world.vault.cutOff(SAVED_ID)).toBeUndefined();
+  });
+
+  // INF-11388 review: a model no usage group names has no group of its own to
+  // be held on, so a spent limit holds the whole account until its reset.
+  it("holds the whole account when a model no group names ends its turn on a spent limit", async () => {
+    const weekly = ahead(30 * HOUR);
+    const world = await limitWorld(
+      { turns: [[{ promptError: "weekly usage limit reached" }]] },
+      usageReport(
+        { weekly: 0.978 },
+        { weekly: ahead(100 * HOUR) },
+        { left: { weekly: 0 }, resets: { weekly } },
+      ),
+      { id: "kimi-k3", name: "Kimi K3" },
+    );
+    await world.prompt("Tidy the notes.");
+
+    expect(world.events).toContainEqual(
+      expect.objectContaining({
+        type: "turn_failed",
+        cutOff: { class: "no_headroom", resetsAt: weekly },
+      }),
+    );
+    expect(world.vault.cutOff(SAVED_ID)).toMatchObject({ class: "no_headroom", resetsAt: weekly });
+    expect(world.held("kimi-k3")).toBeUndefined();
+    expect(world.serves()).toBe(false);
   });
 
   it("holds nothing on the model's own words, even while the report shows the limit spent", async () => {

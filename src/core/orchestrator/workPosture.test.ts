@@ -1,4 +1,6 @@
+import type { CutOff } from "@shared/authFailure";
 import { BATCH_CHECK, BATCH_STATUS_WORDS, BATCH_WAITING_WORDS } from "@shared/batches";
+import { threadWaitWords } from "@shared/threadWait";
 import { describe, expect, it } from "vitest";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { openInMemoryDatabase } from "../storage/db";
@@ -477,6 +479,59 @@ describe("the wait facts of background work", () => {
       const facts = postures({ clientJobs: 0 }, {}).workWaitFacts(active(fixture.record));
       expect(facts.job).toBe(false);
       expect("jobSince" in facts).toBe(false);
+    } finally {
+      fixture.db.close();
+    }
+  });
+});
+
+describe("a held model group's wait words", () => {
+  const now = Date.parse("2026-12-16T18:00:00Z");
+  const resetsAt = Date.parse("2026-12-20T18:00:00Z");
+  function heldOn(cutOff: CutOff) {
+    const options = {
+      tasks: {
+        projectedFact: (_record: unknown, _key: symbol, read: () => unknown) => read(),
+        graph: { flagsOf: () => ({ blocked: false }) },
+      },
+      inbox: { stuck: () => false, outage: () => ({ failures: 0 }) },
+      serveability: { providerName: () => "Antigravity" },
+    } as unknown as CrewSupervisorOptions;
+    return new WorkPostures(options, {
+      now: () => now,
+      witnesses: () => ({}),
+      heldBy: () => ({ account: "acct_agy", cutOff }),
+      runtime: () => undefined,
+    } as never);
+  }
+
+  // INF-11388 review: a spent group limit resets like the plan's allowance, so
+  // the thread names that reset, never usage credits.
+  it("names the group's reset, and keeps the credits words for a model hold with no group", () => {
+    const fixture = record();
+    try {
+      const active = { ...fixture.record, status: "active" as const };
+      const group = heldOn({
+        class: "no_headroom",
+        model: "claude-sonnet-5-5",
+        limit: "Claude and GPT models",
+        resetsAt,
+      }).workWaitFacts(active).hold;
+      expect(group).toEqual({ class: "no_headroom", provider: "Antigravity", resetsAt });
+      expect(threadWaitWords({ on: "account", hold: group }, "crewmate 3", now)).toContain(
+        "your Antigravity plan's allowance is used up and resets",
+      );
+      const credits = heldOn({
+        class: "no_headroom",
+        model: "claude-opus-5-5",
+        resetsAt,
+      }).workWaitFacts(active).hold;
+      expect(credits).toEqual({
+        class: "no_headroom",
+        provider: "Antigravity",
+        resetsAt,
+        model: "claude-opus-5-5",
+      });
     } finally {
       fixture.db.close();
     }

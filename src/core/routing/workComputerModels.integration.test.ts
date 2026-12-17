@@ -82,7 +82,7 @@ async function computer(name: string, accountId: string, rail: "home" | "own") {
   });
   own.antigravity.connect(
     own.vault,
-    { record: () => {} },
+    { replace: () => {} },
     { latest: () => undefined, refresh: async () => undefined },
     (id, cutOff) => own.vault.noteCutOff(id, cutOff),
     { served: own.served, accountsDir },

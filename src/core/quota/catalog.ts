@@ -132,7 +132,14 @@ export function limitingResetOf(
   const row = routingRow(provider, nowMs);
   if (!row) return undefined;
   const scope = modelScope(row, nowMs, modelId);
-  if (!scope) return undefined;
+  return scope ? scopeResetOf(row, scope, nowMs) : undefined;
+}
+
+function scopeResetOf(
+  row: QuotaProviderView,
+  scope: ScopeSignals,
+  nowMs: number,
+): number | undefined {
   if (scope.effectivePercentRemaining !== undefined && scope.effectivePercentRemaining <= 0) {
     const bounds = new Set(scope.boundedBy);
     let latest: number | undefined;
@@ -151,6 +158,34 @@ export function limitingResetOf(
     return latest;
   }
   return row.windows.find((window) => window.id === scope.limitingWindowId)?.resetsAtMs;
+}
+
+/**
+ * The room left in each model group of an account whose every limit names
+ * its models (Antigravity's usage report), for a reader that has no
+ * account-wide number to show: empty when an account-wide bound exists.
+ * `group` is the window's model slug, families joined by "+".
+ */
+export function modelGroupRooms(
+  provider: QuotaProviderView,
+  nowMs: number,
+): { group: string; percent: number; resetsAtMs?: number }[] {
+  const row = routingRow(provider, nowMs);
+  if (!row) return [];
+  const view = providerScopes(row, nowMs);
+  if (view.allModels) return [];
+  return view.scopes.flatMap((scope) => {
+    const percent = scope.effectivePercentRemaining;
+    if (!scope.scope.startsWith("model:") || percent === undefined) return [];
+    const resetsAtMs = scopeResetOf(row, scope, nowMs);
+    return [
+      {
+        group: scope.scope.slice("model:".length),
+        percent,
+        ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
+      },
+    ];
+  });
 }
 
 /**

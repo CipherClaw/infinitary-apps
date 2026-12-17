@@ -120,7 +120,7 @@ describe("AccountSelector", () => {
         { id: "model:gemini:7d", label: "weekly (Gemini)", percentRemaining: gemini, ...week },
         {
           id: "model:claude+gpt:7d",
-          label: "weekly (Claude and GPT)",
+          label: "weekly (Claude, GPT)",
           percentRemaining: claude,
           ...week,
         },

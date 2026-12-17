@@ -63,7 +63,7 @@ function windowLabel(windowId: string): string {
   if (known) return known;
   // A model group's weekly limit (`groupWindowId`, Antigravity) by the families it names.
   const group = /^model:([a-z0-9+]+):7d$/.exec(windowId)?.[1];
-  if (group) return `weekly (${group.split("+").map(familyName).join(" and ")})`;
+  if (group) return `${WINDOW_LABELS.seven_day} (${group.split("+").map(familyName).join(", ")})`;
   return windowId.replace(/_/g, " ");
 }
 
@@ -123,6 +123,7 @@ export class PushedQuotaStore {
     for (const windowId of this.readings.get(accountId)?.keys() ?? []) {
       if (kept.has(windowId)) continue;
       this.readings.get(accountId)?.delete(windowId);
+      // i18n-exempt: a statement, never shown
       this.db
         ?.prepare("DELETE FROM pushed_quota WHERE account_id = ? AND window_id = ?")
         .run(accountId, windowId);

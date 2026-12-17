@@ -271,7 +271,10 @@ export class WorkPostures {
       ...(cutOff.class === "no_headroom" && cutOff.resetsAt !== undefined
         ? { resetsAt: cutOff.resetsAt }
         : {}),
-      ...(cutOff.model ? { model: cutOff.model } : {}),
+      // A model group's spent limit resets like the plan's allowance, so its
+      // hold takes the plan-reset words, never the usage-credits ones a model
+      // hold carries (threadWait.ts, heldWords).
+      ...(cutOff.model && cutOff.limit === undefined ? { model: cutOff.model } : {}),
       ...(place ? { where: place.where } : {}),
     };
   }

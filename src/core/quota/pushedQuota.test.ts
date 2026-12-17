@@ -156,7 +156,7 @@ describe("pushedProviderViews", () => {
       NOW,
     );
     expect(row?.windows.map((window) => window.label)).toEqual([
-      "weekly (Claude and GPT)",
+      "weekly (Claude, GPT)",
       "weekly (Gemini)",
     ]);
   });

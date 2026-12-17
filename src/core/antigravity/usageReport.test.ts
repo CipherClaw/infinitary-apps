@@ -131,7 +131,7 @@ describe("what a spent Antigravity limit holds", () => {
   const UP_TO_ONE: Limit[][] = [[], ...LIMITS.map((limit) => [limit])];
   const UP_TO_TWO: Limit[][] = [...UP_TO_ONE];
   for (const first of LIMITS) for (const second of LIMITS) UP_TO_TWO.push([first, second]);
-  const MODELS = [
+  const MODELS: { id: string; group: 0 | 1 | undefined }[] = [
     { id: "gemini-4-hydrogen", group: 0 },
     { id: "claude-opus-5-5", group: 1 },
     { id: "gpt-oss-120b", group: 1 },

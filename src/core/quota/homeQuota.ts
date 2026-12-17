@@ -43,6 +43,7 @@ import {
   effectiveFromProvider,
   heldReadingNote,
   limitingResetOf,
+  modelGroupRooms,
 } from "./catalog";
 import { stampSnapshot } from "./creditsSwitch";
 import { createFixtureRefresh } from "./fixture";
@@ -642,10 +643,20 @@ function lineParts(
     .filter((provider) => provider.status === "ok")
     .flatMap((provider) => {
       const effective = effectiveFromProvider(provider, now);
-      if (typeof effective.effectivePercentRemaining !== "number") return [];
       const subject = `${
         provider.accountLabel ? `${provider.provider}/${provider.accountLabel}` : provider.provider
       }${on}`;
+      if (typeof effective.effectivePercentRemaining !== "number") {
+        // Every limit names its models, so each group's room stands alone.
+        const groups = modelGroupRooms(provider, now).map(({ group, percent, resetsAtMs }) => {
+          const reset =
+            percent <= 0 && resetsAtMs !== undefined
+              ? ` (resets ${formatServedLocalTime(resetsAtMs, zone)})`
+              : "";
+          return `${group} models ${Math.round(percent)}%${reset}`;
+        });
+        return groups.length > 0 ? [`${subject} ${groups.join(", ")}`] : [];
+      }
       const priority =
         typeof effective.spendPriority === "number"
           ? ` (spend priority ${effective.spendPriority.toFixed(2)})`

@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { STARTER_SLOTS } from "@shared/modelSlots";
 import { describe, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
@@ -37,10 +38,17 @@ import { familyOf } from "./usageReport";
  * With `INFINITARY_ANTIGRAVITY_LIVE_FAMILY` set, such as `claude`, the turn
  * runs on a model of that family the sign-in offers, as #982 asks of a
  * Claude crewmate; a sign-in that offers none fails naming what it offers.
+ *
+ * With `INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR` set to an app account's
+ * Antigravity folder (`accounts/google-antigravity/<id>/home/.gemini`), the
+ * turn runs on that account's sign-in the way the app runs a crewmate on it,
+ * in a crew folder of its own linked to the account's token, so the person
+ * signs in from the app alone.
  */
 
 const LIVE = process.env.INFINITARY_ANTIGRAVITY_TOOLS_LIVE === "1";
 const FAMILY = process.env.INFINITARY_ANTIGRAVITY_LIVE_FAMILY;
+const ACCOUNT_DIR = process.env.INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR;
 
 // A cold program start, a model choice and one turn with two tool calls.
 vi.setConfig({ testTimeout: 300_000 });
@@ -62,6 +70,7 @@ describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
         const command = resolveAgyExecutable(env);
         return command ? { command, args: ["acp"] } : undefined;
       },
+      ...(ACCOUNT_DIR ? { accountFolder: () => ACCOUNT_DIR } : {}),
       onOffered: (_accountId, models) => {
         offered = models;
       },
@@ -81,6 +90,15 @@ describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
       await probe.closed();
       model = offered.find((each) => familyOf(each) === FAMILY);
       expect(model, `offered: ${offered.map((each) => each.id).join(", ")}`).toBeDefined();
+      // The levels a sign-in starts with name this family's models by id, so
+      // the sign-in must offer each of them under that id.
+      const starters = Object.keys(STARTER_SLOTS[ANTIGRAVITY_PROVIDER_ID] ?? {}).filter(
+        (id) => familyOf({ id }) === FAMILY,
+      );
+      expect(
+        starters.filter((id) => !offered.some((each) => each.id === id)),
+        `offered: ${offered.map((each) => each.id).join(", ")}`,
+      ).toEqual([]);
     }
     const session = await factory.open(
       model ? { ...spec, model: { provider: ANTIGRAVITY_PROVIDER_ID, id: model.id } } : spec,

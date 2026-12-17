@@ -7376,68 +7376,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityModelUnconfirmed() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يؤكد Antigravity نموذج Gemini، لذلك لم يرسل إليه Infinitary أي عمل.`;
+        return `لم يؤكد Antigravity النموذج، لذلك لم يرسل إليه Infinitary أي عمل.`;
       case "de":
-        return `Antigravity hat das Gemini-Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.`;
+        return `Antigravity hat das Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.`;
       case "es":
-        return `Antigravity no confirmó el modelo Gemini, así que Infinitary no le envió trabajo.`;
+        return `Antigravity no confirmó el modelo, así que Infinitary no le envió trabajo.`;
       case "fr":
-        return `Antigravity n’a pas confirmé le modèle Gemini, donc Infinitary ne lui a envoyé aucun travail.`;
+        return `Antigravity n’a pas confirmé le modèle, donc Infinitary ne lui a envoyé aucun travail.`;
       case "ja":
-        return `Antigravity が Gemini モデルを確認しなかったため、Infinitary は作業を送りませんでした。`;
+        return `Antigravity がモデルを確認しなかったため、Infinitary は作業を送りませんでした。`;
       case "ko":
-        return `Antigravity가 Gemini 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.`;
+        return `Antigravity가 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.`;
       case "pl":
-        return `Antigravity nie potwierdziło modelu Gemini, więc Infinitary nie wysłało mu żadnej pracy.`;
+        return `Antigravity nie potwierdziło modelu, więc Infinitary nie wysłało mu żadnej pracy.`;
       case "pt-BR":
-        return `O Antigravity não confirmou o modelo Gemini, então o Infinitary não enviou trabalho a ele.`;
+        return `O Antigravity não confirmou o modelo, então o Infinitary não enviou trabalho a ele.`;
       case "ru":
-        return `Antigravity не подтвердил модель Gemini, поэтому Infinitary не отправил ему работу.`;
+        return `Antigravity не подтвердил модель, поэтому Infinitary не отправил ему работу.`;
       case "vi":
-        return `Antigravity không xác nhận mô hình Gemini, nên Infinitary đã không gửi công việc.`;
+        return `Antigravity không xác nhận mô hình, nên Infinitary đã không gửi công việc.`;
       case "zh-Hans":
-        return `Antigravity 没有确认 Gemini 模型，所以 Infinitary 没有给它发送任何工作。`;
+        return `Antigravity 没有确认模型，所以 Infinitary 没有给它发送任何工作。`;
       case "zh-Hant":
-        return `Antigravity 沒有確認 Gemini 模型，所以 Infinitary 沒有傳送任何工作給它。`;
+        return `Antigravity 沒有確認模型，所以 Infinitary 沒有傳送任何工作給它。`;
       case "en-XA":
-        return `[Åñţîĝŕáṽîţý ðîð ñöţ çöñƒîŕɱ ţĥé Ĝéɱîñî ɱöðéļ, šö Îñƒîñîţáŕý šéñţ îţ ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñţîĝŕáṽîţý ðîð ñöţ çöñƒîŕɱ ţĥé ɱöðéļ, šö Îñƒîñîţáŕý šéñţ îţ ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Antigravity did not confirm the Gemini model, so Infinitary sent it no work.‬`;
+        return `‮Antigravity did not confirm the model, so Infinitary sent it no work.‬`;
     }
-    return `Antigravity did not confirm the Gemini model, so Infinitary sent it no work.`;
-  }
-  function accountsAntigravityNoGemini() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يقدّم Antigravity أي نموذج Gemini مع تسجيل الدخول هذا.`;
-      case "de":
-        return `Antigravity bietet mit dieser Anmeldung kein Gemini-Modell an.`;
-      case "es":
-        return `Antigravity no ofrece ningún modelo Gemini con este inicio de sesión.`;
-      case "fr":
-        return `Antigravity ne propose aucun modèle Gemini avec cette connexion.`;
-      case "ja":
-        return `このサインインでは、Antigravity は Gemini モデルを提供していません。`;
-      case "ko":
-        return `이 로그인에서는 Antigravity가 Gemini 모델을 제공하지 않아요.`;
-      case "pl":
-        return `Antigravity nie oferuje żadnego modelu Gemini przy tym logowaniu.`;
-      case "pt-BR":
-        return `O Antigravity não oferece nenhum modelo Gemini com este login.`;
-      case "ru":
-        return `Antigravity не предлагает ни одной модели Gemini с этим входом.`;
-      case "vi":
-        return `Antigravity không cung cấp mô hình Gemini nào trên tài khoản đăng nhập này.`;
-      case "zh-Hans":
-        return `此登录下 Antigravity 不提供任何 Gemini 模型。`;
-      case "zh-Hant":
-        return `此登入下 Antigravity 不提供任何 Gemini 模型。`;
-      case "en-XA":
-        return `[Åñţîĝŕáṽîţý öƒƒéŕš ñö Ĝéɱîñî ɱöðéļ öñ ţĥîš šîĝñ-îñ. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Antigravity offers no Gemini model on this sign-in.‬`;
-    }
-    return `Antigravity offers no Gemini model on this sign-in.`;
+    return `Antigravity did not confirm the model, so Infinitary sent it no work.`;
   }
   function accountsAntigravityNoModel() {
     switch (currentLanguage()) {
@@ -7572,40 +7539,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Antigravity on ${here} cannot reach Infinitary's tools. Update Antigravity, then start the task again.`;
   }
-  function accountsAntigravityNotGemini(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `يشغّل Infinitary ‏Antigravity على نماذج Gemini فقط، و${model} ليس منها.`;
-      case "de":
-        return `Infinitary nutzt Antigravity nur mit Gemini-Modellen, und ${model} ist keins.`;
-      case "es":
-        return `Infinitary usa Antigravity solo con modelos Gemini, y ${model} no es uno de ellos.`;
-      case "fr":
-        return `Infinitary n’utilise Antigravity qu’avec des modèles Gemini, et ${model} n’en est pas un.`;
-      case "ja":
-        return `Infinitary は Antigravity を Gemini モデルでのみ使います。${model} は Gemini モデルではありません。`;
-      case "ko":
-        return `Infinitary는 Antigravity를 Gemini 모델로만 써요. ${model}은(는) Gemini 모델이 아니에요.`;
-      case "pl":
-        return `Infinitary uruchamia Antigravity tylko na modelach Gemini, a ${model} do nich nie należy.`;
-      case "pt-BR":
-        return `O Infinitary usa o Antigravity só com modelos Gemini, e ${model} não é um deles.`;
-      case "ru":
-        return `Infinitary запускает Antigravity только на моделях Gemini, а модель ${model} к ним не относится.`;
-      case "vi":
-        return `Infinitary chỉ chạy Antigravity trên các mô hình Gemini, và ${model} không thuộc nhóm này.`;
-      case "zh-Hans":
-        return `Infinitary 只用 Gemini 模型运行 Antigravity，而 ${model} 不是 Gemini 模型。`;
-      case "zh-Hant":
-        return `Infinitary 只用 Gemini 模型執行 Antigravity，而 ${model} 不是 Gemini 模型。`;
-      case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš Åñţîĝŕáṽîţý öñ Ĝéɱîñî ɱöðéļš öñļý, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Infinitary runs Antigravity on Gemini models only, and ‬${model}‮ is not one.‬`;
-    }
-    return `Infinitary runs Antigravity on Gemini models only, and ${model} is not one.`;
-  }
   function accountsAntigravityNotNow() {
     switch (currentLanguage()) {
       case "ar":
@@ -7639,39 +7572,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not now`;
   }
+  function accountsAntigravityOnlyOrchestrator() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يقدّم Antigravity مع تسجيل الدخول هذا إلا نماذج Orchestrator، وInfinitary لا يشغّلها.`;
+      case "de":
+        return `Antigravity bietet mit dieser Anmeldung nur Orchestrator-Modelle an, und Infinitary führt diese nicht aus.`;
+      case "es":
+        return `Antigravity solo ofrece modelos Orchestrator con este inicio de sesión, e Infinitary no los ejecuta.`;
+      case "fr":
+        return `Antigravity ne propose que des modèles Orchestrator avec cette connexion, et Infinitary ne les exécute pas.`;
+      case "ja":
+        return `このサインインでは、Antigravity は Orchestrator モデルしか提供しておらず、Infinitary はそれらを実行しません。`;
+      case "ko":
+        return `이 로그인에서는 Antigravity가 Orchestrator 모델만 제공하는데, Infinitary는 이 모델들을 실행하지 않아요.`;
+      case "pl":
+        return `Antigravity oferuje przy tym logowaniu tylko modele Orchestrator, a Infinitary ich nie uruchamia.`;
+      case "pt-BR":
+        return `O Antigravity oferece só modelos Orchestrator com este login, e o Infinitary não os executa.`;
+      case "ru":
+        return `С этим входом Antigravity предлагает только модели Orchestrator, а Infinitary их не запускает.`;
+      case "vi":
+        return `Antigravity chỉ cung cấp các mô hình Orchestrator trên tài khoản đăng nhập này, và Infinitary không chạy các mô hình đó.`;
+      case "zh-Hans":
+        return `此登录下 Antigravity 只提供 Orchestrator 模型，而 Infinitary 不运行这些模型。`;
+      case "zh-Hant":
+        return `此登入下 Antigravity 只提供 Orchestrator 模型，而 Infinitary 不執行這些模型。`;
+      case "en-XA":
+        return `[Åñţîĝŕáṽîţý öƒƒéŕš öñļý Öŕçĥéšţŕáţöŕ ɱöðéļš öñ ţĥîš šîĝñ-îñ, áñð Îñƒîñîţáŕý ðöéš ñöţ ŕûñ ţĥöšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Antigravity offers only Orchestrator models on this sign-in, and Infinitary does not run those.‬`;
+    }
+    return `Antigravity offers only Orchestrator models on this sign-in, and Infinitary does not run those.`;
+  }
   function accountsAntigravityOrchestrator(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل ${model} داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.`;
+        return `يجمع ${model} بين مخطِّط ومنفِّذ، لكلٍّ منهما مستوى استدلال تختاره إعدادات Antigravity نفسه، ولا يستطيع Infinitary اختيارهما ولا عرضهما، لذلك لا يشغّله.`;
       case "de":
-        return `${model} funktioniert nur in Antigravity, daher kann Infinitary es nicht ausführen.`;
+        return `${model} kombiniert einen Planer und einen Ausführer mit jeweils eigenem Denkaufwand, die Antigravitys eigene Einstellungen wählen, und Infinitary kann sie weder wählen noch anzeigen, deshalb führt es das Modell nicht aus.`;
       case "es":
-        return `${model} solo funciona dentro de Antigravity, así que Infinitary no puede ejecutarlo.`;
+        return `${model} combina un planificador y un ejecutor, cada uno con un nivel de razonamiento, que eligen los propios ajustes de Antigravity, e Infinitary no puede elegirlos ni mostrarlos, así que no lo ejecuta.`;
       case "fr":
-        return `${model} ne fonctionne que dans Antigravity, Infinitary ne peut donc pas l’exécuter.`;
+        return `${model} associe un planificateur et un exécutant, chacun avec un niveau de raisonnement, que choisissent les réglages propres d’Antigravity, et Infinitary ne peut ni les choisir ni les afficher, il ne l’exécute donc pas.`;
       case "ja":
-        return `${model} は Antigravity 内でのみ動作するため、Infinitary では実行できません。`;
+        return `${model} はプランナーとエグゼキューターを組み合わせたモデルで、それぞれの推論レベルは Antigravity 自身の設定が選びます。Infinitary はそれらを選ぶことも表示することもできないため、このモデルは実行しません。`;
       case "ko":
-        return `${model}은(는) Antigravity 안에서만 작동해서 Infinitary에서 실행할 수 없어요.`;
+        return `${model}은(는) 플래너와 실행기를 함께 쓰고, 각각의 추론 수준은 Antigravity 자체 설정이 정해요. Infinitary는 이를 고르거나 보여 줄 수 없어서 이 모델을 실행하지 않아요.`;
       case "pl":
-        return `Model ${model} działa tylko wewnątrz Antigravity, więc Infinitary nie może go uruchomić.`;
+        return `Model ${model} łączy planistę i wykonawcę, każdego z własnym poziomem rozumowania, które wybierają własne ustawienia Antigravity, a Infinitary nie może ich ani wybrać, ani pokazać, więc go nie uruchamia.`;
       case "pt-BR":
-        return `O ${model} funciona só dentro do Antigravity, então o Infinitary não pode executá-lo.`;
+        return `O ${model} combina um planejador e um executor, cada um com um nível de raciocínio, escolhidos pelos próprios ajustes do Antigravity, e o Infinitary não consegue escolhê-los nem mostrá-los, então não o executa.`;
       case "ru":
-        return `Модель ${model} работает только внутри Antigravity, поэтому Infinitary не может её запустить.`;
+        return `Модель ${model} объединяет планировщика и исполнителя, у каждого свой уровень рассуждений, и их выбирают собственные настройки Antigravity, а Infinitary не может ни выбрать их, ни показать, поэтому не запускает эту модель.`;
       case "vi":
-        return `${model} chỉ hoạt động bên trong Antigravity, nên Infinitary không thể chạy mô hình này.`;
+        return `${model} ghép một mô hình lập kế hoạch với một mô hình thực thi, mỗi mô hình có một mức suy luận do chính cài đặt của Antigravity chọn, và Infinitary không thể chọn cũng không thể hiển thị chúng, nên không chạy mô hình này.`;
       case "zh-Hans":
-        return `${model} 只能在 Antigravity 内使用，因此 Infinitary 无法运行它。`;
+        return `${model} 由一个规划模型和一个执行模型组成，各自的推理级别由 Antigravity 自己的设置选择，Infinitary 既无法选择也无法显示它们，因此不运行它。`;
       case "zh-Hant":
-        return `${model} 只能在 Antigravity 內使用，因此 Infinitary 無法執行它。`;
+        return `${model} 由一個規劃模型和一個執行模型組成，各自的推理等級由 Antigravity 自己的設定選擇，Infinitary 既無法選擇也無法顯示它們，因此不執行它。`;
       case "en-XA":
-        return `[${model} ŵöŕķš öñļý îñšîðé Åñţîĝŕáṽîţý, šö Îñƒîñîţáŕý çáññöţ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${model} þáîŕš á þļáññéŕ áñð áñ éẋéçûţöŕ, éáçĥ ŵîţĥ á ţĥîñķîñĝ ļéṽéļ, ţĥáţ Åñţîĝŕáṽîţý'š öŵñ šéţţîñĝš çĥööšé, áñð Îñƒîñîţáŕý çáñ ñéîţĥéŕ çĥööšé ñöŕ šĥöŵ ţĥéɱ, šö îţ ðöéš ñöţ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${model}‮ works only inside Antigravity, so Infinitary cannot run it.‬`;
+        return `${model}‮ pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.‬`;
     }
-    return `${model} works only inside Antigravity, so Infinitary cannot run it.`;
+    return `${model} pairs a planner and an executor, each with a thinking level, that Antigravity's own settings choose, and Infinitary can neither choose nor show them, so it does not run it.`;
   }
   function accountsAntigravityRepositorySkillsOff(input2) {
     const here = input2.here;
@@ -8078,6 +8044,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.`;
   }
+  function accountsAntigravityWarningClaude() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عندما تقدّم خطتك Claude، يبدأ Claude Opus نموذجًا للمهام الصعبة وClaude Sonnet نموذجًا للمهام العادية، لذا يستهلك أفراد الطاقم حصة Claude في خطتك منذ تسجيل الدخول إلى أن تغيّر مستوياتهما في الإعدادات.`;
+      case "de":
+        return `Wenn dein Tarif Claude enthält, startet Claude Opus als Modell für schwierige Aufgaben und Claude Sonnet für normale Aufgaben, deshalb verbrauchen Crewmitglieder ab der Anmeldung das Claude-Kontingent deines Tarifs, bis du ihre Stufen in den Einstellungen änderst.`;
+      case "es":
+        return `Cuando tu plan ofrece Claude, Claude Opus empieza como modelo para tareas difíciles y Claude Sonnet para tareas normales, así que los tripulantes gastan la cuota de Claude de tu plan desde el inicio de sesión hasta que cambies sus niveles en Configuración.`;
+      case "fr":
+        return `Lorsque votre forfait propose Claude, Claude Opus démarre comme modèle pour les tâches difficiles et Claude Sonnet pour les tâches normales, donc les équipiers consomment le quota Claude de votre forfait dès la connexion, jusqu’à ce que vous changiez leurs niveaux dans Réglages.`;
+      case "ja":
+        return `プランで Claude が使える場合、Claude Opus は難しいタスク用モデル、Claude Sonnet は通常のタスク用モデルとして始まります。そのため、設定でこれらのレベルを変えるまで、乗組員はサインインした時点からプランの Claude の利用枠を使います。`;
+      case "ko":
+        return `요금제에서 Claude를 제공하면 Claude Opus는 어려운 작업용 모델로, Claude Sonnet은 일반 작업용 모델로 시작해요. 그래서 설정에서 수준을 바꿀 때까지 선원들은 로그인한 순간부터 요금제의 Claude 사용 한도를 써요.`;
+      case "pl":
+        return `Gdy twój plan oferuje Claude, Claude Opus zaczyna jako model do trudnych zadań, a Claude Sonnet do zwykłych zadań, więc członkowie załogi zużywają limit Claude z twojego planu od zalogowania, dopóki nie zmienisz ich poziomów w Ustawieniach.`;
+      case "pt-BR":
+        return `Quando seu plano oferece o Claude, o Claude Opus começa como modelo para tarefas difíceis e o Claude Sonnet para tarefas normais, então os tripulantes gastam a cota do Claude do seu plano desde o login até você mudar os níveis deles em Ajustes.`;
+      case "ru":
+        return `Если ваш тариф включает Claude, Claude Opus изначально стоит как модель для сложных задач, а Claude Sonnet — для обычных, поэтому члены экипажа расходуют лимит Claude вашего тарифа с момента входа, пока вы не измените их уровни в Настройках.`;
+      case "vi":
+        return `Khi gói của bạn có Claude, Claude Opus bắt đầu là mô hình cho tác vụ khó và Claude Sonnet cho tác vụ thường, nên các thủy thủ dùng hạn mức Claude trong gói của bạn ngay từ khi đăng nhập cho đến khi bạn đổi mức của chúng trong Cài đặt.`;
+      case "zh-Hans":
+        return `当你的套餐提供 Claude 时，Claude Opus 一开始是困难任务的模型，Claude Sonnet 是普通任务的模型，所以从登录起船员就会消耗你套餐中的 Claude 额度，直到你在设置中更改它们的级别。`;
+      case "zh-Hant":
+        return `當你的方案提供 Claude 時，Claude Opus 一開始是困難任務的模型，Claude Sonnet 是一般任務的模型，所以從登入起船員就會消耗你方案中的 Claude 額度，直到你在設定中變更它們的等級。`;
+      case "en-XA":
+        return `[Ŵĥéñ ýöûŕ þļáñ öƒƒéŕš Çļáûðé, Çļáûðé Öþûš šţáŕţš áš á ɱöðéļ ƒöŕ ĥáŕð ţášķš áñð Çļáûðé Šöññéţ ƒöŕ ñöŕɱáļ ţášķš, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé ƒŕöɱ šîĝñ-îñ ûñţîļ ýöû çĥáñĝé ţĥéîŕ ļéṽéļš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When your plan offers Claude, Claude Opus starts as a model for hard tasks and Claude Sonnet for normal tasks, so crewmates spend your plan's Claude allowance from sign-in until you change their levels in Settings.‬`;
+    }
+    return `When your plan offers Claude, Claude Opus starts as a model for hard tasks and Claude Sonnet for normal tasks, so crewmates spend your plan's Claude allowance from sign-in until you change their levels in Settings.`;
+  }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
       case "ar":
@@ -8148,35 +8147,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const here = input2.here;
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل أفراد الطاقم على نماذج Gemini في خطتك، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
+        return `يعمل أفراد الطاقم على النماذج التي تقدّمها خطتك، ومنها نماذج Claude، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
       case "de":
-        return `Crewmitglieder arbeiten mit den Gemini-Modellen deines Tarifs, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
+        return `Crewmitglieder arbeiten mit den Modellen, die dein Tarif anbietet, Claude-Modelle eingeschlossen, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
       case "es":
-        return `Los tripulantes usan los modelos Gemini de tu plan, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
+        return `Los tripulantes usan los modelos que ofrece tu plan, incluidos los modelos de Claude, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
       case "fr":
-        return `Les équipiers utilisent les modèles Gemini de votre forfait, via Antigravity sur ${here} et votre propre connexion Google.`;
+        return `Les équipiers utilisent les modèles que propose votre forfait, modèles Claude compris, via Antigravity sur ${here} et votre propre connexion Google.`;
       case "ja":
-        return `乗組員は、${here} の Antigravity とあなた自身の Google サインインを通じて、プランの Gemini モデルで動きます。`;
+        return `乗組員は、${here} の Antigravity とあなた自身の Google サインインを通じて、Claude のモデルを含め、プランが提供するモデルで動きます。`;
       case "ko":
-        return `선원들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해 요금제의 Gemini 모델로 일해요.`;
+        return `선원들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해, Claude 모델을 포함해 요금제가 제공하는 모델로 일해요.`;
       case "pl":
-        return `Członkowie załogi działają na modelach Gemini z twojego planu, przez Antigravity na ${here} i twoje własne logowanie Google.`;
+        return `Członkowie załogi działają na modelach, które oferuje twój plan, w tym na modelach Claude, przez Antigravity na ${here} i twoje własne logowanie Google.`;
       case "pt-BR":
-        return `Os tripulantes usam os modelos Gemini do seu plano, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
+        return `Os tripulantes usam os modelos que seu plano oferece, incluindo os modelos do Claude, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
       case "ru":
-        return `Члены экипажа работают на моделях Gemini из вашего тарифа — через Antigravity на ${here} и ваш собственный вход в Google.`;
+        return `Члены экипажа работают на моделях, которые предлагает ваш тариф, включая модели Claude, — через Antigravity на ${here} и ваш собственный вход в Google.`;
       case "vi":
-        return `Các thủy thủ chạy trên các mô hình Gemini trong gói của bạn, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
+        return `Các thủy thủ chạy trên các mô hình mà gói của bạn cung cấp, gồm cả các mô hình Claude, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
       case "zh-Hans":
-        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的 Gemini 模型。`;
+        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐提供的模型，包括 Claude 模型。`;
       case "zh-Hant":
-        return `船員會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案中的 Gemini 模型。`;
+        return `船員會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案提供的模型，包括 Claude 模型。`;
       case "en-XA":
-        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé Ĝéɱîñî ɱöðéļš îñ ýöûŕ þļáñ, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš, Çļáûðé ɱöðéļš îñçļûðéð, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crewmates run on the Gemini models in your plan, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
+        return `‮Crewmates run on the models your plan offers, Claude models included, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
     }
-    return `Crewmates run on the Gemini models in your plan, through Antigravity on ${here} and your own Google sign-in.`;
+    return `Crewmates run on the models your plan offers, Claude models included, through Antigravity on ${here} and your own Google sign-in.`;
   }
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
@@ -238257,13 +238256,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityMissingApp,
     accountsAntigravityModelNotOffered,
     accountsAntigravityModelUnconfirmed,
-    accountsAntigravityNoGemini,
     accountsAntigravityNoModel,
     accountsAntigravityNoOneShot,
     accountsAntigravityNoReader,
     accountsAntigravityNoTools,
-    accountsAntigravityNotGemini,
     accountsAntigravityNotNow,
+    accountsAntigravityOnlyOrchestrator,
     accountsAntigravityOrchestrator,
     accountsAntigravityRepositorySkillsOff,
     accountsAntigravitySignInGo,
@@ -238277,6 +238275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityTurnLimit,
     accountsAntigravityTurnLimitUnknown,
     accountsAntigravityWarningAllowed,
+    accountsAntigravityWarningClaude,
     accountsAntigravityWarningCrewOnly,
     accountsAntigravityWarningFaq,
     accountsAntigravityWarningRuns,
@@ -244692,13 +244691,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityMissingApp": ["here"],
     "accountsAntigravityModelNotOffered": ["model"],
     "accountsAntigravityModelUnconfirmed": [],
-    "accountsAntigravityNoGemini": [],
     "accountsAntigravityNoModel": [],
     "accountsAntigravityNoOneShot": [],
     "accountsAntigravityNoReader": [],
     "accountsAntigravityNoTools": ["here"],
-    "accountsAntigravityNotGemini": ["model"],
     "accountsAntigravityNotNow": [],
+    "accountsAntigravityOnlyOrchestrator": [],
     "accountsAntigravityOrchestrator": ["model"],
     "accountsAntigravityRepositorySkillsOff": ["here"],
     "accountsAntigravitySignInGo": [],
@@ -244712,6 +244710,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityTurnLimit": ["reason"],
     "accountsAntigravityTurnLimitUnknown": [],
     "accountsAntigravityWarningAllowed": [],
+    "accountsAntigravityWarningClaude": [],
     "accountsAntigravityWarningCrewOnly": [],
     "accountsAntigravityWarningFaq": [],
     "accountsAntigravityWarningRuns": ["here"],
@@ -260779,9 +260778,18 @@ ${FRAME_KEYBOARD_SCRIPT}
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
-     * Absent when none stands.
+     * Absent when none stands. `limit` names the model group whose own spent
+     * limit holds the model, as the provider names it, when that and not
+     * usage credits is what is spent (`model-hold-limits.md`).
      */
-    modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
+    modelHolds: array(
+      object({
+        model: string(),
+        since: number(),
+        resetsAt: number(),
+        limit: string().optional()
+      })
+    ).optional()
   });
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
   const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
@@ -265514,7 +265522,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
     /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
-    model: string().min(1).optional()
+    model: string().min(1).optional(),
+    /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
+    limit: string().min(1).optional()
   });
   const taskStatusSchema$1 = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });
