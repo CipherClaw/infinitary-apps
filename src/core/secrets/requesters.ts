@@ -1,6 +1,13 @@
 import type { EndedUseReceipt, UseReceipt } from "./requests";
 
 /**
+ * What the captain's Allow on a crew program's use card gives its task beside
+ * the key (docs/secrets.md, "One yes for a check and its key"): the card, as
+ * its title read when drawn, and the crewmate's reason, which names the check.
+ */
+export type SecretUseConsent = { card: string; title: string; reason: string };
+
+/**
  * Which tasks asked for each Secrets use (docs/secrets.md, "Trusted controller"): the
  * tasks that named it, those still waiting for its end, and those its answer
  * told it waits on the captain, who hear once when it starts. Process-local:

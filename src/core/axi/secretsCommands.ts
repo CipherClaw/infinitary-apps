@@ -136,7 +136,7 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
   inject: {
     usage: "inject --env '<JSON references>' --reason '<why>' --id <intent> -- <program> [args...]",
     description:
-      "Request one exact program operation. Values go only to the approved recipient, not this shell. Approval is separate.",
+      "Request one exact program operation. Values go only to the approved recipient, not this shell. Approval is separate. --reason is what the captain reads on the card: for a check, name it, what it may cost and that its yes lasts for the rest of the task.",
     flags: { "--env": "value", "--reason": "value", "--id": "value" },
     run: async (args, connection) => {
       let env: unknown;

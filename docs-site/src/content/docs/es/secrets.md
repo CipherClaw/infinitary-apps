@@ -11,7 +11,7 @@ source:
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "413a133149d83767"
+    "772884be728eb1ea"
   "#when-several-runs-wait":
     "efa61dd02027b4c2"
   "#saved-decisions":
@@ -138,7 +138,8 @@ Una línea encima de los botones dice hasta dónde llega cada uno.
 Cada permiso te pide confirmar primero: en una Mac con Touch ID o tu contraseña, en Linux con tu contraseña, y en Windows con Windows Hello o tu contraseña de Windows.
 Donde Windows Hello está configurado, Windows te pide tu cara, tu huella o tu PIN en lugar de tu contraseña.
 Lo que recibe un secreto puede guardarlo.
-Permitir nunca aprueba una acción aparte, como desplegar o enviar algo.
+Cuando el motivo del tripulante nombra una prueba, como probar una llamada de voz, permitir también le da a esa tarea tu sí para la prueba hasta que la tarea termine, así que el tripulante te pregunta solo en esta tarjeta.
+Permitir nunca aprueba nada más, como desplegar o enviar algo.
 El tripulante se entera de cuándo empieza su programa, para seguir trabajando, y de si la ejecución terminó, nunca de lo que imprimió.
 Una petición te espera mientras su tarea siga abierta, así que puedes responderla horas después.
 Si mientras tanto cambió algo que usaría, como el programa o el secreto, Infinitary no ejecuta nada y el tripulante vuelve a preguntar.

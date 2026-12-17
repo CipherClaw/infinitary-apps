@@ -86,7 +86,13 @@ import type { RecoveryFiles } from "./recoveryArchive";
 import { newReference } from "./references";
 import { SecretRemoteDecisions } from "./remoteDecisions";
 import { stopDevice } from "./removalQuestion";
-import { cutOffTasks, intentTask, taskIntent, UseRequesters } from "./requesters";
+import {
+  cutOffTasks,
+  intentTask,
+  type SecretUseConsent,
+  taskIntent,
+  UseRequesters,
+} from "./requesters";
 import {
   type EndedUseReceipt,
   type Injection,
@@ -135,8 +141,12 @@ export type SecretsSettingsOptions = {
   /**
    * A requester told its use waits on the captain hears once when the
    * approved program starts, so it no longer waits on the captain for it.
+   * A crew program's use also carries `consent`: the card the captain allowed
+   * it on and the crewmate's reason, which the task keeps as the captain's
+   * yes for the check that reason names, apart from the secret's own
+   * permission (docs/secrets.md, "One yes for a check and its key").
    */
-  started?: (task: string, request: string) => void;
+  started?: (task: string, request: string, consent?: SecretUseConsent) => void;
   /** A task's title, so the approval card says which task asks and the page which task last used a secret. */
   taskTitle?: (task: string) => string | undefined;
   /** Where the asks waiting for the captain are kept across a restart (`SecretAskBook`); none keeps them in memory. */
@@ -223,6 +233,12 @@ export class SecretsSettings {
   private readonly questions = new Map<string, Question & { group: string }>();
   /** Uses whose approval card is up: a phone draws its own Allow and Deny on that card. */
   private readonly useCards = new UseCards();
+  /**
+   * The card each waiting crew use was last drawn on, by request, and its
+   * title: a started use's consent names that card, even once the card has
+   * left (`withdrawUseCard` may run before its program's start is heard).
+   */
+  private readonly drawnOn = new Map<string, { card: string; title: string }>();
   /** The switch on each paired device's row in Settings -> Devices, and the code cards it leads to. */
   private readonly enrollments: SecretEnrollments;
   private viewEpoch = 0;
@@ -410,7 +426,9 @@ export class SecretsSettings {
       const changed = (receipt: UseReceipt) => this.receiptChanged(receipt);
       const before = this.options.beforeUse;
       const began = (request: string) => {
-        for (const task of this.requesters.began(request)) this.options.started?.(task, request);
+        const consent = this.consentOf(protectedOwner, request);
+        for (const task of this.requesters.began(request))
+          this.options.started?.(task, request, consent);
       };
       const requests = new SecretRequests(protectedOwner, this.now, changed, before, began);
       return { protected: protectedOwner, requests };
@@ -434,6 +452,7 @@ export class SecretsSettings {
   private receiptChanged(receipt: UseReceipt): void {
     this.usesElsewhere.handoffs.wake(receipt.request);
     if (receipt.state !== "waiting" && receipt.state !== "executing") {
+      this.drawnOn.delete(receipt.request);
       this.withdrawUseCard(receipt);
       this.appServices.ending.get(receipt.request)?.(receipt);
       for (const task of this.requesters.ended(receipt.request)) {
@@ -1374,6 +1393,23 @@ export class SecretsSettings {
     if (ended) this.options.changed();
   }
 
+  /**
+   * What a started crew program's approval gives its task beside the key: the
+   * card it was allowed on and the crewmate's reason. Only a use that waited
+   * on a card starts the `began` path for a task (`UseRequesters.began`), so
+   * a run a saved decision or the task's allowance started gives none.
+   */
+  private consentOf(
+    owner: Pick<ProtectedSecrets, "describe">,
+    request: string,
+  ): SecretUseConsent | undefined {
+    const use = owner.describe(request);
+    const drawn = this.drawnOn.get(request);
+    this.drawnOn.delete(request);
+    if (!use || !drawn) return undefined;
+    return { ...drawn, reason: use.reason };
+  }
+
   offer(
     group: string,
     title: string,
@@ -1397,6 +1433,7 @@ export class SecretsSettings {
         ...(action.kind ? { kind: action.kind } : {}),
       });
     const id = card ?? `card-secrets-${group}`;
+    if (card) for (const one of this.useCards.on(card)) this.drawnOn.set(one, { card, title });
     // A use a task asked for is its crewmate's to talk over: a reply under
     // the card reaches it, and the head names its task.
     const asker = taskId ? this.options.taskTitle?.(taskId) : undefined;

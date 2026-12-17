@@ -11,7 +11,7 @@ source:
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "413a133149d83767"
+    "772884be728eb1ea"
   "#when-several-runs-wait":
     "efa61dd02027b4c2"
   "#saved-decisions":
@@ -138,7 +138,8 @@ Une ligne au-dessus des boutons indique jusqu’où va chacun.
 Chaque autorisation vous demande d’abord de confirmer : sur un Mac avec Touch ID ou votre mot de passe, sous Linux avec votre mot de passe, et sous Windows avec Windows Hello ou votre mot de passe Windows.
 Là où Windows Hello est configuré, Windows vous demande votre visage, votre empreinte ou votre code PIN à la place de votre mot de passe.
 Ce qui reçoit un secret peut le garder.
-Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.
+Quand la raison de l’équipier nomme un test, comme essayer un appel vocal, autoriser donne aussi à cette tâche votre accord pour ce test jusqu’à la fin de la tâche, si bien que l’équipier ne vous le demande que sur cette carte.
+Autoriser n’approuve jamais rien d’autre, comme déployer ou envoyer quelque chose.
 L’équipier apprend quand son programme démarre, pour continuer son travail, puis si l’exécution s’est terminée, jamais ce qu’elle a affiché.
 Une demande vous attend tant que sa tâche est ouverte, vous pouvez donc y répondre des heures plus tard.
 Si quelque chose qu’elle utiliserait a changé entre-temps, comme le programme ou le secret, Infinitary n’exécute rien et l’équipier demande de nouveau.

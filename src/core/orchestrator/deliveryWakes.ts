@@ -1376,7 +1376,7 @@ export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
   "kept-merge-stopped": (facts) => renderKeptMergeStopped(facts),
   // i18n-exempt: served to the crewmate as its steer, stays English
   "secrets-use-started": (facts) =>
-    `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.request}: started. The captain allowed it and its program is running, so it no longer waits on the captain. You hear once more when it ends. This is a receipt, not permission for another use or an external action.`,
+    `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.request}: started. The captain allowed it and its program is running, so it no longer waits on the captain. You hear once more when it ends. Where your request's reason named a check, the captain's Allow is kept on your Already allowed list as consent for that check; this receipt is not permission for another use or any other external action.`,
   // i18n-exempt: served to the crewmate as its steer, stays English
   "secrets-use-ended": (facts) =>
     `[fm-op] ${SECRETS_USE_ENDED_LEAD} ${facts.receipt.request}: ${facts.receipt.state}.${facts.restarted ? ` ${SECRETS_USE_RESTARTED}` : ""}${facts.receipt.exitCode === undefined ? "" : ` The recipient exited with status ${facts.receipt.exitCode}.`}${facts.receipt.filesRemoved ? ` ${SECRETS_FILES_WORDS.removed(facts.receipt.filesRemoved)}` : ""} This is a receipt, not permission for another use or an external action.${facts.receipt.state === "unknown" ? " Do not repeat this request; reconcile what happened before depending on it." : ""}`,

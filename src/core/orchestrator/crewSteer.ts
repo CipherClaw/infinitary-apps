@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { type AttachmentRef, sentFilesOf } from "@shared/attachments";
+import { secretsAllowWords } from "@shared/captainAllowances";
 import type { CardNote } from "@shared/cardNotes";
 import { TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import type { AskedResponsePolicy, ResponsePolicy } from "@shared/crewResponses";
@@ -15,6 +16,7 @@ import { capWithOverflow, type MessageFile, withPastedFiles } from "../overflow"
 import { NotOpenThere } from "../placed/crewMachines";
 import type { SecretAskEnded } from "../secrets/asks";
 import type { SecretBringEnded } from "../secrets/bring";
+import type { SecretUseConsent } from "../secrets/requesters";
 import type { EndedUseReceipt } from "../secrets/requests";
 import { LOCAL_MACHINE_ID, type ModelSession, type SessionEvent } from "../session/session";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
@@ -116,10 +118,14 @@ export class CrewSteer {
    * The captain's approval started a use its crewmate was told waits on the captain
    * (docs/secrets.md, "Trusted controller"): it hears once, through the same durable
    * lane as the use's end, which it is always recorded before.
+   * A crew program's `consent` is also kept as the captain's yes for the
+   * check its reason names (docs/secrets.md, "One yes for a check and its
+   * key"), apart from the key's permission, which Secrets alone keeps.
    */
-  secretsUseStarted(taskId: string, request: string): void {
+  secretsUseStarted(taskId: string, request: string, consent?: SecretUseConsent): void {
     const once = `secrets-use-started:${request}`;
     if (this.core.options.inbox.woken(taskId, once)) return;
+    if (consent) this.keepCheckConsent(taskId, consent);
     this.core.options.tasks.turns.endIdle(taskId);
     void this.steerInternal(
       taskId,
@@ -128,6 +134,28 @@ export class CrewSteer {
     ).catch(() => {
       console.warn("[crew] Secrets start's steer not delivered.");
     });
+  }
+
+  /**
+   * The captain's Allow on a Secrets card, kept on the task's Already allowed
+   * list: what it covers is the crewmate's reason. Two rows of one task on
+   * one card keep one entry covering both reasons, since an entry is keyed
+   * by its card; a reason already on the list, as when a key set to ask
+   * every time asks again for the same check, adds nothing.
+   */
+  private keepCheckConsent(taskId: string, consent: SecretUseConsent): void {
+    const reason = consent.reason.trim();
+    if (!reason) return;
+    const kept = this.core.options.tasks.get(taskId)?.delivery?.captainAllowances ?? [];
+    if (kept.some((entry) => entry.covers.includes(reason))) return;
+    const same = kept.find((entry) => entry.card === consent.card);
+    this.core.options.tasks.delivery.recordAllowance(taskId, {
+      words: secretsAllowWords(consent.title),
+      covers: same ? `${same.covers}; ${reason}` : reason,
+      card: consent.card,
+      at: this.core.now(),
+    });
+    this.core.overrides.allowedNoticed(taskId);
   }
 
   /** Metadata-only completion, delivered once through the task's existing durable lane. */

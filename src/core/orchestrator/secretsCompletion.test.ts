@@ -203,3 +203,64 @@ describe("Secrets request completion", () => {
     ).toEqual([started, ended]);
   });
 });
+
+// Intent: INF-13309's session audit, finding 1, which the captain chose to
+// build: the Allow on a Secrets card that starts a crew run is kept on its
+// task as the captain's yes for the check the crewmate's reason names, apart
+// from the key's permission, so the crewmate asks on no card of its own.
+describe("a Secrets Allow kept as the check's consent", () => {
+  const voice =
+    "Test the voice call with your Gemini key: about 2 cents a run; this yes lasts for the rest of this task";
+  const realtime =
+    "Test OpenAI's call voices with your OpenAI key: about 5 cents a run; this yes lasts for the rest of this task";
+
+  it("keeps the crewmate's reason as a yes on the task, once per reason, joining two rows of one card", async () => {
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate);
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Test the call voices",
+      intent: intentOf("Test the call voices with my kept keys"),
+    });
+    await tick();
+    const card = "card-secrets-use-gemini";
+    const title = "Give the Gemini API key to node?";
+    h.supervisor.steer.secretsUseStarted(taskId, randomUUID(), { card, title, reason: voice });
+    await tick();
+    expect(h.tasks.get(taskId)?.delivery?.captainAllowances).toEqual([
+      {
+        words: 'Allow on the Secrets card "Give the Gemini API key to node?"',
+        covers: voice,
+        card,
+        at: expect.any(Number),
+      },
+    ]);
+    // A key set to ask every time asks again for the same check: its yes already stands.
+    h.supervisor.steer.secretsUseStarted(taskId, randomUUID(), {
+      card: "card-secrets-use-gemini-again",
+      title,
+      reason: voice,
+    });
+    // A second row of the same task on the same card names another check.
+    h.supervisor.steer.secretsUseStarted(taskId, randomUUID(), {
+      card,
+      title,
+      reason: realtime,
+    });
+    await tick();
+    expect(h.tasks.get(taskId)?.delivery?.captainAllowances?.map((one) => one.covers)).toEqual([
+      `${voice}; ${realtime}`,
+    ]);
+  });
+
+  it("keeps nothing for a start that carries no consent", async () => {
+    const h = setup(fakeCrewmate());
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Deploy the staging service",
+      intent: intentOf("Deploy the staging service with its approved key"),
+    });
+    await tick();
+    h.supervisor.steer.secretsUseStarted(taskId, randomUUID());
+    await tick();
+    expect(h.tasks.get(taskId)?.delivery?.captainAllowances).toBeUndefined();
+  });
+});

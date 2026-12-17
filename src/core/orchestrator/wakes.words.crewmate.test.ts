@@ -102,7 +102,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
     {
       name: "an approved protected recipient started",
       wake: { facts: { kind: "secrets-use-started", request: completedSecret.request } },
-      words: `[fm-op] Secrets request ${completedSecret.request}: started. The captain allowed it and its program is running, so it no longer waits on the captain. You hear once more when it ends. This is a receipt, not permission for another use or an external action.`,
+      words: `[fm-op] Secrets request ${completedSecret.request}: started. The captain allowed it and its program is running, so it no longer waits on the captain. You hear once more when it ends. Where your request's reason named a check, the captain's Allow is kept on your Already allowed list as consent for that check; this receipt is not permission for another use or any other external action.`,
     },
   ],
   // INF-1109: completion is metadata, never new permission; an unknown effect must not repeat.

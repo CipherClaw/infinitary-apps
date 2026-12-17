@@ -22,7 +22,7 @@ Protect custody and the authority-producing state, not just an encrypted file.
 The approved recipient receives a value and is trusted with it; this is not arbitrary-program containment or protection against every same-user malicious program, a compromised OS or an administrator.
 Direct and encoded output must not flow to the requesting agent merely because a masking pass found no familiar string.
 The default result is state and exit status; any typed projection or artifact needs its own reviewed rule.
-Secret permission remains separate from consent for an external action.
+Secret permission remains separate from consent for an external action; one Allow on a crew program's card gives both, each recorded apart ("One yes for a check and its key").
 
 `ProtectedSecrets` refuses whenever custody, protected rules, the recipient's checked inputs or the durable journal is unavailable; there is no plaintext, environment or unprotected fallback.
 It never accepts an agent-written rules file or a script digest supplied by the requester as proof of approval.
@@ -535,6 +535,17 @@ Such a run binds the program and the interpreter by digest and re-checks them be
 Its script and file arguments are read as they are when it starts: they run in place and are not re-checked, which is the any-script reach the person allowed.
 Each run under it goes to the history as allowed for its task (`forTask`), with no approval line, since the person confirmed it on the earlier card.
 For a run on a computer that runs work, the card's line beside the button, the End access row in Settings and the history name that computer.
+
+### One yes for a check and its key
+
+A check a crewmate runs with a kept secret asks the captain once, on the Secrets card (INF-13309's session audit, finding 1).
+The crew's validation rule (`RIGOR_SAFETY`) names that card beside an integration's: it is the consent for the check, so the crewmate raises no card of its own, and writes in the request's reason the check, what it may cost (a sign-in's allowance, money beyond the key or real data included) and that the check's yes lasts for the rest of the task.
+The card shows that reason in its reason row, unchanged.
+When the captain's Allow on the card, with its fresh confirmation, starts the program, Secrets hands its task's start (`started`) the card it was drawn on, its title and the reason (`SecretUseConsent`), and the task keeps the reason as a yes on its Already allowed list (`CrewSteer.keepCheckConsent`; `docs/delivery-rigor.md`, "What the captain already allowed").
+So one Allow gives two yeses, each recorded apart: the key's permission for that program stays in Secrets (the use, a task allowance or a saved Always allow), and the check's consent is the task's, taken back only by the captain's words like any other.
+Nothing runs on the kept yes alone: a later run with the key still meets the key's own decision, so a key set to ask every time asks again on a Secrets card, while the check's yes already stands and adds no second entry.
+A run a saved decision or the task's allowance starts with no card gives no consent, and Not now gives none.
+Two rows of one task on one card keep one entry, covering both reasons.
 
 ### A decision that follows the project
 

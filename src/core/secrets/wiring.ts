@@ -14,6 +14,7 @@ import { type SecretBringEnded, SecretBrings } from "./bring";
 import { secretChangeLine } from "./fromAWindow";
 import { ProtectedSecrets } from "./protected";
 import type { WorkingCopy } from "./recipient";
+import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
 
@@ -58,7 +59,7 @@ type SecretsSupervisor = {
     };
   };
   steer: {
-    secretsUseStarted(task: string, request: string): void;
+    secretsUseStarted(task: string, request: string, consent?: SecretUseConsent): void;
     secretsUseEnded(task: string, receipt: EndedUseReceipt, restarted?: boolean): void;
     secretsAskEnded(task: string | null, ended: SecretAskEnded): void;
     secretsBringEnded(task: string, ended: SecretBringEnded): void;
@@ -165,7 +166,7 @@ export function startSecrets(options: {
     raise: (card) => hostCards.raiseHostCard(card),
     openCard: (id) => supervisor.cards.get(id),
     withdraw: (id, reason) => hostCards.withdrawHostCard(id, reason),
-    started: (task, request) => supervisor.steer.secretsUseStarted(task, request),
+    started: (task, request, consent) => supervisor.steer.secretsUseStarted(task, request, consent),
     settled: (task, receipt, restarted) =>
       supervisor.steer.secretsUseEnded(task, receipt, restarted),
     ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),

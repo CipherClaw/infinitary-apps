@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ProtectedSecrets } from "./protected";
+import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
 
@@ -29,6 +30,7 @@ function fixture() {
   const dir = scratchDir("secrets-started-");
   const cards: Raised[] = [];
   const told: Told[] = [];
+  const consents: { task: string; request: string; consent: SecretUseConsent }[] = [];
   const make = (home = dir, closed: string[] = []) =>
     new SecretsSettings({
       open: (initialize) =>
@@ -44,8 +46,9 @@ function fixture() {
       },
       withdraw: () => {},
       changed: () => {},
-      started: (task, request) => {
+      started: (task, request, consent) => {
         told.push({ task, started: request });
+        if (consent) consents.push({ task, request, consent });
       },
       settled: (task, ended, restarted) => {
         told.push({ task, ended, ...(restarted ? { restarted } : {}) });
@@ -90,7 +93,7 @@ function fixture() {
       });
     return { run, script, release: () => writeFile(release, "") };
   };
-  return { settings, make, dir, told, click, deploy, custody };
+  return { settings, make, dir, told, consents, cards, click, deploy, custody };
 }
 
 describe("a waiting crewmate hears its secret run start", () => {
@@ -242,4 +245,59 @@ describe("a waiting crewmate hears its secret run start", () => {
       { task: TASK, ended: { request: waiting.request, state: "invalidated" }, restarted: true },
     ]);
   });
+});
+
+// Intent: INF-13309's session audit, finding 1, which the captain chose to
+// build: a check that needs a kept secret asks once, on the Secrets card, and
+// one Allow there gives the key's permission and the check's consent, each
+// recorded apart. Rule: every answer on a task's use card that starts its
+// program hands the task that card and the crewmate's reason as the check's
+// consent, and nothing else does - Not now, or a run a saved decision or the
+// task's allowance starts with no card. Bounded check: every answer the
+// one-use card offers here, each followed by the next run of the same program.
+describe("the Allow that starts a crew run is the check's consent too", () => {
+  const REASON = "Deploy the website to staging";
+  const answers = [
+    { label: SECRETS_WORDS.once, starts: true, nextAsks: true },
+    { label: SECRETS_WORDS.task, starts: true, nextAsks: false },
+    { label: SECRETS_WORDS.always, starts: true, nextAsks: false },
+    { label: SECRETS_WORDS.deny, starts: false, nextAsks: true },
+  ] as const;
+
+  for (const answer of answers)
+    it(`${answer.label} ${answer.starts ? "hands over" : "gives no"} consent, and the next run gives none on its own`, async () => {
+      const f = fixture();
+      const { run } = await f.deploy(true);
+      const first = await run("deploy-1");
+      expect(first.state).toBe("waiting");
+      const card = f.cards.findLast((one) => one.id === `card-secrets-use-${first.request}`);
+      if (!card) throw new Error("The use raised no card.");
+      await f.click(answer.label, first.request);
+      await vi.waitFor(() =>
+        expect(f.told.some((one) => "ended" in one && one.ended.request === first.request)).toBe(
+          true,
+        ),
+      );
+      expect(f.consents).toEqual(
+        answer.starts
+          ? [
+              {
+                task: TASK,
+                request: first.request,
+                consent: { card: card.id, title: card.title, reason: REASON },
+              },
+            ]
+          : [],
+      );
+      const given = f.consents.length;
+      const second = await run("deploy-2");
+      expect(second.state).toBe(answer.nextAsks ? "waiting" : "executing");
+      if (!answer.nextAsks)
+        await vi.waitFor(() =>
+          expect(f.told.some((one) => "ended" in one && one.ended.request === second.request)).toBe(
+            true,
+          ),
+        );
+      expect(f.consents).toHaveLength(given);
+    });
 });
