@@ -77,11 +77,15 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
   supervisor: CrewSupervisor;
   tasks: TaskService;
   cardStore: CardStore;
+  knowledge: KnowledgeService;
 }> {
   const { paths, db, repos, tasks, cardStore, supervisor } = crew;
   const settings = new SettingsStore(db);
   // The factory the agent opens its seat through: it keeps the spec it was handed.
   const seat = fakeSessionFactory("pi");
+  const knowledge = new KnowledgeService({
+    projects: { get: (id) => repos.get(id), list: () => repos.list() },
+  });
   const agent = new FirstmateAgent({
     paths,
     inbox: new InboxStore(db),
@@ -93,9 +97,7 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
     repos,
     supervisor,
     tasks,
-    knowledge: new KnowledgeService({
-      projects: { get: (id) => repos.get(id), list: () => repos.list() },
-    }),
+    knowledge,
     integrations: new IntegrationsService({
       bindings: [],
       store: new IntegrationSettingsStore(paths.integrationsDir),
@@ -124,5 +126,5 @@ export async function firstmateSeat(crew = toolsCrew()): Promise<{
   await agent.rebind("census");
   const served = seat.specs[0]?.tools;
   if (!served) throw new Error("the Firstmate never attached a session");
-  return { tools: [...served], supervisor, tasks, cardStore };
+  return { tools: [...served], supervisor, tasks, cardStore, knowledge };
 }

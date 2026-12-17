@@ -178,6 +178,16 @@ If the run itself is no longer known to be waiting, the notice keeps the observe
 The first mate keeps one card per computer's line, by the id the notice names (`lineMoveCard`, `line-move-home` for this computer), revising it in place as later waits in that line come, rather than raising a card per wait; only the captain's choice can request a move, and the first mate names that card as `move_task`'s `from_card`.
 A wake saved before `movable` offers its own run's destinations the same way.
 With no such computer the first mate shows no card unless a run holding the line looks stuck.
+
+#### A keep
+
+The notice's words tell the first mate to judge each movable task against the standing directions and offer that card only for the tasks no direction already places; the first mate judges that, and the app never reads a direction's words.
+A keep is the captain's answer that a task stays where its run waits: their choice on the line's card, or a standing direction the first mate judged to cover the work.
+The first mate records each kept task with `move_task`'s `stay_from`, naming that card or the direction's `d:` id (or a start of it), which must apply to the task's project, First mate only directions included, as the computer question reads them (`directions.applying`).
+The app writes the task's computer, the card or direction and the time on the task's record (`line_kept`, `lineKeepSchema`) with one feed line, which quotes the direction only when the task's crew reads it, since crew read task timelines (`keepInLine`, `src/core/orchestrator/lineKeep.ts`).
+A later wait on that computer leaves a kept task off `movable` and names it under `kept` (`keptOn`); when every task that could move was kept, the notice asks for no card unless a run holding the line looks stuck.
+A keep holds until the task closes, and only on the computer it was made on, so a task that moved since is offered again where it waits next.
+It never blocks a move: `move_task` with a computer still moves a kept task on the captain's ask, by a reply or another card.
 The notice stops no work and changes no automatic placement.
 
 No memory pressure change kills, pauses, slows or moves a running program.

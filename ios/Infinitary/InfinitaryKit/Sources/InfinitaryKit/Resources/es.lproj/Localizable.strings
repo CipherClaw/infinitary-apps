@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión: %2$@";
 "feedGuidanceKeepsPlace" = "Tu fusión de «%1$@» queda pendiente, y su cambio conserva su lugar. Se fusiona en cuanto su tripulante diga que tus palabras más recientes dejan el trabajo que aprobaste como estaba.";
 "feedHandedToFirstmate" = "Entregada a tu primer oficial, que la hace con sus propias herramientas";
+"feedLineKeptByDirection" = "Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: %1$@";
+"feedLineKeptOnCard" = "Sigue aquí en la cola de ejecuciones pesadas: lo mantuviste, así que ya no se ofrece moverlo";
 "feedMerged" = "Fusionada";
 "feedMergesOnItsOwn" = "fusiona por su cuenta";
 "feedModelCreditsRanOut" = "este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca";

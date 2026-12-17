@@ -888,9 +888,18 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
       `[fm-op] On ${facts.label}, a heavy run of task ${facts.run.key} has waited ${Math.floor(facts.run.ageMs / 60_000)} minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.`,
       movable.length > 0
         ? // i18n-exempt: instructions served to the first mate
-          `Offer the captain one card for this computer's line, with id ${card}, listing each task under movable as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call ${seatTool("move_task")} only on the captain's ask, with the destination's moveTo as computer and from_card ${card}.`
-        : // i18n-exempt: instructions served to the first mate
-          "No computer with room is known to be able to take this task. Show no card unless a run holding the line looks stuck; then name that run without stopping it.",
+          `First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call ${seatTool("move_task")} with stay_from that direction's d: id and leave it off the card. If any task under movable is left, offer the captain one card for this computer's line, with id ${card}, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call ${seatTool("move_task")} only on the captain's ask, with the destination's moveTo as computer and from_card ${card}; for each task their choice keeps here, call ${seatTool("move_task")} with stay_from ${card}.`
+        : facts.kept?.length
+          ? // i18n-exempt: instructions served to the first mate
+            "Each task in this line that could move is under kept: the captain already kept it on this computer. Show no card unless a run holding the line looks stuck; then name that run without stopping it."
+          : // i18n-exempt: instructions served to the first mate
+            "No computer with room is known to be able to take this task. Show no card unless a run holding the line looks stuck; then name that run without stopping it.",
+      ...(movable.length > 0 && facts.kept?.length
+        ? [
+            // i18n-exempt: instructions served to the first mate
+            "Tasks under kept were already kept on this computer by the captain and stay off the card.",
+          ]
+        : []),
       ...(facts.lineRoom
         ? [
             // i18n-exempt: instructions served to the first mate

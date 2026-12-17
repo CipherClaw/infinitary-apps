@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "Registrada para seu imediato quando %1$@ foi mesclada, como o cartão de mesclagem listava: %2$@";
 "feedGuidanceKeepsPlace" = "Sua mesclagem de \"%1$@\" continua mantida, e a alteração mantém seu lugar. Ela é mesclada assim que o tripulante disser que suas palavras mais recentes deixam o trabalho aprovado como estava.";
 "feedHandedToFirstmate" = "Entregue ao seu imediato, que a faz com as próprias ferramentas";
+"feedLineKeptByDirection" = "Continua aqui na fila de execuções pesadas, como diz sua diretriz: %1$@";
+"feedLineKeptOnCard" = "Continua aqui na fila de execuções pesadas: você o manteve, então mover não é mais oferecido";
 "feedMerged" = "Mesclada";
 "feedMergesOnItsOwn" = "mescla por conta própria";
 "feedModelCreditsRanOut" = "este modelo precisa de uso extra, e ele acabou - continua assim que o uso extra tiver espaço de novo ou o plano for renovado";

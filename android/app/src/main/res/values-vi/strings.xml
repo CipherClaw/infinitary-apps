@@ -2215,6 +2215,8 @@
     <string name="feedFirstmateStepFiledWhy">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Lệnh gộp \"%1$s\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.</string>
     <string name="feedHandedToFirstmate">Đã giao cho thuyền phó của bạn để tự thực hiện bằng các công cụ của mình</string>
+    <string name="feedLineKeptByDirection">Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: %1$s</string>
+    <string name="feedLineKeptOnCard">Vẫn ở hàng chờ tác vụ nặng tại đây: bạn đã giữ nó, nên việc chuyển đi không được đề xuất nữa</string>
     <string name="feedMerged">Đã gộp</string>
     <string name="feedMergesOnItsOwn">tự động gộp</string>
     <string name="feedModelCreditsRanOut">mô hình này cần mức dùng thêm nhưng đã dùng hết – tác vụ sẽ tiếp tục khi mức dùng thêm còn chỗ hoặc gói đặt lại</string>

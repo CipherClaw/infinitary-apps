@@ -68,6 +68,7 @@ import type { DecisionCapture } from "./decisionCapture";
 import { refuseStepDone } from "./doneClose";
 import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
+import { keepInLine, type LineKeepDirection } from "./lineKeep";
 import { readOpenWork } from "./openWork";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
@@ -137,6 +138,27 @@ export function buildFirstmateTools(
         if (input.action === "publish" || input.action === "revise") host.replyEmote("tuck");
       },
     ),
+  };
+  // A direction move_task's stay_from may cite: one that applies to the
+  // task's project, First mate only ones included, as the computer question
+  // reads them (`computerChoice.ts`); a keep asks nothing of the captain,
+  // whatever its origin. The feed line quotes its words only when the task's
+  // crew reads it, since crew read task timelines (docs/knowledge.md).
+  const standingDirection: LineKeepDirection = (taskId, cited) => {
+    const directions = host.options.knowledge?.directions;
+    // i18n-exempt: tool answers served to the first mate
+    if (!directions) return { ok: false, text: "The standing directions cannot be read here." };
+    const named = directions.resolveId(cited);
+    if (!named.ok) return { ok: false, text: named.text };
+    const repoId = host.options.tasks.get(taskId)?.repoId ?? "";
+    const row = directions.applying(repoId).find((entry) => entry.id === named.id);
+    if (!row)
+      // i18n-exempt: a tool answer served to the first mate
+      return { ok: false, text: `d:${named.id} does not apply to this task's project.` };
+    const crewReads = directions
+      .standing({ kind: "crewmate", taskId, repoId })
+      .some((entry) => entry.id === row.id);
+    return { ok: true, id: row.id, ...(crewReads ? { words: row.text } : {}) };
   };
   // A close the first mate asked for (INF-547): it carries the first mate's
   // sentence, keyed by the record whichever reference named it, and a
@@ -352,6 +374,20 @@ export function buildFirstmateTools(
         host.options.tasks,
         { taskId, computer, keep, leaveBehind },
         asked,
+      );
+      if (done.ok) {
+        host.turn.delivered = true;
+        host.noteDelivery({ outcome: "action", kind: "work", tool: "move_task", ref: taskId });
+      }
+      return done;
+    },
+    keepInLine: (taskId, from) => {
+      const done = keepInLine(
+        supervisor.cards,
+        host.options.tasks,
+        standingDirection,
+        taskId,
+        from,
       );
       if (done.ok) {
         host.turn.delivered = true;

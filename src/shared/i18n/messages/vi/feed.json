@@ -111,6 +111,8 @@
   "feedFirstmateStepFiledWhy": "Đã chuyển cho thuyền phó của bạn khi {change} được gộp, đúng như thẻ gộp đã liệt kê: {why}",
   "feedGuidanceKeepsPlace": "Lệnh gộp \"{task}\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.",
   "feedHandedToFirstmate": "Đã giao cho thuyền phó của bạn để tự thực hiện bằng các công cụ của mình",
+  "feedLineKeptByDirection": "Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: {direction}",
+  "feedLineKeptOnCard": "Vẫn ở hàng chờ tác vụ nặng tại đây: bạn đã giữ nó, nên việc chuyển đi không được đề xuất nữa",
   "feedMerged": "Đã gộp",
   "feedMergesOnItsOwn": "tự động gộp",
   "feedModelCreditsRanOut": "mô hình này cần mức dùng thêm nhưng đã dùng hết – tác vụ sẽ tiếp tục khi mức dùng thêm còn chỗ hoặc gói đặt lại",

@@ -5,6 +5,7 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, FSEVENTSD_NOTICE_BYTES } from "@shared/resources";
 import type { CardService } from "../orchestrator/cardService";
 import type { ComputerMoveEligibility } from "../orchestrator/computerMoveEligibility";
+import { keptOn } from "../orchestrator/lineKeep";
 import type { TaskMoves } from "../orchestrator/taskMoves";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { InboxStore } from "../storage/inboxStore";
@@ -151,6 +152,7 @@ export function attachComputerNotices(
         eligible.has(idOf(computerId)) ? [{ computerId, label }] : [],
       );
     },
+    kept: keptOn(tasks),
     waitsFor: (taskId) => options.moves.eligibility.moveWouldWaitFor(taskId),
     notify: options.notify,
     heard,

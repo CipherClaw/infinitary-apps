@@ -39,6 +39,12 @@ export type LineWaitFacts = Computer & {
   card?: string;
   /** Every task in this computer's line that could move when the wake was queued. */
   movable?: LineMoveOffer[];
+  /**
+   * Tasks in this line that could move but the captain kept on this
+   * computer, by a card or a standing direction (`WorkShape.line_kept`):
+   * they stay off the card.
+   */
+  kept?: string[];
   /** A wake saved before `movable`: this run's own destinations, without `moveTo`. */
   moveDestinations?: Computer[];
 };
@@ -75,6 +81,8 @@ export class LineWait {
       task: (taskId: string) => Pick<TaskRun, "key" | "taskState"> | undefined;
       takesWork: (computerId: string) => boolean;
       moveDestinations: (taskId: string, computers: Computer[]) => Promise<Computer[]>;
+      /** Whether the captain kept the task on this computer (`WorkShape.line_kept`). */
+      kept?: (taskId: string, computerId: string | null) => boolean;
       /** What a move of the task asked now would wait for once its waiting runs left the line. */
       waitsFor?: (taskId: string) => string[];
       /**
@@ -147,19 +155,27 @@ export class LineWait {
   private queue(once: string, facts: LineWaitFacts, view: ComputerResourcesView): void {
     const stable = lineMoveCard(facts.computerId);
     const card = this.options.cardId?.(stable) ?? stable;
-    const notify = (current: LineWaitFacts, movable: LineMoveOffer[]) => {
+    const isKept = (wait: LineWaitFacts) =>
+      this.options.kept?.(wait.run.taskId, wait.computerId) === true;
+    const notify = (current: LineWaitFacts, movable: LineMoveOffer[], kept: string[]) => {
       this.told.add(once);
       this.options.notify({
-        facts: movable.length ? { ...current, card, movable } : current,
+        facts: {
+          ...current,
+          ...(movable.length ? { card, movable } : {}),
+          ...(kept.length ? { kept } : {}),
+        },
         once,
       });
     };
+    const keysOf = (waits: LineWaitFacts[]) => [...new Set(waits.map((wait) => wait.run.key))];
     // Every long wait in this line is offered on the one card, not only this run.
-    const line = [...this.waits(view)].filter(
+    const able = [...this.waits(view)].filter(
       (wait) => wait.computerId === facts.computerId && wait.destinations.length > 0,
     );
+    const line = able.filter((wait) => !isKept(wait));
     if (line.length === 0) {
-      notify(facts, []);
+      notify(facts, [], keysOf(able.filter(isKept)));
       return;
     }
     this.pending.add(once);
@@ -170,7 +186,9 @@ export class LineWait {
         (wait) => wait.computerId === facts.computerId,
       );
       const offered = new Map<string, LineMoveOffer>();
+      const kept = keysOf(current.filter((wait) => wait.destinations.length > 0 && isKept(wait)));
       for (const wait of current.sort((a, b) => b.run.ageMs - a.run.ageMs)) {
+        if (isKept(wait)) continue;
         const checked = eligible.get(wait.run.id) ?? [];
         const to = wait.destinations
           .filter(({ computerId }) => checked.some((each) => each.computerId === computerId))
@@ -188,11 +206,11 @@ export class LineWait {
       const movable = [...offered.values()];
       const own = current.find((wait) => wait.run.id === facts.run.id);
       if (own) {
-        notify(own, movable);
+        notify(own, movable, kept);
         return;
       }
       const { lineRoom: _lineRoom, ...observedWait } = facts;
-      notify({ ...observedWait, destinations: [] }, movable);
+      notify({ ...observedWait, destinations: [] }, movable, kept);
     };
     void Promise.all(
       line.map((wait) =>
