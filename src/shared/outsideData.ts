@@ -18,7 +18,6 @@
  * what was saved (INF-952).
  */
 
-/** One span's fence: the label it is told by (`google-data`), its random value and when its words were read. */
 /**
  * The label Gmail, Calendar, Drive, Docs and Sheets answers and event summaries reach every
  * agent under (INF-951): anyone can write a message, an invitation or a shared file, so
@@ -27,6 +26,7 @@
  */
 export const GOOGLE_DATA_FENCE = "google-data";
 
+/** One span's fence: the label it is told by (`google-data`), its random value and when its words were read. */
 export type Fence = { label: string; value: string; at: number };
 
 /** One fenced span found in text an agent received or the app saved. */
