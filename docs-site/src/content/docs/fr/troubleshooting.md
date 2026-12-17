@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -134,7 +134,7 @@ L’écran indique : « Il s’est arrêté deux fois avant d’avoir fini de 
 - **Réessayer** démarre Infinitary une fois de plus.
 - **Réinitialiser Infinitary** repart comme s’il venait d’être installé.
   Il demande d’abord, avec **Tout garder** pour revenir en arrière, puis votre ordinateur confirme que c’est bien vous.
-  Il supprime tout ce qu’Infinitary garde sur cet ordinateur, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
+  Il supprime tout ce qu’Infinitary garde sur l’ordinateur que vous utilisez, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
 - **Quitter** ferme l’écran, qui s’affiche de nouveau au prochain démarrage d’Infinitary.
 
 Les écrans qu’Infinitary affiche quand il ne peut pas ouvrir votre travail enregistré proposent aussi **Réinitialiser Infinitary**.
@@ -150,7 +150,7 @@ infinitary reset
 
 Sur un Mac, tapez `/Applications/Infinitary.app/Contents/MacOS/Infinitary` à la place de `infinitary`, et pour une AppImage, tapez le chemin du fichier.
 Votre ordinateur confirme que c’est bien vous, et la commande répond : « Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois. »
-Tant qu’Infinitary est ouvert sur cet ordinateur, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
+Tant qu’Infinitary est ouvert sur cet ordinateur-là, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
 
 ## macOS pose une question sur les données d’autres apps {#macos-asks-about-other-apps-data}
 

@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "16852abef944707e"
+    "c666432f7d2215a6"
   "#keep-a-secret":
     "b7dcb4bb45ef7e5d"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -11,9 +11,9 @@ source:
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "fa8a79cde4c8ae41"
+    "413a133149d83767"
   "#when-several-runs-wait":
-    "9a2d13b3580ea915"
+    "efa61dd02027b4c2"
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
@@ -50,7 +50,8 @@ Jeder Wert geht direkt in Geheimnisse auf deinem Computer: Weder der erste Offiz
 **Geschützte Geheimnisse** listet jedes Geheimnis mit Namen und Ort auf und sagt, welche Aufgabe es zuletzt genutzt hat und wann.
 **Geheimnisse durchsuchen** findet eines über seinen Namen, seinen Ort oder die Aufgabe, die es zuletzt genutzt hat.
 
-Auf einem Mac steht in der Zeile unter der Liste: „Auf diesem Computer aufbewahrt. Deine Crew nutzt sie, sieht sie aber nie, außer du kopierst eines.“
+Wenn dein erster Offizier auf einem Mac lebt, steht dort in der Zeile unter der Liste: „Auf diesem Computer aufbewahrt. Deine Crew nutzt sie, sieht sie aber nie, außer du kopierst eines.“
+Auf einem Computer, der ihn steuert, nennt die Zeile stattdessen jenen Mac, etwa „Auf Mac mini aufbewahrt, wo dein erster Offizier lebt. Deine Crew nutzt sie, sieht sie aber nie.“
 Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe nutzt, dass aber jedes Programm, das du ausführst, sie erreichen kann, solange der Geheimnisspeicher deines Systems entsperrt ist.
 
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
@@ -128,7 +129,7 @@ Wähl dann:
   Du kannst es auch auf einem Telefon, Mac oder Windows-PC wählen, der Geheimnisse freigibt, sodass eine Reihe von Läufen eines Skripts in einer Aufgabe dich nur einmal fragt.
   Läuft das Programm auf einem anderen Computer, der Arbeit ausführt, gilt es nur für die Läufe dieses Programms aus dieser Aufgabe auf diesem Computer, und die Zeile neben der Schaltfläche nennt den Computer.
 - **Immer erlauben** gibt es diesem Lauf und speichert genau diesen Lauf, für jede Aufgabe: dasselbe Programm, dieselben Dateien, dieselben Argumente und denselben Ordner.
-  Ein Lauf in der Arbeitskopie einer Aufgabe wird mit seinem Ort im Projekt gespeichert, sodass eine andere Aufgabe desselben Projekts ihn unverändert ausführen kann, auf diesem Computer oder auf jedem Computer, der deine Arbeit ausführt.
+  Ein Lauf in der Arbeitskopie einer Aufgabe wird mit seinem Ort im Projekt gespeichert, sodass eine andere Aufgabe desselben Projekts ihn unverändert ausführen kann, auf dem Computer, auf dem dein erster Offizier lebt, oder auf jedem Computer, der deine Arbeit ausführt.
   Alles andere fragt erneut.
 - **Nicht jetzt** lehnt ab, und der nächste Lauf fragt erneut.
 
@@ -154,7 +155,7 @@ Eine Bestätigung erlaubt jeden angehakten Lauf, jeden genau so, wie seine Zeile
 **Für jede Aufgabe erlauben** und **Immer erlauben** erscheinen nur, wenn jeder Lauf auf der Karte sie bekommen könnte, und jeder Lauf behält seine eigene Erlaubnis.
 Ein Lauf, der fragt, während die Karte offen ist, kommt dazu, und ein Klick auf die Karte, wie sie vorher war, bewirkt nichts; lies sie also noch einmal und wähle.
 Eine Anfrage, die Infinitary für sich selbst stellt und nicht für ein Crewmitglied, behält eine eigene Karte.
-Ein Telefon, ein Mac oder ein Windows-PC, der für diesen Computer bestätigt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
+Ein Telefon, ein Mac oder ein Windows-PC, der für den Computer bestätigt, auf dem dein erster Offizier lebt, erlaubt alle angehakten Läufe mit einem Klick und einer Bestätigung dort, etwa Face ID, Touch ID oder Windows Hello, für dieses Mal oder für jede Aufgabe.
 Ein Gerät mit einer älteren Version von Infinitary erlaubt pro Klick einen angehakten Lauf.
 
 ## Gespeicherte Entscheidungen {#saved-decisions}

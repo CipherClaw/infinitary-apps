@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ Cada ajuste es un interruptor: `true` desactiva su parte, y `false`, o dejarlo f
 | Clave | Lo que `true` desactiva |
 | --- | --- |
 | `disableBrowser` | El navegador de la tripulación. Ninguna tarea abre una página web en un navegador propio, y una tarea no tiene la pestaña **Navegador**. Un navegador ya abierto se cierra. |
-| `disableRemoteAccess` | Toda conexión desde o hacia otro dispositivo. Los teléfonos, las tabletas y las demás computadoras no pueden vincularse ni conectarse, y se detienen el Tailscale integrado, las conexiones por SSH, las copias del primer oficial guardadas en otra computadora y las notificaciones al teléfono. Solo la ventana y la línea de comandos de esta computadora llegan a su primer oficial. |
-| `disableDiagnostics` | Los Diagnósticos. Infinitary no guarda ni envía Diagnósticos desde esta computadora ni desde los teléfonos vinculados a ella, y olvida su ID de instalación y los eventos que esperan para enviarse. |
+| `disableRemoteAccess` | Toda conexión desde o hacia otro dispositivo. Los teléfonos, las tabletas y las demás computadoras no pueden vincularse ni conectarse, y se detienen el Tailscale integrado, las conexiones por SSH, las copias del primer oficial guardadas en otra computadora y las notificaciones al teléfono. Solo la ventana y la línea de comandos de la computadora administrada llegan a su primer oficial. |
+| `disableDiagnostics` | Los Diagnósticos. Infinitary no guarda ni envía Diagnósticos desde la computadora administrada ni desde los teléfonos vinculados a ella, y olvida su ID de instalación y los eventos que esperan para enviarse. |
 | `disableUsageConnection` | Los informes de uso propios de la persona. No se puede agregar ni editar ninguna conexión de informes en Configuración, y una ya guardada no envía nada, mientras **Quitar** se sigue ofreciendo. Una configuración de informes de la empresa en los ajustes administrados de Claude Code no es esta conexión y sigue informando. |
 
 Cada computadora lee su propia directiva.
@@ -104,9 +104,9 @@ En lugar de desactivar todas las conexiones remotas, `allowRemoteAccess` enumera
 | Tipo | Lo que permite |
 | --- | --- |
 | `phones` | Teléfonos y tabletas: vincularlos, su conexión, el Tailscale integrado para un teléfono lejos de la computadora y las notificaciones al teléfono. |
-| `computer-windows` | La ventana de otra computadora que controla a este primer oficial, y la ventana de esta computadora que controla al de otra. |
+| `computer-windows` | La ventana de otra computadora que controla al primer oficial de la computadora administrada, y la ventana de la computadora administrada que controla al de otra. |
 | `work-computers` | Otras computadoras que ejecutan trabajo: vincularlas por un enlace, un comando o su dirección, encontrar computadoras cercanas, el Tailscale integrado, las copias del primer oficial guardadas ahí, y tomar el relevo del primer oficial y moverlo. |
-| `this-computer-users` | Otra cuenta de esta computadora que ejecuta trabajo. Se conecta por la interfaz de loopback de la propia computadora, así que este tipo por sí solo no abre nada a la red. |
+| `this-computer-users` | Otra cuenta de la computadora administrada que ejecuta trabajo. Se conecta por la interfaz de loopback de la propia computadora, así que este tipo por sí solo no abre nada a la red. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Un inicio de sesión de Google sin Drive llega solo a Gmail y Calendar, y su fil
 
 ### Servidores MCP en esta computadora {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp` en `true` limita un servidor MCP en esta computadora a una dirección escrita con `localhost` o `127.0.0.1` y un puerto de 1024 a 65535, como `http://localhost:3000/mcp`.
-Cualquier otra forma de escribir una dirección en esta computadora se rechaza antes de que nada se conecte: `[::1]`, otra dirección `127.`, `0.0.0.0`, otro nombre para esta computadora, una dirección sin puerto y un puerto por debajo de 1024.
+`restrictLoopbackMcp` en `true` limita un servidor MCP en la computadora administrada a una dirección escrita con `localhost` o `127.0.0.1` y un puerto de 1024 a 65535, como `http://localhost:3000/mcp`.
+Cualquier otra forma de escribir una dirección en esa computadora se rechaza antes de que nada se conecte: `[::1]`, otra dirección `127.`, `0.0.0.0`, otro nombre para esa computadora, una dirección sin puerto y un puerto por debajo de 1024.
 Un servidor agregado antes en una dirección así sigue en la lista con **Quitar** pero no se inicia, y uno que ya se está ejecutando se detiene, hasta que la persona lo quite o la clave desaparezca.
-Una página de inicio de sesión en esta computadora que nombre un servidor queda sujeta a la misma regla.
+Una página de inicio de sesión en esa computadora que nombre un servidor queda sujeta a la misma regla.
 A un servidor que Infinitary inicia como programa no se llega en una dirección, así que esta clave no lo toca; `allowedMcpServers` lo limita.
-Los receptores propios de Infinitary en esta computadora, como aquel al que vuelve un inicio de sesión, no son servidores MCP y se quedan como están.
+Los receptores propios de Infinitary en esa computadora, como aquel al que vuelve un inicio de sesión, no son servidores MCP y se quedan como están.
 
 ## Desactivar las habilidades y los recursos propios de la persona {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Una dirección con una consulta, o una dirección `file:`, aparece en Configurac
 Las listas juzgan las páginas y los marcos que abre el navegador, como hace la lista de Chrome: una imagen o un script que una página carga desde una dirección bloqueada se sigue cargando.
 Cuando varios lugares establecen una lista de bloqueo, se bloquea toda dirección que incluya cualquiera de ellos.
 Cuando varios lugares establecen una lista de permitidas, solo siguen permitidas las direcciones que todos incluyen, así que escribe las mismas entradas en cada uno.
-Una lista de permitidas también impide que el navegador abra las páginas propias de esta computadora, como un servidor de desarrollo o una vista previa que sirve una tarea; incluye `localhost` y `127.0.0.1` para conservarlas.
+Una lista de permitidas también impide que el navegador abra las páginas propias de la computadora administrada, como un servidor de desarrollo o una vista previa que sirve una tarea; incluye `localhost` y `127.0.0.1` para conservarlas.
 Chrome suele configurarse con una `URLBlocklist` de `*` y excepciones en `URLAllowlist`; aquí una dirección que nombra una lista de bloqueo sigue bloqueada, así que pon esas excepciones solo en `browserAllowedUrls` y deja `*` fuera de `browserBlockedUrls`.
 Un lugar que no se puede leer desactiva el navegador de la tripulación.
 
@@ -514,7 +514,7 @@ Un lugar que no se puede leer, y las claves o valores que esta versión no conoc
   Los inicios de sesión en sitios web guardados de antes siguen en la lista de Configuración, con **Quitar** todavía disponible.
 - Con el acceso remoto desactivado, Configuración → **Dispositivos** dice que tu organización lo desactivó, y no ofrece ninguna forma de vincular.
   Los dispositivos vinculados siguen en la lista, y se vuelven a conectar en cuanto se levanta la directiva, sin vincularse de nuevo.
-  El iPhone o iPad de la persona muestra esta computadora como fuera de alcance.
+  El iPhone o iPad de la persona muestra la computadora administrada como fuera de alcance.
 - Con solo algunos tipos de conexión remota permitidos, Configuración → **Dispositivos** nombra los tipos que tu organización permite y solo ofrece agregar esos.
   El interruptor **Puede controlar a tu primer oficial** o **Puede aceptar trabajo** de una computadora vinculada aparece desactivado cuando su tipo queda fuera, con tu organización como motivo.
 - Con los Diagnósticos desactivados, su fila en Configuración → **General** indica **Desactivado**, con el lugar que lo establece, en lugar del interruptor.

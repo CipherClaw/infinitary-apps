@@ -9,7 +9,7 @@ source:
   "#pictures-your-crew-makes":
     "1927d8d00f5b0645"
   "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
+    "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
   "#integrations-you-connect":
@@ -19,9 +19,9 @@ source:
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
-    "d2c1673e20be1e05"
+    "20c54be22b1f0804"
   "#your-organizations-policy-address":
-    "6feac234b8e86d24"
+    "7ce905f7ff0efbf8"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
@@ -70,7 +70,7 @@ Consulta [Generación de imágenes](/es/subscriptions-and-quota/#image-generatio
 
 Un tripulante trabaja en una copia de trabajo de tu proyecto en tu computadora.
 Cuando una tarea se ofrece como solicitud de incorporación de cambios, su rama se inserta donde se aloja tu proyecto, como GitHub, GitLab o Bitbucket, y la solicitud de incorporación de cambios se abre ahí.
-Un proyecto que solo se guarda en esta computadora se queda en esta computadora.
+Un proyecto que solo se guarda en la computadora donde vive tu primer oficial se queda allí.
 
 Cuando un tripulante prepara una copia de trabajo o hace su tarea, puede obtener lo que tu proyecto necesita, como lo harías a mano.
 
@@ -125,7 +125,7 @@ Configuración → **General** nombra ese lugar en **Establecido por tu organiza
 
 Una conexión de informes que agregas en Configuración → **Inteligencia** envía el uso de tu tripulación a la herramienta de supervisión o trazas que indiques, como Grafana, Datadog o Langfuse, en cuanto la guardas.
 Envía los mismos registros: tiempos, modelos, tokens y costo estimado, si el trabajo lo hizo tu primer oficial o un tripulante y el tipo de trabajo, nunca títulos de tareas ni nombres de proyectos.
-Cada registro lleva además el correo de tu inicio de sesión en Claude Code, si este computador tiene uno, para que la herramienta cuente tu trabajo por persona.
+Cada registro lleva además el correo de tu inicio de sesión en Claude Code, si la computadora donde vive tu primer oficial tiene uno, para que la herramienta cuente tu trabajo por persona.
 Tus palabras solo se envían si activas **Enviar también prompts y respuestas**: los prompts que recibe tu tripulación, sus respuestas y lo que da a sus herramientas, con las claves y contraseñas que Infinitary reconoce ocultas antes.
 La configuración de informes de una empresa nunca recibe tus palabras.
 Envía cada diez minutos, y una vez más al salir.
@@ -138,8 +138,8 @@ En un ordenador que gestiona tu organización, su administrador puede desactivar
 
 En un ordenador que gestiona tu organización, su administrador puede servir la directiva desde una dirección propia.
 Infinitary pide entonces la directiva a esa dirección al iniciarse y de nuevo con la frecuencia que fijó el administrador, cada hora salvo que eligiera otra.
-La petición lleva la versión de la app y nada sobre ti, este ordenador o tu trabajo.
-Infinitary solo aplica una directiva firmada con una clave que el administrador fijó en este ordenador, y guarda la última que aplicó para que siga vigente mientras no se pueda llegar a la dirección.
+La petición lleva la versión de la app y nada sobre ti, la computadora o tu trabajo.
+Infinitary solo aplica una directiva firmada con una clave que el administrador fijó en esa computadora, y guarda la última que aplicó para que siga vigente mientras no se pueda llegar a la dirección.
 Configuración → **General** muestra la dirección en **Establecido por tu organización**, con cuándo respondió por última vez.
 Los administradores la configuran como describe [Administrar Infinitary en tu organización](/es/manage-in-your-organization/#serve-the-policy-from-your-own-address).
 

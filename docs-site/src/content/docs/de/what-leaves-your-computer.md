@@ -9,7 +9,7 @@ source:
   "#pictures-your-crew-makes":
     "1927d8d00f5b0645"
   "#your-projects-go-where-they-live":
-    "47d8b40919f72ac5"
+    "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
   "#integrations-you-connect":
@@ -19,9 +19,9 @@ source:
   "#your-companys-usage-reporting":
     "d7ded540f0390558"
   "#your-own-usage-reporting":
-    "d2c1673e20be1e05"
+    "20c54be22b1f0804"
   "#your-organizations-policy-address":
-    "6feac234b8e86d24"
+    "7ce905f7ff0efbf8"
   "#update-checks":
     "dc02838934dd39d1"
   "#dictation":
@@ -70,7 +70,7 @@ Siehe [Bilderzeugung](/de/subscriptions-and-quota/#image-generation).
 
 Ein Crewmitglied arbeitet in einer Arbeitskopie deines Projekts auf deinem Computer.
 Wenn eine Aufgabe als Pull Request angeboten wird, wird ihr Branch dorthin gepusht, wo dein Projekt liegt, etwa GitHub, GitLab oder Bitbucket, und der Pull Request wird dort geöffnet.
-Ein Projekt, das auf diesem Computer bleibt, bleibt nur auf diesem Computer.
+Ein Projekt, das nur auf dem Computer bleibt, auf dem dein erster Offizier lebt, bleibt dort.
 
 Wenn ein Crewmitglied eine Arbeitskopie vorbereitet oder seine Aufgabe erledigt, kann es holen, was dein Projekt braucht, so wie du es von Hand tun würdest.
 
@@ -125,7 +125,7 @@ Einstellungen → **Allgemein** nennt diesen Ort unter **Von deiner Organisation
 
 Eine Berichtsverbindung, die du in Einstellungen → **Intelligenz** hinzufügst, schickt die Nutzung deiner Crew an das Überwachungs- oder Tracing-Werkzeug, das du nennst, etwa Grafana, Datadog oder Langfuse, sobald du sie speicherst.
 Sie schickt dieselben Einträge: Zeiten, Modelle, Tokens und geschätzte Kosten, ob dein erster Offizier oder ein Crewmitglied die Arbeit getan hat und die Art der Arbeit, nie Aufgabentitel oder Projektnamen.
-Jeder Eintrag trägt außerdem die E-Mail-Adresse deiner Claude-Code-Anmeldung, wenn dieser Computer eine hat, damit das Werkzeug deine Arbeit pro Person zählen kann.
+Jeder Eintrag trägt außerdem die E-Mail-Adresse deiner Claude-Code-Anmeldung, wenn der Computer, auf dem dein erster Offizier lebt, eine hat, damit das Werkzeug deine Arbeit pro Person zählen kann.
 Deine Worte gehen nur mit, wenn du **Auch Prompts und Antworten senden** einschaltest: die Prompts deiner Crew, ihre Antworten und das, was sie ihren Werkzeugen gibt, wobei Schlüssel und Passwörter, die Infinitary erkennt, vorher verborgen werden.
 Die Berichtseinrichtung einer Firma bekommt deine Worte nie.
 Sie schickt alle zehn Minuten und noch einmal, wenn du die App beendest.
@@ -138,8 +138,8 @@ Auf einem Computer, den deine Organisation verwaltet, kann ihr Administrator das
 
 Auf einem Computer, den deine Organisation verwaltet, kann ihr Administrator die Richtlinie von einer eigenen Adresse bereitstellen.
 Infinitary fragt diese Adresse dann beim Start nach der Richtlinie und danach so oft, wie der Administrator es festgelegt hat, standardmäßig stündlich.
-Die Anfrage enthält die Version der App und nichts über dich, diesen Computer oder deine Arbeit.
-Infinitary wendet nur eine Richtlinie an, die mit einem Schlüssel signiert ist, den der Administrator auf diesem Computer festgelegt hat, und behält die zuletzt angewendete, damit sie auch gilt, solange die Adresse nicht erreichbar ist.
+Die Anfrage enthält die Version der App und nichts über dich, den Computer oder deine Arbeit.
+Infinitary wendet nur eine Richtlinie an, die mit einem Schlüssel signiert ist, den der Administrator auf dem Computer festgelegt hat, und behält die zuletzt angewendete, damit sie auch gilt, solange die Adresse nicht erreichbar ist.
 Einstellungen → **Allgemein** nennt die Adresse unter **Von deiner Organisation festgelegt**, mit dem Zeitpunkt ihrer letzten Antwort.
 Administratoren richten sie so ein, wie [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/#serve-the-policy-from-your-own-address) es beschreibt.
 

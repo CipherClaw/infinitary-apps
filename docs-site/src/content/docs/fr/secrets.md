@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "16852abef944707e"
+    "c666432f7d2215a6"
   "#keep-a-secret":
     "b7dcb4bb45ef7e5d"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -11,9 +11,9 @@ source:
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
-    "fa8a79cde4c8ae41"
+    "413a133149d83767"
   "#when-several-runs-wait":
-    "9a2d13b3580ea915"
+    "efa61dd02027b4c2"
   "#saved-decisions":
     "764dcaf5f8b2a097"
   "#approve-from-your-phone":
@@ -50,7 +50,8 @@ Ouvrez **Réglages**, puis **Secrets**, ou cherchez **Ouvrir Secrets** dans la r
 **Secrets protégés** liste chaque secret par son nom et son emplacement, et indique quelle tâche l’a utilisé en dernier, et quand.
 **Rechercher des secrets** en trouve un par son nom, son emplacement ou la tâche qui l’a utilisé en dernier.
 
-Sur un Mac, la ligne sous la liste indique « Conservés sur cet ordinateur. Votre équipage les utilise sans jamais les voir, sauf si vous en copiez un. »
+Quand votre second vit sur un Mac, la ligne sous la liste y indique « Conservés sur cet ordinateur. Votre équipage les utilise sans jamais les voir, sauf si vous en copiez un. »
+Sur un ordinateur qui le contrôle, la ligne nomme plutôt ce Mac-là, comme « Conservés sur Mac mini, là où vit votre second. Votre équipage les utilise sans jamais les voir. »
 Sous Linux et Windows, elle indique que votre équipage ne les utilise qu’avec votre approbation, mais que tout programme que vous exécutez peut y accéder tant que le stockage de secrets de votre système est déverrouillé.
 
 Les secrets restent sur l’ordinateur où vit votre second.
@@ -128,7 +129,7 @@ Choisissez ensuite :
   Vous pouvez aussi le choisir sur un téléphone, un Mac ou un PC Windows qui approuve l’utilisation des secrets, pour qu’une série d’exécutions d’un même script dans une tâche ne vous demande qu’une fois.
   Quand le programme s’exécute sur un autre ordinateur qui exécute du travail, il ne couvre que les exécutions de ce programme depuis cette tâche sur cet ordinateur, et la ligne à côté du bouton nomme l’ordinateur.
 - **Toujours autoriser** le donne à cette exécution et enregistre cette exécution exacte, pour n’importe quelle tâche : le même programme, les mêmes fichiers, arguments et dossier.
-  Une exécution dans la copie de travail d’une tâche est enregistrée par sa place dans le projet, donc une autre tâche du même projet peut la lancer sans changement, sur cet ordinateur ou sur n’importe quel ordinateur qui exécute votre travail.
+  Une exécution dans la copie de travail d’une tâche est enregistrée par sa place dans le projet, donc une autre tâche du même projet peut la lancer sans changement, sur l’ordinateur où vit votre second ou sur n’importe quel ordinateur qui exécute votre travail.
   Tout ce qui diffère demande de nouveau.
 - **Pas maintenant** refuse, et la prochaine exécution demande de nouveau.
 
@@ -154,7 +155,7 @@ Une seule confirmation autorise chaque exécution cochée, chacune exactement co
 **Autoriser pour chaque tâche** et **Toujours autoriser** n’apparaissent que lorsque chaque exécution de la carte pourrait les recevoir, et chaque exécution garde la sienne.
 Une exécution qui demande pendant que la carte est affichée la rejoint, et un clic sur la carte telle qu’elle était avant ne fait rien : relisez-la, puis choisissez.
 Une demande qu’Infinitary fait pour lui-même, et non pour un équipier, garde sa propre carte.
-Un téléphone, un Mac ou un PC Windows qui approuve pour cet ordinateur autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
+Un téléphone, un Mac ou un PC Windows qui approuve pour l’ordinateur où vit votre second autorise toutes les exécutions cochées en un clic et une confirmation sur cet appareil, comme Face ID, Touch ID ou Windows Hello, pour cette fois ou pour chaque tâche.
 Un appareil dont Infinitary est plus ancien autorise une exécution cochée par clic.
 
 ## Décisions enregistrées {#saved-decisions}

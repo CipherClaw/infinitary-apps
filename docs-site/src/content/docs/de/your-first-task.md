@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "98f0599c4138f531"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -79,7 +79,7 @@ Mehr zum Lesen einer Karte steht unter [Karten und Entscheidungen](/de/cards-and
 Lies die Karte und wähl dann:
 
 - **Pull Request zusammenführen** führt die Änderung dort zusammen, wo dein Projekt liegt.
-  Bei einem Projekt, das auf diesem Computer liegt, heißt die Schaltfläche **Branch zusammenführen**.
+  Bei einem Projekt, das nur auf dem Computer liegt, auf dem dein erster Offizier lebt, heißt die Schaltfläche **Branch zusammenführen**.
 - **Sorgfältig prüfen**, bei einem Pull Request, bittet zuerst um ein unabhängiges Review.
   Sobald das Review bestanden ist, kommt eine neue Karte zum Zusammenführen.
 - **Verwerfen** gibt die Arbeit auf.

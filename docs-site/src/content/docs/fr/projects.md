@@ -3,9 +3,9 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "8b807317fe0ac828"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -17,11 +17,11 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "0c6be2c8b5eaf323"
+    "6d56aec8addb1f46"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
-    "a5e960276b4c3c6e"
+    "6b0171e915a198d4"
   "#remove-a-project":
     "075fb61057ceb150"
   "#next":
@@ -48,7 +48,8 @@ Vous pouvez ajouter un projet de deux façons.
 
 La ligne **Ajouter un projet** a quatre boutons :
 
-1. **Dossier sur cet ordinateur** ajoute un dossier que vous avez déjà.
+1. **Dossier sur cet ordinateur** ajoute un dossier que vous avez déjà sur l’ordinateur où vit votre second.
+   Sur un ordinateur qui contrôle votre second, l’option nomme l’ordinateur de votre second, comme **Dossier sur Mac mini**, et prend le chemin du dossier là-bas.
    Si le dossier n’utilise pas encore git, Infinitary y initialise git avec un premier commit vide.
 2. **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket** clone un projet depuis l’endroit où il est hébergé.
    Choisissez-le dans **Vos dépôts GitHub**, utilisez **Trouver un dépôt** pour chercher, ou collez son lien.
@@ -87,7 +88,7 @@ Les changements d’un projet Bitbucket sont proposés en demandes de tirage, co
 La description d’une demande de tirage Bitbucket porte le récit sous forme de texte, et ses images restent sur la carte.
 Un projet Bitbucket peut aussi choisir les demandes de tirage groupées, et ses fusions suivent les stratégies et la file de fusion de sa branche principale sur bitbucket.org.
 Sur un projet Bitbucket, votre équipage peut aussi lire les pipelines du projet et le journal d’une étape, déposer un fichier de version dans ses Downloads et se réveiller à chaque nouveau commentaire sur sa demande de tirage, comme sur GitHub et GitLab ; Bitbucket ne propose pas de télécharger les artefacts d’un pipeline.
-Votre connexion reste sur cet ordinateur.
+Votre connexion reste sur l’ordinateur où vit votre second.
 
 Si une connexion cesse de fonctionner, une carte vous demande de vous reconnecter.
 Le travail qui en a besoin attend que vous le fassiez.
@@ -202,9 +203,9 @@ Les détails de la tâche et sa carte de fusion nomment cette branche.
 
 - **demandes de tirage** : chaque changement est proposé en demande de tirage sur GitHub, GitLab ou Bitbucket.
 - **demandes de tirage groupées** : vos changements approuvés sont réunis en une seule demande de tirage groupée, un commit pour chaque changement, et fusionnés une fois ses vérifications réussies.
-- **fusion locale** : le changement est fusionné dans le projet sur cet ordinateur, sans demande de tirage.
+- **fusion locale** : le changement est fusionné dans le projet sur l’ordinateur où vit votre second, sans demande de tirage.
 
-Un projet qui n’existe que sur cet ordinateur ne propose que **fusion locale**.
+Un projet qui n’existe que sur l’ordinateur où vit votre second ne propose que **fusion locale**.
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.
@@ -266,7 +267,7 @@ Voir [Fichiers du projet](/fr/project-files/) pour chaque réglage, un exemple e
 
 ## Les comptes d’un projet {#the-accounts-a-project-uses}
 
-Dès qu’un compte est limité avec **Utiliser pour**, la page d’un projet dans **Réglages → Projets** affiche une ligne **Comptes** : les comptes sur lesquels son travail peut tourner, sur cet ordinateur et sur vos autres ordinateurs.
+Dès qu’un compte est limité avec **Utiliser pour**, la page d’un projet dans **Réglages → Projets** affiche une ligne **Comptes** : les comptes sur lesquels son travail peut tourner, sur l’ordinateur où vit votre second et sur vos autres ordinateurs.
 Pour la modifier, ouvrez le menu du compte dans **Réglages → Intelligence** et choisissez **Utiliser pour** ; voir [Choisir ce que fait chaque compte](/fr/subscriptions-and-quota/#choose-which-account-does-what).
 Si aucun compte ne peut faire tourner le projet, son travail attend qu’un compte le puisse.
 

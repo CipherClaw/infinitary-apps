@@ -3,9 +3,9 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "aa29f8ec21026628"
+    "8b807317fe0ac828"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -17,11 +17,11 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "0c6be2c8b5eaf323"
+    "6d56aec8addb1f46"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
-    "a5e960276b4c3c6e"
+    "6b0171e915a198d4"
   "#remove-a-project":
     "075fb61057ceb150"
   "#next":
@@ -48,7 +48,8 @@ Du kannst ein Projekt auf zwei Wegen hinzufügen.
 
 Die Zeile **Projekt hinzufügen** hat vier Schaltflächen:
 
-1. **Ordner auf diesem Computer** fügt einen Ordner hinzu, den du schon hast.
+1. **Ordner auf diesem Computer** fügt einen Ordner hinzu, den du schon auf dem Computer hast, auf dem dein erster Offizier lebt.
+   Auf einem Computer, der deinen ersten Offizier steuert, nennt die Option den Computer deines ersten Offiziers, etwa **Ordner auf Mac mini**, und nimmt den Pfad des Ordners dort.
    Wenn der Ordner noch kein git nutzt, startet Infinitary dort git mit einem leeren ersten Commit.
 2. **Projekt auf GitHub**, **Projekt auf GitLab** oder **Projekt auf Bitbucket** klont ein Projekt von dort, wo es liegt.
    Wähl es unter **Deine Projekte auf GitHub**, such es mit **Projekt suchen** oder füg seinen Link ein.
@@ -87,7 +88,7 @@ Die Änderungen eines Bitbucket-Projekts werden als Pull Requests angeboten, wie
 Die Beschreibung eines Bitbucket-Pull-Requests enthält die Geschichte als Text, und ihre Bilder bleiben auf der Karte.
 Ein Bitbucket-Projekt kann auch gebündelte Pull Requests wählen, und sein Zusammenführen folgt den Strategien und der Merge-Warteschlange, die sein Hauptbranch auf bitbucket.org hat.
 Bei einem Bitbucket-Projekt kann deine Crew außerdem die Pipelines des Projekts und das Log eines Schritts lesen, eine Release-Datei in seine Downloads legen und bei neuen Kommentaren zu seinem Pull Request aufwachen, wie bei GitHub und GitLab; Bitbucket bietet keinen Download der Artefakte einer Pipeline.
-Deine Anmeldung bleibt auf diesem Computer.
+Deine Anmeldung bleibt auf dem Computer, auf dem dein erster Offizier lebt.
 
 Wenn eine Anmeldung nicht mehr funktioniert, bittet dich eine Karte, dich erneut anzumelden.
 Arbeit, die sie braucht, wartet, bis du das getan hast.
@@ -202,9 +203,9 @@ Die Details der Aufgabe und ihre Merge-Karte nennen diesen Branch.
 
 - **Pull Requests**: Jede Änderung wird als Pull Request auf GitHub, GitLab oder Bitbucket angeboten.
 - **Gebündelte Pull Requests**: Deine bestätigten Änderungen werden zu einem Bündel-Pull-Request zusammengefasst, mit einem Commit je Änderung, und zusammengeführt, sobald seine Überprüfungen erfolgreich sind.
-- **Lokal zusammenführen**: Die Änderung wird auf diesem Computer in das Projekt zusammengeführt, ohne Pull Request.
+- **Lokal zusammenführen**: Die Änderung wird auf dem Computer, auf dem dein erster Offizier lebt, in das Projekt zusammengeführt, ohne Pull Request.
 
-Ein Projekt, das nur auf diesem Computer liegt, bietet allein **Lokal zusammenführen**.
+Ein Projekt, das nur auf dem Computer liegt, auf dem dein erster Offizier lebt, bietet allein **Lokal zusammenführen**.
 
 Wenn eine Änderung bereit ist, bringt dir ihr Crewmitglied eine Karte zum Zusammenführen.
 Die Schaltfläche der Karte sagt, was sie tut, etwa **Pull Request zusammenführen**, **Branch zusammenführen** oder **Im nächsten Bündel zusammenführen**.
@@ -266,7 +267,7 @@ Unter [Projektdateien](/de/project-files/) findest du jede Einstellung, ein Beis
 
 ## Die Konten eines Projekts {#the-accounts-a-project-uses}
 
-Sobald ein Konto mit **Verwenden für** eingeschränkt ist, zeigt die Seite eines Projekts in **Einstellungen → Projekte** eine Zeile **Konten**: die Konten, auf denen seine Arbeit laufen darf, auf diesem Computer und auf deinen anderen Computern.
+Sobald ein Konto mit **Verwenden für** eingeschränkt ist, zeigt die Seite eines Projekts in **Einstellungen → Projekte** eine Zeile **Konten**: die Konten, auf denen seine Arbeit laufen darf, auf dem Computer, auf dem dein erster Offizier lebt, und auf deinen anderen Computern.
 Um das zu ändern, öffne das Menü des Kontos in **Einstellungen → Intelligenz** und wähle **Verwenden für**; siehe [Wählen, welches Konto was tut](/de/subscriptions-and-quota/#choose-which-account-does-what).
 Darf kein Konto das Projekt ausführen, wartet seine Arbeit, bis eines es darf.
 

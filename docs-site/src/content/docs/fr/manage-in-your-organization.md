@@ -3,9 +3,9 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "76b616b8e61f2914"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
-    "7fd06f337df30086"
+    "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
@@ -19,11 +19,11 @@ source:
   "#the-addresses-of-infinitarys-own-mcp-connections":
     "4c5abda72eb12768"
   "#mcp-servers-on-this-computer":
-    "b192c7f15c4bcc97"
+    "eadece9f0b8894eb"
   "#turn-off-skills-and-the-persons-own-resources":
     "5fe18e9916fc6466"
   "#limit-what-the-crews-browser-opens":
-    "4f28b2714f8f4613"
+    "f66158fa7677477e"
   "#keep-sign-ins-to-your-organizations-accounts":
     "e0c30b9396bd948f"
   "#allow-runbooks-and-panels-only-from-places-you-choose":
@@ -47,7 +47,7 @@ source:
   "#how-each-computer-reads-it":
     "191d5d4a4676b70b"
   "#what-people-see-on-a-managed-computer":
-    "d2f56843eb094f5c"
+    "df6635a9fe5bc014"
   "#what-the-keys-leave-out":
     "cd605f70e0780c4b"
   "#send-usage-errors-and-an-audit-log-to-your-collector":
@@ -87,8 +87,8 @@ Chaque réglage est un interrupteur : `true` désactive sa partie, et `false`, o
 | Clé | Ce que `true` désactive |
 | --- | --- |
 | `disableBrowser` | Le navigateur de l’équipage. Aucune tâche n’ouvre de page web dans un navigateur à elle, et une tâche n’a pas d’onglet **Navigateur**. Un navigateur déjà ouvert se ferme. |
-| `disableRemoteAccess` | Toute connexion depuis ou vers un autre appareil. Téléphones, tablettes et autres ordinateurs ne peuvent ni se jumeler ni se connecter, et Tailscale intégré, les connexions par SSH, les copies du second gardées sur un autre ordinateur et les notifications sur le téléphone s’arrêtent. Seules la fenêtre et la ligne de commande de cet ordinateur atteignent son second. |
-| `disableDiagnostics` | Les Diagnostics. Infinitary ne garde et n’envoie aucun diagnostic depuis cet ordinateur ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
+| `disableRemoteAccess` | Toute connexion depuis ou vers un autre appareil. Téléphones, tablettes et autres ordinateurs ne peuvent ni se jumeler ni se connecter, et Tailscale intégré, les connexions par SSH, les copies du second gardées sur un autre ordinateur et les notifications sur le téléphone s’arrêtent. Seules la fenêtre et la ligne de commande de l’ordinateur géré atteignent son second. |
+| `disableDiagnostics` | Les Diagnostics. Infinitary ne garde et n’envoie aucun diagnostic depuis l’ordinateur géré ni depuis les téléphones jumelés avec lui, et oublie son identifiant d’installation et les événements en attente d’envoi. |
 | `disableUsageConnection` | Les rapports d’utilisation propres à la personne. Aucune connexion de rapports ne peut être ajoutée ou modifiée dans les Réglages, et celle déjà enregistrée n’envoie rien, tandis que **Retirer** reste proposé. Une configuration de rapports d’entreprise dans les réglages gérés de Claude Code n’est pas cette connexion et continue d’envoyer ses rapports. |
 
 Chaque ordinateur lit sa propre stratégie.
@@ -104,9 +104,9 @@ Au lieu de désactiver toute connexion à distance, `allowRemoteAccess` liste le
 | Type | Ce qu’il autorise |
 | --- | --- |
 | `phones` | Téléphones et tablettes : leur jumelage, leur connexion, Tailscale intégré pour un téléphone loin de l’ordinateur, et les notifications sur le téléphone. |
-| `computer-windows` | La fenêtre d’un autre ordinateur qui contrôle ce second, et la fenêtre de cet ordinateur qui contrôle celui d’un autre. |
+| `computer-windows` | La fenêtre d’un autre ordinateur qui contrôle le second de l’ordinateur géré, et la fenêtre de l’ordinateur géré qui contrôle celui d’un autre. |
 | `work-computers` | Les autres ordinateurs qui exécutent du travail : leur jumelage par un lien, une commande ou leur adresse, la recherche d’ordinateurs à proximité, Tailscale intégré, les copies du second gardées là-bas, et le fait de prendre le relais du second ou de le déplacer. |
-| `this-computer-users` | Un autre compte de cet ordinateur qui exécute du travail. Il se connecte par la boucle locale de l’ordinateur lui-même, si bien que ce type seul n’ouvre rien sur le réseau. |
+| `this-computer-users` | Un autre compte de l’ordinateur géré qui exécute du travail. Il se connecte par la boucle locale de l’ordinateur lui-même, si bien que ce type seul n’ouvre rien sur le réseau. |
 
 ```json
 { "allowRemoteAccess": ["phones", "work-computers"] }
@@ -273,12 +273,12 @@ Une connexion Google sans Drive ne joint que Gmail et Calendar, et sa ligne rest
 
 ### Serveurs MCP sur cet ordinateur {#mcp-servers-on-this-computer}
 
-`restrictLoopbackMcp` à `true` limite un serveur MCP sur cet ordinateur à une adresse écrite avec `localhost` ou `127.0.0.1` et un port de 1024 à 65535, comme `http://localhost:3000/mcp`.
-Toute autre façon d’écrire une adresse sur cet ordinateur est refusée avant toute connexion : `[::1]`, une autre adresse `127.`, `0.0.0.0`, un autre nom pour cet ordinateur, une adresse sans port et un port inférieur à 1024.
+`restrictLoopbackMcp` à `true` limite un serveur MCP sur l’ordinateur géré à une adresse écrite avec `localhost` ou `127.0.0.1` et un port de 1024 à 65535, comme `http://localhost:3000/mcp`.
+Toute autre façon d’écrire une adresse sur cet ordinateur-là est refusée avant toute connexion : `[::1]`, une autre adresse `127.`, `0.0.0.0`, un autre nom pour cet ordinateur-là, une adresse sans port et un port inférieur à 1024.
 Un serveur ajouté plus tôt à une telle adresse reste listé avec **Retirer** mais ne démarre pas, et un serveur déjà en cours s’arrête, jusqu’à ce que la personne le retire ou que la clé disparaisse.
-Une page de connexion sur cet ordinateur qu’un serveur indique est soumise à la même règle.
+Une page de connexion sur cet ordinateur-là qu’un serveur indique est soumise à la même règle.
 Un serveur qu’Infinitary démarre comme programme n’est pas joint à une adresse, donc cette clé ne le touche pas ; `allowedMcpServers` le limite.
-Les écouteurs propres à Infinitary sur cet ordinateur, comme celui auquel revient une connexion, ne sont pas des serveurs MCP et restent tels quels.
+Les écouteurs propres à Infinitary sur cet ordinateur-là, comme celui auquel revient une connexion, ne sont pas des serveurs MCP et restent tels quels.
 
 ## Désactiver les compétences et les ressources propres à la personne {#turn-off-skills-and-the-persons-own-resources}
 
@@ -329,7 +329,7 @@ Une adresse avec une requête, ou une adresse `file:`, est listée dans les Rég
 Les listes jugent les pages et les cadres que le navigateur ouvre, comme le fait la liste de Chrome : une image ou un script qu’une page charge depuis une adresse bloquée se charge quand même.
 Quand plusieurs endroits fixent une liste bloquée, chaque adresse que l’un d’eux liste est bloquée.
 Quand plusieurs endroits fixent une liste autorisée, seules les adresses que chacun liste restent autorisées, donc écrivez les mêmes entrées dans chacun.
-Une liste autorisée tient aussi le navigateur à l’écart des pages propres à cet ordinateur, comme un serveur de développement ou un aperçu qu’une tâche sert ; listez `localhost` et `127.0.0.1` pour les garder.
+Une liste autorisée tient aussi le navigateur à l’écart des pages propres à l’ordinateur géré, comme un serveur de développement ou un aperçu qu’une tâche sert ; listez `localhost` et `127.0.0.1` pour les garder.
 Chrome est souvent configuré avec une `URLBlocklist` de `*` et des exceptions dans `URLAllowlist` ; ici, une adresse qu’une liste bloquée nomme reste bloquée, donc mettez ces exceptions dans `browserAllowedUrls` seule et laissez `*` hors de `browserBlockedUrls`.
 Un endroit illisible désactive le navigateur de l’équipage.
 
@@ -514,7 +514,7 @@ Un endroit illisible, ainsi que les clés ou valeurs que cette version ne conna�
   Les connexions aux sites web gardées d’avant restent listées dans les Réglages, avec **Retirer** toujours proposé.
 - Avec l’accès à distance désactivé, Réglages → **Appareils** indique que votre organisation l’a désactivé, et ne propose aucun moyen de jumeler.
   Les appareils jumelés restent listés, et se reconnectent une fois la stratégie levée, sans nouveau jumelage.
-  L’iPhone ou l’iPad de la personne affiche cet ordinateur comme hors de portée.
+  L’iPhone ou l’iPad de la personne affiche l’ordinateur géré comme hors de portée.
 - Quand seuls certains types de connexion à distance sont autorisés, Réglages → **Appareils** nomme les types que votre organisation autorise et ne propose d’ajouter que ceux-là.
   L’interrupteur **Peut contrôler votre second** ou **Peut prendre du travail** d’un ordinateur jumelé apparaît désactivé quand son type est laissé de côté, avec votre organisation pour raison.
 - Avec les Diagnostics désactivés, leur ligne dans Réglages → **Général** affiche **Désactivé**, avec l’endroit qui le fixe, à la place de l’interrupteur.

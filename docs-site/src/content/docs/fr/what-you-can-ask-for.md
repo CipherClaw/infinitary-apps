@@ -17,7 +17,7 @@ source:
   "#a-subject-learned-across-days":
     "7c1f1eb180129934"
   "#a-small-project-for-fun":
-    "6bc246a97c6ec24d"
+    "4ce25f7942517b2e"
   "#a-look-at-a-computer-under-strain":
     "902958c7348accca"
   "#a-job-kept-running":
@@ -108,7 +108,7 @@ Après votre première série terminée, le sujet reçoit un panneau avec votre 
 « Fais-moi un petit jeu où un chat attrape des poissons qui tombent. »
 
 Votre second le configure comme un projet à part, sur une carte qui met votre demande en tête et replie les réglages suggérés sur une ligne jusqu’à ce que vous appuyiez sur **Démarrer**.
-Il propose de garder le projet sur cet ordinateur et de laisser le travail terminé fusionner sans demander.
+Il propose de garder le projet sur l’ordinateur où vit votre second et de laisser le travail terminé fusionner sans demander.
 L’équipier le construit comme une simple page web qui s’ouvre sans installation.
 Il joue d’abord au jeu, puis apporte une note avec une image et un bouton **Ouvrir**.
 

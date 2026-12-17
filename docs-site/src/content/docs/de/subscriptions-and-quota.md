@@ -7,7 +7,7 @@ source:
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
-    "4d8701f23ec98b6f"
+    "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "477c93a7179ac950"
   "#read-your-plans-allowance":
@@ -15,9 +15,9 @@ source:
   "#claude-code-access-through-a-hub":
     "d07234a332419e52"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "8464fa1f5f52c2cd"
   "#choose-which-account-does-what":
-    "6a1e6a723f6a7bfc"
+    "1a1ef5874691e74d"
   "#new-models":
     "b1f2cf4c64080fe7"
   "#crew-speed":
@@ -37,17 +37,17 @@ source:
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "1394d738e506ba7f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "a9227c279d801e6a"
   "#on-your-other-computers":
-    "4687a2d45ad0cb59"
+    "f3ad5a719e688fde"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
     "10c7499e6c2c21a0"
   "#image-generation":
-    "c71828a1d99f3fb1"
+    "64ceed9b489525de"
   "#long-conversations":
     "f756a03c1df3f4c5"
 title: Abos und Kontingent
@@ -93,7 +93,7 @@ Bietet dein erster Offizier auf einer Karte an, wartende Claude-Arbeit auf ein a
 
 ## Mehr als ein Claude-Abo {#more-than-one-claude-subscription}
 
-Auf diesem Computer fügst du für jedes Claude-Abo, das du hast, ein Claude-Konto hinzu: Jedes meldet sich wie oben in einem eigenen Ordner an, sodass deine Crew sie nebeneinander nutzen kann.
+Auf dem Computer, auf dem dein erster Offizier lebt, fügst du für jedes Claude-Abo, das du hast, ein Claude-Konto hinzu: Jedes meldet sich wie oben in einem eigenen Ordner an, sodass deine Crew sie nebeneinander nutzen kann.
 
 Ein Computer, der Arbeit für dich ausführt, hält seine Claude-Konten auf dieselbe Weise.
 Drück unter diesem Computer in **Einstellungen → Intelligenz** unter **Konto hinzufügen** auf **Claude**, öffne den Link, melde dich in deinem Browser bei Claude an und füge den Code, den Claude zeigt, in das Feld ein: Er geht einmal an diesen Computer.
@@ -189,7 +189,7 @@ Wenn der Befehl fehlschlägt oder etwas anderes ausgibt, behält die Zeile ihren
 ## Amazon Bedrock über deine Organisation {#amazon-bedrock-through-your-organization}
 
 Wenn du Amazon Bedrock hinzufügst, fragt Infinitary, wohin seine Anfragen gehen sollen: **Direkt an AWS** oder **Die Adresse meiner Organisation**.
-Gib die Adresse deiner Organisation ein, und Infinitary zeigt ihren Host und das Netzwerk, in dem sie liegt: dieser Computer, das Netzwerk deiner Organisation oder das öffentliche Internet.
+Gib die Adresse deiner Organisation ein, und Infinitary zeigt ihren Host und das Netzwerk, in dem sie liegt: der Computer, auf dem dein erster Offizier lebt, das Netzwerk deiner Organisation oder das öffentliche Internet.
 Drück **Anfragen dorthin senden**, um sie freizugeben.
 Anfragen gehen dann nur an diese Adresse, nur solange ihr Name noch auf dieses Netzwerk zeigt, und nur, wenn dein Computer ihrem Zertifikat vertraut.
 Amazon-Bedrock-Anfragen, auch die direkt an AWS, laufen nicht mehr über einen Proxy, der in der Umgebung deines Computers eingestellt ist.
@@ -210,7 +210,7 @@ Seine Einstellungen stehen oben, jede mit einem Schalter, der zeigt, ob sie an i
   Suche nach dem Namen oder Schlüssel eines Projekts, oder nimm **Alle angezeigten auswählen**.
 - **Trennen** entfernt das Konto aus Infinitary.
 
-Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf diesem Computer und auf deinen anderen Computern.
+Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf dem Computer, auf dem dein erster Offizier lebt, und auf deinen anderen Computern.
 Arbeit, die zu keinem Projekt gehört, etwa die Unterhaltung deines ersten Offiziers, nutzt nur Konten mit **Alle Projekte**, und dein erster Offizier bleibt auf dem Konto, das du für ihn wählst.
 Darf kein Konto ein Projekt ausführen, wartet seine Arbeit, und eine Zeile in deinem Feed nennt das Projekt und wo du ein Konto freigibst.
 
@@ -331,7 +331,7 @@ Ohne Leser bleibt das Kontingent der Verbindung unbekannt.
 
 OpenRouter, Amazon Bedrock und eine eigene API ohne Kontingent-Leser können stattdessen ein Ausgabenbudget haben: einen Betrag in US-Dollar pro Tag, Woche oder Monat.
 Leg es im Menü des Kontos mit **Ausgabenbudget** fest, über die Schaltfläche **Budget** oder **Bearbeiten** einer eigenen API, oder mit **Ausgabenbudget festlegen** in der Befehlssuche.
-Ein Tag beginnt um Mitternacht, eine Woche am Montag und ein Monat am 1., in der Zeit dieses Computers.
+Ein Tag beginnt um Mitternacht, eine Woche am Montag und ein Monat am 1., in der Zeit des Computers, auf dem dein erster Offizier lebt.
 Infinitary zählt anhand des Preises jedes Modells, was das Konto in diesem Zeitraum ausgegeben hat, auf jedem deiner Computer, und deine Crew gewichtet das Konto so, wie sie das Kontingent eines Abos gewichtet.
 Solange die Ausgaben hinter einem gleichmäßigen Tempo bis zum Ende des Zeitraums liegen, nutzt die Crew das Konto mehr; sobald sie voraus sind, nutzt die Crew zuerst andere Konten.
 Ist das Budget aufgebraucht, pausiert das Konto, bis der nächste Tag, die nächste Woche oder der nächste Monat beginnt.
@@ -348,7 +348,7 @@ Drück in der Zeile **Verbindungsdatei** unter **KI-Abos** auf **Datei auswähle
 Infinitary liest die Datei nur: Es ändert sie nie und verwendet nie einen Schlüssel, der darin steht.
 
 Jede Verbindung, die die Datei festlegt, erscheint mit den Markierungen **Aus deiner Datei** und **Noch nicht freigegeben**.
-Drück **Freigeben**, gib den eigenen Schlüssel dieses Computers und jede Modellgröße ein, die die Datei offenlässt, und drück dann **Speichern**, das jedes Modell prüft.
+Drück **Freigeben**, gib den Schlüssel, den der Computer nutzt, auf dem dein erster Offizier lebt, und jede Modellgröße ein, die die Datei offenlässt, und drück dann **Speichern**, das jedes Modell prüft.
 
 Danach folgt Infinitary der Datei.
 Ein neuer Name oder Preis gilt sofort, und nach einem geänderten Limit wird das betroffene Modell erneut geprüft.
@@ -359,8 +359,8 @@ Mit **Nicht mehr lesen** folgt Infinitary der Datei nicht mehr, und die Verbindu
 ### Auf deinen anderen Computern {#on-your-other-computers}
 
 Wenn ein anderer Computer Arbeit für dich ausführt, bietet die Zeile einer eigenen Verbindung **Verwenden** an und nennt dabei den anderen Computer.
-Du gibst den eigenen Schlüssel des anderen Computers ein, und er bewahrt den Schlüssel selbst auf; dieser Computer behält keine Kopie.
-Mit diesem Schlüssel prüft er das erste Modell, das dieser Computer schon geprüft hat, und übernimmt dann die Prüfungen dieses Computers für die anderen Modelle, die seine eigene Modellliste nennt; jedes andere Modell prüft er selbst.
+Du gibst den eigenen Schlüssel des anderen Computers ein, und er bewahrt den Schlüssel selbst auf; der Computer, auf dem dein erster Offizier lebt, behält keine Kopie.
+Mit diesem Schlüssel prüft er das erste Modell, das der Computer deines ersten Offiziers schon geprüft hat, und übernimmt dann dessen Prüfungen für die anderen Modelle, die seine eigene Modellliste nennt; jedes andere Modell prüft er selbst.
 Spätere Änderungen an der Verbindung folgen ihr dorthin.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
@@ -418,8 +418,8 @@ Um einen Dienst zu entfernen, wähle **Entfernen** in seiner Zeile und dann **Di
 
 Unter **Intelligenz** listet **Bilderzeugung** nach **Websuche** auf, womit deine Crew Bilder erstellen darf, jeweils mit einem Schalter.
 
-- **Codex** erstellt Bilder mit dem Bildmodell von OpenAI über deinen Codex-Tarif und zählt auf dessen Kontingent; der Prompt des Crewmitglieds und die Bilder, die es nennt, gehen an OpenAI. Es erscheint, solange ein Codex-Abo mit bezahltem Tarif verbunden ist, auf diesem Computer oder auf einem, der deine Arbeit ausführt.
-- **Grok** erstellt Bilder mit Grok Imagine von xAI über dein Grok-Abo und zählt auf dessen Kontingent; der Prompt des Crewmitglieds und die Bilder, die es nennt, gehen an xAI. Es erscheint, solange ein Grok-Abo verbunden ist, auf diesem Computer oder auf einem, der deine Arbeit ausführt; ein Grok-API-Schlüssel erstellt nie Bilder.
+- **Codex** erstellt Bilder mit dem Bildmodell von OpenAI über deinen Codex-Tarif und zählt auf dessen Kontingent; der Prompt des Crewmitglieds und die Bilder, die es nennt, gehen an OpenAI. Es erscheint, solange ein Codex-Abo mit bezahltem Tarif verbunden ist, auf dem Computer, auf dem dein erster Offizier lebt, oder auf einem, der deine Arbeit ausführt.
+- **Grok** erstellt Bilder mit Grok Imagine von xAI über dein Grok-Abo und zählt auf dessen Kontingent; der Prompt des Crewmitglieds und die Bilder, die es nennt, gehen an xAI. Es erscheint, solange ein Grok-Abo verbunden ist, auf dem Computer, auf dem dein erster Offizier lebt, oder auf einem, der deine Arbeit ausführt; ein Grok-API-Schlüssel erstellt nie Bilder.
 
 Jeder Eintrag ist anfangs an.
 Ein Crewmitglied erstellt ein Bild, wenn seine Arbeit eines braucht, etwa ein Symbol, ein Sprite oder eine Illustration, und speichert es als neue PNG- oder JPEG-Datei in seiner Arbeitskopie oder seinem Aufgabenordner, nie über eine vorhandene Datei.

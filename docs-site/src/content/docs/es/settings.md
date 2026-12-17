@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
-    "46958703c01b58fd"
+    "afebfe4d9750ce5e"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -53,7 +53,7 @@ Palabras como bandeja, tema o gasto encuentran el ajuste aunque su nombre no las
 | **Automatización** | Indicaciones que se ejecutan según un horario o cuando pasa algo, y trabajos que siguen en marcha | [Automatización](/es/automation/) |
 | **Integraciones** | Tus inicios de sesión de GitHub, GitLab y Bitbucket, los servicios que conectas, como Google, y lo que cada uno puede hacer sin preguntarte | [Integraciones](/es/integrations/) |
 | **Secretos** | Valores que tu tripulación usa pero nunca ve, y los sitios en los que iniciaste sesión en el navegador de una tarea | [Secretos](/es/secrets/) |
-| **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran esta computadora | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
+| **Dispositivos** | Tus otras computadoras y teléfonos, y cómo encuentran la computadora donde vive tu primer oficial | [Tus otras computadoras](/es/your-other-computers/), [iPhone y iPad](/es/iphone-and-ipad/) |
 
 En una computadora que controla a tu primer oficial desde otro lugar, Apariencia, Teclado y Paneles pertenecen a esa computadora, y las demás secciones a la computadora donde vive tu primer oficial.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
@@ -86,8 +86,8 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 - **Eliminar los datos de las tareas** quita todas las tareas, con su copia de trabajo, sus notas, sus tarjetas y sus archivos de trabajo conservados, y el conocimiento que registró tu tripulación.
   Tus proyectos, inicios de sesión y configuración se conservan.
   Presiona **Eliminar** y luego **Confirmar la eliminación**.
-- **Restablecer Infinitary** devuelve Infinitary en esta computadora al estado en que quedó al instalarlo.
-  Elimina todo lo que Infinitary guarda aquí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
+- **Restablecer Infinitary** devuelve Infinitary en la computadora que estás usando al estado en que quedó al instalarlo, y, en una computadora que controla a tu primer oficial, también la computadora donde vive tu primer oficial.
+  Elimina todo lo que Infinitary guarda allí, incluidas las tareas, los inicios de sesión, los Secretos, la configuración y los dispositivos vinculados, mientras que los proyectos en tus propias carpetas conservan todos sus archivos y commits.
   Presiona **Restablecer**, luego **Restablecer Infinitary**, y confirma que eres tú como te lo pida tu computadora.
   Consulta [Restablecer Infinitary](/es/update-and-remove/#reset-infinitary).
 - **Compartir** contiene el interruptor **Diagnósticos**, una línea sobre lo que nos dice la búsqueda de actualizaciones diga lo que diga ese interruptor, y **Lo que saldría de esta computadora**.

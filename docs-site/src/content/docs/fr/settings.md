@@ -3,9 +3,9 @@ source:
   start:
     "fbd0ab74252b686a"
   "#the-sections":
-    "acc8f324980df860"
+    "08a7ecd211af637e"
   "#general":
-    "46958703c01b58fd"
+    "afebfe4d9750ce5e"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -53,7 +53,7 @@ Des mots comme boîte de réception, thème ou dépenses trouvent le réglage m�
 | **Automatisation** | Des messages qui s’exécutent selon un horaire ou quand quelque chose se produit, et des travaux maintenus en marche | [Automatisation](/fr/automation/) |
 | **Intégrations** | Vos connexions à GitHub, GitLab et Bitbucket, les services que vous connectez comme Google, et ce que chacun peut faire sans vous demander | [Intégrations](/fr/integrations/) |
 | **Secrets** | Des valeurs qu’utilise votre équipage sans jamais les voir, et les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche | [Secrets](/fr/secrets/) |
-| **Appareils** | Vos autres ordinateurs et téléphones, et la façon dont ils trouvent cet ordinateur | [Vos autres ordinateurs](/fr/your-other-computers/), [iPhone et iPad](/fr/iphone-and-ipad/) |
+| **Appareils** | Vos autres ordinateurs et téléphones, et la façon dont ils trouvent l’ordinateur où vit votre second | [Vos autres ordinateurs](/fr/your-other-computers/), [iPhone et iPad](/fr/iphone-and-ipad/) |
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, Apparence, Clavier et Panneaux appartiennent à cet ordinateur, et les autres sections à l’ordinateur où vit votre second.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
@@ -86,8 +86,8 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 - **Effacer les données des tâches** supprime chaque tâche, avec sa copie de travail, ses notes, ses cartes et ses fichiers de travail gardés, ainsi que les connaissances enregistrées par votre équipage.
   Vos projets, connexions et réglages restent.
   Appuyez sur **Effacer**, puis sur **Confirmer l’effacement**.
-- **Réinitialiser Infinitary** remet Infinitary sur cet ordinateur dans l’état où il était juste après l’installation.
-  Il supprime tout ce qu’Infinitary garde ici, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
+- **Réinitialiser Infinitary** remet Infinitary sur l’ordinateur que vous utilisez dans l’état où il était juste après l’installation, et, sur un ordinateur qui contrôle votre second, l’ordinateur où vit votre second aussi.
+  Il supprime tout ce qu’Infinitary y garde, y compris les tâches, les connexions, les Secrets, les réglages et les appareils jumelés, tandis que les projets dans vos propres dossiers gardent tous leurs fichiers et commits.
   Appuyez sur **Réinitialiser**, puis sur **Réinitialiser Infinitary**, et confirmez que c’est bien vous, comme votre ordinateur le demande.
   Voir [Réinitialiser Infinitary](/fr/update-and-remove/#reset-infinitary).
 - **Partage** contient l’interrupteur **Diagnostics**, une ligne sur ce que nous apprend la recherche de mises à jour quel que soit cet interrupteur, et **Ce qui quitterait cet ordinateur**.

@@ -5,11 +5,11 @@ source:
   "#the-computer-where-your-first-mate-lives":
     "4b2f3b5445024d6a"
   "#add-a-computer":
-    "4c6a82734bedff90"
+    "718566354b368004"
   "#control-your-first-mate-from-another-computer":
-    "c2534d300cf2cdb3"
+    "a13a3db7be571d91"
   "#keep-several-first-mates":
-    "c68466f31df2f3f3"
+    "017bd29577dda77d"
   "#rename-a-computer":
     "b1feef273d5da84f"
   "#choose-what-a-computer-can-do":
@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "356750b387362295"
+    "2c794a85692c30a0"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -25,19 +25,19 @@ source:
   "#files-on-another-computer":
     "d6e1536f63b7c2d1"
   "#move-your-first-mate":
-    "9784686e5f63c0e8"
+    "b4262d55b97ef36c"
   "#keep-a-copy-on-another-computer":
     "99f32f246ccf2f87"
   "#take-over":
-    "7070093998fca668"
+    "aa03ed3a1d83433d"
   "#if-the-lost-computer-comes-back":
     "9fb9c31ba707d999"
   "#how-computers-find-each-other":
-    "cab0d4fde406a671"
+    "ad34814b06cb5570"
   "#reach-your-first-mate-at-another-address":
     "a353ca76b8c6dcc7"
   "#built-in-tailscale":
-    "63ac9f52dd4d636a"
+    "00ac164c668af6a7"
 title: Vos autres ordinateurs
 description: Ajoutez vos autres ordinateurs pour piloter votre second depuis n’importe lequel d’entre eux, leur confier le travail de vos projets et garder une copie capable de prendre le relais.
 ---
@@ -69,14 +69,14 @@ Pendant qu’il est en veille ou hors de portée :
 2. Appuyez sur **+ Un ordinateur**.
 3. Tapez l’adresse de l’autre ordinateur et appuyez sur **L’ajouter**.
 
-Ajouter un ordinateur par son adresse est la façon de commencer : cet ordinateur tient ensuite l’autre à jour et le joint de lui-même, sans visite là-bas après la configuration.
+Ajouter un ordinateur par son adresse est la façon de commencer : l’ordinateur où vit votre second tient ensuite l’autre à jour et le joint de lui-même, sans visite là-bas après la configuration.
 Tapez l’adresse que vous utilisez avec SSH pour l’autre ordinateur, comme `you@mini.local`.
 Session à distance doit y être activée ; sous Linux, son serveur SSH.
 Les ordinateurs du même réseau sont listés sous **Sur ce réseau**, pour que vous puissiez en choisir un.
 Vous pouvez aussi demander à votre second d’ajouter un ordinateur, et il recommande l’adresse.
 
 Sur un nouveau Mac ou un nouvel ordinateur Linux x64 ou ARM64, le premier lancement d’Infinitary affiche l’adresse à taper : choisissez **Configurer depuis l’ordinateur de votre second**.
-Il affiche d’abord l’adresse de cet ordinateur sur le réseau privé, comme celle de Tailscale, puis son adresse sur le réseau local, chacune avec **Copier**.
+Il affiche d’abord l’adresse de l’ordinateur que vous utilisez sur le réseau privé, comme celle de Tailscale, puis son adresse sur le réseau local, chacune avec **Copier**.
 Une fois que l’ordinateur où vit votre second l’a ajouté, cette fenêtre ouvre votre second d’elle-même, tant que rien n’y a encore été configuré.
 Une fenêtre où vous vous êtes déjà connecté, avez ajouté un projet ou parlé à son second garde son propre second, tout comme une fenêtre à côté d’un Infinitary que vous avez lancé vous-même depuis Terminal.
 Si Infinitary était fermé sur cet ordinateur quand il a été ajouté, il ouvre votre second au prochain lancement, quoi qu’on y ait configuré.
@@ -92,7 +92,7 @@ Infinitary demande une fois s’il faut piloter votre second depuis là ; appu
 
 **Exécuter une commande là-bas**, quand vous pouvez taper dans Terminal là-bas mais que Session à distance est désactivée.
 Copiez la commande et exécutez-la une fois dans Terminal sur l’autre ordinateur, sous l’utilisateur qui doit exécuter son travail.
-Elle récupère Infinitary depuis cet ordinateur, les deux doivent donc être sur le même réseau.
+Elle récupère Infinitary depuis l’ordinateur où vit votre second, les deux doivent donc être sur le même réseau.
 
 Quand votre second vit sur un PC Windows, **+ Un ordinateur** ne propose que le lien et la commande.
 
@@ -109,7 +109,7 @@ Chaque ordinateur garde ses propres Apparence, Clavier et Panneaux.
 Vos propres thèmes et styles de musique font exception : chaque ordinateur affiche les mêmes, gardés sur l’ordinateur où vit votre second, et chaque ordinateur choisit toujours celui qu’il porte et celui qu’il joue.
 Quand vous demandez à votre second de modifier un de ces réglages depuis un ordinateur, il le lit et le modifie sur cet ordinateur sauf si vous en nommez un autre.
 Les autres sections des Réglages se lisent et se changent sur l’ordinateur où vit votre second.
-Un panneau qui change des réglages, comme **Lots**, fonctionne aussi là-bas : les réglages de votre second changent sur l’ordinateur où il vit, et l’apparence propre à cet ordinateur change sur cet ordinateur.
+Un panneau qui change des réglages, comme **Lots**, fonctionne aussi là-bas : les réglages de votre second changent sur l’ordinateur où il vit, et l’apparence de l’ordinateur que vous utilisez change sur celui-ci.
 Les réglages que seul l’ordinateur où vit votre second possède, comme l’ouverture à la connexion, n’y figurent pas.
 
 Pour arrêter, ouvrez Réglages → **Appareils** sur cet ordinateur et appuyez sur **Quitter**.
@@ -120,8 +120,8 @@ Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien 
 
 Un ordinateur peut garder plusieurs seconds, comme le sien et un autre sur un autre ordinateur, et sa fenêtre en montre un à la fois.
 Pour en ajouter un, ouvrez les Réglages → **Appareils** et, sous **Ajouter un autre second**, choisissez **Coller son lien** ou **Rejoindre par son adresse**.
-Vos autres seconds restent, et un second sur cet ordinateur continue de tourner.
-Au premier lancement, quand rien n'a encore été configuré, rejoindre remplace plutôt le second propre à cet ordinateur, et la question avant de rejoindre dit ce qui se passe.
+Vos autres seconds restent, et un second gardé sur l’ordinateur que vous utilisez continue de tourner.
+Au premier lancement, quand rien n'a encore été configuré, rejoindre remplace plutôt le second de l’ordinateur que vous utilisez, et la question avant de rejoindre dit ce qui se passe.
 Un ordinateur qui a son propre second, ou qui exécute le travail d'un second, ne fait que piloter les seconds qu'il ajoute, et leur travail n'y tourne pas.
 
 Avec plus d'un, le coin supérieur gauche de la fenêtre nomme le second montré.
@@ -179,8 +179,8 @@ Il se connecte à ses propres abonnements, et une tâche qui s’y exécute n’
 Connectez-le à un abonnement dans Réglages → **Intelligence**, où les connexions de chaque ordinateur sont listées sous son nom.
 Confiez-lui ensuite un projet.
 
-Dans Réglages → **Projets**, ouvrez un projet et réglez **S’exécute sur** : **Automatiquement**, **Cet ordinateur** ou l’un de **Vos ordinateurs**.
-Tant que cet ordinateur est hors de portée, les tâches du projet attendent, et ne s’exécutent jamais sur cet ordinateur-ci à la place.
+Dans Réglages → **Projets**, ouvrez un projet et réglez **S’exécute sur** : **Automatiquement**, **Cet ordinateur**, c’est-à-dire l’ordinateur où vit votre second, ou l’un de **Vos ordinateurs**.
+Tant que cet ordinateur est hors de portée, les tâches du projet attendent, et ne s’exécutent jamais sur l’ordinateur où vit votre second à la place.
 
 Un ordinateur peut aussi exécuter le travail sous un autre utilisateur de l’ordinateur où vit votre second.
 Appuyez sur **+ Sous un autre utilisateur** pour créer sa commande.
@@ -228,8 +228,8 @@ Chaque copie ajoute une ligne à l’Activité de la tâche, qui nomme le fichie
 
 Activez **Fait tourner votre second** sur la ligne d’un ordinateur qui exécute le travail pour y déplacer votre second.
 Une liste montre d’abord tout ce qui fait obstacle, et seul **Déplacer maintenant** lance le déplacement.
-La liste vérifie aussi que vos autres appareils pourraient joindre votre second là-bas : cet ordinateur écoute un instant à chaque adresse qu’il leur donnerait, et celui-ci l’y appelle.
-Si Tailscale intégré y est activé, il écoute aussi sur Tailscale, et cet ordinateur essaie cette adresse par son propre Tailscale intégré ; dès qu’une adresse répond, la liste la nomme et dit si elle a répondu par Tailscale.
+La liste vérifie aussi que vos autres appareils pourraient joindre votre second là-bas : cet ordinateur écoute un instant à chaque adresse qu’il leur donnerait, et l’ordinateur où vit votre second l’y appelle.
+Si Tailscale intégré y est activé, il écoute aussi sur Tailscale, et l’ordinateur où vit votre second essaie cette adresse par son propre Tailscale intégré ; dès qu’une adresse répond, la liste la nomme et dit si elle a répondu par Tailscale.
 Quand aucune ne répond, la liste nomme chaque adresse et la raison, et **Déplacer maintenant** reste désactivé ; si le pare-feu de cet ordinateur peut bloquer vos appareils, la liste montre la commande qui les laisse entrer.
 Si vous connaissez une autre adresse pour cet ordinateur, par exemple un port redirigé, choisissez **Indiquer une autre adresse**, saisissez-la, puis sélectionnez **Vérifier**.
 Si le nouvel ordinateur répond à cette adresse, vos appareils l’essaient en premier après le déplacement.
@@ -283,18 +283,18 @@ Si cet ordinateur ne peut pas contrôler votre second, **Prendre le relais** s�
 Si sa fenêtre affiche plutôt un autre second, **Prendre le relais** s’affiche sur la ligne du second qu’il ne peut pas contrôler, dans le menu en haut de la fenêtre et dans Réglages → **Appareils**.
 Sous **Contrôle**, **Prendre le relais** indique de quand date cette copie, et si l’ordinateur de votre second a signalé qu’il allait se mettre en veille ou qu’Infinitary y avait quitté.
 Il liste aussi chaque autre copie, marquée **peut-être plus récente** quand elle peut contenir plus de changements.
-Si une copie plus récente est à portée, cet ordinateur la récupère d’abord.
+Si une copie plus récente est à portée, l’ordinateur que vous utilisez la récupère d’abord.
 
 1. Appuyez sur **Prendre le relais**.
 2. Appuyez de nouveau sur **Prendre le relais** pour confirmer, ou sur **Rester** pour laisser les choses en l’état.
 3. Sur un Mac, confirmez avec Touch ID ou votre mot de passe ; sur un PC Windows, avec Windows Hello ou votre mot de passe Windows.
 
-Votre second démarre alors sur cet ordinateur, qui fait désormais tourner votre second.
+Votre second démarre alors sur l’ordinateur que vous utilisez, qui fait désormais tourner votre second.
 Vos autres ordinateurs et votre téléphone l’y trouvent d’eux-mêmes, sans nouveau lien.
 Une carte y demande chaque connexion qui lui manque, et vous ajoutez de nouveau vos Secrets, sauf s’il les a gardés.
 
 Votre téléphone peut aussi demander à un ordinateur de prendre le relais.
-Pendant que votre ordinateur est hors de portée, touchez la ligne sous la barre du haut du téléphone qui l’indique, ou ouvrez Réglages sur le téléphone et touchez le nom de votre ordinateur.
+Pendant que l’ordinateur où vit votre second est hors de portée, touchez la ligne sous la barre du haut du téléphone qui l’indique, ou ouvrez Réglages sur le téléphone et touchez le nom de cet ordinateur.
 Vous y trouvez **Prendre le relais** pour chaque ordinateur qui peut faire tourner votre second, puis Face ID ou votre code vous est demandé.
 
 ### Si l’ordinateur perdu revient {#if-the-lost-computer-comes-back}
@@ -308,7 +308,7 @@ Les fusions, les envois et les utilisations de secret attendent votre choix, et 
 
 ## Comment les ordinateurs se trouvent {#how-computers-find-each-other}
 
-Réglages → **Appareils** affiche **Comment les autres appareils trouvent cet ordinateur** : **Sur ce réseau** et **Sur votre réseau privé**.
+Sur l’ordinateur où vit votre second, Réglages → **Appareils** affiche **Comment les autres appareils trouvent cet ordinateur** : **Sur ce réseau** et **Sur votre réseau privé**.
 **Par Internet** indique « Jamais. Infinitary n’ouvre pas cet ordinateur à Internet. »
 Pour piloter votre second depuis ailleurs, placez les deux ordinateurs sur le même réseau privé.
 
@@ -324,12 +324,12 @@ Votre second propose ensuite cette adresse à vos autres appareils après les si
 ## Tailscale intégré {#built-in-tailscale}
 
 Vous pouvez aussi connecter directement à votre réseau Tailscale un ordinateur exécutant Infinitary sans installer l’application Tailscale séparée dessus. Ouvrez **Réglages → Appareils**, activez **Tailscale**, puis connectez-vous sur la page de Tailscale. Depuis l’ordinateur où vit votre second ou tout ordinateur de contrôle, vous pouvez aussi activer Tailscale intégré, le connecter et le déconnecter depuis la ligne de chaque ordinateur connecté dans **Réglages → Appareils**.
-Sur un ordinateur qui contrôle votre second, l’interrupteur de cet ordinateur se trouve sur sa propre ligne dans **Vos appareils**, sous le titre **Tailscale sur cet ordinateur**. Il y reste tant que l’ordinateur de votre second est hors de portée, sur la seule ligne de cet ordinateur.
+Sur un ordinateur qui contrôle votre second, l’interrupteur de l’ordinateur que vous utilisez se trouve sur sa propre ligne dans **Vos appareils**, sous le titre **Tailscale sur cet ordinateur**. Il y reste tant que l’ordinateur où vit votre second est hors de portée, sur cette seule ligne.
 
 **Vos appareils** montre lesquels de vos appareils sont sur Tailscale. Chaque ligne entre deux appareils indique **Sans Tailscale** en orange quand l’un des deux bouts n’est pas sur Tailscale, et la barre compte combien de vos appareils y sont. Un ordinateur qui n’y est pas indique sur sa ligne que, depuis un autre réseau, il ne peut pas joindre l’ordinateur où vit votre second. Un ordinateur avec l’application Tailscale séparée compte comme connecté. Un iPhone ou un iPad indique s’il est sur Tailscale, dans Infinitary ou via l’application Tailscale, et celui qui n’y est pas indique sur sa ligne de l’activer là-bas dans Infinitary, dans **Réglages → Appareils**. Un téléphone avec une version plus ancienne d’Infinitary n’avertit jamais de lui-même.
 
-Lorsque Tailscale intégré est activé, cet ordinateur apparaît dans votre tailnet sous `infinitary-<computer>`, les nouveaux liens d’association incluent son adresse Tailscale et un ordinateur de contrôle ou de travail doté de Tailscale intégré s’y connecte directement via son propre appareil lorsque les adresses locales ne répondent pas. L’accès exige toujours l’association Infinitary et les clés épinglées ; le nom Tailscale n’est affiché qu’à titre indicatif.
+Lorsque Tailscale intégré est activé, l’ordinateur apparaît dans votre tailnet sous `infinitary-<computer>`, les nouveaux liens d’association incluent son adresse Tailscale et un ordinateur de contrôle ou de travail doté de Tailscale intégré s’y connecte directement via son propre appareil lorsque les adresses locales ne répondent pas. L’accès exige toujours l’association Infinitary et les clés épinglées ; le nom Tailscale n’est affiché qu’à titre indicatif.
 
-Tailscale voit uniquement que cet ordinateur est en ligne sur votre tailnet et relaie des paquets WireGuard chiffrés lorsqu’une connexion directe échoue ; il ne voit jamais vos tâches, messages, fichiers ou clés, et l’envoi de journaux Tailscale est exclu à la compilation.
+Tailscale voit uniquement que l’ordinateur est en ligne sur votre tailnet et relaie des paquets WireGuard chiffrés lorsqu’une connexion directe échoue ; il ne voit jamais vos tâches, messages, fichiers ou clés, et l’envoi de journaux Tailscale est exclu à la compilation.
 
 Voir aussi [iPhone et iPad](/fr/iphone-and-ipad/) et [Dépannage](/fr/troubleshooting/).

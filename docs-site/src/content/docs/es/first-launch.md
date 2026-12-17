@@ -3,15 +3,15 @@ source:
   start:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "a42188c82c0713ad"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
     "7d5b8745b4e7e204"
   "#with-commands":
-    "786a954212f936e8"
+    "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "d8878be2e3628b82"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -44,7 +44,7 @@ Luego tu primer oficial pregunta dónde debe vivir:
 
 Siguen tres opciones, y cada una dice lo que hace:
 
-- **Esta computadora**: inicias sesión aquí en una suscripción, y tu primer oficial vive y trabaja en esta computadora.
+- **Esta computadora**: inicias sesión en una suscripción en la computadora que estás usando, y tu primer oficial vive y trabaja allí.
 - **Otra computadora**: tu primer oficial funciona en otra computadora, y lo controlas desde esta.
 - **Una que ya funciona**: te conectas a un primer oficial que ya funciona en otra computadora, y lo controlas desde aquí.
 
@@ -61,7 +61,7 @@ Nada más funciona hasta que una suscripción pueda responder a tu primer oficia
 
 ## Conectar una suscripción {#connect-a-subscription}
 
-Elige **Esta computadora** para que tu primer oficial se quede aquí.
+Elige **Esta computadora** para que tu primer oficial se quede en la computadora que estás usando.
 Aparece un botón para cada proveedor que tu primer oficial puede usar: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter, Amazon Bedrock y API personalizada.
 
 1. Elige el botón de tu proveedor.
@@ -70,12 +70,12 @@ Aparece un botón para cada proveedor que tu primer oficial puede usar: Codex, G
    Copilot y Kimi Code muestran un código: presiona **Copiar código** y luego escríbelo en el sitio del proveedor.
    OpenRouter recibe una clave de API que pegas.
    OpenCode Go recibe la clave que pegas desde la OpenCode Console.
-   Con Amazon Bedrock, elige una región y usa un perfil de AWS de esta computadora o pega una clave de API de Bedrock.
+   Con Amazon Bedrock, elige una región y usa un perfil de AWS de la computadora que estás usando o pega una clave de API de Bedrock.
    Un proveedor que ofrece ambas opciones pregunta si quieres **Iniciar sesión con tu navegador** o pegar una **Clave de API**.
 3. Espera mientras la ventana dice que se está conectando.
    Cuando la suscripción puede responder, la pantalla de bienvenida se desvanece y se abre el cuadro de mensaje.
 
-Si usas Claude, Infinitary usa el Claude Code que instalaste en esta computadora.
+Si usas Claude, Infinitary usa el Claude Code que instalaste en la computadora donde vive tu primer oficial.
 Sin él, el botón de Claude dice que primero instales Claude Code.
 
 Si una suscripción está conectada pero aún no puede responder, la ventana dice **Configura tu primer oficial en esta computadora**, se abre en Esta computadora y explica lo que todavía falta.
@@ -120,7 +120,7 @@ Dice **Conecta una suscripción para empezar**: elige un proveedor e inicia sesi
    infinitary start-at-boot
    ```
 
-3. Crea allí un enlace para esta computadora:
+3. Crea allí un enlace para la computadora que estás usando:
 
    ```sh
    infinitary link
@@ -138,7 +138,7 @@ Elige **Una que ya funciona**.
 Un grupo dice «Tu primer oficial está en otra computadora» y ofrece estas formas de entrar:
 
 - **Configurar desde la computadora de tu primer oficial**, en una Mac o una computadora Linux x64 o ARM64, aparece primero.
-  Muestra la dirección de esta computadora para escribirla en la computadora donde vive tu primer oficial.
+  Muestra la dirección de la computadora que estás usando, para escribirla en la computadora donde vive tu primer oficial.
   Cuando esa computadora agrega esta, esta ventana abre a tu primer oficial por sí sola, siempre que todavía no se haya configurado nada en ella, como un inicio de sesión o un proyecto.
 - **Pegar su enlace**: pega un enlace creado en la computadora donde vive tu primer oficial, en Configuración → Dispositivos o pidiéndoselo a tu primer oficial, y luego presiona **Continuar**.
 - **Unirse por su dirección**: escribe la dirección con la que inicias sesión en esa computadora por SSH.

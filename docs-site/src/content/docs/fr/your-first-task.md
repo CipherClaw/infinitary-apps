@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "98f0599c4138f531"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -79,7 +79,7 @@ Voir [Cartes et décisions](/fr/cards-and-decisions/) pour en savoir plus sur la
 Lisez la carte, puis choisissez :
 
 - **Fusionner la demande de tirage** fusionne le changement là où votre projet est hébergé.
-  Pour un projet conservé sur cet ordinateur, le bouton indique **Fusionner la branche**.
+  Pour un projet conservé uniquement sur l’ordinateur où vit votre second, le bouton indique **Fusionner la branche**.
 - **Revoir minutieusement**, sur une demande de tirage, demande d’abord une revue indépendante.
   Une nouvelle carte de fusion revient une fois la revue réussie.
 - **Abandonner** écarte le travail.

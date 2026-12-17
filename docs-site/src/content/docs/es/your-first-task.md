@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "6f767099af980a34"
+    "98f0599c4138f531"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -79,7 +79,7 @@ Consulta [Tarjetas y decisiones](/es/cards-and-decisions/) para saber más sobre
 Lee la tarjeta y luego elige:
 
 - **Fusionar la solicitud de incorporación de cambios** fusiona el cambio donde se aloja tu proyecto.
-  Para un proyecto que se guarda en esta computadora, el botón dice **Fusionar la rama**.
+  Para un proyecto que se guarda solo en la computadora donde vive tu primer oficial, el botón dice **Fusionar la rama**.
 - **Revisar con cuidado**, en una solicitud de incorporación de cambios, pide primero una revisión independiente.
   Cuando la revisión se supera, vuelve una nueva tarjeta de fusión.
 - **Descartar** abandona el trabajo.

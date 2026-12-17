@@ -3,15 +3,15 @@ source:
   start:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "a42188c82c0713ad"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
     "7d5b8745b4e7e204"
   "#with-commands":
-    "786a954212f936e8"
+    "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "d8878be2e3628b82"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -44,7 +44,7 @@ Dann fragt dein erster Offizier, wo er wohnen soll:
 
 Es folgen drei Möglichkeiten, und jede sagt, was sie bewirkt:
 
-- **Dieser Computer**: Du meldest dich hier bei einem Abo an, und dein erster Offizier wohnt und arbeitet auf diesem Computer.
+- **Dieser Computer**: Du meldest dich auf dem Computer, den du gerade nutzt, bei einem Abo an, und dein erster Offizier wohnt und arbeitet dort.
 - **Ein anderer Computer**: Dein erster Offizier läuft auf einem anderen Computer, und du steuerst ihn von diesem aus.
 - **Einer, der schon läuft**: Du verbindest dich mit einem ersten Offizier, der schon auf einem anderen Computer läuft, und steuerst ihn von hier aus.
 
@@ -61,7 +61,7 @@ Nichts anderes funktioniert, bis ein Abo deinem ersten Offizier antworten kann.
 
 ## Ein Abo verbinden {#connect-a-subscription}
 
-Wähl **Dieser Computer**, damit dein erster Offizier hier bleibt.
+Wähl **Dieser Computer**, damit dein erster Offizier auf dem Computer, den du gerade nutzt, bleibt.
 Für jeden Anbieter, den dein erster Offizier nutzen kann, erscheint eine Schaltfläche: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter, Amazon Bedrock und Eigene API.
 
 1. Wähl die Schaltfläche deines Anbieters.
@@ -70,12 +70,12 @@ Für jeden Anbieter, den dein erster Offizier nutzen kann, erscheint eine Schalt
    Copilot und Kimi Code zeigen einen Code: Drück **Code kopieren** und gib ihn dann auf der Seite des Anbieters ein.
    OpenRouter nimmt einen API-Schlüssel, den du einfügst.
    OpenCode Go nimmt den Schlüssel, den du aus der OpenCode Console einfügst.
-   Bei Amazon Bedrock wählst du eine Region und nutzt ein AWS-Profil auf diesem Computer oder fügst einen Bedrock-API-Schlüssel ein.
+   Bei Amazon Bedrock wählst du eine Region und nutzt ein AWS-Profil auf dem Computer, den du gerade nutzt, oder fügst einen Bedrock-API-Schlüssel ein.
    Ein Anbieter, der beides anbietet, fragt, ob du dich **Mit deinem Browser anmelden** oder einen **API-Schlüssel** einfügen willst.
 3. Warte, solange das Fenster sagt, dass es verbindet.
    Sobald das Abo antworten kann, blendet der Willkommensbildschirm aus und das Nachrichtenfeld öffnet sich.
 
-Wenn du Claude nutzt, verwendet Infinitary das Claude Code, das du auf diesem Computer installiert hast.
+Wenn du Claude nutzt, verwendet Infinitary das Claude Code, das du auf dem Computer installiert hast, auf dem dein erster Offizier lebt.
 Ohne es sagt die Schaltfläche von Claude, dass du zuerst Claude Code installieren sollst.
 
 Wenn ein Abo verbunden ist, aber trotzdem nicht antworten kann, steht im Fenster **Richte deinen ersten Offizier auf diesem Computer ein**, das Fenster öffnet sich bei „Dieser Computer“ und sagt, was noch fehlt.
@@ -120,7 +120,7 @@ Dort steht **Verbinde ein Abo, um anzufangen**: Wähl einen Anbieter und melde d
    infinitary start-at-boot
    ```
 
-3. Erstelle dort einen Link für diesen Computer:
+3. Erstelle dort einen Link für den Computer, den du gerade nutzt:
 
    ```sh
    infinitary link
@@ -138,7 +138,7 @@ Wähl **Einer, der schon läuft**.
 Eine Gruppe mit der Überschrift „Dein erster Offizier ist auf einem anderen Computer“ bietet diese Wege an:
 
 - **Vom Computer deines ersten Offiziers einrichten**, auf einem Mac oder einem x64- oder ARM64-Linux-Computer, steht an erster Stelle.
-  Es zeigt die Adresse dieses Computers, die du auf dem Computer eintippst, auf dem dein erster Offizier lebt.
+  Es zeigt die Adresse des Computers, den du gerade nutzt, die du auf dem Computer eintippst, auf dem dein erster Offizier lebt.
   Sobald jener Computer diesen hinzufügt, öffnet dieses Fenster deinen ersten Offizier von selbst, solange darin noch nichts eingerichtet wurde, etwa eine Anmeldung oder ein Projekt.
 - **Link einfügen**: Füge einen Link ein, der auf dem Computer erstellt wurde, auf dem dein erster Offizier lebt, in Einstellungen → Geräte oder indem du deinen ersten Offizier darum bittest, und drück dann **Weiter**.
 - **Über die Adresse beitreten**: Tipp die Adresse ein, mit der du dich per SSH an jenem Computer anmeldest.

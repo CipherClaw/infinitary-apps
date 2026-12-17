@@ -17,7 +17,7 @@ source:
   "#a-subject-learned-across-days":
     "7c1f1eb180129934"
   "#a-small-project-for-fun":
-    "6bc246a97c6ec24d"
+    "4ce25f7942517b2e"
   "#a-look-at-a-computer-under-strain":
     "902958c7348accca"
   "#a-job-kept-running":
@@ -108,7 +108,7 @@ Nach deiner ersten abgeschlossenen Runde bekommt das Thema ein Panel mit deinem 
 „Bau mir ein kleines Spiel, in dem eine Katze fallende Fische fängt.“
 
 Dein erster Offizier richtet es als eigenes Projekt ein, auf einer Karte, die deine Bitte voranstellt und die vorgeschlagenen Einstellungen in einer Zeile einklappt, bis du **Starten** drückst.
-Er schlägt vor, das Projekt auf diesem Computer zu behalten und fertige Arbeit ohne Rückfrage zusammenführen zu lassen.
+Er schlägt vor, das Projekt auf dem Computer zu behalten, auf dem dein erster Offizier lebt, und fertige Arbeit ohne Rückfrage zusammenführen zu lassen.
 Das Crewmitglied baut es als einfache Webseite, die sich ohne Installation öffnet.
 Es spielt das Spiel zuerst selbst und bringt dann eine Notiz mit einem Bild und einer Schaltfläche **Öffnen**.
 

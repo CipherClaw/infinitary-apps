@@ -3,15 +3,15 @@ source:
   start:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
-    "67dd11e10c6bbc45"
+    "a42188c82c0713ad"
   "#connect-a-subscription":
-    "7a7e19bcb81c8068"
+    "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
     "7d5b8745b4e7e204"
   "#with-commands":
-    "786a954212f936e8"
+    "854ccbe3edcaf9a2"
   "#if-your-first-mate-already-lives-on-another-computer":
-    "999b1884e79f89f8"
+    "d8878be2e3628b82"
   "#the-diagnostics-notice":
     "1391c90b9f61dd6d"
   "#what-greets-you-after-sign-in":
@@ -44,7 +44,7 @@ Puis votre second vous demande où il doit vivre :
 
 Suivent trois choix, chacun disant ce qu’il fait :
 
-- **Cet ordinateur** : vous vous connectez ici à un abonnement, et votre second vit et travaille sur cet ordinateur.
+- **Cet ordinateur** : vous vous connectez à un abonnement sur l’ordinateur que vous utilisez, et votre second y vit et y travaille.
 - **Un autre ordinateur** : votre second tourne sur un autre ordinateur, et vous le contrôlez depuis celui-ci.
 - **Un qui tourne déjà** : vous vous connectez à un second qui tourne déjà sur un autre ordinateur, et vous le pilotez d’ici.
 
@@ -61,7 +61,7 @@ Rien d’autre ne fonctionne tant qu’aucun abonnement ne peut répondre à vot
 
 ## Connecter un abonnement {#connect-a-subscription}
 
-Choisissez **Cet ordinateur** pour garder votre second ici.
+Choisissez **Cet ordinateur** pour garder votre second sur l’ordinateur que vous utilisez.
 Un bouton apparaît pour chaque fournisseur que votre second peut utiliser : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter, Amazon Bedrock et API personnalisée.
 
 1. Choisissez le bouton de votre fournisseur.
@@ -70,12 +70,12 @@ Un bouton apparaît pour chaque fournisseur que votre second peut utiliser : Co
    Copilot et Kimi Code affichent un code : appuyez sur **Copier le code**, puis saisissez-le sur le site du fournisseur.
    OpenRouter demande une clé API que vous collez.
    OpenCode Go demande la clé que vous collez depuis la OpenCode Console.
-   Avec Amazon Bedrock, choisissez une région et utilisez un profil AWS de cet ordinateur, ou collez une clé API Bedrock.
+   Avec Amazon Bedrock, choisissez une région et utilisez un profil AWS de l’ordinateur que vous utilisez, ou collez une clé API Bedrock.
    Un fournisseur qui propose les deux vous demande s’il faut **Se connecter avec votre navigateur** ou coller une **Clé API**.
 3. Patientez pendant que la fenêtre indique la connexion en cours.
    Quand l’abonnement peut répondre, l’écran de bienvenue s’efface et la zone de message s’ouvre.
 
-Si vous utilisez Claude, Infinitary utilise le Claude Code que vous avez installé sur cet ordinateur.
+Si vous utilisez Claude, Infinitary utilise le Claude Code que vous avez installé sur l’ordinateur où vit votre second.
 Sans lui, le bouton Claude vous invite à installer d’abord Claude Code.
 
 Si un abonnement est connecté mais ne peut toujours pas répondre, la fenêtre affiche **Configurez votre second sur cet ordinateur**, s’ouvre sur Cet ordinateur et indique ce qui manque encore.
@@ -120,7 +120,7 @@ Elle indique **Connectez un abonnement pour commencer** : choisissez un fournis
    infinitary start-at-boot
    ```
 
-3. Créez là-bas un lien pour cet ordinateur :
+3. Créez là-bas un lien pour l’ordinateur que vous utilisez :
 
    ```sh
    infinitary link
@@ -138,7 +138,7 @@ Choisissez **Un qui tourne déjà**.
 Un groupe indique « Votre second est sur un autre ordinateur » et propose ces façons d’y accéder :
 
 - **Configurer depuis l’ordinateur de votre second**, sur un Mac ou un ordinateur Linux x64 ou ARM64, vient en premier.
-  Il affiche l’adresse de cet ordinateur, à taper sur l’ordinateur où vit votre second.
+  Il affiche l’adresse de l’ordinateur que vous utilisez, à taper sur l’ordinateur où vit votre second.
   Une fois que cet ordinateur a ajouté celui-ci, cette fenêtre ouvre votre second d’elle-même, tant que rien n’y a encore été configuré, comme une connexion ou un projet.
 - **Coller son lien** : collez un lien créé sur l’ordinateur où vit votre second, dans Réglages → Appareils ou en le demandant à votre second, puis appuyez sur **Continuer**.
 - **Rejoindre par son adresse** : tapez l’adresse avec laquelle vous vous connectez à cet ordinateur par SSH.
