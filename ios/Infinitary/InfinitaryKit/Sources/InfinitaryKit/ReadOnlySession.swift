@@ -832,7 +832,8 @@ import Observation
         settleHome()
     }
 
-    /// Reads the computer's crew grouping at each welcome; a look push carries each later change.
+    /// Reads the computer's crew grouping at each welcome; a look push carries each later change. This device keeps
+    /// only the first it hears, while it has no choice of its own (`PhoneCrewGrouping.seed`).
     private func readCrewGrouping() {
         guard homeGroupsCrew, contact == "in-reach" else { return }
         Task { [weak self] in

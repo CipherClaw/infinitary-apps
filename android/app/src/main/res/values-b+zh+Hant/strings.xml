@@ -5012,7 +5012,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">船員動畫已按專案分組</string>
     <string name="settingsAppearanceCrewGrouping">分組船員動畫</string>
     <string name="settingsAppearanceCrewGroupingComputer">按電腦</string>
-    <string name="settingsAppearanceCrewGroupingDescription">只套用在這台電腦上。</string>
+    <string name="settingsAppearanceCrewGroupingDescription">船員動畫中哪些船員一起環繞。只套用在這台電腦上。</string>
     <string name="settingsAppearanceCrewGroupingNone">不分組</string>
     <string name="settingsAppearanceCrewGroupingProject">按專案</string>
     <string name="settingsAppearanceCrewLabels">船員標籤</string>

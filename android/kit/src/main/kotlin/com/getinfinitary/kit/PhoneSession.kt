@@ -1586,7 +1586,10 @@ class PhoneSession(
         strip.clear()
     }
 
-    /** Reads the computer's crew grouping at each reach; a look push carries each later change. */
+    /**
+     * Reads the computer's crew grouping at each reach; a look push carries each later change. This phone keeps only the
+     * first it hears, while it has no choice of its own (`PhoneCrewGrouping.seed`).
+     */
     private fun readCrewGrouping() {
         if (!_homeGroupsCrew.value || contact != PhoneReach.InReach) return
         scope.launch {

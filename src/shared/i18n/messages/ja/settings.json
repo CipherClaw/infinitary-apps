@@ -58,7 +58,7 @@
   "settingsAppearanceCrewGroupedByProject": "乗組員のアニメーションをプロジェクトごとにまとめました",
   "settingsAppearanceCrewGrouping": "乗組員のアニメーションのまとめ方",
   "settingsAppearanceCrewGroupingComputer": "コンピューターごと",
-  "settingsAppearanceCrewGroupingDescription": "このコンピューターでのみ設定されます。",
+  "settingsAppearanceCrewGroupingDescription": "乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。",
   "settingsAppearanceCrewGroupingNone": "まとめない",
   "settingsAppearanceCrewGroupingProject": "プロジェクトごと",
   "settingsAppearanceCrewLabels": "乗組員のラベル",

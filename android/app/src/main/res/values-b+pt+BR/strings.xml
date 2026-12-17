@@ -5404,7 +5404,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Animação da tripulação agrupada por projeto</string>
     <string name="settingsAppearanceCrewGrouping">Agrupar a animação da tripulação</string>
     <string name="settingsAppearanceCrewGroupingComputer">Por computador</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Definido só neste computador.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Quais tripulantes orbitam juntos na animação da tripulação. Definido só neste computador.</string>
     <string name="settingsAppearanceCrewGroupingNone">Sem agrupar</string>
     <string name="settingsAppearanceCrewGroupingProject">Por projeto</string>
     <string name="settingsAppearanceCrewLabels">Rótulos da tripulação</string>

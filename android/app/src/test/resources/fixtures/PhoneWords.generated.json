@@ -3650,7 +3650,7 @@
   {"said":{"m":"settingsAppearanceCrewGroupedByProject"},"words":"Crew animation grouped by project"},
   {"said":{"m":"settingsAppearanceCrewGrouping"},"words":"Group crew animation"},
   {"said":{"m":"settingsAppearanceCrewGroupingComputer"},"words":"By computer"},
-  {"said":{"m":"settingsAppearanceCrewGroupingDescription"},"words":"Set on this computer only."},
+  {"said":{"m":"settingsAppearanceCrewGroupingDescription"},"words":"Which crew orbit together in the crew animation. Set on this computer only."},
   {"said":{"m":"settingsAppearanceCrewGroupingNone"},"words":"No grouping"},
   {"said":{"m":"settingsAppearanceCrewGroupingProject"},"words":"By project"},
   {"said":{"m":"settingsAppearanceCrewLabels"},"words":"Crew labels"},

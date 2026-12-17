@@ -20,6 +20,24 @@ import Testing
         #expect(PhoneCrewGrouping.saved(in: defaults) == nil)
     }
 
+    /// The plan: a device with no saved choice takes the computer's choice once, and a later computer change never
+    /// overrides the device's own.
+    @Test func takesTheComputersChoiceOnceAndKeepsItsOwnAfter() {
+        let suite = "PhoneCrewGroupingTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        #expect(PhoneCrewGrouping.seed(heard: nil, in: defaults) == nil)
+        #expect(PhoneCrewGrouping.seed(heard: "by-team", in: defaults) == nil)
+        #expect(PhoneCrewGrouping.saved(in: defaults) == nil)
+        #expect(PhoneCrewGrouping.seed(heard: "project", in: defaults) == "project")
+        #expect(PhoneCrewGrouping.saved(in: defaults) == "project")
+        #expect(PhoneCrewGrouping.seed(heard: "none", in: defaults) == "project")
+        PhoneCrewGrouping.save("computer", in: defaults)
+        #expect(PhoneCrewGrouping.seed(heard: "project", in: defaults) == "computer")
+        #expect(PhoneCrewGrouping.saved(in: defaults) == "computer")
+    }
+
     @Test func drawsThisDevicesChoiceOverTheComputersAndByComputerWhereTheComputerCannotGroup() {
         #expect(PhoneCrewGrouping.drawn(saved: "none", heard: "project", homeGroupsCrew: true) == "none")
         #expect(PhoneCrewGrouping.drawn(saved: nil, heard: "project", homeGroupsCrew: true) == "project")

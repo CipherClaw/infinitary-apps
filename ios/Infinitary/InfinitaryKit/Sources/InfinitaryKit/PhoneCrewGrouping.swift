@@ -18,6 +18,15 @@ public enum PhoneCrewGrouping {
         defaults.set(grouping, forKey: key)
     }
 
+    /// The choice this device keeps once it hears the computer's: its own saved choice stays whatever it hears, and with
+    /// none, a choice this version knows becomes this device's own, saved. Nil while neither is known.
+    public static func seed(heard: String?, in defaults: UserDefaults = .standard) -> String? {
+        if let own = saved(in: defaults) { return own }
+        guard let heard, choices.contains(heard) else { return nil }
+        save(heard, in: defaults)
+        return heard
+    }
+
     /// What the crew scene draws: this device's choice, else the computer's as heard, else by computer. A computer
     /// without `crew-grouping` offers no choice, so its crew sit by computer.
     public static func drawn(saved: String?, heard: String?, homeGroupsCrew: Bool) -> String {

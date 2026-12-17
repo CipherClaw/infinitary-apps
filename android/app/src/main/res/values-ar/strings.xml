@@ -5992,7 +5992,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">جُمّعت رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="settingsAppearanceCrewGrouping">تجميع رسوم الطاقم المتحركة</string>
     <string name="settingsAppearanceCrewGroupingComputer">حسب الحاسوب</string>
-    <string name="settingsAppearanceCrewGroupingDescription">مضبوط على هذا الحاسوب فقط.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">أي أفراد الطاقم يدورون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.</string>
     <string name="settingsAppearanceCrewGroupingNone">بلا تجميع</string>
     <string name="settingsAppearanceCrewGroupingProject">حسب المشروع</string>
     <string name="settingsAppearanceCrewLabels">تسميات الطاقم</string>

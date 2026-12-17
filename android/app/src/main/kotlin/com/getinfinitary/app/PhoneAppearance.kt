@@ -64,7 +64,7 @@ class PhoneAppearance(private val saved: PhoneSaved) {
 
     /** A computer's own crew grouping was heard: a phone that has not chosen starts from it, once, and keeps it. */
     fun heardCrewGrouping(grouping: String?) {
-        if (_crewGrouping.value == null && grouping != null) crewGrouping(grouping)
+        if (_crewGrouping.value == null) PhoneCrewGrouping.seed(grouping, saved)?.let { _crewGrouping.value = it }
     }
 
     fun choose(look: LookChoice) {

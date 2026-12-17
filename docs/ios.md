@@ -704,7 +704,7 @@ Three pills sit under its name with the line "Set on this iPhone only.
 Your computer and your other devices keep their own choice."
 (iPad on an iPad); they are one Tab stop whose left and right arrows move the choice.
 The row shows while the computer lists `crew-grouping` and has two projects of the person's own, a second computer runs work, or the choice is other than By computer.
-A device with no saved choice takes the computer's current choice once: the phone reads it on reach (`inf:settings:crew-grouping:get`) and follows the preferences push only for that; it lists `crew-grouping-none`, so it hears No grouping as it is (`PhoneCrewGrouping.drawn`).
+A device with no saved choice takes the computer's current choice once: the phone reads it at each reach (`inf:settings:crew-grouping:get`) and from the preferences push, and saves the first it hears as its own (`PhoneCrewGrouping.seed`), so later readings change nothing it draws; it lists `crew-grouping-none`, so it hears No grouping as it is (`PhoneCrewGrouping.drawn`).
 Under a home without `crew-grouping`, the scene groups by computer.
 By project or with No grouping, the crew scene seats each crewmate in the group the desktop's rule picks (`PhoneCrewGroups`, a port of `crewGroups.ts`), and `PhoneCrewGroupsTests` replays that rule's own readings (`PhoneCrewGroups.generated.json`, from `scripts/generate-phone-scene.ts`).
 With No grouping, every crewmate in reach sits on the first mate's ring, which has no name, and an away computer's crew keep that computer's group.

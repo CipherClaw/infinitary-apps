@@ -64,7 +64,7 @@
   "settingsAppearanceCrewGroupedByProject": "Анимация экипажа сгруппирована по проектам",
   "settingsAppearanceCrewGrouping": "Группировать анимацию экипажа",
   "settingsAppearanceCrewGroupingComputer": "По компьютерам",
-  "settingsAppearanceCrewGroupingDescription": "Действует только на этом компьютере.",
+  "settingsAppearanceCrewGroupingDescription": "Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.",
   "settingsAppearanceCrewGroupingNone": "Без групп",
   "settingsAppearanceCrewGroupingProject": "По проектам",
   "settingsAppearanceCrewLabels": "Подписи экипажа",

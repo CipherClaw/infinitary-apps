@@ -62,7 +62,7 @@
   "settingsAppearanceCrewGroupedByProject": "Animación de la tripulación agrupada por proyecto",
   "settingsAppearanceCrewGrouping": "Agrupar la animación de la tripulación",
   "settingsAppearanceCrewGroupingComputer": "Por computadora",
-  "settingsAppearanceCrewGroupingDescription": "Solo se aplica en esta computadora.",
+  "settingsAppearanceCrewGroupingDescription": "Qué tripulantes orbitan juntos en la animación de la tripulación. Solo se aplica en esta computadora.",
   "settingsAppearanceCrewGroupingNone": "Sin agrupar",
   "settingsAppearanceCrewGroupingProject": "Por proyecto",
   "settingsAppearanceCrewLabels": "Etiquetas de la tripulación",

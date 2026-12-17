@@ -5012,7 +5012,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションのまとめ方</string>
     <string name="settingsAppearanceCrewGroupingComputer">コンピューターごと</string>
-    <string name="settingsAppearanceCrewGroupingDescription">このコンピューターでのみ設定されます。</string>
+    <string name="settingsAppearanceCrewGroupingDescription">乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。</string>
     <string name="settingsAppearanceCrewGroupingNone">まとめない</string>
     <string name="settingsAppearanceCrewGroupingProject">プロジェクトごと</string>
     <string name="settingsAppearanceCrewLabels">乗組員のラベル</string>

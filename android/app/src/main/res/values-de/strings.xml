@@ -5208,7 +5208,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation gruppieren</string>
     <string name="settingsAppearanceCrewGroupingComputer">Nach Computer</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Nur auf diesem Computer eingestellt.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Welche Crew in der Crew-Animation gemeinsam kreist. Nur auf diesem Computer eingestellt.</string>
     <string name="settingsAppearanceCrewGroupingNone">Keine Gruppen</string>
     <string name="settingsAppearanceCrewGroupingProject">Nach Projekt</string>
     <string name="settingsAppearanceCrewLabels">Crew-Beschriftungen</string>

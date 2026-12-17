@@ -48078,71 +48078,203 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Browse crew`;
   }
-  function commandCrewGroupingToggle() {
+  function commandCrewGroupingComputer() {
     switch (currentLanguage()) {
       case "ar":
-        return `تجميع رسوم الطاقم المتحركة حسب المشروع أو حسب الحاسوب`;
+        return `تجميع رسوم الطاقم المتحركة حسب الحاسوب`;
       case "de":
-        return `Crew-Animation nach Projekt oder nach Computer gruppieren`;
+        return `Crew-Animation nach Computer gruppieren`;
       case "es":
-        return `Agrupar la animación de la tripulación por proyecto o por computadora`;
+        return `Agrupar la animación de la tripulación por computadora`;
       case "fr":
-        return `Grouper l’animation de l’équipage par projet ou par ordinateur`;
+        return `Grouper l’animation de l’équipage par ordinateur`;
       case "ja":
-        return `乗組員のアニメーションをプロジェクトごとまたはコンピューターごとにまとめる`;
+        return `乗組員のアニメーションをコンピューターごとにまとめる`;
       case "ko":
-        return `선원 애니메이션을 프로젝트별 또는 컴퓨터별로 묶기`;
+        return `선원 애니메이션을 컴퓨터별로 묶기`;
       case "pl":
-        return `Grupuj animację załogi według projektu lub komputera`;
+        return `Grupuj animację załogi według komputerów`;
       case "pt-BR":
-        return `Agrupar a animação da tripulação por projeto ou por computador`;
+        return `Agrupar a animação da tripulação por computador`;
       case "ru":
-        return `Группировать анимацию экипажа по проектам или по компьютерам`;
+        return `Группировать анимацию экипажа по компьютерам`;
       case "vi":
-        return `Nhóm hình động thủy thủ đoàn theo dự án hoặc theo máy tính`;
+        return `Nhóm hình động thủy thủ đoàn theo máy tính`;
       case "zh-Hans":
-        return `按项目或按电脑分组船员动画`;
+        return `按电脑分组船员动画`;
       case "zh-Hant":
-        return `按專案或按電腦分組船員動畫`;
+        return `按電腦分組船員動畫`;
       case "en-XA":
-        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ƀý þŕöĵéçţ öŕ ƀý çöɱþûţéŕ ~~~~~~~~~~~~~~~~]`;
+        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ƀý çöɱþûţéŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Group crew animation by project or by computer‬`;
+        return `‮Group crew animation by computer‬`;
     }
-    return `Group crew animation by project or by computer`;
+    return `Group crew animation by computer`;
   }
-  function commandCrewGroupingToggleWords() {
+  function commandCrewGroupingComputerWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `طاقم, رسوم متحركة, مدار, مشروع, حاسوب, تجميع`;
+        return `طاقم, رسوم متحركة, مدار, حاسوب, تجميع`;
       case "de":
-        return `Crew, Animation, Umlaufbahn, Projekt, Computer, Gruppe`;
+        return `Crew, Animation, Umlaufbahn, Computer, Gruppe`;
       case "es":
-        return `tripulación, animación, órbita, proyecto, computadora, agrupar`;
+        return `tripulación, animación, órbita, computadora, agrupar`;
       case "fr":
-        return `équipage, animation, orbite, projet, ordinateur, grouper`;
+        return `équipage, animation, orbite, ordinateur, grouper`;
       case "ja":
-        return `乗組員, アニメーション, 軌道, プロジェクト, コンピューター, グループ`;
+        return `乗組員, アニメーション, 軌道, コンピューター, グループ`;
       case "ko":
-        return `선원, 애니메이션, 궤도, 프로젝트, 컴퓨터, 그룹`;
+        return `선원, 애니메이션, 궤도, 컴퓨터, 그룹`;
       case "pl":
-        return `załoga, animacja, orbita, projekt, komputer, grupuj`;
+        return `załoga, animacja, orbita, komputer, grupuj`;
       case "pt-BR":
-        return `tripulação, animação, órbita, projeto, computador, agrupar`;
+        return `tripulação, animação, órbita, computador, agrupar`;
       case "ru":
-        return `экипаж, анимация, орбита, проект, компьютер, группа`;
+        return `экипаж, анимация, орбита, компьютер, группа`;
       case "vi":
-        return `thủy thủ đoàn, hình động, quỹ đạo, dự án, máy tính, nhóm`;
+        return `thủy thủ đoàn, hình động, quỹ đạo, máy tính, nhóm`;
       case "zh-Hans":
-        return `船员, 动画, 轨道, 项目, 电脑, 分组`;
+        return `船员, 动画, 轨道, 电脑, 分组`;
       case "zh-Hant":
-        return `船員, 動畫, 軌道, 專案, 電腦, 分組`;
+        return `船員, 動畫, 軌道, 電腦, 分組`;
       case "en-XA":
-        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, þŕöĵéçţ, çöɱþûţéŕ, ĝŕöûþ ~~~~~~~~~~~~~~~~]`;
+        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, çöɱþûţéŕ, ĝŕöûþ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮crew, animation, orbit, project, computer, group‬`;
+        return `‮crew, animation, orbit, computer, group‬`;
     }
-    return `crew, animation, orbit, project, computer, group`;
+    return `crew, animation, orbit, computer, group`;
+  }
+  function commandCrewGroupingNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا تجميع في رسوم الطاقم المتحركة`;
+      case "de":
+        return `Crew-Animation nicht gruppieren`;
+      case "es":
+        return `No agrupar la animación de la tripulación`;
+      case "fr":
+        return `Ne pas grouper l’animation de l’équipage`;
+      case "ja":
+        return `乗組員のアニメーションをまとめない`;
+      case "ko":
+        return `선원 애니메이션을 묶지 않기`;
+      case "pl":
+        return `Bez grupowania w animacji załogi`;
+      case "pt-BR":
+        return `Não agrupar a animação da tripulação`;
+      case "ru":
+        return `Не группировать анимацию экипажа`;
+      case "vi":
+        return `Không nhóm hình động thủy thủ đoàn`;
+      case "zh-Hans":
+        return `船员动画不分组`;
+      case "zh-Hant":
+        return `船員動畫不分組`;
+      case "en-XA":
+        return `[Ñö ĝŕöûþîñĝ îñ çŕéŵ áñîɱáţîöñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No grouping in crew animation‬`;
+    }
+    return `No grouping in crew animation`;
+  }
+  function commandCrewGroupingNoneWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طاقم, رسوم متحركة, مدار, بلا تجميع, معًا, نائب القبطان`;
+      case "de":
+        return `Crew, Animation, Umlaufbahn, nicht gruppieren, zusammen, erster Offizier`;
+      case "es":
+        return `tripulación, animación, órbita, desagrupar, juntos, primer oficial`;
+      case "fr":
+        return `équipage, animation, orbite, dégrouper, ensemble, second`;
+      case "ja":
+        return `乗組員, アニメーション, 軌道, まとめない, 一緒, 一等航海士`;
+      case "ko":
+        return `선원, 애니메이션, 궤도, 묶지 않기, 함께, 일등항해사`;
+      case "pl":
+        return `załoga, animacja, orbita, rozgrupuj, razem, pierwszy oficer`;
+      case "pt-BR":
+        return `tripulação, animação, órbita, desagrupar, juntos, imediato`;
+      case "ru":
+        return `экипаж, анимация, орбита, без групп, вместе, старпом`;
+      case "vi":
+        return `thủy thủ đoàn, hình động, quỹ đạo, không nhóm, cùng nhau, thuyền phó`;
+      case "zh-Hans":
+        return `船员, 动画, 轨道, 不分组, 一起, 大副`;
+      case "zh-Hant":
+        return `船員, 動畫, 軌道, 不分組, 一起, 大副`;
+      case "en-XA":
+        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, ûñĝŕöûþ, ţöĝéţĥéŕ, ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮crew, animation, orbit, ungroup, together, first mate‬`;
+    }
+    return `crew, animation, orbit, ungroup, together, first mate`;
+  }
+  function commandCrewGroupingProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجميع رسوم الطاقم المتحركة حسب المشروع`;
+      case "de":
+        return `Crew-Animation nach Projekt gruppieren`;
+      case "es":
+        return `Agrupar la animación de la tripulación por proyecto`;
+      case "fr":
+        return `Grouper l’animation de l’équipage par projet`;
+      case "ja":
+        return `乗組員のアニメーションをプロジェクトごとにまとめる`;
+      case "ko":
+        return `선원 애니메이션을 프로젝트별로 묶기`;
+      case "pl":
+        return `Grupuj animację załogi według projektów`;
+      case "pt-BR":
+        return `Agrupar a animação da tripulação por projeto`;
+      case "ru":
+        return `Группировать анимацию экипажа по проектам`;
+      case "vi":
+        return `Nhóm hình động thủy thủ đoàn theo dự án`;
+      case "zh-Hans":
+        return `按项目分组船员动画`;
+      case "zh-Hant":
+        return `按專案分組船員動畫`;
+      case "en-XA":
+        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ƀý þŕöĵéçţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Group crew animation by project‬`;
+    }
+    return `Group crew animation by project`;
+  }
+  function commandCrewGroupingProjectWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `طاقم, رسوم متحركة, مدار, مشروع, تجميع`;
+      case "de":
+        return `Crew, Animation, Umlaufbahn, Projekt, Gruppe`;
+      case "es":
+        return `tripulación, animación, órbita, proyecto, agrupar`;
+      case "fr":
+        return `équipage, animation, orbite, projet, grouper`;
+      case "ja":
+        return `乗組員, アニメーション, 軌道, プロジェクト, グループ`;
+      case "ko":
+        return `선원, 애니메이션, 궤도, 프로젝트, 그룹`;
+      case "pl":
+        return `załoga, animacja, orbita, projekt, grupuj`;
+      case "pt-BR":
+        return `tripulação, animação, órbita, projeto, agrupar`;
+      case "ru":
+        return `экипаж, анимация, орбита, проект, группа`;
+      case "vi":
+        return `thủy thủ đoàn, hình động, quỹ đạo, dự án, nhóm`;
+      case "zh-Hans":
+        return `船员, 动画, 轨道, 项目, 分组`;
+      case "zh-Hant":
+        return `船員, 動畫, 軌道, 專案, 分組`;
+      case "en-XA":
+        return `[çŕéŵ, áñîɱáţîöñ, öŕƀîţ, þŕöĵéçţ, ĝŕöûþ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮crew, animation, orbit, project, group‬`;
+    }
+    return `crew, animation, orbit, project, group`;
   }
   function commandDevicesTryAgain() {
     switch (currentLanguage()) {
@@ -95429,35 +95561,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
-        return `تجميع رسوم الطاقم المتحركة حسب المشروع`;
+        return `كيف تجمّع رسوم الطاقم المتحركة الطاقم`;
       case "de":
-        return `Crew-Animation nach Projekt gruppieren`;
+        return `Wie die Crew-Animation die Crew gruppiert`;
       case "es":
-        return `Agrupar la animación de la tripulación por proyecto`;
+        return `Cómo agrupa la animación a la tripulación`;
       case "fr":
-        return `Grouper l’animation de l’équipage par projet`;
+        return `Comment l’animation groupe l’équipage`;
       case "ja":
-        return `クルーのアニメーションをプロジェクトごとにまとめる`;
+        return `乗組員のアニメーションのまとめ方`;
       case "ko":
-        return `크루 애니메이션을 프로젝트별로 묶기`;
+        return `선원 애니메이션이 선원을 묶는 방식`;
       case "pl":
-        return `Grupowanie animacji załogi według projektów`;
+        return `Jak animacja załogi grupuje załogę`;
       case "pt-BR":
-        return `Agrupar a animação da tripulação por projeto`;
+        return `Como a animação agrupa a tripulação`;
       case "ru":
-        return `Группировать анимацию экипажа по проектам`;
+        return `Как анимация группирует экипаж`;
       case "vi":
-        return `Nhóm hoạt ảnh thủy thủ đoàn theo dự án`;
+        return `Cách hình động nhóm thủy thủ đoàn`;
       case "zh-Hans":
-        return `按项目分组船员动画`;
+        return `船员动画如何分组船员`;
       case "zh-Hant":
-        return `按專案分組船員動畫`;
+        return `船員動畫如何分組船員`;
       case "en-XA":
-        return `[Ĝŕöûþ ţĥé çŕéŵ áñîɱáţîöñ ƀý þŕöĵéçţ ~~~~~~~~~~~~]`;
+        return `[Ĥöŵ ţĥé çŕéŵ áñîɱáţîöñ ĝŕöûþš ţĥé çŕéŵ ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Group the crew animation by project‬`;
+        return `‮How the crew animation groups the crew‬`;
     }
-    return `Group the crew animation by project`;
+    return `How the crew animation groups the crew`;
   }
   function panelChangeCrewLabels() {
     switch (currentLanguage()) {
@@ -127271,68 +127403,167 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
-        return `تجميع رسوم الطاقم المتحركة حسب المشروع`;
+        return `تجميع رسوم الطاقم المتحركة`;
       case "de":
-        return `Crew-Animation nach Projekt gruppieren`;
+        return `Crew-Animation gruppieren`;
       case "es":
-        return `Agrupar la animación de la tripulación por proyecto`;
+        return `Agrupar la animación de la tripulación`;
       case "fr":
-        return `Grouper l’animation de l’équipage par projet`;
+        return `Grouper l’animation de l’équipage`;
       case "ja":
-        return `乗組員のアニメーションをプロジェクトごとにまとめる`;
+        return `乗組員のアニメーションのまとめ方`;
       case "ko":
-        return `선원 애니메이션을 프로젝트별로 묶기`;
+        return `선원 애니메이션 묶기`;
       case "pl":
-        return `Grupuj animację załogi według projektów`;
+        return `Grupuj animację załogi`;
       case "pt-BR":
-        return `Agrupar a animação da tripulação por projeto`;
+        return `Agrupar a animação da tripulação`;
       case "ru":
-        return `Группировать анимацию экипажа по проектам`;
+        return `Группировать анимацию экипажа`;
       case "vi":
-        return `Nhóm hình động thủy thủ đoàn theo dự án`;
+        return `Nhóm hình động thủy thủ đoàn`;
       case "zh-Hans":
-        return `按项目分组船员动画`;
+        return `分组船员动画`;
       case "zh-Hant":
-        return `按專案分組船員動畫`;
+        return `分組船員動畫`;
       case "en-XA":
-        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ƀý þŕöĵéçţ ~~~~~~~~~~~]`;
+        return `[Ĝŕöûþ çŕéŵ áñîɱáţîöñ ~~~~~~~]`;
       case "ar-XB":
-        return `‮Group crew animation by project‬`;
+        return `‮Group crew animation‬`;
     }
-    return `Group crew animation by project`;
+    return `Group crew animation`;
+  }
+  function settingsAppearanceCrewGroupingComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب الحاسوب`;
+      case "de":
+        return `Nach Computer`;
+      case "es":
+        return `Por computadora`;
+      case "fr":
+        return `Par ordinateur`;
+      case "ja":
+        return `コンピューターごと`;
+      case "ko":
+        return `컴퓨터별`;
+      case "pl":
+        return `Według komputerów`;
+      case "pt-BR":
+        return `Por computador`;
+      case "ru":
+        return `По компьютерам`;
+      case "vi":
+        return `Theo máy tính`;
+      case "zh-Hans":
+        return `按电脑`;
+      case "zh-Hant":
+        return `按電腦`;
+      case "en-XA":
+        return `[Ɓý çöɱþûţéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮By computer‬`;
+    }
+    return `By computer`;
   }
   function settingsAppearanceCrewGroupingDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `في رسوم الطاقم المتحركة، يدور طاقم كل مشروع معًا، أيًّا كان الحاسوب الذي يشغّله.`;
+        return `أي أفراد الطاقم يدورون معًا في رسوم الطاقم المتحركة. مضبوط على هذا الحاسوب فقط.`;
       case "de":
-        return `In der Crew-Animation kreist die Crew jedes Projekts gemeinsam, egal auf welchem Computer sie läuft.`;
+        return `Welche Crew in der Crew-Animation gemeinsam kreist. Nur auf diesem Computer eingestellt.`;
       case "es":
-        return `En la animación de la tripulación, los tripulantes de cada proyecto orbitan juntos, sea cual sea la computadora que los ejecuta.`;
+        return `Qué tripulantes orbitan juntos en la animación de la tripulación. Solo se aplica en esta computadora.`;
       case "fr":
-        return `Dans l’animation de l’équipage, les équipiers de chaque projet gravitent ensemble, quel que soit l’ordinateur qui les exécute.`;
+        return `Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.`;
       case "ja":
-        return `乗組員のアニメーションで、どのコンピューターで動いていても、プロジェクトごとの乗組員が一緒に周回します。`;
+        return `乗組員のアニメーションで一緒に周回する乗組員の決め方です。このコンピューターでのみ設定されます。`;
       case "ko":
-        return `선원 애니메이션에서 어느 컴퓨터에서 실행되든 프로젝트마다 선원들이 함께 궤도를 돌아요.`;
+        return `선원 애니메이션에서 함께 궤도를 도는 선원을 정해요. 이 컴퓨터에서만 설정돼요.`;
       case "pl":
-        return `W animacji załogi załoga każdego projektu krąży razem, niezależnie od tego, na którym komputerze działa.`;
+        return `Którzy członkowie załogi krążą razem w animacji załogi. Ustawione tylko na tym komputerze.`;
       case "pt-BR":
-        return `Na animação da tripulação, os tripulantes de cada projeto orbitam juntos, seja qual for o computador que os executa.`;
+        return `Quais tripulantes orbitam juntos na animação da tripulação. Definido só neste computador.`;
       case "ru":
-        return `В анимации экипаж каждого проекта движется по общей орбите, на каком бы компьютере он ни работал.`;
+        return `Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.`;
       case "vi":
-        return `Trong hình động thủy thủ đoàn, các thủy thủ của mỗi dự án xoay quanh cùng nhau, bất kể máy tính nào đang chạy họ.`;
+        return `Những thủy thủ nào xoay quanh cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.`;
       case "zh-Hans":
-        return `在船员动画中，每个项目的船员一起环绕，无论它们在哪台电脑上运行。`;
+        return `船员动画中哪些船员一起环绕。仅在这台电脑上设置。`;
       case "zh-Hant":
-        return `在船員動畫中，每個專案的船員一起環繞，無論它們在哪台電腦上執行。`;
+        return `船員動畫中哪些船員一起環繞。只套用在這台電腦上。`;
       case "en-XA":
-        return `[Îñ ţĥé çŕéŵ áñîɱáţîöñ, éáçĥ þŕöĵéçţ'š çŕéŵ öŕƀîţ ţöĝéţĥéŕ, ŵĥîçĥéṽéŕ çöɱþûţéŕ ŕûñš ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥîçĥ çŕéŵ öŕƀîţ ţöĝéţĥéŕ îñ ţĥé çŕéŵ áñîɱáţîöñ. Šéţ öñ ţĥîš çöɱþûţéŕ öñļý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In the crew animation, each project's crew orbit together, whichever computer runs them.‬`;
+        return `‮Which crew orbit together in the crew animation. Set on this computer only.‬`;
     }
-    return `In the crew animation, each project's crew orbit together, whichever computer runs them.`;
+    return `Which crew orbit together in the crew animation. Set on this computer only.`;
+  }
+  function settingsAppearanceCrewGroupingNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا تجميع`;
+      case "de":
+        return `Keine Gruppen`;
+      case "es":
+        return `Sin agrupar`;
+      case "fr":
+        return `Sans groupes`;
+      case "ja":
+        return `まとめない`;
+      case "ko":
+        return `묶지 않기`;
+      case "pl":
+        return `Bez grupowania`;
+      case "pt-BR":
+        return `Sem agrupar`;
+      case "ru":
+        return `Без групп`;
+      case "vi":
+        return `Không nhóm`;
+      case "zh-Hans":
+        return `不分组`;
+      case "zh-Hant":
+        return `不分組`;
+      case "en-XA":
+        return `[Ñö ĝŕöûþîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮No grouping‬`;
+    }
+    return `No grouping`;
+  }
+  function settingsAppearanceCrewGroupingProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسب المشروع`;
+      case "de":
+        return `Nach Projekt`;
+      case "es":
+        return `Por proyecto`;
+      case "fr":
+        return `Par projet`;
+      case "ja":
+        return `プロジェクトごと`;
+      case "ko":
+        return `프로젝트별`;
+      case "pl":
+        return `Według projektów`;
+      case "pt-BR":
+        return `Por projeto`;
+      case "ru":
+        return `По проектам`;
+      case "vi":
+        return `Theo dự án`;
+      case "zh-Hans":
+        return `按项目`;
+      case "zh-Hant":
+        return `按專案`;
+      case "en-XA":
+        return `[Ɓý þŕöĵéçţ ~~~~]`;
+      case "ar-XB":
+        return `‮By project‬`;
+    }
+    return `By project`;
   }
   function settingsAppearanceCrewLabels() {
     switch (currentLanguage()) {
@@ -127532,6 +127763,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Short title‬`;
     }
     return `Short title`;
+  }
+  function settingsAppearanceCrewNotGrouped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رسوم الطاقم المتحركة بلا تجميع`;
+      case "de":
+        return `Crew-Animation nicht gruppiert`;
+      case "es":
+        return `Animación de la tripulación sin agrupar`;
+      case "fr":
+        return `Animation de l’équipage sans groupes`;
+      case "ja":
+        return `乗組員のアニメーションをまとめないようにしました`;
+      case "ko":
+        return `선원 애니메이션을 묶지 않았어요`;
+      case "pl":
+        return `Animacja załogi bez grupowania`;
+      case "pt-BR":
+        return `Animação da tripulação sem agrupar`;
+      case "ru":
+        return `Анимация экипажа без групп`;
+      case "vi":
+        return `Hình động thủy thủ đoàn không nhóm`;
+      case "zh-Hans":
+        return `船员动画未分组`;
+      case "zh-Hant":
+        return `船員動畫未分組`;
+      case "en-XA":
+        return `[Çŕéŵ áñîɱáţîöñ ñöţ ĝŕöûþéð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew animation not grouped‬`;
+    }
+    return `Crew animation not grouped`;
   }
   function settingsAppearanceHeading() {
     switch (currentLanguage()) {
@@ -239348,8 +239612,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandComputersNext,
     commandComputersPrevious,
     commandCrewBrowse,
-    commandCrewGroupingToggle,
-    commandCrewGroupingToggleWords,
+    commandCrewGroupingComputer,
+    commandCrewGroupingComputerWords,
+    commandCrewGroupingNone,
+    commandCrewGroupingNoneWords,
+    commandCrewGroupingProject,
+    commandCrewGroupingProjectWords,
     commandDevicesTryAgain,
     commandDevicesTryAgainWords,
     commandFeedbackStart,
@@ -241523,13 +241791,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
+    settingsAppearanceCrewGroupingComputer,
     settingsAppearanceCrewGroupingDescription,
+    settingsAppearanceCrewGroupingNone,
+    settingsAppearanceCrewGroupingProject,
     settingsAppearanceCrewLabels,
     settingsAppearanceCrewLabelsDescription,
     settingsAppearanceCrewLabelsKey,
     settingsAppearanceCrewLabelsModel,
     settingsAppearanceCrewLabelsOff,
     settingsAppearanceCrewLabelsShort,
+    settingsAppearanceCrewNotGrouped,
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
@@ -245783,8 +246055,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandComputersNext": [],
     "commandComputersPrevious": [],
     "commandCrewBrowse": [],
-    "commandCrewGroupingToggle": [],
-    "commandCrewGroupingToggleWords": [],
+    "commandCrewGroupingComputer": [],
+    "commandCrewGroupingComputerWords": [],
+    "commandCrewGroupingNone": [],
+    "commandCrewGroupingNoneWords": [],
+    "commandCrewGroupingProject": [],
+    "commandCrewGroupingProjectWords": [],
     "commandDevicesTryAgain": [],
     "commandDevicesTryAgainWords": [],
     "commandFeedbackStart": [],
@@ -247958,13 +248234,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
+    "settingsAppearanceCrewGroupingComputer": [],
     "settingsAppearanceCrewGroupingDescription": [],
+    "settingsAppearanceCrewGroupingNone": [],
+    "settingsAppearanceCrewGroupingProject": [],
     "settingsAppearanceCrewLabels": [],
     "settingsAppearanceCrewLabelsDescription": ["count"],
     "settingsAppearanceCrewLabelsKey": [],
     "settingsAppearanceCrewLabelsModel": [],
     "settingsAppearanceCrewLabelsOff": [],
     "settingsAppearanceCrewLabelsShort": [],
+    "settingsAppearanceCrewNotGrouped": [],
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
@@ -252462,11 +252742,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandAmbientStyleWords());
       }
     },
-    // Settings → Appearance's Group crew animation by project switch
-    // (docs/crew-orbits.md, "Grouping by project"), flipped. No default key.
-    "crew-grouping.toggle": {
+    // Settings → Appearance's Group crew animation, one command for each of its
+    // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+    "crew-grouping.computer": {
       get label() {
-        return commandCrewGroupingToggle();
+        return commandCrewGroupingComputer();
       },
       scope: "window",
       runs: "shell",
@@ -252474,7 +252754,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "view",
       keys: [],
       get searchWords() {
-        return searchWords(commandCrewGroupingToggleWords());
+        return searchWords(commandCrewGroupingComputerWords());
+      }
+    },
+    "crew-grouping.project": {
+      get label() {
+        return commandCrewGroupingProject();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCrewGroupingProjectWords());
+      }
+    },
+    "crew-grouping.none": {
+      get label() {
+        return commandCrewGroupingNone();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCrewGroupingNoneWords());
       }
     },
     // Tokens or estimated dollars, everywhere in Usage at once; it opens

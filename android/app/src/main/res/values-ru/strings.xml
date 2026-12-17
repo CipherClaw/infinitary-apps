@@ -5600,7 +5600,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Анимация экипажа сгруппирована по проектам</string>
     <string name="settingsAppearanceCrewGrouping">Группировать анимацию экипажа</string>
     <string name="settingsAppearanceCrewGroupingComputer">По компьютерам</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Действует только на этом компьютере.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Какой экипаж движется по общей орбите в анимации. Действует только на этом компьютере.</string>
     <string name="settingsAppearanceCrewGroupingNone">Без групп</string>
     <string name="settingsAppearanceCrewGroupingProject">По проектам</string>
     <string name="settingsAppearanceCrewLabels">Подписи экипажа</string>

@@ -46,7 +46,7 @@ A project with nothing waiting, nothing working and nothing idle reads dimmer.
   While a crewmate's summary is open, on the desktop or the phone, the stage lights that crewmate's project in the same way instead, and closing the summary puts the focus's light back (`docs/crew-orbits.md`, "The project focus").
   A task key's project part does the same from the moment the pointer or the keyboard rests on it (the design skill's ProjectSummary): it sets the rest a pill's rest sets, and lets it go when that rest ends or the summary closes.
   A card shown over the stage holds the stage's light for this rest, as it does for a pill's.
-  While the crew animation is grouped by project, the focused project sits with the first mate when more than one of the person's projects has crew, and a summary lights its crewmate's computer's crew instead (`docs/crew-orbits.md`, "Grouping by project").
+  While the crew animation is grouped by project, the focused project sits with the first mate when more than one of the person's projects has crew, and a summary lights its crewmate's computer's crew instead (`docs/crew-orbits.md`, "Grouping the crew").
 - The first mate hears the filter with every message the captain sends (below).
 - Activity lists only the lines about the focused project's tasks and the lines about no task: the captain's own turns, the first mate's and the app's (the captain's answer to INF-1091's question 3, "Hide them while focus is on").
   A line's task key says its project, because a task's key starts with its project's key and a project's key never changes, so a line about a task the board no longer lists follows the same rule (`linesInFocus`).

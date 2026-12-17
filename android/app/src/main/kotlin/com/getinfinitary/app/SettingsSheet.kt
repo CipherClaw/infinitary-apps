@@ -132,7 +132,7 @@ private sealed interface SettingsDetail : java.io.Serializable {
  * picks). First mate holds the computer's row, whose page is Your computer (Leave and Forget, what this phone may do,
  * the computer's own update and Tailscale in this app), the computer's own Projects, Intelligence, Runbooks, Usage and
  * Automation pages in its own words (`SettingsPages.kt`) and Integrations (Google's sign-in on the computer). This phone
- * holds Notifications, Appearance (the computer's crew grouping, theme, text size, language), Secrets approvals while
+ * holds Notifications, Appearance (this phone's own crew grouping, theme, text size, language), Secrets approvals while
  * the computer offers them, and About: the version and the privacy policy. A page opens over the list and back, Escape
  * or its Back returns to it.
  */

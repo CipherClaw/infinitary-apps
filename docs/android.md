@@ -663,7 +663,7 @@ Settings → Appearance holds Group crew animation, this phone's own choice of B
 Three pills sit under its name with the line "Set on this {device} only.
 Your computer and your other devices keep their own choice.", one Tab stop whose left and right arrows move the choice.
 The row shows while the computer lists `crew-grouping` and has two projects of the person's own, a second computer runs work, or the choice is other than By computer.
-A phone with no saved choice takes the computer's current choice once, read on reach and from the preferences push; it lists `crew-grouping-none`, so it hears No grouping as it is.
+A phone with no saved choice takes the computer's current choice once: it reads it at each reach and from the preferences push, and saves the first it hears as its own (`PhoneCrewGrouping.seed`), so later readings change nothing it draws; it lists `crew-grouping-none`, so it hears No grouping as it is.
 The crew stage seats each crewmate as the desktop's rule does (`PhoneCrewGroups`, replayed in `PhoneCrewGroupsTest`): with No grouping, every crewmate in reach on the first mate's unnamed ring and an away computer's crew in that computer's group.
 
 ### Floating surfaces

@@ -5208,7 +5208,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Crew animation grouped by project</string>
     <string name="settingsAppearanceCrewGrouping">Group crew animation</string>
     <string name="settingsAppearanceCrewGroupingComputer">By computer</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Set on this computer only.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Which crew orbit together in the crew animation. Set on this computer only.</string>
     <string name="settingsAppearanceCrewGroupingNone">No grouping</string>
     <string name="settingsAppearanceCrewGroupingProject">By project</string>
     <string name="settingsAppearanceCrewLabels">Crew labels</string>

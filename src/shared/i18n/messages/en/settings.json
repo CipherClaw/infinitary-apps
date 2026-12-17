@@ -60,7 +60,7 @@
   "settingsAppearanceCrewGroupedByProject": "Crew animation grouped by project",
   "settingsAppearanceCrewGrouping": "Group crew animation",
   "settingsAppearanceCrewGroupingComputer": "By computer",
-  "settingsAppearanceCrewGroupingDescription": "Set on this computer only.",
+  "settingsAppearanceCrewGroupingDescription": "Which crew orbit together in the crew animation. Set on this computer only.",
   "settingsAppearanceCrewGroupingNone": "No grouping",
   "settingsAppearanceCrewGroupingProject": "By project",
   "settingsAppearanceCrewLabels": "Crew labels",

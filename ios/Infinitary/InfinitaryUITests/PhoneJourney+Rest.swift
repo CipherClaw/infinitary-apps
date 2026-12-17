@@ -233,7 +233,8 @@ extension PhoneJourney {
         let homeName = ring.label
 
         let pills = try openCrewGrouping()
-        XCTAssertTrue(pills.buttons["By computer"].isSelected, "A phone that has not chosen starts from the computer's choice")
+        // Seeding from the computer's choice once is the kit's `PhoneCrewGroupingTests`; here By computer only starts picked.
+        XCTAssertTrue(pills.buttons["By computer"].isSelected, "By computer starts picked")
         try await pick("By project", in: pills)
         picture("native-scene-grouping-switch-on")
         closeCrewGrouping()

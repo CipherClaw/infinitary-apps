@@ -364,8 +364,9 @@ test("a crewmate's open summary lights its project's crew on another computer", 
 // command search sets it too; a project group's crewmate opens its record by
 // keys, and a computer out of reach keeps its own frozen group. INF-14053, the
 // captain's approved plan: No grouping seats every crewmate in reach on the
-// first mate's one ring, chosen in Settings → Appearance with the arrow keys,
-// while a computer out of reach keeps its own group.
+// first mate's one ring, chosen in Settings → Appearance with the arrow keys
+// or from command search, as By computer is, while a computer out of reach
+// keeps its own group.
 test("grouping the crew animation by project or not at all, and back by computer", async () => {
   const peers: DeviceGrant[] = [];
   const app = await launchApp({ userDataDir: twoProjectFixture(peers), withMockProvider: true });
@@ -413,6 +414,17 @@ test("grouping the crew animation by project or not at all, and back by computer
       await expect(recordCard(page)).toHaveAttribute("data-task-record", "web-studio");
       await hideRecord(page).click();
       await expect(recordCard(page)).toHaveCount(0);
+
+      // Each of the three commands from search sets its choice.
+      await runFromSearch(app.app, page, "crew-grouping.none");
+      await expect(page.locator("[data-computer-cluster]")).toHaveCount(0);
+      await runFromSearch(app.app, page, "crew-grouping.computer");
+      await expect(studio).toHaveAttribute("data-computer-reachable", "true");
+      await expect(projectGroups).toHaveCount(0);
+      await runFromSearch(app.app, page, "crew-grouping.project");
+      await expect
+        .poll(async () => (await projectGroups.allTextContents()).sort())
+        .toEqual(["shop", "website"]);
 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await page.getByRole("tab", { name: "Appearance", exact: true }).click();

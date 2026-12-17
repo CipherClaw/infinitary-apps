@@ -20,6 +20,17 @@ object PhoneCrewGrouping {
     }
 
     /**
+     * The choice this phone keeps once it hears the computer's: its own saved choice stays whatever it hears, and with
+     * none, a choice this version knows becomes this phone's own, saved. Null while neither is known.
+     */
+    fun seed(heard: String?, saved: PhoneSaved): String? {
+        saved(saved)?.let { return it }
+        if (heard == null || heard !in choices) return null
+        save(heard, saved)
+        return heard
+    }
+
+    /**
      * What the crew scene draws: this phone's choice, else the computer's as heard, else by computer. A computer without
      * `crew-grouping` offers no choice, so its crew sit by computer.
      */

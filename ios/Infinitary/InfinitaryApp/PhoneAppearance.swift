@@ -57,8 +57,8 @@ import UIKit
 
     /// A computer's own crew grouping was heard: a device that has not chosen starts from it, once, and keeps it.
     func heardCrewGrouping(_ grouping: String?) {
-        guard crewGrouping == nil, let grouping, PhoneCrewGrouping.choices.contains(grouping) else { return }
-        crewGrouping = grouping
+        guard crewGrouping == nil, let seeded = PhoneCrewGrouping.seed(heard: grouping) else { return }
+        crewGrouping = seeded
     }
 
     /// The window saw an Apple Pencil touch or hover, or iPadOS expects Pencil input.

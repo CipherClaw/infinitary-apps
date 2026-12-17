@@ -142,7 +142,6 @@ export function LanguageRow({ computer, view }: { computer: string; view: boolea
  * keyboard's words, or nothing when neither has one (docs/keyboard.md,
  * "Key hints").
  */
-/** Whether a computer other than this one runs work, as the stage groups the crew by (`deviceRunsWork`). */
 function sizeDescription(larger: string | undefined, smaller: string | undefined): string {
   if (larger && smaller) return m.settingsAppearanceSizeDescriptionKeys({ larger, smaller });
   const one = larger ?? smaller;

@@ -26,6 +26,24 @@ class PhoneCrewGroupingTest {
         assertNull(PhoneCrewGrouping.saved(saved))
     }
 
+    /** The plan: a phone with no saved choice takes the computer's choice once, and a later change never overrides its own. */
+    @Test fun theComputersChoiceIsTakenOnceAndThisPhonesOwnKeptAfter() {
+        val kept = mutableMapOf<String, String>()
+        val saved = object : PhoneSaved {
+            override fun read(key: String) = kept[key]
+            override fun write(key: String, value: String?) { if (value == null) kept.remove(key) else kept[key] = value }
+        }
+        assertNull(PhoneCrewGrouping.seed(null, saved))
+        assertNull(PhoneCrewGrouping.seed("by-team", saved))
+        assertNull(PhoneCrewGrouping.saved(saved))
+        assertEquals("project", PhoneCrewGrouping.seed("project", saved))
+        assertEquals("project", PhoneCrewGrouping.saved(saved))
+        assertEquals("project", PhoneCrewGrouping.seed("none", saved))
+        PhoneCrewGrouping.save("computer", saved)
+        assertEquals("computer", PhoneCrewGrouping.seed("project", saved))
+        assertEquals("computer", PhoneCrewGrouping.saved(saved))
+    }
+
     @Test fun thisPhonesChoiceIsDrawnOverTheComputersAndByComputerWhereTheComputerCannotGroup() {
         assertEquals("none", PhoneCrewGrouping.drawn(saved = "none", heard = "project", homeGroupsCrew = true))
         assertEquals("project", PhoneCrewGrouping.drawn(saved = null, heard = "project", homeGroupsCrew = true))

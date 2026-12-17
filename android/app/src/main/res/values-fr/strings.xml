@@ -5404,7 +5404,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Animation de l’équipage groupée par projet</string>
     <string name="settingsAppearanceCrewGrouping">Grouper l’animation de l’équipage</string>
     <string name="settingsAppearanceCrewGroupingComputer">Par ordinateur</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Réglé sur cet ordinateur uniquement.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.</string>
     <string name="settingsAppearanceCrewGroupingNone">Sans groupes</string>
     <string name="settingsAppearanceCrewGroupingProject">Par projet</string>
     <string name="settingsAppearanceCrewLabels">Étiquettes de l’équipage</string>

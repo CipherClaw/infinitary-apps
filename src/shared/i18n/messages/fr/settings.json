@@ -62,7 +62,7 @@
   "settingsAppearanceCrewGroupedByProject": "Animation de l’équipage groupée par projet",
   "settingsAppearanceCrewGrouping": "Grouper l’animation de l’équipage",
   "settingsAppearanceCrewGroupingComputer": "Par ordinateur",
-  "settingsAppearanceCrewGroupingDescription": "Réglé sur cet ordinateur uniquement.",
+  "settingsAppearanceCrewGroupingDescription": "Quels équipiers gravitent ensemble dans l’animation de l’équipage. Réglé sur cet ordinateur uniquement.",
   "settingsAppearanceCrewGroupingNone": "Sans groupes",
   "settingsAppearanceCrewGroupingProject": "Par projet",
   "settingsAppearanceCrewLabels": "Étiquettes de l’équipage",

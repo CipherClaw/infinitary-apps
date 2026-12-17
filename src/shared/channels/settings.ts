@@ -196,9 +196,9 @@ export const settingsChannels = {
     request: z.tuple([appearanceSchema]),
     response: appearanceSchema,
   },
-  // The look's crew grouping alone (`crew-grouping`): a phone reads it once to
-  // start its own choice from, and an older phone's Appearance reads and sets
-  // it (`crew-grouping-none`).
+  // The look's crew grouping alone (`crew-grouping`): a phone reads it at each
+  // reach and keeps the first answer as its own choice when it has none, and an
+  // older phone's Appearance reads and sets it (`crew-grouping-none`).
   "inf:settings:crew-grouping:get": {
     effect: "read",
     surface: "core",

@@ -58,7 +58,7 @@
   "settingsAppearanceCrewGroupedByProject": "선원 애니메이션을 프로젝트별로 묶었어요",
   "settingsAppearanceCrewGrouping": "선원 애니메이션 묶기",
   "settingsAppearanceCrewGroupingComputer": "컴퓨터별",
-  "settingsAppearanceCrewGroupingDescription": "이 컴퓨터에서만 설정돼요.",
+  "settingsAppearanceCrewGroupingDescription": "선원 애니메이션에서 함께 궤도를 도는 선원을 정해요. 이 컴퓨터에서만 설정돼요.",
   "settingsAppearanceCrewGroupingNone": "묶지 않기",
   "settingsAppearanceCrewGroupingProject": "프로젝트별",
   "settingsAppearanceCrewLabels": "선원 라벨",

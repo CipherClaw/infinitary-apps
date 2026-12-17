@@ -5012,7 +5012,7 @@
     <string name="settingsAppearanceCrewGroupedByProject">Hình động thủy thủ đoàn nhóm theo dự án</string>
     <string name="settingsAppearanceCrewGrouping">Nhóm hình động thủy thủ đoàn</string>
     <string name="settingsAppearanceCrewGroupingComputer">Theo máy tính</string>
-    <string name="settingsAppearanceCrewGroupingDescription">Chỉ áp dụng trên máy tính này.</string>
+    <string name="settingsAppearanceCrewGroupingDescription">Những thủy thủ nào xoay quanh cùng nhau trong hình động thủy thủ đoàn. Chỉ áp dụng trên máy tính này.</string>
     <string name="settingsAppearanceCrewGroupingNone">Không nhóm</string>
     <string name="settingsAppearanceCrewGroupingProject">Theo dự án</string>
     <string name="settingsAppearanceCrewLabels">Nhãn thủy thủ đoàn</string>

@@ -58,7 +58,7 @@
   "settingsAppearanceCrewGroupedByProject": "船员动画已按项目分组",
   "settingsAppearanceCrewGrouping": "分组船员动画",
   "settingsAppearanceCrewGroupingComputer": "按电脑",
-  "settingsAppearanceCrewGroupingDescription": "仅在这台电脑上设置。",
+  "settingsAppearanceCrewGroupingDescription": "船员动画中哪些船员一起环绕。仅在这台电脑上设置。",
   "settingsAppearanceCrewGroupingNone": "不分组",
   "settingsAppearanceCrewGroupingProject": "按项目",
   "settingsAppearanceCrewLabels": "船员标签",
