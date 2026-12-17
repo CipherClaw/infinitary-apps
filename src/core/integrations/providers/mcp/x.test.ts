@@ -306,9 +306,7 @@ describe("X through the person's own app", () => {
     expect((await world.call("get_users_mentions", { id: "1" })).text).toContain(
       "2026-12-16T18:01:30.000Z",
     );
-    expect(
-      (await world.call("search_posts_all", { query: "infinitary" })).refused,
-    ).toBeUndefined();
+    expect((await world.call("search_posts_all", { query: "infinitary" })).refused).toBeUndefined();
   });
 
   it("fences X's words, notes who read them, and keeps them 30 days while an X row is there", async () => {

@@ -143,7 +143,8 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
           ? (edit as Record<string, unknown>).previous_post_id
           : undefined,
       );
-      const edited = namedTimes(input, "previous_post_id") === edits.length ? oneId(edits) : undefined;
+      const edited =
+        namedTimes(input, "previous_post_id") === edits.length ? oneId(edits) : undefined;
       // i18n-exempt: words of a scope, served to the crew, which stay English
       return exactly(input, edited ? `which edits the X post ${edited}` : "which edits a post");
     }
