@@ -87722,68 +87722,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsXSetupStays() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يصل نائب القبطان والطاقم إلا إلى أدوات X التي يذكرها Infinitary: البحث، وقراءة المنشورات والإشارات، والنشر، والرد، والرسائل المباشرة.`;
+        return `لا يصل نائب القبطان والطاقم إلا إلى أدوات X التي يذكرها Infinitary: البحث، وقراءة المنشورات والإشارات، والنشر، والرد.`;
       case "de":
-        return `Dein erster Offizier und deine Crew erreichen nur die X-Werkzeuge, die Infinitary auflistet: Suche, Lesen von Posts und Erwähnungen, Posten, Antworten und Direktnachrichten.`;
+        return `Dein erster Offizier und deine Crew erreichen nur die X-Werkzeuge, die Infinitary auflistet: Suche, Lesen von Posts und Erwähnungen, Posten und Antworten.`;
       case "es":
-        return `Tu primer oficial y tu tripulación solo llegan a las herramientas de X que Infinitary indica: buscar, leer publicaciones y menciones, publicar, responder y mensajes directos.`;
+        return `Tu primer oficial y tu tripulación solo llegan a las herramientas de X que Infinitary indica: buscar, leer publicaciones y menciones, publicar y responder.`;
       case "fr":
-        return `Votre second et votre équipage n’atteignent que les outils X qu’Infinitary liste : recherche, lecture des publications et des mentions, publication, réponses et messages privés.`;
+        return `Votre second et votre équipage n’atteignent que les outils X qu’Infinitary liste : recherche, lecture des publications et des mentions, publication et réponses.`;
       case "ja":
-        return `一等航海士と乗組員が使えるのは、Infinitary が一覧にした X のツールだけです：検索、投稿とメンションの読み取り、投稿、返信、ダイレクトメッセージ。`;
+        return `一等航海士と乗組員が使えるのは、Infinitary が一覧にした X のツールだけです：検索、投稿とメンションの読み取り、投稿、返信。`;
       case "ko":
-        return `일등항해사와 선원들은 Infinitary가 나열한 X 도구만 쓸 수 있어요: 검색, 게시물과 멘션 읽기, 게시, 답글, 다이렉트 메시지.`;
+        return `일등항해사와 선원들은 Infinitary가 나열한 X 도구만 쓸 수 있어요: 검색, 게시물과 멘션 읽기, 게시, 답글.`;
       case "pl":
-        return `Twój pierwszy oficer i twoja załoga docierają tylko do narzędzi X, które Infinitary wymienia: wyszukiwania, czytania postów i wzmianek, publikowania, odpowiadania i wiadomości prywatnych.`;
+        return `Twój pierwszy oficer i twoja załoga docierają tylko do narzędzi X, które Infinitary wymienia: wyszukiwania, czytania postów i wzmianek, publikowania i odpowiadania.`;
       case "pt-BR":
-        return `Seu imediato e sua tripulação só alcançam as ferramentas do X que o Infinitary lista: busca, leitura de posts e menções, publicação, respostas e mensagens diretas.`;
+        return `Seu imediato e sua tripulação só alcançam as ferramentas do X que o Infinitary lista: busca, leitura de posts e menções, publicação e respostas.`;
       case "ru":
-        return `Ваш старпом и экипаж получают доступ только к инструментам X, которые перечисляет Infinitary: поиск, чтение постов и упоминаний, публикация, ответы и личные сообщения.`;
+        return `Ваш старпом и экипаж получают доступ только к инструментам X, которые перечисляет Infinitary: поиск, чтение постов и упоминаний, публикация и ответы.`;
       case "vi":
-        return `Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các công cụ X mà Infinitary liệt kê: tìm kiếm, đọc bài đăng và lượt nhắc, đăng bài, trả lời và tin nhắn trực tiếp.`;
+        return `Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các công cụ X mà Infinitary liệt kê: tìm kiếm, đọc bài đăng và lượt nhắc, đăng bài và trả lời.`;
       case "zh-Hans":
-        return `你的大副和船员只能使用 Infinitary 列出的 X 工具：搜索、读取帖子和提及、发帖、回复和私信。`;
+        return `你的大副和船员只能使用 Infinitary 列出的 X 工具：搜索、读取帖子和提及、发帖和回复。`;
       case "zh-Hant":
-        return `你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文、回覆和私訊。`;
+        return `你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文和回覆。`;
       case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ, ŕéþļýîñĝ áñð ðîŕéçţ ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ áñð ŕéþļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting, replying and direct messages.‬`;
+        return `‮Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.‬`;
     }
-    return `Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting, replying and direct messages.`;
+    return `Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting and replying.`;
   }
   function integrationsXSetupStepApp() {
     switch (currentLanguage()) {
       case "ar":
-        return `في إعدادات تسجيل الدخول للتطبيق، اختر Native App، وامنحه وصول Read and write وDirect message، واجعل عنوان العودة الخاص به هذا العنوان:`;
+        return `في إعدادات تسجيل الدخول للتطبيق، اختر Native App، وامنحه وصول Read and write، واجعل عنوان العودة الخاص به هذا العنوان:`;
       case "de":
-        return `Wähl in den Anmeldeeinstellungen der App Native App, gib ihr den Zugriff Read and write und Direct message und setz ihre Rücksprungadresse auf diese:`;
+        return `Wähl in den Anmeldeeinstellungen der App Native App, gib ihr den Zugriff Read and write und setz ihre Rücksprungadresse auf diese:`;
       case "es":
-        return `En los ajustes de inicio de sesión de la app, elige Native App, dale acceso Read and write y Direct message, y pon esta como su dirección de vuelta:`;
+        return `En los ajustes de inicio de sesión de la app, elige Native App, dale acceso Read and write y pon esta como su dirección de vuelta:`;
       case "fr":
-        return `Dans les réglages de connexion de l’app, choisissez Native App, donnez-lui l’accès Read and write et Direct message, et réglez son adresse de retour sur celle-ci :`;
+        return `Dans les réglages de connexion de l’app, choisissez Native App, donnez-lui l’accès Read and write, et réglez son adresse de retour sur celle-ci :`;
       case "ja":
-        return `アプリのサインイン設定で Native App を選び、Read and write と Direct message のアクセスを与え、戻り先アドレスを次のものに設定します：`;
+        return `アプリのサインイン設定で Native App を選び、Read and write のアクセスを与え、戻り先アドレスを次のものに設定します：`;
       case "ko":
-        return `앱의 로그인 설정에서 Native App을 고르고, Read and write와 Direct message 접근 권한을 준 뒤, 돌아올 주소를 이 주소로 설정하세요:`;
+        return `앱의 로그인 설정에서 Native App을 고르고, Read and write 접근 권한을 준 뒤, 돌아올 주소를 이 주소로 설정하세요:`;
       case "pl":
-        return `W ustawieniach logowania aplikacji wybierz Native App, daj jej dostęp Read and write oraz Direct message i ustaw jej adres zwrotny na ten:`;
+        return `W ustawieniach logowania aplikacji wybierz Native App, daj jej dostęp Read and write i ustaw jej adres zwrotny na ten:`;
       case "pt-BR":
-        return `Nos ajustes de login do app, escolha Native App, dê a ele acesso Read and write e Direct message e defina o endereço de retorno dele como este:`;
+        return `Nos ajustes de login do app, escolha Native App, dê a ele acesso Read and write e defina o endereço de retorno dele como este:`;
       case "ru":
-        return `В настройках входа приложения выберите Native App, дайте ему доступ Read and write и Direct message и укажите этот адрес возврата:`;
+        return `В настройках входа приложения выберите Native App, дайте ему доступ Read and write и укажите этот адрес возврата:`;
       case "vi":
-        return `Trong phần cài đặt đăng nhập của ứng dụng, chọn Native App, cấp quyền Read and write và Direct message, rồi đặt địa chỉ quay lại của nó là địa chỉ này:`;
+        return `Trong phần cài đặt đăng nhập của ứng dụng, chọn Native App, cấp quyền Read and write, rồi đặt địa chỉ quay lại của nó là địa chỉ này:`;
       case "zh-Hans":
-        return `在应用的登录设置中选择 Native App，给它 Read and write 和 Direct message 权限，并把它的返回地址设为这个：`;
+        return `在应用的登录设置中选择 Native App，给它 Read and write 权限，并把它的返回地址设为这个：`;
       case "zh-Hant":
-        return `在應用程式的登入設定中選擇 Native App，給它 Read and write 和 Direct message 權限，並把它的返回位址設為這個：`;
+        return `在應用程式的登入設定中選擇 Native App，給它 Read and write 權限，並把它的返回位址設為這個：`;
       case "en-XA":
-        return `[Îñ ţĥé áþþ'š šîĝñ-îñ šéţţîñĝš, çĥööšé Ñáţîṽé Åþþ, ĝîṽé îţ Ŕéáð áñð ŵŕîţé áñð Ðîŕéçţ ɱéššáĝé áççéšš, áñð šéţ îţš çáļļƀáçķ áððŕéšš ţö ţĥîš öñé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñ ţĥé áþþ'š šîĝñ-îñ šéţţîñĝš, çĥööšé Ñáţîṽé Åþþ, ĝîṽé îţ Ŕéáð áñð ŵŕîţé áççéšš, áñð šéţ îţš çáļļƀáçķ áððŕéšš ţö ţĥîš öñé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮In the app's sign-in settings, choose Native App, give it Read and write and Direct message access, and set its callback address to this one:‬`;
+        return `‮In the app's sign-in settings, choose Native App, give it Read and write access, and set its callback address to this one:‬`;
     }
-    return `In the app's sign-in settings, choose Native App, give it Read and write and Direct message access, and set its callback address to this one:`;
+    return `In the app's sign-in settings, choose Native App, give it Read and write access, and set its callback address to this one:`;
   }
   function integrationsXSetupStepConnect() {
     switch (currentLanguage()) {
