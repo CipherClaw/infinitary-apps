@@ -22,6 +22,7 @@ import {
   appToolAxi,
   type BridgeToolSpec,
   collectFieldDescriptions,
+  fieldToKebab,
   type JsonSchema,
   parseAppToolParams,
 } from "./appToolCommands";
@@ -211,11 +212,17 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * one of the two `--input` forms in turn).
    * INF-9707's evaluation saw `--side-effect true` and inline `--input` JSON
    * refused.
+   * Rule (INF-9709 part command-templates): every small object a bridged
+   * tool takes, written as one flag per field (`--check-back-minutes`), parses
+   * to exactly the object its JSON form gives; a separately seeded generator
+   * writes each such object that way, so the cases above stay as they were.
    */
   it("round-trips 220 fixed-seed schema-generated calls across all 22 tools as flags, inline --input and both, through bash and PowerShell quoting", () => {
     const rng = mulberry32(0x9584_0001);
+    const flatRng = mulberry32(0x9709_0001);
     const CASES_PER_TOOL = 10;
     let totalChecked = 0;
+    let flatObjects = 0;
 
     for (const spec of BRIDGED_SPECS) {
       const mapping = appCommandForTool(spec.name);
@@ -240,6 +247,36 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
           "",
         );
 
+      // A small object's flag per field is registered with help naming `<field>.<member>`, so
+      // the call is written from the verb's own flags, not from a second copy of the rule.
+      const flatCall = (params: Record<string, unknown>) => {
+        const rest: Record<string, unknown> = {};
+        const argv: string[] = [];
+        for (const [key, value] of Object.entries(params)) {
+          const members =
+            value && typeof value === "object" && !Array.isArray(value)
+              ? Object.entries(value)
+              : [];
+          const flags = members.map(
+            ([member, item]) => [`--${fieldToKebab(key)}-${fieldToKebab(member)}`, item] as const,
+          );
+          const flat =
+            flags.length > 0 &&
+            flags.every(([flag]) => verbCmd.flagHelp?.[flag]?.startsWith(`${key}.`) === true);
+          if (!flat) {
+            rest[key] = value;
+            continue;
+          }
+          flatObjects++;
+          for (const [flag, item] of flags) {
+            const text = String(item);
+            if (typeof item === "boolean" || text.startsWith("--")) argv.push(`${flag}=${text}`);
+            else argv.push(flag, text);
+          }
+        }
+        return [...serializeAppToolCall(spec, rest, flatRng), ...argv];
+      };
+
       for (let i = 0; i < CASES_PER_TOOL; i++) {
         const generated = generateForSchema(spec.parameters, rng) as Record<string, unknown>;
         const keys = Object.keys(generated);
@@ -251,6 +288,8 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
           input: ["--input", JSON.stringify(generated)],
           both: ["--input", JSON.stringify(inInput), ...serializeAppToolCall(spec, asFlags, rng)],
         };
+
+        expect(parse(flatCall(generated)), `flat ${spec.name}#${i}`).toEqual(generated);
 
         for (const [index, [form, argv]] of Object.entries(forms).entries()) {
           const at = `${form} ${spec.name}#${i}`;
@@ -288,6 +327,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
       }
     }
     expect(totalChecked).toBe(BRIDGED_SPECS.length * CASES_PER_TOOL);
+    expect(flatObjects).toBeGreaterThan(0);
   });
 
   it("supports --input file.json, --<flag>-file, @file.json, --no-<bool>, and exits 2 naming the field on malformed input", async () => {
