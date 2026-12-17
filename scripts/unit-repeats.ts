@@ -15,7 +15,8 @@ import {
   readShardTimings,
   type ShardTimings,
 } from "./shard-balance.ts";
-import { directUnitReach, unitFiles, VITEST_FILE } from "./unit-reach.ts";
+import { unitFiles, VITEST_FILE } from "./unit-files.ts";
+import { directUnitReach } from "./unit-reach.ts";
 import {
   narrowToPass,
   type RecordedPass,

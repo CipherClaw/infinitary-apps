@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
-import { unitFiles } from "../scripts/unit-reach.ts";
+import { unitFiles } from "../scripts/unit-files.ts";
 import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
 
 /**
