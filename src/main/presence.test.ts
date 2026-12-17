@@ -112,21 +112,51 @@ it("does not leave a lock behind after the display wakes from a passwordless scr
   post("NSWorkspaceScreensDidSleepNotification");
   expect(watch.presence()).toEqual({ away: true, watched: true });
   monitor.emitter?.emit("lock-screen");
-  if (ioreg.exec.mock.calls.length > 1) answerConsole(passwordlessScreen);
+  answerConsole(passwordlessScreen, 1);
   post("NSWorkspaceScreensDidWakeNotification");
+  answerConsole(passwordlessScreen, 2);
   expect(watch.presence()).toEqual({ away: false, watched: true });
   expect(ioreg.exec.mock.calls.map(([file, args]) => [file, args])).toEqual([
+    ["/usr/sbin/ioreg", ["-n", "Root", "-d1"]],
     ["/usr/sbin/ioreg", ["-n", "Root", "-d1"]],
     ["/usr/sbin/ioreg", ["-n", "Root", "-d1"]],
   ]);
 });
 
-it("ignores a pending console read after a newer unlock", async () => {
+// The natural-wake recheck preserves the password prompt's away state when the password is delayed.
+it("stays away on natural wake until a delayed password lock is resolved", async () => {
+  const watch = await startedWith(openConsole);
+  post("NSWorkspaceScreensDidSleepNotification");
+  monitor.emitter?.emit("lock-screen");
+  answerConsole(passwordlessScreen, 1);
+  post("NSWorkspaceScreensDidWakeNotification");
+  expect(watch.presence()).toEqual({ away: true, watched: true });
+  answerConsole(lockedConsole, 2);
+  expect(watch.presence()).toEqual({ away: true, watched: true });
+  monitor.emitter?.emit("unlock-screen");
+  expect(watch.presence()).toEqual({ away: false, watched: true });
+});
+
+it("does not probe when only the display sleeps and wakes", async () => {
+  const watch = await startedWith(openConsole);
+  post("NSWorkspaceScreensDidSleepNotification");
+  post("NSWorkspaceScreensDidWakeNotification");
+  expect(watch.presence()).toEqual({ away: false, watched: true });
+  expect(ioreg.exec).toHaveBeenCalledTimes(1);
+});
+
+it("ignores pending console reads after an unlock and does not probe at the next wake", async () => {
   const watch = await startedWith(openConsole);
   monitor.emitter?.emit("lock-screen");
+  post("NSWorkspaceScreensDidSleepNotification");
+  post("NSWorkspaceScreensDidWakeNotification");
   monitor.emitter?.emit("unlock-screen");
   answerConsole(lockedConsole, 1);
+  answerConsole(lockedConsole, 2);
   expect(watch.presence()).toEqual({ away: false, watched: true });
+  post("NSWorkspaceScreensDidSleepNotification");
+  post("NSWorkspaceScreensDidWakeNotification");
+  expect(ioreg.exec).toHaveBeenCalledTimes(3);
 });
 
 // INF-13038: a screen saver's stop or a screen's wake that never arrived kept

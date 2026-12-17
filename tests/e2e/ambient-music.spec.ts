@@ -412,39 +412,59 @@ function unlockScreen(app: ElectronApplication) {
   return app.evaluate(({ powerMonitor }) => powerMonitor.emit("unlock-screen"));
 }
 
-/** The Electron event is the same for both lock screens, but only one requires a password. */
-function lockScreen(app: ElectronApplication, requiresPassword: boolean) {
+/** The screen event alone does not say whether authentication is required. */
+function consoleEvent(
+  app: ElectronApplication,
+  signal: "lock" | "wake",
+  requiresPassword: boolean,
+) {
   const uid = process.getuid?.();
   if (uid === undefined) throw new Error("a macOS console reading requires a user ID");
-  const listing = macConsoleRegistry(requiresPassword, {
+  const registry = macConsoleRegistry(requiresPassword, {
     uid,
     onConsole: true,
     screenLocked: true,
   });
-  return app.evaluate(({ powerMonitor }, registry) => {
-    const childProcess = process.getBuiltinModule("node:child_process");
-    const nodeModule = process.getBuiltinModule("node:module");
-    if (!childProcess || !nodeModule) throw new Error("the Electron process cannot load built-ins");
-    const original = childProcess.execFile;
-    Object.assign(childProcess, {
-      execFile(file: string, ...args: unknown[]) {
-        if (file !== "/usr/sbin/ioreg")
-          return Reflect.apply(original, childProcess, [file, ...args]);
-        const done = args.at(-1);
-        if (typeof done !== "function")
-          throw new Error("ioreg must read the console asynchronously");
-        queueMicrotask(() => done(null, registry, ""));
-      },
-    });
-    // The bundled main process imports the ESM binding, not the CommonJS property.
-    nodeModule.syncBuiltinESMExports();
-    try {
-      powerMonitor.emit("lock-screen");
-    } finally {
-      childProcess.execFile = original;
+  return app.evaluate(
+    async ({ powerMonitor, systemPreferences }, reading) => {
+      const childProcess = process.getBuiltinModule("node:child_process");
+      const nodeModule = process.getBuiltinModule("node:module");
+      if (!childProcess || !nodeModule)
+        throw new Error("the Electron process cannot load built-ins");
+      const original = childProcess.execFile;
+      let completed = false;
+      Object.assign(childProcess, {
+        execFile(file: string, ...args: unknown[]) {
+          if (file !== "/usr/sbin/ioreg")
+            return Reflect.apply(original, childProcess, [file, ...args]);
+          const done = args.at(-1);
+          if (typeof done !== "function")
+            throw new Error("ioreg must read the console asynchronously");
+          queueMicrotask(() => {
+            done(null, reading.registry, "");
+            completed = true;
+          });
+        },
+      });
+      // The bundled main process imports the ESM binding, not the CommonJS property.
       nodeModule.syncBuiltinESMExports();
-    }
-  }, listing);
+      try {
+        if (reading.signal === "lock") powerMonitor.emit("lock-screen");
+        else
+          systemPreferences.postWorkspaceNotification("NSWorkspaceScreensDidWakeNotification", {});
+        await Promise.resolve();
+        return completed;
+      } finally {
+        childProcess.execFile = original;
+        nodeModule.syncBuiltinESMExports();
+      }
+    },
+    { signal, registry },
+  );
+}
+
+function lockScreen(app: ElectronApplication, requiresPassword: boolean) {
+  return consoleEvent(app, "lock", requiresPassword);
 }
 
 /** The Mac telling the app its screens slept, posted to this app's own process as macOS posts it. */
@@ -508,6 +528,21 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     await unlockScreen(app);
     await expect.poll(() => player(page)).toBe("playing");
     await expect.poll(() => playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
+
+    await test.step("A display wake after the password delay still waits for unlock", async () => {
+      await idleTime(app, 600);
+      await screensSlept(app);
+      await lockScreen(app, false);
+      await expect.poll(() => player(page)).toBe("away");
+      const readFinished = await consoleEvent(app, "wake", true);
+      expect(await page.evaluate(() => window.infinitary.app.presence())).toEqual({
+        away: true,
+        watched: true,
+      });
+      expect(readFinished).toBe(true);
+      await unlockScreen(app);
+      await expect.poll(() => player(page)).toBe("playing");
+    });
 
     await focusOn(away, { focusVisible: true });
     await pressKey(away, "Space");

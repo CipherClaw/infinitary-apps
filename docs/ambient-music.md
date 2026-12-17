@@ -137,7 +137,8 @@ Nobody is there while the screen is off or locked, the screen saver runs, or ano
 `src/main/presence.ts` hears it in the main process and tells the window over `inf:window:presence`, `{ away, watched }`; `src/main/presenceWatch.ts` combines the reasons.
 On a Mac the app reads `ioreg -n Root -d1` at startup and when Electron reports a lock, because Electron reports the passwordless screen too and its idle state reads an existing lock as idle.
 The app counts a lock only when the root's `IOConsoleLocked` is `Yes` and this user owns the active console session; a display sleep stays a separate reason.
-This read neither wakes the display nor polls for locks.
+When the display wakes on its own after a lock event with no unlock since, the app stays away for one more read because a password can have become required while it was off.
+An ordinary display wake without a preceding lock event does not start a read, and the app neither wakes the display nor polls for locks.
 On Windows the app uses Electron's idle state at startup and its lock event afterward.
 Every reason ends at its own event, and the screens' wake and the screen saver's stop also end at the first touch after they began, since either event can fail to arrive and the screen saver's is not in Apple's documents.
 While either holds, `PresenceWatch` reads the idle time every 2 seconds, and a reading lower than the one before means the keyboard or mouse was touched in between, which wakes the screens and stops the screen saver.

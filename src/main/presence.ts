@@ -43,6 +43,7 @@ function ownSessionLocked(ioreg: string, uid: number | undefined): boolean {
 function watchMacLock(started: PresenceWatch, unlock: () => void): void {
   // An unlock or a newer lock event supersedes a read already in flight.
   let revision = 0;
+  let lockEventSinceUnlock = false;
   const read = () => {
     const at = ++revision;
     // i18n-exempt: a read-only system tool's arguments, read by no person
@@ -51,15 +52,29 @@ function watchMacLock(started: PresenceWatch, unlock: () => void): void {
       ["-n", "Root", "-d1"],
       { env: hostEnv(), timeout: 5_000 },
       (error, out) => {
-        if (!error && at === revision)
-          started.set("locked", ownSessionLocked(out, process.getuid?.()));
+        if (at !== revision) return;
+        if (!error) started.set("locked", ownSessionLocked(out, process.getuid?.()));
+        started.set("checking-lock", false);
       },
     );
   };
-  powerMonitor.on("lock-screen", read);
+  powerMonitor.on("lock-screen", () => {
+    lockEventSinceUnlock = true;
+    read();
+  });
   powerMonitor.on("unlock-screen", () => {
     revision += 1;
+    lockEventSinceUnlock = false;
     unlock();
+    started.set("checking-lock", false);
+  });
+  systemPreferences.subscribeWorkspaceNotification("NSWorkspaceScreensDidWakeNotification", () => {
+    if (lockEventSinceUnlock) {
+      // A password can become required in the dark, with no further lock event.
+      started.set("checking-lock", true);
+      read();
+    }
+    started.set("screen-off", false);
   });
   // The event reports only a change, and Electron reads an existing lock as idle.
   read();
@@ -86,9 +101,6 @@ export function presenceWatch(): PresenceWatch {
     powerMonitor.on("user-did-become-active", () => started.set("other-session", false));
     systemPreferences.subscribeWorkspaceNotification("NSWorkspaceScreensDidSleepNotification", () =>
       started.set("screen-off", true),
-    );
-    systemPreferences.subscribeWorkspaceNotification("NSWorkspaceScreensDidWakeNotification", () =>
-      started.set("screen-off", false),
     );
     // Not in Apple's documents, though long posted by the screen saver.
     systemPreferences.subscribeNotification("com.apple.screensaver.didstart", () =>

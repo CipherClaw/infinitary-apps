@@ -1,11 +1,16 @@
 import type { Idle, Presence } from "@shared/channels/shell";
 
 /**
- * Why nobody is at this computer: its screen turned off, it locked, its
- * screen saver started, or another person's session came to the front
+ * The away reasons are independent: a natural display wake can stop
+ * `screen-off` without someone being back while the lock read is pending
  * (docs/ambient-music.md, "When nobody is at the computer").
  */
-export type AwayReason = "screen-off" | "locked" | "screen-saver" | "other-session";
+export type AwayReason =
+  | "screen-off"
+  | "locked"
+  | "checking-lock"
+  | "screen-saver"
+  | "other-session";
 
 /**
  * The reasons a touch ends: the keyboard or mouse wakes the screens and
