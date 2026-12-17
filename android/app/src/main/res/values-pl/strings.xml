@@ -4396,6 +4396,7 @@
     <string name="phoneSessionRequestRefused">Twój komputer odrzucił tę prośbę.</string>
     <string name="phoneSessionUpdateComputer">Zaktualizuj Infinitary na swoim komputerze, aby wprowadzać zmiany.</string>
     <string name="phoneSessionUpdatePhone">Zaktualizuj Infinitary na tym telefonie, aby wprowadzać zmiany.</string>
+    <string name="phoneSettingsAbout">O aplikacji</string>
     <string name="phoneSettingsAppStore">Infinitary w App Store</string>
     <string name="phoneSettingsAppearance">Wygląd</string>
     <string name="phoneSettingsApprovalCode">Kod %1$s</string>
@@ -4416,11 +4417,9 @@
     <string name="phoneSettingsConversationStays">Rozmowa zostaje na twoim komputerze.</string>
     <string name="phoneSettingsCrewGrouping">Grupuj animację załogi według projektów</string>
     <string name="phoneSettingsCrewGroupingScope">W animacji załogi załoga każdego projektu krąży razem, niezależnie od tego, na którym komputerze działa. Ustawiane na komputerze %1$s, więc dotyczy też jego okien.</string>
-    <string name="phoneSettingsDevices">Urządzenia</string>
     <string name="phoneSettingsFoldSplit">Dziel na zgięciu</string>
     <string name="phoneSettingsFoldSplitScope">Otwarty jak książka, ten telefon pokazuje Zadania i Aktywność po jednej stronie zgięcia, a Główną po drugiej. Wyłącz, aby układ był taki jak na iPadzie.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Otwarty jak książka, ten telefon pokazuje Zadania i Aktywność po jednej stronie zgięcia, a Główną po drugiej. Wyłącz, aby układ był taki jak na tablecie.</string>
-    <string name="phoneSettingsGeneral">Ogólne</string>
     <string name="phoneSettingsGoogleSignedIn">Zalogowano</string>
     <string name="phoneSettingsGoogleSignedOut">Nie zalogowano</string>
     <string name="phoneSettingsGoogleSummary">Google: %1$s</string>
@@ -4428,6 +4427,12 @@
     <string name="phoneSettingsLanguageFollowsAndroid">Infinitary używa języka tego telefonu. Komputer %1$s zachowuje własny język i w nim pisze załoga.</string>
     <string name="phoneSettingsLanguageOpen">Zmień w Ustawieniach</string>
     <string name="phoneSettingsLanguageScope">Ustawiany na stronie Infinitary w Ustawieniach urządzenia %2$s. Komputer %1$s zachowuje własny język i w nim pisze załoga.</string>
+    <plurals name="phoneSettingsMoreComputers">
+        <item quantity="one">%2$s · jeszcze %1$s komputer</item>
+        <item quantity="few">%2$s · jeszcze %1$s komputery</item>
+        <item quantity="many">%2$s · jeszcze %1$s komputerów</item>
+        <item quantity="other">%2$s · jeszcze %1$s komputera</item>
+    </plurals>
     <string name="phoneSettingsNotifications">Powiadomienia</string>
     <string name="phoneSettingsNotificationsNeedPlay">Wyłączone: powiadomienia wymagają Usług Google Play, których to urządzenie (%1$s) nie ma.</string>
     <string name="phoneSettingsNotificationsNotAsked">Wyłączone. Włącz je, aby widzieć każdą nową kartę i odpowiedź z komputera %1$s, gdy aplikacja Infinitary jest zamknięta.</string>
@@ -4440,6 +4445,11 @@
     <string name="phoneSettingsPrivacy">Polityka prywatności</string>
     <string name="phoneSettingsSecretsApprovals">Zatwierdzanie sekretów</string>
     <string name="phoneSettingsSetUpAgain">Skonfiguruj zatwierdzanie ponownie</string>
+    <string name="phoneSettingsSideFirstMate">Pierwszy oficer</string>
+    <string name="phoneSettingsSides">Czyje ustawienia</string>
+    <string name="phoneSettingsStateConfirm">Potwierdź na komputerze %1$s</string>
+    <string name="phoneSettingsStateOff">Wyłączone</string>
+    <string name="phoneSettingsStateOn">Włączone</string>
     <string name="phoneSettingsStylusTop">Przenoś pole wiadomości dla rysika</string>
     <string name="phoneSettingsStylusTopScope">Przy użyciu rysika to urządzenie przenosi pole wiadomości na górę, zostawiając miejsce do pisania. Palec lub klawiatura przywracają je na miejsce. Ustawiane tylko na tym urządzeniu.</string>
     <string name="phoneSettingsSwipeToDecide">Przesuń, aby zdecydować</string>
@@ -6359,8 +6369,7 @@
     <string name="settingsDevicesTailscaleOnPlace">Tailscale na komputerze %1$s</string>
     <string name="settingsDevicesTailscaleOtherTailnet">W innej sieci Tailscale: %3$s. Z innej sieci urządzenie %1$s nie połączy się z komputerem %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">W sieci Tailscale przez Infinitary.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOn">Włącz go w Infinitary na urządzeniu %1$s: Ustawienia, Urządzenia.</string>
-    <string name="settingsDevicesTailscalePhoneTurnOnAndroid">Włącz go w Infinitary na urządzeniu %1$s: Ustawienia, Twój komputer.</string>
+    <string name="settingsDevicesTailscalePhoneTurnOn">Włącz go w Infinitary na urządzeniu %1$s, na stronie komputera %2$s w Ustawieniach.</string>
     <string name="settingsDevicesTailscaleSignIn">Zaloguj się do Tailscale</string>
     <string name="settingsDevicesTailscaleSignOut">Wyloguj się</string>
     <string name="settingsDevicesTailscaleStarting">Uruchamianie Tailscale…</string>

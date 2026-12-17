@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "batch-1849-polish-phone-settings-words",
+      "reason": "Adds the Polish words for the phone Settings layout a batched change brought (the First mate side, Whose settings, About, the On, Off and Confirm states, the more-computers count and the Tailscale line naming the computer's page), and drops the Polish words for the General and Devices rows that change removed; the phone Settings note and the Polish language's own note cover them."
+    }
+  ]
+}

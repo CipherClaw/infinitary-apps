@@ -2843,6 +2843,26 @@
       <string>Przekaż sekrety %1$ld programu na czas ich zadań</string>
     </dict>
   </dict>
+  <key>phoneSettingsMoreComputers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ · jeszcze %1$ld komputer</string>
+      <key>few</key>
+      <string>%2$@ · jeszcze %1$ld komputery</string>
+      <key>many</key>
+      <string>%2$@ · jeszcze %1$ld komputerów</string>
+      <key>other</key>
+      <string>%2$@ · jeszcze %1$ld komputera</string>
+    </dict>
+  </dict>
   <key>phoneShortcutMoreCards</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

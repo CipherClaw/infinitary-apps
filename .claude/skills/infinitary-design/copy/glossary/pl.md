@@ -17,6 +17,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | a panel by <name> | panel od <nazwa> | |
 | A phone (the item under Devices) | „Telefon” | Quoted mid-sentence. |
 | a stronger model | mocniejszy model | |
+| About (the phone's Settings row) | O aplikacji | Under This phone; holds the app's version and the privacy policy. |
 | account | konto | |
 | action (an integration action) | działanie | |
 | administrative template (Windows) | szablon administracyjny | Windows' own Polish word; the Group Policy editor's folder is „Szablony administracyjne”. |
@@ -169,6 +170,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | move (a task or a project to another computer) | przeniesienie / przenieść | |
 | Not now | Nie teraz | |
 | note (a comment pointed at part of a card) | uwaga | The queued comment, "Wyślij 2 uwagi"; a note card stays "notatka". |
+| Notifications (the phone's Settings row) | Powiadomienia | Under This phone. |
 | on pace / empty (allowance verdicts) | w normie / wyczerpany | "wyczerpany za 2 godz.", "wyczerpany teraz". |
 | Only this time (secrets approval button) | Tylko tym razem | Gives the secret to one run. |
 | out of reach | poza zasięgiem | Replaces offline and unreachable. |
@@ -232,6 +234,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Save secret / Don't save (an ask for a secret) | Zapisz sekret / Nie zapisuj | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | zapisany reset | ChatGPT's saved resets for Codex; one is "wykorzystany" only when the person chooses it, through Codex. |
 | Secrets | Sekrety | As GitHub's Polish pages name secrets. |
+| Secrets approvals (the phone's Settings row) | Zatwierdzanie sekretów | Under This phone. |
 | send back (a change out of a batch) | odesłać | "Odeślij z wyjaśnieniem"; the change "wraca" to its crewmate. |
 | session (a provider's allowance window, such as Claude's five hours) | sesja | "limit sesji"; never for a conversation, which is "rozmowa". |
 | Settings | Ustawienia | Plural, so "Ustawienia są otwarte". |
@@ -265,6 +268,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | the record (a task's record) | dziennik, dziennik zadania | A record of every task. |
 | Theme: Device / Dark / Light | Motyw: Jak na urządzeniu / Ciemny / Jasny | Kept apart from "Wygląd" (Appearance). |
 | this computer | ten komputer | Use only on that computer’s own screen in copy specific to that screen. Use its name on other screens, in shared copy and on the docs site. If the name is unknown, use a fallback from the [Vocabulary](../Vocabulary.prompt.md). |
+| This phone, This iPad (the phone's Settings side) | Ten telefon; Ten iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | wątek | Kept apart from "gałąź", a branch. |
 | token (a sign-in token a command prints) | token | Only in the custom API form; "tokeny" also for counted model tokens. |
 | turn (a first mate's or crewmate's) | tura | "Krok" stays for a step. |
