@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import { claudeClientSpawn } from "./claudeClientProcess";
 
@@ -28,6 +29,8 @@ async function printed(owner: string | undefined): Promise<string> {
 describe.runIf(process.platform === "linux")(
   "a Claude client's out-of-memory score on Linux",
   () => {
+    beforeAll(belowTaskScore);
+
     it("starts a task's client at the task score, and the first mate's at the app's own", async () => {
       expect(await printed("task-1")).toBe(String(TASK_OOM_SCORE_ADJ));
       expect(await printed(undefined)).toBe(

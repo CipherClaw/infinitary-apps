@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { captureLoginPath, resetLoginPathForTests } from "../hostEnv";
 import { plantProgram, writeLoginShellStub } from "../loginShellStub";
@@ -282,6 +283,7 @@ describe("JobManager (R2: the exit is the wake)", () => {
   it.runIf(process.platform === "linux")(
     "runs a command at a task program's out-of-memory score",
     async () => {
+      belowTaskScore();
       for (const belowUi of [true, false]) {
         const jobs = new JobManager({ onExit: () => {}, belowUi });
         const outcome = await jobs.run({

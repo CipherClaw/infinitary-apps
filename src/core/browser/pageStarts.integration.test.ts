@@ -2,6 +2,7 @@ import { readFileSync, realpathSync, statSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import { answerTarget, probeLoopback } from "./pageAnswers";
@@ -71,6 +72,7 @@ describe("a page's saved start", () => {
   it.runIf(process.platform === "linux")(
     "starts at a task program's out-of-memory score",
     async () => {
+      belowTaskScore();
       const folders = scratchDir("infinitary-page-starts-");
       const starts = startsIn(folders);
       const port = await freePort();

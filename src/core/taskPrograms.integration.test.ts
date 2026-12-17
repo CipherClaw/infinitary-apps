@@ -1,6 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
+import { belowTaskScore } from "../../tests/helpers/belowTaskScore";
 import { asTaskProgram, TASK_OOM_SCORE_ADJ } from "./taskPrograms";
 
 // #480 (INF-11789's plan, part 1): on Linux every program the app starts for a task starts
@@ -9,6 +10,10 @@ const linux = process.platform === "linux";
 const ownScore = () => Number(readFileSync("/proc/self/oom_score_adj", "utf8"));
 
 describe("asTaskProgram", () => {
+  beforeAll(() => {
+    if (linux) belowTaskScore();
+  });
+
   it("leaves the command alone on a Mac and on Windows", () => {
     for (const platform of ["darwin", "win32"] as const) {
       expect(asTaskProgram("pnpm", ["install", "--frozen-lockfile"], platform)).toEqual({

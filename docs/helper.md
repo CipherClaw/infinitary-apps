@@ -802,7 +802,7 @@ So the killer stops a runaway task program before the app's own processes and th
 `/bin/sh` raises its own score, then execs the program, so the program keeps its process number, signals, output and exit status; a score already higher is kept, and a `/proc` that refuses the write leaves the score as it was.
 Raising one's own score needs no privilege and no systemd, so a container and WSL get it too.
 The first mate's own model client, git, installs and sign-in checks keep the app's score.
-The run and work services carry `OOMPolicy=continue`, so systemd keeps the app running once the killer stopped a task program, and the program's shell or client sees it end with status 137.
+The run and work services carry `OOMPolicy=continue`, so systemd keeps the app running once the killer stopped a task program, and whatever started that program sees it killed by a signal (status 137 in a shell).
 A Mac and Windows have no such killer, and start the same programs unchanged.
 
 

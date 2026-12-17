@@ -18,6 +18,7 @@ import { runAntigravityMultiAccount } from "@shared/providers";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
+import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -340,6 +341,7 @@ describe("an Antigravity crewmate under the person's hooks", () => {
 // killer stops before the app.
 describe.runIf(process.platform === "linux")("an Antigravity crewmate's program on Linux", () => {
   it("runs at a task program's out-of-memory score", async () => {
+    belowTaskScore();
     const run = setUp({
       version: "1.5.4",
       models: [GEMINI],
