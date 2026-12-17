@@ -246,7 +246,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
     parameters: Type.Object({
       title: Type.String({
         description:
-          'Sentence-case title saying what it does (max 64 chars), e.g. "Ship the bridge to alpha", not its place in a plan',
+          'Sentence-case title saying what it does (max 64 chars), such as "Ship the bridge to alpha", not its place in a plan.',
       }),
       short_title: Type.Optional(Type.String({ description: SHORT_TITLE_DESCRIPTION })),
       goal: Type.String({ description: "As spawn_crewmate's goal." }),

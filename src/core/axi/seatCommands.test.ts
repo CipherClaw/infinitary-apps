@@ -169,8 +169,9 @@ describe("the first mate's commands", () => {
   });
 
   // Intent: the same card's answer. A first mate copying templates with no help read had calls
-  // refused for an action without an id, a short title past its limit and queued work with no
-  // blocked_by, rules each field's own description gives; the verb names them to sit under its line.
+  // refused for an action without an id, a title or short title past its limit and queued work with
+  // no blocked_by, rules each field's own description gives; the verb names them to sit under its
+  // line.
   it("serve each field rule a verb names whole, on its own line under that verb's template", async () => {
     const held = await firstmateTools();
     const lines = seatCommandsNote(held).split("\n");
@@ -186,7 +187,9 @@ describe("the first mate's commands", () => {
     expect(named.map(({ tool, field }) => `${tool}.${field}`)).toEqual(
       expect.arrayContaining([
         "emit_card.actions",
+        "spawn_crewmate.title",
         "spawn_crewmate.short_title",
+        "create_task.title",
         "create_task.short_title",
         "create_task.blocked_by",
       ]),

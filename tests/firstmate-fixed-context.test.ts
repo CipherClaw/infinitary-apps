@@ -347,7 +347,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   {
     rule: "a task's title says what it does, not its place in a plan",
     home: { tool: "create_task", parameter: "title" },
-    says: 'Sentence-case title saying what it does (max 64 chars), e.g. "Ship the bridge to alpha", not its place in a plan',
+    says: 'Sentence-case title saying what it does (max 64 chars), such as "Ship the bridge to alpha", not its place in a plan.',
   },
   {
     rule: "INF-1366: a goal names only the asked-for change; preservation is a constraint, not a current-behavior claim",
