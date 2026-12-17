@@ -186,7 +186,8 @@ export async function commandHelpBytes(
     (tool) => tool.name === (seat ? SEAT_COMMAND_TOOL_NAME : SHELL_STAND_IN),
   );
   if (!shell) return 0;
-  // The first mate's prompt asks for a verb's whole help before its first call.
+  // The first mate's prompt names a verb's whole help for a field's whole rule, so its allowance
+  // carries the whole help, as it did when the prompt asked for that read before every first call.
   const whole = seat ? " --full" : "";
   let bytes = 0;
   for (const [command, held] of heldVerbs(role, host))

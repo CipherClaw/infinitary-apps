@@ -15,6 +15,7 @@ import { createProjectReadTools } from "../pi/projectReadTools";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import { fieldToFlag, fieldToKebab, type JsonSchema } from "./appToolCommands";
+import { APP_COMMANDS_HELP_LINE } from "./appToolSwitch";
 import {
   SeatCommandRefusal,
   type SeatCommandStep,
@@ -94,10 +95,9 @@ describe("the first mate's commands", () => {
     let wordForWord = 0;
     for (const { words, tool: name } of VERBS) {
       const tool = held.find((candidate) => candidate.name === name) as BoundTool;
-      const opening = `- ${name}: \`${words}\` - `;
-      const line = listed.find((candidate) => candidate.startsWith(opening));
+      const line = listed.find((candidate) => candidate.startsWith(`- ${name}: \`${words}`));
       expect(line, words).toBeDefined();
-      const whole = (line as string).slice(opening.length);
+      const whole = (line as string).slice((line as string).indexOf("` - ") + "` - ".length);
       const help = decode((await run(`${words} --help --full`)).text) as { description: string };
       expect(whole, words).toBe(help.description);
       const added = ADDED[name] ?? "";
@@ -111,6 +111,53 @@ describe("the first mate's commands", () => {
       wordForWord++;
     }
     expect(wordForWord).toBeGreaterThan(10);
+  });
+
+  // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call
+  // templates so that a command's first use in a conversation no longer costs a help read. A line
+  // copied from a verb's template, each placeholder filled with a value its field takes, must run
+  // that verb's tool with those fields; a seat with no file access is offered no file form.
+  it("give each verb a call template a first call can be copied from without reading help", async () => {
+    const { held, ran, run } = await recording();
+    const note = seatCommandsNote(held);
+    expect(note).not.toContain("@file");
+    expect(note).not.toContain("--help --full`: it gives");
+    expect(note).toContain(APP_COMMANDS_HELP_LINE);
+    const rng = mulberry32(0x1457_4001);
+    for (const { words, tool: name } of VERBS) {
+      const tool = held.find((candidate) => candidate.name === name) as BoundTool;
+      const line = note.split("\n").find((candidate) => candidate.startsWith(`- ${name}: \``));
+      const template = (line ?? "").slice(`- ${name}: \``.length, (line ?? "").indexOf("` - "));
+      expect(template === words || template.startsWith(`${words} `), `${name}: ${template}`).toBe(
+        true,
+      );
+      const slots = templateSlots(template.slice(words.length));
+      const schema = tool.parameters as unknown as JsonSchema & {
+        properties: Record<string, JsonSchema>;
+        required?: string[];
+      };
+      const fieldOf = (flag: string) =>
+        Object.keys(schema.properties).find(
+          (field) => fieldToFlag(field) === flag || `${fieldToFlag(field)}-json` === flag,
+        );
+      const named = slots.map((slot) => ({ ...slot, field: fieldOf(slot.flag) ?? "" }));
+      expect(
+        named.filter(({ field }) => !field).map(({ flag }) => flag),
+        template,
+      ).toEqual([]);
+      for (const field of schema.required ?? [])
+        expect(
+          named.map((slot) => slot.field),
+          template,
+        ).toContain(field);
+      for (let i = 0; i < 6; i++) {
+        const call = filledCall(tool, schema, named, rng);
+        ran.length = 0;
+        const written = writeFromTemplate(words, named, call);
+        await run(written);
+        expect(ran, written).toEqual([{ tool: name, params: call }]);
+      }
+    }
   });
 
   // A typed tool's field may point at another tool's, which the first mate reads beside it; a
@@ -211,6 +258,69 @@ describe("the first mate's commands", () => {
       }
     }
   });
+
+  type Slot = { flag: string; placeholder: string };
+
+  /** Each flag a template shows, in order, with the placeholder after it; brackets dropped. */
+  function templateSlots(flags: string): Slot[] {
+    const slots: Slot[] = [];
+    const slot = /\[?(--[a-z][a-z0-9-]*) ("<[^"]*>"|<.*?>)(?=\]? --|\]?$|\]? \[)/g;
+    for (const match of flags.matchAll(slot))
+      slots.push({ flag: match[1] as string, placeholder: match[2] as string });
+    expect(slots.map(({ flag }) => flag).join(" "), flags).toBe(
+      (flags.match(/(?<=^|[\s[])--[a-z][a-z0-9-]*/g) ?? []).join(" "),
+    );
+    return slots;
+  }
+
+  /** A list of plain values, which a plain flag writes one item at a time. */
+  const itemsOneByOne = (value: unknown, flag: string): value is unknown[] =>
+    Array.isArray(value) &&
+    !flag.endsWith("-json") &&
+    value.every((item) => item === null || typeof item !== "object");
+
+  /** A call the tool's own schema takes, holding exactly the template's fields: a list one item per flag. */
+  function filledCall(
+    tool: BoundTool,
+    schema: { properties: Record<string, JsonSchema> },
+    slots: readonly (Slot & { field: string })[],
+    rng: () => number,
+  ): Record<string, unknown> {
+    for (let attempt = 0; attempt < 500; attempt++) {
+      const call: Record<string, unknown> = {};
+      for (const { field } of slots)
+        call[field] ??= generateForSchema(schema.properties[field] as JsonSchema, rng);
+      const fits = slots.every(({ field, flag }) => {
+        const value = call[field];
+        const times = slots.filter((slot) => slot.field === field).length;
+        if (itemsOneByOne(value, flag)) return value.length === times;
+        return times === 1 && !String(value).startsWith("--");
+      });
+      const dashed = Object.values(call)
+        .flat()
+        .some((value) => String(value).startsWith("--"));
+      if (fits && !dashed && validateToolArgs(tool, structuredClone(call)).ok) return call;
+    }
+    throw new Error(`no call fits ${tool.name}'s template ${slots.map(({ flag }) => flag)}`);
+  }
+
+  /** The line a first mate writes by putting `call`'s values in the template's places. */
+  function writeFromTemplate(
+    words: string,
+    slots: readonly (Slot & { field: string })[],
+    call: Record<string, unknown>,
+  ): string {
+    const seen = new Map<string, number>();
+    const parts = slots.map(({ flag, field }) => {
+      const nth = seen.get(field) ?? 0;
+      seen.set(field, nth + 1);
+      const whole = call[field];
+      const value = itemsOneByOne(whole, flag) ? whole[nth] : whole;
+      const text = typeof value === "object" ? JSON.stringify(value) : String(value);
+      return `${flag} ${bashQuote(text)}`;
+    });
+    return [words, ...parts].join(" ");
+  }
 
   /** `arg` in a form the tool's description teaches, or with no quotes where it needs none. */
   function quoted(arg: string, rng: () => number): string {

@@ -1,5 +1,7 @@
 import {
+  APP_TOOL_COMMANDS,
   type AppToolCommandDef,
+  type AppToolVerbDef,
   appCommandForTool,
   appToolTable,
   CARD_AXI_COMMAND,
@@ -21,44 +23,110 @@ export const APP_AXI_COMMAND = "infinitary-app-axi";
 export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
 
 /**
+ * A verb's tool, alone or with the optional fields its call template shows
+ * (`AppToolVerbDef`'s `shows` and `showsWhenNeeded`): field names, never words.
+ */
+type SeatVerb =
+  | string
+  | {
+      readonly tool: string;
+      readonly shows?: readonly string[];
+      readonly showsWhenNeeded?: readonly string[];
+    };
+
+type SeatVerbTool<S> = S extends string ? S : S extends { readonly tool: infer T } ? T : never;
+
+/**
+ * A verb as both seats' template code reads it. A verb a crewmate holds too, the same command,
+ * verb and tool, shows what the crew's template shows as well as the seat's own, so a choice made
+ * for the crew's template is made once.
+ */
+function seatVerb<T extends string>(command: string, verb: string, given: SeatVerb) {
+  const own = typeof given === "string" ? { tool: given } : given;
+  const crew: AppToolVerbDef | undefined = (
+    APP_TOOL_COMMANDS.find((def) => def.command === command)?.verbs as
+      | readonly AppToolVerbDef[]
+      | undefined
+  )?.find((entry) => entry.verb === verb && entry.tool === own.tool);
+  const shows = [...new Set([...(crew?.shows ?? []), ...(own.shows ?? [])])];
+  const showsWhenNeeded = [
+    ...new Set([...(crew?.showsWhenNeeded ?? []), ...(own.showsWhenNeeded ?? [])]),
+  ].filter((field) => !shows.includes(field));
+  return {
+    verb,
+    tool: own.tool as T,
+    does: verb,
+    ...(shows.length > 0 ? { shows } : {}),
+    ...(showsWhenNeeded.length > 0 ? { showsWhenNeeded } : {}),
+  };
+}
+
+/**
  * A command and the tool each of its verbs runs. A verb has no words of its
  * own: what a tool is for, and when and how to call it, is said once, in the
  * tool's own description and fields, which the typed tool, the prompt's list
  * and the command's help all serve (`seatCommands.ts`). A second wording here
  * would be heard only by a first mate on commands.
  */
-function seatCommand<const V extends Readonly<Record<string, string>>>(command: string, verbs: V) {
+function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(command: string, verbs: V) {
   const names = Object.keys(verbs);
   return {
     command,
     // i18n-exempt: served to the first mate in English
     description: `Verbs: ${names.join(", ")}.`,
-    verbs: names.map((verb) => ({ verb, tool: verbs[verb] as V[keyof V], does: verb })),
+    verbs: names.map((verb) =>
+      seatVerb<SeatVerbTool<V[keyof V]>>(command, verb, verbs[verb] as SeatVerb),
+    ),
   } as const satisfies AppToolCommandDef;
 }
 
+/**
+ * The first mate's own template choices are the optional fields most of its calls sent in a round
+ * of its evaluations at commands, where each first call followed a whole help read: shown when
+ * nearly every call sent it, in brackets when a call sends it only as it applies.
+ */
 export const SEAT_COMMANDS = [
   seatCommand(CARD_AXI_COMMAND, {
-    emit: "emit_card",
+    emit: {
+      tool: "emit_card",
+      shows: ["body", "id"],
+      showsWhenNeeded: [
+        "reply",
+        "answering",
+        "answers_message",
+        "signs_off",
+        "task_id",
+        "related",
+        "ask_id",
+      ],
+    },
     close: "close_card",
     "flag-duplicate": "flag_duplicate",
   }),
   seatCommand(CREW_AXI_COMMAND, {
-    spawn: "spawn_crewmate",
-    steer: "steer_crewmate",
+    spawn: {
+      tool: "spawn_crewmate",
+      shows: ["short_title", "user_words", "constraints", "shape"],
+      showsWhenNeeded: ["repo_id"],
+    },
+    steer: { tool: "steer_crewmate", showsWhenNeeded: ["response_context"] },
     interrupt: "interrupt_crewmate",
-    status: "crew_status",
+    status: { tool: "crew_status", showsWhenNeeded: ["task_id"] },
     log: "supervision_log",
     "flag-missed": "flag_missed_escalation",
   }),
   seatCommand(TASK_AXI_COMMAND, {
     tasks: "tasks",
-    create: "create_task",
-    update: "update_task",
+    create: {
+      tool: "create_task",
+      shows: ["short_title", "user_words", "start_policy"],
+      showsWhenNeeded: ["parent", "basis", "kind", "blocked_by", "constraints", "captain_stop"],
+    },
+    update: { tool: "update_task", showsWhenNeeded: ["start_now", "start_plan"] },
     link: "link_tasks",
     move: "move_task",
-    settle: "settle_task",
-    "open-work": "open_work",
+    settle: { tool: "settle_task", shows: ["why"], showsWhenNeeded: ["closing_sentence"] },
+    "open-work": { tool: "open_work", showsWhenNeeded: ["index"] },
   }),
   seatCommand(KNOWLEDGE_AXI_COMMAND, {
     search: "knowledge",

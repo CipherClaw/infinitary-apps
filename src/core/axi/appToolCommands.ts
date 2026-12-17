@@ -986,7 +986,8 @@ function usageForVerb(verb: string, fields: readonly FieldDescriptor[], files: b
  * flag and its shape as help writes it, up to `TEMPLATE_SHAPE_MAX`; a shown
  * small object its flag per field; a shown switch its bare flag; and a shown
  * list its flag twice, since a session that copies the template has no help
- * read to learn any of these forms from.
+ * read to learn any of these forms from. A seat without `files` is offered no
+ * file form in its template, as in its help.
  */
 export function verbCallTemplate(
   commandName: string,
@@ -994,12 +995,13 @@ export function verbCallTemplate(
   parameters: JsonSchema,
   shows: readonly string[] = [],
   showsWhenNeeded: readonly string[] = [],
+  files = true,
 ): string {
   const parts = [commandName, verb];
   const bracketed: string[] = [];
   // A shown field the schema lacks is left out: the next-call fork reads a recorded session's own
   // version of each tool, which may predate the field.
-  for (const field of buildFieldDescriptors(parameters)) {
+  for (const field of buildFieldDescriptors(parameters, files)) {
     const needed = !field.required && showsWhenNeeded.includes(field.name);
     const shown = !field.required && (needed || shows.includes(field.name));
     if (!field.required && !shown) continue;
@@ -1010,16 +1012,16 @@ export function verbCallTemplate(
     } else if (shown && field.kind === "json") {
       const shape = shapeText(field.schema);
       // A shape past the cap, such as a story's or a card action's, is help's to give whole.
-      // Past the cap the field's own flag, as usage writes a JSON field, `<json|@file>`.
+      // Past the cap the field's own flag with the JSON placeholder, as usage writes a JSON field.
       flags.push(
         shape.length <= TEMPLATE_SHAPE_MAX
           ? `${field.jsonFlag ?? field.flag} <${shape}>`
-          : `${field.flag} <json|@file>`,
+          : `${field.flag} ${templatePlaceholder(field, files)}`,
       );
     } else if (shown && field.kind === "boolean") {
       flags.push(field.flag);
     } else {
-      const placeholder = templatePlaceholder(field);
+      const placeholder = templatePlaceholder(field, files);
       flags.push(`${field.flag} ${placeholder}`);
       // A shown list gives its flag twice, as help's flag forms say to repeat it once per item, so a
       // session copying the template sends two items as two flags, not as one joined value.
@@ -1035,8 +1037,10 @@ export function verbCallTemplate(
 }
 
 /**
- * The longest field description a template shows as its placeholder; a longer one is the field's
- * name, so a template stays one short line (INF-13677).
+ * The longest field description, or list of allowed values, a template shows as its placeholder; a
+ * longer one is the field's name, so a template stays one short line (INF-13677). The first mate's
+ * settings change takes more than a hundred actions, some 2,000 characters every request would
+ * carry.
  */
 export const TEMPLATE_PLACEHOLDER_MAX = 64;
 
@@ -1047,7 +1051,8 @@ export const TEMPLATE_PLACEHOLDER_MAX = 64;
 export const TEMPLATE_SHAPE_MAX = 200;
 
 /**
- * A flag's placeholder in a call template. A text or number placeholder is the field's own
+ * A flag's placeholder in a call template. A field with allowed values names them when they fit in
+ * `TEMPLATE_PLACEHOLDER_MAX` characters. A text or number placeholder is the field's own
  * description, word for word, when it fits in `TEMPLATE_PLACEHOLDER_MAX` characters and has no
  * character the double-quoted shell word or the angle brackets around it would change; otherwise
  * the field's name. A tools session reads that description in the schema, and a commands session
@@ -1055,11 +1060,12 @@ export const TEMPLATE_SHAPE_MAX = 200;
  */
 function templatePlaceholder(
   field: Pick<FieldDescriptor, "kind" | "name" | "description" | "values">,
+  files = true,
 ): string {
   if (field.kind === "boolean") return "<true|false>";
   const values = field.kind !== "json" ? field.values?.join("|") : undefined;
-  if (values) return `<${values}>`;
-  if (field.kind === "json") return "<json|@file>";
+  if (values && values.length <= TEMPLATE_PLACEHOLDER_MAX) return `<${values}>`;
+  if (field.kind === "json") return files ? "<json|@file>" : "<json>";
   const description = field.description?.trim();
   const words =
     description &&

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "first-mate-call-templates",
+      "reason": "Changes only what the first mate is told in alpha builds, where its tools are commands: each command's line gives a call template, as the crew's lines do, so a command's first use no longer starts with a help read. Cards, tasks and every view stay the same, and release builds are unchanged."
+    }
+  ]
+}

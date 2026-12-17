@@ -10,8 +10,10 @@ import {
   type BridgeToolSpec,
   type JsonSchema,
   parseAppToolParams,
+  verbCallTemplate,
 } from "./appToolCommands";
-import { appToolCommandSpec } from "./appToolRegistry";
+import { type AppToolVerbDef, appToolCommandSpec } from "./appToolRegistry";
+import { APP_COMMANDS_HELP_LINE } from "./appToolSwitch";
 import { inSeatCommands, withSeatWords } from "./appToolWords";
 import {
   commandHelpAnswer,
@@ -392,26 +394,38 @@ export function seatServing(
 
 /**
  * The prompt's list of the commands over the held `tools`: each tool's own
- * name, which a saved direction or an older message may still use, the command
- * that runs it and the tool's own description, whole and as its help gives it.
- * A first mate decides whether to call from the same words a typed tool
- * shows it, so nothing here is written a second time, and only
- * `COMMAND_ONLY_WORDS` is written for commands alone; the words around the
- * list say only how a command is run.
+ * name, which a saved direction or an older message may still use, the call
+ * template of the command that runs it, from the crew's template code over the
+ * tool's spec as its help reads it (`verbCallTemplate`, `seatToolSpec`), and
+ * the tool's own description, whole and as its help gives it. A first mate
+ * decides whether to call from the same words a typed tool shows it, so
+ * nothing here is written a second time, and only `COMMAND_ONLY_WORDS` is
+ * written for commands alone; the words around the list say only how a
+ * command is run, the template line in the crew's words.
  */
 export function seatCommandsNote(tools: readonly BoundTool[]): string {
+  const held = new Map(tools.map((tool) => [tool.name, tool]));
   const lines = SEAT_COMMAND_TABLE.commands.flatMap((def) =>
-    def.verbs.flatMap((entry) => {
-      const tool = tools.find((held) => held.name === entry.tool);
+    def.verbs.flatMap((entry: AppToolVerbDef) => {
+      const tool = held.get(entry.tool);
       if (!tool) return [];
-      return [`- ${entry.tool}: \`${def.command} ${entry.verb}\` - ${seatDescription(tool)}`];
+      const template = verbCallTemplate(
+        def.command,
+        entry.verb,
+        seatToolSpec(tool, held).parameters,
+        entry.shows,
+        entry.showsWhenNeeded,
+        SEAT_COMMAND_TABLE.files,
+      );
+      return [`- ${entry.tool}: \`${template}\` - ${seatDescription(tool)}`];
     }),
   );
   // i18n-exempt: served to the first mate in English
   return [
-    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the command that runs it, and the tool's own description:`,
+    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the call template of the command that runs it, and the tool's own description:`,
     ...lines,
     `An answer or message that gives a next call as a tool and its args means that tool's command with --input '<args>'.`,
-    "Before a verb's first call in a conversation, and again after a summary, read `<command> <verb> --help --full`: it gives the verb's flags and each one's rule. Join reads, or calls that need nothing from each other's answers, with `;` in one line.",
+    APP_COMMANDS_HELP_LINE,
+    "Join reads, or calls that need nothing from each other's answers, with `;` in one line.",
   ].join("\n");
 }
