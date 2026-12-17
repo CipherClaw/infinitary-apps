@@ -135,12 +135,17 @@ export class SavedOutsideData {
   /**
    * The captain's delete: everything read so far goes from every
    * conversation, now, or once a working one pauses or its computer is
-   * back in reach or updated.
+   * back in reach or updated. With a kind's label, only that kind's words
+   * go, as when a row of that kind is removed.
    */
-  deleteNow(): Promise<OutsideDataDeleted> {
+  deleteNow(label?: string): Promise<OutsideDataDeleted> {
     return this.queue(async () => {
-      this.options.reads.setDeleteBefore(this.options.now());
-      this.panelsDo(() => this.options.panels?.deleteAll());
+      this.options.reads.setDeleteBefore(this.options.now(), label);
+      this.panelsDo(() =>
+        label === undefined
+          ? this.options.panels?.deleteAll()
+          : this.options.panels?.sweep(this.cutoffs()),
+      );
       const readers = [FIRSTMATE_READER, ...this.options.tasks().map((task) => task.id)];
       const visits = await this.visitAll(readers, { full: true });
       const later = new Map<string, Later & { conversations: number }>();
@@ -196,9 +201,16 @@ export class SavedOutsideData {
 
   private cutoffs(): Map<string, number> {
     const now = this.options.now();
-    const asked = this.options.reads.deleteBefore() ?? Number.NEGATIVE_INFINITY;
     return new Map(
-      this.options.kept().map((kind) => [kind.label, Math.max(now - kind.days * DAY_MS, asked)]),
+      this.options
+        .kept()
+        .map((kind) => [
+          kind.label,
+          Math.max(
+            now - kind.days * DAY_MS,
+            this.options.reads.deleteBefore(kind.label) ?? Number.NEGATIVE_INFINITY,
+          ),
+        ]),
     );
   }
 

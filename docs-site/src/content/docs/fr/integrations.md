@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "1245b807b2915fe5"
+    "f5122f691251beba"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -257,7 +257,7 @@ X facture chaque appel sur les crédits à l’usage de ce compte développeur, 
 1. Appuyez sur **X**, qui ouvre **Connecter X par votre propre app**.
 2. Appuyez sur **Ouvrir la console développeur de X**, connectez-vous et créez une app réservée à Infinitary, dans l’offre **Pay-per-use** et l’environnement **Production**.
 3. Dans les réglages de connexion de l’app, choisissez **Native App**, donnez-lui l’accès **Read and write** et **Direct message**, et réglez son adresse de retour sur `http://localhost:47613/callback` ; **Copier** la copie.
-4. Achetez des crédits sur la console.
+4. Achetez des crédits sur la console. X facture par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien.
 5. Copiez l’**OAuth 2.0 Client ID** de l’app dans la configuration. Une Native App n’a pas de Client Secret ; n’en saisissez un que pour une app confidentielle.
 6. Appuyez sur **Connecter**, connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur **Authorize app**.
 
@@ -266,6 +266,9 @@ Votre second et votre équipage n’atteignent que ces actions de X : chercher l
 Les autres outils de X restent désactivés.
 **Autoriser pour cette tâche** et **Toujours autoriser ici** couvrent, sur une réponse, les réponses à cette seule publication, sur un message privé, cette conversation ou cette personne, et sur une nouvelle publication, uniquement cette publication exacte.
 X ne vous laisse répondre qu’à une publication qui vous mentionne ou vous cite, et envoyer un message privé qu’à quelqu’un qui vous a écrit en premier.
+Un compte qui publie sans votre clic doit porter le libellé **Automated** de X.
+X interdit d’entraîner un modèle de fondation sur ses publications ; ce sur quoi votre fournisseur d’IA s’entraîne dépend de ses propres conditions.
+La configuration indique ces règles et les prix de X avant que vous appuyiez sur **Connecter**.
 Quand vos crédits sont épuisés, la ligne X l’indique avec **Ouvrir la console développeur de X**, et les actions de X ne font rien tant que vous n’en achetez pas d’autres.
 Quand X demande à Infinitary de ralentir, cette action attend le temps que X indique avant de repartir.
 Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer** sous **Données**, qui nomme le contenu X tant qu’une ligne X existe, l’efface plus tôt, et retirer une ligne X l’efface aussi.

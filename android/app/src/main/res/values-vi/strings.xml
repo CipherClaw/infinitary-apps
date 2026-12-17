@@ -2575,14 +2575,16 @@
     <string name="integrationsXSetupLead">X chỉ cho một ứng dụng như Infinitary vào qua một ứng dụng X do bạn tạo trên bảng điều khiển nhà phát triển của X. X trừ giá của mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản đó.</string>
     <string name="integrationsXSetupOpenPage">Mở bảng điều khiển nhà phát triển của X</string>
     <string name="integrationsXSetupReuse">Ứng dụng mà %1$s dùng</string>
+    <string name="integrationsXSetupRules">Quy tắc tự động hóa của X được áp dụng: phản hồi chỉ được gửi đến bài đăng nhắc đến hoặc trích dẫn bạn, và tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn Automated của X.</string>
     <string name="integrationsXSetupSecretHint">Native App không có mục này. Infinitary giữ mã bí mật trong mục Bí mật trên máy tính này và chỉ gửi nó tới X.</string>
     <string name="integrationsXSetupStays">Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các công cụ X mà Infinitary liệt kê: tìm kiếm, đọc bài đăng và lượt nhắc, đăng bài, trả lời và tin nhắn trực tiếp.</string>
     <string name="integrationsXSetupStepApp">Trong phần cài đặt đăng nhập của ứng dụng, chọn Native App, cấp quyền Read and write và Direct message, rồi đặt địa chỉ quay lại của nó là địa chỉ này:</string>
     <string name="integrationsXSetupStepConnect">Nhấn Kết nối, rồi đăng nhập X trong trình duyệt bằng tài khoản cần kết nối và nhấn Authorize app.</string>
     <string name="integrationsXSetupStepCopy">Sao chép OAuth 2.0 Client ID của ứng dụng vào đây.</string>
-    <string name="integrationsXSetupStepCredits">Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần tìm kiếm, bài đăng và tin nhắn theo giá riêng, và hàng X ở đây sẽ báo khi hết tín dụng.</string>
+    <string name="integrationsXSetupStepCredits">Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần gọi theo giá riêng, chẳng hạn 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết, và hàng X ở đây sẽ báo khi hết tín dụng.</string>
     <string name="integrationsXSetupStepPage">Nhấn Mở bảng điều khiển nhà phát triển của X rồi đăng nhập. Tạo một ứng dụng chỉ dùng cho Infinitary, trong gói Pay-per-use và môi trường Production.</string>
     <string name="integrationsXSetupTitle">Kết nối X qua ứng dụng của riêng bạn</string>
+    <string name="integrationsXSetupTraining">X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.</string>
     <string name="integrationsXSetupWhichApp">Ứng dụng X</string>
     <string name="keptChecks">Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, thủy thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.</string>
     <string name="keptChecksFailed">Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy ngay khi các kiểm tra đạt.</string>

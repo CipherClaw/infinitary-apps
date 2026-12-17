@@ -2842,14 +2842,16 @@
     <string name="integrationsXSetupLead">X пускает приложение вроде Infinitary только через приложение X, которое вы создаёте в консоли разработчика X. Цену каждого вызова X списывает с кредитов оплаты по факту на этом аккаунте.</string>
     <string name="integrationsXSetupOpenPage">Открыть консоль разработчика X</string>
     <string name="integrationsXSetupReuse">Приложение, которое использует %1$s</string>
+    <string name="integrationsXSetupRules">Действуют правила автоматизации X: ответ уходит только на пост, который упоминает или цитирует вас, а аккаунту, который публикует без вашего нажатия, нужна метка Automated в X.</string>
     <string name="integrationsXSetupSecretHint">У Native App его нет. Infinitary хранит секрет в Секретах на этом компьютере и отправляет его только в X.</string>
     <string name="integrationsXSetupStays">Ваш старпом и экипаж получают доступ только к инструментам X, которые перечисляет Infinitary: поиск, чтение постов и упоминаний, публикация, ответы и личные сообщения.</string>
     <string name="integrationsXSetupStepApp">В настройках входа приложения выберите Native App, дайте ему доступ Read and write и Direct message и укажите этот адрес возврата:</string>
     <string name="integrationsXSetupStepConnect">Нажмите «Подключить», затем войдите в X в браузере под аккаунтом, который нужно подключить, и нажмите Authorize app.</string>
     <string name="integrationsXSetupStepCopy">Скопируйте сюда OAuth 2.0 Client ID приложения.</string>
-    <string name="integrationsXSetupStepCredits">Купите кредиты в консоли. X берёт плату за каждый поиск, пост и сообщение по своим ценам, а строка X здесь сообщит, когда кредиты закончатся.</string>
+    <string name="integrationsXSetupStepCredits">Купите кредиты в консоли. X берёт плату за каждый вызов по своим ценам, например 0,005 $ за чтение поста, 0,015 $ за пост и 0,20 $ за пост со ссылкой, а строка X здесь сообщит, когда кредиты закончатся.</string>
     <string name="integrationsXSetupStepPage">Нажмите «Открыть консоль разработчика X» и войдите. Создайте приложение только для Infinitary, в пакете Pay-per-use и окружении Production.</string>
     <string name="integrationsXSetupTitle">Подключить X через своё приложение</string>
+    <string name="integrationsXSetupTraining">X запрещает обучать базовую модель на своих постах. На чём обучается ваш поставщик ИИ, решают его собственные условия.</string>
     <string name="integrationsXSetupWhichApp">Приложение X</string>
     <string name="keptChecks">Ваше слияние ждёт: не все проверки пройдены. Ваше одобрение сохранено. Если исправление изменит работу, член экипажа спросит вас снова, если только задача не сливается сама; иначе слияние выполнится, когда проверки будут пройдены.</string>
     <string name="keptChecksFailed">Ваше слияние ждёт исправления: проверки не пройдены. Исправление приносит новую версию с новыми проверками: если оно изменило работу, член экипажа снова спросит вас на новой карточке, если только задача не сливается сама; иначе ваше слияние выполнится, как только они будут пройдены.</string>

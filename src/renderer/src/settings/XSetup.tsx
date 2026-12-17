@@ -257,6 +257,12 @@ export function XSetup({
           {problem}
         </span>
         <p className="fm-integrations-notice-closing">{m.integrationsXSetupStays()}</p>
+        <p className="fm-integrations-notice-closing" data-integration-x-rules="">
+          {m.integrationsXSetupRules()}
+        </p>
+        <p className="fm-integrations-notice-closing" data-integration-x-training="">
+          {m.integrationsXSetupTraining()}
+        </p>
         {waiting || (
           <div className="fm-forges-aside-actions">
             <Button

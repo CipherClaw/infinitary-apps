@@ -206,13 +206,15 @@
   "integrationsXSetupLead": "X は、X の開発者コンソールで自分で作る X アプリを通してのみ Infinitary のようなアプリを受け入れます。各呼び出しの料金は、そのアカウントの従量課金クレジットから X が差し引きます。",
   "integrationsXSetupOpenPage": "X の開発者コンソールを開く",
   "integrationsXSetupReuse": "{name} が使うアプリ",
+  "integrationsXSetupRules": "X の自動化ルールが適用されます。返信できるのはあなたをメンションまたは引用した投稿だけで、あなたのクリックなしに投稿するアカウントには X の Automated ラベルが必要です。",
   "integrationsXSetupSecretHint": "Native App にはありません。Infinitary はシークレットをこのコンピューターのシークレットに保管し、X にだけ送ります。",
   "integrationsXSetupStays": "一等航海士と乗組員が使えるのは、Infinitary が一覧にした X のツールだけです：検索、投稿とメンションの読み取り、投稿、返信、ダイレクトメッセージ。",
   "integrationsXSetupStepApp": "アプリのサインイン設定で Native App を選び、Read and write と Direct message のアクセスを与え、戻り先アドレスを次のものに設定します：",
   "integrationsXSetupStepConnect": "「接続」を押し、ブラウザで接続するアカウントを使って X にサインインし、Authorize app を押します。",
   "integrationsXSetupStepCopy": "アプリの OAuth 2.0 Client ID をここにコピーします。",
-  "integrationsXSetupStepCredits": "コンソールでクレジットを購入します。X は検索、投稿、メッセージごとに独自の料金を請求し、クレジットが尽きるとここの X の行に表示されます。",
+  "integrationsXSetupStepCredits": "コンソールでクレジットを購入します。X は呼び出しごとに独自の料金を請求します（投稿の読み取り 0.005 ドル、投稿 0.015 ドル、リンク付きの投稿 0.20 ドルなど）。クレジットが尽きるとここの X の行に表示されます。",
   "integrationsXSetupStepPage": "「X の開発者コンソールを開く」を押してサインインします。Infinitary 専用のアプリを、Pay-per-use パッケージと Production 環境で作成します。",
   "integrationsXSetupTitle": "自分のアプリで X を接続",
+  "integrationsXSetupTraining": "X は自社の投稿で基盤モデルを学習させることを禁じています。AI プロバイダーが何を学習に使うかは、そのプロバイダー自身の規約で決まります。",
   "integrationsXSetupWhichApp": "X アプリ"
 }

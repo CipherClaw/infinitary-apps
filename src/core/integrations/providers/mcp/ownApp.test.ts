@@ -16,8 +16,8 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { mcpIntegration } from "./mcpIntegration";
-import { exchangeForm, tokenHostToName } from "./ownApp";
-import type { McpSavedSignIn } from "./store";
+import { exchangeForm, keptAppSignIn, tokenHostToName } from "./ownApp";
+import type { McpSavedServer, McpSavedSignIn } from "./store";
 
 /**
  * A web MCP server whose sign-in lets no app register itself, signed in with
@@ -285,6 +285,50 @@ describe("an MCP server that signs in only with the person's own app", () => {
  * saved token address, the same written another way, or one the server's
  * documents name in its place.
  */
+// A second account's sign-in may use another row's app only when that row
+// signed in with the person's own app at the same server address (the X plan,
+// "a second X row may reuse the X app"), since the app's secret then goes to
+// that address's saved token address alone.
+describe("the kept app a second account's sign-in may use", () => {
+  const row = (id: string, runs: string, ownApp: boolean) => ({
+    server: { id, runs } satisfies Pick<McpSavedServer, "id" | "runs">,
+    signIn: {
+      id,
+      issuer: "https://x.com",
+      resource: runs,
+      token: "https://api.x.com/2/oauth2/token",
+      clientId: APP_ID,
+      clientAuth: "client_secret_basic",
+      clientKey: `secret-ref-${id}`,
+      signedInAt: 1,
+      ...(ownApp ? { ownApp: true as const } : {}),
+    } satisfies McpSavedSignIn,
+  });
+  const rows = [
+    row("mcp-x", "https://api.x.com/mcp", true),
+    row("mcp-notes", "https://notes.example/mcp", true),
+    row("mcp-registered", "https://api.x.com/mcp", false),
+    row("mcp-program", "node /opt/notes/server.mjs", true),
+  ];
+  const signIns = rows.map((entry) => entry.signIn);
+  const servers = rows.map((entry) => entry.server);
+
+  it("is a row's own app at the same address, written either way", () => {
+    expect(keptAppSignIn("mcp-x", "https://api.x.com/mcp", signIns, servers)?.id).toBe("mcp-x");
+    expect(keptAppSignIn("mcp-x", "HTTPS://API.X.COM:443/mcp", signIns, servers)?.id).toBe("mcp-x");
+  });
+
+  it("is none for a row at another address, a registered client, a program or no row", () => {
+    expect(keptAppSignIn("mcp-notes", "https://api.x.com/mcp", signIns, servers)).toBeUndefined();
+    expect(
+      keptAppSignIn("mcp-registered", "https://api.x.com/mcp", signIns, servers),
+    ).toBeUndefined();
+    expect(keptAppSignIn("mcp-program", "https://api.x.com/mcp", signIns, servers)).toBeUndefined();
+    expect(keptAppSignIn("mcp-gone", "https://api.x.com/mcp", signIns, servers)).toBeUndefined();
+    expect(keptAppSignIn("mcp-x", "not an address", signIns, servers)).toBeUndefined();
+  });
+});
+
 describe("the trade a kept app secret is added to", () => {
   const returnTo = mcpOwnAppReturn(47613);
   const signIn: McpSavedSignIn = {

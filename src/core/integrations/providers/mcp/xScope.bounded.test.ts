@@ -5,14 +5,18 @@ import { xSendScope } from "./x";
  * The rule (the approved X plan, "what one yes covers"): a yes to an X send
  * covers another call only when both name one and the same target - the
  * post a reply answers, the direct message conversation, or the person -
- * and each names it in one way only; every other call, a new post among
- * them, is covered only by the identical call.
+ * and every place each call names it holds that one valid id; every other
+ * call, a new post among them, is covered only by the identical call.
  *
  * A bounded check: for each of X's three sends, the target placed at none,
- * one or two of the four places a call may carry it (its top, or under
+ * one or two of the four places the scope reads (the call's top, or under
  * `path`, `params` or `body`), with every value below at each, plus the
  * same with other words, run through the real `xSendScope`. Every pair of
- * calls to one tool is compared, since a yes is kept for its own action. The expected target is worked out here from how
+ * calls to one tool is compared, since a yes is kept for its own action.
+ * Then every read placement beside one more naming of the target where the
+ * scope does not read (under `requestBody`, two levels down, a reply's id
+ * outside its `reply` or a message's under `query`, or in camel case), each of which must leave the call
+ * covered only as itself. The expected target is worked out here from how
  * each call was built, never from the scope itself.
  */
 
@@ -37,14 +41,47 @@ const VALUES: readonly [unknown, string | undefined][] = [
 ];
 
 const SENDS = [
-  { tool: "create_posts", kind: "reply", field: "in_reply_to_tweet_id", wrap: "reply" },
+  {
+    tool: "create_posts",
+    kind: "reply",
+    field: "in_reply_to_tweet_id",
+    camel: "inReplyToTweetId",
+    wrap: "reply",
+  },
   {
     tool: "create_direct_messages_by_conversation_id",
     kind: "conversation",
     field: "dm_conversation_id",
+    camel: "dmConversationId",
   },
-  { tool: "create_direct_messages_by_participant_id", kind: "person", field: "participant_id" },
+  {
+    tool: "create_direct_messages_by_participant_id",
+    kind: "person",
+    field: "participant_id",
+    camel: "participantId",
+  },
 ] as const;
+type Send = (typeof SENDS)[number];
+
+/** Places a call may name its target that the scope does not read. */
+const UNREAD = ["requestBody", "deep", "flat", "camel"] as const;
+
+function placeUnread(
+  input: Record<string, unknown>,
+  where: (typeof UNREAD)[number],
+  send: Send,
+  value: unknown,
+) {
+  const named = "wrap" in send ? { [send.wrap]: { [send.field]: value } } : { [send.field]: value };
+  if (where === "requestBody") input.requestBody = named;
+  else if (where === "deep") input.body = { ...((input.body as object) ?? {}), data: named };
+  else if (where === "flat")
+    if ("wrap" in send)
+      // A reply's id outside its reply object; a direct message's under a query of its own.
+      input[send.field] = value;
+    else input.query = { [send.field]: value };
+  else input[send.camel] = value;
+}
 
 type Built = { tool: string; input: Record<string, unknown>; target: string | undefined };
 
@@ -119,5 +156,26 @@ describe("what one yes to an X send covers", () => {
     expect(all.length).toBe(3 * 2 * (1 + 4 * 13 + 6 * 13 * 13));
     const perTool = all.length / 3;
     expect(pairs).toBe((3 * perTool * (perTool + 1)) / 2);
+  });
+
+  it("covers a call only as itself when it also names its target where the scope does not read", () => {
+    let tried = 0;
+    const wrong: string[] = [];
+    for (const send of SENDS)
+      for (const where of PLACES)
+        for (const [value] of VALUES)
+          for (const unread of UNREAD)
+            for (const [other] of VALUES) {
+              const input: Record<string, unknown> = { text: "On it." };
+              if ("wrap" in send) place(input, where, send.wrap, { [send.field]: value });
+              else place(input, where, send.field, value);
+              placeUnread(input, unread, send, other);
+              tried++;
+              const key = xSendScope(send.tool, input).key;
+              if (key !== `exact ${JSON.stringify(input)}` && wrong.length < 5)
+                wrong.push(`${send.tool} ${JSON.stringify(input)} -> ${key}`);
+            }
+    expect(wrong).toEqual([]);
+    expect(tried).toBe(3 * 4 * 13 * 4 * 13);
   });
 });

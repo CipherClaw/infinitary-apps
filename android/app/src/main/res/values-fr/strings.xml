@@ -2753,14 +2753,16 @@
     <string name="integrationsXSetupLead">X ne laisse entrer une app comme Infinitary que par une app X que vous créez sur la console développeur de X. X prélève le prix de chaque appel sur les crédits à l’usage de ce compte.</string>
     <string name="integrationsXSetupOpenPage">Ouvrir la console développeur de X</string>
     <string name="integrationsXSetupReuse">L’app utilisée par %1$s</string>
+    <string name="integrationsXSetupRules">Les règles d\'automatisation de X s\'appliquent : une réponse ne va qu\'à une publication qui vous mentionne ou vous cite, et un compte qui publie sans votre clic doit porter le libellé Automated de X.</string>
     <string name="integrationsXSetupSecretHint">Une Native App n’en a pas. Infinitary garde un secret dans Secrets sur cet ordinateur et ne l’envoie qu’à X.</string>
     <string name="integrationsXSetupStays">Votre second et votre équipage n’atteignent que les outils X qu’Infinitary liste : recherche, lecture des publications et des mentions, publication, réponses et messages privés.</string>
     <string name="integrationsXSetupStepApp">Dans les réglages de connexion de l’app, choisissez Native App, donnez-lui l’accès Read and write et Direct message, et réglez son adresse de retour sur celle-ci :</string>
     <string name="integrationsXSetupStepConnect">Appuyez sur Connecter, puis connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur Authorize app.</string>
     <string name="integrationsXSetupStepCopy">Copiez ici l’OAuth 2.0 Client ID de l’app.</string>
-    <string name="integrationsXSetupStepCredits">Achetez des crédits sur la console. X facture chaque recherche, publication et message à ses propres prix, et la ligne X ici indique quand les crédits sont épuisés.</string>
+    <string name="integrationsXSetupStepCredits">Achetez des crédits sur la console. X facture chaque appel à ses propres prix, par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien, et la ligne X ici indique quand les crédits sont épuisés.</string>
     <string name="integrationsXSetupStepPage">Appuyez sur Ouvrir la console développeur de X et connectez-vous. Créez une app réservée à Infinitary, dans l’offre Pay-per-use et l’environnement Production.</string>
     <string name="integrationsXSetupTitle">Connecter X par votre propre app</string>
+    <string name="integrationsXSetupTraining">X interdit d\'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d\'IA s\'entraîne dépend de ses propres conditions.</string>
     <string name="integrationsXSetupWhichApp">App X</string>
     <string name="keptChecks">Votre fusion attend : les vérifications n’ont pas toutes réussi. Votre approbation est conservée. Si une correction change le travail, son équipier vous redemande, sauf si la tâche fusionne seule ; sinon la fusion s’exécute quand ses vérifications réussissent.</string>
     <string name="keptChecksFailed">Votre fusion attend une correction : ses vérifications ont échoué. Une correction apporte une nouvelle version avec de nouvelles vérifications : si elle a changé le travail, son équipier vous redemande sur une nouvelle carte, sauf si la tâche fusionne seule ; sinon votre fusion s’exécute dès qu’elles réussissent.</string>

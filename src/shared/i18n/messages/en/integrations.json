@@ -210,13 +210,15 @@
   "integrationsXSetupLead": "X lets an app like Infinitary in only through an X app you make on X's developer console. X takes each call's price from that account's pay-per-use credits.",
   "integrationsXSetupOpenPage": "Open X's developer console",
   "integrationsXSetupReuse": "The app {name} uses",
+  "integrationsXSetupRules": "X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.",
   "integrationsXSetupSecretHint": "A Native App has none. Infinitary keeps a secret in Secrets on this computer and sends it only to X.",
   "integrationsXSetupStays": "Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting, replying and direct messages.",
   "integrationsXSetupStepApp": "In the app's sign-in settings, choose Native App, give it Read and write and Direct message access, and set its callback address to this one:",
   "integrationsXSetupStepConnect": "Press Connect, then sign in to X in your browser with the account to connect and press Authorize app.",
   "integrationsXSetupStepCopy": "Copy the app's OAuth 2.0 Client ID here.",
-  "integrationsXSetupStepCredits": "Buy credits on the console. X charges each search, post and message at its own prices, and the X row here says when the credits run out.",
+  "integrationsXSetupStepCredits": "Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.",
   "integrationsXSetupStepPage": "Press Open X's developer console and sign in. Create an app used only for Infinitary, in the Pay-per-use package and the Production environment.",
   "integrationsXSetupTitle": "Connect X through an app of your own",
+  "integrationsXSetupTraining": "X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.",
   "integrationsXSetupWhichApp": "X app"
 }

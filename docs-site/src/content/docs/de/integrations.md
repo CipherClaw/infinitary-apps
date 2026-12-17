@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "1245b807b2915fe5"
+    "f5122f691251beba"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -257,7 +257,7 @@ X berechnet jeden Aufruf zu eigenen Preisen vom nutzungsabhängigen Guthaben die
 1. Drück **X**; es öffnet sich **X über eine eigene App verbinden**.
 2. Drück **Entwicklerkonsole von X öffnen**, melde dich an und erstell eine App nur für Infinitary, im Paket **Pay-per-use** und in der Umgebung **Production**.
 3. Wähl in den Anmeldeeinstellungen der App **Native App**, gib ihr den Zugriff **Read and write** und **Direct message** und setz ihre Rücksprungadresse auf `http://localhost:47613/callback`; **Kopieren** kopiert sie.
-4. Kauf Guthaben in der Konsole.
+4. Kauf Guthaben in der Konsole. X berechnet etwa 0,005 $ für das Lesen eines Posts, 0,015 $ für einen Post und 0,20 $ für einen Post mit Link.
 5. Kopier die **OAuth 2.0 Client ID** der App in die Einrichtung. Eine Native App hat kein Client Secret; gib eines nur für eine vertrauliche App ein.
 6. Drück **Verbinden**, melde dich im Browser mit dem Konto, das du verbinden willst, bei X an und drück **Authorize app**.
 
@@ -266,6 +266,9 @@ Dein erster Offizier und deine Crew erreichen nur diese Aktionen von X: zum Lese
 Die übrigen Werkzeuge von X bleiben aus.
 **Für diese Aufgabe erlauben** und **Hier immer erlauben** gelten bei einer Antwort für Antworten auf diesen einen Post, bei einer Direktnachricht für diese Unterhaltung oder Person und bei einem neuen Post nur für genau diesen Post.
 X lässt dich nur auf einen Post antworten, der dich erwähnt oder zitiert, und eine Direktnachricht nur an jemanden senden, der dir zuerst geschrieben hat.
+Ein Konto, das ohne deinen Klick postet, braucht das Label **Automated** von X.
+X verbietet, ein Basismodell mit seinen Posts zu trainieren; womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.
+Die Einrichtung nennt diese Regeln und die Preise von X, bevor du **Verbinden** drückst.
 Wenn dein Guthaben aufgebraucht ist, sagt das die Zeile für X mit **Entwicklerkonsole von X öffnen**, und die Aktionen von X tun nichts, bis du neues kaufst.
 Wenn X Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
 Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile mit **Löschen** unter **Daten**, die X-Inhalte nennt, solange es eine Zeile für X gibt, löscht es früher, und das Entfernen einer Zeile für X löscht es auch.

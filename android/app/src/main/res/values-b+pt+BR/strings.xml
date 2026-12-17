@@ -2753,14 +2753,16 @@
     <string name="integrationsXSetupLead">O X só deixa entrar um app como o Infinitary por meio de um app do X que você cria no console de desenvolvedor do X. O X desconta o preço de cada chamada dos créditos de pagamento por uso dessa conta.</string>
     <string name="integrationsXSetupOpenPage">Abrir o console de desenvolvedor do X</string>
     <string name="integrationsXSetupReuse">O app que %1$s usa</string>
+    <string name="integrationsXSetupRules">Valem as regras de automação do X: uma resposta só vai para um post que menciona ou cita você, e uma conta que posta sem o seu clique precisa do rótulo Automated do X.</string>
     <string name="integrationsXSetupSecretHint">Um Native App não tem. O Infinitary guarda um segredo em Segredos neste computador e o envia só para o X.</string>
     <string name="integrationsXSetupStays">Seu imediato e sua tripulação só alcançam as ferramentas do X que o Infinitary lista: busca, leitura de posts e menções, publicação, respostas e mensagens diretas.</string>
     <string name="integrationsXSetupStepApp">Nos ajustes de login do app, escolha Native App, dê a ele acesso Read and write e Direct message e defina o endereço de retorno dele como este:</string>
     <string name="integrationsXSetupStepConnect">Pressione Conectar, depois faça login no X no navegador com a conta que quer conectar e pressione Authorize app.</string>
     <string name="integrationsXSetupStepCopy">Copie aqui o OAuth 2.0 Client ID do app.</string>
-    <string name="integrationsXSetupStepCredits">Compre créditos no console. O X cobra cada busca, post e mensagem pelos próprios preços, e a linha do X aqui avisa quando os créditos acabam.</string>
+    <string name="integrationsXSetupStepCredits">Compre créditos no console. O X cobra cada chamada pelos próprios preços, como US$ 0,005 para ler um post, US$ 0,015 para postar e US$ 0,20 para postar com um link, e a linha do X aqui avisa quando os créditos acabam.</string>
     <string name="integrationsXSetupStepPage">Pressione Abrir o console de desenvolvedor do X e faça login. Crie um app usado só para o Infinitary, no pacote Pay-per-use e no ambiente Production.</string>
     <string name="integrationsXSetupTitle">Conectar o X por um app seu</string>
+    <string name="integrationsXSetupTraining">O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.</string>
     <string name="integrationsXSetupWhichApp">App do X</string>
     <string name="keptChecks">Sua mesclagem aguarda: nem todas as verificações passaram. Sua aprovação está guardada. Se uma correção mudar o trabalho, o tripulante pergunta de novo, a menos que a tarefa mescle por conta própria; caso contrário, a mesclagem acontece quando as verificações passarem.</string>
     <string name="keptChecksFailed">Sua mesclagem aguarda uma correção: as verificações falharam. Uma correção traz uma nova versão com novas verificações: se ela mudar o trabalho, o tripulante pergunta de novo em um novo cartão, a menos que a tarefa mescle por conta própria; caso contrário, sua mesclagem acontece assim que elas passarem.</string>

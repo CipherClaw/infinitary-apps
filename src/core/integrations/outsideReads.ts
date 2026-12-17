@@ -9,8 +9,9 @@ import { z } from "zod";
  * The pass that replaces due words reads only those conversations, once an
  * hour's words are all due, so it never walks every saved session to find
  * them. It holds no words, only who and when, the files from outside saved
- * into a task's hand-over folder (by kept name, kind and time), and the
- * captain's last request to delete everything read before it.
+ * into a task's hand-over folder (by kept name, kind and time), the
+ * captain's last request to delete everything read before it, and each
+ * kind's own last delete, made when a row of that kind was removed.
  *
  * One file, `userData/integrations/outside-reads.json`, 0600 in a 0700
  * folder, written whole. An unreadable file reads as empty: what it named
@@ -28,6 +29,8 @@ export const FIRSTMATE_READER = "firstmate";
 const fileSchema = z.object({
   /** The captain's last delete: everything read before it is due. */
   deleteBefore: z.number().nullable(),
+  /** Each kind's last delete by its label, when a row of that kind was removed: its words read before it are due. */
+  deleteBeforeOf: z.record(z.string().min(1).max(64), z.number()).default({}),
   /** Each conversation's hours (`at / READ_HOUR_MS`, floored) that hold words not yet replaced. */
   hours: z.record(z.string().min(1).max(64), z.array(z.number().int().nonnegative())),
   /** Each task's files from outside in its hand-over folder: kept name, its kind's label, and when. */
@@ -125,13 +128,17 @@ export class OutsideReads {
     this.write();
   }
 
-  deleteBefore(): number | null {
-    return this.state.deleteBefore;
+  /** The moment before which a kind's words are due by a delete: the captain's, or the kind's own, whichever is later. */
+  deleteBefore(label?: string): number | null {
+    const own = label === undefined ? undefined : this.state.deleteBeforeOf[label];
+    if (own === undefined) return this.state.deleteBefore;
+    return Math.max(own, this.state.deleteBefore ?? own);
   }
 
-  /** The captain asked to delete everything read before `at`. */
-  setDeleteBefore(at: number): void {
-    this.state.deleteBefore = Math.max(at, this.state.deleteBefore ?? 0);
+  /** Delete everything read before `at`: of one kind, by its label, or of every kind. */
+  setDeleteBefore(at: number, label?: string): void {
+    if (label === undefined) this.state.deleteBefore = Math.max(at, this.state.deleteBefore ?? 0);
+    else this.state.deleteBeforeOf[label] = Math.max(at, this.state.deleteBeforeOf[label] ?? 0);
     this.write();
   }
 
@@ -139,7 +146,7 @@ export class OutsideReads {
     try {
       return fileSchema.parse(JSON.parse(readFileSync(join(this.root, FILE), "utf8")));
     } catch {
-      return { deleteBefore: null, hours: {}, files: {} };
+      return { deleteBefore: null, deleteBeforeOf: {}, hours: {}, files: {} };
     }
   }
 

@@ -206,13 +206,15 @@
   "integrationsXSetupLead": "X chỉ cho một ứng dụng như Infinitary vào qua một ứng dụng X do bạn tạo trên bảng điều khiển nhà phát triển của X. X trừ giá của mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản đó.",
   "integrationsXSetupOpenPage": "Mở bảng điều khiển nhà phát triển của X",
   "integrationsXSetupReuse": "Ứng dụng mà {name} dùng",
+  "integrationsXSetupRules": "Quy tắc tự động hóa của X được áp dụng: phản hồi chỉ được gửi đến bài đăng nhắc đến hoặc trích dẫn bạn, và tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn Automated của X.",
   "integrationsXSetupSecretHint": "Native App không có mục này. Infinitary giữ mã bí mật trong mục Bí mật trên máy tính này và chỉ gửi nó tới X.",
   "integrationsXSetupStays": "Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các công cụ X mà Infinitary liệt kê: tìm kiếm, đọc bài đăng và lượt nhắc, đăng bài, trả lời và tin nhắn trực tiếp.",
   "integrationsXSetupStepApp": "Trong phần cài đặt đăng nhập của ứng dụng, chọn Native App, cấp quyền Read and write và Direct message, rồi đặt địa chỉ quay lại của nó là địa chỉ này:",
   "integrationsXSetupStepConnect": "Nhấn Kết nối, rồi đăng nhập X trong trình duyệt bằng tài khoản cần kết nối và nhấn Authorize app.",
   "integrationsXSetupStepCopy": "Sao chép OAuth 2.0 Client ID của ứng dụng vào đây.",
-  "integrationsXSetupStepCredits": "Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần tìm kiếm, bài đăng và tin nhắn theo giá riêng, và hàng X ở đây sẽ báo khi hết tín dụng.",
+  "integrationsXSetupStepCredits": "Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần gọi theo giá riêng, chẳng hạn 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết, và hàng X ở đây sẽ báo khi hết tín dụng.",
   "integrationsXSetupStepPage": "Nhấn Mở bảng điều khiển nhà phát triển của X rồi đăng nhập. Tạo một ứng dụng chỉ dùng cho Infinitary, trong gói Pay-per-use và môi trường Production.",
   "integrationsXSetupTitle": "Kết nối X qua ứng dụng của riêng bạn",
+  "integrationsXSetupTraining": "X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.",
   "integrationsXSetupWhichApp": "Ứng dụng X"
 }

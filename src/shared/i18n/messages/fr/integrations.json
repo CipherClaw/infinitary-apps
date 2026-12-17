@@ -214,13 +214,15 @@
   "integrationsXSetupLead": "X ne laisse entrer une app comme Infinitary que par une app X que vous créez sur la console développeur de X. X prélève le prix de chaque appel sur les crédits à l’usage de ce compte.",
   "integrationsXSetupOpenPage": "Ouvrir la console développeur de X",
   "integrationsXSetupReuse": "L’app utilisée par {name}",
+  "integrationsXSetupRules": "Les règles d'automatisation de X s'appliquent : une réponse ne va qu'à une publication qui vous mentionne ou vous cite, et un compte qui publie sans votre clic doit porter le libellé Automated de X.",
   "integrationsXSetupSecretHint": "Une Native App n’en a pas. Infinitary garde un secret dans Secrets sur cet ordinateur et ne l’envoie qu’à X.",
   "integrationsXSetupStays": "Votre second et votre équipage n’atteignent que les outils X qu’Infinitary liste : recherche, lecture des publications et des mentions, publication, réponses et messages privés.",
   "integrationsXSetupStepApp": "Dans les réglages de connexion de l’app, choisissez Native App, donnez-lui l’accès Read and write et Direct message, et réglez son adresse de retour sur celle-ci :",
   "integrationsXSetupStepConnect": "Appuyez sur Connecter, puis connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur Authorize app.",
   "integrationsXSetupStepCopy": "Copiez ici l’OAuth 2.0 Client ID de l’app.",
-  "integrationsXSetupStepCredits": "Achetez des crédits sur la console. X facture chaque recherche, publication et message à ses propres prix, et la ligne X ici indique quand les crédits sont épuisés.",
+  "integrationsXSetupStepCredits": "Achetez des crédits sur la console. X facture chaque appel à ses propres prix, par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien, et la ligne X ici indique quand les crédits sont épuisés.",
   "integrationsXSetupStepPage": "Appuyez sur Ouvrir la console développeur de X et connectez-vous. Créez une app réservée à Infinitary, dans l’offre Pay-per-use et l’environnement Production.",
   "integrationsXSetupTitle": "Connecter X par votre propre app",
+  "integrationsXSetupTraining": "X interdit d'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d'IA s'entraîne dépend de ses propres conditions.",
   "integrationsXSetupWhichApp": "App X"
 }

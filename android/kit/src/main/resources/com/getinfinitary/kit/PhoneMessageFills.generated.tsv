@@ -2393,6 +2393,7 @@ integrationsXSetupClientSecret
 integrationsXSetupLead		
 integrationsXSetupOpenPage		
 integrationsXSetupReuse	name	
+integrationsXSetupRules		
 integrationsXSetupSecretHint		
 integrationsXSetupStays		
 integrationsXSetupStepApp		
@@ -2401,6 +2402,7 @@ integrationsXSetupStepCopy
 integrationsXSetupStepCredits		
 integrationsXSetupStepPage		
 integrationsXSetupTitle		
+integrationsXSetupTraining		
 integrationsXSetupWhichApp		
 keptChecks		
 keptChecksFailed		

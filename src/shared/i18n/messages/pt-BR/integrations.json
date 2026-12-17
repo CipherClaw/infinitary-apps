@@ -214,13 +214,15 @@
   "integrationsXSetupLead": "O X só deixa entrar um app como o Infinitary por meio de um app do X que você cria no console de desenvolvedor do X. O X desconta o preço de cada chamada dos créditos de pagamento por uso dessa conta.",
   "integrationsXSetupOpenPage": "Abrir o console de desenvolvedor do X",
   "integrationsXSetupReuse": "O app que {name} usa",
+  "integrationsXSetupRules": "Valem as regras de automação do X: uma resposta só vai para um post que menciona ou cita você, e uma conta que posta sem o seu clique precisa do rótulo Automated do X.",
   "integrationsXSetupSecretHint": "Um Native App não tem. O Infinitary guarda um segredo em Segredos neste computador e o envia só para o X.",
   "integrationsXSetupStays": "Seu imediato e sua tripulação só alcançam as ferramentas do X que o Infinitary lista: busca, leitura de posts e menções, publicação, respostas e mensagens diretas.",
   "integrationsXSetupStepApp": "Nos ajustes de login do app, escolha Native App, dê a ele acesso Read and write e Direct message e defina o endereço de retorno dele como este:",
   "integrationsXSetupStepConnect": "Pressione Conectar, depois faça login no X no navegador com a conta que quer conectar e pressione Authorize app.",
   "integrationsXSetupStepCopy": "Copie aqui o OAuth 2.0 Client ID do app.",
-  "integrationsXSetupStepCredits": "Compre créditos no console. O X cobra cada busca, post e mensagem pelos próprios preços, e a linha do X aqui avisa quando os créditos acabam.",
+  "integrationsXSetupStepCredits": "Compre créditos no console. O X cobra cada chamada pelos próprios preços, como US$ 0,005 para ler um post, US$ 0,015 para postar e US$ 0,20 para postar com um link, e a linha do X aqui avisa quando os créditos acabam.",
   "integrationsXSetupStepPage": "Pressione Abrir o console de desenvolvedor do X e faça login. Crie um app usado só para o Infinitary, no pacote Pay-per-use e no ambiente Production.",
   "integrationsXSetupTitle": "Conectar o X por um app seu",
+  "integrationsXSetupTraining": "O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.",
   "integrationsXSetupWhichApp": "App do X"
 }

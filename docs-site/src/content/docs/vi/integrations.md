@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "1245b807b2915fe5"
+    "f5122f691251beba"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -257,7 +257,7 @@ X trừ phí mỗi lệnh gọi vào tín dụng trả theo mức dùng của t�
 1. Nhấn **X**, mục **Kết nối X qua ứng dụng của riêng bạn** sẽ mở ra.
 2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho Infinitary, trong gói **Pay-per-use** và môi trường **Production**.
 3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write** và **Direct message**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
-4. Mua tín dụng trên bảng điều khiển.
+4. Mua tín dụng trên bảng điều khiển. Chẳng hạn, X tính 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết.
 5. Sao chép **OAuth 2.0 Client ID** của ứng dụng vào phần thiết lập. Native App không có Client Secret; chỉ nhập Client Secret cho ứng dụng bảo mật.
 6. Nhấn **Kết nối**, đăng nhập X trong trình duyệt bằng tài khoản cần kết nối rồi nhấn **Authorize app**.
 
@@ -266,6 +266,9 @@ Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các thao
 Các công cụ khác của X vẫn tắt.
 **Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một câu trả lời áp dụng cho các câu trả lời vào đúng bài đăng đó, cho một tin nhắn trực tiếp là cuộc trò chuyện hoặc người đó, và cho một bài đăng mới chỉ đúng bài đăng đó.
 X chỉ cho bạn trả lời một bài đăng có nhắc tới hoặc trích dẫn bạn, và chỉ gửi tin nhắn trực tiếp cho người đã nhắn bạn trước.
+Tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn **Automated** của X.
+X cấm huấn luyện mô hình nền tảng trên các bài đăng của X; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
+Phần thiết lập nêu các quy tắc này và giá của X trước khi bạn nhấn **Kết nối**.
 Khi hết tín dụng, hàng X báo điều đó kèm **Mở bảng điều khiển nhà phát triển của X**, và các thao tác của X không làm gì cho đến khi bạn mua thêm.
 Khi X yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
 Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa** trong mục **Dữ liệu**, có nêu nội dung X khi đang có một hàng X, xóa sớm hơn, và gỡ một hàng X cũng xóa luôn.

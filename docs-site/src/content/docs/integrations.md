@@ -224,7 +224,7 @@ X charges each call to that developer account's pay-per-use credits, at X's own 
 1. Press **X**, which opens **Connect X through an app of your own**.
 2. Press **Open X's developer console**, sign in, and create an app used only for Infinitary, in the **Pay-per-use** package and the **Production** environment.
 3. In the app's sign-in settings, choose **Native App**, give it **Read and write** and **Direct message** access, and set its callback address to `http://localhost:47613/callback`; **Copy** copies it.
-4. Buy credits on the console.
+4. Buy credits on the console. X charges, for example, $0.005 to read a post, $0.015 to post and $0.20 to post with a link.
 5. Copy the app's **OAuth 2.0 Client ID** into the setup. A Native App has no Client Secret; enter one only for a confidential app.
 6. Press **Connect**, sign in to X in your browser with the account to connect, and press **Authorize app**.
 
@@ -233,6 +233,9 @@ Your first mate and crew reach only these X actions: searching recent posts, rea
 X's other tools stay off.
 **Allow for this task** and **Always allow here** on a reply cover replies to that one post, on a direct message that conversation or person, and on a new post only that exact post.
 X lets you reply only to a post that mentions or quotes you, and send a direct message only to someone who wrote to you first.
+An account that posts without your click needs X's **Automated** label.
+X forbids training a foundation model on its posts; what your AI provider trains on is decided by that provider's own terms.
+The setup says these rules and X's prices before **Connect**.
 When your credits run out, the X row says so with **Open X's developer console**, and X's actions do nothing until you buy more.
 When X asks Infinitary to slow down, that action waits as long as X says before it runs again.
 What your first mate and crew read from X stays in their saved conversations for 30 days; the **Delete** row under **Data**, which names X content while an X row is there, deletes it sooner, and removing an X row deletes it too.

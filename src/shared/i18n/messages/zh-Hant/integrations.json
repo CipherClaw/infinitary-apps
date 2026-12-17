@@ -206,13 +206,15 @@
   "integrationsXSetupLead": "X 只透過你在 X 開發者控制台上建立的 X 應用程式接入 Infinitary 這樣的應用程式。每次呼叫的費用由 X 從該帳號的按量計費點數中扣除。",
   "integrationsXSetupOpenPage": "開啟 X 開發者控制台",
   "integrationsXSetupReuse": "{name} 使用的應用程式",
+  "integrationsXSetupRules": "X 的自動化規則適用：回覆只能發給提及或引用你的貼文，不經你點擊就發文的帳號需要 X 的 Automated 標籤。",
   "integrationsXSetupSecretHint": "Native App 沒有這一項。Infinitary 會把用戶端密碼保存在這台電腦的機密中，並且只傳送給 X。",
   "integrationsXSetupStays": "你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文、回覆和私訊。",
   "integrationsXSetupStepApp": "在應用程式的登入設定中選擇 Native App，給它 Read and write 和 Direct message 權限，並把它的返回位址設為這個：",
   "integrationsXSetupStepConnect": "按下「連線」，然後在瀏覽器中用要連線的帳號登入 X，並按 Authorize app。",
   "integrationsXSetupStepCopy": "把應用程式的 OAuth 2.0 Client ID 複製到這裡。",
-  "integrationsXSetupStepCredits": "在控制台購買點數。X 依自己的價格對每次搜尋、貼文和訊息收費，點數用完時這裡的 X 那一列會提示。",
+  "integrationsXSetupStepCredits": "在控制台購買點數。X 依自己的價格對每次呼叫收費，例如讀取一則貼文 0.005 美元、發文 0.015 美元、發帶連結的貼文 0.20 美元，點數用完時這裡的 X 那一列會提示。",
   "integrationsXSetupStepPage": "按下「開啟 X 開發者控制台」並登入。建立一個只給 Infinitary 用的應用程式，選擇 Pay-per-use 方案和 Production 環境。",
   "integrationsXSetupTitle": "透過你自己的應用程式連線 X",
+  "integrationsXSetupTraining": "X 禁止用其貼文訓練基礎模型。你的 AI 供應商用什麼訓練，由該供應商自己的條款決定。",
   "integrationsXSetupWhichApp": "X 應用程式"
 }

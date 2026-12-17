@@ -2,8 +2,9 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
-import { fencedSpans } from "@shared/outsideData";
+import { fencedAnswer, fencedSpans } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
+import { X_CONTENT, X_DATA_FENCE, X_DATA_KEPT_DAYS } from "@shared/x";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   type GoogleStandIn,
@@ -106,7 +107,7 @@ async function world() {
   const integrationSecrets = integrationKeys();
   let integrations: IntegrationsService | undefined;
   // The captain's delete a removed row starts, wired once it exists as the app wires it.
-  let deleteNow: (() => Promise<unknown>) | undefined;
+  let deleteNow: ((label: string) => Promise<unknown>) | undefined;
   let deleting: Promise<unknown> | undefined;
   integrations = new IntegrationsService({
     bindings: [
@@ -134,8 +135,8 @@ async function world() {
         return { file, path: join(folder, file) };
       },
     },
-    deleteOutside: () => {
-      deleting = deleteNow?.();
+    deleteOutside: (label) => {
+      deleting = deleteNow?.(label);
       return deleting ?? Promise.resolve();
     },
     now: () => clock.now,
@@ -184,7 +185,11 @@ async function world() {
     reads,
     task: (id) => tasks.get(id),
     tasks: () => tasks.list(),
-    kept: () => service.kept(),
+    // X's kind beside Google's, as the MCP binding declares it, so one kind's delete can be told from another's.
+    kept: () => [
+      ...service.kept(),
+      { label: X_DATA_FENCE, days: X_DATA_KEPT_DAYS, what: X_CONTENT },
+    ],
     legacy: () => service.legacyCalls(),
     claudeConfigDirs: () => [claudeConfigDir],
     firstmateClaudeSessions: () => [],
@@ -205,7 +210,7 @@ async function world() {
     now: () => clock.now,
     log: () => {},
   });
-  deleteNow = () => saved.deleteNow();
+  deleteNow = (label) => saved.deleteNow(label);
 
   const crewSaves = async (taskId: string, bytes: Buffer) => {
     const id = google.deliver({
@@ -229,7 +234,11 @@ async function world() {
   };
 
   /** A Pi session line pair: the shell call and its result. */
-  const piTurn = (callId: string, result: string) =>
+  const piTurn = (
+    callId: string,
+    result: string,
+    command = "infinitary-integrations-axi call Google read_message",
+  ) =>
     [
       JSON.stringify({
         type: "message",
@@ -243,7 +252,7 @@ async function world() {
               type: "toolCall",
               id: callId,
               name: "bash",
-              arguments: { command: "infinitary-integrations-axi call Google read_message" },
+              arguments: { command },
             },
           ],
         },
@@ -539,6 +548,36 @@ describe("words from outside in saved conversations", () => {
     expect(text).toContain(NOTE);
     expect(text).not.toContain(LENA.subject);
     expect(existsSync(path)).toBe(false);
+  });
+
+  // The captain's answer on the X review (INF-14497): "Removing a service
+  // deletes only that service's words".
+  it("keep another service's words when the captain removes Google, and go once that service's own row is removed", async () => {
+    const w = await world();
+    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    const post = "Shipping the invoice tool on Friday, thanks @lena_ortiz";
+    w.append(
+      w.piFile,
+      w.piTurn(
+        "call-2",
+        fencedAnswer(post, { label: X_DATA_FENCE, value: "5be1f0a2c3d4e5f6", at: w.clock.now }),
+        "infinitary-integrations-axi call X search_posts_recent",
+      ),
+    );
+    w.reads.note("task-1", w.clock.now);
+
+    await w.service.remove("google");
+    await w.deleting();
+    const text = readFileSync(w.piFile, "utf8");
+    expect(text).not.toContain(LENA.subject);
+    expect(text).toContain(post);
+    expect(text).not.toContain(outsideDataDeletedNote(X_CONTENT));
+
+    // Removing an X row deletes X's kind alone, which a note then replaces.
+    await w.saved.deleteNow(X_DATA_FENCE);
+    const after = readFileSync(w.piFile, "utf8");
+    expect(after).not.toContain(post);
+    expect(after).toContain(outsideDataDeletedNote(X_CONTENT));
   });
 
   it("follow a delete into a conversation that was working when the captain asked", async () => {

@@ -206,13 +206,15 @@
   "integrationsXSetupLead": "X는 X 개발자 콘솔에서 직접 만든 X 앱을 통해서만 Infinitary 같은 앱을 받아들여요. 호출마다 그 계정의 종량제 크레딧에서 X가 요금을 차감해요.",
   "integrationsXSetupOpenPage": "X 개발자 콘솔 열기",
   "integrationsXSetupReuse": "{name}에서 쓰는 앱",
+  "integrationsXSetupRules": "X의 자동화 규칙이 적용돼요. 답글은 나를 멘션하거나 인용한 게시물에만 달 수 있고, 내 클릭 없이 게시하는 계정에는 X의 Automated 라벨이 필요해요.",
   "integrationsXSetupSecretHint": "Native App에는 없어요. Infinitary는 비밀 값을 이 컴퓨터의 비밀 정보에 보관하고 X에만 보내요.",
   "integrationsXSetupStays": "일등항해사와 선원들은 Infinitary가 나열한 X 도구만 쓸 수 있어요: 검색, 게시물과 멘션 읽기, 게시, 답글, 다이렉트 메시지.",
   "integrationsXSetupStepApp": "앱의 로그인 설정에서 Native App을 고르고, Read and write와 Direct message 접근 권한을 준 뒤, 돌아올 주소를 이 주소로 설정하세요:",
   "integrationsXSetupStepConnect": "연결을 누른 뒤 브라우저에서 연결할 계정으로 X에 로그인하고 Authorize app을 누르세요.",
   "integrationsXSetupStepCopy": "앱의 OAuth 2.0 Client ID를 여기에 복사하세요.",
-  "integrationsXSetupStepCredits": "콘솔에서 크레딧을 구매하세요. X는 검색, 게시물, 메시지마다 자체 요금을 매기며, 크레딧이 떨어지면 여기 X 행에 표시돼요.",
+  "integrationsXSetupStepCredits": "콘솔에서 크레딧을 구매하세요. X는 호출마다 자체 요금을 매겨요. 예를 들어 게시물 읽기는 0.005달러, 게시는 0.015달러, 링크가 있는 게시는 0.20달러예요. 크레딧이 떨어지면 여기 X 행에 표시돼요.",
   "integrationsXSetupStepPage": "X 개발자 콘솔 열기를 누르고 로그인하세요. Pay-per-use 패키지와 Production 환경에서 Infinitary 전용 앱을 만드세요.",
   "integrationsXSetupTitle": "내 앱으로 X 연결",
+  "integrationsXSetupTraining": "X는 자사 게시물로 기반 모델을 학습시키는 것을 금지해요. AI 제공업체가 무엇으로 학습하는지는 그 제공업체의 약관이 정해요.",
   "integrationsXSetupWhichApp": "X 앱"
 }

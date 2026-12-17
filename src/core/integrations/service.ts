@@ -1633,9 +1633,11 @@ Do not repeat this call; read ${name} to check what happened first.`
     }
     // A conversation in a turn is replaced once it pauses, so the row goes
     // without waiting for it.
-    if ((row.binding.kept || row.connection.kept) && this.options.deleteOutside)
+    // Only the removed row's kind goes: another service's words keep their days.
+    const label = row.binding.kept || row.connection.kept ? keptLabelOf(row) : undefined;
+    if (label && this.options.deleteOutside)
       this.options
-        .deleteOutside()
+        .deleteOutside(label)
         .catch((error: unknown) =>
           console.warn(
             `[integrations] what agents read through ${id} could not be deleted: ${error instanceof Error ? error.message : String(error)}`,

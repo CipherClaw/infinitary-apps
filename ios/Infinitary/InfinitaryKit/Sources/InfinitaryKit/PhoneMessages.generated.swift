@@ -2399,6 +2399,7 @@ public enum PhoneMessages {
     public static func `integrationsXSetupLead`() -> String { PhoneWords.format("integrationsXSetupLead", []) }
     public static func `integrationsXSetupOpenPage`() -> String { PhoneWords.format("integrationsXSetupOpenPage", []) }
     public static func `integrationsXSetupReuse`(`name`: String) -> String { PhoneWords.format("integrationsXSetupReuse", [`name`]) }
+    public static func `integrationsXSetupRules`() -> String { PhoneWords.format("integrationsXSetupRules", []) }
     public static func `integrationsXSetupSecretHint`() -> String { PhoneWords.format("integrationsXSetupSecretHint", []) }
     public static func `integrationsXSetupStays`() -> String { PhoneWords.format("integrationsXSetupStays", []) }
     public static func `integrationsXSetupStepApp`() -> String { PhoneWords.format("integrationsXSetupStepApp", []) }
@@ -2407,6 +2408,7 @@ public enum PhoneMessages {
     public static func `integrationsXSetupStepCredits`() -> String { PhoneWords.format("integrationsXSetupStepCredits", []) }
     public static func `integrationsXSetupStepPage`() -> String { PhoneWords.format("integrationsXSetupStepPage", []) }
     public static func `integrationsXSetupTitle`() -> String { PhoneWords.format("integrationsXSetupTitle", []) }
+    public static func `integrationsXSetupTraining`() -> String { PhoneWords.format("integrationsXSetupTraining", []) }
     public static func `integrationsXSetupWhichApp`() -> String { PhoneWords.format("integrationsXSetupWhichApp", []) }
     public static func `keptChecks`() -> String { PhoneWords.format("keptChecks", []) }
     public static func `keptChecksFailed`() -> String { PhoneWords.format("keptChecksFailed", []) }
@@ -10185,6 +10187,7 @@ extension PhoneWords {
         "integrationsXSetupLead": [],
         "integrationsXSetupOpenPage": [],
         "integrationsXSetupReuse": ["name"],
+        "integrationsXSetupRules": [],
         "integrationsXSetupSecretHint": [],
         "integrationsXSetupStays": [],
         "integrationsXSetupStepApp": [],
@@ -10193,6 +10196,7 @@ extension PhoneWords {
         "integrationsXSetupStepCredits": [],
         "integrationsXSetupStepPage": [],
         "integrationsXSetupTitle": [],
+        "integrationsXSetupTraining": [],
         "integrationsXSetupWhichApp": [],
         "keptChecks": [],
         "keptChecksFailed": [],

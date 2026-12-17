@@ -210,13 +210,15 @@
   "integrationsXSetupLead": "X lässt eine App wie Infinitary nur über eine X-App herein, die du in der Entwicklerkonsole von X erstellst. X zieht den Preis jedes Aufrufs vom nutzungsabhängigen Guthaben dieses Kontos ab.",
   "integrationsXSetupOpenPage": "Entwicklerkonsole von X öffnen",
   "integrationsXSetupReuse": "Die App, die {name} verwendet",
+  "integrationsXSetupRules": "Es gelten die Automatisierungsregeln von X: Eine Antwort geht nur an einen Post, der dich erwähnt oder zitiert, und ein Konto, das ohne deinen Klick postet, braucht das Label Automated von X.",
   "integrationsXSetupSecretHint": "Eine Native App hat keins. Infinitary bewahrt ein Geheimnis in Geheimnisse auf diesem Computer auf und sendet es nur an X.",
   "integrationsXSetupStays": "Dein erster Offizier und deine Crew erreichen nur die X-Werkzeuge, die Infinitary auflistet: Suche, Lesen von Posts und Erwähnungen, Posten, Antworten und Direktnachrichten.",
   "integrationsXSetupStepApp": "Wähl in den Anmeldeeinstellungen der App Native App, gib ihr den Zugriff Read and write und Direct message und setz ihre Rücksprungadresse auf diese:",
   "integrationsXSetupStepConnect": "Drück Verbinden, melde dich dann im Browser mit dem Konto, das du verbinden willst, bei X an und drück Authorize app.",
   "integrationsXSetupStepCopy": "Kopier die OAuth 2.0 Client ID der App hierher.",
-  "integrationsXSetupStepCredits": "Kauf Guthaben in der Konsole. X berechnet jede Suche, jeden Post und jede Nachricht zu eigenen Preisen, und die Zeile für X hier zeigt, wann das Guthaben aufgebraucht ist.",
+  "integrationsXSetupStepCredits": "Kauf Guthaben in der Konsole. X berechnet jeden Aufruf zu eigenen Preisen, etwa 0,005 $ für das Lesen eines Posts, 0,015 $ für einen Post und 0,20 $ für einen Post mit Link, und die Zeile für X hier zeigt, wann das Guthaben aufgebraucht ist.",
   "integrationsXSetupStepPage": "Drück Entwicklerkonsole von X öffnen und melde dich an. Erstell eine App nur für Infinitary, im Paket Pay-per-use und in der Umgebung Production.",
   "integrationsXSetupTitle": "X über eine eigene App verbinden",
+  "integrationsXSetupTraining": "X verbietet, ein Basismodell mit seinen Posts zu trainieren. Womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.",
   "integrationsXSetupWhichApp": "X-App"
 }

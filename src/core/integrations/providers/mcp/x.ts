@@ -78,6 +78,25 @@ function fieldsOf(input: Record<string, unknown>, name: string): unknown[] {
   return found;
 }
 
+/** A field's name as X might read it, written in any case with or without underscores. */
+const bare = (name: string): string => name.replace(/[_-]/g, "").toLowerCase();
+
+/**
+ * How many times a call names a field anywhere, at any depth and in any
+ * spelling: more than `fieldsOf` read means X may read a target the scope
+ * did not, so the call is covered only as itself.
+ */
+function namedTimes(value: unknown, name: string): number {
+  if (!value || typeof value !== "object") return 0;
+  if (Array.isArray(value)) return value.reduce<number>((n, item) => n + namedTimes(item, name), 0);
+  let times = 0;
+  for (const [key, inner] of Object.entries(value)) {
+    if (bare(key) === bare(name)) times++;
+    times += namedTimes(inner, name);
+  }
+  return times;
+}
+
 /** The one id every value names, or undefined when they name none, a bad one or two. */
 function oneId(values: readonly unknown[]): string | undefined {
   const ids = values.map(idOf);
@@ -90,6 +109,12 @@ function idOf(value: unknown): string | undefined {
   return typeof value === "string" && X_ID.test(value) ? value : undefined;
 }
 
+/** The one id a call names for a field, only when every place it names that field is one `fieldsOf` reads. */
+function readAlone(input: unknown, fields: Record<string, unknown>, name: string) {
+  const values = fieldsOf(fields, name);
+  return namedTimes(input, name) === values.length ? oneId(values) : undefined;
+}
+
 function exactly(input: unknown, what: string): IntegrationScope {
   const exact = JSON.stringify(input ?? null);
   // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
@@ -100,8 +125,8 @@ function exactly(input: unknown, what: string): IntegrationScope {
  * What one yes to an X send covers (the X plan): a reply covers replies to
  * the post it answers, a direct message its conversation or the person it
  * goes to, and a new post only that exact post. A call naming its target
- * in two ways, or in a shape the table does not know, is covered only as
- * exactly that call, so a yes never stretches past what the captain read.
+ * in two ways, anywhere `fieldsOf` does not read, or in a shape the table
+ * does not know, is covered only as exactly that call, so a yes never stretches past what the captain read.
  */
 export function xSendScope(tool: string, input: unknown): IntegrationScope {
   const fields =
@@ -113,20 +138,20 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
     const replies = fieldsOf(fields, "reply");
     // i18n-exempt: words of a scope, served to the crew, which stay English
     if (replies.length === 0) return exactly(input, "a new post");
-    const post = oneId(
-      replies.map((reply) =>
-        reply && typeof reply === "object" && !Array.isArray(reply)
-          ? (reply as Record<string, unknown>).in_reply_to_tweet_id
-          : undefined,
-      ),
+    const targets = replies.flatMap((reply) =>
+      reply && typeof reply === "object" && !Array.isArray(reply) && "in_reply_to_tweet_id" in reply
+        ? [(reply as Record<string, unknown>).in_reply_to_tweet_id]
+        : [undefined],
     );
+    const read = targets.filter((target) => target !== undefined).length;
+    const post = namedTimes(input, "in_reply_to_tweet_id") === read ? oneId(targets) : undefined;
     // i18n-exempt: words of a scope, served to the crew, which stay English
     if (!post) return exactly(input, "which names no post it replies to");
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
     return { key: `reply ${post}`, words: `replies to the X post ${post}` };
   }
   if (key === "create_direct_messages_by_conversation_id") {
-    const conversation = oneId(fieldsOf(fields, "dm_conversation_id"));
+    const conversation = readAlone(input, fields, "dm_conversation_id");
     // i18n-exempt: words of a scope, served to the crew, which stay English
     if (!conversation) return exactly(input, "which names no conversation");
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
@@ -136,7 +161,7 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
     };
   }
   if (key === "create_direct_messages_by_participant_id") {
-    const person = oneId(fieldsOf(fields, "participant_id"));
+    const person = readAlone(input, fields, "participant_id");
     // i18n-exempt: words of a scope, served to the crew, which stay English
     if (!person) return exactly(input, "which names no person");
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew

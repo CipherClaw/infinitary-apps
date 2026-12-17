@@ -226,13 +226,15 @@
   "integrationsXSetupLead": "لا يسمح X لتطبيق مثل Infinitary بالدخول إلا عبر تطبيق X تنشئه في وحدة تحكم المطورين في X. ويخصم X ثمن كل استدعاء من اعتمادات الدفع حسب الاستخدام في ذلك الحساب.",
   "integrationsXSetupOpenPage": "فتح وحدة تحكم المطورين في X",
   "integrationsXSetupReuse": "التطبيق الذي يستخدمه {name}",
+  "integrationsXSetupRules": "تنطبق قواعد الأتمتة في X: لا يذهب الرد إلا إلى منشور يذكرك أو يقتبسك، والحساب الذي ينشر دون نقرتك يحتاج إلى تصنيف Automated من X.",
   "integrationsXSetupSecretHint": "لا يملك Native App سرًا. يحفظ Infinitary السر في الأسرار على هذا الحاسوب ولا يرسله إلا إلى X.",
   "integrationsXSetupStays": "لا يصل نائب القبطان والطاقم إلا إلى أدوات X التي يذكرها Infinitary: البحث، وقراءة المنشورات والإشارات، والنشر، والرد، والرسائل المباشرة.",
   "integrationsXSetupStepApp": "في إعدادات تسجيل الدخول للتطبيق، اختر Native App، وامنحه وصول Read and write وDirect message، واجعل عنوان العودة الخاص به هذا العنوان:",
   "integrationsXSetupStepConnect": "اضغط اتصال، ثم سجّل الدخول إلى X في متصفحك بالحساب المراد ربطه واضغط Authorize app.",
   "integrationsXSetupStepCopy": "انسخ OAuth 2.0 Client ID الخاص بالتطبيق إلى هنا.",
-  "integrationsXSetupStepCredits": "اشترِ اعتمادات من وحدة التحكم. يحاسب X على كل بحث ومنشور ورسالة بأسعاره الخاصة، ويُعلمك صف X هنا عندما تنفد الاعتمادات.",
+  "integrationsXSetupStepCredits": "اشترِ اعتمادات من وحدة التحكم. يحاسب X على كل طلب بأسعاره الخاصة، مثل 0.005 دولار لقراءة منشور و0.015 دولار للنشر و0.20 دولار لمنشور فيه رابط، ويُعلمك صف X هنا عندما تنفد الاعتمادات.",
   "integrationsXSetupStepPage": "اضغط فتح وحدة تحكم المطورين في X وسجّل الدخول. أنشئ تطبيقًا لـ Infinitary وحده، في باقة Pay-per-use وبيئة Production.",
   "integrationsXSetupTitle": "ربط X عبر تطبيق خاص بك",
+  "integrationsXSetupTraining": "يمنع X تدريب نموذج أساسي على منشوراته. أما ما يتدرب عليه مزوّد الذكاء الاصطناعي لديك فتحدده شروط ذلك المزوّد.",
   "integrationsXSetupWhichApp": "تطبيق X"
 }

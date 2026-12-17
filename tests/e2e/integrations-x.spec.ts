@@ -83,10 +83,18 @@ test("X connects through the person's own app from its setup by keys, and its ro
     const setup = tab.locator("[data-integration-x-setup]");
     const row = tab.locator('[data-integration-row="mcp-x"]');
 
-    await test.step("the X chip opens the setup, whose button opens X's developer console", async () => {
+    await test.step("the X chip opens the setup, which states X's prices and rules before Connect, and whose button opens X's developer console", async () => {
       await runFromSearch(app, page, "settings.integrations");
       await pressKey(tab.locator("[data-integration-x]"), "Enter");
       await untilFocused(setup);
+      // The approved X plan: the credits step names X's price for a post read, a post and a post with a link.
+      for (const price of ["$0.005", "$0.015", "$0.20"]) await expect(setup).toContainText(price);
+      await expect(setup.locator("[data-integration-x-rules]")).toHaveText(
+        m.integrationsXSetupRules(),
+      );
+      await expect(setup.locator("[data-integration-x-training]")).toHaveText(
+        m.integrationsXSetupTraining(),
+      );
       await expect(setup.locator("[data-integration-x-return]")).toHaveText(mcpOwnAppReturn());
       // No X row yet, so nothing kept is offered.
       await expect(setup.locator("[data-integration-x-kept]")).toHaveCount(0);

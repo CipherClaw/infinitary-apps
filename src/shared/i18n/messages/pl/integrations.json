@@ -218,13 +218,15 @@
   "integrationsXSetupLead": "X wpuszcza aplikację taką jak Infinitary tylko przez aplikację X, którą tworzysz w konsoli deweloperskiej X. X pobiera cenę każdego wywołania z kredytów pay-per-use tego konta.",
   "integrationsXSetupOpenPage": "Otwórz konsolę deweloperską X",
   "integrationsXSetupReuse": "Aplikacja, której używa {name}",
+  "integrationsXSetupRules": "Obowiązują zasady automatyzacji X: odpowiedź trafia tylko do posta, który Cię wspomina lub cytuje, a konto publikujące bez Twojego kliknięcia potrzebuje etykiety Automated w X.",
   "integrationsXSetupSecretHint": "Native App go nie ma. Infinitary przechowuje sekret w Sekretach na tym komputerze i wysyła go tylko do X.",
   "integrationsXSetupStays": "Twój pierwszy oficer i twoja załoga docierają tylko do narzędzi X, które Infinitary wymienia: wyszukiwania, czytania postów i wzmianek, publikowania, odpowiadania i wiadomości prywatnych.",
   "integrationsXSetupStepApp": "W ustawieniach logowania aplikacji wybierz Native App, daj jej dostęp Read and write oraz Direct message i ustaw jej adres zwrotny na ten:",
   "integrationsXSetupStepConnect": "Naciśnij „Połącz”, a potem zaloguj się do X w przeglądarce na konto, które chcesz połączyć, i naciśnij „Authorize app”.",
   "integrationsXSetupStepCopy": "Skopiuj tutaj OAuth 2.0 Client ID aplikacji.",
-  "integrationsXSetupStepCredits": "Kup kredyty w konsoli. X nalicza za każde wyszukiwanie, post i wiadomość według własnych cen, a wiersz X tutaj pokazuje, kiedy kredyty się skończą.",
+  "integrationsXSetupStepCredits": "Kup kredyty w konsoli. X nalicza za każde wywołanie według własnych cen, np. 0,005 USD za odczyt posta, 0,015 USD za post i 0,20 USD za post z linkiem, a wiersz X tutaj pokazuje, kiedy kredyty się skończą.",
   "integrationsXSetupStepPage": "Naciśnij „Otwórz konsolę deweloperską X” i zaloguj się. Utwórz aplikację używaną tylko przez Infinitary, w pakiecie Pay-per-use i środowisku Production.",
   "integrationsXSetupTitle": "Połącz X przez własną aplikację",
+  "integrationsXSetupTraining": "X zabrania trenowania modelu bazowego na swoich postach. Na czym trenuje Twój dostawca AI, decydują jego własne warunki.",
   "integrationsXSetupWhichApp": "Aplikacja X"
 }

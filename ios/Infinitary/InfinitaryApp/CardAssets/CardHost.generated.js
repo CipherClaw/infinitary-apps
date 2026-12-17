@@ -87653,6 +87653,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The app ${name} uses`;
   }
+  function integrationsXSetupRules() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنطبق قواعد الأتمتة في X: لا يذهب الرد إلا إلى منشور يذكرك أو يقتبسك، والحساب الذي ينشر دون نقرتك يحتاج إلى تصنيف Automated من X.`;
+      case "de":
+        return `Es gelten die Automatisierungsregeln von X: Eine Antwort geht nur an einen Post, der dich erwähnt oder zitiert, und ein Konto, das ohne deinen Klick postet, braucht das Label Automated von X.`;
+      case "es":
+        return `Se aplican las reglas de automatización de X: una respuesta solo va a una publicación que te menciona o te cita, y una cuenta que publica sin tu clic necesita la etiqueta Automated de X.`;
+      case "fr":
+        return `Les règles d'automatisation de X s'appliquent : une réponse ne va qu'à une publication qui vous mentionne ou vous cite, et un compte qui publie sans votre clic doit porter le libellé Automated de X.`;
+      case "ja":
+        return `X の自動化ルールが適用されます。返信できるのはあなたをメンションまたは引用した投稿だけで、あなたのクリックなしに投稿するアカウントには X の Automated ラベルが必要です。`;
+      case "ko":
+        return `X의 자동화 규칙이 적용돼요. 답글은 나를 멘션하거나 인용한 게시물에만 달 수 있고, 내 클릭 없이 게시하는 계정에는 X의 Automated 라벨이 필요해요.`;
+      case "pl":
+        return `Obowiązują zasady automatyzacji X: odpowiedź trafia tylko do posta, który Cię wspomina lub cytuje, a konto publikujące bez Twojego kliknięcia potrzebuje etykiety Automated w X.`;
+      case "pt-BR":
+        return `Valem as regras de automação do X: uma resposta só vai para um post que menciona ou cita você, e uma conta que posta sem o seu clique precisa do rótulo Automated do X.`;
+      case "ru":
+        return `Действуют правила автоматизации X: ответ уходит только на пост, который упоминает или цитирует вас, а аккаунту, который публикует без вашего нажатия, нужна метка Automated в X.`;
+      case "vi":
+        return `Quy tắc tự động hóa của X được áp dụng: phản hồi chỉ được gửi đến bài đăng nhắc đến hoặc trích dẫn bạn, và tài khoản đăng bài mà không có cú nhấp của bạn cần nhãn Automated của X.`;
+      case "zh-Hans":
+        return `X 的自动化规则适用：回复只能发给提及或引用你的帖子，不经你点击就发帖的账号需要 X 的 Automated 标签。`;
+      case "zh-Hant":
+        return `X 的自動化規則適用：回覆只能發給提及或引用你的貼文，不經你點擊就發文的帳號需要 X 的 Automated 標籤。`;
+      case "en-XA":
+        return `[Ẋ'š áûţöɱáţîöñ ŕûļéš áþþļý: á ŕéþļý ĝöéš öñļý ţö á þöšţ ţĥáţ ɱéñţîöñš öŕ ǫûöţéš ýöû, áñð áñ áççöûñţ ţĥáţ þöšţš ŵîţĥöûţ ýöûŕ çļîçķ ñééðš Ẋ'š Åûţöɱáţéð ļáƀéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.‬`;
+    }
+    return `X's automation rules apply: a reply goes only to a post that mentions or quotes you, and an account that posts without your click needs X's Automated label.`;
+  }
   function integrationsXSetupSecretHint() {
     switch (currentLanguage()) {
       case "ar":
@@ -87821,35 +87854,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsXSetupStepCredits() {
     switch (currentLanguage()) {
       case "ar":
-        return `اشترِ اعتمادات من وحدة التحكم. يحاسب X على كل بحث ومنشور ورسالة بأسعاره الخاصة، ويُعلمك صف X هنا عندما تنفد الاعتمادات.`;
+        return `اشترِ اعتمادات من وحدة التحكم. يحاسب X على كل طلب بأسعاره الخاصة، مثل 0.005 دولار لقراءة منشور و0.015 دولار للنشر و0.20 دولار لمنشور فيه رابط، ويُعلمك صف X هنا عندما تنفد الاعتمادات.`;
       case "de":
-        return `Kauf Guthaben in der Konsole. X berechnet jede Suche, jeden Post und jede Nachricht zu eigenen Preisen, und die Zeile für X hier zeigt, wann das Guthaben aufgebraucht ist.`;
+        return `Kauf Guthaben in der Konsole. X berechnet jeden Aufruf zu eigenen Preisen, etwa 0,005 $ für das Lesen eines Posts, 0,015 $ für einen Post und 0,20 $ für einen Post mit Link, und die Zeile für X hier zeigt, wann das Guthaben aufgebraucht ist.`;
       case "es":
-        return `Compra créditos en la consola. X cobra cada búsqueda, publicación y mensaje a sus propios precios, y la fila de X aquí avisa cuando se acaban los créditos.`;
+        return `Compra créditos en la consola. X cobra cada llamada a sus propios precios, como 0,005 $ por leer una publicación, 0,015 $ por publicar y 0,20 $ por publicar con un enlace, y la fila de X aquí avisa cuando se acaban los créditos.`;
       case "fr":
-        return `Achetez des crédits sur la console. X facture chaque recherche, publication et message à ses propres prix, et la ligne X ici indique quand les crédits sont épuisés.`;
+        return `Achetez des crédits sur la console. X facture chaque appel à ses propres prix, par exemple 0,005 $ pour lire une publication, 0,015 $ pour publier et 0,20 $ pour publier avec un lien, et la ligne X ici indique quand les crédits sont épuisés.`;
       case "ja":
-        return `コンソールでクレジットを購入します。X は検索、投稿、メッセージごとに独自の料金を請求し、クレジットが尽きるとここの X の行に表示されます。`;
+        return `コンソールでクレジットを購入します。X は呼び出しごとに独自の料金を請求します（投稿の読み取り 0.005 ドル、投稿 0.015 ドル、リンク付きの投稿 0.20 ドルなど）。クレジットが尽きるとここの X の行に表示されます。`;
       case "ko":
-        return `콘솔에서 크레딧을 구매하세요. X는 검색, 게시물, 메시지마다 자체 요금을 매기며, 크레딧이 떨어지면 여기 X 행에 표시돼요.`;
+        return `콘솔에서 크레딧을 구매하세요. X는 호출마다 자체 요금을 매겨요. 예를 들어 게시물 읽기는 0.005달러, 게시는 0.015달러, 링크가 있는 게시는 0.20달러예요. 크레딧이 떨어지면 여기 X 행에 표시돼요.`;
       case "pl":
-        return `Kup kredyty w konsoli. X nalicza za każde wyszukiwanie, post i wiadomość według własnych cen, a wiersz X tutaj pokazuje, kiedy kredyty się skończą.`;
+        return `Kup kredyty w konsoli. X nalicza za każde wywołanie według własnych cen, np. 0,005 USD za odczyt posta, 0,015 USD za post i 0,20 USD za post z linkiem, a wiersz X tutaj pokazuje, kiedy kredyty się skończą.`;
       case "pt-BR":
-        return `Compre créditos no console. O X cobra cada busca, post e mensagem pelos próprios preços, e a linha do X aqui avisa quando os créditos acabam.`;
+        return `Compre créditos no console. O X cobra cada chamada pelos próprios preços, como US$ 0,005 para ler um post, US$ 0,015 para postar e US$ 0,20 para postar com um link, e a linha do X aqui avisa quando os créditos acabam.`;
       case "ru":
-        return `Купите кредиты в консоли. X берёт плату за каждый поиск, пост и сообщение по своим ценам, а строка X здесь сообщит, когда кредиты закончатся.`;
+        return `Купите кредиты в консоли. X берёт плату за каждый вызов по своим ценам, например 0,005 $ за чтение поста, 0,015 $ за пост и 0,20 $ за пост со ссылкой, а строка X здесь сообщит, когда кредиты закончатся.`;
       case "vi":
-        return `Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần tìm kiếm, bài đăng và tin nhắn theo giá riêng, và hàng X ở đây sẽ báo khi hết tín dụng.`;
+        return `Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần gọi theo giá riêng, chẳng hạn 0,005 USD để đọc một bài đăng, 0,015 USD để đăng bài và 0,20 USD để đăng bài có liên kết, và hàng X ở đây sẽ báo khi hết tín dụng.`;
       case "zh-Hans":
-        return `在控制台购买点数。X 按自己的价格对每次搜索、帖子和消息收费，点数用完时这里的 X 那一行会提示。`;
+        return `在控制台购买点数。X 按自己的价格对每次调用收费，例如读取一条帖子 0.005 美元、发帖 0.015 美元、发带链接的帖子 0.20 美元，点数用完时这里的 X 那一行会提示。`;
       case "zh-Hant":
-        return `在控制台購買點數。X 依自己的價格對每次搜尋、貼文和訊息收費，點數用完時這裡的 X 那一列會提示。`;
+        return `在控制台購買點數。X 依自己的價格對每次呼叫收費，例如讀取一則貼文 0.005 美元、發文 0.015 美元、發帶連結的貼文 0.20 美元，點數用完時這裡的 X 那一列會提示。`;
       case "en-XA":
-        return `[Ɓûý çŕéðîţš öñ ţĥé çöñšöļé. Ẋ çĥáŕĝéš éáçĥ šéáŕçĥ, þöšţ áñð ɱéššáĝé áţ îţš öŵñ þŕîçéš, áñð ţĥé Ẋ ŕöŵ ĥéŕé šáýš ŵĥéñ ţĥé çŕéðîţš ŕûñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ɓûý çŕéðîţš öñ ţĥé çöñšöļé. Ẋ çĥáŕĝéš éáçĥ çáļļ áţ îţš öŵñ þŕîçéš, šûçĥ áš $0.005 ţö ŕéáð á þöšţ, $0.015 ţö þöšţ áñð $0.20 ţö þöšţ ŵîţĥ á ļîñķ, áñð ţĥé Ẋ ŕöŵ ĥéŕé šáýš ŵĥéñ ţĥé çŕéðîţš ŕûñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Buy credits on the console. X charges each search, post and message at its own prices, and the X row here says when the credits run out.‬`;
+        return `‮Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.‬`;
     }
-    return `Buy credits on the console. X charges each search, post and message at its own prices, and the X row here says when the credits run out.`;
+    return `Buy credits on the console. X charges each call at its own prices, such as $0.005 to read a post, $0.015 to post and $0.20 to post with a link, and the X row here says when the credits run out.`;
   }
   function integrationsXSetupStepPage() {
     switch (currentLanguage()) {
@@ -87916,6 +87949,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Connect X through an app of your own‬`;
     }
     return `Connect X through an app of your own`;
+  }
+  function integrationsXSetupTraining() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمنع X تدريب نموذج أساسي على منشوراته. أما ما يتدرب عليه مزوّد الذكاء الاصطناعي لديك فتحدده شروط ذلك المزوّد.`;
+      case "de":
+        return `X verbietet, ein Basismodell mit seinen Posts zu trainieren. Womit dein KI-Anbieter trainiert, bestimmen dessen eigene Bedingungen.`;
+      case "es":
+        return `X prohíbe entrenar un modelo fundacional con sus publicaciones. Con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.`;
+      case "fr":
+        return `X interdit d'entraîner un modèle de fondation sur ses publications. Ce sur quoi votre fournisseur d'IA s'entraîne dépend de ses propres conditions.`;
+      case "ja":
+        return `X は自社の投稿で基盤モデルを学習させることを禁じています。AI プロバイダーが何を学習に使うかは、そのプロバイダー自身の規約で決まります。`;
+      case "ko":
+        return `X는 자사 게시물로 기반 모델을 학습시키는 것을 금지해요. AI 제공업체가 무엇으로 학습하는지는 그 제공업체의 약관이 정해요.`;
+      case "pl":
+        return `X zabrania trenowania modelu bazowego na swoich postach. Na czym trenuje Twój dostawca AI, decydują jego własne warunki.`;
+      case "pt-BR":
+        return `O X proíbe treinar um modelo de base com os posts dele. Com o que o seu provedor de IA treina é decidido pelos termos desse provedor.`;
+      case "ru":
+        return `X запрещает обучать базовую модель на своих постах. На чём обучается ваш поставщик ИИ, решают его собственные условия.`;
+      case "vi":
+        return `X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.`;
+      case "zh-Hans":
+        return `X 禁止用其帖子训练基础模型。你的 AI 提供商用什么训练，由该提供商自己的条款决定。`;
+      case "zh-Hant":
+        return `X 禁止用其貼文訓練基礎模型。你的 AI 供應商用什麼訓練，由該供應商自己的條款決定。`;
+      case "en-XA":
+        return `[Ẋ ƒöŕƀîðš ţŕáîñîñĝ á ƒöûñðáţîöñ ɱöðéļ öñ îţš þöšţš. Ŵĥáţ ýöûŕ ÅÎ þŕöṽîðéŕ ţŕáîñš öñ îš ðéçîðéð ƀý ţĥáţ þŕöṽîðéŕ'š öŵñ ţéŕɱš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.‬`;
+    }
+    return `X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.`;
   }
   function integrationsXSetupWhichApp() {
     switch (currentLanguage()) {
@@ -240934,6 +241000,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsXSetupLead,
     integrationsXSetupOpenPage,
     integrationsXSetupReuse,
+    integrationsXSetupRules,
     integrationsXSetupSecretHint,
     integrationsXSetupStays,
     integrationsXSetupStepApp,
@@ -240942,6 +241009,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsXSetupStepCredits,
     integrationsXSetupStepPage,
     integrationsXSetupTitle,
+    integrationsXSetupTraining,
     integrationsXSetupWhichApp,
     keptChecks,
     keptChecksFailed,
@@ -247390,6 +247458,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsXSetupLead": [],
     "integrationsXSetupOpenPage": [],
     "integrationsXSetupReuse": ["name"],
+    "integrationsXSetupRules": [],
     "integrationsXSetupSecretHint": [],
     "integrationsXSetupStays": [],
     "integrationsXSetupStepApp": [],
@@ -247398,6 +247467,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsXSetupStepCredits": [],
     "integrationsXSetupStepPage": [],
     "integrationsXSetupTitle": [],
+    "integrationsXSetupTraining": [],
     "integrationsXSetupWhichApp": [],
     "keptChecks": [],
     "keptChecksFailed": [],

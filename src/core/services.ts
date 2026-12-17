@@ -739,7 +739,7 @@ export async function createServices(
     panelOutside,
     crew: () => supervisor,
     decisions: () => decisions,
-    deleteOutside: () => savedOutsideData.deleteNow(),
+    deleteOutside: (label) => savedOutsideData.deleteNow(label),
     policy: { home: policy, on: devicePolicy },
     now: ticker.now,
     emit,

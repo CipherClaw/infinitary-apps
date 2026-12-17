@@ -647,8 +647,8 @@ export type IntegrationOwnApp = z.infer<typeof integrationOwnAppSchema>;
 /**
  * The app another row of the same server already signed in with, named by
  * that row's id, whose ID and kept secret a new sign-in uses again, so a
- * second account needs no app pasted again (the `mcp-own-app-reuse`
- * contract change).
+ * second account needs no app pasted again (the `x-integration` contract
+ * change).
  */
 export const integrationKeptAppSchema = z.object({ keptFrom: integrationIdSchema }).strict();
 export type IntegrationKeptApp = z.infer<typeof integrationKeptAppSchema>;
