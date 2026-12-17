@@ -726,11 +726,11 @@ The same intent ID then answers its earlier receipt instead of running again, so
 Private folders a previous process left are removed at start.
 Truncating the journal's last lines is not detected.
 A fold (`UseJournal.foldIfDue`) runs in the journal's writer turn, at open and after a line that ends a use, once `FOLD_SIGN_IN_USES_AT` uses wait to be counted ("History").
-It replaces the counted uses' lines with one `counted` line for each service, secrets, reason and day, adding up any such line already there, keeps every other line as written, and chains the checks again from the first line.
+It replaces the counted uses' lines with one `counted` line for each service, secrets, reason and day, adding up any such line already there and listing the requests of the uses it counts (`requests`), keeps every other line as written, and chains the checks again from the first line.
 It writes the result to `history.jsonl.folding`, syncs it and renames it over the journal, so a stop at any point leaves either the old journal or the new one whole, and the next open removes a left-over `history.jsonl.folding`.
 A fold that cannot be written leaves the journal as it was and is not tried again until the journal next opens, while uses go on being journaled.
 A counted use no longer answers its intent ID after a restart, and none needs to: an app service names each use with a new ID.
-A `counted` line names no request, so a build that predates it reads past it and lists only the whole uses; the counts come back when a build with them opens the journal again.
+A `counted` line has no `request` of its own, so a build that predates it reads past it and lists only the whole uses; the counts come back when a build with them opens the journal again.
 
 ## Trusted approvals
 
@@ -901,7 +901,7 @@ Linux windows do not approve: the Secret Service hands a key to any program runn
 ## History
 
 History is the journal read as metadata: what was asked, which secrets, the bound program, the requester's reason shown as theirs, how it was approved and how it ended.
-It lists each use once, in the order the uses were asked, and Use history shows the newest first: a use a restore recovered sits among this home's own by when it was asked, labeled recovered, and one this home's journal or an earlier restore already holds under the request it was asked under is not listed again ("Recovery boundary").
+It lists each use once, in the order the uses were asked, and Use history shows the newest first: a use a restore recovered sits among this home's own by when it was asked, labeled recovered, and one this home's journal, whole or on a counted line, or an earlier restore already holds under the request it was asked under is not listed again ("Recovery boundary").
 A run a task's allowance covered (`forTask`) says so in place of an approval.
 A copy (`copied`) is the person's own and carries no program or reason.
 It never holds a value, an environment or a full request body.
@@ -1017,7 +1017,10 @@ A failed stage never replaces the selected home, and an unused encrypted stage m
 
 The journal re-keys authenticated local history with its original timestamps and stores imported archive history separately with authenticated source and recovery-time metadata.
 It imports only the archive's uses the home does not already hold: a use is the request it was asked under, through the `recovered:` name each restore gives it, so a backup restored on the computer that made it adds none of the uses its journal still holds, and the same backup restored twice adds its uses once (`UseJournal.restore`).
-History leaves such copies out as it reads too (`UseJournal.history`), for a home an earlier build restored, and the restore leaves them out of the file so that a fold, which counts an app sign-in's uses on a line that names no request, never brings a copy back.
+A use on a counted line is held too, since the line lists the requests of the uses it counts: a backup saved while an app sign-in's use was still whole, restored after a fold counted it, adds no copy of it.
+Another computer's use of the same service on the same day is not on that list, so the restore still adds it.
+A build that predates `requests` lists none of the uses it counts, so a backup saved before such a build's fold still adds copies of them.
+History leaves such copies out as it reads too (`UseJournal.history`), for a home an earlier build restored, and the restore leaves them out of the file, since a build that predates that reading lists every recovered use the file holds.
 Damaged authority does not discard history that the readable root still authenticates; recovery opens that journal independently of the unusable authority.
 Imported request identifiers are namespaced, pending imports become invalidated or unknown, and imported records never become receipts or live approvals.
 Earlier history files remain across generations, including records that cannot be authenticated after root loss, until explicit history deletion.

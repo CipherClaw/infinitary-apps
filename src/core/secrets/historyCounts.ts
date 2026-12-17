@@ -16,11 +16,18 @@ export type SettledState = EndState | "completed";
 
 /**
  * The uses an app sign-in covered on one day, counted on one journal line
- * (docs/secrets.md, "History"). It names no request, so a build that predates
- * it skips the line, as it skips any line whose request it never saw.
+ * (docs/secrets.md, "History"). It has no `request` of its own, so a build that
+ * predates it skips the line, as it skips any line whose request it never saw.
  */
 export type CountedEntry = {
   kind: "counted";
+  /**
+   * The requests of the uses the line counts, so a restore and Use history
+   * know a recovery backup's whole copy of one (docs/secrets.md, "Recovery
+   * boundary"). A build that predates it writes none and leaves the uses it
+   * adds to a line unlisted, so a line may list only some of its uses.
+   */
+  requests?: string[];
   /** The service's label, as its uses' `program`. */
   program: string;
   secrets: string[];
@@ -90,7 +97,8 @@ export function countable(whole: readonly HistoryItem[], keep: number): Set<stri
 
 /**
  * The counted lines once `uses` join the lines already counted: one per
- * service, secrets, reason and day, adding up every use either held.
+ * service, secrets, reason and day, adding up every use either held and
+ * listing the requests of those it knows.
  */
 export function countedEntries(
   counted: readonly CountedEntry[],
@@ -102,9 +110,15 @@ export function countedEntries(
     const key = `${serviceOf(entry)}\n${entry.day}`;
     const line = lines.get(key);
     if (!line) {
-      lines.set(key, { ...entry, secrets: [...entry.secrets], states: { ...entry.states } });
+      lines.set(key, {
+        ...entry,
+        secrets: [...entry.secrets],
+        states: { ...entry.states },
+        ...(entry.requests ? { requests: [...entry.requests] } : {}),
+      });
       return;
     }
+    if (entry.requests) line.requests = [...(line.requests ?? []), ...entry.requests];
     line.first = Math.min(line.first, entry.first);
     if (entry.last >= line.last) {
       line.last = entry.last;
@@ -118,6 +132,7 @@ export function countedEntries(
     if (!settled(use.state)) continue;
     add({
       kind: "counted",
+      requests: [use.request],
       program: use.program,
       secrets: use.secrets,
       reason: use.reason,

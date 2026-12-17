@@ -984,7 +984,9 @@ A recovery archive this build makes while such a key exists, the sealed copy for
 
 Secrets' journal, `history.jsonl` in each Secrets generation's folder, may hold `counted` lines: the uses an app sign-in covered on one day, beyond the newest ten of each service, with their count by end (`docs/secrets.md`, "History" and "Journal and reconciliation").
 A fold writes them by rewriting the journal whole and renaming it into place, with each line's check chained again, so the file is either the one before the fold or the one after.
-A `counted` line names no request, so a build that predates it checks the line's place in the chain, reads past it and lists only the whole uses; it keeps appending after it, and a newer build counts the uses again when it next opens.
+A `counted` line has no `request` of its own, so a build that predates it checks the line's place in the chain, reads past it and lists only the whole uses; it keeps appending after it, and a newer build counts the uses again when it next opens.
+A line may list the requests of the uses it counts (`requests`), which a restore and Use history read to leave out a recovery backup's copy of a counted use (`docs/secrets.md`, "Recovery boundary").
+A build that predates `requests` keeps the list it finds on a line and adds uses to it without naming them, so a line lists only uses it counts, perhaps not all of them, and a recovered copy of a use no line lists stays in Use history.
 A history item in the Secrets view may carry `counted`; a view that predates it shows the line as one use, its newest.
 A recovery archive leaves counted lines out, since a build that predates them reads an archive strictly, so a restore, a copy or a move on another computer recovers only the whole uses.
 

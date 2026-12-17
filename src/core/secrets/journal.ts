@@ -284,10 +284,17 @@ export class UseJournal {
       at: Number.POSITIVE_INFINITY,
     });
     for (const { at, entry } of snapshot.entries) await journal.appendAt(entry, at);
-    // A use this home already holds is left out here, not only when read: a
-    // fold may later count an app sign-in's live copy, which names no request.
+    // A use this home already holds, whole or counted, is left out of the
+    // file as well as when read, since a build that predates that reading
+    // lists every recovered use the file holds.
     const held = new Set(
-      snapshot.entries.flatMap(({ entry }) => (entry.kind === "requested" ? [entry.request] : [])),
+      snapshot.entries.flatMap(({ entry }) =>
+        entry.kind === "requested"
+          ? [entry.request]
+          : entry.kind === "counted"
+            ? (entry.requests ?? [])
+            : [],
+      ),
     );
     for (const collection of snapshot.recovered) unheld(collection.uses, held);
     const added = recovered && { ...recovered, uses: unheld(recovered.uses, held) };
@@ -391,14 +398,18 @@ export class UseJournal {
 
   /**
    * Use history oldest first, which the page shows newest first: each use
-   * once, this home's own copy over a recovered one and an earlier restore's
-   * over a later one, and the recovered uses among this home's own by when
-   * they were asked (docs/secrets.md, "History"). It leaves copies out as it
-   * reads, too, since a home an earlier build restored keeps them on disk.
+   * once, this home's own copy, whole or on the counted line that names it,
+   * over a recovered one and an earlier restore's over a later one, and the
+   * recovered uses among this home's own by when they were asked
+   * (docs/secrets.md, "History"). It leaves copies out as it reads, too,
+   * since a home an earlier build restored keeps them on disk.
    */
   history(): HistoryItem[] {
     const { whole, counted } = this.read();
     const held = new Set(whole.map((use) => use.request));
+    // Read only for a recovered use: a busy service's counted lines name thousands.
+    if (this.recovered.length > 0)
+      for (const line of counted) for (const request of line.requests ?? []) held.add(request);
     const recovered = this.recovered
       .flatMap((collection) =>
         unheld(collection.uses, held).map((item) => ({
