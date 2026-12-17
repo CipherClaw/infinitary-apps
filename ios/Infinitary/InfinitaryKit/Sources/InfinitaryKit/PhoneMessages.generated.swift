@@ -2341,9 +2341,9 @@ public enum PhoneMessages {
     public static func `integrationsMcpOwnAppCopy`() -> String { PhoneWords.format("integrationsMcpOwnAppCopy", []) }
     public static func `integrationsMcpOwnAppHint`() -> String { PhoneWords.format("integrationsMcpOwnAppHint", []) }
     public static func `integrationsMcpOwnAppId`() -> String { PhoneWords.format("integrationsMcpOwnAppId", []) }
-    public static func `integrationsMcpOwnAppOtherSite`(`name`: String, `page`: String, `token`: String) -> String { PhoneWords.format("integrationsMcpOwnAppOtherSite", [`name`, `page`, `token`]) }
     public static func `integrationsMcpOwnAppReturn`() -> String { PhoneWords.format("integrationsMcpOwnAppReturn", []) }
     public static func `integrationsMcpOwnAppSecret`() -> String { PhoneWords.format("integrationsMcpOwnAppSecret", []) }
+    public static func `integrationsMcpOwnAppTokenAt`(`host`: String) -> String { PhoneWords.format("integrationsMcpOwnAppTokenAt", [`host`]) }
     public static func `integrationsMcpPolicyNone`() -> String { PhoneWords.format("integrationsMcpPolicyNone", []) }
     public static func `integrationsMcpPolicyOnly`(`servers`: String) -> String { PhoneWords.format("integrationsMcpPolicyOnly", [`servers`]) }
     public static func `integrationsMcpPolicySetting`(`names`: String) -> String { PhoneWords.format("integrationsMcpPolicySetting", [`names`]) }
@@ -10102,9 +10102,9 @@ extension PhoneWords {
         "integrationsMcpOwnAppCopy": [],
         "integrationsMcpOwnAppHint": [],
         "integrationsMcpOwnAppId": [],
-        "integrationsMcpOwnAppOtherSite": ["name", "page", "token"],
         "integrationsMcpOwnAppReturn": [],
         "integrationsMcpOwnAppSecret": [],
+        "integrationsMcpOwnAppTokenAt": ["host"],
         "integrationsMcpPolicyNone": [],
         "integrationsMcpPolicyOnly": ["servers"],
         "integrationsMcpPolicySetting": ["names"],

@@ -804,9 +804,9 @@ export function mcpIntegration(
       ...(app ? { app } : {}),
       appPort: ownAppPort,
       ...(isSlackAddress(url) ? { declared: SLACK_USER_SCOPES } : {}),
-      open: async (page, to) => {
+      open: async (page, to, tokenHost) => {
         await open(page, to);
-        handle.opened({ page, again: () => open(page, to) });
+        handle.opened({ page, ...(tokenHost ? { tokenHost } : {}), again: () => open(page, to) });
       },
     });
     const kept: string[] = [];

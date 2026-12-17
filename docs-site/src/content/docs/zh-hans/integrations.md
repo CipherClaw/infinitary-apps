@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":
@@ -261,7 +261,7 @@ Slack 的操作在 Slack 中以你的身份进行。
 Infinitary 把应用的密钥保存在[机密](/zh-hans/secrets/)中，“**重新登录**”也会使用同一个应用。
 移除服务器也会忘记这个密钥。
 如果这台电脑上有别的程序在使用 47613 端口，表单会说明这一点；关闭那个程序后再连接一次。
-只有当服务的登录页面和接收应用代码与密钥的地址在同一个站点上时，Infinitary 才会使用你自己的应用；否则表单会列出两者，并且不会连接。
+当接收你应用代码和密钥的地址与服务的登录页面不在同一个站点上时（例如 X、Box 和 Google），在你的浏览器打开期间、你批准应用之前，表单会列出那个站点。
 
 大副无法打开你的浏览器。
 对于要求登录的服务器，它会给你送来一张带有“**打开集成**”的卡片，点击后会打开已经填好的表单。

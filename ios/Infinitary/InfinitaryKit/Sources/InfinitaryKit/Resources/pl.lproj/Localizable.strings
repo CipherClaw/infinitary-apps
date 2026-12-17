@@ -2247,9 +2247,9 @@
 "integrationsMcpOwnAppCopy" = "Kopiuj";
 "integrationsMcpOwnAppHint" = "Dla serwera, który nie pozwala żadnej aplikacji zarejestrować się samodzielnie. Zarejestruj tam aplikację z tym adresem zwrotnym, a potem wpisz jej identyfikator oraz sekret, jeśli go ma. Infinitary przechowuje sekret w Sekretach.";
 "integrationsMcpOwnAppId" = "Identyfikator aplikacji";
-"integrationsMcpOwnAppOtherSite" = "Strona logowania serwera %1$@ jest pod adresem %2$@, ale według jego dokumentów kod i sekret twojej aplikacji trafiają do %3$@, czyli do innej witryny. Infinitary nie używa własnej aplikacji, gdy logowanie jest rozdzielone między witryny.";
 "integrationsMcpOwnAppReturn" = "Adres zwrotny";
 "integrationsMcpOwnAppSecret" = "Sekret aplikacji, jeśli go ma";
+"integrationsMcpOwnAppTokenAt" = "Kod i sekret twojej aplikacji trafiają do %1$@.";
 "integrationsMcpPolicyNone" = "Zasady twojej organizacji nie zezwalają na żaden serwer MCP.";
 "integrationsMcpPolicyOnly" = "Zasady twojej organizacji zezwalają tylko na te serwery MCP: %1$@.";
 "integrationsMcpPolicySetting" = "Zasady twojej organizacji zezwalają tylko na wymienione serwery MCP, więc wiersz programu nie może ustawić: %1$@.";

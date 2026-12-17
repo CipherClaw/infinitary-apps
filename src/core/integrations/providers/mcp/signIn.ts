@@ -22,7 +22,7 @@ import {
   McpAddressError,
   type McpResolver,
 } from "./guardedFetch";
-import { oneHost } from "./ownApp";
+import { tokenHostToName } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -97,7 +97,12 @@ export async function signInToServer(options: {
   server: string;
   network: CustomNetworkMode;
   challenge: McpChallenge;
-  open: (page: string, to: SignInReturnTo) => Promise<void>;
+  /**
+   * Opens the page and says the port the browser comes back to, and, for
+   * the person's own app, the host its code and secret go to when it is
+   * not the page's.
+   */
+  open: (page: string, to: SignInReturnTo, tokenHost?: string) => Promise<void>;
   signal: AbortSignal;
   now: () => number;
   resolve?: McpResolver;
@@ -150,17 +155,12 @@ export async function signInToServer(options: {
     throw new McpSignInError(m.integrationsMcpNoRegistration({ name }));
   const resource = resourceOf(server, info.resourceMetadata?.resource, name);
   await checkEndpoints(metadata, network, options.resolve, restrict);
-  // The person approves their own app on the sign-in page's site, so its
-  // code and secret go to no other: a server could otherwise have a real
-  // service's app approved there while the trade for keys reaches its own.
-  if (app && !oneHost(metadata.authorization_endpoint, metadata.token_endpoint))
-    throw new McpSignInError(
-      m.integrationsMcpOwnAppOtherSite({
-        name,
-        page: new URL(metadata.authorization_endpoint).host,
-        token: new URL(metadata.token_endpoint).host,
-      }),
-    );
+  // The person approves their own app on the sign-in page's site, while its
+  // code and secret go to the token address the documents name, which may
+  // be another host's: the wait names that host (`tokenHostToName`).
+  const tokenHost = app
+    ? tokenHostToName(metadata.authorization_endpoint, metadata.token_endpoint)
+    : undefined;
   const named =
     options.challenge.scope ?? info.resourceMetadata?.scopes_supported?.join(" ") ?? undefined;
   const declared = options.declared;
@@ -222,7 +222,11 @@ export async function signInToServer(options: {
         ...(resource ? { resource } : {}),
       },
     );
-    await options.open(authorizationUrl.href, { port: loopback.port, ended: ended.signal });
+    await options.open(
+      authorizationUrl.href,
+      { port: loopback.port, ended: ended.signal },
+      tokenHost,
+    );
     const answer = await loopback.answered;
     const kept = app?.kept;
     const tokens = await exchangeAuthorization(info.authorizationServerUrl, {

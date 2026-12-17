@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { mcpOwnAppReturn } from "@shared/integrations";
+import { type IntegrationsView, mcpOwnAppReturn } from "@shared/integrations";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedPort } from "../../../../../tests/helpers/claimedPort";
 import { allowIntegrationReads } from "../../../../../tests/helpers/integrationApprovals";
@@ -16,7 +16,7 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { mcpIntegration } from "./mcpIntegration";
-import { exchangeForm, oneHost } from "./ownApp";
+import { exchangeForm, tokenHostToName } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -46,6 +46,7 @@ async function ownAppWorld(
     secret?: string;
     clientAuth?: "client_secret_basic" | "client_secret_post";
     token?: string;
+    tokenElsewhere?: boolean;
   } = {},
 ) {
   const port = await claimedPort();
@@ -55,6 +56,7 @@ async function ownAppWorld(
     register: false,
     ...(app.clientAuth ? { clientAuth: app.clientAuth } : {}),
     ...(app.token ? { endpoints: { token: app.token } } : {}),
+    ...(app.tokenElsewhere ? { tokenElsewhere: true } : {}),
     ownApp: {
       id: APP_ID,
       redirect: mcpOwnAppReturn(port),
@@ -62,6 +64,7 @@ async function ownAppWorld(
     },
   });
   const pages: string[] = [];
+  const waits: IntegrationsView["signingIn"][] = [];
   let browsed: Promise<string> | undefined;
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
@@ -77,7 +80,13 @@ async function ownAppWorld(
     keys: secrets.keys,
     open: async (page) => {
       pages.push(page);
-      browsed = standIn.browse(page);
+      browsed = (async () => {
+        // The binding says which page it opened once this answers; the
+        // next turn of the loop reads the wait the view shows meanwhile.
+        await new Promise((resolve) => setImmediate(resolve));
+        waits.push(service?.view().signingIn);
+        return standIn.browse(page);
+      })();
     },
     ownAppPort: port,
   });
@@ -106,6 +115,7 @@ async function ownAppWorld(
     secrets,
     standIn,
     pages,
+    waits,
     browsed: () => browsed,
     add: async (typed: { clientId: string; clientSecret?: string }) => {
       const added = await integrations.add(
@@ -210,17 +220,44 @@ describe("an MCP server that signs in only with the person's own app", () => {
     },
   );
 
-  // An app of your own is refused when its token address is on another host
-  // than its sign-in page, where the person approves it.
-  it("refuses an app of your own whose code and secret would go to another site, before the browser opens", async () => {
-    const world = await ownAppWorld({ secret: APP_SECRET, token: "http://localhost:9/token" });
-    const page = new URL(world.standIn.issuer).host;
-    await expect(world.add({ clientId: APP_ID, clientSecret: APP_SECRET })).rejects.toMatchObject({
-      message: m.integrationsMcpOwnAppOtherSite({ name: "Notes", page, token: "localhost:9" }),
+  // The captain's answer to question 1 of the X integration plan: "Any pair;
+  // the waiting form names the token host" (docs/integrations.md, "An app of
+  // the person's own").
+  it("signs in where the token address is on another host than the page, the wait naming that host", async () => {
+    const world = await ownAppWorld({
+      secret: APP_SECRET,
+      clientAuth: "client_secret_post",
+      tokenElsewhere: true,
     });
-    expect(world.pages).toEqual([]);
-    expect(world.service.view().integrations).toEqual([]);
-    expect(await world.secrets.entries()).toEqual([]);
+    const page = new URL(world.standIn.issuer).host;
+    const tokenHost = new URL(world.standIn.tokenAddress).host;
+    expect(tokenHost).not.toBe(page);
+    const { view } = await world.add({ clientId: APP_ID, clientSecret: APP_SECRET });
+    expect(new URL(world.pages[0] ?? "").host).toBe(page);
+    expect(world.waits).toEqual([
+      { name: "Notes", attempt: expect.any(String), page: world.pages[0], tokenHost },
+    ]);
+    // The code and secret went only to the token address the documents named.
+    expect(world.standIn.tokenHosts).toEqual([tokenHost]);
+    expect(view.integrations.find((one) => one.id === "mcp-notes")?.health).toBe("ok");
+    expect(JSON.parse(readFileSync(join(world.root, "mcp-sign-ins.json"), "utf8"))).toMatchObject({
+      signIns: [{ token: world.standIn.tokenAddress }],
+    });
+    expect(view.signingIn).toBeUndefined();
+
+    // Renewal sends to the saved token address too.
+    allowIntegrationReads(world.service);
+    world.standIn.expireAccess();
+    expect((await world.list()).refused).toBeUndefined();
+    expect(world.standIn.tokenHosts).toEqual([tokenHost, tokenHost]);
+  });
+
+  it("names no other host while waiting when the page and token address are on one host", async () => {
+    const world = await ownAppWorld();
+    await world.add({ clientId: APP_ID });
+    expect(world.waits).toEqual([
+      { name: "Notes", attempt: expect.any(String), page: world.pages[0] },
+    ]);
   });
 
   it("names the port when the fixed return port is taken", async () => {
@@ -327,11 +364,15 @@ describe("the trade a kept app secret is added to", () => {
 
 /**
  * The rule the sign-in keeps for an app of your own (docs/integrations.md,
- * "An app of the person's own"): its code and secret go only to the host of
- * the page the person approves it on, port included. Every ordered pair of
- * the address shapes below, each labelled with the host a browser reads in it.
+ * "An app of the person's own"; the captain's answer to question 1 of the X
+ * integration plan, "Any pair; the waiting form names the token host"): any
+ * token address the documents name may take the app's code and secret, and
+ * while the browser is open the form names its host whenever it is not the
+ * host of the page the person approves the app on, port included. Every
+ * ordered pair of the address shapes below, each labelled with the host a
+ * browser reads in it.
  */
-describe("the hosts an app of your own may sign in across", () => {
+describe("the token host the wait names for an app of your own", () => {
   const shapes: [address: string, host: string][] = [
     ["https://slack.com/oauth/v2_user/authorize", "slack.com"],
     ["https://SLACK.COM/api/oauth.v2.user.access", "slack.com"],
@@ -342,18 +383,25 @@ describe("the hosts an app of your own may sign in across", () => {
     ["https://slack.com.other.example/token", "slack.com.other.example"],
     ["https://slack.com@other.example/token", "other.example"],
     ["https://other.example/token", "other.example"],
+    ["https://x.com/i/oauth2/authorize", "x.com"],
+    ["https://api.x.com/2/oauth2/token", "api.x.com"],
+    ["https://accounts.google.com/o/oauth2/v2/auth", "accounts.google.com"],
+    ["https://oauth2.googleapis.com/token", "oauth2.googleapis.com"],
+    ["https://bücher.example/token", "xn--bcher-kva.example"],
     ["not an address", "none"],
   ];
 
-  it("allows a pair only when both addresses name one host, for every pair", () => {
-    let allowed = 0;
+  it("names the token host exactly when the two hosts differ, for every pair", () => {
+    let named = 0;
     for (const [page, pageHost] of shapes)
       for (const [token, tokenHost] of shapes) {
         const one = pageHost !== "none" && pageHost === tokenHost;
-        expect(oneHost(page, token), `${page} -> ${token}`).toBe(one);
-        if (one) allowed++;
+        const expected = one ? undefined : tokenHost === "none" ? token : tokenHost;
+        expect(tokenHostToName(page, token), `${page} -> ${token}`).toBe(expected);
+        if (!one) named++;
       }
-    // slack.com four ways (16 pairs), other.example two ways (4), three hosts alone (3).
-    expect(allowed).toBe(23);
+    // 15 shapes make 225 pairs. One host in 28: slack.com four ways (16
+    // pairs), other.example two ways (4), and eight hosts alone (8).
+    expect(named).toBe(197);
   });
 });

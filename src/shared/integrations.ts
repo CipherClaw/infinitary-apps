@@ -483,14 +483,17 @@ export const integrationsViewSchema = z
       .optional(),
     /**
      * A sign-in waiting for the person's browser that said which page it
-     * opened (an MCP server's): the name it is for, its attempt and the
-     * page's address. An older home names no attempt.
+     * opened (an MCP server's): the name it is for, its attempt, the page's
+     * address, and the host the person's own app's code and secret go to
+     * when it is not the page's (`mcp-own-app-token-host`). An older home
+     * names no attempt and no such host.
      */
     signingIn: z
       .object({
         name: integrationNameSchema,
         attempt: integrationSignInAttemptSchema.optional(),
         page: z.string().min(1).max(8192),
+        tokenHost: z.string().min(1).max(8192).optional(),
       })
       .strict()
       .optional(),

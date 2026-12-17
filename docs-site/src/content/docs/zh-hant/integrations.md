@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":
@@ -261,7 +261,7 @@ Slack 的操作在 Slack 中以你的身分進行。
 Infinitary 會把 App 的用戶端密碼保存在 [機密](/zh-hant/secrets/) 裡，**重新登入** 也會使用同一個 App。
 移除伺服器時，這個用戶端密碼也會一併忘記。
 如果這台電腦上有別的程式在使用 47613 連接埠，表單會說明這一點；關閉那個程式後再連結一次。
-只有當服務的登入頁面和接收 App 代碼與用戶端密碼的位址在同一個網站上時，Infinitary 才會使用你自己的 App；否則表單會列出兩者，並且不會連結。
+當接收你 App 代碼和用戶端密碼的位址與服務的登入頁面不在同一個網站上時（例如 X、Box 和 Google），在你的瀏覽器開啟期間、你核准 App 之前，表單會列出那個網站。
 
 你的大副無法開啟你的瀏覽器。
 遇到要求登入的伺服器，它會給你一張附有 **開啟整合** 的卡片，按下後會打開已經填好的表單。

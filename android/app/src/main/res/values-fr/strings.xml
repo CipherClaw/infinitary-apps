@@ -2695,9 +2695,9 @@
     <string name="integrationsMcpOwnAppCopy">Copier</string>
     <string name="integrationsMcpOwnAppHint">Pour un serveur qui ne laisse aucune app s’enregistrer elle-même. Enregistrez-y une app avec cette adresse de retour, puis saisissez son ID, et son secret si elle en a un. Infinitary garde le secret dans Secrets.</string>
     <string name="integrationsMcpOwnAppId">ID de l’app</string>
-    <string name="integrationsMcpOwnAppOtherSite">La page de connexion de %1$s est sur %2$s, mais ses documents envoient le code et le secret de votre app à %3$s, un autre site. Infinitary n’utilise pas votre propre app avec une connexion répartie sur plusieurs sites.</string>
     <string name="integrationsMcpOwnAppReturn">Adresse de retour</string>
     <string name="integrationsMcpOwnAppSecret">Secret de l’app, s’il y en a un</string>
+    <string name="integrationsMcpOwnAppTokenAt">Le code et le secret de votre app vont à %1$s.</string>
     <string name="integrationsMcpPolicyNone">La politique de votre organisation n’autorise aucun serveur MCP.</string>
     <string name="integrationsMcpPolicyOnly">La politique de votre organisation n’autorise que ces serveurs MCP : %1$s.</string>
     <string name="integrationsMcpPolicySetting">La politique de votre organisation n’autorise que les serveurs MCP listés, la ligne du programme ne peut donc pas définir %1$s.</string>

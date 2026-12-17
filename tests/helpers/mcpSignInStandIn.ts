@@ -26,6 +26,12 @@ export type SignInStandInOptions = {
   lifetime?: number;
   /** Addresses the sign-in's document names in place of its own, as a hostile or broken one might. */
   endpoints?: { token?: string };
+  /**
+   * The token address on a host of its own, another port on this computer,
+   * as X's, Box's and Google's sign-ins put theirs on another host than the
+   * sign-in page; the page's host then answers no trade.
+   */
+  tokenElsewhere?: boolean;
   /** The sign-in gives each app a key of its own and takes it this way at its token address (RFC 7591 §3.2.1). */
   clientAuth?: "client_secret_basic" | "client_secret_post";
   /** The server refuses every key, even one the sign-in just issued. */
@@ -64,6 +70,10 @@ export type SignInStandIn<Server extends SignedInServer = NotesHttpServer> = {
   url: string;
   /** The sign-in's own address, another than the server's. */
   issuer: string;
+  /** The token address the sign-in's document names. */
+  tokenAddress: string;
+  /** The host each request to the token address was sent to, in order. */
+  tokenHosts: string[];
   /** Every client that registered, by id. */
   clients: Map<string, Client>;
   /** The scope each sign-in page was asked for, in order, empty when it named none. */
@@ -145,6 +155,8 @@ export async function serveSignIn<Server extends SignedInServer>(
   let notesOrigin = "";
   let documentsAsked = 0;
   let issuer = "";
+  let tokenAddress = "";
+  const tokenHosts: string[] = [];
 
   const issue = (code: Pick<Code, "scope">, refresh?: string) => {
     const accessToken = token();
@@ -165,7 +177,7 @@ export async function serveSignIn<Server extends SignedInServer>(
     };
   };
 
-  const signIn = createServer((request, reply) => {
+  const answer = (side: "page" | "token") => (request: IncomingMessage, reply: ServerResponse) => {
     void (async () => {
       const url = new URL(request.url ?? "/", issuer);
       const raw = request.method === "POST" ? await read(request) : "";
@@ -176,7 +188,7 @@ export async function serveSignIn<Server extends SignedInServer>(
         json(reply, 200, {
           issuer,
           authorization_endpoint: `${issuer}/authorize`,
-          token_endpoint: options.endpoints?.token ?? `${issuer}/token`,
+          token_endpoint: options.endpoints?.token ?? tokenAddress,
           revocation_endpoint: `${issuer}/revoke`,
           ...(options.register === false ? {} : { registration_endpoint: `${issuer}/register` }),
           response_types_supported: ["code"],
@@ -249,7 +261,12 @@ export async function serveSignIn<Server extends SignedInServer>(
         reply.writeHead(302, { location: back.href }).end();
         return;
       }
-      if (request.method === "POST" && url.pathname === "/token") {
+      if (
+        request.method === "POST" &&
+        url.pathname === "/token" &&
+        (side === "token" || !options.tokenElsewhere)
+      ) {
+        tokenHosts.push(request.headers.host ?? "");
         const basic = /^Basic (.+)$/.exec(request.headers.authorization ?? "")?.[1];
         const [basicId, basicSecret] = basic
           ? Buffer.from(basic, "base64").toString("utf8").split(":")
@@ -308,9 +325,15 @@ export async function serveSignIn<Server extends SignedInServer>(
       }
       reply.writeHead(404).end();
     })();
-  });
+  };
+  const signIn = createServer(answer("page"));
   await new Promise<void>((resolve) => signIn.listen(0, "127.0.0.1", resolve));
   issuer = `http://127.0.0.1:${(signIn.address() as AddressInfo).port}`;
+  const tokenSide = options.tokenElsewhere ? createServer(answer("token")) : undefined;
+  if (tokenSide) await new Promise<void>((resolve) => tokenSide.listen(0, "127.0.0.1", resolve));
+  tokenAddress = tokenSide
+    ? `http://127.0.0.1:${(tokenSide.address() as AddressInfo).port}/token`
+    : `${issuer}/token`;
 
   const notes = await serve((request, reply) => {
     const url = new URL(request.url ?? "/", notesOrigin);
@@ -337,6 +360,8 @@ export async function serveSignIn<Server extends SignedInServer>(
     notes,
     url: notes.url,
     issuer,
+    tokenAddress,
+    tokenHosts,
     clients,
     scopesAsked,
     renewals,
@@ -362,8 +387,10 @@ export async function serveSignIn<Server extends SignedInServer>(
     },
     close: async () => {
       await notes.close();
-      signIn.closeAllConnections();
-      await new Promise<void>((resolve) => signIn.close(() => resolve()));
+      for (const server of tokenSide ? [signIn, tokenSide] : [signIn]) {
+        server.closeAllConnections();
+        await new Promise<void>((resolve) => server.close(() => resolve()));
+      }
     },
   };
   return standIn;

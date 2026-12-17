@@ -85949,42 +85949,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `App ID`;
   }
-  function integrationsMcpOwnAppOtherSite(input2) {
-    const name = input2.name;
-    const page = input2.page;
-    const token = input2.token;
-    switch (currentLanguage()) {
-      case "ar":
-        return `صفحة تسجيل الدخول لـ ${name} على ${page}، لكن مستنداته ترسل رمز تطبيقك وسرّه إلى ${token}، وهو موقع آخر. لا يستخدم Infinitary تطبيقًا خاصًا بك مع تسجيل دخول موزّع على أكثر من موقع.`;
-      case "de":
-        return `Die Anmeldeseite von ${name} liegt auf ${page}, aber seine Dokumente schicken den Code und das Geheimnis deiner App an ${token}, eine andere Website. Infinitary verwendet keine eigene App mit einer Anmeldung, die über mehrere Websites verteilt ist.`;
-      case "es":
-        return `La página de inicio de sesión de ${name} está en ${page}, pero sus documentos envían el código y el secreto de tu app a ${token}, otro sitio. Infinitary no usa una app propia con un inicio de sesión repartido entre sitios.`;
-      case "fr":
-        return `La page de connexion de ${name} est sur ${page}, mais ses documents envoient le code et le secret de votre app à ${token}, un autre site. Infinitary n’utilise pas votre propre app avec une connexion répartie sur plusieurs sites.`;
-      case "ja":
-        return `${name} のサインインページは ${page} にありますが、そのドキュメントはアプリのコードとシークレットを別のサイトの ${token} に送ります。Infinitary は、複数のサイトにまたがるサインインでは自分のアプリを使いません。`;
-      case "ko":
-        return `${name}의 로그인 페이지는 ${page}에 있지만, 문서에 따르면 내 앱의 코드와 시크릿이 다른 사이트인 ${token}(으)로 전송돼요. Infinitary는 여러 사이트에 걸친 로그인에는 내 앱을 사용하지 않아요.`;
-      case "pl":
-        return `Strona logowania serwera ${name} jest pod adresem ${page}, ale według jego dokumentów kod i sekret twojej aplikacji trafiają do ${token}, czyli do innej witryny. Infinitary nie używa własnej aplikacji, gdy logowanie jest rozdzielone między witryny.`;
-      case "pt-BR":
-        return `A página de entrada de ${name} fica em ${page}, mas os documentos dele enviam o código e o segredo do seu app para ${token}, outro site. O Infinitary não usa um app seu com uma entrada dividida entre sites.`;
-      case "ru":
-        return `Страница входа сервера ${name} находится по адресу ${page}, но его документы отправляют код и секрет вашего приложения по адресу ${token} — на другой сайт. Infinitary не использует своё приложение, когда вход разделён между разными сайтами.`;
-      case "vi":
-        return `Trang đăng nhập của ${name} ở ${page}, nhưng tài liệu của nó gửi mã và bí mật của ứng dụng bạn tới ${token}, một trang khác. Infinitary không dùng ứng dụng của riêng bạn với một lần đăng nhập trải trên nhiều trang.`;
-      case "zh-Hans":
-        return `${name} 的登录页面在 ${page}，但它的文档会把你应用的代码和密钥发送到另一个站点 ${token}。对于跨站点的登录，Infinitary 不使用你自己的应用。`;
-      case "zh-Hant":
-        return `${name} 的登入頁面在 ${page}，但它的文件會把你 App 的代碼和用戶端密碼傳送到另一個網站 ${token}。對於跨網站的登入，Infinitary 不使用你自己的 App。`;
-      case "en-XA":
-        return `[${name}'š šîĝñ-îñ þáĝé îš áţ ${page}, ƀûţ îţš ðöçûɱéñţš šéñð ýöûŕ áþþ'š çöðé áñð šéçŕéţ ţö ${token}, áñöţĥéŕ šîţé. Îñƒîñîţáŕý ðöéš ñöţ ûšé áñ áþþ öƒ ýöûŕ öŵñ ŵîţĥ á šîĝñ-îñ šþļîţ áçŕöšš šîţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${name}‮'s sign-in page is at ‬${page}‮, but its documents send your app's code and secret to ‬${token}‮, another site. Infinitary does not use an app of your own with a sign-in split across sites.‬`;
-    }
-    return `${name}'s sign-in page is at ${page}, but its documents send your app's code and secret to ${token}, another site. Infinitary does not use an app of your own with a sign-in split across sites.`;
-  }
   function integrationsMcpOwnAppReturn() {
     switch (currentLanguage()) {
       case "ar":
@@ -86050,6 +86014,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮App secret, if it has one‬`;
     }
     return `App secret, if it has one`;
+  }
+  function integrationsMcpOwnAppTokenAt(input2) {
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يذهب رمز تطبيقك وسرّه إلى ${host}.`;
+      case "de":
+        return `Code und Geheimnis deiner App gehen an ${host}.`;
+      case "es":
+        return `El código y el secreto de tu app van a ${host}.`;
+      case "fr":
+        return `Le code et le secret de votre app vont à ${host}.`;
+      case "ja":
+        return `アプリのコードとシークレットは ${host} に送られます。`;
+      case "ko":
+        return `내 앱의 코드와 시크릿은 ${host}(으)로 전송돼요.`;
+      case "pl":
+        return `Kod i sekret twojej aplikacji trafiają do ${host}.`;
+      case "pt-BR":
+        return `O código e o segredo do seu app vão para ${host}.`;
+      case "ru":
+        return `Код и секрет вашего приложения уходят на ${host}.`;
+      case "vi":
+        return `Mã và bí mật của ứng dụng bạn được gửi tới ${host}.`;
+      case "zh-Hans":
+        return `你应用的代码和密钥会发送到 ${host}。`;
+      case "zh-Hant":
+        return `你 App 的代碼和用戶端密碼會傳送到 ${host}。`;
+      case "en-XA":
+        return `[Ýöûŕ áþþ'š çöðé áñð šéçŕéţ ĝö ţö ${host}. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your app's code and secret go to ‬${host}‮.‬`;
+    }
+    return `Your app's code and secret go to ${host}.`;
   }
   function integrationsMcpPolicyNone() {
     switch (currentLanguage()) {
@@ -240452,9 +240450,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsMcpOwnAppCopy,
     integrationsMcpOwnAppHint,
     integrationsMcpOwnAppId,
-    integrationsMcpOwnAppOtherSite,
     integrationsMcpOwnAppReturn,
     integrationsMcpOwnAppSecret,
+    integrationsMcpOwnAppTokenAt,
     integrationsMcpPolicyNone,
     integrationsMcpPolicyOnly,
     integrationsMcpPolicySetting,
@@ -246888,9 +246886,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsMcpOwnAppCopy": [],
     "integrationsMcpOwnAppHint": [],
     "integrationsMcpOwnAppId": [],
-    "integrationsMcpOwnAppOtherSite": ["name", "page", "token"],
     "integrationsMcpOwnAppReturn": [],
     "integrationsMcpOwnAppSecret": [],
+    "integrationsMcpOwnAppTokenAt": ["host"],
     "integrationsMcpPolicyNone": [],
     "integrationsMcpPolicyOnly": ["servers"],
     "integrationsMcpPolicySetting": ["names"],
