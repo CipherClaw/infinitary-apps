@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "Zablokowane: %1$@.";
 "settingsPolicyListBlockedNone" = "Nic nie jest zablokowane.";
 "settingsPolicyLocalApproval" = "Zgoda na tym komputerze";
-"settingsPolicyLocalApprovalOn" = "Wymagana. Inne urządzenie niczym tu nie steruje, dopóki ktoś przy tym komputerze nie wyrazi zgody.";
+"settingsPolicyLocalApprovalOn" = "Wymagana. Inne urządzenie niczym nie steruje na tym komputerze, dopóki ktoś przy nim nie wyrazi zgody.";
 "settingsPolicyLocalYesEnd" = "Wycofaj wszystkie zgody";
 "settingsPolicyLocalYesStanding" = "Urządzenie %1$@ może sterować tym komputerem do %2$@.";
 "settingsPolicyLocalYeses" = "Zgody wyrażone na tym komputerze";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "Wyłączone. Członkowie załogi nie dostają żadnych umiejętności z folderów projektu. Jego plik AGENTS.md lub CLAUDE.md nadal się wczytuje.";
 "settingsPolicyRunbook" = "procedura %1$@";
 "settingsPolicyRunbooks" = "Procedury";
-"settingsPolicyRunbooksMissing" = "Niezainstalowane tutaj: %1$@.";
+"settingsPolicyRunbooksMissing" = "Niezainstalowane na tym komputerze: %1$@.";
 "settingsPolicyRunbooksOff" = "Zawsze wyłączone: %1$@.";
 "settingsPolicyRunbooksOn" = "Zawsze włączone: %1$@.";
 "settingsPolicySourceProfile" = "profil konfiguracji";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "Ten komputer nie może potwierdzić, że to ty, więc zezwalaj na każde użycie przez członka załogi jednorazowo z: %1$@.";
 "settingsSecretsCrewOffAppImage" = "Zainstaluj Infinitary z pakietu .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) albo z pakietu dla Arch zamiast z AppImage: każdy z nich instaluje to potwierdzanie.";
 "settingsSecretsCrewOffApprover" = "Albo skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.";
-"settingsSecretsCrewOffBody" = "Nie może potwierdzić, że to ty, a tego wymaga zezwolenie na użycie. Użycia zapisane przyciskiem „Zawsze zezwalaj” nadal działają, to, co tu przechowujesz, zostaje, a twoje logowania w Integracjach działają dalej.";
+"settingsSecretsCrewOffBody" = "Nie może potwierdzić, że to ty, a tego wymaga zezwolenie na użycie. Użycia zapisane przyciskiem „Zawsze zezwalaj” nadal działają, to, co przechowujesz w Sekretach, zostaje, a twoje logowania w Integracjach działają dalej.";
 "settingsSecretsCrewOffNix" = "Zainstaluj Infinitary w konfiguracji systemu NixOS zamiast w profilu użytkownika: to instaluje potwierdzanie.";
 "settingsSecretsCrewOffNoDesktop" = "Ten komputer nie ma pulpitu przy własnym ekranie, gdzie polkit mógłby cię zapytać. Zamiast tego skonfiguruj telefon, Maca lub komputer z systemem Windows do zatwierdzania użyć sekretów: na komputerze, który steruje twoim pierwszym oficerem, włącz „Zatwierdza użycia sekretów” w wierszu tego urządzenia w sekcji Ustawienia → Urządzenia.";
 "settingsSecretsCrewOffNoPassword" = "Twoje konto Windows nie ma hasła, więc Windows nie ma o co cię zapytać. Ustaw hasło w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania, gdzie możesz też skonfigurować Windows Hello.";
