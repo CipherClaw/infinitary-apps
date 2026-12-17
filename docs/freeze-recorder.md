@@ -215,6 +215,8 @@ A wake saved before the tally (one stall, or one run's stalls with its longest) 
 Explicit captain questions are independent of this automatic allowance.
 The captain's answer on INF-2061 asked for exactly this: "offer a fix task only if the canonical infinitary github repo is a project in the project list".
 The wake gives the facts and leaves the judgment to the first mate: whether investigation is worthwhile, and if so a decision card offering a fix task whose first work is diagnosis.
+It first asks the first mate to judge whether a standing direction already says what to do with the app's stalls: when one says to start diagnosis, the first mate starts that fix task with no card and cites the direction, and when an open task already investigates them, it hands that task the wake instead.
+The host reads no direction's words; the first mate judges whether one covers the stalls.
 A cause remains a hypothesis until measured in the affected context; a targeted repair requires causal before/after evidence with comparable workload and instrumentation.
 A later fast lookup in a different process or snapshot neither identifies nor excludes the original cause.
 The brief preserves incident/build identity, interval measurements and request/capture timing, explicitly naming missing evidence instead of inventing it.
