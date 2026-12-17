@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "android-next-new-card-after-cards-change",
+      "kind": "fix",
+      "area": "cards",
+      "title": "On Android Ctrl+Alt+Shift+] shows your next new card after your cards change",
+      "body": "When new cards came in while Home stayed on screen, pressing Ctrl+Alt+Shift+] on a hardware keyboard could do nothing or show the wrong card. Each press now shows the next new card among the cards Home shows.",
+      "noPicture": "Home looks the same before and after; only where a key press lands changes, which a still picture of the row does not show.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

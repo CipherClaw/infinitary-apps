@@ -390,8 +390,11 @@ private fun CardRow(
         val index = stage.indexOfFirst { it.id == press.card.id }
         if (index >= 0) scope.launch { pager.animateScrollToPage(index) }
     }
+    // A lambda, never `::showNew`: handed to `rememberUpdatedState`, that reference stayed the one the row's first
+    // composition made, so while the row stayed up through a change of its cards, the keys walked the cards it first drew.
+    val pressNew: () -> Unit = { showNew() }
     // Ctrl+Alt+Shift+] shows the next new card, as the row's New does and as ⌥⇧⌘] does on the desktop.
-    val freshPress by rememberUpdatedState(::showNew)
+    val freshPress by rememberUpdatedState(pressNew)
     DisposableEffect(pagerKeys) {
         val mine: () -> Unit = { freshPress() }
         pagerKeys?.fresh = mine
@@ -460,7 +463,7 @@ private fun CardRow(
                     }
                 }
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (walk.unshown(stage, current, isNew).isNotEmpty()) NewCards(walk.fresh(stage, current, isNew).size, ::showNew)
+                    if (walk.unshown(stage, current, isNew).isNotEmpty()) NewCards(walk.fresh(stage, current, isNew).size, pressNew)
                 }
             }
         }
