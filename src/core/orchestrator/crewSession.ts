@@ -4,7 +4,12 @@ import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
 import { type CrewSearch, crewSearchFor } from "@shared/providers";
 import { ROUTED_SEARCH } from "@shared/webSearch";
-import { appCommandsNote, appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
+import {
+  appCommandsNote,
+  appToolWordsFor,
+  splitAppCommands,
+  unservedToolTokens,
+} from "../axi/appToolSwitch";
 import { appTool, withAppToolWords } from "../axi/appToolWords";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
@@ -22,7 +27,7 @@ import { timeZoneFact } from "../prompts/timeZone";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
-import { SESSION_COMPACTION } from "../session/compaction";
+import { automaticCompaction } from "../session/compaction";
 import { CREWMATE_RETRIES } from "../session/conversationRules";
 import type { OpenReads } from "../session/openReads";
 import {
@@ -523,6 +528,8 @@ function servedCrewmateSpec(
     },
     // Crew turns are long by design: no time bound, the provider's retries.
     bounds: { request: { retries: CREWMATE_RETRIES } },
-    compaction: SESSION_COMPACTION,
+    // Automatic's point for what this session was served: one served commands
+    // summarizes after the same work as one served tools.
+    compaction: automaticCompaction(split ? unservedToolTokens(split.commands, commandsNote) : 0),
   };
 }

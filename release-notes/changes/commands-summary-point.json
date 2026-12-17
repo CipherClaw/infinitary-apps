@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "commands-summary-point",
+      "reason": "Internal: in alpha builds a crewmate served the app's tools as commands summarizes after the same work as one served tools, a few thousand tokens sooner; nothing a person sees or sets changes, and release builds serve tools."
+    }
+  ]
+}

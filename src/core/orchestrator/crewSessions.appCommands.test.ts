@@ -1,3 +1,4 @@
+import type { SummaryPoint } from "@shared/summaryPoint";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
@@ -13,6 +14,7 @@ import { agyFieldGuide, agyListTokens, agyServedTool } from "../antigravity/tool
 import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { DISTINCTIVE_BRIDGED_APP_TOOLS } from "../axi/appToolWords";
+import { compactionNow } from "../session/compaction";
 import type { SessionBinding } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { seedProject } from "../workspace/seedProject";
@@ -33,6 +35,7 @@ async function opened(
   backend: Backend,
   on: boolean | ((backend: string) => boolean),
   reader = false,
+  summaryPoint?: () => SummaryPoint,
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
@@ -48,6 +51,7 @@ async function opened(
       },
     },
     appToolCommands: typeof on === "function" ? on : () => on,
+    ...(summaryPoint ? { summaryPoint } : {}),
   });
   seedProject(h.db, {
     id: "meterlab",
@@ -185,4 +189,58 @@ it("names commands in a wake the host sends a crewmate whose switch is on", asyn
   expect(woke).toContain("The first failed check on PR #23");
   expect(woke).toContain("infinitary-change-axi check");
   expect(woke).not.toContain("check_change");
+});
+
+// Intent: INF-9709's approved plan, part summary-point, on the captain's answer "After the same
+// work as tools: the full saving on long sessions": under Automatic a session served commands
+// summarizes sooner by the tool text it is no longer served, less the command lines served in
+// their place, read from that session's own served tools; a number the person chose stays as
+// set, and a session served tools keeps the app's 300,000.
+describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backend) => {
+  // The provider's view of a tool and the prompt's command block, each counted at four
+  // characters a token, worked out here from what the session was served.
+  const tokens = (text: string) => Math.ceil(text.length / 4);
+  const toolText = (tools: readonly BoundTool[]) =>
+    tools.reduce(
+      (sum, tool) =>
+        sum +
+        tokens(
+          JSON.stringify({
+            name: tool.name,
+            description: tool.description,
+            input_schema: tool.parameters,
+          }),
+        ),
+      0,
+    );
+  const commandBlock = (prompt: string) =>
+    /The app's tools for this task are commands in your shell[\s\S]*?each answers in turn\./.exec(
+      prompt,
+    )?.[0] ?? "";
+
+  it("comes sooner under Automatic by the tool text a commands session is not served", async () => {
+    let point: SummaryPoint = "automatic";
+    const tools = await opened(backend, false, false, () => point);
+    const commands = await opened(backend, true, false, () => point);
+    const rule = (spec: typeof tools.spec) => compactionNow(spec.compaction);
+    expect(rule(tools.spec)).toEqual({ maxContextTokens: 300_000, belowPriceStep: true });
+    const block = commandBlock(commands.spec.instructions.base);
+    expect(block).toContain("infinitary-task-axi");
+    const unserved = toolText(commands.spec.appCommands ?? []) - tokens(block);
+    // Twenty-odd tools' schemas: thousands of tokens, never the whole point.
+    expect(unserved).toBeGreaterThan(5_000);
+    expect(unserved).toBeLessThan(20_000);
+    expect(rule(commands.spec)).toEqual({
+      maxContextTokens: 300_000 - unserved,
+      belowPriceStep: true,
+    });
+    // A point the person chose, or each model's limit, stays as set.
+    point = 200_000;
+    expect(rule(commands.spec)).toEqual({ maxContextTokens: 200_000 });
+    point = "model";
+    expect(rule(commands.spec)).toEqual({});
+    // Back on Automatic, the commands session's point is its own again.
+    point = "automatic";
+    expect(rule(commands.spec)?.maxContextTokens).toBe(300_000 - unserved);
+  });
 });

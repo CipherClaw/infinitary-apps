@@ -17,13 +17,30 @@ export const SESSION_COMPACTION = {
 } as const satisfies SessionCompaction;
 
 /**
- * The rule for the person's Settings choice: Automatic is the app's own; a
- * number is a ceiling that wins over price steps (the captain's answer on
- * INF-6693's plan); each model's limit states nothing, so Pi's trigger and
- * the Claude client's own window apply.
+ * Automatic's rule for a session served `unservedTokens` fewer tokens of tool
+ * text than the same session served tools (`unservedToolTokens`): its point
+ * comes that much sooner, so it summarizes after the same work as a tools
+ * session and keeps its smaller start on every call (INF-9709's plan, part
+ * summary-point). A price step is a price on the tokens actually sent, so it
+ * stays where it is.
  */
-export function summaryCompaction(point: SummaryPoint): SessionCompaction {
-  if (point === "automatic") return SESSION_COMPACTION;
+export function automaticCompaction(unservedTokens: number): SessionCompaction {
+  if (unservedTokens <= 0) return SESSION_COMPACTION;
+  return { ...SESSION_COMPACTION, maxContextTokens: SESSION_COMPACTION_TOKENS - unservedTokens };
+}
+
+/**
+ * The rule for the person's Settings choice: Automatic is the app's own rule
+ * for what the session was served (`automatic`); a number is a ceiling that
+ * wins over price steps (the captain's answer on INF-6693's plan), and stays
+ * as the person set it; each model's limit states nothing, so Pi's trigger
+ * and the Claude client's own window apply.
+ */
+export function summaryCompaction(
+  point: SummaryPoint,
+  automatic: SessionCompaction = SESSION_COMPACTION,
+): SessionCompaction {
+  if (point === "automatic") return automatic;
   if (point === "model") return {};
   return { maxContextTokens: point };
 }
