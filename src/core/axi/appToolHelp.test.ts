@@ -264,6 +264,16 @@ function expectGivesBack(schema: JsonSchema, read: Read, path: string): void {
     expect(read.rest.length > 0, `${path} other keys`).toBe(schema.additionalProperties === true);
     return;
   }
+  // A record of typed values, such as a plan event's filter, reads back as that type under any key.
+  const valueSchema = record(schema.additionalProperties);
+  if (schema.type === "object" && valueSchema?.type !== undefined) {
+    expect(read.kind, path).toBe("object");
+    if (read.kind !== "object") return;
+    expect([...read.fields.keys()], `${path} fields`).toEqual([]);
+    expect(read.rest.length, `${path} other keys`).toBe(1);
+    if (read.rest[0]) expectGivesBack(valueSchema as JsonSchema, read.rest[0], `${path}[key]`);
+    return;
+  }
   expect(read, path).toMatchObject({
     kind: "name",
     name: typeof schema.type === "string" ? schema.type : "any",

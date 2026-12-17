@@ -236,6 +236,30 @@ export type StartFacts =
       step?: true;
     }
   | {
+      /**
+       * A computer with an older Infinitary handed its home a card whose
+       * steps cannot say when they can be done, so they file at the merge
+       * (`src/shared/contract-changes/step-moment.md`).
+       */
+      kind: "steps-moment-unsaid";
+      task: WakeKeyedTask;
+      card: string;
+      /** Each step id the card declared with no moment. */
+      steps: string[];
+    }
+  | {
+      /**
+       * Once after the update that asks every outside action for its moment:
+       * open steps and side-effect tasks filed before it that still wait on a
+       * merge with none named (docs/task-graph.md, "A side-effect task").
+       */
+      kind: "moments-unsaid";
+      steps: WakeKeyedTask[];
+      tasks: WakeKeyedTask[];
+      /** Steps kept on an open change's offer, or on a plan for its approval behind work, which file with no moment: "KEY step-id". */
+      kept: string[];
+    }
+  | {
       /** A queued task waits on a task that closed without finishing. */
       kind: "dead-gate";
       task: WakeKeyedTask;
@@ -529,6 +553,25 @@ export const START_WORDS: KindWords<StartFacts> = {
   "event-watch-gone": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
     `[fm-op] ${facts.step ? "step for the captain" : "unstarted part"} ${facts.task.id} ${facts.task.key} "${facts.task.title}" waits ${facts.step ? "to show its card" : "to start"} for ${facts.waitsFor}, but the Automation rule watching for ${watchedWords(facts.watched)} is gone, so nothing will ${facts.step ? "show it" : "start it"}. If it should still wait, ${seatTool("update_task")} hold with on_event naming ${facts.watched ? "that event" : "the event"} watches for it again; if it should not, hold null lets it ${facts.step ? "show its card" : "start"} once its other waits clear; if the captain removed the watch and their wish is unclear, ask them on a card.`,
+  "steps-moment-unsaid": (facts) =>
+    // i18n-exempt: a wake served to the first mate's model
+    `[fm-op] ${facts.task.key} "${facts.task.title}" runs on a computer with an older Infinitary that cannot say when a step can be done, so card ${facts.card}'s steps ${facts.steps.join(", ")} were taken with no moment and each files at its merge with no other wait. Once each is filed, read its words and the person's standing directions: set ${seatTool("update_task")} side_effect true with moment tag and an optional moment_tag where it should wait for a tag, with moment merge where the merge is enough, or a hold with on_event for an outside event. Ask the captain only where neither says.`,
+  "moments-unsaid": (facts) => {
+    const named = (tasks: readonly WakeKeyedTask[]) =>
+      tasks.map((task) => `${task.key} "${task.title}"`).join(", ");
+    const lists = [
+      // i18n-exempt: a wake served to the first mate's model
+      facts.steps.length ? `steps for the captain: ${named(facts.steps)}` : "",
+      // i18n-exempt: a wake served to the first mate's model
+      facts.tasks.length ? `side-effect tasks: ${named(facts.tasks)}` : "",
+      // i18n-exempt: a wake served to the first mate's model
+      facts.kept.length
+        ? `steps kept for a merge or a plan's approval, filed when it goes through: ${facts.kept.join(", ")}`
+        : "",
+    ].filter(Boolean);
+    // i18n-exempt: a wake served to the first mate's model
+    return `[fm-op] Infinitary now asks every task and step that acts outside the project after work to say when it can happen: the merge, a tag holding that work, or an outside event; leaving it out no longer means the merge for new ones. These were filed before and wait on a merge with no moment named - ${lists.join("; ")}. For each, read its words and the person's standing directions, then set its moment with ${seatTool("update_task")}: side_effect true with moment merge, or with moment tag and an optional moment_tag, or a hold with on_event (a kept step once its merge or approval files it). Ask the captain only where neither says.`;
+  },
   "dead-gate": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
     `[fm-op] queued task ${facts.task.id} ${facts.task.key} "${facts.task.title}" waits on ${facts.blocker.key} "${facts.blocker.title}", which was ${facts.closed}, so its wait can never end; the dead edge is blocks ${facts.blocker.key} -> ${facts.task.key}.${facts.sideEffect ? ` ${facts.task.key} is a side-effect task: read the outside work items guide before you change its waits.` : ""}`,
@@ -749,4 +792,43 @@ function watchedWords(
   const filter = Object.entries(watched.filter ?? {}).map(([name, value]) => `${name} ${value}`);
   // i18n-exempt: a wake served to the first mate's model
   return `${watched.event} from ${watched.integration}${filter.length ? ` (${filter.join(", ")})` : ""}`;
+}
+
+/** The one wake for an older computer's card whose steps name no moment, once per card and steps. */
+export function stepsMomentUnsaidWake(
+  task: Pick<TaskRecord, "id" | "key" | "title">,
+  card: string,
+  steps: readonly string[],
+): TypedWake & { once: string } {
+  return {
+    facts: {
+      kind: "steps-moment-unsaid",
+      task: { id: task.id, key: task.key || task.id, title: task.title },
+      card,
+      steps: [...steps],
+    },
+    once: `steps-moment-unsaid:${card}:${steps.toSorted().join(",")}`,
+  };
+}
+
+/** The one wake after the update that asks for moments, told once whatever it names. */
+export function momentsUnsaidWake(
+  steps: readonly Pick<TaskRecord, "id" | "key" | "title">[],
+  tasks: readonly Pick<TaskRecord, "id" | "key" | "title">[],
+  kept: readonly string[],
+): TypedWake & { once: string } {
+  const keyed = (task: Pick<TaskRecord, "id" | "key" | "title">) => ({
+    id: task.id,
+    key: task.key || task.id,
+    title: task.title,
+  });
+  return {
+    facts: {
+      kind: "moments-unsaid",
+      steps: steps.map(keyed),
+      tasks: tasks.map(keyed),
+      kept: [...kept],
+    },
+    once: "moments-unsaid",
+  };
 }

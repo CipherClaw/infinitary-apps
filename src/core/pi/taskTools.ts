@@ -4,6 +4,7 @@ import { HOME } from "@shared/deviceNames";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
 import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";
+import { type PlanEvent, planEventSchema } from "@shared/planEvent";
 import type { PlanChange } from "@shared/planParts";
 import { speedOffersLine } from "@shared/providers";
 import type { RequiredActionRevisionInput } from "@shared/requiredActions";
@@ -64,6 +65,8 @@ export type TaskToolsDelegate = {
     shape?: WorkShapeAsk;
     /** The captain asked for it to wait, as when they chose to file it for later (INF-4165 finding 3). */
     captainStop?: boolean;
+    /** The outside event a side-effect task waits for, as a plan part's start does. */
+    waitsFor?: PlanEvent;
   }): { taskId: string; key: string; text: string };
   /** Checks `into` where the project lives before anything is filed or edited (`checkTaskInto`). */
   checkInto?: IntoChecker;
@@ -318,7 +321,16 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       moment: Type.Optional(
         stringEnum(["tag", "merge"], {
           description:
-            "A side_effect task's moment, tag or merge (the default). Their rules: the outside-actions guide.",
+            "A side_effect task's moment, tag or merge; one waiting on any task but a step, an investigation included, names this or waits_for. Their rules: the outside-actions guide.",
+        }),
+      ),
+      // The object's fields are a plan part's waits_for, spelled on emit_card's parts.
+      waits_for: Type.Optional(
+        Type.Unsafe<Record<string, unknown>>({
+          type: "object",
+          additionalProperties: true,
+          description:
+            "A side_effect task's outside event instead of a moment, such as a deploy run: {integration, event, filter?, why}, as a plan part's waits_for.",
         }),
       ),
       moment_tag: Type.Optional(
@@ -381,7 +393,16 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       });
       const contradicts = answerKindRefusal(intent, params.kind);
       if (contradicts) return { text: `Nothing was filed. ${contradicts}` };
+      const waitsFor =
+        params.waits_for === undefined ? undefined : planEventSchema.safeParse(params.waits_for);
+      if (waitsFor && !waitsFor.success)
+        return {
+          text: "Nothing was filed. waits_for takes {integration, event, filter?, why}, as a plan part's.",
+        };
+      if (waitsFor && !params.side_effect)
+        return { text: "Nothing was filed. waits_for applies only to a side_effect task." };
       const planned = delegate.plan({
+        ...(waitsFor?.success ? { waitsFor: waitsFor.data } : {}),
         title: params.title,
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),
         intent,
@@ -737,8 +758,8 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         if (!delegate.hold) return { text: "Holds are not available here." };
         if (params.hold === null)
           return { text: await delegate.hold({ task: params.task, hold: null }) };
-        // An unstarted part or a step waiting for its outside event holds on on_event alone;
-        // `HoldRules.place` refuses any other hold that names no time.
+        // An unstarted part waiting for its outside event, an unstarted side-effect task or a
+        // step holds on on_event alone; `HoldRules.place` refuses any other hold that names no time.
         const until =
           params.hold.until === undefined && params.hold.on_event
             ? undefined

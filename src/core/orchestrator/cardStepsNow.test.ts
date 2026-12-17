@@ -149,7 +149,7 @@ describe("a crewmate card's steps", () => {
       intent: intentOf("free the caches the disk look found"),
     });
     const answer = await h.planCard({
-      required_actions: [{ ...DISK_REPORT, prerequisites: [work], now: true }],
+      required_actions: [{ ...DISK_REPORT, prerequisites: [work], at_merge: true, now: true }],
     });
     await tick();
     expect(answer.text).toContain(
@@ -229,7 +229,7 @@ describe("a crewmate card's steps", () => {
         [DISK_REPORT.id],
         { merges: false, parts: [] },
       ),
-    ).toThrow("carries now and a when, waits_for or moment");
+    ).toThrow("carries now and a when, which only a step kept for the plan's approval takes");
     expect(() =>
       checkStepsNow([DISK_REPORT], [], { merges: true, parts: [PRIVACY] }),
     ).not.toThrow();

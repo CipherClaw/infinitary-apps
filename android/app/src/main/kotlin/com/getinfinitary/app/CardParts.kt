@@ -91,7 +91,7 @@ internal fun CardSteps(card: PhoneCard, beforeBody: Boolean) {
                     StepEntry("${action["title"].text ?: ""} · ${action["target"].text ?: ""}", listOfNotNull(
                         action["consequence"].text,
                         action["whyOnlyYou"].text?.let { PhoneMessages.`cardWhyOnlyYou`(reason = it) },
-                    ))
+                    ) + stepMomentLines(action))
                 }
             }
         }
@@ -318,3 +318,14 @@ internal fun CardBrowserStrip(session: PhoneSession, card: PhoneCard, attachment
 
 // The line's own room, past the label: the default text size leaves it about 140dp beside the button.
 private val BROWSER_LINE_ROOM = 120.dp
+
+/**
+ * The desktop's stepMomentLines: when a step for the captain asks beyond the
+ * merge its lead names, a tag holding the merged work or an outside event.
+ */
+internal fun stepMomentLines(action: JsonElement?): List<String> = listOfNotNull(
+    if (action["moment"].text == "tag") {
+        action["moment_tag"].text?.let { PhoneMessages.`planNeedTagMatching`(expression = it) } ?: PhoneMessages.`planNeedTag`()
+    } else null,
+    action["waits_for"]["why"].text?.let { PhoneMessages.`planNeedEvent`(event = it) },
+).map { PhoneMessages.`planStepAsksAfter`(need = it) }

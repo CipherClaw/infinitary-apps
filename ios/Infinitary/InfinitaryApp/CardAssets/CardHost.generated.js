@@ -251971,20 +251971,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     terminal: requiredActionTerminalSchema.optional(),
     /**
-     * A plan card's step whose card waits for a tag holding the work it waits on, as a part's
-     * start can: start_plan sets it as update_task's moment tag and moment_tag on the filed step
-     * (docs/required-actions.md, "A step's waits").
+     * A step whose card waits for a tag holding the work it waits on - the parts or tasks it
+     * names, or on a merge card that merge - filed as a side-effect task's moment tag and
+     * moment_tag (docs/required-actions.md, "A step's waits").
      */
     moment: literal("tag").optional(),
-    moment_tag: string().trim().min(1).max(200).optional()
+    moment_tag: string().trim().min(1).max(200).optional(),
+    /**
+     * A step whose card goes up once the work it waits on merges, said outright: a step that
+     * waits on work names this, moment tag or waits_for. It is its own field, since a new member
+     * of `moment` would break an older side's card (`src/shared/contract-changes/step-moment.md`).
+     */
+    at_merge: literal(true).optional()
   });
   const requiredActionsSchema = array(requiredActionSchema).max(20);
   const newRequiredActionSchema = requiredActionSchema.extend({ whyOnlyYou });
-  array(
-    newRequiredActionSchema.omit({ when: true, waits_for: true, moment: true, moment_tag: true })
-  ).max(20);
+  array(newRequiredActionSchema.omit({ when: true })).max(20);
+  array(newRequiredActionSchema).max(20);
   const declarationPrerequisites = requiredActionSchema.shape.prerequisites.default([]);
-  array(newRequiredActionSchema.extend({ prerequisites: declarationPrerequisites })).max(20);
   array(requiredActionSchema.extend({ prerequisites: declarationPrerequisites })).max(20);
   const requiredActionTextSchema = requiredActionSchema.pick({ title: true, consequence: true, instructions: true, criterion: true }).partial();
   const requiredActionCorrectionSchema = object({

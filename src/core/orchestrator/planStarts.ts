@@ -1,5 +1,5 @@
 import { ANYTHING_ELSE_ANSWER, anythingElseOf } from "@shared/cards";
-import type { PlanChange, PlanEvent, PlanPart } from "@shared/planParts";
+import { isAnswerPart, type PlanChange, type PlanEvent, type PlanPart } from "@shared/planParts";
 import type { RequiredAction } from "@shared/requiredActions";
 import { appTool, seatTool } from "../axi/appToolWords";
 import { CardRefusedError } from "../session/tools";
@@ -16,6 +16,7 @@ import {
   startPlan,
   tagWaitRefusal,
 } from "../tasks/planChain";
+import { isWorkWait, momentMissingRefusal, STEP_MOMENT_FIELDS } from "../tasks/sideEffectMoment";
 import { TaskGraphRefusal } from "../tasks/taskGraph";
 import type { SavedOrigin } from "../tasks/taskOrigin";
 import { TaskService } from "../tasks/taskService";
@@ -55,7 +56,8 @@ export type PlanEventCheck = { eventRefusal?(event: PlanEvent): string | undefin
 /**
  * Refuses a step's `when` on a card whose steps start_plan never reads: a
  * card on a task that is no answer, or any card of the first mate's, so no
- * step is filed whatever the captain answered.
+ * step is filed whatever the captain answered. Its other waits - a tag, the
+ * merge, an outside event - every filed step takes (`TaskDeliveries.fileStepWait`).
  */
 export function refuseStepWhen(actions: readonly RequiredAction[] | undefined): void {
   const conditional = actions?.find((step) => step.when);
@@ -65,22 +67,46 @@ export function refuseStepWhen(actions: readonly RequiredAction[] | undefined): 
       "shape",
       "a step's when on a task that is not an answer",
     );
-  // Only start_plan watches a declared event; a merge card's step waits for its merge.
-  const waiting = actions?.find((step) => step.waits_for);
-  if (waiting)
-    throw new CardRefusedError(
-      `Card refused: step ${waiting.id} carries waits_for, which only a plan card's step takes, since only start_plan watches for it. Leave waits_for out here; once the step is filed, ${seatTool("update_task")} hold with on_event holds its card.`,
-      "shape",
-      "a step's waits_for on a task that is not an answer",
+}
+
+/**
+ * Refuses a step that waits on work and names no moment (`momentMissingRefusal`,
+ * the one check every door that declares an outside action calls), and one
+ * that names both a tag and the merge. `waitsOnWork` says whether a step
+ * waits on work a merge or a tag could hold; a merge card's every step waits
+ * on its merge. With `tell`, a step with no moment is not refused: its id is
+ * answered, for a computer that cannot send one.
+ */
+export function refuseStepsWithoutMoment(
+  steps: readonly RequiredAction[] | undefined,
+  waitsOnWork: (step: RequiredAction) => boolean,
+  tell = false,
+): string[] {
+  const unsaid: string[] = [];
+  for (const step of steps ?? []) {
+    if (step.at_merge && step.moment === "tag")
+      throw new CardRefusedError(
+        // i18n-exempt: served only to the card's author
+        `Card refused: step ${step.id} names both at_merge and moment tag; name the one moment its card waits for.`,
+        "shape",
+        "a step with two moments",
+      );
+    const refusal = momentMissingRefusal(
+      // i18n-exempt: served only to the card's author
+      `step ${step.id}`,
+      {
+        moment: step.moment === "tag" ? "tag" : step.at_merge ? "merge" : undefined,
+        event: step.waits_for !== undefined,
+      },
+      waitsOnWork(step),
+      STEP_MOMENT_FIELDS,
     );
-  // Only start_plan sets a declared tag wait; a merge card's step waits for its merge.
-  const tagged = actions?.find((step) => step.moment || step.moment_tag);
-  if (tagged)
-    throw new CardRefusedError(
-      `Card refused: step ${tagged.id} carries moment, which only a plan card's step takes, since only start_plan sets it. Leave moment and moment_tag out here; once the step is filed, ${seatTool("update_task")} side_effect with moment tag holds its card for a tag.`,
-      "shape",
-      "a step's tag wait on a task that is not an answer",
-    );
+    if (!refusal) continue;
+    if (!tell)
+      throw new CardRefusedError(`Card refused: ${refusal}`, "shape", "a step with no moment");
+    unsaid.push(step.id);
+  }
+  return unsaid;
 }
 
 /**
@@ -101,10 +127,38 @@ export function checkPlanDeclaration(
   { tasks, repos }: PlanStartHost["options"],
   taskId: string,
   isAnswer: boolean,
-  input: { body?: string; planParts?: PlanPart[]; requiredActions?: RequiredAction[] },
+  input: {
+    body?: string;
+    planParts?: PlanPart[];
+    requiredActions?: RequiredAction[];
+    stepsNow?: readonly string[];
+  },
   events?: PlanEventCheck,
-): void {
+  /** The card merges its task's change, so each step waits on that merge. */
+  merges = false,
+  /**
+   * The computer the card came from cannot send a moment (`step-moment.md`):
+   * a step with none is taken, and its id answered for the first mate to hear.
+   */
+  olderComputer = false,
+): string[] {
   if (!isAnswer) refuseStepWhen(input.requiredActions);
+  const parts = input.planParts ?? [];
+  // Only a step something files is asked: a merge card's, a plan's, or one filed now.
+  const filed = (step: RequiredAction) =>
+    merges || isAnswer || (input.stepsNow ?? []).includes(step.id);
+  const unsaidSteps = refuseStepsWithoutMoment(
+    input.requiredActions?.filter(filed),
+    (step) =>
+      merges ||
+      step.prerequisites.some((on) => {
+        const part = parts.find((one) => one.id === on);
+        if (part) return !isAnswerPart(part);
+        if (input.requiredActions?.some((one) => one.id === on)) return false;
+        return isWorkWait(tasks.resolve(on));
+      }),
+    olderComputer,
+  );
   for (const step of input.requiredActions ?? []) {
     const unwatched = eventWaitRefusal(
       events?.eventRefusal ? { events: (event) => events.eventRefusal?.(event) } : {},
@@ -117,16 +171,18 @@ export function checkPlanDeclaration(
       // i18n-exempt: served only to the model that declared the plan card
       `step ${step.id}`,
       step,
-      step.prerequisites,
+      // A merge card's step waits on that merge, which a tag can hold.
+      merges ? [...step.prerequisites, taskId] : step.prerequisites,
       input.planParts ?? [],
       (input.requiredActions ?? []).map((one) => one.id),
+      (on) => on === taskId || isWorkWait(tasks.resolve(on)),
     );
     if (untagged) throw new CardRefusedError(`Card refused: ${untagged}`, "shape", untagged);
   }
   if (input.planParts === undefined) {
     if (input.requiredActions !== undefined)
       tasks.delivery.validateRequiredActions(taskId, input.requiredActions);
-    return;
+    return unsaidSteps;
   }
   if (!isAnswer)
     throw new CardRefusedError(
@@ -156,6 +212,7 @@ export function checkPlanDeclaration(
   );
   if (refusal) throw new CardRefusedError(`Card refused: ${refusal}`, "shape", refusal);
   tasks.delivery.validateRequiredActions(taskId, split.actions);
+  return unsaidSteps;
 }
 
 /**

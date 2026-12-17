@@ -3,6 +3,7 @@ import { cutText } from "@shared/textCut";
 import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
 import type { AppUpdateWait, TaskRecord } from "../storage/taskRecords";
 import { eventStartWait, gateAfterEventWait, waitingStep } from "../tasks/queueWait";
+import { isSideEffectWait } from "../tasks/sideEffectMoment";
 import type { TaskService } from "../tasks/taskService";
 
 /** The event a hold ends sooner on, as a put-off's event names it (`PutOffUntil`). */
@@ -209,6 +210,28 @@ export class HoldRules {
         ? { ok: false, text: refusal }
         : this.watchStart(taskId, hold.onEvent, hold.reason);
     }
+    // An unstarted side-effect task names its outside event the same way, as its moment
+    // (docs/task-graph.md, "A side-effect task"); so does unstarted work blocked by any task
+    // but a step before update_task marks it one, since that mark asks for the moment first.
+    if (
+      hold.onEvent &&
+      part?.status === "open" &&
+      part.startedAt === null &&
+      !part.delivery?.captainAction &&
+      !part.gate &&
+      (part.shape?.side_effect || this.host.tasks.graph.waitingOn(part.id).some(isSideEffectWait))
+    ) {
+      const refusal = this.eventRefusal(hold.onEvent);
+      if (refusal) return { ok: false, text: refusal };
+      const why = cutText(hold.reason.trim(), 120);
+      // i18n-exempt: an English timeline note, as a hold's own lines are
+      this.host.tasks.placement.setGate(
+        taskId,
+        { kind: "at-time", reason: why },
+        `Its start waits for ${why}`,
+      );
+      return this.watchStart(taskId, hold.onEvent, hold.reason);
+    }
     // A step for the captain takes the same wait, which holds its card
     // instead of a start (docs/required-actions.md, "A step's waits").
     if (hold.onEvent && part && waitingStep(part)) {
@@ -221,7 +244,7 @@ export class HoldRules {
     if (until === undefined)
       return {
         ok: false,
-        text: "hold.until takes an ISO time, such as 2026-11-20T09:00:00-08:00; only an unstarted part or a step for the captain waiting for its outside event holds on on_event alone.",
+        text: "hold.until takes an ISO time, such as 2026-11-20T09:00:00-08:00; only an unstarted part waiting for its outside event, unstarted work blocked by work, such as a side-effect task, or a step for the captain holds on on_event alone.",
       };
     const waited = hold.onUpdate ? this.updateWait(taskId, hold.onUpdate.version) : undefined;
     if (waited && "refusal" in waited) return { ok: false, text: waited.refusal };
@@ -427,6 +450,23 @@ export class HoldRules {
       // i18n-exempt: a tool answer served to the first mate, not shown to a person
       text: `${step ? `${name}'s card shows` : `${name} starts`} once ${event.event} from ${event.integration} comes (${reason}) and its other waits clear.`,
     };
+  }
+
+  /**
+   * Each step filed waiting for its declared outside event whose rule is not
+   * made yet (`TaskDeliveries.fileStepWait`): a merge card's or the first
+   * mate's step is filed inside the merge's or the card's write, so the
+   * ready sweep makes its rule after that write commits. A rule made already
+   * names itself on the gate, so this makes each one once.
+   */
+  watchDeclaredSteps(): void {
+    if (!this.rules) return;
+    for (const task of this.host.tasks.listOpen()) {
+      if (task.gate?.kind !== "at-time" || task.gate.until !== undefined || task.gate.ref) continue;
+      if (!waitingStep(task)) continue;
+      const declared = this.plannedEvent(task);
+      if (declared) this.watchStart(task.id, declared);
+    }
   }
 
   /**

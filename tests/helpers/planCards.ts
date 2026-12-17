@@ -47,7 +47,12 @@ export const SIGN_IN = {
     { on: "guard", moment: "merged", why: "a release that holds the guard" },
   ],
 };
-export const PRIVACY_REQUEST = { ...GOOGLE_REQUEST, prerequisites: ["privacy-page"] };
+/** Waits on the privacy page's merge, which every step that waits on work names (INF-14081's plan, part step-moment). */
+export const PRIVACY_REQUEST = {
+  ...GOOGLE_REQUEST,
+  prerequisites: ["privacy-page"],
+  at_merge: true as const,
+};
 export const CHAIN = { parts: [PRIVACY, GUARD, SIGN_IN], required_actions: [PRIVACY_REQUEST] };
 
 /** The step tasks one start_plan call answered. */

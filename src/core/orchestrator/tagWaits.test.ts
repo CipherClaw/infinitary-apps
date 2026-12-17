@@ -7,14 +7,13 @@
  * own: v0.8.14-alpha.88 for a desktop alpha, phone-v0.24.0 for a phone build.
  */
 
-import { execFileSync } from "node:child_process";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { git, shop } from "../../../tests/helpers/tagShop";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import type { KindClassifier } from "../routing/kindClassifier";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { queueWaitOf } from "../tasks/queueWait";
 import { seedTask } from "../tasks/seedTask";
@@ -37,67 +36,6 @@ vi.mock("../workspace/projectTags", async (importOriginal) => {
   const real = await importOriginal<typeof import("../workspace/projectTags")>();
   return { ...real, fetchTagCommits: vi.fn(real.fetchTagCommits) };
 });
-
-const IDENTITY = ["-c", "user.name=Test", "-c", "user.email=test@localhost"];
-const git = (dir: string, ...args: string[]) =>
-  execFileSync("git", ["-C", dir, ...IDENTITY, ...args], { encoding: "utf8" }).trim();
-
-/** Project shop with its origin, an upstream clone that merges and tags, and its folder. */
-function shop(classifier?: KindClassifier) {
-  const crewmate = fakeCrewmate();
-  const h = setup(crewmate, { realWorkspace: true, ...(classifier ? { classifier } : {}) });
-  const origin = scratchDir("infinitary-tag-origin-");
-  git(origin, "init", "--bare", "--initial-branch=main");
-  const upstream = scratchDir("infinitary-tag-upstream-");
-  git(upstream, "clone", "--quiet", origin, ".");
-  git(upstream, "commit", "--allow-empty", "-m", "init");
-  git(upstream, "push", "--quiet", "origin", "HEAD:main");
-  const folder = scratchDir("infinitary-tag-folder-");
-  git(folder, "clone", "--quiet", "--no-tags", origin, ".");
-  seedProject(h.db, { id: "shop", name: "shop", path: folder, origin, delivery: "direct-pr" });
-
-  /** A merge on origin's main, recorded as the task's merge commit, and the task closed merged. */
-  const merge = (id: string, title: string, parent?: string) => {
-    git(upstream, "commit", "--allow-empty", "-m", title);
-    git(upstream, "push", "--quiet", "origin", "HEAD:main");
-    seedTask(h.tasks, {
-      id,
-      title,
-      status: "queued",
-      startPolicy: "on-request",
-      repoId: "shop",
-      ...(parent ? { parentId: parent } : {}),
-    });
-    seedDelivery(h.tasks, id, { mergedSha: git(upstream, "rev-parse", "HEAD") });
-    h.tasks.close(id, { status: "done", reason: "merged", actor: "host" });
-  };
-  /** A tag at upstream's main as it stands, annotated as a release run makes one, pushed to origin. */
-  const tag = (name: string) => {
-    git(upstream, "tag", "-a", name, "-m", name);
-    git(upstream, "push", "--quiet", "origin", `refs/tags/${name}`);
-  };
-  const notify = vi.fn();
-  const scheduler = new Scheduler({
-    store: new ScheduleStore(freshDatabase()),
-    notify,
-    broadcastEvent: () => {},
-    now: () => Date.now(),
-    events: withTaskEvents(h.tasks, undefined, h.supervisor.inPlaceWork.tagWaits),
-  });
-  const wait = (filter: Record<string, string>) =>
-    scheduler.create(
-      { kind: "event", integration: TASK_EVENTS_ID, event: TASK_TAGGED_EVENT, filter },
-      "Tell the issue which tag holds the fix.",
-      true,
-    );
-  /** The rule looks now, as on its five-minute tick; the summaries of each run it fired. */
-  const look = async () => {
-    scheduler.lookNow(TASK_EVENTS_ID);
-    await scheduler.settled();
-    return notify.mock.calls.map(([wake]) => JSON.stringify(wake));
-  };
-  return { ...h, crewmate, folder, upstream, merge, tag, scheduler, wait, look, notify };
-}
 
 describe("a tag wait (INF-7716 Part 1)", () => {
   // Plan: "It fires once when, for every named task, every merged part has its merge

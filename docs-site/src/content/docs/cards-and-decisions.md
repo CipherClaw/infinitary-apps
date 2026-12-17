@@ -271,6 +271,8 @@ Every bar is the same length: the app knows the order parts start in, not how lo
 A key under the chart names each mark it draws, and a part that ships a change has its careful review tick in its row; a part that only finds an answer says it changes nothing and has no tick.
 When every part and step starts as soon as you approve the plan, the card lists them without the chart, each with its start, its condition and its careful review tick.
 A step's card comes only once the crew has finished the work the step needs.
+Every step that waits on the crew's work says when it can be done: once that work merges, once one of your project's tags holds it, or once an outside event comes, such as a deploy.
+The merge card names that wait under the step, and if you tell your first mate which you want, such as the first stable release, it follows your word.
 A step can also wait for a release: its card comes back once one of your project's tags holds that work, and names the tag.
 A plan can say this on its card, for a step or for a part that should start only once a release holds the work it needs, and the chart names that wait in its row.
 

@@ -62,6 +62,7 @@ export type RequiredActionShape = {
   terminal: z.ZodOptional<z.ZodType<RequiredActionTerminal>>;
   moment: z.ZodOptional<z.ZodLiteral<"tag">>;
   moment_tag: z.ZodOptional<z.ZodString>;
+  at_merge: z.ZodOptional<z.ZodLiteral<true>>;
 };
 
 /** Display-only obligations, never executable instructions or permission to run them. */
@@ -101,31 +102,33 @@ export const requiredActionSchema: z.ZodObject<RequiredActionShape, z.core.$stri
    */
   terminal: requiredActionTerminalSchema.optional(),
   /**
-   * A plan card's step whose card waits for a tag holding the work it waits on, as a part's
-   * start can: start_plan sets it as update_task's moment tag and moment_tag on the filed step
-   * (docs/required-actions.md, "A step's waits").
+   * A step whose card waits for a tag holding the work it waits on - the parts or tasks it
+   * names, or on a merge card that merge - filed as a side-effect task's moment tag and
+   * moment_tag (docs/required-actions.md, "A step's waits").
    */
   moment: z.literal("tag").optional(),
   moment_tag: z.string().trim().min(1).max(200).optional(),
+  /**
+   * A step whose card goes up once the work it waits on merges, said outright: a step that
+   * waits on work names this, moment tag or waits_for. It is its own field, since a new member
+   * of `moment` would break an older side's card (`src/shared/contract-changes/step-moment.md`).
+   */
+  at_merge: z.literal(true).optional(),
 });
 export const requiredActionsSchema = z.array(requiredActionSchema).max(20);
 // Kept cards and offers predate the reason; only authors of new steps must supply it.
 const newRequiredActionSchema = requiredActionSchema.extend({ whyOnlyYou });
-// A change story's steps wait for a merge, which reads no answer and watches no event, so its
-// schema offers no `when`, `waits_for` or tag wait.
+// A change story's steps wait for its merge, which reads no answer, so its schema offers no
+// `when`; each names when it can be done after that merge (docs/required-actions.md).
 export const newRequiredActionsSchema = z
-  .array(
-    newRequiredActionSchema.omit({ when: true, waits_for: true, moment: true, moment_tag: true }),
-  )
+  .array(newRequiredActionSchema.omit({ when: true }))
   .max(20);
 /**
- * What a card's author declares: a step with no prerequisites may leave them out, as a plan's
- * step for the captain does before any of the plan's tasks exist (docs/required-actions.md).
+ * What a card's author declares: every step lists its prerequisites, [] when none, as a
+ * plan's part lists its needs, so a step that waits on nothing says so (docs/required-actions.md).
  */
+export const declaredRequiredActionsSchema = z.array(newRequiredActionSchema).max(20);
 const declarationPrerequisites = requiredActionSchema.shape.prerequisites.default([]);
-export const declaredRequiredActionsSchema = z
-  .array(newRequiredActionSchema.extend({ prerequisites: declarationPrerequisites }))
-  .max(20);
 export const copiedRequiredActionsSchema = z
   .array(requiredActionSchema.extend({ prerequisites: declarationPrerequisites }))
   .max(20);
