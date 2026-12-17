@@ -8,6 +8,7 @@ import {
   bindingLabel,
   COMMAND_IDS,
   KEYBOARD_COMMANDS,
+  type KeyboardCommand,
   keysOf,
 } from "@shared/keyboard";
 import {
@@ -165,6 +166,10 @@ async function keyboardKeys(dispatch: CoreDispatch, host: ReadHost): Promise<unk
     ({ saved, unreadable } = read);
     bindings = resolveBindings(saved, [], system);
   }
+  const { shown: callsShown } = await dispatch("inf:call:shown", []);
+  const offered = COMMAND_IDS.filter(
+    (id) => callsShown || (KEYBOARD_COMMANDS[id] as KeyboardCommand).section !== "calls",
+  );
   const command = (id: AnyCommandId, label: string, panel?: string) => ({
     id,
     label,
@@ -177,7 +182,7 @@ async function keyboardKeys(dispatch: CoreDispatch, host: ReadHost): Promise<unk
     preset: saved.preset,
     unreadable,
     commands: [
-      ...COMMAND_IDS.map((id) => command(id, KEYBOARD_COMMANDS[id].label)),
+      ...offered.map((id) => command(id, KEYBOARD_COMMANDS[id].label)),
       ...(installed?.panels ?? []).map((entry) => command(entry.id, entry.label, entry.panel)),
     ],
   };

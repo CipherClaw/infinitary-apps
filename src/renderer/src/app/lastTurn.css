@@ -217,6 +217,10 @@
   border-radius: 11px 11px 4px 11px;
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
 }
+/* Said on a call: the voice mark stands in the bubble before the words. */
+[data-last-turn-bubble="you"]:has(.spoken-mark) {
+  gap: 5px;
+}
 /* INF-1968's C: newest ordinary words stay quiet until that round is read.
    Only colors change, immediately; the resting mark stays cyan. */
 [data-last-turn-pair]:not([data-older]) {

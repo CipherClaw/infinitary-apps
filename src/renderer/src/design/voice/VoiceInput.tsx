@@ -39,6 +39,7 @@ import { IconButton } from "../core/IconButton";
 import { KeyCap } from "../core/KeyCap";
 import { TypingMark } from "../core/TypingMark";
 import { focusWithRing } from "../focus";
+import { CallButton, type CallFace, CallRow, type ControlKeys } from "./CallControls";
 
 const vicoS = {
   fill: "none",
@@ -239,6 +240,19 @@ export type VoiceInputProps = {
   replacing?: boolean;
   /** Dropping and choosing files (`docs/composer.md`, "Files"); absent, the input takes none. */
   files?: FileIntake;
+  /**
+   * Calls with the first mate (docs/live-voice.md): the Call button at the
+   * end of the empty box and, while `face` is on, the row the box grows by.
+   * Absent, the input offers no call.
+   */
+  call?: {
+    /** Null while no call may start, as during any field's recording: the button is not drawn. */
+    onCall: (() => void) | null;
+    keys?: ControlKeys;
+    face: CallFace | null;
+    /** What the row says while muted: how the captain opens the microphone again. */
+    mutedWords: string;
+  };
 };
 
 /** The field stops growing here and scrolls inside (design skill, "Shape"). */
@@ -587,6 +601,7 @@ export function VoiceInput({
   onScrollCard,
   replacing = false,
   files,
+  call,
 }: VoiceInputProps) {
   const recording = mode === "recording";
   const text = value ?? "";
@@ -617,6 +632,9 @@ export function VoiceInput({
   // A slash command being typed shows the foot row, whose hint names it.
   const slash = typingSlashCommand(text);
   const foot = multiLine || recording || slash || replacing;
+  const onCall = call?.face != null;
+  // The Call button stands where Submit does, while there is nothing to send.
+  const startCall = !onCall && !foot && !disabled && !sendable ? call?.onCall : null;
   // Recording from an empty field is the one-row waveform pill.
   const showText = !(recording && text === "");
   const hint: ComposerHint = over
@@ -678,9 +696,9 @@ export function VoiceInput({
     // Clear over the window material (docs/translucent-window.md): the
     // hairline is the shell, the tint behind it the surface.
     background: "transparent",
-    border: `1px solid ${drop.over ? "var(--accent)" : recording || focus ? "var(--line-2)" : "var(--line-1)"}`,
+    border: `1px solid ${drop.over ? "var(--accent)" : recording || onCall || focus ? "var(--line-2)" : "var(--line-1)"}`,
     boxShadow:
-      recording || drop.over
+      recording || onCall || drop.over
         ? "var(--glow-accent)"
         : focus
           ? "var(--focus-ring)"
@@ -813,8 +831,9 @@ export function VoiceInput({
             // The text keeps the send control's column clear at every
             // height, so no line re-wraps when the control moves down. Empty
             // beside Add files (the send control's size), it clears the same
-            // width on the right, so the placeholder centers on the input.
-            padding: `0 ${foot || (files && !disabled && text === "") ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
+            // width on the right, so the placeholder centers on the input;
+            // the Call button fills that column itself.
+            padding: `0 ${foot || (files && !disabled && text === "" && !startCall) ? FIELD_PAD + SEND_SIZE + ROW_GAP : FIELD_PAD}px 0 ${FIELD_PAD}px`,
             opacity: recording ? 0.55 : 1,
             transition: "opacity var(--dur-med) var(--ease-out)",
           }}
@@ -823,6 +842,12 @@ export function VoiceInput({
         {!foot && !disabled && sendable ? (
           // Held to the line's height, so the one-line pill never grows.
           <span style={{ display: "flex", margin: "calc(-1 * var(--space-1)) 0" }}>{send}</span>
+        ) : startCall ? (
+          <CallButton
+            onCall={startCall}
+            leavesFocusTo={() => fieldRef.current}
+            {...(call?.keys ? { keys: call.keys } : {})}
+          />
         ) : null}
       </div>
       {foot && (
@@ -870,6 +895,13 @@ export function VoiceInput({
           )}
         </div>
       )}
+      {call?.face ? (
+        <CallRow
+          call={call.face}
+          mutedWords={call.mutedWords}
+          leavesFocusTo={() => fieldRef.current}
+        />
+      ) : null}
       <ComposerCountAnnouncer length={length} max={CONVERSE_TEXT_MAX_CHARS} />
       <FilesStatus intake={files} />
     </div>

@@ -27,6 +27,7 @@ import { Badge, type BadgeTone } from "../design/core/Badge";
 import { GroupedPills } from "../design/core/GroupedPills";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
+import { SpokenMark } from "../design/voice/CallControls";
 import {
   type ConversationLoaded,
   conversationReadingPlaceId,
@@ -77,7 +78,7 @@ function fallbackRounds(turn: LastTurn | null): ConversationRound[] {
   if (!turn) return [];
   const round = (
     id: string,
-    r: Pick<LastTurn, "you" | "reply" | "through" | "files" | "words">,
+    r: Pick<LastTurn, "you" | "reply" | "through" | "spoken" | "files" | "words">,
   ) => ({
     id,
     at: 0,
@@ -85,6 +86,7 @@ function fallbackRounds(turn: LastTurn | null): ConversationRound[] {
     you: r.you,
     reply: r.reply ?? null,
     ...(r.through ? { through: r.through } : {}),
+    ...(r.spoken ? { spoken: true as const } : {}),
     ...(r.files && r.words !== undefined ? { files: r.files, words: r.words } : {}),
   });
   return [round("last:1", turn), ...(turn.previous ? [round("last:0", turn.previous)] : [])];
@@ -183,6 +185,7 @@ function CardTile({
 function You({
   words,
   through,
+  spoken = false,
   takenBack = false,
   replaces,
   sent,
@@ -190,6 +193,8 @@ function You({
 }: {
   words: string;
   through?: boolean;
+  /** The captain said it on a call (docs/live-voice.md): the voice mark stands before the words. */
+  spoken?: boolean;
   /** The captain took it back: struck, after a quiet Reverted mark. */
   takenBack?: boolean;
   /** The words of the message it replaced, folded under an Edited mark. */
@@ -217,6 +222,7 @@ function You({
           data-conversation-you=""
           data-taken-back={takenBack ? "" : undefined}
         >
+          {spoken && <SpokenMark />}
           {words.trim() || (rows ? null : m.shellLastTurnPictureOnly())}
           <SentRows sent={sent} files={files} />
         </div>
@@ -279,6 +285,7 @@ function RoundView({
         <You
           words={round.words ?? round.you}
           through={round.through !== undefined}
+          spoken={round.spoken === true}
           takenBack={round.takenBack === true}
           replaces={round.replaces}
           sent={round.sent}

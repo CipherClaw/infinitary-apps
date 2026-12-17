@@ -7,6 +7,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import { openStyleList } from "../ambient/styleList";
+import { callOn, endCall, startCall, toggleMute, useCallStore } from "../call/callController";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -44,7 +45,7 @@ import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
 import { askWrapped } from "../settings/wrappedAsk";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
@@ -588,6 +589,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  "call.toggle": () => {
+    if (callOn(useCallStore.getState())) endCall();
+    else callFirstMate();
+  },
+  "call.mute": () => toggleMute(),
   "firstmate.reply": () => {
     const s = useShellStore.getState();
     if (s.view !== "home") s.setView("home");
@@ -778,6 +784,18 @@ export function openLiveVoiceModels(): void {
   openSettingsAt("subscriptions", "[data-live-voice-row] button");
 }
 
+/**
+ * Every way to call the first mate ends here, so none starts a call beside a
+ * recording, whose own key the call would take. With no live voice model
+ * picked yet, Settings opens where one is picked.
+ */
+export function callFirstMate(): void {
+  if (callRefusal(useShellStore.getState()) !== null) return;
+  void startCall().then((refused) => {
+    if (refused === "no-model") openLiveVoiceModels();
+  });
+}
+
 /** The tab's first control: a row's disclosure, or an add chip with nothing connected. */
 const INTEGRATIONS_FIRST = "[data-integration-toggle], [data-integration-add]";
 
@@ -790,6 +808,7 @@ function windowFacts(s: ShellState): WindowFacts {
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     dialogOpen: modalOpen(),
+    onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     browserPointAt: (() => {

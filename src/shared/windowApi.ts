@@ -1261,6 +1261,8 @@ export type FirstmateApi = {
     warmUp: () => Promise<{ ok: true }>;
     transcribe: (audio: Float32Array) => Promise<{ text: string }>;
     onProgress: (listener: (progress: VoiceDownloadProgress) => void) => () => void;
+    /** Whether calls are offered here (docs/live-voice.md, "Where calls are offered"). */
+    callShown: () => Promise<{ shown: boolean }>;
     /**
      * A call with the first mate (docs/live-voice.md): it starts on the
      * picked live voice model with the card in front, hears this window's

@@ -75,6 +75,13 @@ export class GrokVoiceStandIn {
     return callId;
   }
 
+  /** The provider wrote out what the captain said. */
+  hears(words: string): void {
+    this.speak([
+      { type: "conversation.item.input_audio_transcription.completed", transcript: words },
+    ]);
+  }
+
   /** The voice speaks these words, as audio with its transcript. */
   say(words: string): void {
     this.speak([

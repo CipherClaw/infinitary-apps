@@ -788,6 +788,46 @@ describe("safe mode takes back the panels the captain added", () => {
   });
 });
 
+// The captain, on the desktop call: "let's gate this to alpha builds for now".
+describe("calls, offered by the running build's own version", () => {
+  let core: Core | undefined;
+  let userDataDir: string;
+
+  afterEach(async () => {
+    await core?.dispose();
+    core = undefined;
+    await catalogRefreshesSettled();
+    rmSync(userDataDir, { recursive: true, force: true });
+    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+  });
+
+  it.each([
+    ["0.2.0", false],
+    ["0.2.0-alpha.1", true],
+  ])(
+    "an installed %s offers calls: %s, to the window and in the keys its first mate reads",
+    async (version, offered) => {
+      userDataDir = scratchDir("infinitary-core-calls-");
+      quotaFixture("infinitary-core-calls-quota-");
+      process.env.PI_OFFLINE = "1";
+      const { host } = fakeHost(userDataDir, true);
+      core = await startCore({ ...host, app: { ...host.app, version } });
+      expect(await core.dispatch("inf:call:shown", [])).toEqual({ shown: offered });
+      const state = createAppTools({
+        dispatch: core.dispatch,
+        actor: () => ({ kind: "firstmate", wake: "captain" }),
+        platform: "darwin",
+      }).find((tool) => tool.name === "app_state");
+      const keys = JSON.parse((await state?.run({ read: "keyboard.keys" }))?.text ?? "").value;
+      const ids = keys.commands.map((command: { id: string }) => command.id);
+      expect(ids).toContain("firstmate.reply");
+      expect(ids.includes("call.toggle")).toBe(offered);
+      expect(ids.includes("call.mute")).toBe(offered);
+    },
+    60_000,
+  );
+});
+
 /**
  * The knowledge browser's reads at the protocol (docs/knowledge.md, "The
  * browser"): installed stable and alpha builds answer them, scoped and

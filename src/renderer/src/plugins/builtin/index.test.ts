@@ -240,6 +240,7 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
         conversation: { lastTurn: vi.fn(async () => null) },
         devices: { shown: vi.fn(async () => ({ shown: false })) },
         secrets: { shown: vi.fn(async () => ({ shown: false })) },
+        voice: { callShown: vi.fn(async () => ({ shown: false })) },
       },
     });
     return { knowledgeEnabled, getRunbooks };

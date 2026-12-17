@@ -6,6 +6,7 @@ import type { AccountVault } from "../pi/accountVault";
 import type { SessionBinding } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
+import { callsOffered } from "./gate";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
 
@@ -15,6 +16,7 @@ import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels"
  * subscription sign-in's own runtime, as Grok pictures do.
  */
 export function openHomeCalls(input: {
+  build: { packaged: boolean; version: string };
   settings: SettingsStore;
   keys: IntegrationKeys;
   vault: Pick<AccountVault, "list" | "connectedSync">;
@@ -50,6 +52,7 @@ export function openHomeCalls(input: {
     recordUsage: input.recordUsage,
   });
   const calls = new Calls({
+    offered: callsOffered(input.build),
     voices: liveVoice,
     firstMate: { converse: (turn) => input.firstMate().converse(turn) },
     card: input.card,

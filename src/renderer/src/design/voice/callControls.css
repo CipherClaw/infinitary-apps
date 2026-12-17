@@ -1,0 +1,99 @@
+/*
+ * The call's controls (design skill components/voice/VoiceInput.prompt.md,
+ * "On a call"). The accent means the call, ember only that the first mate
+ * works, and red only End; a pressed Mute is neutral.
+ */
+
+/* Held to the line's height, so the button never grows the one-line box. */
+.call-start {
+  display: flex;
+  margin-block: calc(-1 * var(--space-1));
+}
+
+.call-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-bottom: 6px;
+  /* Its smaller buttons sit centered under the line's. */
+  margin-inline: 3px;
+  flex: none;
+  box-sizing: border-box;
+}
+.call-level {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+.call-timer {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+.call-words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+.call-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  box-sizing: border-box;
+  height: 26px;
+  padding-block: 0;
+  padding-inline: 9px 2px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--glow-accent);
+}
+.call-chip .call-words {
+  color: var(--fg-2);
+}
+.call-dot {
+  flex: none;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.call-chip[data-call-chip="working"] .call-dot {
+  background: var(--hot);
+}
+.call-chip[data-call-chip="connecting"] .call-dot {
+  background: none;
+  border: 1.5px solid var(--idle);
+}
+.call-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.call-bars i {
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.call-chip-buttons {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.spoken-mark {
+  display: inline-flex;
+  flex: none;
+  color: var(--fg-3);
+}

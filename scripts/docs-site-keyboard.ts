@@ -103,8 +103,9 @@ export type KeyRow = { id: string; label: string; scope: Scope; mac: string[]; l
 
 /**
  * Every command a preset gives a person, in the order Keyboard settings
- * lists them. A command that acts in a Settings section some builds do not
- * offer (`section`) is left out, as those builds leave it out.
+ * lists them. A command that acts in a part of the app some builds do not
+ * offer (`section`), such as a Settings section or calls, is left out, as
+ * those builds leave it out.
  */
 export function presetRows(modules: KeyboardModules, preset: string, notTyping = " when not typing"): KeyRow[] {
   const panels = ownPanelCommands(modules);

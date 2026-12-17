@@ -28,7 +28,7 @@ Two pages are written from the app's own data, so neither tells a person somethi
 
 - **Keyboard** (`keyboard.mdx`) is written by `node scripts/docs-site-keyboard.ts` from the app's command list (`KEYBOARD_COMMANDS` in `src/shared/keyboardCommands.ts`), the presets (`src/shared/keyPresets.ts`) and the app's own panels' commands (`src/panels/*/manifest.json`), each named in the words the window gives it (`commandEntry`).
   Each preset is a tab, and each command shows the keys the window resolves for that preset with nothing changed, on a Mac and on Linux or Windows (`resolveBindings`), so a key the app leaves out is left out here too.
-  A command that acts in a Settings section some builds do not offer (`section`) is left out.
+  A command that acts in a part of the app some builds do not offer (`section`), such as a Settings section or calls, is left out.
   Each shipped language has its own Keyboard page, with each command in the words the app's catalog gives it in that language and the page's own sentences from the language's words file ("Languages").
   The pages are committed, and `pnpm check` runs `node scripts/docs-site-keyboard.ts --check`, so a change to a command's words or keys regenerates every language's page in the same pull request.
 - **What's new** (`whats-new.md`) and each stable's own page (`whats-new/<version with dashes>.md`, such as `/whats-new/0-8-6/`) are written by `node scripts/docs-site-whats-new.ts`, which the site's `build` and `dev` run first, from the release-notes ledger (`docs/release-notes.md`).
