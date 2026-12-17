@@ -11,11 +11,13 @@ source:
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "a17c3690c8cb2981"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "1245b807b2915fe5"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -206,7 +208,7 @@ Um servidor que você adicionou antes em um endereço assim continua na lista, p
 O mesmo limite vale para uma página de login neste computador.
 
 Sua organização também pode permitir somente alguns servidores MCP e bloquear algumas das ferramentas deles.
-Isso vale também para Notion, Linear, Atlassian, Slack e Google, que se conectam por servidores MCP.
+Isso vale também para Notion, Linear, Atlassian, Slack, X e Google, que se conectam por servidores MCP.
 Um servidor que ela não permite não pode ser adicionado, e um que você adicionou antes mostra **Bloqueado pela sua organização** e não inicia, mantendo as chaves e o login dele, até você removê-lo ou sua organização permiti-lo.
 Uma ferramenta bloqueada continua na lista de ações do servidor, marcada **Bloqueado pela sua organização**, e a tripulação não pode chamá-la.
 **Ajustes**, **Geral** passa a mostrar **Servidores MCP permitidos** e **Ferramentas MCP bloqueadas** em **Definido pela sua organização**.
@@ -246,6 +248,30 @@ Pesquisar e ler leem, enviar ou agendar uma mensagem e compartilhar um arquivo e
 Quando o Slack pede ao Infinitary para ir mais devagar, essa ação espera o tempo que o Slack disser antes de rodar de novo.
 Para conectar um segundo workspace, pressione **Slack** de novo e dê outro nome à linha dele.
 Seu imediato também pode oferecer o Slack em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
+
+#### X {#x}
+
+**X**, ao lado de **Slack**, conecta o X por um app do X que você cria no console de desenvolvedor do X, já que o X não deixa entrar um app como o Infinitary de outro jeito.
+O X cobra cada chamada dos créditos de pagamento por uso dessa conta de desenvolvedor, pelos próprios preços.
+
+1. Pressione **X**, que abre **Conectar o X por um app seu**.
+2. Pressione **Abrir o console de desenvolvedor do X**, faça login e crie um app usado só para o Infinitary, no pacote **Pay-per-use** e no ambiente **Production**.
+3. Nos ajustes de login do app, escolha **Native App**, dê a ele acesso **Read and write** e **Direct message** e defina o endereço de retorno dele como `http://localhost:47613/callback`; **Copiar** copia o endereço.
+4. Compre créditos no console.
+5. Copie o **OAuth 2.0 Client ID** do app para a configuração. Um Native App não tem Client Secret; informe um só para um app confidencial.
+6. Pressione **Conectar**, faça login no X no navegador com a conta que quer conectar e pressione **Authorize app**.
+
+A linha do X mostra o @usuário da conta.
+Seu imediato e sua tripulação só alcançam estas ações do X: pesquisar posts recentes, ler um post, suas menções, uma pessoa e os posts dela, e ler mensagens diretas, que leem; e publicar, responder e enviar uma mensagem direta, que enviam.
+As outras ferramentas do X ficam desligadas.
+**Permitir nesta tarefa** e **Sempre permitir aqui** em uma resposta cobrem as respostas àquele post, em uma mensagem direta aquela conversa ou pessoa, e em um post novo só aquele post exato.
+O X só deixa você responder a um post que menciona ou cita você, e enviar uma mensagem direta só para alguém que escreveu para você primeiro.
+Quando seus créditos acabam, a linha do X avisa com **Abrir o console de desenvolvedor do X**, e as ações do X não fazem nada até você comprar mais.
+Quando o X pede ao Infinitary para ir mais devagar, essa ação espera o tempo que o X disser antes de rodar de novo.
+O que seu imediato e sua tripulação leem do X fica nas conversas salvas deles por 30 dias; a linha **Excluir** em **Dados**, que cita o conteúdo do X enquanto houver uma linha do X, exclui antes, e remover uma linha do X também exclui.
+Para conectar outra conta do X, pressione **X** de novo, mantenha **O app que X usa** escolhido e dê outro nome à linha dele.
+Remover uma linha do X esquece o login dela; o X mantém o acesso do seu app até você removê-lo nos apps conectados do X, que a aba oferece abrir.
+Seu imediato também pode oferecer o X em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
 
 #### Um servidor que precisa de um app seu {#a-server-that-needs-an-app-of-your-own}
 

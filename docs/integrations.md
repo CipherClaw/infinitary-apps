@@ -184,7 +184,7 @@ A rule's list of events ends with one such line for each label its lines hold (`
 The words are otherwise unchanged, so a reply can still quote them and a summary reads as it did.
 A refusal and an error are the app's own words and stay as they are.
 The opening mark keeps the moment the words were read, and `fencedSpans` finds each span, one cut short included, so a later pass can find what an agent read in saved records.
-That pass is how fenced words leave saved conversations: a kind declares how many days they stay (`IntegrationBinding.kept`, 30 for Google), then a note takes their place, and Settings → Integrations' Data section deletes them at once ([Task retention](task-retention.md#words-from-outside)).
+That pass is how fenced words leave saved conversations: a kind declares how many days they stay (`IntegrationBinding.kept`, 30 for Google), or one connection of a kind does under a label of its own (`IntegrationConnection.kept`, 30 for X's `x-data`, which the binding also lists in `keptLabels`), then a note takes their place, and Settings → Integrations' Data section deletes them at once ([Task retention](task-retention.md#words-from-outside)).
 The fence carries what the host knows, where the words came from, and never a verdict on them: no rule reads the words to judge whether they try to steer anyone (`docs/principles.md`).
 An unsafe data reader's `github_read` answers are fenced the same way, under its host's label such as `github-data`, and its own words reach the first mate as `reader-data` (`docs/agents-reach.md`, "An unsafe data reader").
 What the fence does not close, and how each way out stands, is in [Google data flow and prompt injection](google-verification.md#prompt-injection).
@@ -354,6 +354,8 @@ That sign-in registers nothing; its loopback listens at port 47613 on 127.0.0.1 
 The secret goes to the sign-in the way the server's documents offer: in the form when they offer `client_secret_post` and not `client_secret_basic`, otherwise as Basic; the code is still tied by PKCE, so an app the sign-in lets go without a secret signs in with its ID alone, while Slack's sign-in refuses a code trade without the app's secret.
 The secret is kept as the "<name> sign-in app" entry, and `mcp-sign-in-apps.json`, 0600 beside `mcp-sign-ins.json`, names the servers that signed in with an own app, so `mcp-sign-ins.json` keeps its shape.
 Sign in again uses the same app: its code is traded for keys through the `mcp-sign-in` broker's `exchange`, which adds the kept secret inside Secrets with no card and sends only a code trade's own fields, back to the fixed return address, and only to the token address saved with the sign-in it replaces, refusing one the server's documents name in its place; the new sign-in shares the secret's entry with the one it replaces, which is forgotten only once nothing names it.
+A second row at the same address may sign in with the app another row keeps: `app` names that row as `{ keptFrom }` (the `x-integration` change), and the binding refuses it unless that row's sign-in used an app of the person's own at the same address; the new sign-in then runs as Sign in again does, sharing the app's secret entry.
+Who a sign-in is, when the service names it (X's @handle), is kept in `mcp-sign-in-accounts.json`, 0600 beside `mcp-sign-ins.json`, so the sign-ins file keeps its shape for older builds.
 A sign-in whose server is gone is forgotten at launch, only when both files read whole.
 Answers and event summaries from a server at an address reach agents fenced as data from outside (`mcp-data`, "Data from outside"), kept for no days, so a read ties no conversation or panel to another kind's deletion; a program's stay unfenced.
 An older build reads `mcp.json` as before and still lists the server; its requests are refused until it signs in, which it cannot.
@@ -402,6 +404,36 @@ Slack's search finds a message some minutes after it is posted, so a mention loo
 A look that comes late, after the computer slept, the app was closed or Slack held it, so catches up on what came meanwhile, and only a mention the search finds more than ten minutes after its post can go untold.
 A row already signed out asks Slack for nothing, not even a renewal, until the person signs in again, as its MCP requests do.
 A 429 holds that method on that row for its `Retry-After`, or a minute when it gives none, and a look before then fails without reaching Slack, so its rule keeps its place; Slack refusing the key renews it once, and a refusal after that turns the row signed out; any other refusal fails the look with Slack's own error code, a missing permission named.
+
+## X
+
+X's hosted MCP server, `https://api.x.com/mcp`, lets no app register itself, so each person connects through an X app of their own made on X's developer console, `https://console.x.com`, and pays for each call from that developer account's pay-per-use credits at X's prices (`src/shared/x.ts`, `src/core/integrations/providers/mcp/x.ts`).
+An X row is an MCP server row, kind `mcp`, that the binding knows by its address, as Slack's is; an address with a query, such as X's read-only one, is not X's.
+Settings offers the X chip beside Slack's on a home that lists the `x-integration` change (`thisMac.xIntegration`), always, so another account adds a row of its own under another name.
+It opens X's setup in the MCP form's place (`XSetup.tsx`):
+
+1. Open X's developer console and create an app used only for Infinitary, in the Pay-per-use package and the Production environment; X refuses a sign-in with an app outside them.
+2. Choose Native App, give it Read and write and Direct message, and set its callback address to `http://localhost:47613/callback`, with Copy.
+3. Buy credits on the console.
+4. Paste the app's OAuth 2.0 Client ID; a confidential app's Client Secret is optional and goes to X as Basic, since X's documents offer it.
+5. Connect opens X's sign-in in the browser; X's sign-in page is on `x.com` and its token address on `api.x.com`, so the wait names `api.x.com`.
+
+When an X row is already there, the setup offers the app it signed in with first (`{ keptFrom }`, "An app of the person's own"), so a second account needs no second app.
+A sign-in at X's address asks only `tweet.read tweet.write users.read dm.read dm.write offline.access` (`X_SCOPES`), whatever more X's document lists.
+As the sign-in is kept, the binding calls X's `get_users_me` once and keeps the @handle it answers as the row's account; a sign-in whose answer names none keeps no account.
+X keeps one live grant for each app and person, so signing the same X account in twice with one app ends the first row's keys.
+An X row offers only the tools in `X_TOOL_EFFECTS`, by the names X gives its API's operations in lowercase words joined by underscores: searching recent posts, reading a post or several, who the key is, mentions, looking up a person by handle or id and their posts, and reading direct messages read; `create_posts` and the two direct-message sends send.
+Every other tool X lists is left off the row, off `show`, and refused as unknown, so a tool X adds stays off until the table names it.
+A send's yes covers one target: a reply covers replies to the one post its `reply.in_reply_to_tweet_id` names, a direct message its `dm_conversation_id` or the person its `participant_id` names, and a new post only that exact post; a call naming its target in two places with different ids, or an id that is not plain digits, letters, `_` and `-`, is covered only as that exact call.
+X's tools run under the same rules as every integration, Always allow included.
+A 402 from X, as the HTTP answer or a tool's answer of the problem type `credits-depleted`, means the credits ran out: the call answers that nothing ran and names the console, and the row says so with a button to the console (`outOfCredits`, the `x-integration` change) until a call goes through; the mark is held in memory, so a restart clears it until X refuses again.
+A 429 holds that tool alone on that row for its `Retry-After`, or a minute, as Slack's does.
+The row's `about` says how an X link names a post, how to read a thread and mentions, X's own limits on replies and direct messages, and that every call spends the person's credits.
+Answers are fenced as `x-data` and kept 30 days, the connection's own fence and days (`IntegrationConnection.kept`); the binding declares the label (`keptLabels`), so the sweep and the Data section's delete still reach X's words once every X row is removed, while the Data row names X content only while an X row is there (`keptShown`), and Settings reads that list again as rows come and go.
+Removing an X row revokes nothing at X, which offers no revocation to a Native App: it forgets the keys in Secrets, deletes X's words from saved conversations, and Settings says to remove the app's access in X's connected apps, `https://x.com/settings/connected_apps`.
+The first mate's `integration-add` with kind `mcp` and X's address puts up a card whose click opens X's setup (`settingsItem` `x?name=…`), never the MCP form and never a sign-in.
+A development or end-to-end run may set `INFINITARY_X_URL`, which the binding reaches in X's address's place while the row keeps X's address; a packaged app ignores it.
+The phone gets nothing new: an X row shows there as the MCP server row it is.
 
 ## An MCP server's events
 

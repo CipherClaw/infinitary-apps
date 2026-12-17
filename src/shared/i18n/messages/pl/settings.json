@@ -1419,6 +1419,7 @@
   "settingsOutsideDataDeleteButton": "Usuń",
   "settingsOutsideDataDescription": "Zastępuje notatką dane ({what}) odczytane przez twojego pierwszego oficera i załogę – w każdej zapisanej rozmowie, na komputerze {computer} i na komputerach, na których działa twoja praca. Dane znikają też same po {days} dniach od odczytania.",
   "settingsOutsideDataGoogleContent": "Treści Google",
+  "settingsOutsideDataXContent": "Treści X",
   "settingsPanelsAppOnlyHides": "Własne panele aplikacji można tylko ukryć",
   "settingsPanelsBottom": "Dół",
   "settingsPanelsCollapsed": "Zwinięty",

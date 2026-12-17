@@ -24238,6 +24238,12 @@ ${events}` : prompt;
        * Integrations offers its fields (docs/integrations.md, "An app of your own").
        */
       mcpOwnApps: literal(true).optional(),
+      /**
+       * The first mate's computer knows X's row (the `x-integration` contract
+       * change), so Settings → Integrations offers X's setup and a kept app
+       * (docs/integrations.md, "X").
+       */
+      xIntegration: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
        * What this Mac's cards ask of the first mate there, read from its latest

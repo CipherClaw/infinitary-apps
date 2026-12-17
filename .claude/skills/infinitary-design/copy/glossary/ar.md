@@ -68,6 +68,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | connection file | ملف الاتصالات | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | المحادثة | Also said for a crewmate's session ("محادثة فرد الطاقم"), never "جلسة". |
 | credits (a provider's, paid past the allowance) | الاعتمادات | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | الاعتمادات | The same word as a provider's credits; «اعتمادات الدفع حسب الاستخدام» where the pay-per-use sense matters. |
 | crew | الطاقم | |
 | Crew actions | إجراءات الطاقم | Settings → General's setting |
 | crew's browser | متصفح الطاقم | |
@@ -79,6 +80,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Default | افتراضي | |
 | default (a card question's option a skip sends) | افتراضي | The pill on the option a skipped card question sends, and the footer count "· 2 افتراضيان". |
 | demo / its recording | عرض توضيحي / التسجيل | Never "فيديو". |
+| developer console (X's, where a person makes an X app) | وحدة تحكم المطورين | «وحدة تحكم المطورين في X»; X's own labels on it stay English, since its console is English-only. |
 | device | جهاز | Only for the Devices list ("الأجهزة"). |
 | Diagnostics / Contribution (Sharing) | التشخيص / المساهمة | The two Sharing switches. |
 | direction (a standing knowledge entry) | توجيه | Plural "توجيهات"; its kinds are "تعليمة" (instruction) and "نصيحة" (advice). |

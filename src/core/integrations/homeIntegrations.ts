@@ -110,6 +110,7 @@ export function startHomeIntegrations(options: {
   // a sign-in made with Infinitary's retired client cannot renew.
   const google = googleSetup({ packaged: host.app.packaged });
   const slackReach = host.app.packaged ? undefined : settingFrom(process.env, "SLACK_URL")?.trim();
+  const xReach = host.app.packaged ? undefined : settingFrom(process.env, "X_URL")?.trim();
   // A binding's own change reaches the service once it exists.
   let integrationsChanged: () => void = () => {};
   const outsideReads = new OutsideReads(paths.integrationsDir);
@@ -165,6 +166,7 @@ export function startHomeIntegrations(options: {
     mcpPolicy,
     // An unpackaged run may name a stand-in Slack, reached in Slack's place.
     ...(slackReach ? { slackReach } : {}),
+    ...(xReach ? { xReach } : {}),
   });
   options.policy.home.subscribe(() => {
     void mcpBinding.policyChanged();

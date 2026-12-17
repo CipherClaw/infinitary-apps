@@ -235,6 +235,8 @@ Delete Google content, in Settings → Integrations' Data section, does the same
 Removing Google from Settings → Integrations starts the same delete, since Google's user data policy keeps nothing a tool read once it is disconnected (`IntegrationsServiceOptions.deleteOutside`).
 Its answer says how many conversations changed, how many are cleaned once their work pauses, and how many on each computer that runs work follow once it is back in reach or Infinitary there is updated (`elsewhere`).
 
+X's words (`x-data`) follow the same clock under X's own label: 30 days (`X_DATA_KEPT_DAYS`, the captain's answer on the X plan), a note naming X content in their place, the Data section's delete, which names X content while an X row is there, and the same delete when an X row is removed ([Integrations](integrations.md#x)).
+
 A file from outside saved into a task's hand-over folder, such as a Gmail attachment (`save_attachment`, [Integrations](integrations.md#google)), goes on the same clock: `OutsideReads` keeps its kept name, kind and time per task, and the pass that replaces that task's words removes each due file, or the delete removes it at once.
 On a computer that runs work the pass names the due files in `inf:session:delete-outside`'s `files`, and that computer removes them first, whatever its conversation is doing.
 The task's close removes the folder sooner.

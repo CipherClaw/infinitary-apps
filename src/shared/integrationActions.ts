@@ -21,6 +21,7 @@ import {
 } from "./integrations";
 import { isSlackAddress } from "./slack";
 import { withOptional } from "./withOptional";
+import { isXAddress } from "./x";
 
 /**
  * Each server's offer goes up under its own card, so two offered in one
@@ -69,6 +70,18 @@ function mcpSignInOffer(v: Record<string, unknown>, view: IntegrationsView) {
       decline: m.integrationsMcpOfferNotNow(),
       // A name too long for the arrival opens the setup with Slack's own.
       arrival: { section: "integrations", item: slack.length <= 128 ? slack : "slack" },
+    };
+  }
+  // X signs in only with the person's own X app: its card opens X's setup by the name asked.
+  if (isXAddress(server.runs)) {
+    const x = `x?${new URLSearchParams({ name: server.name })}`;
+    return {
+      cardId: mcpOfferCardId(server),
+      title: m.integrationsMcpAdd({ name: server.name }),
+      paragraphs: [m.integrationsXOfferBody({ name: server.name }), m.integrationsXOfferOpen()],
+      label: m.integrationsMcpOfferButton(),
+      decline: m.integrationsMcpOfferNotNow(),
+      arrival: { section: "integrations", item: x.length <= 128 ? x : "x" },
     };
   }
   const item = `mcp?${new URLSearchParams({ name: server.name, runs: server.runs })}`;
@@ -140,7 +153,7 @@ export const integrationLines = {
       runs: integrationMcpAddSchema.shape.runs.optional(),
     }),
     waitsOnPerson: true,
-    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, inbox for the Infinitary command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's setup, or at the MCP form filled in. The sign-in is always theirs.",
+    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, inbox for the Infinitary command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp and X's https://api.x.com/mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's or X's setup, or at the MCP form filled in. The sign-in is always theirs.",
     alwaysTrail: true,
     offer: (v, current) => {
       const kind = v.kind as keyof typeof INTEGRATION_KIND_NAMES;

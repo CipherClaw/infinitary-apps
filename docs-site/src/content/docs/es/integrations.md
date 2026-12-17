@@ -11,11 +11,13 @@ source:
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "a17c3690c8cb2981"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "1245b807b2915fe5"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -206,7 +208,7 @@ Un servidor que agregaste antes en una dirección así sigue en la lista, deteni
 El mismo límite se aplica a una página de inicio de sesión en esta computadora.
 
 Tu organización también puede permitir solo algunos servidores MCP y bloquear algunas de sus herramientas.
-Esto incluye Notion, Linear, Atlassian, Slack y Google, que se conectan mediante servidores MCP.
+Esto incluye Notion, Linear, Atlassian, Slack, X y Google, que se conectan mediante servidores MCP.
 Un servidor que no permite no se puede agregar, y uno que agregaste antes muestra **Bloqueado por tu organización** y no se inicia, conservando sus claves y su inicio de sesión, hasta que lo quites o tu organización lo permita.
 Una herramienta bloqueada sigue en la lista de acciones de su servidor, marcada **Bloqueado por tu organización**, y la tripulación no puede llamarla.
 **Configuración**, **General** muestra entonces **Servidores MCP permitidos** y **Herramientas MCP bloqueadas** en **Establecido por tu organización**.
@@ -246,6 +248,30 @@ Buscar y leer leen, enviar o programar un mensaje y compartir un archivo envían
 Cuando Slack pide a Infinitary que vaya más despacio, esa acción espera lo que Slack diga antes de volver a ejecutarse.
 Para conectar un segundo espacio de trabajo, pulsa **Slack** otra vez y dale otro nombre a su fila.
 Tu primer oficial también puede ofrecerte Slack en una tarjeta: su **Abrir Integraciones** abre esta configuración, y nada empieza hasta que pulses **Conectar**.
+
+#### X {#x}
+
+**X**, junto a **Slack**, conecta X a través de una app de X que creas en la consola de desarrolladores de X, porque X no deja entrar a una app como Infinitary de otra forma.
+X cobra cada llamada de los créditos de pago por uso de esa cuenta de desarrollador, a sus propios precios.
+
+1. Pulsa **X**, que abre **Conectar X con una app propia**.
+2. Pulsa **Abrir la consola de desarrolladores de X**, inicia sesión y crea una app que se use solo para Infinitary, en el paquete **Pay-per-use** y el entorno **Production**.
+3. En los ajustes de inicio de sesión de la app, elige **Native App**, dale acceso **Read and write** y **Direct message**, y pon `http://localhost:47613/callback` como su dirección de vuelta; **Copiar** la copia.
+4. Compra créditos en la consola.
+5. Copia el **OAuth 2.0 Client ID** de la app en la configuración. Una Native App no tiene Client Secret; escribe uno solo para una app confidencial.
+6. Pulsa **Conectar**, inicia sesión en X en tu navegador con la cuenta que quieres conectar y pulsa **Authorize app**.
+
+La fila de X muestra el @usuario de la cuenta.
+Tu primer oficial y tu tripulación solo llegan a estas acciones de X: buscar publicaciones recientes, leer una publicación, tus menciones, una persona y sus publicaciones, y leer mensajes directos, que leen; y publicar, responder y enviar un mensaje directo, que envían.
+Las demás herramientas de X quedan desactivadas.
+**Permitir para esta tarea** y **Permitir siempre aquí** en una respuesta cubren las respuestas a esa publicación, en un mensaje directo esa conversación o persona, y en una publicación nueva solo esa publicación exacta.
+X solo te deja responder a una publicación que te menciona o te cita, y enviar un mensaje directo solo a alguien que te escribió primero.
+Cuando se acaban tus créditos, la fila de X lo dice con **Abrir la consola de desarrolladores de X**, y las acciones de X no hacen nada hasta que compres más.
+Cuando X pide a Infinitary que vaya más despacio, esa acción espera lo que X diga antes de volver a ejecutarse.
+Lo que tu primer oficial y tu tripulación leen de X se queda en sus conversaciones guardadas durante 30 días; la fila de **Eliminar** en **Datos**, que nombra el contenido de X mientras haya una fila de X, lo elimina antes, y quitar una fila de X también lo elimina.
+Para conectar otra cuenta de X, pulsa **X** otra vez, deja elegida **La app que usa X** y dale otro nombre a su fila.
+Quitar una fila de X olvida su inicio de sesión; X mantiene el acceso de tu app hasta que lo quites en las apps conectadas de X, que la pestaña te ofrece abrir.
+Tu primer oficial también puede ofrecerte X en una tarjeta: su **Abrir Integraciones** abre esta configuración, y nada empieza hasta que pulses **Conectar**.
 
 #### Un servidor que necesita una app propia {#a-server-that-needs-an-app-of-your-own}
 

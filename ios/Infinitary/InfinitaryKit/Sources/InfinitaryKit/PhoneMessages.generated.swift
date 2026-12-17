@@ -2388,6 +2388,26 @@ public enum PhoneMessages {
     public static func `integrationsSlackSetupStepCopy`() -> String { PhoneWords.format("integrationsSlackSetupStepCopy", []) }
     public static func `integrationsSlackSetupStepPage`() -> String { PhoneWords.format("integrationsSlackSetupStepPage", []) }
     public static func `integrationsSlackSetupTitle`() -> String { PhoneWords.format("integrationsSlackSetupTitle", []) }
+    public static func `integrationsXOfferBody`(`name`: String) -> String { PhoneWords.format("integrationsXOfferBody", [`name`]) }
+    public static func `integrationsXOfferOpen`() -> String { PhoneWords.format("integrationsXOfferOpen", []) }
+    public static func `integrationsXOpenConnectedApps`() -> String { PhoneWords.format("integrationsXOpenConnectedApps", []) }
+    public static func `integrationsXOutOfCredits`() -> String { PhoneWords.format("integrationsXOutOfCredits", []) }
+    public static func `integrationsXRemoved`() -> String { PhoneWords.format("integrationsXRemoved", []) }
+    public static func `integrationsXSetupAnotherApp`() -> String { PhoneWords.format("integrationsXSetupAnotherApp", []) }
+    public static func `integrationsXSetupClientId`() -> String { PhoneWords.format("integrationsXSetupClientId", []) }
+    public static func `integrationsXSetupClientSecret`() -> String { PhoneWords.format("integrationsXSetupClientSecret", []) }
+    public static func `integrationsXSetupLead`() -> String { PhoneWords.format("integrationsXSetupLead", []) }
+    public static func `integrationsXSetupOpenPage`() -> String { PhoneWords.format("integrationsXSetupOpenPage", []) }
+    public static func `integrationsXSetupReuse`(`name`: String) -> String { PhoneWords.format("integrationsXSetupReuse", [`name`]) }
+    public static func `integrationsXSetupSecretHint`() -> String { PhoneWords.format("integrationsXSetupSecretHint", []) }
+    public static func `integrationsXSetupStays`() -> String { PhoneWords.format("integrationsXSetupStays", []) }
+    public static func `integrationsXSetupStepApp`() -> String { PhoneWords.format("integrationsXSetupStepApp", []) }
+    public static func `integrationsXSetupStepConnect`() -> String { PhoneWords.format("integrationsXSetupStepConnect", []) }
+    public static func `integrationsXSetupStepCopy`() -> String { PhoneWords.format("integrationsXSetupStepCopy", []) }
+    public static func `integrationsXSetupStepCredits`() -> String { PhoneWords.format("integrationsXSetupStepCredits", []) }
+    public static func `integrationsXSetupStepPage`() -> String { PhoneWords.format("integrationsXSetupStepPage", []) }
+    public static func `integrationsXSetupTitle`() -> String { PhoneWords.format("integrationsXSetupTitle", []) }
+    public static func `integrationsXSetupWhichApp`() -> String { PhoneWords.format("integrationsXSetupWhichApp", []) }
     public static func `keptChecks`() -> String { PhoneWords.format("keptChecks", []) }
     public static func `keptChecksFailed`() -> String { PhoneWords.format("keptChecksFailed", []) }
     public static func `keptConflict`() -> String { PhoneWords.format("keptConflict", []) }
@@ -5853,6 +5873,7 @@ public enum PhoneMessages {
     public static func `settingsOutsideDataDeleteButton`() -> String { PhoneWords.format("settingsOutsideDataDeleteButton", []) }
     public static func `settingsOutsideDataDescription`(`computer`: String, `days`: String, `what`: String) -> String { PhoneWords.format("settingsOutsideDataDescription", [`computer`, `days`, `what`]) }
     public static func `settingsOutsideDataGoogleContent`() -> String { PhoneWords.format("settingsOutsideDataGoogleContent", []) }
+    public static func `settingsOutsideDataXContent`() -> String { PhoneWords.format("settingsOutsideDataXContent", []) }
     public static func `settingsPanelsAppOnlyHides`() -> String { PhoneWords.format("settingsPanelsAppOnlyHides", []) }
     public static func `settingsPanelsBottom`() -> String { PhoneWords.format("settingsPanelsBottom", []) }
     public static func `settingsPanelsCollapsed`() -> String { PhoneWords.format("settingsPanelsCollapsed", []) }
@@ -10153,6 +10174,26 @@ extension PhoneWords {
         "integrationsSlackSetupStepCopy": [],
         "integrationsSlackSetupStepPage": [],
         "integrationsSlackSetupTitle": [],
+        "integrationsXOfferBody": ["name"],
+        "integrationsXOfferOpen": [],
+        "integrationsXOpenConnectedApps": [],
+        "integrationsXOutOfCredits": [],
+        "integrationsXRemoved": [],
+        "integrationsXSetupAnotherApp": [],
+        "integrationsXSetupClientId": [],
+        "integrationsXSetupClientSecret": [],
+        "integrationsXSetupLead": [],
+        "integrationsXSetupOpenPage": [],
+        "integrationsXSetupReuse": ["name"],
+        "integrationsXSetupSecretHint": [],
+        "integrationsXSetupStays": [],
+        "integrationsXSetupStepApp": [],
+        "integrationsXSetupStepConnect": [],
+        "integrationsXSetupStepCopy": [],
+        "integrationsXSetupStepCredits": [],
+        "integrationsXSetupStepPage": [],
+        "integrationsXSetupTitle": [],
+        "integrationsXSetupWhichApp": [],
         "keptChecks": [],
         "keptChecksFailed": [],
         "keptConflict": [],
@@ -13618,6 +13659,7 @@ extension PhoneWords {
         "settingsOutsideDataDeleteButton": [],
         "settingsOutsideDataDescription": ["computer", "days", "what"],
         "settingsOutsideDataGoogleContent": [],
+        "settingsOutsideDataXContent": [],
         "settingsPanelsAppOnlyHides": [],
         "settingsPanelsBottom": [],
         "settingsPanelsCollapsed": [],

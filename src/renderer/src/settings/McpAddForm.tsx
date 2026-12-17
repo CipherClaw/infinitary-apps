@@ -4,8 +4,8 @@ import {
   INTEGRATION_NAME_MAX,
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_MCP_WORDS,
+  type IntegrationAppChoice,
   type IntegrationMcpAdd,
-  type IntegrationOwnApp,
   MCP_RUNS_MAX,
   mcpOwnAppReturn,
 } from "@shared/integrations";
@@ -50,7 +50,7 @@ export async function addSigningIn({
   onSigningIn,
 }: {
   server: IntegrationMcpAdd;
-  app: IntegrationOwnApp | null;
+  app: IntegrationAppChoice | null;
   attempts: boolean;
   onSigningIn: (attempt: Omit<McpFormWait, "form"> | null) => void;
 }): Promise<string> {

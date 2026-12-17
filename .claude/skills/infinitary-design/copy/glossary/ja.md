@@ -66,6 +66,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | conversation | 会話 | Replaces session and transcript. |
 | could not start (the Tasks count) | 開始できず | 「1件が開始できず」: short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | クレジット | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | クレジット | The same word as a provider's credits; 従量課金クレジット where the pay-per-use sense matters. |
 | crew | 乗組員 | The native ship word reads warmer than クルー and works for one or many. |
 | Crew actions | 乗組員の操作 | Settings → General's setting |
 | crewmate | 乗組員 | Same word as crew; 担当の乗組員 when it means the crewmate assigned to a task. |
@@ -77,6 +78,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | default (a card question's option a skip sends) | 既定 | The option a skipped card question sends; 標準 stays the rigor level. |
 | Delivery | 届け方 | Record label; 配信 or デプロイ would mislead. |
 | demo | デモ | Plain loanword. |
+| developer console (X's, where a person makes an X app) | 開発者コンソール | 「X の開発者コンソール」; X's own labels on it stay English, since its console is English-only. |
 | Devices | デバイス | Settings section name. |
 | Diagnostics (Settings → Sharing) | 診断 | |
 | Dictation | 音声入力 | macOS Japanese names the feature 音声入力. |

@@ -3,9 +3,9 @@ import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
   INTEGRATION_NOTICES,
+  type IntegrationAppChoice,
   type IntegrationApprovalChoice,
   type IntegrationKind,
-  type IntegrationOwnApp,
   type IntegrationPlacesView,
   type IntegrationRule,
   type IntegrationSettingsPatch,
@@ -120,6 +120,17 @@ const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
 
 /** A fence's random value: 64 bits, which nobody who wrote the fenced words could guess. */
 const FENCE_VALUE_BYTES = 8;
+
+/**
+ * The label a row's words are kept under for a while, noted against the
+ * conversation that reads them so they go when due: a connection's own
+ * label that declares its days (X's), or the binding's label for a row
+ * with none of its own (Google's). Undefined for words kept no days.
+ */
+function keptLabelOf(row: Row): string | undefined {
+  if (row.connection.fence) return row.connection.kept ? row.connection.fence : undefined;
+  return row.binding.fence;
+}
 
 /** What a crewmate hears of an integration ask the captain answered Not now. */
 // i18n-exempt: words served to the crew, which stay English
@@ -838,10 +849,10 @@ export class IntegrationsService {
     };
     const ownLabel = row.connection.fence ?? row.binding.fence;
     const readerLabel = ownLabel ?? READER_INTEGRATION_FENCE;
-    // Only the binding's own label is kept for a while and noted as read
-    // (`IntegrationBinding.kept`); a connection's label and the reader's
-    // stand-in label are not.
-    const noted = !row.connection.fence && row.binding.fence !== undefined;
+    // Only a label kept for a while is noted as read: the binding's own
+    // (`IntegrationBinding.kept`) or a connection's that declares its days
+    // (`IntegrationConnection.kept`); the reader's stand-in label is not.
+    const noted = keptLabelOf(row) !== undefined;
     try {
       if (
         row.connection.canEditRuns &&
@@ -1204,8 +1215,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     signIn = false,
     /** The window's id for the sign-in this addition may wait on. */
     attempt?: string,
-    /** The app the person registered there, for a sign-in that registers none itself. */
-    app?: IntegrationOwnApp,
+    /** The app the person registered there, or another row's kept one, for a sign-in that registers none itself. */
+    app?: IntegrationAppChoice,
   ) {
     const binding = this.options.bindings.find((entry) => entry.kind === kind);
     if (!binding?.add)
@@ -1468,16 +1479,17 @@ Do not repeat this call; read ${name} to check what happened first.`
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
     const label = row.connection.fence ?? row.binding.fence;
     if (!label) return look;
+    const noted = keptLabelOf(row) !== undefined;
     // A rule's events reach the first mate; a panel's, that panel; a hold's
     // rule's, its task. A rule's run also keeps a copy in Automation's
     // history, which the first mate's pass cleans, so that is noted too.
-    if (reader.kind === "task" && look.items.length > 0 && !row.connection.fence)
+    if (reader.kind === "task" && look.items.length > 0 && noted)
       this.options.reads?.note(FIRSTMATE_READER, (this.options.now ?? Date.now)());
     return {
       ...look,
       items: look.items.map((item) => ({
         ...item,
-        summary: fenced(item.summary, this.fence(label, reader, !row.connection.fence)),
+        summary: fenced(item.summary, this.fence(label, reader, noted)),
       })),
     };
   }
@@ -1487,8 +1499,8 @@ Do not repeat this call; read ${name} to check what happened first.`
    * can write (`IntegrationBinding.fence`): a random value nobody who wrote
    * them could know, and the moment they were read, noted against the
    * conversation that receives them so they go when due (`OutsideReads`).
-   * A connection's own fence keeps no days, so its reads are not `noted`:
-   * they never tie a reader to another kind's deletion.
+   * A connection's own fence that keeps no days is not `noted`: its reads
+   * never tie a reader to another kind's deletion.
    */
   private fence(label: string, reader: IntegrationCaller, noted = true): Fence {
     const at = (this.options.now ?? Date.now)();
@@ -1499,8 +1511,19 @@ Do not repeat this call; read ${name} to check what happened first.`
     return { label, value: randomBytes(FENCE_VALUE_BYTES).toString("hex"), at };
   }
 
+  /** Every label kept for a while, which the sweep and the delete reach. */
   kept(): KeptOutsideData[] {
     return keptOutsideKinds(this.options.bindings);
+  }
+
+  /**
+   * The kept labels Settings names in its Data row: every kind's own, and a
+   * connection's only while some connection fences under it (X's while an
+   * X row is there), so nobody without X reads of X content.
+   */
+  keptShown(): KeptOutsideData[] {
+    const fenced = new Set(this.rows().flatMap((row) => row.connection.fence ?? []));
+    return keptOutsideKinds(this.options.bindings, fenced);
   }
 
   legacyCalls(): LegacyCalls[] {
@@ -1610,7 +1633,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     }
     // A conversation in a turn is replaced once it pauses, so the row goes
     // without waiting for it.
-    if (row.binding.kept && this.options.deleteOutside)
+    if ((row.binding.kept || row.connection.kept) && this.options.deleteOutside)
       this.options
         .deleteOutside()
         .catch((error: unknown) =>
@@ -1672,6 +1695,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.connection.signIn ? { signIn: true as const } : {}),
       ...(row.connection.held ? { held: row.connection.held } : {}),
       ...(row.connection.blocked ? { blocked: true as const } : {}),
+      ...(row.connection.outOfCredits ? { outOfCredits: true as const } : {}),
       ...(row.binding.client ? { client: row.binding.client() } : {}),
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
       actions: row.connection.actions.map((spec) => {

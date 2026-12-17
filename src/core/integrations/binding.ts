@@ -1,10 +1,10 @@
 import type { ForgeSignInState } from "@shared/forges";
 import type {
+  IntegrationAppChoice,
   IntegrationClientView,
   IntegrationDoorView,
   IntegrationEffect,
   IntegrationKind,
-  IntegrationOwnApp,
   IntegrationView,
 } from "@shared/integrations";
 import type { McpServerFacts } from "@shared/mcpPolicy";
@@ -218,10 +218,21 @@ export type IntegrationConnection = {
   about?: string;
   /**
    * This connection's answers and event summaries carry words anyone can
-   * write, in place of the binding's `fence`, with no days kept: an MCP
-   * server at an address, whose program-run servers stay unfenced.
+   * write, in place of the binding's `fence`: an MCP server at an address,
+   * whose program-run servers stay unfenced.
    */
   fence?: string;
+  /**
+   * With its own `fence`: how many days its words stay in saved
+   * conversations, as `IntegrationBinding.kept` says for a kind (X's 30).
+   * Absent, they stay for no days and are never noted as read.
+   */
+  kept?: { days: number; what: string };
+  /**
+   * Its service said the person's credits ran out (X's 402), until a call
+   * goes through: Settings says so on the row with where to add them.
+   */
+  outOfCredits?: true;
 };
 
 /** An action's answer: words for the caller, or a refusal that says why and what to do. */
@@ -304,8 +315,12 @@ export type IntegrationSignInPage = {
 export type IntegrationSignInHandle = {
   signal: AbortSignal;
   opened: (page: IntegrationSignInPage) => void;
-  /** The app the person registered at a sign-in that registers none itself (`IntegrationOwnApp`). */
-  app?: IntegrationOwnApp;
+  /**
+   * The app the person registered at a sign-in that registers none itself
+   * (`IntegrationOwnApp`), or another row of the same server whose kept app
+   * it uses again (`IntegrationKeptApp`).
+   */
+  app?: IntegrationAppChoice;
 };
 
 export type IntegrationBinding = {
@@ -337,6 +352,12 @@ export type IntegrationBinding = {
    * (`SavedOutsideData`, docs/task-retention.md "Words from outside").
    */
   kept?: { days: number; what: string };
+  /**
+   * Labels its connections fence words under (`IntegrationConnection.fence`)
+   * that stay for a while, with their days: declared by the binding so a
+   * pass still replaces them once every such connection is gone.
+   */
+  keptLabels?: readonly { label: string; days: number; what: string }[];
   /**
    * The place relays its own question to the person before what it judges
    * needs one (Google's approval questions; docs/integrations.md, "The

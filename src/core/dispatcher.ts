@@ -1016,7 +1016,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:retention:scope": () => ({
       knowledge: services.knowledge !== undefined,
-      kept: services.integrations.kept(),
+      kept: services.integrations.keptShown(),
     }),
 
     // INF-952: only the words from outside go, from every saved conversation

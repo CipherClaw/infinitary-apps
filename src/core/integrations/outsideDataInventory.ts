@@ -3,11 +3,22 @@ import type { LegacyCalls } from "../storage/outsideDataScrub";
 import type { IntegrationBinding } from "./binding";
 import type { IntegrationSettingsStore } from "./store";
 
-/** Each fenced kind kept for a while, and for how long (`IntegrationBinding.kept`). */
-export function keptOutsideKinds(bindings: readonly IntegrationBinding[]): KeptOutsideData[] {
-  return bindings.flatMap(({ fence, kept }) =>
-    fence && kept ? [{ label: fence, days: kept.days, what: kept.what }] : [],
-  );
+/**
+ * Each fenced kind kept for a while, and for how long: a binding's own
+ * label (`IntegrationBinding.kept`) and the labels its connections keep
+ * (`IntegrationBinding.keptLabels`), the latter only those in `fenced`
+ * when it is given.
+ */
+export function keptOutsideKinds(
+  bindings: readonly IntegrationBinding[],
+  fenced?: ReadonlySet<string>,
+): KeptOutsideData[] {
+  return bindings.flatMap(({ fence, kept, keptLabels }) => [
+    ...(fence && kept ? [{ label: fence, days: kept.days, what: kept.what }] : []),
+    ...(keptLabels ?? [])
+      .filter((entry) => !fenced || fenced.has(entry.label))
+      .map((entry) => ({ label: entry.label, days: entry.days, what: entry.what })),
+  ]);
 }
 
 /**

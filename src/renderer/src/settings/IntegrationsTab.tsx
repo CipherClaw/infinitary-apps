@@ -28,6 +28,7 @@ import {
 } from "@shared/integrations";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
+import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
 import { type FormEvent, Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
@@ -66,6 +67,7 @@ import {
   SettingError,
   SettingRow,
 } from "./settingRows";
+import { XSetup } from "./XSetup";
 import "../accounts/connectChips.css";
 import "./forges.css";
 
@@ -125,6 +127,7 @@ export function IntegrationsTab() {
   const [adding, setAdding] = useState(false);
   const addChip = useRef<HTMLButtonElement>(null);
   const slackChip = useRef<HTMLButtonElement>(null);
+  const xChip = useRef<HTMLButtonElement>(null);
   /** What the MCP form opens with - a pick, or a card's server - and whether it connects at once. */
   const [mcpPreset, setMcpPreset] = useState<{ server: IntegrationMcpAdd; go: boolean } | null>(
     null,
@@ -132,6 +135,10 @@ export function IntegrationsTab() {
   const mcpForm = useRef(0);
   /** Slack's setup takes the MCP form's place, with the name a card asked for (docs/integrations.md, "Slack"). */
   const [slackSetup, setSlackSetup] = useState<{ name?: string } | null>(null);
+  /** X's setup, in the form's place as Slack's is (docs/integrations.md, "X"). */
+  const [xSetup, setXSetup] = useState<{ name?: string } | null>(null);
+  /** An X row was removed here: X keeps the app's access until the person removes it there. */
+  const [xRemoved, setXRemoved] = useState(false);
   /**
    * Where an MCP server's sign-in waits for the browser: the form that
    * connected, by its key and the server's name, or the row signing in
@@ -219,8 +226,11 @@ export function IntegrationsTab() {
     [],
   );
 
+  // Read again as rows come and go: a kind's own label shows only while a row fences under it (X's).
+  const rowIds = view.integrations.map((row) => row.id).join(" ");
   useEffect(() => {
     let live = true;
+    void rowIds;
     void window.infinitary.retention
       .scope()
       .then(({ kept }) => {
@@ -230,7 +240,7 @@ export function IntegrationsTab() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [rowIds]);
 
   const signIn = useCallback(() => {
     setError(null);
@@ -357,6 +367,7 @@ export function IntegrationsTab() {
     mcpForm.current++;
     setMcpPreset(preset);
     setSlackSetup(null);
+    setXSetup(null);
     setAdding(true);
   }, []);
   // Slack's setup opens in the form's place, with the form's own wait.
@@ -364,6 +375,13 @@ export function IntegrationsTab() {
     (asked: { name?: string }) => {
       openMcpForm(null);
       setSlackSetup(asked);
+    },
+    [openMcpForm],
+  );
+  const openXSetup = useCallback(
+    (asked: { name?: string }) => {
+      openMcpForm(null);
+      setXSetup(asked);
     },
     [openMcpForm],
   );
@@ -417,7 +435,7 @@ export function IntegrationsTab() {
   };
   const formCancel = () => {
     setAdding(false);
-    (slackSetup ? slackChip : addChip).current?.focus();
+    (slackSetup ? slackChip : xSetup ? xChip : addChip).current?.focus();
   };
 
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
@@ -448,6 +466,18 @@ export function IntegrationsTab() {
     const name = new URLSearchParams(slackArrival.slice("slack".length)).get("name");
     openSlackSetup(name ? { name } : {});
   }, [slackArrival, loaded, openSlackSetup]);
+  // A card's X (`settingsItem` "x?name=…") opens X's setup; nothing starts before Connect.
+  const xArrival = useShellStore((s) =>
+    s.settingsItem?.section === "integrations" && /^x(\?|$)/.test(s.settingsItem.item)
+      ? s.settingsItem.item
+      : null,
+  );
+  useEffect(() => {
+    if (!xArrival || !loaded) return;
+    useShellStore.getState().clearSettingsItem();
+    const name = new URLSearchParams(xArrival.slice("x".length)).get("name");
+    openXSetup(name ? { name } : {});
+  }, [xArrival, loaded, openXSetup]);
 
   // A card's "Sign in to GitHub" lands here with the sign-in to start, so
   // the code is on screen when the tab opens; a card's Google sign-in opens
@@ -629,8 +659,25 @@ export function IntegrationsTab() {
           }
           onCheck={() => change(() => window.infinitary.integrations.check(integration.id))}
           onPause={(paused) => configure(integration.id, { paused })}
-          onRemove={() => change(() => window.infinitary.integrations.remove(integration.id))}
+          onRemove={() => {
+            if (integration.kind === "mcp" && integration.runs && isXAddress(integration.runs))
+              setXRemoved(true);
+            change(() => window.infinitary.integrations.remove(integration.id));
+          }}
         />
+        {integration.outOfCredits && (
+          <p className="fm-integrations-renamed" data-integration-out-of-credits={integration.id}>
+            {m.integrationsXOutOfCredits()}{" "}
+            <Button
+              variant="ghost"
+              size="sm"
+              data-integration-x-billing={integration.id}
+              onClick={() => void window.infinitary.app.openExternal(X_CONSOLE_PAGE)}
+            >
+              {m.integrationsXSetupOpenPage()}
+            </Button>
+          </p>
+        )}
         {(integration.held || integration.blocked) && (
           <p className="fm-integrations-renamed" data-integration-held={integration.id}>
             {!integration.blocked
@@ -768,6 +815,7 @@ export function IntegrationsTab() {
       !isServerIntegration(entry.kind) && entry.kind !== "inbox" && entry.kind !== "github",
   );
   const mcpAddable = view.addable.some((entry) => entry.kind === "mcp");
+  const xOffered = !isView(thisMac) || thisMac.xIntegration === true;
   const connectionsFootOpen =
     connectionKinds.length > 0 ||
     adding ||
@@ -838,6 +886,19 @@ export function IntegrationsTab() {
           </div>
         )}
         {others.map((integration) => connectionBlock(integration, { where: homeWhere }))}
+        {xRemoved && (
+          <p className="fm-integrations-renamed" role="status" data-integration-x-removed="">
+            {m.integrationsXRemoved()}{" "}
+            <Button
+              variant="ghost"
+              size="sm"
+              data-integration-x-connected-apps=""
+              onClick={() => void window.infinitary.app.openExternal(X_CONNECTED_APPS_PAGE)}
+            >
+              {m.integrationsXOpenConnectedApps()}
+            </Button>
+          </p>
+        )}
         {connectionsFootOpen && (
           <div className="fm-forges-add">
             {connectionKinds.length > 0 && (
@@ -854,7 +915,7 @@ export function IntegrationsTab() {
                         type="button"
                         className="fm-connect-chip"
                         aria-label={INTEGRATIONS_MCP_WORDS.title}
-                        aria-expanded={adding && slackSetup === null}
+                        aria-expanded={adding && slackSetup === null && xSetup === null}
                         onClick={() => openMcpForm(null)}
                       >
                         {plusIcon}
@@ -915,6 +976,21 @@ export function IntegrationsTab() {
                     <span>{SLACK_NAME}</span>
                   </button>
                 )}
+                {/* X signs in only with the person's own app; another account adds another row. */}
+                {mcpAddable && xOffered && (
+                  <button
+                    ref={xChip}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-x=""
+                    aria-label={m.integrationsMcpAdd({ name: X_NAME })}
+                    aria-expanded={adding && xSetup !== null}
+                    onClick={() => openXSetup({})}
+                  >
+                    {plusIcon}
+                    <span>{X_NAME}</span>
+                  </button>
+                )}
               </div>
             )}
             {adding && slackSetup && (
@@ -928,7 +1004,21 @@ export function IntegrationsTab() {
                 onCancel={formCancel}
               />
             )}
-            {adding && !slackSetup && (
+            {adding && xSetup && (
+              <XSetup
+                key={mcpForm.current}
+                name={xSetup.name}
+                kept={view.integrations
+                  .filter((row) => row.kind === "mcp" && row.runs && isXAddress(row.runs))
+                  .map((row) => ({ id: row.id, name: row.name }))}
+                attempts={!isView(thisMac) || thisMac.signInAttempts === true}
+                waiting={formWait}
+                onSigningIn={formSigningIn}
+                onAdded={formAdded}
+                onCancel={formCancel}
+              />
+            )}
+            {adding && !slackSetup && !xSetup && (
               <McpAddForm
                 key={mcpForm.current}
                 preset={mcpPreset}

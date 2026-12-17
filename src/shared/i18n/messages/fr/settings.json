@@ -1397,6 +1397,7 @@
   "settingsOutsideDataDeleteButton": "Supprimer",
   "settingsOutsideDataDescription": "Remplace par une note le {what} que votre second et votre équipage ont lu, dans chaque conversation enregistrée, sur {computer} et sur les ordinateurs qui exécutent votre travail. Il disparaît aussi de lui-même {days} jours après avoir été lu.",
   "settingsOutsideDataGoogleContent": "contenu Google",
+  "settingsOutsideDataXContent": "contenu X",
   "settingsPanelsAppOnlyHides": "Les panneaux de l’app ne peuvent qu’être masqués",
   "settingsPanelsBottom": "Bas",
   "settingsPanelsCollapsed": "Replié",

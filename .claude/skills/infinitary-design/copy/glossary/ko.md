@@ -62,6 +62,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | connection file | 연결 파일 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 대화 | Replaces session and transcript; "The crewmate's session" is 선원의 대화 |
 | credits (a provider's, paid past the allowance) | 크레딧 | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | 크레딧 | The same word as a provider's credits; 종량제 크레딧 where the pay-per-use sense matters. |
 | crew | 선원들 | The first mate's helpers as a group |
 | Crew actions | 선원들의 동작 | Settings → General's setting |
 | crewmate | 선원 | One helper; "Crewmate" as a tab label is 선원 |
@@ -73,6 +74,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
 | Delivery | 전달 방식 | Pull request, batched pull request, local merge, built in place |
 | demo / recording | 데모 / 녹화본 | Replaces video and clip |
+| developer console (X's, where a person makes an X app) | 개발자 콘솔 | "X 개발자 콘솔"; X's own labels on it stay English, since its console is English-only. |
 | devices | 기기 | |
 | Diagnostics / Contribution (Sharing) | 진단 / 기여 | The two Sharing switches |
 | direction (a standing knowledge entry) | 지침 | Its kinds: instruction 지시, advice 조언 |

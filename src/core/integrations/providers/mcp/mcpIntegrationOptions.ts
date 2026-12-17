@@ -40,6 +40,12 @@ export type McpIntegrationOptions = {
    */
   slackReach?: string;
   /**
+   * Where a server saved at X's address is reached instead: a stand-in X an
+   * unpackaged run names (`INFINITARY_X_URL`). A packaged run names none and
+   * reaches X.
+   */
+  xReach?: string;
+  /**
    * The administrator's `restrictLoopbackMcp`, read at each check
    * (docs/managed-policy.md): an address on this computer is reached only at
    * localhost or 127.0.0.1 with a port from 1024 to 65535. Absent is off.

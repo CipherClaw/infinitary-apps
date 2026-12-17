@@ -1,7 +1,8 @@
 import type { IntegrationOwnApp } from "@shared/integrations";
 import type { HttpCredential } from "../../../secrets/httpBroker";
+import { parseRuns } from "./runs";
 import type { McpOwnApp } from "./signIn";
-import type { McpSavedSignIn } from "./store";
+import type { McpSavedServer, McpSavedSignIn } from "./store";
 
 /**
  * The host an app of the person's own sends its code and secret to, when it
@@ -127,4 +128,27 @@ export function ownAppOf(
         }
       : {}),
   };
+}
+
+/**
+ * The sign-in of another row whose app a new sign-in uses again: one made
+ * with the person's own app, for a server saved at the same address as
+ * `url`; undefined for anything else, which is refused before the browser
+ * opens.
+ */
+export function keptAppSignIn(
+  from: string,
+  url: string,
+  signIns: readonly McpSavedSignIn[],
+  servers: readonly Pick<McpSavedServer, "id" | "runs">[],
+): McpSavedSignIn | undefined {
+  const signIn = signIns.find((entry) => entry.id === from);
+  const server = servers.find((entry) => entry.id === from);
+  try {
+    const runs = server ? parseRuns(server.runs) : undefined;
+    const same = runs?.kind === "address" && new URL(runs.url).href === new URL(url).href;
+    return signIn?.ownApp && same ? signIn : undefined;
+  } catch {
+    return undefined;
+  }
 }

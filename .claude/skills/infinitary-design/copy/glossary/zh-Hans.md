@@ -65,6 +65,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | connection file | 连接文件 | The file in Pi's models.json format that Settings → Intelligence reads custom connections from. |
 | conversation | 对话 | Used instead of session or transcript. |
 | credits (a provider's, paid past the allowance) | 点数 | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | 点数 | The same word as a provider's credits; 按量付费点数 where the pay-per-use sense matters. |
 | crew | 船员 / 船员们 | 船员们 where the sentence needs the group. |
 | Crew actions | 船员操作 | Settings → General's setting |
 | crewmate | 船员 | One helper of the first mate. |
@@ -74,6 +75,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
 | delivery | 交付方式 | |
 | demo / its recording | 演示 / 录制内容 | Used instead of video, clip or GIF. |
+| developer console (X's, where a person makes an X app) | 开发者控制台 | “X 开发者控制台”; X's own labels on it stay English, since its console is English-only. |
 | Devices | 设备 | |
 | Diagnostics (Settings → Sharing) | 诊断 | |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |

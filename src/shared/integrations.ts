@@ -437,6 +437,11 @@ export const integrationViewSchema = z
      * Absent where nobody but Infinitary asks.
      */
     asker: z.string().min(1).max(64).optional(),
+    /**
+     * X refused its last call for spent credits: Settings names X's billing
+     * page on the row until a call goes through (`x-integration` change).
+     */
+    outOfCredits: z.literal(true).optional(),
   })
   .strict();
 export type IntegrationView = z.infer<typeof integrationViewSchema>;
@@ -640,6 +645,18 @@ export const integrationOwnAppSchema = z
 export type IntegrationOwnApp = z.infer<typeof integrationOwnAppSchema>;
 
 /**
+ * The app another row of the same server already signed in with, named by
+ * that row's id, whose ID and kept secret a new sign-in uses again, so a
+ * second account needs no app pasted again (the `mcp-own-app-reuse`
+ * contract change).
+ */
+export const integrationKeptAppSchema = z.object({ keptFrom: integrationIdSchema }).strict();
+export type IntegrationKeptApp = z.infer<typeof integrationKeptAppSchema>;
+
+/** The app a sign-in uses: one the person typed, or one another row already keeps. */
+export type IntegrationAppChoice = IntegrationOwnApp | IntegrationKeptApp;
+
+/**
  * How Settings adds an MCP server: `signIn` lets a server that asks for a
  * sign-in open it in the person's browser, under the window's own
  * `attempt` when it names one (the `integration-sign-in-attempts` contract
@@ -650,7 +667,7 @@ export const integrationAddHowSchema = z
   .object({
     signIn: z.literal(true),
     attempt: integrationSignInAttemptSchema.optional(),
-    app: integrationOwnAppSchema.optional(),
+    app: z.union([integrationOwnAppSchema, integrationKeptAppSchema]).optional(),
   })
   .strict();
 export type IntegrationAddHow = z.infer<typeof integrationAddHowSchema>;

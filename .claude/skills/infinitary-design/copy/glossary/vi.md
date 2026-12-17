@@ -69,6 +69,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | cost limit | giới hạn chi phí | A project's estimated-dollar cap; kept apart from the plan's allowance ("hạn mức"). |
 | could not start (the Tasks count) | không khởi chạy được | Short enough for the collapsed Tasks header; a task's own status keeps its full wording. |
 | credits (a provider's, paid past the allowance) | tín dụng | ChatGPT's Codex credits; Claude's are called mức dùng thêm. |
+| credits (X's pay-per-use credits, bought on its developer console) | tín dụng | The same word as a provider's credits; "tín dụng trả theo mức dùng" where the pay-per-use sense matters. |
 | crew | thủy thủ đoàn | |
 | Crew actions | Thao tác của thủy thủ đoàn | Settings → General's setting |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
@@ -78,6 +79,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | default (a card question's option a skip sends) | mặc định | The option a skipped card question sends: "{count} mặc định". |
 | delivery | bàn giao | The record label "Bàn giao". |
 | demo / recording | bản minh họa / bản ghi | Never "video" or "clip". |
+| developer console (X's, where a person makes an X app) | bảng điều khiển nhà phát triển | "bảng điều khiển nhà phát triển của X"; X's own labels on it stay English, since its console is English-only. |
 | Devices | Thiết bị | |
 | Diagnostics (Sharing) | Chẩn đoán | The Sharing switch's name. |
 | direction (a standing instruction in Knowledge) | chỉ dẫn | A standing instruction in Knowledge. |

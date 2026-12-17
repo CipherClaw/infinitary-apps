@@ -62,6 +62,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | cost limit | límite de costo | A project's estimated-dollar cap; kept apart from the plan's allowance, which never says "límite". |
 | could not start (the Tasks count) | inicio fallido | "inicios fallidos: 2": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps its longer words. |
 | credits (a provider's, paid past the allowance) | créditos | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | créditos | The same word as a provider's credits; «créditos de pago por uso» where the sense matters. |
 | crew | tripulación | |
 | Crew actions | Acciones de la tripulación | Settings → General's setting |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
@@ -70,6 +71,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
 | default (a card question's option a skip sends) | predeterminada | The option a skipped card question sends; feminine, agreeing with "opción". |
 | demo, recording | demo, grabación | Never "video" or "clip". |
+| developer console (X's, where a person makes an X app) | consola de desarrolladores | «la consola de desarrolladores de X»; X's own labels on it stay English, since its console is English-only. |
 | Devices | Dispositivos | |
 | Diagnostics (Sharing) | Diagnósticos | The Sharing switch's name, also inside sentences: "cuando Diagnósticos está desactivado". |
 | direction (a standing instruction in Knowledge) | directriz | Feminine; "directrices" in the plural. |

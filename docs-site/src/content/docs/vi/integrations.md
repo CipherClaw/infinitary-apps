@@ -11,11 +11,13 @@ source:
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "a17c3690c8cb2981"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "1245b807b2915fe5"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -206,7 +208,7 @@ Máy chủ bạn đã thêm trước đó ở địa chỉ như vậy vẫn nằ
 Giới hạn này cũng áp dụng cho trang đăng nhập trên máy tính này.
 
 Tổ chức của bạn cũng có thể chỉ cho phép một số máy chủ MCP và chặn một số công cụ của chúng.
-Điều này cũng áp dụng cho Notion, Linear, Atlassian, Slack và Google, vốn kết nối qua máy chủ MCP.
+Điều này cũng áp dụng cho Notion, Linear, Atlassian, Slack, X và Google, vốn kết nối qua máy chủ MCP.
 Máy chủ không được phép thì không thêm được, và máy chủ bạn đã thêm trước đó hiện **Bị tổ chức của bạn chặn** và không khởi động, vẫn giữ khóa và phiên đăng nhập, cho đến khi bạn gỡ nó hoặc tổ chức của bạn cho phép nó.
 Công cụ bị chặn vẫn nằm trong danh sách hành động của máy chủ, được đánh dấu **Bị tổ chức của bạn chặn**, và thủy thủ đoàn không gọi được nó.
 Khi đó **Cài đặt**, **Chung** liệt kê **Máy chủ MCP được phép** và **Công cụ MCP bị chặn** dưới **Do tổ chức của bạn đặt**.
@@ -246,6 +248,30 @@ Tìm kiếm và đọc là đọc, gửi hoặc hẹn giờ một tin nhắn và
 Khi Slack yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng Slack nói rồi mới chạy lại.
 Để kết nối workspace thứ hai, nhấn **Slack** lần nữa và đặt cho hàng của nó một tên khác.
 Thuyền phó cũng có thể đề xuất Slack trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
+
+#### X {#x}
+
+**X**, cạnh **Slack**, kết nối X qua một ứng dụng X bạn tạo trên bảng điều khiển nhà phát triển của X, vì X không cho một ứng dụng như Infinitary vào bằng cách nào khác.
+X trừ phí mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản nhà phát triển đó, theo giá riêng của X.
+
+1. Nhấn **X**, mục **Kết nối X qua ứng dụng của riêng bạn** sẽ mở ra.
+2. Nhấn **Mở bảng điều khiển nhà phát triển của X**, đăng nhập, rồi tạo một ứng dụng chỉ dùng cho Infinitary, trong gói **Pay-per-use** và môi trường **Production**.
+3. Trong phần cài đặt đăng nhập của ứng dụng, chọn **Native App**, cấp quyền **Read and write** và **Direct message**, rồi đặt địa chỉ quay lại của nó là `http://localhost:47613/callback`; **Sao chép** sẽ sao chép địa chỉ này.
+4. Mua tín dụng trên bảng điều khiển.
+5. Sao chép **OAuth 2.0 Client ID** của ứng dụng vào phần thiết lập. Native App không có Client Secret; chỉ nhập Client Secret cho ứng dụng bảo mật.
+6. Nhấn **Kết nối**, đăng nhập X trong trình duyệt bằng tài khoản cần kết nối rồi nhấn **Authorize app**.
+
+Hàng X hiển thị @tên người dùng của tài khoản.
+Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các thao tác X sau: tìm bài đăng gần đây, đọc một bài đăng, lượt nhắc bạn, một người và bài đăng của họ, và đọc tin nhắn trực tiếp là đọc; còn đăng bài, trả lời và gửi tin nhắn trực tiếp là gửi.
+Các công cụ khác của X vẫn tắt.
+**Cho phép trong tác vụ này** và **Luôn cho phép tại đây** cho một câu trả lời áp dụng cho các câu trả lời vào đúng bài đăng đó, cho một tin nhắn trực tiếp là cuộc trò chuyện hoặc người đó, và cho một bài đăng mới chỉ đúng bài đăng đó.
+X chỉ cho bạn trả lời một bài đăng có nhắc tới hoặc trích dẫn bạn, và chỉ gửi tin nhắn trực tiếp cho người đã nhắn bạn trước.
+Khi hết tín dụng, hàng X báo điều đó kèm **Mở bảng điều khiển nhà phát triển của X**, và các thao tác của X không làm gì cho đến khi bạn mua thêm.
+Khi X yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
+Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa** trong mục **Dữ liệu**, có nêu nội dung X khi đang có một hàng X, xóa sớm hơn, và gỡ một hàng X cũng xóa luôn.
+Để kết nối một tài khoản X khác, nhấn **X** lần nữa, giữ lựa chọn **Ứng dụng mà X dùng**, và đặt cho hàng của nó một tên khác.
+Gỡ một hàng X sẽ quên đăng nhập của nó; X vẫn giữ quyền truy cập của ứng dụng bạn cho đến khi bạn gỡ nó trong các ứng dụng đã kết nối của X, mà thẻ mục đề nghị mở cho bạn.
+Thuyền phó cũng có thể đề xuất X trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.
 
 #### Máy chủ cần một ứng dụng của riêng bạn {#a-server-that-needs-an-app-of-your-own}
 

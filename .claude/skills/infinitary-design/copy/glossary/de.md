@@ -68,6 +68,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | conversation | Unterhaltung | Replaces session and transcript. |
 | could not start (the Tasks count) | Start gescheitert | "1 Start gescheitert": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Konnte nicht starten". |
 | credits (a provider's, paid past the allowance) | Guthaben | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | Guthaben | The same word as a provider's credits; „nutzungsabhängiges Guthaben“ where the pay-per-use sense matters. |
 | crew | Crew | Common in German; "Besatzung" reads stiffer. |
 | Crew actions | Crew-Aktionen | Settings → General's setting |
 | crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
@@ -79,6 +80,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | default (a card question's option a skip sends) | Standardwahl | The option a skipped card question sends; "Standard" stays the rigor level. |
 | Delivery | Lieferung | |
 | demo / its recording | Demo / Aufnahme | |
+| developer console (X's, where a person makes an X app) | Entwicklerkonsole | Feminine, „die Entwicklerkonsole von X“; X's own labels on it stay English, since its console is English-only. |
 | Devices | Geräte | |
 | Diagnostics / Contribution (Sharing) | Diagnose / Beitrag | The two Sharing switches; what Diagnostics sends is "Diagnosedaten". |
 | direction (a standing knowledge entry) | Vorgabe | Kept apart from its kinds: instruction "Anweisung", advice "Rat" |

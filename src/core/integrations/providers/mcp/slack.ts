@@ -93,10 +93,10 @@ export const SLACK_ABOUT =
   "Read a thread with slack_read_thread, the conversation id and the thread's first timestamp; read a conversation with slack_read_channel. " +
   "A send names its conversation by id, and a yes to send covers that one conversation.";
 
-/** The wait when Slack says 429 with no Retry-After it can be read from. */
+/** The wait when a service says 429 with no Retry-After it can be read from. */
 export const SLACK_WAIT_UNSAID_MS = 60_000;
 
-/** How long to wait, in milliseconds, from Slack's Retry-After (seconds, or an HTTP date). */
+/** How long to wait, in milliseconds, from a Retry-After (seconds, or an HTTP date). */
 export function retryAfterMs(header: string | null, now: number): number {
   const said = header?.trim() ?? "";
   if (/^\d+$/.test(said)) return Number(said) * 1000;
@@ -119,11 +119,12 @@ export function calledTool(body: RequestInit["body"]): string | undefined {
 }
 
 /**
- * When each tool of each Slack server runs again after Slack answered it
- * 429: Slack limits each tool on its own, so one waits while the others run.
- * The waits live in memory, so a restart forgets them and Slack says again.
+ * When each tool of each server runs again after its service answered it
+ * 429: Slack and X limit each tool on its own, so one waits while the
+ * others run. `service` names the service in the refusal. The waits live in
+ * memory, so a restart forgets them and the service says again.
  */
-export function slackRateWaits(now: () => number) {
+export function rateWaits(now: () => number, service: string) {
   const until = new Map<string, number>();
   const keyOf = (id: string, tool: string) => JSON.stringify([id, tool]);
   /** The refusal a call before the tool's wait ends answers; undefined once it ended. */
@@ -137,7 +138,7 @@ export function slackRateWaits(now: () => number) {
     }
     return {
       // i18n-exempt: words served to the crew, which stay English
-      text: `Slack asked ${tool} to wait: it runs again after ${new Date(at).toISOString()}. Nothing ran; call it again after then.`,
+      text: `${service} asked ${tool} to wait: it runs again after ${new Date(at).toISOString()}. Nothing ran; call it again after then.`,
       refused: "refused",
     };
   };
@@ -156,7 +157,7 @@ export function slackRateWaits(now: () => number) {
           );
         return response;
       },
-    /** A call Slack refused 429: the wait its fetch kept, or the unsaid minute when it kept none. */
+    /** A call the service refused 429: the wait its fetch kept, or the unsaid minute when it kept none. */
     limited: (id: string, tool: string): IntegrationAnswer | undefined => {
       const key = keyOf(id, tool);
       if (!((until.get(key) ?? 0) > now())) until.set(key, now() + retryAfterMs(null, now()));

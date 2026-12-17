@@ -11,11 +11,13 @@ source:
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "a17c3690c8cb2981"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "1245b807b2915fe5"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -206,7 +208,7 @@ Un serveur ajouté plus tôt à une telle adresse reste dans la liste, suspendu,
 La même limite s’applique à une page de connexion sur cet ordinateur.
 
 Votre organisation peut aussi n’autoriser que certains serveurs MCP et bloquer certains de leurs outils.
-Cela vaut aussi pour Notion, Linear, Atlassian, Slack et Google, qui se connectent par des serveurs MCP.
+Cela vaut aussi pour Notion, Linear, Atlassian, Slack, X et Google, qui se connectent par des serveurs MCP.
 Un serveur qu’elle n’autorise pas ne peut pas être ajouté, et un serveur ajouté plus tôt affiche **Bloqué par votre organisation** et ne démarre pas, en gardant ses clés et sa connexion, jusqu’à ce que vous le retiriez ou que votre organisation l’autorise.
 Un outil bloqué reste dans la liste des actions de son serveur, marqué **Bloqué par votre organisation**, et l’équipage ne peut pas l’appeler.
 **Réglages**, **Général** affiche alors **Serveurs MCP autorisés** et **Outils MCP bloqués** sous **Défini par votre organisation**.
@@ -246,6 +248,30 @@ Chercher et lire lisent, envoyer ou programmer un message et partager un fichier
 Quand Slack demande à Infinitary de ralentir, cette action attend le temps que Slack indique avant de repartir.
 Pour connecter un deuxième espace de travail, appuyez de nouveau sur **Slack** et donnez un autre nom à sa ligne.
 Votre second peut aussi vous proposer Slack sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.
+
+#### X {#x}
+
+**X**, à côté de **Slack**, connecte X par une app X que vous créez sur la console développeur de X, car X ne laisse entrer une app comme Infinitary d’aucune autre façon.
+X facture chaque appel sur les crédits à l’usage de ce compte développeur, à ses propres prix.
+
+1. Appuyez sur **X**, qui ouvre **Connecter X par votre propre app**.
+2. Appuyez sur **Ouvrir la console développeur de X**, connectez-vous et créez une app réservée à Infinitary, dans l’offre **Pay-per-use** et l’environnement **Production**.
+3. Dans les réglages de connexion de l’app, choisissez **Native App**, donnez-lui l’accès **Read and write** et **Direct message**, et réglez son adresse de retour sur `http://localhost:47613/callback` ; **Copier** la copie.
+4. Achetez des crédits sur la console.
+5. Copiez l’**OAuth 2.0 Client ID** de l’app dans la configuration. Une Native App n’a pas de Client Secret ; n’en saisissez un que pour une app confidentielle.
+6. Appuyez sur **Connecter**, connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur **Authorize app**.
+
+La ligne X affiche le @nom d’utilisateur du compte.
+Votre second et votre équipage n’atteignent que ces actions de X : chercher les publications récentes, lire une publication, vos mentions, une personne et ses publications, et lire les messages privés, qui lisent ; publier, répondre et envoyer un message privé, qui envoient.
+Les autres outils de X restent désactivés.
+**Autoriser pour cette tâche** et **Toujours autoriser ici** couvrent, sur une réponse, les réponses à cette seule publication, sur un message privé, cette conversation ou cette personne, et sur une nouvelle publication, uniquement cette publication exacte.
+X ne vous laisse répondre qu’à une publication qui vous mentionne ou vous cite, et envoyer un message privé qu’à quelqu’un qui vous a écrit en premier.
+Quand vos crédits sont épuisés, la ligne X l’indique avec **Ouvrir la console développeur de X**, et les actions de X ne font rien tant que vous n’en achetez pas d’autres.
+Quand X demande à Infinitary de ralentir, cette action attend le temps que X indique avant de repartir.
+Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer** sous **Données**, qui nomme le contenu X tant qu’une ligne X existe, l’efface plus tôt, et retirer une ligne X l’efface aussi.
+Pour connecter un autre compte X, appuyez de nouveau sur **X**, gardez **L’app utilisée par X** choisie et donnez un autre nom à sa ligne.
+Retirer une ligne X oublie sa connexion ; X garde l’accès de votre app jusqu’à ce que vous le retiriez dans les apps connectées de X, que l’onglet propose d’ouvrir.
+Votre second peut aussi vous proposer X sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.
 
 #### Un serveur qui a besoin de votre propre app {#a-server-that-needs-an-app-of-your-own}
 

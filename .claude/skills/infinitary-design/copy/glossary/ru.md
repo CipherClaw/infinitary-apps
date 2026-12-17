@@ -76,6 +76,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | conversation | разговор | Replaces session and transcript. |
 | could not start (the Tasks count) | сбой запуска | "1 сбой запуска": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Не удалось запустить". |
 | credits (a provider's, paid past the allowance) | кредиты | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | кредиты | The same word as a provider's credits; «кредиты оплаты по факту» where the pay-per-use sense matters. |
 | crew | экипаж | A ship's crew; kept apart from "команда", which names a keyboard command. |
 | Crew actions | Действия экипажа | Settings → General's setting |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
@@ -87,6 +88,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | default (a card question's option a skip sends) | вариант по умолчанию | The option a skipped card question sends; "Стандартно" stays the rigor level. |
 | Delivery | Доставка | |
 | demo / its recording | демо / запись | |
+| developer console (X's, where a person makes an X app) | консоль разработчика | Feminine, «консоль разработчика X»; X's own labels on it stay English, since its console is English-only. |
 | Devices | Устройства | |
 | Diagnostics / Contribution (Sharing) | Диагностика / Вклад | The two Sharing switches; what Diagnostics sends is "диагностические данные". |
 | direction (a standing knowledge entry) | указание | Kept apart from its kinds: instruction "инструкция", advice "совет". |

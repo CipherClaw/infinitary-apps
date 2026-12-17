@@ -11,11 +11,13 @@ source:
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
-    "ce24689b954296dc"
+    "a17c3690c8cb2981"
   "#a-server-that-asks-you-to-sign-in":
     "1a7eba7bde140bc3"
   "#slack":
     "ac4e0d07820e5b76"
+  "#x":
+    "1245b807b2915fe5"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -206,7 +208,7 @@ Ein Server, den du früher unter einer solchen Adresse hinzugefügt hast, bleibt
 Dieselbe Beschränkung gilt für eine Anmeldeseite auf diesem Computer.
 
 Deine Organisation kann außerdem nur bestimmte MCP-Server erlauben und einzelne ihrer Werkzeuge blockieren.
-Das gilt auch für Notion, Linear, Atlassian, Slack und Google, die sich über MCP-Server verbinden.
+Das gilt auch für Notion, Linear, Atlassian, Slack, X und Google, die sich über MCP-Server verbinden.
 Einen Server, den sie nicht erlaubt, kannst du nicht hinzufügen, und einer, den du früher hinzugefügt hast, zeigt **Von deiner Organisation blockiert** und startet nicht; seine Schlüssel und seine Anmeldung bleiben erhalten, bis du ihn entfernst oder deine Organisation ihn erlaubt.
 Ein blockiertes Werkzeug bleibt unter den Aktionen seines Servers aufgeführt, markiert mit **Von deiner Organisation blockiert**, und die Crew kann es nicht aufrufen.
 **Einstellungen**, **Allgemein** führt dann **Erlaubte MCP-Server** und **Blockierte MCP-Werkzeuge** unter **Von deiner Organisation festgelegt** auf.
@@ -246,6 +248,30 @@ Suchen und Lesen liest, eine Nachricht senden oder planen und eine Datei teilen 
 Wenn Slack Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie Slack sagt, bevor sie wieder läuft.
 Für einen zweiten Workspace drück **Slack** noch einmal und gib seiner Zeile einen anderen Namen.
 Dein erster Offizier kann dir Slack auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
+
+#### X {#x}
+
+**X** neben **Slack** verbindet X über eine X-App, die du in der Entwicklerkonsole von X erstellst, denn anders lässt X eine App wie Infinitary nicht herein.
+X berechnet jeden Aufruf zu eigenen Preisen vom nutzungsabhängigen Guthaben dieses Entwicklerkontos.
+
+1. Drück **X**; es öffnet sich **X über eine eigene App verbinden**.
+2. Drück **Entwicklerkonsole von X öffnen**, melde dich an und erstell eine App nur für Infinitary, im Paket **Pay-per-use** und in der Umgebung **Production**.
+3. Wähl in den Anmeldeeinstellungen der App **Native App**, gib ihr den Zugriff **Read and write** und **Direct message** und setz ihre Rücksprungadresse auf `http://localhost:47613/callback`; **Kopieren** kopiert sie.
+4. Kauf Guthaben in der Konsole.
+5. Kopier die **OAuth 2.0 Client ID** der App in die Einrichtung. Eine Native App hat kein Client Secret; gib eines nur für eine vertrauliche App ein.
+6. Drück **Verbinden**, melde dich im Browser mit dem Konto, das du verbinden willst, bei X an und drück **Authorize app**.
+
+Die Zeile für X zeigt das @Handle des Kontos.
+Dein erster Offizier und deine Crew erreichen nur diese Aktionen von X: zum Lesen aktuelle Posts suchen, einen Post lesen, deine Erwähnungen, eine Person und ihre Posts sowie Direktnachrichten lesen; zum Senden posten, antworten und eine Direktnachricht senden.
+Die übrigen Werkzeuge von X bleiben aus.
+**Für diese Aufgabe erlauben** und **Hier immer erlauben** gelten bei einer Antwort für Antworten auf diesen einen Post, bei einer Direktnachricht für diese Unterhaltung oder Person und bei einem neuen Post nur für genau diesen Post.
+X lässt dich nur auf einen Post antworten, der dich erwähnt oder zitiert, und eine Direktnachricht nur an jemanden senden, der dir zuerst geschrieben hat.
+Wenn dein Guthaben aufgebraucht ist, sagt das die Zeile für X mit **Entwicklerkonsole von X öffnen**, und die Aktionen von X tun nichts, bis du neues kaufst.
+Wenn X Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
+Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile mit **Löschen** unter **Daten**, die X-Inhalte nennt, solange es eine Zeile für X gibt, löscht es früher, und das Entfernen einer Zeile für X löscht es auch.
+Für ein weiteres X-Konto drück **X** noch einmal, lass **Die App, die X verwendet** ausgewählt und gib seiner Zeile einen anderen Namen.
+Das Entfernen einer Zeile für X vergisst ihre Anmeldung; X behält den Zugriff deiner App, bis du ihn bei den verbundenen Apps von X entfernst, die der Tab dir zu öffnen anbietet.
+Dein erster Offizier kann dir X auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.
 
 #### Ein Server, der eine eigene App braucht {#a-server-that-needs-an-app-of-your-own}
 

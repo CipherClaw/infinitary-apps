@@ -31,6 +31,7 @@ import {
 } from "@shared/mcpPolicy";
 import { isSlackAddress, SLACK_USER_SCOPES } from "@shared/slack";
 import { cutTextEnd } from "@shared/textCut";
+import { isXAddress, X_DATA_FENCE, X_NAME, X_SCOPES } from "@shared/x";
 import { type HttpCredential, httpSecretBroker } from "../../../secrets/httpBroker";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
 import type { UseState } from "../../../secrets/requests";
@@ -61,13 +62,15 @@ import {
   listed,
   MCP_READ_RESOURCE,
   MCP_RESOURCE_EVENT,
+  type McpKnownService,
+  offeredTools,
   resourceAnswer,
   savedLists,
   titleOf,
   toolAnswer,
 } from "./mcpActions";
 import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
-import { addClient, exchangeForm, ownAppOf } from "./ownApp";
+import { addClient, exchangeForm, keptAppSignIn, ownAppOf } from "./ownApp";
 import { findProgram } from "./program";
 import {
   factsOf,
@@ -85,9 +88,11 @@ import {
   SIGN_IN_REQUEST_MS,
   signInToServer,
 } from "./signIn";
-import { SLACK_ABOUT, slackRateWaits } from "./slack";
+import { rateWaits, SLACK_ABOUT } from "./slack";
 import { isSlackEvent, slackApiReach, slackEventLooks } from "./slackEvents";
 import { type McpSavedServer, type McpSavedSignIn, McpServerStore, McpSignInStore } from "./store";
+import { X_ABOUT } from "./x";
+import { X_KEPT, xAccountOf, xCredits } from "./xRow";
 
 /**
  * MCP servers as integrations (docs/integrations.md, "MCP servers"; INF-775
@@ -181,6 +186,8 @@ type Link = {
   closed: boolean;
   /** It reaches Slack's MCP server, whose refusals have words of their own. */
   slack?: true;
+  /** It reaches X's MCP server, whose 429s hold one tool as Slack's do. */
+  x?: true;
 };
 
 /** A server could not be reached or started; the message says why in the person's words. */
@@ -282,10 +289,17 @@ export function mcpIntegration(
   const exchanging = new Map<string, { signIn: McpSavedSignIn; token: string }>();
   /** The network class each sign-in address the broker sends to was reached under. */
   const brokerNetworks = new Map<string, NonNullable<McpSavedServer["network"]>>();
-  const slackWaits = slackRateWaits(now);
-  /** The address a saved line's address is reached at: Slack's stand-in in a run that names one. */
+  // i18n-exempt: a service's name
+  const slackWaits = rateWaits(now, "Slack");
+  const xWaits = rateWaits(now, X_NAME);
+  const credits = xCredits(options.changed);
+  /** The address a saved line's address is reached at: Slack's or X's stand-in in a run that names one. */
   const reachOf = (address: string): string =>
-    options.slackReach && isSlackAddress(address) ? options.slackReach : address;
+    options.slackReach && isSlackAddress(address)
+      ? options.slackReach
+      : options.xReach && isXAddress(address)
+        ? options.xReach
+        : address;
 
   const save = (next: McpSavedServer[]) => {
     store.write(next);
@@ -374,7 +388,12 @@ export function mcpIntegration(
       );
       const reached = guardedMcpFetch(destination, options.resolve);
       if (isSlackAddress(runs.url)) link.slack = true;
-      const guarded = link.slack ? slackWaits.watch(server.id, reached) : reached;
+      if (isXAddress(runs.url)) link.x = true;
+      const guarded = link.slack
+        ? slackWaits.watch(server.id, reached)
+        : link.x
+          ? xWaits.watch(server.id, reached)
+          : reached;
       // Listening for a sign-in's ask sends no key: it is what a server says
       // before anyone has signed in.
       if (heard) {
@@ -766,6 +785,24 @@ export function mcpIntegration(
       (entry) => entry.key === ref || entry.clientKey === ref,
     );
 
+  /** Who a sign-in at X's address is, read once as it is made, kept as the row's account. */
+  const noteWho = async (id: string, url: string, link: Link) => {
+    const pending = pendingSignIns.get(id);
+    if (!pending || !isXAddress(url)) return;
+    const account = await xAccountOf(link.client);
+    // In place: the attempt that made this record tells it from a later one by identity (`dropPending`).
+    if (account && pendingSignIns.get(id) === pending) pending.account = account;
+  };
+
+  /** Another row's kept app, which only a server at the same address may use again. */
+  const keptAppAt = (from: string, url: string): McpSavedSignIn => {
+    const signIn = keptAppSignIn(from, url, signIns, servers);
+    if (signIn) return signIn;
+    throw new McpConnectError(
+      "That app is not kept here for this server. Paste the app's Client ID instead.",
+    );
+  };
+
   /**
    * Sign in to the server saved at `url` in the person's browser, keep its keys -
    * the lasting key and any client key in Secrets, the access key in
@@ -788,9 +825,16 @@ export function mcpIntegration(
       throw new McpConnectError(
         `${name} asks for a sign-in, which Infinitary keeps in Secrets. Secrets is not offered on this computer.`,
       );
-    const again = earlier?.ownApp ? earlier : undefined;
-    const app = ownAppOf(handle.app, again, (signIn, token, form) =>
-      exchangeKept(id, name, { signIn, token }, form),
+    const choice = handle.app;
+    // Another row's app, used again for a second account: only one this
+    // binding keeps for a server at the same address, whose saved token
+    // address alone then receives the app's secret (`exchangeRequest`).
+    const reused = choice && "keptFrom" in choice ? keptAppAt(choice.keptFrom, url) : undefined;
+    const again = reused ?? (earlier?.ownApp ? earlier : undefined);
+    const app = ownAppOf(
+      choice && "clientId" in choice ? choice : undefined,
+      again,
+      (signIn, token, form) => exchangeKept(id, name, { signIn, token }, form),
     );
     const issued = await signInToServer({
       name,
@@ -803,7 +847,11 @@ export function mcpIntegration(
       restrictLoopback: restrict(),
       ...(app ? { app } : {}),
       appPort: ownAppPort,
-      ...(isSlackAddress(url) ? { declared: SLACK_USER_SCOPES } : {}),
+      ...(isSlackAddress(url)
+        ? { declared: SLACK_USER_SCOPES }
+        : isXAddress(url)
+          ? { declared: X_SCOPES }
+          : {}),
       open: async (page, to, tokenHost) => {
         await open(page, to);
         handle.opened({ page, ...(tokenHost ? { tokenHost } : {}), again: () => open(page, to) });
@@ -1205,18 +1253,22 @@ export function mcpIntegration(
     reach: slackApiReach(options.slackReach, networkOf, options.resolve),
     auth: (id) => (signInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined),
   });
-  const slackServer = (server: Pick<McpSavedServer, "runs">): boolean => {
+  /** The service a server's address is, when the binding knows it by that address. */
+  const serviceOf = (server: Pick<McpSavedServer, "runs">): McpKnownService | undefined => {
     try {
       const runs = parseRuns(server.runs);
-      return runs.kind === "address" && isSlackAddress(runs.url);
+      if (runs.kind !== "address") return undefined;
+      return isSlackAddress(runs.url) ? "slack" : isXAddress(runs.url) ? "x" : undefined;
     } catch {
-      return false;
+      return undefined;
     }
   };
+  const slackServer = (server: Pick<McpSavedServer, "runs">): boolean =>
+    serviceOf(server) === "slack";
 
   const connectionOf = (server: McpSavedServer): IntegrationConnection => ({
     id: server.id,
-    account: null,
+    account: signIns.find((entry) => entry.id === server.id)?.account ?? null,
     health: server.health,
     ...withHeld(heldByPolicy(server)),
     ...withFacts(serverFacts(server.runs)),
@@ -1224,16 +1276,24 @@ export function mcpIntegration(
     runs: server.runs,
     ...runsAtOf(server.runs),
     ...(!isAddress(server.runs) ? { canEditRuns: true as const } : {}),
-    actions: actionsOf(server, slackServer(server)),
-    ...(slackServer(server) ? { about: SLACK_ABOUT } : {}),
-    ...eventsOf(server, slackServer(server)),
+    actions: actionsOf(server, serviceOf(server)),
+    ...(serviceOf(server) === "slack" ? { about: SLACK_ABOUT } : {}),
+    ...(serviceOf(server) === "x" ? { about: X_ABOUT } : {}),
+    ...eventsOf(server, serviceOf(server)),
     ...(signIns.some((entry) => entry.id === server.id) ? { signIn: true as const } : {}),
-    ...(isAddress(server.runs) ? { fence: MCP_DATA_FENCE } : {}),
+    ...(serviceOf(server) === "x"
+      ? { fence: X_DATA_FENCE, kept: X_KEPT }
+      : isAddress(server.runs)
+        ? { fence: MCP_DATA_FENCE }
+        : {}),
+    ...(credits.has(server.id) ? { outOfCredits: true as const } : {}),
   });
 
   return {
     kind: "mcp",
     many: true,
+    // X's words go after their days even once every X row is removed.
+    keptLabels: [{ label: X_DATA_FENCE, ...X_KEPT }],
     // A file that could not be read may hold servers, so it is never read as none.
     saved: () => servers.length > 0 || launched === undefined,
     connections: () => servers.map(connectionOf),
@@ -1312,6 +1372,7 @@ export function mcpIntegration(
         }
         try {
           const lists = savedLists(await listed(link.client));
+          if (address && pendingSignIns.has(id)) await noteWho(id, address, link);
           // A sign-in its wait ended (cancelled, replaced or past its time
           // limit) while the server answered is never saved.
           if (pendingSignIns.has(id)) signIn?.signal.throwIfAborted();
@@ -1440,6 +1501,7 @@ export function mcpIntegration(
         mine = await signInFor(id, server.name, url, network, challenge, handle, earlier);
         const link = await connectSignedIn(server);
         try {
+          await noteWho(id, url, link);
           handle.signal.throwIfAborted();
           const made = pendingSignIns.get(id);
           if (made) saveSignIns([...signIns.filter((entry) => entry.id !== id), made]);
@@ -1471,6 +1533,7 @@ export function mcpIntegration(
 
     remove: async (id) => {
       editing.delete(id);
+      credits.forget(id);
       const removed = servers.find((entry) => entry.id === id);
       void stop(id);
       save(servers.filter((entry) => entry.id !== id));
@@ -1512,13 +1575,15 @@ export function mcpIntegration(
         const link = linked();
         return { text: resourceAnswer(await link.client.readResource({ uri })) };
       }
-      const tool = server.tools.find((entry) => entry.action === action);
+      const service = serviceOf(server);
+      const tool = offeredTools(server, service).find((entry) => entry.action === action);
       if (!tool) return { text: `${server.name} has no action ${action}.`, refused: "invalid" };
       const facts = serverFacts(server.runs);
       if (facts && toolDenied(policy.deniedMcpTools, facts, tool.tool))
         return { text: toolDeniedWords(server.name, tool.tool), refused: "refused" };
-      const slack = slackServer(server);
-      const waiting = slack ? slackWaits.refusal(id, tool.tool) : undefined;
+      const slack = service === "slack";
+      const waits = slack ? slackWaits : service === "x" ? xWaits : undefined;
+      const waiting = waits?.refusal(id, tool.tool);
       if (waiting) return waiting;
       // The service checked this tool's current declaration and either a
       // persistent grant or the captain's once-only choice before reaching it.
@@ -1535,16 +1600,20 @@ export function mcpIntegration(
         const out = signedOutBy(id, error);
         if (out) throw out;
         if (error instanceof McpConnectError) throw error;
-        // Slack refused the call for its rate: the tool did not run, and waits out its Retry-After.
+        // Slack or X refused the call for its rate: the tool did not run, and waits out its Retry-After.
         const waited =
-          slack && SdkHttpError.isInstance(error) && error.status === 429
-            ? slackWaits.limited(id, tool.tool)
+          waits && SdkHttpError.isInstance(error) && error.status === 429
+            ? waits.limited(id, tool.tool)
             : undefined;
         if (waited) return waited;
+        // X refused the call because the person's credits ran out: nothing ran.
+        if (service === "x" && SdkHttpError.isInstance(error) && error.status === 402)
+          return credits.ranOut(id, server.name);
         // The call left for the server: whether its tool acted is not known.
         throw new IntegrationOutcomeUnknown(error instanceof Error ? error.message : String(error));
       }
-      return toolAnswer(result);
+      // X passes its API's 402 on in the tool's own failed answer.
+      return service === "x" ? credits.answered(id, server.name, result) : toolAnswer(result);
     },
 
     look: async (id, event, cursor, filter): Promise<IntegrationLook> => {

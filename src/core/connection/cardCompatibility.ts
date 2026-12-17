@@ -102,6 +102,8 @@ export const MCP_OWN_APPS = contractChange("mcp-own-app");
  * integrations view's `signingIn`, which an older view reads strictly.
  */
 export const MCP_OWN_APP_TOKEN_HOST = contractChange("mcp-own-app-token-host");
+/** X's row: its credits line and a second row's kept app (`x-integration.md`). */
+export const X_INTEGRATION = contractChange("x-integration");
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");
@@ -396,7 +398,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     type Listed = { integrations: object[]; signingIn?: object };
     const view = value as Partial<Listed> & { view?: Listed };
     const strip = (listed: Listed): object => {
-      const rowFields = ["runsRevision", "runsAt"].filter((field) => unread.includes(field));
+      const rowFields = ["runsRevision", "runsAt", "outOfCredits"].filter((field) =>
+        unread.includes(field),
+      );
       const rows =
         rowFields.length > 0
           ? {
@@ -485,6 +489,7 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
+      unread.includes("outOfCredits") ||
       unread.includes("signInAttempt") ||
       unread.includes("signInTokenHost"))
   );

@@ -87524,6 +87524,668 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connect Slack through your team's own app`;
   }
+  function integrationsXOfferBody(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتصل ${name} عبر تطبيق X تنشئه في وحدة تحكم المطورين في X، ويُدفع من اعتمادات X الخاصة بك. ثم تسألك أدواته على بطاقة حتى تختار السماح دائمًا.`;
+      case "de":
+        return `${name} verbindet sich über eine X-App, die du in der Entwicklerkonsole von X erstellst, und wird aus deinem eigenen X-Guthaben bezahlt. Ihre Werkzeuge fragen dich dann auf einer Karte, bis du Immer erlauben wählst.`;
+      case "es":
+        return `${name} se conecta a través de una app de X que creas en la consola de desarrolladores de X y se paga con tus propios créditos de X. Sus herramientas te preguntan en una tarjeta hasta que elijas Permitir siempre.`;
+      case "fr":
+        return `${name} se connecte par une app X que vous créez sur la console développeur de X, payée avec vos propres crédits X. Ses outils vous demandent ensuite sur une carte jusqu’à ce que vous choisissiez Toujours autoriser.`;
+      case "ja":
+        return `${name} は、X の開発者コンソールで自分で作る X アプリを通して接続し、自分の X クレジットで支払います。そのツールは、常に許可を選ぶまでカードであなたに確認します。`;
+      case "ko":
+        return `${name}은(는) X 개발자 콘솔에서 직접 만든 X 앱을 통해 연결되며, 내 X 크레딧으로 비용을 내요. 그 도구는 항상 허용을 고를 때까지 카드로 물어봐요.`;
+      case "pl":
+        return `Integracja ${name} łączy się przez aplikację X, którą tworzysz w konsoli deweloperskiej X, i jest opłacana z twoich własnych kredytów X. Potem narzędzia tej integracji pytają cię na karcie, dopóki nie wybierzesz „Zawsze zezwalaj”.`;
+      case "pt-BR":
+        return `${name} se conecta por um app do X que você cria no console de desenvolvedor do X, pago com seus próprios créditos do X. As ferramentas dele perguntam a você em um cartão até você escolher Sempre permitir.`;
+      case "ru":
+        return `${name} подключается через приложение X, которое вы создаёте в консоли разработчика X, и оплачивается из ваших собственных кредитов X. Его инструменты спрашивают вас на карточке, пока вы не выберете «Разрешать всегда».`;
+      case "vi":
+        return `${name} kết nối qua một ứng dụng X bạn tạo trên bảng điều khiển nhà phát triển của X, trả bằng tín dụng X của chính bạn. Sau đó các công cụ của nó hỏi bạn trên một thẻ cho đến khi bạn chọn Luôn cho phép.`;
+      case "zh-Hans":
+        return `${name} 通过你在 X 开发者控制台上创建的 X 应用连接，费用从你自己的 X 点数中支付。之后它的工具会在卡片上询问你，直到你选择始终允许。`;
+      case "zh-Hant":
+        return `${name} 透過你在 X 開發者控制台上建立的 X 應用程式連線，費用從你自己的 X 點數中支付。之後它的工具會在卡片上詢問你，直到你選擇一律允許。`;
+      case "en-XA":
+        return `[${name} çöññéçţš ţĥŕöûĝĥ áñ Ẋ áþþ ýöû ɱáķé öñ Ẋ'š ðéṽéļöþéŕ çöñšöļé, þáîð ƒŕöɱ ýöûŕ öŵñ Ẋ çŕéðîţš. Îţš ţööļš ţĥéñ ášķ ýöû öñ á çáŕð ûñţîļ ýöû çĥööšé Åļŵáýš áļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ connects through an X app you make on X's developer console, paid from your own X credits. Its tools then ask you on a card until you choose Always allow.‬`;
+    }
+    return `${name} connects through an X app you make on X's developer console, paid from your own X credits. Its tools then ask you on a card until you choose Always allow.`;
+  }
+  function integrationsXOfferOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح التكاملات: يُفتح إعداد X، ولا يبدأ شيء حتى تضغط اتصال.`;
+      case "de":
+        return `Integrationen öffnen: Die Einrichtung für X öffnet sich, und nichts beginnt, bevor du Verbinden drückst.`;
+      case "es":
+        return `Abrir Integraciones: se abre la configuración de X, y nada empieza hasta que pulses Conectar.`;
+      case "fr":
+        return `Ouvrir Intégrations : la configuration de X s’ouvre, et rien ne démarre avant que vous appuyiez sur Connecter.`;
+      case "ja":
+        return `連携を開くと X の設定が開きます。接続を押すまで何も始まりません。`;
+      case "ko":
+        return `연동 열기: X 설정이 열리고, 연결을 누를 때까지 아무것도 시작되지 않아요.`;
+      case "pl":
+        return `Otwórz Integracje: otworzy się konfiguracja X i nic się nie zacznie, dopóki nie naciśniesz „Połącz”.`;
+      case "pt-BR":
+        return `Abrir Integrações: a configuração do X abre, e nada começa até você pressionar Conectar.`;
+      case "ru":
+        return `Открыть Интеграции: откроется настройка X, и ничего не начнётся, пока вы не нажмёте «Подключить».`;
+      case "vi":
+        return `Mở Tích hợp: phần thiết lập X mở ra, và không gì bắt đầu cho đến khi bạn nhấn Kết nối.`;
+      case "zh-Hans":
+        return `打开集成：X 的设置会打开，你按下连接之前什么都不会开始。`;
+      case "zh-Hant":
+        return `開啟整合：X 的設定會開啟，你按下連線之前什麼都不會開始。`;
+      case "en-XA":
+        return `[Öþéñ Îñţéĝŕáţîöñš: Ẋ'š šéţûþ öþéñš, áñð ñöţĥîñĝ šţáŕţš ûñţîļ ýöû þŕéšš Çöññéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Integrations: X's setup opens, and nothing starts until you press Connect.‬`;
+    }
+    return `Open Integrations: X's setup opens, and nothing starts until you press Connect.`;
+  }
+  function integrationsXOpenConnectedApps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح التطبيقات المتصلة في X`;
+      case "de":
+        return `Verbundene Apps bei X öffnen`;
+      case "es":
+        return `Abrir las apps conectadas de X`;
+      case "fr":
+        return `Ouvrir les apps connectées de X`;
+      case "ja":
+        return `X の接続済みアプリを開く`;
+      case "ko":
+        return `X의 연결된 앱 열기`;
+      case "pl":
+        return `Otwórz połączone aplikacje w X`;
+      case "pt-BR":
+        return `Abrir os apps conectados do X`;
+      case "ru":
+        return `Открыть подключённые приложения X`;
+      case "vi":
+        return `Mở các ứng dụng đã kết nối của X`;
+      case "zh-Hans":
+        return `打开 X 的已连接应用`;
+      case "zh-Hant":
+        return `開啟 X 的已連結應用程式`;
+      case "en-XA":
+        return `[Öþéñ Ẋ'š çöññéçţéð áþþš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open X's connected apps‬`;
+    }
+    return `Open X's connected apps`;
+  }
+  function integrationsXOutOfCredits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفدت اعتمادات X، لذا يرفض X استدعاءاته حتى تشتري المزيد.`;
+      case "de":
+        return `Das Guthaben bei X ist aufgebraucht, daher lehnt X die Aufrufe ab, bis du neues kaufst.`;
+      case "es":
+        return `Se acabaron los créditos de X, así que X rechaza sus llamadas hasta que compres más.`;
+      case "fr":
+        return `Les crédits X sont épuisés, donc X refuse ses appels jusqu’à ce que vous en achetiez d’autres.`;
+      case "ja":
+        return `X のクレジットが尽きたため、追加で購入するまで X は呼び出しを拒否します。`;
+      case "ko":
+        return `X 크레딧이 떨어져서, 더 구매할 때까지 X가 호출을 거부해요.`;
+      case "pl":
+        return `Kredyty X się skończyły, więc X odrzuca wywołania, dopóki nie dokupisz nowych.`;
+      case "pt-BR":
+        return `Os créditos do X acabaram, então o X recusa as chamadas até você comprar mais.`;
+      case "ru":
+        return `Кредиты X закончились, поэтому X отклоняет вызовы, пока вы не купите ещё.`;
+      case "vi":
+        return `Tín dụng X đã hết, nên X từ chối các lệnh gọi cho đến khi bạn mua thêm.`;
+      case "zh-Hans":
+        return `X 的点数已用完，在你购买更多之前 X 会拒绝它的调用。`;
+      case "zh-Hant":
+        return `X 的點數已用完，在你購買更多之前 X 會拒絕它的呼叫。`;
+      case "en-XA":
+        return `[Ẋ'š çŕéðîţš ŕáñ öûţ, šö Ẋ ŕéƒûšéš îţš çáļļš ûñţîļ ýöû ƀûý ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮X's credits ran out, so X refuses its calls until you buy more.‬`;
+    }
+    return `X's credits ran out, so X refuses its calls until you buy more.`;
+  }
+  function integrationsXRemoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أزال Infinitary تسجيل الدخول إلى X. يحتفظ X بوصول تطبيقك حتى تزيله من إعدادات X.`;
+      case "de":
+        return `Infinitary hat die Anmeldung bei X entfernt. X behält den Zugriff deiner App, bis du ihn in den Einstellungen von X entfernst.`;
+      case "es":
+        return `Infinitary quitó el inicio de sesión de X. X mantiene el acceso de tu app hasta que lo quites en la configuración de X.`;
+      case "fr":
+        return `Infinitary a supprimé la connexion X. X garde l’accès de votre app jusqu’à ce que vous le retiriez dans les réglages de X.`;
+      case "ja":
+        return `Infinitary は X のサインインを削除しました。X の設定で削除するまで、X はアプリのアクセスを保持します。`;
+      case "ko":
+        return `Infinitary가 X 로그인을 삭제했어요. X 설정에서 삭제할 때까지 X는 앱의 접근 권한을 유지해요.`;
+      case "pl":
+        return `Infinitary usunął logowanie do X. X zachowuje dostęp twojej aplikacji, dopóki nie usuniesz go w ustawieniach X.`;
+      case "pt-BR":
+        return `O Infinitary removeu o login do X. O X mantém o acesso do seu app até você removê-lo nas configurações do X.`;
+      case "ru":
+        return `Infinitary удалил вход в X. X сохраняет доступ вашего приложения, пока вы не удалите его в настройках X.`;
+      case "vi":
+        return `Infinitary đã gỡ đăng nhập X. X vẫn giữ quyền truy cập của ứng dụng bạn cho đến khi bạn gỡ nó trong phần cài đặt của X.`;
+      case "zh-Hans":
+        return `Infinitary 已移除 X 登录。在你于 X 的设置中移除之前，X 会保留你的应用的访问权限。`;
+      case "zh-Hant":
+        return `Infinitary 已移除 X 登入。在你於 X 的設定中移除之前，X 會保留你的應用程式的存取權。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéɱöṽéð ţĥé Ẋ šîĝñ-îñ. Ẋ ķééþš ýöûŕ áþþ'š áççéšš ûñţîļ ýöû ŕéɱöṽé îţ îñ Ẋ'š šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary removed the X sign-in. X keeps your app's access until you remove it in X's settings.‬`;
+    }
+    return `Infinitary removed the X sign-in. X keeps your app's access until you remove it in X's settings.`;
+  }
+  function integrationsXSetupAnotherApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطبيق X آخر`;
+      case "de":
+        return `Eine andere X-App`;
+      case "es":
+        return `Otra app de X`;
+      case "fr":
+        return `Une autre app X`;
+      case "ja":
+        return `別の X アプリ`;
+      case "ko":
+        return `다른 X 앱`;
+      case "pl":
+        return `Inna aplikacja X`;
+      case "pt-BR":
+        return `Outro app do X`;
+      case "ru":
+        return `Другое приложение X`;
+      case "vi":
+        return `Ứng dụng X khác`;
+      case "zh-Hans":
+        return `另一个 X 应用`;
+      case "zh-Hant":
+        return `另一個 X 應用程式`;
+      case "en-XA":
+        return `[Åñöţĥéŕ Ẋ áþþ ~~~~~]`;
+      case "ar-XB":
+        return `‮Another X app‬`;
+    }
+    return `Another X app`;
+  }
+  function integrationsXSetupClientId() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Client ID`;
+      case "de":
+        return `Client ID`;
+      case "es":
+        return `Client ID`;
+      case "fr":
+        return `Client ID`;
+      case "ja":
+        return `Client ID`;
+      case "ko":
+        return `Client ID`;
+      case "pl":
+        return `Client ID`;
+      case "pt-BR":
+        return `Client ID`;
+      case "ru":
+        return `Client ID`;
+      case "vi":
+        return `Client ID`;
+      case "zh-Hans":
+        return `Client ID`;
+      case "zh-Hant":
+        return `Client ID`;
+      case "en-XA":
+        return `[Çļîéñţ ÎÐ ~~~]`;
+      case "ar-XB":
+        return `‮Client ID‬`;
+    }
+    return `Client ID`;
+  }
+  function integrationsXSetupClientSecret() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Client Secret، لتطبيق سري فقط`;
+      case "de":
+        return `Client Secret, nur für eine vertrauliche App`;
+      case "es":
+        return `Client Secret, solo para una app confidencial`;
+      case "fr":
+        return `Client Secret, seulement pour une app confidentielle`;
+      case "ja":
+        return `Client Secret（機密アプリの場合のみ）`;
+      case "ko":
+        return `Client Secret(기밀 앱인 경우에만)`;
+      case "pl":
+        return `Client Secret, tylko dla aplikacji poufnej`;
+      case "pt-BR":
+        return `Client Secret, só para um app confidencial`;
+      case "ru":
+        return `Client Secret, только для конфиденциального приложения`;
+      case "vi":
+        return `Client Secret, chỉ dành cho ứng dụng bảo mật`;
+      case "zh-Hans":
+        return `Client Secret，仅限机密应用`;
+      case "zh-Hant":
+        return `Client Secret，僅限機密應用程式`;
+      case "en-XA":
+        return `[Çļîéñţ Šéçŕéţ, öñļý ƒöŕ á çöñƒîðéñţîáļ áþþ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Client Secret, only for a confidential app‬`;
+    }
+    return `Client Secret, only for a confidential app`;
+  }
+  function integrationsXSetupLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يسمح X لتطبيق مثل Infinitary بالدخول إلا عبر تطبيق X تنشئه في وحدة تحكم المطورين في X. ويخصم X ثمن كل استدعاء من اعتمادات الدفع حسب الاستخدام في ذلك الحساب.`;
+      case "de":
+        return `X lässt eine App wie Infinitary nur über eine X-App herein, die du in der Entwicklerkonsole von X erstellst. X zieht den Preis jedes Aufrufs vom nutzungsabhängigen Guthaben dieses Kontos ab.`;
+      case "es":
+        return `X solo deja entrar a una app como Infinitary a través de una app de X que creas en la consola de desarrolladores de X. X cobra el precio de cada llamada de los créditos de pago por uso de esa cuenta.`;
+      case "fr":
+        return `X ne laisse entrer une app comme Infinitary que par une app X que vous créez sur la console développeur de X. X prélève le prix de chaque appel sur les crédits à l’usage de ce compte.`;
+      case "ja":
+        return `X は、X の開発者コンソールで自分で作る X アプリを通してのみ Infinitary のようなアプリを受け入れます。各呼び出しの料金は、そのアカウントの従量課金クレジットから X が差し引きます。`;
+      case "ko":
+        return `X는 X 개발자 콘솔에서 직접 만든 X 앱을 통해서만 Infinitary 같은 앱을 받아들여요. 호출마다 그 계정의 종량제 크레딧에서 X가 요금을 차감해요.`;
+      case "pl":
+        return `X wpuszcza aplikację taką jak Infinitary tylko przez aplikację X, którą tworzysz w konsoli deweloperskiej X. X pobiera cenę każdego wywołania z kredytów pay-per-use tego konta.`;
+      case "pt-BR":
+        return `O X só deixa entrar um app como o Infinitary por meio de um app do X que você cria no console de desenvolvedor do X. O X desconta o preço de cada chamada dos créditos de pagamento por uso dessa conta.`;
+      case "ru":
+        return `X пускает приложение вроде Infinitary только через приложение X, которое вы создаёте в консоли разработчика X. Цену каждого вызова X списывает с кредитов оплаты по факту на этом аккаунте.`;
+      case "vi":
+        return `X chỉ cho một ứng dụng như Infinitary vào qua một ứng dụng X do bạn tạo trên bảng điều khiển nhà phát triển của X. X trừ giá của mỗi lệnh gọi vào tín dụng trả theo mức dùng của tài khoản đó.`;
+      case "zh-Hans":
+        return `X 只通过你在 X 开发者控制台上创建的 X 应用接入 Infinitary 这样的应用。每次调用的费用由 X 从该账户的按量付费点数中扣除。`;
+      case "zh-Hant":
+        return `X 只透過你在 X 開發者控制台上建立的 X 應用程式接入 Infinitary 這樣的應用程式。每次呼叫的費用由 X 從該帳號的按量計費點數中扣除。`;
+      case "en-XA":
+        return `[Ẋ ļéţš áñ áþþ ļîķé Îñƒîñîţáŕý îñ öñļý ţĥŕöûĝĥ áñ Ẋ áþþ ýöû ɱáķé öñ Ẋ'š ðéṽéļöþéŕ çöñšöļé. Ẋ ţáķéš éáçĥ çáļļ'š þŕîçé ƒŕöɱ ţĥáţ áççöûñţ'š þáý-þéŕ-ûšé çŕéðîţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮X lets an app like Infinitary in only through an X app you make on X's developer console. X takes each call's price from that account's pay-per-use credits.‬`;
+    }
+    return `X lets an app like Infinitary in only through an X app you make on X's developer console. X takes each call's price from that account's pay-per-use credits.`;
+  }
+  function integrationsXSetupOpenPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح وحدة تحكم المطورين في X`;
+      case "de":
+        return `Entwicklerkonsole von X öffnen`;
+      case "es":
+        return `Abrir la consola de desarrolladores de X`;
+      case "fr":
+        return `Ouvrir la console développeur de X`;
+      case "ja":
+        return `X の開発者コンソールを開く`;
+      case "ko":
+        return `X 개발자 콘솔 열기`;
+      case "pl":
+        return `Otwórz konsolę deweloperską X`;
+      case "pt-BR":
+        return `Abrir o console de desenvolvedor do X`;
+      case "ru":
+        return `Открыть консоль разработчика X`;
+      case "vi":
+        return `Mở bảng điều khiển nhà phát triển của X`;
+      case "zh-Hans":
+        return `打开 X 开发者控制台`;
+      case "zh-Hant":
+        return `開啟 X 開發者控制台`;
+      case "en-XA":
+        return `[Öþéñ Ẋ'š ðéṽéļöþéŕ çöñšöļé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open X's developer console‬`;
+    }
+    return `Open X's developer console`;
+  }
+  function integrationsXSetupReuse(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التطبيق الذي يستخدمه ${name}`;
+      case "de":
+        return `Die App, die ${name} verwendet`;
+      case "es":
+        return `La app que usa ${name}`;
+      case "fr":
+        return `L’app utilisée par ${name}`;
+      case "ja":
+        return `${name} が使うアプリ`;
+      case "ko":
+        return `${name}에서 쓰는 앱`;
+      case "pl":
+        return `Aplikacja, której używa ${name}`;
+      case "pt-BR":
+        return `O app que ${name} usa`;
+      case "ru":
+        return `Приложение, которое использует ${name}`;
+      case "vi":
+        return `Ứng dụng mà ${name} dùng`;
+      case "zh-Hans":
+        return `${name} 使用的应用`;
+      case "zh-Hant":
+        return `${name} 使用的應用程式`;
+      case "en-XA":
+        return `[Ţĥé áþþ ${name} ûšéš ~~~~~]`;
+      case "ar-XB":
+        return `‮The app ‬${name}‮ uses‬`;
+    }
+    return `The app ${name} uses`;
+  }
+  function integrationsXSetupSecretHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يملك Native App سرًا. يحفظ Infinitary السر في الأسرار على هذا الحاسوب ولا يرسله إلا إلى X.`;
+      case "de":
+        return `Eine Native App hat keins. Infinitary bewahrt ein Geheimnis in Geheimnisse auf diesem Computer auf und sendet es nur an X.`;
+      case "es":
+        return `Una Native App no tiene. Infinitary guarda un secreto en Secretos en esta computadora y solo lo envía a X.`;
+      case "fr":
+        return `Une Native App n’en a pas. Infinitary garde un secret dans Secrets sur cet ordinateur et ne l’envoie qu’à X.`;
+      case "ja":
+        return `Native App にはありません。Infinitary はシークレットをこのコンピューターのシークレットに保管し、X にだけ送ります。`;
+      case "ko":
+        return `Native App에는 없어요. Infinitary는 비밀 값을 이 컴퓨터의 비밀 정보에 보관하고 X에만 보내요.`;
+      case "pl":
+        return `Native App go nie ma. Infinitary przechowuje sekret w Sekretach na tym komputerze i wysyła go tylko do X.`;
+      case "pt-BR":
+        return `Um Native App não tem. O Infinitary guarda um segredo em Segredos neste computador e o envia só para o X.`;
+      case "ru":
+        return `У Native App его нет. Infinitary хранит секрет в Секретах на этом компьютере и отправляет его только в X.`;
+      case "vi":
+        return `Native App không có mục này. Infinitary giữ mã bí mật trong mục Bí mật trên máy tính này và chỉ gửi nó tới X.`;
+      case "zh-Hans":
+        return `Native App 没有这一项。Infinitary 会把密钥保存在这台电脑的机密中，并且只发送给 X。`;
+      case "zh-Hant":
+        return `Native App 沒有這一項。Infinitary 會把用戶端密碼保存在這台電腦的機密中，並且只傳送給 X。`;
+      case "en-XA":
+        return `[Å Ñáţîṽé Åþþ ĥáš ñöñé. Îñƒîñîţáŕý ķééþš á šéçŕéţ îñ Šéçŕéţš öñ ţĥîš çöɱþûţéŕ áñð šéñðš îţ öñļý ţö Ẋ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A Native App has none. Infinitary keeps a secret in Secrets on this computer and sends it only to X.‬`;
+    }
+    return `A Native App has none. Infinitary keeps a secret in Secrets on this computer and sends it only to X.`;
+  }
+  function integrationsXSetupStays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يصل نائب القبطان والطاقم إلا إلى أدوات X التي يذكرها Infinitary: البحث، وقراءة المنشورات والإشارات، والنشر، والرد، والرسائل المباشرة.`;
+      case "de":
+        return `Dein erster Offizier und deine Crew erreichen nur die X-Werkzeuge, die Infinitary auflistet: Suche, Lesen von Posts und Erwähnungen, Posten, Antworten und Direktnachrichten.`;
+      case "es":
+        return `Tu primer oficial y tu tripulación solo llegan a las herramientas de X que Infinitary indica: buscar, leer publicaciones y menciones, publicar, responder y mensajes directos.`;
+      case "fr":
+        return `Votre second et votre équipage n’atteignent que les outils X qu’Infinitary liste : recherche, lecture des publications et des mentions, publication, réponses et messages privés.`;
+      case "ja":
+        return `一等航海士と乗組員が使えるのは、Infinitary が一覧にした X のツールだけです：検索、投稿とメンションの読み取り、投稿、返信、ダイレクトメッセージ。`;
+      case "ko":
+        return `일등항해사와 선원들은 Infinitary가 나열한 X 도구만 쓸 수 있어요: 검색, 게시물과 멘션 읽기, 게시, 답글, 다이렉트 메시지.`;
+      case "pl":
+        return `Twój pierwszy oficer i twoja załoga docierają tylko do narzędzi X, które Infinitary wymienia: wyszukiwania, czytania postów i wzmianek, publikowania, odpowiadania i wiadomości prywatnych.`;
+      case "pt-BR":
+        return `Seu imediato e sua tripulação só alcançam as ferramentas do X que o Infinitary lista: busca, leitura de posts e menções, publicação, respostas e mensagens diretas.`;
+      case "ru":
+        return `Ваш старпом и экипаж получают доступ только к инструментам X, которые перечисляет Infinitary: поиск, чтение постов и упоминаний, публикация, ответы и личные сообщения.`;
+      case "vi":
+        return `Thuyền phó và thủy thủ đoàn của bạn chỉ dùng được các công cụ X mà Infinitary liệt kê: tìm kiếm, đọc bài đăng và lượt nhắc, đăng bài, trả lời và tin nhắn trực tiếp.`;
+      case "zh-Hans":
+        return `你的大副和船员只能使用 Infinitary 列出的 X 工具：搜索、读取帖子和提及、发帖、回复和私信。`;
+      case "zh-Hant":
+        return `你的大副和船員只能使用 Infinitary 列出的 X 工具：搜尋、讀取貼文和提及、發文、回覆和私訊。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ ŕéáçĥ öñļý ţĥé Ẋ ţööļš Îñƒîñîţáŕý ļîšţš: šéáŕçĥ, ŕéáðîñĝ þöšţš áñð ɱéñţîöñš, þöšţîñĝ, ŕéþļýîñĝ áñð ðîŕéçţ ɱéššáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting, replying and direct messages.‬`;
+    }
+    return `Your first mate and your crew reach only the X tools Infinitary lists: search, reading posts and mentions, posting, replying and direct messages.`;
+  }
+  function integrationsXSetupStepApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في إعدادات تسجيل الدخول للتطبيق، اختر Native App، وامنحه وصول Read and write وDirect message، واجعل عنوان العودة الخاص به هذا العنوان:`;
+      case "de":
+        return `Wähl in den Anmeldeeinstellungen der App Native App, gib ihr den Zugriff Read and write und Direct message und setz ihre Rücksprungadresse auf diese:`;
+      case "es":
+        return `En los ajustes de inicio de sesión de la app, elige Native App, dale acceso Read and write y Direct message, y pon esta como su dirección de vuelta:`;
+      case "fr":
+        return `Dans les réglages de connexion de l’app, choisissez Native App, donnez-lui l’accès Read and write et Direct message, et réglez son adresse de retour sur celle-ci :`;
+      case "ja":
+        return `アプリのサインイン設定で Native App を選び、Read and write と Direct message のアクセスを与え、戻り先アドレスを次のものに設定します：`;
+      case "ko":
+        return `앱의 로그인 설정에서 Native App을 고르고, Read and write와 Direct message 접근 권한을 준 뒤, 돌아올 주소를 이 주소로 설정하세요:`;
+      case "pl":
+        return `W ustawieniach logowania aplikacji wybierz Native App, daj jej dostęp Read and write oraz Direct message i ustaw jej adres zwrotny na ten:`;
+      case "pt-BR":
+        return `Nos ajustes de login do app, escolha Native App, dê a ele acesso Read and write e Direct message e defina o endereço de retorno dele como este:`;
+      case "ru":
+        return `В настройках входа приложения выберите Native App, дайте ему доступ Read and write и Direct message и укажите этот адрес возврата:`;
+      case "vi":
+        return `Trong phần cài đặt đăng nhập của ứng dụng, chọn Native App, cấp quyền Read and write và Direct message, rồi đặt địa chỉ quay lại của nó là địa chỉ này:`;
+      case "zh-Hans":
+        return `在应用的登录设置中选择 Native App，给它 Read and write 和 Direct message 权限，并把它的返回地址设为这个：`;
+      case "zh-Hant":
+        return `在應用程式的登入設定中選擇 Native App，給它 Read and write 和 Direct message 權限，並把它的返回位址設為這個：`;
+      case "en-XA":
+        return `[Îñ ţĥé áþþ'š šîĝñ-îñ šéţţîñĝš, çĥööšé Ñáţîṽé Åþþ, ĝîṽé îţ Ŕéáð áñð ŵŕîţé áñð Ðîŕéçţ ɱéššáĝé áççéšš, áñð šéţ îţš çáļļƀáçķ áððŕéšš ţö ţĥîš öñé: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮In the app's sign-in settings, choose Native App, give it Read and write and Direct message access, and set its callback address to this one:‬`;
+    }
+    return `In the app's sign-in settings, choose Native App, give it Read and write and Direct message access, and set its callback address to this one:`;
+  }
+  function integrationsXSetupStepConnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط اتصال، ثم سجّل الدخول إلى X في متصفحك بالحساب المراد ربطه واضغط Authorize app.`;
+      case "de":
+        return `Drück Verbinden, melde dich dann im Browser mit dem Konto, das du verbinden willst, bei X an und drück Authorize app.`;
+      case "es":
+        return `Pulsa Conectar, luego inicia sesión en X en tu navegador con la cuenta que quieres conectar y pulsa Authorize app.`;
+      case "fr":
+        return `Appuyez sur Connecter, puis connectez-vous à X dans votre navigateur avec le compte à connecter et appuyez sur Authorize app.`;
+      case "ja":
+        return `「接続」を押し、ブラウザで接続するアカウントを使って X にサインインし、Authorize app を押します。`;
+      case "ko":
+        return `연결을 누른 뒤 브라우저에서 연결할 계정으로 X에 로그인하고 Authorize app을 누르세요.`;
+      case "pl":
+        return `Naciśnij „Połącz”, a potem zaloguj się do X w przeglądarce na konto, które chcesz połączyć, i naciśnij „Authorize app”.`;
+      case "pt-BR":
+        return `Pressione Conectar, depois faça login no X no navegador com a conta que quer conectar e pressione Authorize app.`;
+      case "ru":
+        return `Нажмите «Подключить», затем войдите в X в браузере под аккаунтом, который нужно подключить, и нажмите Authorize app.`;
+      case "vi":
+        return `Nhấn Kết nối, rồi đăng nhập X trong trình duyệt bằng tài khoản cần kết nối và nhấn Authorize app.`;
+      case "zh-Hans":
+        return `按下连接，然后在浏览器中用要连接的账户登录 X，并按 Authorize app。`;
+      case "zh-Hant":
+        return `按下「連線」，然後在瀏覽器中用要連線的帳號登入 X，並按 Authorize app。`;
+      case "en-XA":
+        return `[Þŕéšš Çöññéçţ, ţĥéñ šîĝñ îñ ţö Ẋ îñ ýöûŕ ƀŕöŵšéŕ ŵîţĥ ţĥé áççöûñţ ţö çöññéçţ áñð þŕéšš Åûţĥöŕîžé áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Connect, then sign in to X in your browser with the account to connect and press Authorize app.‬`;
+    }
+    return `Press Connect, then sign in to X in your browser with the account to connect and press Authorize app.`;
+  }
+  function integrationsXSetupStepCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انسخ OAuth 2.0 Client ID الخاص بالتطبيق إلى هنا.`;
+      case "de":
+        return `Kopier die OAuth 2.0 Client ID der App hierher.`;
+      case "es":
+        return `Copia aquí el OAuth 2.0 Client ID de la app.`;
+      case "fr":
+        return `Copiez ici l’OAuth 2.0 Client ID de l’app.`;
+      case "ja":
+        return `アプリの OAuth 2.0 Client ID をここにコピーします。`;
+      case "ko":
+        return `앱의 OAuth 2.0 Client ID를 여기에 복사하세요.`;
+      case "pl":
+        return `Skopiuj tutaj OAuth 2.0 Client ID aplikacji.`;
+      case "pt-BR":
+        return `Copie aqui o OAuth 2.0 Client ID do app.`;
+      case "ru":
+        return `Скопируйте сюда OAuth 2.0 Client ID приложения.`;
+      case "vi":
+        return `Sao chép OAuth 2.0 Client ID của ứng dụng vào đây.`;
+      case "zh-Hans":
+        return `把应用的 OAuth 2.0 Client ID 复制到这里。`;
+      case "zh-Hant":
+        return `把應用程式的 OAuth 2.0 Client ID 複製到這裡。`;
+      case "en-XA":
+        return `[Çöþý ţĥé áþþ'š ÖÅûţĥ 2.0 Çļîéñţ ÎÐ ĥéŕé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Copy the app's OAuth 2.0 Client ID here.‬`;
+    }
+    return `Copy the app's OAuth 2.0 Client ID here.`;
+  }
+  function integrationsXSetupStepCredits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اشترِ اعتمادات من وحدة التحكم. يحاسب X على كل بحث ومنشور ورسالة بأسعاره الخاصة، ويُعلمك صف X هنا عندما تنفد الاعتمادات.`;
+      case "de":
+        return `Kauf Guthaben in der Konsole. X berechnet jede Suche, jeden Post und jede Nachricht zu eigenen Preisen, und die Zeile für X hier zeigt, wann das Guthaben aufgebraucht ist.`;
+      case "es":
+        return `Compra créditos en la consola. X cobra cada búsqueda, publicación y mensaje a sus propios precios, y la fila de X aquí avisa cuando se acaban los créditos.`;
+      case "fr":
+        return `Achetez des crédits sur la console. X facture chaque recherche, publication et message à ses propres prix, et la ligne X ici indique quand les crédits sont épuisés.`;
+      case "ja":
+        return `コンソールでクレジットを購入します。X は検索、投稿、メッセージごとに独自の料金を請求し、クレジットが尽きるとここの X の行に表示されます。`;
+      case "ko":
+        return `콘솔에서 크레딧을 구매하세요. X는 검색, 게시물, 메시지마다 자체 요금을 매기며, 크레딧이 떨어지면 여기 X 행에 표시돼요.`;
+      case "pl":
+        return `Kup kredyty w konsoli. X nalicza za każde wyszukiwanie, post i wiadomość według własnych cen, a wiersz X tutaj pokazuje, kiedy kredyty się skończą.`;
+      case "pt-BR":
+        return `Compre créditos no console. O X cobra cada busca, post e mensagem pelos próprios preços, e a linha do X aqui avisa quando os créditos acabam.`;
+      case "ru":
+        return `Купите кредиты в консоли. X берёт плату за каждый поиск, пост и сообщение по своим ценам, а строка X здесь сообщит, когда кредиты закончатся.`;
+      case "vi":
+        return `Mua tín dụng trên bảng điều khiển. X tính phí mỗi lần tìm kiếm, bài đăng và tin nhắn theo giá riêng, và hàng X ở đây sẽ báo khi hết tín dụng.`;
+      case "zh-Hans":
+        return `在控制台购买点数。X 按自己的价格对每次搜索、帖子和消息收费，点数用完时这里的 X 那一行会提示。`;
+      case "zh-Hant":
+        return `在控制台購買點數。X 依自己的價格對每次搜尋、貼文和訊息收費，點數用完時這裡的 X 那一列會提示。`;
+      case "en-XA":
+        return `[Ɓûý çŕéðîţš öñ ţĥé çöñšöļé. Ẋ çĥáŕĝéš éáçĥ šéáŕçĥ, þöšţ áñð ɱéššáĝé áţ îţš öŵñ þŕîçéš, áñð ţĥé Ẋ ŕöŵ ĥéŕé šáýš ŵĥéñ ţĥé çŕéðîţš ŕûñ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Buy credits on the console. X charges each search, post and message at its own prices, and the X row here says when the credits run out.‬`;
+    }
+    return `Buy credits on the console. X charges each search, post and message at its own prices, and the X row here says when the credits run out.`;
+  }
+  function integrationsXSetupStepPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اضغط فتح وحدة تحكم المطورين في X وسجّل الدخول. أنشئ تطبيقًا لـ Infinitary وحده، في باقة Pay-per-use وبيئة Production.`;
+      case "de":
+        return `Drück Entwicklerkonsole von X öffnen und melde dich an. Erstell eine App nur für Infinitary, im Paket Pay-per-use und in der Umgebung Production.`;
+      case "es":
+        return `Pulsa Abrir la consola de desarrolladores de X e inicia sesión. Crea una app que se use solo para Infinitary, en el paquete Pay-per-use y el entorno Production.`;
+      case "fr":
+        return `Appuyez sur Ouvrir la console développeur de X et connectez-vous. Créez une app réservée à Infinitary, dans l’offre Pay-per-use et l’environnement Production.`;
+      case "ja":
+        return `「X の開発者コンソールを開く」を押してサインインします。Infinitary 専用のアプリを、Pay-per-use パッケージと Production 環境で作成します。`;
+      case "ko":
+        return `X 개발자 콘솔 열기를 누르고 로그인하세요. Pay-per-use 패키지와 Production 환경에서 Infinitary 전용 앱을 만드세요.`;
+      case "pl":
+        return `Naciśnij „Otwórz konsolę deweloperską X” i zaloguj się. Utwórz aplikację używaną tylko przez Infinitary, w pakiecie Pay-per-use i środowisku Production.`;
+      case "pt-BR":
+        return `Pressione Abrir o console de desenvolvedor do X e faça login. Crie um app usado só para o Infinitary, no pacote Pay-per-use e no ambiente Production.`;
+      case "ru":
+        return `Нажмите «Открыть консоль разработчика X» и войдите. Создайте приложение только для Infinitary, в пакете Pay-per-use и окружении Production.`;
+      case "vi":
+        return `Nhấn Mở bảng điều khiển nhà phát triển của X rồi đăng nhập. Tạo một ứng dụng chỉ dùng cho Infinitary, trong gói Pay-per-use và môi trường Production.`;
+      case "zh-Hans":
+        return `按下打开 X 开发者控制台并登录。创建一个只给 Infinitary 用的应用，选择 Pay-per-use 套餐和 Production 环境。`;
+      case "zh-Hant":
+        return `按下「開啟 X 開發者控制台」並登入。建立一個只給 Infinitary 用的應用程式，選擇 Pay-per-use 方案和 Production 環境。`;
+      case "en-XA":
+        return `[Þŕéšš Öþéñ Ẋ'š ðéṽéļöþéŕ çöñšöļé áñð šîĝñ îñ. Çŕéáţé áñ áþþ ûšéð öñļý ƒöŕ Îñƒîñîţáŕý, îñ ţĥé Þáý-þéŕ-ûšé þáçķáĝé áñð ţĥé Þŕöðûçţîöñ éñṽîŕöñɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press Open X's developer console and sign in. Create an app used only for Infinitary, in the Pay-per-use package and the Production environment.‬`;
+    }
+    return `Press Open X's developer console and sign in. Create an app used only for Infinitary, in the Pay-per-use package and the Production environment.`;
+  }
+  function integrationsXSetupTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ربط X عبر تطبيق خاص بك`;
+      case "de":
+        return `X über eine eigene App verbinden`;
+      case "es":
+        return `Conectar X con una app propia`;
+      case "fr":
+        return `Connecter X par votre propre app`;
+      case "ja":
+        return `自分のアプリで X を接続`;
+      case "ko":
+        return `내 앱으로 X 연결`;
+      case "pl":
+        return `Połącz X przez własną aplikację`;
+      case "pt-BR":
+        return `Conectar o X por um app seu`;
+      case "ru":
+        return `Подключить X через своё приложение`;
+      case "vi":
+        return `Kết nối X qua ứng dụng của riêng bạn`;
+      case "zh-Hans":
+        return `通过你自己的应用连接 X`;
+      case "zh-Hant":
+        return `透過你自己的應用程式連線 X`;
+      case "en-XA":
+        return `[Çöññéçţ Ẋ ţĥŕöûĝĥ áñ áþþ öƒ ýöûŕ öŵñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect X through an app of your own‬`;
+    }
+    return `Connect X through an app of your own`;
+  }
+  function integrationsXSetupWhichApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطبيق X`;
+      case "de":
+        return `X-App`;
+      case "es":
+        return `App de X`;
+      case "fr":
+        return `App X`;
+      case "ja":
+        return `X アプリ`;
+      case "ko":
+        return `X 앱`;
+      case "pl":
+        return `Aplikacja X`;
+      case "pt-BR":
+        return `App do X`;
+      case "ru":
+        return `Приложение X`;
+      case "vi":
+        return `Ứng dụng X`;
+      case "zh-Hans":
+        return `X 应用`;
+      case "zh-Hant":
+        return `X 應用程式`;
+      case "en-XA":
+        return `[Ẋ áþþ ~~]`;
+      case "ar-XB":
+        return `‮X app‬`;
+    }
+    return `X app`;
+  }
   function keptChecks() {
     switch (currentLanguage()) {
       case "ar":
@@ -170317,6 +170979,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Google content`;
   }
+  function settingsOutsideDataXContent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `محتوى X`;
+      case "de":
+        return `X-Inhalte`;
+      case "es":
+        return `contenido de X`;
+      case "fr":
+        return `contenu X`;
+      case "ja":
+        return `X のコンテンツ`;
+      case "ko":
+        return `X 콘텐츠`;
+      case "pl":
+        return `Treści X`;
+      case "pt-BR":
+        return `conteúdo do X`;
+      case "ru":
+        return `содержимое X`;
+      case "vi":
+        return `nội dung X`;
+      case "zh-Hans":
+        return `X 内容`;
+      case "zh-Hant":
+        return `X 內容`;
+      case "en-XA":
+        return `[Ẋ çöñţéñţ ~~~]`;
+      case "ar-XB":
+        return `‮X content‬`;
+    }
+    return `X content`;
+  }
   function settingsPanelsAppOnlyHides() {
     switch (currentLanguage()) {
       case "ar":
@@ -240464,6 +241159,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsSlackSetupStepCopy,
     integrationsSlackSetupStepPage,
     integrationsSlackSetupTitle,
+    integrationsXOfferBody,
+    integrationsXOfferOpen,
+    integrationsXOpenConnectedApps,
+    integrationsXOutOfCredits,
+    integrationsXRemoved,
+    integrationsXSetupAnotherApp,
+    integrationsXSetupClientId,
+    integrationsXSetupClientSecret,
+    integrationsXSetupLead,
+    integrationsXSetupOpenPage,
+    integrationsXSetupReuse,
+    integrationsXSetupSecretHint,
+    integrationsXSetupStays,
+    integrationsXSetupStepApp,
+    integrationsXSetupStepConnect,
+    integrationsXSetupStepCopy,
+    integrationsXSetupStepCredits,
+    integrationsXSetupStepPage,
+    integrationsXSetupTitle,
+    integrationsXSetupWhichApp,
     keptChecks,
     keptChecksFailed,
     keptConflict,
@@ -242759,6 +243474,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsOutsideDataDeleteButton,
     settingsOutsideDataDescription,
     settingsOutsideDataGoogleContent,
+    settingsOutsideDataXContent,
     settingsPanelsAppOnlyHides,
     settingsPanelsBottom,
     settingsPanelsCollapsed,
@@ -246899,6 +247615,26 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsSlackSetupStepCopy": [],
     "integrationsSlackSetupStepPage": [],
     "integrationsSlackSetupTitle": [],
+    "integrationsXOfferBody": ["name"],
+    "integrationsXOfferOpen": [],
+    "integrationsXOpenConnectedApps": [],
+    "integrationsXOutOfCredits": [],
+    "integrationsXRemoved": [],
+    "integrationsXSetupAnotherApp": [],
+    "integrationsXSetupClientId": [],
+    "integrationsXSetupClientSecret": [],
+    "integrationsXSetupLead": [],
+    "integrationsXSetupOpenPage": [],
+    "integrationsXSetupReuse": ["name"],
+    "integrationsXSetupSecretHint": [],
+    "integrationsXSetupStays": [],
+    "integrationsXSetupStepApp": [],
+    "integrationsXSetupStepConnect": [],
+    "integrationsXSetupStepCopy": [],
+    "integrationsXSetupStepCredits": [],
+    "integrationsXSetupStepPage": [],
+    "integrationsXSetupTitle": [],
+    "integrationsXSetupWhichApp": [],
     "keptChecks": [],
     "keptChecksFailed": [],
     "keptConflict": [],
@@ -249194,6 +249930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsOutsideDataDeleteButton": [],
     "settingsOutsideDataDescription": ["computer", "days", "what"],
     "settingsOutsideDataGoogleContent": [],
+    "settingsOutsideDataXContent": [],
     "settingsPanelsAppOnlyHides": [],
     "settingsPanelsBottom": [],
     "settingsPanelsCollapsed": [],
@@ -261257,6 +261994,12 @@ ${FRAME_KEYBOARD_SCRIPT}
        * Integrations offers its fields (docs/integrations.md, "An app of your own").
        */
       mcpOwnApps: literal(true).optional(),
+      /**
+       * The first mate's computer knows X's row (the `x-integration` contract
+       * change), so Settings → Integrations offers X's setup and a kept app
+       * (docs/integrations.md, "X").
+       */
+      xIntegration: literal(true).optional(),
       homeUsageTaskSort: literal(true).optional(),
       /**
        * What this Mac's cards ask of the first mate there, read from its latest

@@ -76,6 +76,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | conversation | rozmowa | Replaces session and transcript. |
 | could not start (the Tasks count) | błąd uruchomienia | "1 błąd uruchomienia": short enough for the collapsed Tasks header at the narrowest rail; a task's own status keeps "Nie udało się uruchomić". |
 | credits (a provider's, paid past the allowance) | kredyty | ChatGPT's Codex credits; Claude's are called extra usage. |
+| credits (X's pay-per-use credits, bought on its developer console) | kredyty | The same word as a provider's credits; „kredyty pay-per-use” where the pay-per-use sense matters, since X's console names the package in English. |
 | crew | załoga | A ship's crew; kept apart from "zespół", a team of people. |
 | Crew actions | Działania załogi | Settings → General's setting |
 | crew labels (the words under each crewmate in the crew animation) | podpisy załogi | Kept apart from "etykieta", a tag; "Co pokazuje podpis każdego członka załogi". |
@@ -88,6 +89,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | default (a card question's option a skip sends) | opcja domyślna | The option a skipped card question sends; "Standardowo" stays the rigor level. |
 | Delivery | Dostarczanie | |
 | demo / its recording | demo / nagranie | |
+| developer console (X's, where a person makes an X app) | konsola deweloperska | Feminine, „konsola deweloperska X”; X's own labels on it stay English, since its console is English-only. |
 | Devices | Urządzenia | |
 | Diagnostics / Contribution (Sharing) | Diagnostyka / Wkład | The two Sharing switches; what Diagnostics sends is "dane diagnostyczne". |
 | direction (a standing knowledge entry) | wytyczna | Kept apart from its kinds: instruction "polecenie", advice "rada". |
