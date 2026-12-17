@@ -1070,6 +1070,73 @@ describe("local direct unit reach", () => {
     expect(directUnitReach([changed], walkers, root)).toEqual(readers);
   });
 
+  // INF-14573: five tests read a phone file only through a path constant, an imported constant
+  // object's property, or a constant folder joined with a file name, so no literal in them names
+  // the file and a change to that file alone reached no branch check. Each case is the files that
+  // test read when INF-14558 traced every unit test's reads at run time, and a file beside them
+  // it does not read.
+  const constantReads: [string, string[], string][] = [
+    [
+      "tests/generate-messages.test.ts",
+      ["ios/Infinitary/Info.plist"],
+      "ios/Infinitary/NotificationsInfo.plist",
+    ],
+    [
+      "tests/phone-fonts.test.ts",
+      [
+        "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt",
+        "ios/Infinitary/InfinitaryApp/Fonts/JetBrainsMono.ttf",
+        "ios/Infinitary/InfinitaryApp/Fonts/SpaceGrotesk.ttf",
+      ],
+      "ios/Infinitary/InfinitaryApp/Assets.xcassets/Contents.json",
+    ],
+    [
+      "tests/phone-release.test.ts",
+      [
+        "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      ],
+      "ios/Infinitary/InfinitaryApp/Assets.xcassets/LaunchBackground.colorset/Contents.json",
+    ],
+    [
+      "tests/phone-taps.test.ts",
+      ["ios/Infinitary/InfinitaryUITests/PhoneKeys.swift"],
+      "ios/Infinitary/InfinitaryUITests/PhoneAnimationWait.swift",
+    ],
+    [
+      "src/core/phoneGlance.test.ts",
+      [
+        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneProjectFocus.generated.json",
+        "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePush.json",
+      ],
+      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhonePushLetters.json",
+    ],
+  ];
+  it.each(constantReads)(
+    "selects %s for the phone files it reads through a constant",
+    (reader, reads, unread) => {
+      for (const file of reads) expect(directUnitReach([file], [reader], root)).toEqual([reader]);
+      expect(directUnitReach([unread], [reader], root)).toEqual([]);
+    },
+  );
+
+  // INF-14573's replay over 400 changes on main: picking a test that joins a folder with a file name
+  // only it knows for every file in that folder added 953 picks over 302 changes, through wide
+  // folders whose few named files the test reads. The installer test copies the installer scripts
+  // it names out of scripts/; a change to the phone work list there leaves it alone.
+  it("leaves a reader of a wide folder unpicked for a file it does not name", () => {
+    expect(
+      directUnitReach(["scripts/phone-work.json"], ["tests/installer-packaging.test.ts"], root),
+    ).toEqual([]);
+  });
+
+  it("routes the constant-path readers to the PR check for the phone files they read", () => {
+    const reads = constantReads.flatMap(([, files]) => files);
+    expect(selectLinuxReach(reads, root).run).toEqual(
+      expect.arrayContaining(constantReads.map(([reader]) => reader)),
+    );
+  });
+
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {
     const reader = "tests/phone-order.test.ts";
     expect(directUnitReach(["src/shared/ipc.ts", reader], [reader], root)).toEqual([]);
