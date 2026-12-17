@@ -651,7 +651,19 @@ export class ChangeContext {
     const cached = await trackedTip(tracked);
     await assertOrigin();
     if (cached !== tip) {
-      await readOrigin(["fetch", "--quiet", "--no-tags", remote, `+refs/heads/${name}:${tracked}`]);
+      // Linked worktrees share `refs/remotes/origin/*`, and git refuses to move a
+      // ref that another fetch (a crewmate's own, or the app's) moved during this
+      // download. That other fetch having already brought the ref to the tip
+      // origin advertised is all this refresh needed.
+      await readOrigin([
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        remote,
+        `+refs/heads/${name}:${tracked}`,
+      ]).catch(async (caught: unknown) => {
+        if ((await trackedTip(tracked)) !== tip) throw caught;
+      });
       await assertOrigin();
       if ((await trackedTip(tracked)) !== tip)
         throw new Error(

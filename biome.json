@@ -534,6 +534,7 @@
         "!src/core/orchestrator/mergeDirections.bounded.test.ts",
         "!src/core/orchestrator/mergeDirections.lifetime.test.ts",
         "!src/core/orchestrator/mergeReviews.test.ts",
+        "!src/core/orchestrator/mergeRefreshRace.test.ts",
         "!tests/gitlabMergeReview.test.ts",
         "!tests/mergeCardWay.test.ts",
         "!tests/batchChecksWait.test.ts",
