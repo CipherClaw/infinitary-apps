@@ -102,17 +102,15 @@ describe("the libraries the browser project's page imports", () => {
 
 describe("the browser project's saved bundle", () => {
   /** The config Vitest's browser plugin hands the page's Vite server, with a cache folder of its own. */
-  function browserServerConfig(saved: readonly string[] | undefined): UserConfig {
+  function browserServerConfig(saved: readonly string[]): UserConfig {
     const project = windowProject();
     const cacheDir = join(project.root, "node_modules/.vite/vitest/browser");
-    if (saved) {
-      mkdirSync(join(cacheDir, "deps"), { recursive: true });
-      const optimized = Object.fromEntries(saved.map((id) => [id, { src: "", file: "" }]));
-      writeFileSync(
-        join(cacheDir, "deps", "_metadata.json"),
-        JSON.stringify({ hash: "a01b623c", configHash: "0320ebcf", optimized, chunks: {} }),
-      );
-    }
+    mkdirSync(join(cacheDir, "deps"), { recursive: true });
+    const optimized = Object.fromEntries(saved.map((id) => [id, { src: "", file: "" }]));
+    writeFileSync(
+      join(cacheDir, "deps", "_metadata.json"),
+      JSON.stringify({ hash: "a01b623c", configHash: "0320ebcf", optimized, chunks: {} }),
+    );
     return {
       root: project.root,
       cacheDir,
