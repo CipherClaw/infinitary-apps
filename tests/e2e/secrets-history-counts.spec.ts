@@ -5,7 +5,11 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { formatDate } from "../../src/shared/i18n/format";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { SECRET_STATE_WORDS, SECRETS_WORDS } from "../../src/shared/secrets";
+import {
+  SECRET_STATE_WORDS,
+  SECRETS_RECOVERY_WORDS,
+  SECRETS_WORDS,
+} from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { LaunchedApp } from "./launch";
 import { launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
@@ -21,6 +25,9 @@ import { runFromSearch } from "./windowKeys";
  * the journal folds them on disk, and a restart reads the same history. Exa is
  * a local stand-in answering in its API's documented shape; Secrets is the
  * harness's disposable custody.
+ * INF-14489: a recovery backup saved before the fold, restored on this
+ * computer, listed the searches it held whole again as recovered history
+ * beside the counted line that counts them; it adds none of them.
  */
 
 const EXA_KEY = "invented-exa-key-for-the-journey";
@@ -89,7 +96,7 @@ function journaledUses(userDataDir: string): number {
     .filter((line) => line.includes('"kind":"requested"')).length;
 }
 
-test("Use history lists an added key's newest ten searches and counts the rest by day, the same after the journal folds and the app restarts", async () => {
+test("Use history lists an added key's newest ten searches and counts the rest by day, the same after the journal folds, a restore and a restart", async () => {
   test.setTimeout(4 * 60_000);
   const url = await exaStandIn();
   const userDataDir = scratchDir("infinitary-history-counts-");
@@ -137,6 +144,11 @@ test("Use history lists an added key's newest ten searches and counts the rest b
       }),
     );
     expect(journaledUses(userDataDir)).toBe(13);
+    // A recovery backup now holds the ten newest searches whole.
+    const saved = await first.page.evaluate(() =>
+      window.infinitary.secrets.action({ kind: "backup-recovery" }),
+    );
+    expect(saved.message).toBe(SECRETS_RECOVERY_WORDS.save.saved);
   });
 
   const before =
@@ -149,6 +161,23 @@ test("Use history lists an added key's newest ten searches and counts the rest b
       expect(journaledUses(userDataDir)).toBe(25);
       return uses;
     });
+
+  await test.step("the backup saved before the fold, restored here, lists no search again", async () => {
+    const restored = await first.page.evaluate(() =>
+      window.infinitary.secrets.action({ kind: "restore-recovery" }),
+    );
+    expect(restored.message).toBe(SECRETS_RECOVERY_WORDS.restore.restored);
+    // Its ten searches are on the journal's counted line, so each still counts once there.
+    const uses = await history(first.page);
+    expect(uses.filter((use) => use.recoveredFrom)).toEqual([]);
+    expect(uses).toEqual(before);
+    await secretsArea(first.page, "history");
+    const listed = settingsSection(first.page, "secrets").getByRole("region", {
+      name: SECRETS_WORDS.historyRegion,
+    });
+    await expect(listed.locator("[data-secret-history-item]")).toHaveCount(before.length);
+    await expect(listed).not.toContainText(SECRETS_RECOVERY_WORDS.recoveredHistory);
+  });
 
   await test.step("after a restart, Use history reads the same", async () => {
     const slots = await first.app.evaluate(() =>

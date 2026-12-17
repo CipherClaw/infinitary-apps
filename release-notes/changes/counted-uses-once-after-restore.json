@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "counted-uses-once-after-restore",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Use history counts the app's own uses once after a restore",
+      "body": "After you restored Secrets from a backup on the same computer, a use the app made with a key or sign-in you gave it, such as a web search, could appear twice in Use history: in a day's count and again as recovered history. It now appears once, in the count.",
+      "noPicture": "Use history looks as before; after such a restore it only lists fewer recovered rows, which a picture cannot tell from an ordinary list.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
