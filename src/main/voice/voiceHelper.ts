@@ -8,6 +8,7 @@ import {
   type StartRecognizer,
 } from "@shared/voiceRecognizer";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "../host/stopWithoutWaiting";
 import { hasGraphicsCard } from "./graphicsCard";
 
 /** The slice of a forked utility process the voice helper uses. */
@@ -31,10 +32,12 @@ export type VoiceHelperOptions = {
 };
 
 const forkUtility = (entryPath: string, args: string[]): VoiceHelperProcess =>
-  utilityProcess.fork(entryPath, args, {
-    serviceName: "Infinitary Voice",
-    stdio: "inherit",
-  });
+  stopsWithoutWaiting(
+    utilityProcess.fork(entryPath, args, {
+      serviceName: "Infinitary Voice",
+      stdio: "inherit",
+    }),
+  );
 
 /**
  * Starts the voice helper process: Whisper in a process of its own, so the

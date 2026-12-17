@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 class FakeChild extends EventEmitter {
   sent: Array<{ id: number; type: string; audio?: Float32Array }> = [];
   postMessage = vi.fn((message: { id: number; type: string }) => this.sent.push(message));
-  kill = vi.fn(() => {
+  // Kept apart from kill(), which the app replaces with its own stop (src/main/host/stopWithoutWaiting.ts).
+  ended = vi.fn(() => {
     this.emit("exit", 0);
     return true;
   });
+  kill = () => this.ended();
   reply(index: number, data: Record<string, unknown>) {
     this.emit("message", { id: this.sent[index]?.id, ...data });
   }
@@ -79,9 +81,9 @@ describe("the voice helper process", () => {
     child.reply(0, { type: "ready" });
     await warm;
     vi.advanceTimersByTime(RECOGNIZER_IDLE_MS - 1);
-    expect(child.kill).not.toHaveBeenCalled();
+    expect(child.ended).not.toHaveBeenCalled();
     vi.advanceTimersByTime(1);
-    expect(child.kill).toHaveBeenCalledOnce();
+    expect(child.ended).toHaveBeenCalledOnce();
     const again = helper.warmUp();
     expect(fixture.fork).toHaveBeenCalledTimes(2);
     forked(1).reply(0, { type: "ready" });
@@ -103,6 +105,6 @@ describe("the voice helper process", () => {
     const helper = createVoiceHelper(options);
     void helper.warmUp().catch(() => {});
     helper.release();
-    expect(forked(0).kill).toHaveBeenCalledOnce();
+    expect(forked(0).ended).toHaveBeenCalledOnce();
   });
 });

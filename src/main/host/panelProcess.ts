@@ -1,6 +1,7 @@
 import { createInterface } from "node:readline";
 import type { HostChildProcess, HostChildSpawner } from "@core/host";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 type OutputListener = Parameters<NonNullable<HostChildProcess["onOutput"]>>[0];
 
@@ -19,10 +20,12 @@ type OutputListener = Parameters<NonNullable<HostChildProcess["onOutput"]>>[0];
 export function createPanelProcessSpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
-      const child = utilityProcess.fork(entryPath, [], {
-        serviceName: "Infinitary Panel",
-        stdio: "pipe",
-      });
+      const child = stopsWithoutWaiting(
+        utilityProcess.fork(entryPath, [], {
+          serviceName: "Infinitary Panel",
+          stdio: "pipe",
+        }),
+      );
       let exited = false;
       const exitListeners: ((code: number | null) => void)[] = [];
       const outputListeners: OutputListener[] = [];

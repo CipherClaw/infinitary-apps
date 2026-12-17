@@ -1,5 +1,6 @@
 import type { HostChildProcess, HostChildSpawner } from "@core/host";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * The process that runs one program's script (docs/programs.md "The
@@ -12,10 +13,12 @@ import { utilityProcess } from "electron";
 export function createProgramProcessSpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
-      const child = utilityProcess.fork(entryPath, [], {
-        serviceName: "Infinitary Program",
-        stdio: "ignore",
-      });
+      const child = stopsWithoutWaiting(
+        utilityProcess.fork(entryPath, [], {
+          serviceName: "Infinitary Program",
+          stdio: "ignore",
+        }),
+      );
       let exited = false;
       const exitListeners: ((code: number | null) => void)[] = [];
       child.once("exit", (code) => {
