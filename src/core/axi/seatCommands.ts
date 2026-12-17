@@ -8,6 +8,7 @@ import { answerAppToolOp } from "./appToolCalls";
 import {
   appToolAxi,
   type BridgeToolSpec,
+  fieldToFlag,
   type JsonSchema,
   parseAppToolParams,
   verbCallTemplate,
@@ -398,7 +399,8 @@ export function seatServing(
  * template of the command that runs it, from the crew's template code over the
  * tool's spec as its help reads it (`verbCallTemplate`, `seatToolSpec`), and
  * the tool's own description, whole and as its help gives it, and under it
- * the sentence of each field rule its verb names (`rulesUnder`, `ruleSentence`).
+ * each field rule its verb names, its flag and then its sentence (`rulesUnder`,
+ * `ruleSentence`).
  * A first mate decides whether to call from the same words a typed tool shows
  * it, so nothing here is written a second time, and only `COMMAND_ONLY_WORDS` is
  * written for commands alone; the words around the list say only how a
@@ -419,7 +421,13 @@ export function seatCommandsNote(tools: readonly BoundTool[]): string {
         entry.showsWhenNeeded,
         SEAT_COMMAND_TABLE.files,
       );
-      const rules = (entry.rulesUnder ?? []).flatMap((rule) => ruleSentence(spec, rule) ?? []);
+      // A rule line opens with its flag: "Required for when-ready" alone under create did not
+      // say it was blocked_by's, and queued pieces came without it.
+      const rules = (entry.rulesUnder ?? []).flatMap((rule) => {
+        const sentence = ruleSentence(spec, rule);
+        if (!sentence) return [];
+        return [rule.field ? `${fieldToFlag(rule.field)}: ${sentence}` : sentence];
+      });
       return [
         `- ${entry.tool}: \`${template}\` - ${seatDescription(tool)}`,
         ...rules.map((rule) => `  ${rule}`),
@@ -428,7 +436,7 @@ export function seatCommandsNote(tools: readonly BoundTool[]): string {
   );
   // i18n-exempt: served to the first mate in English
   return [
-    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the call template of the command that runs it, and the tool's own description; a line under it gives a field's rule a first call needs:`,
+    `Your tools are commands, run through ${SEAT_COMMAND_TOOL_NAME}. Each line gives a tool's name, which older words may still use, the call template of the command that runs it, and the tool's own description; a line under it gives a flag's rule a first call needs:`,
     ...lines,
     `An answer or message that gives a next call as a tool and its args means that tool's command with --input '<args>'.`,
     APP_COMMANDS_HELP_LINE,

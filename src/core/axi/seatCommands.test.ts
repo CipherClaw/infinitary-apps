@@ -171,8 +171,8 @@ describe("the first mate's commands", () => {
   // Intent: the same card's answer. A first mate copying templates with no help read had calls
   // refused for an action without an id, a title or short title past its limit and queued work with
   // no blocked_by, rules each field's own description gives; the verb names them to sit under its
-  // line.
-  it("serve each field rule a verb names whole, on its own line under that verb's template", async () => {
+  // line, after the flag they are for, since "Required for when-ready" alone did not say whose.
+  it("serve each field rule a verb names whole, after its flag, on its own line under that verb's template", async () => {
     const held = await firstmateTools();
     const lines = seatCommandsNote(held).split("\n");
     const named = SEAT_COMMANDS.flatMap((def) =>
@@ -184,21 +184,29 @@ describe("the first mate's commands", () => {
         })),
       ),
     );
+    const flags: Record<string, string> = {
+      "emit_card.actions": "--actions",
+      "spawn_crewmate.title": "--title",
+      "spawn_crewmate.short_title": "--short-title",
+      "create_task.title": "--title",
+      "create_task.short_title": "--short-title",
+      "create_task.blocked_by": "--blocked-by",
+    };
     expect(named.map(({ tool, field }) => `${tool}.${field}`)).toEqual(
-      expect.arrayContaining([
-        "emit_card.actions",
-        "spawn_crewmate.title",
-        "spawn_crewmate.short_title",
-        "create_task.title",
-        "create_task.short_title",
-        "create_task.blocked_by",
-      ]),
+      expect.arrayContaining(Object.keys(flags)),
     );
     for (const { tool, field, opens } of named) {
       const at = lines.findIndex((line) => line.startsWith(`- ${tool}: \``));
       const end = lines.findIndex((line, index) => index > at && !line.startsWith("  "));
       const under = lines.slice(at + 1, end).map((line) => line.slice(2));
-      const rule = under.find((line) => line.startsWith(opens));
+      const line = under.find(
+        (candidate) => /^--[a-z-]+: /.test(candidate) && candidate.includes(`: ${opens}`),
+      );
+      const flag = line?.slice(0, line.indexOf(": "));
+      const rule = line?.slice(line.indexOf(": ") + 2);
+      // The flag is the field's, and one its verb's template offers.
+      expect(flag, `${tool}.${field}`).toBe(flags[`${tool}.${field}`] ?? flag);
+      expect(lines[at], `${tool}.${field}`).toContain(`${flag} `);
       // A field may point at another tool's, as spawn's short title points at create's; the line
       // gives the rule its help gives, written out whole.
       const byName = new Map(held.map((candidate) => [candidate.name, candidate]));
