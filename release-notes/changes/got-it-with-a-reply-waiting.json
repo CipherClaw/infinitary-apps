@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "got-it-with-a-reply-waiting",
+      "kind": "fix",
+      "title": "Got it no longer says your first mate missed a reply it was answering",
+      "body": "If you replied under your first mate's answer and pressed Got it before it answered, two notices said it may have missed you. Got it now keeps that answer, and your first mate's reply in the thread counts, so those notices stay down.",
+      "area": "firstmate",
+      "noPicture": "The missed-message notice no longer appears in this case. The note and its thread look the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

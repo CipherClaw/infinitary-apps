@@ -173,7 +173,8 @@ One module owns the walk (`src/core/tasks/askThreads.ts`, `AskThreads`): the thr
   A captain's message sent while that turn runs waits on the lane for a turn of its own, as during the retry (`AnswerDeliveryCheck.servedAlone`), and parked captain words are served before a waiting answer.
   The turn that reads the answer (a `requested-response` wake) reads the message too (`AnswerDeliveryCheck.adopt`): a follow-up asked or work started in it stays the message's, a card shown in it is shown for the message, and the message is judged when that turn ends, so an answer written only as closing words gets the one retry below.
   Several messages asked of one long task each wait on their own requests and end on their own answers; the messages one steer names share its one request, and the turn that reads its answer reads every one of them.
-  A crewmate that answers with `reply`'s `response` writes its answer as a line in an open card's thread, where the captain reads it: the message is then accepted on that card (`AskEnding` reads `InboxStore.answeredLine`), and the `requested-response` wake names the line and tells the first mate not to write it again; a closed card's dated clarification does neither, as the first mate's own clarification ends nothing, so the message keeps its relay sentence and the one retry.
+  A crewmate that answers with `reply`'s `response` writes its answer as a line in an open card's thread, where the captain reads it: the message is then accepted on that card (`AskEnding` reads `InboxStore.answeredLine`), and the `requested-response` wake names the line and tells the first mate not to write it again; a closed card's dated clarification does neither for that response, so the message keeps its relay sentence and the one retry.
+  The first mate's own clarification ends nothing unless it names the captain's newest message on that card: that line is the message's reply (`noteTyped` records `kind: reply`), so the retry the wake asks for can land.
   The steer that asks for the response tells the crewmate so, and that an interim line is neither its response nor the captain's answer.
 - **A task's own origin.**
   A task's origin is the message that filed or started it, an automation run, the card whose choice filed it, or the task whose report passed the captain's words on (`threadOrigin`).
@@ -192,7 +193,9 @@ One module owns the walk (`src/core/tasks/askThreads.ts`, `AskThreads`): the thr
 - **A card that can answer it.**
   A card about its work that its author marked `answering`, a merge card's merge, the app's merge line on a story note, or a card the first mate showed for the message; it counts only when it was shown since the message.
 - **Accepted.**
-  The captain's choice on a decision about its work that is not still asking (`asking`, `continues`), or Done on a note that can answer it, with no reply of theirs waiting under it (`CardService` reports each response through `captainResponded`).
+  The captain's choice on a decision about its work that is not still asking (`asking`, `continues`), or Done or Got it on a note that can answer it (`CardService` reports each response through `captainResponded`).
+  A reply waiting under the note keeps that reply's message open; Got it and Done still accept the note for every other message it can answer.
+  A choice, a sign-off or a settled line while a reply waits accepts nothing.
   Putting a taskless note or an already-completed task's note away as read also acknowledges the message when the note qualifies as its answer; this ends no work.
   Reading an active task's note accepts nothing: a saved answer still waits for explicit Done.
   An explicitly answering crewmate card on an active answer-deliverable task also counts when its admitted choice qualifies to close that task, even with `asking` set.

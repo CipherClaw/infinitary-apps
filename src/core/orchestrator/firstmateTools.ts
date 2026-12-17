@@ -450,7 +450,9 @@ export function buildFirstmateTools(
   // took no effect and a refusal changed nothing. A line alone in an open
   // card's thread is the first mate's words in its replies, which answer
   // the messages it read; a revision shows the card again. A closed card's
-  // dated clarification keeps the card's kind.
+  // dated clarification keeps the card's kind, except one that names the
+  // captain's newest message: that line is the reply, because the card
+  // often closes on their own click seconds after they write it.
   // A line alone on someone else's card that ends no captain question is a
   // comment: it neither brings the card forward nor notifies anyone, so it
   // answers only the messages typed under that card, whose thread the
@@ -459,18 +461,45 @@ export function buildFirstmateTools(
   // A line that ends a captain question also answers the message typed as
   // that line, even before the session tells its read: Antigravity tells a
   // steer's read only when the turn ends (INF-11151). The agent keeps only
-  // the ones the running turn holds the words of.
-  const answeredAsks = (cardId: string, line: number | undefined): string[] =>
-    line === undefined
-      ? []
-      : host.options.tasks.capture
-          .listOpenAsks()
+  // the ones the running turn holds the words of. The one retry carries back
+  // a message whose own turn has closed, so the messages the drained batch
+  // carried back are read too.
+  const answeredAsks = (cardId: string, line: number | undefined): string[] => {
+    if (line === undefined) return [];
+    const capture = host.options.tasks.capture;
+    const carried = host.delivery.adoptedAsks().flatMap((id) => capture.getAsk(id) ?? []);
+    return [
+      ...new Set(
+        [...capture.listOpenAsks(), ...carried]
           .filter((ask) => ask.typedUnder?.cardId === cardId && ask.typedUnder.line === line)
-          .map((ask) => ask.id);
+          .map((ask) => ask.id),
+      ),
+    ];
+  };
   const noteTyped = (mutation: CardMutation, others: boolean): void => {
     if (mutation.effect === "refused") {
       host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
     } else if (mutation.effect !== "unchanged") {
+      const namedOnClosed =
+        mutation.effect === "reply-only" &&
+        mutation.clarification === true &&
+        mutation.answered !== undefined;
+      // The line landed because it named the newest message. It is that
+      // message's reply alone, not a reply to every message this turn read.
+      if (namedOnClosed) {
+        host.noteDelivery(
+          {
+            outcome: "action",
+            kind: "reply",
+            tool: "emit_card",
+            ref: mutation.cardId,
+          },
+          undefined,
+          answeredAsks(mutation.cardId, mutation.answered),
+          "named",
+        );
+        return;
+      }
       const inThread = mutation.effect === "reply-only" && !mutation.clarification;
       const comment = inThread && others && mutation.answered === undefined;
       host.noteDelivery(

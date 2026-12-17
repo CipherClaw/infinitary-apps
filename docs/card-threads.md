@@ -683,6 +683,7 @@ A closed card takes a dated clarification: a reply that is marked as written aft
 A revision on a closed card is refused.
 An ended card still on the captain's screen is the exception for lines: it takes a line and an `answers_message` as an open card does, so its author answers what the captain wrote from its field, and the card stays ended.
 Any other closed card often closed seconds after the captain replied under it - their own click, a returned browser - so a line naming the captain's newest message on the card's latest showing still answers it, as a dated clarification (`CardThreads.endedAnswerRefusal`).
+The first mate's such line is that message's reply, so the message ends on it.
 An `answers_message` naming an older message there, or one from an earlier showing, is refused with what passes: the line without it.
 The crewmate's wake for a reply typed under a card that has already ended says so, so it answers with `reply` and never shows the card again to answer.
 

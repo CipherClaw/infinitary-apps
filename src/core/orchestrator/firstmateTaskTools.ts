@@ -41,8 +41,16 @@ export type FirstmateTaskToolsHost = {
    * Save one action that took effect for the messages the turn has read;
    * with `under`, only for those typed under that card; `answers` adds the
    * messages a thread line ended, once the turn holds their words.
+   * `named` records the fact only for `answers`, not for every message the
+   * turn read: a dated line on a closed card is the reply to the one
+   * message it names.
    */
-  noteDelivery(entry: DeliveryNote, under?: string, answers?: readonly string[]): void;
+  noteDelivery(
+    entry: DeliveryNote,
+    under?: string,
+    answers?: readonly string[],
+    scope?: "turn" | "named",
+  ): void;
 };
 
 /**

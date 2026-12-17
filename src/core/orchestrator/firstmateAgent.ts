@@ -246,10 +246,20 @@ export class FirstmateAgent {
    * session hands back unread from a turn that ended well loses them at its
    * end; a failed turn parks its steers with their facts, as a named one's.
    */
-  private noteDelivery(entry: DeliveryNote, under?: string, answers: readonly string[] = []): void {
+  private noteDelivery(
+    entry: DeliveryNote,
+    under?: string,
+    answers: readonly string[] = [],
+    scope: "turn" | "named" = "turn",
+  ): void {
     const credited = this.asks.credited(this.turn.read);
     const held = answers.filter((id) => this.holdsWords(id));
-    const base = under === undefined ? credited : this.delivery.typedUnder(under, credited);
+    const base =
+      scope === "named"
+        ? []
+        : under === undefined
+          ? credited
+          : this.delivery.typedUnder(under, credited);
     this.delivery.note(entry, [...new Set([...base, ...held])]);
     // The same typed facts choose the reply line (./replyLine).
     if (!this.running || entry.outcome !== "action") return;
@@ -1253,7 +1263,8 @@ export class FirstmateAgent {
       decisions: this.decisions,
       delivery: this.delivery,
       appDispatch: () => this.appDispatch,
-      noteDelivery: (entry, under, answers) => this.noteDelivery(entry, under, answers),
+      noteDelivery: (entry, under, answers, scope) =>
+        this.noteDelivery(entry, under, answers, scope),
       holdsWords: (askId) => this.holdsWords(askId),
       unreadSteers: () => this.unreadSteers(),
       besideSources: () => this.besideSources(),
