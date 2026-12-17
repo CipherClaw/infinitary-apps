@@ -19,6 +19,7 @@ import {
   loginAgentFile,
   type RunAgentContext,
   readMacStart,
+  refreshRunAgentUnit,
   restartOwnJob,
   restartRunAgent,
   runAgentAtLogin,
@@ -851,6 +852,46 @@ function windows(answers: { create?: boolean; remove?: boolean } = {}) {
 
 // INF-4243's plan, piece 5: "<app> run is registered at your login through Windows' Task
 // Scheduler, and the window starts it as on Mac and Linux."
+// The captain's answer on the review of #480's fix (run-unit = refresh-now): a run its own unit
+// started brings that unit up to the version running, so `OOMPolicy=continue` reaches an install
+// whose run systemd keeps starting, with no restart of the run that holds the person's work.
+describe("a Linux run its own unit started, under a unit an earlier version wrote", () => {
+  it("writes the unit again, keeping its settings file, and has systemd read it without a restart", async () => {
+    const { context, asked, unit } = linux();
+    const settings = "/home/kai/run 100%.json";
+    const current = bootUnit({
+      launcher: context.launcher,
+      settings,
+      env: runAgentEnv(context.label, context.env),
+    });
+    mkdirSync(dirname(unit), { recursive: true });
+    writeFileSync(unit, current.replace("OOMPolicy=continue\n", ""));
+    expect(await refreshRunAgentUnit(context)).toBe(true);
+    expect(readFileSync(unit, "utf8")).toBe(current);
+    expect(asked).toEqual([["--user", "daemon-reload"]]);
+  });
+
+  it("asks systemd nothing when the unit is already this version's", async () => {
+    const { context, asked, unit } = linux();
+    const current = bootUnit({
+      launcher: context.launcher,
+      env: runAgentEnv(context.label, context.env),
+    });
+    mkdirSync(dirname(unit), { recursive: true });
+    writeFileSync(unit, current);
+    expect(await refreshRunAgentUnit(context)).toBe(false);
+    expect(readFileSync(unit, "utf8")).toBe(current);
+    expect(asked).toEqual([]);
+  });
+
+  it("writes no unit where none is", async () => {
+    const { context, asked, unit } = linux();
+    expect(await refreshRunAgentUnit(context)).toBe(false);
+    expect(existsSync(unit)).toBe(false);
+    expect(asked).toEqual([]);
+  });
+});
+
 describe("the command the window starts, on Windows", () => {
   it("registers the task for this program and runs it, its sign-in trigger off until Start at login", async () => {
     const { context, asked } = windows();

@@ -207,7 +207,7 @@ function unitSettings(text: string): string | undefined {
  * leaves that folder in its settings. It keeps the settings file a unit
  * `start-at-boot` wrote names.
  */
-function ensureUnit(context: RunAgentContext): void {
+function ensureUnit(context: RunAgentContext): boolean {
   const file = unitFile(context);
   const was = existsSync(file) ? readFileSync(file, "utf8") : null;
   const settings = was === null ? undefined : unitSettings(was);
@@ -216,7 +216,27 @@ function ensureUnit(context: RunAgentContext): void {
     env: runAgentEnv(context.label, context.env),
     settings,
   });
-  if (was !== text) systemdOf(context).write(file, text);
+  if (was === text) return false;
+  systemdOf(context).write(file, text);
+  return true;
+}
+
+/**
+ * On Linux, a run its own unit started writes that unit again when it is
+ * not the one this version writes, and has systemd read it, never
+ * restarting the run. systemd starts the run again after an update's exit
+ * 75 under the unit it already holds, and a window beside a running run
+ * writes nothing, so without this a setting a newer version adds - such as
+ * `OOMPolicy=continue` (#480) - reached a run Start at login keeps only at
+ * the window's next start of its own. systemd applies a re-read unit's
+ * settings to the run already going. A unit that is not there is left
+ * unwritten. Answers whether it wrote the unit.
+ */
+export async function refreshRunAgentUnit(context: RunAgentContext): Promise<boolean> {
+  if (!("systemctl" in context) || !existsSync(unitFile(context))) return false;
+  if (!ensureUnit(context)) return false;
+  await systemdOf(context).reload();
+  return true;
 }
 
 /**

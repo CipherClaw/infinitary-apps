@@ -803,6 +803,7 @@ So the killer stops a runaway task program before the app's own processes and th
 Raising one's own score needs no privilege and no systemd, so a container and WSL get it too.
 The first mate's own model client, git, installs and sign-in checks keep the app's score.
 The run and work services carry `OOMPolicy=continue`, so systemd keeps the app running once the killer stopped a task program, and whatever started that program sees it killed by a signal (status 137 in a shell).
+A run its own service started brings that service's file up to this version as it starts, so an install set up by an earlier version gets the setting too (`docs/run.md`, "Starting at boot").
 A Mac and Windows have no such killer, and start the same programs unchanged.
 
 

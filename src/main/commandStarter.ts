@@ -7,6 +7,7 @@ import {
   type RestartOutcome,
   type RunAgentContext,
   type RunManager,
+  refreshRunAgentUnit,
   restartRunAgent,
   runAgentAtLogin,
   runAgentInPlace,
@@ -41,6 +42,12 @@ export type CommandStarter = {
    * run would start the app again on every launch.
    */
   startable?: () => Promise<boolean>;
+  /**
+   * On Linux, for a run its own unit started: writes that unit again when it
+   * differs from this version's, and has systemd read it without a restart
+   * (`refreshRunAgentUnit`).
+   */
+  refresh?: () => Promise<void>;
   macStartReason?: (startedAt: number) => Promise<MacStartReason>;
   /**
    * On a Mac, asks launchd to start the run now, for a run that ended and was
@@ -166,7 +173,18 @@ export function commandStarter(options: {
           },
         }
       : {}),
-    ...("systemctl" in context ? { startable: () => runAgentStartable(context) } : {}),
+    ...("systemctl" in context
+      ? {
+          startable: () => runAgentStartable(context),
+          refresh: async () => {
+            try {
+              await refreshRunAgentUnit(context);
+            } catch (error) {
+              console.warn(`[run] could not refresh its service file: ${(error as Error).message}`);
+            }
+          },
+        }
+      : {}),
     start: async () => {
       try {
         return (await startRunAgent(context)) === "running";

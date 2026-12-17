@@ -99,6 +99,11 @@ export class RunLife {
 
   constructor(private readonly resets: { forgetRunEntries: () => void }) {}
 
+  /** Whether this app's own agent started the run, read once it holds the folder. */
+  get startedByAgent(): boolean {
+    return this.agent !== null;
+  }
+
   // The installed program was replaced, by its package or by this run's
   // own updater: the run stops its crew as a quit does and ends with the
   // code its starter starts the new version on.
