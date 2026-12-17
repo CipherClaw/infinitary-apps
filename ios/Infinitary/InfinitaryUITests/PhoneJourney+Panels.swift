@@ -14,7 +14,8 @@ extension PhoneJourney {
     /// stay out, an iPad on its side draws it from the sidebar's Panels choice, and the tab leaves once the rule is deleted.
     /// INF-4350: a text box in the panel's note on Home, typed in upright and beside an iPad's sidebar, keeps the note
     /// between the bar and the keyboard (`verifyPanelCardTyping`); INF-6926: on an iPhone on its side too, its title row
-    /// scrolling away with the note's page.
+    /// scrolling away with the note's page, and INF-14160: typed on its side first, so the part's first keyboard, and iOS's
+    /// typing guide when it shows, opens there.
     func testPanelsTab() async throws {
         try await launchFresh()
         try await join()
@@ -296,13 +297,15 @@ extension PhoneJourney {
         XCTAssertTrue(app.webViews.staticTexts["Noted 1"].waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertTrue(app.webViews.staticTexts["Put up 1 times"].exists, "The same card, not put up again: \(app.debugDescription)")
         picture("panel-card-hears-push")
-        try await verifyPanelCardTyping("upright", card: "panel-card-phone-tally-note")
+        // INF-14160: on an iPhone the note's first keyboard opens on its side, where iOS can show its typing guide on a
+        // simulator's keyboard; the guide's Continue grows the keys and lifts WebKit's form bar with no keyboard notice.
         if phoneTurnedLayout(app) == .onItsSide {
             turnForProbe(.landscapeLeft)
             scrollPanelCardField(card: "panel-card-phone-tally-note")
             try await verifyPanelCardTyping("on its side", card: "panel-card-phone-tally-note", titleScrolls: true)
             turnForProbe(.portrait)
         }
+        try await verifyPanelCardTyping("upright", card: "panel-card-phone-tally-note")
 
         tapOnPhone(app.webViews.buttons["Open the record"], repeatDiscarded: false)
         let recordTitle = app.staticTexts["task-record-title"]

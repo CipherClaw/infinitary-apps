@@ -26,10 +26,16 @@ class PhoneTypingWebView: WKWebView {
     private var contentWatch: NSKeyValueObservation?
     private weak var watchedScroller: UIScrollView?
     private var keyboardWatch: [NSObjectProtocol] = []
+    /// INF-14160: the form bar's view and each view holding it, up to its window, while a field here holds the keyboard.
+    /// When iOS's typing guide shows on a keyboard, its keys stand 64 points shorter, and its Continue grows them back and
+    /// lifts the bar with no keyboard notice; the bar's container moving or resizing is the only sign of it in the app.
+    /// Neither the window's keyboard layout guide nor the scroller's insets followed that move on the simulator.
+    private var barWatch: [NSKeyValueObservation] = []
     private var revealQueued = false
     private func watchTyping(_ on: Bool) {
         keyboardWatch.forEach(NotificationCenter.default.removeObserver)
         keyboardWatch = []
+        barWatch = []
         guard on else { readTyping(hides: true); keyboardFrame = nil; return }
         if revealsTyping {
             if offsetWatch == nil {
@@ -45,7 +51,7 @@ class PhoneTypingWebView: WKWebView {
             for name in [UIResponder.keyboardDidShowNotification, UIResponder.keyboardDidChangeFrameNotification] {
                 keyboardWatch.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
                     let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue)?.cgRectValue
-                    MainActor.assumeIsolated { self?.keyboardFrame = end; self?.queueReveal() }
+                    MainActor.assumeIsolated { self?.keyboardFrame = end; self?.watchBar(); self?.queueReveal() }
                 })
             }
         }
@@ -63,16 +69,30 @@ class PhoneTypingWebView: WKWebView {
         let now = !hides && window != nil && phoneFirstResponder() != nil
         guard now != typing else { return }
         typing = now
+        if !now { barWatch = [] }
         onTyping?(now)
     }
+    private func watchBar() {
+        barWatch = []
+        guard typing, var link = phoneFirstResponder()?.inputAccessoryView else { return }
+        while true {
+            barWatch.append(link.layer.observe(\.position) { [weak self] _, _ in MainActor.assumeIsolated { self?.barMoved() } })
+            barWatch.append(link.layer.observe(\.bounds) { [weak self] _, _ in MainActor.assumeIsolated { self?.barMoved() } })
+            guard !(link is UIWindow), let holder = link.superview else { break }
+            link = holder
+        }
+    }
+    private func barMoved() { if typing { queueReveal() } }
     /// After the layout the keyboard brought, such as the stage shortening and the frame reshaping, has run.
     func queueReveal() {
         guard revealsTyping, !revealQueued else { return }
         revealQueued = true
         DispatchQueue.main.async { [weak self] in self?.revealQueued = false; self?.revealTyping() }
     }
-    /// The keyboard's last frame on the screen, its accessory bar included: on an iPhone, WebKit's own bar with a form's
-    /// previous, next and Done stands above the keys, and the card's scroller does not count it as the keyboard's.
+    /// The keyboard's last frame on the screen as its last notice gave it, its accessory bar included: on an iPhone,
+    /// WebKit's own bar with a form's previous, next and Done stands above the keys, and the card's scroller does not
+    /// always count it as the keyboard's. A keyboard iOS resizes with no notice (INF-14160) leaves this frame stale, so the
+    /// reveal also stops at the bar where it is drawn now.
     private(set) var keyboardFrame: CGRect?
     /// INF-3468: the page's focused text box, in the view's points, as its frame last reported it; nil while none has
     /// the focus.
@@ -95,6 +115,7 @@ class PhoneTypingWebView: WKWebView {
             let keys = window.convert(keyboardFrame, from: window.screen.coordinateSpace)
             if keys.minY < window.bounds.maxY - 1 { foot = min(foot, keys.minY) }
         }
+        if let bar = accessoryTop(in: window) { foot = min(foot, bar) }
         top = max(top, window.bounds.minY)
         var move: CGFloat = 0
         // INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card". The
@@ -122,6 +143,16 @@ class PhoneTypingWebView: WKWebView {
         let lowest = max(-inset.top, scroller.contentSize.height + inset.bottom - scroller.bounds.height)
         let y = min(max(scroller.contentOffset.y + move, -inset.top), lowest)
         scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: true)
+    }
+    /// The top of the focused field's accessory bar, WebKit's bar with a form's previous, next and Done, in the window as
+    /// it is drawn now; nil while no bar shows. The bar lives in the keyboard's own window, so its frame passes through the
+    /// screen's space.
+    private func accessoryTop(in window: UIWindow) -> CGFloat? {
+        guard let bar = phoneFirstResponder()?.inputAccessoryView, let barWindow = bar.window, !bar.isHidden, bar.alpha > 0.01,
+              bar.bounds.height > 0 else { return nil }
+        let drawn = window.convert(bar.convert(bar.bounds, to: barWindow.screen.coordinateSpace), from: window.screen.coordinateSpace)
+        guard drawn.minY > window.bounds.minY, drawn.minY < window.bounds.maxY - 1 else { return nil }
+        return drawn.minY
     }
     func enclosingScroller() -> UIScrollView? {
         var parent = superview

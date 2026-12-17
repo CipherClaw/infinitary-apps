@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "phone-panel-card-typing-guide",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A panel's card you type in on an iPhone on its side keeps the text box in view after the keyboard's sliding guide",
+      "body": "When the keyboard opened with an iPhone on its side and showed its guide to typing by sliding across the keys, closing the guide left the text box inside a panel's own card on Home behind the keyboard's bar, so the words you typed were hidden. The text box now comes into the strip above the keyboard as soon as you close the guide.",
+      "noPicture": "The view this fixes is the one phone-panel-card-typing-on-its-side's picture pair already shows; the fix makes it hold when the keyboard's sliding guide opens first.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
