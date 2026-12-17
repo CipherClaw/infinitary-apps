@@ -114,10 +114,14 @@ abstract class SecretsJourney : Journey() {
     /**
      * The control `selector` finds on the shown card, scrolled into view the way a person scrolls until `where` places it
      * inside the card: UiAutomator sees only what is on the screen, and the card's foot sits below the fold once its
-     * body, note and choices are drawn.
+     * body, note and choices are drawn. The card is drawn again as its body draws in and whenever the computer sends it
+     * again, and a redraw can replace a node the reveal found before it reads where that node stands; the reveal then
+     * starts again on the redrawn card.
      */
-    private fun reveal(selector: BySelector, why: String, where: () -> Rect?, whole: (Rect) -> Boolean): UiObject2 {
-        // A card redrawn as its body settles replaces the node just found, which then reads as stale.
+    private fun reveal(selector: BySelector, why: String, where: () -> Rect?, whole: (Rect) -> Boolean): UiObject2 =
+        withLatest(why, find = { scrollTo(selector, why, where, whole) }) { it }
+
+    private fun scrollTo(selector: BySelector, why: String, where: () -> Rect?, whole: (Rect) -> Boolean): UiObject2 {
         if (waitFor(selector, 2_000) != null) shown(selector)?.takeIf { whole(it.visibleBounds) }?.let { return it }
         // A node the card's foot clips reads with its clipped bounds, a few pixels inside the card, which the card's
         // scroll takes as already in view; bounds that short count as unknown, so the card scrolls on.

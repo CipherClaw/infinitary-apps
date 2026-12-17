@@ -1329,6 +1329,8 @@ A `parts: play-listing` request instead runs `android-play-pictures.yml` on host
 It makes no Play edit and keeps the checked listing as an artifact (`packaging/play-store/README.md`).
 `dealAndroidJobs` deals each shape's parts into jobs of their own, and `scripts/android-part-times.json` holds each part's median per shape, a part with none on a shape taking its `compact` time.
 A journey never waits for a Compose scroll or redraw with UiAutomator's `waitForIdle`, which waits for accessibility events to end: Compose sends none while UiAutomator is the only listener, so the wait returns before the page moves, and the journey reads where things stand until they have moved and two readings agree (`GoogleJourney`'s `scrollPage` and `revealed`).
+A node a journey found is a reference to what the screen held at the find: UiAutomator reads it again, after waiting for the app to settle, at each read or press, and throws `StaleObjectException` once a redraw or a closing window has taken it away.
+So a journey reads or presses a control the app can draw again through `Journey`'s `withLatest`, which finds it again, and waits for a window it closed to go before reading what the next one shows.
 Each class is told its shape, the memory and width class it was made with, and a tier's scene floor and frame-work budget (`shapeArguments`); `scripts/android-device-control.ts` lets a journey run `adb emu fold`, `posture` and `unfold`.
 The request names every shape; a run of `parts` names the shapes those parts run on.
 A first attempt runs every class dealt to its job.
