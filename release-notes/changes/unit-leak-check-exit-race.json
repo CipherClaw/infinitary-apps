@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "unit-leak-check-exit-race",
+      "reason": "Test runs only: the leftover-program check at the end of a test run no longer fails on a program that had already ended, and the journey launcher's watcher no longer holds a test's folder; nothing in the app changes."
+    }
+  ]
+}
