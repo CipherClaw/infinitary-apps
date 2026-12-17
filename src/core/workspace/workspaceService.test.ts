@@ -1225,7 +1225,7 @@ describe("refreshManagedCheckout", () => {
    */
   describe("names why a folder was not brought up to date", () => {
     async function behindOrigin() {
-      const { workspace } = await service();
+      const { workspace, paths } = await service();
       const remote = join(scratchDir("infinitary-refresh-remote-"), "remote.git");
       await git(dirname(remote), ["init", "--bare", remote]);
       const local = await workspace.ensureDefaultRepo();
@@ -1247,8 +1247,94 @@ describe("refreshManagedCheckout", () => {
       await git(local, ["push", "origin", "main"]);
       const merged = await git(local, ["rev-parse", "HEAD"]);
       await git(local, ["reset", "--hard", "HEAD~1"]);
-      return { workspace, local, merged, commit };
+      return { workspace, paths, local, merged, commit };
     }
+
+    /**
+     * INF-14571: when the folder's fetch failed after a merge, the record kept
+     * only "fetch-failed", so its repair could not tell a timeout from a git
+     * error. The refusal says how the fetch
+     * failed, from git's exit and the app's time limit, with git's own line.
+     */
+    describe("how its fetch failed", () => {
+      /** The folder's copy of origin's main put back one commit, so the fetch has a ref to write. */
+      async function trackingBehind() {
+        const behind = await behindOrigin();
+        const last = await git(behind.local, ["rev-parse", "HEAD"]);
+        await git(behind.local, ["update-ref", "refs/remotes/origin/main", last]);
+        return { ...behind, last };
+      }
+
+      it("git could not write the branch's copy", async () => {
+        const { workspace, local, last } = await trackingBehind();
+        // A fresh lock, as a git still running holds it; INF-14130 removes only an hour-old one.
+        writeFileSync(join(local, ".git", "refs", "remotes", "origin", "main.lock"), "");
+        expect(await workspace.refreshManagedCheckout(local)).toEqual({
+          refreshed: false,
+          cause: "fetch-failed",
+          branch: "main",
+          remote: last,
+          fetch: {
+            kind: "ref-update",
+            said: expect.stringMatching(/^error: .*refs\/remotes\/origin\/main/),
+          },
+        });
+      });
+
+      it("git reached nothing where the project lives", async () => {
+        const { workspace, local, last } = await trackingBehind();
+        const gone = join(scratchDir("infinitary-refresh-gone-"), "gone.git");
+        await git(local, ["remote", "set-url", "origin", gone]);
+        expect(await workspace.refreshManagedCheckout(local)).toEqual({
+          refreshed: false,
+          cause: "fetch-failed",
+          branch: "main",
+          remote: last,
+          fetch: {
+            kind: "transport",
+            said: `fatal: '${gone}' does not appear to be a git repository`,
+          },
+        });
+      });
+
+      it("the time limit stopped it", async () => {
+        const { paths, local, last } = await trackingBehind();
+        // Where the project lives answers only after the app's limit.
+        const slow = join(scratchDir("infinitary-refresh-slow-"), "upload-pack");
+        writeFileSync(slow, '#!/bin/sh\nsleep 30\nexec git-upload-pack "$@"\n');
+        chmodSync(slow, 0o755);
+        await git(local, ["config", "remote.origin.uploadpack", slow]);
+        const limited = new WorkspaceService(paths, { fetchTimeoutMs: 1_000 });
+        expect(await limited.refreshManagedCheckout(local)).toEqual({
+          refreshed: false,
+          cause: "fetch-failed",
+          branch: "main",
+          remote: last,
+          fetch: { kind: "timeout" },
+        });
+      });
+    });
+
+    /**
+     * INF-14571: a batch settles its changes one by one, and each asked for its
+     * own fetch of the same folder. A change whose merged commit the folder
+     * already holds is up to date without one: here where the project lives is
+     * gone, so any fetch would refuse.
+     */
+    it("a merged version the folder already holds needs no fetch", async () => {
+      const { workspace, local, merged } = await behindOrigin();
+      const first = await git(local, ["rev-parse", "HEAD"]);
+      expect(await workspace.refreshManagedCheckout(local, merged)).toEqual({ refreshed: true });
+      const gone = join(scratchDir("infinitary-refresh-gone-"), "gone.git");
+      await git(local, ["remote", "set-url", "origin", gone]);
+      expect(await workspace.refreshManagedCheckout(local, first)).toEqual({ refreshed: true });
+      expect(await workspace.refreshManagedCheckout(local, merged)).toEqual({ refreshed: true });
+      expect(await git(local, ["rev-parse", "HEAD"])).toBe(merged);
+      expect(await workspace.refreshManagedCheckout(local)).toMatchObject({
+        cause: "fetch-failed",
+        fetch: { kind: "transport" },
+      });
+    });
 
     it("edits of its own", async () => {
       const { workspace, local, merged } = await behindOrigin();

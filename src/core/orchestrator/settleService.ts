@@ -847,7 +847,7 @@ export class SettleService {
       typeof this.host.workspace.refreshManagedCheckout === "function"
     ) {
       const refresh = await this.host.workspace
-        .refreshManagedCheckout(repo.path)
+        .refreshManagedCheckout(repo.path, result.receipt?.sha)
         .catch((): FolderRefreshRefusal => ({ refreshed: false, cause: "unreadable" }));
       refreshText = refresh.refreshed
         ? " The managed checkout is up to date."
@@ -895,6 +895,7 @@ export class SettleService {
           ...(refusal.branch ? { branch: refusal.branch } : {}),
           ...(reach ? { reach } : {}),
           ...(refusal.remote ? { remote: refusal.remote } : {}),
+          ...(refusal.fetch ? { fetch: refusal.fetch } : {}),
           ...(repair ? { repair: repair.record.id } : {}),
         },
       },
