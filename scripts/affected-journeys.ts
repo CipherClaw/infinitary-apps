@@ -312,6 +312,44 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     specs: ["decision-models.spec.ts", "bedrock-provider.spec.ts"],
     request: true,
   },
+  {
+    // The Bedrock journey sends its turns through the running first mate,
+    // which reads source facts before answering (INF-10101).
+    paths: ["src/core/orchestrator/sourceFactsRead.ts"],
+    specs: ["bedrock-provider.spec.ts"],
+    request: true,
+  },
+  {
+    // The unsafe reader calls integrations through the running app (INF-10422).
+    paths: ["src/core/integrations/service.ts"],
+    specs: ["reader-integrations.spec.ts"],
+    request: true,
+  },
+  {
+    // Tool declarations occupy the first mate's context even when the
+    // compaction journey does not call those tools (INF-10419).
+    paths: ["src/core/orchestrator/firstmateTools.ts", "src/core/orchestrator/firstmateTaskTools.ts"],
+    specs: ["custom-context-compaction.spec.ts"],
+    request: true,
+  },
+  {
+    // The dependency-wait stand-in reads the served prompt, not its builder (INF-10609).
+    paths: ["src/core/orchestrator/promptContext.ts"],
+    specs: ["dependency-wait.spec.ts"],
+    request: true,
+  },
+  {
+    // The feedback journey reads task detail across the app's window bridge (INF-11732).
+    paths: ["src/core/tasks/taskDetail.ts"],
+    specs: ["card-action-feedback.spec.ts"],
+    request: true,
+  },
+  {
+    // The directions journey reads words drawn after the app loads its language (INF-10092).
+    paths: ["src/renderer/src/app/language.ts", "src/shared/i18n/start.ts", "src/shared/i18n/load.ts"],
+    specs: ["knowledge-directions.spec.ts"],
+    request: true,
+  },
 ];
 
 /**
