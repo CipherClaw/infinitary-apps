@@ -16,6 +16,7 @@ INF-9709's approved plan, part `command-templates` (the captain chose "Fix the c
 - The crewmate's emit_card browser_handoff sentence is reworded to state the rule the host enforces, exactly one open-browser action, without the "e.g." that cut it into three sentences.
 
 The commands block for a crewmate holding every bridged tool grows from 3,278 to 4,314 characters, about 820 to 1,079 tokens.
+`tests/crewmate-fixed-context.test.ts` counts emit's two rule lines with the described descriptions, and the captain raised the templates' cap there from 720 to 900 tokens, since the screening round measured fewer help reads with no case passing less often.
 No tool's typed description changes except the hand-off sentence below; the first mate's prompt and tools are unchanged.
 
 ## Marked served sentences

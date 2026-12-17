@@ -152,7 +152,7 @@ export function appCommandLines(held: readonly HeldAppTool[]): string[] {
  * The sentence of a held tool's own text that opens with `rule.opens`, in its description or in
  * the named field's: the rule's one home stays the tool, so both modes read the same words.
  */
-function ruleSentence(
+export function ruleSentence(
   tool: HeldAppTool,
   rule: NonNullable<AppToolVerbDef["rulesUnder"]>[number],
 ): string | undefined {

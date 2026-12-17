@@ -12,6 +12,7 @@ import {
   FORGE_AXI_COMMAND,
   TASK_AXI_COMMAND,
 } from "../src/core/axi/appToolRegistry";
+import { ruleSentence } from "../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../src/core/axi/cli";
 import { claudeToolServer } from "../src/core/claude/claudeTaskTools";
 import { renderRigorSection } from "../src/core/orchestrator/intentBrief";
@@ -453,12 +454,24 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // command lines keep their own 720. INF-13677's approved plan, part
     // `commands-words-less-output`, makes each placeholder its field's short rule, about 110
     // tokens across all templates, and the captain raised the cap from 600 to keep it, since its
-    // screening round measured lower output and cost with the longer templates.
-    const described = APP_TOOL_COMMANDS.flatMap((def) =>
-      (def.verbs as readonly AppToolVerbDef[]).filter((verb) => verb.describedWhole),
-    ).map((verb) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool)?.description ?? "");
-    const describedTokens = Math.ceil(described.join("\n    ").length / 4);
-    expect(lineTokens).toBeLessThan(720 + describedTokens);
+    // screening round measured lower output and cost with the longer templates. INF-9709's
+    // approved plan, part `command-templates`, shows the flags sessions looked up after a help read
+    // and puts emit's two action rules under its template; the rules are the tool's own text,
+    // counted with the described descriptions, and the captain raised the templates' cap from 720
+    // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
+    // Claude and from 0.52 to 0.40 on Codex with no case passing less often.
+    const verbs = APP_TOOL_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
+    const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
+    const described = verbs
+      .filter((verb) => verb.describedWhole)
+      .map((verb) => toolOf(verb)?.description ?? "");
+    const rules = verbs.flatMap((verb) => {
+      const tool = toolOf(verb);
+      return tool ? (verb.rulesUnder ?? []).flatMap((rule) => ruleSentence(tool, rule) ?? []) : [];
+    });
+    const describedTokens = Math.ceil([...described, ...rules].join("\n    ").length / 4);
+    expect(rules).toHaveLength(2);
+    expect(lineTokens).toBeLessThan(900 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {
