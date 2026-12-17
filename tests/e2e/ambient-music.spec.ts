@@ -2,6 +2,7 @@ import { type ElectronApplication, expect, type Page, test } from "@playwright/t
 import { ACTIONS } from "../../src/shared/actions";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_AMBIENT_STYLE, DEFAULT_AMBIENT_VOLUME } from "../../src/shared/preferences";
+import { macConsoleRegistry } from "../fixtures/macConsoleRegistry";
 import { pointsAlong, windowDragAt } from "./dragRegions";
 import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
@@ -407,12 +408,39 @@ test("the sound button's list picks the ambient music by pointer and keys", asyn
   }
 });
 
-/** The Mac telling the app its screen locked or unlocked, as the system's own event does. */
-function lockScreen(app: ElectronApplication, locked: boolean) {
-  return app.evaluate(
-    ({ powerMonitor }, event) => powerMonitor.emit(event),
-    locked ? "lock-screen" : "unlock-screen",
-  );
+function unlockScreen(app: ElectronApplication) {
+  return app.evaluate(({ powerMonitor }) => powerMonitor.emit("unlock-screen"));
+}
+
+/** The Electron event is the same for both lock screens, but only one requires a password. */
+function lockScreen(app: ElectronApplication, requiresPassword: boolean) {
+  const uid = process.getuid?.();
+  if (uid === undefined) throw new Error("a macOS console reading requires a user ID");
+  const listing = macConsoleRegistry(requiresPassword, {
+    uid,
+    onConsole: true,
+    screenLocked: true,
+  });
+  return app.evaluate(({ powerMonitor }, registry) => {
+    const childProcess = process.getBuiltinModule("node:child_process");
+    if (!childProcess) throw new Error("the Electron main process cannot load child_process");
+    const original = childProcess.execFile;
+    Object.assign(childProcess, {
+      execFile(file: string, ...args: unknown[]) {
+        if (file !== "/usr/sbin/ioreg")
+          return Reflect.apply(original, childProcess, [file, ...args]);
+        const done = args.at(-1);
+        if (typeof done !== "function")
+          throw new Error("ioreg must read the console asynchronously");
+        queueMicrotask(() => done(null, registry, ""));
+      },
+    });
+    try {
+      powerMonitor.emit("lock-screen");
+    } finally {
+      childProcess.execFile = original;
+    }
+  }, listing);
 }
 
 /** The Mac telling the app its screens slept, posted to this app's own process as macOS posts it. */
@@ -452,7 +480,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
   });
   try {
     // A lock already on this computer's own screen, read at start, would keep the run away.
-    await lockScreen(app, false);
+    await unlockScreen(app);
     await settings(page).click();
     await appearance(page).click();
     await settingRow(page, "ambient-music").getByRole("switch").click();
@@ -462,11 +490,18 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     });
     await expect(away).toHaveAttribute("aria-checked", "true");
 
+    await test.step("A passwordless lock event leaves the Mac present", async () => {
+      await lockScreen(app, false);
+      expect(await page.evaluate(() => window.infinitary.app.presence())).toEqual({
+        away: false,
+        watched: true,
+      });
+    });
     await lockScreen(app, true);
     await expect.poll(() => player(page)).toBe("away");
     expect(await playingStyle(page)).toBeUndefined();
     expect(await savedSound(userDataDir)).toMatchObject({ on: true, paused: false });
-    await lockScreen(app, false);
+    await unlockScreen(app);
     await expect.poll(() => player(page)).toBe("playing");
     await expect.poll(() => playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
 
@@ -478,7 +513,7 @@ test("ambient music pauses while the screen is locked and plays again at the unl
     await page.evaluate(() => window.infinitary.app.fence());
     expect(await player(page)).toBe("playing");
     expect(await playingStyle(page)).toBe(DEFAULT_AMBIENT_STYLE);
-    await lockScreen(app, false);
+    await unlockScreen(app);
   } finally {
     await close();
   }
@@ -497,7 +532,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
   });
   try {
     // A lock already on this computer's own screen, read at start, would keep the run away.
-    await lockScreen(app, false);
+    await unlockScreen(app);
     await settings(page).click();
     await appearance(page).click();
     await settingRow(page, "ambient-music").getByRole("switch").click();
@@ -505,6 +540,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
 
     await idleTime(app, false);
     await screensSlept(app);
+    await lockScreen(app, false);
     await expect.poll(() => player(page)).toBe("away");
     await idleTime(app, true);
     await expect.poll(() => player(page)).toBe("playing");
@@ -513,7 +549,7 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
     await screensSlept(app);
     await lockScreen(app, true);
     await expect.poll(() => player(page)).toBe("away");
-    await lockScreen(app, false);
+    await unlockScreen(app);
     await expect.poll(() => player(page)).toBe("playing");
   } finally {
     await close();

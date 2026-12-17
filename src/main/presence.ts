@@ -27,17 +27,42 @@ export function choosePresenceReading(isolated: boolean): void {
 }
 
 /**
- * Whether `ioreg -n Root -d1` lists this user's console session as locked.
- * `IOConsoleUsers` holds one entry per logged-in user, so with fast user
- * switching another user's locked session sits beside this one.
+ * The session's screen flag also covers a passwordless login window. The
+ * root's console lock applies only to the session actually on that console.
  */
 function ownSessionLocked(ioreg: string, uid: number | undefined): boolean {
-  if (uid === undefined) return false;
-  for (const entry of ioreg.match(/\{[^{}]*\}/g) ?? []) {
-    if (!new RegExp(`"kCGSSessionUserIDKey"\\s*=\\s*${uid}(?!\\d)`).test(entry)) continue;
-    return /"CGSSessionScreenIsLocked"\s*=\s*Yes/.test(entry);
-  }
-  return false;
+  if (uid === undefined || !/^[ \t]*"IOConsoleLocked"[ \t]*=[ \t]*Yes[ \t]*$/m.test(ioreg))
+    return false;
+  const users = ioreg.match(/^[ \t]*"IOConsoleUsers"[ \t]*=[ \t]*\((.*)\)$/m)?.[1];
+  const ownUser = new RegExp(`"kCGSSessionUserIDKey"\\s*=\\s*${uid}(?!\\d)`);
+  return (users?.match(/\{[^{}]*\}/g) ?? []).some(
+    (entry) => ownUser.test(entry) && /"kCGSSessionOnConsoleKey"\s*=\s*Yes(?=[\s,}])/.test(entry),
+  );
+}
+
+function watchMacLock(started: PresenceWatch, unlock: () => void): void {
+  // An unlock or a newer lock event supersedes a read already in flight.
+  let revision = 0;
+  const read = () => {
+    const at = ++revision;
+    // i18n-exempt: a read-only system tool's arguments, read by no person
+    execFile(
+      "/usr/sbin/ioreg",
+      ["-n", "Root", "-d1"],
+      { env: hostEnv(), timeout: 5_000 },
+      (error, out) => {
+        if (!error && at === revision)
+          started.set("locked", ownSessionLocked(out, process.getuid?.()));
+      },
+    );
+  };
+  powerMonitor.on("lock-screen", read);
+  powerMonitor.on("unlock-screen", () => {
+    revision += 1;
+    unlock();
+  });
+  // The event reports only a change, and Electron reads an existing lock as idle.
+  read();
 }
 
 export function presenceWatch(): PresenceWatch {
@@ -49,34 +74,13 @@ export function presenceWatch(): PresenceWatch {
   );
   watch = started;
   if (!started.watched) return started;
-  powerMonitor.on("lock-screen", () => started.set("locked", true));
-  // Someone just unlocked this session, so its screens are lit and no
-  // screen saver runs, even if those reasons' own stop events never came.
-  powerMonitor.on("unlock-screen", () => {
+  // An unlock also ends the display and saver reasons, even if their stop events never came.
+  const unlock = () => {
     started.set("locked", false);
     started.touched();
-  });
-  // The events tell only a change: an app that starts on a locked screen
-  // reads the lock once here, or it would count someone as present until
-  // the next lock. On a Mac Electron's idle state reads such a lock as
-  // "idle", so there the session's own flag is read instead; an event that
-  // arrives first is newer than that answer.
+  };
   if (platform === "darwin") {
-    let heard = false;
-    powerMonitor.once("lock-screen", () => (heard = true));
-    powerMonitor.once("unlock-screen", () => (heard = true));
-    // i18n-exempt: a system tool's arguments, read by no person
-    execFile(
-      "/usr/sbin/ioreg",
-      ["-n", "Root", "-d1"],
-      { env: hostEnv(), timeout: 5_000 },
-      (error, out) => {
-        if (!error && !heard && ownSessionLocked(String(out), process.getuid?.()))
-          started.set("locked", true);
-      },
-    );
-  } else if (powerMonitor.getSystemIdleState(1) === "locked") started.set("locked", true);
-  if (platform === "darwin") {
+    watchMacLock(started, unlock);
     // Fast user switching: another person's session took the screen.
     powerMonitor.on("user-did-resign-active", () => started.set("other-session", true));
     powerMonitor.on("user-did-become-active", () => started.set("other-session", false));
@@ -93,6 +97,10 @@ export function presenceWatch(): PresenceWatch {
     systemPreferences.subscribeNotification("com.apple.screensaver.didstop", () =>
       started.set("screen-saver", false),
     );
+  } else {
+    powerMonitor.on("lock-screen", () => started.set("locked", true));
+    powerMonitor.on("unlock-screen", unlock);
+    if (powerMonitor.getSystemIdleState(1) === "locked") started.set("locked", true);
   }
   return started;
 }

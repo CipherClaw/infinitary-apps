@@ -135,7 +135,10 @@ It does not take the keyboard's media keys or show in the system's Now Playing.
 It is INF-5528's answer and the captain's choice: by default the music stops while nobody is at the computer and starts again once someone is back, and turning off the Pause when you're away switch in Settings → Appearance keeps it playing instead.
 Nobody is there while the screen is off or locked, the screen saver runs, or another person's session is in front; someone is back only once every one of those ended, so on a computer that asks for a password the music comes back at the unlock, not when the screen wakes.
 `src/main/presence.ts` hears it in the main process and tells the window over `inf:window:presence`, `{ away, watched }`; `src/main/presenceWatch.ts` combines the reasons.
-The lock and unlock arrive only as changes, so at start the app reads a lock already in place once: on a Mac from the console session's own flag (`CGSSessionScreenIsLocked` in `ioreg -n Root -d1`), because Electron's idle state reads such a lock as idle there, and elsewhere from that idle state.
+On a Mac the app reads `ioreg -n Root -d1` at startup and when Electron reports a lock, because Electron reports the passwordless screen too and its idle state reads an existing lock as idle.
+The app counts a lock only when the root's `IOConsoleLocked` is `Yes` and this user owns the active console session; a display sleep stays a separate reason.
+This read neither wakes the display nor polls for locks.
+On Windows the app uses Electron's idle state at startup and its lock event afterward.
 Every reason ends at its own event, and the screens' wake and the screen saver's stop also end at the first touch after they began, since either event can fail to arrive and the screen saver's is not in Apple's documents.
 While either holds, `PresenceWatch` reads the idle time every 2 seconds, and a reading lower than the one before means the keyboard or mouse was touched in between, which wakes the screens and stops the screen saver.
 Comparing two readings needs no clock of the app's own, which counts a sleep the system's idle time may not.
