@@ -793,13 +793,6 @@ jobs:
           # and a release's check always does.
           run-id: ${{ needs.build.outputs.installer_run }}
           github-token: ${{ needs.build.outputs.installer_run != github.run_id && github.token || '' }}
-      # Against the build job's own output, never only the artifact's list,
-      # so the installer this machine runs is the one whose checksum the
-      # release's upload job publishes (docs/windows.md). The artifact holds
-      # that installer, the zip of the same app, and their list. The installer
-      # is the one run, by its full path. Then as a person's double-click runs
-      # it, silently: one click installs for this person and opens the app
-      # through its Start menu entry.
       # The install opens the app on this person's own data folder, and its
       # update check reads the real release source, so today's active mark
       # goes there first: the check never counts as a Windows copy in use
@@ -808,6 +801,13 @@ jobs:
         run: |
           node tests/helpers/activeMark.ts (Join-Path $env:APPDATA 'infinitary')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # Against the build job's own output, never only the artifact's list,
+      # so the installer this machine runs is the one whose checksum the
+      # release's upload job publishes (docs/windows.md). The artifact holds
+      # that installer, the zip of the same app, and their list. The installer
+      # is the one run, by its full path. Then as a person's double-click runs
+      # it, silently: one click installs for this person and opens the app
+      # through its Start menu entry.
       - name: Check the installer against the build's list and install it
         working-directory: ${{ runner.temp }}/windows-installer
         env:
