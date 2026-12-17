@@ -355,7 +355,11 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         { path: placedTasks.tasksDir, location: { kind: "task-area" } },
         { path: worktreesDirOf(dataDir), location: { kind: "work-area" } },
       ],
-      tasks: () => placedTasks.open().map((task) => placedTasks.sampledFolders(task)),
+      tasks: () =>
+        placedTasks.open().map((task) => {
+          const key = taskKeyOf(task);
+          return { ...placedTasks.sampledFolders(task), ...(key ? { key } : {}) };
+        }),
     },
     repeat: restClock.every,
     observed: (observation, processes, started, window, cpuWindow) =>

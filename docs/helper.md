@@ -761,6 +761,7 @@ Each process contributes once; a nested explicit root owns its subtree.
 A process outside those trees belongs to the open task whose working copy or temporary folder it, or the nearest process above it, works in (`src/core/placed/workingFolders.ts`), so a test program a task's shell left behind, reparented out of its tree, still counts as that task's.
 A registered root or group decides before any folder does.
 The working folders come from `lsof -d cwd` on a Mac, read only when a task here is open, and on Linux from `/proc/<pid>/cwd` in the process table's own pass (below); they never cross the connection, and an unreadable listing attributes nothing by folder.
+A container or virtual machine a task started runs under the system's own launcher, outside every task's tree, and counts as that task's as "A task's machines" says.
 Every other process, including simulators started by launchd, remains in everything else.
 Processor use comes from cumulative process-time deltas across the sample, not macOS’s lifetime-average percentage.
 A process missing from the first reading, or reborn under the same number, counts all its processor time when its birth stamp is not earlier than the first reading's wall-clock time, since all that work happened inside the window; the comparison allows the whole second a Mac's `lstart` stamp truncates.
@@ -774,6 +775,25 @@ It reads one file at a time, so a large process table cannot exhaust open file d
 Each row keeps ps's meanings: parent, group and state from `stat`, resident pages from `statm` (as ps reads them) at the host's `PAGESIZE`, and cumulative processor ticks and the birth tick from `stat`, using the host's `CLK_TCK`, rather than the whole-second TIME that Linux ps reports; without `CLK_TCK` processor use and birth time are unknown, and without `PAGESIZE` the reading is.
 The birth tick reaches the wall clock through `/proc/uptime`, read as the pass begins.
 A pass that has not ended within the 5-second read limit is an unreadable table, and the next pass starts on a new thread.
+
+#### A task's machines
+
+A machine program runs a whole guest system, such as the Virtualization machine behind each of Apple's containers, a tart, Lima or UTM machine, or QEMU, Firecracker or Cloud Hypervisor on Linux (`src/core/placed/machinePrograms.ts`).
+The system's own launcher starts it, so it sits outside every task's tree and works in no task's folder.
+The memory reading lists this user's machine programs by name, and only their open files: `lsof -c` on a Mac, and on Linux each one's `/proc/<pid>/fd` links, named from the process table's own pass.
+One open task ties a machine when one of three facts holds (`src/core/placed/machineTies.ts`):
+
+- **Its task folder.**
+  One of the machine's open files, such as its disk or a shared folder, lies in the task's working copy or temporary folder.
+- **Its registered stop.**
+  The machine's name, the folder its runtime keeps it in (`MACHINE_FOLDERS`), stands as a whole word in one of the task's registered stops, which shuts it down at the close.
+- **Its name.**
+  That name holds the task's key, where the computer knows it, or its code, as a whole word.
+
+A machine exactly one open task ties counts as that task's.
+One that two or more tasks tie is shared and counts as no task's, as a program several tasks use does; one that none ties, such as Docker Desktop's single machine or the container tool's image builder, stays in everything else.
+A registered root, group or folder decides first, and the ties count only in the memory reading: a disk reading's writers, and the disk floor's pauses, never count a machine by them.
+Windows reads no machines: WSL 2 runs every distribution in one machine they share, and Hyper-V runs its machines in the system account's worker programs, whose files this user cannot list.
 
 Every reader of the table, on every platform, shares passes (`readProcessPass`, `src/core/placed/sharedPass.ts`): a reader that asks while no pass runs begins one, and every reader that asks while one runs shares the next, which begins as soon as that one ends.
 No reader receives a pass that began before it asked, because a crew shell's claim (`claimShellGroup`, `src/core/placed/shellGroups.ts`) must see the shell that just started; so a burst of shell starts costs two passes at most, not one each.
