@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "android-deck-turn-keys-after-cards-change",
+      "kind": "fix",
+      "area": "cards",
+      "title": "On Android Ctrl+Shift+] and Ctrl+Shift+[ turn through every card Swipe to decide shows",
+      "body": "With Swipe to decide on, Ctrl+Shift+] and Ctrl+Shift+[ on a hardware keyboard turned from the card Home showed first. A second press showed the same card again, and after your cards changed a press could skip a card or do nothing. Each press now shows the next or previous card among the cards Home shows.",
+      "noPicture": "Home looks the same before and after; only which card a key press shows changes, which a still picture of the deck does not show.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

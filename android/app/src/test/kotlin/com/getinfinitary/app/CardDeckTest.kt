@@ -236,6 +236,41 @@ class CardDeckTest : PhoneScreenFixture() {
         )
     }
 
+    /**
+     * Ctrl+Shift+] and Ctrl+Shift+[ turn the deck round the cards it shows now (docs/android.md, "Keyboard"), after the
+     * computer changed the stack while the deck stayed on screen. The bug: the chords walked the cards and the shown card
+     * the deck first drew, so with a card arriving after the chart the first press skipped it, and a second press stayed.
+     */
+    @Test fun ctrlShiftBracketsTurnTheCardsTheDeckShowsAfterTheStackChanges() {
+        val (chart, buoys) = StandInComputer.home.list.take(2)
+        val plan = JsonObject(chart.jsonObject + mapOf(
+            "id" to JsonPrimitive("c-plan"), "title" to JsonPrimitive("Plan the harbour clean-up"),
+            "lifecycleId" to JsonPrimitive("life-c-plan"), "offerId" to JsonPrimitive("offer-c-plan"), "currentUpdateId" to JsonPrimitive("update-c-plan"),
+        ))
+        val computer = StandInComputer()
+        val session = inReach(computer, cards = JsonArray(listOf(chart, buoys)), appearance = swipeOn())
+        val stack = listOf(chart, plan, buoys)
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to JsonArray(stack))
+        until { computer.answer(JsonArray(stack)); session.cards.value.map { it.id } == listOf("c-chart", "c-plan", "c-buoys") }
+        compose.waitForIdle()
+        val ctrlShift = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON or KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON
+        fun shows(title: String, position: Int) {
+            compose.onNodeWithText(title).assertIsDisplayed()
+            compose.onNodeWithTag("card-pager-count").assertTextEquals(PhoneMessages.`phoneCardsPagerPosition`(`position` = "$position", `total` = "3"))
+        }
+        shows("Chart the northern entrance", 1)
+        press(window, KeyEvent.KEYCODE_RIGHT_BRACKET, ctrlShift)
+        // Taken before the check, so a build without the fix pictures the card the press left the deck on.
+        picture("home-deck-turn-keys")
+        shows("Plan the harbour clean-up", 2)
+        press(window, KeyEvent.KEYCODE_RIGHT_BRACKET, ctrlShift)
+        shows("The buoy count is in", 3)
+        press(window, KeyEvent.KEYCODE_RIGHT_BRACKET, ctrlShift)
+        shows("Chart the northern entrance", 1)
+        press(window, KeyEvent.KEYCODE_LEFT_BRACKET, ctrlShift)
+        shows("The buoy count is in", 3)
+    }
+
     /** The switch off leaves the row as it was. */
     @Test fun theSwitchOffKeepsTheRow() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
