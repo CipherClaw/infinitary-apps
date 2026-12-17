@@ -271,6 +271,7 @@ export const integrationLines = {
     trailOf: ([label]) => ({
       kind: label === X_DATA_FENCE ? "x" : label === GOOGLE_DATA_FENCE ? "google" : "every",
     }),
+    // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
     done: (v) =>
       v.kind === "x"
         ? "Deleted X content"
