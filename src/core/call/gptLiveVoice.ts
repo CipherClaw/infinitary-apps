@@ -39,8 +39,13 @@ const ANSWER_MS = 4_000;
 /** How long the voice is quiet before an answer that marked nothing is over. */
 const ANSWERED_MS = 1_000;
 
-/** How often silence goes out before the person's microphone starts. */
+/** How often silence goes out while the person's microphone sends nothing. */
 const SILENCE_MS = 100;
+/**
+ * How long the microphone sends nothing before silence goes out in its place.
+ * Sooner, and silence would land inside words that only arrive a little late.
+ */
+const MIC_GAP_MS = 500;
 const SILENCE = Buffer.alloc((24_000 * 2 * SILENCE_MS) / 1_000).toString("base64");
 
 /** GPT-Live sends audio without a pause; between its words every sample is zero. */
@@ -134,11 +139,11 @@ export async function openGptLiveVoice(input: {
   let card: string | undefined;
   // The session's clock moves only with the audio it is sent: without any, it
   // reads no note and never speaks.
-  const quiet = setInterval(
-    () => send({ type: "session.input_audio.append", audio: SILENCE }),
-    SILENCE_MS,
-  );
-  const stopQuiet = () => clearInterval(quiet);
+  let lastAudioIn = 0;
+  const quiet = setInterval(() => {
+    if (Date.now() - lastAudioIn >= MIC_GAP_MS)
+      send({ type: "session.input_audio.append", audio: SILENCE });
+  }, SILENCE_MS);
 
   const results: { id: string; result: string; speak: boolean; until: number }[] = [];
   let telling: NodeJS.Timeout | undefined;
@@ -217,7 +222,7 @@ export async function openGptLiveVoice(input: {
     closed = true;
     clearTimeout(timer);
     clearTimeout(telling);
-    stopQuiet();
+    clearInterval(quiet);
     events.closed(how, detail);
   };
 
@@ -256,7 +261,7 @@ export async function openGptLiveVoice(input: {
 
   return {
     sendAudio(pcm) {
-      stopQuiet();
+      lastAudioIn = Date.now();
       const audio = faster(pcm);
       if (audio.length > 0)
         send({ type: "session.input_audio.append", audio: audio.toString("base64") });
@@ -278,7 +283,7 @@ export async function openGptLiveVoice(input: {
       closed = true;
       clearTimeout(timer);
       clearTimeout(telling);
-      stopQuiet();
+      clearInterval(quiet);
       try {
         socket.close(1000, "done");
       } catch {

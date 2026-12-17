@@ -149,6 +149,15 @@ it("keeps the session moving before the microphone starts, and takes none of its
   expect(spoken[0]?.some((byte) => byte !== 0)).toBe(true);
 });
 
+it("says a result while the captain's microphone is muted", async () => {
+  // The microphone's last piece before the mute; from then on it sends nothing.
+  session.sendAudio(Buffer.alloc(3_200));
+  session.sendResult("missed-0", "The footer fix is in.", true);
+  await vi.waitFor(() => expect(told()).toHaveLength(1), { timeout: 4_000 });
+  await vi.waitFor(() => expect(spoken).toHaveLength(1), { timeout: 4_000 });
+  expect(spoken[0]?.some((byte) => byte !== 0)).toBe(true);
+});
+
 /** A conversation as the transcript gives it: who, the words, and when they start and end. */
 function conversation(...turns: ["captain" | "voice", string, number, number][]): HeardTurns {
   const heard = new HeardTurns();

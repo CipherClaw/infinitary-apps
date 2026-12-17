@@ -9,8 +9,9 @@
  *   OPENROUTER_API_KEY=… node scripts/live-voice-replay.ts --voice grok-openrouter --out <folder>
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
  *
- * `--test-call` holds the pick's test call alone. `--speech <folder>` keeps
- * the spoken requests between runs. `--url <ws://…>` sends every voice to a
+ * `--test-call` holds the pick's test call alone. `--muted` mutes the caller
+ * between requests, as Mute does. `--speech <folder>` keeps the spoken
+ * requests between runs. `--url <ws://…>` sends every voice to a
  * stand-in instead. The folder gets one score, one transcript and one
  * protocol log for each voice, none of which holds a key.
  */
@@ -80,6 +81,7 @@ const { values: args } = parseArgs({
     speech: { type: "string" },
     url: { type: "string" },
     "test-call": { type: "boolean" },
+    muted: { type: "boolean" },
   },
 });
 const names = (args.voice ?? "").split(",").filter(Boolean);
@@ -120,6 +122,10 @@ const { openSocket } = await runner.import<typeof import("../src/core/call/voice
 const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
+
+const { MUTE_TAIL_MS } = await runner.import<
+  typeof import("../src/renderer/src/call/callAudio.ts")
+>("/src/renderer/src/call/callAudio.ts");
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -337,7 +343,10 @@ async function holdCall(
     },
   );
   if (!call.started) throw new Error(`the call did not start: ${call.reason}`);
-  const microphone = new Microphone((pcm) => service.audio(call.callId, pcm.toString("base64")));
+  const microphone = new Microphone(
+    (pcm) => service.audio(call.callId, pcm.toString("base64")),
+    args.muted ? MUTE_TAIL_MS : undefined,
+  );
   const finished = (record: RequestRecord) => {
     const now = Date.now();
     if (record.answeredAt === undefined || open.size > 0) return false;

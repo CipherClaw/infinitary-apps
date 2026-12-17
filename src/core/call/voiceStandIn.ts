@@ -28,6 +28,8 @@ export class VoiceStandIn {
   private live = false;
   /** A Live session opened with typed words it has not answered yet. */
   private typed = false;
+  /** What a Live session says with the next audio it is sent. */
+  private readonly unsaid: string[] = [];
   private at = 0;
   /** Sessions the app closed or lost. */
   closes = 0;
@@ -117,16 +119,16 @@ export class VoiceStandIn {
 
   /** The voice speaks these words, as audio with its transcript. */
   say(words: string): void {
-    this.speak(
-      this.live
-        ? [{ type: "session.output_audio.delta", delta: SPEECH }, this.transcript("output", words)]
-        : [
-            { type: "response.created" },
-            { type: "response.output_audio.delta", delta: SPEECH },
-            { type: "response.output_audio_transcript.delta", delta: words },
-            this.done(30, 10),
-          ],
-    );
+    if (this.live) {
+      this.unsaid.push(words);
+      return;
+    }
+    this.speak([
+      { type: "response.created" },
+      { type: "response.output_audio.delta", delta: SPEECH },
+      { type: "response.output_audio_transcript.delta", delta: words },
+      this.done(30, 10),
+    ]);
   }
 
   /** The captain started talking over the voice. */
@@ -161,11 +163,16 @@ export class VoiceStandIn {
   /** A Live session moves only with the audio it is sent: it answers with as much, silent unless it speaks. */
   private tick(): void {
     this.speak([{ type: "session.output_audio.delta", delta: SILENCE }]);
-    if (!this.typed) return;
+    const { typed } = this;
     this.typed = false;
     // i18n-exempt: a stand-in's fixed words
-    this.say("On it.");
-    if (!this.speaksWithoutWork) this.speak([this.mark(`call-${++this.calls}`)]);
+    if (typed) this.say("On it.");
+    for (const words of this.unsaid.splice(0))
+      this.speak([
+        { type: "session.output_audio.delta", delta: SPEECH },
+        this.transcript("output", words),
+      ]);
+    if (typed && !this.speaksWithoutWork) this.speak([this.mark(`call-${++this.calls}`)]);
   }
 
   private done(input: number, output: number): StandInMessage {
@@ -189,6 +196,7 @@ export class VoiceStandIn {
         return;
       }
       const { input } = message.session as { input?: unknown[] };
+      this.unsaid.length = 0;
       this.typed = this.live && Boolean(input?.length) && this.silentOpenings === 0;
       if (this.live && !this.typed && this.silentOpenings > 0) this.silentOpenings -= 1;
       socket.send(JSON.stringify({ type: this.live ? "session.started" : "session.updated" }));

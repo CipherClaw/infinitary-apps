@@ -68,7 +68,7 @@ Each result the voice says carries a note that it is the whole result (`wholeRes
 A result that comes while the person asks for something else waits until the voice has answered or marked those words, because GPT-Live drops the words a result lands on.
 That wait ends after four seconds (`ANSWER_MS`), or once the person has paused for two (`MID_REQUEST_MS`) when they are still talking then.
 Words it still let pass by then become a request of their own, so the first mate answers them rather than the voice guessing.
-The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
+The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts and whenever it sends nothing, as during a mute; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
 The test call's typed words go in as the session opens, since GPT-Live reads a later typed note without starting work.
 
 OpenAI takes speech at 24 kHz, so `upsampler` raises the window's 16 kHz on the way.
@@ -198,4 +198,5 @@ A stand-in proves what the app sends and does, never what a real voice model say
 
 `scripts/live-voice-replay.ts` holds thirty spoken requests (`scripts/live-voice/calls.ts`) with real voices through the app's own list, test call, sessions and call service; only the first mate's turn is written down in advance.
 It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, results never spoken, long silences, and words that tell the person someone else does the work.
+`--muted` mutes the caller between requests, as Mute does.
 Run it by hand when a voice, its adapter or the call instructions change: it spends money on the key in its environment, so nothing runs it in CI.

@@ -43,16 +43,23 @@ export function speech(text: string, folder: string): Buffer {
   return pcm.subarray(start * 2, (end + 1) * 2);
 }
 
-/** An open microphone: one piece every 100 ms, speech while some is queued and silence otherwise. */
+/**
+ * A microphone: one piece every 100 ms, speech while some is queued and
+ * silence otherwise. With `muteAfterMs` the caller mutes between requests, and
+ * nothing is sent past that much silence.
+ */
 export class Microphone {
   private readonly queue: { pcm: Buffer; done: (endedAt: number) => void }[] = [];
   private readonly timer: NodeJS.Timeout;
   private readonly startedAt = Date.now();
   private readonly send: (pcm: Buffer) => void;
+  private readonly muteAfterMs: number;
   private sent = 0;
+  private silentMs = 0;
 
-  constructor(send: (pcm: Buffer) => void) {
+  constructor(send: (pcm: Buffer) => void, muteAfterMs = Number.POSITIVE_INFINITY) {
     this.send = send;
+    this.muteAfterMs = muteAfterMs;
     this.timer = setInterval(() => this.tick(), FRAME_MS / 5);
   }
 
@@ -77,7 +84,9 @@ export class Microphone {
           this.queue.shift();
           now.done(Date.now());
         }
-      }
+        this.silentMs = 0;
+      } else if (this.silentMs < this.muteAfterMs) this.silentMs += FRAME_MS;
+      else continue;
       this.send(frame);
     }
   }
