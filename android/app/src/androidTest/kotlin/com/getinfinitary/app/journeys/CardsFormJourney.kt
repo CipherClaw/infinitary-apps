@@ -18,8 +18,9 @@ import java.util.regex.Pattern
 
 /**
  * The `cards-form` part (scripts/android-test-plan.ts), what the iPhone's `testCardForm` checks: a card's body runs
- * inside its boundary, where an effect, the network, its parent and native code all refuse it and a press that tries
- * to leave the card goes nowhere; the card's own controls keep a full touch area; the default choice waits for the
+ * inside its boundary, where an effect, the network, its parent and native code all refuse it, its scripts find no
+ * WebRTC connection to make in its frame or in frames they make, and a press that tries to leave the card goes nowhere;
+ * the card's own controls keep a full touch area; the default choice waits for the
  * required answer; a sideways swipe on the head or the body changes cards, while a sideways drag on the body's own slider
  * moves the slider, one straight up from it scrolls the card and leaves the slider as it was, and an upward drag leaves
  * the card where it is; a held press on a choice's words picks it; the answers and the staged value given before
@@ -64,7 +65,13 @@ class CardsFormJourney : Journey() {
         picture("card-form-before-answer")
 
         reveal(By.text("Day chart"), "the body's light-theme words")
+        // INF-14701: no way the card's own scripts run finds a WebRTC connection, and the STUN and TURN server they name
+        // hears nothing.
+        val webRtc = runCatching { reveal(By.text(WEBRTC_REFUSED), "the body's WebRTC line", timeout = 20_000) }
         val before = home("card-state", method = "GET")
+        val heard = before.getJSONArray("webrtc")
+        assertTrue("The body's WebRTC line never read $WEBRTC_REFUSED; its server heard $heard\n${dump()}", webRtc.isSuccess)
+        assertEquals("The body's WebRTC server heard $heard", 0, heard.length())
         assertEquals("Nothing left the body before a press", 0, before.getInt("leaks"))
         eventually("The shown card is marked seen on the computer") { channels().contains("inf:cards:seen-update") }
         reveal(By.text("Try to leave the card"), "the body's leave button").click()
@@ -328,6 +335,8 @@ class CardsFormJourney : Journey() {
 
     private companion object {
         const val BOUNDARY = "effect refused · network refused · parent refused · native refused"
+        /** The body's WebRTC line once every way its scripts tried was refused (tests/e2e/scenarios/cardWebRtc.ts). */
+        const val WEBRTC_REFUSED = "WebRTC refused"
         const val CHART_WORDS = "The survey is ready for your reply."
         val CHANGES = setOf("inf:cards:act", "inf:cards:close", "inf:cards:note-done")
     }

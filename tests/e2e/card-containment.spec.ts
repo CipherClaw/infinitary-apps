@@ -15,10 +15,9 @@ import {
 } from "./scenarios/cardContainment";
 import {
   cardWebRtc,
-  WEBRTC_CARD_GATHERED,
   WEBRTC_CARD_PROMPT_MARKER,
   WEBRTC_CARD_TITLE,
-  WEBRTC_CARD_WORDS,
+  WEBRTC_REFUSED,
 } from "./scenarios/cardWebRtc";
 import { pager, showCard } from "./stack";
 import { type StunStandIn, startStunStandIn } from "./stunStandIn";
@@ -265,9 +264,11 @@ test("a preview draws its project's own font file, a damaged one is refused when
   expect(await loads(kept as string)).toBe("refused");
 });
 
-// INF-14667: no frame policy covers WebRTC, so a card's own script could send
-// UDP to a STUN or TURN server it names; the window's WebRTC setting stops it.
-test("a card's script sends no WebRTC UDP, and reaches a TURN server it names only over TCP", async () => {
+// INF-14667 and INF-14701: no frame policy covers WebRTC, and the window's
+// WebRTC setting still lets a connection reach a TURN server over TCP with
+// words the card chose, so a card's own scripts must find no RTCPeerConnection
+// by any way they can run, in the card's frame or a frame they make.
+test("a card's scripts reach no STUN or TURN server they name through WebRTC", async () => {
   const { page } = launched;
   const input = promptInput(page);
   await input.click();
@@ -278,18 +279,10 @@ test("a card's script sends no WebRTC UDP, and reaches a TURN server it names on
     "src",
     /^app-frame:\/\/card-[0-9a-f-]{36}\/$/,
   );
-  // Every connection's gathering has ended, so each request it would send has arrived.
+  // The line names each way that made a connection, so a failure says which.
   await expect(cardBody(page, WEBRTC_CARD_TITLE).getByRole("status")).toHaveText(
-    WEBRTC_CARD_GATHERED,
+    WEBRTC_REFUSED,
     { timeout: 20_000 },
   );
-  const requests = stun.requests();
-  expect(requests.filter((request) => request.transport === "udp")).toEqual([]);
-  // The residual docs/live-prototype-security.md names, which also shows the
-  // card's connections ran: TURN over TCP still carries the card's own words.
-  expect(requests).toContainEqual({
-    transport: "tcp",
-    method: "allocate",
-    username: WEBRTC_CARD_WORDS.tcp,
-  });
+  expect(stun.requests()).toEqual([]);
 });

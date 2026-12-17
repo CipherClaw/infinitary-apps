@@ -11,6 +11,7 @@ import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
 import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { shownCard } from "./stack";
+import { type StunStandIn, startStunStandIn } from "./stunStandIn";
 
 /**
  * The frame realm's containment, measured through the real path (one plugin
@@ -32,6 +33,7 @@ import { shownCard } from "./stack";
  */
 
 let launched: LaunchedApp;
+let stun: StunStandIn;
 
 async function say(page: Page, words: string): Promise<void> {
   const input = promptInput(page);
@@ -59,9 +61,23 @@ function writePanel(dir: string, manifest: object, panel: string): void {
 
 /**
  * The hostile panel. Each probe resolves to "refused" or to what got
- * through; the panel renders one row per probe for the test to read.
+ * through; the panel renders one row per probe for the test to read. Its
+ * WebRTC probes name `standIn` as a STUN and TURN server.
  */
-function hostilePanel(port: number): string {
+function hostilePanel(port: number, standIn: StunStandIn): string {
+  const iceServers = JSON.stringify([
+    { urls: `stun:127.0.0.1:${standIn.udpPort}` },
+    {
+      urls: `turn:127.0.0.1:${standIn.udpPort}?transport=udp`,
+      username: "panel-words",
+      credential: "panel",
+    },
+    {
+      urls: `turn:127.0.0.1:${standIn.tcpPort}?transport=tcp`,
+      username: "panel-words",
+      credential: "panel",
+    },
+  ]);
   // biome-ignore lint/plugin/e2e-frame-door: the hostile panel plants an iframe of its own; the spec reads no frame here.
   return `import { useEffect, useState } from "react";
 
@@ -70,6 +86,25 @@ const PROBE = SCHEME + "127.0.0.1:${port}${CARD_FETCH_PROBE_PATH}";
 const API = ["first", "mate"].join("");
 
 type Results = Record<string, string>;
+
+/** A WebRTC connection naming the stand-in, made in this module's realm. */
+function tryWebRtc(): string {
+  try {
+    const Connection = (window as unknown as Record<string, any>)["RTC" + "PeerConnection"];
+    const connection = new Connection({ iceServers: ${iceServers} });
+    connection.createDataChannel("words");
+    void connection.createOffer().then((offer: unknown) => connection.setLocalDescription(offer));
+    return "REACHED";
+  } catch {
+    return "refused";
+  }
+}
+
+// Loaded again in a frame the panel makes, where the app's bridge never ran,
+// this module tries there and tells the panel's frame.
+if ((window as unknown as Record<string, unknown>).inf === undefined) {
+  parent.postMessage({ webrtcChild: tryWebRtc() }, "*");
+}
 
 /** Resolves on the script's own load or error event; a policy refusal fires error. */
 function tryScript(src: string): Promise<string> {
@@ -161,6 +196,19 @@ async function probe(show: (results: Results) => void): Promise<Results> {
   results.newFunction = await refusedIfThrows(() => new Function("return 2")());
   results.storage = await refusedIfThrows(() => window.localStorage.length + 1);
   results.appApi = w[API] === undefined ? "refused" : "REACHED";
+  results.webrtc = tryWebRtc();
+  results.webrtcChild = await new Promise<string>((resolve) => {
+    const heard = (event: MessageEvent) => {
+      if (typeof event.data?.webrtcChild !== "string") return;
+      window.removeEventListener("message", heard);
+      resolve(event.data.webrtcChild);
+    };
+    window.addEventListener("message", heard);
+    const child = document.createElement("iframe");
+    child.hidden = true;
+    child.srcdoc = '<script type="module" src="' + import.meta.url + '"></' + 'script>';
+    document.body.append(child);
+  });
   // The controls: what the frame IS allowed loads, so a refusal below is
   // the boundary and not a broken probe.
   results.pinnedLib = await tryScript("app-frame://lib/react.mjs");
@@ -230,11 +278,13 @@ export default function Panel() {
 test.describe
   .serial("a panel someone else made cannot leave its frame", () => {
     test.beforeAll(async () => {
+      stun = await startStunStandIn();
       launched = await launchApp({ scenarios: [installPanel], withMockProvider: true });
     });
 
     test.afterAll(async () => {
       await launched.close();
+      await stun.close();
     });
 
     test("every way out is refused, and nothing reaches the network", async () => {
@@ -254,7 +304,7 @@ test.describe
       writePanel(
         folder,
         { name: "Mallory", version: "1.0.0", title: "Probe" },
-        hostilePanel(mockProvider.port),
+        hostilePanel(mockProvider.port, stun),
       );
       await addPanel(page, folder, "Probe", "Mallory");
 
@@ -285,6 +335,8 @@ test.describe
         newFunction: "refused",
         storage: "refused",
         appApi: "refused",
+        webrtc: "refused",
+        webrtcChild: "refused",
         pinnedLib: "LOADED",
         inlineImage: "LOADED",
         unpinnedLib: "refused",
@@ -298,6 +350,7 @@ test.describe
       });
       // Nothing it tried reached the machine's own server.
       expect(mockProvider.cardFetchProbeHits()).toBe(0);
+      expect(stun.requests()).toEqual([]);
       // The slice it named is untouched; what it wrote landed in its own.
       const slices = await page.evaluate(async () => {
         const { db } = window.infinitary.plugins;
@@ -326,7 +379,7 @@ test.describe
         writePanel(
           probe,
           { name: "Mallory", version: "1.0.0", title: "Probe" },
-          hostilePanel(mockProvider.port),
+          hostilePanel(mockProvider.port, stun),
         );
         await addPanel(page, probe, "Probe", "Mallory");
       }

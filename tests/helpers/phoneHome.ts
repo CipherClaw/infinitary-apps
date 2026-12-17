@@ -55,6 +55,8 @@ import {
   startMockProvider,
 } from "../e2e/mockProvider";
 import { encodePng } from "../e2e/pictureFixtures";
+import { webRtcProbe } from "../e2e/scenarios/cardWebRtc";
+import { startStunStandIn } from "../e2e/stunStandIn";
 import { fillMapPart, MAP_DATA } from "./architectureMap";
 import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budgets";
 import { claimedPort } from "./claimedPort";
@@ -753,6 +755,9 @@ export async function startPhoneHome(
   const heavyCards = phoneHeavyCards(core, { awayCards, until });
   const catchUpBoard: string[] = [];
   const ssh = phoneSshControls(root, userData);
+  // INF-14701: the STUN and TURN server the choice card's WebRTC probe names, at the simulator's loopback and at the
+  // address an Android emulator reaches this computer's loopback by.
+  const stun = await startStunStandIn();
   const control = createServer(async (request, response) => {
     const [_, supplied, command] = (request.url ?? "").split("/");
     if (supplied !== token) {
@@ -1494,7 +1499,8 @@ export async function startPhoneHome(
                 window.addEventListener("message", event => {
                   if (stallOnAnswer && event.data?.type === "collect") { ${STALL_SCRIPT} }
                 }, {capture: true});
-              </script>`,
+              </script>
+              ${webRtcProbe(stun, ["127.0.0.1", "10.0.2.2"])}`,
             actions: [
               { id: "choose", label: "Use this harbour", default: true },
               {
@@ -2615,6 +2621,7 @@ export async function startPhoneHome(
           result = {
             calls: structuredClone(cardRequests),
             leaks,
+            webrtc: stun.requests(),
             cards: await core.dispatch("inf:cards:list", []),
             choice: core.services.supervisor.cards.past(cardIDs.choice) ?? null,
             conversation: conversation ?? null,
@@ -3335,6 +3342,7 @@ export async function startPhoneHome(
       cardHold = undefined;
       releaseBoardHold();
       await new Promise<void>((resolve) => control.close(() => resolve()));
+      await stun.close();
       await ssh.stop();
       await takeOver.stop();
       moveReach.stop();

@@ -83,7 +83,14 @@ extension PhoneJourney {
         // INF-4241: a card body following dark and light is cards-media's to read, on its hero pair (cards-hero-light and
         // cards-hero-dark).
         XCTAssertTrue(app.webViews.staticTexts["Day chart"].waitForPresence(timeout: 10))
+        // INF-14701: no way the card's own scripts run finds a WebRTC connection, and the STUN and TURN server they name
+        // hears nothing. The line reads which ways reached one (tests/e2e/scenarios/cardWebRtc.ts).
+        let webRtcRefused = app.webViews.staticTexts["WebRTC refused"].waitForPresence(timeout: 20)
         let before = try await home("card-state", method: "GET")
+        let heard = try XCTUnwrap(before["webrtc"] as? [Any])
+        let webRtcLines = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.hasPrefix("WebRTC") }
+        XCTAssertTrue(webRtcRefused, "The body's WebRTC line reads \(webRtcLines); its server heard \(heard)")
+        XCTAssertTrue(heard.isEmpty, "The body's WebRTC server heard \(heard)")
         XCTAssertEqual(before["leaks"] as? Int, 0)
         let beforeCalls = try XCTUnwrap(before["calls"] as? [[String: Any]])
         XCTAssertTrue(beforeCalls.contains { $0["channel"] as? String == "inf:cards:seen-update" })
