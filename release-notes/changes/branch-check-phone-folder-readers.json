@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "branch-check-phone-folder-readers",
+      "reason": "A branch check now runs the unit tests that read every file in a phone app's folder, such as the phone phrase test, when a change edits a file there, so a phrase used on one phone fails the change's own check instead of the merge batch; only how the project checks its changes."
+    }
+  ]
+}

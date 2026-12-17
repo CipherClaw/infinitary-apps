@@ -1445,6 +1445,37 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "tests/replay-captain-session.test.ts",
     ],
   },
+  // Tests that list a phone app's folder with readdirSync and read every file in
+  // it, so no literal names the file a phone change edits. The phrase test walks
+  // both apps' source and reads Info.plist through the message generator's path:
+  // an Android change that used a phrase the iPhone app did not passed its branch
+  // check and held merge batch #1832 (INF-14057), and an iPhone change's branch
+  // check passed while the test failed on it (INF-14056).
+  {
+    owns: (path) =>
+      path === "ios/Infinitary/Info.plist" ||
+      [
+        "ios/Infinitary/InfinitaryApp/",
+        "ios/Infinitary/InfinitaryKit/Sources/",
+        "ios/Infinitary/InfinitaryNotifications/",
+        "ios/Infinitary/InfinitaryWidget/",
+        "android/app/src/main/",
+        "android/kit/src/main/",
+      ].some((folder) => path.startsWith(folder)),
+    readers: ["tests/phone-phrase-parity.test.ts"],
+  },
+  // The display budget pin and the phone chooser's declaration cases read every
+  // iPhone journey file.
+  {
+    owns: (path) => path.startsWith("ios/Infinitary/InfinitaryUITests/"),
+    readers: ["tests/phone-chooser.test.ts", "tests/phone-keyboard.test.ts"],
+  },
+  // The shared journey helper cases read every Android journey's superclass.
+  {
+    owns: (path) =>
+      path.startsWith("android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/"),
+    readers: ["tests/affected-android.test.ts"],
+  },
 ];
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
