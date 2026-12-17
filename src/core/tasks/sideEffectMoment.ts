@@ -1,3 +1,4 @@
+import { seatTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
 import { eventStartWait } from "./queueWait";
 
@@ -46,7 +47,11 @@ export const TASK_MOMENT_FIELDS: MomentFields = { merge: "moment merge", event: 
 // i18n-exempt: served to the first mate, never shown to a person
 export const UPDATE_MOMENT_FIELDS: MomentFields = {
   merge: "moment merge",
-  event: "an update_task hold with on_event and no until, made before side_effect",
+  // A getter, since the tool's name is asked as each refusal is written (`seatTool`).
+  get event() {
+    // i18n-exempt: served to the first mate, never shown to a person
+    return `${seatTool("update_task")} hold with on_event and no until, made before side_effect`;
+  },
 };
 
 /**
