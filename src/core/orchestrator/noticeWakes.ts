@@ -566,10 +566,11 @@ function freezeRate(rate: NonNullable<SavedFreezeFacts["sinceStart"]>): string {
 type FreezeFacts = Extract<WakeFacts, { kind: "freeze-recorded" }>;
 type SavedFreezeFacts = Exclude<FreezeFacts, { summary: VersionSummary }>;
 
+// i18n-exempt: a wake served to the first mate, never shown to a person
 const FREEZE_GUIDANCE =
-  "Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile; if it is, tell the captain once and offer a fix task in that project on a decision card whose first work is diagnosis, not a targeted repair.";
+  "Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile. If it is, first judge whether a standing direction already says what to do with this app's stalls: if one says to start diagnosis, start a fix task in that project now whose first work is diagnosis, not a targeted repair, cite that direction's d: id, and show no card. If an open task already investigates these stalls, hand it this notice instead. Otherwise tell the captain once and offer that fix task on a decision card.";
 const FREEZE_REPAIR =
-  "Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. File or start nothing before their choice.";
+  "Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. Unless a direction already answered, file or start nothing before their choice.";
 
 function freezeLocationLine(location: FreezeLocation, place: number): string {
   const path = location.frames.length

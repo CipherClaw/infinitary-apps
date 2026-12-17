@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "freeze-notice-checks-directions",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A standing direction to start stall diagnosis now skips the card",
+      "body": "When Infinitary's own project is on your list and a new version starts, the first mate looks at how often the last version stopped answering. If you have told it to start that diagnosis without asking, it now starts the fix task and names your direction, instead of asking you on a card each time. If a task already looks into those stalls, it hands the news to that task.",
+      "noPicture": "No screen changes: fewer cards appear after an update.",
+      "noDocsSite": "The docs site does not describe the first mate's offer after a version's stalls; this fix only makes it follow a direction you already gave.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
