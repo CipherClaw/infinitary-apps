@@ -257,7 +257,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         /// When the attempt was accepted, for the record's slow-start line; absent from an older Mac.
         public let since: Double?
     }
-    public struct RequiredAction: Decodable, Sendable { public let state: String?; public let result: String? }
+    /// What brings a step's card up (`stepWayBackSchema`, src/shared/requiredActions.ts); absent from an older home.
+    public struct WayBack: Decodable, Sendable { public let kind: String; public let event: String?; public let work: [String]?; public let tag: String? }
+    public struct RequiredAction: Decodable, Sendable { public let state: String?; public let result: String?; public let wayBack: WayBack? }
     public var state: String {
         if status == "done" { return PhoneMessages.phoneWorkStateDone() }
         if status == "dropped" { return PhoneMessages.phoneWorkStateDropped() }

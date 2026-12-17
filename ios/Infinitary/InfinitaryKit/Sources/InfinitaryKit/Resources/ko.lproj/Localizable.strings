@@ -7062,6 +7062,8 @@
 "taskNextMoveReviewStopped" = "검토 %2$@이(가) %1$@ 전에 중지하고 백로그로 옮겼어요: %4$@. 기다리는 것: %3$@. 시작하기 전까지는 아무것도 검토로 돌아가지 않아요.";
 "taskNoteReworkHeld" = "새 버전의 검사가 끝날 때까지 병합 카드 “%1$@”을(를) 보내지 않고 두었어요.";
 "taskNoteSameFiles" = "%1$@은(는) %2$@와(과) 파일이 같아서, 그곳의 검토와 증명이 이 버전에도 적용돼요.";
+"taskNoteStepPutOff" = "‘나중에’로 이 단계를 미뤘어요. %1$@.";
+"taskNoteStepPutOffNothing" = "‘나중에’로 이 단계를 미뤘어요. 카드를 다시 띄울 설정이 없어요. 이 작업의 ‘카드 보기’로 다시 띄울 수 있어요.";
 "taskOverrideDirectionGone" = "지침 d:%1$@의 효력이 끝나, 이 작업에서 다음 보류가 다시 적용돼요: %2$@.";
 "taskOverrideDirectionRevised" = "지침 d:%1$@에 새 수정본이 생겨, 이 작업에서 다음 보류가 다시 적용돼요: %2$@.";
 "taskOverrideDirectionTask" = "지침 d:%1$@ 덕분에 이 작업은 남은 기간 동안 다음 보류를 넘어가요: %2$@. 지침이 수정되거나 폐기될 때까지 유효해요: “%3$@”";
@@ -7099,6 +7101,11 @@
 "taskStatusComputerRestarting" = "다시 시작하는 중: %1$@";
 "taskStatusComputerUpdating" = "업데이트 중: %1$@";
 "taskStatusFirstmateOnStart" = "시작을 누르면 일등항해사가 맡아요";
+"taskStatusStepBackOnAnyTag" = "태그에 작업이 포함되면 카드가 표시돼요";
+"taskStatusStepBackOnEvent" = "%1$@ 후에 카드가 표시돼요";
+"taskStatusStepBackOnTag" = "%1$@에 맞는 태그에 작업이 포함되면 카드가 표시돼요";
+"taskStatusStepBackOnWork" = "이 작업이 끝나면 카드가 표시돼요: %1$@";
+"taskStatusStepPutOff" = "미룸 · 카드를 다시 띄울 설정이 없어요";
 "taskStatusStoppedByCrewmate" = "담당 선원이 중지함 · %1$@";
 "taskStatusStoppedByReview" = "검토 %1$@이(가) 중지함 · %2$@";
 "taskStatusSwitchingModel" = "모델 전환 중";

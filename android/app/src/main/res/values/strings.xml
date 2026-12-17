@@ -8067,6 +8067,8 @@
     <string name="taskNextMoveReviewStopped">Its review %2$s stopped it %1$s ago and moved it to the backlog: %4$s. It waits until %3$s, and nothing returns to review until it starts.</string>
     <string name="taskNoteReworkHeld">Kept the merge card “%1$s” from you until its new version\'s checks end.</string>
     <string name="taskNoteSameFiles">%1$s has the same files as %2$s, so the review and proof there cover it.</string>
+    <string name="taskNoteStepPutOff">You put this step off with Not now. %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">You put this step off with Not now. Nothing is set to bring its card back; Show the card on this task puts it up again.</string>
     <string name="taskOverrideDirectionGone">Your direction d:%1$s no longer stands, so it stops passing %2$s on this task.</string>
     <string name="taskOverrideDirectionRevised">Your direction d:%1$s has a new revision, so it stops passing %2$s on this task.</string>
     <string name="taskOverrideDirectionTask">Your direction d:%1$s passes %2$s for the rest of this task, until it is revised or retired: “%3$s”</string>
@@ -8104,6 +8106,11 @@
     <string name="taskStatusComputerRestarting">%1$s is restarting</string>
     <string name="taskStatusComputerUpdating">%1$s is updating</string>
     <string name="taskStatusFirstmateOnStart">Your first mate does it when you press Start</string>
+    <string name="taskStatusStepBackOnAnyTag">Its card comes up once a tag holds its work</string>
+    <string name="taskStatusStepBackOnEvent">Its card comes up after %1$s</string>
+    <string name="taskStatusStepBackOnTag">Its card comes up once a tag matching %1$s holds its work</string>
+    <string name="taskStatusStepBackOnWork">Its card comes up once this work is done: %1$s</string>
+    <string name="taskStatusStepPutOff">Put off · nothing is set to bring its card back</string>
     <string name="taskStatusStoppedByCrewmate">Stopped by its crewmate · %1$s</string>
     <string name="taskStatusStoppedByReview">Stopped by its review %1$s · %2$s</string>
     <string name="taskStatusSwitchingModel">Switching model</string>

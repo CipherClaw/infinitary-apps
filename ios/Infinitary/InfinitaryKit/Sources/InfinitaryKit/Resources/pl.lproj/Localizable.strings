@@ -7060,6 +7060,8 @@
 "taskNextMoveReviewStopped" = "Recenzja %2$@ zatrzymała je %1$@ temu i przeniosła do backlogu: %4$@. Czeka na: %3$@, a do recenzji nic nie wróci, dopóki się nie uruchomi.";
 "taskNoteReworkHeld" = "Wstrzymano pokazanie ci karty scalenia „%1$@”, dopóki nie zakończą się kontrole jej nowej wersji.";
 "taskNoteSameFiles" = "Wersja %1$@ ma te same pliki co %2$@, więc tamtejsza recenzja i potwierdzenie ją obejmują.";
+"taskNoteStepPutOff" = "Ten krok został przełożony przyciskiem „Nie teraz”. %1$@.";
+"taskNoteStepPutOffNothing" = "Ten krok został przełożony przyciskiem „Nie teraz”. Nic nie przywróci jego karty; „Pokaż kartę” w tym zadaniu pokaże ją ponownie.";
 "taskOverrideDirectionGone" = "Twoja wytyczna d:%1$@ już nie obowiązuje, więc w tym zadaniu przestaje pomijać blokady: %2$@.";
 "taskOverrideDirectionRevised" = "Twoja wytyczna d:%1$@ ma nową rewizję, więc w tym zadaniu przestaje pomijać blokady: %2$@.";
 "taskOverrideDirectionTask" = "Twoja wytyczna d:%1$@ do końca tego zadania pomija blokady: %2$@ – dopóki nie zostanie zmieniona lub wycofana: „%3$@”";
@@ -7097,6 +7099,11 @@
 "taskStatusComputerRestarting" = "%1$@ uruchamia się ponownie";
 "taskStatusComputerUpdating" = "%1$@ aktualizuje się";
 "taskStatusFirstmateOnStart" = "Twój pierwszy oficer zrobi to, gdy klikniesz „Uruchom”";
+"taskStatusStepBackOnAnyTag" = "Jego karta wróci, gdy jakiś tag będzie zawierał jego pracę";
+"taskStatusStepBackOnEvent" = "Jego karta wróci po zdarzeniu: %1$@";
+"taskStatusStepBackOnTag" = "Jego karta wróci, gdy tag pasujący do %1$@ będzie zawierał jego pracę";
+"taskStatusStepBackOnWork" = "Jego karta wróci po zakończeniu tej pracy: %1$@";
+"taskStatusStepPutOff" = "Przełożone · nic nie przywróci jego karty";
 "taskStatusStoppedByCrewmate" = "Zatrzymane przez członka załogi · %1$@";
 "taskStatusStoppedByReview" = "Zatrzymane przez recenzję %1$@ · %2$@";
 "taskStatusSwitchingModel" = "Przełączanie modelu";

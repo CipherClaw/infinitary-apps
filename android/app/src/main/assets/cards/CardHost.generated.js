@@ -222127,6 +222127,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${head2} has the same files as ${reviewed}, so the review and proof there cover it.`;
   }
+  function taskNoteStepPutOff(input2) {
+    const back = input2.back;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلتَ هذه الخطوة بـ«ليس الآن». ${back}.`;
+      case "de":
+        return `Du hast diesen Schritt mit „Nicht jetzt“ verschoben. ${back}.`;
+      case "es":
+        return `Pospusiste este paso con «Ahora no». ${back}.`;
+      case "fr":
+        return `Vous avez reporté cette étape avec « Pas maintenant ». ${back}.`;
+      case "ja":
+        return `「今はしない」でこのステップを後回しにしました。${back}。`;
+      case "ko":
+        return `‘나중에’로 이 단계를 미뤘어요. ${back}.`;
+      case "pl":
+        return `Ten krok został przełożony przyciskiem „Nie teraz”. ${back}.`;
+      case "pt-BR":
+        return `Você adiou esta etapa com “Agora não”. ${back}.`;
+      case "ru":
+        return `Вы отложили этот шаг кнопкой «Не сейчас». ${back}.`;
+      case "vi":
+        return `Bạn đã hoãn bước này bằng “Để sau”. ${back}.`;
+      case "zh-Hans":
+        return `你用“暂不”推迟了此步骤。${back}。`;
+      case "zh-Hant":
+        return `你用「暫時不要」延後了此步驟。${back}。`;
+      case "en-XA":
+        return `[Ýöû þûţ ţĥîš šţéþ öƒƒ ŵîţĥ Ñöţ ñöŵ. ${back}. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You put this step off with Not now. ‬${back}‮.‬`;
+    }
+    return `You put this step off with Not now. ${back}.`;
+  }
+  function taskNoteStepPutOffNothing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجّلتَ هذه الخطوة بـ«ليس الآن». لم يُضبط شيء لإعادة بطاقتها؛ «عرض البطاقة» في هذه المهمة يعيدها.`;
+      case "de":
+        return `Du hast diesen Schritt mit „Nicht jetzt“ verschoben. Nichts ist eingestellt, um seine Karte zurückzubringen; „Karte anzeigen“ in dieser Aufgabe zeigt sie wieder an.`;
+      case "es":
+        return `Pospusiste este paso con «Ahora no». Nada está configurado para traer su tarjeta de vuelta; «Mostrar la tarjeta» en esta tarea la vuelve a mostrar.`;
+      case "fr":
+        return `Vous avez reporté cette étape avec « Pas maintenant ». Rien n'est prévu pour ramener sa carte ; « Afficher la carte » dans cette tâche la réaffiche.`;
+      case "ja":
+        return `「今はしない」でこのステップを後回しにしました。カードを戻す設定はありません。このタスクの「カードを表示」で再表示できます。`;
+      case "ko":
+        return `‘나중에’로 이 단계를 미뤘어요. 카드를 다시 띄울 설정이 없어요. 이 작업의 ‘카드 보기’로 다시 띄울 수 있어요.`;
+      case "pl":
+        return `Ten krok został przełożony przyciskiem „Nie teraz”. Nic nie przywróci jego karty; „Pokaż kartę” w tym zadaniu pokaże ją ponownie.`;
+      case "pt-BR":
+        return `Você adiou esta etapa com “Agora não”. Nada está configurado para trazer o cartão de volta; “Mostrar o cartão” nesta tarefa o mostra de novo.`;
+      case "ru":
+        return `Вы отложили этот шаг кнопкой «Не сейчас». Ничего не настроено, чтобы вернуть карточку; «Показать карточку» в этой задаче покажет её снова.`;
+      case "vi":
+        return `Bạn đã hoãn bước này bằng “Để sau”. Chưa đặt gì để đưa thẻ trở lại; “Hiện thẻ” trong nhiệm vụ này sẽ hiện lại thẻ.`;
+      case "zh-Hans":
+        return `你用“暂不”推迟了此步骤。没有设置任何内容让卡片回来；在此任务上点“显示卡片”可再次显示。`;
+      case "zh-Hant":
+        return `你用「暫時不要」延後了此步驟。沒有設定任何內容讓卡片回來；在此任務上按「顯示卡片」可再次顯示。`;
+      case "en-XA":
+        return `[Ýöû þûţ ţĥîš šţéþ öƒƒ ŵîţĥ Ñöţ ñöŵ. Ñöţĥîñĝ îš šéţ ţö ƀŕîñĝ îţš çáŕð ƀáçķ; Šĥöŵ ţĥé çáŕð öñ ţĥîš ţášķ þûţš îţ ûþ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You put this step off with Not now. Nothing is set to bring its card back; Show the card on this task puts it up again.‬`;
+    }
+    return `You put this step off with Not now. Nothing is set to bring its card back; Show the card on this task puts it up again.`;
+  }
   function taskOverrideDirectionGone(input2) {
     const direction = input2.direction;
     const holds = input2.holds;
@@ -223376,6 +223443,174 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate does it when you press Start‬`;
     }
     return `Your first mate does it when you press Start`;
+  }
+  function taskStatusStepBackOnAnyTag() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر بطاقتها عندما يتضمن وسم عملها`;
+      case "de":
+        return `Ihre Karte erscheint, sobald ein Tag ihre Arbeit enthält`;
+      case "es":
+        return `Su tarjeta aparece cuando un tag contenga su trabajo`;
+      case "fr":
+        return `Sa carte apparaît quand un tag contient son travail`;
+      case "ja":
+        return `タグに作業が含まれるとカードが表示されます`;
+      case "ko":
+        return `태그에 작업이 포함되면 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci, gdy jakiś tag będzie zawierał jego pracę`;
+      case "pt-BR":
+        return `O cartão aparece quando uma tag contiver o trabalho`;
+      case "ru":
+        return `Карточка появится, когда тег будет содержать её работу`;
+      case "vi":
+        return `Thẻ hiện ra khi một tag chứa công việc của nó`;
+      case "zh-Hans":
+        return `有标签包含它的工作后会显示它的卡片`;
+      case "zh-Hant":
+        return `有標籤包含它的工作後會顯示它的卡片`;
+      case "en-XA":
+        return `[Îţš çáŕð çöɱéš ûþ öñçé á ţáĝ ĥöļðš îţš ŵöŕķ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card comes up once a tag holds its work‬`;
+    }
+    return `Its card comes up once a tag holds its work`;
+  }
+  function taskStatusStepBackOnEvent(input2) {
+    const event = input2.event;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر بطاقتها بعد ${event}`;
+      case "de":
+        return `Ihre Karte erscheint nach ${event}`;
+      case "es":
+        return `Su tarjeta aparece después de ${event}`;
+      case "fr":
+        return `Sa carte apparaît après ${event}`;
+      case "ja":
+        return `${event} の後にカードが表示されます`;
+      case "ko":
+        return `${event} 후에 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci po zdarzeniu: ${event}`;
+      case "pt-BR":
+        return `O cartão aparece depois de ${event}`;
+      case "ru":
+        return `Карточка появится после ${event}`;
+      case "vi":
+        return `Thẻ hiện ra sau ${event}`;
+      case "zh-Hans":
+        return `${event} 之后会显示它的卡片`;
+      case "zh-Hant":
+        return `${event} 之後會顯示它的卡片`;
+      case "en-XA":
+        return `[Îţš çáŕð çöɱéš ûþ áƒţéŕ ${event} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card comes up after ‬${event}`;
+    }
+    return `Its card comes up after ${event}`;
+  }
+  function taskStatusStepBackOnTag(input2) {
+    const tag = input2.tag;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر بطاقتها عندما يتضمن وسم يطابق ${tag} عملها`;
+      case "de":
+        return `Ihre Karte erscheint, sobald ein Tag passend zu ${tag} ihre Arbeit enthält`;
+      case "es":
+        return `Su tarjeta aparece cuando un tag que coincida con ${tag} contenga su trabajo`;
+      case "fr":
+        return `Sa carte apparaît quand un tag correspondant à ${tag} contient son travail`;
+      case "ja":
+        return `${tag} に一致するタグに作業が含まれるとカードが表示されます`;
+      case "ko":
+        return `${tag}에 맞는 태그에 작업이 포함되면 카드가 표시돼요`;
+      case "pl":
+        return `Jego karta wróci, gdy tag pasujący do ${tag} będzie zawierał jego pracę`;
+      case "pt-BR":
+        return `O cartão aparece quando uma tag que corresponda a ${tag} contiver o trabalho`;
+      case "ru":
+        return `Карточка появится, когда тег, подходящий под ${tag}, будет содержать её работу`;
+      case "vi":
+        return `Thẻ hiện ra khi một tag khớp ${tag} chứa công việc của nó`;
+      case "zh-Hans":
+        return `匹配 ${tag} 的标签包含它的工作后会显示它的卡片`;
+      case "zh-Hant":
+        return `符合 ${tag} 的標籤包含它的工作後會顯示它的卡片`;
+      case "en-XA":
+        return `[Îţš çáŕð çöɱéš ûþ öñçé á ţáĝ ɱáţçĥîñĝ ${tag} ĥöļðš îţš ŵöŕķ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card comes up once a tag matching ‬${tag}‮ holds its work‬`;
+    }
+    return `Its card comes up once a tag matching ${tag} holds its work`;
+  }
+  function taskStatusStepBackOnWork(input2) {
+    const tasks = input2.tasks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تظهر بطاقتها عند انتهاء هذا العمل: ${tasks}`;
+      case "de":
+        return `Ihre Karte erscheint, sobald diese Arbeit erledigt ist: ${tasks}`;
+      case "es":
+        return `Su tarjeta aparece cuando este trabajo termine: ${tasks}`;
+      case "fr":
+        return `Sa carte apparaît une fois ce travail terminé : ${tasks}`;
+      case "ja":
+        return `この作業が終わるとカードが表示されます: ${tasks}`;
+      case "ko":
+        return `이 작업이 끝나면 카드가 표시돼요: ${tasks}`;
+      case "pl":
+        return `Jego karta wróci po zakończeniu tej pracy: ${tasks}`;
+      case "pt-BR":
+        return `O cartão aparece quando este trabalho terminar: ${tasks}`;
+      case "ru":
+        return `Карточка появится, когда эта работа будет готова: ${tasks}`;
+      case "vi":
+        return `Thẻ hiện ra khi công việc này xong: ${tasks}`;
+      case "zh-Hans":
+        return `这项工作完成后会显示它的卡片：${tasks}`;
+      case "zh-Hant":
+        return `這項工作完成後會顯示它的卡片：${tasks}`;
+      case "en-XA":
+        return `[Îţš çáŕð çöɱéš ûþ öñçé ţĥîš ŵöŕķ îš ðöñé: ${tasks} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card comes up once this work is done: ‬${tasks}`;
+    }
+    return `Its card comes up once this work is done: ${tasks}`;
+  }
+  function taskStatusStepPutOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مؤجَّلة · لم يُضبط شيء لإعادة بطاقتها`;
+      case "de":
+        return `Verschoben · nichts ist eingestellt, um ihre Karte zurückzubringen`;
+      case "es":
+        return `Pospuesto · nada está configurado para traer su tarjeta de vuelta`;
+      case "fr":
+        return `Reportée · rien n'est prévu pour ramener sa carte`;
+      case "ja":
+        return `後回し · カードを戻す設定はありません`;
+      case "ko":
+        return `미룸 · 카드를 다시 띄울 설정이 없어요`;
+      case "pl":
+        return `Przełożone · nic nie przywróci jego karty`;
+      case "pt-BR":
+        return `Adiado · nada está configurado para trazer o cartão de volta`;
+      case "ru":
+        return `Отложено · ничего не настроено, чтобы вернуть карточку`;
+      case "vi":
+        return `Đã hoãn · chưa đặt gì để đưa thẻ trở lại`;
+      case "zh-Hans":
+        return `已推迟 · 没有设置任何内容让卡片回来`;
+      case "zh-Hant":
+        return `已延後 · 沒有設定任何內容讓卡片回來`;
+      case "en-XA":
+        return `[Þûţ öƒƒ · ñöţĥîñĝ îš šéţ ţö ƀŕîñĝ îţš çáŕð ƀáçķ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put off · nothing is set to bring its card back‬`;
+    }
+    return `Put off · nothing is set to bring its card back`;
   }
   function taskStatusStoppedByCrewmate(input2) {
     const why = input2.why;
@@ -243163,6 +243398,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskNextMoveReviewStopped,
     taskNoteReworkHeld,
     taskNoteSameFiles,
+    taskNoteStepPutOff,
+    taskNoteStepPutOffNothing,
     taskOverrideDirectionGone,
     taskOverrideDirectionRevised,
     taskOverrideDirectionTask,
@@ -243200,6 +243437,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskStatusComputerRestarting,
     taskStatusComputerUpdating,
     taskStatusFirstmateOnStart,
+    taskStatusStepBackOnAnyTag,
+    taskStatusStepBackOnEvent,
+    taskStatusStepBackOnTag,
+    taskStatusStepBackOnWork,
+    taskStatusStepPutOff,
     taskStatusStoppedByCrewmate,
     taskStatusStoppedByReview,
     taskStatusSwitchingModel,
@@ -249573,6 +249815,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskNextMoveReviewStopped": ["ago", "review", "until", "why"],
     "taskNoteReworkHeld": ["title"],
     "taskNoteSameFiles": ["head", "reviewed"],
+    "taskNoteStepPutOff": ["back"],
+    "taskNoteStepPutOffNothing": [],
     "taskOverrideDirectionGone": ["direction", "holds"],
     "taskOverrideDirectionRevised": ["direction", "holds"],
     "taskOverrideDirectionTask": ["direction", "holds", "words"],
@@ -249610,6 +249854,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskStatusComputerRestarting": ["computer"],
     "taskStatusComputerUpdating": ["computer"],
     "taskStatusFirstmateOnStart": [],
+    "taskStatusStepBackOnAnyTag": [],
+    "taskStatusStepBackOnEvent": ["event"],
+    "taskStatusStepBackOnTag": ["tag"],
+    "taskStatusStepBackOnWork": ["tasks"],
+    "taskStatusStepPutOff": [],
     "taskStatusStoppedByCrewmate": ["why"],
     "taskStatusStoppedByReview": ["review", "why"],
     "taskStatusSwitchingModel": [],
@@ -250956,10 +251205,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     opened: object({ runId: string(), computer: string() }).optional()
   });
+  const stepWayBackSchema = discriminatedUnion("kind", [
+    object({ kind: literal("event"), event: string() }),
+    object({ kind: literal("work"), work: array(string()) }),
+    object({ kind: literal("tag"), tag: string().optional() }),
+    object({ kind: literal("none") })
+  ]);
+  function stepWayBackWords(wayBack) {
+    switch (wayBack.kind) {
+      case "event":
+        return taskStatusStepBackOnEvent({ event: wayBack.event });
+      case "work":
+        return taskStatusStepBackOnWork({ tasks: wayBack.work.join(", ") });
+      case "tag":
+        return wayBack.tag ? taskStatusStepBackOnTag({ tag: wayBack.tag }) : taskStatusStepBackOnAnyTag();
+      case "none":
+        return void 0;
+    }
+  }
   const requiredActionStatusSchema = object({
     cardId: string(),
     state: _enum(["blocked", "ready", "deferred", "confirmed", "checked", "cancelled"]),
-    result: string()
+    result: string(),
+    /** Absent from an older home and on a closed step. */
+    wayBack: stepWayBackSchema.optional()
   });
   const rigorSchema = _enum(["quick", "standard", "reviewed"]);
   const reviewVerdictSchema = _enum(["pass", "findings", "blocked"]);
@@ -272101,11 +272370,7 @@ ${startersHtml()}`;
         task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : "")
       );
     }
-    if (task.requiredAction)
-      return reading(
-        "waiting",
-        task.requiredAction.state === "blocked" ? "Waiting for prerequisites" : ""
-      );
+    if (task.requiredAction) return reading("waiting", stepStatusWords(task.requiredAction));
     if (task.answerNoteId)
       return {
         ...reading(
@@ -272181,6 +272446,12 @@ ${startersHtml()}`;
     const time2 = formatTime(date2, { hour: "numeric", minute: "2-digit" });
     if (date2.toDateString() === new Date(now).toDateString()) return time2;
     return `${formatDate(date2, { month: "short", day: "numeric" })}, ${time2}`;
+  }
+  function stepStatusWords({ state, wayBack }) {
+    const back = wayBack ? stepWayBackWords(wayBack) : void 0;
+    if (state === "deferred") return back ?? (wayBack ? taskStatusStepPutOff() : "");
+    if (state === "blocked") return back ?? "Waiting for prerequisites";
+    return "";
   }
   const taskWaitSchema = object({
     id: string(),

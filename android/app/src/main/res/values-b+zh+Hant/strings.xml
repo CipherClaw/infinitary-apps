@@ -7816,6 +7816,8 @@
     <string name="taskNextMoveReviewStopped">它的審查 %2$s 在 %1$s 前停止了它並移到待辦清單：%4$s。它在等待：%3$s。在它開始之前，不會有任何內容回到審查。</string>
     <string name="taskNoteReworkHeld">在新版本的檢查結束前，暫不把合併卡片「%1$s」交給你。</string>
     <string name="taskNoteSameFiles">%1$s 與 %2$s 檔案相同，因此那裡的審查和證明也涵蓋它。</string>
+    <string name="taskNoteStepPutOff">你用「暫時不要」延後了此步驟。%1$s。</string>
+    <string name="taskNoteStepPutOffNothing">你用「暫時不要」延後了此步驟。沒有設定任何內容讓卡片回來；在此任務上按「顯示卡片」可再次顯示。</string>
     <string name="taskOverrideDirectionGone">你的指引 d:%1$s 已不再有效，它在這項任務上不再越過%2$s的暫緩。</string>
     <string name="taskOverrideDirectionRevised">你的指引 d:%1$s 有了新的修訂，它在這項任務上不再越過%2$s的暫緩。</string>
     <string name="taskOverrideDirectionTask">你的指引 d:%1$s 讓這項任務在餘下的時間裡越過%2$s的暫緩，直到它被修訂或停用：「%3$s」</string>
@@ -7853,6 +7855,11 @@
     <string name="taskStatusComputerRestarting">正在重新啟動：%1$s</string>
     <string name="taskStatusComputerUpdating">正在更新：%1$s</string>
     <string name="taskStatusFirstmateOnStart">按下開始後由你的大副處理</string>
+    <string name="taskStatusStepBackOnAnyTag">有標籤包含它的工作後會顯示它的卡片</string>
+    <string name="taskStatusStepBackOnEvent">%1$s 之後會顯示它的卡片</string>
+    <string name="taskStatusStepBackOnTag">符合 %1$s 的標籤包含它的工作後會顯示它的卡片</string>
+    <string name="taskStatusStepBackOnWork">這項工作完成後會顯示它的卡片：%1$s</string>
+    <string name="taskStatusStepPutOff">已延後 · 沒有設定任何內容讓卡片回來</string>
     <string name="taskStatusStoppedByCrewmate">由它的船員停止 · %1$s</string>
     <string name="taskStatusStoppedByReview">由它的審查 %1$s 停止 · %2$s</string>
     <string name="taskStatusSwitchingModel">正在切換模型</string>

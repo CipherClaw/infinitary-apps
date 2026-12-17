@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "step-way-back",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A step you put off says what brings it back",
+      "body": "A step you put off with Not now, or one your first mate takes down until something happens, now says on its task what brings its card back, such as a release tag, other work or an outside event, or that nothing is set to. Your first mate can no longer take a step's card down without recording such a wait, so the same card comes back when the wait clears.",
+      "picture": {
+        "dark": "step-way-back-dark.webp",
+        "light": "step-way-back-light.webp",
+        "alt": "A step's task record whose header says its card comes up once a tag matching the stable version pattern holds its work"
+      },
+      "docsSite": [
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

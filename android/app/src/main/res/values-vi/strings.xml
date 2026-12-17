@@ -7816,6 +7816,8 @@
     <string name="taskNextMoveReviewStopped">Lượt rà soát %2$s đã dừng nó %1$s trước và chuyển về Kho chờ: %4$s. Đang chờ: %3$s, và không có gì quay lại rà soát cho đến khi nó bắt đầu.</string>
     <string name="taskNoteReworkHeld">Đã giữ thẻ gộp “%1$s” chưa gửi cho bạn cho đến khi các kiểm tra của phiên bản mới kết thúc.</string>
     <string name="taskNoteSameFiles">%1$s có cùng các tệp với %2$s, nên lượt rà soát và bằng chứng ở đó vẫn áp dụng cho nó.</string>
+    <string name="taskNoteStepPutOff">Bạn đã hoãn bước này bằng “Để sau”. %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">Bạn đã hoãn bước này bằng “Để sau”. Chưa đặt gì để đưa thẻ trở lại; “Hiện thẻ” trong nhiệm vụ này sẽ hiện lại thẻ.</string>
     <string name="taskOverrideDirectionGone">Chỉ dẫn d:%1$s của bạn không còn hiệu lực, nên nó ngừng vượt qua %2$s trên tác vụ này.</string>
     <string name="taskOverrideDirectionRevised">Chỉ dẫn d:%1$s của bạn có phiên bản mới, nên nó ngừng vượt qua %2$s trên tác vụ này.</string>
     <string name="taskOverrideDirectionTask">Chỉ dẫn d:%1$s của bạn vượt qua %2$s trong phần còn lại của tác vụ này, cho đến khi được sửa đổi hoặc ngừng dùng: “%3$s”</string>
@@ -7853,6 +7855,11 @@
     <string name="taskStatusComputerRestarting">Đang khởi động lại: %1$s</string>
     <string name="taskStatusComputerUpdating">Đang cập nhật: %1$s</string>
     <string name="taskStatusFirstmateOnStart">Thuyền phó của bạn sẽ thực hiện khi bạn nhấn Bắt đầu</string>
+    <string name="taskStatusStepBackOnAnyTag">Thẻ hiện ra khi một tag chứa công việc của nó</string>
+    <string name="taskStatusStepBackOnEvent">Thẻ hiện ra sau %1$s</string>
+    <string name="taskStatusStepBackOnTag">Thẻ hiện ra khi một tag khớp %1$s chứa công việc của nó</string>
+    <string name="taskStatusStepBackOnWork">Thẻ hiện ra khi công việc này xong: %1$s</string>
+    <string name="taskStatusStepPutOff">Đã hoãn · chưa đặt gì để đưa thẻ trở lại</string>
     <string name="taskStatusStoppedByCrewmate">Thủy thủ của tác vụ đã dừng · %1$s</string>
     <string name="taskStatusStoppedByReview">Lượt rà soát %1$s đã dừng · %2$s</string>
     <string name="taskStatusSwitchingModel">Đang chuyển mô hình</string>

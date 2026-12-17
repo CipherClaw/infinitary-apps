@@ -8318,6 +8318,8 @@
     <string name="taskNextMoveReviewStopped">Su revisión %2$s la detuvo hace %1$s y la movió a Pendientes: %4$s. Espera a: %3$s, y nada vuelve a revisión hasta que se inicie.</string>
     <string name="taskNoteReworkHeld">Retuve la tarjeta de fusión «%1$s» hasta que terminen las comprobaciones de su nueva versión.</string>
     <string name="taskNoteSameFiles">%1$s tiene los mismos archivos que %2$s, así que la revisión y la prueba de esa versión lo cubren.</string>
+    <string name="taskNoteStepPutOff">Pospusiste este paso con «Ahora no». %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">Pospusiste este paso con «Ahora no». Nada está configurado para traer su tarjeta de vuelta; «Mostrar la tarjeta» en esta tarea la vuelve a mostrar.</string>
     <string name="taskOverrideDirectionGone">Tu directriz d:%1$s ya no está vigente, así que deja de superar %2$s en esta tarea.</string>
     <string name="taskOverrideDirectionRevised">Tu directriz d:%1$s tiene una nueva versión, así que deja de superar %2$s en esta tarea.</string>
     <string name="taskOverrideDirectionTask">Tu directriz d:%1$s supera %2$s durante el resto de esta tarea, hasta que tenga una nueva versión o se retire: «%3$s»</string>
@@ -8355,6 +8357,11 @@
     <string name="taskStatusComputerRestarting">Se está reiniciando: %1$s</string>
     <string name="taskStatusComputerUpdating">Se está actualizando: %1$s</string>
     <string name="taskStatusFirstmateOnStart">Tu primer oficial la hace cuando pulsas Iniciar</string>
+    <string name="taskStatusStepBackOnAnyTag">Su tarjeta aparece cuando un tag contenga su trabajo</string>
+    <string name="taskStatusStepBackOnEvent">Su tarjeta aparece después de %1$s</string>
+    <string name="taskStatusStepBackOnTag">Su tarjeta aparece cuando un tag que coincida con %1$s contenga su trabajo</string>
+    <string name="taskStatusStepBackOnWork">Su tarjeta aparece cuando este trabajo termine: %1$s</string>
+    <string name="taskStatusStepPutOff">Pospuesto · nada está configurado para traer su tarjeta de vuelta</string>
     <string name="taskStatusStoppedByCrewmate">Detenida por su tripulante · %1$s</string>
     <string name="taskStatusStoppedByReview">Detenida por su revisión %1$s · %2$s</string>
     <string name="taskStatusSwitchingModel">Cambiando de modelo</string>

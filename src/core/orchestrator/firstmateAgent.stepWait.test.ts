@@ -58,9 +58,15 @@ describe("a wait a step's thread reveals", () => {
     const about = decodeContext(f.session.prompts[0] as string).about;
     expect(about).toContain(`required captain action task_id ${step.id}`);
     expect(about).toContain(
-      "When its thread shows the step must wait for something first, record that wait this turn",
+      "When its thread shows the step must wait for something first, or the captain puts it off until something happens, record that wait this turn",
     );
-    expect(about).toContain("link_tasks blocks from the task that does or watches that work");
+    // INF-14081, part step-way-back: the tag wait comes first, with the link it needs, and
+    // its tag pattern comes from the person's words or the project's own tags, never a kind of release.
+    expect(about).toContain(
+      "For a release, link_tasks blocks from the task whose change it needs, then update_task side_effect true with moment tag and a moment_tag read from the person's words, or from the project's own tag names when they name no kind of release.",
+    );
+    expect(about).toContain("close_card on it with none is refused");
+    expect(about).toContain("link_tasks blocks from the task that does or watches it");
     expect(about).toContain("update_task hold with on_event");
     // A run event never hears a run already going or a re-run (lookForRuns'
     // cursor starts at its first look), so such a wait goes through a link.

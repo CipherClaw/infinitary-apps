@@ -159,7 +159,7 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 return reading("dropped", task.requiredAction?.result ?: (if (task.closedReason == "failed") PhoneMessages.phoneTaskFactsClosedFailed() else ""))
             }
             task.requiredAction?.let { required ->
-                return reading("waiting", if (required.state == "blocked") PhoneMessages.phoneTaskFactsWaitingPrerequisites() else "")
+                return reading("waiting", stepStatusWords(required))
             }
             // A note's answer waits on the captain, with how long (`answerWaitWords`, src/shared/cardLeave.ts).
             if (task.answerNoteId != null) {
@@ -506,4 +506,22 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
                 if (later.all { it.state == "done" }) "done" else "next", later.size)
         }
     }
+}
+
+/** A step's reason beside Waiting on you, as the Mac's `stepStatusWords` reads it (src/shared/taskPresentation.ts). */
+internal fun stepStatusWords(required: PhoneTask.RequiredAction): String {
+    val back = required.wayBack?.let { stepWayBackWords(it) }
+    return when (required.state) {
+        "deferred" -> back ?: if (required.wayBack != null) PhoneMessages.taskStatusStepPutOff() else ""
+        "blocked" -> back ?: PhoneMessages.phoneTaskFactsWaitingPrerequisites()
+        else -> ""
+    }
+}
+
+/** What brings a step's card up, as the Mac's `stepWayBackWords` reads it (src/shared/requiredActions.ts). */
+internal fun stepWayBackWords(wayBack: PhoneTask.WayBack): String? = when (wayBack.kind) {
+    "event" -> PhoneMessages.taskStatusStepBackOnEvent(wayBack.event ?: "")
+    "work" -> PhoneMessages.taskStatusStepBackOnWork((wayBack.work ?: emptyList()).joinToString(", "))
+    "tag" -> wayBack.tag?.let { PhoneMessages.taskStatusStepBackOnTag(it) } ?: PhoneMessages.taskStatusStepBackOnAnyTag()
+    else -> null
 }

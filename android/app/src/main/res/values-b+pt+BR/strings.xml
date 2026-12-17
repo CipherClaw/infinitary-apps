@@ -8318,6 +8318,8 @@
     <string name="taskNextMoveReviewStopped">A revisão %2$s a parou há %1$s e a moveu para o Backlog: %4$s. Ela aguarda: %3$s, e nada volta para revisão até ela começar.</string>
     <string name="taskNoteReworkHeld">Segurei o cartão de mesclagem “%1$s” até as verificações da nova versão terminarem.</string>
     <string name="taskNoteSameFiles">%1$s tem os mesmos arquivos que %2$s, então a revisão e a prova daquela versão o cobrem.</string>
+    <string name="taskNoteStepPutOff">Você adiou esta etapa com “Agora não”. %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">Você adiou esta etapa com “Agora não”. Nada está configurado para trazer o cartão de volta; “Mostrar o cartão” nesta tarefa o mostra de novo.</string>
     <string name="taskOverrideDirectionGone">Sua diretriz d:%1$s não vale mais, então deixa de liberar %2$s nesta tarefa.</string>
     <string name="taskOverrideDirectionRevised">Sua diretriz d:%1$s tem uma nova versão, então deixa de liberar %2$s nesta tarefa.</string>
     <string name="taskOverrideDirectionTask">Sua diretriz d:%1$s libera %2$s pelo resto desta tarefa, até ganhar uma nova versão ou ser desativada: “%3$s”</string>
@@ -8355,6 +8357,11 @@
     <string name="taskStatusComputerRestarting">%1$s está reiniciando</string>
     <string name="taskStatusComputerUpdating">%1$s está atualizando</string>
     <string name="taskStatusFirstmateOnStart">Seu imediato faz quando você pressiona Iniciar</string>
+    <string name="taskStatusStepBackOnAnyTag">O cartão aparece quando uma tag contiver o trabalho</string>
+    <string name="taskStatusStepBackOnEvent">O cartão aparece depois de %1$s</string>
+    <string name="taskStatusStepBackOnTag">O cartão aparece quando uma tag que corresponda a %1$s contiver o trabalho</string>
+    <string name="taskStatusStepBackOnWork">O cartão aparece quando este trabalho terminar: %1$s</string>
+    <string name="taskStatusStepPutOff">Adiado · nada está configurado para trazer o cartão de volta</string>
     <string name="taskStatusStoppedByCrewmate">Parada pelo tripulante dela · %1$s</string>
     <string name="taskStatusStoppedByReview">Parada pela revisão %1$s · %2$s</string>
     <string name="taskStatusSwitchingModel">Trocando de modelo</string>
