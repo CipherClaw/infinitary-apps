@@ -133,6 +133,10 @@ describe("reading free space once per volume", () => {
     await reader.read(paths);
     await discovery.settled();
     expect(discovery.batches).toEqual([paths.map(({ path }) => path)]);
+    // A discovery slower than its round's budget, as on a busy runner, answers after that round
+    // returned, and the next round takes its fresh answers in place of a read of its own. That
+    // round runs here, before reads are counted.
+    await settledRound(reader, paths);
     const threads = threadCounter();
     const sent = vi.spyOn(Worker.prototype, "postMessage");
     try {

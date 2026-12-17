@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "outside-work-items-scenario-moment",
+      "reason": "Changes only two tests: an end-to-end test's scripted first mate, which now names when its outside action happens, and a unit test that now counts disk reads after discovery's round."
+    }
+  ]
+}

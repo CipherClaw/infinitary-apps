@@ -61,7 +61,13 @@ export const OUTSIDE_TICKET_REASON = "Tell the cold start ticket that its fix sh
 /** What each crewmate's report opens with, so its outcome carries what it heard. */
 export const OUTSIDE_ANSWERED = "Told the item: ";
 
-/** The first mate files each item's waiting task, in one create_task call, on the captain's words. */
+/**
+ * The first mate files each item's waiting task, in one create_task call, on
+ * the captain's words. Its moment is the merge, which the runbook's guide
+ * picks for a project that makes no tags, as meterlab makes none; a
+ * side-effect task that waits on work and names no moment is refused
+ * (docs/task-graph.md, "A side-effect task").
+ */
 export const outsideWorkItemsFirstmate: Scenario =
   () =>
   ({ body, isFirstmate, wantsStream }) => {
@@ -83,6 +89,7 @@ export const outsideWorkItemsFirstmate: Scenario =
                 blocked_by: [OUTSIDE_FIX.id],
                 start_policy: "when-ready",
                 side_effect: true,
+                moment: "merge",
                 unsafe_data_reader: true,
                 constraints: [{ kind: "read-only" }],
               }
@@ -94,6 +101,7 @@ export const outsideWorkItemsFirstmate: Scenario =
                 blocked_by: [OUTSIDE_FIX.id],
                 start_policy: "when-ready",
                 side_effect: true,
+                moment: "merge",
                 constraints: [{ kind: "read-only" }],
               },
         },
