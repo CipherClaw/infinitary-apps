@@ -110,7 +110,7 @@ extension PhoneJourney {
         reach("Live", timeout: 20)
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20))
         XCTAssertEqual(app.staticTexts["connection-refusal"].label,
-                       "Your first mate still hears your messages. Buttons come back once Infinitary on your computer is updated.")
+                       "Your first mate still hears your messages. Buttons come back once Infinitary on Test Mac mini is updated.")
         XCTAssertFalse(app.buttons["add-photos"].isEnabled, "Reading only, a message carries words alone")
         picture("older-home-draft")
         // INF-4012 piece 2: a phone newer than the home's reach still sends its words, as one plain string.

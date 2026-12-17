@@ -258,11 +258,12 @@ internal fun ReachLine(session: PhoneSession, reach: PhoneReach, onPress: () -> 
     val context = LocalContext.current
     val catchingUp by session.catchingUp.collectAsState()
     val heardAt by session.heardAt.collectAsState()
+    val computer = session.mac.collectAsState().value.name
     val words = when (reach) {
         PhoneReach.InReach, PhoneReach.Removed -> return
         PhoneReach.CatchingUp ->
             if (catchingUp == PhoneCatchUp.Reload) PhoneMessages.`phoneReachReadingAgain`() else PhoneMessages.`phoneReachCatchingUp`()
-        PhoneReach.Reaching -> PhoneMessages.`phoneReachReaching`()
+        PhoneReach.Reaching -> PhoneMessages.`phoneReachReaching`(`computer` = computer)
         PhoneReach.Lost -> heardAt?.let {
             PhoneMessages.`phoneReachLineSince`(`reach` = PhoneMessages.`phoneReachOutOfReach`(), `time` = since(context, it))
         } ?: PhoneMessages.`phoneReachOutOfReach`()
@@ -1093,7 +1094,7 @@ internal fun CardPage(
                 perform {
                     when (val outcome = secrets.decide(choice, use, card.id, action["id"].text, answers)) {
                         PhoneSecrets.Outcome.Accepted -> null
-                        PhoneSecrets.Outcome.StillWaiting -> PhoneMessages.`phoneCardsApprovalStillWaiting`()
+                        PhoneSecrets.Outcome.StillWaiting -> PhoneMessages.`phoneCardsApprovalStillWaiting`(`computer` = computer)
                         is PhoneSecrets.Outcome.Refused -> outcome.words
                     }
                 }
@@ -1578,7 +1579,7 @@ private fun ThisPhoneLines(session: PhoneSession) {
     val changesOff by session.changesOff.collectAsState()
     Spacer(Modifier.height(PhoneTheme.space2))
     Text(session.capability(changesOff), style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.testTag("this-phone-capability"))
-    Text(PhoneMessages.`phoneSettingsConversationStays`(), style = PhoneFonts.callout, color = palette.secondary)
+    Text(PhoneMessages.`phoneSettingsConversationStays`(`computer` = session.mac.collectAsState().value.name), style = PhoneFonts.callout, color = palette.secondary)
 }
 
 /**
@@ -1685,20 +1686,20 @@ internal fun ComputerPanel(home: PhoneHome, session: PhoneSession, onClose: () -
             containerColor = palette.panel,
             title = {
                 Text(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveAsk`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetAsk`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveAsk`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetAsk`(`computer` = mac.name),
                     style = PhoneFonts.headline, color = palette.text,
                 )
             },
             text = {
                 Text(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveWarning`() else PhoneMessages.`phoneComputerForgetWarning`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveWarning`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetWarning`(`computer` = mac.name),
                     style = PhoneFonts.callout, color = palette.secondary,
                 )
             },
             dismissButton = { PhoneButton(PhoneMessages.`phoneComputerKeep`()) { asking = false } },
             confirmButton = {
                 PhoneButton(
-                    if (inReach) PhoneMessages.`phoneComputerLeaveConfirm`() else PhoneMessages.`phoneComputerForgetConfirm`(),
+                    if (inReach) PhoneMessages.`phoneComputerLeaveConfirm`(`computer` = mac.name) else PhoneMessages.`phoneComputerForgetConfirm`(`computer` = mac.name),
                     danger = true, tag = "computer-leave-confirm",
                 ) {
                     asking = false

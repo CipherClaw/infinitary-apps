@@ -3228,7 +3228,7 @@ phoneCardsAddPhotos
 phoneCardsAnswerRequiredFirst		
 phoneCardsApprovalAsks	confirmation	
 phoneCardsApprovalOnDevices	computer,devices	
-phoneCardsApprovalStillWaiting		
+phoneCardsApprovalStillWaiting	computer	
 phoneCardsApprovalTurnOn	computer	
 phoneCardsCameraNotAllowed		
 phoneCardsChooseFallback		
@@ -3246,8 +3246,8 @@ phoneCardsSwipeAnswerFirst
 phoneCardsSwipeChoose		
 phoneCardsSwipeNotSentChanged		
 phoneCardsSwipeNotSentClosed		
-phoneCardsSwipeNotSentOutOfReach		
-phoneCardsSwipeOnComputer		
+phoneCardsSwipeNotSentOutOfReach	computer	
+phoneCardsSwipeOnComputer	computer	
 phoneCardsSwipeOtherChoices		
 phoneCardsSwipeOutOfReach		
 phoneCardsSwipeSending		
@@ -3298,17 +3298,17 @@ phoneComputerAddLine
 phoneComputerAddTitle		
 phoneComputerAnswers		
 phoneComputerCurrentConnection		
-phoneComputerForgetAsk		
-phoneComputerForgetButton		
-phoneComputerForgetConfirm		
+phoneComputerForgetAsk	computer	
+phoneComputerForgetButton	computer	
+phoneComputerForgetConfirm	computer	
 phoneComputerForgetShort		
-phoneComputerForgetWarning		
+phoneComputerForgetWarning	computer	
 phoneComputerKeep		
 phoneComputerLeaveAsk	computer	
 phoneComputerLeaveButton	computer	
-phoneComputerLeaveConfirm		
+phoneComputerLeaveConfirm	computer	
 phoneComputerLeaveShort		
-phoneComputerLeaveWarning		
+phoneComputerLeaveWarning	computer	
 phoneComputerLooking		
 phoneComputerNotAnswering		
 phoneComputerShowHint		
@@ -3386,14 +3386,14 @@ phoneMediaPlayRecording
 phoneMediaPreviousPicture		
 phoneMediaRecordingFailed		
 phoneMediaRecordingFinished		
-phoneMediaRecordingLoadFailed		
+phoneMediaRecordingLoadFailed	computer	
 phoneMediaStopRecording		
 phoneMediaTitleDiagram		
 phoneMediaTitlePicture		
 phoneMediaTitleRecording		
-phoneModelForgetRetry		
-phoneModelForgetTryLeave		
-phoneModelForgetUnlock		
+phoneModelForgetRetry	computer	
+phoneModelForgetTryLeave	computer	
+phoneModelForgetUnlock	computer	
 phoneModelForgotDamaged		
 phoneModelKeepAddressFailed		
 phoneModelKeepFingerprintFailed		
@@ -3411,7 +3411,7 @@ phonePairLinkSpent
 phonePairRefused		
 phonePairUpdateMac		
 phonePanelFileMismatch		
-phonePanelFileWaiting		
+phonePanelFileWaiting	computer	
 phonePanelIntegrity		
 phonePanelNotServed		
 phonePanelUnreadable		
@@ -3443,7 +3443,7 @@ phoneReachOtherKey	address,name
 phoneReachOutOfReach		
 phoneReachPlaceholder		
 phoneReachReached	address,name	
-phoneReachReaching		
+phoneReachReaching	computer	
 phoneReachReadingAgain		
 phoneReachSince	time	
 phoneReachTry		
@@ -3550,7 +3550,7 @@ phoneRecordResultCut	count	count
 phoneRecordResultLines	count,preview	count
 phoneRecordReview		
 phoneRecordRunsOn		
-phoneRecordShowCardRefused		
+phoneRecordShowCardRefused	computer	
 phoneRecordShowEarlier	count	
 phoneRecordStartChecking		
 phoneRecordStartFailed	reason	
@@ -3673,14 +3673,14 @@ phoneSecretsRefusedExpired
 phoneSecretsRefusedGone		
 phoneSecretsRefusedStarted		
 phoneSecretsRefusedUnavailable		
-phoneSecretsRefusedUnknown		
+phoneSecretsRefusedUnknown	computer	
 phoneSecretsTurnOnFirst		
-phoneSessionChangeFailed		
-phoneSessionHearsComputer		
+phoneSessionChangeFailed	computer	
+phoneSessionHearsComputer	computer	
 phoneSessionHearsThisPhone		
-phoneSessionOutOfReach		
-phoneSessionRequestRefused		
-phoneSessionUpdateComputer		
+phoneSessionOutOfReach	computer	
+phoneSessionRequestRefused	computer	
+phoneSessionUpdateComputer	computer	
 phoneSessionUpdatePhone		
 phoneSettingsAbout		
 phoneSettingsAppStore		
@@ -3697,10 +3697,10 @@ phoneSettingsApprovalTurnOff	computer
 phoneSettingsApprovesSecretUses		
 phoneSettingsBack		
 phoneSettingsBackTo	place	
-phoneSettingsCapabilityFull		
+phoneSettingsCapabilityFull	computer	
 phoneSettingsCapabilityRead	update	
 phoneSettingsComputerSummary	computer,reach	
-phoneSettingsConversationStays		
+phoneSettingsConversationStays	computer	
 phoneSettingsCrewGrouping		
 phoneSettingsCrewGroupingScope	computer	
 phoneSettingsFoldSplit		
@@ -3831,7 +3831,7 @@ phoneTakeOverOtherCopyNone	name
 phoneTakeOverReason	name	
 phoneTakeOverTaking		
 phoneTakeOverUnreachable		
-phoneTaskChangeRefused		
+phoneTaskChangeRefused	computer	
 phoneTaskFactsAnswerReady		
 phoneTaskFactsAnswerReadyWaiting	duration	
 phoneTaskFactsAwayConnecting	computer	

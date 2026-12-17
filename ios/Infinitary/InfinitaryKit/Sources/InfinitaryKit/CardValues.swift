@@ -208,14 +208,62 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
         }
         return .object(ending)
     }
+    /// A decoder carrying the computer's name (`phoneHome`) names it in a card the computer wrote itself (`named`).
     public init(from decoder: Decoder) throws {
-        value = try PhoneJSON(from: decoder)
-        guard value["id"].text != nil, value["title"].text != nil,
-              value["author"].text != nil, value["body"].text != nil,
-              case .array = value["actions"] else { throw PhoneError.invalidReply }
+        let read = try PhoneJSON(from: decoder)
+        guard read["id"].text != nil, read["title"].text != nil,
+              read["author"].text != nil, read["body"].text != nil,
+              case .array = read["actions"] else { throw PhoneError.invalidReply }
+        value = (decoder.userInfo[.phoneHome] as? String).map { Self.named(read, home: $0) } ?? read
     }
-    public init(_ value: PhoneJSON) throws {
-        self = try JSONDecoder().decode(Self.self, from: JSONEncoder().encode(value))
+    /// `home` is the name of the computer that sent the card, as the session's decoder carries it.
+    public init(_ value: PhoneJSON, home: String? = nil) throws {
+        self = try PhoneWords.decoder(home: home).decode(Self.self, from: JSONEncoder().encode(value))
+    }
+
+    /// A card the computer wrote itself (`author` host) with each this computer in its title and body naming `home`, as
+    /// a window on another computer names it (src/main/view/namedHere.ts, `namedCard`), for a computer from before it
+    /// named itself on the phone: the body is markup, so the name goes in escaped, and the change bars' marks, UTF-16
+    /// offsets into the body, move with the words before them. Any other card stays as sent.
+    static func named(_ value: PhoneJSON, home: String) -> PhoneJSON {
+        guard value["author"].text == "host", case .object(var fields) = value,
+              let title = value["title"].text, let body = value["body"].text else { return value }
+        let escaped = home.reduce(into: "") { words, char in
+            switch char {
+            case "&": words += "&amp;"
+            case "<": words += "&lt;"
+            case ">": words += "&gt;"
+            case "\"": words += "&quot;"
+            case "'": words += "&#39;"
+            default: words.append(char)
+            }
+        }
+        let phrases = PhoneContract.hereWords
+        var moves: [(end: Int, by: Int)] = []
+        var named = ""
+        let units = Array(body.utf16)
+        var at = 0, from = 0
+        let shift = escaped.utf16.count
+        while at < units.count {
+            if let phrase = phrases.first(where: { units[at...].starts(with: $0.utf16) }) {
+                named += String(decoding: units[from..<at], as: UTF16.self) + escaped
+                let length = phrase.utf16.count
+                moves.append((at + length, shift - length))
+                at += length; from = at
+            } else { at += 1 }
+        }
+        guard !moves.isEmpty || phrases.contains(where: title.contains) else { return value }
+        named += String(decoding: units[from...], as: UTF16.self)
+        fields["title"] = .string(phrases.reduce(title) { $0.replacingOccurrences(of: $1, with: home) })
+        fields["body"] = .string(named)
+        if case .object(var changes) = value["changes"], case .array(let marks) = value["changes"]["marks"] {
+            changes["marks"] = .array(marks.map { mark in
+                guard case .number(let offset) = mark else { return mark }
+                return .number(offset + Double(moves.filter { Double($0.end) <= offset }.reduce(0) { $0 + $1.by }))
+            })
+            fields["changes"] = .object(changes)
+        }
+        return .object(fields)
     }
     /// A card the phone already read, with a field the intent layer folded in (INF-2553).
     init(trusted value: PhoneJSON) { self.value = value }

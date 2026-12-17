@@ -395,7 +395,7 @@ Any other section, such as Secrets or a plugin's, a page whose row is hidden, or
 ### Files a panel shows
 
 A panel's `files.show` opens a kept file as the iPhone's does (`docs/ios.md`, "Files a panel shows"): native code reads it through `inf:plugins:kept-file` a piece of 1 MB at a time, the first piece naming the file the panel asked for, each piece and the whole file checked against its size and sha256 (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
-The strip under the panel, or under its card on Home, shows Waiting for your computer with Cancel, then the file's row with how much arrived, a progress bar and Cancel, and a refusal or mismatch in the computer's own words; the copy is kept, shown and removed as a card's file's is ("Files on a card").
+The strip under the panel, or under its card on Home, shows Waiting for and the computer's name with Cancel, then the file's row with how much arrived, a progress bar and Cancel, and a refusal or mismatch in the computer's own words; the copy is kept, shown and removed as a card's file's is ("Files on a card").
 
 ### Settings
 
@@ -404,6 +404,7 @@ Settings opens from the bar's leading button and shows one of two sides under a 
 **This phone** holds Notifications ("Card alerts"), saying On or Off, Appearance, Secrets approvals while the computer offers it, and About, with the app's version.
 No row carries an icon save the computer's.
 The computer's page holds your computers with Leave and Forget and Add another computer ("Several computers"), then what this phone can do there, then that computer's own update, then Tailscale in this app; a phone in reach whose changes the computer turned off reads only cards, Activity and tasks, and says which side to update.
+Once joined, the phone's own words name the computer by its name, as the iPhone's do (`docs/ios.md`, "The computer by its name"): the computer's own cards are named as `PhoneCard.read` reads them, and a choice its card marks for the computer alone says "Do this on" and the computer's name.
 About ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's About does; Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
 A panel's link to the desktop's General opens About, and one to Devices opens the computer's page (`PhoneSettingsPlace`).
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.

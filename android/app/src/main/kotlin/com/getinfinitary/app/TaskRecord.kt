@@ -224,7 +224,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
         scope.launch {
             try {
                 val answer = PhoneAnswer.read(session.change(PhoneRequest.`run`, args))
-                if (answer.ok) { dropping = false; then() } else problem = answer.text ?: PhoneMessages.`phoneTaskChangeRefused`()
+                if (answer.ok) { dropping = false; then() } else problem = answer.text ?: PhoneMessages.`phoneTaskChangeRefused`(`computer` = session.mac.value.name)
             } catch (error: CancellationException) { throw error } catch (error: Exception) { problem = error.message }
             finally { busy = null }
             refresh(false)
@@ -360,7 +360,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
                                 PhoneRecord.Next.starting -> {}
                                 PhoneRecord.Next.showCard -> run("show-card", listOf(JsonPrimitive(task.id), JsonPrimitive("show-card"))) {
                                     val card = attempt { PhoneTask.read(session.readDetail(task.id)).waitingCardId }.getOrNull() ?: task.waitingCardId
-                                    if (card != null) { session.show(card); onClose() } else problem = PhoneMessages.`phoneRecordShowCardRefused`()
+                                    if (card != null) { session.show(card); onClose() } else problem = PhoneMessages.`phoneRecordShowCardRefused`(`computer` = session.mac.value.name)
                                 }
                                 PhoneRecord.Next.answerDone -> change(
                                     PhoneIntent.Kind.Finish(task.id, TaskEnding.AnswerDone),

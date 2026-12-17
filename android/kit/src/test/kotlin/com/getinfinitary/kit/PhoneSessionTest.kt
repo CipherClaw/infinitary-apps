@@ -544,7 +544,7 @@ class PhoneSessionTest {
         first.cancel(1001)
         runCurrent()
         assertEquals(PhoneReach.InReach, h.session.reach.value)
-        assertEquals(PhoneMessages.`phoneSettingsCapabilityFull`(), h.session.capability(h.session.changesOff.value))
+        assertEquals(PhoneMessages.`phoneSettingsCapabilityFull`(`computer` = "Studio"), h.session.capability(h.session.changesOff.value))
     }
 
     @Test fun aChangeWhileOutOfReachIsRefusedWithTheReachWords() = runTest {
@@ -553,7 +553,7 @@ class PhoneSessionTest {
         runCurrent()
         val refused = runCatching { h.session.change(PhoneCardRequest.`close`, listOf(JsonPrimitive("c-chart"))) }.exceptionOrNull()
         assertEquals(PhoneError.Unavailable, refused)
-        assertEquals(PhoneMessages.`phoneSessionOutOfReach`(), h.session.changeRefusal)
+        assertEquals(PhoneMessages.`phoneSessionOutOfReach`(`computer` = "Studio"), h.session.changeRefusal)
     }
 
     /**
@@ -579,7 +579,7 @@ class PhoneSessionTest {
             )
         }.exceptionOrNull()
         assertEquals(PhoneError.Unavailable, refused)
-        assertEquals(PhoneMessages.`phoneSessionOutOfReach`(), h.session.changeNotice.value?.words)
+        assertEquals(PhoneMessages.`phoneSessionOutOfReach`(`computer` = "Studio"), h.session.changeNotice.value?.words)
         assertEquals("c-chart", h.session.changeNotice.value?.place)
         assertEquals("The card comes back to the stage", listOf("c-chart", "c-buoys", "c-tide"), h.session.cards.value.map { it.id })
         assertTrue("The reply's words come back", restored)

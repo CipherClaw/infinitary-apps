@@ -171,7 +171,7 @@ class ShortcutActivity : ComponentActivity() {
     /** Check what's waiting: the computer's facts now when it answers in time, else the widget's record with its time. */
     private fun check() {
         val shown = hold()
-        var state by mutableStateOf<ShortcutPanel>(ShortcutPanel.Checking)
+        var state by mutableStateOf<ShortcutPanel>(ShortcutPanel.Checking(shown?.mac?.value?.name ?: PhoneMessages.`phoneJoinYourComputer`()))
         work = lifecycleScope.launch {
             val fresh = shown?.let { app.home.shortcutGlance(it) }
             val glance = fresh ?: if (shown == null) null else withContext(Dispatchers.IO) { record(this@ShortcutActivity) }
@@ -255,8 +255,8 @@ sealed interface ShortcutPanel {
 
     data object Sending : ShortcutPanel
 
-    /** Check what's waiting tries the computer. */
-    data object Checking : ShortcutPanel
+    /** Check what's waiting tries `computer`, the one the phone shows. */
+    data class Checking(val computer: String) : ShortcutPanel
 
     /** The shortcut's answer, which stays until Close unless the message was sent. */
     data class Answered(val words: String) : ShortcutPanel
@@ -332,8 +332,8 @@ fun ShortcutPanel(
                     }
                     LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
                 }
-                ShortcutPanel.Checking -> Text(
-                    PhoneMessages.`phoneReachReaching`(), style = PhoneFonts.body, color = palette.secondary,
+                is ShortcutPanel.Checking -> Text(
+                    PhoneMessages.`phoneReachReaching`(`computer` = state.computer), style = PhoneFonts.body, color = palette.secondary,
                     modifier = Modifier.testTag("shortcut-checking"),
                 )
                 is ShortcutPanel.Answered -> {

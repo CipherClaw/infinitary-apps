@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "phone-names-its-computer",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Your phone names the computer it shows",
+      "body": "On your iPhone, iPad and Android phone, once the phone has joined a computer, its words name that computer instead of saying \"your computer\" or \"this computer\": out of reach, refused, update, forget and leave, swipe and waiting lines all say which computer they mean. Cards an older computer sends are named the same way as the phone reads them.",
+      "picture": {
+        "dark": "phone-names-its-computer-dark.webp",
+        "light": "phone-names-its-computer-light.webp",
+        "alt": "An iPhone's computer page in Settings saying what this phone can do on the computer it names"
+      },
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

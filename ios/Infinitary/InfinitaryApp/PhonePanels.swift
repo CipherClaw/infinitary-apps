@@ -439,7 +439,7 @@ private struct PhonePanelSection: View {
                 }
             }
             // A file the panel showed keeps its progress and Cancel in reach while the panel is folded.
-            PhonePanelFileStrip(opening: host.files)
+            PhonePanelFileStrip(opening: host.files, computer: host.computer)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("panel-\(panel.id)")

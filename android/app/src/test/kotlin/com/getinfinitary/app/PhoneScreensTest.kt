@@ -123,7 +123,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         session.start()
         compose.setContent { PhoneLook(dark = false) { HomeScreen(PhoneHome(context, scope, "1.0.0"), session) } }
         compose.onNodeWithTag("reach-line").assertIsDisplayed()
-        compose.onNodeWithText(PhoneMessages.`phoneReachReaching`()).assertIsDisplayed()
+        compose.onNodeWithText(PhoneMessages.`phoneReachReaching`(`computer` = mac.name)).assertIsDisplayed()
         picture("home-reaching")
     }
 

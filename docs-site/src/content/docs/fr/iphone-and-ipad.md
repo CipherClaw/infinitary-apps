@@ -31,7 +31,7 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "844d7e3186ea912d"
+    "554e13f8183ecd46"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -212,6 +212,7 @@ Les Réglages du téléphone ont deux côtés, à choisir en haut.
 **Second** contient les réglages de votre ordinateur : sa ligne, puis **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation** et **Intégrations**, avec les mots de votre ordinateur.
 La page de votre ordinateur dit aussi ce que ce téléphone peut y faire, affiche Infinitary sur cet ordinateur et contient **Tailscale dans cette app**.
 **Ce téléphone** (**Cet iPad** sur un iPad) contient ceux de l’appareil lui-même : **Notifications**, **Apparence**, **Approbations des secrets** et **À propos**, avec la version de l’app et notre politique de confidentialité.
+Une fois votre téléphone associé à un ordinateur, les textes du téléphone nomment cet ordinateur, comme dans « Studio Mac mini est hors de portée », au lieu de dire « votre ordinateur ».
 Quand votre ordinateur a une mise à jour prête, le téléphone peut la lancer, après vous avoir demandé d’abord.
 Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/#your-other-computers-and-your-phone).
 

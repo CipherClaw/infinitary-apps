@@ -59,7 +59,7 @@ data class PhoneSecretBring(
         val sent = rows.filter { it.id in picked && it.cannot == null }.map { JsonPrimitive(it.id) }
         val input = PhoneJson.obj("pass" to JsonPrimitive(pass), "picked" to JsonArray(sent), "decision" to decision)
         val answer = home.request(PhoneRequest.`secretBring`, listOf(input))
-        return if (answer["brought"].flag) Outcome.Brought else Outcome.Refused(answer["words"].text ?: PhoneMessages.`phoneSecretsRefusedUnknown`())
+        return if (answer["brought"].flag) Outcome.Brought else Outcome.Refused(answer["words"].text ?: PhoneMessages.`phoneSecretsRefusedUnknown`(`computer` = home.computer))
     }
 
     companion object {

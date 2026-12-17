@@ -44,7 +44,7 @@ data class PhoneSecretAsk(
     suspend fun keep(values: Map<String, String>, home: SecretsHome): Outcome {
         val sent = JsonArray(fields.map { PhoneJson.obj("field" to JsonPrimitive(it.id), "value" to JsonPrimitive(values[it.id] ?: "")) })
         val answer = home.request(PhoneRequest.`secretKeep`, listOf(PhoneJson.obj("pass" to JsonPrimitive(pass), "values" to sent)))
-        return if (answer["kept"].flag) Outcome.Kept else Outcome.Refused(answer["words"].text ?: PhoneMessages.`phoneSecretsRefusedUnknown`())
+        return if (answer["kept"].flag) Outcome.Kept else Outcome.Refused(answer["words"].text ?: PhoneMessages.`phoneSecretsRefusedUnknown`(`computer` = home.computer))
     }
 
     companion object {

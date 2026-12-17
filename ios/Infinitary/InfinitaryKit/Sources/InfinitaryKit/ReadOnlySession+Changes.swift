@@ -27,7 +27,7 @@ extension ReadOnlySession {
         do {
             let answer: PhoneAnswer = try await request(channel, args: args)
             if !answer.ok {
-                let words = answer.text ?? PhoneMessages.phoneSessionChangeFailed()
+                let words = answer.text ?? PhoneMessages.phoneSessionChangeFailed(computer: mac.name)
                 refuse(id, words); throw PhoneError.refused(words)
             }
             accept(id)

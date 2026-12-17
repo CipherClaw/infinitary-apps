@@ -180,16 +180,50 @@ class PhoneCard private constructor(val value: JsonObject) {
     companion object {
         private val PLAN_STEPS_IN_BODY = Regex("""<section\b[^>]*\sdata-inf-plan-steps[\s=>]""")
 
-        /** A card as the computer sent it; refuses one missing the fields every card has. */
-        fun read(value: JsonElement): PhoneCard {
+        /**
+         * A card as the computer sent it; refuses one missing the fields every card has. `home`, the name of the computer
+         * that sent it, is named in a card that computer wrote itself (`named`).
+         */
+        fun read(value: JsonElement, home: String? = null): PhoneCard {
             val card = value as? JsonObject ?: throw PhoneError.InvalidReply
             if (card["id"].text == null || card["title"].text == null || card["author"].text == null ||
                 card["body"].text == null || card["actions"] !is JsonArray
             ) throw PhoneError.InvalidReply
-            return PhoneCard(card)
+            return PhoneCard(if (home == null) card else named(card, home))
         }
 
-        fun list(value: JsonElement): List<PhoneCard> = (value as? JsonArray ?: throw PhoneError.InvalidReply).map(::read)
+        fun list(value: JsonElement, home: String? = null): List<PhoneCard> =
+            (value as? JsonArray ?: throw PhoneError.InvalidReply).map { read(it, home) }
+
+        private val HERE = Regex(PhoneContract.hereWords.joinToString("|") { Regex.escape(it) })
+
+        /**
+         * A card the computer wrote itself (`author` host) with each this computer in its title and body naming `home`,
+         * as a window on another computer names it (src/main/view/namedHere.ts, `namedCard`), for a computer from before
+         * it named itself on the phone: the body is markup, so the name goes in escaped, and the change bars' marks,
+         * UTF-16 offsets into the body, move with the words before them. Any other card stays as sent.
+         */
+        internal fun named(card: JsonObject, home: String): JsonObject {
+            if (card["author"].text != "host") return card
+            val title = card["title"].text ?: return card
+            val body = card["body"].text ?: return card
+            val escaped = home.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
+            val moves = HERE.findAll(body).map { (it.range.last + 1) to (escaped.length - it.value.length) }.toList()
+            val namedTitle = HERE.replace(title) { home }
+            if (moves.isEmpty() && namedTitle == title) return card
+            val fields = card.toMutableMap()
+            fields["title"] = JsonPrimitive(namedTitle)
+            fields["body"] = JsonPrimitive(HERE.replace(body) { escaped })
+            val changes = card["changes"] as? JsonObject
+            val marks = changes?.get("marks") as? JsonArray
+            if (changes != null && marks != null) {
+                fields["changes"] = JsonObject(changes + ("marks" to JsonArray(marks.map { mark ->
+                    val offset = mark.numeric ?: return@map mark
+                    JsonPrimitive(offset.toLong() + moves.filter { it.first <= offset }.sumOf { it.second })
+                })))
+            }
+            return JsonObject(fields)
+        }
 
         /**
          * A panel's card in Home's row (docs/android.md, "Panels"), held on this phone (`PhonePanelCards`), never one of the

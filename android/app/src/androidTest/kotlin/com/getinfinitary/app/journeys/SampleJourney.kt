@@ -174,7 +174,7 @@ class SampleJourney {
         compose.onNode(hasTestTag("home-name") and hasText("Sample computer")).assertExists()
         // Under the sample, what this phone may do and that the conversation stays there, with no Tailscale (INF-14041).
         compose.onNodeWithTag("this-phone-capability").assertExists()
-        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`()).assertExists()
+        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`(`computer` = PhoneMessages.`phoneSampleComputer`())).assertExists()
         assertFalse("The sample offers no Tailscale", exists(hasTestTag("tailscale-section")))
         assertFalse("The sample's page leaves no computer", exists(hasTestTag("computer-leave")))
         waitFor("Leave the sample to take focus") { exists(hasTestTag("computer-leave-sample") and isFocused()) }

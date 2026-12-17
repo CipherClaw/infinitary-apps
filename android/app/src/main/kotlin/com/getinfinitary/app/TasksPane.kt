@@ -175,8 +175,8 @@ fun TasksPane(session: PhoneSession, focus: ProjectFocus, findAsked: Boolean, fo
         if (!session.canChange) return
         scope.launch {
             attempt { PhoneAnswer.read(session.change(channel, args)) }
-                .onSuccess { if (!it.ok) say(it.text ?: PhoneMessages.`phoneTaskChangeRefused`()) }
-                .onFailure { say(it.message ?: PhoneMessages.`phoneTaskChangeRefused`()) }
+                .onSuccess { if (!it.ok) say(it.text ?: PhoneMessages.`phoneTaskChangeRefused`(`computer` = session.mac.value.name)) }
+                .onFailure { say(it.message ?: PhoneMessages.`phoneTaskChangeRefused`(`computer` = session.mac.value.name)) }
         }
     }
 

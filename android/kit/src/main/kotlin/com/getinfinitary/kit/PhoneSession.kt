@@ -243,7 +243,7 @@ class PhoneSession(
     /** Whether the message box sends: everything while changes are on, plain words while the computer hears them reading only. */
     val canMessage: StateFlow<Boolean> = _canMessage.asStateFlow()
 
-    private val _changesOff = MutableStateFlow<String?>(PhoneMessages.`phoneSessionOutOfReach`())
+    private val _changesOff = MutableStateFlow<String?>(PhoneMessages.`phoneSessionOutOfReach`(`computer` = mac.name))
     /** `changeRefusal` as it changes, for screens that turn their controls off with it. */
     val changesOff: StateFlow<String?> = _changesOff.asStateFlow()
     private val _messageLine = MutableStateFlow<String?>(null)
@@ -318,14 +318,14 @@ class PhoneSession(
         _changesOff.value = changeRefusal
         _canMessage.value = canChange || messagesWhileReading
         _messageLine.value = if (!messagesWhileReading) null
-            else if (olderComputer) PhoneMessages.`phoneSessionHearsComputer`() else PhoneMessages.`phoneSessionHearsThisPhone`()
+            else if (olderComputer) PhoneMessages.`phoneSessionHearsComputer`(`computer` = _mac.value.name) else PhoneMessages.`phoneSessionHearsThisPhone`()
     }
 
     /** The words a refused change says: changes are off while the computer is out of reach or lets this phone only read. */
     val changeRefusal: String?
         get() = when {
-            contact != PhoneReach.InReach -> PhoneMessages.`phoneSessionOutOfReach`()
-            _access.value != "full" -> if (olderComputer) PhoneMessages.`phoneSessionUpdateComputer`() else PhoneMessages.`phoneSessionUpdatePhone`()
+            contact != PhoneReach.InReach -> PhoneMessages.`phoneSessionOutOfReach`(`computer` = _mac.value.name)
+            _access.value != "full" -> if (olderComputer) PhoneMessages.`phoneSessionUpdateComputer`(`computer` = _mac.value.name) else PhoneMessages.`phoneSessionUpdatePhone`()
             else -> null
         }
 
@@ -1051,7 +1051,7 @@ class PhoneSession(
             val value = frame["value"]
             if (frame["ok"].flag && value != null) continuation.resume(value)
             else continuation.resumeWithException(PhoneError.Refused(
-                frame["error"]["message"].text ?: frame["error"].text ?: PhoneMessages.`phoneSessionRequestRefused`(),
+                frame["error"]["message"].text ?: frame["error"].text ?: PhoneMessages.`phoneSessionRequestRefused`(`computer` = _mac.value.name),
             ))
             return
         }
@@ -1361,7 +1361,7 @@ class PhoneSession(
                     // Out of reach, the notice says what the message box's line says, that nothing goes later, as the
                     // iPhone's `settle` does: `Unavailable`'s own words are the join screen's, which ask to check the network.
                     val words = (if (error is PhoneError.Unavailable) changeRefusal else null)
-                        ?: error.message ?: PhoneMessages.`phoneSessionRequestRefused`()
+                        ?: error.message ?: PhoneMessages.`phoneSessionRequestRefused`(`computer` = _mac.value.name)
                     // A sighting the computer did not take only leaves the card new, as on the iPhone; nobody asked for it.
                     ledger.drop(id)?.takeIf { it.kind !is PhoneIntent.Kind.Seen }
                         ?.let { _changeNotice.value = PhoneChangeNotice(words, it.place) }
@@ -1390,7 +1390,7 @@ class PhoneSession(
             // The outcome stays the computer's to report: the snapshot after reconnecting settles the mark.
             ledger.lose(id, welcomes); refold(); return
         } catch (error: Exception) {
-            error.message ?: PhoneMessages.`phoneSessionRequestRefused`()
+            error.message ?: PhoneMessages.`phoneSessionRequestRefused`(`computer` = _mac.value.name)
         }
         if (refusal != null) {
             ledger.drop(id)?.let { _changeNotice.value = PhoneChangeNotice(refusal, it.place) }
@@ -1454,7 +1454,7 @@ class PhoneSession(
             return value
         } catch (error: Throwable) {
             if (error !is PhoneError.Unconfirmed && error !is kotlinx.coroutines.CancellationException) {
-                say(error.message ?: PhoneMessages.`phoneSessionRequestRefused`(), place)
+                say(error.message ?: PhoneMessages.`phoneSessionRequestRefused`(`computer` = _mac.value.name), place)
             }
             throw error
         }
@@ -1488,7 +1488,7 @@ class PhoneSession(
     suspend fun readPast(id: String) {
         val value = read(PhoneCardRequest.`past`.raw, listOf(JsonPrimitive(id)))
         if (value is JsonNull) return
-        val card = PhoneCard.read(value)
+        val card = PhoneCard.read(value, _mac.value.name)
         _pastCards.value = listOf(card) + _pastCards.value.filter { it.id != id }
     }
 

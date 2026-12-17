@@ -140,7 +140,7 @@ private fun PanelSection(model: PanelsModel, panel: PhonePanel, page: PanelPage,
             )
         }
         // A file the panel showed keeps its progress and Cancel in reach while the panel is folded.
-        PanelFileStrip(page.files)
+        PanelFileStrip(page.files, page.computer)
     }
 }
 
@@ -319,7 +319,7 @@ private fun failingLine(row: PhonePanel.FailingRead): String {
  * stopped, why on a line under the file's name and size, until the panel shows a file again.
  */
 @Composable
-fun PanelFileStrip(opening: PhoneCardFileOpening) {
+fun PanelFileStrip(opening: PhoneCardFileOpening, computer: String) {
     val context = LocalContext.current
     val palette = LocalPalette.current
     val state by opening.state.collectAsState()
@@ -349,7 +349,7 @@ fun PanelFileStrip(opening: PhoneCardFileOpening) {
                 )
             } else {
                 Text(
-                    if (received != null) PhoneMessages.`phonePanelFileWaiting`() else "", style = PhoneFonts.caption, color = palette.secondary,
+                    if (received != null) PhoneMessages.`phonePanelFileWaiting`(`computer` = computer) else "", style = PhoneFonts.caption, color = palette.secondary,
                     maxLines = 1, modifier = Modifier.weight(1f).then(if (received != null) Modifier.testTag("panel-file-waiting") else Modifier),
                 )
             }
@@ -417,7 +417,7 @@ fun PanelCardPage(model: PanelsModel, entryId: String, shown: Boolean) {
                             .alpha(if (stand == PanelPage.Stand.Drawn) 1f else 0f),
                     )
                 }
-                page?.let { PanelFileStrip(it.files) }
+                page?.let { PanelFileStrip(it.files, it.computer) }
             }
         }
     }

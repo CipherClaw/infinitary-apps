@@ -128,14 +128,13 @@ enum class PhoneSwipeBlockReason {
     /** The card cannot take any press now. */
     Unavailable;
 
-    /** The reason pill's words; Unavailable's come from [PhoneSwipeWait], or none. */
-    val words: String?
-        get() = when (this) {
-            TakesATap -> PhoneMessages.`phoneCardsSwipeTakesATap`()
-            OnComputer -> PhoneMessages.`phoneCardsSwipeOnComputer`()
-            AnswerFirst -> PhoneMessages.`phoneCardsSwipeAnswerFirst`()
-            Unavailable -> null
-        }
+    /** The reason pill's words, naming `computer`, the one the phone shows; Unavailable's come from [PhoneSwipeWait], or none. */
+    fun words(computer: String): String? = when (this) {
+        TakesATap -> PhoneMessages.`phoneCardsSwipeTakesATap`()
+        OnComputer -> PhoneMessages.`phoneCardsSwipeOnComputer`(`computer` = computer)
+        AnswerFirst -> PhoneMessages.`phoneCardsSwipeAnswerFirst`()
+        Unavailable -> null
+    }
 }
 
 /** One row of the throw's menu: the exact footer action it presses and whether it is marked danger. */

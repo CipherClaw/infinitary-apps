@@ -76,6 +76,9 @@ class PanelPage(
     private val appFiles: suspend (String, String) -> PhonePanelFiles,
     private val library: suspend (String) -> PhonePanelLibrary,
 ) {
+    /** The name of the computer the page runs on, which a file still on its way names. */
+    val computer: String get() = session.mac.value.name
+
     sealed class Stand {
         data object Loading : Stand()
         data object Drawn : Stand()

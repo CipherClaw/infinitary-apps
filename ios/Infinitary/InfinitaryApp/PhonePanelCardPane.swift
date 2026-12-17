@@ -120,7 +120,7 @@ struct PhonePanelCardPane: View {
                     .frame(minHeight: 0, maxHeight: fills ? .infinity : max(host.contentHeight, scrolledHeight))
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
                 }
-                PhonePanelFileStrip(opening: host.files).padding(.horizontal, PhoneTheme.space4)
+                PhonePanelFileStrip(opening: host.files, computer: host.computer).padding(.horizontal, PhoneTheme.space4)
             } else {
                 Color.clear.frame(height: 48)
             }

@@ -224,6 +224,12 @@ struct AddressJoin: Equatable {
         !protectedDataAvailable() || (error as? CocoaError)?.code == .fileReadNoPermission
     }
 
+    /// Why forgetting a computer failed, naming it; a kept record too damaged to hold a name says your computer.
+    private func forgetProblem(_ error: Error, computer: String?) -> String {
+        let name = computer.flatMap { $0.isEmpty ? nil : $0 } ?? PhoneMessages.phoneJoinYourComputer()
+        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock(computer: name) : PhoneMessages.phoneModelForgetRetry(computer: name)
+    }
+
     private func discardDamagedMac() -> Bool {
         guard protectedDataAvailable() else {
             problem = PhoneMessages.phoneModelReadSavedUnlock()
@@ -238,8 +244,7 @@ struct AddressJoin: Equatable {
             openTapped()
             return true
         } catch {
-            problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock()
-                : PhoneMessages.phoneModelForgetRetry()
+            problem = forgetProblem(error, computer: kept.shown?.name)
             return false
         }
     }
@@ -470,7 +475,7 @@ struct AddressJoin: Equatable {
             guard kept.others.contains(where: { $0.pin == pin }) else { return }
             var next = kept; next.forget(other: pin)
             do { try files.save(next) } catch {
-                problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : PhoneMessages.phoneModelForgetRetry()
+                problem = forgetProblem(error, computer: kept.others.first { $0.pin == pin }?.name)
                 return
             }
             kept = next
@@ -480,6 +485,7 @@ struct AddressJoin: Equatable {
             return
         }
         let pin = kept.shown?.pin
+        let name = kept.shown?.name
         do {
             try forget()
             close()
@@ -488,8 +494,7 @@ struct AddressJoin: Equatable {
             removed = false; proposal = nil; problem = nil
             showKept()
         } catch {
-            problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock()
-                : PhoneMessages.phoneModelForgetRetry()
+            problem = forgetProblem(error, computer: name)
         }
     }
 
@@ -640,7 +645,7 @@ struct AddressJoin: Equatable {
             let pin = session.mac.pin
             do { try forget(); glance.none() } catch {
                 // Not forgotten: the removed screen stays on this computer, and its Forget tries again.
-                problem = PhoneMessages.phoneModelForgetTryLeave(); removed = true; return
+                problem = PhoneMessages.phoneModelForgetTryLeave(computer: session.mac.name); removed = true; return
             }
             // INF-5265: while another computer is kept, it shows, and a line says this one removed the phone. The last
             // one lets go of its pushes now too, not only once the Removed screen's Forget is pressed.

@@ -4,12 +4,47 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
 /** The iPhone kit's `CardValuesTests` on a card's words, replayed on Android against the English catalog. */
 class PhoneCardValuesTest {
     @Before fun words() = EnglishWords.use()
+
+    /**
+     * INF-14374's approved plan, its phone part, as the iPhone's `namesTheComputerInTheCardsItWroteItself`: a computer from
+     * before it named itself on the phone sends the cards it wrote itself saying this computer, and the phone names that
+     * computer there, as the Mac's window on another computer does (src/main/view/namedHere.test.ts). The cards are that
+     * test's (tests/helpers/firstMatesOwnWords.ts): the device update card with its second paragraph marked new, and the
+     * first mate's pause card.
+     */
+    @Test fun namesTheComputerInTheCardsItWroteItself() {
+        val body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's Infinitary to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
+        fun sent(id: String, author: String, title: String, body: String, marks: List<Int> = emptyList()) = PhoneJson.obj(
+            "id" to JsonPrimitive(id), "author" to JsonPrimitive(author), "title" to JsonPrimitive(title), "body" to JsonPrimitive(body),
+            "actions" to JsonArray(emptyList()),
+            "changes" to PhoneJson.obj("at" to JsonPrimitive(2), "marks" to JsonArray(marks.map(::JsonPrimitive))),
+        )
+        val update = PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Infinitary on Mac Studio", body, listOf(230)), "R&D Mac mini")
+        assertTrue(update.body.contains("Mac Studio has alpha 0.7.0-alpha.503. R&amp;D Mac mini has alpha 0.7.1-alpha.557."))
+        assertTrue(update.body.contains("Update it sends R&amp;D Mac mini's Infinitary to it"))
+        assertFalse(update.body.contains("this computer", ignoreCase = true))
+        // The new paragraph's mark moves by the name's length less "This computer"'s: 16 - 13.
+        assertEquals(233.0, update.value["changes"]["marks"].list.single().numeric)
+        assertTrue(update.body.substring(233).startsWith("<p>Update it sends R&amp;D Mac mini"))
+        val pause = PhoneCard.read(
+            sent("card-fm-no-headroom", "host", "Your first mate cannot run on this computer right now", "<p>Claude Code stopped answering.</p>"),
+            "R&D Mac mini",
+        )
+        assertEquals("Your first mate cannot run on R&D Mac mini right now", pause.title)
+        // A crewmate's words stay as written, and a card read with no computer's name stays as sent.
+        val soundings = sent("card-soundings", "crewmate", "Soundings", "<p>Checked the soundings on this computer.</p>")
+        assertSame(soundings, PhoneCard.read(soundings, "R&D Mac mini").value)
+        assertEquals(body, PhoneCard.read(sent("card-device-update-old-studio", "host", "Update Infinitary on Mac Studio", body)).body)
+    }
 
     private fun escaped(text: String) =
         text.replace("&", "&amp;").replace("\"", "&quot;").replace("'", "&#39;").replace("<", "&lt;").replace(">", "&gt;")

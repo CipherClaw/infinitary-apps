@@ -9,6 +9,7 @@ import SwiftUI
 /// the label alone when it stopped before the first piece named the file, until the panel shows a file again.
 struct PhonePanelFileStrip: View {
     let opening: PhoneCardFileOpening
+    let computer: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
@@ -43,7 +44,7 @@ struct PhonePanelFileStrip: View {
                     .accessibilityElement(children: .ignore).accessibilityLabel("\(file.name) · \(size)")
                     .accessibilityAddTraits(.isStaticText).accessibilityIdentifier("panel-file-line")
                 } else if received != nil {
-                    Text(PhoneMessages.phonePanelFileWaiting()).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+                    Text(PhoneMessages.phonePanelFileWaiting(computer: computer)).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
                         .lineLimit(1).accessibilityIdentifier("panel-file-waiting")
                 }
                 Spacer(minLength: 0)

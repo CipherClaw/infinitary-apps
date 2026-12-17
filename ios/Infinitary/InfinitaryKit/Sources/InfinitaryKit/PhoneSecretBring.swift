@@ -95,7 +95,7 @@ public struct PhoneSecretBring: Equatable, Sendable {
         var input: [String: Any] = ["pass": pass, "picked": sent]
         if let decision { input["decision"] = decision }
         let answer = try await home.request(.secretBring, args: [input], as: PhoneSecretBrought.self)
-        return answer.brought ? .brought : .refused(answer.words ?? PhoneMessages.phoneSecretsRefusedUnknown())
+        return answer.brought ? .brought : .refused(answer.words ?? PhoneMessages.phoneSecretsRefusedUnknown(computer: home.computerName))
     }
 }
 

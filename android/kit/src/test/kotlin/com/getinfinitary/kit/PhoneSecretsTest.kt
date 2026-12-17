@@ -224,11 +224,11 @@ class PhoneSecretsTest {
     }
 
     @Test fun onlyTheRequestedDecisionIsAccepted() {
-        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("executing", allowing = true))
-        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("denied", allowing = false))
-        assertEquals(PhoneSecrets.Outcome.StillWaiting, PhoneSecrets.Outcome.of("waiting", allowing = true))
-        assertEquals(PhoneSecrets.Outcome.Refused("This request was denied. Nothing was allowed."), PhoneSecrets.Outcome.of("denied", allowing = true))
-        assertTrue(PhoneSecrets.Outcome.of("executing", allowing = false) is PhoneSecrets.Outcome.Refused)
+        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("executing", allowing = true, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.Accepted, PhoneSecrets.Outcome.of("denied", allowing = false, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.StillWaiting, PhoneSecrets.Outcome.of("waiting", allowing = true, computer = "Studio Mac mini"))
+        assertEquals(PhoneSecrets.Outcome.Refused("This request was denied. Nothing was allowed."), PhoneSecrets.Outcome.of("denied", allowing = true, computer = "Studio Mac mini"))
+        assertTrue(PhoneSecrets.Outcome.of("executing", allowing = false, computer = "Studio Mac mini") is PhoneSecrets.Outcome.Refused)
     }
 
     @Test fun anEnrolledPhoneSignsABringThatGivesAKeptKey() = runTest {

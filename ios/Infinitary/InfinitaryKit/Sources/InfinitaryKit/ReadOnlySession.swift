@@ -192,11 +192,11 @@ import Observation
     /// The line under the message box: that the first mate still hears this phone, or why changes are off.
     public var messageLine: String? {
         guard reach == "in-reach", messagesWhileReading else { return nil }
-        return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).hearsWords
+        return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).hearsWords(computer: mac.name)
     }
     public var changeRefusal: String? {
-        if contact != "in-reach" { return PhoneMessages.phoneSessionOutOfReach() }
-        if access != "full" { return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).words }
+        if contact != "in-reach" { return PhoneMessages.phoneSessionOutOfReach(computer: mac.name) }
+        if access != "full" { return PhoneUpdate.side(phone: PhoneContract.version, computer: homeVersion).words(computer: mac.name) }
         return nil
     }
     /// Where the connection is: what gates reads and changes. The words a person reads are `reach`.
@@ -623,7 +623,7 @@ import Observation
     public func readPast(_ id: String) async throws {
         let result = try await ask(.past, [.string(id)])
         guard result != .null else { return }
-        let card = try PhoneCard(result)
+        let card = try PhoneCard(result, home: mac.name)
         pastCards.removeAll { $0.id == id }; pastCards.insert(card, at: 0)
     }
 
@@ -1504,7 +1504,7 @@ import Observation
                     if let answer = decoded.answer { continuation.resume(returning: answer) }
                     else { continuation.resume(throwing: PhoneError.invalidReply) }
                 } else {
-                    continuation.resume(throwing: PhoneError.refused((frame["error"] as? [String: Any])?["message"] as? String ?? frame["error"] as? String ?? PhoneMessages.phoneSessionRequestRefused()))
+                    continuation.resume(throwing: PhoneError.refused((frame["error"] as? [String: Any])?["message"] as? String ?? frame["error"] as? String ?? PhoneMessages.phoneSessionRequestRefused(computer: mac.name)))
                 }
                 return
             }

@@ -813,7 +813,7 @@ struct PhoneTaskRecord: View {
             defer { busy = false }
             do {
                 let answer: PhoneAnswer = try await session.request(.run, args: args ?? [task.id, op])
-                if answer.ok { sent += 1; dropping = false } else { problem = answer.text ?? PhoneMessages.phoneTaskChangeRefused() }
+                if answer.ok { sent += 1; dropping = false } else { problem = answer.text ?? PhoneMessages.phoneTaskChangeRefused(computer: session.mac.name) }
             } catch { problem = error.localizedDescription }
             await refresh(crewmate: false)
         }
@@ -827,7 +827,7 @@ struct PhoneTaskRecord: View {
             defer { busy = false }
             do {
                 let answer: PhoneAnswer = try await session.request(.run, args: [task.id, "show-card"])
-                guard answer.ok else { problem = answer.text ?? PhoneMessages.phoneRecordShowCardRefused(); return }
+                guard answer.ok else { problem = answer.text ?? PhoneMessages.phoneRecordShowCardRefused(computer: session.mac.name); return }
                 if let card = try await session.readDetail(task.id).waitingCardId ?? task.waitingCardId {
                     messageContext.restoring = card
                     leave()

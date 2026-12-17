@@ -40,7 +40,7 @@ extension PhoneJourney {
         _ = try await home("card-action-held")
         let waitingLine = strip.staticTexts["panel-file-waiting"]
         XCTAssertTrue(waitingLine.waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertEqual(waitingLine.label, "Waiting for your computer")
+        XCTAssertEqual(waitingLine.label, "Waiting for Test Mac mini")
         XCTAssertTrue(cancel.exists && !line.exists, app.debugDescription)
         reveal(strip)
         picture("panel-file-waiting")

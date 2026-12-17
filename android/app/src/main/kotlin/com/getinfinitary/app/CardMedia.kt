@@ -463,7 +463,7 @@ fun CardRecordingSheet(presentation: JsonElement, assets: PhoneCardAssets, onClo
         } catch (error: CancellationException) {
             throw error
         } catch (_: Throwable) {
-            failure = PhoneMessages.`phoneMediaRecordingLoadFailed`()
+            failure = PhoneMessages.`phoneMediaRecordingLoadFailed`(`computer` = session.mac.value.name)
         }
     }
     ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)), containerColor = palette.background) {

@@ -64,7 +64,7 @@ fun ShortcutProblemPicture() = OverApp {
 /** Check's panel while it tries the computer. */
 @Composable
 fun ShortcutCheckingPicture() = OverApp {
-    ShortcutPanel(title = PhoneMessages.`phoneShortcutCheckTitle`(), state = ShortcutPanel.Checking, onClose = {})
+    ShortcutPanel(title = PhoneMessages.`phoneShortcutCheckTitle`(), state = ShortcutPanel.Checking("Studio Mac mini"), onClose = {})
 }
 
 /**

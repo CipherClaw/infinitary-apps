@@ -31,7 +31,7 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "844d7e3186ea912d"
+    "554e13f8183ecd46"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -212,6 +212,7 @@ Infinitary는 단축어 앱에 세 가지 동작을 추가해요. Siri나 Spotli
 **일등항해사**에는 컴퓨터의 설정이 있어요: 컴퓨터의 줄, 그다음 **프로젝트**, **지능**, **런북**, **사용량**, **자동화**, **연동**이 컴퓨터와 같은 말로 나와요.
 컴퓨터의 페이지는 이 휴대폰이 그곳에서 할 수 있는 일도 알려 주고, 그 컴퓨터의 Infinitary를 보여 주며, **이 앱의 Tailscale**도 담고 있어요.
 **이 휴대폰**(iPad에서는 **이 iPad**)에는 기기 자체의 설정이 있어요: **알림**, **모양**, **비밀 정보 승인**, 그리고 앱 버전과 개인정보 처리방침이 있는 **정보**예요.
+휴대폰이 컴퓨터에 참여하면, 휴대폰 자체의 문구는 "내 컴퓨터" 대신 "Studio Mac mini에 연결할 수 없습니다"처럼 그 컴퓨터를 이름으로 부릅니다.
 컴퓨터에 업데이트가 준비되면, 휴대폰이 먼저 물어본 다음 업데이트를 시작할 수 있어요.
 [Infinitary 업데이트와 제거](/ko/update-and-remove/#your-other-computers-and-your-phone)를 보세요.
 

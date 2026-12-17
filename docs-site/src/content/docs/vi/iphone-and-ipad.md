@@ -31,7 +31,7 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "844d7e3186ea912d"
+    "554e13f8183ecd46"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -212,6 +212,7 @@ Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
 **Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
 Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
 **Điện thoại này** (**iPad này** trên iPad) chứa cài đặt của chính thiết bị: **Thông báo**, **Giao diện**, **Quyền duyệt Bí mật** và **Giới thiệu**, kèm phiên bản của ứng dụng và chính sách quyền riêng tư của chúng tôi.
+Khi điện thoại đã tham gia một máy tính, chính lời của điện thoại gọi máy tính đó bằng tên, như "Không kết nối được Studio Mac mini", thay vì nói "máy tính của bạn".
 Khi máy tính của bạn có bản cập nhật sẵn sàng, điện thoại có thể bắt đầu cập nhật, sau khi hỏi bạn trước.
 Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/#your-other-computers-and-your-phone).
 

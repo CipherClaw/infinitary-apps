@@ -31,7 +31,7 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "844d7e3186ea912d"
+    "554e13f8183ecd46"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -212,6 +212,7 @@ Infinitary 會在「捷徑」App 中加入三個動作，你也可以透過 Siri
 **大副** 放著你電腦的設定：它的那一列，接著是 **專案**、**智慧等級**、**作業手冊**、**用量**、**自動化** 和 **整合**，用的是你電腦上的同樣字詞。
 你電腦的頁面還會說明這支手機在那裡能做什麼，顯示那台電腦上的 Infinitary，並放著 **App 內建 Tailscale**。
 **這支手機**（在 iPad 上是 **這台 iPad**）放著裝置自己的設定：**通知**、**外觀**、**機密核准** 和 **關於**，其中有 App 的版本和我們的隱私權政策。
+手機加入一台電腦後，手機本身的文字會用名稱稱呼那台電腦，例如「無法連線到 Studio Mac mini」，而不是說「你的電腦」。
 當你的電腦有更新可以安裝時，手機可以開始安裝，它會先問過你。
 請看 [更新與移除 Infinitary](/zh-hant/update-and-remove/#your-other-computers-and-your-phone)。
 

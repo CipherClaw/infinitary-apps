@@ -630,7 +630,7 @@ class CardsMediaJourney : Journey() {
         const val REPLY = "Keep the northern entrance clear."
         const val BODY_CHOICE = "Choose from the body"
         const val OUT_OF_REACH = "Out of reach"
-        const val OUT_OF_REACH_WORDS = "Your computer is out of reach. Nothing will be sent later."
+        const val OUT_OF_REACH_WORDS = "Test Mac mini is out of reach. Nothing will be sent later."
         const val REFUSAL = "This card changed on your computer. Look at it again."
         const val DAY_WORDS = "Chart for daylight sailing"
         const val NIGHT_WORDS = "Chart for night sailing"

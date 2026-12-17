@@ -525,7 +525,7 @@ struct PhoneTasks: View {
         Task {
             do {
                 let answer: PhoneAnswer = try await session.request(.pin, args: [task.id, task.pinnedAt == nil])
-                if !answer.ok { say(answer.text ?? PhoneMessages.phoneTaskChangeRefused()) }
+                if !answer.ok { say(answer.text ?? PhoneMessages.phoneTaskChangeRefused(computer: session.mac.name)) }
             } catch { say(error.localizedDescription) }
         }
     }
@@ -536,7 +536,7 @@ struct PhoneTasks: View {
         Task {
             do {
                 let answer: PhoneAnswer = try await session.request(.run, args: args)
-                if !answer.ok { say(answer.text ?? PhoneMessages.phoneTaskChangeRefused()) }
+                if !answer.ok { say(answer.text ?? PhoneMessages.phoneTaskChangeRefused(computer: session.mac.name)) }
             } catch { say(error.localizedDescription) }
         }
     }

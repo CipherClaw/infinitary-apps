@@ -660,8 +660,9 @@ public struct PhoneResultText: Decodable, Sendable {
 public struct PhoneAnswer: Decodable, Sendable {
     public let ok: Bool
     public let text: String?
-    public func accepted() throws {
-        if !ok { throw PhoneError.refused(text ?? PhoneMessages.phoneSessionChangeFailed()) }
+    /// `computer` names the computer that answered, for a refusal that carries no words of its own.
+    public func accepted(computer: String) throws {
+        if !ok { throw PhoneError.refused(text ?? PhoneMessages.phoneSessionChangeFailed(computer: computer)) }
     }
 }
 

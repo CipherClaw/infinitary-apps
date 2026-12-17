@@ -592,10 +592,11 @@ struct PhoneSwipeUndoCapsule: View {
 }
 
 extension PhoneSwipeBlockReason {
-    var stampWords: String? {
+    /// `computer` is the name of the computer the phone shows, where a choice made there is made.
+    func stampWords(computer: String) -> String? {
         switch self {
         case .takesATap: PhoneMessages.phoneCardsSwipeTakesATap()
-        case .onComputer: PhoneMessages.phoneCardsSwipeOnComputer()
+        case .onComputer: PhoneMessages.phoneCardsSwipeOnComputer(computer: computer)
         case .answerFirst: PhoneMessages.phoneCardsSwipeAnswerFirst()
         case .unavailable: nil
         }
@@ -696,7 +697,7 @@ extension PhoneCards {
             let clampedOffset = moved * CGFloat(PhoneSwipeDecideMotion.heldMovesPercent)
             let p = min(1, Double(abs(moved) / line))
             // INF-11143: a card that cannot take a press right now says why: still loading, sending or out of reach.
-            let words = reason.stampWords ?? (reason == .unavailable ? PhoneSwipeWait.of(card, state, inReach: session.contact == "in-reach")?.words : nil)
+            let words = reason.stampWords(computer: session.mac.name) ?? (reason == .unavailable ? PhoneSwipeWait.of(card, state, inReach: session.contact == "in-reach")?.words : nil)
             deck.resisted = true
             deck.armed = false
             deck.offset = clampedOffset
@@ -1179,7 +1180,7 @@ extension PhoneCards {
     /// Why a held choice did not go when the phone cannot change: out of reach, or nothing for a phone in reach that may
     /// only read, as before.
     private var notSentForReach: String? {
-        session.contact == "in-reach" ? nil : PhoneMessages.phoneCardsSwipeNotSentOutOfReach()
+        session.contact == "in-reach" ? nil : PhoneMessages.phoneCardsSwipeNotSentOutOfReach(computer: session.mac.name)
     }
 
     /// A card asked for by "N new", a notification's or notice's tap or a Tasks row: while a finger, a flight or the

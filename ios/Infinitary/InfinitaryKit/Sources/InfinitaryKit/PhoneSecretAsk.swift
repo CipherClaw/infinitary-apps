@@ -68,7 +68,7 @@ public struct PhoneSecretAsk: Equatable, Sendable {
     @MainActor public func keep(_ values: [String: String], home: some SecretsKeeping) async throws -> Outcome {
         let sent: [[String: String]] = fields.map { ["field": $0.id, "value": values[$0.id] ?? ""] }
         let answer = try await home.request(.secretKeep, args: [["pass": pass, "values": sent]], as: PhoneSecretKept.self)
-        return answer.kept ? .kept : .refused(answer.words ?? PhoneMessages.phoneSecretsRefusedUnknown())
+        return answer.kept ? .kept : .refused(answer.words ?? PhoneMessages.phoneSecretsRefusedUnknown(computer: home.computerName))
     }
 }
 
@@ -77,7 +77,11 @@ struct PhoneSecretKept: Decodable, Sendable { let kept: Bool; let words: String?
 
 /// What the phone's Keep asks of the home: the session to the joined computer. Tests give a stand-in home.
 @MainActor public protocol SecretsKeeping: AnyObject {
+    /// The computer's own name, which an answer with no words of its own names.
+    var computerName: String { get }
     func request<T: Decodable & Sendable>(_ channel: PhoneRequest, args: [Any], as: T.Type) async throws -> T
 }
 
-extension ReadOnlySession: SecretsKeeping {}
+extension ReadOnlySession: SecretsKeeping {
+    public var computerName: String { mac.name }
+}

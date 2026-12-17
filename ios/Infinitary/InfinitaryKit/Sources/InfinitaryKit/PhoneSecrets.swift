@@ -340,8 +340,9 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
     public enum Outcome: Equatable {
         case accepted, stillWaiting, refused(String)
 
-        /// A receipt is not acceptance of a different choice, nor permission to repeat an uncertain use.
-        init(state: String, allowing: Bool) {
+        /// A receipt is not acceptance of a different choice, nor permission to repeat an uncertain use. `computer`
+        /// names the computer that sent the receipt.
+        init(state: String, allowing: Bool, computer: String) {
             if (allowing && ["executing", "completed"].contains(state)) || (!allowing && state == "denied") {
                 self = .accepted
             } else if state == "waiting" {
@@ -354,7 +355,7 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
                 case "denied": words = PhoneMessages.phoneSecretsRefusedDenied()
                 case "cancelled", "invalidated": words = PhoneMessages.phoneSecretsRefusedGone()
                 case "executing", "completed": words = PhoneMessages.phoneSecretsRefusedStarted()
-                default: words = PhoneMessages.phoneSecretsRefusedUnknown()
+                default: words = PhoneMessages.phoneSecretsRefusedUnknown(computer: computer)
                 }
                 self = .refused(words)
             }
@@ -431,7 +432,7 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
         struct Decided: Decodable { let state: String }
         let decided = try await session.request(.secretDecide, args: [decision], as: Decided.self)
         await read()
-        return Outcome(state: decided.state, allowing: decision["kind"] as? String != "deny")
+        return Outcome(state: decided.state, allowing: decision["kind"] as? String != "deny", computer: session.computerName)
     }
 
     /// A device name no phone keeps, for reading before this phone has a key.
@@ -440,6 +441,8 @@ public struct PhoneApprovals: Decodable, Sendable, Equatable {
 
 /// What this phone's approvals ask of the home: the session to the joined computer. Tests give a stand-in home.
 @MainActor protocol SecretsHome: AnyObject {
+    /// The computer's own name, which a receipt with no words of its own names.
+    var computerName: String { get }
     func request<T: Decodable & Sendable>(_ channel: PhoneRequest, args: [Any], as: T.Type) async throws -> T
 }
 

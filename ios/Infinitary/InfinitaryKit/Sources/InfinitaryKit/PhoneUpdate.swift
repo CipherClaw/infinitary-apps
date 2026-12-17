@@ -11,18 +11,19 @@ public enum PhoneUpdate: Equatable, Sendable {
         return theirs < mine ? .computer : .phone
     }
 
-    public var words: String {
+    /// `computer` is the name of the computer the phone shows, which the computer's side names.
+    public func words(computer: String) -> String {
         switch self {
         case .phone: return PhoneMessages.phoneSessionUpdatePhone()
-        case .computer: return PhoneMessages.phoneSessionUpdateComputer()
+        case .computer: return PhoneMessages.phoneSessionUpdateComputer(computer: computer)
         }
     }
 
     /// The line under the message box while the computer still hears this phone's words (`messages-while-reading`).
-    public var hearsWords: String {
+    public func hearsWords(computer: String) -> String {
         switch self {
         case .phone: return PhoneMessages.phoneSessionHearsThisPhone()
-        case .computer: return PhoneMessages.phoneSessionHearsComputer()
+        case .computer: return PhoneMessages.phoneSessionHearsComputer(computer: computer)
         }
     }
 }

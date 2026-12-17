@@ -109,7 +109,7 @@ struct CardMediaView: View {
             guard type == "video/mp4" || type == "image/gif" else { throw PhoneError.invalidReply }
             if type == "video/mp4" { recording = MemoryCardRecording(bytes: bytes) }
             else { gif = "data:image/gif;base64,\(bytes.base64EncodedString())" }
-        } catch { if !Task.isCancelled { failure = PhoneMessages.phoneMediaRecordingLoadFailed() } }
+        } catch { if !Task.isCancelled { failure = PhoneMessages.phoneMediaRecordingLoadFailed(computer: session.mac.name) } }
     }
 }
 

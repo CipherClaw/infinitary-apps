@@ -307,7 +307,7 @@ extension PhoneCardPane {
             switch try await decision() {
             case .accepted: break
             case .stillWaiting:
-                throw PhoneRequestError(PhoneMessages.phoneCardsApprovalStillWaiting())
+                throw PhoneRequestError(PhoneMessages.phoneCardsApprovalStillWaiting(computer: session.mac.name))
             case .refused(let reason): throw PhoneRequestError(reason)
             }
             activeHost.chosen = true

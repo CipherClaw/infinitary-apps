@@ -520,7 +520,7 @@ class CardBody(
                     }
                 }
             }
-            "mac-only" -> { events.notice(PhoneMessages.`phoneCardsDoThisOn`(`computer` = PhoneMessages.`phoneJoinYourComputer`())); answer(null) }
+            "mac-only" -> { events.notice(PhoneMessages.`phoneCardsDoThisOn`(`computer` = session.mac.value.name)); answer(null) }
             "ready" -> { ready = true; watch.bodyReady(); moment("ready"); answer(null); events.ready() }
             "claims" -> {
                 // Rectangles and a slider mark alone, which the body's own scripts could post too; that gives a body

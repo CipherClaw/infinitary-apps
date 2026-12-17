@@ -7,6 +7,7 @@ import Testing
 /// shaped as SecretAsks.raiseAsk raises it (src/core/secrets/askToKeep.ts); the home stand-in answers as its keep does.
 @MainActor struct PhoneSecretAskTests {
     @MainActor final class Home: SecretsKeeping {
+        let computerName = "Studio Mac mini"
         private(set) var sent: [(channel: PhoneRequest, input: [String: Any])] = []
         var answer: [String: Any] = ["kept": true]
 

@@ -8,4 +8,4 @@ package com.getinfinitary.kit
  */
 fun PhoneSession.capability(changesOff: String?): String =
     changesOff?.takeIf { contact == PhoneReach.InReach && access.value != "full" }?.let { PhoneMessages.`phoneSettingsCapabilityRead`(`update` = it) }
-        ?: PhoneMessages.`phoneSettingsCapabilityFull`()
+        ?: PhoneMessages.`phoneSettingsCapabilityFull`(`computer` = mac.value.name)

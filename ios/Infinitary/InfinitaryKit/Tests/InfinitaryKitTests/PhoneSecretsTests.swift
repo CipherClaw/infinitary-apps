@@ -13,6 +13,7 @@ import Testing
     /// One computer with Secrets set up and open. It offers to enroll a key only when it does not already hold
     /// that key for that device, and says which key it holds for the device a phone names.
     @MainActor final class Home: SecretsHome {
+        let computerName = "Studio Mac mini"
         var enrolled: (device: String, key: String)?
         /// The uses waiting now, each as SecretsSettings.approvals describes it.
         var waiting: [[String: Any]] = []
@@ -185,17 +186,17 @@ import Testing
     /// INF-3042: real Secrets receipt states distinguish acceptance from waiting, refusal and uncertainty.
     @Test func onlyTheRequestedDecisionIsAccepted() {
         for state in ["executing", "completed"] {
-            #expect(PhoneSecrets.Outcome(state: state, allowing: true) == .accepted)
-            if case .refused = PhoneSecrets.Outcome(state: state, allowing: false) {} else { Issue.record("A running use cannot be denied") }
+            #expect(PhoneSecrets.Outcome(state: state, allowing: true, computer: "Studio Mac mini") == .accepted)
+            if case .refused = PhoneSecrets.Outcome(state: state, allowing: false, computer: "Studio Mac mini") {} else { Issue.record("A running use cannot be denied") }
         }
-        #expect(PhoneSecrets.Outcome(state: "denied", allowing: false) == .accepted)
+        #expect(PhoneSecrets.Outcome(state: "denied", allowing: false, computer: "Studio Mac mini") == .accepted)
         for allowing in [true, false] {
-            #expect(PhoneSecrets.Outcome(state: "waiting", allowing: allowing) == .stillWaiting)
+            #expect(PhoneSecrets.Outcome(state: "waiting", allowing: allowing, computer: "Studio Mac mini") == .stillWaiting)
             for state in ["unavailable", "expired", "cancelled", "invalidated", "unknown"] {
-                if case .refused = PhoneSecrets.Outcome(state: state, allowing: allowing) {} else { Issue.record("A refused or uncertain receipt is not acceptance") }
+                if case .refused = PhoneSecrets.Outcome(state: state, allowing: allowing, computer: "Studio Mac mini") {} else { Issue.record("A refused or uncertain receipt is not acceptance") }
             }
         }
-        if case .refused = PhoneSecrets.Outcome(state: "denied", allowing: true) {} else { Issue.record("Denied is not Allow") }
+        if case .refused = PhoneSecrets.Outcome(state: "denied", allowing: true, computer: "Studio Mac mini") {} else { Issue.record("Denied is not Allow") }
     }
 
     @Test func settingUpOnceUnlockedKeepsTheEnrolledKey() async throws {

@@ -40,6 +40,8 @@ import SwiftUI
     /// stops and its copy goes with this page.
     let files = PhoneCardFileOpening()
     private let session: ReadOnlySession
+    /// The name of the computer the panel's page runs on, which a file still on its way names.
+    var computer: String { session.mac.name }
     private let library: (String) async throws(PhonePanelFailure) -> PhonePanelLibrary
     /// One of the app's own panels' files by id and version, kept on the device (`PhonePanelsModel.appFiles`).
     private let appFiles: (String, String) async throws(PhonePanelFailure) -> PhonePanelFiles

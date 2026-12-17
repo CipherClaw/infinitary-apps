@@ -1069,8 +1069,9 @@ suspend fun PhoneSession.readResult(taskId: String, ref: String): PhoneResultTex
 }
 
 data class PhoneAnswer(val ok: Boolean, val text: String?) {
-    fun accepted() {
-        if (!ok) throw PhoneError.Refused(text ?: PhoneMessages.phoneSessionChangeFailed())
+    /** `computer` names the computer that answered, for a refusal that carries no words of its own. */
+    fun accepted(computer: String) {
+        if (!ok) throw PhoneError.Refused(text ?: PhoneMessages.phoneSessionChangeFailed(computer = computer))
     }
 
     companion object {

@@ -190,7 +190,7 @@ struct PhoneSettingsSheet: View {
             // answers them, then Tailscale in this app, which exists only to reach the computer. The sample has neither.
             VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                 Text(capability).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("this-phone-capability")
-                Text(PhoneMessages.phoneSettingsConversationStays()).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
+                Text(PhoneMessages.phoneSettingsConversationStays(computer: session.mac.name)).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
             }
             if session.homeUpdates { PhoneHomeUpdateControls(session: session, row: true) }
             if !session.isSample { PhoneTailscaleSection(tailscale: model.tailscale) }
@@ -451,8 +451,8 @@ struct PhoneSettingsSheet: View {
 
     private var capability: String {
         session.contact == "in-reach" && session.access != "full"
-            ? PhoneMessages.phoneSettingsCapabilityRead(update: PhoneUpdate.side(phone: PhoneContract.version, computer: session.homeVersion).words)
-            : PhoneMessages.phoneSettingsCapabilityFull()
+            ? PhoneMessages.phoneSettingsCapabilityRead(update: PhoneUpdate.side(phone: PhoneContract.version, computer: session.homeVersion).words(computer: session.mac.name))
+            : PhoneMessages.phoneSettingsCapabilityFull(computer: session.mac.name)
     }
 
     /// The shown side's sections, less those with nothing to show: Integrations waits for the computer's connections,

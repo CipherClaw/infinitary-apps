@@ -31,7 +31,7 @@ source:
   "#shortcuts-and-siri":
     "87b7285fd69ba52f"
   "#settings-on-the-phone":
-    "844d7e3186ea912d"
+    "554e13f8183ecd46"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -212,6 +212,7 @@ Infinitary 会在“快捷指令” App 中添加三个操作，你也可以通�
 **大副** 放着你电脑的设置：它的那一行，然后是 **项目**、**智能**、**操作手册**、**用量**、**自动化** 和 **集成**，用的是你电脑上的原话。
 你电脑的页面还会说明这台手机在那里能做什么，显示那台电脑上的 Infinitary，并放着 **应用内 Tailscale**。
 **这台手机**（在 iPad 上是 **这台 iPad**）放着设备自己的设置：**通知**、**外观**、**机密批准** 和 **关于**，其中有应用的版本和我们的隐私政策。
+手机加入一台电脑后，手机自己的文字会用名字称呼那台电脑，例如“无法连接 Studio Mac mini”，而不是说“你的电脑”。
 当你的电脑有更新可用时，手机可以启动更新，但会先询问你。
 请参阅[更新和移除 Infinitary](/zh-hans/update-and-remove/#your-other-computers-and-your-phone)。
 

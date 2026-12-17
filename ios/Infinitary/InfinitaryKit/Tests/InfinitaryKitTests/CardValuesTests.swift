@@ -3,6 +3,35 @@ import Testing
 @testable import InfinitaryKit
 
 struct CardValuesTests {
+    /// INF-14374's approved plan, its phone part: a computer from before it named itself on the phone sends the cards it
+    /// wrote itself saying this computer, and the phone names that computer there, as the Mac's window on another
+    /// computer does (src/main/view/namedHere.test.ts). The cards are that test's (tests/helpers/firstMatesOwnWords.ts):
+    /// the device update card with its second paragraph marked new, and the first mate's pause card.
+    @Test func namesTheComputerInTheCardsItWroteItself() throws {
+        let body = "<p>Mac Studio has alpha 0.7.0-alpha.503. This computer has alpha 0.7.1-alpha.557. It takes no new work until it is updated. Tasks for projects set to run there wait, and Automatic skips it. Work already running there goes on.</p>\n<p>Update it sends this computer's Infinitary to it over your network, and it starts again. Its running work stops for a moment and goes on after.</p>"
+        func card(_ id: String, author: String, title: String, body: String, marks: [Double] = []) -> PhoneJSON {
+            .object([
+                "id": .string(id), "author": .string(author), "title": .string(title), "body": .string(body),
+                "actions": .array([]), "changes": .object(["at": .number(2), "marks": .array(marks.map(PhoneJSON.number))]),
+            ])
+        }
+        let update = try PhoneCard(card("card-device-update-old-studio", author: "host", title: "Update Infinitary on Mac Studio",
+                                        body: body, marks: [230]), home: "R&D Mac mini")
+        #expect(update.body.contains("Mac Studio has alpha 0.7.0-alpha.503. R&amp;D Mac mini has alpha 0.7.1-alpha.557."))
+        #expect(update.body.contains("Update it sends R&amp;D Mac mini's Infinitary to it"))
+        #expect(update.body.range(of: "this computer", options: .caseInsensitive) == nil)
+        // The new paragraph's mark moves by the name's length less "This computer"'s: 16 - 13.
+        #expect(update.value["changes"]["marks"] == .array([.number(233)]))
+        #expect(String(decoding: Array(update.body.utf16)[233...], as: UTF16.self).hasPrefix("<p>Update it sends R&amp;D Mac mini"))
+        let pause = try PhoneCard(card("card-fm-no-headroom", author: "host", title: "Your first mate cannot run on this computer right now",
+                                       body: "<p>Claude Code stopped answering.</p>"), home: "R&D Mac mini")
+        #expect(pause.title == "Your first mate cannot run on R&D Mac mini right now")
+        // A crewmate's words stay as written, and a card read with no computer's name stays as sent.
+        let soundings = card("card-soundings", author: "crewmate", title: "Soundings", body: "<p>Checked the soundings on this computer.</p>")
+        #expect(try PhoneCard(soundings, home: "R&D Mac mini").value == soundings)
+        #expect(try PhoneCard(card("card-device-update-old-studio", author: "host", title: "Update Infinitary on Mac Studio", body: body)).body == body)
+    }
+
     /// INF-2022: the native reader is extensible JSON, so optional update fields do not alter legacy body/actions.
     @Test func optionalUpdateFieldsKeepLegacyCardReading() throws {
         let value: PhoneJSON = .object([

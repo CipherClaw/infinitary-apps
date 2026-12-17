@@ -140,8 +140,8 @@ class PhoneHomeGapsScreensTest : PhoneScreenFixture() {
         compose.waitForIdle()
         compose.onNodeWithTag("this-phone-capability").performScrollTo()
         picture("settings-this-phone")
-        compose.onNodeWithTag("this-phone-capability").assertTextEquals(PhoneMessages.`phoneSettingsCapabilityFull`())
-        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`()).assertIsDisplayed()
+        compose.onNodeWithTag("this-phone-capability").assertTextEquals(PhoneMessages.`phoneSettingsCapabilityFull`(`computer` = mac.name))
+        compose.onNodeWithText(PhoneMessages.`phoneSettingsConversationStays`(`computer` = mac.name)).assertIsDisplayed()
     }
 
     @Test fun aPhoneThatOnlyReadsSaysWhichSideToUpdate() {

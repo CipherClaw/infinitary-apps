@@ -188,6 +188,7 @@ internal fun CardDeck(
     val reach by session.reach.collectAsState()
     val changesOff by session.changesOff.collectAsState()
     val inReach = reach == PhoneReach.InReach
+    val computer = session.mac.collectAsState().value.name
     val canChange = inReach && changesOff == null
     // Animations removed in the phone's settings: the deck settles with no motion, the card darkens and a chip names the
     // choice where it would have travelled, and cards trade places with a cut.
@@ -282,7 +283,7 @@ internal fun CardDeck(
     }
     LaunchedEffect(canChange) {
         if (!canChange) menu = null
-        drop(hold.reachChanged(canChange)) { if (inReach) null else PhoneMessages.`phoneCardsSwipeNotSentOutOfReach`() }
+        drop(hold.reachChanged(canChange)) { if (inReach) null else PhoneMessages.`phoneCardsSwipeNotSentOutOfReach`(`computer` = computer) }
     }
     // Leaving the app and turning the switch off send a held choice at once.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -331,7 +332,7 @@ internal fun CardDeck(
         is PhoneSwipeOutcome.PressNote -> outcome.label
         PhoneSwipeOutcome.PutAside -> card.value["corner"]["label"].text ?: PhoneMessages.`cardLeaveAside`()
         is PhoneSwipeOutcome.OpenMenu -> PhoneMessages.`phoneCardsSwipeChoose`()
-        is PhoneSwipeOutcome.Resist -> outcome.reason.words ?: PhoneSwipeWait.of(card, state, inReach)?.words
+        is PhoneSwipeOutcome.Resist -> outcome.reason.words(computer) ?: PhoneSwipeWait.of(card, state, inReach)?.words
     }
 
     fun pick(row: PhoneSwipeMenuRow) {

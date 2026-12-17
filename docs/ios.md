@@ -171,7 +171,7 @@ In reach reads "Live" on the reach line and in the Settings button's value.
 Once the words have left In reach, a welcome after the phone was in reach before names its catch-up in `catchingUp` until what was missed is read: `replay` while the missed pushes arrive, said only when some were missed, and `reload` while it reads everything again.
 `reach` says `catching-up` meanwhile, worded "Catching up on what was missed" or "Catching up, reading everything again", and turns In reach only once the replay's last push is shown and every first read has answered; changes are on as soon as `contact` is in reach.
 A deliberate stop, such as the close when iOS ends the app's background time, has nothing to be patient about, so the words follow `contact` at once and a reopen reads Reaching until its dial is in reach.
-Then it says "Reaching your computer…" while a round dials and "Out of reach" once a whole round failed; later rounds that try again on their own keep it.
+Then it says "Reaching Studio Mac mini…" (the computer's own name) while a round dials and "Out of reach" once a whole round failed; later rounds that try again on their own keep it.
 Reopening the app, or a change of network once the path has kept still for `PhoneModel.networkSettle`, looks again: a kept connection must answer a ping within `ReadOnlySession.reopenAnswer`, or four measured round trips when that is longer, and a wait between rounds ends and the next round dials now.
 A kept connection that does not answer in time but is still receiving is answering, so the check goes on from the last thing it heard; one silent for a whole window is doubted, never cut at once: the phone dials a replacement and cuts the kept connection only once the replacement opened, unless the kept one is heard first.
 A replacement that does not open leaves the kept connection to the watchdog, and the next reopen checks it again.
@@ -191,7 +191,7 @@ Your computer displays the last authenticated address actually reached, separate
 The session records that address in the same step that turns the connection In reach, so nothing reads In reach beside the previous connection's address while the catch-up's reads are still being sent (`PhoneWeakLinkTests`).
 
 Leave is available in reach and asks for confirmation, sends the connection's Leave frame, waits for removal and forgets the computer shown.
-Out of reach, **Forget this computer** asks for confirmation and clears that computer and its pin locally without claiming it removed the phone; either way another kept computer shows next ("Several computers").
+Out of reach, **Forget** with the computer's name asks for confirmation and clears that computer and its pin locally without claiming it removed the phone; either way another kept computer shows next ("Several computers").
 Both choices live on Settings' Your computer page, opened from Settings, Command-I or the reach line; neither is an always-visible destructive toolbar action.
 Out of reach, Your computer also offers Take over with each computer that can run the first mate, whose Can run your first mate is on and so keeps a copy of the record, as the welcome lists them, which asks one to take over after Face ID or the passcode (`PhoneTakeOverSection.swift`, `PhoneTakeOver.swift`; `docs/devices.md`, "Taking over from a phone").
 The phone adds no switch of its own: it shows the same words as the computer's window ("Another computer that can run your first mate can take over while MacBook Pro is out of reach."), and Settings -> Devices on the computer keeps the four switches.
@@ -802,7 +802,7 @@ A grant that changes at a welcome draws each granted panel afresh, so its contro
 A panel of the captain's own with a `server.ts` shows a file its background work kept (`docs/personal-panels.md`, "Files a panel shows") on the phone as a card's file opens ("Files on a card"; INF-9687's plan, part panel-files-phone): its page or one of its cards on Home calls `files.show(id)`, and the system viewer shows the file.
 The parent page declares the action only for such a panel, as the desktop does, and asks native code to show the file only from the captain's own tap in the page, read as a pointing is; native code reads the file itself, so neither the page nor the panel's frame holds a byte of it, and the page may not ask `inf:plugins:kept-file` on its own.
 Native code asks the computer for the file a piece of 1 MB at a time through `inf:plugins:kept-file`, the read the desktop's viewer makes, and the first piece names it: its name, size and sha256, which must begin with the id the panel asked for, and which every later piece and the whole file must then match (`PhonePanelKeptFile`, `PhoneCardFileOpening.startKept`).
-From the press a strip under the panel, or under its card on Home, shows "Waiting for your computer" and Cancel (`PhonePanelFileStrip`), since a read waits for the computer to be in reach; the first read runs inside the opening's one read, so Cancel or the page going stops the wait, and the page hears `false` (the captain's answer to this part's review).
+From the press a strip under the panel, or under its card on Home, shows "Waiting for" and the computer's name, with Cancel (`PhonePanelFileStrip`), since a read waits for the computer to be in reach; the first read runs inside the opening's one read, so Cancel or the page going stops the wait, and the page hears `false` (the captain's answer to this part's review).
 `files.show` answers `true` once that first piece names the file asked for and the read goes on, and `false` when a file already reads or shows, Cancel or the page going stopped it first, the computer refuses, as a computer without the read does, or the piece is another file's; nothing then opens.
 While the rest arrives the strip shows a card file row's line, how much has arrived with a progress bar, and Cancel; it stays while the panel is folded, so Cancel stays in reach.
 A refusal or a mismatch leaves the strip with why on a line under the file's name and size, or under the label alone when the first piece never named the file, the computer's own words or "The file that arrived does not match what this panel kept.", until the panel shows a file again.
@@ -930,13 +930,19 @@ Stop ends a running turn and keeps its task steerable; Continue is offered only 
 Unlike the Mac's, the record stays open after Start, Start again, Drop task and Stop, since it already shows their result.
 Tool results open on demand through their published read.
 Tags shows the tags the task carries, or No tags, once its project has tags or it carries one, as the Mac's record does; the phone offers no Edit tags.
+### The computer by its name
+
+Once the phone has joined a computer, the phone's own words name that computer by the name its welcome gave (`ReadOnlySession.mac.name`) instead of "your computer" or "this computer": out of reach, refused, a change that failed, the update line, Settings' capability and conversation lines, Forget and Leave, a panel file's wait, swiping, a recording that failed and an approval still waiting.
+Words before joining keep "your computer", and "this phone" and "This iPad" stay.
+A card the computer wrote itself (`author` `host`) may still say "this computer" when an older computer sent it, so the phone puts the computer's name in its title and body as it reads it (`PhoneCard.named`), escaping the name in the body and moving the body's change marks by what each name added; a first mate's or crewmate's card keeps its own words.
+
 Browser pages, Move to a computer, Knowledge used, Why this model and rich transcript pictures remain outside this piece.
 
 A mutation requires both **In reach** and the welcome’s `full` access.
 The phone connects as a view, and its hello says its build's view floor (`viewFloor`, generated from the published contract), so it keeps changing things across majors that kept views, in both directions (`docs/contract.md`, "The version rule").
-Outside that window the line under the message box names the older side (`PhoneUpdate`): "Update Infinitary on this phone to make changes." when the computer is newer, and "Update Infinitary on your computer to make changes." when it is older.
+Outside that window the line under the message box names the older side (`PhoneUpdate`): "Update Infinitary on this phone to make changes." when the computer is newer, and "Update Infinitary on Studio Mac mini to make changes.", naming the computer, when it is older.
 A computer on major 16 or later, or one whose welcome lists `messages-while-reading`, still hears the phone's plain words outside the window (`messagesWhileReading`): the message box stays on, photos stay off, a message goes as one plain string, and the line instead says "Your first mate still hears your messages.
-Buttons come back once Infinitary on your computer is updated."
+Buttons come back once Infinitary on Studio Mac mini is updated."
 (or "on this phone").
 Card buttons, replies and task controls stay off.
 Every request has one connection-bound response and a bounded wait; a disconnect, timeout or unreadable mutation response leaves its outcome unconfirmed.

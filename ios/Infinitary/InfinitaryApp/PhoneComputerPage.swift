@@ -25,7 +25,7 @@ extension ReadOnlySession {
         if isSample { return PhoneMessages.phoneSampleReach() }
         return switch reach {
         case "in-reach": reachedOverTailscale ? PhoneMessages.phoneReachLiveTailscale() : PhoneMessages.phoneReachLive()
-        case "reaching": PhoneMessages.phoneReachReaching()
+        case "reaching": PhoneMessages.phoneReachReaching(computer: mac.name)
         case "catching-up":
             catchingUp == "replay" ? PhoneMessages.phoneReachCatchingUp() : PhoneMessages.phoneReachReadingAgain()
         default: PhoneMessages.phoneReachOutOfReach()
@@ -93,17 +93,17 @@ struct PhoneComputerPage: View {
         .onChange(of: session.mac.pin) { leaving = false; forgetting = false; named = nil }
         // Alerts keep the cancel choice in view; a popover from the button would hide it.
         .alert(PhoneMessages.phoneComputerLeaveAsk(computer: session.mac.name), isPresented: $leaving) {
-            Button(PhoneMessages.phoneComputerLeaveConfirm(), role: .destructive) {
+            Button(PhoneMessages.phoneComputerLeaveConfirm(computer: session.mac.name), role: .destructive) {
                 dismiss(); if let named { leave(named) }
             }.accessibilityIdentifier("confirm-leave")
             Button(PhoneMessages.phoneComputerKeep(), role: .cancel) {}
-        } message: { Text(PhoneMessages.phoneComputerLeaveWarning()) }
-        .alert(PhoneMessages.phoneComputerForgetAsk(), isPresented: $forgetting) {
-            Button(PhoneMessages.phoneComputerForgetConfirm(), role: .destructive) {
+        } message: { Text(PhoneMessages.phoneComputerLeaveWarning(computer: session.mac.name)) }
+        .alert(PhoneMessages.phoneComputerForgetAsk(computer: session.mac.name), isPresented: $forgetting) {
+            Button(PhoneMessages.phoneComputerForgetConfirm(computer: session.mac.name), role: .destructive) {
                 dismiss(); if let named { forget(named.mac.pin) }
             }.accessibilityIdentifier("confirm-forget")
             Button(PhoneMessages.phoneComputerKeep(), role: .cancel) {}
-        } message: { Text(PhoneMessages.phoneComputerForgetWarning()) }
+        } message: { Text(PhoneMessages.phoneComputerForgetWarning(computer: session.mac.name)) }
         .confirmationDialog(PhoneMessages.phoneComputerAddTitle(), isPresented: $choosingWay, titleVisibility: .visible) {
             Button(PhoneMessages.phoneJoinScanTitle()) { pick(.scan) }.accessibilityIdentifier("add-scan-code")
             Button(PhoneMessages.phoneJoinPasteTitle()) { pick(.paste) }.accessibilityIdentifier("add-paste-link")
@@ -268,7 +268,7 @@ struct PhoneComputerPage: View {
         } else {
             Button(PhoneMessages.phoneComputerForgetShort()) { named = session; forgetting = true }
                 .buttonStyle(PhoneChoiceStyle(.secondary)).fixedSize()
-                .accessibilityLabel(PhoneMessages.phoneComputerForgetButton())
+                .accessibilityLabel(PhoneMessages.phoneComputerForgetButton(computer: session.mac.name))
                 .accessibilityIdentifier("forget-mac")
         }
     }

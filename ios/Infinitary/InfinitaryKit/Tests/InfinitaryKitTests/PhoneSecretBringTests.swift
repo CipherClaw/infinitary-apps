@@ -9,6 +9,7 @@ import Testing
 /// Automic Vault command, the second already kept; the home stand-in answers as `bringInto` does.
 @MainActor struct PhoneSecretBringTests {
     @MainActor final class Home: SecretsKeeping {
+        let computerName = "Studio Mac mini"
         private(set) var sent: [(channel: PhoneRequest, input: [String: Any])] = []
         var answer: [String: Any] = ["brought": true]
 

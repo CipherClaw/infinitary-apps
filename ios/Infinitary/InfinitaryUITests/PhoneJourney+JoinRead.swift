@@ -60,7 +60,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["add-computer"].exists)
         // INF-14041: under the computers, what this phone may do there and Tailscale in this app, which Devices held.
         XCTAssertTrue(app.staticTexts["this-phone-capability"].exists, app.debugDescription)
-        XCTAssertTrue(app.staticTexts["Conversation stays on your computer."].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Conversation stays on Test Mac mini."].exists, app.debugDescription)
         XCTAssertTrue(app.descendants(matching: .any)["tailscale-section"].exists, app.debugDescription)
         // Back from Your computer lands on Settings' list at its First mate side, where the computer is the first row
         // and names the computer and its reach.

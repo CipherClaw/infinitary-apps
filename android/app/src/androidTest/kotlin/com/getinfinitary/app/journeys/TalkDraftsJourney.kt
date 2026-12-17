@@ -128,7 +128,7 @@ class TalkDraftsJourney : Journey() {
         val older = "Sent to an older computer"
         type(older)
         switchHome("older-home")
-        lineSays(PhoneMessages.`phoneSessionHearsComputer`(), "The line says the first mate still hears this phone, naming the computer")
+        lineSays(PhoneMessages.`phoneSessionHearsComputer`(`computer` = "Test Mac mini"), "The line says the first mate still hears this phone, naming the computer")
         expect(photosOff(), "Reading only, a message carries words alone")
         picture("older-home-draft")
         requireVisible(sendOn(), "A view newer than the home's reach still messages its first mate", 20_000)

@@ -107,11 +107,19 @@ data class PhoneApprovals(
 /** What this phone's approvals ask of the computer: the session to it, or a test's stand-in. */
 fun interface SecretsHome {
     suspend fun request(channel: PhoneRequest, args: List<JsonElement>): JsonElement
+
+    /** The computer's own name, which an answer with no words of its own names; a home with no name says your computer. */
+    val computer: String get() = PhoneMessages.`phoneJoinYourComputer`()
 }
 
 /** The session as `SecretsHome`: a request that changes things goes as a change, the rest as reads. */
 val PhoneSession.secretsHome: SecretsHome
-    get() = SecretsHome { channel, args -> if (channel.changes) change(channel, args) else read(channel.raw, args) }
+    get() = object : SecretsHome {
+        override suspend fun request(channel: PhoneRequest, args: List<JsonElement>): JsonElement =
+            if (channel.changes) change(channel, args) else read(channel.raw, args)
+
+        override val computer: String get() = mac.value.name
+    }
 
 /**
  * This phone's side of Secrets approvals, the iPhone's `PhoneSecrets`: its key, its enrollment on one computer and its
@@ -346,8 +354,11 @@ class PhoneSecrets(
         data class Refused(val words: String) : Outcome
 
         companion object {
-            /** A receipt is not acceptance of a different choice, nor permission to repeat an uncertain use. */
-            fun of(state: String, allowing: Boolean): Outcome = when {
+            /**
+             * A receipt is not acceptance of a different choice, nor permission to repeat an uncertain use. `computer`
+             * names the computer that sent the receipt.
+             */
+            fun of(state: String, allowing: Boolean, computer: String): Outcome = when {
                 (allowing && state in setOf("executing", "completed")) || (!allowing && state == "denied") -> Accepted
                 state == "waiting" -> StillWaiting
                 else -> Refused(when (state) {
@@ -356,7 +367,7 @@ class PhoneSecrets(
                     "denied" -> PhoneMessages.`phoneSecretsRefusedDenied`()
                     "cancelled", "invalidated" -> PhoneMessages.`phoneSecretsRefusedGone`()
                     "executing", "completed" -> PhoneMessages.`phoneSecretsRefusedStarted`()
-                    else -> PhoneMessages.`phoneSecretsRefusedUnknown`()
+                    else -> PhoneMessages.`phoneSecretsRefusedUnknown`(`computer` = computer)
                 })
             }
         }
@@ -431,7 +442,7 @@ class PhoneSecrets(
     private suspend fun decide(decision: JsonObject): Outcome {
         val decided = home.request(PhoneRequest.`secretDecide`, listOf(decision))
         read()
-        return Outcome.of(decided["state"].text ?: "", allowing = decision["kind"].text != "deny")
+        return Outcome.of(decided["state"].text ?: "", allowing = decision["kind"].text != "deny", computer = home.computer)
     }
 
     companion object {
