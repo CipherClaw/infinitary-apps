@@ -3,13 +3,15 @@ import { dirname, join, relative, resolve } from "node:path";
 import ts from "typescript";
 import { CODE_FILE, VITEST_FILE } from "./unit-files.ts";
 
+export const PNPM_LOCKFILE = "pnpm-lock.yaml";
+
 /**
  * Explicit indirect contracts that capped two-hop reach does not cover:
  * hub middle modules (> TWO_HOP_IMPORTER_CAP test importers), chains of
  * three or more hops, and non-import readers such as globs or literal paths.
  */
 export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
-  owns: (path: string, root: string) => boolean;
+  owns: (path: string, root: string, lockfilePatch: string) => boolean;
   readers: readonly string[];
   includeTests?: true;
 }> = [
@@ -99,9 +101,45 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/placed/placedOutside.test.ts",
     ],
   },
+  // Timing refreshes broke the repeats tests, which read both ledgers at run time (INF-11291, INF-12322).
   {
-    owns: (path) => path.startsWith("src/shared/channels/"),
+    owns: (path) =>
+      path === "tests/helpers/reachTimings.json" || path === "tests/helpers/shardTimings.json",
+    readers: ["tests/unit-repeats.test.ts"],
+  },
+  // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
+  {
+    owns: (path) => path === "src/core/pi/appTools.ts" || path === "src/shared/crewActionsActions.ts",
+    readers: [
+      "src/core/orchestrator/firstmateAgent.handoffs.test.ts",
+      "src/core/orchestrator/firstmateAgent.addressWay.test.ts",
+    ],
+  },
+  // The work split broke the aggregate action and IPC inventories without touching channels/ (INF-11372).
+  {
+    owns: (path) =>
+      path.startsWith("src/shared/channels/") ||
+      path === "src/shared/work.ts" ||
+      path === "src/shared/workTools.ts",
     readers: ["src/shared/actions.test.ts", "src/shared/ipc.test.ts"],
+  },
+  // Thread and reply changes broke tests that reach these owners three hops through the card service harness
+  // (INF-12238, INF-10421).
+  {
+    owns: (path) =>
+      path === "src/core/orchestrator/cardThreads.ts" ||
+      path === "src/core/orchestrator/cardMutationText.ts",
+    readers: [
+      "src/core/orchestrator/cardThreads.test.ts",
+      "src/core/orchestrator/cardService.threads.test.ts",
+    ],
+  },
+  // Moving asar from 3 to 4 broke how the installed-update fixture reads the package (INF-12522).
+  {
+    owns: (path, _root, lockfilePatch) =>
+      path === PNPM_LOCKFILE &&
+      /^[+-][ \t]+(?:[^:\r\n]*>)?['"]?@electron\/asar(?:@[^:'"\s]+)?['"]?:/m.test(lockfilePatch),
+    readers: ["tests/installed-update-fixtures.test.ts"],
   },
   {
     owns: (path) =>

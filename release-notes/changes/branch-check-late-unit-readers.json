@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "branch-check-late-unit-readers",
+      "reason": "Select existing tests earlier in the branch check; only how the project is checked changes."
+    }
+  ]
+}

@@ -3,8 +3,10 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONTRACTS_PATH } from "../scripts/generate-personal-env.ts";
+import { REACH_TIMINGS_FILE, SHARD_TIMINGS_FILE } from "../scripts/shard-balance.ts";
 import { unitFiles } from "../scripts/unit-files.ts";
 import { directUnitReach, TWO_HOP_IMPORTER_CAP } from "../scripts/unit-reach.ts";
+import { PNPM_LOCKFILE } from "../scripts/unit-reach-links.ts";
 import { selectLinuxReach } from "../scripts/unit-repeats.ts";
 
 // INF-2394 measure 3: exercise the actual consumers that motivated local
@@ -1017,6 +1019,63 @@ describe("local direct unit reach", () => {
     // An edited reader keeps its own three rounds.
     expect(directUnitReach([...changed, broke], [broke], root)).toEqual([]);
   });
+
+  // These paths are selector inputs, not files this test reads. Keeping the directory
+  // separate avoids putting this whole suite in the reader round for each audit trigger.
+  const inFolder = (folder: string, ...names: string[]) => names.map((name) => `${folder}/${name}`);
+
+  // The Dec 14 audit (INF-13327) uses each missed source path on its own, so another
+  // file in the original change cannot hide a missing link.
+  it.each(
+    [
+      // INF-11291 and INF-12322 refreshed timings the repeats tests read at run time.
+      {
+        changed: [REACH_TIMINGS_FILE, SHARD_TIMINGS_FILE].map((file) => relative(root, file)),
+        readers: ["tests/unit-repeats.test.ts"],
+      },
+      // INF-10458 and INF-11301 changed channels answered by first mate stand-ins.
+      {
+        changed: [
+          ...inFolder("src/core/pi", "appTools.ts"),
+          ...inFolder("src/shared", "crewActionsActions.ts"),
+        ],
+        readers: [
+          "src/core/orchestrator/firstmateAgent.handoffs.test.ts",
+          "src/core/orchestrator/firstmateAgent.addressWay.test.ts",
+        ],
+      },
+      // INF-11372 split work channels across the work and tools modules.
+      {
+        changed: inFolder("src/shared", "work.ts", "workTools.ts"),
+        readers: ["src/shared/actions.test.ts", "src/shared/ipc.test.ts"],
+      },
+      // INF-12238 and INF-10421 changed card thread behavior behind the card service harness.
+      {
+        changed: inFolder("src/core/orchestrator", "cardThreads.ts", "cardMutationText.ts"),
+        readers: [
+          "src/core/orchestrator/cardThreads.test.ts",
+          "src/core/orchestrator/cardService.threads.test.ts",
+        ],
+      },
+    ].flatMap(({ changed, readers }) => changed.map((path) => ({ path, readers }))),
+  )("selects the Dec 14 audit readers for $path", ({ path, readers }) => {
+    expect(directUnitReach([path], readers, root)).toEqual(readers.toSorted());
+  });
+
+  // The app-builder-lib dependency hunk from 31641ea79d (INF-12522) changed asar's API.
+  // The semver-only hunk from 409bee92cf changes the same consumer, but not its asar resolution.
+  it.each([
+    ["asar", "-      '@electron/asar': 3.4.1\n+      '@electron/asar': 4.3.4\n", true],
+    ["semver", "-      semver: 7.7.4\n+      semver: 7.8.6\n", false],
+  ])(
+    "selects the installed-update fixture only for the asar move, not every lockfile edit (%s)",
+    (_name, patch, selected) => {
+      const reader = "tests/installed-update-fixtures.test.ts";
+      expect(directUnitReach([PNPM_LOCKFILE], [reader], root, patch)).toEqual(
+        selected ? [reader] : [],
+      );
+    },
+  );
 
   // A phone change that uses a phrase the other phone does not fails the phrase test, which lists
   // the apps' folders rather than naming their files: the Android change passed its branch check

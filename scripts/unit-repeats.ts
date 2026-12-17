@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
@@ -17,6 +17,7 @@ import {
 } from "./shard-balance.ts";
 import { unitFiles, VITEST_FILE } from "./unit-files.ts";
 import { directUnitReach } from "./unit-reach.ts";
+import { PNPM_LOCKFILE } from "./unit-reach-links.ts";
 import {
   narrowToPass,
   type RecordedPass,
@@ -60,9 +61,13 @@ export type Selection = { repeat: string[]; onMac: string[] };
 export type LocalSelection = Selection & { once: string[] };
 
 /** Edited tests own three rounds; unedited direct readers own just one. */
-export function selectLocalUnits(changed: readonly string[], root = ROOT): LocalSelection {
+export function selectLocalUnits(
+  changed: readonly string[],
+  root = ROOT,
+  lockfilePatch = "",
+): LocalSelection {
   const edited = selectRepeats(changed, (file) => existsSync(join(root, file)));
-  const once = directUnitReach(changed, unitFiles(root), root);
+  const once = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
   const mac = new Set<string>(MAC_UNIT_FILES);
   return {
     ...edited,
@@ -94,7 +99,11 @@ export const REACH_PROJECTS = ["pure", "unit", "unit-isolated", "integration", "
 
 export type LinuxReach = { run: string[]; elsewhere: { file: string; where: string }[] };
 
-export function selectLinuxReach(changed: readonly string[], root = ROOT): LinuxReach {
+export function selectLinuxReach(
+  changed: readonly string[],
+  root = ROOT,
+  lockfilePatch = "",
+): LinuxReach {
   const mac = new Set<string>(MAC_UNIT_FILES);
   const probes = new Set<string>(PROBE_FILES);
   // The paths step's own verdict on the same change (scripts/pr-paths.ts).
@@ -103,7 +112,7 @@ export function selectLinuxReach(changed: readonly string[], root = ROOT): Linux
   const browserStep = prRuns(changed).browser;
   const reach: LinuxReach = { run: [], elsewhere: [] };
   const edited = new Set(selectRepeats(changed, (file) => existsSync(join(root, file))).repeat);
-  const readers = directUnitReach(changed, unitFiles(root), root);
+  const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
   for (const file of [...new Set([...edited, ...readers])].toSorted()) {
     // Linux runs every file, a Mac-listed one's portable cases included
     // (scripts/mac-unit-tests.ts), so an edited one runs here too: #1420's
@@ -537,7 +546,8 @@ async function main(): Promise<void> {
         ["### Unit-file repeats", "", ...lines, ""].join("\n"),
       );
   };
-  const changed = changedPaths(base, value("--head", "HEAD"));
+  const comparedHead = value("--head", "HEAD");
+  const changed = changedPaths(base, comparedHead);
   if (changed === undefined) {
     console.error(
       `The change's base ${base} cannot be read, so its edited test files are unknown.`,
@@ -545,8 +555,24 @@ async function main(): Promise<void> {
     process.exitCode = 1;
     return;
   }
+  const lockfilePatch = changed.includes(PNPM_LOCKFILE)
+    ? execFileSync(
+        "git",
+        [
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--no-color",
+          "-U0",
+          `${base}...${comparedHead}`,
+          "--",
+          PNPM_LOCKFILE,
+        ],
+        { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+      )
+    : "";
   if (args.includes("--reach")) {
-    const { run, elsewhere } = selectLinuxReach(changed);
+    const { run, elsewhere } = selectLinuxReach(changed, ROOT, lockfilePatch);
     const timings = reachTimings();
     const parts = reachParts(run, timings);
     const seconds = (files: readonly string[]) =>
@@ -615,7 +641,7 @@ async function main(): Promise<void> {
     );
     return;
   }
-  const whole = selectLocalUnits(changed);
+  const whole = selectLocalUnits(changed, ROOT, lockfilePatch);
   const shard = args.includes("--shard") ? value("--shard", "") : undefined;
   const workers = args.includes("--workers") ? value("--workers", "") : undefined;
   // The tree as the run starts: an edit made while it runs differs from it, so the next run runs what that edit reaches.
