@@ -1154,6 +1154,8 @@ A unit that needs one takes it from its composer rather than reading the host it
   The platform fetch behind the ChatGPT sign-in, the allowance readers and every project host's requests reaches a company proxy or server this computer trusts; a custom API keeps its own list (`docs/custom-api.md`), and a root the computer trusts only after the app started counts once it starts again.
 - Settings: Show in dock only with a Dock, and Window wash only over a translucent window.
 - Dictation: right ⌥ by default on a Mac, right Ctrl elsewhere, where right Alt types accented letters.
+- Stopping a helper: on a Mac, Electron's `utilityProcess.kill()` waits on the main thread for the helper to exit, up to 2 seconds before its SIGKILL and then until the exit, so a helper stuck in a read freezes the whole app.
+  Every utility process the main process forks is stopped through `stopsWithoutWaiting` (`src/main/host/stopWithoutWaiting.ts`) instead, on every desktop: SIGTERM at once and SIGKILL 2 seconds later if it is still running, from a timer, while Electron still reports its exit.
 
 The page learns its desktop from a preload argument marked on the document as `data-platform`, before its first paint, as it learns the window's material (`docs/translucent-window.md`); a page with no mark reads as a Mac's.
 Speech follows what the computer can do, not its name: whether it has a graphics card and what its speech library lists (section 8, "Where speech runs").

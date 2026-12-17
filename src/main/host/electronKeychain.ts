@@ -8,13 +8,16 @@ import {
   type ForkKeychainProcess,
   type KeychainFile,
 } from "./keychainProcess";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 const fork: ForkKeychainProcess = (modulePath, args) =>
-  utilityProcess.fork(modulePath, args, {
-    serviceName: "Infinitary Saved Passwords",
-    stdio: "ignore",
-    env: hostEnv(),
-  });
+  stopsWithoutWaiting(
+    utilityProcess.fork(modulePath, args, {
+      serviceName: "Infinitary Saved Passwords",
+      stdio: "ignore",
+      env: hostEnv(),
+    }),
+  );
 
 /** A fresh utility process owns each read and its macOS interaction policy. */
 export function createElectronKeychain(helperPath: string, allowInteraction = false) {
