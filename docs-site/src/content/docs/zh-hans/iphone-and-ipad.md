@@ -26,8 +26,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -177,16 +175,6 @@ iPhone 或 iPad 上的设置 → 外观 → “**主题**”只属于这台设�
 一条消息可以附带总计不超过 25 MB 的照片；电脑上的 Infinitary 版本较旧时，最多附带四张。
 在任务的记录里，它的 **船员** 标签页底部的输入框也能添加照片，不输入文字也能发送。
 你最近的消息和大副的回复显示在消息框上方。
-
-### 呼叫你的大副 {#call-your-first-mate}
-
-消息框为空时，按其中的电话图标，就能像打电话一样和你的大副交谈。
-它用你在电脑上选好的实时语音模型说话，位置在[设置 → 智能](/zh-hans/subscriptions-and-quota/#live-voice)中的 **实时语音**。
-第一次使用时，手机会询问是否允许 Infinitary 使用麦克风。
-你的大副知道手机上你面前是哪张卡片。
-按 **静音** 会关闭麦克风，直到你再按一次；按红色电话图标会结束通话。
-离开应用，或其他应用占用声音时，通话也会结束。
-你说的话会以文字形式进入你的对话。声音本身从不保存。
 
 ## 主屏幕上的 Infinitary {#infinitary-on-your-home-screen}
 

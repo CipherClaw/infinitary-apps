@@ -26,8 +26,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -177,16 +175,6 @@ Digite, ou use o ditado do próprio teclado, e anexe fotos da sua biblioteca.
 Uma mensagem leva fotos de até 25 MB no total; de um computador com uma versão mais antiga do Infinitary, leva quatro.
 No registro de uma tarefa, a caixa no pé da aba **Tripulante** também leva fotos e as envia mesmo sem nada digitado.
 Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
-
-### Ligar para seu imediato {#call-your-first-mate}
-
-Enquanto a caixa de mensagem está vazia, toque no telefone que fica nela para falar com seu imediato, como em uma ligação telefônica.
-Ele fala com o modelo de voz ao vivo que você escolheu no computador, em **Voz ao vivo** dentro de [Ajustes → Inteligência](/pt-br/subscriptions-and-quota/#live-voice).
-Na primeira vez, seu celular pergunta se o Infinitary pode usar o microfone.
-Seu imediato sabe qual cartão está na sua frente no celular.
-**Silenciar** fecha o microfone até você tocar de novo, e o telefone vermelho encerra a ligação.
-Sair do app, ou outro app assumir o som, também encerra a ligação.
-Suas palavras entram na sua conversa como texto. O som em si nunca é guardado.
 
 ## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
 

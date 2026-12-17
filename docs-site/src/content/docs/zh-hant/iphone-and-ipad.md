@@ -26,8 +26,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -177,16 +175,6 @@ iPhone 或 iPad 上的設定 → 外觀 → **主題** 只屬於這台裝置。
 一則訊息可以附加合計最多 25 MB 的照片；電腦上的 Infinitary 版本較舊時，最多附加四張。
 在任務的紀錄裡，它 **船員** 分頁底部的方塊也能附加照片，不輸入文字也能傳送。
 你最近的訊息和大副的回覆會顯示在訊息框上方。
-
-### 呼叫你的大副 {#call-your-first-mate}
-
-訊息框空白時，按其中的電話圖示，就能像打電話一樣和你的大副交談。
-它用你在電腦上選好的即時語音模型說話，位置在[設定 → 智慧等級](/zh-hant/subscriptions-and-quota/#live-voice)中的 **即時語音**。
-第一次使用時，手機會詢問是否允許 Infinitary 使用麥克風。
-你的大副知道手機上你面前是哪張卡片。
-按 **靜音** 會關閉麥克風，直到你再按一次；按紅色電話圖示會結束通話。
-離開 App，或其他 App 佔用聲音時，通話也會結束。
-你說的話會以文字形式進入你的對話。聲音本身從不保存。
 
 ## 主畫面上的 Infinitary {#infinitary-on-your-home-screen}
 

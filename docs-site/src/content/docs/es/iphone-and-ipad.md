@@ -26,8 +26,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "06967864c42e18e7"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -177,16 +175,6 @@ Escribe, o usa el dictado de tu propio teclado, y adjunta fotos de tu biblioteca
 Un mensaje lleva fotos de hasta 25 MB en total; desde una computadora con una versión anterior de Infinitary, lleva cuatro.
 En el registro de una tarea, el cuadro al pie de su pestaña **Tripulante** también lleva fotos y las envía aunque no escribas nada.
 Tus últimos mensajes y las respuestas de tu primer oficial se muestran encima del cuadro.
-
-### Llamar a tu primer oficial {#call-your-first-mate}
-
-Mientras el cuadro de mensaje está vacío, pulsa el teléfono que hay en él para hablar con tu primer oficial, como en una llamada telefónica.
-Habla con el modelo de voz en vivo que elegiste en tu computadora, en **Voz en vivo** dentro de [Configuración → Inteligencia](/es/subscriptions-and-quota/#live-voice).
-La primera vez, tu teléfono pregunta si Infinitary puede usar el micrófono.
-Tu primer oficial sabe qué tarjeta tienes delante en el teléfono.
-**Silenciar** cierra el micrófono hasta que lo pulses otra vez, y el teléfono rojo termina la llamada.
-Salir de la app, o que otra app tome el sonido, también termina la llamada.
-Tus palabras entran en tu conversación como texto. El sonido en sí nunca se guarda.
 
 ## Infinitary en tu pantalla de inicio {#infinitary-on-your-home-screen}
 
