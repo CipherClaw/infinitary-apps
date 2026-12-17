@@ -54,9 +54,11 @@ Days and months are Pacific, the stats page's own day, so a copy counts at most 
 - `src/core/update/activeMark.ts` owns it: `createActiveMarks(dataRoot)` answers the mark the next read carries, or none once the day is marked.
   The copy keeps only the last day and month it marked, in `active-mark.json` in the data root, written once the server answered; a failed or offline read, or a missing feed, leaves the mark for the next read.
   There is no counter, no ID and no time of day.
-- Only an installed copy sends it, and only to the download server: a direct Mac copy's feed read (`src/main/host/macUpdates.ts` sets it on the update library's request headers for the check alone, so a download never carries it), and a Linux package's read of the builds file, never its fallback to the tap.
-  A Homebrew copy reads its tap on GitHub, a Windows copy reads nothing, and a development, source or test run marks nothing.
-  The project's own checks that open a packaged copy with a fresh data folder (`scripts/check-app-launch.sh`, `scripts/check-user-data-dir.sh` and the Linux package checks' `tests/installed/installedApp.ts`) write today's `active-mark.json` there first, so they are never counted.
+- Only an installed copy sends it, and only to the download server: a direct Mac copy's feed read (`src/main/host/macUpdates.ts` sets it on the update library's request headers for the check alone, so a download never carries it), and a Linux package's or an installed Windows copy's read of the builds file, never its fallback to the tap.
+  The server counts a mark by the path read, so a Windows copy reads the builds file as `infinitary-builds.json?system=windows`, the same file, and is counted apart from Linux, which reads it with no query.
+  A Homebrew copy reads its tap on GitHub, and a development, source or test run marks nothing.
+  The project's own checks that open a packaged copy with a fresh data folder (`scripts/check-app-launch.sh`, `scripts/check-user-data-dir.sh`, the Linux package checks' and the Windows journeys' `tests/installed/installedApp.ts`, and `windows.yml`'s check job, which runs `node tests/helpers/activeMark.ts` on the person's own data folder before its install opens the app) write today's `active-mark.json` there first, so they are never counted.
+  The Windows update journeys read the clean machine's own feed, so their marks reach no count.
   So does a journey's emulated installed build (`launchApp`'s `packaged` launch in `tests/e2e/launch.ts`, through `tests/helpers/activeMark.ts`), which reads the real builds file as a Linux copy on any computer.
 - `src/core/update/activeMark.test.ts`, `src/core/update/updateChecker.test.ts` and `src/main/host/macUpdateFeed.test.ts` hold the days, the months, the read it rides and the reads it never rides.
 

@@ -88,6 +88,11 @@ import {
 // A Mac that came to Infinitary through Firstmate 3000's cask (the old-cask
 // switch) reads that tap instead, and its notice names that cask's command,
 // so it is offered only what the command it uses installs.
+const withQuery = (url: string, name: string, value: string) => {
+  const named = new URL(url);
+  named.searchParams.set(name, value);
+  return named.href;
+};
 const releasesUrlOf = (tap: TapNames) =>
   `https://api.github.com/repos/${tap.repo}/releases?per_page=100`;
 const DEFAULT_INTERVAL_MS = 4 * 60 * 60 * 1000;
@@ -233,8 +238,8 @@ export type CreateUpdateCheckerOptions = {
    */
   saveChannel?: (channel: UpdateChannel) => Promise<void>;
   /**
-   * The daily and monthly mark a Linux installation's read of the builds
-   * file carries (`src/core/update/activeMark.ts`); absent, none.
+   * The daily and monthly mark an installed Linux or Windows copy's read of
+   * the builds file carries (`src/core/update/activeMark.ts`); absent, none.
    */
   activeMarks?: ActiveMarks;
   /**
@@ -334,6 +339,10 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
   // Both read the builds file of this build's own tap, never a cask's.
   const readsBuilds = !!(linux || windows);
   const buildsUrl = options.buildsUrl ?? publicBuildsUrl;
+  // The download server counts a marked read by its path and query alone,
+  // and Windows and Linux read the same file with the same User-Agent, so a
+  // Windows read names its system or its mark would count as Linux.
+  const windowsBuildsUrl = withQuery(buildsUrl, "system", "windows");
   // The offer each channel's last good status was read from, for install().
   const lastOffer = new Map<string, Offer | null>();
   let installing = false;
@@ -447,7 +456,7 @@ export function createUpdateChecker(options: CreateUpdateCheckerOptions): Update
     // The mark goes to the download server's builds file alone, never to the tap's fallback.
     const mark = options.activeMarks?.next();
     try {
-      response = await fetchImpl(buildsUrl, {
+      response = await fetchImpl(where.system === "windows" ? windowsBuildsUrl : buildsUrl, {
         headers: {
           Accept: "application/json",
           ...REQUEST_HEADERS,
@@ -1210,7 +1219,9 @@ export function createInstalledUpdateChecker(
     ...(windows ? { windows } : {}),
     ...(windowsHandOver ? { windowsHandOverProblem: windowsHandOverProblem(windowsHandOver) } : {}),
     ...(overrides.buildsUrl ? { buildsUrl: overrides.buildsUrl } : {}),
-    ...(linux && app.packaged ? { activeMarks: createActiveMarks(app.userDataDir) } : {}),
+    ...((linux || windows) && app.packaged
+      ? { activeMarks: createActiveMarks(app.userDataDir) }
+      : {}),
     // A copy that takes its channel's newest from its own window offers
     // Stable or Alpha in Settings, as a direct Mac copy does; Homebrew, Arch
     // and NixOS copies follow the channel their package manager installs.

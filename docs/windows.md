@@ -132,6 +132,7 @@ The portable Git sits in the job's temporary folder and on its own steps' search
 Its PowerShell steps run in Windows PowerShell 5.1, the one Windows ships, since the machine has no PowerShell 7.
 The machine has no Python or compiler either, so the job installs the project's packages without their build scripts and compiles only the message catalogs the journey reads; the journey runs the installed app, never a build of its own.
 The job checks the installer against the `sums` line the build job reported, not only the artifact's own `SHA256SUMS`, refuses an artifact holding any other file, runs that one checked file by its full path silently as a double-click does (`/S --force-run`), and runs `tests/windows/installed-windows.spec.ts` with `playwright.windows.config.ts`.
+Before that install, it writes today's active mark into the person's data folder with `node tests/helpers/activeMark.ts`, since the app the install opens checks the real release source for updates and would otherwise count as a Windows copy in use (`docs/sharing.md`, "The update check's active mark").
 The job's git never asks for a sign-in, since a prompt on the machine's desktop waits for a press nobody makes, and the journey's config keeps Playwright from reading git, which on a batch's pull request run would fetch the base commit without credentials.
 The job uploads its evidence even when its timeout cancels it.
 That journey checks, in order:

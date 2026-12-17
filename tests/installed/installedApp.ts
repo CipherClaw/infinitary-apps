@@ -2,9 +2,9 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Browser, chromium, expect, type Page } from "@playwright/test";
-import { ACTIVE_MARK_FILE, pacificDay } from "../../src/core/update/activeMark";
 import { mockModelsJson } from "../e2e/mockModels";
 import { type MockProviderServer, type Scenario, startMockProvider } from "../e2e/mockProvider";
+import { markActiveToday } from "../helpers/activeMark";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 
@@ -134,12 +134,7 @@ export async function launchInstalled(
   if (!own || options.signIn) {
     mkdirSync(join(userDataDir, "auth"), { recursive: true });
     writeFileSync(join(userDataDir, "auth", "models.json"), mockModelsJson(mockProvider.port));
-    // A fresh data folder would carry the update check's active mark and count this test
-    // as a computer using Infinitary (docs/sharing.md): mark today already.
-    writeFileSync(
-      join(userDataDir, ACTIVE_MARK_FILE),
-      JSON.stringify({ schemaVersion: 1, ...pacificDay(Date.now()) }),
-    );
+    markActiveToday(userDataDir);
   }
   const log: string[] = [];
   const app = spawn(

@@ -39,6 +39,8 @@ import { UpdateInstallProblem } from "./updateDownload";
 import { type CrewWorkForUpdate, createUpdateSaving } from "./updateWork";
 import type { WindowsInstallPlan } from "./windowsInstall";
 
+// A Windows copy's read of the download server's builds file.
+const windowsBuildsUrl = `${publicBuildsUrl}?system=windows`;
 const TARGETS_URL =
   "https://raw.githubusercontent.com/infinitary-labs/homebrew-tap/HEAD/infinitary-updates.json";
 const RELEASES_URL =
@@ -507,7 +509,7 @@ describe("the installed app's checker", () => {
       upgradeCommand: "",
     });
     expect(status.install).toBeUndefined();
-    expect(requests).toEqual([publicBuildsUrl]);
+    expect(requests).toEqual([windowsBuildsUrl]);
     expect(await updates.install()).toEqual({
       ok: false,
       problem: "There is no update this app can install itself.",
@@ -896,6 +898,40 @@ describe("the update check's active mark", () => {
       { url: BUILDS_URL, mark: null },
       { url: publicBuildsUrl, mark: "day, month" },
       { url: publicBuildsUrl, mark: null },
+    ]);
+  });
+
+  // INF-14569's answer, piece 1 ("Start counting Windows"): a packaged
+  // Windows copy reads the same builds file as Linux, so its read names its
+  // system and the download server counts it apart.
+  it("marks a Windows copy's first answered read of the builds file, named as Windows, and no later one", async () => {
+    const sent: Sent[] = [];
+    let builds: () => Response | Error = () => new Error("offline");
+    const updates = createInstalledUpdateChecker({
+      app: {
+        version: "0.8.20-alpha.1",
+        packaged: true,
+        userDataDir: scratchDir("inf-windows-data-"),
+        platform: "win32",
+      },
+      openExternal: () => {},
+      env: {},
+      fetchImpl: (async (url: string | URL | Request, init?: RequestInit) => {
+        sent.push({ url: String(url), mark: new Headers(init?.headers).get(ACTIVE_MARK_HEADER) });
+        const reply = builds();
+        if (reply instanceof Error) throw reply;
+        return reply;
+      }) as typeof fetch,
+    });
+    await updates.checkNow();
+    builds = answered;
+    await updates.checkNow();
+    await updates.checkNow();
+    expect(sent).toEqual([
+      { url: windowsBuildsUrl, mark: "day, month" },
+      { url: BUILDS_URL, mark: null },
+      { url: windowsBuildsUrl, mark: "day, month" },
+      { url: windowsBuildsUrl, mark: null },
     ]);
   });
 

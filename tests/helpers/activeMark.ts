@@ -1,6 +1,6 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ACTIVE_MARK_FILE, pacificDay } from "../../src/core/update/activeMark";
+import { ACTIVE_MARK_FILE, pacificDay } from "../../src/core/update/activeMark.ts";
 
 /**
  * Marks today in a data folder before a check opens an installed copy, or a
@@ -16,4 +16,13 @@ export function markActiveToday(dataDir: string, now: number = Date.now()): void
     join(dataDir, ACTIVE_MARK_FILE),
     JSON.stringify({ schemaVersion: 1, ...pacificDay(now) }),
   );
+}
+
+// windows.yml runs it before the installer opens the app on the person's own
+// data folder: `node tests/helpers/activeMark.ts <dataDir>`.
+if (import.meta.main) {
+  const [dataDir] = process.argv.slice(2);
+  if (!dataDir) throw new Error("usage: node tests/helpers/activeMark.ts <dataDir>");
+  markActiveToday(dataDir);
+  console.log(readFileSync(join(dataDir, ACTIVE_MARK_FILE), "utf8"));
 }

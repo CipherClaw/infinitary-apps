@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { wallAt } from "../orchestrator/calendar";
+import { wallAt } from "../orchestrator/calendar.ts";
 
 /**
  * The update check's active mark (docs/sharing.md, "The update check's

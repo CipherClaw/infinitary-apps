@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "windows-update-check-active-mark",
+      "kind": "improvement",
+      "area": "updates",
+      "title": "Windows update checks now count the copy as used today",
+      "body": "On Windows, the first update check each day, and the first each month, now also says it is the first and that the computer runs Windows, as a Mac or Linux copy already does, so Infinitary Labs can count how many Windows computers use Infinitary. It carries no ID, and it goes whatever the Diagnostics switch says, as Settings, General, Sharing says under the switch.",
+      "noPicture": "No screen changes: the line in Settings, General, Sharing already says this, and is now true on Windows too.",
+      "noDocsSite": "What leaves your computer already says the first update check each day and each month lets Infinitary Labs count computers, with only Homebrew copies left out, which now holds on Windows too.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
