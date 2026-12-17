@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CONTRACTS_PATH } from "../scripts/generate-personal-env.ts";
-import { directUnitReach, TWO_HOP_IMPORTER_CAP, unitFiles } from "../scripts/unit-reach.ts";
+import { unitFiles } from "../scripts/unit-files.ts";
+import { directUnitReach, TWO_HOP_IMPORTER_CAP } from "../scripts/unit-reach.ts";
 import { selectLinuxReach } from "../scripts/unit-repeats.ts";
 
 // INF-2394 measure 3: exercise the actual consumers that motivated local
@@ -1005,6 +1006,58 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/renderer/src/design/index.ts"], [broke], root)).toEqual([]);
     // An edited reader keeps its own three rounds.
     expect(directUnitReach([...changed, broke], [broke], root)).toEqual([]);
+  });
+
+  // A phone change that uses a phrase the other phone does not fails the phrase test, which lists
+  // the apps' folders rather than naming their files: the Android change passed its branch check
+  // and held merge batch #1832 (INF-14057), and the iPhone change's branch check passed while the
+  // test failed on it (INF-14056). Each case is the files of that change that used those phrases.
+  it.each([
+    [
+      [
+        "android/app/src/main/kotlin/com/getinfinitary/app/CardMedia.kt",
+        "android/app/src/main/kotlin/com/getinfinitary/app/PhonePhotos.kt",
+      ],
+    ],
+    [
+      [
+        "ios/Infinitary/InfinitaryApp/CardMediaView.swift",
+        "ios/Infinitary/InfinitaryApp/PhoneWaitingPhotos.swift",
+      ],
+    ],
+  ])("routes the phone phrase test to the PR check for %j", (changed) => {
+    const phrases = "tests/phone-phrase-parity.test.ts";
+    for (const file of changed) expect(directUnitReach([file], [phrases], root)).toEqual([phrases]);
+    expect(selectLinuxReach(changed, root).run).toContain(phrases);
+    // An edited reader keeps its own three rounds.
+    expect(directUnitReach([...changed, phrases], [phrases], root)).toEqual([]);
+  });
+
+  // INF-14558's audit: the tests that list a phone app's folder and read every file in it, found by
+  // tracing each unit test's reads at run time. Each case is a real phone file and the walkers that
+  // read it; an Android or iPhone unit test and a desktop file are read by none of them.
+  it.each([
+    ["ios/Infinitary/Info.plist", ["tests/phone-phrase-parity.test.ts"]],
+    ["android/app/src/main/res/drawable/glance_dot.xml", ["tests/phone-phrase-parity.test.ts"]],
+    [
+      "ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsCarried.swift",
+      ["tests/phone-chooser.test.ts", "tests/phone-keyboard.test.ts"],
+    ],
+    [
+      "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TalkComposeJourney.kt",
+      ["tests/affected-android.test.ts"],
+    ],
+    ["android/app/src/test/kotlin/com/getinfinitary/app/MessageDraftTest.kt", []],
+    ["ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/ApprovalTests.swift", []],
+    ["src/renderer/src/design/index.ts", []],
+  ])("selects the phone folder walkers that read %s", (changed, readers) => {
+    const walkers = [
+      "tests/affected-android.test.ts",
+      "tests/phone-chooser.test.ts",
+      "tests/phone-keyboard.test.ts",
+      "tests/phone-phrase-parity.test.ts",
+    ];
+    expect(directUnitReach([changed], walkers, root)).toEqual(readers);
   });
 
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {
