@@ -336,6 +336,8 @@ export function setup(
     >[0]["completionPresentation"];
     crewSource?: ConstructorParameters<typeof CrewSupervisor>[0]["source"];
     captainPlaces?: ConstructorParameters<typeof CrewSupervisor>[0]["captainPlaces"];
+    /** A task's run waiting in its computer's heavy-run line, as a fresh reading gives it. */
+    lineRun?: ConstructorParameters<typeof CrewSupervisor>[0]["lineRun"];
     failCreate?: string;
     onCaptainTurnAccepted?: () => void;
     onTurnSettled?: ConstructorParameters<typeof FirstmateAgent>[0]["onTurnSettled"];
@@ -429,6 +431,7 @@ export function setup(
     completionPresentation: options.completionPresentation,
     ...(options.crewSource ? { source: options.crewSource } : {}),
     ...(options.captainPlaces ? { captainPlaces: options.captainPlaces } : {}),
+    ...(options.lineRun ? { lineRun: options.lineRun } : {}),
     bind: async (accountId) => fakeBinding(accountId),
     workspace: {
       createTaskWorktree: vi.fn(async (taskId: string, repoDir?: string) => ({

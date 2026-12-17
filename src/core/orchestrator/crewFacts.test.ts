@@ -80,7 +80,7 @@ describe("CrewSupervisor", () => {
     };
     const waiting = supervisor.facts.crewStatus()[0];
     expect(waiting?.line).toBe("waiting 1h 16m in this computer's heavy-run line, 2 ahead");
-    expect(waiting?.times?.line).toEqual({ since: joined, computer: "this computer", ahead: 2 });
+    expect(waiting?.times?.line).toEqual({ since: joined, computer: "this computer" });
     // A later reading lags by a few seconds; the time it joined stays put.
     vi.setSystemTime(joined + 80 * 60_000 + 3_000);
     run = { ...run, ageMs: 80 * 60_000 };

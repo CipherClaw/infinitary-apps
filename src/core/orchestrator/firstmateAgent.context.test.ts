@@ -2,6 +2,7 @@ import { mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { replyWithSettings } from "@shared/cardAnswerLines";
 import { DECLINE_ACTION_ID, DECLINE_LABEL } from "@shared/cardLeave";
+import type { LoadRun } from "@shared/load";
 import type { ModelsCatalogView, Slot } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -139,6 +140,67 @@ describe("an active task's crew row names the waits that hold its merge", () => 
     const row = second.crew.changed.find((entry) => entry.task_id === "pump");
     expect(row).toBeDefined();
     expect(row?.graph).toBeUndefined();
+  });
+});
+
+describe("a crew row's heavy-run line wait", () => {
+  it("changes when the wait starts and ends, never when only its place in line moves", async () => {
+    // INF-14700, fix A (the captain's Start now): the place-in-line count moved
+    // with every run admitted ahead and resent the whole row each time, so the
+    // row names the wait without it; crew_status and the line-wait wake keep it.
+    let run: LoadRun | undefined;
+    const fixture = setup({
+      seedTasks: [{ id: "phone", title: "Run the phone tests", status: "running" }],
+      lineRun: (taskId) => (taskId === "phone" ? run : undefined),
+    });
+    const { agent, session } = fixture;
+    const turn = async (words: string) => {
+      await agent.converse(words);
+      const context = decodeContext(session.prompts.at(-1) as string);
+      session.emitTurnEnd("Noted.");
+      session.resolveNextPrompt();
+      await tick();
+      return context as unknown as {
+        crew:
+          | { task_id: string; line_wait?: string }[]
+          | { changed?: { task_id: string; line_wait?: string }[] };
+      };
+    };
+    const changedRow = (context: Awaited<ReturnType<typeof turn>>) =>
+      (Array.isArray(context.crew) ? context.crew : (context.crew?.changed ?? [])).find(
+        (row) => row.task_id === "phone",
+      );
+
+    const first = await turn("what is going on?");
+    expect(changedRow(first)).toBeDefined();
+    expect(changedRow(first)?.line_wait).toBeUndefined();
+
+    const joined = Date.now();
+    vi.setSystemTime(joined + 12 * 60_000);
+    run = {
+      id: "9b2f4c1e-6a3d-4e8b-9f17-2c5d8a0e4b61",
+      taskId: "phone",
+      demand: { cpu: 6, memoryBytes: 8 * 1024 ** 3 },
+      state: "waiting",
+      ahead: 3,
+      reason: "line",
+      ageMs: 12 * 60_000,
+    };
+    const started = await turn("and now?");
+    expect(changedRow(started)?.line_wait).toBe(
+      `waiting since ${new Date(joined).toISOString()} in this computer's heavy-run line`,
+    );
+
+    // Two runs ahead were admitted: the place moved, the wait did not.
+    vi.setSystemTime(joined + 15 * 60_000);
+    run = { ...run, ahead: 1, ageMs: 15 * 60_000 };
+    const moved = await turn("anything new?");
+    expect(changedRow(moved)).toBeUndefined();
+
+    run = undefined;
+    const ended = await turn("and the phone tests?");
+    expect(changedRow(ended)).toBeDefined();
+    expect(changedRow(ended)?.line_wait).toBeUndefined();
   });
 });
 

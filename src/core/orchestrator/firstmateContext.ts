@@ -1201,7 +1201,7 @@ export class FirstmateContext {
             ...(times.line
               ? {
                   // i18n-exempt: served to the first mate, which reads English
-                  line_wait: `waiting since ${iso(times.line.since)} in ${times.line.computer}'s heavy-run line, ${times.line.ahead} ahead`,
+                  line_wait: `waiting since ${iso(times.line.since)} in ${times.line.computer}'s heavy-run line`,
                 }
               : {}),
             ...(times.reportedAt !== undefined ? { reported_at: iso(times.reportedAt) } : {}),

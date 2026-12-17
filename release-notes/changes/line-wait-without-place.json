@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "line-wait-without-place",
+      "reason": "Changes only what the first mate's context says about a heavy run's wait: its crew row drops the place-in-line count, so the row is not resent each time that count moves. Nothing a person reads changes."
+    }
+  ]
+}

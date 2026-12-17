@@ -1081,7 +1081,7 @@ export class CrewFacts {
     this.lineSince.set(record.id, { hold: run.id, since });
     // An age the schema accepts can still place the anchor outside the dates a clock can name.
     if (Number.isNaN(new Date(since).getTime())) return { words };
-    return { words, times: { since, computer, ahead: run.ahead } };
+    return { words, times: { since, computer } };
   }
 
   /**
