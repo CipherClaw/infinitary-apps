@@ -291,6 +291,7 @@ A session that is there and refused it is `failed`, as is an agent that could no
 **On Linux** it is a user service in that user's own `~/.config/systemd/user` (`$XDG_CONFIG_HOME` when the person moved it), `com.getinfinitary.infinitary.work.service` (`.dev.work.service` for the development flavor; Firstmate 3000's was `com.kunchenguid.firstmate3000.work.service`), wanted by the user's login (`default.target`), so it starts whenever that user's systemd does: at each login, again after the computer restarts and they log in, and never while nobody is logged in as them, as on a Mac.
 When startup is available or waits for a verified inactive user manager, the join writes the unit and its link in `default.target.wants` itself, so the service starts at the next login even when that user's systemd cannot be asked now, then has systemd read it (`daemon-reload`) and start it (`restart`, so a run an earlier join started stops first). systemd starts the run again ten seconds after it ends, and never gives up, as launchd keeps an agent alive (`Restart=always`, `StartLimitIntervalSec=0`); before each start it checks the folder still holds the grant, or a removal it has yet to finish (`left.json`), so a finished removal is its last stop (`ExecCondition`, which systemd checks again before every restart, where a unit's `ConditionPathExists` is not).
 A stop reaches the run first and its display after it (`KillMode=mixed`), within launchd's own twenty seconds (`TimeoutStopSec`).
+When the kernel's out-of-memory killer stops one of its programs, the service runs on (`OOMPolicy=continue`): systemd's default stops the whole service, and with it the run (#480; "Which programs the system stops first", below).
 After every end of its run it lets go of this user's AppImage mounts nothing serves any more, which systemd's end of the run's group leaves behind, as the run's own service does (`ExecStopPost`, `docs/run.md`, "Starting at boot").
 A reachable user manager is usable even when system startup is unusual.
 Otherwise the adapter checks systemd's runtime directory, `/run/systemd/system`: its absence means automatic startup is `unavailable`, not waiting for a login.
@@ -792,6 +793,17 @@ The first mate decides what to steer; this observation path never kills, pauses,
 The task record’s Use row reads these same live observations, with explicit unavailable words when they are missing or stale.
 The separate [heavy-run line](heavy-runs.md) consumes the completed sample to admit caller-declared programs, retains their groups across restart, and supplies the task record's separate Run row.
 Its order shares the resource feed's cadence and is asked of every computer that runs work.
+
+### Which programs the system stops first
+
+On Linux, when memory and swap run out, the kernel's out-of-memory killer stops the process with the highest score; the app itself still stops nothing.
+Every program the app starts for a task starts at score 500 (`asTaskProgram`, `src/core/taskPrograms.ts`): a crewmate's shell commands and the first mate's own, a coding Claude client, an Antigravity crewmate's program, a hook and a task page's start, and everything each of them starts after.
+So the killer stops a runaway task program before the app's own processes and the desktop's, which run lower.
+`/bin/sh` raises its own score, then execs the program, so the program keeps its process number, signals, output and exit status; a score already higher is kept, and a `/proc` that refuses the write leaves the score as it was.
+Raising one's own score needs no privilege and no systemd, so a container and WSL get it too.
+The first mate's own model client, git, installs and sign-in checks keep the app's score.
+The run and work services carry `OOMPolicy=continue`, so systemd keeps the app running once the killer stopped a task program, and the program's shell or client sees it end with status 137.
+A Mac and Windows have no such killer, and start the same programs unchanged.
 
 
 ## Holding a conversation

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { HookRun } from "@shared/hooks";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
 
 /**
@@ -152,6 +153,17 @@ describe.skipIf(windows)("a hook under sh", () => {
   it("lets the call go on when a later command answers", async () => {
     await expectWent(`${absent}; exit 0`);
   });
+
+  // #480: on Linux a hook is a task's program, which the kernel's out-of-memory killer stops before the app.
+  it.runIf(process.platform === "linux")(
+    "runs the hook at a task program's out-of-memory score",
+    async () => {
+      await expectWent(
+        `cat >/dev/null; echo "score $(cat /proc/self/oom_score_adj)" >&2; exit 1`,
+        `score ${TASK_OOM_SCORE_ADJ}`,
+      );
+    },
+  );
 
   it("still stops the call on exit 2", async () => {
     const pre = await before(`echo "no bulk deletes" >&2; exit 2`);

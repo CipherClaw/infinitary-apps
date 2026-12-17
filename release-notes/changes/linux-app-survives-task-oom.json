@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "linux-app-survives-task-oom",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "On Linux, a crewmate's runaway program no longer stops Infinitary",
+      "body": "On a Linux computer, when a crewmate's command used up all memory and swap, the system stopped Infinitary along with it, ending the first mate and every other task's work. Now the system stops the crewmate's program first, before Infinitary or your desktop, and Infinitary keeps running in the background. The crewmate sees its command end and can try another way.",
+      "noPicture": "No view changes: Infinitary simply keeps running where it used to stop.",
+      "noDocsSite": "The docs site does not describe what the system stops when memory runs out, and there is nothing to set or see.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -24,6 +24,7 @@ import type {
 import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { asTaskProgram } from "../taskPrograms";
 import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
 import {
   antigravityModelRefusal,
@@ -548,8 +549,15 @@ export class AntigravitySession implements ModelSession {
       programsOnLink.set(ownSignInLink, (programsOnLink.get(ownSignInLink) ?? 0) + 1);
     let acp: AcpConnection;
     try {
-      acp = new AcpConnection({ ...launch, cwd: this.spec.cwd, env: launchEnv }, (method, params) =>
-        this.answerRequest(method, params),
+      // A crewmate's program is a task's program for Linux's out-of-memory killer (../taskPrograms.ts).
+      const program = asTaskProgram(
+        launch.command,
+        launch.args,
+        this.deps.platform ?? hostPlatform(),
+      );
+      acp = new AcpConnection(
+        { command: program.file, args: program.args, cwd: this.spec.cwd, env: launchEnv },
+        (method, params) => this.answerRequest(method, params),
       );
     } catch (caught) {
       if (ownSignInLink) releaseLink(ownSignInLink);

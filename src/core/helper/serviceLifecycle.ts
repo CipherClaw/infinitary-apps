@@ -261,6 +261,11 @@ export function agentUnit(options: {
     // run hears the stop first; its display goes once the run has.
     "TimeoutStopSec=20",
     "KillMode=mixed",
+    // systemd's default, stop, ends the whole service when the kernel's
+    // out-of-memory killer stops any one of its processes: a runaway task
+    // program took the app down with it (#480). The killer picks a task
+    // program first (../taskPrograms.ts); the app runs on without it.
+    "OOMPolicy=continue",
     // i18n-exempt: a command systemd runs, never shown to a person.
     `ExecStopPost=-/bin/sh -c ${unitWord(LEFT_MOUNTS)}`,
     ...Object.entries(options.env).map(

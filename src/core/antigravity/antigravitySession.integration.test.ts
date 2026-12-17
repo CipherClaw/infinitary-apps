@@ -2,12 +2,13 @@ import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   realpathSync,
   statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import type { GateAction, GateVerdict } from "@shared/actionGate";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CrewApproval } from "@shared/approvalMode";
@@ -26,6 +27,7 @@ import type { ActionGateAsk } from "../policy/gateCall";
 import type { ModelSession, SessionEvent, SessionResume, SessionSpec } from "../session/session";
 import { type BoundTool, bindTools, boundTool } from "../session/tools";
 import { readSession, sessionAssistantLines, sessionToolCalls } from "../storage/sessionReader";
+import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import { AntigravityOffers } from "./antigravityModels";
 import { ANTIGRAVITY_WINDOWS_SHELL, ANTIGRAVITY_WORDS } from "./antigravitySession";
 import { createAntigravitySessionFactory } from "./session";
@@ -331,6 +333,34 @@ describe("an Antigravity crewmate under the person's hooks", () => {
     expect(next).toMatch(/^A hook the captain turned on failed this call's result/);
     expect(next).toContain("tests must pass before going on");
     expect(next).toMatch(/Go on\.$/);
+  });
+});
+
+// #480: on Linux a crewmate's program is a task's program, which the kernel's out-of-memory
+// killer stops before the app.
+describe.runIf(process.platform === "linux")("an Antigravity crewmate's program on Linux", () => {
+  it("runs at a task program's out-of-memory score", async () => {
+    const run = setUp({
+      version: "1.5.4",
+      models: [GEMINI],
+      currentModel: GEMINI.id,
+      turns: [[{ say: "Done." }]],
+    });
+    await run.start();
+    const scenarioPath = join(dirname(run.cwd), "scenario.json");
+    const programs = readdirSync("/proc")
+      .filter((entry) => /^\d+$/.test(entry))
+      .filter((pid) => {
+        try {
+          return readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0").includes(scenarioPath);
+        } catch {
+          return false;
+        }
+      });
+    expect(programs).toHaveLength(1);
+    expect(readFileSync(`/proc/${programs[0]}/oom_score_adj`, "utf8").trim()).toBe(
+      String(TASK_OOM_SCORE_ADJ),
+    );
   });
 });
 

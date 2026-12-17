@@ -15,6 +15,7 @@ import type { JobRowStore } from "../session/conversationRules";
 import type { TaskShell } from "../session/session";
 import type { AppDatabase } from "../storage/db";
 import { JobStore } from "../storage/jobStore";
+import { asTaskProgram } from "../taskPrograms";
 import { isExecutable } from "../userBin";
 import { atUtilityQos } from "../utilityQos";
 
@@ -261,7 +262,8 @@ export class JobManager {
     // The command itself is bash's, word for word, so its errors quote it.
     // Windows has no /bin/sh: Git Bash joins the output there, then becomes
     // its own bash, and with none to run in the command answers at once.
-    const windows = (this.options.platform ?? hostPlatform()) === "win32";
+    const platform = this.options.platform ?? hostPlatform();
+    const windows = platform === "win32";
     const gitBash = windows ? (this.options.windowsBash ?? windowsBash)() : undefined;
     if (windows && !gitBash) {
       return Promise.resolve({ kind: "done", exitCode: 127, output: NO_GIT_BASH });
@@ -282,8 +284,10 @@ export class JobManager {
     if (!bash) return Promise.resolve({ kind: "done", exitCode: 127, output: NO_BASH });
     const sh = gitBash ?? "/bin/sh";
     const shell = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", input.command];
-    const command =
+    const qos =
       this.options.belowUi === false ? { file: sh, args: shell } : atUtilityQos(sh, shell);
+    // On Linux the system's out-of-memory killer picks it before the app (../taskPrograms.ts).
+    const command = asTaskProgram(qos.file, qos.args, platform);
     const child = spawn(command.file, command.args, {
       cwd: input.cwd,
       env,

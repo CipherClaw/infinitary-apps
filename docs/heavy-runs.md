@@ -311,6 +311,7 @@ The caller includes that work's needs in its declaration and keeps the wrapped r
 This project's local virtual Macs borrow a virtual place through `borrow-virtual-mac` instead (`docs/testing.md`, "A virtual Mac as a runner").
 Their phone and journey gates reuse `BORROWED_PLACE` and do not ask this load line; the virtual Mac appears here only as measured load.
 Programs that never declare a run stay visible through measured resource use; the app does not pretend to contain them.
+On Linux, when memory and swap run out, the kernel's out-of-memory killer stops a task's program before the app, since every program the app starts for a task starts with a higher score, and the app's user services keep running after it ([helper.md](helper.md), "Which programs the system stops first").
 
 ## Cancelling a run
 

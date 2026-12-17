@@ -17,6 +17,7 @@ import { killGroup } from "../jobs/jobManager";
 import { windowsBash } from "../pi/windowsBash";
 import { processRoots } from "../placed/processRoots";
 import { hostPlatform } from "../platform";
+import { asTaskProgram } from "../taskPrograms";
 import { atUtilityQos } from "../utilityQos";
 import { type AnswerProbe, type AnswerTarget, probeLoopback } from "./pageAnswers";
 
@@ -143,16 +144,19 @@ export class PageStarts {
     const folder = this.options.folderOf(taskId);
     const log = folder ? join(folder, PAGE_START_LOG) : undefined;
     if (!log) return Promise.resolve({ kind: "failed", exit: null, log: "" });
-    const windows = (this.options.platform ?? hostPlatform()) === "win32";
+    const platform = this.options.platform ?? hostPlatform();
+    const windows = platform === "win32";
     const sh = windows ? windowsBash() : "/bin/sh";
     if (!sh) return Promise.resolve({ kind: "failed", exit: 127, log });
     let child: ChildProcess;
     try {
       mkdirSync(join(log, ".."), { recursive: true, mode: 0o700 });
       const fd = openSync(log, "a", 0o600);
-      // Below the window's priority, in a process group of its own, with the
-      // person's environment and the folder the crewmate saved it in.
-      const command = atUtilityQos(sh, ["-c", start.command]);
+      // Below the window's priority, first for the system's out-of-memory
+      // killer on Linux, in a process group of its own, with the person's
+      // environment and the folder the crewmate saved it in.
+      const qos = atUtilityQos(sh, ["-c", start.command]);
+      const command = asTaskProgram(qos.file, qos.args, platform);
       try {
         child = spawn(command.file, command.args, {
           cwd: start.folder,

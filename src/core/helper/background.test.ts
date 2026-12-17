@@ -24,12 +24,14 @@ import {
 import {
   agentProbe,
   type BackgroundContext,
+  bootUnit,
   moveInBackground,
   pauseNewerWork,
   readInstalled,
   retireStrays,
   serviceLabel,
   servicePlist,
+  serviceUnit,
   startInBackground,
   stopInBackground,
   writeInstalled,
@@ -266,6 +268,21 @@ describe("running in the background", () => {
         '<?xml version="1.0" encoding="UTF-8"?>',
       ),
     ).toBe(true);
+  });
+});
+
+// #480 (INF-11789's plan, part 1): when the kernel's out-of-memory killer stopped one task
+// program, systemd's default policy stopped the whole user service, the app's run with it.
+describe("a Linux user service after the system stops one of its programs", () => {
+  it("keeps the run and the work service running", () => {
+    const serviceLines = (unit: string) =>
+      unit.split("[Service]\n")[1]?.split("\n\n")[0]?.split("\n") ?? [];
+    for (const unit of [
+      bootUnit({ launcher: LAUNCHER, env: {} }),
+      serviceUnit({ launcher: LAUNCHER, dataDir: "/d", env: {} }),
+    ]) {
+      expect(serviceLines(unit)).toContain("OOMPolicy=continue");
+    }
   });
 });
 

@@ -1,6 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import type { Options } from "@anthropic-ai/claude-agent-sdk";
 import { processRoots } from "../placed/processRoots";
+import { asTaskProgram } from "../taskPrograms";
 
 /**
  * The Claude client a session's query runs, spawned by the app through the
@@ -44,7 +45,8 @@ export class ClaudeClientExit {
  * abort signal the SDK names, unchanged, on piped streams without a terminal.
  * The client's stderr goes to the host log. With an owner, the client's PID
  * is that task's process root until it exits (docs/helper.md, "Running
- * tasks' resource use").
+ * tasks' resource use"), and it starts as a task's program, which Linux's
+ * out-of-memory killer picks before the app (`asTaskProgram`).
  */
 export function claudeClientSpawn(input: {
   stderr?: (data: string) => void;
@@ -52,7 +54,11 @@ export function claudeClientSpawn(input: {
   exit?: ClaudeClientExit;
 }): NonNullable<Options["spawnClaudeCodeProcess"]> {
   return (options) => {
-    const child = spawn(options.command, options.args, {
+    const command =
+      input.owner !== undefined
+        ? asTaskProgram(options.command, options.args)
+        : { file: options.command, args: options.args };
+    const child = spawn(command.file, command.args, {
       cwd: options.cwd,
       // The SDK received the session’s already-filtered hostEnv; do not re-add ambient switches or credentials.
       env: options.env,
