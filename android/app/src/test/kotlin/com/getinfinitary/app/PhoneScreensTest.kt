@@ -1055,13 +1055,13 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to freshTurn()))
         // An empty stage: the replaced message's Reverted mark is the older round, which a card up hides (INF-13077).
         inReach(computer, cards = JsonArray(emptyList()), changes = listOf(PhoneContract.takeBackMessage))
-        until { shown("last-turn-revert") }
+        until { showing("last-turn-revert") }
         compose.onNodeWithTag("last-turn-revert").assertContentDescriptionEquals(PhoneMessages.`shellLastTurnRevert`())
         compose.onNodeWithTag("last-turn-you", useUnmergedTree = true).performTouchInput { longClick() }
-        until { shown("last-turn-menu-edit") }
+        until { showing("last-turn-menu-edit") }
         compose.onNodeWithTag("last-turn-menu-revert").assertIsDisplayed()
         compose.onNodeWithTag("last-turn-menu-edit").performClick()
-        until { shown("replacing-mark") }
+        until { showing("replacing-mark") }
         compose.onNodeWithTag("message-input").assertTextEquals(words).assertIsFocused()
         compose.onNodeWithTag("replacing-drop").assertContentDescriptionEquals(PhoneMessages.`phoneComposerSendAsNew`())
         picture("message-box-replacing")
@@ -1073,7 +1073,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val sent = asked(computer, PhoneRequest.`converse`, before).single()["args"].list[0]
         assertEquals("$words, and Monday", sent["text"].text)
         assertEquals("ask-2", sent["replaces"].text)
-        until { shown("last-turn-older-reverted") }
+        until { showing("last-turn-older-reverted") }
         compose.onNodeWithTag("replacing-mark").assertDoesNotExist()
     }
 
@@ -1088,14 +1088,14 @@ class PhoneScreensTest : PhoneScreenFixture() {
         )
         val computer = StandInComputer(served)
         val session = inReach(computer, changes = listOf(PhoneContract.takeBackMessage))
-        until { shown("last-turn-revert") }
+        until { showing("last-turn-revert") }
         leaveTouchMode((compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView)
         compose.onNodeWithTag("last-turn").requestFocus().assertIsFocused().performKeyInput { pressKey(Key.Menu) }
-        until { shown("last-turn-menu-revert") }
+        until { showing("last-turn-menu-revert") }
         compose.onNodeWithTag("last-turn-menu-edit").assertIsDisplayed()
         val before = computer.invokes.size
         compose.onNodeWithTag("last-turn-menu-revert").performClick()
-        until { shown("last-turn-reverted") }
+        until { showing("last-turn-reverted") }
         compose.onNodeWithTag("last-turn-revert").assertDoesNotExist()
         picture("message-box-reverted")
         val asks = asked(computer, PhoneRequest.`takeBack`, before)
@@ -1106,7 +1106,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         until { computer.answer(); asked(computer, PhoneRequest.`lastTurn`, before).isNotEmpty() }
         // The last turn read again holds the mark, which settles the take back; the strip still reads Reverted.
         until { computer.answer(); session.intents.value.none { it.kind is PhoneIntent.Kind.TakeBack } }
-        assertTrue(shown("last-turn-reverted"))
+        assertTrue(showing("last-turn-reverted"))
         assertEquals(1, asked(computer, PhoneRequest.`takeBack`, before).size)
     }
 
@@ -1117,10 +1117,10 @@ class PhoneScreensTest : PhoneScreenFixture() {
             PhoneRequest.`takeBack`.raw to PhoneJson.obj("outcome" to JsonPrimitive("refused"), "reason" to JsonPrimitive("past-window")),
         ))
         inReach(computer, changes = listOf(PhoneContract.takeBackMessage))
-        until { shown("last-turn-revert") }
+        until { showing("last-turn-revert") }
         compose.onNodeWithTag("last-turn-revert").performClick()
-        until { shown("last-turn-reverted") }
-        until { computer.answer(); !shown("last-turn-reverted") }
+        until { showing("last-turn-reverted") }
+        until { computer.answer(); !showing("last-turn-reverted") }
         compose.onNodeWithText(PhoneMessages.`refuseNoMessageToRevert`()).assertIsDisplayed()
         compose.onNodeWithTag("last-turn-revert").assertIsDisplayed()
     }

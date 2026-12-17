@@ -80,7 +80,7 @@ abstract class PhoneScreenFixture {
     protected fun asked(computer: StandInComputer, request: PhoneRequest, from: Int = 0) =
         computer.invokes.drop(from).filter { it["channel"].text == request.raw }
 
-    protected fun shown(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    protected fun showing(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     /**
      * A session joined to the stand-in, in reach with the fixture's cards once every first read is answered. With

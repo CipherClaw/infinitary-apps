@@ -71,7 +71,7 @@ class ReportSheetTest : PhoneScreenFixture() {
         picture("report-sheet-reason")
         val before = computer.invokes.size
         compose.onNodeWithTag("report-send").performScrollTo().performClick()
-        until { computer.answer(); shown("report-more") }
+        until { computer.answer(); showing("report-more") }
         compose.onNodeWithTag("report-send").assertDoesNotExist()
         compose.onNodeWithTag("viewer-done").assertTextEquals(PhoneMessages.`phoneCommonDone`())
         compose.onAllNodesWithText(PhoneMessages.`phoneCommonDone`()).assertCountEquals(1)
@@ -89,7 +89,7 @@ class ReportSheetTest : PhoneScreenFixture() {
         val computer = StandInComputer()
         inReach(computer)
         compose.onNode(chartReport).performClick()
-        until { shown("report-line") }
+        until { showing("report-line") }
         compose.onNodeWithTag("report-line").assertTextEquals(PhoneMessages.`phoneReportUpdate`(`computer` = "Studio"))
         compose.onNodeWithTag("report-reason-other").performClick().assertIsSelected()
         compose.onNodeWithTag("report-send").assertIsNotEnabled()
@@ -103,21 +103,21 @@ class ReportSheetTest : PhoneScreenFixture() {
     @Test fun theFirstMatesReplyOffersReportFromALongPressAndTheContextMenuKey() {
         val computer = StandInComputer(mapOf(PhoneRequest.`lastTurn`.raw to conversation["lastTurn"]!!))
         inReach(computer, cards = JsonArray(emptyList()), changes = listOf(PhoneContract.outputReport))
-        until { shown("last-turn-reply") }
+        until { showing("last-turn-reply") }
         compose.onNodeWithTag("last-turn-reply", useUnmergedTree = true).performTouchInput { longClick() }
-        until { shown("last-turn-reply-report") }
+        until { showing("last-turn-reply-report") }
         compose.onNodeWithTag("last-turn-reply-report").assertTextContains(PhoneMessages.`phoneReportReply`()).performClick()
-        until { shown("report-sheet") }
+        until { showing("report-sheet") }
         compose.onNodeWithText(PhoneMessages.`phoneReportFactReply`()).assertExists()
         compose.onNodeWithText(PhoneMessages.`phoneReportFactFirstmate`()).assertExists()
         compose.onNodeWithTag("viewer-done").assertTextEquals(PhoneMessages.`phoneCommonCancel`()).performClick()
-        until { !shown("report-sheet") }
+        until { !showing("report-sheet") }
 
         leaveTouchMode((compose as androidx.compose.ui.test.junit4.AndroidComposeTestRule<*, *>).activity.window.decorView)
         compose.onNodeWithTag("last-turn").requestFocus().assertIsFocused().performKeyInput { pressKey(Key.Menu) }
-        until { shown("last-turn-reply-report") }
+        until { showing("last-turn-reply-report") }
         compose.onNodeWithTag("last-turn-reply-report").performClick()
-        until { shown("report-sheet") }
+        until { showing("report-sheet") }
         compose.onNodeWithText(PhoneMessages.`phoneReportFactReply`()).assertExists()
     }
 
@@ -129,10 +129,10 @@ class ReportSheetTest : PhoneScreenFixture() {
         val photo = hasTestTag("card-report") and hasAnyAncestor(hasTestTag("card-sample-photo"))
         until { compose.onAllNodes(photo).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(photo).performClick()
-        until { shown("report-sheet") }
+        until { showing("report-sheet") }
         compose.onNodeWithTag("report-reason-offensive").performClick()
         compose.onNodeWithTag("report-send").performScrollTo().performClick()
-        until { shown("report-more") }
+        until { showing("report-more") }
         compose.onNodeWithTag("report-line").assertTextEquals(PhoneMessages.`phoneReportSample`())
         picture("report-sheet-sample")
     }
