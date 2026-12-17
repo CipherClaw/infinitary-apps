@@ -814,6 +814,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Seitenadresse kopieren</string>
     <string name="cardBrowserCrewmateCannotSee">Das Crewmitglied sieht diese Seite nicht.</string>
+    <string name="cardBrowserDialogAnswer">Deine Antwort</string>
+    <string name="cardBrowserDialogCancel">Abbrechen</string>
+    <string name="cardBrowserDialogFailed">Die Seite hat diese Antwort nicht angenommen.</string>
+    <string name="cardBrowserDialogFirst">Beantworte zuerst den Dialog der Seite.</string>
+    <string name="cardBrowserDialogGone">Die Seite zeigt diesen Dialog nicht mehr.</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s meldet</string>
     <string name="cardBrowserEngineDebuggingOff">Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und ihre Richtlinie für %1$s schaltet das Remote-Debugging aus, das der Browser der Crew braucht (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und die Erweiterung %2$s, die ihre Richtlinie in %1$s installiert, ist nicht rechtzeitig gestartet.</string>
     <string name="cardBrowserEngineNotInstalled">Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und der Computer, auf dem diese Aufgabe läuft, hat keinen von beiden.</string>

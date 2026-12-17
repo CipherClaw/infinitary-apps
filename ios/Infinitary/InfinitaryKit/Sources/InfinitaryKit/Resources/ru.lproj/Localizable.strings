@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Скопировать адрес страницы";
 "cardBrowserCrewmateCannotSee" = "Член экипажа не видит эту страницу.";
+"cardBrowserDialogAnswer" = "Ваш ответ";
+"cardBrowserDialogCancel" = "Отменить";
+"cardBrowserDialogFailed" = "Страница не приняла этот ответ.";
+"cardBrowserDialogFirst" = "Сначала ответьте на диалоговое окно страницы.";
+"cardBrowserDialogGone" = "Страница больше не показывает это диалоговое окно.";
+"cardBrowserDialogOk" = "ОК";
+"cardBrowserDialogSays" = "%1$@ сообщает";
 "cardBrowserEngineDebuggingOff" = "Ваша организация разрешает открывать браузер экипажа только в установленном Chrome или Edge, а её политика для %1$@ отключает удалённую отладку, которая нужна браузеру экипажа (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Ваша организация разрешает открывать браузер экипажа только в установленном Chrome или Edge, а расширение %2$@, которое её политика устанавливает в %1$@, не запустилось вовремя.";
 "cardBrowserEngineNotInstalled" = "Ваша организация разрешает открывать браузер экипажа только в установленном Chrome или Edge, а на компьютере, где выполняется эта задача, нет ни того, ни другого.";

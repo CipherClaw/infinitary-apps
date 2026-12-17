@@ -779,6 +779,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">페이지 주소 복사</string>
     <string name="cardBrowserCrewmateCannotSee">선원은 이 페이지를 볼 수 없어요.</string>
+    <string name="cardBrowserDialogAnswer">내 답변</string>
+    <string name="cardBrowserDialogCancel">취소</string>
+    <string name="cardBrowserDialogFailed">페이지가 그 답변을 받지 않았어요.</string>
+    <string name="cardBrowserDialogFirst">페이지의 대화상자에 먼저 답해 주세요.</string>
+    <string name="cardBrowserDialogGone">페이지에 더 이상 그 대화상자가 없어요.</string>
+    <string name="cardBrowserDialogOk">확인</string>
+    <string name="cardBrowserDialogSays">%1$s 내용</string>
     <string name="cardBrowserEngineDebuggingOff">조직 설정에 따라 크루의 브라우저는 설치된 Chrome이나 Edge에서만 열 수 있는데, 조직의 %1$s 정책이 크루의 브라우저에 필요한 원격 디버깅을 꺼 두었어요 (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">조직 설정에 따라 크루의 브라우저는 설치된 Chrome이나 Edge에서만 열 수 있는데, 조직 정책이 %1$s에 설치하는 확장 프로그램 %2$s이(가) 제때 시작되지 않았어요.</string>
     <string name="cardBrowserEngineNotInstalled">조직 설정에 따라 크루의 브라우저는 설치된 Chrome이나 Edge에서만 열 수 있는데, 이 작업을 실행하는 컴퓨터에는 둘 다 없어요.</string>

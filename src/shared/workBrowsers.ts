@@ -70,13 +70,19 @@ export const browserOrders = {
   /**
    * The captain's input and Take control. With `here` (`browser-asks`), whether
    * the window the captain used is on that computer, where only Chrome can show
-   * a passkey's prompt (docs/task-browser.md, "A site's asks"). The input's
-   * answer carries what the page copied there and a right click left to the
-   * browser (`browser-copy-carried`).
+   * a passkey's prompt (docs/task-browser.md, "A site's asks"). With
+   * `dialogs` (`browser-page-dialogs`), whether that window shows a page's
+   * dialog for the captain to answer (docs/task-browser.md, "A page's
+   * dialog"). The input's answer carries what the page copied there and a
+   * right click left to the browser (`browser-copy-carried`).
    */
   "inf:task-browser:input": {
     effect: "change",
-    request: aboutBrowser({ input: taskBrowserInputSchema, here: z.boolean().optional() }),
+    request: aboutBrowser({
+      input: taskBrowserInputSchema,
+      here: z.boolean().optional(),
+      dialogs: z.boolean().optional(),
+    }),
     response: taskBrowserInputResultSchema,
   },
   /**
@@ -93,6 +99,7 @@ export const browserOrders = {
     request: aboutBrowser({
       handle: taskBrowserHandleSchema.optional(),
       here: z.boolean().optional(),
+      dialogs: z.boolean().optional(),
     }),
     response: taskBrowserCommandResultSchema,
   },

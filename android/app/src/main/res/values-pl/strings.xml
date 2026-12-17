@@ -884,6 +884,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Skopiuj adres strony</string>
     <string name="cardBrowserCrewmateCannotSee">Członek załogi nie widzi tej strony.</string>
+    <string name="cardBrowserDialogAnswer">Twoja odpowiedź</string>
+    <string name="cardBrowserDialogCancel">Anuluj</string>
+    <string name="cardBrowserDialogFailed">Strona nie przyjęła tej odpowiedzi.</string>
+    <string name="cardBrowserDialogFirst">Najpierw odpowiedz na okno dialogowe strony.</string>
+    <string name="cardBrowserDialogGone">Strona nie pokazuje już tego okna dialogowego.</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s informuje</string>
     <string name="cardBrowserEngineDebuggingOff">Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a jej zasady dla przeglądarki %1$s wyłączają zdalne debugowanie, którego przeglądarka załogi potrzebuje (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a rozszerzenie %2$s, które jej zasady instalują w przeglądarce %1$s, nie uruchomiło się na czas.</string>
     <string name="cardBrowserEngineNotInstalled">Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a na komputerze, na którym działa to zadanie, nie ma żadnej z nich.</string>

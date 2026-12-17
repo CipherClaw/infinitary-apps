@@ -849,6 +849,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Copier l’adresse de la page</string>
     <string name="cardBrowserCrewmateCannotSee">L’équipier ne voit pas cette page.</string>
+    <string name="cardBrowserDialogAnswer">Votre réponse</string>
+    <string name="cardBrowserDialogCancel">Annuler</string>
+    <string name="cardBrowserDialogFailed">La page n’a pas pris cette réponse.</string>
+    <string name="cardBrowserDialogFirst">Répondez d’abord à la boîte de dialogue de la page.</string>
+    <string name="cardBrowserDialogGone">La page n’affiche plus cette boîte de dialogue.</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s indique</string>
     <string name="cardBrowserEngineDebuggingOff">Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et sa stratégie pour %1$s désactive le débogage à distance dont le navigateur de l’équipage a besoin (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et l’extension %2$s que sa stratégie installe dans %1$s n’a pas démarré à temps.</string>
     <string name="cardBrowserEngineNotInstalled">Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et l’ordinateur qui exécute cette tâche n’a ni l’un ni l’autre.</string>

@@ -112,7 +112,7 @@ describe('taking control and handing it back (docs/task-browser.md, "Taking cont
     });
     page.opened.onRefused({ kind: "sign-in-box", url: "https://bank-login.example/" });
     page.opened.onPageError("Uncaught TypeError: private");
-    page.opened.onDialog("alert", "Welcome back, Sam");
+    page.dialog("alert", "Welcome back, Sam");
     page.opened.onNavigated("http://localhost:5173/account?code=secret");
     fire(TASK_BROWSER_IDLE_MS);
     expect(browsers.isOpen("t1")).toBe(true);

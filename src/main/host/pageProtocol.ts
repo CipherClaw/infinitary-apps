@@ -20,6 +20,7 @@ import {
   type HostBrowserPage,
   type HostBrowserViewport,
   type HostCookie,
+  type HostDialogAnswer,
   type HostPageEvents,
   type HostPageStorage,
 } from "@core/host";
@@ -582,6 +583,11 @@ export type ProtocolState = {
   holding: Holding;
   /** Each ask let run or still waiting, by its document's session and number. */
   asking: Map<string, { context: number; sessionId?: string; end: () => void }>;
+  /**
+   * The dialog each frame holds open, by its session (none for the page's
+   * own document): what ends it for the core once it closed, answered or not.
+   */
+  dialogs: Map<string, () => void>;
   /** What the page's guard told of its clipboard and its menu since the page opened, which each captain input compares at its own turn. */
   copying: Copying;
   /** The captain's last input to reach the page, which the next one waits for. */
@@ -642,6 +648,7 @@ export function protocolState(
     answerName: `a${randomUUID().replaceAll("-", "")}`,
     holding: newHolding(),
     asking: new Map(),
+    dialogs: new Map(),
     copying: {
       writes: 0,
       wrote: 0,
@@ -782,14 +789,11 @@ export function protocolMessage(
     for (const [key, ask] of state.asking) if (ask.sessionId === sessionId) endAsk(state, key);
   }
   if (method === "Page.javascriptDialogOpening") {
-    const kind = String(params.type ?? "dialog");
-    events.onDialog(kind, String(params.message ?? ""));
-    // A page leaving is let go; every other dialog is answered no, in the frame that raised it.
-    void sendTo(
-      "Page.handleJavaScriptDialog",
-      { accept: kind === "beforeunload" },
-      sessionId,
-    ).catch(() => undefined);
+    pageDialog(page, state, params, sessionId);
+    return true;
+  }
+  if (method === "Page.javascriptDialogClosed") {
+    endDialog(state, sessionId ?? "");
     return true;
   }
   // The rest is the page's own: a frame from another site logs nothing to the crewmate.
@@ -920,6 +924,59 @@ function pageAsked(
     .catch(() => answer(false));
 }
 
+/**
+ * A dialog a frame raised (docs/task-browser.md, "A page's dialog"): the
+ * page's call waits until the core answers, and the answer goes to the
+ * frame that raised it. A dialog that closed first, or a page that is gone,
+ * takes no answer; a core that fails answers Cancel, as a page leaving is
+ * let go.
+ */
+function pageDialog(
+  page: ProtocolPage,
+  state: ProtocolState,
+  params: Record<string, unknown>,
+  sessionId: string | undefined,
+): void {
+  const kind = String(params.type ?? "dialog");
+  const key = sessionId ?? "";
+  // A frame holds one dialog at a time: one still listed here closed unheard.
+  endDialog(state, key);
+  let end = (): void => undefined;
+  const ended = new Promise<void>((resolve) => {
+    end = resolve;
+  });
+  state.dialogs.set(key, end);
+  const answer = ({ accept, text }: HostDialogAnswer): void => {
+    if (state.dialogs.get(key) !== end || !page.alive()) return;
+    void page
+      .sendTo(
+        "Page.handleJavaScriptDialog",
+        { accept, ...(accept && text !== undefined ? { promptText: text } : {}) },
+        sessionId,
+      )
+      .catch(() => undefined);
+  };
+  void Promise.resolve()
+    .then(() =>
+      page.events.onDialog({
+        kind,
+        message: String(params.message ?? ""),
+        url: String(params.url || page.url()),
+        text: String(params.defaultPrompt ?? ""),
+        ended,
+      }),
+    )
+    .then(answer, () => answer({ accept: kind === "beforeunload" }));
+}
+
+/** A frame's dialog closed, answered or not, or the page is gone. */
+function endDialog(state: ProtocolState, key: string): void {
+  const end = state.dialogs.get(key);
+  if (!end) return;
+  state.dialogs.delete(key);
+  end();
+}
+
 /** An ask's call finished, or its document is gone. */
 function endAsk(state: ProtocolState, key: string): void {
   const ask = state.asking.get(key);
@@ -928,9 +985,10 @@ function endAsk(state: ProtocolState, key: string): void {
   ask.end();
 }
 
-/** The page is gone: every ask it still held ends. */
+/** The page is gone: every ask and dialog it still held ends. */
 export function endAsks(state: ProtocolState): void {
   for (const key of [...state.asking.keys()]) endAsk(state, key);
+  for (const key of [...state.dialogs.keys()]) endDialog(state, key);
 }
 
 /**

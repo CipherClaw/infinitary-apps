@@ -779,6 +779,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Sao chép địa chỉ trang</string>
     <string name="cardBrowserCrewmateCannotSee">Thủy thủ không thể thấy trang này.</string>
+    <string name="cardBrowserDialogAnswer">Câu trả lời của bạn</string>
+    <string name="cardBrowserDialogCancel">Hủy</string>
+    <string name="cardBrowserDialogFailed">Trang không nhận câu trả lời đó.</string>
+    <string name="cardBrowserDialogFirst">Hãy trả lời hộp thoại của trang trước.</string>
+    <string name="cardBrowserDialogGone">Trang không còn hiện hộp thoại đó.</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s cho biết</string>
     <string name="cardBrowserEngineDebuggingOff">Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng chính sách của tổ chức cho %1$s tắt gỡ lỗi từ xa mà trình duyệt của thủy thủ đoàn cần (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng tiện ích %2$s mà chính sách của tổ chức cài vào %1$s đã không khởi động kịp.</string>
     <string name="cardBrowserEngineNotInstalled">Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng máy tính chạy tác vụ này không có cái nào.</string>

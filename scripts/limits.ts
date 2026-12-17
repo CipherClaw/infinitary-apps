@@ -1322,6 +1322,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/taskBrowser.ts": {
     TASK_BROWSER_PAGE_MIN: physical("the view's room is clamped up to it; the page lays out there"),
     TASK_BROWSER_PAGE_MAX: physical("the view's room is clamped down to it; the page lays out there"),
+    TASK_BROWSER_DIALOG_TEXT_MAX: physical("the view shows a message's first 4,000 characters, and its answer field takes no more"),
     TASK_BROWSER_PASTE_MAX: physical("a longer paste carries no words; the page pastes from its own clipboard"),
     TASK_BROWSER_PLACES_MAX: physical("later things are left out of the read; a mark there still names its box"),
   },

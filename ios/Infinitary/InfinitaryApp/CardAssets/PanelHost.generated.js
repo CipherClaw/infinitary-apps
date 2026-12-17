@@ -26536,6 +26536,238 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The crewmate cannot see this page.`;
   }
+  function cardBrowserDialogAnswer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجابتك`;
+      case "de":
+        return `Deine Antwort`;
+      case "es":
+        return `Tu respuesta`;
+      case "fr":
+        return `Votre réponse`;
+      case "ja":
+        return `回答`;
+      case "ko":
+        return `내 답변`;
+      case "pl":
+        return `Twoja odpowiedź`;
+      case "pt-BR":
+        return `Sua resposta`;
+      case "ru":
+        return `Ваш ответ`;
+      case "vi":
+        return `Câu trả lời của bạn`;
+      case "zh-Hans":
+        return `你的回答`;
+      case "zh-Hant":
+        return `你的回答`;
+      case "en-XA":
+        return `[Ýöûŕ áñšŵéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Your answer‬`;
+    }
+    return `Your answer`;
+  }
+  function cardBrowserDialogCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function cardBrowserDialogFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تقبل الصفحة هذه الإجابة.`;
+      case "de":
+        return `Die Seite hat diese Antwort nicht angenommen.`;
+      case "es":
+        return `La página no aceptó esa respuesta.`;
+      case "fr":
+        return `La page n’a pas pris cette réponse.`;
+      case "ja":
+        return `ページはその回答を受け付けませんでした。`;
+      case "ko":
+        return `페이지가 그 답변을 받지 않았어요.`;
+      case "pl":
+        return `Strona nie przyjęła tej odpowiedzi.`;
+      case "pt-BR":
+        return `A página não aceitou essa resposta.`;
+      case "ru":
+        return `Страница не приняла этот ответ.`;
+      case "vi":
+        return `Trang không nhận câu trả lời đó.`;
+      case "zh-Hans":
+        return `页面没有接受这个回答。`;
+      case "zh-Hant":
+        return `頁面沒有接受這個回答。`;
+      case "en-XA":
+        return `[Ţĥé þáĝé ðîð ñöţ ţáķé ţĥáţ áñšŵéŕ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page did not take that answer.‬`;
+    }
+    return `The page did not take that answer.`;
+  }
+  function cardBrowserDialogFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجب عن مربع حوار الصفحة أولًا.`;
+      case "de":
+        return `Beantworte zuerst den Dialog der Seite.`;
+      case "es":
+        return `Responde primero al cuadro de diálogo de la página.`;
+      case "fr":
+        return `Répondez d’abord à la boîte de dialogue de la page.`;
+      case "ja":
+        return `先にページのダイアログに回答してください。`;
+      case "ko":
+        return `페이지의 대화상자에 먼저 답해 주세요.`;
+      case "pl":
+        return `Najpierw odpowiedz na okno dialogowe strony.`;
+      case "pt-BR":
+        return `Responda primeiro à caixa de diálogo da página.`;
+      case "ru":
+        return `Сначала ответьте на диалоговое окно страницы.`;
+      case "vi":
+        return `Hãy trả lời hộp thoại của trang trước.`;
+      case "zh-Hans":
+        return `请先回答页面的对话框。`;
+      case "zh-Hant":
+        return `請先回答頁面的對話框。`;
+      case "en-XA":
+        return `[Åñšŵéŕ ţĥé þáĝé'š ðîáļöĝ ƒîŕšţ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer the page's dialog first.‬`;
+    }
+    return `Answer the page's dialog first.`;
+  }
+  function cardBrowserDialogGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد الصفحة تعرض مربع الحوار هذا.`;
+      case "de":
+        return `Die Seite zeigt diesen Dialog nicht mehr.`;
+      case "es":
+        return `La página ya no muestra ese cuadro de diálogo.`;
+      case "fr":
+        return `La page n’affiche plus cette boîte de dialogue.`;
+      case "ja":
+        return `ページはそのダイアログをもう表示していません。`;
+      case "ko":
+        return `페이지에 더 이상 그 대화상자가 없어요.`;
+      case "pl":
+        return `Strona nie pokazuje już tego okna dialogowego.`;
+      case "pt-BR":
+        return `A página não mostra mais essa caixa de diálogo.`;
+      case "ru":
+        return `Страница больше не показывает это диалоговое окно.`;
+      case "vi":
+        return `Trang không còn hiện hộp thoại đó.`;
+      case "zh-Hans":
+        return `页面已不再显示这个对话框。`;
+      case "zh-Hant":
+        return `頁面已不再顯示這個對話框。`;
+      case "en-XA":
+        return `[Ţĥé þáĝé ñö ļöñĝéŕ šĥöŵš ţĥáţ ðîáļöĝ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page no longer shows that dialog.‬`;
+    }
+    return `The page no longer shows that dialog.`;
+  }
+  function cardBrowserDialogOk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسنًا`;
+      case "de":
+        return `OK`;
+      case "es":
+        return `Aceptar`;
+      case "fr":
+        return `OK`;
+      case "ja":
+        return `OK`;
+      case "ko":
+        return `확인`;
+      case "pl":
+        return `OK`;
+      case "pt-BR":
+        return `OK`;
+      case "ru":
+        return `ОК`;
+      case "vi":
+        return `OK`;
+      case "zh-Hans":
+        return `好`;
+      case "zh-Hant":
+        return `好`;
+      case "en-XA":
+        return `[ÖĶ ~]`;
+      case "ar-XB":
+        return `‮OK‬`;
+    }
+    return `OK`;
+  }
+  function cardBrowserDialogSays(input2) {
+    const site = input2.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقول ${site}`;
+      case "de":
+        return `${site} meldet`;
+      case "es":
+        return `${site} dice`;
+      case "fr":
+        return `${site} indique`;
+      case "ja":
+        return `${site} の内容`;
+      case "ko":
+        return `${site} 내용`;
+      case "pl":
+        return `${site} informuje`;
+      case "pt-BR":
+        return `${site} diz`;
+      case "ru":
+        return `${site} сообщает`;
+      case "vi":
+        return `${site} cho biết`;
+      case "zh-Hans":
+        return `${site} 显示`;
+      case "zh-Hant":
+        return `${site} 顯示`;
+      case "en-XA":
+        return `[${site} šáýš ~~]`;
+      case "ar-XB":
+        return `${site}‮ says‬`;
+    }
+    return `${site} says`;
+  }
   function cardBrowserEngineDebuggingOff(input2) {
     const browser = input2.browser;
     switch (currentLanguage()) {
@@ -238920,6 +239152,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserControlName,
     cardBrowserCopyAddress,
     cardBrowserCrewmateCannotSee,
+    cardBrowserDialogAnswer,
+    cardBrowserDialogCancel,
+    cardBrowserDialogFailed,
+    cardBrowserDialogFirst,
+    cardBrowserDialogGone,
+    cardBrowserDialogOk,
+    cardBrowserDialogSays,
     cardBrowserEngineDebuggingOff,
     cardBrowserEngineExtensionMissing,
     cardBrowserEngineNotInstalled,
@@ -245359,6 +245598,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserControlName": ["action", "holder"],
     "cardBrowserCopyAddress": [],
     "cardBrowserCrewmateCannotSee": [],
+    "cardBrowserDialogAnswer": [],
+    "cardBrowserDialogCancel": [],
+    "cardBrowserDialogFailed": [],
+    "cardBrowserDialogFirst": [],
+    "cardBrowserDialogGone": [],
+    "cardBrowserDialogOk": [],
+    "cardBrowserDialogSays": ["site"],
     "cardBrowserEngineDebuggingOff": ["browser"],
     "cardBrowserEngineExtensionMissing": ["browser", "extension"],
     "cardBrowserEngineNotInstalled": [],
@@ -268300,6 +268546,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** A passkey the captain let run with Use passkey: Chrome's own prompt answers it now. */
     allowed: literal(true).optional()
   });
+  const TASK_BROWSER_DIALOG_KINDS = ["alert", "confirm", "prompt"];
+  const TASK_BROWSER_DIALOG_TEXT_MAX = 4e3;
+  const taskBrowserDialogSchema = object({
+    id: number().int().positive(),
+    kind: _enum(TASK_BROWSER_DIALOG_KINDS),
+    site: string(),
+    message: string().max(TASK_BROWSER_DIALOG_TEXT_MAX),
+    text: string().max(TASK_BROWSER_DIALOG_TEXT_MAX).optional()
+  });
   const taskBrowserToldSchema = object({
     kind: literal("passkey"),
     site: string(),
@@ -268376,6 +268631,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       offer: offeredSignInSchema.optional(),
       /** While the captain holds it, what its page asks the captain now (docs/task-browser.md, "A site's asks"). */
       ask: taskBrowserAskSchema.optional(),
+      /** While the captain holds it, the dialog its page waits on the captain to answer (docs/task-browser.md, "A page's dialog"). */
+      dialog: taskBrowserDialogSchema.optional(),
       /** While the captain holds it, the passkey request it last told the site no to. */
       told: taskBrowserToldSchema.optional(),
       /** While the captain holds it, a move to another app it last refused, when no passkey was told since. */
@@ -268491,7 +268748,18 @@ ${FRAME_KEYBOARD_SCRIPT}
      * computer reads it again and allows its origin over http until Return
      * control or a stop.
      */
-    object({ kind: literal("http"), url: string().min(1).max(TASK_BROWSER_PASTE_MAX) })
+    object({ kind: literal("http"), url: string().min(1).max(TASK_BROWSER_PASTE_MAX) }),
+    /**
+     * The captain's OK (`accept`) or Cancel on the page's dialog numbered `id`
+     * (docs/task-browser.md, "A page's dialog"); with OK on a prompt, `text` is
+     * the answer the page gets.
+     */
+    object({
+      kind: literal("dialog"),
+      id: number().int().positive(),
+      accept: boolean(),
+      text: string().max(TASK_BROWSER_DIALOG_TEXT_MAX).optional()
+    })
   ]);
   const taskBrowserHandleSchema = object({
     session: string().min(1).max(64),

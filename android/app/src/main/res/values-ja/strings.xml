@@ -779,6 +779,13 @@
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">ページのアドレスをコピー</string>
     <string name="cardBrowserCrewmateCannotSee">乗組員にはこのページが見えません。</string>
+    <string name="cardBrowserDialogAnswer">回答</string>
+    <string name="cardBrowserDialogCancel">キャンセル</string>
+    <string name="cardBrowserDialogFailed">ページはその回答を受け付けませんでした。</string>
+    <string name="cardBrowserDialogFirst">先にページのダイアログに回答してください。</string>
+    <string name="cardBrowserDialogGone">ページはそのダイアログをもう表示していません。</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s の内容</string>
     <string name="cardBrowserEngineDebuggingOff">組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、組織の %1$s のポリシーが、クルーのブラウザーに必要なリモート デバッグをオフにしています (RemoteDebuggingAllowed)。</string>
     <string name="cardBrowserEngineExtensionMissing">組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、組織のポリシーが %1$s にインストールする拡張機能 %2$s が時間内に起動しませんでした。</string>
     <string name="cardBrowserEngineNotInstalled">組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、このタスクを実行しているコンピューターにはどちらもありません。</string>

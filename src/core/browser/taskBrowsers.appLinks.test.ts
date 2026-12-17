@@ -62,7 +62,7 @@ describe("a page's move to another app while the captain holds the browser", () 
   it("goes at Return control, and the crewmate's first look names only the site", async () => {
     const { browsers, browser, page, handle } = await held();
     page.opened.allow({ url: APP, topLevel: true });
-    page.opened.onDialog("alert", "Welcome back, Sam");
+    page.dialog("alert", "Welcome back, Sam");
     expect(await browsers.returnControl("t1", handle)).toEqual({ ok: true });
     expect(browsers.fact("t1")).not.toHaveProperty("toldApp");
     const look = (await browser.inspect({})).text;

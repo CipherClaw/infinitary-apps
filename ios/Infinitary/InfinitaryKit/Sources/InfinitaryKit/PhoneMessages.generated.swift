@@ -711,6 +711,13 @@ public enum PhoneMessages {
     public static func `cardBrowserControlName`(`action`: String, `holder`: String) -> String { PhoneWords.format("cardBrowserControlName", [`action`, `holder`]) }
     public static func `cardBrowserCopyAddress`() -> String { PhoneWords.format("cardBrowserCopyAddress", []) }
     public static func `cardBrowserCrewmateCannotSee`() -> String { PhoneWords.format("cardBrowserCrewmateCannotSee", []) }
+    public static func `cardBrowserDialogAnswer`() -> String { PhoneWords.format("cardBrowserDialogAnswer", []) }
+    public static func `cardBrowserDialogCancel`() -> String { PhoneWords.format("cardBrowserDialogCancel", []) }
+    public static func `cardBrowserDialogFailed`() -> String { PhoneWords.format("cardBrowserDialogFailed", []) }
+    public static func `cardBrowserDialogFirst`() -> String { PhoneWords.format("cardBrowserDialogFirst", []) }
+    public static func `cardBrowserDialogGone`() -> String { PhoneWords.format("cardBrowserDialogGone", []) }
+    public static func `cardBrowserDialogOk`() -> String { PhoneWords.format("cardBrowserDialogOk", []) }
+    public static func `cardBrowserDialogSays`(`site`: String) -> String { PhoneWords.format("cardBrowserDialogSays", [`site`]) }
     public static func `cardBrowserEngineDebuggingOff`(`browser`: String) -> String { PhoneWords.format("cardBrowserEngineDebuggingOff", [`browser`]) }
     public static func `cardBrowserEngineExtensionMissing`(`browser`: String, `extension`: String) -> String { PhoneWords.format("cardBrowserEngineExtensionMissing", [`browser`, `extension`]) }
     public static func `cardBrowserEngineNotInstalled`() -> String { PhoneWords.format("cardBrowserEngineNotInstalled", []) }
@@ -8480,6 +8487,13 @@ extension PhoneWords {
         "cardBrowserControlName": ["action", "holder"],
         "cardBrowserCopyAddress": [],
         "cardBrowserCrewmateCannotSee": [],
+        "cardBrowserDialogAnswer": [],
+        "cardBrowserDialogCancel": [],
+        "cardBrowserDialogFailed": [],
+        "cardBrowserDialogFirst": [],
+        "cardBrowserDialogGone": [],
+        "cardBrowserDialogOk": [],
+        "cardBrowserDialogSays": ["site"],
         "cardBrowserEngineDebuggingOff": ["browser"],
         "cardBrowserEngineExtensionMissing": ["browser", "extension"],
         "cardBrowserEngineNotInstalled": [],

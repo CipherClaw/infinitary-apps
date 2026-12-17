@@ -849,6 +849,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">Copiar o endereço da página</string>
     <string name="cardBrowserCrewmateCannotSee">O tripulante não vê esta página.</string>
+    <string name="cardBrowserDialogAnswer">Sua resposta</string>
+    <string name="cardBrowserDialogCancel">Cancelar</string>
+    <string name="cardBrowserDialogFailed">A página não aceitou essa resposta.</string>
+    <string name="cardBrowserDialogFirst">Responda primeiro à caixa de diálogo da página.</string>
+    <string name="cardBrowserDialogGone">A página não mostra mais essa caixa de diálogo.</string>
+    <string name="cardBrowserDialogOk">OK</string>
+    <string name="cardBrowserDialogSays">%1$s diz</string>
     <string name="cardBrowserEngineDebuggingOff">Sua organização só permite abrir o navegador da tripulação em um Chrome ou Edge instalado, e a política dela para o %1$s desativa a depuração remota de que o navegador da tripulação precisa (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">Sua organização só permite abrir o navegador da tripulação em um Chrome ou Edge instalado, e a extensão %2$s que a política dela instala no %1$s não iniciou a tempo.</string>
     <string name="cardBrowserEngineNotInstalled">Sua organização só permite abrir o navegador da tripulação em um Chrome ou Edge instalado, e o computador que executa esta tarefa não tem nenhum dos dois.</string>

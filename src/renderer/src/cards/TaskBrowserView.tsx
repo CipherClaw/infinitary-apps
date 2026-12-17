@@ -86,6 +86,7 @@ import { recordPillToneOf } from "./recordFooter";
 import { returnWordsOf } from "./returnWords";
 import { useStageFocusable } from "./SurfaceReveal";
 import { type AddressRefusal, TaskBrowserAddress } from "./TaskBrowserAddress";
+import { TaskBrowserDialog } from "./TaskBrowserDialog";
 import { TaskBrowserHttpOffer } from "./TaskBrowserHttpOffer";
 import { TaskTabStrip } from "./TaskTabStrip";
 import { NO_TAB_FACTS, taskTabFactsOf } from "./taskTabs";
@@ -1214,6 +1215,8 @@ export function TaskBrowserView({
   const sharingHeight = !question ? 0 : kept ? QUESTION_HEIGHT : CHROME_HEIGHT;
   // What the page asks the captain now, and a passkey or another app it told no to while its site shows.
   const ask = captain ? fact.ask : undefined;
+  // A dialog the page waits on the captain to answer (docs/task-browser.md, "A page's dialog").
+  const dialog = captain ? fact.dialog : undefined;
   const told = captain && !ask && fact.told?.site === fact.site ? fact.told : undefined;
   const toldApp =
     captain && !ask && !told && fact.toldApp?.site === fact.site ? fact.toldApp : undefined;
@@ -1486,77 +1489,105 @@ export function TaskBrowserView({
           )}
           {notice}
           {asks}
+          {/* The page's dialog sits over its picture, so the page keeps its room. */}
           <div
-            ref={input.ref}
-            data-browser-page=""
-            data-browser-input={captain && offWords === null && !point.on ? "captain" : undefined}
-            data-browser-off={captain && offWords !== null ? "" : undefined}
-            // Under the captain's control the page takes the keyboard and pointer
-            // as they come, unless changes are off or Point at holds its picture.
-            role={captain && offWords === null && !point.on ? "application" : undefined}
-            {...input.handlers}
             style={{
-              // Point at's marks sit over the picture wherever it is drawn.
               position: "relative",
               display: "flex",
-              justifyContent: fit ? "center" : "flex-start",
-              alignItems: "flex-start",
-              background: "var(--bg-1)",
+              flex: "1 1 auto",
+              minHeight: 0,
+              minWidth: 0,
               maxHeight: pageMaxHeight(
                 notice !== null,
                 sharingHeight,
                 topHeight,
                 (folded ? lineHeight + 1 : 0) + asksHeight,
               ),
-              overflow: fit ? "hidden" : "auto",
-              minHeight: 0,
-              flex: "1 1 auto",
-              outline: "none",
             }}
           >
-            <canvas
-              ref={canvas}
-              width={TASK_BROWSER_PAGE.width}
-              height={TASK_BROWSER_PAGE.height}
-              data-browser-canvas=""
-              data-browser-fit={fit ? "fit" : "actual"}
-              aria-label={
-                captain
-                  ? offWords
-                    ? m.cardBrowserPageYoursOff({ site: fact.site, off: offWords })
-                    : m.cardBrowserPageYours({ site: fact.site })
-                  : m.cardBrowserPageWatching({ site: fact.site })
-              }
-              role="img"
-              style={
-                fit
-                  ? {
-                      display: "block",
-                      width: "auto",
-                      height: "auto",
-                      maxWidth: "100%",
-                      maxHeight: pageMaxHeight(
-                        notice !== null,
-                        sharingHeight,
-                        topHeight,
-                        (folded ? lineHeight + 1 : 0) + asksHeight,
-                      ),
-                    }
-                  : // At its own size: one pixel of the picture per point.
-                    { display: "block", flex: "none" }
-              }
-            />
-            {point.on && (
-              <PagePointAtLayer
-                point={point}
-                owner={noteOwner}
-                canvas={canvasNode}
-                shows={captain}
-                openColumn={() => {
-                  if (!folded) return;
-                  if (docked) docked.onOpen?.();
-                  else talk?.onToggle(true, false);
-                }}
+            <div
+              ref={input.ref}
+              data-browser-page=""
+              data-browser-input={captain && offWords === null && !point.on ? "captain" : undefined}
+              data-browser-off={captain && offWords !== null ? "" : undefined}
+              // Under the captain's control the page takes the keyboard and pointer
+              // as they come, unless changes are off or Point at holds its picture.
+              role={captain && offWords === null && !point.on ? "application" : undefined}
+              {...input.handlers}
+              style={{
+                // Point at's marks sit over the picture wherever it is drawn.
+                position: "relative",
+                display: "flex",
+                justifyContent: fit ? "center" : "flex-start",
+                alignItems: "flex-start",
+                background: "var(--bg-1)",
+                maxHeight: pageMaxHeight(
+                  notice !== null,
+                  sharingHeight,
+                  topHeight,
+                  (folded ? lineHeight + 1 : 0) + asksHeight,
+                ),
+                overflow: fit ? "hidden" : "auto",
+                minHeight: 0,
+                minWidth: 0,
+                flex: "1 1 auto",
+                outline: "none",
+              }}
+            >
+              <canvas
+                ref={canvas}
+                width={TASK_BROWSER_PAGE.width}
+                height={TASK_BROWSER_PAGE.height}
+                data-browser-canvas=""
+                data-browser-fit={fit ? "fit" : "actual"}
+                aria-label={
+                  captain
+                    ? offWords
+                      ? m.cardBrowserPageYoursOff({ site: fact.site, off: offWords })
+                      : m.cardBrowserPageYours({ site: fact.site })
+                    : m.cardBrowserPageWatching({ site: fact.site })
+                }
+                role="img"
+                style={
+                  fit
+                    ? {
+                        display: "block",
+                        width: "auto",
+                        height: "auto",
+                        maxWidth: "100%",
+                        maxHeight: pageMaxHeight(
+                          notice !== null,
+                          sharingHeight,
+                          topHeight,
+                          (folded ? lineHeight + 1 : 0) + asksHeight,
+                        ),
+                      }
+                    : // At its own size: one pixel of the picture per point.
+                      { display: "block", flex: "none" }
+                }
+              />
+              {point.on && (
+                <PagePointAtLayer
+                  point={point}
+                  owner={noteOwner}
+                  canvas={canvasNode}
+                  shows={captain}
+                  openColumn={() => {
+                    if (!folded) return;
+                    if (docked) docked.onOpen?.();
+                    else talk?.onToggle(true, false);
+                  }}
+                />
+              )}
+            </div>
+            {dialog && (
+              <TaskBrowserDialog
+                key={dialog.id}
+                taskId={taskId}
+                dialog={dialog}
+                off={offWords}
+                offNote={offNote}
+                page={input.ref}
               />
             )}
           </div>

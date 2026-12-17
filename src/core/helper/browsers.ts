@@ -568,8 +568,9 @@ export class ComputerBrowsers {
         return { ok: true };
       }
       case "inf:task-browser:input": {
-        const [{ task, input, here }] = request as BrowserOrderRequest<"inf:task-browser:input">;
-        browsers.captainAt(task, here === true);
+        const [{ task, input, here, dialogs }] =
+          request as BrowserOrderRequest<"inf:task-browser:input">;
+        browsers.captainAt(task, here === true, dialogs === true);
         return browsers.captainInput(task, input);
       }
       case "inf:task-browser:places": {
@@ -577,8 +578,9 @@ export class ComputerBrowsers {
         return browsers.places(task);
       }
       case "inf:task-browser:take": {
-        const [{ task, handle, here }] = request as BrowserOrderRequest<"inf:task-browser:take">;
-        browsers.captainAt(task, here === true);
+        const [{ task, handle, here, dialogs }] =
+          request as BrowserOrderRequest<"inf:task-browser:take">;
+        browsers.captainAt(task, here === true, dialogs === true);
         return browsers.takeControl(task, handle);
       }
       case "inf:task-browser:ask": {

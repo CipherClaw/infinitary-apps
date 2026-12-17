@@ -954,6 +954,13 @@
     <string name="cardBrowserControlName">%2$s. %1$s</string>
     <string name="cardBrowserCopyAddress">نسخ عنوان الصفحة</string>
     <string name="cardBrowserCrewmateCannotSee">لا يرى فرد الطاقم هذه الصفحة.</string>
+    <string name="cardBrowserDialogAnswer">إجابتك</string>
+    <string name="cardBrowserDialogCancel">إلغاء</string>
+    <string name="cardBrowserDialogFailed">لم تقبل الصفحة هذه الإجابة.</string>
+    <string name="cardBrowserDialogFirst">أجب عن مربع حوار الصفحة أولًا.</string>
+    <string name="cardBrowserDialogGone">لم تعد الصفحة تعرض مربع الحوار هذا.</string>
+    <string name="cardBrowserDialogOk">حسنًا</string>
+    <string name="cardBrowserDialogSays">يقول %1$s</string>
     <string name="cardBrowserEngineDebuggingOff">لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، وسياستها لـ%1$s توقف التصحيح عن بُعد الذي يحتاجه متصفح الطاقم (RemoteDebuggingAllowed).</string>
     <string name="cardBrowserEngineExtensionMissing">لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، والإضافة %2$s التي تثبّتها سياستها في %1$s لم تبدأ في الوقت المحدد.</string>
     <string name="cardBrowserEngineNotInstalled">لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، والحاسوب الذي يشغّل هذه المهمة لا يحتوي على أيّ منهما.</string>

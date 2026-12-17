@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Seitenadresse kopieren";
 "cardBrowserCrewmateCannotSee" = "Das Crewmitglied sieht diese Seite nicht.";
+"cardBrowserDialogAnswer" = "Deine Antwort";
+"cardBrowserDialogCancel" = "Abbrechen";
+"cardBrowserDialogFailed" = "Die Seite hat diese Antwort nicht angenommen.";
+"cardBrowserDialogFirst" = "Beantworte zuerst den Dialog der Seite.";
+"cardBrowserDialogGone" = "Die Seite zeigt diesen Dialog nicht mehr.";
+"cardBrowserDialogOk" = "OK";
+"cardBrowserDialogSays" = "%1$@ meldet";
 "cardBrowserEngineDebuggingOff" = "Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und ihre Richtlinie für %1$@ schaltet das Remote-Debugging aus, das der Browser der Crew braucht (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und die Erweiterung %2$@, die ihre Richtlinie in %1$@ installiert, ist nicht rechtzeitig gestartet.";
 "cardBrowserEngineNotInstalled" = "Deine Organisation lässt den Browser der Crew nur in einem installierten Chrome oder Edge öffnen, und der Computer, auf dem diese Aufgabe läuft, hat keinen von beiden.";

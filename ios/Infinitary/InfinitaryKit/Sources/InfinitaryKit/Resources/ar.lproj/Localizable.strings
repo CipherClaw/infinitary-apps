@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "نسخ عنوان الصفحة";
 "cardBrowserCrewmateCannotSee" = "لا يرى فرد الطاقم هذه الصفحة.";
+"cardBrowserDialogAnswer" = "إجابتك";
+"cardBrowserDialogCancel" = "إلغاء";
+"cardBrowserDialogFailed" = "لم تقبل الصفحة هذه الإجابة.";
+"cardBrowserDialogFirst" = "أجب عن مربع حوار الصفحة أولًا.";
+"cardBrowserDialogGone" = "لم تعد الصفحة تعرض مربع الحوار هذا.";
+"cardBrowserDialogOk" = "حسنًا";
+"cardBrowserDialogSays" = "يقول %1$@";
 "cardBrowserEngineDebuggingOff" = "لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، وسياستها لـ%1$@ توقف التصحيح عن بُعد الذي يحتاجه متصفح الطاقم (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، والإضافة %2$@ التي تثبّتها سياستها في %1$@ لم تبدأ في الوقت المحدد.";
 "cardBrowserEngineNotInstalled" = "لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، والحاسوب الذي يشغّل هذه المهمة لا يحتوي على أيّ منهما.";

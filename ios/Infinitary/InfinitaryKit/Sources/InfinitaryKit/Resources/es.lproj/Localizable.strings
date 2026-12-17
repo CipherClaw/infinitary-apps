@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Copiar la dirección de la página";
 "cardBrowserCrewmateCannotSee" = "El tripulante no ve esta página.";
+"cardBrowserDialogAnswer" = "Tu respuesta";
+"cardBrowserDialogCancel" = "Cancelar";
+"cardBrowserDialogFailed" = "La página no aceptó esa respuesta.";
+"cardBrowserDialogFirst" = "Responde primero al cuadro de diálogo de la página.";
+"cardBrowserDialogGone" = "La página ya no muestra ese cuadro de diálogo.";
+"cardBrowserDialogOk" = "Aceptar";
+"cardBrowserDialogSays" = "%1$@ dice";
 "cardBrowserEngineDebuggingOff" = "Tu organización solo permite abrir el navegador de la tripulación en un Chrome o Edge instalado, y su política para %1$@ desactiva la depuración remota que necesita el navegador de la tripulación (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Tu organización solo permite abrir el navegador de la tripulación en un Chrome o Edge instalado, y la extensión %2$@ que su política instala en %1$@ no se inició a tiempo.";
 "cardBrowserEngineNotInstalled" = "Tu organización solo permite abrir el navegador de la tripulación en un Chrome o Edge instalado, y la computadora que ejecuta esta tarea no tiene ninguno.";

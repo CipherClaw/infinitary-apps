@@ -35,6 +35,11 @@ export class CaptainInput {
   async input(taskId: string, input: TaskBrowserInput): Promise<TaskBrowserInputResult> {
     const browser = this.core.browsers.get(taskId);
     if (browser?.control !== "captain") return NOT_YOURS;
+    if (input.kind === "dialog") return this.core.dialogs.answer(browser, input);
+    // A page with a dialog open takes no input until it closes; another page may still be picked.
+    if (browser.dialog && input.kind !== "page") {
+      return { ok: false, text: m.cardBrowserDialogFirst() };
+    }
     try {
       if (input.kind === "page") {
         const entry = browser.pages[input.page - 1];

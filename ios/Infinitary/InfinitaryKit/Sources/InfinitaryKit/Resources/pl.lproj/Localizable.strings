@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Skopiuj adres strony";
 "cardBrowserCrewmateCannotSee" = "Członek załogi nie widzi tej strony.";
+"cardBrowserDialogAnswer" = "Twoja odpowiedź";
+"cardBrowserDialogCancel" = "Anuluj";
+"cardBrowserDialogFailed" = "Strona nie przyjęła tej odpowiedzi.";
+"cardBrowserDialogFirst" = "Najpierw odpowiedz na okno dialogowe strony.";
+"cardBrowserDialogGone" = "Strona nie pokazuje już tego okna dialogowego.";
+"cardBrowserDialogOk" = "OK";
+"cardBrowserDialogSays" = "%1$@ informuje";
 "cardBrowserEngineDebuggingOff" = "Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a jej zasady dla przeglądarki %1$@ wyłączają zdalne debugowanie, którego przeglądarka załogi potrzebuje (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a rozszerzenie %2$@, które jej zasady instalują w przeglądarce %1$@, nie uruchomiło się na czas.";
 "cardBrowserEngineNotInstalled" = "Twoja organizacja pozwala otwierać przeglądarkę załogi tylko w zainstalowanym Chrome lub Edge, a na komputerze, na którym działa to zadanie, nie ma żadnej z nich.";

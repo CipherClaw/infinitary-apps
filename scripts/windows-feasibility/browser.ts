@@ -63,7 +63,7 @@ async function observeBrowser(evidence: string) {
       onDownload: () => undefined,
       onNavigated: () => {},
       onLoadFailed: () => {},
-      onDialog: () => {},
+      onDialog: async () => ({ accept: false }),
       onFileChooser: () => {},
       onPicker: () => {},
       onPopup: () => undefined,

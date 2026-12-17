@@ -131,7 +131,7 @@ describe('a key the page shows after a handback (docs/task-browser.md, "A signed
 
   it("reads a dialog's message with the key hidden", async () => {
     const { browser, page } = await shownKey();
-    page.opened.onDialog("alert", `Copied ${KEY}`);
+    page.dialog("alert", `Copied ${KEY}`);
     const read = await browser.inspect({});
     expect(read.text).toContain(`alert "Copied ${KEY_HIDDEN}"`);
     expect(read.text).not.toContain(KEY);
@@ -411,7 +411,7 @@ describe('a console\'s one-time keys after a handback (docs/task-browser.md, "A 
   it("reads a key in a dialog's message and in the page's title as hidden", async () => {
     const { browser, page } = await shownConsole();
     page.pageTitle = `App ${CONSOLE.consumerKey}`;
-    page.opened.onDialog("alert", `Copied ${CONSOLE.bearerToken}`);
+    page.dialog("alert", `Copied ${CONSOLE.bearerToken}`);
     const read = await browser.inspect({});
     expect(read.page?.title).toBe(`App ${KEY_HIDDEN}`);
     expect(read.text).toContain(`alert "Copied ${KEY_HIDDEN}"`);

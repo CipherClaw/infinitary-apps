@@ -193,7 +193,7 @@ async function opening(downloads?: string): Promise<{
   const open: HostBrowserOpen = {
     onNavigated: ignore,
     onLoadFailed: ignore,
-    onDialog: ignore,
+    onDialog: async () => ({ accept: false }),
     onFileChooser: ignore,
     onPicker: ignore,
     onPopup: () => undefined,

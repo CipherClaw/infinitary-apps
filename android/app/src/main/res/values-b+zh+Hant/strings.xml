@@ -779,6 +779,13 @@
     <string name="cardBrowserControlName">%2$s。%1$s</string>
     <string name="cardBrowserCopyAddress">複製網頁網址</string>
     <string name="cardBrowserCrewmateCannotSee">船員看不到這個網頁。</string>
+    <string name="cardBrowserDialogAnswer">你的回答</string>
+    <string name="cardBrowserDialogCancel">取消</string>
+    <string name="cardBrowserDialogFailed">頁面沒有接受這個回答。</string>
+    <string name="cardBrowserDialogFirst">請先回答頁面的對話框。</string>
+    <string name="cardBrowserDialogGone">頁面已不再顯示這個對話框。</string>
+    <string name="cardBrowserDialogOk">好</string>
+    <string name="cardBrowserDialogSays">%1$s 顯示</string>
     <string name="cardBrowserEngineDebuggingOff">你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而組織對 %1$s 的原則關閉了船員的瀏覽器所需的遠端偵錯（RemoteDebuggingAllowed）。</string>
     <string name="cardBrowserEngineExtensionMissing">你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而組織原則在 %1$s 中安裝的擴充功能 %2$s 沒有及時啟動。</string>
     <string name="cardBrowserEngineNotInstalled">你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而執行這項任務的電腦上兩者都沒有。</string>

@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Copier l’adresse de la page";
 "cardBrowserCrewmateCannotSee" = "L’équipier ne voit pas cette page.";
+"cardBrowserDialogAnswer" = "Votre réponse";
+"cardBrowserDialogCancel" = "Annuler";
+"cardBrowserDialogFailed" = "La page n’a pas pris cette réponse.";
+"cardBrowserDialogFirst" = "Répondez d’abord à la boîte de dialogue de la page.";
+"cardBrowserDialogGone" = "La page n’affiche plus cette boîte de dialogue.";
+"cardBrowserDialogOk" = "OK";
+"cardBrowserDialogSays" = "%1$@ indique";
 "cardBrowserEngineDebuggingOff" = "Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et sa stratégie pour %1$@ désactive le débogage à distance dont le navigateur de l’équipage a besoin (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et l’extension %2$@ que sa stratégie installe dans %1$@ n’a pas démarré à temps.";
 "cardBrowserEngineNotInstalled" = "Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et l’ordinateur qui exécute cette tâche n’a ni l’un ni l’autre.";

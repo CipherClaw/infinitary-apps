@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-page-dialogs",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A page's confirm, alert or prompt now waits for your answer in a task's browser",
+      "body": "When you have taken control of a task's browser, a page's own dialog, such as a confirm before paying, now shows over the page with OK and Cancel, and a prompt with a field for your answer. Enter is OK and Escape is Cancel. Before, the browser answered every such dialog Cancel at once, so a button that asked first, such as a form's Next, did nothing. This works on the computer the browser runs on and from a computer that controls it. While the crewmate drives, the page's dialog is still answered Cancel and the crewmate is told what it said.",
+      "picture": {
+        "dark": "task-browser-page-dialogs-dark.webp",
+        "light": "task-browser-page-dialogs-light.webp",
+        "alt": "A task's browser under your control with a page's confirm over it: the site says, the page's question, and Cancel and OK"
+      },
+      "noDocsSite": "The browser page lists what you can do while you have control; a page's own dialog now works as it does in any browser, so no step on it changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -15,7 +15,9 @@ import {
   type HostBrowserOpen,
   type HostBrowserPage,
   type HostBrowserRefusal,
+  type HostDialogAnswer,
   type HostDownloadOutcome,
+  type HostPageDialog,
   type HostPopup,
 } from "@core/host";
 import { createOrgTelemetry } from "@core/usageReport/createOrgTelemetry";
@@ -91,6 +93,7 @@ document.getElementById('facts').textContent = JSON.stringify({
 });</script>`,
   "/picture": `<!doctype html><title>Picture</title><img src="/refused.png"><img src="/allowed.png">`,
   "/dialog": `<!doctype html><title>Dialog</title><button id="ask" onclick="document.getElementById('said').textContent = String(confirm('Pay now?'))">Ask</button><p id="said"></p>`,
+  "/dialogs": `<!doctype html><title>Dialogs</title><button onclick="document.getElementById('said').textContent = 'confirm ' + confirm('Are you sure you have reviewed all information?')">Confirm</button><button onclick="document.getElementById('said').textContent = 'prompt ' + prompt('Your name?', 'Sam')">Prompt</button><p id="said"></p>`,
   "/file": `<!doctype html><title>File</title><input type="file" id="f">`,
   "/opens": `<!doctype html><title>Opener</title><button id="open" onclick="window.open('/second')">Open</button><button id="other" onclick="window.open('/refused-window')">Other</button>`,
   "/second": `<!doctype html><title>Second</title><p>second page</p>`,
@@ -322,7 +325,13 @@ function engine(
 
 /** A browser open as the core asks for one: its policy refuses `/refused` paths. */
 async function opening(
-  options: { popups?: boolean; downloads?: string; ask?: (kind: HostAskKind) => boolean } = {},
+  options: {
+    popups?: boolean;
+    downloads?: string;
+    ask?: (kind: HostAskKind) => boolean;
+    /** The core's answer to a page's dialog; Cancel when absent. */
+    dialog?: (dialog: HostPageDialog) => Promise<HostDialogAnswer>;
+  } = {},
 ): Promise<{ open: HostBrowserOpen; recorded: Recorded }> {
   const recorded: Recorded = {
     refused: [],
@@ -354,7 +363,10 @@ async function opening(
   const events = (sink: string[]) => ({
     onNavigated: (url: string) => sink.push(url),
     onLoadFailed: () => undefined,
-    onDialog: (kind: string, message: string) => recorded.dialogs.push(`${kind}: ${message}`),
+    onDialog: async (dialog: HostPageDialog): Promise<HostDialogAnswer> => {
+      recorded.dialogs.push(`${dialog.kind}: ${dialog.message}`);
+      return options.dialog?.(dialog) ?? { accept: false };
+    },
     onFileChooser: () => {
       recorded.choosers += 1;
     },
@@ -682,6 +694,47 @@ describe.skipIf(!chrome)("Google Chrome as the task browser's second engine", ()
     await page.click({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
     await until(() => recorded.choosers > 0 || undefined);
     page.close();
+  });
+
+  // A page's confirm and prompt wait on the captain's own answer (INF-14662: a site's
+  // Next opened a confirm the browser answered Cancel, so the captain's press did nothing).
+  it("holds a page's dialog until the core answers, and gives the page that answer", async () => {
+    const held: HostPageDialog[] = [];
+    const answers: ((answer: HostDialogAnswer) => void)[] = [];
+    const { open } = await opening({
+      dialog: (dialog) => {
+        held.push(dialog);
+        return new Promise((resolve) => answers.push(resolve));
+      },
+    });
+    const page = await engine().open(open);
+    await page.load(local("/dialogs"));
+    // The press goes on only once the dialog it opened is answered.
+    const confirmed = captainPress(page, "Confirm");
+    await until(() => answers.length === 1 || undefined);
+    expect(held[0]).toMatchObject({
+      kind: "confirm",
+      message: "Are you sure you have reviewed all information?",
+      url: local("/dialogs"),
+    });
+    answers[0]?.({ accept: true });
+    await confirmed;
+    expect(await until(() => textOf(page, "confirm"))).toBe("confirm true");
+    const prompted = captainPress(page, "Prompt");
+    await until(() => answers.length === 2 || undefined);
+    expect(held[1]).toMatchObject({ kind: "prompt", message: "Your name?", text: "Sam" });
+    answers[1]?.({ accept: true, text: "Ada Lovelace" });
+    await prompted;
+    expect(await until(() => textOf(page, "prompt"))).toBe("prompt Ada Lovelace");
+    // A dialog nobody answered ends with its page.
+    void captainPress(page, "Confirm").catch(() => undefined);
+    await until(() => answers.length === 3 || undefined);
+    let ended = false;
+    void held[2]?.ended.then(() => {
+      ended = true;
+    });
+    page.close();
+    expect(await until(() => ended || undefined)).toBe(true);
   });
 
   it("asks the core before a site's permission, grants a yes in Chrome, and takes it back", async () => {

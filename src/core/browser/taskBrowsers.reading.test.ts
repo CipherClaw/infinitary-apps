@@ -360,7 +360,7 @@ describe("a task's own browser", () => {
     page.opened.onPageError("Failed to load resource: net::ERR_BLOCKED_BY_CLIENT");
     page.opened.onPageError("Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED");
     page.opened.onPageError("TypeError: x is undefined");
-    page.opened.onDialog("alert", "Saved");
+    page.dialog("alert", "Saved");
     const first = await browser.inspect({});
     expect(first.text).toContain("websites over plain http: fonts.googleapis.com (2).");
     expect(first.text).toContain("another private one: 192.168.1.5.");

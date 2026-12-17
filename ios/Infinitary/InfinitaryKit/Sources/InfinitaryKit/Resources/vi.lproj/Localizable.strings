@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@. %1$@";
 "cardBrowserCopyAddress" = "Sao chép địa chỉ trang";
 "cardBrowserCrewmateCannotSee" = "Thủy thủ không thể thấy trang này.";
+"cardBrowserDialogAnswer" = "Câu trả lời của bạn";
+"cardBrowserDialogCancel" = "Hủy";
+"cardBrowserDialogFailed" = "Trang không nhận câu trả lời đó.";
+"cardBrowserDialogFirst" = "Hãy trả lời hộp thoại của trang trước.";
+"cardBrowserDialogGone" = "Trang không còn hiện hộp thoại đó.";
+"cardBrowserDialogOk" = "OK";
+"cardBrowserDialogSays" = "%1$@ cho biết";
 "cardBrowserEngineDebuggingOff" = "Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng chính sách của tổ chức cho %1$@ tắt gỡ lỗi từ xa mà trình duyệt của thủy thủ đoàn cần (RemoteDebuggingAllowed).";
 "cardBrowserEngineExtensionMissing" = "Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng tiện ích %2$@ mà chính sách của tổ chức cài vào %1$@ đã không khởi động kịp.";
 "cardBrowserEngineNotInstalled" = "Tổ chức của bạn chỉ cho phép mở trình duyệt của thủy thủ đoàn trong Chrome hoặc Edge đã cài đặt, nhưng máy tính chạy tác vụ này không có cái nào.";

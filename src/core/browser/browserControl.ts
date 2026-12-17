@@ -177,6 +177,8 @@ export class BrowserControl {
       return { ok: true };
     }
     const shownSite = options.site ?? signInSite(siteOf(addressOf(browser, browser.current)));
+    // Cancelled before the page settles, which waits on a page a dialog holds.
+    this.core.dialogs.end(browser);
     return this.core.serial(taskId, async () => {
       if (this.core.browsers.get(taskId) !== browser || browser.control !== "captain") {
         return { ok: false, text: "This browser stopped before control went back." };

@@ -671,6 +671,13 @@
 "cardBrowserControlName" = "%2$@。%1$@";
 "cardBrowserCopyAddress" = "ページのアドレスをコピー";
 "cardBrowserCrewmateCannotSee" = "乗組員にはこのページが見えません。";
+"cardBrowserDialogAnswer" = "回答";
+"cardBrowserDialogCancel" = "キャンセル";
+"cardBrowserDialogFailed" = "ページはその回答を受け付けませんでした。";
+"cardBrowserDialogFirst" = "先にページのダイアログに回答してください。";
+"cardBrowserDialogGone" = "ページはそのダイアログをもう表示していません。";
+"cardBrowserDialogOk" = "OK";
+"cardBrowserDialogSays" = "%1$@ の内容";
 "cardBrowserEngineDebuggingOff" = "組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、組織の %1$@ のポリシーが、クルーのブラウザーに必要なリモート デバッグをオフにしています (RemoteDebuggingAllowed)。";
 "cardBrowserEngineExtensionMissing" = "組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、組織のポリシーが %1$@ にインストールする拡張機能 %2$@ が時間内に起動しませんでした。";
 "cardBrowserEngineNotInstalled" = "組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、このタスクを実行しているコンピューターにはどちらもありません。";

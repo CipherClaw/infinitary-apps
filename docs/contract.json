@@ -90220,6 +90220,41 @@
                       "site"
                     ]
                   },
+                  "dialog": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "alert",
+                          "confirm",
+                          "prompt"
+                        ]
+                      },
+                      "site": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "site",
+                      "message"
+                    ]
+                  },
                   "told": {
                     "type": "object",
                     "properties": {
@@ -96881,6 +96916,32 @@
                 "required": [
                   "kind",
                   "url"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "dialog"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "accept": {
+                    "type": "boolean"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "accept"
                 ]
               }
             ]
@@ -157498,6 +157559,41 @@
                               "site"
                             ]
                           },
+                          "dialog": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "alert",
+                                  "confirm",
+                                  "prompt"
+                                ]
+                              },
+                              "site": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string",
+                                "maxLength": 4000
+                              },
+                              "text": {
+                                "type": "string",
+                                "maxLength": 4000
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "kind",
+                              "site",
+                              "message"
+                            ]
+                          },
                           "told": {
                             "type": "object",
                             "properties": {
@@ -195284,6 +195380,41 @@
                               "site"
                             ]
                           },
+                          "dialog": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "alert",
+                                  "confirm",
+                                  "prompt"
+                                ]
+                              },
+                              "site": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string",
+                                "maxLength": 4000
+                              },
+                              "text": {
+                                "type": "string",
+                                "maxLength": 4000
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "kind",
+                              "site",
+                              "message"
+                            ]
+                          },
                           "told": {
                             "type": "object",
                             "properties": {
@@ -195773,10 +195904,39 @@
                         "kind",
                         "url"
                       ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "dialog"
+                        },
+                        "id": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "accept": {
+                          "type": "boolean"
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 4000
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id",
+                        "accept"
+                      ]
                     }
                   ]
                 },
                 "here": {
+                  "type": "boolean"
+                },
+                "dialogs": {
                   "type": "boolean"
                 }
               },
@@ -195986,6 +196146,9 @@
                   ]
                 },
                 "here": {
+                  "type": "boolean"
+                },
+                "dialogs": {
                   "type": "boolean"
                 }
               },

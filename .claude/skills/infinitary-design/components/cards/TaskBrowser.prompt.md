@@ -130,6 +130,17 @@ The same line tells the captain holding the page that the browser refused a page
 That line goes when control changes hands.
 While the crewmate drives, nothing shows: every ask is answered no.
 
+**A page's dialog.**
+While the captain has control, a page's `alert`, `confirm` or `prompt` waits over the page's picture for the captain's answer, as in a person's browser (the app's `docs/task-browser.md`, "A page's dialog").
+A scrim of `--bg-0` at 60% covers the page's area, which takes no press while it shows, and keeps the picture in sight under it; Return control stays usable and answers the dialog Cancel.
+On it, `--space-4` from the top, sits a panel `5 × --space-9` wide at most: `--bg-2`, a `--line-2` hairline, `--radius-l`, `--shadow-2`, `--space-5` inside and `--space-3` between its parts.
+It reads `127.0.0.1:52011 says` in `--text-md` at weight 500, then the page's message in `--text-sm --fg-1` with its own line breaks, scrolling inside the panel when long; a prompt adds an Input labelled `Your answer` holding the page's own filled-in answer.
+Its foot, at the end, holds `Cancel` (ghost, with its `Esc` key) and `OK` (primary), `--space-2` apart; an alert has `OK` alone.
+Enter is OK and Escape is Cancel; the panel takes focus from the page (the prompt's field, else OK) and gives it back to the page when it goes.
+An answer the page no longer waits for says why in one `--text-sm --fg-2` status line above the buttons (`The page no longer shows that dialog.`).
+While a dialog waits, a press on the picture does nothing, and a key or input the page cannot take is refused in words (`Answer the page's dialog first.`).
+While the crewmate drives, nothing shows: the page's dialog is answered Cancel and the crewmate is told.
+
 **A move the browser refused.**
 The browser never sends a form twice, so Reload on a page that answers a form that was sent - a payment's confirmation or its error - is refused rather than sent again.
 The refusal says why in one line under the foot line, `--space-2` by `--space-3`, `--text-sm` `--fg-2`, as a status: `This page is the answer to a form that was sent, so reloading it would send the form again. The browser never sends a form twice: use the site's own links to see what became of it.` The line goes when the page moves, when the captain presses another of Back, Forward and Reload, or when control changes hands.
