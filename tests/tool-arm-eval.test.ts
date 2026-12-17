@@ -49,7 +49,22 @@ import { createPiSessionFactory } from "../src/core/pi/session.ts";
 import type { SessionBinding } from "../src/core/session/session.ts";
 import type { BoundTool, ToolOutput } from "../src/core/session/tools.ts";
 import { disposablePiAccounts, options, scriptedEndpoint } from "./helpers/accountEvalRun.ts";
+import { freshDatabase } from "./helpers/database.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
+
+// Every case host here opens its own database, and running every migration again took about half a
+// second of each host's build, enough to pass five seconds under load in a case building three.
+// Each host still gets its own connection, copied from one migrated image.
+vi.mock("../src/core/storage/db.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/core/storage/db.ts")>();
+  return {
+    ...actual,
+    openInMemoryDatabase: (throughVersion?: number) =>
+      throughVersion === undefined
+        ? freshDatabase(actual.openInMemoryDatabase)
+        : actual.openInMemoryDatabase(throughVersion),
+  };
+});
 
 // Intent: INF-9584's approved plan (part eval-arms) runs every crew evaluation in two arms - tools,
 // as a crewmate is served today, and commands, with the switch on in the isolated host - and gives a

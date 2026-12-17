@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tool-arm-eval-test-under-load",
+      "reason": "Only the tool-arm evaluation's own test changes: its case hosts copy their database from one migrated image instead of migrating again, so a case no longer runs out of time on a busy computer. Nothing in the app changes."
+    }
+  ]
+}
