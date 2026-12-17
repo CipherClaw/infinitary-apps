@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "request-six-late-journeys",
+      "reason": "Changes only which end-to-end tests the repository runs on matching branches."
+    }
+  ]
+}

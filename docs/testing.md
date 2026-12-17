@@ -1740,6 +1740,12 @@ Rows marked `request` also run on a task branch's request; these name journeys t
 | `src/core/pi/taskTools.ts` or `src/core/tasks/taskQuery.ts`, whose task rows the scenarios read through `lookUpTask` | `sequences.spec.ts`, `filed-task-model.spec.ts`, `sequences-claude.spec.ts` |
 | `src/core/orchestrator/heldWords.ts` or `crewSteer.ts` | `claude-account-switch.spec.ts` |
 | `patches/@earendil-works__pi-*`, renamed by every Pi upgrade since the patches carry its version | `decision-models.spec.ts`, `bedrock-provider.spec.ts` |
+| `src/core/orchestrator/sourceFactsRead.ts` | `bedrock-provider.spec.ts` |
+| `src/core/integrations/service.ts` | `reader-integrations.spec.ts` |
+| `src/core/orchestrator/firstmateTools.ts` or `src/core/orchestrator/firstmateTaskTools.ts` | `custom-context-compaction.spec.ts` |
+| `src/core/orchestrator/promptContext.ts`, whose prompt the stand-in reads | `dependency-wait.spec.ts` |
+| `src/core/tasks/taskDetail.ts`, which the journey reads through the running app | `card-action-feedback.spec.ts` |
+| `src/renderer/src/app/language.ts`, `src/shared/i18n/start.ts` or `src/shared/i18n/load.ts` | `knowledge-directions.spec.ts` |
 
 Directory paths match descendants, a path ending in `*` matches every file whose path starts with what comes before it, and other file paths match exactly.
 Each matched row reports its changed paths in the summary, including when existing rules already selected its files.
