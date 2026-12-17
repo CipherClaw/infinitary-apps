@@ -9,6 +9,7 @@ import { inMemoryWorkers, integrationWorkers, jobCores, jobMemory } from "./scri
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
+import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
 import TimeBalancedSequencer from "./tests/helpers/timeBalancedSequencer.ts";
 
 /**
@@ -407,7 +408,9 @@ export default defineConfig({
         // session runs its files in one page, so its setup clears what an
         // earlier file kept (tests/browser/freshPage.ts).
         extends: true,
-        plugins: [react()],
+        // Every library the page imports is in Vite's saved bundle before the
+        // first test, so Vite never reloads a page in the middle of one.
+        plugins: [react(), browserLibraries()],
         test: {
           name: "browser",
           include: ["tests/browser/**/*.test.{ts,tsx}"],

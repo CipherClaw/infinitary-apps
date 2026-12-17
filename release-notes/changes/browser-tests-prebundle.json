@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "browser-tests-prebundle",
+      "reason": "Test setup only: the browser test project bundles every library its page imports before its first test, so Vite no longer reloads a page in the middle of a test. Nothing in the app changes."
+    }
+  ]
+}
