@@ -1267,12 +1267,13 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path, root) => axiProcessBundle(root).has(path),
     readers: ["src/core/axi/secretTaskFolder.test.ts", "src/core/axi/secretAskStatus.test.ts"],
   },
-  // The resume tests reach the transfer through move wiring and OutgoingHomeMove,
-  // beyond two hops. They exercise shared cancellation, reuse and interrupted copies.
+  // The resume and pack tests reach the transfer through move wiring and OutgoingHomeMove,
+  // beyond two hops. They exercise shared cancellation, reuse, interrupted copies and the
+  // packs on their way.
   {
     owns: (path) =>
       path === "src/core/homeMove/outgoingRecord.ts" || path === "src/core/homeMove/outgoingRun.ts",
-    readers: ["src/core/homeMove/resume.test.ts"],
+    readers: ["src/core/homeMove/packs.test.ts", "src/core/homeMove/resume.test.ts"],
   },
   // Retention tests drive the inventory through the integration service or its barrel.
   {

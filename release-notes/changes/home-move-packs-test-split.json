@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "home-move-packs-test-split",
+      "reason": "Internal: the tests of a moved record crossing in packs moved whole out of the first mate move's test file into their own file with the same suite and test names; nothing a person sees changes."
+    }
+  ]
+}

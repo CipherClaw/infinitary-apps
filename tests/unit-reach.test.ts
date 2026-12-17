@@ -579,6 +579,16 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // docs/testing.md, "What a task branch requests": the pack tests drive the record copy's
+  // owner through tests/helpers/homeMoveHarness.ts and OutgoingHomeMove, three hops away.
+  it("keeps the pack tests selected for the record copy's owner", () => {
+    const readers = ["src/core/homeMove/packs.test.ts"];
+    const owner = "src/core/homeMove/outgoingRecord.ts";
+    expect(directUnitReach([owner], readers, root)).toEqual(readers);
+    expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the record owners device pairing keeps behind
   // its own methods select the tests that drive them. These are readers the Linux reach step runs;
   // Mac-listed and probe readers such as sshConnections.test.ts run elsewhere by design.
