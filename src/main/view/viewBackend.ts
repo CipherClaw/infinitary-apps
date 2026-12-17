@@ -346,9 +346,9 @@ export type ViewBackendOptions = {
   /**
    * The addresses heard announcing Infinitary on the local network, the
    * default dial's last way to that Mac (docs/devices.md, "Finding the home
-   * again"); none when absent.
+   * again"); none when absent. It ends when the dial's `signal` does.
    */
-  find?: () => Promise<readonly string[]>;
+  find?: (signal?: AbortSignal) => Promise<readonly string[]>;
   /** Dials a Tailscale target through this computer's built-in Tailscale device when saved addresses fail. */
   dialTailscale?: (target: string, timeoutMs: number, signal?: AbortSignal) => Promise<Socket>;
   /**

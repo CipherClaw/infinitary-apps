@@ -1241,9 +1241,10 @@ export async function startApp(
         // it confirms setting up an approver on a home that cannot confirm the
         // person, and on a Windows PC also Take over (docs/devices.md, "Taking over").
         ownAuthentication: () => secrets?.authentication,
-        ...(findHome
-          ? { findHome: () => findHome(policy.remoteAccessSignal(["computer-windows"])) }
-          : {}),
+        // The view's dial hands the look its own signal, which ends with the
+        // policy's remote access and with the view's connection, so a look
+        // never outlives the window that started it.
+        ...(findHome ? { findHome } : {}),
         // A view runs no core, and still tells this Mac when its own app has an update.
         // Its update channel is kept in the data folder, beside a run too.
         updates: createInstalledUpdateChecker({

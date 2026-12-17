@@ -161,9 +161,14 @@ export type StartHelperOptions = {
   /**
    * Opens the WebSocket to the home: by default where the grant dials now,
    * read again on every dial (`homeDialOptions`), then every other address
-   * it keeps, then `findHome`, unless a test stands in its own.
+   * it keeps, then `findHome`, unless a test stands in its own. `signal`
+   * ends a dial still under way, as when the connection closes.
    */
-  dial?: (grant: DeviceGrant, reached: (at: string) => void) => Promise<WebSocket>;
+  dial?: (
+    grant: DeviceGrant,
+    reached: (at: string) => void,
+    signal?: AbortSignal,
+  ) => Promise<WebSocket>;
   /**
    * The addresses heard announcing Infinitary on the local network, the
    * dial's last way to the home (docs/helper.md, "Finding the home again"):

@@ -106,9 +106,11 @@ export type DialOptions = {
    * A connection's last way to its home (`dialHome`): the addresses heard
    * announcing Infinitary on the local network right now (`./findHome.ts`),
    * looked for only once every address the grant keeps did not answer with
-   * the home's key. Each is checked against that key like any other.
+   * the home's key. Each is checked against that key like any other. It is
+   * handed this dial's `signal`, so a dial that stops ends the look and every
+   * dns-sd or avahi-browse it started, never leaving one running after it.
    */
-  find?: () => Promise<readonly string[]>;
+  find?: (signal?: AbortSignal) => Promise<readonly string[]>;
   /** Told the address a connection's dial reached its home at (`dialHome`). */
   reached?: (at: string) => void;
   /**
@@ -507,7 +509,7 @@ async function pinnedRoute(
   if (options.find) {
     let found: readonly string[] = [];
     try {
-      found = await untilStopped(options.find(), options.signal);
+      found = await untilStopped(options.find(options.signal), options.signal);
     } catch {
       // Nothing heard on the local network is no way to the home.
     }
