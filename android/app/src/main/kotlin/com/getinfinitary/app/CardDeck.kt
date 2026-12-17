@@ -399,8 +399,13 @@ internal fun CardDeck(
         val at = round.indexOf(shownId)
         if (round.size > 1 && at >= 0) show(round[(at + by + round.size) % round.size])
     }
+    // The effect below outlives the composition that ran it, so the chords call the turn each composition makes: one kept
+    // from the first walked the cards and the shown card the deck first drew. A lambda, never `::turn`, which Compose keeps
+    // from the first composition.
+    val turnHere: (Int) -> Unit = { by -> turn(by) }
+    val turnNow by rememberUpdatedState(turnHere)
     DisposableEffect(pagerKeys) {
-        val turns: (Int) -> Unit = { turn(it) }
+        val turns: (Int) -> Unit = { turnNow(it) }
         val undoes: () -> Boolean = { undo() }
         pagerKeys?.turn = turns
         pagerKeys?.undo = undoes
