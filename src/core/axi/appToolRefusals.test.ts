@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
@@ -348,5 +351,32 @@ describe("a small object's fields given a flag each", () => {
     ]);
     expect(story.exitCode).toBe(2);
     expect(story.out.error).toBe("Unknown flag: --story-title");
+  });
+});
+
+describe("a JSON flag given @file", () => {
+  // Intent: INF-9709 part command-templates. Help's forms say a JSON flag also takes @file, and
+  // screening sessions sent emit's `--parts-json @parts.json`, which was refused as invalid JSON.
+  it("reads progress's --plan-json from the file it names", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "plan-json-"));
+    try {
+      const plan = [
+        { label: "Templates, flat flags, emit rule", short: "Build", state: "done" },
+        { label: "Command evaluation and replay gate", short: "Evaluate", state: "current" },
+      ];
+      writeFileSync(join(dir, "plan.json"), JSON.stringify(plan));
+      const res = await run("infinitary-task-axi", [
+        "progress",
+        "Screening round two scored",
+        "--plan-json",
+        `@${join(dir, "plan.json")}`,
+      ]);
+      expect(res.exitCode).toBe(0);
+      expect(res.calls.map((call) => call.params)).toEqual([
+        { text: "Screening round two scored", plan },
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

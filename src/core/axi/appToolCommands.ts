@@ -527,6 +527,21 @@ function fieldHelpLines(
   ];
 }
 
+/**
+ * A `--<flag>-json` value, read from its file when it is `@path` where the seat has files: help's
+ * forms say a JSON flag takes @file, and sessions sent `--parts-json @parts.json` (INF-9709).
+ * No JSON text starts with `@`, so the two readings never meet.
+ */
+function jsonFlagText(
+  raw: string,
+  files: boolean,
+  cwd: string,
+  flag: string,
+  help: string[],
+): string {
+  return files && raw.startsWith("@") ? readUtf8File(raw.slice(1), cwd, flag, help) : raw;
+}
+
 function readUtf8File(rawPath: string, cwd: string, label: string, help: string[]): string {
   const target = isAbsolute(rawPath) ? rawPath : resolve(cwd || ".", rawPath);
   try {
@@ -735,7 +750,13 @@ export function parseAppToolParams(
         );
         params[field.name] = field.oneOrMany && items.length === 1 ? items[0] : items;
       } else if (hasJson && field.jsonFlag) {
-        const raw = String(args.flags[field.jsonFlag]);
+        const raw = jsonFlagText(
+          String(args.flags[field.jsonFlag]),
+          files,
+          cwd,
+          field.jsonFlag,
+          help,
+        );
         let parsed: unknown;
         try {
           parsed = JSON.parse(raw);
@@ -783,7 +804,13 @@ export function parseAppToolParams(
       }
       params[field.name] = value;
     } else if (hasJson && field.jsonFlag) {
-      const raw = String(args.flags[field.jsonFlag]);
+      const raw = jsonFlagText(
+        String(args.flags[field.jsonFlag]),
+        files,
+        cwd,
+        field.jsonFlag,
+        help,
+      );
       let parsed: unknown;
       try {
         parsed = JSON.parse(raw);
@@ -983,9 +1010,7 @@ export function verbCallTemplate(
     } else if (shown && field.kind === "json") {
       const shape = shapeText(field.schema);
       // A shape past the cap, such as a story's or a card action's, is help's to give whole.
-      // Past the cap the field's own flag, whose value may be @file; --<flag>-json reads no @file,
-      // and shown `--actions-json <json|@file>`, sessions sent `--parts-json @parts.json` and were
-      // refused.
+      // Past the cap the field's own flag, as usage writes a JSON field, `<json|@file>`.
       flags.push(
         shape.length <= TEMPLATE_SHAPE_MAX
           ? `${field.jsonFlag ?? field.flag} <${shape}>`
