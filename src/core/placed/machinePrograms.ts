@@ -8,7 +8,9 @@ import { procOpenFiles, readLsof } from "./openFiles";
  * machines"). A Mac lists a name cut at 31 characters, and Linux at 15, so
  * each is matched from its start. Apple's container tool runs each container
  * as one Virtualization machine beside one runtime program; tart, Lima and UTM
- * run theirs through the same Virtualization service or through QEMU.
+ * run theirs through the same Virtualization service or through QEMU, as the
+ * Android emulator does; each booted iOS or iPadOS simulator runs under its own
+ * `launchd_sim`.
  */
 export const MACHINE_PROGRAMS: readonly string[] = [
   "com.apple.Virtualization.VirtualMachine",
@@ -18,6 +20,7 @@ export const MACHINE_PROGRAMS: readonly string[] = [
   "krunkit",
   "firecracker",
   "cloud-hypervisor",
+  "launchd_sim",
 ];
 
 /** Linux lists a program's name cut at 15 characters. */

@@ -21,6 +21,8 @@ export const MACHINE_FOLDERS: readonly MachineFolder[] = [
   { kind: "tart", parent: /\/\.tart\/vms\/([^/]+)\// },
   { kind: "lima", parent: /\/(?:\.lima|\.colima\/_lima)\/([^/]+)\// },
   { kind: "utm", parent: /\/([^/]+)\.utm\// },
+  { kind: "ios-simulator", parent: /\/com\.apple\.CoreSimulator\.SimDevice\.([0-9A-Fa-f-]{36})\// },
+  { kind: "android-avd", parent: /\/([^/]+)\.avd\// },
 ];
 
 /** The machines whose own folders hold `file`, by runtime and name. */
