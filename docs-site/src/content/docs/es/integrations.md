@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f407e1b53575bf10"
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -271,7 +271,7 @@ X prohíbe entrenar un modelo fundacional con sus publicaciones; con qué entren
 La configuración indica estas reglas y los precios de X antes de que pulses **Conectar**.
 Cuando se acaban tus créditos, la fila de X lo dice con **Abrir la consola de desarrolladores de X**, y las acciones de X no hacen nada hasta que compres más.
 Cuando X pide a Infinitary que vaya más despacio, esa acción espera lo que X diga antes de volver a ejecutarse.
-Lo que tu primer oficial y tu tripulación leen de X se queda en sus conversaciones guardadas durante 30 días; la fila de **Eliminar** en **Datos**, que nombra el contenido de X mientras haya una fila de X, lo elimina antes, y quitar una fila de X también lo elimina.
+Lo que tu primer oficial y tu tripulación leen de X se queda en sus conversaciones guardadas durante 30 días; la fila **Eliminar contenido de X** en **Datos**, que aparece mientras haya una fila de X, lo elimina antes y no toca el contenido de Google, y quitar una fila de X también lo elimina.
 Para conectar otra cuenta de X, pulsa **X** otra vez, deja elegida **La app que usa X** y dale otro nombre a su fila.
 Quitar una fila de X olvida su inicio de sesión; X mantiene el acceso de tu app hasta que lo quites en las apps conectadas de X, que la pestaña te ofrece abrir.
 Tu primer oficial también puede ofrecerte X en una tarjeta: su **Abrir Integraciones** abre esta configuración, y nada empieza hasta que pulses **Conectar**.

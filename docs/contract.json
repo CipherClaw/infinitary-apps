@@ -72670,8 +72670,15 @@
       "reach": "views",
       "request": {
         "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          }
+        ],
         "items": false,
-        "maxItems": 0
+        "maxItems": 1
       },
       "response": {
         "type": "object",

@@ -1053,7 +1053,13 @@ export function IntegrationsTab() {
         // A section is 32 above, and the tab's column already spaces each child by 12.
         <div data-integrations-data="" style={{ marginTop: `calc(${SECTION_GAP} - ${ROW_GAP})` }}>
           <SectionLabel>{INTEGRATIONS_WORDS.data}</SectionLabel>
-          <OutsideDataRow kept={kept} />
+          {xOffered ? (
+            kept.map((entry) => (
+              <OutsideDataRow key={entry.label} kept={[entry]} label={entry.label} />
+            ))
+          ) : (
+            <OutsideDataRow kept={kept} />
+          )}
           {inbox && (
             <InboxDeleteRow
               onDelete={() =>

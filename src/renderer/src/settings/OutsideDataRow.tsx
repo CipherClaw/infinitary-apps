@@ -13,10 +13,19 @@ import { SettingRow } from "./settingRows";
  * section (INF-952, INF-1094; docs/task-retention.md, "Words from outside"):
  * every saved conversation, on this computer and on the computers that run
  * its work, keeps a note where the Google or X content was, and every
- * other word stays. Armed on the first press and run on the second, as Purge
- * is. Absent where this build keeps none.
+ * other word stays. With `label`, the row is one kind's and deletes only
+ * that kind's words, since removing Google and deleting X content are the
+ * person's separate choices; without one, every kind in `kept` goes, as a
+ * home without the `x-integration` change does. Armed on the first press
+ * and run on the second, as Purge is. Absent where this build keeps none.
  */
-export function OutsideDataRow({ kept }: { kept: readonly KeptOutsideData[] }) {
+export function OutsideDataRow({
+  kept,
+  label,
+}: {
+  kept: readonly KeptOutsideData[];
+  label?: string;
+}) {
   const [armed, setArmed] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -35,7 +44,7 @@ export function OutsideDataRow({ kept }: { kept: readonly KeptOutsideData[] }) {
     setDeleting(true);
     setNote(null);
     void window.infinitary.retention
-      .deleteOutside()
+      .deleteOutside(label)
       .then((done: OutsideDataDeleted) => setNote(words.done(done)))
       .catch((caught) => setNote(caught instanceof Error ? caught.message : String(caught)))
       .finally(() => {

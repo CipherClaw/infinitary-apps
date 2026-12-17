@@ -266,13 +266,14 @@ export const upkeepChannels = {
    * Delete the words from outside every saved conversation on this
    * computer holds, now: a note takes their place, and a conversation
    * still working follows once it pauses (docs/task-retention.md, "Words
-   * from outside").
+   * from outside"). With a kind's fence label, only that kind's words go
+   * (the `x-integration` change); without one, every kind's.
    */
   "inf:retention:delete-outside": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([]),
+    request: z.tuple([keptOutsideDataSchema.shape.label.optional()]),
     response: outsideDataDeletedSchema,
   },
   /**

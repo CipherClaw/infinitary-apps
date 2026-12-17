@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f407e1b53575bf10"
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -271,7 +271,7 @@ X interdit d’entraîner un modèle de fondation sur ses publications ; ce sur 
 La configuration indique ces règles et les prix de X avant que vous appuyiez sur **Connecter**.
 Quand vos crédits sont épuisés, la ligne X l’indique avec **Ouvrir la console développeur de X**, et les actions de X ne font rien tant que vous n’en achetez pas d’autres.
 Quand X demande à Infinitary de ralentir, cette action attend le temps que X indique avant de repartir.
-Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer** sous **Données**, qui nomme le contenu X tant qu’une ligne X existe, l’efface plus tôt, et retirer une ligne X l’efface aussi.
+Ce que votre second et votre équipage lisent sur X reste 30 jours dans leurs conversations enregistrées ; la ligne **Supprimer le contenu X** sous **Données**, affichée tant qu’une ligne X existe, l’efface plus tôt et laisse le contenu Google intact, et retirer une ligne X l’efface aussi.
 Pour connecter un autre compte X, appuyez de nouveau sur **X**, gardez **L’app utilisée par X** choisie et donnez un autre nom à sa ligne.
 Retirer une ligne X oublie sa connexion ; X garde l’accès de votre app jusqu’à ce que vous le retiriez dans les apps connectées de X, que l’onglet propose d’ouvrir.
 Votre second peut aussi vous proposer X sur une carte : son **Ouvrir Intégrations** ouvre cette configuration, et rien ne démarre avant que vous appuyiez sur **Connecter**.

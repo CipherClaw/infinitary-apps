@@ -1022,7 +1022,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // INF-952: only the words from outside go, from every saved conversation
     // on this computer, and every other word stays (docs/task-retention.md,
     // "Words from outside").
-    "inf:retention:delete-outside": () => services.savedOutsideData.deleteNow(),
+    "inf:retention:delete-outside": (label) => services.savedOutsideData.deleteNow(label),
 
     // Keep a closed task's working files (docs/task-retention.md, "Keeping
     // working files longer"): the row's view, its length and Remove.

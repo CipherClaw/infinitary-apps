@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f407e1b53575bf10"
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -271,7 +271,7 @@ X cấm huấn luyện mô hình nền tảng trên các bài đăng của X; nh
 Phần thiết lập nêu các quy tắc này và giá của X trước khi bạn nhấn **Kết nối**.
 Khi hết tín dụng, hàng X báo điều đó kèm **Mở bảng điều khiển nhà phát triển của X**, và các thao tác của X không làm gì cho đến khi bạn mua thêm.
 Khi X yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng X nói rồi mới chạy lại.
-Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa** trong mục **Dữ liệu**, có nêu nội dung X khi đang có một hàng X, xóa sớm hơn, và gỡ một hàng X cũng xóa luôn.
+Những gì thuyền phó và thủy thủ đoàn đọc từ X được giữ trong các cuộc trò chuyện đã lưu của họ trong 30 ngày; hàng **Xóa nội dung X** trong mục **Dữ liệu**, hiện ra khi đang có một hàng X, xóa sớm hơn và không đụng đến nội dung Google, và gỡ một hàng X cũng xóa luôn.
 Để kết nối một tài khoản X khác, nhấn **X** lần nữa, giữ lựa chọn **Ứng dụng mà X dùng**, và đặt cho hàng của nó một tên khác.
 Gỡ một hàng X sẽ quên đăng nhập của nó; X vẫn giữ quyền truy cập của ứng dụng bạn cho đến khi bạn gỡ nó trong các ứng dụng đã kết nối của X, mà thẻ mục đề nghị mở cho bạn.
 Thuyền phó cũng có thể đề xuất X trên một thẻ: nút **Mở Tích hợp** trên thẻ mở phần thiết lập này, và không gì bắt đầu cho đến khi bạn nhấn **Kết nối**.

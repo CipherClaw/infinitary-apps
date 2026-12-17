@@ -3,13 +3,17 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
+  GOOGLE_DATA_KEPT,
   INTEGRATIONS_BROWSER_SIGN_IN_WORDS,
   INTEGRATIONS_MCP_WORDS,
   mcpOwnAppReturn,
 } from "../../src/shared/integrations";
+import { SAVED_OUTSIDE_DATA_WORDS } from "../../src/shared/savedOutsideData";
 import {
   X_CONNECTED_APPS_PAGE,
   X_CONSOLE_PAGE,
+  X_CONTENT,
+  X_DATA_KEPT_DAYS,
   X_MCP_ADDRESS,
   X_NAME,
   X_SCOPES,
@@ -179,6 +183,39 @@ test("X connects through the person's own app from its setup by keys, and its ro
       await pressKey(line.getByRole("button", { name: m.integrationsXSetupOpenPage() }), "Enter");
       await expect.poll(async () => (await opened()).slice(before)).toEqual([X_CONSOLE_PAGE]);
       x.notes.creditsGone = false;
+    });
+
+    // The captain's ruling on this change: Google's delete and X's are separate.
+    await test.step("the Data section deletes X content on its own row, and Google's row leaves it", async () => {
+      await leaveSettings(page);
+      await askFirstmate(page, X_SEARCH_MARKER);
+      await runFromSearch(app, page, "settings.integrations");
+      const data = tab.locator("[data-integrations-data]");
+      const rows = data.locator('[data-setting="delete-outside-data"]');
+      const google = rows.filter({ hasText: SAVED_OUTSIDE_DATA_WORDS.title([GOOGLE_DATA_KEPT]) });
+      const xData = rows.filter({
+        hasText: SAVED_OUTSIDE_DATA_WORDS.title([{ days: X_DATA_KEPT_DAYS, what: X_CONTENT }]),
+      });
+      await expect(rows).toHaveCount(2);
+      const remove = async (row: typeof rows) => {
+        await pressKey(
+          row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.delete, exact: true }),
+          "Enter",
+        );
+        await pressKey(
+          row.getByRole("button", { name: SAVED_OUTSIDE_DATA_WORDS.confirm, exact: true }),
+          "Enter",
+        );
+      };
+      // The first mate's conversation holds X's search answer and nothing from Google.
+      await remove(google);
+      await expect(google).toContainText(
+        SAVED_OUTSIDE_DATA_WORDS.done({ conversations: 0, waiting: 0 }),
+      );
+      await remove(xData);
+      await expect(xData).toContainText(
+        SAVED_OUTSIDE_DATA_WORDS.done({ conversations: 1, waiting: 0 }),
+      );
     });
 
     await test.step("the first mate's card for a second account opens the setup by its name, the kept app offered and nothing started", async () => {

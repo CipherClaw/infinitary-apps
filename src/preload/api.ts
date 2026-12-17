@@ -779,9 +779,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
     retention: {
       purge: () => readableRequest("inf:retention:purge", () => invoke("inf:retention:purge")),
       scope: () => invoke("inf:retention:scope"),
-      deleteOutside: () =>
+      deleteOutside: (label) =>
         readableRequest("inf:retention:delete-outside", () =>
-          invoke("inf:retention:delete-outside"),
+          label === undefined
+            ? invoke("inf:retention:delete-outside")
+            : invoke("inf:retention:delete-outside", label),
         ),
       keptFiles: () => invoke("inf:retention:kept-files:get"),
       keptFilesComputers: () => invoke("inf:retention:kept-files:computers"),

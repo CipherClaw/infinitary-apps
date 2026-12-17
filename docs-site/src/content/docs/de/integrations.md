@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f407e1b53575bf10"
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -271,7 +271,7 @@ X verbietet, ein Basismodell mit seinen Posts zu trainieren; womit dein KI-Anbie
 Die Einrichtung nennt diese Regeln und die Preise von X, bevor du **Verbinden** drückst.
 Wenn dein Guthaben aufgebraucht ist, sagt das die Zeile für X mit **Entwicklerkonsole von X öffnen**, und die Aktionen von X tun nichts, bis du neues kaufst.
 Wenn X Infinitary bittet, langsamer zu machen, wartet diese Aktion so lange, wie X sagt, bevor sie wieder läuft.
-Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile mit **Löschen** unter **Daten**, die X-Inhalte nennt, solange es eine Zeile für X gibt, löscht es früher, und das Entfernen einer Zeile für X löscht es auch.
+Was dein erster Offizier und deine Crew von X lesen, bleibt 30 Tage in ihren gespeicherten Unterhaltungen; die Zeile **X-Inhalte löschen** unter **Daten**, die erscheint, solange es eine Zeile für X gibt, löscht es früher und lässt Google-Inhalte in Ruhe, und das Entfernen einer Zeile für X löscht es auch.
 Für ein weiteres X-Konto drück **X** noch einmal, lass **Die App, die X verwendet** ausgewählt und gib seiner Zeile einen anderen Namen.
 Das Entfernen einer Zeile für X vergisst ihre Anmeldung; X behält den Zugriff deiner App, bis du ihn bei den verbundenen Apps von X entfernst, die der Tab dir zu öffnen anbietet.
 Dein erster Offizier kann dir X auch auf einer Karte anbieten: ihr **Integrationen öffnen** öffnet diese Einrichtung, und nichts beginnt, bevor du **Verbinden** drückst.

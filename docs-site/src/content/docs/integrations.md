@@ -238,7 +238,7 @@ X forbids training a foundation model on its posts; what your AI provider trains
 The setup says these rules and X's prices before **Connect**.
 When your credits run out, the X row says so with **Open X's developer console**, and X's actions do nothing until you buy more.
 When X asks Infinitary to slow down, that action waits as long as X says before it runs again.
-What your first mate and crew read from X stays in their saved conversations for 30 days; the **Delete** row under **Data**, which names X content while an X row is there, deletes it sooner, and removing an X row deletes it too.
+What your first mate and crew read from X stays in their saved conversations for 30 days; the **Delete X content** row under **Data**, shown while an X row is there, deletes it sooner and leaves Google content alone, and removing an X row deletes it too.
 To connect another X account, press **X** again, keep **The app X uses** picked, and give its row another name.
 Removing an X row forgets its sign-in; X keeps your app's access until you remove it in X's connected apps, which the tab offers to open.
 Your first mate can offer X on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.

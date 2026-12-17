@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
-    "f407e1b53575bf10"
+    "54d206328fd43375"
   "#a-server-that-needs-an-app-of-your-own":
     "7fc0b4984c79a0bb"
   "#what-each-action-may-do-without-asking-you":
@@ -271,7 +271,7 @@ O X proíbe treinar um modelo de base com os posts dele; com o que o seu provedo
 A configuração mostra essas regras e os preços do X antes de você pressionar **Conectar**.
 Quando seus créditos acabam, a linha do X avisa com **Abrir o console de desenvolvedor do X**, e as ações do X não fazem nada até você comprar mais.
 Quando o X pede ao Infinitary para ir mais devagar, essa ação espera o tempo que o X disser antes de rodar de novo.
-O que seu imediato e sua tripulação leem do X fica nas conversas salvas deles por 30 dias; a linha **Excluir** em **Dados**, que cita o conteúdo do X enquanto houver uma linha do X, exclui antes, e remover uma linha do X também exclui.
+O que seu imediato e sua tripulação leem do X fica nas conversas salvas deles por 30 dias; a linha **Excluir conteúdo do X** em **Dados**, mostrada enquanto houver uma linha do X, exclui antes e deixa o conteúdo do Google como está, e remover uma linha do X também exclui.
 Para conectar outra conta do X, pressione **X** de novo, mantenha **O app que X usa** escolhido e dê outro nome à linha dele.
 Remover uma linha do X esquece o login dela; o X mantém o acesso do seu app até você removê-lo nos apps conectados do X, que a aba oferece abrir.
 Seu imediato também pode oferecer o X em um cartão: o **Abrir Integrações** dele abre esta configuração, e nada começa até você pressionar **Conectar**.
