@@ -4,15 +4,25 @@ import type { McpOwnApp } from "./signIn";
 import type { McpSavedSignIn } from "./store";
 
 /**
- * Whether an app of the person's own may sign in where the page they approve
- * it on is `page` and its code and secret go to `token`: only on one host,
- * port included, read as a browser reads the address.
+ * The host an app of the person's own sends its code and secret to, when it
+ * is not the host of the page the person approves the app on, read as a
+ * browser reads each address, port included; undefined when both are on one
+ * host. Services such as X, Box and Google split the two, and a server may
+ * name any token address, so the wait for the browser names this host
+ * beside the page's (docs/integrations.md, "An app of the person's own").
+ * An address that cannot be read is named as written.
  */
-export function oneHost(page: string, token: string): boolean {
+export function tokenHostToName(page: string, token: string): string | undefined {
+  let host: string;
   try {
-    return new URL(page).host === new URL(token).host;
+    host = new URL(token).host;
   } catch {
-    return false;
+    return token.length <= 120 ? token : `${token.slice(0, 119)}…`;
+  }
+  try {
+    return new URL(page).host === host ? undefined : host;
+  } catch {
+    return host;
   }
 }
 

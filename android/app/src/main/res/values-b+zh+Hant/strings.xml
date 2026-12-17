@@ -2517,9 +2517,9 @@
     <string name="integrationsMcpOwnAppCopy">拷貝</string>
     <string name="integrationsMcpOwnAppHint">適用於不允許 App 自行註冊的伺服器。在那裡用這個返回位址註冊一個 App，然後輸入它的 ID，有用戶端密碼的話也一併輸入。Infinitary 會把用戶端密碼保存在機密中。</string>
     <string name="integrationsMcpOwnAppId">App ID</string>
-    <string name="integrationsMcpOwnAppOtherSite">%1$s 的登入頁面在 %2$s，但它的文件會把你 App 的代碼和用戶端密碼傳送到另一個網站 %3$s。對於跨網站的登入，Infinitary 不使用你自己的 App。</string>
     <string name="integrationsMcpOwnAppReturn">返回位址</string>
     <string name="integrationsMcpOwnAppSecret">App 的用戶端密碼（如有）</string>
+    <string name="integrationsMcpOwnAppTokenAt">你 App 的代碼和用戶端密碼會傳送到 %1$s。</string>
     <string name="integrationsMcpPolicyNone">你的組織的政策不允許任何 MCP 伺服器。</string>
     <string name="integrationsMcpPolicyOnly">你的組織的政策只允許這些 MCP 伺服器：%1$s。</string>
     <string name="integrationsMcpPolicySetting">你的組織的政策只允許列出的 MCP 伺服器，所以程式行不能設定 %1$s。</string>

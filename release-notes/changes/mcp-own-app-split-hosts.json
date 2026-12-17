@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "mcp-own-app-split-hosts",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Connect with an app of your own where a service signs in across two sites",
+      "body": "An MCP server whose sign-in page and token address are on different sites, as X's, Box's and Google's are, now connects with an app of your own. While your browser is open, the form names the site that receives your app's code and secret.",
+      "picture": {
+        "dark": "mcp-own-app-split-hosts-dark.webp",
+        "light": "mcp-own-app-split-hosts-light.webp",
+        "alt": "The MCP server form waiting for the browser, naming the sign-in page's address and the other address that receives the app's code and secret"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -55773,6 +55773,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
+              },
+              "tokenHost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
               }
             },
             "required": [
@@ -56508,6 +56513,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
+              },
+              "tokenHost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
               }
             },
             "required": [
@@ -57198,6 +57208,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -58229,6 +58244,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
+              },
+              "tokenHost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
               }
             },
             "required": [
@@ -58907,6 +58927,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -59607,6 +59632,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
+              },
+              "tokenHost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
               }
             },
             "required": [
@@ -60299,6 +60329,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -61043,6 +61078,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 8192
+                  },
+                  "tokenHost": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
                   }
                 },
                 "required": [
@@ -61727,6 +61767,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -62417,6 +62462,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -63127,6 +63177,11 @@
                     "maxLength": 64
                   },
                   "page": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
+                  },
+                  "tokenHost": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 8192
@@ -63876,6 +63931,11 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
+              },
+              "tokenHost": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
               }
             },
             "required": [
@@ -64547,6 +64607,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192
@@ -176912,6 +176977,11 @@
                 "maxLength": 64
               },
               "page": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "tokenHost": {
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8192

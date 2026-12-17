@@ -665,16 +665,21 @@ test("an MCP server that asks for a sign-in signs in from Settings by keys", asy
  * A web MCP server whose sign-in lets no app register itself, connected
  * with an app the person registered there (docs/integrations.md, "An app of
  * the person's own"; the goal: "let the person enter their own app's ID and
- * secret, kept in Secrets, and sign in with it").
+ * secret, kept in Secrets, and sign in with it"; and the captain's answer to
+ * question 1 of the X integration plan, "Any pair; the waiting form names
+ * the token host").
  *
  * - Promised result: Connect is refused before the browser opens, naming
  *   "Use an app of your own"; that button, by keys, shows the fixed return
  *   address and takes the app's ID and secret; Connect then opens the
- *   sign-in page for that app and its return address, and once the browser
- *   comes back the row opens with the secret in no file or view.
+ *   sign-in page for that app and its return address, the wait naming the
+ *   token address's host, which is not the page's; once the browser comes
+ *   back the code and secret reach only that host, and the row opens with
+ *   the secret in no file or view.
  * - Data: the stand-in notes server behind a sign-in with no registration
- *   address, which knows one app returning to the fixed address
- *   (`tests/helpers/mcpSignInStandIn.ts`), both on this computer.
+ *   address, whose token address is on a host of its own as X's, Box's and
+ *   Google's are, and which knows one app returning to the fixed address
+ *   (`tests/helpers/mcpSignInStandIn.ts`), all on this computer.
  * - Completion signal: the row's tools, and the stand-in's record of that
  *   one app and one lasting key.
  * - Platform prerequisites: the fixed return port free on this computer;
@@ -688,8 +693,10 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
   const stand = await serveSignInNotes("modern", {
     register: false,
     clientAuth: "client_secret_post",
+    tokenElsewhere: true,
     ownApp: { id: appId, redirect: mcpOwnAppReturn(), secret: appSecret },
   });
+  const tokenHost = new URL(stand.tokenAddress).host;
   try {
     launched = await launchSecrets({ userDataDir });
     const { app, page } = launched;
@@ -742,14 +749,21 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
       await typeInto(secretField, appSecret);
       await pressKey(secretField, "Enter");
 
-      await expect(
-        tab.locator(`[data-integration-mcp-signing-in="${MCP_NOTES_NAME}"]`),
-      ).toContainText(INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(MCP_NOTES_NAME), {
-        timeout: 30_000,
-      });
+      const waiting = tab.locator(`[data-integration-mcp-signing-in="${MCP_NOTES_NAME}"]`);
+      await expect(waiting).toContainText(
+        INTEGRATIONS_BROWSER_SIGN_IN_WORDS.waiting(MCP_NOTES_NAME),
+        {
+          timeout: 30_000,
+        },
+      );
       await expect.poll(async () => (await opened()).length).toBe(1);
       const [signInPage = ""] = await opened();
       const asked = new URL(signInPage);
+      expect(asked.host).not.toBe(tokenHost);
+      await expect(waiting).toContainText(m.integrationsSignInPageAt({ host: asked.host }));
+      await expect(waiting.locator("[data-integration-mcp-token-host]")).toHaveText(
+        m.integrationsMcpOwnAppTokenAt({ host: tokenHost }),
+      );
       expect(asked.searchParams.get("client_id")).toBe(appId);
       expect(asked.searchParams.get("redirect_uri")).toBe(mcpOwnAppReturn());
       expect(await stand.browse(signInPage)).toContain(
@@ -762,6 +776,7 @@ test("an MCP server that needs an app of your own signs in with its ID and secre
       await expect(row).toContainText(INTEGRATIONS_MCP_WORDS.connected, { timeout: 30_000 });
       expect([...stand.clients.keys()]).toEqual([appId]);
       expect(stand.lasting.size).toBe(1);
+      expect(stand.tokenHosts).toEqual([tokenHost]);
       const view = await page.evaluate(() => window.infinitary.integrations.list());
       expect(view.integrations.map((entry) => [entry.id, entry.signIn, entry.health])).toEqual([
         ["mcp-notes", true, "ok"],

@@ -2247,9 +2247,9 @@
 "integrationsMcpOwnAppCopy" = "コピー";
 "integrationsMcpOwnAppHint" = "アプリの自己登録を受け付けないサーバー向けです。そこでこの戻り先アドレスを指定してアプリを登録し、その ID と、あればシークレットを入力します。Infinitary はシークレットをシークレットに保管します。";
 "integrationsMcpOwnAppId" = "アプリ ID";
-"integrationsMcpOwnAppOtherSite" = "%1$@ のサインインページは %2$@ にありますが、そのドキュメントはアプリのコードとシークレットを別のサイトの %3$@ に送ります。Infinitary は、複数のサイトにまたがるサインインでは自分のアプリを使いません。";
 "integrationsMcpOwnAppReturn" = "戻り先アドレス";
 "integrationsMcpOwnAppSecret" = "アプリのシークレット（ある場合）";
+"integrationsMcpOwnAppTokenAt" = "アプリのコードとシークレットは %1$@ に送られます。";
 "integrationsMcpPolicyNone" = "組織のポリシーはどの MCP サーバーも許可していません。";
 "integrationsMcpPolicyOnly" = "組織のポリシーが許可している MCP サーバーは次のものだけです: %1$@。";
 "integrationsMcpPolicySetting" = "組織のポリシーは一覧にある MCP サーバーだけを許可しているため、プログラムの行で %1$@ は設定できません。";

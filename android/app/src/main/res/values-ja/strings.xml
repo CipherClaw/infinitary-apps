@@ -2517,9 +2517,9 @@
     <string name="integrationsMcpOwnAppCopy">コピー</string>
     <string name="integrationsMcpOwnAppHint">アプリの自己登録を受け付けないサーバー向けです。そこでこの戻り先アドレスを指定してアプリを登録し、その ID と、あればシークレットを入力します。Infinitary はシークレットをシークレットに保管します。</string>
     <string name="integrationsMcpOwnAppId">アプリ ID</string>
-    <string name="integrationsMcpOwnAppOtherSite">%1$s のサインインページは %2$s にありますが、そのドキュメントはアプリのコードとシークレットを別のサイトの %3$s に送ります。Infinitary は、複数のサイトにまたがるサインインでは自分のアプリを使いません。</string>
     <string name="integrationsMcpOwnAppReturn">戻り先アドレス</string>
     <string name="integrationsMcpOwnAppSecret">アプリのシークレット（ある場合）</string>
+    <string name="integrationsMcpOwnAppTokenAt">アプリのコードとシークレットは %1$s に送られます。</string>
     <string name="integrationsMcpPolicyNone">組織のポリシーはどの MCP サーバーも許可していません。</string>
     <string name="integrationsMcpPolicyOnly">組織のポリシーが許可している MCP サーバーは次のものだけです: %1$s。</string>
     <string name="integrationsMcpPolicySetting">組織のポリシーは一覧にある MCP サーバーだけを許可しているため、プログラムの行で %1$s は設定できません。</string>

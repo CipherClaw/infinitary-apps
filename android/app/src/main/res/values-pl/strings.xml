@@ -2784,9 +2784,9 @@
     <string name="integrationsMcpOwnAppCopy">Kopiuj</string>
     <string name="integrationsMcpOwnAppHint">Dla serwera, który nie pozwala żadnej aplikacji zarejestrować się samodzielnie. Zarejestruj tam aplikację z tym adresem zwrotnym, a potem wpisz jej identyfikator oraz sekret, jeśli go ma. Infinitary przechowuje sekret w Sekretach.</string>
     <string name="integrationsMcpOwnAppId">Identyfikator aplikacji</string>
-    <string name="integrationsMcpOwnAppOtherSite">Strona logowania serwera %1$s jest pod adresem %2$s, ale według jego dokumentów kod i sekret twojej aplikacji trafiają do %3$s, czyli do innej witryny. Infinitary nie używa własnej aplikacji, gdy logowanie jest rozdzielone między witryny.</string>
     <string name="integrationsMcpOwnAppReturn">Adres zwrotny</string>
     <string name="integrationsMcpOwnAppSecret">Sekret aplikacji, jeśli go ma</string>
+    <string name="integrationsMcpOwnAppTokenAt">Kod i sekret twojej aplikacji trafiają do %1$s.</string>
     <string name="integrationsMcpPolicyNone">Zasady twojej organizacji nie zezwalają na żaden serwer MCP.</string>
     <string name="integrationsMcpPolicyOnly">Zasady twojej organizacji zezwalają tylko na te serwery MCP: %1$s.</string>
     <string name="integrationsMcpPolicySetting">Zasady twojej organizacji zezwalają tylko na wymienione serwery MCP, więc wiersz programu nie może ustawić: %1$s.</string>

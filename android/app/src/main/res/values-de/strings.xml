@@ -2606,9 +2606,9 @@
     <string name="integrationsMcpOwnAppCopy">Kopieren</string>
     <string name="integrationsMcpOwnAppHint">Für einen Server, bei dem sich keine App selbst registrieren kann. Registriere dort eine App mit dieser Rücksprungadresse und gib dann ihre ID ein, und ihr Geheimnis, wenn sie eines hat. Infinitary bewahrt das Geheimnis in Geheimnisse auf.</string>
     <string name="integrationsMcpOwnAppId">App-ID</string>
-    <string name="integrationsMcpOwnAppOtherSite">Die Anmeldeseite von %1$s liegt auf %2$s, aber seine Dokumente schicken den Code und das Geheimnis deiner App an %3$s, eine andere Website. Infinitary verwendet keine eigene App mit einer Anmeldung, die über mehrere Websites verteilt ist.</string>
     <string name="integrationsMcpOwnAppReturn">Rücksprungadresse</string>
     <string name="integrationsMcpOwnAppSecret">App-Geheimnis, falls vorhanden</string>
+    <string name="integrationsMcpOwnAppTokenAt">Code und Geheimnis deiner App gehen an %1$s.</string>
     <string name="integrationsMcpPolicyNone">Die Richtlinie deiner Organisation erlaubt keinen MCP-Server.</string>
     <string name="integrationsMcpPolicyOnly">Die Richtlinie deiner Organisation erlaubt nur diese MCP-Server: %1$s.</string>
     <string name="integrationsMcpPolicySetting">Die Richtlinie deiner Organisation erlaubt nur aufgeführte MCP-Server, deshalb darf die Programmzeile %1$s nicht setzen.</string>

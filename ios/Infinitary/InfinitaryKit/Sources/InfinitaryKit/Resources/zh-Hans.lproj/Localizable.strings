@@ -2247,9 +2247,9 @@
 "integrationsMcpOwnAppCopy" = "拷贝";
 "integrationsMcpOwnAppHint" = "适用于不允许应用自行注册的服务器。在那里用这个返回地址注册一个应用，然后输入它的 ID，有密钥的话也输入密钥。Infinitary 会把密钥保存在机密中。";
 "integrationsMcpOwnAppId" = "应用 ID";
-"integrationsMcpOwnAppOtherSite" = "%1$@ 的登录页面在 %2$@，但它的文档会把你应用的代码和密钥发送到另一个站点 %3$@。对于跨站点的登录，Infinitary 不使用你自己的应用。";
 "integrationsMcpOwnAppReturn" = "返回地址";
 "integrationsMcpOwnAppSecret" = "应用密钥（如有）";
+"integrationsMcpOwnAppTokenAt" = "你应用的代码和密钥会发送到 %1$@。";
 "integrationsMcpPolicyNone" = "你的组织的策略不允许任何 MCP 服务器。";
 "integrationsMcpPolicyOnly" = "你的组织的策略只允许这些 MCP 服务器：%1$@。";
 "integrationsMcpPolicySetting" = "你的组织的策略只允许列出的 MCP 服务器，所以程序行不能设置 %1$@。";
