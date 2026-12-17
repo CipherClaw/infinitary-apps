@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { existsSync, renameSync, statSync } from "node:fs";
 import { speaksChangePresentations, speaksKnowledge, speaksSeed } from "@shared/contractFeatures";
 import { COMPUTER, PLACE_SAID } from "@shared/deviceNames";
@@ -667,6 +668,16 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   retireMoved(machine: string, taskId: string): Promise<void> {
     return this.copies.retireMoved(machine, taskId);
+  }
+
+  async letGoThere(machine: string, taskId: string): Promise<boolean> {
+    const answer = workOrders["inf:session:detach"].response.parse(
+      await this.options.devices.ask(machine, "inf:session:detach", [
+        { orderId: `detach:${randomUUID()}`, task: taskId },
+      ]),
+    );
+    // A computer that answers no `letGo` lets go as it did before it named it.
+    return answer.letGo !== false;
   }
 
   forgetExecution(taskId: string): void {

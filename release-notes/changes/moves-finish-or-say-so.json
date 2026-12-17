@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "moves-finish-or-say-so",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Moving a task off another computer finishes, and your first mate tells you when one does not",
+      "body": "Moving a started task off a computer that runs work, such as back to this computer, could fail with \"The task's conversation there is still held here\" and leave the task where it was, with only a line in its timeline. The move now waits until that computer lets go of the task's conversation, never cutting a turn still running there, and then finishes. When a move still does not finish, your first mate tells you why, in the card's thread where you asked for it or in your conversation.",
+      "noPicture": "No view changes: moves that failed now finish, and a failed one reaches your first mate's answer.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

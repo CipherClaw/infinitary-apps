@@ -61,6 +61,7 @@ import {
   switchOptionsOf,
 } from "./switchOptions";
 import type { TaskPlacement } from "./taskPlacement";
+import type { TypedWake } from "./wakes";
 
 export {
   ModelWaitError,
@@ -125,6 +126,8 @@ export type TaskMovesHost = {
   stopForSwitch(taskId: string): Promise<{ ok: boolean; text?: string }>;
   /** Hand a reopened crewmate what waits on its lane, or else a turn that carries on its work. */
   carryOn(task: TaskRuntime): void;
+  /** Wakes the first mate with a typed fact about the task (`FirstmateHooks.notifyOp`). */
+  tellFirstmate(taskId: string, wake: TypedWake): void;
 };
 
 /**
@@ -966,6 +969,8 @@ export class TaskMoves {
     by: "captain" | "firstmate",
     keep: readonly string[] = [],
     leaveBehind = false,
+    /** The card whose captain choice asked it (`ComputerMove.card`). */
+    card?: string,
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -1040,6 +1045,7 @@ export class TaskMoves {
           ? { away: { head: away.head, ...(away.at !== undefined ? { at: away.at } : {}) } }
           : {}),
         ...(away && SourceConfirmations.mayList(now, from) ? { listed: true as const } : {}),
+        ...(card ? { card } : {}),
       },
       {
         text: away
@@ -1344,6 +1350,9 @@ export class TaskMoves {
     const attempt = String(this.host.now());
     const pack = join(this.options.paths.crewmatesDir, taskId, "move", `move-${attempt}.pack`);
     let committed = false;
+    // The move stays waiting after the conversation here was let go: what
+    // waits on the lane goes once the work is no longer crossing.
+    let waitsThere = false;
     try {
       const runtime = this.host.runtime(taskId);
       if (runtime) {
@@ -1406,6 +1415,15 @@ export class TaskMoves {
           out = { head: manifest.head, branch: manifest.branch, repoDir: record.repoDir };
         } else {
           if (!machines?.moveOut) throw new Error("this Mac cannot reach that computer's work");
+          // That computer lets go of the conversation too before it packs:
+          // one in a turn, or carrying on by itself, keeps it, and the move
+          // waits for that turn's end as it waits for one this Mac follows.
+          if (machines.letGoThere && !(await machines.letGoThere(move.from, taskId))) {
+            this.options.tasks.placement.setComputerMove(taskId, move);
+            this.host.broadcastCrewCounts();
+            waitsThere = true;
+            return true;
+          }
           out = await machines.moveOut(move.from, taskId, attempt, pack, move.keep);
         }
       } catch (caught) {
@@ -1505,6 +1523,7 @@ export class TaskMoves {
       await rm(pack, { force: true }).catch(() => {});
       this.computerMoving.delete(taskId);
       this.host.broadcastCrewCounts();
+      if (waitsThere) this.host.deliverLane(taskId);
     }
     if (committed) {
       this.host.deliverLane(taskId);
@@ -1597,23 +1616,37 @@ export class TaskMoves {
   /**
    * A move that did not finish before its commit: the task stays where it
    * was, with its work and conversation there untouched, and its timeline
-   * and the feed say why. What the move made on the destination is
-   * removed next (`undoing`).
+   * and the feed say why. The first mate hears it as a typed fact, so it
+   * answers where the move was asked. What the move made on the destination
+   * is removed next (`undoing`).
    */
   private async endUnfinishedMove(taskId: string, reason: string): Promise<void> {
     const record = this.options.tasks.get(taskId);
     const move = record?.shape?.computer_move;
     if (!record || !move) return;
     const from = this.computerName(move.from);
+    const to = this.computerName(move.to);
     this.options.tasks.placement.setComputerMove(
       taskId,
       { ...move, phase: "undoing", problem: reason },
       {
-        text: `its move to ${this.computerName(move.to)} did not finish: ${reason}. It stays on ${from}`,
+        text: `its move to ${to} did not finish: ${reason}. It stays on ${from}`,
         actor: "host",
         feed: true,
       },
     );
+    this.host.tellFirstmate(taskId, {
+      facts: {
+        kind: "computer-move-unfinished",
+        task: { id: record.id, key: record.key || record.id, title: record.title },
+        from,
+        to,
+        reason,
+        by: move.by,
+        ...(move.card ? { card: move.card } : {}),
+        at: move.at,
+      },
+    });
     this.host.broadcastCrewCounts();
     await this.undoMovedDestination(taskId);
     this.host.deliverLane(taskId);

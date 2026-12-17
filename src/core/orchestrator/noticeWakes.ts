@@ -44,7 +44,7 @@ import { critiqueFindingsWords } from "./planCritiqueWords";
 import { readerSavedAnswer } from "./readerData";
 import type { SeatPauseClass } from "./seat";
 import type { SeatDigestTurn } from "./seatDigest";
-import type { KindWords, WakeFacts } from "./wakes";
+import type { KindWords, WakeFacts, WakeKeyedTask } from "./wakes";
 
 /** The facts of the first mate's own notices. */
 export type NoticeFacts =
@@ -211,6 +211,26 @@ export type NoticeFacts =
       line: "space" | "space-here";
       freeBytes: number;
       needBytes: number;
+    }
+  | {
+      /**
+       * A started task's move to another computer did not finish before its
+       * commit (docs/helper.md, "A move that does not finish"): the task stays
+       * where it was with its work and conversation. Told once per move, so
+       * the first mate answers where the move was asked.
+       */
+      kind: "computer-move-unfinished";
+      task: WakeKeyedTask;
+      /** The computers it was to leave and to reach, as Devices names them. */
+      from: string;
+      to: string;
+      /** Why it did not finish, as its timeline says. */
+      reason: string;
+      by: "captain" | "firstmate";
+      /** The card whose captain choice asked the move (`ComputerMove.card`). */
+      card?: string;
+      /** When the move was asked: one move's wake from the next. */
+      at: number;
     }
   | {
       /**
@@ -666,6 +686,21 @@ function renderMoveSpaceAsked(facts: Extract<WakeFacts, { kind: "move-space-aske
   return `${MOVE_SPACE_ASKED_OPENING}, under its line for ${computer}: it has ${moveSize(facts.freeBytes)} free and needs about ${moveSize(facts.needBytes)} ${purpose}, so it is short about ${moveSize(facts.needBytes - facts.freeBytes)}. The press is the captain's yes to one read-only look for disk space to free on that computer, on their plan's allowance; it permits deleting nothing. Follow Computer cleanup's procedure for this press.`;
 }
 
+function renderMoveUnfinished(
+  facts: Extract<WakeFacts, { kind: "computer-move-unfinished" }>,
+): string {
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const what = `[fm-op] task ${facts.task.key} "${facts.task.title}" did not move from ${facts.from} to ${facts.to}: ${facts.reason.replace(/[.\s]+$/, "")}. It stays on ${facts.from} with its work and conversation, and nothing of it moved.`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const where = facts.card
+    ? `The captain asked for it on card ${facts.card}: answer once in that card's thread, with ${seatTool("emit_card")} id ${facts.card} and reply.`
+    : facts.by === "firstmate"
+      ? "You asked for it on the captain's words: tell the captain where they asked for it."
+      : "The captain asked for it from the task's record: tell the captain in your conversation.";
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  return `${what} ${where} Say that it did not move and why, in plain words. Ask again with ${seatTool("move_task")} only on the captain's word.`;
+}
+
 export const PANEL_READS_FAILING_OPENING = "[fm-op] a read of the captain's panel";
 
 function renderPanelReadsFailing(
@@ -904,6 +939,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "freeze-recorded": (facts) => renderFreezeRecorded(facts),
   "panel-update-asked": (facts) => renderPanelUpdateAsked(facts),
   "move-space-asked": (facts) => renderMoveSpaceAsked(facts),
+  "computer-move-unfinished": (facts) => renderMoveUnfinished(facts),
   "panel-reads-failing": (facts) => renderPanelReadsFailing(facts),
   "panel-reads-asked": (facts) => renderPanelReadsAsked(facts),
   "team-queue-left": (facts) => renderTeamQueueLeft(facts),

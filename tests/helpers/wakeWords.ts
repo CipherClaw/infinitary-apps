@@ -45,6 +45,7 @@ export type FirstmateWakeKind =
   | "freeze-recorded"
   | "panel-update-asked"
   | "move-space-asked"
+  | "computer-move-unfinished"
   | "panel-reads-failing"
   | "panel-reads-asked"
   | "team-queue-left"

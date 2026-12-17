@@ -465,6 +465,12 @@ export type CrewMachines = {
   /** Removes a working copy a move left there (`PlacedCopies.retireMoved`). */
   retireMoved?(machine: string, taskId: string): Promise<void>;
   /**
+   * Asks that computer to let go of the task's conversation before a move
+   * packs its work (`PlacedSessions.letGoThere`): false while a turn runs
+   * there or its crewmate carries on by itself, which the move waits for.
+   */
+  letGoThere?(machine: string, taskId: string): Promise<boolean>;
+  /**
    * A moved task's conversation starts over where it runs now: what this Mac
    * kept of its conversation on the computer it left - the newest event, the
    * callbacks answered - is set aside, so the new one's numbers start fresh.

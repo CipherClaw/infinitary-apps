@@ -76,7 +76,7 @@ export async function moveTaskAsked(
     cards: CancelledLineCards;
     moves: Pick<TaskMoves, "requestComputerMove" | "cancelComputerMove">;
   },
-  tasks: Pick<TaskService, "get" | "resolve" | "placement">,
+  tasks: Pick<TaskService, "get" | "resolve">,
   ask: { taskId: string; computer: string | null; keep?: string[]; leaveBehind?: boolean },
   asked?: { fromCard?: string; why?: string },
 ): Promise<{ ok: boolean; text: string }> {
@@ -104,17 +104,14 @@ export async function moveTaskAsked(
     : undefined;
   // i18n-exempt: a tool answer served to the first mate
   if (named && !fromCard) return { ok: false, text: `Not moved: there is no card ${named}.` };
-  const done = await supervisor.moves.requestComputerMove(
+  // The move keeps the card from its ask: its cancel is said there, and so is
+  // a move that does not finish.
+  return supervisor.moves.requestComputerMove(
     ask.taskId,
     ask.computer,
     "firstmate",
     ask.keep,
     ask.leaveBehind === true,
+    fromCard,
   );
-  // A move that crossed at once has nothing left to cancel; one still
-  // waiting keeps the card its cancel is said on.
-  const waiting = tasks.get(record?.id ?? ask.taskId)?.shape?.computer_move;
-  if (done.ok && fromCard && record && waiting?.phase === "waiting")
-    tasks.placement.setComputerMove(record.id, { ...waiting, card: fromCard });
-  return done;
 }

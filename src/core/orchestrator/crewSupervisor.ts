@@ -510,6 +510,7 @@ export class CrewSupervisor {
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       stopForSwitch: (taskId) => this.steer.interruptFromCrewmateTab(taskId, { switching: true }),
       carryOn: (task) => this.turns.carryOn(task),
+      tellFirstmate: (taskId, wake) => this.routeCrewEvent(taskId, wake, "agent"),
     });
     const runbooks = options.runbooks;
     this.settling = createSettleOwners({
@@ -1393,12 +1394,18 @@ export class CrewSupervisor {
    * A task that runs on a computer that runs work, whose conversation no
    * crewmate here holds - this Mac restarted, and that computer runs its
    * turn or asks about it first - opens here now (src/core/placed/).
+   * Never while its work crosses to another computer: that computer let go
+   * of the conversation for the move, and what it says now, such as its
+   * client's end, waits there and is refused once the move commits
+   * (docs/helper.md, "The work crossing").
    */
   async adoptPlaced(taskId: string): Promise<void> {
     if (this.tasks.get(taskId)?.session) return;
     const record = this.options.tasks.get(taskId);
     if (!record?.deviceId || !TaskService.isResumable(record))
       throw new Error(`Task ${taskId} does not run on another computer.`);
+    if (this.moves.isCrossing(taskId) && record.shape?.computer_move?.from === record.deviceId)
+      throw new Error(`Task ${taskId} is moving off that computer.`);
     await this.sessions.resumeTask(taskId);
   }
 

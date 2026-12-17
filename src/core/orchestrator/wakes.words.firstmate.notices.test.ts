@@ -587,6 +587,59 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         "[fm-op] the captain pressed Look for space to free on the sheet that moves the first mate, under its line for MacBook Pro (this computer): it has 512 MB free and needs about 3.0 GB to prepare the move, so it is short about 2.5 GB. The press is the captain's yes to one read-only look for disk space to free on that computer, on their plan's allowance; it permits deleting nothing. Follow Computer cleanup's procedure for this press.",
     },
   ],
+  // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first
+  // mate, which answers on the card or message that asked for it."
+  "computer-move-unfinished": [
+    {
+      name: "a move the captain chose on a card, which the destination could not take",
+      wake: {
+        facts: {
+          kind: "computer-move-unfinished",
+          task: { ...TASK, key: "INF-204" },
+          from: "Kun's MacBook Pro",
+          to: "Kun's Mac mini",
+          reason: "the Mac mini's disk is full",
+          by: "firstmate",
+          card: "move-lab",
+          at: 1797224457494,
+        },
+      },
+      words:
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's MacBook Pro to Kun's Mac mini: the Mac mini's disk is full. It stays on Kun's MacBook Pro with its work and conversation, and nothing of it moved. The captain asked for it on card move-lab: answer once in that card's thread, with emit_card id move-lab and reply. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+    },
+    {
+      name: "a move the first mate asked on the captain's message, its reason ending in a full stop",
+      wake: {
+        facts: {
+          kind: "computer-move-unfinished",
+          task: { ...TASK, key: "INF-204" },
+          from: "Kun's Mac mini",
+          to: "Kun's MacBook Pro",
+          reason: "The task's conversation there is still held here.",
+          by: "firstmate",
+          at: 1797240945160,
+        },
+      },
+      words:
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to Kun's MacBook Pro: The task's conversation there is still held here. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. You asked for it on the captain's words: tell the captain where they asked for it. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+    },
+    {
+      name: "a move the captain pressed on the task's record",
+      wake: {
+        facts: {
+          kind: "computer-move-unfinished",
+          task: { ...TASK, key: "INF-204" },
+          from: "Kun's Mac mini",
+          to: "this computer",
+          reason: "this computer has no signed-in account that serves Claude Opus 5.5",
+          by: "captain",
+          at: 1797224457494,
+        },
+      },
+      words:
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to this computer: this computer has no signed-in account that serves Claude Opus 5.5. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. The captain asked for it from the task's record: tell the captain in your conversation. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+    },
+  ],
   // A read of the captain's panel failing for an hour (INF-6767's plan: "a card only when there is something to decide").
   "panel-reads-failing": [
     {
