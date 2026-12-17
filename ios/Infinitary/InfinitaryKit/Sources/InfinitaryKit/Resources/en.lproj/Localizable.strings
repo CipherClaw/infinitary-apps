@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "Filed for your first mate when %1$@ merged, as its merge card listed: %2$@";
 "feedGuidanceKeepsPlace" = "Your merge of \"%1$@\" is kept, and its change keeps its place. It merges once its crewmate says your newer words leave the work you approved as it was.";
 "feedHandedToFirstmate" = "Handed to your first mate, which does it with its own tools";
+"feedLineKeptByDirection" = "Stays in the heavy-run line here, as your direction says: %1$@";
+"feedLineKeptOnCard" = "Stays in the heavy-run line here: you kept it, so moving it is not offered again";
 "feedMerged" = "Merged";
 "feedMergesOnItsOwn" = "merges on its own";
 "feedModelCreditsRanOut" = "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets";

@@ -75623,6 +75623,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Handed to your first mate, which does it with its own tools`;
   }
+  function feedLineKeptByDirection(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى هنا في طابور التشغيلات الثقيلة، كما يقول توجيهك: ${direction}`;
+      case "de":
+        return `Bleibt hier in der Warteschlange für aufwendige Läufe, wie deine Vorgabe sagt: ${direction}`;
+      case "es":
+        return `Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: ${direction}`;
+      case "fr":
+        return `Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : ${direction}`;
+      case "ja":
+        return `方針どおり、ここで重い実行の順番待ちを続けます：${direction}`;
+      case "ko":
+        return `지침에 따라 여기 무거운 실행 대기열에 남습니다: ${direction}`;
+      case "pl":
+        return `Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: ${direction}`;
+      case "pt-BR":
+        return `Continua aqui na fila de execuções pesadas, como diz sua diretriz: ${direction}`;
+      case "ru":
+        return `Остаётся здесь в очереди тяжёлых запусков, как говорит ваше указание: ${direction}`;
+      case "vi":
+        return `Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: ${direction}`;
+      case "zh-Hans":
+        return `按你的指引，留在这里繁重运行的排队中：${direction}`;
+      case "zh-Hant":
+        return `按你的指引，留在這裡繁重執行的排隊中：${direction}`;
+      case "en-XA":
+        return `[Šţáýš îñ ţĥé ĥéáṽý-ŕûñ ļîñé ĥéŕé, áš ýöûŕ ðîŕéçţîöñ šáýš: ${direction} ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stays in the heavy-run line here, as your direction says: ‬${direction}`;
+    }
+    return `Stays in the heavy-run line here, as your direction says: ${direction}`;
+  }
+  function feedLineKeptOnCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى هنا في طابور التشغيلات الثقيلة: أبقيته، لذا لن يُعرض نقله مرة أخرى`;
+      case "de":
+        return `Bleibt hier in der Warteschlange für aufwendige Läufe: Du hast es behalten, daher wird kein Umzug mehr angeboten`;
+      case "es":
+        return `Sigue aquí en la cola de ejecuciones pesadas: lo mantuviste, así que ya no se ofrece moverlo`;
+      case "fr":
+        return `Reste ici dans la file des exécutions lourdes : vous l’avez gardé, donc son déplacement n’est plus proposé`;
+      case "ja":
+        return `ここで重い実行の順番待ちを続けます。残すと選ばれたので、移動はもう提案しません`;
+      case "ko":
+        return `여기 무거운 실행 대기열에 남습니다. 선장님이 남겨 두셨으니 옮기기를 다시 제안하지 않습니다`;
+      case "pl":
+        return `Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane`;
+      case "pt-BR":
+        return `Continua aqui na fila de execuções pesadas: você o manteve, então mover não é mais oferecido`;
+      case "ru":
+        return `Остаётся здесь в очереди тяжёлых запусков: вы оставили его, поэтому перенос больше не предлагается`;
+      case "vi":
+        return `Vẫn ở hàng chờ tác vụ nặng tại đây: bạn đã giữ nó, nên việc chuyển đi không được đề xuất nữa`;
+      case "zh-Hans":
+        return `留在这里繁重运行的排队中：你选择了保留，所以不再提议移走`;
+      case "zh-Hant":
+        return `留在這裡繁重執行的排隊中：你選擇了保留，所以不再提議移走`;
+      case "en-XA":
+        return `[Šţáýš îñ ţĥé ĥéáṽý-ŕûñ ļîñé ĥéŕé: ýöû ķéþţ îţ, šö ɱöṽîñĝ îţ îš ñöţ öƒƒéŕéð áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stays in the heavy-run line here: you kept it, so moving it is not offered again‬`;
+    }
+    return `Stays in the heavy-run line here: you kept it, so moving it is not offered again`;
+  }
   function feedMerged() {
     switch (currentLanguage()) {
       case "ar":
@@ -240264,6 +240331,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstmateStepFiledWhy,
     feedGuidanceKeepsPlace,
     feedHandedToFirstmate,
+    feedLineKeptByDirection,
+    feedLineKeptOnCard,
     feedMerged,
     feedMergesOnItsOwn,
     feedModelCreditsRanOut,
@@ -246703,6 +246772,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedGuidanceKeepsPlace": ["task"],
     "feedHandedToFirstmate": [],
+    "feedLineKeptByDirection": ["direction"],
+    "feedLineKeptOnCard": [],
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
     "feedModelCreditsRanOut": [],
@@ -265102,6 +265173,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     card: string().min(1).optional(),
     joined: literal(true).optional()
   });
+  const lineKeepSchema = object({
+    on: string().min(1).nullable(),
+    from: string().min(1),
+    at: number()
+  });
   const moveCancelSchema = object({
     from: string().min(1),
     to: string().min(1),
@@ -267323,6 +267399,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).optional(),
     /** A started task's move to another computer, written only by the host (`computerMoveSchema`). */
     computer_move: computerMoveSchema.optional(),
+    /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
+    line_kept: lineKeepSchema.optional(),
     /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
     /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */

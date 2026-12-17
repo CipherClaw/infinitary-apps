@@ -2055,6 +2055,8 @@ object PhoneMessages {
     fun `feedFirstmateStepFiledWhy`(`change`: String, `why`: String): String = PhoneWords.format("feedFirstmateStepFiledWhy", listOf(`change`, `why`))
     fun `feedGuidanceKeepsPlace`(`task`: String): String = PhoneWords.format("feedGuidanceKeepsPlace", listOf(`task`))
     fun `feedHandedToFirstmate`(): String = PhoneWords.format("feedHandedToFirstmate", listOf())
+    fun `feedLineKeptByDirection`(`direction`: String): String = PhoneWords.format("feedLineKeptByDirection", listOf(`direction`))
+    fun `feedLineKeptOnCard`(): String = PhoneWords.format("feedLineKeptOnCard", listOf())
     fun `feedMerged`(): String = PhoneWords.format("feedMerged", listOf())
     fun `feedMergesOnItsOwn`(): String = PhoneWords.format("feedMergesOnItsOwn", listOf())
     fun `feedModelCreditsRanOut`(): String = PhoneWords.format("feedModelCreditsRanOut", listOf())

@@ -2620,6 +2620,8 @@
     <string name="feedFirstmateStepFiledWhy">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج: %2$s</string>
     <string name="feedGuidanceKeepsPlace">دمجك لـ\"%1$s\" محفوظ، ويبقى تغييره في مكانه. يُدمج حالما يقول فرد الطاقم إن كلماتك الأحدث تُبقي العمل الذي وافقت عليه كما هو.</string>
     <string name="feedHandedToFirstmate">سُلّمت إلى نائب القبطان، الذي ينفّذها بأدواته الخاصة</string>
+    <string name="feedLineKeptByDirection">يبقى هنا في طابور التشغيلات الثقيلة، كما يقول توجيهك: %1$s</string>
+    <string name="feedLineKeptOnCard">يبقى هنا في طابور التشغيلات الثقيلة: أبقيته، لذا لن يُعرض نقله مرة أخرى</string>
     <string name="feedMerged">دُمجت</string>
     <string name="feedMergesOnItsOwn">يدمج تلقائيًا</string>
     <string name="feedModelCreditsRanOut">يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة</string>

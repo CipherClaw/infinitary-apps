@@ -11,6 +11,7 @@ import {
   awayCopySchema,
   computerMoveSchema,
   homeCopySchema,
+  lineKeepSchema,
   moveCancelSchema,
   placementRequirementsSchema,
   placementWaitSchema,
@@ -253,6 +254,8 @@ export const workShapeSchema = z.object({
     .optional(),
   /** A started task's move to another computer, written only by the host (`computerMoveSchema`). */
   computer_move: computerMoveSchema.optional(),
+  /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
+  line_kept: lineKeepSchema.optional(),
   /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
   model_switch: modelSwitchSchema.optional(),
   /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
@@ -591,6 +594,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "placement_wait",
   "start_wait_since",
   "computer_move",
+  "line_kept",
   "model_switch",
   "move_cancel",
   "home_copy",

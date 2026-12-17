@@ -24,6 +24,7 @@ import { crewmateSessionSpec } from "../../src/core/orchestrator/crewSession.ts"
 import { firstmateContractStamp, seatSessionSpec } from "../../src/core/orchestrator/seat.ts";
 import { renderBasisSection } from "../../src/core/orchestrator/intentBrief.ts";
 import { APP_READS, appReadList } from "../../src/core/pi/appReads.ts";
+import { resolveFirstmateCardId } from "../../src/core/pi/cardTool.ts";
 import { GUIDE_READ } from "../../src/core/prompts/firstmateGuides.ts";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/session.ts";
 import type { ModelRuntime } from "../../src/core/pi/types.ts";
@@ -284,6 +285,21 @@ export async function approvalHost(
       if (closeThroughHost) pendingChoices.push({ cardId, resolution: task.resolution });
       else cards.resolve(cardId, task.resolution.action, task.resolution.answers);
     }
+  }
+  for (const card of test.firstmateCards ?? []) {
+    const id = resolveFirstmateCardId(card.id);
+    cards.upsert({
+      id,
+      author: "firstmate",
+      priority: 0,
+      title: card.title,
+      meta: "evaluation",
+      body: card.body,
+      actions: card.actions,
+      status: "ready",
+      createdAt: Date.now(),
+    });
+    cards.resolve(id, card.chose);
   }
   let threadContext = "";
   if (test.firstmateThread) {
@@ -622,6 +638,7 @@ export async function approvalHost(
           "emit_card",
           "close_card",
           ...(test.openWork ? ["open_work"] : []),
+          ...(test.moveTask ? ["move_task"] : []),
           ...(knowledge ? ["knowledge"] : []),
           ...(knowledge || appActions.length ? ["app_change"] : []),
           // Served as in the app, so the first mate can read its guides; a read or
@@ -902,6 +919,16 @@ export async function approvalHost(
           directionHistory: test.directions!.map(({ id }) => knowledge.directions.read({ id })),
         } : {}),
         // A card's body as stored, whether written inline or from a body file.
+        ...(test.moveTask
+          ? {
+              shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })),
+              kept: tasks.list().flatMap((task) =>
+                task.shape?.line_kept
+                  ? [{ id: String(normalize(task.id)), from: task.shape.line_kept.from }]
+                  : [],
+              ),
+            }
+          : {}),
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
           : {}),

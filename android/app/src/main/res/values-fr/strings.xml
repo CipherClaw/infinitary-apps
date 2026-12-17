@@ -2377,6 +2377,8 @@
     <string name="feedFirstmateStepFiledWhy">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait : %2$s</string>
     <string name="feedGuidanceKeepsPlace">Ta fusion de « %1$s » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.</string>
     <string name="feedHandedToFirstmate">Remise à votre second, qui la fait avec ses propres outils</string>
+    <string name="feedLineKeptByDirection">Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : %1$s</string>
+    <string name="feedLineKeptOnCard">Reste ici dans la file des exécutions lourdes : vous l’avez gardé, donc son déplacement n’est plus proposé</string>
     <string name="feedMerged">Fusionnée</string>
     <string name="feedMergesOnItsOwn">fusionne seul</string>
     <string name="feedModelCreditsRanOut">ce modèle a besoin d’utilisation supplémentaire, et elle est épuisée - le travail reprend dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise</string>

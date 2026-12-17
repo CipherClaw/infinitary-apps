@@ -117,6 +117,8 @@
   "feedFirstmateStepFiledWhy": "Enregistrée pour votre second quand {change} a été fusionnée, comme sa carte de fusion l’indiquait : {why}",
   "feedGuidanceKeepsPlace": "Ta fusion de « {task} » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.",
   "feedHandedToFirstmate": "Remise à votre second, qui la fait avec ses propres outils",
+  "feedLineKeptByDirection": "Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : {direction}",
+  "feedLineKeptOnCard": "Reste ici dans la file des exécutions lourdes : vous l’avez gardé, donc son déplacement n’est plus proposé",
   "feedMerged": "Fusionnée",
   "feedMergesOnItsOwn": "fusionne seul",
   "feedModelCreditsRanOut": "ce modèle a besoin d’utilisation supplémentaire, et elle est épuisée - le travail reprend dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise",

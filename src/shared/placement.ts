@@ -632,6 +632,21 @@ export const computerMoveSchema = z.object({
 export type ComputerMove = z.infer<typeof computerMoveSchema>;
 
 /**
+ * The captain's keep of a task in a computer's heavy-run line
+ * (docs/heavy-runs.md, "A keep"): `on` the computer it waits on, by its
+ * device id or null for the first mate's own; `from` the card the captain
+ * chose it on, or the `d:` id of the standing direction that already says
+ * where such work runs. Later line waits on `on` leave the task off their
+ * move card; a move the captain asks still goes. Written only by the host.
+ */
+export const lineKeepSchema = z.object({
+  on: z.string().min(1).nullable(),
+  from: z.string().min(1),
+  at: z.number(),
+});
+export type LineKeep = z.infer<typeof lineKeepSchema>;
+
+/**
  * A move cancelled while the computer it waited on had not yet confirmed
  * the cancel (docs/heavy-runs.md, "A task that moves"): `from` still
  * refuses the task's heavy runs until its line answers an order sent after

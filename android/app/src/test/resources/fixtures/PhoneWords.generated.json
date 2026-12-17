@@ -2079,6 +2079,8 @@
   {"said":{"m":"feedFirstmateStepFiledWhy","a":{"change":"‹change›","why":"‹why›"}},"words":"Filed for your first mate when ‹change› merged, as its merge card listed: ‹why›"},
   {"said":{"m":"feedGuidanceKeepsPlace","a":{"task":"‹task›"}},"words":"Your merge of \"‹task›\" is kept, and its change keeps its place. It merges once its crewmate says your newer words leave the work you approved as it was."},
   {"said":{"m":"feedHandedToFirstmate"},"words":"Handed to your first mate, which does it with its own tools"},
+  {"said":{"m":"feedLineKeptByDirection","a":{"direction":"‹direction›"}},"words":"Stays in the heavy-run line here, as your direction says: ‹direction›"},
+  {"said":{"m":"feedLineKeptOnCard"},"words":"Stays in the heavy-run line here: you kept it, so moving it is not offered again"},
   {"said":{"m":"feedMerged"},"words":"Merged"},
   {"said":{"m":"feedMergesOnItsOwn"},"words":"merges on its own"},
   {"said":{"m":"feedModelCreditsRanOut"},"words":"this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets"},

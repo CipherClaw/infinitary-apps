@@ -2458,6 +2458,8 @@
     <string name="feedFirstmateStepFiledWhy">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Twoje scalenie zadania „%1$s” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.</string>
     <string name="feedHandedToFirstmate">Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami</string>
+    <string name="feedLineKeptByDirection">Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$s</string>
+    <string name="feedLineKeptOnCard">Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane</string>
     <string name="feedMerged">Scalone</string>
     <string name="feedMergesOnItsOwn">scala samodzielnie</string>
     <string name="feedModelCreditsRanOut">ten model wymaga dodatkowego użycia, a ono jest wyczerpane – praca ruszy dalej, gdy dodatkowe użycie znów będzie dostępne albo plan się zresetuje</string>

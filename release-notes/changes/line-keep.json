@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "line-keep",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Your first mate stops asking to move work you already kept",
+      "body": "When work waits a long time in a computer's line for heavy runs, your first mate offers to move it elsewhere. It no longer asks about work one of your standing directions already places: Activity says that work stays, as your direction says. A task you kept on such a card is not offered again on that computer, and you can still ask to move it at any time.",
+      "noPicture": "Nothing new is drawn: you see fewer move cards, and Activity shows one line for each task that stays.",
+      "noDocsSite": "The docs site does not describe your first mate's offers to move waiting work, so no page needs to change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
