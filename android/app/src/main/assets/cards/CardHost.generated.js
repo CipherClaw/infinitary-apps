@@ -271511,6 +271511,12 @@ ${startersHtml()}`;
     "unreadable"
   ]);
   const folderNoticedSchema = _enum(["merge", "start", "branch-home", "land", "app-start"]);
+  const fetchFailureKindSchema = _enum(["timeout", "ref-update", "transport", "other"]);
+  const fetchFailureSchema = object({
+    kind: fetchFailureKindSchema,
+    /** Git's own line, with any sign-in in an address and any token taken out (`fetchFailure`). */
+    said: string().optional()
+  });
   const modelSwitchSchema = object({
     at: number(),
     by: _enum(["captain", "firstmate"]),
@@ -271929,6 +271935,8 @@ ${startersHtml()}`;
         reach: string().optional(),
         remote: string().optional(),
         cause: folderRefreshCauseSchema,
+        /** How the fetch failed, on `fetch-failed` (INF-14571); absent on a repair filed before it. */
+        fetch: fetchFailureSchema.optional(),
         /** The merged task whose refresh was refused, by key, or the task that found the folder. */
         after: string().optional(),
         /** What found the folder so (INF-572); absent on a repair a merge filed before it. */

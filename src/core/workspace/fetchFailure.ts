@@ -34,6 +34,7 @@ export function fetchFailure(caught: unknown): FetchFailure {
       .filter(Boolean);
   const stderr = lines(failure?.stderr);
   // A git that ran and said nothing fails with "Command failed: <its command>", which says no more than the kind.
+  // i18n-exempt: Node's own words for a failed command, matched and never shown
   const own = lines(failure?.message).find((line) => !line.startsWith("Command failed:"));
   const line =
     stderr.find((each) => /^(fatal|error):/.test(each)) ??

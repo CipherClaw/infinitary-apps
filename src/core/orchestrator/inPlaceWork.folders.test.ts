@@ -66,7 +66,7 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   async function behindAfterMerge() {
     const crewmate = fakeCrewmate();
     let merged = "";
-    const mergePullRequest = vi.fn(async () => ({
+    const mergePullRequest = vi.fn(async (_taskId: string) => ({
       ok: true,
       text: "Change #2 is in on GitHub.",
       receipt: { head: merged, sha: merged },
@@ -178,8 +178,8 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   /**
    * INF-14571: when the folder's fetch failed after a merge, the record kept
    * only "fetch-failed", so the repair could not tell a timeout from a git
-   * error. The notice and the repair keep how
-   * the fetch failed, with git's own line.
+   * error. The notice and the repair keep how the fetch failed, with git's
+   * own line.
    */
   it("a merge whose fetch failed keeps how it failed on the notice, the repair and its brief", async () => {
     const h = await behindAfterMerge();
