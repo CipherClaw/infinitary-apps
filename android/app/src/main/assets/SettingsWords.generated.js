@@ -12452,7 +12452,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `아직 프로젝트가 없어요. ${home}의 설정 → 프로젝트에서 추가하세요.`;
       case "pl":
-        return `Nie ma jeszcze projektów. Dodaj projekt w Ustawienia → Projekty na komputerze ${home}.`;
+        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Projekty na komputerze ${home}.`;
       case "pt-BR":
         return `Ainda não há projetos. Adicione um em Ajustes → Projetos em ${home}.`;
       case "ru":
@@ -13019,7 +13019,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${reason} ${home}의 설정 → 자동화에서 연동을 다시 고르세요.`;
       case "pl":
-        return `${reason} Wybierz ponownie jej integrację w Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → Automatyzacja na komputerze ${home}.`;
       case "pt-BR":
         return `${reason} Escolha a integração dela de novo em Ajustes → Automação em ${home}.`;
       case "ru":
@@ -13086,7 +13086,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → 사용량에 있어요.`;
       case "pl":
-        return `Ostatnie zadania i szczegóły każdego modelu są w Ustawienia → Użycie na komputerze ${home}.`;
+        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → Użycie na komputerze ${home}.`;
       case "pt-BR":
         return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em ${home}.`;
       case "ru":
@@ -14039,7 +14039,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `병합, 시크릿, 지출, 로그인 같은 동의는 언제나 선장님께 물어요.`;
       case "pl":
-        return `Scalanie, sekrety, wydatki, logowania i inne zgody zawsze wymagają pytania do ciebie.`;
+        return `Scalanie, sekrety, wydatki, logowania i inne zgody zawsze czekają na twoją odpowiedź.`;
       case "pt-BR":
         return `Mesclar, segredos, gastos, logins e outros consentimentos sempre perguntam a você.`;
       case "ru":

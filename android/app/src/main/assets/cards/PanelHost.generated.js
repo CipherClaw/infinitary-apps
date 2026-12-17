@@ -12315,7 +12315,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `Infinitary는 이 주소로 보낼 수 없어요. DNS가 ${answered2}(으)로 답했어요. 예약된 답은 모든 이름에 답하는 프록시 앱이나 DNS 필터에서 오는 경우가 많아요. Infinitary는 ${here}, 링크 로컬 주소, 클라우드 메타데이터 주소를 가리키는 답에는 예외를 두지 않아요.`;
       case "pl":
-        return `Infinitary nie może wysyłać pod ten adres. DNS odpowiedział: ${answered2}. Zarezerwowany adres w odpowiedzi często pochodzi od aplikacji proxy albo filtra DNS, który odpowiada za każdą nazwę. Infinitary nie robi wyjątku dla odpowiedzi, która wskazuje na ${here}, adres link-local lub adres metadanych chmury.`;
+        return `Infinitary nie może wysyłać pod ten adres. DNS odpowiedział: ${answered2}. Zarezerwowany adres w odpowiedzi często pochodzi od aplikacji proxy albo filtra DNS, który odpowiada na zapytanie o każdą nazwę. Infinitary nie robi wyjątku dla odpowiedzi, która wskazuje na ${here}, adres link-local lub adres metadanych chmury.`;
       case "pt-BR":
         return `O Infinitary não pode enviar para este endereço. O DNS respondeu ${answered2}. Uma resposta reservada costuma vir de um app de proxy ou de um filtro de DNS que responde por qualquer nome. O Infinitary não abre exceção para uma resposta que aponte para ${here}, para um endereço link-local ou para um endereço de metadados de nuvem.`;
       case "ru":
@@ -23766,7 +23766,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `직접 병합을 누르면 다음 사용을 허용해요: ${uses}`;
       case "pl":
-        return `Twoje kliknięcie scalenia pozwala przy tym użyć: ${uses}`;
+        return `Twoje własne kliknięcie scalenia pozwala przy tym użyć: ${uses}`;
       case "pt-BR":
         return `Seu próprio clique em mesclar permite que ele use: ${uses}`;
       case "ru":
@@ -30114,7 +30114,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `계속 작업하려면 설정 → 지능에서 다른 구독을 연결하세요. ${provider} 로그인은 다시 제공될 때를 위해 저장된 채로 남아요.`;
       case "pl":
-        return `Aby pracować dalej, połącz inną subskrypcję w Ustawienia → Inteligencja. Twoje logowanie ${provider} pozostaje zapisane do czasu, gdy dostawca wróci.`;
+        return `Aby pracować dalej, połącz inną subskrypcję w sekcji Ustawienia → Inteligencja. Twoje logowanie ${provider} pozostaje zapisane do czasu, gdy dostawca wróci.`;
       case "pt-BR":
         return `Conecte outra assinatura em Ajustes → Inteligência para continuar trabalhando. Seu login do ${provider} fica salvo para quando ele voltar.`;
       case "ru":
@@ -30513,7 +30513,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이동`;
       case "pl":
-        return `Przesuwa`;
+        return `Obsługuje`;
       case "pt-BR":
         return `Move`;
       case "ru":
@@ -43059,7 +43059,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이후 여기에 해당하는 쓰기는 묻지 않고 보내요. 되돌리려면 일등항해사에게 말하세요.`;
       case "pl":
-        return `Późniejsze zapisy, które ona obejmuje, będą wysyłane bez pytania cię o zgodę. Aby ją cofnąć, poproś pierwszego oficera.`;
+        return `Późniejsze zapisy, które obejmuje, będą wysyłane bez pytania cię o zgodę. Aby ją cofnąć, poproś pierwszego oficera.`;
       case "pt-BR":
         return `Escritas futuras que ela cobre seguem sem perguntar a você. Peça ao seu imediato para desfazer.`;
       case "ru":
@@ -72696,7 +72696,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${project}: ${place}이(가) ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
       case "pl":
-        return `${project}: scalenie pakietu ${label} zostało przyjęte (${place}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
+        return `${project}: scalenie pakietu ${label} zostało przyjęte (${place}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
       case "pt-BR":
         return `${project}: o ${place} aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Projetos fecha essa solicitação de pull e reúne as alterações em uma nova.`;
       case "ru":
@@ -72731,7 +72731,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${project}: 프로젝트 호스트가 ${label}의 병합을 받았고 아직 진행 중으로 표시해서, 아무것도 다시 보내지 않고 그동안 승인된 변경은 기다려요. 설정 → 프로젝트에서 다시 시도하면 그 끌어오기 요청을 닫고 변경을 새 요청으로 묶어요.`;
       case "pl":
-        return `${project}: hosting projektu przyjął scalenie pakietu ${label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
+        return `${project}: hosting projektu przyjął scalenie pakietu ${label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.`;
       case "pt-BR":
         return `${project}: o host do projeto aceitou a mesclagem de ${label} e ainda a mostra como em andamento, então nada é enviado de novo e as alterações aprovadas enquanto isso esperam. Tentar de novo em Ajustes → Projetos fecha essa solicitação de pull e reúne as alterações em uma nova.`;
       case "ru":
@@ -85234,7 +85234,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `연동 탭을 다시 열고 명령을 확인한 뒤 다시 승인하세요.`;
       case "pl":
-        return `Otwórz ponownie kartę Integracje i przejrzyj polecenie, zanim ponownie udzielisz zezwolenia.`;
+        return `Otwórz ponownie zakładkę Integracje i przejrzyj polecenie, zanim ponownie udzielisz zezwolenia.`;
       case "pt-BR":
         return `Reabra a aba Integrações e revise o comando antes de aprová-lo novamente.`;
       case "ru":
@@ -90967,7 +90967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 카드가 올라온 뒤 이 작업의 브랜치에 더 새로운 커밋이 생겼어요. 카드가 새 커밋을 보여 주면 병합이 다시 생겨요.`;
       case "pl":
-        return `Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit. Scalanie wróci, gdy ta karta pokaże nowszy commit.`;
+        return `Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit. Przycisk scalenia wróci, gdy ta karta pokaże nowszy commit.`;
       case "pt-BR":
         return `Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrar o commit mais recente.`;
       case "ru":
@@ -91000,7 +91000,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이전 버전의 Infinitary가 이 카드를 보여 줬어요. 카드가 다시 표시되면 병합이 다시 생겨요. 변경 자체는 그대로예요.`;
       case "pl":
-        return `Tę kartę pokazała wcześniejsza wersja Infinitary. Scalanie wróci, gdy karta zostanie pokazana ponownie. Sama zmiana pozostała bez ruchu.`;
+        return `Tę kartę pokazała wcześniejsza wersja Infinitary. Przycisk scalenia wróci, gdy karta zostanie pokazana ponownie. Sama zmiana pozostała bez ruchu.`;
       case "pt-BR":
         return `Uma versão anterior do Infinitary mostrou este cartão. Mesclar volta quando o cartão for mostrado de novo. A mudança em si continua igual.`;
       case "ru":
@@ -91033,7 +91033,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 카드가 올라온 뒤 다른 끌어오기 요청이 이 작업의 현재 변경이 됐어요. 카드가 그것을 보여 주면 병합이 다시 생겨요.`;
       case "pl":
-        return `Po pojawieniu się tej karty bieżącą zmianą tego zadania stał się inny pull request. Scalanie wróci, gdy ta karta go pokaże.`;
+        return `Po pojawieniu się tej karty bieżącą zmianą tego zadania stał się inny pull request. Przycisk scalenia wróci, gdy ta karta go pokaże.`;
       case "pt-BR":
         return `Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.`;
       case "ru":
@@ -91066,7 +91066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 카드가 올라온 뒤 더 새로운 버전이 푸시됐어요. 카드가 새 버전을 보여 주면 병합이 다시 생겨요.`;
       case "pl":
-        return `Po pojawieniu się tej karty wypchnięto nowszą wersję. Scalanie wróci, gdy ta karta pokaże nowszą wersję.`;
+        return `Po pojawieniu się tej karty wypchnięto nowszą wersję. Przycisk scalenia wróci, gdy ta karta pokaże nowszą wersję.`;
       case "pt-BR":
         return `Uma versão mais recente recebeu push depois que este cartão apareceu. Mesclar volta quando o cartão mostrar a versão mais recente.`;
       case "ru":
@@ -91099,7 +91099,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 작업의 브랜치에 푸시되지 않은 새 커밋이 있어요. 선원이 그 커밋을 푸시하고 이 카드를 다시 보여 주면 병합이 다시 생겨요.`;
       case "pl":
-        return `Gałąź tego zadania ma nowsze commity, których nie wypchnięto. Scalanie wróci, gdy członek załogi je wypchnie i pokaże tę kartę ponownie.`;
+        return `Gałąź tego zadania ma nowsze commity, których nie wypchnięto. Przycisk scalenia wróci, gdy członek załogi je wypchnie i pokaże tę kartę ponownie.`;
       case "pt-BR":
         return `O branch desta tarefa tem commits mais recentes que não receberam push. Mesclar volta quando o tripulante fizer push deles e mostrar este cartão de novo.`;
       case "ru":
@@ -91536,7 +91536,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 카드가 올라온 뒤 이 작업의 브랜치에 더 새로운 커밋이 생겨서 병합하지 않았어요. 카드가 그 커밋을 보여 주면 병합이 다시 생겨요.`;
       case "pl":
-        return `Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit, więc nie doszło do scalenia. Scalanie wróci, gdy karta go pokaże.`;
+        return `Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta go pokaże.`;
       case "pt-BR":
         return `Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu, então não mesclei. Mesclar volta quando o cartão mostrar esse commit.`;
       case "ru":
@@ -91569,7 +91569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이전 버전의 Infinitary가 이 카드를 보여 줘서 병합하지 않았어요. 카드가 다시 표시되면 병합이 다시 생겨요.`;
       case "pl":
-        return `Tę kartę pokazała wcześniejsza wersja Infinitary, więc nie doszło do scalenia. Scalanie wróci, gdy karta zostanie pokazana ponownie.`;
+        return `Tę kartę pokazała wcześniejsza wersja Infinitary, więc nie doszło do scalenia. Przycisk scalenia wróci, gdy karta zostanie pokazana ponownie.`;
       case "pt-BR":
         return `Uma versão anterior do Infinitary mostrou este cartão, então não mesclei. Mesclar volta quando o cartão for mostrado de novo.`;
       case "ru":
@@ -91739,7 +91739,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${who}님이 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.`;
       case "pl":
-        return `${who} prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w Ustawienia → Procedury.`;
+        return `${who} prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.`;
       case "pt-BR":
         return `${who} pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.`;
       case "ru":
@@ -91772,7 +91772,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `검토자가 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.`;
       case "pl":
-        return `Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w Ustawienia → Procedury.`;
+        return `Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.`;
       case "pt-BR":
         return `Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.`;
       case "ru":
@@ -91808,7 +91808,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${change}의 검토를 요청했어요. ${place}에서 ${who}님에게 요청했어요.`;
       case "pl":
-        return `Wysłano ${change} do recenzji; ${place} prosi o nią: ${who}.`;
+        return `Wysłano ${change} do recenzji; ${place} poprosił o nią: ${who}.`;
       case "pt-BR":
         return `${change} enviada para revisão; ${place} pediu revisão a ${who}.`;
       case "ru":
@@ -117082,7 +117082,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 컴퓨터는 여기서 본인인지 확인할 수 없어서 아무것도 재설정하지 않았어요. 설정 → 일반의 Infinitary 재설정이나, Infinitary가 열리지 않을 때 보이는 화면을 사용하세요.`;
       case "pl":
-        return `Ten komputer nie może tu potwierdzić, że to ty, więc niczego nie zresetowano. Użyj „Zresetuj Infinitary” w Ustawienia → Ogólne albo na ekranie, który Infinitary pokazuje, gdy nie może się otworzyć.`;
+        return `Ten komputer nie może tu potwierdzić, że to ty, więc niczego nie zresetowano. Użyj „Zresetuj Infinitary” w sekcji Ustawienia → Ogólne albo na ekranie, który Infinitary pokazuje, gdy nie może się otworzyć.`;
       case "pt-BR":
         return `Este computador não consegue confirmar aqui que é você, então nada foi redefinido. Use Redefinir o Infinitary em Ajustes → Geral, ou na tela que o Infinitary mostra quando não consegue abrir.`;
       case "ru":
@@ -117115,7 +117115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 컴퓨터에 Infinitary가 열려 있어서 아무것도 재설정하지 않았어요. 설정 → 일반의 Infinitary 재설정을 사용하거나, Infinitary를 종료한 뒤 다시 실행하세요.`;
       case "pl":
-        return `Infinitary jest otwarte na tym komputerze, więc niczego nie zresetowano. Użyj „Zresetuj Infinitary” w Ustawienia → Ogólne albo zakończ Infinitary i uruchom to polecenie ponownie.`;
+        return `Infinitary jest otwarte na tym komputerze, więc niczego nie zresetowano. Użyj „Zresetuj Infinitary” w sekcji Ustawienia → Ogólne albo zakończ Infinitary i uruchom to polecenie ponownie.`;
       case "pt-BR":
         return `O Infinitary está aberto neste computador, então nada foi redefinido. Use Redefinir o Infinitary em Ajustes → Geral, ou feche o Infinitary e execute isto de novo.`;
       case "ru":
@@ -120581,7 +120581,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 비밀 정보들을 쓰는 ${program2}, 어떤 스크립트든`;
       case "pl":
-        return `${program2} z tymi sekretami, z uruchamianiem dowolnego skryptu`;
+        return `${program2} z tymi sekretami, z dowolnym skryptem`;
       case "pt-BR":
         return `${program2} com estes segredos, rodando qualquer script`;
       case "ru":
@@ -120616,7 +120616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${computer}에서 이 비밀 정보들을 쓰는 ${program2}, 어떤 스크립트든`;
       case "pl":
-        return `${program2} na komputerze ${computer} z tymi sekretami, z uruchamianiem dowolnego skryptu`;
+        return `${program2} na komputerze ${computer} z tymi sekretami, z dowolnym skryptem`;
       case "pt-BR":
         return `${program2} em ${computer} com estes segredos, rodando qualquer script`;
       case "ru":
@@ -120650,7 +120650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 비밀 정보를 쓰는 ${program2}, 어떤 스크립트든`;
       case "pl":
-        return `${program2} z tym sekretem, z uruchamianiem dowolnego skryptu`;
+        return `${program2} z tym sekretem, z dowolnym skryptem`;
       case "pt-BR":
         return `${program2} com este segredo, rodando qualquer script`;
       case "ru":
@@ -120685,7 +120685,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${computer}에서 이 비밀 정보를 쓰는 ${program2}, 어떤 스크립트든`;
       case "pl":
-        return `${program2} na komputerze ${computer} z tym sekretem, z uruchamianiem dowolnego skryptu`;
+        return `${program2} na komputerze ${computer} z tym sekretem, z dowolnym skryptem`;
       case "pt-BR":
         return `${program2} em ${computer} com este segredo, rodando qualquer script`;
       case "ru":
@@ -139163,13 +139163,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `pasuje ${count} tag`;
+            return `pasuje ${count} etykieta`;
           case "few":
-            return `pasują ${count} tagi`;
+            return `pasują ${count} etykiety`;
           case "many":
-            return `pasuje ${count} tagów`;
+            return `pasuje ${count} etykiet`;
           default:
-            return `pasuje ${count} tagu`;
+            return `pasuje ${count} etykiety`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
@@ -139243,7 +139243,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `맞는 태그 없음`;
       case "pl":
-        return `nie pasuje żaden tag`;
+        return `nie pasuje żadna etykieta`;
       case "pt-BR":
         return `nenhuma etiqueta se encaixa`;
       case "ru":
@@ -140908,7 +140908,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `설정 → 지능에서 켠 대로 Infinitary가 내 키로 ${model}에 결정 질문을 해요.`;
       case "pl":
-        return `Infinitary zadaje modelowi ${model} pytanie decyzyjne z użyciem twojego klucza, zgodnie z tym, co włączono w Ustawienia → Inteligencja.`;
+        return `Infinitary zadaje modelowi ${model} pytanie decyzyjne z użyciem twojego klucza, zgodnie z tym, co włączono w sekcji Ustawienia → Inteligencja.`;
       case "pt-BR":
         return `O Infinitary faz ao ${model} uma pergunta de decisão com sua chave, como você ativou em Ajustes → Inteligência.`;
       case "ru":
@@ -172038,7 +172038,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `아직 프로젝트가 없어요. ${home}의 설정 → 프로젝트에서 추가하세요.`;
       case "pl":
-        return `Nie ma jeszcze projektów. Dodaj projekt w Ustawienia → Projekty na komputerze ${home}.`;
+        return `Nie ma jeszcze projektów. Dodaj projekt w sekcji Ustawienia → Projekty na komputerze ${home}.`;
       case "pt-BR":
         return `Ainda não há projetos. Adicione um em Ajustes → Projetos em ${home}.`;
       case "ru":
@@ -172605,7 +172605,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${reason} ${home}의 설정 → 자동화에서 연동을 다시 고르세요.`;
       case "pl":
-        return `${reason} Wybierz ponownie jej integrację w Ustawienia → Automatyzacja na komputerze ${home}.`;
+        return `${reason} Wybierz ponownie jej integrację w sekcji Ustawienia → Automatyzacja na komputerze ${home}.`;
       case "pt-BR":
         return `${reason} Escolha a integração dela de novo em Ajustes → Automação em ${home}.`;
       case "ru":
@@ -172672,7 +172672,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `최근 작업과 모델별 세부 정보는 ${home}의 설정 → 사용량에 있어요.`;
       case "pl":
-        return `Ostatnie zadania i szczegóły każdego modelu są w Ustawienia → Użycie na komputerze ${home}.`;
+        return `Ostatnie zadania i szczegóły każdego modelu są w sekcji Ustawienia → Użycie na komputerze ${home}.`;
       case "pt-BR":
         return `As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em ${home}.`;
       case "ru":
@@ -180518,7 +180518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `병합, 시크릿, 지출, 로그인 같은 동의는 언제나 선장님께 물어요.`;
       case "pl":
-        return `Scalanie, sekrety, wydatki, logowania i inne zgody zawsze wymagają pytania do ciebie.`;
+        return `Scalanie, sekrety, wydatki, logowania i inne zgody zawsze czekają na twoją odpowiedź.`;
       case "pt-BR":
         return `Mesclar, segredos, gastos, logins e outros consentimentos sempre perguntam a você.`;
       case "ru":
@@ -190740,7 +190740,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `Infinitary는 이 헤더를 보고 연결을 위해 보관하고 묻지 않고 보냅니다. 연결을 저장한 것이 동의입니다. 설정 → 지능에서 바꾸거나 지우세요.`;
       case "pl":
-        return `Infinitary przechowuje ten nagłówek dla twojego połączenia raportowania i wysyła go bez pytania: zapisanie połączenia było twoją zgodą. Zmień go lub usuń w Ustawienia → Inteligencja.`;
+        return `Infinitary przechowuje ten nagłówek dla twojego połączenia raportowania i wysyła go bez pytania: zapisanie połączenia było twoją zgodą. Zmień go lub usuń w sekcji Ustawienia → Inteligencja.`;
       case "pt-BR":
         return `O Infinitary guarda este cabeçalho para sua conexão de relatórios e o envia sem perguntar: salvar a conexão foi o seu consentimento. Altere ou remova em Ajustes → Inteligência.`;
       case "ru":
@@ -190773,7 +190773,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `Infinitary는 웹 검색에 추가한 검색 서비스를 위해 이 키를 보관하고 묻지 않고 보냅니다. 서비스를 추가한 것이 동의입니다. 설정 → 지능에서 제거하세요.`;
       case "pl":
-        return `Infinitary przechowuje ten klucz dla usługi wyszukiwania dodanej przez ciebie do wyszukiwania w sieci i wysyła go bez pytania: dodanie usługi było twoją zgodą. Usuń go w Ustawienia → Inteligencja.`;
+        return `Infinitary przechowuje ten klucz dla usługi wyszukiwania dodanej przez ciebie do wyszukiwania w sieci i wysyła go bez pytania: dodanie usługi było twoją zgodą. Usuń go w sekcji Ustawienia → Inteligencja.`;
       case "pt-BR":
         return `O Infinitary guarda esta chave para um serviço de pesquisa que você adicionou a Pesquisa na web e a envia sem perguntar: adicionar o serviço foi o seu consentimento. Remova em Ajustes → Inteligência.`;
       case "ru":
@@ -191438,7 +191438,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 컴퓨터에는 비밀 저장소의 안내 창을 띄울 화면이 없어요. 다른 컴퓨터의 창에서 설정 → 비밀 정보를 열고 키링 비밀번호로 잠금을 해제하세요.`;
       case "pl":
-        return `Ten komputer nie ma ekranu, na którym magazyn sekretów mógłby wyświetlić swoje pytanie. Odblokuj go hasłem bazy kluczy w Ustawienia → Sekrety, w oknie na innym komputerze.`;
+        return `Ten komputer nie ma ekranu, na którym magazyn sekretów mógłby wyświetlić swoje pytanie. Odblokuj go hasłem bazy kluczy w sekcji Ustawienia → Sekrety, w oknie na innym komputerze.`;
       case "pt-BR":
         return `Este computador não tem tela para o aviso do armazenamento de segredos. Desbloqueie-o em Ajustes → Segredos numa janela em outro computador, com a senha do chaveiro.`;
       case "ru":
@@ -192073,7 +192073,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `여기에서 해당 행의 제거를 시작한 뒤 ${mac}의 설정 → 비밀 정보에서 확인하세요.`;
       case "pl":
-        return `Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w Ustawienia → Sekrety na komputerze ${mac}.`;
+        return `Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w sekcji Ustawienia → Sekrety na komputerze ${mac}.`;
       case "pt-BR":
         return `Inicie a remoção pela linha correspondente aqui e confirme em Ajustes → Segredos no ${mac}.`;
       case "ru":
@@ -201572,7 +201572,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 Mac은 ${name}에 그대로 있어요. 둘 중 한 곳의 설정 → 기기에서 하나를 남기세요. 다른 쪽은 일등항해사 실행을 멈추고 사본을 둬요.`;
       case "pl":
-        return `Ten komputer pozostaje przy komputerze ${name}. Zostaw jeden z nich w Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.`;
+        return `Ten komputer pozostaje przy komputerze ${name}. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.`;
       case "pt-BR":
         return `Este Mac fica com ${name}. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.`;
       case "ru":
@@ -202401,7 +202401,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `선원들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. ${host}에서 마지막 전송을 거부했어요. 거기서 연결의 주소와 헤더를 확인하세요.`;
       case "pl":
-        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w Ustawienia → Inteligencja. ${host} odrzucił ostatnią wysyłkę: sprawdź tam adres i nagłówki połączenia.`;
+        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. ${host} odrzucił ostatnią wysyłkę: sprawdź tam adres i nagłówki połączenia.`;
       case "pt-BR":
         return `O uso da sua tripulação não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. ${host} recusou o último envio: confira lá o endereço e os cabeçalhos da conexão.`;
       case "ru":
@@ -202435,7 +202435,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `선원들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. 앱이 ${host}에 안전하게 연결하지 못했어요. 회사 자체 주소라면 이 컴퓨터에서 신뢰하도록 설정한 뒤 Infinitary를 종료하고 다시 열어 주세요.`;
       case "pl":
-        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w Ustawienia → Inteligencja. Aplikacja nie mogła bezpiecznie połączyć się z ${host}. Jeśli ${host} należy do twojej firmy, ustaw na tym komputerze zaufanie do niego, a potem zamknij i otwórz ponownie Infinitary.`;
+        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. Aplikacja nie mogła bezpiecznie połączyć się z ${host}. Jeśli ${host} należy do twojej firmy, ustaw na tym komputerze zaufanie do niego, a potem zamknij i otwórz ponownie Infinitary.`;
       case "pt-BR":
         return `O uso da sua tripulação não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. O app não conseguiu se conectar com segurança a ${host}. Se ${host} for da sua empresa, faça este computador confiar nele e depois encerre o Infinitary e abra-o novamente.`;
       case "ru":
@@ -202469,7 +202469,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `선원들의 사용량이 설정 → 지능의 보고 연결인 ${host}에 전달되지 않고 있어요. 마지막 전송이 ${host}에 닿지 못했어요.`;
       case "pl":
-        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w Ustawienia → Inteligencja. Ostatnia wysyłka nie dotarła do ${host}.`;
+        return `Użycie twojej załogi nie dociera do ${host}, twojego połączenia raportowania w sekcji Ustawienia → Inteligencja. Ostatnia wysyłka nie dotarła do ${host}.`;
       case "pt-BR":
         return `O uso da sua tripulação não está chegando a ${host}, sua conexão de relatórios em Ajustes → Inteligência. O último envio não conseguiu alcançar ${host}.`;
       case "ru":
@@ -207160,7 +207160,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `추정은 각 응답이 기록될 때의 모델 공시 가격을 써요.`;
       case "pl":
-        return `Szacunki korzystają z cennikowych cen modelu z chwili zapisania każdej odpowiedzi.`;
+        return `Szacunki opierają się na cenach z cennika modelu, obowiązujących w chwili zapisania każdej odpowiedzi.`;
       case "pt-BR":
         return `As estimativas usam os preços de tabela do modelo quando cada resposta foi registrada.`;
       case "ru":
@@ -222587,7 +222587,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${who}님이 변경 요청`;
       case "pl":
-        return `Zmian żąda ${who}`;
+        return `O zmiany prosi: ${who}`;
       case "pt-BR":
         return `Mudanças pedidas por ${who}`;
       case "ru":

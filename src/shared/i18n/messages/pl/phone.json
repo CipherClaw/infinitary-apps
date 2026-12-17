@@ -865,7 +865,7 @@
   "phoneTaskFactsLevelMax": "Maksymalny",
   "phoneTaskFactsLevelMedium": "Średni",
   "phoneTaskFactsLevelMinimal": "Minimalny",
-  "phoneTaskFactsLevelModelDefault": "Własny modelu",
+  "phoneTaskFactsLevelModelDefault": "Według modelu",
   "phoneTaskFactsLevelNone": "Brak",
   "phoneTaskFactsPartsDoWork": {
     "plural": "count",
@@ -951,5 +951,5 @@
   "phoneWorkStateWaitingOnYou": "Czeka na ciebie",
   "phoneWorkStateWorking": "W toku",
   "phoneWorkspaceShow": "Pokaż",
-  "phoneWorkspaceTabs": "Karty"
+  "phoneWorkspaceTabs": "Zakładki"
 }

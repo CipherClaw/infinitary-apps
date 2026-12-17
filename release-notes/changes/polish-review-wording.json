@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "polish-review-wording",
+      "reason": "Rewords Polish messages and the Polish App Store listing line that no release has shipped yet: a clearer merge button line, the review and DNS lines' meaning, the Settings section's case ending, the glossary's words for a tab and a tag, and a few stiff phrases. The Polish language's own note covers them."
+    }
+  ]
+}
