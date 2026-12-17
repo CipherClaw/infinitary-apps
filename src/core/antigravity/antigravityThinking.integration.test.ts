@@ -131,6 +131,24 @@ describe("an Antigravity conversation's thinking menus", () => {
     ]);
   });
 
+  it("gives a switch the program ignored to the model its list names, never the chosen one", async () => {
+    const heard: [string, unknown][] = [];
+    await expect(
+      openCoding(
+        { ...onNeon(), ignoreModelSets: 1 },
+        CARBON.id,
+        "xhigh",
+        (_account, model, capabilities) => {
+          heard.push([model, capabilities]);
+        },
+      ),
+    ).rejects.toThrow();
+    expect(heard).toEqual([
+      [NEON.id, { levels: ["low", "medium", "high", "xhigh"] }],
+      [NEON.id, { levels: ["low", "medium", "high", "xhigh"] }],
+    ]);
+  });
+
   it("hands over the model's own fixed entry for a model that offers no level", async () => {
     const heard: [string, unknown][] = [];
     await openCoding(onNeon(), FLASH.id, "xhigh", (_account, model, capabilities) => {

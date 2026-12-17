@@ -745,15 +745,21 @@ export class AntigravitySession implements ModelSession {
       // next full option list says the chosen model's. Until one does, none
       // are known and no level is sent; the model runs at its own.
       levels.delete(live.sessionId);
+      let heard = undefined as { model: string; choice: ThinkingChoice | undefined } | undefined;
       await this.setModel(live, chosen.id, (reply) => {
         said.current = this.modelConfigId
           ? (modelChoiceOf(reply).current ?? said.current)
           : chosen.id;
         if (isRecord(reply) && Array.isArray(reply.configOptions)) {
-          levels.set(live.sessionId, thinkingChoiceOf(reply));
+          const choice = thinkingChoiceOf(reply);
+          levels.set(live.sessionId, choice);
+          // A switch the program ignored or moved answers with another
+          // model's list: its levels belong to the model it names, as the
+          // sign-in check reads them.
+          heard = { model: modelChoiceOf(reply).current ?? chosen.id, choice };
         }
       });
-      if (levels.has(live.sessionId)) this.heardLevels(chosen.id, levels.get(live.sessionId));
+      if (heard) this.heardLevels(heard.model, heard.choice);
     }
     const choiceOfThinking = levels.get(live.sessionId);
     const thinking = openingThinking(
