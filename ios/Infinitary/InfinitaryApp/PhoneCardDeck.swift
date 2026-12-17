@@ -878,7 +878,7 @@ extension PhoneCards {
         case .pressNote(let label): label
         case .putAside: card.value["corner"]["label"].text ?? PhoneMessages.cardLeaveAside()
         case .openMenu: PhoneMessages.phoneCardsSwipeChoose()
-        case .resist(let reason): reason.stampWords ?? ""
+        case .resist(let reason): reason.stampWords(computer: session.mac.name) ?? ""
         }
     }
 

@@ -33,7 +33,7 @@ class CardRecordingSheetTest : PhoneScreenFixture() {
         ))
         // "R0lGODlh" is a GIF's first six bytes, all the sheet needs to take the file for one; no web view draws it here.
         val assets = PhoneCardAssets(read = { _, _ -> json(mapOf("size" to 6, "data" to "R0lGODlh", "contentType" to "image/gif")) }, font = { null })
-        compose.setContent { PhoneLook(dark = false) { CardRecordingSheet(recording, assets, onClose = {}) } }
+        compose.setContent { PhoneLook(dark = false) { CardRecordingSheet(recording, assets, computer = "Studio Mac mini", onClose = {}) } }
         until { compose.onAllNodesWithTag("recording-gif-toggle").fetchSemanticsNodes().isNotEmpty() }
 
         compose.onNodeWithTag("recording-gif-toggle").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()

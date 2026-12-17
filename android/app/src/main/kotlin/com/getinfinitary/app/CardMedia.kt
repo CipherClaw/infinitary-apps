@@ -115,7 +115,7 @@ fun CardPresentation(presentation: JsonElement, session: PhoneSession, onClose: 
     val assets = remember(presentation) { CardBody.assets(context, session) }
     when (presentation["type"].text) {
         "log" -> CardLogSheet(presentation, assets, onClose)
-        "demo" -> CardRecordingSheet(presentation, assets, onClose)
+        "demo" -> CardRecordingSheet(presentation, assets, session.mac.value.name, onClose)
         else -> CardPictureViewer(presentation, assets, onClose)
     }
 }
@@ -447,7 +447,7 @@ private class PassiveMediaView(context: Context, private val assets: PhoneCardAs
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CardRecordingSheet(presentation: JsonElement, assets: PhoneCardAssets, onClose: () -> Unit) {
+fun CardRecordingSheet(presentation: JsonElement, assets: PhoneCardAssets, computer: String, onClose: () -> Unit) {
     val palette = LocalPalette.current
     var recording by remember { mutableStateOf<PhoneCardAssets.Asset?>(null) }
     var failure by remember { mutableStateOf<String?>(null) }
@@ -463,7 +463,7 @@ fun CardRecordingSheet(presentation: JsonElement, assets: PhoneCardAssets, onClo
         } catch (error: CancellationException) {
             throw error
         } catch (_: Throwable) {
-            failure = PhoneMessages.`phoneMediaRecordingLoadFailed`(`computer` = session.mac.value.name)
+            failure = PhoneMessages.`phoneMediaRecordingLoadFailed`(`computer` = computer)
         }
     }
     ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)), containerColor = palette.background) {
