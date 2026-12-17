@@ -45,6 +45,7 @@ function onceReads() {
     releaseNotes: { list: vi.fn(async () => NOTES) },
     devices: { shown: vi.fn(async () => ({ shown: true })) },
     secrets: { shown: vi.fn(async () => ({ shown: true })) },
+    voice: { callShown: vi.fn(async () => ({ shown: true })) },
   };
 }
 
@@ -128,7 +129,7 @@ describe("changes coming back on for a window controlling another computer (docs
   // Review INF-3481 (f9): an ask made while that computer was away was refused,
   // so Devices and its commands stayed hidden until the window reloaded.
   // INF-3808: the same refused notes read held the Version row at "Reading the version…".
-  it("asks again what it asked once - the notes, Devices and Secrets - once that computer is back in reach", async () => {
+  it("asks again what it asked once - the notes, Devices, Secrets and calls - once that computer is back in reach", async () => {
     const reads = onceReads();
     vi.stubGlobal("window", { infinitary: reads });
     useShellStore.setState({
@@ -136,6 +137,7 @@ describe("changes coming back on for a window controlling another computer (docs
       releaseNotes: null,
       devicesShown: false,
       secretsShown: false,
+      callsShown: false,
     });
 
     state().applyThisMac({ ...view("lost"), heardAt: 1_800 });
@@ -144,7 +146,12 @@ describe("changes coming back on for a window controlling another computer (docs
     state().applyThisMac(view("in-reach"));
     await settle();
     expect(reads.devices.shown).toHaveBeenCalledTimes(1);
-    expect(state()).toMatchObject({ releaseNotes: NOTES, devicesShown: true, secretsShown: true });
+    expect(state()).toMatchObject({
+      releaseNotes: NOTES,
+      devicesShown: true,
+      secretsShown: true,
+      callsShown: true,
+    });
 
     state().applyThisMac({ ...view("in-reach"), heardAt: 2_500 });
     expect(reads.devices.shown).toHaveBeenCalledTimes(1);
@@ -167,11 +174,17 @@ describe("changes coming back on for a window controlling another computer (docs
       releaseNotes: null,
       devicesShown: false,
       secretsShown: false,
+      callsShown: false,
     });
 
     state().applyThisMac({ role: "home", left: null, linkBack: 1 });
     await settle();
-    expect(state()).toMatchObject({ releaseNotes: NOTES, devicesShown: true, secretsShown: true });
+    expect(state()).toMatchObject({
+      releaseNotes: NOTES,
+      devicesShown: true,
+      secretsShown: true,
+      callsShown: true,
+    });
     // Only the one-time reads: a replayed drop reads nothing else again.
     expect(resynced).toBe(0);
 
@@ -193,6 +206,7 @@ describe("changes coming back on for a window controlling another computer (docs
       releaseNotes: null,
       devicesShown: false,
       secretsShown: false,
+      callsShown: false,
       linkReturns: 0,
     });
 
@@ -202,6 +216,7 @@ describe("changes coming back on for a window controlling another computer (docs
       releaseNotes: NOTES,
       devicesShown: true,
       secretsShown: true,
+      callsShown: true,
       linkReturns: 1,
     });
 

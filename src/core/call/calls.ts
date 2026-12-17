@@ -44,6 +44,8 @@ export type CallFirstMate = {
 };
 
 export type CallsOptions = {
+  /** Whether this build offers calls (`./gate.ts`); one that does not opens none, whoever asks. */
+  offered: boolean;
   voices: Pick<LiveVoiceModels, "open">;
   firstMate: CallFirstMate;
   card(cardId: string): Card | undefined;
@@ -77,6 +79,19 @@ export function cardNote(card: Card): string {
   return note.length <= CARD_NOTE_CHARS ? note : `${note.slice(0, CARD_NOTE_CHARS - 1).trimEnd()}…`;
 }
 
+/**
+ * Why a call that opened no session is over. `unavailable` sends the person
+ * to Settings, so only a sign-in, key or approval that is not there reads as
+ * it; a network, a limit or a provider's fault may pass, and the same call may
+ * work again.
+ */
+function endOf(why: NoVoice["why"]): CallEnd {
+  if (typeof why === "string") return why;
+  const gone =
+    why.outcome === "unreachable" && (why.reason === "sign-in" || why.reason === "no-account");
+  return gone ? "unavailable" : "failed";
+}
+
 export class Calls {
   private call: Call | undefined;
 
@@ -87,7 +102,12 @@ export class Calls {
     return this.call !== undefined && !this.call.ended;
   }
 
+  get offered(): boolean {
+    return this.options.offered;
+  }
+
   async start(input: { cardId?: string }, listener: CallListener): Promise<CallStarted> {
+    if (!this.options.offered) return { started: false, reason: "failed" };
     if (this.call && !this.call.ended) return { started: false, reason: "busy" };
     const call: Call = {
       id: randomUUID(),
@@ -105,12 +125,7 @@ export class Calls {
     try {
       call.opened = await this.options.voices.open(CALL_SETUP, this.events(call));
     } catch (error) {
-      const reason: CallEnd =
-        error instanceof NoVoice
-          ? error.why === "no-model"
-            ? "no-model"
-            : "unavailable"
-          : "failed";
+      const reason = error instanceof NoVoice ? endOf(error.why) : "failed";
       this.finish(call, reason);
       return { started: false, reason };
     }

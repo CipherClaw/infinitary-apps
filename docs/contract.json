@@ -73613,6 +73613,26 @@
         ]
       }
     },
+    "inf:call:shown": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "shown": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "shown"
+        ]
+      }
+    },
     "inf:call:start": {
       "effect": "change",
       "reach": "views",

@@ -341,7 +341,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
 - `styles.css` → `tokens/` (colors, typography, spacing, effects, fonts)
 - `components/core/` — Button, IconButton, Input, Switch, GroupedPills, Badge, KeyCap, StatusDot, RowMenu, and CommandSearch, ConsentDialog (the one dialog that asks before something is shared or charged), KeyboardSettings, NextKeysHint (the next keys after a two-key shortcut's first), KeyReminder (an action's key after a mouse click on it), PanelsSettings, ProjectsPicker (which projects a setting applies to), SettingsTabs, ProjectFocus (the top bar's project pill), TaskKey, the rule for every task key the app shows, and TaskPriorityMark, the chevron beside it on urgent, high and low work (prompt pages only)
 - `components/mate/` — Firstmate (4D character), Crewmate (3D mini), CrewStrip
-- `components/voice/` — VoiceInput (idle ↔ recording states)
+- `components/voice/` — VoiceInput (idle ↔ recording states, and the call with the first mate: the Call button, its row and the top bar's chip)
 - `components/cards/` — ResponseCard, CardStack, TaskRecord (the record card's body), TaskCrewmate (a task's Crewmate tab: its crewmate's session as a transcript, and a prompt that steers it), TaskBrowser (a task's own browser on the stage), PanelCard (one of a panel's cards on the stack)
 - `components/now/` — NowPanel (the right rail's now panel: rows, group headers, the counts line)
 - `components/knowledge/` — KnowledgeBrowser: the Knowledge panel and its browser, a 3D concept graph, Concepts and Findings, and one inspector (all builds; prompt page only)

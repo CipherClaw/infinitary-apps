@@ -5,8 +5,17 @@ A hosted live voice model the person picked hears them and speaks, and the first
 To the person the voice is the first mate: it speaks in the first person and never names a hand-off.
 Dictation (`docs/architecture.md` §8) is unchanged and stays on this computer; a call is the one place speech leaves it, and only on the person's own provider account.
 
-The call's look is not built here; it sits on `useCallStore` (`src/renderer/src/call/callController.ts`), which any control reads.
-Nothing in the window starts a call yet: no key, no command and no control calls `startCall` until the call's look adds them, so a call never runs without something on screen saying so.
+The window keeps a call in `useCallStore` (`src/renderer/src/call/callController.ts`), which starts it, ends it and is the one thing every control reads, so a call never runs without something on screen saying so.
+
+## Where calls are offered
+
+Calls are in alpha and development builds only, until the captain makes them public.
+`callsOffered` (`src/core/call/gate.ts`) reads the running build's own version, never the update channel it follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as stable.
+
+- The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`).
+- Where calls are not offered, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, the first mate's read of the keys leaves both out, and Settings shows no Live voice group.
+  A Gemini key kept on an alpha stays removable: the group then shows with Remove the Gemini key alone.
+- Until calls are public, the hand-written docs site pages say nothing of calls or Live voice, and each release note about them opens its title with Alpha only.
 
 ## Settings
 
@@ -39,7 +48,55 @@ The session itself carries only that token, so the key never reaches the call or
 
 `inf:call:start` opens a call for the window that asks (`Calls`, `src/core/call/calls.ts`); one call at a time.
 Its pushes, `inf:call:live`, go to that window alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
-It ends when the person hangs up (`endCall`), the window goes, the provider closes it, or it fails; while a call is on the dictation key does nothing else and the ambient music hushes.
+It ends when the person hangs up (`endCall`), the window goes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes.
+A window that hangs up while the call still opens gives the microphone back as soon as the system hands it over, and ends the call as soon as it learns its name.
+`src/renderer/src/call/callController.bounded.test.ts` checks that over every order of starting, hanging up, muting and the answers a start waits for, up to eight events.
+
+### The look
+
+How it is drawn is the design skill's `components/voice/VoiceInput.prompt.md`, "On a call".
+
+- **Call** is the phone at the end of the empty message box, and `call.toggle` (⌥⌘C, `docs/keyboard.md`) does the same.
+  Neither starts a call while a recording runs in any field, since the call takes the dictation key that would stop it; the button is then not drawn.
+  With no live voice model picked, either opens Settings at the Live voice row and calls nobody (`callFirstMate`, `src/renderer/src/app/shellCommands.ts`).
+- During a call the message box grows by one row: End, the voice level, the time and Mute (`CallRow`, `src/renderer/src/design/voice/CallControls.tsx`).
+  The box stays open for typing, and a typed message is an ordinary one.
+  The voice level shows who speaks: the person's bars, the first mate's line, or the line of work under way while a request has no answer.
+- While Settings or a maximized card covers the message box, the top bar shows the call as a chip with the same time, Mute and End (`CoveredCall`, `src/renderer/src/app/CoveredCall.tsx`), so an open microphone is never out of sight.
+- The first mate keeps its listening pose for the whole call, and its working one while it works.
+- End is one press on its control or `call.toggle`; Escape never ends a call.
+  When a control goes away while it holds the keyboard, focus goes to the message box, or to the next control in the top bar.
+
+### The words
+
+What the person was heard to say and what the first mate says back show in the two lines above the message box as they come (`src/renderer/src/call/callCaption.ts`), with the mark that says they were spoken.
+They are the window's alone and last one exchange.
+Once a spoken request is a message on the record, that round takes their place and carries the mark there and in the conversation (`spoken`, `src/shared/conversation.ts`).
+The provider may write the person's words out after the request they became, so words heard between a spoken round and the first mate's next words are that round's own and show nowhere else.
+
+### Mute
+
+Muting stops sending the person's voice; the first mate can still speak, and the call goes on.
+Mute is the control in the row or the chip, the command `call.mute`, or a tap of the dictation key.
+Holding the dictation key while muted opens the microphone until it comes up; a key that also holds shortcuts opens it only once the press is clearly a hold, and another key pressed with it makes it that key's shortcut (`src/renderer/src/call/callKey.ts`).
+The dictation key never dictates during a call, even in a press the call ends under.
+
+Speech not sent yet when the person mutes is dropped, and nothing said while muted is in any piece (`SpeechGate`, `src/renderer/src/call/callAudio.ts`).
+After the mute one second of silence follows (`MUTE_TAIL_MS`), then nothing: the provider ends a turn when it hears the person stop, so without it words said just before a mute would wait unanswered.
+
+### A call that ends by itself
+
+One line under the message box says why, with one button (`CallNotice`, `src/renderer/src/app/CallNotice.tsx`):
+
+| What happened | The line | The button |
+| --- | --- | --- |
+| A call that was on ended without the person, the connection to the first mate's computer included | The call dropped | Call again |
+| It could not start | The call could not start | Try again |
+| The picked model is not there to call | The live voice model's sign-in or key is gone | Open settings |
+| Another window holds a call | A call is already on in another window | Try again |
+
+It goes once the person calls again or sends a message.
+A microphone the system refuses shows its own line instead (`docs/composer.md`, "Voice").
 
 ### What the voice is told
 
@@ -48,7 +105,7 @@ While work runs it says a short first-person acknowledgement, and it says a resu
 
 ### The card in front
 
-The window names the card in front at the start and whenever it changes (`inf:call:card`); the voice gets its title, words and choices (`cardNote`).
+The window names the card in front at the start and whenever it changes (`inf:call:card`, `follow` in `callController.ts`); the voice gets its title, words and choices (`cardNote`).
 Grok reads no conversation item as context, so the card rides the session's instructions; Gemini gets it as a note in the conversation that asks no reply.
 
 ### The bridge
@@ -82,7 +139,7 @@ Usage holds only what the provider reports: a call's minutes are not recorded, a
 
 ## Stand-ins
 
-`GrokVoiceStandIn` (`src/core/call/grokVoiceStandIn.ts`) answers xAI's realtime protocol for tests and journeys: it accepts the session, answers typed words by calling `work` and speaking, and speaks each work result it is asked to reply to.
+`GrokVoiceStandIn` (`src/core/call/grokVoiceStandIn.ts`) answers xAI's realtime protocol for tests and journeys: it accepts the session, answers typed words by calling `work` and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.
 `INFINITARY_LIVE_VOICE_GROK_URL` and `INFINITARY_LIVE_VOICE_GEMINI_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in; the hermetic launcher points both at a closed port, so no call in a journey reaches xAI or Google.
 The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_PROVIDER_ORIGIN`, `docs/e2e-contracts.md`).
 A stand-in proves what the app sends and does, never what a real voice model says.

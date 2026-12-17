@@ -1,4 +1,5 @@
 import { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE } from "@shared/liveVoice";
+import { loudness } from "../voice/callLevels";
 import captureWorkletUrl from "../voice/captureWorklet.js?url";
 
 /**
@@ -11,6 +12,15 @@ import captureWorkletUrl from "../voice/captureWorklet.js?url";
 
 /** How much speech one piece sent to the first mate's computer holds. */
 const PIECE_MS = 100;
+/**
+ * How much silence follows the captain's last words once they mute. The
+ * provider ends a turn when it hears the captain stop, so without it words
+ * said just before a mute, or while the key is held, would wait unanswered
+ * until the microphone opens again.
+ */
+export const MUTE_TAIL_MS = 1_000;
+
+const samplesIn = (ms: number) => Math.round((CALL_AUDIO_IN_RATE * ms) / 1000);
 
 /** Float samples in [-1, 1] as 16-bit little-endian PCM, base64. */
 export function pcm16Base64(samples: Float32Array): string {
@@ -37,10 +47,69 @@ export function base64Pcm16(pcm: string): Float32Array {
   return samples;
 }
 
+/**
+ * What of the microphone leaves the window: pieces of the captain's speech
+ * while the microphone is open, `MUTE_TAIL_MS` of silence after it closes,
+ * then nothing. Nothing said while it is closed is in any piece.
+ */
+export class SpeechGate {
+  private held: Float32Array[] = [];
+  private heldSamples = 0;
+  private tail = 0;
+  private open: boolean;
+  /** How loud the captain is now; 0 while the microphone is closed. */
+  level = 0;
+
+  constructor(
+    private readonly send: (pcm: string) => void,
+    open: boolean,
+  ) {
+    this.open = open;
+  }
+
+  setOpen(open: boolean): void {
+    if (open === this.open) return;
+    this.open = open;
+    // Speech not sent yet when the captain mutes never leaves the window.
+    this.held = [];
+    this.heldSamples = 0;
+    this.level = 0;
+    this.tail = open ? 0 : samplesIn(MUTE_TAIL_MS);
+  }
+
+  hear(frame: Float32Array): void {
+    if (!this.open) {
+      if (this.tail <= 0) return;
+      this.tail -= frame.length;
+      this.keep(new Float32Array(frame.length));
+      return;
+    }
+    this.level = loudness(frame);
+    this.keep(frame);
+  }
+
+  private keep(frame: Float32Array): void {
+    this.held.push(frame);
+    this.heldSamples += frame.length;
+    if (this.heldSamples < samplesIn(PIECE_MS)) return;
+    const piece = new Float32Array(this.heldSamples);
+    let at = 0;
+    for (const part of this.held) {
+      piece.set(part, at);
+      at += part.length;
+    }
+    this.held = [];
+    this.heldSamples = 0;
+    this.send(pcm16Base64(piece));
+  }
+}
+
 /** The microphone for a call: 16 kHz mono pieces of about a tenth of a second. */
 export class CallCapture {
   private stream: MediaStream | null = null;
   private ctx: AudioContext | null = null;
+  private stopped = false;
+  private readonly gate: SpeechGate;
 
   /** The constraints the microphone opens with; the canceller is what keeps the voice from hearing itself. */
   static readonly constraints: MediaTrackConstraints = {
@@ -50,12 +119,35 @@ export class CallCapture {
     autoGainControl: true,
   };
 
-  async start(send: (pcm: string) => void): Promise<void> {
+  constructor(send: (pcm: string) => void, open = true) {
+    this.gate = new SpeechGate((pcm) => {
+      if (!this.stopped) send(pcm);
+    }, open);
+  }
+
+  /** Muting, or opening the microphone again; it may come before the microphone has opened. */
+  setOpen(open: boolean): void {
+    this.gate.setOpen(open);
+  }
+
+  /** How loud the captain is now, 0 to 1. */
+  get level(): number {
+    return this.gate.level;
+  }
+
+  /**
+   * Opens the microphone. A `stop` that comes while it opens is kept: the
+   * browser answers after it, so each step that waited checks for it and
+   * gives back what it was handed.
+   */
+  async start(): Promise<void> {
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         audio: CallCapture.constraints,
         video: false,
       });
+      this.stream = stream;
+      if (this.stopped) return this.release();
       // Chromium resamples the microphone to the context's rate, so pieces need no resampling here.
       const ctx = new AudioContext({
         sampleRate: CALL_AUDIO_IN_RATE,
@@ -63,31 +155,15 @@ export class CallCapture {
       } as AudioContextOptions);
       this.ctx = ctx;
       await ctx.audioWorklet.addModule(captureWorkletUrl);
-      const source = ctx.createMediaStreamSource(this.stream);
+      if (this.stopped) return this.release();
+      const source = ctx.createMediaStreamSource(stream);
       const node = new AudioWorkletNode(ctx, "infinitary-capture", {
         numberOfInputs: 1,
         numberOfOutputs: 1,
         channelCount: 1,
         channelCountMode: "explicit",
       });
-      const pieceSamples = Math.round((CALL_AUDIO_IN_RATE * PIECE_MS) / 1000);
-      let held: Float32Array[] = [];
-      let heldSamples = 0;
-      node.port.onmessage = (event) => {
-        const frame = event.data as Float32Array;
-        held.push(frame);
-        heldSamples += frame.length;
-        if (heldSamples < pieceSamples) return;
-        const piece = new Float32Array(heldSamples);
-        let at = 0;
-        for (const part of held) {
-          piece.set(part, at);
-          at += part.length;
-        }
-        held = [];
-        heldSamples = 0;
-        send(pcm16Base64(piece));
-      };
+      node.port.onmessage = (event) => this.gate.hear(event.data as Float32Array);
       source.connect(node);
       // The node must reach the destination to run; the microphone is never played back.
       const mute = ctx.createGain();
@@ -96,12 +172,18 @@ export class CallCapture {
       mute.connect(ctx.destination);
       await ctx.resume().catch(() => {});
     } catch (error) {
+      const wasStopped = this.stopped;
       this.stop();
-      throw error;
+      if (!wasStopped) throw error;
     }
   }
 
   stop(): void {
+    this.stopped = true;
+    this.release();
+  }
+
+  private release(): void {
     for (const track of this.stream?.getTracks() ?? []) track.stop();
     this.stream = null;
     void this.ctx?.close().catch(() => {});
@@ -112,23 +194,40 @@ export class CallCapture {
 /** The voice's speech, played in order as it comes, and cut when the captain talks over it. */
 export class CallPlayback {
   private ctx: AudioContext | null = null;
+  private heard: AnalyserNode | null = null;
+  private samples = new Float32Array(0);
   private next = 0;
   private readonly playing = new Set<AudioBufferSourceNode>();
 
-  private context(): AudioContext {
-    this.ctx ??= new AudioContext({ sampleRate: CALL_AUDIO_OUT_RATE });
-    return this.ctx;
+  /** The context and the node every piece plays through, which measures what is heard. */
+  private output(): { ctx: AudioContext; through: AnalyserNode } {
+    const ctx = this.ctx ?? new AudioContext({ sampleRate: CALL_AUDIO_OUT_RATE });
+    this.ctx = ctx;
+    if (!this.heard) {
+      this.heard = ctx.createAnalyser();
+      this.heard.fftSize = 1024;
+      this.heard.connect(ctx.destination);
+      this.samples = new Float32Array(this.heard.fftSize);
+    }
+    return { ctx, through: this.heard };
+  }
+
+  /** How loud the first mate is now, 0 to 1. */
+  get level(): number {
+    if (!this.heard || !this.speaking) return 0;
+    this.heard.getFloatTimeDomainData(this.samples as Float32Array<ArrayBuffer>);
+    return loudness(this.samples);
   }
 
   play(pcm: string): void {
     const samples = base64Pcm16(pcm);
     if (samples.length === 0) return;
-    const ctx = this.context();
+    const { ctx, through } = this.output();
     const buffer = ctx.createBuffer(1, samples.length, CALL_AUDIO_OUT_RATE);
     buffer.copyToChannel(samples as Float32Array<ArrayBuffer>, 0);
     const source = ctx.createBufferSource();
     source.buffer = buffer;
-    source.connect(ctx.destination);
+    source.connect(through);
     const at = Math.max(ctx.currentTime, this.next);
     source.start(at);
     this.next = at + buffer.duration;
@@ -151,5 +250,6 @@ export class CallPlayback {
     this.cut();
     void this.ctx?.close().catch(() => {});
     this.ctx = null;
+    this.heard = null;
   }
 }

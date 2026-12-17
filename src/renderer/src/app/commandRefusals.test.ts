@@ -51,6 +51,7 @@ const HOME: RefusalState = {
   devicesShown: true,
   secretsShown: true,
   secretsCrewOff: false,
+  callsShown: true,
   pendingCardActions: {},
   lastTurn: { you: "Is it done?", reply: { text: "Not yet." } },
 };
@@ -276,6 +277,17 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("settings.secrets", { ...HOME, secretsShown: false }, CLEAR)).toBe(
       "Secrets is not in this build",
     );
+  });
+
+  // The captain, on the desktop call: "let's gate this to alpha builds for now".
+  it("refuses a call in a build that offers none, and still ends one that is on", () => {
+    const stable = { ...HOME, callsShown: false };
+    for (const id of ["call.toggle", "call.mute"] as const) {
+      expect(commandRefusal(id, stable, CLEAR), id).toBe("Calls are not in this build");
+      expect(commandRefusal(id, stable, { ...CLEAR, onCall: true }), id).toBeNull();
+    }
+    expect(commandRefusal("call.toggle", HOME, CLEAR)).toBeNull();
+    expect(commandRefusal("call.mute", HOME, CLEAR)).toBe("No call is on");
   });
 
   // INF-7715's plan, the captain's pick "turn off the crew's part and say why":

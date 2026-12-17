@@ -1196,6 +1196,10 @@ public enum PhoneMessages {
     public static func `commandBrowserControlWords`() -> String { PhoneWords.format("commandBrowserControlWords", []) }
     public static func `commandBrowserPage`() -> String { PhoneWords.format("commandBrowserPage", []) }
     public static func `commandBrowserPageWords`() -> String { PhoneWords.format("commandBrowserPageWords", []) }
+    public static func `commandCallMute`() -> String { PhoneWords.format("commandCallMute", []) }
+    public static func `commandCallMuteWords`() -> String { PhoneWords.format("commandCallMuteWords", []) }
+    public static func `commandCallToggle`() -> String { PhoneWords.format("commandCallToggle", []) }
+    public static func `commandCallToggleWords`() -> String { PhoneWords.format("commandCallToggleWords", []) }
     public static func `commandCancel`() -> String { PhoneWords.format("commandCancel", []) }
     public static func `commandCancelWords`() -> String { PhoneWords.format("commandCancelWords", []) }
     public static func `commandCardsChoice1`() -> String { PhoneWords.format("commandCardsChoice1", []) }
@@ -4271,12 +4275,11 @@ public enum PhoneMessages {
     public static func `recordValidationScenario`() -> String { PhoneWords.format("recordValidationScenario", []) }
     public static func `recordValidationSupplementary`(`action`: String) -> String { PhoneWords.format("recordValidationSupplementary", [`action`]) }
     public static func `recordWaitingDelivery`(`words`: String) -> String { PhoneWords.format("recordWaitingDelivery", [`words`]) }
-    public static func `refuseACallIsOn`() -> String { PhoneWords.format("refuseACallIsOn", []) }
     public static func `refuseACardCoversTheComputers`() -> String { PhoneWords.format("refuseACardCoversTheComputers", []) }
     public static func `refuseACardCoversTheProjects`() -> String { PhoneWords.format("refuseACardCoversTheProjects", []) }
     public static func `refuseARecordingIsRunning`() -> String { PhoneWords.format("refuseARecordingIsRunning", []) }
     public static func `refuseBrowserTabCannotBeFound`() -> String { PhoneWords.format("refuseBrowserTabCannotBeFound", []) }
-    public static func `refuseCallFailed`() -> String { PhoneWords.format("refuseCallFailed", []) }
+    public static func `refuseCallsAreNotInThisBuild`() -> String { PhoneWords.format("refuseCallsAreNotInThisBuild", []) }
     public static func `refuseCardIsComingUp`() -> String { PhoneWords.format("refuseCardIsComingUp", []) }
     public static func `refuseCloseTheOpenDialogFirst`() -> String { PhoneWords.format("refuseCloseTheOpenDialogFirst", []) }
     public static func `refuseCommandSearchIsOpen`() -> String { PhoneWords.format("refuseCommandSearchIsOpen", []) }
@@ -4286,12 +4289,11 @@ public enum PhoneMessages {
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
-    public static func `refuseLiveVoiceUnavailable`() -> String { PhoneWords.format("refuseLiveVoiceUnavailable", []) }
+    public static func `refuseNoCallIsOn`() -> String { PhoneWords.format("refuseNoCallIsOn", []) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
     public static func `refuseNoCardsAreOpen`() -> String { PhoneWords.format("refuseNoCardsAreOpen", []) }
-    public static func `refuseNoLiveVoiceModel`() -> String { PhoneWords.format("refuseNoLiveVoiceModel", []) }
     public static func `refuseNoMessageToRevert`() -> String { PhoneWords.format("refuseNoMessageToRevert", []) }
     public static func `refuseNoOtherCardIsNew`() -> String { PhoneWords.format("refuseNoOtherCardIsNew", []) }
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
@@ -7083,6 +7085,13 @@ public enum PhoneMessages {
     public static func `shellAmbientQuiet`() -> String { PhoneWords.format("shellAmbientQuiet", []) }
     public static func `shellAmbientStop`() -> String { PhoneWords.format("shellAmbientStop", []) }
     public static func `shellAmbientStyleNamed`(`name`: String) -> String { PhoneWords.format("shellAmbientStyleNamed", [`name`]) }
+    public static func `shellCallAgain`() -> String { PhoneWords.format("shellCallAgain", []) }
+    public static func `shellCallBusy`() -> String { PhoneWords.format("shellCallBusy", []) }
+    public static func `shellCallDropped`() -> String { PhoneWords.format("shellCallDropped", []) }
+    public static func `shellCallNotStarted`() -> String { PhoneWords.format("shellCallNotStarted", []) }
+    public static func `shellCallOpenSettings`() -> String { PhoneWords.format("shellCallOpenSettings", []) }
+    public static func `shellCallTryAgain`() -> String { PhoneWords.format("shellCallTryAgain", []) }
+    public static func `shellCallUnavailable`() -> String { PhoneWords.format("shellCallUnavailable", []) }
     public static func `shellCardFoldPanels`() -> String { PhoneWords.format("shellCardFoldPanels", []) }
     public static func `shellCardMateAnswering`() -> String { PhoneWords.format("shellCardMateAnswering", []) }
     public static func `shellCardNotesFirst`() -> String { PhoneWords.format("shellCardNotesFirst", []) }
@@ -7188,6 +7197,7 @@ public enum PhoneMessages {
     public static func `shellPromptFirstTaskVoice`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoice", [`key`]) }
     public static func `shellPromptFirstTaskVoiceShort`(`key`: String) -> String { PhoneWords.format("shellPromptFirstTaskVoiceShort", [`key`]) }
     public static func `shellPromptMessageFirstMate`() -> String { PhoneWords.format("shellPromptMessageFirstMate", []) }
+    public static func `shellPromptOnCall`() -> String { PhoneWords.format("shellPromptOnCall", []) }
     public static func `shellPromptReturnToMessage`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessage", [`key`]) }
     public static func `shellPromptReturnToMessageShort`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShort", [`key`]) }
     public static func `shellPromptReturnToMessageShortest`(`key`: String) -> String { PhoneWords.format("shellPromptReturnToMessageShortest", [`key`]) }
@@ -7417,6 +7427,15 @@ public enum PhoneMessages {
     public static func `trayOpen`() -> String { PhoneWords.format("trayOpen", []) }
     public static func `trayQuit`() -> String { PhoneWords.format("trayQuit", []) }
     public static func `uiButtonPending`() -> String { PhoneWords.format("uiButtonPending", []) }
+    public static func `uiCallConnecting`() -> String { PhoneWords.format("uiCallConnecting", []) }
+    public static func `uiCallControls`() -> String { PhoneWords.format("uiCallControls", []) }
+    public static func `uiCallEnd`() -> String { PhoneWords.format("uiCallEnd", []) }
+    public static func `uiCallMute`() -> String { PhoneWords.format("uiCallMute", []) }
+    public static func `uiCallMuted`() -> String { PhoneWords.format("uiCallMuted", []) }
+    public static func `uiCallMutedKey`(`key`: String) -> String { PhoneWords.format("uiCallMutedKey", [`key`]) }
+    public static func `uiCallSpoken`() -> String { PhoneWords.format("uiCallSpoken", []) }
+    public static func `uiCallStart`() -> String { PhoneWords.format("uiCallStart", []) }
+    public static func `uiCallUnmute`() -> String { PhoneWords.format("uiCallUnmute", []) }
     public static func `uiCardFind`() -> String { PhoneWords.format("uiCardFind", []) }
     public static func `uiCardFindClose`() -> String { PhoneWords.format("uiCardFindClose", []) }
     public static func `uiCardFindCount`(`current`: String, `total`: String) -> String { PhoneWords.format("uiCardFindCount", [`current`, `total`]) }
@@ -8938,6 +8957,10 @@ extension PhoneWords {
         "commandBrowserControlWords": [],
         "commandBrowserPage": [],
         "commandBrowserPageWords": [],
+        "commandCallMute": [],
+        "commandCallMuteWords": [],
+        "commandCallToggle": [],
+        "commandCallToggleWords": [],
         "commandCancel": [],
         "commandCancelWords": [],
         "commandCardsChoice1": [],
@@ -12013,12 +12036,11 @@ extension PhoneWords {
         "recordValidationScenario": [],
         "recordValidationSupplementary": ["action"],
         "recordWaitingDelivery": ["words"],
-        "refuseACallIsOn": [],
         "refuseACardCoversTheComputers": [],
         "refuseACardCoversTheProjects": [],
         "refuseARecordingIsRunning": [],
         "refuseBrowserTabCannotBeFound": [],
-        "refuseCallFailed": [],
+        "refuseCallsAreNotInThisBuild": [],
         "refuseCardIsComingUp": [],
         "refuseCloseTheOpenDialogFirst": [],
         "refuseCommandSearchIsOpen": [],
@@ -12028,12 +12050,11 @@ extension PhoneWords {
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
-        "refuseLiveVoiceUnavailable": [],
+        "refuseNoCallIsOn": [],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
         "refuseNoCardsAreOpen": [],
-        "refuseNoLiveVoiceModel": [],
         "refuseNoMessageToRevert": [],
         "refuseNoOtherCardIsNew": [],
         "refuseNoPageToPointAt": [],
@@ -14825,6 +14846,13 @@ extension PhoneWords {
         "shellAmbientQuiet": [],
         "shellAmbientStop": [],
         "shellAmbientStyleNamed": ["name"],
+        "shellCallAgain": [],
+        "shellCallBusy": [],
+        "shellCallDropped": [],
+        "shellCallNotStarted": [],
+        "shellCallOpenSettings": [],
+        "shellCallTryAgain": [],
+        "shellCallUnavailable": [],
         "shellCardFoldPanels": [],
         "shellCardMateAnswering": [],
         "shellCardNotesFirst": [],
@@ -14930,6 +14958,7 @@ extension PhoneWords {
         "shellPromptFirstTaskVoice": ["key"],
         "shellPromptFirstTaskVoiceShort": ["key"],
         "shellPromptMessageFirstMate": [],
+        "shellPromptOnCall": [],
         "shellPromptReturnToMessage": ["key"],
         "shellPromptReturnToMessageShort": ["key"],
         "shellPromptReturnToMessageShortest": ["key"],
@@ -15159,6 +15188,15 @@ extension PhoneWords {
         "trayOpen": [],
         "trayQuit": [],
         "uiButtonPending": [],
+        "uiCallConnecting": [],
+        "uiCallControls": [],
+        "uiCallEnd": [],
+        "uiCallMute": [],
+        "uiCallMuted": [],
+        "uiCallMutedKey": ["key"],
+        "uiCallSpoken": [],
+        "uiCallStart": [],
+        "uiCallUnmute": [],
         "uiCardFind": [],
         "uiCardFindClose": [],
         "uiCardFindCount": ["current", "total"],

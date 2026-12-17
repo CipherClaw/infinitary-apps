@@ -31,7 +31,7 @@ import {
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal, mainMessageRefusal } from "./composer";
 import {
   cardFindable,
   isHeldEntry,
@@ -70,6 +70,7 @@ export type RefusalState = Pick<
   | "devicesShown"
   | "secretsShown"
   | "secretsCrewOff"
+  | "callsShown"
   | "pendingCardActions"
   | "lastTurn"
 > & { browserDisabled?: boolean } & Partial<
@@ -88,6 +89,8 @@ export type RefusalState = Pick<
 export type WindowFacts = {
   /** A modal dialog other than command search holds focus: the picture viewer, the custom API form. */
   dialogOpen: boolean;
+  /** A call with the first mate is on or connecting. */
+  onCall?: boolean;
   /** The open picture viewer offers Point at on its picture: the one command a viewer lets through. */
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
@@ -537,6 +540,11 @@ const REFUSALS: Readonly<
   // From anywhere, Settings included: it goes home to the conversation,
   // which says so while it holds nothing yet.
   "firstmate.reply": () => null,
+  // Whether a live voice model is ready is the core's to say; the call says why it could not start.
+  // A call on may always be ended; a new one waits for what holds the message box, as the Call button does.
+  "call.toggle": (s, facts) => (facts.onCall ? null : callRefusal(s)),
+  "call.mute": (s, facts) =>
+    facts.onCall ? null : s.callsShown ? m.refuseNoCallIsOn() : m.refuseCallsAreNotInThisBuild(),
   // Only the newest message, for a minute after it was sent, from a window that may change things.
   "message.take-back": (s) =>
     changesOff(s.thisMac) && isView(s.thisMac)

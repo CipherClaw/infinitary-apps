@@ -51,6 +51,16 @@ describe("command search's list", () => {
     ]);
   });
 
+  // The captain, on the desktop call: "let's gate this to alpha builds for now".
+  it("lists the call's commands only where this build offers calls", () => {
+    const ids = (calls: boolean) =>
+      commandRows("call", () => null, DEFAULT_BINDINGS, { calls })
+        .map((row) => row.id)
+        .filter((id) => id.startsWith("call."));
+    expect(ids(true)).toEqual(["call.toggle", "call.mute"]);
+    expect(ids(false)).toEqual([]);
+  });
+
   // INF-1690's accepted answer: no Secrets tab, and so no Open Secrets, until storage is enabled.
   it("lists Open Secrets only where this build keeps protected storage", () => {
     const ids = (secrets: boolean) =>

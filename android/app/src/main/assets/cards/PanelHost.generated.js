@@ -45570,6 +45570,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `page, browser, back, focus`;
   }
+  function commandCallMute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتم صوتك في المكالمة أو إلغاء كتمه`;
+      case "de":
+        return `Dich in einem Anruf stummschalten oder wieder hörbar machen`;
+      case "es":
+        return `Silenciar o reactivar tu micrófono en una llamada`;
+      case "fr":
+        return `Couper ou rétablir votre micro pendant un appel`;
+      case "ja":
+        return `通話中に自分をミュート、またはミュートを解除`;
+      case "ko":
+        return `통화 중 내 마이크 음소거 또는 해제`;
+      case "pl":
+        return `Wycisz lub włącz swój mikrofon podczas połączenia`;
+      case "pt-BR":
+        return `Silenciar ou ativar seu microfone em uma ligação`;
+      case "ru":
+        return `Выключить или включить свой микрофон во время звонка`;
+      case "vi":
+        return `Tắt hoặc bật tiếng của bạn trong cuộc gọi`;
+      case "zh-Hans":
+        return `在通话中将自己静音或取消静音`;
+      case "zh-Hant":
+        return `在通話中將自己靜音或取消靜音`;
+      case "en-XA":
+        return `[Ṁûţé öŕ ûñɱûţé ýöûŕšéļƒ öñ á çáļļ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mute or unmute yourself on a call‬`;
+    }
+    return `Mute or unmute yourself on a call`;
+  }
+  function commandCallMuteWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ميكروفون, كتم, صمت, هدوء, صوت`;
+      case "de":
+        return `Mikrofon, stumm, Stille, leise, Stimme`;
+      case "es":
+        return `micrófono, silencio, callar, mudo, voz`;
+      case "fr":
+        return `microphone, micro, silence, muet, voix`;
+      case "ja":
+        return `マイク, 消音, 静か, 無音, 音声`;
+      case "ko":
+        return `마이크, 조용히, 무음, 소리, 음성`;
+      case "pl":
+        return `mikrofon, wycisz, cisza, cicho, głos`;
+      case "pt-BR":
+        return `microfone, mudo, silêncio, quieto, voz`;
+      case "ru":
+        return `микрофон, без звука, тишина, тихо, голос`;
+      case "vi":
+        return `micro, im lặng, yên lặng, tắt tiếng, giọng nói`;
+      case "zh-Hans":
+        return `麦克风, 话筒, 安静, 无声, 语音`;
+      case "zh-Hant":
+        return `麥克風, 話筒, 安靜, 無聲, 語音`;
+      case "en-XA":
+        return `[ɱîçŕöþĥöñé, ɱîç, šîļéñçé, ǫûîéţ, ṽöîçé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮microphone, mic, silence, quiet, voice‬`;
+    }
+    return `microphone, mic, silence, quiet, voice`;
+  }
+  function commandCallToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال بنائب القبطان أو إنهاء المكالمة`;
+      case "de":
+        return `Deinen ersten Offizier anrufen oder den Anruf beenden`;
+      case "es":
+        return `Llamar a tu primer oficial o colgar`;
+      case "fr":
+        return `Appeler votre second ou terminer l’appel`;
+      case "ja":
+        return `一等航海士に電話をかける、または通話を終了`;
+      case "ko":
+        return `일등항해사에게 전화하거나 통화 끝내기`;
+      case "pl":
+        return `Zadzwoń do swojego pierwszego oficera lub zakończ połączenie`;
+      case "pt-BR":
+        return `Ligar para seu imediato ou encerrar a ligação`;
+      case "ru":
+        return `Позвонить старпому или завершить звонок`;
+      case "vi":
+        return `Gọi thuyền phó hoặc kết thúc cuộc gọi`;
+      case "zh-Hans":
+        return `呼叫你的大副或结束通话`;
+      case "zh-Hant":
+        return `呼叫你的大副或結束通話`;
+      case "en-XA":
+        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé öŕ éñð ţĥé çáļļ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Call your first mate or end the call‬`;
+    }
+    return `Call your first mate or end the call`;
+  }
+  function commandCallToggleWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صوت, تحدث, هاتف, كلام, إنهاء المكالمة`;
+      case "de":
+        return `Stimme, sprechen, Telefon, reden, auflegen`;
+      case "es":
+        return `voz, hablar, teléfono, conversar, colgar`;
+      case "fr":
+        return `voix, parler, téléphone, dire, raccrocher`;
+      case "ja":
+        return `音声, 話す, 電話, しゃべる, 切る`;
+      case "ko":
+        return `음성, 대화, 전화, 말하기, 끊기`;
+      case "pl":
+        return `głos, rozmowa, telefon, mów, rozłącz się`;
+      case "pt-BR":
+        return `voz, falar, telefone, conversar, desligar`;
+      case "ru":
+        return `голос, говорить, телефон, разговор, положить трубку`;
+      case "vi":
+        return `giọng nói, nói chuyện, điện thoại, nói, cúp máy`;
+      case "zh-Hans":
+        return `语音, 说话, 电话, 讲话, 挂断`;
+      case "zh-Hant":
+        return `語音, 說話, 電話, 講話, 掛斷`;
+      case "en-XA":
+        return `[ṽöîçé, ţáļķ, þĥöñé, šþéáķ, ĥáñĝ ûþ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮voice, talk, phone, speak, hang up‬`;
+    }
+    return `voice, talk, phone, speak, hang up`;
+  }
   function commandCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -114720,39 +114852,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting to be delivered: ${words2}`;
   }
-  function refuseACallIsOn() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هناك مكالمة جارية بالفعل في نافذة أخرى`;
-      case "de":
-        return `In einem anderen Fenster läuft schon ein Anruf`;
-      case "es":
-        return `Ya hay una llamada en curso en otra ventana`;
-      case "fr":
-        return `Un appel est déjà en cours dans une autre fenêtre`;
-      case "ja":
-        return `別のウインドウですでに通話中です`;
-      case "ko":
-        return `다른 창에서 이미 통화 중이에요`;
-      case "pl":
-        return `W innym oknie trwa już połączenie`;
-      case "pt-BR":
-        return `Já há uma ligação em andamento em outra janela`;
-      case "ru":
-        return `Звонок уже идёт в другом окне`;
-      case "vi":
-        return `Đã có một cuộc gọi đang diễn ra ở cửa sổ khác`;
-      case "zh-Hans":
-        return `另一个窗口中已有通话在进行`;
-      case "zh-Hant":
-        return `另一個視窗中已有通話在進行`;
-      case "en-XA":
-        return `[Å çáļļ îš áļŕéáðý öñ îñ áñöţĥéŕ ŵîñðöŵ ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮A call is already on in another window‬`;
-    }
-    return `A call is already on in another window`;
-  }
   function refuseACardCoversTheComputers() {
     switch (currentLanguage()) {
       case "ar":
@@ -114885,38 +114984,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The Browser tab shows a picture of a page, so its words cannot be found`;
   }
-  function refuseCallFailed() {
+  function refuseCallsAreNotInThisBuild() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر بدء المكالمة · حاول مرة أخرى`;
+        return `المكالمات غير موجودة في هذا الإصدار`;
       case "de":
-        return `Der Anruf konnte nicht starten · versuch es noch einmal`;
+        return `Anrufe sind in diesem Build nicht enthalten`;
       case "es":
-        return `La llamada no pudo empezar · vuelve a intentarlo`;
+        return `Las llamadas no están en esta compilación`;
       case "fr":
-        return `L’appel n’a pas pu démarrer · réessayez`;
+        return `Les appels ne sont pas inclus dans cette version`;
       case "ja":
-        return `通話を開始できませんでした · もう一度お試しください`;
+        return `このビルドには通話がありません`;
       case "ko":
-        return `통화를 시작할 수 없었어요 · 다시 시도하세요`;
+        return `이 빌드에는 통화가 없어요`;
       case "pl":
-        return `Nie udało się rozpocząć połączenia · spróbuj ponownie`;
+        return `Ta wersja nie zawiera połączeń głosowych`;
       case "pt-BR":
-        return `A ligação não pôde começar · tente de novo`;
+        return `As ligações não estão nesta versão`;
       case "ru":
-        return `Не удалось начать звонок · попробуйте снова`;
+        return `Звонков нет в этой сборке`;
       case "vi":
-        return `Không thể bắt đầu cuộc gọi · hãy thử lại`;
+        return `Cuộc gọi không có trong bản dựng này`;
       case "zh-Hans":
-        return `通话无法开始 · 请重试`;
+        return `此版本不包含通话功能`;
       case "zh-Hant":
-        return `通話無法開始 · 請再試一次`;
+        return `這個版本沒有通話功能`;
       case "en-XA":
-        return `[Ţĥé çáļļ çöûļð ñöţ šţáŕţ · ţŕý áĝáîñ ~~~~~~~~~~~~]`;
+        return `[Çáļļš áŕé ñöţ îñ ţĥîš ƀûîļð ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The call could not start · try again‬`;
+        return `‮Calls are not in this build‬`;
     }
-    return `The call could not start · try again`;
+    return `Calls are not in this build`;
   }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
@@ -115216,38 +115315,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not confirm how this copy was installed`;
   }
-  function refuseLiveVoiceUnavailable() {
+  function refuseNoCallIsOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `لم يعد تسجيل دخول نموذج الصوت المباشر أو مفتاحه موجودًا`;
+        return `لا توجد مكالمة جارية`;
       case "de":
-        return `Die Anmeldung oder der Schlüssel des Live-Sprachmodells ist weg`;
+        return `Es läuft kein Anruf`;
       case "es":
-        return `El inicio de sesión o la clave del modelo de voz en vivo ya no está`;
+        return `No hay ninguna llamada en curso`;
       case "fr":
-        return `La connexion ou la clé du modèle de voix en direct a disparu`;
+        return `Aucun appel n’est en cours`;
       case "ja":
-        return `ライブ音声モデルのサインインまたはキーがなくなりました`;
+        return `通話中ではありません`;
       case "ko":
-        return `실시간 음성 모델의 로그인 또는 키가 없어졌어요`;
+        return `통화 중이 아니에요`;
       case "pl":
-        return `Logowanie lub klucz modelu głosu na żywo nie są już dostępne`;
+        return `Nie trwa żadne połączenie`;
       case "pt-BR":
-        return `O login ou a chave do modelo de voz ao vivo não existe mais`;
+        return `Nenhuma ligação em andamento`;
       case "ru":
-        return `Вход или ключ модели живого голоса пропал`;
+        return `Сейчас нет звонка`;
       case "vi":
-        return `Đăng nhập hoặc khóa của mô hình giọng nói trực tiếp không còn nữa`;
+        return `Không có cuộc gọi nào`;
       case "zh-Hans":
-        return `实时语音模型的登录或密钥已不存在`;
+        return `当前没有通话`;
       case "zh-Hant":
-        return `即時語音模型的登入或金鑰已不存在`;
+        return `目前沒有通話`;
       case "en-XA":
-        return `[Ţĥé ļîṽé ṽöîçé ɱöðéļ'š šîĝñ-îñ öŕ ķéý îš ĝöñé ~~~~~~~~~~~~~~~]`;
+        return `[Ñö çáļļ îš öñ ~~~~~]`;
       case "ar-XB":
-        return `‮The live voice model's sign-in or key is gone‬`;
+        return `‮No call is on‬`;
     }
-    return `The live voice model's sign-in or key is gone`;
+    return `No call is on`;
   }
   function refuseNoCardIsShown() {
     switch (currentLanguage()) {
@@ -115380,39 +115479,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No cards are open‬`;
     }
     return `No cards are open`;
-  }
-  function refuseNoLiveVoiceModel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختر نموذج صوت مباشر في الإعدادات ← الذكاء أولًا`;
-      case "de":
-        return `Wähl zuerst ein Live-Sprachmodell unter Einstellungen → Intelligenz`;
-      case "es":
-        return `Primero elige un modelo de voz en vivo en Configuración → Inteligencia`;
-      case "fr":
-        return `Choisissez d’abord un modèle de voix en direct dans Réglages → Intelligence`;
-      case "ja":
-        return `先に 設定 → インテリジェンス でライブ音声モデルを選んでください`;
-      case "ko":
-        return `먼저 설정 → 지능에서 실시간 음성 모델을 고르세요`;
-      case "pl":
-        return `Najpierw wybierz model głosu na żywo w sekcji Ustawienia → Inteligencja`;
-      case "pt-BR":
-        return `Escolha primeiro um modelo de voz ao vivo em Ajustes → Inteligência`;
-      case "ru":
-        return `Сначала выберите модель живого голоса в разделе Настройки → Интеллект`;
-      case "vi":
-        return `Hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → Trí tuệ trước`;
-      case "zh-Hans":
-        return `请先在设置 → 智能中选择一个实时语音模型`;
-      case "zh-Hant":
-        return `請先在設定 → 智慧等級 中選擇一個即時語音模型`;
-      case "en-XA":
-        return `[Þîçķ á ļîṽé ṽöîçé ɱöðéļ îñ Šéţţîñĝš → Îñţéļļîĝéñçé ƒîŕšţ ~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Pick a live voice model in Settings → Intelligence first‬`;
-    }
-    return `Pick a live voice model in Settings → Intelligence first`;
   }
   function refuseNoMessageToRevert() {
     switch (currentLanguage()) {
@@ -214258,6 +214324,237 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Style: ${name}`;
   }
+  function shellCallAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال مرة أخرى`;
+      case "de":
+        return `Erneut anrufen`;
+      case "es":
+        return `Volver a llamar`;
+      case "fr":
+        return `Rappeler`;
+      case "ja":
+        return `もう一度かける`;
+      case "ko":
+        return `다시 전화하기`;
+      case "pl":
+        return `Zadzwoń ponownie`;
+      case "pt-BR":
+        return `Ligar de novo`;
+      case "ru":
+        return `Позвонить снова`;
+      case "vi":
+        return `Gọi lại`;
+      case "zh-Hans":
+        return `再次呼叫`;
+      case "zh-Hant":
+        return `再次呼叫`;
+      case "en-XA":
+        return `[Çáļļ áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Call again‬`;
+    }
+    return `Call again`;
+  }
+  function shellCallBusy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هناك مكالمة جارية بالفعل في نافذة أخرى.`;
+      case "de":
+        return `In einem anderen Fenster läuft schon ein Anruf.`;
+      case "es":
+        return `Ya hay una llamada en curso en otra ventana.`;
+      case "fr":
+        return `Un appel est déjà en cours dans une autre fenêtre.`;
+      case "ja":
+        return `別のウインドウですでに通話中です。`;
+      case "ko":
+        return `다른 창에서 이미 통화 중이에요.`;
+      case "pl":
+        return `W innym oknie trwa już połączenie.`;
+      case "pt-BR":
+        return `Já há uma ligação em andamento em outra janela.`;
+      case "ru":
+        return `Звонок уже идёт в другом окне.`;
+      case "vi":
+        return `Đã có một cuộc gọi đang diễn ra ở cửa sổ khác.`;
+      case "zh-Hans":
+        return `另一个窗口中已有通话在进行。`;
+      case "zh-Hant":
+        return `另一個視窗中已有通話在進行。`;
+      case "en-XA":
+        return `[Å çáļļ îš áļŕéáðý öñ îñ áñöţĥéŕ ŵîñðöŵ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A call is already on in another window.‬`;
+    }
+    return `A call is already on in another window.`;
+  }
+  function shellCallDropped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقطعت المكالمة.`;
+      case "de":
+        return `Der Anruf wurde unterbrochen.`;
+      case "es":
+        return `La llamada se cortó.`;
+      case "fr":
+        return `L’appel a été coupé.`;
+      case "ja":
+        return `通話が切れました。`;
+      case "ko":
+        return `통화가 끊겼어요.`;
+      case "pl":
+        return `Połączenie zostało przerwane.`;
+      case "pt-BR":
+        return `A ligação caiu.`;
+      case "ru":
+        return `Звонок прервался.`;
+      case "vi":
+        return `Cuộc gọi bị ngắt.`;
+      case "zh-Hans":
+        return `通话已断开。`;
+      case "zh-Hant":
+        return `通話已中斷。`;
+      case "en-XA":
+        return `[Ţĥé çáļļ ðŕöþþéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮The call dropped.‬`;
+    }
+    return `The call dropped.`;
+  }
+  function shellCallNotStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر بدء المكالمة.`;
+      case "de":
+        return `Der Anruf konnte nicht starten.`;
+      case "es":
+        return `La llamada no pudo empezar.`;
+      case "fr":
+        return `L’appel n’a pas pu démarrer.`;
+      case "ja":
+        return `通話を開始できませんでした。`;
+      case "ko":
+        return `통화를 시작할 수 없었어요.`;
+      case "pl":
+        return `Nie udało się rozpocząć połączenia.`;
+      case "pt-BR":
+        return `A ligação não pôde começar.`;
+      case "ru":
+        return `Не удалось начать звонок.`;
+      case "vi":
+        return `Không thể bắt đầu cuộc gọi.`;
+      case "zh-Hans":
+        return `通话无法开始。`;
+      case "zh-Hant":
+        return `通話無法開始。`;
+      case "en-XA":
+        return `[Ţĥé çáļļ çöûļð ñöţ šţáŕţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The call could not start.‬`;
+    }
+    return `The call could not start.`;
+  }
+  function shellCallOpenSettings() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح الإعدادات`;
+      case "de":
+        return `Einstellungen öffnen`;
+      case "es":
+        return `Abrir configuración`;
+      case "fr":
+        return `Ouvrir les réglages`;
+      case "ja":
+        return `設定を開く`;
+      case "ko":
+        return `설정 열기`;
+      case "pl":
+        return `Otwórz ustawienia`;
+      case "pt-BR":
+        return `Abrir ajustes`;
+      case "ru":
+        return `Открыть настройки`;
+      case "vi":
+        return `Mở cài đặt`;
+      case "zh-Hans":
+        return `打开设置`;
+      case "zh-Hant":
+        return `開啟設定`;
+      case "en-XA":
+        return `[Öþéñ šéţţîñĝš ~~~~~]`;
+      case "ar-XB":
+        return `‮Open settings‬`;
+    }
+    return `Open settings`;
+  }
+  function shellCallTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المحاولة`;
+      case "de":
+        return `Erneut versuchen`;
+      case "es":
+        return `Reintentar`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `もう一度試す`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Попробовать снова`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
+  }
+  function shellCallUnavailable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد تسجيل دخول نموذج الصوت المباشر أو مفتاحه موجودًا.`;
+      case "de":
+        return `Die Anmeldung oder der Schlüssel des Live-Sprachmodells ist weg.`;
+      case "es":
+        return `El inicio de sesión o la clave del modelo de voz en vivo ya no está.`;
+      case "fr":
+        return `La connexion ou la clé du modèle de voix en direct a disparu.`;
+      case "ja":
+        return `ライブ音声モデルのサインインまたはキーがなくなりました。`;
+      case "ko":
+        return `실시간 음성 모델의 로그인 또는 키가 없어졌어요.`;
+      case "pl":
+        return `Logowanie lub klucz modelu głosu na żywo nie są już dostępne.`;
+      case "pt-BR":
+        return `O login ou a chave do modelo de voz ao vivo não existe mais.`;
+      case "ru":
+        return `Вход или ключ модели живого голоса пропал.`;
+      case "vi":
+        return `Đăng nhập hoặc khóa của mô hình giọng nói trực tiếp không còn nữa.`;
+      case "zh-Hans":
+        return `实时语音模型的登录或密钥已不存在。`;
+      case "zh-Hant":
+        return `即時語音模型的登入或金鑰已不存在。`;
+      case "en-XA":
+        return `[Ţĥé ļîṽé ṽöîçé ɱöðéļ'š šîĝñ-îñ öŕ ķéý îš ĝöñé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The live voice model's sign-in or key is gone.‬`;
+    }
+    return `The live voice model's sign-in or key is gone.`;
+  }
   function shellCardFoldPanels() {
     switch (currentLanguage()) {
       case "ar":
@@ -217916,6 +218213,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮message your first mate‬`;
     }
     return `message your first mate`;
+  }
+  function shellPromptOnCall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحدث، أو اكتب`;
+      case "de":
+        return `sprechen oder tippen`;
+      case "es":
+        return `habla o escribe`;
+      case "fr":
+        return `parlez, ou tapez`;
+      case "ja":
+        return `話すか、入力する`;
+      case "ko":
+        return `말하거나 입력하기`;
+      case "pl":
+        return `mów albo pisz`;
+      case "pt-BR":
+        return `fale, ou digite`;
+      case "ru":
+        return `говорите или пишите`;
+      case "vi":
+        return `nói, hoặc nhập chữ`;
+      case "zh-Hans":
+        return `说话，或输入文字`;
+      case "zh-Hant":
+        return `說話，或輸入文字`;
+      case "en-XA":
+        return `[ţáļķ, öŕ ţýþé ~~~~~]`;
+      case "ar-XB":
+        return `‮talk, or type‬`;
+    }
+    return `talk, or type`;
   }
   function shellPromptReturnToMessage(input2) {
     const key = input2.key;
@@ -225766,6 +226096,304 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Working...‬`;
     }
     return `Working...`;
+  }
+  function uiCallConnecting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الاتصال…`;
+      case "de":
+        return `Verbindet …`;
+      case "es":
+        return `Conectando…`;
+      case "fr":
+        return `Connexion…`;
+      case "ja":
+        return `接続中…`;
+      case "ko":
+        return `연결 중…`;
+      case "pl":
+        return `Łączenie…`;
+      case "pt-BR":
+        return `Conectando…`;
+      case "ru":
+        return `Соединение…`;
+      case "vi":
+        return `Đang kết nối…`;
+      case "zh-Hans":
+        return `连接中…`;
+      case "zh-Hant":
+        return `連線中…`;
+      case "en-XA":
+        return `[Çöññéçţîñĝ… ~~~~]`;
+      case "ar-XB":
+        return `‮Connecting…‬`;
+    }
+    return `Connecting…`;
+  }
+  function uiCallControls() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مكالمة مع نائب القبطان`;
+      case "de":
+        return `Anruf mit deinem ersten Offizier`;
+      case "es":
+        return `Llamada con tu primer oficial`;
+      case "fr":
+        return `Appel avec votre second`;
+      case "ja":
+        return `一等航海士との通話`;
+      case "ko":
+        return `일등항해사와 통화`;
+      case "pl":
+        return `Połączenie z twoim pierwszym oficerem`;
+      case "pt-BR":
+        return `Ligação com seu imediato`;
+      case "ru":
+        return `Звонок со старпомом`;
+      case "vi":
+        return `Cuộc gọi với thuyền phó`;
+      case "zh-Hans":
+        return `与你的大副通话`;
+      case "zh-Hant":
+        return `與你的大副通話`;
+      case "en-XA":
+        return `[Çáļļ ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Call with your first mate‬`;
+    }
+    return `Call with your first mate`;
+  }
+  function uiCallEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء المكالمة`;
+      case "de":
+        return `Anruf beenden`;
+      case "es":
+        return `Colgar`;
+      case "fr":
+        return `Raccrocher`;
+      case "ja":
+        return `通話を終了`;
+      case "ko":
+        return `통화 끝내기`;
+      case "pl":
+        return `Zakończ połączenie`;
+      case "pt-BR":
+        return `Encerrar ligação`;
+      case "ru":
+        return `Завершить звонок`;
+      case "vi":
+        return `Kết thúc cuộc gọi`;
+      case "zh-Hans":
+        return `结束通话`;
+      case "zh-Hant":
+        return `結束通話`;
+      case "en-XA":
+        return `[Éñð çáļļ ~~~]`;
+      case "ar-XB":
+        return `‮End call‬`;
+    }
+    return `End call`;
+  }
+  function uiCallMute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتم الصوت`;
+      case "de":
+        return `Stummschalten`;
+      case "es":
+        return `Silenciar`;
+      case "fr":
+        return `Couper le micro`;
+      case "ja":
+        return `ミュート`;
+      case "ko":
+        return `음소거`;
+      case "pl":
+        return `Wycisz mikrofon`;
+      case "pt-BR":
+        return `Silenciar`;
+      case "ru":
+        return `Выключить микрофон`;
+      case "vi":
+        return `Tắt tiếng`;
+      case "zh-Hans":
+        return `静音`;
+      case "zh-Hant":
+        return `靜音`;
+      case "en-XA":
+        return `[Ṁûţé ~~]`;
+      case "ar-XB":
+        return `‮Mute‬`;
+    }
+    return `Mute`;
+  }
+  function uiCallMuted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت مكتوم`;
+      case "de":
+        return `Stumm`;
+      case "es":
+        return `Silenciado`;
+      case "fr":
+        return `Micro coupé`;
+      case "ja":
+        return `ミュート中`;
+      case "ko":
+        return `음소거됨`;
+      case "pl":
+        return `Mikrofon wyciszony`;
+      case "pt-BR":
+        return `Silenciado`;
+      case "ru":
+        return `Микрофон выключен`;
+      case "vi":
+        return `Đã tắt tiếng`;
+      case "zh-Hans":
+        return `已静音`;
+      case "zh-Hant":
+        return `已靜音`;
+      case "en-XA":
+        return `[Ṁûţéð ~~]`;
+      case "ar-XB":
+        return `‮Muted‬`;
+    }
+    return `Muted`;
+  }
+  function uiCallMutedKey(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصوت مكتوم · ${key} الأيمن يفتح الميكروفون`;
+      case "de":
+        return `Stumm · rechte ${key} öffnet das Mikrofon`;
+      case "es":
+        return `Silenciado · ${key} derecha abre el micrófono`;
+      case "fr":
+        return `Micro coupé · ${key} droite ouvre le micro`;
+      case "ja":
+        return `ミュート中 · 右 ${key} でマイクが入ります`;
+      case "ko":
+        return `음소거됨 · 오른쪽 ${key} 키로 마이크 켜기`;
+      case "pl":
+        return `Mikrofon wyciszony · prawy ${key} go włącza`;
+      case "pt-BR":
+        return `Silenciado · o ${key} direito abre o microfone`;
+      case "ru":
+        return `Микрофон выключен · правый ${key} включает его`;
+      case "vi":
+        return `Đã tắt tiếng · phím ${key} phải mở micro`;
+      case "zh-Hans":
+        return `已静音 · 右侧 ${key} 可打开麦克风`;
+      case "zh-Hant":
+        return `已靜音 · 右側 ${key} 可開啟麥克風`;
+      case "en-XA":
+        return `[Ṁûţéð · ŕîĝĥţ ${key} öþéñš ţĥé ɱîçŕöþĥöñé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Muted · right ‬${key}‮ opens the microphone‬`;
+    }
+    return `Muted · right ${key} opens the microphone`;
+  }
+  function uiCallSpoken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قيلت في مكالمة`;
+      case "de":
+        return `In einem Anruf gesagt`;
+      case "es":
+        return `Dicho en una llamada`;
+      case "fr":
+        return `Dit pendant un appel`;
+      case "ja":
+        return `通話で話した言葉`;
+      case "ko":
+        return `통화 중에 한 말`;
+      case "pl":
+        return `Powiedziane podczas połączenia`;
+      case "pt-BR":
+        return `Dito em uma ligação`;
+      case "ru":
+        return `Сказано во время звонка`;
+      case "vi":
+        return `Nói trong cuộc gọi`;
+      case "zh-Hans":
+        return `通话中所说`;
+      case "zh-Hant":
+        return `通話中所說`;
+      case "en-XA":
+        return `[Šáîð öñ á çáļļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Said on a call‬`;
+    }
+    return `Said on a call`;
+  }
+  function uiCallStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصال بنائب القبطان`;
+      case "de":
+        return `Deinen ersten Offizier anrufen`;
+      case "es":
+        return `Llamar a tu primer oficial`;
+      case "fr":
+        return `Appeler votre second`;
+      case "ja":
+        return `一等航海士に電話をかける`;
+      case "ko":
+        return `일등항해사에게 전화하기`;
+      case "pl":
+        return `Zadzwoń do swojego pierwszego oficera`;
+      case "pt-BR":
+        return `Ligar para seu imediato`;
+      case "ru":
+        return `Позвонить старпому`;
+      case "vi":
+        return `Gọi thuyền phó`;
+      case "zh-Hans":
+        return `呼叫你的大副`;
+      case "zh-Hant":
+        return `呼叫你的大副`;
+      case "en-XA":
+        return `[Çáļļ ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Call your first mate‬`;
+    }
+    return `Call your first mate`;
+  }
+  function uiCallUnmute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء كتم الصوت`;
+      case "de":
+        return `Stummschaltung aufheben`;
+      case "es":
+        return `Dejar de silenciar`;
+      case "fr":
+        return `Rétablir le micro`;
+      case "ja":
+        return `ミュートを解除`;
+      case "ko":
+        return `음소거 해제`;
+      case "pl":
+        return `Włącz mikrofon`;
+      case "pt-BR":
+        return `Ativar microfone`;
+      case "ru":
+        return `Включить микрофон`;
+      case "vi":
+        return `Bật tiếng`;
+      case "zh-Hans":
+        return `取消静音`;
+      case "zh-Hant":
+        return `取消靜音`;
+      case "en-XA":
+        return `[Ûñɱûţé ~~]`;
+      case "ar-XB":
+        return `‮Unmute‬`;
+    }
+    return `Unmute`;
   }
   function uiCardFind() {
     switch (currentLanguage()) {
@@ -238679,6 +239307,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandBrowserControlWords,
     commandBrowserPage,
     commandBrowserPageWords,
+    commandCallMute,
+    commandCallMuteWords,
+    commandCallToggle,
+    commandCallToggleWords,
     commandCancel,
     commandCancelWords,
     commandCardsChoice1,
@@ -240589,12 +241221,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordValidationScenario,
     recordValidationSupplementary,
     recordWaitingDelivery,
-    refuseACallIsOn,
     refuseACardCoversTheComputers,
     refuseACardCoversTheProjects,
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
-    refuseCallFailed,
+    refuseCallsAreNotInThisBuild,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -240604,12 +241235,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
-    refuseLiveVoiceUnavailable,
+    refuseNoCallIsOn,
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
-    refuseNoLiveVoiceModel,
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
@@ -243401,6 +244031,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellAmbientQuiet,
     shellAmbientStop,
     shellAmbientStyleNamed,
+    shellCallAgain,
+    shellCallBusy,
+    shellCallDropped,
+    shellCallNotStarted,
+    shellCallOpenSettings,
+    shellCallTryAgain,
+    shellCallUnavailable,
     shellCardFoldPanels,
     shellCardMateAnswering,
     shellCardNotesFirst,
@@ -243506,6 +244143,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellPromptFirstTaskVoice,
     shellPromptFirstTaskVoiceShort,
     shellPromptMessageFirstMate,
+    shellPromptOnCall,
     shellPromptReturnToMessage,
     shellPromptReturnToMessageShort,
     shellPromptReturnToMessageShortest,
@@ -243735,6 +244373,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     trayOpen,
     trayQuit,
     uiButtonPending,
+    uiCallConnecting,
+    uiCallControls,
+    uiCallEnd,
+    uiCallMute,
+    uiCallMuted,
+    uiCallMutedKey,
+    uiCallSpoken,
+    uiCallStart,
+    uiCallUnmute,
     uiCardFind,
     uiCardFindClose,
     uiCardFindCount,
@@ -245096,6 +245743,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandBrowserControlWords": [],
     "commandBrowserPage": [],
     "commandBrowserPageWords": [],
+    "commandCallMute": [],
+    "commandCallMuteWords": [],
+    "commandCallToggle": [],
+    "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
     "commandCardsChoice1": [],
@@ -247006,12 +247657,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordValidationScenario": [],
     "recordValidationSupplementary": ["action"],
     "recordWaitingDelivery": ["words"],
-    "refuseACallIsOn": [],
     "refuseACardCoversTheComputers": [],
     "refuseACardCoversTheProjects": [],
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
-    "refuseCallFailed": [],
+    "refuseCallsAreNotInThisBuild": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -247021,12 +247671,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
-    "refuseLiveVoiceUnavailable": [],
+    "refuseNoCallIsOn": [],
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
-    "refuseNoLiveVoiceModel": [],
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
@@ -249818,6 +250467,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellAmbientQuiet": [],
     "shellAmbientStop": [],
     "shellAmbientStyleNamed": ["name"],
+    "shellCallAgain": [],
+    "shellCallBusy": [],
+    "shellCallDropped": [],
+    "shellCallNotStarted": [],
+    "shellCallOpenSettings": [],
+    "shellCallTryAgain": [],
+    "shellCallUnavailable": [],
     "shellCardFoldPanels": [],
     "shellCardMateAnswering": [],
     "shellCardNotesFirst": [],
@@ -249923,6 +250579,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellPromptFirstTaskVoice": ["key"],
     "shellPromptFirstTaskVoiceShort": ["key"],
     "shellPromptMessageFirstMate": [],
+    "shellPromptOnCall": [],
     "shellPromptReturnToMessage": ["key"],
     "shellPromptReturnToMessageShort": ["key"],
     "shellPromptReturnToMessageShortest": ["key"],
@@ -250152,6 +250809,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "trayOpen": [],
     "trayQuit": [],
     "uiButtonPending": [],
+    "uiCallConnecting": [],
+    "uiCallControls": [],
+    "uiCallEnd": [],
+    "uiCallMute": [],
+    "uiCallMuted": [],
+    "uiCallMutedKey": ["key"],
+    "uiCallSpoken": [],
+    "uiCallStart": [],
+    "uiCallUnmute": [],
     "uiCardFind": [],
     "uiCardFindClose": [],
     "uiCardFindCount": ["current", "total"],
@@ -251626,6 +252292,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       get searchWords() {
         return searchWords(commandFirstmateReplyWords());
       }
+    },
+    // A call with the first mate (docs/live-voice.md): the same key starts
+    // one and ends the one on.
+    "call.toggle": {
+      get label() {
+        return commandCallToggle();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "c", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCallToggleWords());
+      },
+      section: "calls"
+    },
+    // Mute on a call (docs/live-voice.md, "Mute"): the dictation key is its
+    // everyday key, so it has no default key of its own.
+    "call.mute": {
+      get label() {
+        return commandCallMute();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCallMuteWords());
+      },
+      section: "calls"
     },
     // Taking back the newest message within a minute of sending it
     // (docs/composer.md "The last turn"): chosen by name, with no default key.

@@ -126,6 +126,7 @@ function SearchPanel({
         {
           devices: shell.devicesShown,
           secrets: shell.secretsShown,
+          calls: shell.callsShown,
           browserDisabled: shell.browserDisabled,
         },
         panels,

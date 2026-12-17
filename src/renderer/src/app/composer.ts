@@ -185,6 +185,17 @@ export function mainMessageRefusal(
 }
 
 /**
+ * Why a new call cannot start now, or null: a build that offers none
+ * (docs/live-voice.md, "Where calls are offered"), or what holds the message
+ * box, whose dictation key the call would take.
+ */
+export function callRefusal(
+  s: Pick<ShellState, "callsShown"> & Parameters<typeof mainMessageRefusal>[0],
+): string | null {
+  return s.callsShown ? mainMessageRefusal(s) : m.refuseCallsAreNotInThisBuild();
+}
+
+/**
  * The main message is recording: a recording runs and no other field took
  * it (`voiceField`, docs/composer.md "Voice"), so its words land here.
  */
