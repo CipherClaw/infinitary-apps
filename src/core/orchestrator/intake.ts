@@ -23,7 +23,8 @@ import type { TaskLinkType } from "../storage/taskLinkStore";
 import type { TaskGate, TaskRecord, TaskStartPolicy } from "../storage/taskRecords";
 import { eventStartWait } from "../tasks/queueWait";
 import {
-  isWorkWait,
+  addedWaitRefusal,
+  isSideEffectWait,
   MOMENT_TAG_WITHOUT_TAG,
   MOMENT_WITHOUT_SIDE_EFFECT,
   momentMissingRefusal,
@@ -628,7 +629,7 @@ export class TaskIntake {
               ? eventStartWait({ status: "open", gate: input.gate }) !== undefined
               : false,
           },
-          placement.blockedBy.some((id) => isWorkWait(this.options.tasks.get(id))),
+          placement.blockedBy.some((id) => isSideEffectWait(this.options.tasks.get(id))),
           TASK_MOMENT_FIELDS,
         )
       : undefined;
@@ -1226,6 +1227,10 @@ export class TaskIntake {
   linkTasks(fromRef: string, toRef: string, type: TaskLinkType): string {
     const from = this.resolveTaskRef(fromRef, "from");
     const to = this.resolveTaskRef(toRef, "to");
+    // A wait the first mate adds asks the moment its filing would have (`addedWaitRefusal`).
+    const unsaid = type === "blocks" ? addedWaitRefusal(to, from) : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (unsaid) return `Not linked: ${unsaid}`;
     let created: boolean;
     try {
       created = this.options.tasks.graph.link(from.id, to.id, type, "firstmate");

@@ -22,7 +22,7 @@ import { refuseApartFromParent } from "./projectMove";
 import { eventStartWait, waitingStep } from "./queueWait";
 import { repositoryName } from "./repositoryMove";
 import {
-  isWorkWait,
+  isSideEffectWait,
   MOMENT_TAG_WITHOUT_TAG,
   MOMENT_WITHOUT_SIDE_EFFECT,
   momentMissingRefusal,
@@ -449,7 +449,9 @@ export function updateTaskFields(
             record.delivery?.captainAction?.requirements.some((entry) => entry.action.waits_for) ===
               true,
         },
-        writer.links.listTo(id, "blocks").some((link) => isWorkWait(writer.resolve(link.fromId))),
+        writer.links
+          .listTo(id, "blocks")
+          .some((link) => isSideEffectWait(writer.resolve(link.fromId))),
         UPDATE_MOMENT_FIELDS,
       );
       if (unsaid) throw new TaskGraphRefusal(unsaid);

@@ -1,4 +1,5 @@
 import type { TaskRecord } from "../storage/taskRecords";
+import { eventStartWait } from "./queueWait";
 
 /**
  * When an outside action happens (docs/task-graph.md, "A side-effect
@@ -58,8 +59,9 @@ export const STEP_MOMENT_FIELDS: MomentFields = { merge: "at_merge true", event:
 
 /**
  * Why a declaration that waits on work names no moment, or undefined. Work
- * waiting on nothing, or only on answers and steps, which merge nothing, is
- * asked nothing. The words name every answer and prefer none.
+ * waiting on nothing is asked nothing; which waits count is the caller's
+ * reading - `isWorkWait` for a step, `isSideEffectWait` for a side-effect
+ * task. The words name every answer and prefer none.
  */
 export function momentMissingRefusal(
   named: string,
@@ -83,4 +85,42 @@ export function isWorkWait(
   if (!task) return false;
   if (task.delivery?.captainAction) return false;
   return task.shape?.deliverable !== "answer";
+}
+
+/**
+ * Whether a side-effect task waiting on this task says its moment: anything
+ * but a step for the captain. An answer counts too, unlike for a step: the
+ * host carries an answer's wait onto the work built on it (`carryAnswers`,
+ * a plan's start), so a reply filed after an investigation ends up waiting
+ * on that work's merge with no one asked when (INF-14355's review).
+ */
+export function isSideEffectWait(task: Pick<TaskRecord, "delivery"> | undefined): boolean {
+  return task !== undefined && !task.delivery?.captainAction;
+}
+
+/**
+ * Why a wait update_task's blocked_by or link_tasks adds to a side-effect
+ * task with no moment is refused, or undefined: the task was filed asked
+ * nothing, and the new wait is one its filing would have asked about. The
+ * host's own carries skip this door, since the task already waited on the
+ * answer they replace.
+ */
+export function addedWaitRefusal(
+  waiter: Pick<TaskRecord, "status" | "gate" | "shape" | "delivery"> | undefined,
+  blocker: Pick<TaskRecord, "delivery"> | undefined,
+): string | undefined {
+  if (!waiter?.shape?.side_effect) return undefined;
+  return momentMissingRefusal(
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    "This side-effect task",
+    {
+      moment: waiter.shape.side_effect_moment,
+      event:
+        eventStartWait(waiter) !== undefined ||
+        waiter.delivery?.captainAction?.requirements.some((entry) => entry.action.waits_for) ===
+          true,
+    },
+    isSideEffectWait(blocker),
+    UPDATE_MOMENT_FIELDS,
+  );
 }

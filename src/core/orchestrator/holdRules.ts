@@ -3,7 +3,7 @@ import { cutText } from "@shared/textCut";
 import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
 import type { AppUpdateWait, TaskRecord } from "../storage/taskRecords";
 import { eventStartWait, gateAfterEventWait, waitingStep } from "../tasks/queueWait";
-import { isWorkWait } from "../tasks/sideEffectMoment";
+import { isSideEffectWait } from "../tasks/sideEffectMoment";
 import type { TaskService } from "../tasks/taskService";
 
 /** The event a hold ends sooner on, as a put-off's event names it (`PutOffUntil`). */
@@ -211,15 +211,15 @@ export class HoldRules {
         : this.watchStart(taskId, hold.onEvent, hold.reason);
     }
     // An unstarted side-effect task names its outside event the same way, as its moment
-    // (docs/task-graph.md, "A side-effect task"); so does unstarted work blocked by work
-    // before update_task marks it one, since that mark asks for the moment first.
+    // (docs/task-graph.md, "A side-effect task"); so does unstarted work blocked by any task
+    // but a step before update_task marks it one, since that mark asks for the moment first.
     if (
       hold.onEvent &&
       part?.status === "open" &&
       part.startedAt === null &&
       !part.delivery?.captainAction &&
       !part.gate &&
-      (part.shape?.side_effect || this.host.tasks.graph.waitingOn(part.id).some(isWorkWait))
+      (part.shape?.side_effect || this.host.tasks.graph.waitingOn(part.id).some(isSideEffectWait))
     ) {
       const refusal = this.eventRefusal(hold.onEvent);
       if (refusal) return { ok: false, text: refusal };

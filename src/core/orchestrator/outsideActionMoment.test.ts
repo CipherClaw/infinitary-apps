@@ -256,7 +256,7 @@ async function declare(h: Harness, door: Door, wait: Wait, answer: Answer, n: nu
 
 describe("an outside action's moment (INF-14081's plan, part step-moment)", () => {
   // Formal verification, a bounded check: every door, every kind of wait and every answer.
-  it("is refused at every door only when it waits on work and names no moment", async () => {
+  it("is refused at every door only when it waits on work, or a task on an answer, and names no moment", async () => {
     const h = harness();
     const seen: string[] = [];
     const expected: string[] = [];
@@ -268,8 +268,12 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
           const text = await declare(h, door, wait, answer, n);
           const row = `${door} / ${wait} / ${answer}`;
           seen.push(`${row}: ${text.includes(UNSAID) ? "refused" : "taken"}`);
-          // A merge card's steps wait on its own merge, whatever else they name.
-          const waitsOnWork = wait === "work" || door === "merge card";
+          // A merge card's steps wait on its own merge, whatever else they name. A side-effect
+          // task is asked on an answer too: the captain's pick on INF-14355's review, since
+          // the host carries an answer's wait onto the work built on it.
+          const task = door === "create_task" || door === "update_task";
+          const waitsOnWork =
+            wait === "work" || door === "merge card" || (task && wait === "an answer");
           expected.push(`${row}: ${waitsOnWork && answer === "none" ? "refused" : "taken"}`);
         }
     expect(seen).toEqual(expected);
@@ -289,6 +293,42 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
     for (const said of ["at_merge true", "moment tag", "waits_for naming an outside event"])
       expect(step).toContain(said);
     expect(step).toContain("Follow the person's standing direction where one says which");
+  });
+
+  // Formal verification, a bounded check: every door that adds a wait, every kind of wait and
+  // every answer; the captain's pick on INF-14355's review.
+  it("refuses a wait added to a side-effect task with no moment, unless the wait is a step", async () => {
+    const h = harness();
+    const seen: string[] = [];
+    const expected: string[] = [];
+    let n = 0;
+    for (const door of ["update_task blocked_by", "link_tasks"] as const)
+      for (const wait of WAITS.filter((one) => one !== "nothing"))
+        for (const answer of ANSWERS) {
+          n += 1;
+          const title = `Reply on the issue ${n}`;
+          await h.tool("create_task", {
+            title,
+            goal: "Reply on https://github.com/example/meter/issues/7 once the fix ships",
+            user_words: "tell the issue once the fix ships",
+            side_effect: true,
+            ...taskAnswer(h, answer),
+          });
+          const reply = h.tasks.list().find((row) => row.title === title);
+          if (!reply) throw new Error("the reply was not filed");
+          const on = waitOf(h, wait, n) ?? "";
+          const key = h.tasks.get(on)?.key || on;
+          const text =
+            door === "link_tasks"
+              ? await h.tool("link_tasks", { from: key, to: reply.key, type: "blocks" })
+              : await h.tool("update_task", { task: reply.key, blocked_by: [key] });
+          const linked = h.tasks.graph.waitingOn(reply.id).some((row) => row.id === on);
+          const row = `${door} / ${wait} / ${answer}`;
+          seen.push(`${row}: ${text.includes(UNSAID) ? "refused" : "taken"}, linked ${linked}`);
+          const refused = wait !== "a step" && answer === "none";
+          expected.push(`${row}: ${refused ? "refused" : "taken"}, linked ${!refused}`);
+        }
+    expect(seen).toEqual(expected);
   });
 
   it("keeps an explicit merge that update_task sets", async () => {

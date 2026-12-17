@@ -321,7 +321,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       moment: Type.Optional(
         stringEnum(["tag", "merge"], {
           description:
-            "A side_effect task's moment, tag or merge; one waiting on work names this or waits_for. Their rules: the outside-actions guide.",
+            "A side_effect task's moment, tag or merge; one waiting on any task but a step, an investigation included, names this or waits_for. Their rules: the outside-actions guide.",
         }),
       ),
       // The object's fields are a plan part's waits_for, spelled on emit_card's parts.

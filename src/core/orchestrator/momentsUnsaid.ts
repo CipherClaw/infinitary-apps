@@ -1,6 +1,6 @@
 import { isAnswerPart } from "@shared/planParts";
 import { eventStartWait, waitingStep } from "../tasks/queueWait";
-import { isWorkWait } from "../tasks/sideEffectMoment";
+import { isSideEffectWait, isWorkWait } from "../tasks/sideEffectMoment";
 import type { TaskService } from "../tasks/taskService";
 import { keyOrId } from "../tasks/taskWriter";
 import { momentsUnsaidWake } from "./startWakes";
@@ -10,7 +10,8 @@ import type { TypedWake } from "./wakes";
  * What the first mate hears once after the update that asks every outside
  * action for its moment (docs/task-graph.md, "A side-effect task"): work
  * filed before it keeps its filing, so each open step and unstarted
- * side-effect task still waiting on unfinished work with no moment, each
+ * side-effect task still waiting on unfinished work, or on an answer, with no
+ * moment, each
  * step an open change's offer keeps for its merge with none, and each step a
  * plan kept for its approval that lists work with none, is named for
  * the first mate to set. Undefined when there is none; the wake's once-name
@@ -35,7 +36,12 @@ export function momentsUnsaid(
       if (unsaid && !declared && waitsOnWork()) steps.push(task);
       continue;
     }
-    if (task.shape?.side_effect && task.startedAt === null && unsaid && waitsOnWork())
+    if (
+      task.shape?.side_effect &&
+      task.startedAt === null &&
+      unsaid &&
+      tasks.graph.waitingOn(task.id).some((wait) => isSideEffectWait(tasks.get(wait.id)))
+    )
       sideEffects.push(task);
     const offer = task.delivery?.requiredActionOffer;
     if (!offer) continue;
