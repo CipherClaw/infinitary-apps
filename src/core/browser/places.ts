@@ -3,8 +3,7 @@ import {
   type TaskBrowserPlace,
   type TaskBrowserSize,
 } from "@shared/taskBrowser";
-import { hideKeys } from "../keyFormats";
-import type { BrowserNode } from "./outline";
+import { type BrowserNode, keysHidden } from "./outline";
 
 /**
  * What a page's outline names on screen (docs/task-browser.md, "Pointing at
@@ -55,7 +54,7 @@ const TYPED = new Set(["textbox", "searchbox", "spinbutton"]);
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
 export type PlacesOptions = {
-  /** A key in a format a service issues reads as hidden, as in the outline: the page may show one the captain made. */
+  /** A key, in a format a service issues or shaped like one, reads as hidden, as in the outline: the page may show one the captain made. */
   hideKeys?: boolean;
 };
 
@@ -64,16 +63,17 @@ export function pagePlaces(
   viewport: TaskBrowserSize,
   options: PlacesOptions = {},
 ): TaskBrowserPlace[] {
-  const byId = new Map(nodes.map((node) => [node.id, node]));
-  const children = new Set(nodes.flatMap((node) => node.childIds));
+  // Read as the outline reads them, so a key's label hides the key after it here too.
+  const read = options.hideKeys ? keysHidden(nodes).nodes : nodes;
+  const byId = new Map(read.map((node) => [node.id, node]));
+  const children = new Set(read.flatMap((node) => node.childIds));
   const places: TaskBrowserPlace[] = [];
   const seen = new Set<string>();
   const visit = (node: BrowserNode, typed: boolean, above: string): void => {
     if (places.length >= TASK_BROWSER_PLACES_MAX || seen.has(node.id)) return;
     seen.add(node.id);
     const text = node.role === "StaticText";
-    const named = squash(node.name);
-    const name = (options.hideKeys ? hideKeys(named) : named).slice(0, 240);
+    const name = squash(node.name).slice(0, 240);
     const role = (text ? "text" : node.role).slice(0, 64);
     const editable = Boolean(node.properties.editable);
     const listed =
@@ -92,7 +92,7 @@ export function pagePlaces(
       if (child) visit(child, within, listed && name !== "" ? name : above);
     }
   };
-  for (const node of nodes) if (!children.has(node.id)) visit(node, false, "");
+  for (const node of read) if (!children.has(node.id)) visit(node, false, "");
   return places;
 }
 

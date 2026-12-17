@@ -25,6 +25,7 @@ import { checkOpenable } from "./destinations";
 import type { DiagnosticsList } from "./diagnostics";
 import { crewmateEngineRefusal } from "./engineRefusal";
 import { captureFileName, writePicture } from "./evidenceFiles";
+import { labelledNodes } from "./keyShapes";
 import {
   HIDDEN_VALUE_WORDS,
   keysHidden,
@@ -67,10 +68,11 @@ const REF_IN_OUTLINE = new RegExp(` \\[${REF_PATTERN}\\]`);
 const WITHHELD_WORDS = `What reads ${HIDDEN_VALUE_WORDS} holds a password, or text you did not type yourself since the captain handed this page back, which may be theirs - card details, a code: it is never read out.`;
 
 /**
- * Under an outline that hid a key in a known format (docs/task-browser.md,
- * "A signed-in page"): what it is, and what to do when the task needs it.
+ * Under an outline that hid a key, in a known format or shaped like one
+ * (docs/task-browser.md, "A signed-in page"): what it is, and what to do
+ * when the task needs it.
  */
-export const KEYS_HIDDEN_WORDS = `What reads ${KEY_HIDDEN} is a key the page shows, which may be one the captain just made: on a page that may show their account it is never read out. If the task needs that key, ask the captain on a card to put it where it goes.`;
+export const KEYS_HIDDEN_WORDS = `What reads ${KEY_HIDDEN} is a key the page shows, or words shaped like one, such as a long code or id, which may be one the captain just made: on a page that may show their account it is never read out. If the task needs it, ask the captain on a card to put it where it goes.`;
 
 /**
  * The facts a page answer opens with (docs/task-browser.md, "What a
@@ -869,13 +871,16 @@ export class CrewmateCommands {
     const options = outlineOptions(browser);
     const page = await browser.current.page.nodes();
     const nodes = options.hideKeys ? keysHidden(page).nodes : page;
-    const node = nodes.find((item) => item.target === entry.target);
-    if (!node) {
+    const at = page.findIndex((item) => item.target === entry.target);
+    const node = nodes[at];
+    const onPage = page[at];
+    if (!node || !onPage) {
       return refused(
         `${labelOf(entry)} is not on the page now (hidden or removed); run ${browserCommand("snapshot")} to see the page as it is.`,
       );
     }
-    const passage = passageOf(node, browser.current.refs, options);
+    const labelled = options.hideKeys === true && labelledNodes(page).has(onPage.id);
+    const passage = passageOf(onPage, browser.current.refs, options, labelled);
     if (passage.hidden) {
       return answer(browser, `${labelOf(entry)} ${HIDDEN_VALUE_WORDS}.`, {
         kind: "around",

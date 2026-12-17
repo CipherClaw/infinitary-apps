@@ -1369,6 +1369,12 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
   },
+  // A key's shape on a signed-in page (docs/task-browser.md, "A signed-in page"): lengths chosen on made-up
+  // keys and ordinary words, since a shape alone tells no key from an id; an agent cannot judge what it never reads.
+  "src/core/browser/keyShapes.ts": {
+    SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
+    LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
+  },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",
   },

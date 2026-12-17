@@ -1,6 +1,5 @@
 import { TASK_BROWSER_PAGES_MAX } from "@shared/taskBrowser";
 import type { HostBrowserPage, HostFileChooser, HostPageEvents, HostPopup } from "../host";
-import { hideKeys } from "../keyFormats";
 import {
   addressOf,
   type Browser,
@@ -16,6 +15,7 @@ import {
 import { browserCommand } from "./commandWords";
 import { decideRequest } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
+import { hidePageKeys } from "./keyShapes";
 import { clip } from "./pageNotices";
 import { isPageNoise } from "./reading";
 
@@ -94,7 +94,7 @@ export class PageEvents {
       onDialog: (kind, message) =>
         notices.keep(
           "dialogs",
-          `${kind} ${quoted(clip(signedIn(browser) ? hideKeys(message) : message))}`,
+          `${kind} ${quoted(clip(signedIn(browser) ? hidePageKeys(message) : message))}`,
         ),
       onFileChooser: (chooser) => {
         if (!live()) return;
