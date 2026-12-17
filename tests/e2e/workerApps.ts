@@ -34,6 +34,10 @@ export function stopWithWorker(userDataDir: string): void {
   holder[KEY].stdin?.write(`${userDataDir}\n`);
 }
 
+export function workerWatcher(): ChildProcess | undefined {
+  return holder[KEY];
+}
+
 function startWatcher(): ChildProcess {
   const env = { ...process.env };
   delete env[RUNNER_TRACKING_ID];
@@ -41,8 +45,11 @@ function startWatcher(): ChildProcess {
     process.execPath,
     [fileURLToPath(new URL("./workerAppsWatcher.cjs", import.meta.url))],
     // A group of its own: a signal to the run's group stops the run, never the
-    // watcher ahead of it.
-    { detached: true, stdio: ["pipe", "ignore", "ignore"], env },
+    // watcher ahead of it. It works in the root folder: it lives until its
+    // worker exits, a worker may stand in a test's scratch folder as it
+    // launches, and Vitest waits for its workers to exit only after the run's
+    // leftover scan.
+    { detached: true, stdio: ["pipe", "ignore", "ignore"], env, cwd: "/" },
   );
   // Neither the watcher nor its pipe keeps the worker running, and a watcher
   // already gone costs the worker nothing.
