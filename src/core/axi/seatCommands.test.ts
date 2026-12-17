@@ -169,9 +169,10 @@ describe("the first mate's commands", () => {
   });
 
   // Intent: the same card's answer. A first mate copying templates with no help read had calls
-  // refused for an action without an id, a title or short title past its limit and queued work with
-  // no blocked_by, rules each field's own description gives; the verb names them to sit under its
-  // line, after the flag they are for, since "Required for when-ready" alone did not say whose.
+  // refused for an action without an id, a title or short title past its limit, a free constraint
+  // with no text and queued work with no blocked_by, rules each field's own description gives; the
+  // verb names them to sit under its line, after the flag they are for, since "Required for
+  // when-ready" alone did not say whose.
   it("serve each field rule a verb names whole, after its flag, on its own line under that verb's template", async () => {
     const held = await firstmateTools();
     const lines = seatCommandsNote(held).split("\n");
@@ -190,7 +191,10 @@ describe("the first mate's commands", () => {
       "spawn_crewmate.short_title": "--short-title",
       "create_task.title": "--title",
       "create_task.short_title": "--short-title",
-      "create_task.blocked_by": "--blocked-by",
+      // A list's whole value, such as the rule's [], goes in its JSON form.
+      "create_task.blocked_by": "--blocked-by-json",
+      "spawn_crewmate.constraints": "--constraints-json",
+      "create_task.constraints": "--constraints-json",
     };
     expect(named.map(({ tool, field }) => `${tool}.${field}`)).toEqual(
       expect.arrayContaining(Object.keys(flags)),
@@ -204,9 +208,12 @@ describe("the first mate's commands", () => {
       );
       const flag = line?.slice(0, line.indexOf(": "));
       const rule = line?.slice(line.indexOf(": ") + 2);
-      // The flag is the field's, and one its verb's template offers.
+      // The flag is the field's, and one its verb's template offers, a list's in its JSON form.
       expect(flag, `${tool}.${field}`).toBe(flags[`${tool}.${field}`] ?? flag);
-      expect(lines[at], `${tool}.${field}`).toContain(`${flag} `);
+      const offered = [flag, flag?.replace(/-json$/, "")].filter((each) =>
+        lines[at]?.includes(`${each} `),
+      );
+      expect(offered, `${tool}.${field} in ${lines[at]}`).not.toEqual([]);
       // A field may point at another tool's, as spawn's short title points at create's; the line
       // gives the rule its help gives, written out whole.
       const byName = new Map(held.map((candidate) => [candidate.name, candidate]));
@@ -219,7 +226,8 @@ describe("the first mate's commands", () => {
       // own end follows, never an abbreviation's stop such as e.g.'s.
       const after = description.slice(description.indexOf(rule ?? "\0") + (rule ?? "").length);
       expect(description, `${tool}.${field}`).toContain(rule);
-      expect(rule, `${tool}.${field}`).toMatch(/[.!?]$/);
+      // A sentence's stop, or the description's own end, as the last line of a grouped field's.
+      if (after !== "") expect(rule, `${tool}.${field}`).toMatch(/[.!?]$/);
       expect(rule, `${tool}.${field}`).not.toMatch(/\b[a-z]\.[a-z]\.$/i);
       expect(after, `${tool}.${field}: ${rule}`).toMatch(/^(\s|$)/);
     }

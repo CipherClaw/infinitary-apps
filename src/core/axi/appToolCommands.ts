@@ -1037,6 +1037,21 @@ export function verbCallTemplate(
 }
 
 /**
+ * The flag a rule about a whole field is written beside, or nothing for a field the schema lacks:
+ * the one `verbCallTemplate` writes the field with, except a list of single values, which takes the
+ * whole list only as JSON. Under "--blocked-by: Required for when-ready; [] declares none." a first
+ * mate wrote `--blocked-by '[]'`, which the list flag refuses.
+ */
+export function ruleFlag(parameters: JsonSchema, name: string, files = true): string | undefined {
+  const field = buildFieldDescriptors(parameters, files).find((entry) => entry.name === name);
+  if (!field) return undefined;
+  if (field.kind === "scalar-array") return field.jsonFlag ?? field.flag;
+  if (field.kind === "json" && !field.flat && shapeText(field.schema).length <= TEMPLATE_SHAPE_MAX)
+    return field.jsonFlag ?? field.flag;
+  return field.flag;
+}
+
+/**
  * The longest field description, or list of allowed values, a template shows as its placeholder; a
  * longer one is the field's name, so a template stays one short line (INF-13677). The first mate's
  * settings change takes more than a hundred actions, some 2,000 characters every request would

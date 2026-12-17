@@ -8,9 +8,9 @@ import { answerAppToolOp } from "./appToolCalls";
 import {
   appToolAxi,
   type BridgeToolSpec,
-  fieldToFlag,
   type JsonSchema,
   parseAppToolParams,
+  ruleFlag,
   verbCallTemplate,
 } from "./appToolCommands";
 import { type AppToolVerbDef, appToolCommandSpec } from "./appToolRegistry";
@@ -400,7 +400,7 @@ export function seatServing(
  * tool's spec as its help reads it (`verbCallTemplate`, `seatToolSpec`), and
  * the tool's own description, whole and as its help gives it, and under it
  * each field rule its verb names, its flag and then its sentence (`rulesUnder`,
- * `ruleSentence`).
+ * `ruleFlag`, `ruleSentence`).
  * A first mate decides whether to call from the same words a typed tool shows
  * it, so nothing here is written a second time, and only `COMMAND_ONLY_WORDS` is
  * written for commands alone; the words around the list say only how a
@@ -426,7 +426,10 @@ export function seatCommandsNote(tools: readonly BoundTool[]): string {
       const rules = (entry.rulesUnder ?? []).flatMap((rule) => {
         const sentence = ruleSentence(spec, rule);
         if (!sentence) return [];
-        return [rule.field ? `${fieldToFlag(rule.field)}: ${sentence}` : sentence];
+        const flag = rule.field
+          ? ruleFlag(spec.parameters, rule.field, SEAT_COMMAND_TABLE.files)
+          : undefined;
+        return [flag ? `${flag}: ${sentence}` : sentence];
       });
       return [
         `- ${entry.tool}: \`${template}\` - ${seatDescription(tool)}`,

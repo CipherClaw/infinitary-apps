@@ -98,12 +98,13 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
  * of its evaluations at commands, where each first call followed a whole help read: shown when
  * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
  * a template are the field rules whose absence its calls were refused for once that read was gone:
- * an action without an id, a title or short title past its limit and queued work with no
- * blocked_by.
+ * an action without an id, a title or short title past its limit, a free constraint with no text
+ * and queued work with no blocked_by.
  */
-const TITLE_RULES: readonly SeatRule[] = [
+const BRIEF_RULES: readonly SeatRule[] = [
   { field: "title", opens: "Sentence-case title saying" },
   { field: "short_title", opens: "Its name in at most" },
+  { field: "constraints", opens: "text: Required when kind is free" },
 ];
 
 export const SEAT_COMMANDS = [
@@ -130,7 +131,7 @@ export const SEAT_COMMANDS = [
       tool: "spawn_crewmate",
       shows: ["short_title", "user_words", "constraints", "shape"],
       showsWhenNeeded: ["repo_id", "personal_ui"],
-      rulesUnder: TITLE_RULES,
+      rulesUnder: BRIEF_RULES,
     },
     steer: "steer_crewmate",
     interrupt: "interrupt_crewmate",
@@ -144,7 +145,7 @@ export const SEAT_COMMANDS = [
       tool: "create_task",
       shows: ["short_title", "user_words", "start_policy"],
       showsWhenNeeded: ["parent", "basis", "kind", "blocked_by", "constraints", "captain_stop"],
-      rulesUnder: [...TITLE_RULES, { field: "blocked_by", opens: "Required for when-ready" }],
+      rulesUnder: [...BRIEF_RULES, { field: "blocked_by", opens: "Required for when-ready" }],
     },
     update: { tool: "update_task", showsWhenNeeded: ["start_now", "start_plan"] },
     link: "link_tasks",
