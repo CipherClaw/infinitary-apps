@@ -13,7 +13,7 @@ import { pendingMergeLine } from "./settleWords";
  * "How a message ends"): over a real task graph and a card stack, with one
  * clock so "shown since the message" is an order, never a wall-clock window.
  */
-function fixture() {
+function fixture(pendingReply?: (cardId: string) => number | undefined) {
   const clock = { t: 1_000 };
   const now = () => clock.t;
   const db = freshDatabase();
@@ -27,6 +27,7 @@ function fixture() {
     storedCard: (id) => stored.get(id),
     shownAt: (card) => shown.get(card.id) ?? 0,
     seenCards: () => [],
+    ...(pendingReply ? { pendingReply } : {}),
   });
   const later = () => {
     clock.t += 1_000;
@@ -569,5 +570,80 @@ describe("one thread per message", () => {
     f.message("m2", "the meter is late on the phone too", "meter", "tool:steer_crewmate");
     expect(f.ending.crewmateStep("meter").map((thread) => thread.ask.id)).toEqual(["m2", "m1"]);
     expect(f.ending.crewmateStep("meter")).toEqual([]);
+  });
+
+  // Outside issue #745, from the reproduction: Got it on an answer note while
+  // a reply waits accepts the note for every other message it can answer, and
+  // leaves that reply open. A choice, a sign-off or a settled line while a
+  // reply waits still accepts nothing.
+  // Bounded check: every other message up to 3, the waiting reply, an older
+  // line under the same note, a message the note was not shown for, close,
+  // choice, sign-off and settled line, and a pending line the host can and
+  // cannot read.
+  it("accepts Got it for every message except the reply waiting under the note", () => {
+    const CARD = "card-note";
+    const PENDING = 9;
+    const OLDER = 4;
+    const responses = ["close", "choice", "signed-off", "settled"] as const;
+    const knownLines = [true, false] as const;
+    for (const response of responses) {
+      for (const known of knownLines) {
+        for (const awaiting of [true, false] as const) {
+          const pending: number | undefined = PENDING;
+          const f = fixture(known ? () => pending : undefined);
+          f.work("note", "Answer the release question");
+          const others = ["m0", "m1", "m2"] as const;
+          for (const id of others) {
+            f.later();
+            f.tasks.capture.openAsk({
+              id,
+              text: id,
+              ...(id === "m1" ? { typedUnder: { cardId: CARD, line: OLDER } } : {}),
+            });
+            f.tasks.capture.attachAsk(id, "note", "tool:spawn_crewmate");
+            f.tasks.capture.closeAsk(id, "closed");
+          }
+          f.later();
+          f.tasks.capture.openAsk({
+            id: "waiting",
+            text: "which time?",
+            typedUnder: { cardId: CARD, line: PENDING },
+          });
+          f.tasks.capture.attachAsk("waiting", "note", "tool:spawn_crewmate");
+          f.tasks.capture.closeAsk("waiting", "closed");
+          const note = f.show({
+            id: CARD,
+            taskId: "note",
+            title: "Friday",
+            answering: true,
+            ...(awaiting ? { awaiting: "answer" as const } : {}),
+          });
+          f.later();
+          f.tasks.capture.openAsk({ id: "after", text: "and Monday?" });
+          f.tasks.capture.attachAsk("after", "note", "tool:spawn_crewmate");
+          f.tasks.capture.closeAsk("after", "closed");
+          f.finish("note");
+          f.ending.captainResponded(note, response);
+          // Worked out from the rule, not from AskEnding: anything but Got it
+          // while a reply waits accepts nothing; Got it accepts every message the
+          // note can answer except the waiting reply, and except every
+          // message typed under the note when that reply's line cannot be
+          // read; a message the note was not shown for is never accepted.
+          const accepted = (id: string): boolean => {
+            if (id === "after") return false;
+            if (response !== "close" && awaiting) return false;
+            if (response === "close" && awaiting && id === "waiting") return false;
+            if (response === "close" && awaiting && !known && id === "m1") return false;
+            return true;
+          };
+          for (const id of [...others, "waiting", "after"]) {
+            expect(
+              f.tasks.capture.getAsk(id)?.answerCardId,
+              `${response} awaiting=${awaiting} known=${known} ${id}`,
+            ).toBe(accepted(id) ? CARD : null);
+          }
+        }
+      }
+    }
   });
 });

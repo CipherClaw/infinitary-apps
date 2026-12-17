@@ -468,10 +468,12 @@ export class CrewSupervisor {
       (id) => {
         const line = options.inbox.answeredLine(id);
         const message = line === undefined ? undefined : options.cardStore.messageById(line);
-        // A closed card's dated clarification is off the captain's stack, so it
-        // ends no message, as the first mate's own clarification ends none.
+        // A closed card's dated clarification is off the stack, so a relayed
+        // response ends no message here. The first mate's line naming the
+        // newest message ends that message as a reply fact instead.
         return message?.clarification ? undefined : message?.cardId;
       },
+      (cardId) => options.cardStore.newestCaptainMessage(cardId)?.id,
     );
     this.placement = new TaskPlacement(options, {
       now: this.now,

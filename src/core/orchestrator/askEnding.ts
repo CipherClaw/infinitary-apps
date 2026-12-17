@@ -44,6 +44,13 @@ export type AskEndingHost = {
    * the answer there as a response (`InboxStore.answeredLine`). Absent, none.
    */
   answeredOn?: (requestId: string) => string | undefined;
+  /**
+   * The captain message a card still owes an answer to, when one waits
+   * (`CardStore.newestCaptainMessage`). Absent, Got it while a reply waits
+   * leaves every message typed under the card open, so it never accepts the
+   * reply it is waiting on.
+   */
+  pendingReply?: (cardId: string) => number | undefined;
 };
 
 /** One message's thread: the message and the work it caused. */
@@ -131,6 +138,7 @@ export function askEndingOf(
   },
   requestOpen?: (requestId: string) => "pending" | "unread" | undefined,
   answeredOn?: (requestId: string) => string | undefined,
+  pendingReply?: (cardId: string) => number | undefined,
 ): AskEnding {
   return new AskEnding({
     tasks,
@@ -140,6 +148,7 @@ export function askEndingOf(
     seenCards: (taskId) => cards.seenCards(taskId),
     ...(requestOpen ? { requestOpen } : {}),
     ...(answeredOn ? { answeredOn } : {}),
+    ...(pendingReply ? { pendingReply } : {}),
   });
 }
 
@@ -406,15 +415,16 @@ export class AskEnding {
    * explicit Done on a marked saved answer. It is the answer for each open
    * message whose thread it is about - its work or a task the message is
    * tied to holds the card's task, or the first mate showed the card for
-   * that message - when it was shown since that message and no reply of
-   * theirs waits under it: their choice on a decision about its work that
-   * is not still asking (or an explicitly answering terminal answer-task
-   * choice), or acknowledgement of a note shaped as its answer. Each
-   * message is accepted on its own (INF-6115); a card never answers a
-   * message whose thread does not reach its task. Aside and saved-answer
-   * reads never call this acknowledgement path. A decision put aside
-   * answers nothing. A message whose reply is still running counts too: a
-   * quick choice lands before the turn that showed the card ends.
+   * that message - when it was shown since that message. A choice, a
+   * sign-off or a settled line while a reply waits accepts nothing: the reply is still the
+   * question. Got it or Done on a note accepts it for every other message
+   * the note can answer, and leaves the waiting reply on its own thread
+   * (outside issue #745). Each message is accepted on its own (INF-6115);
+   * a card never answers a message whose thread does not reach its task.
+   * Aside and saved-answer reads never call this acknowledgement path. A
+   * decision put aside answers nothing. A message whose reply is still
+   * running counts too: a quick choice lands before the turn that showed
+   * the card ends.
    * `signed-off` is the captain's line under the card that its author - a
    * crewmate, or the first mate on its own card (INF-6317) - marked as
    * saying they are done (INF-2845, `CardThreads.signOff`): it
@@ -429,8 +439,11 @@ export class AskEnding {
     response: "choice" | "close" | "signed-off" | "settled",
     action?: string,
   ): void {
-    if (card.awaiting === "answer") return;
+    // A choice, a sign-off or a settled line while a reply waits accepts
+    // nothing. Got it is a note's close: it accepts every other message, below.
+    if (card.awaiting === "answer" && response !== "close") return;
     if (response === "close" && card.actions.length > 0) return;
+    const pending = card.awaiting === "answer" ? this.host.pendingReply?.(card.id) : undefined;
     // Only a choice or a settled line reads its task's record: a close answers
     // without it, and a cold close must not read every covered task (INF-2278).
     const record = () => (card.taskId ? this.host.tasks.get(card.taskId) : undefined);
@@ -451,8 +464,22 @@ export class AskEnding {
       const answers =
         response === "close" ? this.candidate(thread, card) : this.about(thread, card);
       if (!answers || this.host.shownAt(card) < thread.ask.at) continue;
+      if (this.waitingReply(card, thread, pending)) continue;
       this.host.tasks.capture.acceptAnswer(thread.ask.id, card.id);
     }
+  }
+
+  /**
+   * The reply that holds the card: the message typed as its newest captain
+   * line. Got it leaves that message open. When that line cannot be read,
+   * every message typed under the card stays open, so Got it never accepts
+   * the reply it is waiting on.
+   */
+  private waitingReply(card: Card, thread: AskThread, pending: number | undefined): boolean {
+    if (card.awaiting !== "answer") return false;
+    const under = thread.ask.typedUnder;
+    if (!under || under.cardId !== card.id) return false;
+    return pending === undefined || under.line === pending;
   }
 
   /**
