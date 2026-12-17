@@ -24,7 +24,8 @@ export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
 
 /**
  * A verb's tool, alone or with the optional fields its call template shows
- * (`AppToolVerbDef`'s `shows` and `showsWhenNeeded`): field names, never words.
+ * (`AppToolVerbDef`'s `shows` and `showsWhenNeeded`) and the field rules under it
+ * (`rulesUnder`): field names and a rule's opening words, never words of its own.
  */
 type SeatVerb =
   | string
@@ -32,14 +33,21 @@ type SeatVerb =
       readonly tool: string;
       readonly shows?: readonly string[];
       readonly showsWhenNeeded?: readonly string[];
+      readonly rulesUnder?: readonly SeatRule[];
     };
+
+/**
+ * A rule under a seat verb's template names its field: the seat's line already carries the tool's
+ * whole description, so a rule from it, as the crew's emit names, would be said twice.
+ */
+type SeatRule = { readonly field: string; readonly opens: string };
 
 type SeatVerbTool<S> = S extends string ? S : S extends { readonly tool: infer T } ? T : never;
 
 /**
  * A verb as both seats' template code reads it. A verb a crewmate holds too, the same command,
  * verb and tool, shows what the crew's template shows as well as the seat's own, so a choice made
- * for the crew's template is made once.
+ * for the crew's template is made once. Its rules are the seat's own (`SeatRule`).
  */
 function seatVerb<T extends string>(command: string, verb: string, given: SeatVerb) {
   const own = typeof given === "string" ? { tool: given } : given;
@@ -52,12 +60,14 @@ function seatVerb<T extends string>(command: string, verb: string, given: SeatVe
   const showsWhenNeeded = [
     ...new Set([...(crew?.showsWhenNeeded ?? []), ...(own.showsWhenNeeded ?? [])]),
   ].filter((field) => !shows.includes(field));
+  const rulesUnder = own.rulesUnder ?? [];
   return {
     verb,
     tool: own.tool as T,
     does: verb,
     ...(shows.length > 0 ? { shows } : {}),
     ...(showsWhenNeeded.length > 0 ? { showsWhenNeeded } : {}),
+    ...(rulesUnder.length > 0 ? { rulesUnder } : {}),
   };
 }
 
@@ -68,7 +78,10 @@ function seatVerb<T extends string>(command: string, verb: string, given: SeatVe
  * and the command's help all serve (`seatCommands.ts`). A second wording here
  * would be heard only by a first mate on commands.
  */
-function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(command: string, verbs: V) {
+function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
+  command: string,
+  verbs: V,
+) {
   const names = Object.keys(verbs);
   return {
     command,
@@ -83,8 +96,12 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(command
 /**
  * The first mate's own template choices are the optional fields most of its calls sent in a round
  * of its evaluations at commands, where each first call followed a whole help read: shown when
- * nearly every call sent it, in brackets when a call sends it only as it applies.
+ * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
+ * a template are the field rules whose absence its calls were refused for once that read was gone:
+ * an action without an id, a short title past its limit and queued work with no blocked_by.
  */
+const SHORT_TITLE_RULE: SeatRule = { field: "short_title", opens: "Its name in at most" };
+
 export const SEAT_COMMANDS = [
   seatCommand(CARD_AXI_COMMAND, {
     emit: {
@@ -99,6 +116,7 @@ export const SEAT_COMMANDS = [
         "related",
         "ask_id",
       ],
+      rulesUnder: [{ field: "actions", opens: "Action buttons: id" }],
     },
     close: "close_card",
     "flag-duplicate": "flag_duplicate",
@@ -107,7 +125,8 @@ export const SEAT_COMMANDS = [
     spawn: {
       tool: "spawn_crewmate",
       shows: ["short_title", "user_words", "constraints", "shape"],
-      showsWhenNeeded: ["repo_id"],
+      showsWhenNeeded: ["repo_id", "personal_ui"],
+      rulesUnder: [SHORT_TITLE_RULE],
     },
     steer: { tool: "steer_crewmate", showsWhenNeeded: ["response_context"] },
     interrupt: "interrupt_crewmate",
@@ -121,6 +140,7 @@ export const SEAT_COMMANDS = [
       tool: "create_task",
       shows: ["short_title", "user_words", "start_policy"],
       showsWhenNeeded: ["parent", "basis", "kind", "blocked_by", "constraints", "captain_stop"],
+      rulesUnder: [SHORT_TITLE_RULE, { field: "blocked_by", opens: "Required for when-ready" }],
     },
     update: { tool: "update_task", showsWhenNeeded: ["start_now", "start_plan"] },
     link: "link_tasks",
