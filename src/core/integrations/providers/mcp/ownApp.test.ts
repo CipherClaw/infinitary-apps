@@ -274,17 +274,6 @@ describe("an MCP server that signs in only with the person's own app", () => {
   });
 });
 
-/**
- * The rule the Secrets broker's `exchange` keeps (docs/integrations.md, "An
- * app of the person's own"): the kept app secret is added only to a trade of
- * a code for keys for that app and its resource, back to the fixed return
- * address, carrying no field such a trade does not send, and sent only to
- * the token address saved with the sign-in. Every case below: each of the
- * trade's six fields absent, right or wrong, with no, one or another
- * foreign field, for a sign-in with and without a kept secret, sent to the
- * saved token address, the same written another way, or one the server's
- * documents name in its place.
- */
 // A second account's sign-in may use another row's app only when that row
 // signed in with the person's own app at the same server address (the X plan,
 // "a second X row may reuse the X app"), since the app's secret then goes to
@@ -329,6 +318,17 @@ describe("the kept app a second account's sign-in may use", () => {
   });
 });
 
+/**
+ * The rule the Secrets broker's `exchange` keeps (docs/integrations.md, "An
+ * app of the person's own"): the kept app secret is added only to a trade of
+ * a code for keys for that app and its resource, back to the fixed return
+ * address, carrying no field such a trade does not send, and sent only to
+ * the token address saved with the sign-in. Every case below: each of the
+ * trade's six fields absent, right or wrong, with no, one or another
+ * foreign field, for a sign-in with and without a kept secret, sent to the
+ * saved token address, the same written another way, or one the server's
+ * documents name in its place.
+ */
 describe("the trade a kept app secret is added to", () => {
   const returnTo = mcpOwnAppReturn(47613);
   const signIn: McpSavedSignIn = {

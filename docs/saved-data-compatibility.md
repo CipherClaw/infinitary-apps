@@ -929,6 +929,14 @@ An older build still rejects a scope past that length as the whole file, which t
 A record with a field this build does not know is left in the file and not used; a file of only such records is not read as empty and is not replaced.
 A file that is not a list of sign-ins is left untouched, and a sign-in made while it cannot be read is kept only for that run.
 
+The account a sign-in names, such as an X row's @handle read once at sign-in, is kept in `integrations/mcp-sign-in-accounts.json`, 0600 beside `mcp-sign-ins.json`, which is there only while some sign-in names one; `mcp-sign-ins.json` keeps the shape it had.
+An older build never reads that file, so it reads every sign-in whole and the row there shows no account; back on this build the row names its account again.
+This build reads a damaged or missing accounts file as naming no account, so the row shows none until its next sign-in reads the account again.
+
+`integrations/outside-reads.json` gains `deleteBeforeOf`, each kind's own last delete by its label, which removing a row of that kind writes so that only its words go (docs/task-retention.md, "Words from outside"); a file without it reads as no kind's own delete, and the captain's delete stays `deleteBefore`.
+An older build drops `deleteBeforeOf` the next time it writes the ledger, so a removal's delete still pending there - a conversation that was working, or one on a computer out of reach - is lost on a step back, and those words then go at their kind's days or on the captain's delete instead.
+A removal's delete that finished before the step back is unaffected, since its notes already stand in the conversations.
+
 ## Asking ahead
 
 An integration ask a crewmate asked ahead of its call carries an optional `ahead`, its action's signature and the request it came in, and no signature at the top (`docs/integrations.md`, "Asking ahead"); a write ask's outcome may read `allowed`, a task yes kept with nothing run.
