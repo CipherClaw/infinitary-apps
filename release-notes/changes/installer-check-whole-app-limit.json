@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "installer-check-whole-app-limit",
+      "reason": "Release check only: the signed installer check gives each command that mounts, unpacks, copies or verifies the whole app five minutes instead of one, as the published-alpha update check already does, so a slow virtual Mac no longer fails a working copy; the app and its downloads are unchanged."
+    }
+  ]
+}

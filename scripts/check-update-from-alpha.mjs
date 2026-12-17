@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { chromium, expect } from "@playwright/test";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { userDataFolderOf } from "../src/shared/userDataFolders.ts";
-import { detachDiskImage, runInstallerCommand } from "./installer-command.ts";
+import { detachDiskImage, runInstallerCommand, WHOLE_APP_COMMAND_MS } from "./installer-command.ts";
 import { installStageRecorder, keepShipItLogs } from "./installer-update-trace.ts";
 import { answeredHere, resolverAnswers, restoreHosts, routeHostsHere } from "./installer-hosts.ts";
 import { virtualMacSwitches } from "../tests/e2e/virtualMac.ts";
@@ -192,8 +192,8 @@ try {
 
   // Installed the way a person installs it: copied out of the published disk image.
   mounted = join(work, "image"); mkdirSync(mounted, { recursive: true });
-  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, dmg], { timeout: 300_000 });
-  run("/usr/bin/ditto", [join(mounted, "Infinitary.app"), installed], { timeout: 300_000 });
+  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, dmg], { timeout: WHOLE_APP_COMMAND_MS });
+  run("/usr/bin/ditto", [join(mounted, "Infinitary.app"), installed], { timeout: WHOLE_APP_COMMAND_MS });
   detachDiskImage(mounted, appEnv); mounted = undefined;
   bundleId = run("/usr/bin/plutil", ["-extract", "CFBundleIdentifier", "raw", "-o", "-", join(installed, "Contents/Info.plist")]);
   assert.equal(run("/usr/bin/xattr", ["-p", ownership.attribute, join(installed, ownership.path)]), ownership.direct);
@@ -248,7 +248,7 @@ try {
   assert.equal(updated.channel, "alpha");
   assert.equal(updated.problem, undefined);
   assert.equal(run("/usr/bin/xattr", ["-p", ownership.attribute, join(installed, ownership.path)]), ownership.direct);
-  run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: 300_000 });
+  run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: WHOLE_APP_COMMAND_MS });
   assert.equal(runningWork.closedAtVersion, from, "The live reply must stop before the replacement");
   assert(runningWork.messageSurvived(data), "The captain's message must survive the update");
   assert.equal(readFileSync(draft.path, "utf8"), draft.text, "The personal draft must survive the update");

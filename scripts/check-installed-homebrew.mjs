@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { assertInstallerEnvironment } from "./installer-environment.ts";
 import { verifyInstallerTicket } from "./installer-ticket.ts";
 import { installerHomebrewEnvironment, trustInstallerTap } from "./installer-homebrew.ts";
+import { WHOLE_APP_COMMAND_MS } from "./installer-command.ts";
 
 // Called only inside the installed probe's disposable Mac and scratch HOME.
 // The generated casks and signed ZIPs are real; only their cache and tap are local.
@@ -34,7 +35,7 @@ export async function checkInstalledHomebrew(world) {
   function verifySignedCopy(receipt, version) {
     assert.equal(installedVersion(), version);
     assert.equal(run("/usr/bin/xattr", ["-p", MAC_INSTALLATION_ATTRIBUTE, join(installed, MAC_INSTALLATION_RESOURCE)]), receipt);
-    run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed]);
+    run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: WHOLE_APP_COMMAND_MS });
     verifyInstallerTicket(installed, join(fixtures, `Infinitary-${version}-universal.zip`), run, record);
     run("/usr/sbin/spctl", ["--assess", "--type", "execute", installed]);
     assert(saved.savedWorkPresent(data));
@@ -112,8 +113,8 @@ export async function checkInstalledHomebrew(world) {
         assert(saved.savedWorkPresent(data));
         const direct = join(work, "switch-back-to-direct");
         rmSync(direct, { recursive: true, force: true });
-        run("/usr/bin/ditto", ["-x", "-k", join(fixtures, `Infinitary-${after}-universal.zip`), direct]);
-        run("/usr/bin/ditto", [join(direct, "Infinitary.app"), installed]);
+        run("/usr/bin/ditto", ["-x", "-k", join(fixtures, `Infinitary-${after}-universal.zip`), direct], { timeout: WHOLE_APP_COMMAND_MS });
+        run("/usr/bin/ditto", [join(direct, "Infinitary.app"), installed], { timeout: WHOLE_APP_COMMAND_MS });
         verifySignedCopy(DIRECT_MAC_INSTALLATION, after);
         const page = await launch();
         assert.equal((await status(page)).channelChoice, true);

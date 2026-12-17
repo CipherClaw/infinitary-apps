@@ -8,7 +8,7 @@ import { chromium, expect } from "@playwright/test";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { userDataFolderOf } from "../src/shared/userDataFolders.ts";
 import { checkInstalledHomebrew } from "./check-installed-homebrew.mjs";
-import { detachDiskImage, runInstallerCommand } from "./installer-command.ts";
+import { detachDiskImage, runInstallerCommand, WHOLE_APP_COMMAND_MS } from "./installer-command.ts";
 import { installerHomebrewEnvironment, prepareInstallerHomebrew } from "./installer-homebrew.ts";
 import { installStageRecorder, keepShipItLogs } from "./installer-update-trace.ts";
 import { answeredHere, resolverAnswers, restoreHosts, routeHostsHere } from "./installer-hosts.ts";
@@ -131,7 +131,7 @@ async function fresh(version, channel, legacyData = false) {
   if (legacyData) writeFileSync(join(legacy, UPDATE_CHANNEL_MARKER), JSON.stringify({ schemaVersion: 1, channel }));
   const dmg = join(fixtures, `Infinitary-${version}-mac-universal.dmg`);
   mounted = join(work, "image"); mkdirSync(mounted, { recursive: true });
-  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, dmg]);
+  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, dmg], { timeout: WHOLE_APP_COMMAND_MS });
   if (!existsSync(join(evidence, `installer-${channel}.png`))) {
     try {
       run("/usr/bin/open", ["-a", "Finder", mounted]);
@@ -141,7 +141,7 @@ async function fresh(version, channel, legacyData = false) {
       run("/usr/sbin/screencapture", ["-x", "-R", `${left},${top},${right-left},${bottom-top}`, join(evidence, `installer-${channel}.png`)]);
     } catch (error) { record("Installer picture", `The isolated Finder capture was unavailable: ${error.message}`); }
   }
-  run("/usr/bin/ditto", [join(mounted, "Infinitary.app"), installed]);
+  run("/usr/bin/ditto", [join(mounted, "Infinitary.app"), installed], { timeout: WHOLE_APP_COMMAND_MS });
   bundleId ??= run("/usr/bin/plutil", ["-extract", "CFBundleIdentifier", "raw", "-o", "-", join(installed, "Contents/Info.plist")]);
   assert.equal(run("/usr/bin/xattr", ["-p", ownership.attribute, join(installed, ownership.path)]), ownership.direct);
   detachDiskImage(mounted, appEnv); mounted = undefined;
@@ -207,7 +207,7 @@ async function upgrade(page, version) {
   assert.equal(updated.channelChoice, true);
   assert.equal(updated.problem, undefined);
   assert.equal(run("/usr/bin/xattr", ["-p", ownership.attribute, join(installed, ownership.path)]), ownership.direct);
-  run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed]);
+  run("/usr/bin/codesign", ["--verify", "--deep", "--strict", installed], { timeout: WHOLE_APP_COMMAND_MS });
   assert(saved.savedWorkPresent(data));
   record("Direct ownership after replacement", "The installed replacement retained its direct receipt, valid signature and in-app channels.");
   return page;
@@ -331,7 +331,7 @@ try {
   saved.seedSavedWork(data);
   writeFileSync(join(data, UPDATE_CHANNEL_MARKER), JSON.stringify({ schemaVersion: 1, channel: "alpha" }));
   mounted = join(work, "image");
-  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, join(fixtures, `Infinitary-${versions.alphaBefore}-mac-universal.dmg`)]);
+  run("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-mountpoint", mounted, join(fixtures, `Infinitary-${versions.alphaBefore}-mac-universal.dmg`)], { timeout: WHOLE_APP_COMMAND_MS });
   page = await launch(join(mounted, "Infinitary.app"));
   const readOnly = await install(page);
   assert.equal(readOnly.ok, false); assert.match(readOnly.problem, /Applications/);

@@ -894,6 +894,7 @@ The release's disabled node-options fuse strips `NODE_EXTRA_CA_CERTS`, so the fi
 One environment builder supplies both direct launches and the guest's LaunchServices values, which cleanup restores or unsets; the opt-in also reaches the fixture app's child processes.
 This opt-in is confined to disposable verification, retains certificate and hostname checks, and does not make an unregistered root trusted.
 The active-work setup, status reads and cleanup waits record their phases and have limits; the probe records a failure before starting cleanup.
+A command that reads or writes the whole app (mounting a disk image, unpacking or copying the app, checking every signature in it) has five minutes, as in the update check, and other commands have one (`WHOLE_APP_COMMAND_MS`, `scripts/installer-command.ts`): a virtual Mac on a busy host can take over a minute to copy the app out of its disk image.
 Between fresh-install scenarios, the probe stops the app and removes only the download cache named by `packaging/app-update.yml`, so a previous download cannot bypass the next scenario's transport check.
 It leaves the shared `Library/Caches` directory and other cache owners intact; stopping the app's main process does not establish that every macOS cache writer has stopped.
 The fixture certificate is registered in the disposable System keychain and must appear in the admin trust listing; cleanup deletes that certificate by SHA-1 rather than removing the last admin trust record.

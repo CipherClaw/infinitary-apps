@@ -1,6 +1,16 @@
 import { spawnSync, type SpawnSyncOptionsWithStringEncoding } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+/**
+ * The limit for a command that reads or writes the whole universal app, over a
+ * gigabyte: mounting its disk image, unpacking or copying it, or checking every
+ * signature in it. The 60-second default suits small commands such as plutil
+ * and xattr. A virtual Mac on a busy host copied the app out of its disk image
+ * in anything from 15 seconds to over a minute, so the default failed a working
+ * copy; this limit bounds a hang instead of judging the machine's speed.
+ */
+export const WHOLE_APP_COMMAND_MS = 300_000;
+
 /** One bounded fixture command; the caller supplies its isolated environment. */
 export function runInstallerCommand(
   command: string,
