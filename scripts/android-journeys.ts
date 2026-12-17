@@ -61,19 +61,21 @@ function adb(...args: string[]) {
 
 /**
  * Gives the foldable emulator's device states the numbers its system image maps to postures (`foldStatesFromZero`), then
- * restarts the framework so the device state service reads them. Root is needed to write the service's file; the
- * Google APIs image allows it. `sys.boot_completed` is cleared first so the wait sees this start, not the first boot.
+ * restarts the framework so the device state service reads them. Root is needed to read and write the service's file,
+ * and each command takes it from the Google APIs image's `su 0` rather than `adb root`, which restarts adbd: that restart
+ * can drop the connection before `adb root` hears adbd's answer, and it then fails with "closed" though adbd went root.
+ * `sys.boot_completed` is cleared first so the wait sees this start, not the first boot.
  */
 async function alignFoldStates(scratch: string) {
-  adb("root");
-  adb("wait-for-device");
-  const xml = adb("shell", `cat ${FOLD_STATES_FILE}`);
+  const xml = adb("shell", `su 0 cat ${FOLD_STATES_FILE}`);
   const aligned = foldStatesFromZero(xml);
   if (aligned === xml) return;
   const local = join(scratch, "device_state_configuration.xml");
+  const staged = "/data/local/tmp/device_state_configuration.xml";
   writeFileSync(local, aligned);
-  adb("push", local, FOLD_STATES_FILE);
-  adb("shell", "setprop sys.boot_completed 0 && stop && start");
+  adb("push", local, staged);
+  adb("shell", `su 0 cp ${staged} ${FOLD_STATES_FILE}`);
+  adb("shell", "su 0 sh -c 'setprop sys.boot_completed 0 && stop && start'");
   for (let waited = 0; waited < 180_000; waited += 2000) {
     await sleep(2000);
     const booted = spawnSync("adb", ["shell", "getprop", "sys.boot_completed"], { encoding: "utf8" }).stdout.trim() === "1";

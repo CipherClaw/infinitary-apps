@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-foldable-states-without-adb-root",
+      "reason": "The Android check's foldable emulator now renumbers its device states with root taken through su for each command instead of restarting the device's adb service with adb root, whose restart sometimes cut off its own answer and failed the job before any test ran; it changes only how the project is checked, nothing in the app."
+    }
+  ]
+}
