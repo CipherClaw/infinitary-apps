@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cards-place-journey-jump-rest",
+      "reason": "Android journey test only: it waits for the thread's jump to finish its move before the next check, and reports a missed check in its own words; no app behavior changes."
+    }
+  ]
+}
