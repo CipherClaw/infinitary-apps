@@ -101,9 +101,9 @@ function xTools(x: Pick<XMcp, "me" | "sent" | "creditsGone">): McpServer {
     content: [{ type: "text" as const, text: JSON.stringify(value) }],
   });
   server.registerTool(
-    "search_posts_recent",
+    "search_posts_all",
     {
-      description: "Search posts from the last seven days.",
+      description: "Search the full archive of posts.",
       inputSchema: z.object({ query: z.string() }),
       annotations: reads,
     },

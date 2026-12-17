@@ -561,7 +561,7 @@ describe("words from outside in saved conversations", () => {
       w.piTurn(
         "call-2",
         fencedAnswer(post, { label: X_DATA_FENCE, value: "5be1f0a2c3d4e5f6", at: w.clock.now }),
-        "infinitary-integrations-axi call X search_posts_recent",
+        "infinitary-integrations-axi call X search_posts_all",
       ),
     );
     w.reads.note("task-1", w.clock.now);

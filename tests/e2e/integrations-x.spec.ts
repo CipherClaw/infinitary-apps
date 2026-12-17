@@ -144,7 +144,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
       expect(xRow?.runs).toBe(X_MCP_ADDRESS);
       expect(xRow?.account).toBe("@standin_person");
       expect(Object.fromEntries(xRow?.actions.map((a) => [a.name, a.effect]) ?? [])).toEqual({
-        search_posts_recent: "reads",
+        search_posts_all: "reads",
         get_posts_by_id: "reads",
         get_users_me: "reads",
         get_users_mentions: "reads",
@@ -160,7 +160,7 @@ test("X connects through the person's own app from its setup by keys, and its ro
 
     await test.step("a search while X's credits are spent puts the credits line on the row", async () => {
       await page.evaluate(() =>
-        window.infinitary.integrations.rule("mcp-x", "search_posts_recent", true),
+        window.infinitary.integrations.rule("mcp-x", "search_posts_all", true),
       );
       x.notes.creditsGone = "tool";
       await leaveSettings(page);

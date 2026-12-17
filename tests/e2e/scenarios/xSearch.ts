@@ -3,7 +3,7 @@ import { sinceLastUser } from "../providerRequest";
 
 /**
  * The first mate searches X through the X row (`integrations-x.spec.ts`): a
- * message carrying this marker has it call X's `search_posts_recent` once
+ * message carrying this marker has it call X's `search_posts_all` once
  * through `use_integration`, and it says what came back.
  */
 export const X_SEARCH_MARKER = "search X for what people say about the launch";
@@ -23,7 +23,7 @@ export const xSearch: Scenario =
           name: "use_integration",
           args: {
             name: "X",
-            action: "search_posts_recent",
+            action: "search_posts_all",
             input: { query: X_SEARCH_QUERY },
             reason: X_SEARCH_REASON,
           },

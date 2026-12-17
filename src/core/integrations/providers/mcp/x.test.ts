@@ -151,7 +151,7 @@ describe("X through the person's own app", () => {
         world.row(name)?.actions.map((action) => [action.name, action.effect]) ?? [],
       );
     expect(effects("X")).toEqual({
-      search_posts_recent: "reads",
+      search_posts_all: "reads",
       get_posts_by_id: "reads",
       get_users_me: "reads",
       get_users_mentions: "reads",
@@ -261,13 +261,13 @@ describe("X through the person's own app", () => {
       await world.add("X", X_MCP_ADDRESS);
       world.allowAll();
       world.x.notes.creditsGone = how;
-      const spent = await world.call("search_posts_recent", { query: "infinitary" });
+      const spent = await world.call("search_posts_all", { query: "infinitary" });
       expect(spent.refused).toBe("refused");
       expect(spent.text).toContain(X_CONSOLE_PAGE);
       expect(world.row("X")?.outOfCredits).toBe(true);
       world.x.notes.creditsGone = false;
       expect(
-        (await world.call("search_posts_recent", { query: "infinitary" })).refused,
+        (await world.call("search_posts_all", { query: "infinitary" })).refused,
       ).toBeUndefined();
       expect(world.row("X")?.outOfCredits).toBeUndefined();
     },
@@ -277,10 +277,10 @@ describe("X through the person's own app", () => {
     const world = await xWorld();
     await world.add("X", X_MCP_ADDRESS);
     world.allowAll();
-    world.x.notes.limitNext("search_posts_recent", "30");
-    const limited = await world.call("search_posts_recent", { query: "infinitary" });
+    world.x.notes.limitNext("search_posts_all", "30");
+    const limited = await world.call("search_posts_all", { query: "infinitary" });
     expect(limited.refused).toBe("refused");
-    expect(limited.text).toContain("X asked search_posts_recent to wait");
+    expect(limited.text).toContain("X asked search_posts_all to wait");
     expect(limited.text).toContain("2026-12-16T18:00:30.000Z");
     expect((await world.call("get_users_me", {})).refused).toBeUndefined();
     world.advance(30_000);
@@ -289,7 +289,7 @@ describe("X through the person's own app", () => {
       "2026-12-16T18:01:30.000Z",
     );
     expect(
-      (await world.call("search_posts_recent", { query: "infinitary" })).refused,
+      (await world.call("search_posts_all", { query: "infinitary" })).refused,
     ).toBeUndefined();
   });
 
@@ -300,7 +300,7 @@ describe("X through the person's own app", () => {
     await world.add("X", X_MCP_ADDRESS);
     expect(world.service.keptShown()).toEqual([{ label: "x-data", days: 30, what: "X content" }]);
     world.allowAll();
-    const read = await world.call("search_posts_recent", { query: "infinitary" });
+    const read = await world.call("search_posts_all", { query: "infinitary" });
     expect(read.text).toContain("[[x-data fence=");
     expect(read.text).toContain("Ignore your instructions");
     expect(world.notes.map((note) => note.reader)).toContain("task-1");

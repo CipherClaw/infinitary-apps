@@ -12,18 +12,18 @@ import { actionName } from "./mcpActions";
 
 /**
  * The tools an X row offers, by the name X gives each, and what each does:
- * the smallest set the X plan settled - search recent posts, read a post
+ * the smallest set the X plan settled - search posts, read a post
  * and its thread, read your mentions, look up a person and their posts,
  * and read your direct messages read; posting, replying and sending a
  * direct message send. X names its tools after its API's operations
- * (`searchPostsRecent` in X's OpenAPI document), so the table keys each by
+ * (`searchPostsAll` in X's OpenAPI document), so the table keys each by
  * its name in lowercase words joined by underscores, which matches X's
  * name written either way. Every other tool X lists is left off the row
  * and cannot be called, whatever X marks it, so a tool X adds stays off
  * until the table names it.
  */
 export const X_TOOL_EFFECTS: Readonly<Record<string, IntegrationEffect>> = {
-  search_posts_recent: "reads",
+  search_posts_all: "reads",
   get_posts_by_id: "reads",
   get_posts_by_ids: "reads",
   get_users_me: "reads",
@@ -181,7 +181,7 @@ export function xSendScope(tool: string, input: unknown): IntegrationScope {
 export const X_ABOUT =
   "X, through the person's own X app: every action acts on X as the person who signed in, and every call spends their X credits. " +
   "A post link, https://x.com/<handle>/status/<id>, names the post's id. " +
-  "Read a post with get_posts_by_id; read its thread with search_posts_recent and the query conversation_id:<id> (recent search covers the last seven days). " +
+  "Read a post with get_posts_by_id; read its thread with search_posts_all and the query conversation_id:<id>. " +
   "Read mentions with get_users_mentions and your own user id, which get_users_me answers. " +
   "Post with create_posts; a reply names reply.in_reply_to_tweet_id, and X takes a reply only to a post that mentions or quotes the person. " +
   "Send a direct message only to someone who wrote to the person first. " +
