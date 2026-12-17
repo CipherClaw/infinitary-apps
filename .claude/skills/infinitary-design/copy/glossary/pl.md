@@ -218,6 +218,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Remove (a device) | Usuń | |
 | repair (the task repairing a held batch) | naprawa | Feminine; "{key} go naprawia" for the task at work; the change it makes stays "poprawka". |
 | report | raport, zgłosić | |
+| report (flag a model's words, the phone's Report) | zgłosić, zgłoszenie | „Zgłoś tę kartę”, „Wyślij zgłoszenie”. Not a crewmate's report (raport). |
 | repository (one of a project's) | repozytorium | Neuter, plural "repozytoria"; "Dodaj repozytorium", "2 repozytoria". Names one of a project's repositories; what work belongs to stays "projekt". |
 | reset (Infinitary on this computer) | zresetować | Settings → General's row that deletes everything the app keeps on this computer; apart from "usunąć trwale", which clears tasks only. |
 | retire / Retired (a knowledge entry) | wycofać / Wycofane | |

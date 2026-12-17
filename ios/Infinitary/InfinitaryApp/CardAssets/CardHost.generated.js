@@ -193097,6 +193097,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `スマートフォン：報告ボタンで送られた、モデルの言葉についての報告。診断の設定にかかわらず一度だけ送られ、インストール ID の代わりに新しいランダムな ID が付きます。`;
       case "ko":
         return `휴대폰: 신고로 보낸 모델이 쓴 말에 대한 신고. 진단 설정과 관계없이 한 번 보내며, 설치 ID 대신 새 무작위 ID가 담겨요.`;
+      case "pl":
+        return `Telefon: zgłoszenie słów modelu wysłane przyciskiem „Zgłoś”, wysyłane raz niezależnie od ustawienia Diagnostyki, z nowym losowym identyfikatorem zamiast identyfikatora instalacji.`;
       case "pt-BR":
         return `Celular: uma denúncia sobre as palavras de um modelo enviada com Denunciar, uma vez, seja qual for o Diagnóstico, com um ID aleatório novo no lugar do ID de instalação.`;
       case "ru":
@@ -193428,6 +193430,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このカードはモデルではなく Infinitary 自身が書いたものです。`;
       case "ko":
         return `이 카드는 모델이 아니라 Infinitary가 직접 썼어요.`;
+      case "pl":
+        return `Tę kartę napisało samo Infinitary, a nie model.`;
       case "pt-BR":
         return `O próprio Infinitary escreveu este cartão, não um modelo.`;
       case "ru":
@@ -193459,6 +193463,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このコンピューターにはそのカードがありません。`;
       case "ko":
         return `이 컴퓨터에는 그런 카드가 없어요.`;
+      case "pl":
+        return `Ten komputer nie przechowuje takiej karty.`;
       case "pt-BR":
         return `Este computador não guarda esse cartão.`;
       case "ru":
@@ -193490,6 +193496,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `モデルの言葉の報告を送れるのは、ペアリングしたスマートフォンだけです。`;
       case "ko":
         return `모델이 쓴 말에 대한 신고는 페어링된 휴대폰에서만 보낼 수 있어요.`;
+      case "pl":
+        return `Zgłoszenie słów modelu wysyła tylko sparowany telefon.`;
       case "pt-BR":
         return `Só um celular pareado envia uma denúncia sobre as palavras de um modelo.`;
       case "ru":
