@@ -79,7 +79,7 @@
   "taskOverrideDirectionVersion": "Twoja wytyczna d:{direction} dla tej wersji pomija blokady: {holds} – dopóki nie zostanie zmieniona lub wycofana: „{words}”",
   "taskPinPin": "Przypnij",
   "taskPinUnpin": "Odepnij",
-  "taskPostureChangesRequested": "Zmian żąda {who}",
+  "taskPostureChangesRequested": "O zmiany prosi: {who}",
   "taskPostureChangesRequestedUnnamed": "Zażądano zmian",
   "taskPostureCrashHeld": "Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury",
   "taskPostureMaintainers": "Czeka na opiekunów projektu",

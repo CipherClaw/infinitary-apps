@@ -31,8 +31,8 @@
   "feedBatchHeldUnansweredHost": "{project}: pakiet {label} jest wstrzymany, bo hosting projektu nie potwierdził scalenia, a pull request jest tam nadal otwarty. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.",
   "feedBatchHeldUnnamed": "{project}: pakiet {label} jest wstrzymany, bo jego kontrole są niezaliczone. Zmiany zatwierdzone w tym czasie czekają na niego.",
   "feedBatchLeftForWords": "{project}: zadanie {task} opuściło pakiet {label}, bo 30 minut po zaliczeniu kontroli jego członek załogi wciąż nie odpowiedział na twoje nowsze słowa. Pozostałe zmiany idą dalej bez niego, a zadanie {task} wróci do kolejki, gdy tylko jego członek załogi odpowie.",
-  "feedBatchMergeRunning": "{project}: scalenie pakietu {label} zostało przyjęte ({place}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.",
-  "feedBatchMergeRunningHost": "{project}: hosting projektu przyjął scalenie pakietu {label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.",
+  "feedBatchMergeRunning": "{project}: scalenie pakietu {label} zostało przyjęte ({place}) i nadal jest tam widoczne jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.",
+  "feedBatchMergeRunningHost": "{project}: hosting projektu przyjął scalenie pakietu {label} i nadal widzi je jako trwające, więc niczego nie wysyła się ponownie, a zmiany zatwierdzone w tym czasie czekają. „Spróbuj ponownie” w sekcji Ustawienia → Projekty zamknie ten pull request i połączy zmiany w nowym.",
   "feedBatchMergedMany": {
     "plural": "count",
     "one": "{project}: pakiet {label} scalono – {count} zmiana, każda w osobnym commicie.",

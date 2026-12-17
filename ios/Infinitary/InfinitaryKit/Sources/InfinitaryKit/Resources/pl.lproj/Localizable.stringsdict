@@ -3974,13 +3974,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>pasuje %1$ld tag</string>
+      <string>pasuje %1$ld etykieta</string>
       <key>few</key>
-      <string>pasują %1$ld tagi</string>
+      <string>pasują %1$ld etykiety</string>
       <key>many</key>
-      <string>pasuje %1$ld tagów</string>
+      <string>pasuje %1$ld etykiet</string>
       <key>other</key>
-      <string>pasuje %1$ld tagu</string>
+      <string>pasuje %1$ld etykiety</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

@@ -32,7 +32,7 @@ Twoja praca pozostaje twoja. Twoje wiadomości i odpowiedzi trafiają wyłączni
 
 Jak zacząć: zainstaluj Infinitary na komputerze Mac albo komputerze z systemem Windows lub Linux ze strony getinfinitary.com, a następnie otwórz Ustawienia, Urządzenia, Telefon i zeskanuj kod tą aplikacją.
 
-Nie masz jeszcze komputera? Stuknij „Zobacz przykład”, aby wypróbować aplikację na zmyślonej pracy.
+Nie masz jeszcze komputera? Stuknij „Rozejrzyj się po przykładzie”, aby wypróbować aplikację na zmyślonej pracy.
 
 ## What's New
 

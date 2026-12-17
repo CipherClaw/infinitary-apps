@@ -169,7 +169,7 @@
   "accountsCustomApiDestinationMixedNever": "Infinitary nie może wysyłać pod ten adres. Odpowiedź DNS: {answered}. Te adresy wskazują na więcej niż jeden rodzaj sieci. Infinitary nie robi wyjątku dla odpowiedzi, która wskazuje na {here}, adres link-local lub adres metadanych chmury.",
   "accountsCustomApiDestinationRefused": "Infinitary nie może wysyłać pod ten adres: wskazuje on na adres zarezerwowany albo na więcej niż jeden rodzaj sieci.",
   "accountsCustomApiDestinationReserved": "Infinitary nie może wysyłać pod ten adres. DNS odpowiedział: {answered}. Zarezerwowany adres w odpowiedzi często pochodzi od aplikacji proxy albo filtra DNS, który odpowiada za każdą nazwę.",
-  "accountsCustomApiDestinationReservedNever": "Infinitary nie może wysyłać pod ten adres. DNS odpowiedział: {answered}. Zarezerwowany adres w odpowiedzi często pochodzi od aplikacji proxy albo filtra DNS, który odpowiada za każdą nazwę. Infinitary nie robi wyjątku dla odpowiedzi, która wskazuje na {here}, adres link-local lub adres metadanych chmury.",
+  "accountsCustomApiDestinationReservedNever": "Infinitary nie może wysyłać pod ten adres. DNS odpowiedział: {answered}. Zarezerwowany adres w odpowiedzi często pochodzi od aplikacji proxy albo filtra DNS, który odpowiada na zapytanie o każdą nazwę. Infinitary nie robi wyjątku dla odpowiedzi, która wskazuje na {here}, adres link-local lub adres metadanych chmury.",
   "accountsCustomApiDialogLabel": "Połączenie z własnym API",
   "accountsCustomApiDisconnect": "Rozłącz",
   "accountsCustomApiDisconnectFailed": "Nie udało się rozłączyć tego połączenia.",
