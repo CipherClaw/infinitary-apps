@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "task-machines-in-memory-warnings",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Memory warnings count a task's containers and virtual machines as that task's",
+      "body": "When a task starts a Linux container or virtual machine, its memory now counts against that task in the memory warning and in the task's Use row. A machine counts as a task's when its disk or a shared folder lies in the task's folders, when the task's registered stop names it, or when its name holds the task's key. Before, these machines counted as programs not linked to open tasks, so a warning could point at unclaimed memory that one open task held. A machine several tasks use stays shared, and one no task started stays unclaimed.",
+      "noPicture": "No layout changes: the machine's memory moves from programs not linked to open tasks to the task that started it.",
+      "noDocsSite": "The docs site does not describe how a memory warning counts each task's memory.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
