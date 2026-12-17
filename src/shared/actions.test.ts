@@ -20,9 +20,11 @@ import {
   HOST_INVOKE_CHANNELS,
   invokeContract,
 } from "./ipc";
+import { GOOGLE_DATA_FENCE } from "./outsideData";
 import { DEFAULT_APPEARANCE } from "./preferences";
 import { remoteLoginWords } from "./remoteLogin";
 import { secretActionSchema } from "./secrets";
+import { X_DATA_FENCE } from "./x";
 
 // The action inventory checks these request schemas through ipc's channel groups.
 // Literal project-relative paths declare indirect coverage to directUnitReach;
@@ -249,6 +251,22 @@ describe("action permissions and channel parity", () => {
     expect(ACTIONS["decision-model"].done({ answerer })).toBe(
       "decision model OpenRouter · jaredpalmer/kev-4b",
     );
+  });
+  // The captain on the X change (INF-14497): "i thought we made a decision to
+  // separate google and X there" - the first mate deletes one kind as the Data rows do.
+  it("deletes one kind of content from outside when the first mate names it, and both when it names none", () => {
+    const action = ACTIONS["delete-outside"];
+    const trail = (args: unknown[]) => action.trailOf?.(args, undefined, undefined) ?? {};
+    const x = action.toRequest({ kind: "x" }, undefined, (path) => path);
+    expect(x).toEqual([X_DATA_FENCE]);
+    expect(action.done(trail(x))).toBe("Deleted X content");
+    const google = action.toRequest({ kind: "google" }, undefined, (path) => path);
+    expect(google).toEqual([GOOGLE_DATA_FENCE]);
+    expect(action.done(trail(google))).toBe("Deleted Google content");
+    const every = action.toRequest({}, undefined, (path) => path);
+    expect(every).toEqual([]);
+    expect(action.done(trail(every))).toBe("Deleted Google and X content");
+    expect(action.value.safeParse({ kind: "gmail" }).success).toBe(false);
   });
   it("sets or clears reasoning for one offering and served level through the catalog", () => {
     const action = ACTIONS["crew-reasoning"];

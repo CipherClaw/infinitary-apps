@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT, NOTICE_ACCEPTED } from "@shared/integrations";
-import { fencedAnswer, fencedSpans } from "@shared/outsideData";
+import { fencedAnswer, fencedSpans, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import { X_CONTENT, X_DATA_FENCE, X_DATA_KEPT_DAYS } from "@shared/x";
 import { afterEach, describe, expect, it } from "vitest";
@@ -578,6 +578,35 @@ describe("words from outside in saved conversations", () => {
     const after = readFileSync(w.piFile, "utf8");
     expect(after).not.toContain(post);
     expect(after).toContain(outsideDataDeletedNote(X_CONTENT));
+  });
+
+  // The captain on the X change (INF-14497): "i thought we made a decision to
+  // separate google and X there" - each kind's delete row deletes its own words.
+  it("delete only X's words on X's own delete, leaving Google's, and only Google's on Google's", async () => {
+    const w = await world();
+    w.append(w.piFile, w.piTurn("call-1", await w.crewReads("task-1")));
+    const post = "Shipping the invoice tool on Friday, thanks @lena_ortiz";
+    w.append(
+      w.piFile,
+      w.piTurn(
+        "call-2",
+        fencedAnswer(post, { label: X_DATA_FENCE, value: "5be1f0a2c3d4e5f6", at: w.clock.now }),
+        "infinitary-integrations-axi call X search_posts_all",
+      ),
+    );
+    w.reads.note("task-1", w.clock.now);
+
+    expect(await w.saved.deleteNow(X_DATA_FENCE)).toEqual({ conversations: 1, waiting: 0 });
+    const afterX = readFileSync(w.piFile, "utf8");
+    expect(afterX).not.toContain(post);
+    expect(afterX).toContain(outsideDataDeletedNote(X_CONTENT));
+    expect(afterX).toContain(LENA.subject);
+    expect(afterX).not.toContain(NOTE);
+
+    expect(await w.saved.deleteNow(GOOGLE_DATA_FENCE)).toEqual({ conversations: 1, waiting: 0 });
+    const afterGoogle = readFileSync(w.piFile, "utf8");
+    expect(afterGoogle).not.toContain(LENA.subject);
+    expect(afterGoogle).toContain(NOTE);
   });
 
   it("follow a delete into a conversation that was working when the captain asked", async () => {

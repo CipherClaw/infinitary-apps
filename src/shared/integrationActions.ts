@@ -19,9 +19,10 @@ import {
   integrationKindSchema,
   integrationMcpAddSchema,
 } from "./integrations";
+import { GOOGLE_DATA_FENCE } from "./outsideData";
 import { isSlackAddress } from "./slack";
 import { withOptional } from "./withOptional";
-import { isXAddress } from "./x";
+import { isXAddress, X_DATA_FENCE } from "./x";
 
 /**
  * Each server's offer goes up under its own card, so two offered in one
@@ -258,12 +259,24 @@ export const integrationLines = {
     tier: "own-words",
     change: "inf:retention:delete-outside",
     current: "inf:retention:scope",
-    value: z.strictObject({}),
-    line: "Delete the Google and X content saved in every conversation on this computer only on the captain's typed words: a note takes its place and every other word stays, and a conversation still working is cleaned once it pauses. It also goes on its own once past its days.",
+    value: z.strictObject({ kind: z.enum(["google", "x"]).optional() }),
+    line: "Delete the content from outside saved in every conversation on this computer only on the captain's typed words: kind google deletes only Google content, kind x only X content, and no kind deletes both, so pass the kind the captain named. A note takes its place and every other word stays, and a conversation still working is cleaned once it pauses. It also goes on its own once past its days.",
     alwaysTrail: true,
-    toRequest: () => [],
+    toRequest: (v) =>
+      v.kind === "x" ? [X_DATA_FENCE] : v.kind === "google" ? [GOOGLE_DATA_FENCE] : [],
     readValue: (c) => ({ kept: (c as { kept?: unknown }).kept ?? [] }),
-    done: () => "Deleted Google and X content",
+    // The request names a kind by its fence label, the one its saved words
+    // carry; the trail names it back, so the Activity line says which content
+    // went, a Settings row's press included.
+    trailOf: ([label]) => ({
+      kind: label === X_DATA_FENCE ? "x" : label === GOOGLE_DATA_FENCE ? "google" : "every",
+    }),
+    done: (v) =>
+      v.kind === "x"
+        ? "Deleted X content"
+        : v.kind === "google"
+          ? "Deleted Google content"
+          : "Deleted Google and X content",
   },
   "integration-settings": {
     area: "integrations",

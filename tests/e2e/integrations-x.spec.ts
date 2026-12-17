@@ -49,15 +49,19 @@ test.afterEach(async () => {
  *   @handle and offers only the plan's tools; a search the first mate makes
  *   while X's credits are spent puts the credits line on the row; the first
  *   mate's card for a second account opens the setup by that name with the
- *   kept app offered and nothing started; removing the row leaves the note
- *   that opens X's connected apps.
+ *   kept app offered and nothing started; Settings → Integrations' Data
+ *   section shows a delete row for X content beside Google's, and X's row
+ *   deletes the X content the search saved while Google's row deletes
+ *   nothing of it; removing the row leaves the note that opens X's
+ *   connected apps.
  * - Data: the stand-in X (`tests/helpers/xStandIn.ts`), reached in X's
  *   address's place through `INFINITARY_X_URL`, behind a sign-in that knows
  *   one Native App returning to the fixed address, its token address on
  *   another host.
  * - Completion signal: the row's account, actions and credits line, the
- *   stand-in's record of that one app and one lasting key, and the opened
- *   pages the window recorded.
+ *   stand-in's record of that one app and one lasting key, each Data row's
+ *   answer (Google's "Nothing left to delete.", X's one conversation), and
+ *   the opened pages the window recorded.
  * - Platform prerequisites: the fixed return port free on this computer;
  *   the system browser is a recorder, and the test follows the page itself.
  * - Shared resources: the fixed return port, for the sign-in's few seconds.

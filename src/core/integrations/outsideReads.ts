@@ -10,8 +10,8 @@ import { z } from "zod";
  * hour's words are all due, so it never walks every saved session to find
  * them. It holds no words, only who and when, the files from outside saved
  * into a task's hand-over folder (by kept name, kind and time), the
- * captain's last request to delete everything read before it, and each
- * kind's own last delete, made when a row of that kind was removed.
+ * last delete of every kind's words read before it, and each kind's own
+ * last delete: a row of that kind removed, or a delete that named the kind.
  *
  * One file, `userData/integrations/outside-reads.json`, 0600 in a 0700
  * folder, written whole. An unreadable file reads as empty: what it named
@@ -27,9 +27,9 @@ export const READ_HOUR_MS = 60 * 60 * 1000;
 export const FIRSTMATE_READER = "firstmate";
 
 const fileSchema = z.object({
-  /** The captain's last delete: everything read before it is due. */
+  /** The last delete of every kind: everything read before it is due. */
   deleteBefore: z.number().nullable(),
-  /** Each kind's last delete by its label, when a row of that kind was removed: its words read before it are due. */
+  /** Each kind's last delete by its label, from a removed row or a delete naming the kind: its words read before it are due. */
   deleteBeforeOf: z.record(z.string().min(1).max(64), z.number()).default({}),
   /** Each conversation's hours (`at / READ_HOUR_MS`, floored) that hold words not yet replaced. */
   hours: z.record(z.string().min(1).max(64), z.array(z.number().int().nonnegative())),

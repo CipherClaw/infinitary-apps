@@ -87,7 +87,7 @@ export const PANEL_CHANGES = {
   "integration-add": ["credential", "Connecting an integration signs in to it"],
   "integration-add-mcp": ["consent", "Runs a program the captain names on this computer"],
   "integration-remove": ["destructive", "Forgets an integration and its sign-in"],
-  "delete-outside": ["destructive", "Deletes saved Google content"],
+  "delete-outside": ["destructive", "Deletes saved Google or X content"],
   "integration-settings": true,
   "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
   hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
