@@ -651,8 +651,10 @@ function lineParts(
         const groups = modelGroupRooms(provider, now).map(({ group, percent, resetsAtMs }) => {
           const reset =
             percent <= 0 && resetsAtMs !== undefined
-              ? ` (resets ${formatServedLocalTime(resetsAtMs, zone)})`
+              ? // i18n-exempt: the first mate's context, read by its model, never shown as is.
+                ` (resets ${formatServedLocalTime(resetsAtMs, zone)})`
               : "";
+          // i18n-exempt: the first mate's context, read by its model, never shown as is.
           return `${group} models ${Math.round(percent)}%${reset}`;
         });
         return groups.length > 0 ? [`${subject} ${groups.join(", ")}`] : [];
