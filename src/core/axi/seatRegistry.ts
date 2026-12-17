@@ -99,13 +99,19 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
  * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
  * a template are the field rules whose absence its calls were refused for once that read was gone:
  * an action without an id, a title or short title past its limit, a free constraint with no text
- * and queued work with no blocked_by.
+ * and queued work with no blocked_by. Update shows the fields that file an unstarted task as an
+ * approved plan's piece: shown only its start fields, a first mate filed a new first piece beside
+ * the plan's waiting build where, after update's help, it retitled and queued that build.
  */
-const BRIEF_RULES: readonly SeatRule[] = [
+const TITLE_RULES: readonly SeatRule[] = [
   { field: "title", opens: "Sentence-case title saying" },
   { field: "short_title", opens: "Its name in at most" },
+];
+const BRIEF_RULES: readonly SeatRule[] = [
+  ...TITLE_RULES,
   { field: "constraints", opens: "text: Required when kind is free" },
 ];
+const BLOCKED_BY_RULE: SeatRule = { field: "blocked_by", opens: "Required for when-ready" };
 
 export const SEAT_COMMANDS = [
   seatCommand(CARD_AXI_COMMAND, {
@@ -145,9 +151,20 @@ export const SEAT_COMMANDS = [
       tool: "create_task",
       shows: ["short_title", "user_words", "start_policy"],
       showsWhenNeeded: ["parent", "basis", "kind", "blocked_by", "constraints", "captain_stop"],
-      rulesUnder: [...BRIEF_RULES, { field: "blocked_by", opens: "Required for when-ready" }],
+      rulesUnder: [...BRIEF_RULES, BLOCKED_BY_RULE],
     },
-    update: { tool: "update_task", showsWhenNeeded: ["start_now", "start_plan"] },
+    update: {
+      tool: "update_task",
+      showsWhenNeeded: [
+        "start_now",
+        "start_plan",
+        "title",
+        "short_title",
+        "start_policy",
+        "blocked_by",
+      ],
+      rulesUnder: [...TITLE_RULES, BLOCKED_BY_RULE],
+    },
     link: "link_tasks",
     move: "move_task",
     settle: { tool: "settle_task", shows: ["why"], showsWhenNeeded: ["closing_sentence"] },

@@ -195,6 +195,9 @@ describe("the first mate's commands", () => {
       "create_task.blocked_by": "--blocked-by-json",
       "spawn_crewmate.constraints": "--constraints-json",
       "create_task.constraints": "--constraints-json",
+      "update_task.title": "--title",
+      "update_task.short_title": "--short-title",
+      "update_task.blocked_by": "--blocked-by-json",
     };
     expect(named.map(({ tool, field }) => `${tool}.${field}`)).toEqual(
       expect.arrayContaining(Object.keys(flags)),
