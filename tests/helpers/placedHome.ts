@@ -2,6 +2,7 @@ import { join } from "node:path";
 import type { ComputerReach } from "@shared/devices";
 import { devicePlace } from "@shared/signIns";
 import type { EnabledClaudePlugins } from "../../src/core/claude/claudePlugins";
+import { signInsNowOf } from "../../src/core/computers/deviceComputer";
 import { type HomeConnection, startConnection } from "../../src/core/connection/connection";
 import { DeviceSetup } from "../../src/core/devices/deviceSetup";
 import { DeviceSignIns } from "../../src/core/devices/deviceSignIns";
@@ -18,6 +19,7 @@ import type {
   ReadWorkflowInput,
 } from "../../src/core/forge";
 import { GitHubForge } from "../../src/core/forge/providers/github/githubForge";
+import { HomeImages } from "../../src/core/image/homeImages";
 import {
   FIRSTMATE_READER,
   githubIntegration,
@@ -53,10 +55,11 @@ import type { PiModelRef } from "../../src/core/routing/routingEngine";
 import type { Runbooks } from "../../src/core/runbooks/runbooks";
 import type { SecretsCommand } from "../../src/core/secrets/requests";
 import { homePersonalSetOver } from "../../src/core/session/homePersonalSet";
-import type {
-  ControlProfile,
-  SessionBinding,
-  SessionFactory,
+import {
+  type ControlProfile,
+  LOCAL_MACHINE_ID,
+  type SessionBinding,
+  type SessionFactory,
 } from "../../src/core/session/session";
 import type { SecretUsesElsewhere } from "../../src/core/session/tools";
 import { CardStore } from "../../src/core/storage/cardStore";
@@ -255,6 +258,12 @@ export function startPlacedHome(options: {
    * the setting of which Claude Code plugins are on there; absent, none is sent.
    */
   personal?: { home: string; plugins?: () => Promise<EnabledClaudePlugins | undefined> };
+  /**
+   * The crew's pictures, as `createServices` composes them (docs/image-generation.md):
+   * the Image generation switches in this Mac's settings, and each computer's
+   * accounts as it last said them. Absent, no crewmate is served `generate_image`.
+   */
+  pictures?: boolean;
   log?: (line: string) => void;
 }): PlacedHome {
   const { now } = options;
@@ -567,6 +576,23 @@ export function startPlacedHome(options: {
     ...(options.secrets ? { secrets: options.secrets } : {}),
     ...(options.runbooks ? { runbooks: options.runbooks } : {}),
     ...(options.crewApproval ? { crewApproval: options.crewApproval } : {}),
+    ...(options.pictures
+      ? {
+          images: new HomeImages({
+            choice: () => settings.getImageGeneration(),
+            signIns: (machineId) => {
+              const said = machineId === LOCAL_MACHINE_ID ? null : signIns.lastSaid(machineId);
+              return said ? signInsNowOf(said, now()) : null;
+            },
+            workComputers: () => signIns.deviceIds(),
+            sessions: {},
+            bindAccount: async () => options.binding,
+            availableModels: () => [],
+            catalog: () => [],
+            recordUsage: () => {},
+          }),
+        }
+      : {}),
     bind: async () => options.binding,
     ...(router ? { router } : {}),
     workspace,

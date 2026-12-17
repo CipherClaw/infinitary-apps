@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "picture-tool-steady-after-reopen",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Crewmates on your other computers keep making pictures after the app reopens",
+      "body": "When Infinitary reopens, a crewmate working on another of your computers keeps image generation and web search as it had them, and a Claude crewmate keeps its conversation. Before, it could lose image generation until its next new conversation, and a Claude crewmate started a new conversation each time it was lost and again when it came back.",
+      "noPicture": "No view changes: a crewmate keeps the tools it was working with.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -3,12 +3,14 @@ import type { CrewApproval } from "@shared/approvalMode";
 import type { HookRun } from "@shared/hooks";
 import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider, type SpeedOffer, speedOfferFor } from "@shared/providers";
+import { ROUTED_SEARCH } from "@shared/webSearch";
 import { type PlacedSpec, type PlacedState, placedSpecSchema, workOrders } from "@shared/work";
 import {
   ComputerBehindError,
   type ContractChangeName,
   contractChange,
 } from "../connection/contractChanges";
+import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
 import { compactionNow } from "../session/compaction";
 import type { SessionBackend, SessionShape, SessionSpec } from "../session/session";
 import { sameNames } from "../session/workRecovery";
@@ -304,12 +306,27 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
 }
 
 /**
- * The spec to open there again. Tool names are what the supervisor binds
- * now (`names`); instructions stay exactly as the home opened the
- * conversation with them, so a restart does not start it over.
+ * The tools a session is served beside its crewmate's own (`crewHostedTools`),
+ * each only where its instructions name it: the routed `web_search`
+ * (docs/web-search.md) and `generate_image` (docs/image-generation.md).
+ */
+const HOSTED_TOOLS: ReadonlySet<string> = new Set([ROUTED_SEARCH.tool, GENERATE_IMAGE_TOOL_NAME]);
+
+/**
+ * The spec to open there again. Instructions stay exactly as the home
+ * opened the conversation with them, so a restart does not start it over,
+ * and so do the hosted tools, which those instructions name: the supervisor
+ * binds no hosted tool (`toolsNow`), so taking them from `names` would drop
+ * them, and a Claude conversation whose tools changed starts over
+ * (`renewIfChanged`). The other tool names are what the supervisor binds now.
  */
 export function withToolsNow(spec: PlacedSpec, names: readonly string[] | undefined): PlacedSpec {
-  return names && !sameNames(names, spec.tools) ? { ...spec, tools: [...names] } : spec;
+  if (!names) return spec;
+  const tools = [
+    ...names.filter((name) => !HOSTED_TOOLS.has(name)),
+    ...spec.tools.filter((name) => HOSTED_TOOLS.has(name)),
+  ];
+  return sameNames(tools, spec.tools) ? spec : { ...spec, tools };
 }
 
 export function withReplacementBrowser(
