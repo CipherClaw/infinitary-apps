@@ -560,6 +560,78 @@ describe("local direct unit reach", () => {
     }
   });
 
+  // docs/testing.md, "What a task branch requests": the answer to a device's request, split out
+  // of the connection, selects the tests that ask the home something through startConnection.
+  it("keeps the tests that ask the home over a connection selected for its request answer", () => {
+    const readers = [
+      "src/core/antigravity/antigravityPlaced.integration.test.ts",
+      "src/core/connection/connection.pacing.test.ts",
+      "src/core/connection/connection.reach.test.ts",
+      "src/core/connection/connection.test.ts",
+      "src/core/connection/connection.work.test.ts",
+      "src/core/connection/localDoor.test.ts",
+      "src/core/connection/windowAsks.test.ts",
+      "src/core/core.connection.phonePush.test.ts",
+      "src/core/core.connection.test.ts",
+      "src/core/core.contract.test.ts",
+      "src/core/core.feedback.test.ts",
+      "src/core/devices/computerRestart.test.ts",
+      "src/core/devices/computerUpdate.test.ts",
+      "src/core/devices/computerUpdateDownload.test.ts",
+      "src/core/devices/computerUpdateLimit.test.ts",
+      "src/core/devices/computerUpdateTrial.test.ts",
+      "src/core/devices/dialTarget.test.ts",
+      "src/core/devices/homeLink.reach.test.ts",
+      "src/core/devices/homeLink.test.ts",
+      "src/core/devices/packageConnectionUpdate.test.ts",
+      "src/core/devices/packageKeptCopy.test.ts",
+      "src/core/devices/packageWorkerUpdate.test.ts",
+      "src/core/devices/relay.test.ts",
+      "src/core/devices/windowsWorkCopy.test.ts",
+      "src/core/helper/helper.test.ts",
+      "src/core/helper/helperSsh.test.ts",
+      "src/core/helper/policyReport.test.ts",
+      "src/core/helper/sessionHost.idleLetGo.test.ts",
+      "src/core/helper/sessionHost.test.ts",
+      "src/core/helper/sessionHostAppCommands.test.ts",
+      "src/core/helper/sessionHostCardFiles.test.ts",
+      "src/core/helper/sessionHostDeadlines.test.ts",
+      "src/core/helper/sessionHostImages.test.ts",
+      "src/core/helper/sessionHostJobs.test.ts",
+      "src/core/helper/sessionHostPersonal.test.ts",
+      "src/core/helper/sessionHostPolicy.test.ts",
+      "src/core/helper/sessionHostRestarts.test.ts",
+      "src/core/helper/sessionHostUpdateSave.test.ts",
+      "src/core/helper/sessionHostWebSearch.test.ts",
+      "src/core/helper/signIns.forges.test.ts",
+      "src/core/helper/signIns.test.ts",
+      "src/core/helper/stoppingLink.test.ts",
+      "src/core/helper/workRecordHeld.test.ts",
+      "src/core/placed/managedBrowserOpen.integration.test.ts",
+      "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedActionReview.integration.test.ts",
+      "src/core/placed/placedClaude.contract.test.ts",
+      "src/core/placed/placedClaudeCost.integration.test.ts",
+      "src/core/placed/placedComputers.test.ts",
+      "src/core/placed/placedCutOff.test.ts",
+      "src/core/placed/placedLostStarts.test.ts",
+      "src/core/placed/placedModelLabel.test.ts",
+      "src/core/placed/placedPi.contract.test.ts",
+      "src/core/placed/placedReach.test.ts",
+      "src/core/placed/placedRestartRecovery.test.ts",
+      "src/core/placed/placedRunsOn.test.ts",
+      "src/core/placed/placedSignIns.test.ts",
+      "src/core/placed/placedUpdateSave.test.ts",
+      "src/main/shell.signIn.test.ts",
+    ];
+    const owner = "src/core/connection/deviceRequest.ts";
+    expect(directUnitReach([owner], readers, root)).toEqual(readers);
+    // Probes and Mac-listed readers run elsewhere; the rest run in the PR check.
+    const { run, elsewhere } = selectLinuxReach([owner], root);
+    expect([...run, ...elsewhere.map(({ file }) => file)]).toEqual(expect.arrayContaining(readers));
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the tests that drive an update over the
   // connection reach its owner only through tests/helpers/computerUpdateWorld.ts and Computers.
   it("keeps the update tests selected for the update over the connection's owner", () => {
