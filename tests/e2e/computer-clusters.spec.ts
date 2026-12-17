@@ -435,12 +435,17 @@ test("grouping the crew animation by project or not at all, and back by computer
       await expect(choice("No grouping")).toBeChecked();
       await page.keyboard.press("Escape");
       await expect(row).toHaveCount(0);
-      // One ring draws no clusters, and a crewmate on it names no computer.
+      // One ring draws no clusters and every crewmate on it, none naming a computer. With
+      // crew labels off, one ring draws no name buttons, so the orbit's own count says who is on it.
       await expect(page.locator("[data-computer-cluster]")).toHaveCount(0);
-      for (const id of ["web-home", "shop-home", "web-studio", "shop-studio"])
-        await expect(page.locator(`[data-crew-model-name="${id}"]`)).not.toHaveAttribute(
-          "data-crew-computer",
-        );
+      await expect(page.locator("[data-crew-computer]")).toHaveCount(0);
+      await expect
+        .poll(async () => {
+          const label =
+            (await page.locator('[data-crew-layer="near"]').getAttribute("aria-label")) ?? "";
+          return [...label.matchAll(/\d+/g)].reduce((sum, [n]) => sum + Number(n), 0);
+        })
+        .toBe(4);
 
       await connection.close();
       connected = false;
