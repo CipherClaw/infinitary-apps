@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-store-english-pages-named",
+      "reason": "Corrects the order the docs give for adding a language's App Store listing and has the App Store listing test name each language that links the English help and landing pages; nothing in the app or its listings changes."
+    }
+  ]
+}

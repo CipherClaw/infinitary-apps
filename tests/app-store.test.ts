@@ -87,14 +87,24 @@ describe("the App Store listing", () => {
       expect(section(text, "What's New") !== undefined, locale).toBe(locale !== "en-US");
   });
 
+  // The languages whose listing links the English Get help and landing pages until the landing page carries them and
+  // the docs site has their pages (docs/i18n.md, "Adding a language", step 8).
+  const linksEnglishPages = ["pl"];
+
   it("names every page a listing links, each once", () => {
     const pages = listingPages(config);
     expect(pages).toContain("https://getinfinitary.com/privacy/");
     expect(pages).toContain("https://docs.getinfinitary.com/ja/get-help/");
     expect(pages).toContain("https://getinfinitary.com/ar/");
-    // One privacy policy for all, and each language its own support and marketing page, but Polish, which links
-    // the English pair until the help site and the landing page carry Polish.
-    expect(pages).toHaveLength(1 + 2 * (listings.length - 1));
+    for (const locale of linksEnglishPages) {
+      const text = listings.find(([each]) => each === locale)?.[1] ?? "";
+      expect(text, locale).toMatch(
+        /^Support URL: `https:\/\/docs\.getinfinitary\.com\/get-help\/`$/m,
+      );
+      expect(text, locale).toMatch(/^Marketing URL: `https:\/\/getinfinitary\.com\/`$/m);
+    }
+    // One privacy policy for all, the English pair, and each other language its own support and marketing page.
+    expect(pages).toHaveLength(1 + 2 * (listings.length - linksEnglishPages.length));
   });
 });
 
