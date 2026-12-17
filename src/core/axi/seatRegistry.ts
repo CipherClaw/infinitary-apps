@@ -104,10 +104,12 @@ function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
  * the plan's waiting build where, after update's help, it retitled that build. Shown its start
  * policy too, it queued the build with --start-now and no blocked_by, which is refused.
  */
+// i18n-exempt: a description's opening words that find its rule, never shown to a person
 const TITLE_RULES: readonly SeatRule[] = [
   { field: "title", opens: "Sentence-case title saying" },
   { field: "short_title", opens: "Its name in at most" },
 ];
+// i18n-exempt: a description's opening words that find its rule, never shown to a person
 const BRIEF_RULES: readonly SeatRule[] = [
   ...TITLE_RULES,
   { field: "constraints", opens: "text: Required when kind is free" },
@@ -128,6 +130,7 @@ export const SEAT_COMMANDS = [
         "related",
         "ask_id",
       ],
+      // i18n-exempt: a description's opening words that find its rule, never shown to a person
       rulesUnder: [{ field: "actions", opens: "Action buttons: id" }],
     },
     close: "close_card",
