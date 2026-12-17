@@ -561,12 +561,12 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
         page?.let(::picture)
         before?.let { was ->
             fact("The phone's own choice reads $was") {
-                requireThat(requireVisible(By.res("phone-crew-grouping-$was"), "the $was pill").isSelected, "The $was pill is not the one picked")
+                requireThat(picked(requireVisible(By.res("phone-crew-grouping-$was"), "the $was pill")), "The $was pill is not the one picked")
             }
         }
         tap(By.res("phone-crew-grouping-$want"))
         fact("The phone picks $want and the computer's own choice stays By computer") {
-            requireSoon("The $want pill is not picked") { device.findObject(By.res("phone-crew-grouping-$want"))?.isSelected == true }
+            requireSoon("The $want pill is not picked") { device.findObject(By.res("phone-crew-grouping-$want"))?.let(::picked) == true }
             val computer = home("scene-grouping", method = "GET").optString("grouping")
             requireThat(computer == "computer", "The phone's pick reached the computer, which groups by $computer")
         }
@@ -575,6 +575,9 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
         if (exists(By.res("settings-sheet"))) back()
         if (exists(By.res("settings-sheet"))) back()
     }
+
+    /** Compose reports a picked pill, whose role is a radio button, as checked rather than selected. */
+    private fun picked(pill: UiObject2): Boolean = pill.isChecked || pill.isSelected
 
     /** A saved sign-in's choice reaches the computer; a body that stops answering submits its last saved answers, saying so. */
     private fun reviewedCardChoices() {
