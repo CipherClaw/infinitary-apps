@@ -12,10 +12,13 @@ import {
 } from "@shared/resources";
 import { hostPlatform } from "../platform";
 import type { Repeat } from "../restClock";
+import { readStops } from "../tasks/taskStops";
 import { DiskBrake } from "./diskBrake";
 import type { DiskTaskFolders } from "./diskFolders";
 import type { VolumeRead } from "./diskVolumes";
 import { DiskWatch, type DiskWatchOptions } from "./diskWatch";
+import { readMachinePrograms } from "./machinePrograms";
+import { machineOwners } from "./machineTies";
 import {
   ProcessAttribution,
   type ProcessPass,
@@ -23,7 +26,7 @@ import {
   processResources,
 } from "./processResources";
 import { processRoots } from "./processRoots";
-import { folderOwners, readWorkingFolders } from "./workingFolders";
+import { folderOwners, prefixesOf, readWorkingFolders } from "./workingFolders";
 
 export type CpuWindow = { epoch: string; start: number; end: number };
 
@@ -40,6 +43,8 @@ export type ResourceSamplerOptions = {
   /** A pass carries when it began and ended, which the process window is measured from. */
   processes?: () => Promise<ProcessPass>;
   fseventsd?: () => Promise<FseventsdReading | undefined>;
+  /** The machine programs and their open files (`readMachinePrograms`), given Linux's program names. */
+  machines?: (names?: ReadonlyMap<number, string>) => Promise<Map<number, string[]> | null>;
   /** Monotonic, so a clock correction cannot make an old reading new. */
   now?: () => number;
   wait?: (ms: number) => Promise<unknown>;
@@ -190,6 +195,35 @@ export class ResourceSampler {
     return folders ? folderOwners(folders, tasks) : new Map();
   }
 
+  /**
+   * The memory reading's owners: each program a task's tree or folder holds,
+   * and each machine program outside them that one open task ties
+   * (`machineTies`). The disk reading keeps its own owners, so no disk pause
+   * ever stops a machine by this tie.
+   */
+  private async withMachines(
+    owners: Map<number, string>,
+    diskTasks: readonly DiskTaskFolders[],
+    names?: ReadonlyMap<number, string>,
+  ): Promise<Map<number, string>> {
+    if (diskTasks.length === 0) return owners;
+    const machines = await (this.options.machines ?? readMachinePrograms)(names).catch(() => null);
+    if (!machines?.size) return owners;
+    const tasks = await Promise.all(
+      diskTasks.map(async ({ taskId, key, root, work, temp }) => ({
+        taskId,
+        ...(key ? { key } : {}),
+        prefixes: await prefixesOf(work ? [work, temp] : [temp]),
+        stops: readStops(root).stops.map((stop) => stop.command),
+      })),
+    );
+    const tied = machineOwners(machines, tasks);
+    if (tied.size === 0) return owners;
+    const merged = new Map(owners);
+    for (const [pid, taskId] of tied) if (!merged.has(pid)) merged.set(pid, taskId);
+    return merged;
+  }
+
   private diskTasks(): readonly DiskTaskFolders[] {
     try {
       return this.options.disk?.tasks() ?? [];
@@ -304,7 +338,7 @@ export class ResourceSampler {
           ? processResources(
               firstProcesses,
               lastProcesses,
-              diskAndProcessOwners,
+              await this.withMachines(diskAndProcessOwners, diskTasks, lastPass?.names),
               processMs,
               firstAt,
             )

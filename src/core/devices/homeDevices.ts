@@ -279,6 +279,7 @@ export async function startHomeDevices(options: {
               const root = join(paths.crewmatesDir, record.id);
               return {
                 taskId: record.id,
+                key: record.key,
                 root,
                 temp: join(root, TEMP_DIR_NAME),
                 evidence: join(root, "evidence"),

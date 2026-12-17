@@ -9,6 +9,8 @@ export type DiskTaskFolders = {
   temp: string;
   evidence: string;
   work?: string;
+  /** Its key, such as INF-1361, where this computer knows it; a machine named with it is its (`machineTies`). */
+  key?: string;
 };
 export type DiskFolder = {
   taskId: string;
