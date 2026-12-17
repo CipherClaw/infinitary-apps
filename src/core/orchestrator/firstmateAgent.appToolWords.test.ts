@@ -199,8 +199,8 @@ describe("the first mate's reads of a project", () => {
     writeFileSync(join(repo.path, "README.md"), "# meterlab\n\nReads a water meter's pulses.\n");
     await on.agent.converse("what does meterlab's README say?");
     const spec = on.specs[0] as SessionSpec;
-    expect(spec.instructions.base).toContain("`infinitary-project-axi read`");
-    expect(spec.instructions.base).toContain("`infinitary-project-axi search`");
+    expect(spec.instructions.base).toContain("`infinitary-project-axi read --");
+    expect(spec.instructions.base).toContain("`infinitary-project-axi search --");
     const command = spec.tools.find((tool) => tool.name === "app_command");
     const read = await command?.run({
       command: "infinitary-project-axi read --project meterlab --path README.md",
