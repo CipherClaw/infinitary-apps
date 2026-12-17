@@ -850,8 +850,6 @@ function windows(answers: { create?: boolean; remove?: boolean } = {}) {
   return { context, asked, programs };
 }
 
-// INF-4243's plan, piece 5: "<app> run is registered at your login through Windows' Task
-// Scheduler, and the window starts it as on Mac and Linux."
 // The captain's answer on the review of #480's fix (run-unit = refresh-now): a run its own unit
 // started brings that unit up to the version running, so `OOMPolicy=continue` reaches an install
 // whose run systemd keeps starting, with no restart of the run that holds the person's work.
@@ -890,8 +888,29 @@ describe("a Linux run its own unit started, under a unit an earlier version wrot
     expect(existsSync(unit)).toBe(false);
     expect(asked).toEqual([]);
   });
+
+  // Review of the refresh: a refused reload was answered as a refresh and logged nowhere.
+  it("says so when systemd refuses to read the unit again", async () => {
+    const { context, unit } = linux();
+    const current = bootUnit({
+      launcher: context.launcher,
+      env: runAgentEnv(context.label, context.env),
+    });
+    mkdirSync(dirname(unit), { recursive: true });
+    writeFileSync(unit, current.replace("OOMPolicy=continue\n", ""));
+    const refused: RunAgentContext = {
+      ...context,
+      systemctl: async (args) =>
+        args.includes("daemon-reload")
+          ? { ok: false, output: "Failed to connect to bus", code: 1 }
+          : { ok: true, output: "" },
+    };
+    await expect(refreshRunAgentUnit(refused)).rejects.toThrow("systemd did not read it again.");
+  });
 });
 
+// INF-4243's plan, piece 5: "<app> run is registered at your login through Windows' Task
+// Scheduler, and the window starts it as on Mac and Linux."
 describe("the command the window starts, on Windows", () => {
   it("registers the task for this program and runs it, its sign-in trigger off until Start at login", async () => {
     const { context, asked } = windows();

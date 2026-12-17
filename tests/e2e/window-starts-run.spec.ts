@@ -828,6 +828,7 @@ function keptEntries(homeDir: string): (() => void)[] {
 async function logIn(
   standIn: ServiceManagerStandIn,
   folders: { userDataDir: string; homeDir: string },
+  extra: Record<string, string> = {},
 ): Promise<void> {
   const words =
     process.platform === "linux"
@@ -837,7 +838,10 @@ async function logIn(
           `gui/${userInfo().uid}`,
           join(folders.homeDir, "Library", "LaunchAgents", `${LABEL}.plist`),
         ];
-  const env = hermeticEnv({ ...folders, loopbackPort: String(await claimedPort()) });
+  const env = {
+    ...hermeticEnv({ ...folders, loopbackPort: String(await claimedPort()) }),
+    ...extra,
+  };
   const program = join(standIn.dir, process.platform === "linux" ? "systemctl" : "launchctl");
   expect(spawnSync(program, words, { env }).status).toBe(0);
 }
@@ -946,6 +950,61 @@ test("a computer added by its address while closed lets the run's Start at login
     expect(standIn.running(LABEL)).toBe(false);
   } finally {
     for (const app of opened.reverse()) await app.close();
+  }
+});
+
+/**
+ * The captain's answer on the review of #480's fix (refresh-now): a Linux install whose run systemd
+ * keeps starting got the new out-of-memory policy only once its window started the run itself.
+ * Now the run its own unit starts brings that unit up to this version and has systemd read it,
+ * without a restart. Data: the unit this window writes, with the `OOMPolicy=continue` line taken
+ * out, which is the unit the version before it wrote. Completion: the unit file and the stand-in's
+ * asks after the login.
+ */
+test("a run started at login brings an earlier version's unit up to this version without a restart", async () => {
+  test.skip(
+    process.platform !== "linux",
+    "only a Linux run's unit carries an out-of-memory policy",
+  );
+  test.setTimeout(240_000);
+  const provider = await startMockProvider();
+  try {
+    const userDataDir = seededDataDir(provider.port);
+    const homeDir = scratchDir("infinitary-window-starts-run-home-");
+    standIn = serviceManagerStandIn(homeDir);
+    const env = { ...standIn.env, INFINITARY_WINDOW_STARTS_RUN: "1" };
+    const unit = join(homeDir, ".config", "systemd", "user", `${LABEL}.service`);
+
+    // Section: the window writes the run's unit and starts it, then the person logs out.
+    const opened = await launchApp({ userDataDir, homeDir, env });
+    try {
+      await expect
+        .poll(() => existsSync(join(userDataDir, RUN_MARKER)), { timeout: 60_000 })
+        .toBe(true);
+    } finally {
+      await opened.close();
+    }
+    standIn.stopAll();
+    const current = readFileSync(unit, "utf8");
+    expect(current).toContain("OOMPolicy=continue\n");
+    writeFileSync(unit, current.replace("OOMPolicy=continue\n", ""));
+    const asked = standIn.asks().length;
+
+    // Section: at the next login systemd starts the run under that unit, and the run refreshes it.
+    await logIn(standIn, { userDataDir, homeDir }, env);
+    await expect.poll(() => readFileSync(unit, "utf8"), { timeout: 60_000 }).toBe(current);
+    await expect
+      .poll(() => standIn?.asks().slice(asked), { timeout: 30_000 })
+      .toContain("--user daemon-reload");
+    expect(
+      standIn
+        .asks()
+        .slice(asked)
+        .filter((ask) => /\b(restart|stop)\b/.test(ask)),
+    ).toEqual([]);
+    expect(standIn.running(LABEL)).toBe(true);
+  } finally {
+    await provider.close();
   }
 });
 
