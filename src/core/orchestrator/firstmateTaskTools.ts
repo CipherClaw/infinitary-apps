@@ -425,16 +425,16 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                   : undefined;
               if (refused) throw new TaskGraphRefusal(refused);
               const added: string[] = [];
+              const addedIds: string[] = [];
               if (declared) {
                 const linked = new Set(tasks.graph.blockers(record.id).map((row) => row.id));
                 for (const blockerId of declared) {
                   if (linked.has(blockerId)) continue;
-                  const unsaid = addedWaitRefusal(tasks.get(record.id), tasks.get(blockerId));
-                  if (unsaid) throw new TaskGraphRefusal(unsaid);
                   // A cycle throws inside this transaction, so the field edits
                   // above and below roll back with the link.
                   if (!tasks.graph.link(blockerId, record.id, "blocks", "firstmate")) continue;
                   const blocker = tasks.get(blockerId);
+                  addedIds.push(blockerId);
                   added.push(`waits for ${blocker?.key || blockerId}`);
                 }
               }
@@ -452,6 +452,12 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                 ...tasks.updateFields(record.id, { ...rest, ...where }, "firstmate"),
                 ...added,
               ];
+              // Checked after this call's own moment and side_effect are written, so one call
+              // can name the moment beside the wait it adds; a refusal rolls all of it back.
+              for (const blockerId of addedIds) {
+                const unsaid = addedWaitRefusal(tasks.get(record.id), tasks.get(blockerId));
+                if (unsaid) throw new TaskGraphRefusal(unsaid);
+              }
               // INF-6091 finding 1: an edit that leaves when-ready work waiting
               // on nothing - needs_merge, start_at_approval or a move that lets
               // an approved base answer its wait - lets the ready sweep start

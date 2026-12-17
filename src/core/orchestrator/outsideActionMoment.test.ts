@@ -302,17 +302,29 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
     const seen: string[] = [];
     const expected: string[] = [];
     let n = 0;
-    for (const door of ["update_task blocked_by", "link_tasks"] as const)
+    // The same-call doors give the moment, or the side_effect mark, in the call that adds the
+    // wait (INF-14401's re-review). An event never rides that call: update_task takes a hold
+    // alone, so the event answer is given in an earlier call at every door.
+    const doors = [
+      "update_task blocked_by",
+      "link_tasks",
+      "update_task blocked_by with its moment",
+      "update_task blocked_by marking side_effect",
+    ] as const;
+    for (const door of doors)
       for (const wait of WAITS.filter((one) => one !== "nothing"))
         for (const answer of ANSWERS) {
+          const sameCall = door.endsWith("with its moment") || door.endsWith("side_effect");
+          if (sameCall && answer === "event") continue;
           n += 1;
           const title = `Reply on the issue ${n}`;
+          const marking = door.endsWith("side_effect");
           await h.tool("create_task", {
             title,
             goal: "Reply on https://github.com/example/meter/issues/7 once the fix ships",
             user_words: "tell the issue once the fix ships",
-            side_effect: true,
-            ...taskAnswer(h, answer),
+            ...(marking ? {} : { side_effect: true }),
+            ...(sameCall ? {} : taskAnswer(h, answer)),
           });
           const reply = h.tasks.list().find((row) => row.title === title);
           if (!reply) throw new Error("the reply was not filed");
@@ -321,7 +333,12 @@ describe("an outside action's moment (INF-14081's plan, part step-moment)", () =
           const text =
             door === "link_tasks"
               ? await h.tool("link_tasks", { from: key, to: reply.key, type: "blocks" })
-              : await h.tool("update_task", { task: reply.key, blocked_by: [key] });
+              : await h.tool("update_task", {
+                  task: reply.key,
+                  blocked_by: [key],
+                  ...(marking ? { side_effect: true } : {}),
+                  ...(sameCall && answer !== "none" ? { moment: answer } : {}),
+                });
           const linked = h.tasks.graph.waitingOn(reply.id).some((row) => row.id === on);
           const row = `${door} / ${wait} / ${answer}`;
           seen.push(`${row}: ${text.includes(UNSAID) ? "refused" : "taken"}, linked ${linked}`);
