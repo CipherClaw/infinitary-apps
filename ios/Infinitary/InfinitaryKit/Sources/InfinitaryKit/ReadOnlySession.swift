@@ -1187,7 +1187,8 @@ import Observation
                         PhoneContract.crewGrouping, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
                         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
-                        PhoneContract.homeMoveReachPhone]]
+                        PhoneContract.homeMoveReachPhone,
+                        PhoneContract.liveVoiceSources]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
