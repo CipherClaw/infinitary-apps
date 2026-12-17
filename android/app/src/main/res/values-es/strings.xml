@@ -5273,7 +5273,7 @@
         <item quantity="other">permitir %1$s usos de Secretos para sus tareas en %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s no puede confirmar que eres tú, así que permite este uso en %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Guarda una decisión en %1$s. Este Mac solo puede permitir esta vez o para esta tarea.</string>
+    <string name="secretsMacSaveOnHomeTask">Guarda una decisión en %1$s. Esta computadora solo puede permitir esta vez o para esta tarea.</string>
     <string name="secretsMoveReasonApprovers">Mudar los Secretos y los dispositivos que aprueban de tu primer oficial a %1$s, sellados para que solo %1$s pueda abrirlos.</string>
     <string name="secretsMoveReplaceReason">Usar los Secretos que tu primer oficial trajo de su computadora anterior, reemplazar los valores guardados en esta computadora, restablecer todos los permisos guardados y conservar los dispositivos que aprueban que trajo.</string>
     <string name="secretsMoveWaitingBody">Tus Secretos llegaron con tu primer oficial, sellados para que solo esta computadora pueda abrirlos. Su llavero estaba bloqueado u ocupado, así que aún no están abiertos. Desbloquéalo en esta computadora y luego pulsa Volver a intentar.</string>
@@ -5657,7 +5657,7 @@
     <string name="settingsCommandStopTitle">Tu primer oficial sigue trabajando sin esta ventana</string>
     <string name="settingsCommandStopping">Deteniendo...</string>
     <string name="settingsControllingAway">%1$s está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.</string>
-    <string name="settingsControllingCarriedOn">%1$s tiene ahora una sola fila para este Mac, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.</string>
+    <string name="settingsControllingCarriedOn">%1$s tiene ahora una sola fila para esta computadora, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.</string>
     <string name="settingsControllingJoined">se unió %2$s · %1$s</string>
     <string name="settingsControllingLabel">Controlando</string>
     <string name="settingsControllingLeave">¿Salir de %1$s? Esta computadora deja de controlarlo.</string>
@@ -6853,7 +6853,7 @@
     <string name="settingsPolicyListBlocked">Bloqueado: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">No hay nada bloqueado.</string>
     <string name="settingsPolicyLocalApproval">Permiso en esta computadora</string>
-    <string name="settingsPolicyLocalApprovalOn">Obligatorio. Otro dispositivo no controla nada aquí hasta que alguien frente a esta computadora lo permita.</string>
+    <string name="settingsPolicyLocalApprovalOn">Obligatorio. Otro dispositivo no controla nada en esta computadora hasta que alguien frente a ella lo permita.</string>
     <string name="settingsPolicyLocalYesEnd">Retirar todos los permisos</string>
     <string name="settingsPolicyLocalYesStanding">%1$s puede controlar esta computadora hasta %2$s.</string>
     <string name="settingsPolicyLocalYeses">Permisos dados en esta computadora</string>
@@ -6887,7 +6887,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Desactivado. Los tripulantes no reciben habilidades de las carpetas propias de un proyecto. Su AGENTS.md o CLAUDE.md se sigue cargando.</string>
     <string name="settingsPolicyRunbook">el manual %1$s</string>
     <string name="settingsPolicyRunbooks">Manuales</string>
-    <string name="settingsPolicyRunbooksMissing">No instalados aquí: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">No instalados en esta computadora: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Siempre desactivados: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Siempre activados: %1$s.</string>
     <string name="settingsPolicySourceProfile">el perfil de configuración</string>
@@ -7318,7 +7318,7 @@
     <string name="settingsSecretsCrewElsewhere">Esta computadora no puede confirmar que eres tú, así que permite cada uso de un tripulante una vez desde %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Instala Infinitary desde el paquete .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) o de Arch en lugar de la AppImage: cada uno instala esa confirmación.</string>
     <string name="settingsSecretsCrewOffApprover">O configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.</string>
-    <string name="settingsSecretsCrewOffBody">No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes aquí se queda, y tus inicios de sesión en Integraciones siguen funcionando.</string>
+    <string name="settingsSecretsCrewOffBody">No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes en Secretos se queda, y tus inicios de sesión en Integraciones siguen funcionando.</string>
     <string name="settingsSecretsCrewOffNix">Instala Infinitary en la configuración del sistema de NixOS en lugar de un perfil de usuario: así se instala la confirmación.</string>
     <string name="settingsSecretsCrewOffNoDesktop">Esta computadora no tiene un escritorio en su propia pantalla, donde polkit pueda preguntarte. En su lugar, configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.</string>
     <string name="settingsSecretsCrewOffNoPassword">Tu cuenta de Windows no tiene contraseña, así que Windows no tiene nada que pedirte. Pon una contraseña en Configuración de Windows, Cuentas, Opciones de inicio de sesión, donde también puedes configurar Windows Hello.</string>
@@ -7505,11 +7505,11 @@
         <item quantity="other">%1$s respuestas no tenían precio</item>
     </plurals>
     <string name="settingsSpendNothing">Nada registrado este mes</string>
-    <string name="settingsSteppedDownKept">Este Mac aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.</string>
+    <string name="settingsSteppedDownKept">Esta computadora aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.</string>
     <string name="settingsSteppedDownLabel">Relevado</string>
-    <string name="settingsSteppedDownNothing">Nada: %1$s tenía todo lo que guardó este Mac.</string>
-    <string name="settingsSteppedDownSay">Este Mac ejecutó a tu primer oficial hasta que %1$s tomó el relevo desde su copia de %2$s. Lo que este Mac guardó después nunca llegó a %1$s:</string>
-    <string name="settingsSteppedDownSayNone">Este Mac ejecutó a tu primer oficial hasta que %1$s tomó el relevo. Lo que este Mac guardó y nunca llegó a %1$s:</string>
+    <string name="settingsSteppedDownNothing">Nada: %1$s tenía todo lo que guardó esta computadora.</string>
+    <string name="settingsSteppedDownSay">Esta computadora ejecutó a tu primer oficial hasta que %1$s tomó el relevo desde su copia de %2$s. Lo que esta computadora guardó después nunca llegó a %1$s:</string>
+    <string name="settingsSteppedDownSayNone">Esta computadora ejecutó a tu primer oficial hasta que %1$s tomó el relevo. Lo que esta computadora guardó y nunca llegó a %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s no es la cuenta activa de %2$s.</string>
     <string name="settingsSubscriptionsAddAccount">Agregar cuenta</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">el inicio de sesión de Antigravity que usa tu terminal</string>
@@ -7679,7 +7679,7 @@
     <string name="settingsTakeOverTaking">Tomando el relevo...</string>
     <string name="settingsTwoHomes">Otra computadora también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.</string>
     <string name="settingsTwoHomesNamed">%1$s también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.</string>
-    <string name="settingsTwoHomesStay">Este Mac se queda con %1$s. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.</string>
+    <string name="settingsTwoHomesStay">Esta computadora se queda con %1$s. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.</string>
     <string name="settingsUpdateChannelCask">Esta copia sigue el cask de Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para actualizar esta copia, ejecuta</string>
     <string name="settingsUsageAttributionRecorded">Algunos registros son de antes de que los modelos se guardaran por separado: nombran el modelo registrado entonces, y los totales antiguos de Claude pueden incluir otros modelos.</string>

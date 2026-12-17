@@ -5840,7 +5840,7 @@
         <item quantity="other">السماح بـ %1$s استخدام للأسرار لمهامها على %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">لا يستطيع %2$s التأكد من أنك أنت، لذا اسمح بهذا الاستخدام على %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">احفظ قرارًا على %1$s. يستطيع جهاز Mac هذا السماح لهذه المرة فقط أو لهذه المهمة.</string>
+    <string name="secretsMacSaveOnHomeTask">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.</string>
     <string name="secretsMoveReasonApprovers">نقل أسرار نائب القبطان والأجهزة التي توافق إلى %1$s، مختومة بحيث لا يفتحها إلا %1$s.</string>
     <string name="secretsMoveReplaceReason">استخدام الأسرار التي أحضرها نائب القبطان من حاسوبه السابق، واستبدال القيم المخزنة على هذا الحاسوب، وإعادة ضبط كل الأذونات المحفوظة، والاحتفاظ بالأجهزة التي توافق التي أحضرها.</string>
     <string name="secretsMoveWaitingBody">وصلت أسرارك مع نائب القبطان مختومة بحيث لا يفتحها إلا هذا الحاسوب. كانت سلسلة مفاتيحه مقفلة أو مشغولة، لذا لم تُفتح بعد. افتحها على هذا الحاسوب، ثم اضغط «إعادة المحاولة».</string>
@@ -6251,7 +6251,7 @@
     <string name="settingsCommandStopTitle">يواصل نائب القبطان العمل من دون هذه النافذة</string>
     <string name="settingsCommandStopping">جارٍ الإيقاف...</string>
     <string name="settingsControllingAway">%1$s خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.</string>
-    <string name="settingsControllingCarriedOn">يحتفظ %1$s الآن بصف واحد لهذا الـ Mac، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.</string>
+    <string name="settingsControllingCarriedOn">يحتفظ %1$s الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.</string>
     <string name="settingsControllingJoined">انضم %2$s · %1$s</string>
     <string name="settingsControllingLabel">التحكم</string>
     <string name="settingsControllingLeave">مغادرة %1$s؟ يتوقف هذا الحاسوب عن التحكم فيه.</string>
@@ -7513,7 +7513,7 @@
     <string name="settingsPolicyListBlocked">محظور: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">لا شيء محظور.</string>
     <string name="settingsPolicyLocalApproval">موافقة على هذا الحاسوب</string>
-    <string name="settingsPolicyLocalApprovalOn">مطلوبة. لا يتحكم جهاز آخر في أي شيء هنا حتى يوافق شخص عند هذا الحاسوب.</string>
+    <string name="settingsPolicyLocalApprovalOn">مطلوبة. لا يتحكم جهاز آخر في أي شيء على هذا الحاسوب حتى يوافق شخص عنده.</string>
     <string name="settingsPolicyLocalYesEnd">إنهاء كل موافقة</string>
     <string name="settingsPolicyLocalYesStanding">يمكن لـ %1$s التحكم في هذا الحاسوب حتى %2$s.</string>
     <string name="settingsPolicyLocalYeses">الموافقات الممنوحة على هذا الحاسوب</string>
@@ -7547,7 +7547,7 @@
     <string name="settingsPolicyRepositorySkillsOff">متوقفة. لا يحصل أفراد الطاقم على أي مهارات من مجلدات المشروع نفسه. يبقى ملف AGENTS.md أو CLAUDE.md الخاص به محمّلًا.</string>
     <string name="settingsPolicyRunbook">دليل التشغيل %1$s</string>
     <string name="settingsPolicyRunbooks">أدلة التشغيل</string>
-    <string name="settingsPolicyRunbooksMissing">غير مثبّتة هنا: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">غير مثبّتة على هذا الحاسوب: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">تبقى متوقفة: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">تبقى مفعّلة: %1$s.</string>
     <string name="settingsPolicySourceProfile">ملف تعريف التهيئة</string>
@@ -8020,7 +8020,7 @@
     <string name="settingsSecretsCrewElsewhere">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا اسمح بكل استخدام لفرد الطاقم مرة واحدة من %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">ثبّت Infinitary من حزمة ‎.deb (Ubuntu وDebian) أو ‎.rpm (Fedora وopenSUSE) أو حزمة Arch بدلًا من AppImage: كل منها يثبّت هذا التأكيد.</string>
     <string name="settingsSecretsCrewOffApprover">أو أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.</string>
-    <string name="settingsSecretsCrewOffBody">لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه هنا يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.</string>
+    <string name="settingsSecretsCrewOffBody">لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه في الأسرار يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.</string>
     <string name="settingsSecretsCrewOffNix">ثبّت Infinitary في إعدادات نظام NixOS بدلًا من ملف تعريف المستخدم: هذا يثبّت التأكيد.</string>
     <string name="settingsSecretsCrewOffNoDesktop">لا يوجد في هذا الحاسوب سطح مكتب على شاشته نفسها حيث يستطيع polkit أن يسألك. فبدلًا من ذلك، أعدّ هاتفًا أو Mac أو حاسوب Windows ليوافق على استخدام الأسرار: على حاسوب يتحكم في نائب القبطان، شغّل «يوافق على استخدام الأسرار» في صف ذلك الجهاز ضمن الإعدادات ← الأجهزة.</string>
     <string name="settingsSecretsCrewOffNoPassword">ليس لحسابك في Windows كلمة مرور، لذا لا يجد Windows ما يسألك عنه. عيّن كلمة مرور من إعدادات Windows، الحسابات، خيارات تسجيل الدخول، حيث يمكنك أيضًا ضبط Windows Hello.</string>
@@ -8216,11 +8216,11 @@
         <item quantity="other">%1$s رد بلا سعر</item>
     </plurals>
     <string name="settingsSpendNothing">لم يُسجَّل شيء هذا الشهر</string>
-    <string name="settingsSteppedDownKept">يضع هذا الـ Mac سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.</string>
+    <string name="settingsSteppedDownKept">يضع هذا الحاسوب سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.</string>
     <string name="settingsSteppedDownLabel">تخلّى عن الدور</string>
-    <string name="settingsSteppedDownNothing">لا شيء: كان لدى %1$s كل ما حفظه هذا الـ Mac.</string>
-    <string name="settingsSteppedDownSay">كان هذا الـ Mac يشغّل نائب القبطان حتى تولى %1$s من نسخته العائدة إلى %2$s. ما حفظه هذا الـ Mac بعد ذلك لم يصل إلى %1$s قط:</string>
-    <string name="settingsSteppedDownSayNone">كان هذا الـ Mac يشغّل نائب القبطان حتى تولى %1$s. ما حفظه هذا الـ Mac ولم يصل إلى %1$s قط:</string>
+    <string name="settingsSteppedDownNothing">لا شيء: كان لدى %1$s كل ما حفظه هذا الحاسوب.</string>
+    <string name="settingsSteppedDownSay">كان هذا الحاسوب يشغّل نائب القبطان حتى تولى %1$s من نسخته العائدة إلى %2$s. ما حفظه هذا الحاسوب بعد ذلك لم يصل إلى %1$s قط:</string>
+    <string name="settingsSteppedDownSayNone">كان هذا الحاسوب يشغّل نائب القبطان حتى تولى %1$s. ما حفظه هذا الحاسوب ولم يصل إلى %1$s قط:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s ليس حساب %2$s النشط.</string>
     <string name="settingsSubscriptionsAddAccount">إضافة حساب</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">تسجيل دخول Antigravity الذي تستخدمه الطرفية</string>
@@ -8396,7 +8396,7 @@
     <string name="settingsTakeOverTaking">جارٍ التولي...</string>
     <string name="settingsTwoHomes">يقول حاسوب آخر أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
     <string name="settingsTwoHomesNamed">يقول %1$s أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
-    <string name="settingsTwoHomesStay">يبقى هذا الـ Mac مع %1$s. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.</string>
+    <string name="settingsTwoHomesStay">يبقى هذا الحاسوب مع %1$s. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.</string>
     <string name="settingsUpdateChannelCask">تتبع هذه النسخة حزمة Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">لتحديث هذه النسخة، شغّل</string>
     <string name="settingsUsageAttributionRecorded">بعض السجلات أقدم من فصل النماذج بعضها عن بعض: تذكر النموذج المسجّل حينها، وقد تشمل مجاميع Claude الأقدم نماذج أخرى.</string>

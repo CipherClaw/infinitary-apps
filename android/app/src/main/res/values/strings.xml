@@ -5084,7 +5084,7 @@
         <item quantity="other">allow %1$s Secrets uses for their tasks on %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s cannot confirm it is you, so allow this use on %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Save a decision on %1$s. This Mac can allow only this time or for this task.</string>
+    <string name="secretsMacSaveOnHomeTask">Save a decision on %1$s. This computer can allow only this time or for this task.</string>
     <string name="secretsMoveReasonApprovers">Move your first mate\'s Secrets and approving devices to %1$s, sealed so only %1$s can open them.</string>
     <string name="secretsMoveReplaceReason">Use the Secrets your first mate brought from its earlier computer, replace this computer\'s stored values, reset all saved permissions and keep the approving devices it brought.</string>
     <string name="secretsMoveWaitingBody">Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.</string>
@@ -5459,7 +5459,7 @@
     <string name="settingsCommandStopTitle">Your first mate keeps working without this window</string>
     <string name="settingsCommandStopping">Stopping...</string>
     <string name="settingsControllingAway">%1$s is out of reach, so it lists this computer until you remove it there.</string>
-    <string name="settingsControllingCarriedOn">%1$s keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.</string>
+    <string name="settingsControllingCarriedOn">%1$s keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.</string>
     <string name="settingsControllingJoined">joined %2$s · %1$s</string>
     <string name="settingsControllingLabel">Controlling</string>
     <string name="settingsControllingLeave">Leave %1$s? This computer stops controlling it.</string>
@@ -6633,7 +6633,7 @@
     <string name="settingsPolicyListBlocked">Blocked: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">Nothing is blocked.</string>
     <string name="settingsPolicyLocalApproval">A yes on this computer</string>
-    <string name="settingsPolicyLocalApprovalOn">Required. Another device drives nothing here until someone at this computer says yes.</string>
+    <string name="settingsPolicyLocalApprovalOn">Required. Another device drives nothing on this computer until someone at it says yes.</string>
     <string name="settingsPolicyLocalYesEnd">End every yes</string>
     <string name="settingsPolicyLocalYesStanding">%1$s may drive this computer until %2$s.</string>
     <string name="settingsPolicyLocalYeses">Yeses given on this computer</string>
@@ -6667,7 +6667,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Off. Crewmates get no skills from a project\'s own folders. Its AGENTS.md or CLAUDE.md still loads.</string>
     <string name="settingsPolicyRunbook">the %1$s runbook</string>
     <string name="settingsPolicyRunbooks">Runbooks</string>
-    <string name="settingsPolicyRunbooksMissing">Not installed here: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">Not installed on this computer: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Kept off: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Kept on: %1$s.</string>
     <string name="settingsPolicySourceProfile">the configuration profile</string>
@@ -7084,7 +7084,7 @@
     <string name="settingsSecretsCrewElsewhere">This computer cannot confirm it is you, so allow each crewmate\'s use once from %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.</string>
     <string name="settingsSecretsCrewOffApprover">Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device\'s row in Settings → Devices.</string>
-    <string name="settingsSecretsCrewOffBody">It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.</string>
+    <string name="settingsSecretsCrewOffBody">It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.</string>
     <string name="settingsSecretsCrewOffNix">Install Infinitary in your NixOS system configuration instead of a user profile: that installs the confirmation.</string>
     <string name="settingsSecretsCrewOffNoDesktop">This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device\'s row in Settings → Devices.</string>
     <string name="settingsSecretsCrewOffNoPassword">Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.</string>
@@ -7268,11 +7268,11 @@
         <item quantity="other">%1$s replies had no price</item>
     </plurals>
     <string name="settingsSpendNothing">Nothing recorded this month</string>
-    <string name="settingsSteppedDownKept">This Mac keeps its own record of that time set aside, and nothing opens it again.</string>
+    <string name="settingsSteppedDownKept">This computer keeps its own record of that time set aside, and nothing opens it again.</string>
     <string name="settingsSteppedDownLabel">Stepped down</string>
-    <string name="settingsSteppedDownNothing">Nothing: %1$s had everything this Mac saved.</string>
-    <string name="settingsSteppedDownSay">This Mac ran your first mate until %1$s took over from its copy of %2$s. What this Mac saved after that never reached %1$s:</string>
-    <string name="settingsSteppedDownSayNone">This Mac ran your first mate until %1$s took over. What this Mac saved that never reached %1$s:</string>
+    <string name="settingsSteppedDownNothing">Nothing: %1$s had everything this computer saved.</string>
+    <string name="settingsSteppedDownSay">This computer ran your first mate until %1$s took over from its copy of %2$s. What this computer saved after that never reached %1$s:</string>
+    <string name="settingsSteppedDownSayNone">This computer ran your first mate until %1$s took over. What this computer saved that never reached %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s is not the active %2$s account.</string>
     <string name="settingsSubscriptionsAddAccount">Add account</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">the Antigravity sign-in your terminal uses</string>
@@ -7440,7 +7440,7 @@
     <string name="settingsTakeOverTaking">Taking over...</string>
     <string name="settingsTwoHomes">Another computer also says it runs your first mate, after a takeover of its own.</string>
     <string name="settingsTwoHomesNamed">%1$s also says it runs your first mate, after a takeover of its own.</string>
-    <string name="settingsTwoHomesStay">This Mac stays with %1$s. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.</string>
+    <string name="settingsTwoHomesStay">This computer stays with %1$s. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.</string>
     <string name="settingsUpdateChannelCask">This copy follows the Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">To update this copy, run</string>
     <string name="settingsUsageAttributionRecorded">Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.</string>

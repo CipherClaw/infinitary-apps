@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "Lưu khóa khôi phục riêng";
 "secretsMacConfirmBring" = "cấp các khóa đã lưu cho một chương trình một lần để lấy bí mật trên %1$@";
 "secretsMacHomeCannotConfirm" = "%2$@ không thể xác nhận đó là bạn, nên hãy cho phép lần dùng này trên %1$@.";
-"secretsMacSaveOnHomeTask" = "Hãy lưu quyết định trên %1$@. Máy Mac này chỉ có thể cho phép lần này hoặc trong tác vụ này.";
+"secretsMacSaveOnHomeTask" = "Hãy lưu quyết định trên %1$@. Máy tính này chỉ có thể cho phép lần này hoặc trong tác vụ này.";
 "secretsMoveReasonApprovers" = "Chuyển Bí mật và các thiết bị duyệt của thuyền phó sang %1$@, được niêm phong để chỉ %1$@ mới mở được.";
 "secretsMoveReplaceReason" = "Dùng Bí mật mà thuyền phó mang từ máy tính trước, thay thế các giá trị đã lưu trên máy tính này, đặt lại mọi quyền đã lưu và giữ lại các thiết bị duyệt mà nó mang theo.";
 "secretsMoveWaitingBody" = "Bí mật của bạn đã chuyển sang cùng thuyền phó, được niêm phong để chỉ máy tính này mới mở được. Chuỗi khóa của máy đang bị khóa hoặc bận nên chúng chưa được mở. Hãy mở khóa trên máy tính này rồi nhấn Thử lại.";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này";
 "settingsCommandStopping" = "Đang dừng…";
 "settingsControllingAway" = "%1$@ đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.";
-"settingsControllingCarriedOn" = "%1$@ hiện giữ một hàng cho máy Mac này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.";
+"settingsControllingCarriedOn" = "%1$@ hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.";
 "settingsControllingJoined" = "đã tham gia %2$@ · %1$@";
 "settingsControllingLabel" = "Đang điều khiển";
 "settingsControllingLeave" = "Rời khỏi %1$@? Máy tính này sẽ ngừng điều khiển máy đó.";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "Đã chặn: %1$@.";
 "settingsPolicyListBlockedNone" = "Không chặn gì.";
 "settingsPolicyLocalApproval" = "Sự đồng ý trên máy tính này";
-"settingsPolicyLocalApprovalOn" = "Bắt buộc. Thiết bị khác không điều khiển được gì ở đây cho đến khi người ngồi trước máy tính này đồng ý.";
+"settingsPolicyLocalApprovalOn" = "Bắt buộc. Thiết bị khác không điều khiển được gì trên máy tính này cho đến khi người ngồi trước máy đồng ý.";
 "settingsPolicyLocalYesEnd" = "Kết thúc mọi sự đồng ý";
 "settingsPolicyLocalYesStanding" = "%1$@ có thể điều khiển máy tính này đến %2$@.";
 "settingsPolicyLocalYeses" = "Các sự đồng ý đã cho trên máy tính này";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "Tắt. Thủy thủ không nhận kỹ năng nào từ thư mục riêng của dự án. AGENTS.md hoặc CLAUDE.md của dự án vẫn được nạp.";
 "settingsPolicyRunbook" = "quy trình %1$@";
 "settingsPolicyRunbooks" = "Quy trình";
-"settingsPolicyRunbooksMissing" = "Chưa cài đặt ở đây: %1$@.";
+"settingsPolicyRunbooksMissing" = "Chưa cài đặt trên máy tính này: %1$@.";
 "settingsPolicyRunbooksOff" = "Luôn tắt: %1$@.";
 "settingsPolicyRunbooksOn" = "Luôn bật: %1$@.";
 "settingsPolicySourceProfile" = "hồ sơ cấu hình";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từng lần dùng của thủy thủ từ %1$@.";
 "settingsSecretsCrewOffAppImage" = "Hãy cài Infinitary từ gói .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) hoặc Arch thay vì AppImage: các gói đó cài sẵn tính năng xác nhận này.";
 "settingsSecretsCrewOffApprover" = "Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.";
-"settingsSecretsCrewOffBody" = "Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu ở đây vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.";
+"settingsSecretsCrewOffBody" = "Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu trong Bí mật vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.";
 "settingsSecretsCrewOffNix" = "Hãy cài Infinitary trong cấu hình hệ thống NixOS của bạn thay vì hồ sơ người dùng: cách đó sẽ cài tính năng xác nhận.";
 "settingsSecretsCrewOffNoDesktop" = "Máy tính này không có màn hình nền trên chính màn hình của nó, nơi polkit có thể hỏi bạn. Thay vào đó, hãy thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.";
 "settingsSecretsCrewOffNoPassword" = "Tài khoản Windows của bạn không có mật khẩu nên Windows không có gì để hỏi bạn. Hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "Khoảng %1$@ tháng này, ước tính";
 "settingsSpendNoEstimate" = "Chưa có ước tính tháng này";
 "settingsSpendNothing" = "Tháng này chưa ghi nhận gì";
-"settingsSteppedDownKept" = "Máy Mac này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.";
+"settingsSteppedDownKept" = "Máy tính này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.";
 "settingsSteppedDownLabel" = "Đã nhường quyền";
-"settingsSteppedDownNothing" = "Không có gì: %1$@ đã có mọi thứ máy Mac này lưu.";
-"settingsSteppedDownSay" = "Máy Mac này đã chạy thuyền phó cho đến khi %1$@ tiếp quản từ bản sao lúc %2$@. Những gì máy Mac này lưu sau đó chưa bao giờ tới %1$@:";
-"settingsSteppedDownSayNone" = "Máy Mac này đã chạy thuyền phó cho đến khi %1$@ tiếp quản. Những gì máy Mac này lưu nhưng chưa bao giờ tới %1$@:";
+"settingsSteppedDownNothing" = "Không có gì: %1$@ đã có mọi thứ máy tính này lưu.";
+"settingsSteppedDownSay" = "Máy tính này đã chạy thuyền phó cho đến khi %1$@ tiếp quản từ bản sao lúc %2$@. Những gì máy tính này lưu sau đó chưa bao giờ tới %1$@:";
+"settingsSteppedDownSayNone" = "Máy tính này đã chạy thuyền phó cho đến khi %1$@ tiếp quản. Những gì máy tính này lưu nhưng chưa bao giờ tới %1$@:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ không phải là tài khoản %2$@ đang dùng.";
 "settingsSubscriptionsAddAccount" = "Thêm tài khoản";
 "settingsSubscriptionsAntigravityTerminalLogin" = "đăng nhập Antigravity mà Terminal của bạn sử dụng";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "Đang tiếp quản...";
 "settingsTwoHomes" = "Một máy tính khác cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesNamed" = "%1$@ cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
-"settingsTwoHomesStay" = "Máy Mac này vẫn đi theo %1$@. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.";
+"settingsTwoHomesStay" = "Máy tính này vẫn đi theo %1$@. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.";
 "settingsUpdateChannelCask" = "Bản này theo cask Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Để cập nhật bản này, hãy chạy";
 "settingsUsageAttributionRecorded" = "Một số mục ghi đến từ thời điểm các mô hình chưa được tách riêng: chúng ghi tên mô hình tại thời điểm đó, và tổng số cũ của Claude có thể bao gồm các mô hình khác.";

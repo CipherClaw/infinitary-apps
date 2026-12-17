@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "儲存另外存放的復原金鑰";
 "secretsMacConfirmBring" = "在 %1$@ 上帶入機密時，把保存的金鑰交給程式一次";
 "secretsMacHomeCannotConfirm" = "%2$@ 無法確認是你本人，請在 %1$@ 上允許這次使用。";
-"secretsMacSaveOnHomeTask" = "請在 %1$@ 上儲存決定。這台 Mac 只能允許僅此一次或在此任務中允許。";
+"secretsMacSaveOnHomeTask" = "請在 %1$@ 上儲存決定。這台電腦只能允許僅此一次或在此任務中允許。";
 "secretsMoveReasonApprovers" = "把你的大副的機密和核准裝置搬到 %1$@，密封後只有 %1$@ 能打開。";
 "secretsMoveReplaceReason" = "使用大副從之前的電腦帶來的機密，取代這台電腦上儲存的值，重設所有已儲存的權限，並保留它帶來的核准裝置。";
 "secretsMoveWaitingBody" = "你的機密隨大副一起到達，已密封，只有這台電腦能開啟。它的鑰匙圈當時已鎖定或正忙，所以還沒有開啟。請在這台電腦上解鎖，然後按「再試一次」。";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "沒有這個視窗，你的大副也會繼續工作";
 "settingsCommandStopping" = "正在停止…";
 "settingsControllingAway" = "%1$@ 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。";
-"settingsControllingCarriedOn" = "%1$@ 現在只為此 Mac 保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。";
+"settingsControllingCarriedOn" = "%1$@ 現在只為這台電腦保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。";
 "settingsControllingJoined" = "%2$@ 加入 · %1$@";
 "settingsControllingLabel" = "正在控制";
 "settingsControllingLeave" = "要退出 %1$@ 嗎？這台電腦會停止控制它。";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "已封鎖：%1$@。";
 "settingsPolicyListBlockedNone" = "沒有封鎖任何內容。";
 "settingsPolicyLocalApproval" = "這台電腦上的許可";
-"settingsPolicyLocalApprovalOn" = "必要。在這台電腦前的人同意之前，其他裝置無法在這裡進行任何操作。";
+"settingsPolicyLocalApprovalOn" = "必要。在這台電腦前的人同意之前，其他裝置無法在這台電腦上進行任何操作。";
 "settingsPolicyLocalYesEnd" = "結束全部許可";
 "settingsPolicyLocalYesStanding" = "%1$@ 可以操作這台電腦，直到 %2$@。";
 "settingsPolicyLocalYeses" = "在這台電腦上給的許可";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "已關閉。船員不會取得專案自身資料夾中的技能。專案的 AGENTS.md 或 CLAUDE.md 仍會載入。";
 "settingsPolicyRunbook" = "作業手冊「%1$@」";
 "settingsPolicyRunbooks" = "作業手冊";
-"settingsPolicyRunbooksMissing" = "未在這裡安裝：%1$@。";
+"settingsPolicyRunbooksMissing" = "未在這台電腦上安裝：%1$@。";
 "settingsPolicyRunbooksOff" = "保持關閉：%1$@。";
 "settingsPolicyRunbooksOn" = "保持開啟：%1$@。";
 "settingsPolicySourceProfile" = "設定描述檔";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "這台電腦無法確認是你本人，所以請從 %1$@ 逐次允許船員的每次使用。";
 "settingsSecretsCrewOffAppImage" = "請改用 .deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）或 Arch 安裝套件安裝 Infinitary，而不是 AppImage：它們都會安裝這項確認。";
 "settingsSecretsCrewOffApprover" = "或者設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。";
-"settingsSecretsCrewOffBody" = "它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在這裡保存的內容會保留，整合中的登入也照常可用。";
+"settingsSecretsCrewOffBody" = "它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在機密中保存的內容會保留，整合中的登入也照常可用。";
 "settingsSecretsCrewOffNix" = "請把 Infinitary 安裝在 NixOS 系統設定中，而不是使用者設定檔中：這樣會安裝這項確認。";
 "settingsSecretsCrewOffNoDesktop" = "這台電腦本機的螢幕上沒有可供 polkit 詢問你的桌面。請改為設定一支手機、Mac 或 Windows 電腦來核准使用機密：在控制你的大副的電腦上，打開設定 → 裝置，在那台裝置的那一列開啟「核准使用機密」。";
 "settingsSecretsCrewOffNoPassword" = "你的 Windows 帳戶沒有密碼，因此 Windows 沒有可向你確認的內容。請在 Windows 設定、帳戶、登入選項中設定密碼，也可以在那裡設定 Windows Hello。";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "本月約 %1$@(估算)";
 "settingsSpendNoEstimate" = "本月尚無估算";
 "settingsSpendNothing" = "本月尚無紀錄";
-"settingsSteppedDownKept" = "這台 Mac 把那段時間自己的紀錄另外存放，不會再打開。";
+"settingsSteppedDownKept" = "這台電腦把那段時間自己的紀錄另外存放，不會再打開。";
 "settingsSteppedDownLabel" = "已交接";
-"settingsSteppedDownNothing" = "沒有：%1$@ 擁有這台 Mac 儲存的全部內容。";
-"settingsSteppedDownSay" = "在 %1$@ 從 %2$@ 的副本接手之前，這台 Mac 一直執行你的大副。此後這台 Mac 儲存的內容從未到達 %1$@：";
-"settingsSteppedDownSayNone" = "在 %1$@ 接手之前，這台 Mac 一直執行你的大副。這台 Mac 儲存但從未到達 %1$@ 的內容：";
+"settingsSteppedDownNothing" = "沒有：%1$@ 擁有這台電腦儲存的全部內容。";
+"settingsSteppedDownSay" = "在 %1$@ 從 %2$@ 的副本接手之前，這台電腦一直執行你的大副。此後這台電腦儲存的內容從未到達 %1$@：";
+"settingsSteppedDownSayNone" = "在 %1$@ 接手之前，這台電腦一直執行你的大副。這台電腦儲存但從未到達 %1$@ 的內容：";
 "settingsSubscriptionsAccountNotActive" = "%1$@ 不是目前的 %2$@ 帳號。";
 "settingsSubscriptionsAddAccount" = "新增帳號";
 "settingsSubscriptionsAntigravityTerminalLogin" = "終端機使用的 Antigravity 登入";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "正在接手...";
 "settingsTwoHomes" = "另一台電腦在自己接手後，也說它在執行你的大副。";
 "settingsTwoHomesNamed" = "%1$@ 在自己接手後，也說它在執行你的大副。";
-"settingsTwoHomesStay" = "這台 Mac 繼續跟隨 %1$@。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。";
+"settingsTwoHomesStay" = "這台電腦繼續跟隨 %1$@。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。";
 "settingsUpdateChannelCask" = "這份副本跟隨 Homebrew cask %1$@。";
 "settingsUpdateChannelCommand" = "要更新這份副本，請執行";
 "settingsUsageAttributionRecorded" = "部分紀錄早於模型分開記錄之前：它們寫的是當時記錄的模型，較早的 Claude 總計可能包含其他模型。";

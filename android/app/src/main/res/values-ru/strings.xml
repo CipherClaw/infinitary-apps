@@ -5462,7 +5462,7 @@
         <item quantity="other">разрешить %1$s использования Секретов для их задач на компьютере %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s не может подтвердить, что это вы, поэтому разрешите это использование на %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Сохраните решение на %1$s. Этот Mac может разрешить только в этот раз или для этой задачи.</string>
+    <string name="secretsMacSaveOnHomeTask">Сохраните решение на %1$s. Этот компьютер может разрешить только в этот раз или для этой задачи.</string>
     <string name="secretsMoveReasonApprovers">Перенести Секреты вашего старпома и устройства, одобряющие их использование, на устройство %1$s в запечатанном виде, чтобы открыть их могло только устройство %1$s.</string>
     <string name="secretsMoveReplaceReason">Использовать Секреты, которые старпом принёс с прежнего компьютера, заменить значения, сохранённые на этом компьютере, сбросить все сохранённые разрешения и оставить одобряющие устройства, которые он принёс.</string>
     <string name="secretsMoveWaitingBody">Ваши Секреты переехали вместе со старпомом в запечатанном виде: открыть их может только этот компьютер. Его связка ключей была заблокирована или занята, поэтому они ещё не открыты. Разблокируйте её на этом компьютере, затем нажмите «Повторить».</string>
@@ -7073,7 +7073,7 @@
     <string name="settingsPolicyListBlocked">Заблокировано: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">Ничего не заблокировано.</string>
     <string name="settingsPolicyLocalApproval">Согласие на этом компьютере</string>
-    <string name="settingsPolicyLocalApprovalOn">Обязательно. Другое устройство ничем здесь не управляет, пока кто-то за этим компьютером не даст согласие.</string>
+    <string name="settingsPolicyLocalApprovalOn">Обязательно. Другое устройство ничем не управляет на этом компьютере, пока кто-то за ним не даст согласие.</string>
     <string name="settingsPolicyLocalYesEnd">Отозвать все согласия</string>
     <string name="settingsPolicyLocalYesStanding">%1$s может управлять этим компьютером до %2$s.</string>
     <string name="settingsPolicyLocalYeses">Согласия, данные на этом компьютере</string>
@@ -7107,7 +7107,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Отключены. Члены экипажа не получают навыков из собственных папок проекта. Его AGENTS.md или CLAUDE.md по-прежнему загружается.</string>
     <string name="settingsPolicyRunbook">руководство «%1$s»</string>
     <string name="settingsPolicyRunbooks">Руководства</string>
-    <string name="settingsPolicyRunbooksMissing">Не установлены здесь: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">Не установлены на этом компьютере: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Всегда отключены: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Всегда включены: %1$s.</string>
     <string name="settingsPolicySourceProfile">профиль конфигурации</string>
@@ -7552,7 +7552,7 @@
     <string name="settingsSecretsCrewElsewhere">Этот компьютер не может подтвердить, что это вы, поэтому каждое использование членом экипажа разрешайте один раз с другого устройства: %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Установите Infinitary из пакета .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) или пакета для Arch вместо AppImage: каждый из них устанавливает это подтверждение.</string>
     <string name="settingsSecretsCrewOffApprover">Или настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.</string>
-    <string name="settingsSecretsCrewOffBody">Компьютер не может подтвердить, что это вы, а это нужно, чтобы разрешить использование. Использования, сохранённые через «Разрешать всегда», по-прежнему выполняются, всё, что хранится здесь, остаётся, а ваши входы в Интеграциях продолжают работать.</string>
+    <string name="settingsSecretsCrewOffBody">Компьютер не может подтвердить, что это вы, а это нужно, чтобы разрешить использование. Использования, сохранённые через «Разрешать всегда», по-прежнему выполняются, всё, что хранится в Секретах, остаётся, а ваши входы в Интеграциях продолжают работать.</string>
     <string name="settingsSecretsCrewOffNix">Установите Infinitary в системной конфигурации NixOS, а не в профиле пользователя: так устанавливается это подтверждение.</string>
     <string name="settingsSecretsCrewOffNoDesktop">У этого компьютера нет рабочего стола на собственном экране, где polkit мог бы вас спросить. Вместо этого настройте телефон, Mac или ПК с Windows, который будет одобрять использование секретов: на компьютере, который управляет вашим старпомом, включите «Одобряет использование секретов» в строке этого устройства в разделе Настройки → Устройства.</string>
     <string name="settingsSecretsCrewOffNoPassword">У вашей учётной записи Windows нет пароля, поэтому Windows нечего у вас спросить. Задайте пароль в разделе Параметры Windows → Учётные записи → Варианты входа; там же можно настроить Windows Hello.</string>

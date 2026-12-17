@@ -5273,7 +5273,7 @@
         <item quantity="other">autoriser %1$s utilisations des Secrets pour leurs tâches sur %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s ne peut pas confirmer que c’est vous : autorisez donc cette utilisation sur %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Enregistrez une décision sur %1$s. Ce Mac ne peut autoriser que cette fois ou pour cette tâche.</string>
+    <string name="secretsMacSaveOnHomeTask">Enregistrez une décision sur %1$s. Cet ordinateur ne peut autoriser que cette fois ou pour cette tâche.</string>
     <string name="secretsMoveReasonApprovers">Déplacer les Secrets et les appareils d’approbation de votre second vers %1$s, scellés pour que seul %1$s puisse les ouvrir.</string>
     <string name="secretsMoveReplaceReason">Utiliser les Secrets que votre second a apportés de son ancien ordinateur, remplacer les valeurs stockées sur cet ordinateur, réinitialiser toutes les autorisations enregistrées et garder les appareils d’approbation qu’il a apportés.</string>
     <string name="secretsMoveWaitingBody">Vos Secrets sont arrivés avec votre second, scellés pour que seul cet ordinateur puisse les ouvrir. Son trousseau était verrouillé ou occupé, ils ne sont donc pas encore ouverts. Déverrouillez-le sur cet ordinateur, puis appuyez sur Réessayer.</string>
@@ -5657,7 +5657,7 @@
     <string name="settingsCommandStopTitle">Votre second continue de travailler sans cette fenêtre</string>
     <string name="settingsCommandStopping">Arrêt en cours...</string>
     <string name="settingsControllingAway">%1$s est hors de portée, il liste donc cet ordinateur jusqu’à ce que vous le retiriez là-bas.</string>
-    <string name="settingsControllingCarriedOn">%1$s garde désormais une seule ligne pour ce Mac, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n\'a changé ici.</string>
+    <string name="settingsControllingCarriedOn">%1$s garde désormais une seule ligne pour cet ordinateur, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n\'a changé ici.</string>
     <string name="settingsControllingJoined">a rejoint %2$s · %1$s</string>
     <string name="settingsControllingLabel">Contrôle</string>
     <string name="settingsControllingLeave">Quitter %1$s ? Cet ordinateur cesse de le contrôler.</string>
@@ -6853,7 +6853,7 @@
     <string name="settingsPolicyListBlocked">Bloqué : %1$s.</string>
     <string name="settingsPolicyListBlockedNone">Rien n’est bloqué.</string>
     <string name="settingsPolicyLocalApproval">Accord sur cet ordinateur</string>
-    <string name="settingsPolicyLocalApprovalOn">Obligatoire. Un autre appareil ne pilote rien ici tant que quelqu’un devant cet ordinateur n’a pas donné son accord.</string>
+    <string name="settingsPolicyLocalApprovalOn">Obligatoire. Un autre appareil ne pilote rien sur cet ordinateur tant que quelqu’un devant lui n’a pas donné son accord.</string>
     <string name="settingsPolicyLocalYesEnd">Retirer tous les accords</string>
     <string name="settingsPolicyLocalYesStanding">%1$s peut piloter cet ordinateur jusqu’à %2$s.</string>
     <string name="settingsPolicyLocalYeses">Accords donnés sur cet ordinateur</string>
@@ -6887,7 +6887,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Désactivées. Les équipiers ne reçoivent aucune compétence des dossiers propres à un projet. Son AGENTS.md ou CLAUDE.md est toujours chargé.</string>
     <string name="settingsPolicyRunbook">la procédure %1$s</string>
     <string name="settingsPolicyRunbooks">Procédures</string>
-    <string name="settingsPolicyRunbooksMissing">Non installées ici : %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">Non installées sur cet ordinateur : %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Toujours désactivées : %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Toujours activées : %1$s.</string>
     <string name="settingsPolicySourceProfile">le profil de configuration</string>
@@ -7318,7 +7318,7 @@
     <string name="settingsSecretsCrewElsewhere">Cet ordinateur ne peut pas confirmer que c’est vous : autorisez donc chaque utilisation d’un équipier une fois depuis %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Installez Infinitary depuis le paquet .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) ou Arch plutôt que l’AppImage : chacun installe cette confirmation.</string>
     <string name="settingsSecretsCrewOffApprover">Ou configurez un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.</string>
-    <string name="settingsSecretsCrewOffBody">Il ne peut pas confirmer que c’est vous, ce qu’exige l’autorisation d’une utilisation. Les utilisations enregistrées avec Toujours autoriser s’exécutent toujours, ce que vous conservez ici reste, et vos connexions dans Intégrations continuent de fonctionner.</string>
+    <string name="settingsSecretsCrewOffBody">Il ne peut pas confirmer que c’est vous, ce qu’exige l’autorisation d’une utilisation. Les utilisations enregistrées avec Toujours autoriser s’exécutent toujours, ce que vous conservez dans Secrets reste, et vos connexions dans Intégrations continuent de fonctionner.</string>
     <string name="settingsSecretsCrewOffNix">Installez Infinitary dans la configuration système de NixOS plutôt que dans un profil utilisateur : cela installe la confirmation.</string>
     <string name="settingsSecretsCrewOffNoDesktop">Cet ordinateur n’a pas de bureau sur son propre écran, où polkit pourrait vous le demander. Configurez plutôt un téléphone, un Mac ou un PC Windows pour approuver l’utilisation des secrets : sur un ordinateur qui contrôle votre second, activez Approuve l’utilisation des secrets sur la ligne de cet appareil dans Réglages → Appareils.</string>
     <string name="settingsSecretsCrewOffNoPassword">Votre compte Windows n’a pas de mot de passe : Windows n’a donc rien à vous demander. Définissez un mot de passe dans Paramètres Windows, Comptes, Options de connexion, où vous pouvez aussi configurer Windows Hello.</string>
@@ -7505,11 +7505,11 @@
         <item quantity="other">%1$s réponses n’avaient pas de prix</item>
     </plurals>
     <string name="settingsSpendNothing">Rien d’enregistré ce mois-ci</string>
-    <string name="settingsSteppedDownKept">Ce Mac met de côté sa propre fiche de cette période, et rien ne la rouvre.</string>
+    <string name="settingsSteppedDownKept">Cet ordinateur met de côté sa propre fiche de cette période, et rien ne la rouvre.</string>
     <string name="settingsSteppedDownLabel">Relayé</string>
-    <string name="settingsSteppedDownNothing">Rien : %1$s avait tout ce que ce Mac a enregistré.</string>
-    <string name="settingsSteppedDownSay">Ce Mac a fait tourner votre second jusqu’à ce que %1$s prenne le relais depuis sa copie de %2$s. Ce que ce Mac a enregistré ensuite n’a jamais atteint %1$s :</string>
-    <string name="settingsSteppedDownSayNone">Ce Mac a fait tourner votre second jusqu’à ce que %1$s prenne le relais. Ce que ce Mac a enregistré sans que cela atteigne %1$s :</string>
+    <string name="settingsSteppedDownNothing">Rien : %1$s avait tout ce que cet ordinateur a enregistré.</string>
+    <string name="settingsSteppedDownSay">Cet ordinateur a fait tourner votre second jusqu’à ce que %1$s prenne le relais depuis sa copie de %2$s. Ce que cet ordinateur a enregistré ensuite n’a jamais atteint %1$s :</string>
+    <string name="settingsSteppedDownSayNone">Cet ordinateur a fait tourner votre second jusqu’à ce que %1$s prenne le relais. Ce que cet ordinateur a enregistré sans que cela atteigne %1$s :</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s n\'est pas le compte %2$s actif.</string>
     <string name="settingsSubscriptionsAddAccount">Ajouter un compte</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">la connexion Antigravity de votre terminal</string>
@@ -7679,7 +7679,7 @@
     <string name="settingsTakeOverTaking">Prise du relais...</string>
     <string name="settingsTwoHomes">Un autre ordinateur dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
     <string name="settingsTwoHomesNamed">%1$s dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
-    <string name="settingsTwoHomesStay">Ce Mac reste avec %1$s. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.</string>
+    <string name="settingsTwoHomesStay">Cet ordinateur reste avec %1$s. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.</string>
     <string name="settingsUpdateChannelCask">Cette copie suit le cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Pour mettre à jour cette copie, exécute</string>
     <string name="settingsUsageAttributionRecorded">Certaines entrées datent d’avant la séparation des modèles : elles nomment le modèle enregistré à l’époque, et les anciens totaux Claude peuvent inclure d’autres modèles.</string>
