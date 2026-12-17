@@ -83,6 +83,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | direction (a standing knowledge entry) | توجيه | Plural "توجيهات"; its kinds are "تعليمة" (instruction) and "نصيحة" (advice). |
 | discard | تجاهل | The word Arabic interfaces use for discarding changes; "تم التجاهل" for "Discarded". |
 | drop (a task) | إسقاط | "أُسقطت" for "Dropped". |
+| dropdown (a card question's closed list of options) | قائمة منسدلة | A long list of like names, such as projects, on a card. |
 | Dynamic routing | التوزيع الديناميكي | |
 | early run (a held batch's checks run with its fix before the fix is approved) | التشغيل المبكر | |
 | End access (on a secret's row) | إنهاء الوصول | Ends what Allow for this task allowed. |

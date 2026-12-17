@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Escolha uma resposta para cada uma e depois pressione um botão para enviar toda
 Clicar dentro do cartão nunca envia nada por conta própria.
 Para enviar suas respostas sem escolher, pressione ⌘Enter (Ctrl+Enter no Linux e no Windows) em uma pergunta: elas vão como resposta, com o que estiver no campo de resposta, e o cartão continua.
 
+- Uma pergunta mostra suas opções à vista, e cada uma diz o que você ganha ao escolhê-la e do que abre mão.
+  Uma lista longa de nomes parecidos, como seus projetos, aparece como uma lista suspensa.
 - Nada é escolhido por você.
   A opção que o autor recomenda leva a marca **Recomendado**.
 - Uma pergunta que você pode pular marca essa opção como **Padrão**.

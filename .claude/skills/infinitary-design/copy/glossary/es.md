@@ -76,6 +76,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Done / Got it | Hecho / Entendido | |
 | draft (a pull request) | borrador | As in GitHub's Spanish docs. |
 | drop (a task) | abandonar | "Abandonada", kept apart from "descartar". |
+| dropdown (a card question's closed list of options) | lista desplegable | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | ejecución anticipada | |
 | End access (on a secret's row) | Terminar acceso | Ends what Allow for this task allowed. |
 | escalate (never said) | un modelo más potente | |

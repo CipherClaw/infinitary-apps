@@ -84,6 +84,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | disk image (.dmg) | ảnh đĩa | macOS's own word. |
 | Done / Got it (a note's button) | Xong / Đã hiểu | |
 | drop (a task) | bỏ qua | "Đã bỏ qua", kept apart from "hủy bỏ" (discard). |
+| dropdown (a card question's closed list of options) | danh sách thả xuống | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | lượt chạy sớm | |
 | End access (on a secret's row) | Kết thúc quyền truy cập | Ends what Allow for this task allowed. |
 | error (never said) | what happened | "Không thể gộp", "không thể thực hiện", never "lỗi" where a plain reason works. |

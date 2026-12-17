@@ -79,6 +79,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | discard | 丢弃 | |
 | Done / Got it | 完成 / 知道了 | |
 | drop (a task) | 放弃 | |
+| dropdown (a card question's closed list of options) | 下拉列表 | A long list of like names, such as projects, on a card. |
 | Dynamic routing | 动态分配 | Plain words for sending work to a level and then to the model with the most allowance left. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 提前运行 | |
 | End access (on a secret's row) | 结束访问 | Ends what Allow for this task allowed. |

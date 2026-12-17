@@ -84,6 +84,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Done / Got it | 完了 / 了解 | Note card buttons, quoted as 「完了」 and 「了解」 in sentences. |
 | draft (pull request) | ドラフト | GitHub's Japanese interface word. |
 | drop (a task) | 取りやめ | Softer than 中止 and distinct from 破棄. |
+| dropdown (a card question's closed list of options) | ドロップダウン | A long list of like names, such as projects, on a card. |
 | Dynamic routing | 動的な振り分け | Plain words for sending work to a level and then to the model with the most allowance left; ルーティング would be jargon. |
 | early run (a held batch's checks run with its fix before the fix is approved) | 先行実行 | |
 | End access (on a secret's row) | アクセスを終了 | Ends what Allow for this task allowed. |

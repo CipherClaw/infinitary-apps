@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "card-options-in-the-open",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Decision cards show every option and what it leads to",
+      "body": "A card's question now shows its options in the open, each saying what choosing it gets and gives up, instead of hiding short choices in dropdowns you had to open one by one. A long list of like names, such as your projects, still comes as a dropdown.",
+      "noPicture": "Nothing in the app is redrawn: the crew and first mate are told to lay out questions this way, so cards they write from now on read differently.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

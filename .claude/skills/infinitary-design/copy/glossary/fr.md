@@ -78,6 +78,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | discard | abandonner | "Abandonnée", "Abandon impossible". |
 | Done / Got it (a note's button) | Terminé / Compris | |
 | drop (a task) | écarter | "Écartée", kept apart from "abandonner" so each English word keeps one French word. |
+| dropdown (a card question's closed list of options) | liste déroulante | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | exécution anticipée | |
 | End access (on a secret's row) | Mettre fin à l’accès | Ends what Allow for this task allowed. |
 | error (never said) | what happened | "Fusion impossible", "n’a pas pu", never "erreur". |

@@ -13,7 +13,7 @@ source:
   "#notes-and-decisions":
     "bf6b3aee1900440d"
   "#answering-a-decision":
-    "bcfa5ef78ceec0be"
+    "27659f570cb7b6b8"
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
@@ -122,6 +122,8 @@ Esc 會回到你來自的那一欄；只有兩欄時，在對話中按 Esc 會�
 在卡片裡點選，本身絕不會送出任何東西。
 要不做選擇就送出答案，在問題裡按 ⌘Enter（Linux 和 Windows 上為 Ctrl+Enter）：答案會連同回覆欄裡寫的內容作為回覆送出，卡片會留著。
 
+- 問題會把選項都直接列出來，每個選項寫明選它能得到什麼、要放棄什麼。
+  一長串同類名稱，例如你的專案，會以下拉選單顯示。
 - 不會有選項替你預先選好。
   作者建議的選項會帶著 **建議** 標籤。
 - 可以略過的問題，則會在那個選項上標示 **預設**。
