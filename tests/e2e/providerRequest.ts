@@ -186,8 +186,11 @@ const SEAT_COMMAND_TOOL_NAMES = [
   `${CLAUDE_SEAT_TOOL_PREFIX}${SEAT_COMMAND_TOOL_NAME}`,
 ];
 
-/** A line of the list a first mate served commands is told its tools by: the tool, then its command. */
-const SEAT_COMMAND_LISTED = /^- ([a-z_]+): `([a-z-]+ [a-z-]+)` - /gm;
+/**
+ * A line of the list a first mate served commands is told its tools by: the tool, then the call
+ * template of its command, which opens with the command and verb.
+ */
+const SEAT_COMMAND_LISTED = /^- ([a-z_]+): `([a-z-]+ [a-z-]+)(?: [^`]*)?` - /gm;
 
 /**
  * The tools a first mate's request gives it, by each tool's own name: the
