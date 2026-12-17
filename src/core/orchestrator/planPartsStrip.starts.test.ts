@@ -435,7 +435,7 @@ describe("the plan card's strip of when each part and step starts", () => {
           needs: [{ on: "client" }],
         },
       ],
-      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: [api.key] }],
+      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: [api.key], at_merge: true }],
     });
     const body = shownBody(h);
     // The third review: the part and the step share the one row of their wait on the same task.
@@ -545,7 +545,7 @@ describe("the plan card's strip of when each part and step starts", () => {
     // The step waits on the guard's merge, so it starts later than approval: the chart.
     await h.planCard({
       ...declared,
-      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["guard"] }],
+      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["guard"], at_merge: true }],
     });
     const charted = sectionOf(shownBody(h));
     expect(charted).toContain('<ol class="inf-gantt-rows">');

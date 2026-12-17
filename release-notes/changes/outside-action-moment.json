@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "outside-action-moment",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Steps that tell people about a change wait for the moment you want",
+      "body": "A step that waits on the crew's work, such as telling someone a fix shipped, now always says when it can be done: once the work merges, once one of your project's tags holds it, or once an outside event comes, such as a deploy. Before, a step that said nothing came up at the merge, even when you wanted it after a release. The merge card names that wait under the step, and your first mate follows your word on which moment you prefer.",
+      "noPicture": "The only new thing on screen is one short line under a step on a merge card, too small to read in a hero picture.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

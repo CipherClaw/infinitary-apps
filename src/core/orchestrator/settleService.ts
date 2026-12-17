@@ -995,7 +995,7 @@ export class SettleService {
             { feed: true },
           );
         }
-        this.host.tasks.delivery.activateRequiredActions(taskId);
+        this.host.tasks.delivery.activateRequiredActions(taskId, undefined, true);
         this.host.tasks.delivery.activateAfterMergeSteps(
           taskId,
           actor === undefined ? undefined : closeActor(actor),

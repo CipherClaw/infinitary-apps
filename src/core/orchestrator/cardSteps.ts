@@ -14,9 +14,10 @@ import { TaskService } from "../tasks/taskService";
 
 /**
  * Refuses a step marked `now` that could not be filed at once: one on a merge
- * card, whose steps wait for its merge; one that waits for an answer, an
- * event or a tag, which only start_plan reads; and one that waits on a part
- * of the plan, which is filed only at the approval.
+ * card, whose steps wait for its merge; one with a `when`, which reads the
+ * captain's answers only start_plan reads; and one that waits on a part of
+ * the plan, which is filed only at the approval. A step filed now may name an
+ * event or a tag: filing holds its card on that wait.
  */
 export function checkStepsNow(
   steps: readonly RequiredAction[],
@@ -37,9 +38,9 @@ export function checkStepsNow(
     );
   for (const step of marked) {
     // i18n-exempt: a refusal served to the card's author, never shown to a person
-    if (step.when || step.waits_for || step.moment || step.moment_tag)
+    if (step.when)
       refuse(
-        `step ${step.id} carries now and a when, waits_for or moment, which only a step kept for the plan's approval takes. A step filed now waits only on the tasks its prerequisites name.`,
+        `step ${step.id} carries now and a when, which only a step kept for the plan's approval takes, since only start_plan reads the captain's answers.`,
       );
     const part = parts.find((one) => step.prerequisites.includes(one.id));
     // i18n-exempt: a refusal served to the card's author, never shown to a person

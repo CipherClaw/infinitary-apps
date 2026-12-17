@@ -127,7 +127,7 @@ struct PhoneAfterMerge: View {
                             entry("\(action["title"].text ?? "") · \(action["target"].text ?? "")", [
                                 action["consequence"].text,
                                 action["whyOnlyYou"].text.map { PhoneMessages.cardWhyOnlyYou(reason: $0) },
-                            ].compactMap { $0 })
+                            ].compactMap { $0 } + Self.stepMomentLines(action))
                         }
                     }
                 }
@@ -157,6 +157,16 @@ struct PhoneAfterMerge: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain).accessibilityIdentifier(id)
+    }
+
+    /// The Mac's stepMomentLines: when a step for the captain asks beyond the merge its lead names, a tag holding the
+    /// merged work or an outside event.
+    static func stepMomentLines(_ action: PhoneJSON) -> [String] {
+        let tag = action["moment"].text == "tag"
+            ? (action["moment_tag"].text.map { PhoneMessages.planNeedTagMatching(expression: $0) } ?? PhoneMessages.planNeedTag())
+            : nil
+        let event = action["waits_for"]["why"].text.map { PhoneMessages.planNeedEvent(event: $0) }
+        return [tag, event].compactMap { $0 }.map { PhoneMessages.planStepAsksAfter(need: $0) }
     }
 
     private func entry(_ title: String, _ lines: [String]) -> some View {

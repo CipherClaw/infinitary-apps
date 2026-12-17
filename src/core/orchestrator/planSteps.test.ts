@@ -78,15 +78,14 @@ describe("a plan's steps for the captain", () => {
     expect(h.steps()).toHaveLength(1);
   });
 
-  // A plan's step has no prerequisites before any of the plan's tasks exist.
-  it("are kept with no prerequisites when the plan card leaves them out", async () => {
+  // INF-14081's plan, part step-moment: a plan step lists its prerequisites, [] when none, as a part's needs do.
+  it("are refused when the plan card leaves their prerequisites out, keeping the steps it showed", async () => {
     const h = await plannerWithPlanCard();
     const { prerequisites: _none, ...declared } = GOOGLE_REQUEST;
-    await h.planCard({ required_actions: [declared] });
-    await tick();
-    expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.actions).toEqual([
-      { ...declared, prerequisites: [] },
-    ]);
+    await expect(h.planCard({ required_actions: [declared] })).rejects.toThrow(
+      "required_actions[0].prerequisites is required (a list)",
+    );
+    expect(h.tasks.get(h.taskId)?.delivery?.requiredActionOffer?.actions).toEqual([GOOGLE_REQUEST]);
   });
 
   // Only what the approved card showed is started.
@@ -463,7 +462,7 @@ describe("an approved plan's chain", () => {
           needs: [{ on: "part-2", moment: "merged", why: "the release that ships the chain" }],
         },
       ],
-      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["part-2"] }],
+      required_actions: [{ ...GOOGLE_REQUEST, prerequisites: ["part-2"], at_merge: true }],
     });
     h.supervisor.cardActions.act(h.plan.id, "build");
     await tick();

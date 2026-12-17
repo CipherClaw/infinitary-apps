@@ -94,6 +94,8 @@ export type CrewCore = {
 
   /** A rule's notes as a file, once the Scheduler is bound (docs/automation.md, "A rule's notes"). */
   ruleNotes(): RuleNotes | undefined;
+  /** Make the rule of each step filed waiting for its declared outside event (`HoldRules.watchDeclaredSteps`). */
+  watchDeclaredSteps(): void;
   /** Whether a task's events skip supervision: a review task itself. */
   bypassesSupervision(taskId: string): boolean;
   /** An emitter withdraws its own card (close_card). */

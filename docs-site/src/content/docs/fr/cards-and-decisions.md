@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "c858039fcef57c31"
+    "665007f04223af41"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Cartes et décisions
@@ -312,6 +312,8 @@ Chaque barre a la même longueur : l’app connaît l’ordre de démarrage des 
 Une légende sous le graphique nomme chaque marque qu’il dessine, et une partie qui livre une modification a sa case de revue minutieuse sur sa ligne ; une partie qui trouve seulement une réponse indique qu’elle ne modifie rien et n’a pas de case.
 Quand chaque partie et chaque étape démarre dès que vous approuvez le plan, la carte les liste sans le graphique, chacune avec son démarrage, sa condition et sa case de revue minutieuse.
 La carte d’une étape n’arrive qu’une fois que l’équipage a fini le travail dont elle a besoin.
+Chaque étape qui attend le travail de l’équipage dit quand elle peut être faite : dès que ce travail est fusionné, dès qu’un des tags de votre projet le contient, ou dès qu’un événement extérieur arrive, comme un déploiement.
+La carte de fusion nomme cette attente sous l’étape, et si vous dites à votre second lequel vous voulez, comme la première version stable, il suit votre parole.
 Une étape peut aussi attendre une version publiée : sa carte revient dès qu’un des tags de votre projet contient ce travail, et nomme le tag.
 Un plan peut l’indiquer sur sa carte, pour une étape ou pour une partie qui ne doit démarrer qu’une fois qu’une version publiée contient le travail dont elle a besoin, et le diagramme nomme cette attente dans sa ligne.
 

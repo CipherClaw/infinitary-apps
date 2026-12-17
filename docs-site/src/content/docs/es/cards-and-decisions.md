@@ -37,7 +37,7 @@ source:
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
-    "c858039fcef57c31"
+    "665007f04223af41"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Tarjetas y decisiones
@@ -312,6 +312,8 @@ Todas las barras miden lo mismo: la app sabe en qué orden empiezan las partes, 
 Una leyenda bajo el gráfico nombra cada marca que dibuja, y una parte que entrega un cambio tiene su casilla de revisión cuidadosa en su fila; una parte que solo encuentra una respuesta dice que no cambia nada y no tiene casilla.
 Cuando cada parte y cada paso empiezan en cuanto apruebas el plan, la tarjeta los enumera sin el gráfico, cada uno con su inicio, su condición y su casilla de revisión cuidadosa.
 La tarjeta de un paso llega solo cuando la tripulación termina el trabajo que el paso necesita.
+Cada paso que espera el trabajo de la tripulación dice cuándo se puede hacer: en cuanto ese trabajo se fusiona, en cuanto uno de los tags de tu proyecto lo contiene, o en cuanto llega un evento externo, como un despliegue.
+La tarjeta de fusión nombra esa espera bajo el paso, y si le dices a tu primer oficial cuál quieres, como la primera versión estable, sigue tu palabra.
 Un paso también puede esperar a una versión publicada: su tarjeta vuelve en cuanto uno de los tags de tu proyecto contiene ese trabajo, y nombra el tag.
 Un plan puede indicarlo en su tarjeta, para un paso o para una parte que solo debe empezar cuando una versión publicada contenga el trabajo que necesita, y el diagrama nombra esa espera en su fila.
 

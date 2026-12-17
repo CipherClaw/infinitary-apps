@@ -19,8 +19,15 @@ import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord, TaskStore } from "../storage/taskRecords";
 import type { TaskReferenceKind } from "../storage/taskReferenceStore";
 import { refuseApartFromParent } from "./projectMove";
-import { waitingStep } from "./queueWait";
+import { eventStartWait, waitingStep } from "./queueWait";
 import { repositoryName } from "./repositoryMove";
+import {
+  isSideEffectWait,
+  MOMENT_TAG_WITHOUT_TAG,
+  MOMENT_WITHOUT_SIDE_EFFECT,
+  momentMissingRefusal,
+  UPDATE_MOMENT_FIELDS,
+} from "./sideEffectMoment";
 import { TaskGraphRefusal } from "./taskGraph";
 import { MERGE_FROM_BESIDE_BRANCH_FROM, referenceRefusal } from "./taskRelationships";
 import type { TaskService, UpdateTaskPatch } from "./taskService";
@@ -67,20 +74,6 @@ export const SIDE_EFFECT_START_AT_APPROVAL =
 // i18n-exempt: served to the first mate, never shown to a person
 export const MERGE_FROM_START_AT_APPROVAL =
   "A task that combines others starts only once each has closed, so it takes no start_at_approval: clear one or the other.";
-
-/**
- * The refusal when a moment is named on work that is not a side-effect task
- * (docs/task-graph.md, "A side-effect task"): filing and editing refuse it
- * in the same words.
- */
-// i18n-exempt: served to the first mate, never shown to a person
-export const MOMENT_WITHOUT_SIDE_EFFECT =
-  "moment applies only to a side-effect task: set side_effect too, or leave moment out.";
-
-/** Why moment_tag was refused on a task whose moment is not a tag. */
-// i18n-exempt: served to the first mate, never shown to a person
-export const MOMENT_TAG_WITHOUT_TAG =
-  "moment_tag applies only to a side-effect task whose moment is tag: set moment tag too, or leave moment_tag out.";
 
 /**
  * The refusal when needs_merge names a task that is not one of the task's
@@ -424,7 +417,8 @@ export function updateTaskFields(
     if (patch.moment !== undefined) {
       const current = update.shape ?? record.shape;
       if (!current?.side_effect) throw new TaskGraphRefusal(MOMENT_WITHOUT_SIDE_EFFECT);
-      if (patch.moment !== (current.side_effect_moment ?? "merge")) {
+      // An explicit merge is saved too, so a reader tells it from a moment never named.
+      if (patch.moment !== current.side_effect_moment) {
         update.shape = withShapeKey(current, "side_effect_moment", patch.moment);
         // i18n-exempt: served to the first mate's tool, never shown to a person
         changes.push(`starts at the ${patch.moment}`);
@@ -442,6 +436,25 @@ export function updateTaskFields(
         // i18n-exempt: served to the first mate's tool, never shown to a person
         changes.push(expression ? `waits for a tag matching ${expression}` : "moment_tag cleared");
       }
+    }
+    // Marking work a side-effect task declares an outside action, so it names its moment too.
+    if (patch.sideEffect === true && !record.shape?.side_effect) {
+      const unsaid = momentMissingRefusal(
+        // i18n-exempt: served to the first mate's tool, never shown to a person
+        "This side-effect task",
+        {
+          moment: (update.shape ?? record.shape)?.side_effect_moment,
+          event:
+            eventStartWait(record) !== undefined ||
+            record.delivery?.captainAction?.requirements.some((entry) => entry.action.waits_for) ===
+              true,
+        },
+        writer.links
+          .listTo(id, "blocks")
+          .some((link) => isSideEffectWait(writer.resolve(link.fromId))),
+        UPDATE_MOMENT_FIELDS,
+      );
+      if (unsaid) throw new TaskGraphRefusal(unsaid);
     }
     // An expression belongs to the tag moment, so leaving that moment clears it.
     if (

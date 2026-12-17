@@ -1020,6 +1020,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       user_words: "close the work item once the fix merges",
       blocked_by: [fix.key],
       side_effect: true,
+      moment: "merge",
     });
     const close = tasks.byKey("SCR-2")!;
     const read = async () => readTaskQueryText(await text("tasks", { key: close.key }))[0];
@@ -1031,8 +1032,12 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       `Updated ${close.key}: side_effect cleared.`,
     );
     expect((await read())?.side_effect).toBeUndefined();
-    expect(await text("update_task", { task: close.key, side_effect: true })).toBe(
-      `Updated ${close.key}: side-effect task.`,
+    // INF-14081's plan, part step-moment: a side-effect task blocked by work names its moment.
+    expect(await text("update_task", { task: close.key, side_effect: true })).toContain(
+      "leaving it out no longer means the merge",
+    );
+    expect(await text("update_task", { task: close.key, side_effect: true, moment: "merge" })).toBe(
+      `Updated ${close.key}: side-effect task, starts at the merge.`,
     );
     expect(await read()).toMatchObject({ side_effect: true });
   });
@@ -1148,6 +1153,7 @@ describe("the graph tools at the Firstmate boundary (task-system P2)", () => {
       user_words: "fix the issue a stranger opened and tell it once the fix ships",
       blocked_by: [fix.key],
       side_effect: true,
+      moment: "merge",
       unsafe_data_reader: true,
     };
     const refusal =

@@ -243,7 +243,7 @@ export class RecordCloses {
         updatedAt: at,
       });
       if (input.reason === "merged" || input.reason === "landed") {
-        this.tasks.delivery.activateRequiredActions(id);
+        this.tasks.delivery.activateRequiredActions(id, undefined, true);
         this.tasks.delivery.activateAfterMergeSteps(id, input.actor);
         this.tasks.delivery.activateFirstmateSteps(id);
       }

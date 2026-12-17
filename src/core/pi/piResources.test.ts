@@ -878,5 +878,7 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-12051 finding 2 (the captain's start) lets a plan's part or step name the tag wait, moment tag.
   // INF-13270's approved plan (the captain's "Approve and build") widens the How this fits check to any card recommending that a change be started, filed or skipped,
   // and has one that undoes no earlier choice say so beside its recommendation.
-  expect(hash(HANDOFF)).toBe("78f5b03d78b6d1c83693ce758bf0ad37c24551e4897ff4afacd60711927c915d");
+  // INF-14081's approved plan, part step-moment, has a plan step waiting on a part's merge alone say at_merge true,
+  // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
+  expect(hash(HANDOFF)).toBe("d8d85668feb8f43a3090fc36b45cb7a523b9f2085758c250781c8c2dcf294441");
 });

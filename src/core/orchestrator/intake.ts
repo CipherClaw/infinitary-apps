@@ -23,9 +23,15 @@ import type { TaskLinkType } from "../storage/taskLinkStore";
 import type { TaskGate, TaskRecord, TaskStartPolicy } from "../storage/taskRecords";
 import { eventStartWait } from "../tasks/queueWait";
 import {
-  MERGE_FROM_START_AT_APPROVAL,
+  addedWaitRefusal,
+  isSideEffectWait,
   MOMENT_TAG_WITHOUT_TAG,
   MOMENT_WITHOUT_SIDE_EFFECT,
+  momentMissingRefusal,
+  TASK_MOMENT_FIELDS,
+} from "../tasks/sideEffectMoment";
+import {
+  MERGE_FROM_START_AT_APPROVAL,
   needsMergeKeys,
   SIDE_EFFECT_START_AT_APPROVAL,
   startAtApprovalNotABlocker,
@@ -612,6 +618,23 @@ export class TaskIntake {
     const badTag = tagExpressionRefusal(momentTag);
     // i18n-exempt: served to the first mate's tool, never shown to a person
     if (badTag) throw new TaskGraphRefusal(`Nothing was filed. ${badTag}`);
+    // One check at every door that declares an outside action (`momentMissingRefusal`).
+    const unsaid = sideEffect
+      ? momentMissingRefusal(
+          // i18n-exempt: served to the first mate's tool, never shown to a person
+          "This side-effect task",
+          {
+            moment,
+            event: input.gate
+              ? eventStartWait({ status: "open", gate: input.gate }) !== undefined
+              : false,
+          },
+          placement.blockedBy.some((id) => isSideEffectWait(this.options.tasks.get(id))),
+          TASK_MOMENT_FIELDS,
+        )
+      : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (unsaid) throw new TaskGraphRefusal(`Nothing was filed. ${unsaid}`);
     const needsMerge = this.needsMerge(input.shape?.needs_merge, placement.blockedBy, startAt);
     // The same two reader refusals a spawn answers, in create_task's words.
     if (input.shape?.unsafe_data_reader && placement.personal)
@@ -1204,6 +1227,10 @@ export class TaskIntake {
   linkTasks(fromRef: string, toRef: string, type: TaskLinkType): string {
     const from = this.resolveTaskRef(fromRef, "from");
     const to = this.resolveTaskRef(toRef, "to");
+    // A wait the first mate adds asks the moment its filing would have (`addedWaitRefusal`).
+    const unsaid = type === "blocks" ? addedWaitRefusal(to, from) : undefined;
+    // i18n-exempt: served to the first mate's tool, never shown to a person
+    if (unsaid) return `Not linked: ${unsaid}`;
     let created: boolean;
     try {
       created = this.options.tasks.graph.link(from.id, to.id, type, "firstmate");
