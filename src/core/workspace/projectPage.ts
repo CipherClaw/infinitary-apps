@@ -1,5 +1,6 @@
 import { lstatSync, realpathSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { HERE } from "@shared/deviceNames";
 import { isProjectPath, projectPagePathRefusal } from "@shared/projectPage";
 
 /**
@@ -23,7 +24,7 @@ export function projectFile(
   try {
     root = realpathSync(folder);
   } catch {
-    return { refusal: `${capitalized(place)} is not on this Mac.` };
+    return { refusal: `${capitalized(place)} is not on ${HERE.this}.` };
   }
   const parts = path.split("/");
   let at = root;

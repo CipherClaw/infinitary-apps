@@ -207,12 +207,12 @@ export const HOME_MOVE_WORDS = {
       computer,
     }),
   uncommitted: (path: string) =>
-    `${path} has changes that are not committed. The move carries every commit and branch, and leaves these changes in the folder here.`,
+    `${path} has changes that are not committed. The move carries every commit and branch, and leaves these changes in the folder on ${HERE.this}.`,
   dictation: (name: string) =>
     `Dictation stays off in ${HERE.this}'s window once your first mate runs on ${name}. Dictate from ${name}'s own window.`,
   started: (name: string) => `Moving your first mate to ${name}.`,
   cancelling: "Cancelling the move.",
-  cancelled: "The move was cancelled. Your first mate stays here.",
+  cancelled: `The move was cancelled. Your first mate stays on ${HERE.this}.`,
   tooLate: (name: string) =>
     `Your first mate has already stopped to move to ${name}, so the move can no longer be cancelled.`,
   /**
@@ -247,18 +247,18 @@ export const HOME_MOVE_WORDS = {
   arriving: (name: string) => `Starting your first mate on ${name}.`,
   moved: (name: string) => `Your first mate now runs on ${name}.`,
   failed: (name: string, why: string) =>
-    `Your first mate could not move to ${name}, and stays here. ${why}`,
+    `Your first mate could not move to ${name}, and stays on ${HERE.this}. ${why}`,
   waitingFor: (name: string) =>
     `Waiting for ${name} to answer. Your first mate starts again on one computer only, once ${name} says where it is.`,
   notDropped: (name: string, why: string) =>
-    `${name} has not dropped the move yet, so your first mate stays stopped here and asks again. ${why}`,
+    `${name} has not dropped the move yet, so your first mate stays stopped on ${HERE.this} and asks again. ${why}`,
   stillAsking: (name: string) =>
-    `${HERE.This} is still asking ${name}. Your first mate can start here again only once ${name} has been out of reach for a while.`,
+    `${HERE.This} is still asking ${name}. Your first mate can start on ${HERE.this} again only once ${name} has been out of reach for a while.`,
   startedHere: (name: string) =>
-    `Your first mate starts here again. If ${name} comes back running it too, your devices stay with ${HERE.this} and refuse ${name}.`,
+    `Your first mate starts on ${HERE.this} again. If ${name} comes back running it too, your devices stay with ${HERE.this} and refuse ${name}.`,
   notStarted: (name: string) => `${name} could not start your first mate.`,
   taskStopped: (handle: string) =>
     `The move of ${handle} stopped before it reached the other computer.`,
   failedAfterStop: (name: string, why: string) =>
-    `Your first mate could not move to ${name}. It starts again here with nothing lost. ${why}`,
+    `Your first mate could not move to ${name}. It starts again on ${HERE.this} with nothing lost. ${why}`,
 };

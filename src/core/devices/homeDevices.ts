@@ -197,6 +197,8 @@ export type DevicesCrew = {
 };
 
 export async function startHomeDevices(options: {
+  /** This computer's own name (`ownComputerName`), which a name chosen for it in Devices replaces. */
+  ownName: string;
   host: Pick<HostCapabilities, "app" | "resourceMemory" | "diskDiscovery">;
   paths: Pick<
     AppPaths,
@@ -399,7 +401,8 @@ export async function startHomeDevices(options: {
       repeat: restClock.every,
     },
     computers: () => [
-      { computerId: null, label: HERE.This },
+      // Named on every screen, its own window's included: each window draws the same readings.
+      { computerId: null, label: devices.names.own() ?? options.ownName },
       ...devices
         .list()
         .filter((device) => deviceRunsWork(device.kind))

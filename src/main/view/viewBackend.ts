@@ -66,6 +66,7 @@ import {
   signInEndedSchema,
   signInPageSchema,
 } from "@shared/ipc";
+import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
 import type { PanelSettingName } from "@shared/panelSettingNames";
 import { panelSettingsNow } from "@shared/panelSettings";
@@ -102,7 +103,7 @@ import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
-import { namedCards, namedHere, namedHereError } from "./namedHere";
+import { namedHere, namedHereError } from "./namedHere";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";

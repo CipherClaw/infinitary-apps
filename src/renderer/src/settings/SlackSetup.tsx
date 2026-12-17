@@ -4,6 +4,7 @@ import { INTEGRATION_NAME_MAX } from "@shared/integrations";
 import { SLACK_MCP_ADDRESS, SLACK_NAME, slackCreateAppPage } from "@shared/slack";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button, Input } from "../design";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { addSigningIn, type McpFormWait } from "./McpAddForm";
 
 /**
@@ -33,6 +34,8 @@ export function SlackSetup({
   onCancel: () => void;
 }) {
   const ids = useId();
+  // Secrets are the first mate's computer's, so another computer's window names it.
+  const here = useHereAs();
   const box = useRef<HTMLFormElement>(null);
   const [name, setName] = useState(named || SLACK_NAME);
   const [clientId, setClientId] = useState("");
@@ -161,7 +164,7 @@ export function SlackSetup({
         >
           {problem}
         </span>
-        <p className="fm-integrations-notice-closing">{m.integrationsSlackSetupStays()}</p>
+        <p className="fm-integrations-notice-closing">{here(m.integrationsSlackSetupStays())}</p>
         {waiting || (
           <div className="fm-forges-aside-actions">
             <Button

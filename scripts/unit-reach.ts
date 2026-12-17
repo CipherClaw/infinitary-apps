@@ -1222,6 +1222,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/axi/captainCommands.test.ts",
       "src/core/core.boot.projectFiles.test.ts",
       "src/core/core.boot.test.ts",
+      "src/core/core.computersReadingsName.test.ts",
       "src/core/core.connection.phonePush.test.ts",
       "src/core/core.connection.test.ts",
       "src/core/core.contract.test.ts",

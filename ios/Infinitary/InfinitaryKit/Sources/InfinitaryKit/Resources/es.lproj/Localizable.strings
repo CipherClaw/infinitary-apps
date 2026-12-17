@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "Guardar la clave de recuperación aparte";
 "secretsMacConfirmBring" = "dar claves guardadas a un programa una vez para traer secretos en %1$@";
 "secretsMacHomeCannotConfirm" = "%2$@ no puede confirmar que eres tú, así que permite este uso en %1$@.";
-"secretsMacSaveOnHomeTask" = "Guarda una decisión en %1$@. Este Mac solo puede permitir esta vez o para esta tarea.";
+"secretsMacSaveOnHomeTask" = "Guarda una decisión en %1$@. Esta computadora solo puede permitir esta vez o para esta tarea.";
 "secretsMoveReasonApprovers" = "Mudar los Secretos y los dispositivos que aprueban de tu primer oficial a %1$@, sellados para que solo %1$@ pueda abrirlos.";
 "secretsMoveReplaceReason" = "Usar los Secretos que tu primer oficial trajo de su computadora anterior, reemplazar los valores guardados en esta computadora, restablecer todos los permisos guardados y conservar los dispositivos que aprueban que trajo.";
 "secretsMoveWaitingBody" = "Tus Secretos llegaron con tu primer oficial, sellados para que solo esta computadora pueda abrirlos. Su llavero estaba bloqueado u ocupado, así que aún no están abiertos. Desbloquéalo en esta computadora y luego pulsa Volver a intentar.";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "Tu primer oficial sigue trabajando sin esta ventana";
 "settingsCommandStopping" = "Deteniendo...";
 "settingsControllingAway" = "%1$@ está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.";
-"settingsControllingCarriedOn" = "%1$@ tiene ahora una sola fila para este Mac, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.";
+"settingsControllingCarriedOn" = "%1$@ tiene ahora una sola fila para esta computadora, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.";
 "settingsControllingJoined" = "se unió %2$@ · %1$@";
 "settingsControllingLabel" = "Controlando";
 "settingsControllingLeave" = "¿Salir de %1$@? Esta computadora deja de controlarlo.";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "Bloqueado: %1$@.";
 "settingsPolicyListBlockedNone" = "No hay nada bloqueado.";
 "settingsPolicyLocalApproval" = "Permiso en esta computadora";
-"settingsPolicyLocalApprovalOn" = "Obligatorio. Otro dispositivo no controla nada aquí hasta que alguien frente a esta computadora lo permita.";
+"settingsPolicyLocalApprovalOn" = "Obligatorio. Otro dispositivo no controla nada en esta computadora hasta que alguien frente a ella lo permita.";
 "settingsPolicyLocalYesEnd" = "Retirar todos los permisos";
 "settingsPolicyLocalYesStanding" = "%1$@ puede controlar esta computadora hasta %2$@.";
 "settingsPolicyLocalYeses" = "Permisos dados en esta computadora";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "Desactivado. Los tripulantes no reciben habilidades de las carpetas propias de un proyecto. Su AGENTS.md o CLAUDE.md se sigue cargando.";
 "settingsPolicyRunbook" = "el manual %1$@";
 "settingsPolicyRunbooks" = "Manuales";
-"settingsPolicyRunbooksMissing" = "No instalados aquí: %1$@.";
+"settingsPolicyRunbooksMissing" = "No instalados en esta computadora: %1$@.";
 "settingsPolicyRunbooksOff" = "Siempre desactivados: %1$@.";
 "settingsPolicyRunbooksOn" = "Siempre activados: %1$@.";
 "settingsPolicySourceProfile" = "el perfil de configuración";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "Esta computadora no puede confirmar que eres tú, así que permite cada uso de un tripulante una vez desde %1$@.";
 "settingsSecretsCrewOffAppImage" = "Instala Infinitary desde el paquete .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) o de Arch en lugar de la AppImage: cada uno instala esa confirmación.";
 "settingsSecretsCrewOffApprover" = "O configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.";
-"settingsSecretsCrewOffBody" = "No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes aquí se queda, y tus inicios de sesión en Integraciones siguen funcionando.";
+"settingsSecretsCrewOffBody" = "No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes en Secretos se queda, y tus inicios de sesión en Integraciones siguen funcionando.";
 "settingsSecretsCrewOffNix" = "Instala Infinitary en la configuración del sistema de NixOS en lugar de un perfil de usuario: así se instala la confirmación.";
 "settingsSecretsCrewOffNoDesktop" = "Esta computadora no tiene un escritorio en su propia pantalla, donde polkit pueda preguntarte. En su lugar, configura un teléfono, Mac o PC con Windows para que apruebe usos de secretos: en una computadora que controle a tu primer oficial, activa Aprueba usos de secretos en la fila de ese dispositivo en Configuración → Dispositivos.";
 "settingsSecretsCrewOffNoPassword" = "Tu cuenta de Windows no tiene contraseña, así que Windows no tiene nada que pedirte. Pon una contraseña en Configuración de Windows, Cuentas, Opciones de inicio de sesión, donde también puedes configurar Windows Hello.";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "Unos %1$@ este mes, estimado";
 "settingsSpendNoEstimate" = "Sin estimación este mes";
 "settingsSpendNothing" = "Nada registrado este mes";
-"settingsSteppedDownKept" = "Este Mac aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.";
+"settingsSteppedDownKept" = "Esta computadora aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.";
 "settingsSteppedDownLabel" = "Relevado";
-"settingsSteppedDownNothing" = "Nada: %1$@ tenía todo lo que guardó este Mac.";
-"settingsSteppedDownSay" = "Este Mac ejecutó a tu primer oficial hasta que %1$@ tomó el relevo desde su copia de %2$@. Lo que este Mac guardó después nunca llegó a %1$@:";
-"settingsSteppedDownSayNone" = "Este Mac ejecutó a tu primer oficial hasta que %1$@ tomó el relevo. Lo que este Mac guardó y nunca llegó a %1$@:";
+"settingsSteppedDownNothing" = "Nada: %1$@ tenía todo lo que guardó esta computadora.";
+"settingsSteppedDownSay" = "Esta computadora ejecutó a tu primer oficial hasta que %1$@ tomó el relevo desde su copia de %2$@. Lo que esta computadora guardó después nunca llegó a %1$@:";
+"settingsSteppedDownSayNone" = "Esta computadora ejecutó a tu primer oficial hasta que %1$@ tomó el relevo. Lo que esta computadora guardó y nunca llegó a %1$@:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ no es la cuenta activa de %2$@.";
 "settingsSubscriptionsAddAccount" = "Agregar cuenta";
 "settingsSubscriptionsAntigravityTerminalLogin" = "el inicio de sesión de Antigravity que usa tu terminal";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "Tomando el relevo...";
 "settingsTwoHomes" = "Otra computadora también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.";
 "settingsTwoHomesNamed" = "%1$@ también dice que ejecuta a tu primer oficial, después de tomar el relevo por su cuenta.";
-"settingsTwoHomesStay" = "Este Mac se queda con %1$@. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.";
+"settingsTwoHomesStay" = "Esta computadora se queda con %1$@. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.";
 "settingsUpdateChannelCask" = "Esta copia sigue el cask de Homebrew %1$@.";
 "settingsUpdateChannelCommand" = "Para actualizar esta copia, ejecuta";
 "settingsUsageAttributionRecorded" = "Algunos registros son de antes de que los modelos se guardaran por separado: nombran el modelo registrado entonces, y los totales antiguos de Claude pueden incluir otros modelos.";

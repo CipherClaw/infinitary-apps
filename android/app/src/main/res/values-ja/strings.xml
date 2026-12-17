@@ -4895,7 +4895,7 @@
         <item quantity="other">%2$s でシークレットの使用 %1$s 件をそれぞれのタスクで許可する</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s ではご本人の確認ができません。%1$s でこの使用を許可してください。</string>
-    <string name="secretsMacSaveOnHomeTask">%1$sで決定を保存してください。この Mac で許可できるのは今回のみか、このタスクでの許可です。</string>
+    <string name="secretsMacSaveOnHomeTask">%1$sで決定を保存してください。このコンピューターで許可できるのは今回のみか、このタスクでの許可です。</string>
     <string name="secretsMoveReasonApprovers">一等航海士のシークレットと承認するデバイスを %1$s へ移し、%1$s だけが開けるように封をします。</string>
     <string name="secretsMoveReplaceReason">一等航海士が以前のコンピューターから持ってきたシークレットを使い、このコンピューターに保存された値を置き換え、保存されたすべての許可をリセットし、持ってきた承認するデバイスを残します。</string>
     <string name="secretsMoveWaitingBody">シークレットは、このコンピューターだけが開けるように封をして一等航海士と一緒に届きました。キーチェーンがロック中か使用中だったため、まだ開いていません。このコンピューターでロックを解除してから「もう一度試す」を押してください。</string>
@@ -5261,7 +5261,7 @@
     <string name="settingsCommandStopTitle">一等航海士はこのウインドウがなくても作業を続けます</string>
     <string name="settingsCommandStopping">停止中...</string>
     <string name="settingsControllingAway">%1$s と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。</string>
-    <string name="settingsControllingCarriedOn">%1$s はこの Mac を 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。</string>
+    <string name="settingsControllingCarriedOn">%1$s はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。</string>
     <string name="settingsControllingJoined">%2$s に参加 · %1$s</string>
     <string name="settingsControllingLabel">操作中</string>
     <string name="settingsControllingLeave">%1$s から離脱しますか？このコンピューターはそれを操作しなくなります。</string>
@@ -6413,7 +6413,7 @@
     <string name="settingsPolicyListBlocked">ブロック中: %1$s。</string>
     <string name="settingsPolicyListBlockedNone">何もブロックされていません。</string>
     <string name="settingsPolicyLocalApproval">このコンピューターでの許可</string>
-    <string name="settingsPolicyLocalApprovalOn">必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはここで何も操作しません。</string>
+    <string name="settingsPolicyLocalApprovalOn">必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはこのコンピューターで何も操作しません。</string>
     <string name="settingsPolicyLocalYesEnd">すべての許可を終了</string>
     <string name="settingsPolicyLocalYesStanding">%1$s は %2$s までこのコンピューターを操作できます。</string>
     <string name="settingsPolicyLocalYeses">このコンピューターで出した許可</string>
@@ -6447,7 +6447,7 @@
     <string name="settingsPolicyRepositorySkillsOff">オフ。乗組員はプロジェクト自身のフォルダーにあるスキルを受け取りません。AGENTS.md または CLAUDE.md は引き続き読み込まれます。</string>
     <string name="settingsPolicyRunbook">ランブック「%1$s」</string>
     <string name="settingsPolicyRunbooks">ランブック</string>
-    <string name="settingsPolicyRunbooksMissing">ここにはインストールされていません: %1$s。</string>
+    <string name="settingsPolicyRunbooksMissing">このコンピューターにはインストールされていません: %1$s。</string>
     <string name="settingsPolicyRunbooksOff">常にオフ: %1$s。</string>
     <string name="settingsPolicyRunbooksOn">常にオン: %1$s。</string>
     <string name="settingsPolicySourceProfile">構成プロファイル</string>
@@ -6850,7 +6850,7 @@
     <string name="settingsSecretsCrewElsewhere">このコンピュータではご本人の確認ができないため、乗組員の使用はそれぞれ%1$sから1回ずつ許可してください。</string>
     <string name="settingsSecretsCrewOffAppImage">AppImageではなく、.deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）またはArchのパッケージからInfinitaryを入れてください。どれもこの確認を入れます。</string>
     <string name="settingsSecretsCrewOffApprover">または、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。</string>
-    <string name="settingsSecretsCrewOffBody">このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、ここに保管したものは残り、連携のサインインも引き続き使えます。</string>
+    <string name="settingsSecretsCrewOffBody">このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、シークレットに保管したものは残り、連携のサインインも引き続き使えます。</string>
     <string name="settingsSecretsCrewOffNix">ユーザープロファイルではなく、NixOSのシステム設定にInfinitaryを入れてください。そうすると確認が入ります。</string>
     <string name="settingsSecretsCrewOffNoDesktop">このコンピューター自体の画面には、polkitが確認を求められるデスクトップがありません。代わりに、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。</string>
     <string name="settingsSecretsCrewOffNoPassword">お使いの Windows アカウントにはパスワードがないため、Windows が確認を求められるものがありません。Windows の設定、アカウント、サインイン オプションでパスワードを設定してください。Windows Hello もそこで設定できます。</string>
@@ -7031,11 +7031,11 @@
         <item quantity="other">%1$s件の返答に価格がありませんでした</item>
     </plurals>
     <string name="settingsSpendNothing">今月の記録はありません</string>
-    <string name="settingsSteppedDownKept">この Mac はその間の自分の記録を別に取っておき、二度と開きません。</string>
+    <string name="settingsSteppedDownKept">このコンピューターはその間の自分の記録を別に取っておき、二度と開きません。</string>
     <string name="settingsSteppedDownLabel">引き渡し済み</string>
-    <string name="settingsSteppedDownNothing">ありません。%1$s はこの Mac が保存した内容をすべて持っていました。</string>
-    <string name="settingsSteppedDownSay">この Mac は、%1$s が %2$s 時点のコピーから引き継ぐまで一等航海士を実行していました。その後この Mac が保存した内容は %1$s に届いていません:</string>
-    <string name="settingsSteppedDownSayNone">この Mac は、%1$s が引き継ぐまで一等航海士を実行していました。この Mac が保存して %1$s に届いていない内容:</string>
+    <string name="settingsSteppedDownNothing">ありません。%1$s はこのコンピューターが保存した内容をすべて持っていました。</string>
+    <string name="settingsSteppedDownSay">このコンピューターは、%1$s が %2$s 時点のコピーから引き継ぐまで一等航海士を実行していました。その後このコンピューターが保存した内容は %1$s に届いていません:</string>
+    <string name="settingsSteppedDownSayNone">このコンピューターは、%1$s が引き継ぐまで一等航海士を実行していました。このコンピューターが保存して %1$s に届いていない内容:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s はアクティブな %2$s アカウントではありません。</string>
     <string name="settingsSubscriptionsAddAccount">アカウントを追加</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">ターミナルで使っている Antigravity サインイン</string>
@@ -7201,7 +7201,7 @@
     <string name="settingsTakeOverTaking">引き継いでいます...</string>
     <string name="settingsTwoHomes">別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。</string>
     <string name="settingsTwoHomesNamed">%1$s も、自分で引き継いだあと一等航海士を実行していると言っています。</string>
-    <string name="settingsTwoHomesStay">この Mac は %1$s のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。</string>
+    <string name="settingsTwoHomesStay">このコンピューターは %1$s のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。</string>
     <string name="settingsUpdateChannelCask">このコピーは Homebrew の cask %1$s に従います。</string>
     <string name="settingsUpdateChannelCommand">このコピーをアップデートするには、次を実行します:</string>
     <string name="settingsUsageAttributionRecorded">一部の記録はモデルを分けて記録する前のものです。当時記録されたモデル名を示しており、古い Claude の合計には他のモデルが含まれることがあります。</string>

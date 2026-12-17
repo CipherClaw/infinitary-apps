@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "Save the separate recovery key";
 "secretsMacConfirmBring" = "give kept keys to a program once to bring secrets on %1$@";
 "secretsMacHomeCannotConfirm" = "%2$@ cannot confirm it is you, so allow this use on %1$@.";
-"secretsMacSaveOnHomeTask" = "Save a decision on %1$@. This Mac can allow only this time or for this task.";
+"secretsMacSaveOnHomeTask" = "Save a decision on %1$@. This computer can allow only this time or for this task.";
 "secretsMoveReasonApprovers" = "Move your first mate's Secrets and approving devices to %1$@, sealed so only %1$@ can open them.";
 "secretsMoveReplaceReason" = "Use the Secrets your first mate brought from its earlier computer, replace this computer's stored values, reset all saved permissions and keep the approving devices it brought.";
 "secretsMoveWaitingBody" = "Your Secrets came with your first mate, sealed so only this computer can open them. Its keychain was locked or busy, so they are not open yet. Unlock it on this computer, then press Try again.";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "Your first mate keeps working without this window";
 "settingsCommandStopping" = "Stopping...";
 "settingsControllingAway" = "%1$@ is out of reach, so it lists this computer until you remove it there.";
-"settingsControllingCarriedOn" = "%1$@ keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.";
+"settingsControllingCarriedOn" = "%1$@ keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.";
 "settingsControllingJoined" = "joined %2$@ · %1$@";
 "settingsControllingLabel" = "Controlling";
 "settingsControllingLeave" = "Leave %1$@? This computer stops controlling it.";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "Blocked: %1$@.";
 "settingsPolicyListBlockedNone" = "Nothing is blocked.";
 "settingsPolicyLocalApproval" = "A yes on this computer";
-"settingsPolicyLocalApprovalOn" = "Required. Another device drives nothing here until someone at this computer says yes.";
+"settingsPolicyLocalApprovalOn" = "Required. Another device drives nothing on this computer until someone at it says yes.";
 "settingsPolicyLocalYesEnd" = "End every yes";
 "settingsPolicyLocalYesStanding" = "%1$@ may drive this computer until %2$@.";
 "settingsPolicyLocalYeses" = "Yeses given on this computer";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "Off. Crewmates get no skills from a project's own folders. Its AGENTS.md or CLAUDE.md still loads.";
 "settingsPolicyRunbook" = "the %1$@ runbook";
 "settingsPolicyRunbooks" = "Runbooks";
-"settingsPolicyRunbooksMissing" = "Not installed here: %1$@.";
+"settingsPolicyRunbooksMissing" = "Not installed on this computer: %1$@.";
 "settingsPolicyRunbooksOff" = "Kept off: %1$@.";
 "settingsPolicyRunbooksOn" = "Kept on: %1$@.";
 "settingsPolicySourceProfile" = "the configuration profile";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "This computer cannot confirm it is you, so allow each crewmate's use once from %1$@.";
 "settingsSecretsCrewOffAppImage" = "Install Infinitary from the .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) or Arch package instead of the AppImage: each installs that confirmation.";
 "settingsSecretsCrewOffApprover" = "Or set up a phone, Mac or Windows PC to approve secret uses: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.";
-"settingsSecretsCrewOffBody" = "It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.";
+"settingsSecretsCrewOffBody" = "It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.";
 "settingsSecretsCrewOffNix" = "Install Infinitary in your NixOS system configuration instead of a user profile: that installs the confirmation.";
 "settingsSecretsCrewOffNoDesktop" = "This computer has no desktop at its own screen, where polkit could ask you. Set up a phone, Mac or Windows PC to approve secret uses instead: on a computer that controls your first mate, turn on Approves secret uses on that device's row in Settings → Devices.";
 "settingsSecretsCrewOffNoPassword" = "Your Windows account has no password, so Windows has nothing to ask you for. Set a password in Windows Settings, Accounts, Sign-in options, where you can set up Windows Hello too.";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "About %1$@ this month, estimated";
 "settingsSpendNoEstimate" = "No estimate this month";
 "settingsSpendNothing" = "Nothing recorded this month";
-"settingsSteppedDownKept" = "This Mac keeps its own record of that time set aside, and nothing opens it again.";
+"settingsSteppedDownKept" = "This computer keeps its own record of that time set aside, and nothing opens it again.";
 "settingsSteppedDownLabel" = "Stepped down";
-"settingsSteppedDownNothing" = "Nothing: %1$@ had everything this Mac saved.";
-"settingsSteppedDownSay" = "This Mac ran your first mate until %1$@ took over from its copy of %2$@. What this Mac saved after that never reached %1$@:";
-"settingsSteppedDownSayNone" = "This Mac ran your first mate until %1$@ took over. What this Mac saved that never reached %1$@:";
+"settingsSteppedDownNothing" = "Nothing: %1$@ had everything this computer saved.";
+"settingsSteppedDownSay" = "This computer ran your first mate until %1$@ took over from its copy of %2$@. What this computer saved after that never reached %1$@:";
+"settingsSteppedDownSayNone" = "This computer ran your first mate until %1$@ took over. What this computer saved that never reached %1$@:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ is not the active %2$@ account.";
 "settingsSubscriptionsAddAccount" = "Add account";
 "settingsSubscriptionsAntigravityTerminalLogin" = "the Antigravity sign-in your terminal uses";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "Taking over...";
 "settingsTwoHomes" = "Another computer also says it runs your first mate, after a takeover of its own.";
 "settingsTwoHomesNamed" = "%1$@ also says it runs your first mate, after a takeover of its own.";
-"settingsTwoHomesStay" = "This Mac stays with %1$@. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.";
+"settingsTwoHomesStay" = "This computer stays with %1$@. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.";
 "settingsUpdateChannelCask" = "This copy follows the Homebrew cask %1$@.";
 "settingsUpdateChannelCommand" = "To update this copy, run";
 "settingsUsageAttributionRecorded" = "Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.";

@@ -843,7 +843,7 @@ export function signInAgainCard(
     title: `Sign in to ${signIn.name} on ${HERE.this}`,
     meta: signIn.name,
     body: [
-      `<p>Your first mate moved here from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} here so your first mate and crew can use it.</p>`,
+      `<p>Your first mate moved to ${HERE.this} from ${escapeHtml(from)}, which keeps its own sign-ins. Sign in to ${name} on ${HERE.this} so your first mate and crew can use it.</p>`,
       cardWordsMark([SIGN_IN_AGAIN_NOT_NOW]),
     ].join(""),
     actions: [

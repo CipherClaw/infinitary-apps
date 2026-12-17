@@ -409,6 +409,7 @@
         "!src/core/core.lineWait.test.ts",
         "!src/core/core.connection.test.ts",
         "!src/core/core.connection.phonePush.test.ts",
+        "!src/core/core.computersReadingsName.test.ts",
         "!src/main/homeConnection.remoteAccess.test.ts",
         "!src/core/dispatcher.media.test.ts",
         "!src/core/dispatcher.panelReads.test.ts",

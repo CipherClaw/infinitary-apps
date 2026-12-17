@@ -1,4 +1,4 @@
-import { COMPUTER, HERE } from "@shared/deviceNames";
+import { COMPUTER, HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { ZodError } from "zod";
 
@@ -160,7 +160,7 @@ export const REQUEST_COPY = {
   },
   "inf:devices:reach-at": { fallback: m.settingsControllingReachFailed(), prefix: "" },
   "inf:devices:address:set": {
-    fallback: `Could not change where devices find ${HERE.this}. Please try again.`,
+    fallback: `Could not change where devices find ${HOME.the}. Please try again.`,
     prefix: "",
   },
   "inf:repos:folder:set": {

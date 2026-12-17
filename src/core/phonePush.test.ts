@@ -9,6 +9,7 @@ import {
 } from "@shared/phonePush";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NOTICE_BODY_LIMIT } from "./notifications";
+import { signInAgainCard } from "./orchestrator/hostCards";
 import { GLANCE_TITLE_CUT } from "./phoneGlance";
 import {
   APPLE_PAYLOAD_LIMIT,
@@ -1218,5 +1219,60 @@ describe("the phone sender beside a window that has the focus", () => {
     const { arrive, pushed } = focusedNotifiers();
     arrive("card-while-focused");
     expect(pushed()).toEqual([]);
+  });
+});
+
+// INF-14374's approved plan, part 1: a phone is never the first mate's computer, so the push of
+// a card that computer wrote itself names it before it is sealed, as a window on another
+// computer names the card; a card someone else wrote keeps its words.
+describe("the push of a card the first mate's computer wrote itself", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("names that computer where its words say this computer, and only on its own cards", () => {
+    const relay = relayStandIn();
+    vi.stubGlobal("fetch", relay.fetch);
+    const phone = registration();
+    const notifier = cardNotifiers({
+      notifications: { supported: () => false, focused: () => false, show: () => {} },
+      someoneHere: new SomeoneHere(),
+      switchedOn: () => true,
+      phones: {
+        pushTargets: () => [{ deviceId: PHONE, registration: phone }],
+        forgetPush: () => {},
+        letterBoxes: () => [],
+        noteLetterRead: () => {},
+        takeLetter: () => "ignored",
+      },
+      relay: "https://push.getinfinitary.com/v1/push",
+      every: () => () => {},
+      homeName: () => "Mac mini",
+    });
+    notifier.observe([]);
+    const own = signInAgainCard(
+      "card-sign-in-codex",
+      { kind: "provider", id: "codex", name: "Codex" },
+      "MacBook Pro",
+    );
+    const crewmates = stageCard("card-crewmate", {
+      title: "Restart Infinitary on this computer",
+      body: "<p>Quit and reopen Infinitary on this computer.</p>",
+    });
+    notifier.observe([
+      { ...own, status: "ready", createdAt: 1_000_000, currentUpdateSeen: false },
+      crewmates,
+    ]);
+    const pushed = relay.posts.map((post) =>
+      openAsThePhone(phone.key, phonePushRelayRequestSchema.parse(JSON.parse(post.body)).sealed),
+    );
+    expect(pushed.map((card) => [card.cardId, card.body])).toEqual([
+      [
+        "card-sign-in-codex",
+        "Sign in to Codex on Mac mini\nYour first mate moved to Mac mini from MacBook Pro, which keeps its own sign-ins. Sign in to Codex on Mac mini so your first mate and crew can use it.",
+      ],
+      [
+        "card-crewmate",
+        "Restart Infinitary on this computer\nQuit and reopen Infinitary on this computer.",
+      ],
+    ]);
   });
 });

@@ -1,6 +1,10 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { aDevice, COMPUTER, deviceNoun, HERE, HOME, hereAs } from "./deviceNames";
+import { aDevice, COMPUTER, deviceNoun, HERE, HERE_IN, HOME, hereAs } from "./deviceNames";
 import type { DeviceSystem } from "./devices";
+import { inLanguage } from "./i18n/current";
+import * as m from "./i18n/messages.generated";
 import { platformProfile } from "./platform";
 import { remoteLoginWords } from "./remoteLogin";
 
@@ -48,5 +52,45 @@ describe("the first mate's computer named on a view", () => {
     expect(hereAs(said, "MacBook Pro")).not.toContain(HERE.this);
     expect(hereAs(`${HERE.This} only.`, "MacBook Pro")).toBe("MacBook Pro only.");
     expect(hereAs(said, null)).toBe(said);
+  });
+});
+
+// INF-14374's approved plan, part 1: the naming works in every catalog language, not only English,
+// so a window in German no longer shows "diesem Computer" for the first mate's computer.
+describe("the first mate's computer named in every catalog language", () => {
+  const languages = readdirSync(join(import.meta.dirname, "i18n", "messages"));
+
+  it("knows how each catalog language writes this computer", () => {
+    expect(Object.keys(HERE_IN).sort()).toEqual([...languages].sort());
+    for (const language of languages) {
+      const forms = (HERE_IN[language] ?? []).map((form) =>
+        typeof form === "string" ? form : form[0],
+      );
+      expect(forms, language).toContain(inLanguage(language, () => m.placeThisComputer()));
+    }
+  });
+
+  it("names it in a sentence each language's catalog gives", () => {
+    const named = (language: string) =>
+      hereAs(
+        inLanguage(language, () => m.settingsPolicyRunbooksMissing({ items: "Release notes" })),
+        "Mac mini",
+      );
+    expect(named("en")).toBe("Not installed on Mac mini: Release notes.");
+    expect(named("de")).toBe("Auf Mac mini nicht installiert: Release notes.");
+    expect(named("pt-BR")).toBe("Não instalados em Mac mini: Release notes.");
+    expect(named("ru")).toBe("Не установлены на Mac mini: Release notes.");
+    expect(named("ja")).toBe("Mac miniにはインストールされていません: Release notes。");
+    expect(named("zh-Hans")).toBe("未在Mac mini上安装：Release notes。");
+    expect(named("ar")).toBe("غير مثبّتة على Mac mini: Release notes.");
+    expect(named("pl")).toBe("Niezainstalowane na komputerze Mac mini: Release notes.");
+    expect(
+      hereAs(
+        inLanguage("de", () => m.settingsBudgetHint()),
+        "Mac mini",
+      ),
+    ).toBe(
+      "Gezählt nach den geschätzten Kosten jeder Antwort auf jedem Computer, ab Mitternacht, Montag oder dem 1. in der Zeit von Mac mini.",
+    );
   });
 });

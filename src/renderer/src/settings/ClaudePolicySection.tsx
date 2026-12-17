@@ -1,6 +1,7 @@
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { ROW_GAP, SECTION_GAP, SETTINGS_QUIET_TEXT, SectionLabel, SettingRow } from "./settingRows";
 
 /**
@@ -23,6 +24,8 @@ function ModeValue({ value, words }: { value: string; words: string }) {
 }
 
 export function ClaudePolicySection() {
+  // The policy is the first mate's computer's Claude Code's, so another computer's window names it.
+  const here = useHereAs();
   const [mode, setMode] = useState<ClaudeCrewMode | null>(null);
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export function ClaudePolicySection() {
       <div
         style={{ fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT, marginBottom: ROW_GAP }}
       >
-        {m.settingsClaudePolicyIntro()}
+        {here(m.settingsClaudePolicyIntro())}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
         <SettingRow

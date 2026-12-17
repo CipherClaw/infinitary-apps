@@ -4895,7 +4895,7 @@
         <item quantity="other">cho phép %1$s lần dùng Bí mật trong tác vụ của từng lần trên %2$s</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s không thể xác nhận đó là bạn, nên hãy cho phép lần dùng này trên %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Hãy lưu quyết định trên %1$s. Máy Mac này chỉ có thể cho phép lần này hoặc trong tác vụ này.</string>
+    <string name="secretsMacSaveOnHomeTask">Hãy lưu quyết định trên %1$s. Máy tính này chỉ có thể cho phép lần này hoặc trong tác vụ này.</string>
     <string name="secretsMoveReasonApprovers">Chuyển Bí mật và các thiết bị duyệt của thuyền phó sang %1$s, được niêm phong để chỉ %1$s mới mở được.</string>
     <string name="secretsMoveReplaceReason">Dùng Bí mật mà thuyền phó mang từ máy tính trước, thay thế các giá trị đã lưu trên máy tính này, đặt lại mọi quyền đã lưu và giữ lại các thiết bị duyệt mà nó mang theo.</string>
     <string name="secretsMoveWaitingBody">Bí mật của bạn đã chuyển sang cùng thuyền phó, được niêm phong để chỉ máy tính này mới mở được. Chuỗi khóa của máy đang bị khóa hoặc bận nên chúng chưa được mở. Hãy mở khóa trên máy tính này rồi nhấn Thử lại.</string>
@@ -5261,7 +5261,7 @@
     <string name="settingsCommandStopTitle">Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này</string>
     <string name="settingsCommandStopping">Đang dừng…</string>
     <string name="settingsControllingAway">%1$s đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.</string>
-    <string name="settingsControllingCarriedOn">%1$s hiện giữ một hàng cho máy Mac này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.</string>
+    <string name="settingsControllingCarriedOn">%1$s hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.</string>
     <string name="settingsControllingJoined">đã tham gia %2$s · %1$s</string>
     <string name="settingsControllingLabel">Đang điều khiển</string>
     <string name="settingsControllingLeave">Rời khỏi %1$s? Máy tính này sẽ ngừng điều khiển máy đó.</string>
@@ -6413,7 +6413,7 @@
     <string name="settingsPolicyListBlocked">Đã chặn: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">Không chặn gì.</string>
     <string name="settingsPolicyLocalApproval">Sự đồng ý trên máy tính này</string>
-    <string name="settingsPolicyLocalApprovalOn">Bắt buộc. Thiết bị khác không điều khiển được gì ở đây cho đến khi người ngồi trước máy tính này đồng ý.</string>
+    <string name="settingsPolicyLocalApprovalOn">Bắt buộc. Thiết bị khác không điều khiển được gì trên máy tính này cho đến khi người ngồi trước máy đồng ý.</string>
     <string name="settingsPolicyLocalYesEnd">Kết thúc mọi sự đồng ý</string>
     <string name="settingsPolicyLocalYesStanding">%1$s có thể điều khiển máy tính này đến %2$s.</string>
     <string name="settingsPolicyLocalYeses">Các sự đồng ý đã cho trên máy tính này</string>
@@ -6447,7 +6447,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Tắt. Thủy thủ không nhận kỹ năng nào từ thư mục riêng của dự án. AGENTS.md hoặc CLAUDE.md của dự án vẫn được nạp.</string>
     <string name="settingsPolicyRunbook">quy trình %1$s</string>
     <string name="settingsPolicyRunbooks">Quy trình</string>
-    <string name="settingsPolicyRunbooksMissing">Chưa cài đặt ở đây: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">Chưa cài đặt trên máy tính này: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Luôn tắt: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Luôn bật: %1$s.</string>
     <string name="settingsPolicySourceProfile">hồ sơ cấu hình</string>
@@ -6850,7 +6850,7 @@
     <string name="settingsSecretsCrewElsewhere">Máy tính này không thể xác nhận đó là bạn, nên hãy cho phép từng lần dùng của thủy thủ từ %1$s.</string>
     <string name="settingsSecretsCrewOffAppImage">Hãy cài Infinitary từ gói .deb (Ubuntu, Debian), .rpm (Fedora, openSUSE) hoặc Arch thay vì AppImage: các gói đó cài sẵn tính năng xác nhận này.</string>
     <string name="settingsSecretsCrewOffApprover">Hoặc thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.</string>
-    <string name="settingsSecretsCrewOffBody">Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu ở đây vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.</string>
+    <string name="settingsSecretsCrewOffBody">Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu trong Bí mật vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.</string>
     <string name="settingsSecretsCrewOffNix">Hãy cài Infinitary trong cấu hình hệ thống NixOS của bạn thay vì hồ sơ người dùng: cách đó sẽ cài tính năng xác nhận.</string>
     <string name="settingsSecretsCrewOffNoDesktop">Máy tính này không có màn hình nền trên chính màn hình của nó, nơi polkit có thể hỏi bạn. Thay vào đó, hãy thiết lập một điện thoại, máy Mac hoặc máy tính Windows để duyệt việc dùng bí mật: trên máy tính điều khiển thuyền phó của bạn, hãy bật Duyệt việc dùng bí mật ở hàng của thiết bị đó trong Cài đặt → Thiết bị.</string>
     <string name="settingsSecretsCrewOffNoPassword">Tài khoản Windows của bạn không có mật khẩu nên Windows không có gì để hỏi bạn. Hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập; tại đó bạn cũng có thể thiết lập Windows Hello.</string>
@@ -7031,11 +7031,11 @@
         <item quantity="other">%1$s câu trả lời không có giá</item>
     </plurals>
     <string name="settingsSpendNothing">Tháng này chưa ghi nhận gì</string>
-    <string name="settingsSteppedDownKept">Máy Mac này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.</string>
+    <string name="settingsSteppedDownKept">Máy tính này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.</string>
     <string name="settingsSteppedDownLabel">Đã nhường quyền</string>
-    <string name="settingsSteppedDownNothing">Không có gì: %1$s đã có mọi thứ máy Mac này lưu.</string>
-    <string name="settingsSteppedDownSay">Máy Mac này đã chạy thuyền phó cho đến khi %1$s tiếp quản từ bản sao lúc %2$s. Những gì máy Mac này lưu sau đó chưa bao giờ tới %1$s:</string>
-    <string name="settingsSteppedDownSayNone">Máy Mac này đã chạy thuyền phó cho đến khi %1$s tiếp quản. Những gì máy Mac này lưu nhưng chưa bao giờ tới %1$s:</string>
+    <string name="settingsSteppedDownNothing">Không có gì: %1$s đã có mọi thứ máy tính này lưu.</string>
+    <string name="settingsSteppedDownSay">Máy tính này đã chạy thuyền phó cho đến khi %1$s tiếp quản từ bản sao lúc %2$s. Những gì máy tính này lưu sau đó chưa bao giờ tới %1$s:</string>
+    <string name="settingsSteppedDownSayNone">Máy tính này đã chạy thuyền phó cho đến khi %1$s tiếp quản. Những gì máy tính này lưu nhưng chưa bao giờ tới %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s không phải là tài khoản %2$s đang dùng.</string>
     <string name="settingsSubscriptionsAddAccount">Thêm tài khoản</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">đăng nhập Antigravity mà Terminal của bạn sử dụng</string>
@@ -7201,7 +7201,7 @@
     <string name="settingsTakeOverTaking">Đang tiếp quản...</string>
     <string name="settingsTwoHomes">Một máy tính khác cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.</string>
     <string name="settingsTwoHomesNamed">%1$s cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.</string>
-    <string name="settingsTwoHomesStay">Máy Mac này vẫn đi theo %1$s. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.</string>
+    <string name="settingsTwoHomesStay">Máy tính này vẫn đi theo %1$s. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.</string>
     <string name="settingsUpdateChannelCask">Bản này theo cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Để cập nhật bản này, hãy chạy</string>
     <string name="settingsUsageAttributionRecorded">Một số mục ghi đến từ thời điểm các mô hình chưa được tách riêng: chúng ghi tên mô hình tại thời điểm đó, và tổng số cũ của Claude có thể bao gồm các mô hình khác.</string>

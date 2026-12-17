@@ -130,6 +130,7 @@ import {
 import { type OpenLocalDoor, openLocalDoor } from "./localDoor";
 import { FIRST_REQUEST_ID, OrderTooLongError } from "./orderFrame";
 import { answerPair } from "./pairRequest";
+import { phoneNamed, phoneNamedPush } from "./phoneNamed";
 import { reposFor } from "./projectFileCompatibility";
 import { socketRoute } from "./remoteRoute";
 import { readBody } from "./requestBody";
@@ -666,16 +667,21 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           if (client.welcomed && client.role === "view")
             send(
               client,
-              terminalStepPush(
-                cardPushFor(
-                  entry,
-                  client.spelling,
-                  client.cardReads,
-                  client.sharedCards,
-                  client.actionReads,
-                  client.unreadLook,
+              phoneNamedPush(
+                client,
+                channel,
+                terminalStepPush(
+                  cardPushFor(
+                    entry,
+                    client.spelling,
+                    client.cardReads,
+                    client.sharedCards,
+                    client.actionReads,
+                    client.unreadLook,
+                  ),
+                  terminalReadsOf(client),
                 ),
-                terminalReadsOf(client),
+                homeName(),
               ),
               { seq: entry.seq, channel, spelling: client.spelling },
             );
@@ -936,16 +942,21 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client,
           replaced
             ? replacedFrame(entry.seq, channelIn(REPLACED_PUSH_CHANNEL, client.spelling))
-            : terminalStepPush(
-                cardPushFor(
-                  entry,
-                  client.spelling,
-                  client.cardReads,
-                  client.sharedCards,
-                  client.actionReads,
-                  client.unreadLook,
+            : phoneNamedPush(
+                client,
+                entry.channel,
+                terminalStepPush(
+                  cardPushFor(
+                    entry,
+                    client.spelling,
+                    client.cardReads,
+                    client.sharedCards,
+                    client.actionReads,
+                    client.unreadLook,
+                  ),
+                  terminalReadsOf(client),
                 ),
-                terminalReadsOf(client),
+                name,
               ),
           { seq: entry.seq, channel: replaced ? REPLACED_PUSH_CHANNEL : entry.channel, spelling },
         );
@@ -1101,8 +1112,12 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           channel === "inf:cards:list"
             ? legacyCardSnapshot(value, client.cardReads)
             : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
-        const kinds =
-          client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read);
+        const kinds = phoneNamed(
+          client,
+          channel,
+          client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read),
+          homeName(),
+        );
         reply({
           ok: true,
           value: client.role === "view" ? terminalStepFor(kinds, terminalReadsOf(client)) : kinds,

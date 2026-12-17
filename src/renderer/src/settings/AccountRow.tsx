@@ -683,7 +683,7 @@ export function AccountRow({
         >
           {modelCheck.state === "running"
             ? m.settingsSubscriptionsModelCheckRunning()
-            : modelCheck.text}
+            : here(modelCheck.text)}
         </div>
       )}
       {(useOnOpen || onAnswerUseOn) && useOn && (

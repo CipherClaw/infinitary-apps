@@ -126,7 +126,7 @@ export function requiredActionCard(
         ? saidMark(said("cardRequiredActionTerminalCompletes"), "p")
         : manual
           ? "<p>Your confirmation runs nothing.</p>"
-          : "<p>Your first mate will check a fresh connection from this computer. Opening Settings does not complete this action.</p>") +
+          : "<p>Your first mate will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>") +
       (terminal ? COPY_SCRIPT : ""),
     actions: [
       {

@@ -549,8 +549,10 @@ export async function createServices(
   const starterDir = host.app.packaged ? undefined : settingFrom(process.env, DEV_STARTER_SETTING);
   const starter = starterDir ? readStarterSession(starterDir.trim()) : null;
   startTimings.mark("stores-quota");
+  const sourceComputer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
   // The home's devices, each named where they are taken apart below (docs/devices.md).
   const homeDevices = await startHomeDevices({
+    ownName: sourceComputer,
     host,
     paths,
     standIns,
@@ -649,6 +651,7 @@ export async function createServices(
       records: recordReader,
     });
   taskFacts.cost = usage.taskCostOf;
+  const homeName = (): string => devices.names.own() ?? sourceComputer;
   const { notifier, someoneHere } = startHomeNotifier({
     host,
     settings,
@@ -659,9 +662,8 @@ export async function createServices(
     repos,
     cardStore,
     board: () => taskProtocol.board(),
+    homeName,
   });
-  const sourceComputer = await ownComputerName({ packaged: host.app.packaged, env: process.env });
-  const homeName = (): string => devices.names.own() ?? sourceComputer;
   const sourceLocation = {
     isPackaged: host.app.packaged,
     resourcesPath: host.app.resourcesDir,

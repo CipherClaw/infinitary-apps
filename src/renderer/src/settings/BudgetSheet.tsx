@@ -10,6 +10,7 @@ import type { RowMenuItem } from "../design";
 import { Button, Input } from "../design";
 import { SettingError } from "./settingRows";
 import "./budgetSheet.css";
+import { useHereAs } from "../devices/useFirstMatePlace";
 
 /**
  * The spending budget sheet (docs/quota.md, "A spending budget"): under a
@@ -112,6 +113,8 @@ export function BudgetSheet({
   const [wrong, setWrong] = useState(false);
   const amountId = useId();
   const periodId = useId();
+  // The limit counts on the first mate's computer's clock, so another computer's window names it.
+  const here = useHereAs();
 
   const send = (budget: AccountBudget | null) => {
     setSaving(true);
@@ -197,7 +200,7 @@ export function BudgetSheet({
             </select>
           </div>
         </div>
-        <p className="fm-budget-hint">{m.settingsBudgetHint()}</p>
+        <p className="fm-budget-hint">{here(m.settingsBudgetHint())}</p>
         <div className="fm-budget-acts">
           <Button
             variant="primary"

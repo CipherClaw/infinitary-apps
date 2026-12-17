@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "アーカイブとは別の復元キーを保存";
 "secretsMacConfirmBring" = "%1$@ でシークレットを取り込むため、保管中のキーをプログラムに一度だけ渡す";
 "secretsMacHomeCannotConfirm" = "%2$@ ではご本人の確認ができません。%1$@ でこの使用を許可してください。";
-"secretsMacSaveOnHomeTask" = "%1$@で決定を保存してください。この Mac で許可できるのは今回のみか、このタスクでの許可です。";
+"secretsMacSaveOnHomeTask" = "%1$@で決定を保存してください。このコンピューターで許可できるのは今回のみか、このタスクでの許可です。";
 "secretsMoveReasonApprovers" = "一等航海士のシークレットと承認するデバイスを %1$@ へ移し、%1$@ だけが開けるように封をします。";
 "secretsMoveReplaceReason" = "一等航海士が以前のコンピューターから持ってきたシークレットを使い、このコンピューターに保存された値を置き換え、保存されたすべての許可をリセットし、持ってきた承認するデバイスを残します。";
 "secretsMoveWaitingBody" = "シークレットは、このコンピューターだけが開けるように封をして一等航海士と一緒に届きました。キーチェーンがロック中か使用中だったため、まだ開いていません。このコンピューターでロックを解除してから「もう一度試す」を押してください。";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "一等航海士はこのウインドウがなくても作業を続けます";
 "settingsCommandStopping" = "停止中...";
 "settingsControllingAway" = "%1$@ と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。";
-"settingsControllingCarriedOn" = "%1$@ はこの Mac を 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。";
+"settingsControllingCarriedOn" = "%1$@ はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。";
 "settingsControllingJoined" = "%2$@ に参加 · %1$@";
 "settingsControllingLabel" = "操作中";
 "settingsControllingLeave" = "%1$@ から離脱しますか？このコンピューターはそれを操作しなくなります。";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "ブロック中: %1$@。";
 "settingsPolicyListBlockedNone" = "何もブロックされていません。";
 "settingsPolicyLocalApproval" = "このコンピューターでの許可";
-"settingsPolicyLocalApprovalOn" = "必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはここで何も操作しません。";
+"settingsPolicyLocalApprovalOn" = "必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはこのコンピューターで何も操作しません。";
 "settingsPolicyLocalYesEnd" = "すべての許可を終了";
 "settingsPolicyLocalYesStanding" = "%1$@ は %2$@ までこのコンピューターを操作できます。";
 "settingsPolicyLocalYeses" = "このコンピューターで出した許可";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "オフ。乗組員はプロジェクト自身のフォルダーにあるスキルを受け取りません。AGENTS.md または CLAUDE.md は引き続き読み込まれます。";
 "settingsPolicyRunbook" = "ランブック「%1$@」";
 "settingsPolicyRunbooks" = "ランブック";
-"settingsPolicyRunbooksMissing" = "ここにはインストールされていません: %1$@。";
+"settingsPolicyRunbooksMissing" = "このコンピューターにはインストールされていません: %1$@。";
 "settingsPolicyRunbooksOff" = "常にオフ: %1$@。";
 "settingsPolicyRunbooksOn" = "常にオン: %1$@。";
 "settingsPolicySourceProfile" = "構成プロファイル";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "このコンピュータではご本人の確認ができないため、乗組員の使用はそれぞれ%1$@から1回ずつ許可してください。";
 "settingsSecretsCrewOffAppImage" = "AppImageではなく、.deb（Ubuntu、Debian）、.rpm（Fedora、openSUSE）またはArchのパッケージからInfinitaryを入れてください。どれもこの確認を入れます。";
 "settingsSecretsCrewOffApprover" = "または、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。";
-"settingsSecretsCrewOffBody" = "このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、ここに保管したものは残り、連携のサインインも引き続き使えます。";
+"settingsSecretsCrewOffBody" = "このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、シークレットに保管したものは残り、連携のサインインも引き続き使えます。";
 "settingsSecretsCrewOffNix" = "ユーザープロファイルではなく、NixOSのシステム設定にInfinitaryを入れてください。そうすると確認が入ります。";
 "settingsSecretsCrewOffNoDesktop" = "このコンピューター自体の画面には、polkitが確認を求められるデスクトップがありません。代わりに、シークレットの使用を承認するスマートフォン、Mac、Windows PCを設定してください。一等航海士の操作を行うコンピューターで「設定 → デバイス」を開き、そのデバイスの行にある「シークレットの使用を承認」をオンにします。";
 "settingsSecretsCrewOffNoPassword" = "お使いの Windows アカウントにはパスワードがないため、Windows が確認を求められるものがありません。Windows の設定、アカウント、サインイン オプションでパスワードを設定してください。Windows Hello もそこで設定できます。";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "今月は約%1$@(推定)";
 "settingsSpendNoEstimate" = "今月の推定はありません";
 "settingsSpendNothing" = "今月の記録はありません";
-"settingsSteppedDownKept" = "この Mac はその間の自分の記録を別に取っておき、二度と開きません。";
+"settingsSteppedDownKept" = "このコンピューターはその間の自分の記録を別に取っておき、二度と開きません。";
 "settingsSteppedDownLabel" = "引き渡し済み";
-"settingsSteppedDownNothing" = "ありません。%1$@ はこの Mac が保存した内容をすべて持っていました。";
-"settingsSteppedDownSay" = "この Mac は、%1$@ が %2$@ 時点のコピーから引き継ぐまで一等航海士を実行していました。その後この Mac が保存した内容は %1$@ に届いていません:";
-"settingsSteppedDownSayNone" = "この Mac は、%1$@ が引き継ぐまで一等航海士を実行していました。この Mac が保存して %1$@ に届いていない内容:";
+"settingsSteppedDownNothing" = "ありません。%1$@ はこのコンピューターが保存した内容をすべて持っていました。";
+"settingsSteppedDownSay" = "このコンピューターは、%1$@ が %2$@ 時点のコピーから引き継ぐまで一等航海士を実行していました。その後このコンピューターが保存した内容は %1$@ に届いていません:";
+"settingsSteppedDownSayNone" = "このコンピューターは、%1$@ が引き継ぐまで一等航海士を実行していました。このコンピューターが保存して %1$@ に届いていない内容:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ はアクティブな %2$@ アカウントではありません。";
 "settingsSubscriptionsAddAccount" = "アカウントを追加";
 "settingsSubscriptionsAntigravityTerminalLogin" = "ターミナルで使っている Antigravity サインイン";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "引き継いでいます...";
 "settingsTwoHomes" = "別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。";
 "settingsTwoHomesNamed" = "%1$@ も、自分で引き継いだあと一等航海士を実行していると言っています。";
-"settingsTwoHomesStay" = "この Mac は %1$@ のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。";
+"settingsTwoHomesStay" = "このコンピューターは %1$@ のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。";
 "settingsUpdateChannelCask" = "このコピーは Homebrew の cask %1$@ に従います。";
 "settingsUpdateChannelCommand" = "このコピーをアップデートするには、次を実行します:";
 "settingsUsageAttributionRecorded" = "一部の記録はモデルを分けて記録する前のものです。当時記録されたモデル名を示しており、古い Claude の合計には他のモデルが含まれることがあります。";

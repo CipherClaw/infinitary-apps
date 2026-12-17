@@ -4325,7 +4325,7 @@
 "secretsKeySaveTitle" = "Separaten Wiederherstellungsschlüssel sichern";
 "secretsMacConfirmBring" = "einem Programm einmal aufbewahrte Schlüssel geben, um Geheimnisse auf %1$@ zu übernehmen";
 "secretsMacHomeCannotConfirm" = "%2$@ kann nicht bestätigen, dass du es bist. Erlaube diese Nutzung darum auf %1$@.";
-"secretsMacSaveOnHomeTask" = "Speichere eine Entscheidung auf %1$@. Dieser Mac kann nur für dieses Mal oder für diese Aufgabe erlauben.";
+"secretsMacSaveOnHomeTask" = "Speichere eine Entscheidung auf %1$@. Dieser Computer kann nur für dieses Mal oder für diese Aufgabe erlauben.";
 "secretsMoveReasonApprovers" = "Die Geheimnisse und freigebenden Geräte deines ersten Offiziers auf %1$@ übertragen, so versiegelt, dass nur %1$@ sie öffnen kann.";
 "secretsMoveReplaceReason" = "Die Geheimnisse verwenden, die dein erster Offizier von seinem früheren Computer mitgebracht hat, die auf diesem Computer gespeicherten Werte ersetzen, alle gespeicherten Berechtigungen zurücksetzen und die mitgebrachten freigebenden Geräte behalten.";
 "secretsMoveWaitingBody" = "Deine Geheimnisse sind mit deinem ersten Offizier gekommen, so versiegelt, dass nur dieser Computer sie öffnen kann. Sein Schlüsselbund war gesperrt oder belegt, daher sind sie noch nicht geöffnet. Entsperre ihn auf diesem Computer und wähle dann „Erneut versuchen“.";
@@ -4664,7 +4664,7 @@
 "settingsCommandStopTitle" = "Dein erster Offizier arbeitet ohne dieses Fenster weiter";
 "settingsCommandStopping" = "Wird gestoppt ...";
 "settingsControllingAway" = "%1$@ ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.";
-"settingsControllingCarriedOn" = "%1$@ führt diesen Mac jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.";
+"settingsControllingCarriedOn" = "%1$@ führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.";
 "settingsControllingJoined" = "beigetreten %2$@ · %1$@";
 "settingsControllingLabel" = "Steuerung";
 "settingsControllingLeave" = "%1$@ verlassen? Dieser Computer hört auf, ihn zu steuern.";
@@ -5750,7 +5750,7 @@
 "settingsPolicyListBlocked" = "Gesperrt: %1$@.";
 "settingsPolicyListBlockedNone" = "Nichts ist gesperrt.";
 "settingsPolicyLocalApproval" = "Zustimmung an diesem Computer";
-"settingsPolicyLocalApprovalOn" = "Erforderlich. Ein anderes Gerät steuert hier nichts, bis jemand an diesem Computer zustimmt.";
+"settingsPolicyLocalApprovalOn" = "Erforderlich. Ein anderes Gerät steuert auf diesem Computer nichts, bis jemand an ihm zustimmt.";
 "settingsPolicyLocalYesEnd" = "Jede Zustimmung beenden";
 "settingsPolicyLocalYesStanding" = "%1$@ darf diesen Computer bis %2$@ steuern.";
 "settingsPolicyLocalYeses" = "An diesem Computer erteilte Zustimmungen";
@@ -5784,7 +5784,7 @@
 "settingsPolicyRepositorySkillsOff" = "Aus. Crewmitglieder bekommen keine Skills aus den Ordnern eines Projekts. Seine AGENTS.md oder CLAUDE.md wird weiter geladen.";
 "settingsPolicyRunbook" = "der Leitfaden %1$@";
 "settingsPolicyRunbooks" = "Leitfäden";
-"settingsPolicyRunbooksMissing" = "Hier nicht installiert: %1$@.";
+"settingsPolicyRunbooksMissing" = "Auf diesem Computer nicht installiert: %1$@.";
 "settingsPolicyRunbooksOff" = "Bleibt aus: %1$@.";
 "settingsPolicyRunbooksOn" = "Bleibt an: %1$@.";
 "settingsPolicySourceProfile" = "dem Konfigurationsprofil";
@@ -6145,7 +6145,7 @@
 "settingsSecretsCrewElsewhere" = "Dieser Computer kann nicht bestätigen, dass du es bist, darum erlaube jede Nutzung eines Crewmitglieds einmal von %1$@ aus.";
 "settingsSecretsCrewOffAppImage" = "Installiere Infinitary aus dem .deb- (Ubuntu, Debian), .rpm- (Fedora, openSUSE) oder Arch-Paket statt aus dem AppImage: Jedes davon installiert diese Bestätigung.";
 "settingsSecretsCrewOffApprover" = "Oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.";
-"settingsSecretsCrewOffBody" = "Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du hier aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.";
+"settingsSecretsCrewOffBody" = "Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du unter Geheimnisse aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.";
 "settingsSecretsCrewOffNix" = "Installiere Infinitary in deiner NixOS-Systemkonfiguration statt in einem Benutzerprofil: Das installiert die Bestätigung.";
 "settingsSecretsCrewOffNoDesktop" = "Dieser Computer hat keinen Desktop an seinem eigenen Bildschirm, wo polkit dich fragen könnte. Richte stattdessen ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.";
 "settingsSecretsCrewOffNoPassword" = "Dein Windows-Konto hat kein Passwort, darum hat Windows nichts, wonach es dich fragen kann. Lege unter Windows-Einstellungen, Konten, Anmeldeoptionen ein Passwort fest; dort kannst du auch Windows Hello einrichten.";
@@ -6317,11 +6317,11 @@
 "settingsSpendMonth" = "Etwa %1$@ diesen Monat, geschätzt";
 "settingsSpendNoEstimate" = "Diesen Monat keine Schätzung";
 "settingsSpendNothing" = "Diesen Monat nichts erfasst";
-"settingsSteppedDownKept" = "Dieser Mac legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.";
+"settingsSteppedDownKept" = "Dieser Computer legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.";
 "settingsSteppedDownLabel" = "Abgegeben";
-"settingsSteppedDownNothing" = "Nichts: %1$@ hatte alles, was dieser Mac speicherte.";
-"settingsSteppedDownSay" = "Dieser Mac führte deinen ersten Offizier aus, bis %1$@ von seiner Kopie, Stand %2$@, übernahm. Was dieser Mac danach speicherte, hat %1$@ nie erreicht:";
-"settingsSteppedDownSayNone" = "Dieser Mac führte deinen ersten Offizier aus, bis %1$@ übernahm. Was dieser Mac speicherte und %1$@ nie erreichte:";
+"settingsSteppedDownNothing" = "Nichts: %1$@ hatte alles, was dieser Computer speicherte.";
+"settingsSteppedDownSay" = "Dieser Computer führte deinen ersten Offizier aus, bis %1$@ von seiner Kopie, Stand %2$@, übernahm. Was dieser Computer danach speicherte, hat %1$@ nie erreicht:";
+"settingsSteppedDownSayNone" = "Dieser Computer führte deinen ersten Offizier aus, bis %1$@ übernahm. Was dieser Computer speicherte und %1$@ nie erreichte:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ ist nicht das aktive %2$@-Konto.";
 "settingsSubscriptionsAddAccount" = "Konto hinzufügen";
 "settingsSubscriptionsAntigravityTerminalLogin" = "die Antigravity-Anmeldung deines Terminals";
@@ -6481,7 +6481,7 @@
 "settingsTakeOverTaking" = "Wird übernommen...";
 "settingsTwoHomes" = "Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.";
 "settingsTwoHomesNamed" = "%1$@ sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.";
-"settingsTwoHomesStay" = "Dieser Mac bleibt bei %1$@. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.";
+"settingsTwoHomesStay" = "Dieser Computer bleibt bei %1$@. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.";
 "settingsUpdateChannelCask" = "Diese Kopie folgt dem Homebrew-Cask %1$@.";
 "settingsUpdateChannelCommand" = "Um diese Kopie zu aktualisieren, führe aus:";
 "settingsUsageAttributionRecorded" = "Manche Einträge stammen aus der Zeit, bevor Modelle getrennt erfasst wurden: Sie nennen das damals erfasste Modell, und ältere Claude-Summen können andere Modelle enthalten.";

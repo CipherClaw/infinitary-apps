@@ -123424,35 +123424,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const home = input2.home;
     switch (currentLanguage()) {
       case "ar":
-        return `احفظ قرارًا على ${home}. يستطيع جهاز Mac هذا السماح لهذه المرة فقط أو لهذه المهمة.`;
+        return `احفظ قرارًا على ${home}. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.`;
       case "de":
-        return `Speichere eine Entscheidung auf ${home}. Dieser Mac kann nur für dieses Mal oder für diese Aufgabe erlauben.`;
+        return `Speichere eine Entscheidung auf ${home}. Dieser Computer kann nur für dieses Mal oder für diese Aufgabe erlauben.`;
       case "es":
-        return `Guarda una decisión en ${home}. Este Mac solo puede permitir esta vez o para esta tarea.`;
+        return `Guarda una decisión en ${home}. Esta computadora solo puede permitir esta vez o para esta tarea.`;
       case "fr":
-        return `Enregistrez une décision sur ${home}. Ce Mac ne peut autoriser que cette fois ou pour cette tâche.`;
+        return `Enregistrez une décision sur ${home}. Cet ordinateur ne peut autoriser que cette fois ou pour cette tâche.`;
       case "ja":
-        return `${home}で決定を保存してください。この Mac で許可できるのは今回のみか、このタスクでの許可です。`;
+        return `${home}で決定を保存してください。このコンピューターで許可できるのは今回のみか、このタスクでの許可です。`;
       case "ko":
-        return `${home}에서 결정을 저장하세요. 이 Mac에서는 이번만 또는 이 작업에만 허용할 수 있어요.`;
+        return `${home}에서 결정을 저장하세요. 이 컴퓨터에서는 이번만 또는 이 작업에만 허용할 수 있어요.`;
       case "pl":
         return `Decyzję zapiszesz na komputerze ${home}. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.`;
       case "pt-BR":
-        return `Salve uma decisão em ${home}. Este Mac só pode permitir desta vez ou nesta tarefa.`;
+        return `Salve uma decisão em ${home}. Este computador só pode permitir desta vez ou nesta tarefa.`;
       case "ru":
-        return `Сохраните решение на ${home}. Этот Mac может разрешить только в этот раз или для этой задачи.`;
+        return `Сохраните решение на ${home}. Этот компьютер может разрешить только в этот раз или для этой задачи.`;
       case "vi":
-        return `Hãy lưu quyết định trên ${home}. Máy Mac này chỉ có thể cho phép lần này hoặc trong tác vụ này.`;
+        return `Hãy lưu quyết định trên ${home}. Máy tính này chỉ có thể cho phép lần này hoặc trong tác vụ này.`;
       case "zh-Hans":
-        return `请在 ${home} 上保存决定。这台 Mac 只能允许仅此一次或在此任务中允许。`;
+        return `请在 ${home} 上保存决定。这台电脑只能允许仅此一次或在此任务中允许。`;
       case "zh-Hant":
-        return `請在 ${home} 上儲存決定。這台 Mac 只能允許僅此一次或在此任務中允許。`;
+        return `請在 ${home} 上儲存決定。這台電腦只能允許僅此一次或在此任務中允許。`;
       case "en-XA":
-        return `[Šáṽé á ðéçîšîöñ öñ ${home}. Ţĥîš Ṁáç çáñ áļļöŵ öñļý ţĥîš ţîɱé öŕ ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šáṽé á ðéçîšîöñ öñ ${home}. Ţĥîš çöɱþûţéŕ çáñ áļļöŵ öñļý ţĥîš ţîɱé öŕ ƒöŕ ţĥîš ţášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Save a decision on ‬${home}‮. This Mac can allow only this time or for this task.‬`;
+        return `‮Save a decision on ‬${home}‮. This computer can allow only this time or for this task.‬`;
     }
-    return `Save a decision on ${home}. This Mac can allow only this time or for this task.`;
+    return `Save a decision on ${home}. This computer can allow only this time or for this task.`;
   }
   function secretsMoveReasonApprovers(input2) {
     const device = input2.device;
@@ -135813,35 +135813,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `يحتفظ ${name} الآن بصف واحد لهذا الـ Mac، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.`;
+        return `يحتفظ ${name} الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.`;
       case "de":
-        return `${name} führt diesen Mac jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.`;
+        return `${name} führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.`;
       case "es":
-        return `${name} tiene ahora una sola fila para este Mac, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.`;
+        return `${name} tiene ahora una sola fila para esta computadora, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.`;
       case "fr":
-        return `${name} garde désormais une seule ligne pour ce Mac, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n'a changé ici.`;
+        return `${name} garde désormais une seule ligne pour cet ordinateur, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n'a changé ici.`;
       case "ja":
-        return `${name} はこの Mac を 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。`;
+        return `${name} はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。`;
       case "ko":
-        return `이제 ${name}에는 이 Mac의 행이 하나만 있어요. 작업을 실행하는 행이에요. 이 창은 그 행으로 계속하니, 여기서는 바뀐 게 없어요.`;
+        return `이제 ${name}에는 이 컴퓨터의 행이 하나만 있어요. 작업을 실행하는 행이에요. 이 창은 그 행으로 계속하니, 여기서는 바뀐 게 없어요.`;
       case "pl":
         return `Komputer ${name} ma teraz jeden wiersz dla tego komputera – ten, który wykonuje jego pracę. To okno działa dalej z tym wierszem, więc nic się tu nie zmieniło.`;
       case "pt-BR":
-        return `${name} agora mantém uma só linha para este Mac, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.`;
+        return `${name} agora mantém uma só linha para este computador, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.`;
       case "ru":
         return `Теперь на компьютере ${name} одна строка для этого компьютера — та, что выполняет его работу. Это окно продолжает работать с этой строкой, так что здесь ничего не изменилось.`;
       case "vi":
-        return `${name} hiện giữ một hàng cho máy Mac này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.`;
+        return `${name} hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.`;
       case "zh-Hans":
-        return `${name} 现在只为此 Mac 保留一行，即运行其工作的那一行。此窗口继续使用那一行，所以这里没有任何变化。`;
+        return `${name} 现在只为这台电脑保留一行，即运行其工作的那一行。此窗口继续使用那一行，所以这里没有任何变化。`;
       case "zh-Hant":
-        return `${name} 現在只為此 Mac 保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。`;
+        return `${name} 現在只為這台電腦保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。`;
       case "en-XA":
-        return `[${name} ķééþš öñé ŕöŵ ƒöŕ ţĥîš Ṁáç ñöŵ, ţĥé öñé ţĥáţ ŕûñš îţš ŵöŕķ. Ţĥîš ŵîñðöŵ çáŕŕîéš öñ ŵîţĥ ţĥáţ ŕöŵ, šö ñöţĥîñĝ çĥáñĝéð ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[${name} ķééþš öñé ŕöŵ ƒöŕ ţĥîš çöɱþûţéŕ ñöŵ, ţĥé öñé ţĥáţ ŕûñš îţš ŵöŕķ. Ţĥîš ŵîñðöŵ çáŕŕîéš öñ ŵîţĥ ţĥáţ ŕöŵ, šö ñöţĥîñĝ çĥáñĝéð ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${name}‮ keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.‬`;
+        return `${name}‮ keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.‬`;
     }
-    return `${name} keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.`;
+    return `${name} keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.`;
   }
   function settingsControllingJoined(input2) {
     const address = input2.address;
@@ -174750,35 +174750,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsPolicyLocalApprovalOn() {
     switch (currentLanguage()) {
       case "ar":
-        return `مطلوبة. لا يتحكم جهاز آخر في أي شيء هنا حتى يوافق شخص عند هذا الحاسوب.`;
+        return `مطلوبة. لا يتحكم جهاز آخر في أي شيء على هذا الحاسوب حتى يوافق شخص عنده.`;
       case "de":
-        return `Erforderlich. Ein anderes Gerät steuert hier nichts, bis jemand an diesem Computer zustimmt.`;
+        return `Erforderlich. Ein anderes Gerät steuert auf diesem Computer nichts, bis jemand an ihm zustimmt.`;
       case "es":
-        return `Obligatorio. Otro dispositivo no controla nada aquí hasta que alguien frente a esta computadora lo permita.`;
+        return `Obligatorio. Otro dispositivo no controla nada en esta computadora hasta que alguien frente a ella lo permita.`;
       case "fr":
-        return `Obligatoire. Un autre appareil ne pilote rien ici tant que quelqu’un devant cet ordinateur n’a pas donné son accord.`;
+        return `Obligatoire. Un autre appareil ne pilote rien sur cet ordinateur tant que quelqu’un devant lui n’a pas donné son accord.`;
       case "ja":
-        return `必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはここで何も操作しません。`;
+        return `必須。このコンピューターの前にいる人が許可するまで、ほかのデバイスはこのコンピューターで何も操作しません。`;
       case "ko":
-        return `필수. 이 컴퓨터 앞에 있는 사람이 허용할 때까지 다른 기기는 여기서 아무것도 조작하지 않아요.`;
+        return `필수. 이 컴퓨터 앞에 있는 사람이 허용할 때까지 다른 기기는 이 컴퓨터에서 아무것도 조작하지 않아요.`;
       case "pl":
-        return `Wymagana. Inne urządzenie niczym tu nie steruje, dopóki ktoś przy tym komputerze nie wyrazi zgody.`;
+        return `Wymagana. Inne urządzenie niczym nie steruje na tym komputerze, dopóki ktoś przy nim nie wyrazi zgody.`;
       case "pt-BR":
-        return `Obrigatória. Outro dispositivo não controla nada aqui até alguém diante deste computador permitir.`;
+        return `Obrigatória. Outro dispositivo não controla nada neste computador até alguém diante dele permitir.`;
       case "ru":
-        return `Обязательно. Другое устройство ничем здесь не управляет, пока кто-то за этим компьютером не даст согласие.`;
+        return `Обязательно. Другое устройство ничем не управляет на этом компьютере, пока кто-то за ним не даст согласие.`;
       case "vi":
-        return `Bắt buộc. Thiết bị khác không điều khiển được gì ở đây cho đến khi người ngồi trước máy tính này đồng ý.`;
+        return `Bắt buộc. Thiết bị khác không điều khiển được gì trên máy tính này cho đến khi người ngồi trước máy đồng ý.`;
       case "zh-Hans":
-        return `必需。在这台电脑前的人同意之前，其他设备无法在这里进行任何操作。`;
+        return `必需。在这台电脑前的人同意之前，其他设备无法在这台电脑上进行任何操作。`;
       case "zh-Hant":
-        return `必要。在這台電腦前的人同意之前，其他裝置無法在這裡進行任何操作。`;
+        return `必要。在這台電腦前的人同意之前，其他裝置無法在這台電腦上進行任何操作。`;
       case "en-XA":
-        return `[Ŕéǫûîŕéð. Åñöţĥéŕ ðéṽîçé ðŕîṽéš ñöţĥîñĝ ĥéŕé ûñţîļ šöɱéöñé áţ ţĥîš çöɱþûţéŕ šáýš ýéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŕéǫûîŕéð. Åñöţĥéŕ ðéṽîçé ðŕîṽéš ñöţĥîñĝ öñ ţĥîš çöɱþûţéŕ ûñţîļ šöɱéöñé áţ îţ šáýš ýéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Required. Another device drives nothing here until someone at this computer says yes.‬`;
+        return `‮Required. Another device drives nothing on this computer until someone at it says yes.‬`;
     }
-    return `Required. Another device drives nothing here until someone at this computer says yes.`;
+    return `Required. Another device drives nothing on this computer until someone at it says yes.`;
   }
   function settingsPolicyLocalYesEnd() {
     switch (currentLanguage()) {
@@ -175881,35 +175881,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const items = input2.items;
     switch (currentLanguage()) {
       case "ar":
-        return `غير مثبّتة هنا: ${items}.`;
+        return `غير مثبّتة على هذا الحاسوب: ${items}.`;
       case "de":
-        return `Hier nicht installiert: ${items}.`;
+        return `Auf diesem Computer nicht installiert: ${items}.`;
       case "es":
-        return `No instalados aquí: ${items}.`;
+        return `No instalados en esta computadora: ${items}.`;
       case "fr":
-        return `Non installées ici : ${items}.`;
+        return `Non installées sur cet ordinateur : ${items}.`;
       case "ja":
-        return `ここにはインストールされていません: ${items}。`;
+        return `このコンピューターにはインストールされていません: ${items}。`;
       case "ko":
-        return `여기에 설치되지 않음: ${items}.`;
+        return `이 컴퓨터에 설치되지 않음: ${items}.`;
       case "pl":
-        return `Niezainstalowane tutaj: ${items}.`;
+        return `Niezainstalowane na tym komputerze: ${items}.`;
       case "pt-BR":
-        return `Não instalados aqui: ${items}.`;
+        return `Não instalados neste computador: ${items}.`;
       case "ru":
-        return `Не установлены здесь: ${items}.`;
+        return `Не установлены на этом компьютере: ${items}.`;
       case "vi":
-        return `Chưa cài đặt ở đây: ${items}.`;
+        return `Chưa cài đặt trên máy tính này: ${items}.`;
       case "zh-Hans":
-        return `未在这里安装：${items}。`;
+        return `未在这台电脑上安装：${items}。`;
       case "zh-Hant":
-        return `未在這裡安裝：${items}。`;
+        return `未在這台電腦上安裝：${items}。`;
       case "en-XA":
-        return `[Ñöţ îñšţáļļéð ĥéŕé: ${items}. ~~~~~~~]`;
+        return `[Ñöţ îñšţáļļéð öñ ţĥîš çöɱþûţéŕ: ${items}. ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Not installed here: ‬${items}‮.‬`;
+        return `‮Not installed on this computer: ‬${items}‮.‬`;
     }
-    return `Not installed here: ${items}.`;
+    return `Not installed on this computer: ${items}.`;
   }
   function settingsPolicyRunbooksOff(input2) {
     const items = input2.items;
@@ -189594,35 +189594,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSecretsCrewOffBody() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه هنا يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.`;
+        return `لا يستطيع التأكد من أنك أنت، والسماح بأي استخدام يحتاج إلى ذلك. الاستخدامات التي حفظتها بـ«السماح دائمًا» تظل تعمل، وما تحفظه في الأسرار يبقى، وتسجيلات دخولك في التكاملات تظل تعمل.`;
       case "de":
-        return `Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du hier aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.`;
+        return `Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du unter Geheimnisse aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.`;
       case "es":
-        return `No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes aquí se queda, y tus inicios de sesión en Integraciones siguen funcionando.`;
+        return `No puede confirmar que eres tú, y permitir un uso lo necesita. Los usos que guardaste con Permitir siempre siguen ejecutándose, lo que guardes en Secretos se queda, y tus inicios de sesión en Integraciones siguen funcionando.`;
       case "fr":
-        return `Il ne peut pas confirmer que c’est vous, ce qu’exige l’autorisation d’une utilisation. Les utilisations enregistrées avec Toujours autoriser s’exécutent toujours, ce que vous conservez ici reste, et vos connexions dans Intégrations continuent de fonctionner.`;
+        return `Il ne peut pas confirmer que c’est vous, ce qu’exige l’autorisation d’une utilisation. Les utilisations enregistrées avec Toujours autoriser s’exécutent toujours, ce que vous conservez dans Secrets reste, et vos connexions dans Intégrations continuent de fonctionner.`;
       case "ja":
-        return `このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、ここに保管したものは残り、連携のサインインも引き続き使えます。`;
+        return `このコンピュータはご本人の確認ができず、使用の許可にはその確認が必要です。「常に許可」で保存した使用は引き続き実行され、シークレットに保管したものは残り、連携のサインインも引き続き使えます。`;
       case "ko":
-        return `이 컴퓨터는 본인인지 확인할 수 없는데, 사용을 허용하려면 이 확인이 필요해요. 항상 허용으로 저장한 사용은 계속 실행되고, 여기에 보관한 것은 그대로 남으며, 연동의 로그인은 계속 작동해요.`;
+        return `이 컴퓨터는 본인인지 확인할 수 없는데, 사용을 허용하려면 이 확인이 필요해요. 항상 허용으로 저장한 사용은 계속 실행되고, 비밀 정보에 보관한 것은 그대로 남으며, 연동의 로그인은 계속 작동해요.`;
       case "pl":
-        return `Nie może potwierdzić, że to ty, a tego wymaga zezwolenie na użycie. Użycia zapisane przyciskiem „Zawsze zezwalaj” nadal działają, to, co tu przechowujesz, zostaje, a twoje logowania w Integracjach działają dalej.`;
+        return `Nie może potwierdzić, że to ty, a tego wymaga zezwolenie na użycie. Użycia zapisane przyciskiem „Zawsze zezwalaj” nadal działają, to, co przechowujesz w Sekretach, zostaje, a twoje logowania w Integracjach działają dalej.`;
       case "pt-BR":
-        return `Ele não consegue confirmar que é você, e permitir um uso precisa disso. Usos que você salvou com Sempre permitir continuam rodando, o que você guarda aqui continua, e seus logins em Integrações continuam funcionando.`;
+        return `Ele não consegue confirmar que é você, e permitir um uso precisa disso. Usos que você salvou com Sempre permitir continuam rodando, o que você guarda em Segredos continua, e seus logins em Integrações continuam funcionando.`;
       case "ru":
-        return `Компьютер не может подтвердить, что это вы, а это нужно, чтобы разрешить использование. Использования, сохранённые через «Разрешать всегда», по-прежнему выполняются, всё, что хранится здесь, остаётся, а ваши входы в Интеграциях продолжают работать.`;
+        return `Компьютер не может подтвердить, что это вы, а это нужно, чтобы разрешить использование. Использования, сохранённые через «Разрешать всегда», по-прежнему выполняются, всё, что хранится в Секретах, остаётся, а ваши входы в Интеграциях продолжают работать.`;
       case "vi":
-        return `Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu ở đây vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.`;
+        return `Máy không thể xác nhận đó là bạn, điều cần thiết để cho phép sử dụng. Những lần dùng bạn đã lưu bằng Luôn cho phép vẫn chạy, những gì bạn lưu trong Bí mật vẫn còn nguyên, và các tài khoản đăng nhập trong Tích hợp vẫn hoạt động.`;
       case "zh-Hans":
-        return `它无法确认是你本人，而允许使用需要这项确认。你用“始终允许”保存的使用仍会运行，你在这里保存的内容会保留，集成中的登录也照常可用。`;
+        return `它无法确认是你本人，而允许使用需要这项确认。你用“始终允许”保存的使用仍会运行，你在机密中保存的内容会保留，集成中的登录也照常可用。`;
       case "zh-Hant":
-        return `它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在這裡保存的內容會保留，整合中的登入也照常可用。`;
+        return `它無法確認是你本人，而允許使用需要這項確認。你用「一律允許」儲存的使用仍會執行，你在機密中保存的內容會保留，整合中的登入也照常可用。`;
       case "en-XA":
-        return `[Îţ çáññöţ çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ áļļöŵîñĝ á ûšé ñééðš. Ûšéš ýöû šáṽéð ŵîţĥ Åļŵáýš áļļöŵ šţîļļ ŕûñ, ŵĥáţ ýöû ķééþ ĥéŕé šţáýš, áñð ýöûŕ šîĝñ-îñš îñ Îñţéĝŕáţîöñš ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ çáññöţ çöñƒîŕɱ îţ îš ýöû, ŵĥîçĥ áļļöŵîñĝ á ûšé ñééðš. Ûšéš ýöû šáṽéð ŵîţĥ Åļŵáýš áļļöŵ šţîļļ ŕûñ, ŵĥáţ ýöû ķééþ îñ Šéçŕéţš šţáýš, áñð ýöûŕ šîĝñ-îñš îñ Îñţéĝŕáţîöñš ķééþ ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.‬`;
+        return `‮It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.‬`;
     }
-    return `It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep here stays, and your sign-ins in Integrations keep working.`;
+    return `It cannot confirm it is you, which allowing a use needs. Uses you saved with Always allow still run, what you keep in Secrets stays, and your sign-ins in Integrations keep working.`;
   }
   function settingsSecretsCrewOffNix() {
     switch (currentLanguage()) {
@@ -195672,35 +195672,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSteppedDownKept() {
     switch (currentLanguage()) {
       case "ar":
-        return `يضع هذا الـ Mac سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.`;
+        return `يضع هذا الحاسوب سجله الخاص بتلك الفترة جانبًا، ولا شيء يفتحه مرة أخرى.`;
       case "de":
-        return `Dieser Mac legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.`;
+        return `Dieser Computer legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.`;
       case "es":
-        return `Este Mac aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.`;
+        return `Esta computadora aparta su propio registro de ese tiempo, y nada lo vuelve a abrir.`;
       case "fr":
-        return `Ce Mac met de côté sa propre fiche de cette période, et rien ne la rouvre.`;
+        return `Cet ordinateur met de côté sa propre fiche de cette période, et rien ne la rouvre.`;
       case "ja":
-        return `この Mac はその間の自分の記録を別に取っておき、二度と開きません。`;
+        return `このコンピューターはその間の自分の記録を別に取っておき、二度と開きません。`;
       case "ko":
-        return `이 Mac은 그 기간의 자기 기록을 따로 보관하고, 다시 열지 않아요.`;
+        return `이 컴퓨터는 그 기간의 자기 기록을 따로 보관하고, 다시 열지 않아요.`;
       case "pl":
         return `Ten komputer przechowuje osobno własny zapis z tamtego czasu i nic go już nie otworzy.`;
       case "pt-BR":
-        return `Este Mac guarda à parte o próprio registro desse período, e nada o abre de novo.`;
+        return `Este computador guarda à parte o próprio registro desse período, e nada o abre de novo.`;
       case "ru":
         return `Этот компьютер хранит собственную запись о том времени отдельно, и ничто её больше не откроет.`;
       case "vi":
-        return `Máy Mac này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.`;
+        return `Máy tính này giữ riêng hồ sơ của khoảng thời gian đó ở một bên, và không có gì mở lại nữa.`;
       case "zh-Hans":
-        return `这台 Mac 把那段时间自己的记录另外存放，不会再打开。`;
+        return `这台电脑把那段时间自己的记录另外存放，不会再打开。`;
       case "zh-Hant":
-        return `這台 Mac 把那段時間自己的紀錄另外存放，不會再打開。`;
+        return `這台電腦把那段時間自己的紀錄另外存放，不會再打開。`;
       case "en-XA":
-        return `[Ţĥîš Ṁáç ķééþš îţš öŵñ ŕéçöŕð öƒ ţĥáţ ţîɱé šéţ ášîðé, áñð ñöţĥîñĝ öþéñš îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ķééþš îţš öŵñ ŕéçöŕð öƒ ţĥáţ ţîɱé šéţ ášîðé, áñð ñöţĥîñĝ öþéñš îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This Mac keeps its own record of that time set aside, and nothing opens it again.‬`;
+        return `‮This computer keeps its own record of that time set aside, and nothing opens it again.‬`;
     }
-    return `This Mac keeps its own record of that time set aside, and nothing opens it again.`;
+    return `This computer keeps its own record of that time set aside, and nothing opens it again.`;
   }
   function settingsSteppedDownLabel() {
     switch (currentLanguage()) {
@@ -195739,104 +195739,104 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `لا شيء: كان لدى ${name} كل ما حفظه هذا الـ Mac.`;
+        return `لا شيء: كان لدى ${name} كل ما حفظه هذا الحاسوب.`;
       case "de":
-        return `Nichts: ${name} hatte alles, was dieser Mac speicherte.`;
+        return `Nichts: ${name} hatte alles, was dieser Computer speicherte.`;
       case "es":
-        return `Nada: ${name} tenía todo lo que guardó este Mac.`;
+        return `Nada: ${name} tenía todo lo que guardó esta computadora.`;
       case "fr":
-        return `Rien : ${name} avait tout ce que ce Mac a enregistré.`;
+        return `Rien : ${name} avait tout ce que cet ordinateur a enregistré.`;
       case "ja":
-        return `ありません。${name} はこの Mac が保存した内容をすべて持っていました。`;
+        return `ありません。${name} はこのコンピューターが保存した内容をすべて持っていました。`;
       case "ko":
-        return `없어요. ${name}에 이 Mac이 저장한 내용이 모두 있었어요.`;
+        return `없어요. ${name}에 이 컴퓨터가 저장한 내용이 모두 있었어요.`;
       case "pl":
         return `Nic: komputer ${name} miał wszystko, co zapisał ten komputer.`;
       case "pt-BR":
-        return `Nada: ${name} tinha tudo o que este Mac salvou.`;
+        return `Nada: ${name} tinha tudo o que este computador salvou.`;
       case "ru":
         return `Ничего: у компьютера ${name} есть всё, что сохранил этот компьютер.`;
       case "vi":
-        return `Không có gì: ${name} đã có mọi thứ máy Mac này lưu.`;
+        return `Không có gì: ${name} đã có mọi thứ máy tính này lưu.`;
       case "zh-Hans":
-        return `没有：${name} 拥有这台 Mac 保存的全部内容。`;
+        return `没有：${name} 拥有这台电脑保存的全部内容。`;
       case "zh-Hant":
-        return `沒有：${name} 擁有這台 Mac 儲存的全部內容。`;
+        return `沒有：${name} 擁有這台電腦儲存的全部內容。`;
       case "en-XA":
-        return `[Ñöţĥîñĝ: ${name} ĥáð éṽéŕýţĥîñĝ ţĥîš Ṁáç šáṽéð. ~~~~~~~~~~~~~~]`;
+        return `[Ñöţĥîñĝ: ${name} ĥáð éṽéŕýţĥîñĝ ţĥîš çöɱþûţéŕ šáṽéð. ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Nothing: ‬${name}‮ had everything this Mac saved.‬`;
+        return `‮Nothing: ‬${name}‮ had everything this computer saved.‬`;
     }
-    return `Nothing: ${name} had everything this Mac saved.`;
+    return `Nothing: ${name} had everything this computer saved.`;
   }
   function settingsSteppedDownSay(input2) {
     const name = input2.name;
     const when = input2.when;
     switch (currentLanguage()) {
       case "ar":
-        return `كان هذا الـ Mac يشغّل نائب القبطان حتى تولى ${name} من نسخته العائدة إلى ${when}. ما حفظه هذا الـ Mac بعد ذلك لم يصل إلى ${name} قط:`;
+        return `كان هذا الحاسوب يشغّل نائب القبطان حتى تولى ${name} من نسخته العائدة إلى ${when}. ما حفظه هذا الحاسوب بعد ذلك لم يصل إلى ${name} قط:`;
       case "de":
-        return `Dieser Mac führte deinen ersten Offizier aus, bis ${name} von seiner Kopie, Stand ${when}, übernahm. Was dieser Mac danach speicherte, hat ${name} nie erreicht:`;
+        return `Dieser Computer führte deinen ersten Offizier aus, bis ${name} von seiner Kopie, Stand ${when}, übernahm. Was dieser Computer danach speicherte, hat ${name} nie erreicht:`;
       case "es":
-        return `Este Mac ejecutó a tu primer oficial hasta que ${name} tomó el relevo desde su copia de ${when}. Lo que este Mac guardó después nunca llegó a ${name}:`;
+        return `Esta computadora ejecutó a tu primer oficial hasta que ${name} tomó el relevo desde su copia de ${when}. Lo que esta computadora guardó después nunca llegó a ${name}:`;
       case "fr":
-        return `Ce Mac a fait tourner votre second jusqu’à ce que ${name} prenne le relais depuis sa copie de ${when}. Ce que ce Mac a enregistré ensuite n’a jamais atteint ${name} :`;
+        return `Cet ordinateur a fait tourner votre second jusqu’à ce que ${name} prenne le relais depuis sa copie de ${when}. Ce que cet ordinateur a enregistré ensuite n’a jamais atteint ${name} :`;
       case "ja":
-        return `この Mac は、${name} が ${when} 時点のコピーから引き継ぐまで一等航海士を実行していました。その後この Mac が保存した内容は ${name} に届いていません:`;
+        return `このコンピューターは、${name} が ${when} 時点のコピーから引き継ぐまで一等航海士を実行していました。その後このコンピューターが保存した内容は ${name} に届いていません:`;
       case "ko":
-        return `이 Mac은 ${name}이(가) ${when} 기준 사본으로 이어받기 전까지 일등항해사를 실행했어요. 그 뒤 이 Mac이 저장한 내용은 ${name}에 닿지 않았어요:`;
+        return `이 컴퓨터는 ${name}이(가) ${when} 기준 사본으로 이어받기 전까지 일등항해사를 실행했어요. 그 뒤 이 컴퓨터가 저장한 내용은 ${name}에 닿지 않았어요:`;
       case "pl":
         return `Na tym komputerze działał twój pierwszy oficer, dopóki komputer ${name} nie przejął pracy na podstawie swojej kopii (${when}). To, co ten komputer zapisał później, nigdy nie dotarło na komputer ${name}:`;
       case "pt-BR":
-        return `Este Mac executou seu imediato até ${name} assumir a partir da cópia de ${when}. O que este Mac salvou depois nunca chegou a ${name}:`;
+        return `Este computador executou seu imediato até ${name} assumir a partir da cópia de ${when}. O que este computador salvou depois nunca chegou a ${name}:`;
       case "ru":
         return `Этот компьютер запускал вашего старпома, пока компьютер ${name} не принял роль по своей копии, сделанной ${when}. То, что этот компьютер сохранил после этого, так и не попало на компьютер ${name}:`;
       case "vi":
-        return `Máy Mac này đã chạy thuyền phó cho đến khi ${name} tiếp quản từ bản sao lúc ${when}. Những gì máy Mac này lưu sau đó chưa bao giờ tới ${name}:`;
+        return `Máy tính này đã chạy thuyền phó cho đến khi ${name} tiếp quản từ bản sao lúc ${when}. Những gì máy tính này lưu sau đó chưa bao giờ tới ${name}:`;
       case "zh-Hans":
-        return `在 ${name} 从 ${when} 的副本接手之前，这台 Mac 一直运行你的大副。此后这台 Mac 保存的内容从未到达 ${name}：`;
+        return `在 ${name} 从 ${when} 的副本接手之前，这台电脑一直运行你的大副。此后这台电脑保存的内容从未到达 ${name}：`;
       case "zh-Hant":
-        return `在 ${name} 從 ${when} 的副本接手之前，這台 Mac 一直執行你的大副。此後這台 Mac 儲存的內容從未到達 ${name}：`;
+        return `在 ${name} 從 ${when} 的副本接手之前，這台電腦一直執行你的大副。此後這台電腦儲存的內容從未到達 ${name}：`;
       case "en-XA":
-        return `[Ţĥîš Ṁáç ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ ƒŕöɱ îţš çöþý öƒ ${when}. Ŵĥáţ ţĥîš Ṁáç šáṽéð áƒţéŕ ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ ƒŕöɱ îţš çöþý öƒ ${when}. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð áƒţéŕ ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This Mac ran your first mate until ‬${name}‮ took over from its copy of ‬${when}‮. What this Mac saved after that never reached ‬${name}‮:‬`;
+        return `‮This computer ran your first mate until ‬${name}‮ took over from its copy of ‬${when}‮. What this computer saved after that never reached ‬${name}‮:‬`;
     }
-    return `This Mac ran your first mate until ${name} took over from its copy of ${when}. What this Mac saved after that never reached ${name}:`;
+    return `This computer ran your first mate until ${name} took over from its copy of ${when}. What this computer saved after that never reached ${name}:`;
   }
   function settingsSteppedDownSayNone(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `كان هذا الـ Mac يشغّل نائب القبطان حتى تولى ${name}. ما حفظه هذا الـ Mac ولم يصل إلى ${name} قط:`;
+        return `كان هذا الحاسوب يشغّل نائب القبطان حتى تولى ${name}. ما حفظه هذا الحاسوب ولم يصل إلى ${name} قط:`;
       case "de":
-        return `Dieser Mac führte deinen ersten Offizier aus, bis ${name} übernahm. Was dieser Mac speicherte und ${name} nie erreichte:`;
+        return `Dieser Computer führte deinen ersten Offizier aus, bis ${name} übernahm. Was dieser Computer speicherte und ${name} nie erreichte:`;
       case "es":
-        return `Este Mac ejecutó a tu primer oficial hasta que ${name} tomó el relevo. Lo que este Mac guardó y nunca llegó a ${name}:`;
+        return `Esta computadora ejecutó a tu primer oficial hasta que ${name} tomó el relevo. Lo que esta computadora guardó y nunca llegó a ${name}:`;
       case "fr":
-        return `Ce Mac a fait tourner votre second jusqu’à ce que ${name} prenne le relais. Ce que ce Mac a enregistré sans que cela atteigne ${name} :`;
+        return `Cet ordinateur a fait tourner votre second jusqu’à ce que ${name} prenne le relais. Ce que cet ordinateur a enregistré sans que cela atteigne ${name} :`;
       case "ja":
-        return `この Mac は、${name} が引き継ぐまで一等航海士を実行していました。この Mac が保存して ${name} に届いていない内容:`;
+        return `このコンピューターは、${name} が引き継ぐまで一等航海士を実行していました。このコンピューターが保存して ${name} に届いていない内容:`;
       case "ko":
-        return `이 Mac은 ${name}이(가) 이어받기 전까지 일등항해사를 실행했어요. 이 Mac이 저장했지만 ${name}에 닿지 않은 내용:`;
+        return `이 컴퓨터는 ${name}이(가) 이어받기 전까지 일등항해사를 실행했어요. 이 컴퓨터가 저장했지만 ${name}에 닿지 않은 내용:`;
       case "pl":
         return `Na tym komputerze działał twój pierwszy oficer, dopóki komputer ${name} nie przejął pracy. To, co ten komputer zapisał, a co nigdy nie dotarło na komputer ${name}:`;
       case "pt-BR":
-        return `Este Mac executou seu imediato até ${name} assumir. O que este Mac salvou e nunca chegou a ${name}:`;
+        return `Este computador executou seu imediato até ${name} assumir. O que este computador salvou e nunca chegou a ${name}:`;
       case "ru":
         return `Этот компьютер запускал вашего старпома, пока компьютер ${name} не принял роль. То, что этот компьютер сохранил и что так и не попало на компьютер ${name}:`;
       case "vi":
-        return `Máy Mac này đã chạy thuyền phó cho đến khi ${name} tiếp quản. Những gì máy Mac này lưu nhưng chưa bao giờ tới ${name}:`;
+        return `Máy tính này đã chạy thuyền phó cho đến khi ${name} tiếp quản. Những gì máy tính này lưu nhưng chưa bao giờ tới ${name}:`;
       case "zh-Hans":
-        return `在 ${name} 接手之前，这台 Mac 一直运行你的大副。这台 Mac 保存但从未到达 ${name} 的内容：`;
+        return `在 ${name} 接手之前，这台电脑一直运行你的大副。这台电脑保存但从未到达 ${name} 的内容：`;
       case "zh-Hant":
-        return `在 ${name} 接手之前，這台 Mac 一直執行你的大副。這台 Mac 儲存但從未到達 ${name} 的內容：`;
+        return `在 ${name} 接手之前，這台電腦一直執行你的大副。這台電腦儲存但從未到達 ${name} 的內容：`;
       case "en-XA":
-        return `[Ţĥîš Ṁáç ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ. Ŵĥáţ ţĥîš Ṁáç šáṽéð ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ ŕáñ ýöûŕ ƒîŕšţ ɱáţé ûñţîļ ${name} ţööķ öṽéŕ. Ŵĥáţ ţĥîš çöɱþûţéŕ šáṽéð ţĥáţ ñéṽéŕ ŕéáçĥéð ${name}: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This Mac ran your first mate until ‬${name}‮ took over. What this Mac saved that never reached ‬${name}‮:‬`;
+        return `‮This computer ran your first mate until ‬${name}‮ took over. What this computer saved that never reached ‬${name}‮:‬`;
     }
-    return `This Mac ran your first mate until ${name} took over. What this Mac saved that never reached ${name}:`;
+    return `This computer ran your first mate until ${name} took over. What this computer saved that never reached ${name}:`;
   }
   function settingsSubscriptionsAccountNotActive(input2) {
     const label = input2.label;
@@ -201388,35 +201388,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `يبقى هذا الـ Mac مع ${name}. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.`;
+        return `يبقى هذا الحاسوب مع ${name}. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.`;
       case "de":
-        return `Dieser Mac bleibt bei ${name}. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.`;
+        return `Dieser Computer bleibt bei ${name}. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.`;
       case "es":
-        return `Este Mac se queda con ${name}. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.`;
+        return `Esta computadora se queda con ${name}. Conserva uno en Configuración → Dispositivos en cualquiera de los dos; el otro deja entonces de ejecutar a tu primer oficial y guarda una copia.`;
       case "fr":
-        return `Ce Mac reste avec ${name}. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.`;
+        return `Cet ordinateur reste avec ${name}. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.`;
       case "ja":
-        return `この Mac は ${name} のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。`;
+        return `このコンピューターは ${name} のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。`;
       case "ko":
-        return `이 Mac은 ${name}에 그대로 있어요. 둘 중 한 곳의 설정 → 기기에서 하나를 남기세요. 다른 쪽은 일등항해사 실행을 멈추고 사본을 둬요.`;
+        return `이 컴퓨터는 ${name}에 그대로 있어요. 둘 중 한 곳의 설정 → 기기에서 하나를 남기세요. 다른 쪽은 일등항해사 실행을 멈추고 사본을 둬요.`;
       case "pl":
         return `Ten komputer pozostaje przy komputerze ${name}. Zostaw jeden z nich w Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.`;
       case "pt-BR":
-        return `Este Mac fica com ${name}. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.`;
+        return `Este computador fica com ${name}. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.`;
       case "ru":
         return `Этот компьютер остаётся с компьютером ${name}. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего старпома и сохранит копию.`;
       case "vi":
-        return `Máy Mac này vẫn đi theo ${name}. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.`;
+        return `Máy tính này vẫn đi theo ${name}. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.`;
       case "zh-Hans":
-        return `这台 Mac 继续跟随 ${name}。请在任意一台的 设置 → 设备 中保留一个；另一个随后会停止运行你的大副并保留一份副本。`;
+        return `这台电脑继续跟随 ${name}。请在任意一台的 设置 → 设备 中保留一个；另一个随后会停止运行你的大副并保留一份副本。`;
       case "zh-Hant":
-        return `這台 Mac 繼續跟隨 ${name}。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。`;
+        return `這台電腦繼續跟隨 ${name}。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。`;
       case "en-XA":
-        return `[Ţĥîš Ṁáç šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ öƒ ţĥéɱ; ţĥé öţĥéŕ ţĥéñ šţöþš ŕûññîñĝ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çöɱþûţéŕ šţáýš ŵîţĥ ${name}. Ķééþ öñé îñ Šéţţîñĝš → Ðéṽîçéš öñ éîţĥéŕ öƒ ţĥéɱ; ţĥé öţĥéŕ ţĥéñ šţöþš ŕûññîñĝ ýöûŕ ƒîŕšţ ɱáţé áñð ķééþš á çöþý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This Mac stays with ‬${name}‮. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.‬`;
+        return `‮This computer stays with ‬${name}‮. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.‬`;
     }
-    return `This Mac stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.`;
+    return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.`;
   }
   function settingsUpdateChannelCask(input2) {
     const cask = input2.cask;
@@ -265052,6 +265052,54 @@ ${startersHtml()}`;
   const HERE = {
     this: "this computer"
   };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
   const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
   object({
     requested: crewSpeedSchema,

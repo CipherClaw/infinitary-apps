@@ -5084,7 +5084,7 @@
         <item quantity="other">%1$s Nutzungen der Geheimnisse auf %2$s für ihre Aufgaben erlauben</item>
     </plurals>
     <string name="secretsMacHomeCannotConfirm">%2$s kann nicht bestätigen, dass du es bist. Erlaube diese Nutzung darum auf %1$s.</string>
-    <string name="secretsMacSaveOnHomeTask">Speichere eine Entscheidung auf %1$s. Dieser Mac kann nur für dieses Mal oder für diese Aufgabe erlauben.</string>
+    <string name="secretsMacSaveOnHomeTask">Speichere eine Entscheidung auf %1$s. Dieser Computer kann nur für dieses Mal oder für diese Aufgabe erlauben.</string>
     <string name="secretsMoveReasonApprovers">Die Geheimnisse und freigebenden Geräte deines ersten Offiziers auf %1$s übertragen, so versiegelt, dass nur %1$s sie öffnen kann.</string>
     <string name="secretsMoveReplaceReason">Die Geheimnisse verwenden, die dein erster Offizier von seinem früheren Computer mitgebracht hat, die auf diesem Computer gespeicherten Werte ersetzen, alle gespeicherten Berechtigungen zurücksetzen und die mitgebrachten freigebenden Geräte behalten.</string>
     <string name="secretsMoveWaitingBody">Deine Geheimnisse sind mit deinem ersten Offizier gekommen, so versiegelt, dass nur dieser Computer sie öffnen kann. Sein Schlüsselbund war gesperrt oder belegt, daher sind sie noch nicht geöffnet. Entsperre ihn auf diesem Computer und wähle dann „Erneut versuchen“.</string>
@@ -5459,7 +5459,7 @@
     <string name="settingsCommandStopTitle">Dein erster Offizier arbeitet ohne dieses Fenster weiter</string>
     <string name="settingsCommandStopping">Wird gestoppt ...</string>
     <string name="settingsControllingAway">%1$s ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.</string>
-    <string name="settingsControllingCarriedOn">%1$s führt diesen Mac jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.</string>
+    <string name="settingsControllingCarriedOn">%1$s führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.</string>
     <string name="settingsControllingJoined">beigetreten %2$s · %1$s</string>
     <string name="settingsControllingLabel">Steuerung</string>
     <string name="settingsControllingLeave">%1$s verlassen? Dieser Computer hört auf, ihn zu steuern.</string>
@@ -6633,7 +6633,7 @@
     <string name="settingsPolicyListBlocked">Gesperrt: %1$s.</string>
     <string name="settingsPolicyListBlockedNone">Nichts ist gesperrt.</string>
     <string name="settingsPolicyLocalApproval">Zustimmung an diesem Computer</string>
-    <string name="settingsPolicyLocalApprovalOn">Erforderlich. Ein anderes Gerät steuert hier nichts, bis jemand an diesem Computer zustimmt.</string>
+    <string name="settingsPolicyLocalApprovalOn">Erforderlich. Ein anderes Gerät steuert auf diesem Computer nichts, bis jemand an ihm zustimmt.</string>
     <string name="settingsPolicyLocalYesEnd">Jede Zustimmung beenden</string>
     <string name="settingsPolicyLocalYesStanding">%1$s darf diesen Computer bis %2$s steuern.</string>
     <string name="settingsPolicyLocalYeses">An diesem Computer erteilte Zustimmungen</string>
@@ -6667,7 +6667,7 @@
     <string name="settingsPolicyRepositorySkillsOff">Aus. Crewmitglieder bekommen keine Skills aus den Ordnern eines Projekts. Seine AGENTS.md oder CLAUDE.md wird weiter geladen.</string>
     <string name="settingsPolicyRunbook">der Leitfaden %1$s</string>
     <string name="settingsPolicyRunbooks">Leitfäden</string>
-    <string name="settingsPolicyRunbooksMissing">Hier nicht installiert: %1$s.</string>
+    <string name="settingsPolicyRunbooksMissing">Auf diesem Computer nicht installiert: %1$s.</string>
     <string name="settingsPolicyRunbooksOff">Bleibt aus: %1$s.</string>
     <string name="settingsPolicyRunbooksOn">Bleibt an: %1$s.</string>
     <string name="settingsPolicySourceProfile">dem Konfigurationsprofil</string>
@@ -7084,7 +7084,7 @@
     <string name="settingsSecretsCrewElsewhere">Dieser Computer kann nicht bestätigen, dass du es bist, darum erlaube jede Nutzung eines Crewmitglieds einmal von %1$s aus.</string>
     <string name="settingsSecretsCrewOffAppImage">Installiere Infinitary aus dem .deb- (Ubuntu, Debian), .rpm- (Fedora, openSUSE) oder Arch-Paket statt aus dem AppImage: Jedes davon installiert diese Bestätigung.</string>
     <string name="settingsSecretsCrewOffApprover">Oder richte ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.</string>
-    <string name="settingsSecretsCrewOffBody">Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du hier aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.</string>
+    <string name="settingsSecretsCrewOffBody">Er kann nicht bestätigen, dass du es bist, und eine Nutzung zu erlauben braucht das. Nutzungen, die du mit Immer erlauben gespeichert hast, laufen weiter, was du unter Geheimnisse aufbewahrst, bleibt, und deine Anmeldungen unter Integrationen funktionieren weiter.</string>
     <string name="settingsSecretsCrewOffNix">Installiere Infinitary in deiner NixOS-Systemkonfiguration statt in einem Benutzerprofil: Das installiert die Bestätigung.</string>
     <string name="settingsSecretsCrewOffNoDesktop">Dieser Computer hat keinen Desktop an seinem eigenen Bildschirm, wo polkit dich fragen könnte. Richte stattdessen ein Telefon, einen Mac oder einen Windows-PC ein, der Geheimnisse freigibt: Schalte auf einem Computer, der deinen ersten Offizier steuert, unter Einstellungen → Geräte in der Zeile dieses Geräts die Option Gibt Geheimnisse frei ein.</string>
     <string name="settingsSecretsCrewOffNoPassword">Dein Windows-Konto hat kein Passwort, darum hat Windows nichts, wonach es dich fragen kann. Lege unter Windows-Einstellungen, Konten, Anmeldeoptionen ein Passwort fest; dort kannst du auch Windows Hello einrichten.</string>
@@ -7268,11 +7268,11 @@
         <item quantity="other">%1$s Antworten hatten keinen Preis</item>
     </plurals>
     <string name="settingsSpendNothing">Diesen Monat nichts erfasst</string>
-    <string name="settingsSteppedDownKept">Dieser Mac legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.</string>
+    <string name="settingsSteppedDownKept">Dieser Computer legt sein eigenes Protokoll dieser Zeit beiseite, und nichts öffnet es wieder.</string>
     <string name="settingsSteppedDownLabel">Abgegeben</string>
-    <string name="settingsSteppedDownNothing">Nichts: %1$s hatte alles, was dieser Mac speicherte.</string>
-    <string name="settingsSteppedDownSay">Dieser Mac führte deinen ersten Offizier aus, bis %1$s von seiner Kopie, Stand %2$s, übernahm. Was dieser Mac danach speicherte, hat %1$s nie erreicht:</string>
-    <string name="settingsSteppedDownSayNone">Dieser Mac führte deinen ersten Offizier aus, bis %1$s übernahm. Was dieser Mac speicherte und %1$s nie erreichte:</string>
+    <string name="settingsSteppedDownNothing">Nichts: %1$s hatte alles, was dieser Computer speicherte.</string>
+    <string name="settingsSteppedDownSay">Dieser Computer führte deinen ersten Offizier aus, bis %1$s von seiner Kopie, Stand %2$s, übernahm. Was dieser Computer danach speicherte, hat %1$s nie erreicht:</string>
+    <string name="settingsSteppedDownSayNone">Dieser Computer führte deinen ersten Offizier aus, bis %1$s übernahm. Was dieser Computer speicherte und %1$s nie erreichte:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s ist nicht das aktive %2$s-Konto.</string>
     <string name="settingsSubscriptionsAddAccount">Konto hinzufügen</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">die Antigravity-Anmeldung deines Terminals</string>
@@ -7440,7 +7440,7 @@
     <string name="settingsTakeOverTaking">Wird übernommen...</string>
     <string name="settingsTwoHomes">Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
     <string name="settingsTwoHomesNamed">%1$s sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
-    <string name="settingsTwoHomesStay">Dieser Mac bleibt bei %1$s. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.</string>
+    <string name="settingsTwoHomesStay">Dieser Computer bleibt bei %1$s. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.</string>
     <string name="settingsUpdateChannelCask">Diese Kopie folgt dem Homebrew-Cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Um diese Kopie zu aktualisieren, führe aus:</string>
     <string name="settingsUsageAttributionRecorded">Manche Einträge stammen aus der Zeit, bevor Modelle getrennt erfasst wurden: Sie nennen das damals erfasste Modell, und ältere Claude-Summen können andere Modelle enthalten.</string>

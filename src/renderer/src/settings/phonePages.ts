@@ -1,9 +1,9 @@
 import type { AccountView } from "@shared/accounts";
-import {
-  type AutomationList,
-  type AutomationRule,
-  type AutomationRun,
-  type AutomationSave,
+import type {
+  AutomationList,
+  AutomationRule,
+  AutomationRun,
+  AutomationSave,
 } from "@shared/automation";
 import {
   automationDateWords,
@@ -1098,11 +1098,15 @@ export function runbooksPage(input: { books: RunbookView[]; home: string }): Pho
     // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
     ...(book.policyOff && !book.error ? { error: m.settingsRunbooksPersonalPolicy() } : {}),
     ...(book.policyBlocked && !book.error ? { error: m.settingsRunbooksBlockedPolicy() } : {}),
+    // The policy is the first mate's computer's, and a phone is never that computer, so it names it.
     ...(book.policyLocked && !book.error
       ? {
-          error: m.settingsPolicyRefused({
-            setting: m.settingsPolicyRunbook({ name: runbookName(book) }),
-          }),
+          error: hereAs(
+            m.settingsPolicyRefused({
+              setting: m.settingsPolicyRunbook({ name: runbookName(book) }),
+            }),
+            home,
+          ),
         }
       : {}),
     ...(book.policyReplacedBy && !book.error

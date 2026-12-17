@@ -33,6 +33,7 @@ import { UsageWrapped } from "./UsageWrapped";
 import { WrappedMark } from "./WrappedMark";
 import { askWrapped, onWrappedAsk, takeDoorReturn, takeWrappedAsk } from "./wrappedAsk";
 import "./usage.css";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import {
   createdWords,
   formatDay,
@@ -612,6 +613,8 @@ export function ReportingLine({ reporting }: { reporting: UsageReporting }) {
  */
 export function ConnectionLine({ reporting }: { reporting: UsageReporting }) {
   const { connection: host, connectionRefusal: refusal } = reporting;
+  // The usage goes from the first mate's computer, so another computer's window names it.
+  const here = useHereAs();
   if (!host) return null;
   return (
     <p
@@ -622,7 +625,7 @@ export function ConnectionLine({ reporting }: { reporting: UsageReporting }) {
       {refusal === "unreachable"
         ? m.settingsUsageConnectionLineUnreachable({ host })
         : refusal === "secure-connection"
-          ? m.settingsUsageConnectionLineSecure({ host })
+          ? here(m.settingsUsageConnectionLineSecure({ host }))
           : refusal === "refused"
             ? m.settingsUsageConnectionLineRefused({ host })
             : m.settingsUsageReportsConnectionTo({ host })}

@@ -11,6 +11,7 @@ import {
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
 import { useFileDrop } from "../design/core/FileControls";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { messageOf } from "./automationParts";
 
 /**
@@ -32,6 +33,8 @@ export function GoogleClientSetup({
   onCancel: () => void;
 }) {
   const ids = useId();
+  // Secrets are the first mate's computer's, so another computer's window names it.
+  const here = useHereAs();
   const box = useRef<HTMLElement>(null);
   const field = useRef<SecretFieldHandle>(null);
   const picker = useRef<HTMLInputElement>(null);
@@ -189,7 +192,7 @@ export function GoogleClientSetup({
         >
           {problem}
         </span>
-        <p className="fm-integrations-notice-closing">{m.integrationsGoogleSetupStays()}</p>
+        <p className="fm-integrations-notice-closing">{here(m.integrationsGoogleSetupStays())}</p>
         <div className="fm-forges-aside-actions">
           <Button
             type="submit"
