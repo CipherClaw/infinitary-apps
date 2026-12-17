@@ -7060,6 +7060,8 @@
 "taskNextMoveReviewStopped" = "A revisão %2$@ a parou há %1$@ e a moveu para o Backlog: %4$@. Ela aguarda: %3$@, e nada volta para revisão até ela começar.";
 "taskNoteReworkHeld" = "Segurei o cartão de mesclagem “%1$@” até as verificações da nova versão terminarem.";
 "taskNoteSameFiles" = "%1$@ tem os mesmos arquivos que %2$@, então a revisão e a prova daquela versão o cobrem.";
+"taskNoteStepPutOff" = "Você adiou esta etapa com “Agora não”. %1$@.";
+"taskNoteStepPutOffNothing" = "Você adiou esta etapa com “Agora não”. Nada está configurado para trazer o cartão de volta; “Mostrar o cartão” nesta tarefa o mostra de novo.";
 "taskOverrideDirectionGone" = "Sua diretriz d:%1$@ não vale mais, então deixa de liberar %2$@ nesta tarefa.";
 "taskOverrideDirectionRevised" = "Sua diretriz d:%1$@ tem uma nova versão, então deixa de liberar %2$@ nesta tarefa.";
 "taskOverrideDirectionTask" = "Sua diretriz d:%1$@ libera %2$@ pelo resto desta tarefa, até ganhar uma nova versão ou ser desativada: “%3$@”";
@@ -7097,6 +7099,11 @@
 "taskStatusComputerRestarting" = "%1$@ está reiniciando";
 "taskStatusComputerUpdating" = "%1$@ está atualizando";
 "taskStatusFirstmateOnStart" = "Seu imediato faz quando você pressiona Iniciar";
+"taskStatusStepBackOnAnyTag" = "O cartão aparece quando uma tag contiver o trabalho";
+"taskStatusStepBackOnEvent" = "O cartão aparece depois de %1$@";
+"taskStatusStepBackOnTag" = "O cartão aparece quando uma tag que corresponda a %1$@ contiver o trabalho";
+"taskStatusStepBackOnWork" = "O cartão aparece quando este trabalho terminar: %1$@";
+"taskStatusStepPutOff" = "Adiado · nada está configurado para trazer o cartão de volta";
 "taskStatusStoppedByCrewmate" = "Parada pelo tripulante dela · %1$@";
 "taskStatusStoppedByReview" = "Parada pela revisão %1$@ · %2$@";
 "taskStatusSwitchingModel" = "Trocando de modelo";

@@ -8569,6 +8569,8 @@
     <string name="taskNextMoveReviewStopped">Ревью %2$s остановило её %1$s назад и перенесло в бэклог: %4$s. Она ждёт, пока %3$s, и ничего не вернётся на ревью, пока её не запустят.</string>
     <string name="taskNoteReworkHeld">Карточка слияния «%1$s» придержана до конца проверок новой версии.</string>
     <string name="taskNoteSameFiles">В версии %1$s те же файлы, что и в %2$s, поэтому ревью и подтверждение той версии распространяются и на неё.</string>
+    <string name="taskNoteStepPutOff">Вы отложили этот шаг кнопкой «Не сейчас». %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">Вы отложили этот шаг кнопкой «Не сейчас». Ничего не настроено, чтобы вернуть карточку; «Показать карточку» в этой задаче покажет её снова.</string>
     <string name="taskOverrideDirectionGone">Ваше указание d:%1$s больше не действует, поэтому оно перестаёт снимать задержки в этой задаче: %2$s.</string>
     <string name="taskOverrideDirectionRevised">У вашего указания d:%1$s новая редакция, поэтому оно перестаёт снимать задержки в этой задаче: %2$s.</string>
     <string name="taskOverrideDirectionTask">Ваше указание d:%1$s снимает задержки (%2$s) до конца этой задачи, пока его не изменят или не отзовут: «%3$s»</string>
@@ -8606,6 +8608,11 @@
     <string name="taskStatusComputerRestarting">Перезапускается: %1$s</string>
     <string name="taskStatusComputerUpdating">Обновляется: %1$s</string>
     <string name="taskStatusFirstmateOnStart">Ваш старпом сделает это, когда вы нажмёте «Запустить»</string>
+    <string name="taskStatusStepBackOnAnyTag">Карточка появится, когда тег будет содержать её работу</string>
+    <string name="taskStatusStepBackOnEvent">Карточка появится после %1$s</string>
+    <string name="taskStatusStepBackOnTag">Карточка появится, когда тег, подходящий под %1$s, будет содержать её работу</string>
+    <string name="taskStatusStepBackOnWork">Карточка появится, когда эта работа будет готова: %1$s</string>
+    <string name="taskStatusStepPutOff">Отложено · ничего не настроено, чтобы вернуть карточку</string>
     <string name="taskStatusStoppedByCrewmate">Остановлена членом экипажа · %1$s</string>
     <string name="taskStatusStoppedByReview">Остановлена ревью %1$s · %2$s</string>
     <string name="taskStatusSwitchingModel">Смена модели</string>

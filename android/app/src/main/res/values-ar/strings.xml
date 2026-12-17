@@ -9071,6 +9071,8 @@
     <string name="taskNextMoveReviewStopped">أوقفتها المراجعة %2$s قبل %1$s ونقلتها إلى المهام المؤجلة: %4$s. تنتظر: %3$s، ولا يعود شيء إلى المراجعة حتى تبدأ.</string>
     <string name="taskNoteReworkHeld">أبقيتُ بطاقة الدمج «%1$s» عندي حتى تنتهي فحوصات نسختها الجديدة.</string>
     <string name="taskNoteSameFiles">%1$s فيها الملفات نفسها التي في %2$s، لذا تشملها المراجعة والإثبات هناك.</string>
+    <string name="taskNoteStepPutOff">أجّلتَ هذه الخطوة بـ«ليس الآن». %1$s.</string>
+    <string name="taskNoteStepPutOffNothing">أجّلتَ هذه الخطوة بـ«ليس الآن». لم يُضبط شيء لإعادة بطاقتها؛ «عرض البطاقة» في هذه المهمة يعيدها.</string>
     <string name="taskOverrideDirectionGone">لم يعد توجيهك d:%1$s قائمًا، فتوقّف عن تجاوز %2$s في هذه المهمة.</string>
     <string name="taskOverrideDirectionRevised">صار لتوجيهك d:%1$s تعديل جديد، فتوقّف عن تجاوز %2$s في هذه المهمة.</string>
     <string name="taskOverrideDirectionTask">يتجاوز توجيهك d:%1$s %2$s طوال ما تبقّى من هذه المهمة، إلى أن يُعدَّل أو يُستبعَد: «%3$s»</string>
@@ -9108,6 +9110,11 @@
     <string name="taskStatusComputerRestarting">%1$s قيد إعادة التشغيل</string>
     <string name="taskStatusComputerUpdating">%1$s قيد التحديث</string>
     <string name="taskStatusFirstmateOnStart">يتولاها نائب القبطان عندما تضغط على بدء</string>
+    <string name="taskStatusStepBackOnAnyTag">تظهر بطاقتها عندما يتضمن وسم عملها</string>
+    <string name="taskStatusStepBackOnEvent">تظهر بطاقتها بعد %1$s</string>
+    <string name="taskStatusStepBackOnTag">تظهر بطاقتها عندما يتضمن وسم يطابق %1$s عملها</string>
+    <string name="taskStatusStepBackOnWork">تظهر بطاقتها عند انتهاء هذا العمل: %1$s</string>
+    <string name="taskStatusStepPutOff">مؤجَّلة · لم يُضبط شيء لإعادة بطاقتها</string>
     <string name="taskStatusStoppedByCrewmate">أوقفها فرد الطاقم · %1$s</string>
     <string name="taskStatusStoppedByReview">أوقفتها المراجعة %1$s · %2$s</string>
     <string name="taskStatusSwitchingModel">جارٍ تبديل النموذج</string>

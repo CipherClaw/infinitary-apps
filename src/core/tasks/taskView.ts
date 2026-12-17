@@ -24,6 +24,7 @@ import { standingDependencyWaits } from "./dependencyWaits";
 import { holdingWaits, waitsSince } from "./holdingWaits";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
 import { reportHeadline } from "./recordActivity";
+import { stepWayBack } from "./stepWaits";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import { TaskService } from "./taskService";
 import { type TaskWaitFacts, taskWaitsOf } from "./taskWaits";
@@ -408,6 +409,7 @@ export function viewOf(
             cardId: record.delivery.captainAction.cardId,
             state: record.delivery.captainAction.state,
             result: captainActionResult(record.delivery.captainAction),
+            ...(open ? { wayBack: stepWayBack(options.tasks.graph, record) } : {}),
           },
         }
       : {}),

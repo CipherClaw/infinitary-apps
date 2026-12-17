@@ -583,6 +583,14 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
 
   /** A step filed from a merged change, shown once and put off with Not now, as on Dec 8. */
   function putOffStep(h: ReturnType<typeof shop>, waits: string[]) {
+    const id = fileStep(h, waits);
+    h.tasks.delivery.presentCaptainAction(id);
+    h.tasks.delivery.deferCaptainAction(id);
+    return id;
+  }
+
+  /** A step filed from a merged change, waiting on `waits`. */
+  function fileStep(h: ReturnType<typeof shop>, waits: string[]) {
     const source = seedTask(h.tasks, {
       id: "source",
       title: "Fix the negative reading",
@@ -611,8 +619,6 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     );
     const row = h.tasks.listOpen().find((record) => record.delivery?.captainAction);
     if (!row) throw new Error("the required action filed no step");
-    h.tasks.delivery.presentCaptainAction(row.id);
-    h.tasks.delivery.deferCaptainAction(row.id);
     return row.id;
   }
   const shownCard = (h: ReturnType<typeof shop>, id: string) =>
@@ -653,6 +659,43 @@ describe("a step for the captain that waits for a tag (INF-11057 finding 2)", ()
     await h.supervisor.watch.sweepGates(Date.now());
     expect(shownCard(h, step)?.id).toBe(card?.id);
     expect(h.tasks.delivery.captainActionReady(step)).toBe(true);
+  });
+
+  // INF-14081, part step-way-back: six step cards went up before their release, and the first
+  // mate took them down promising to bring them back with no wait recorded, so nothing did.
+  it("refuses the first mate's close with no wait, then with a stable tag wait goes down, passes over an alpha tag and comes back on the stable tag naming it", async () => {
+    const h = shop();
+    h.merge("fix", "Fix the negative reading");
+    const step = fileStep(h, ["fix"]);
+    await h.supervisor.watch.sweepGates(Date.now());
+    const shown = shownCard(h, step);
+    if (!shown) throw new Error("the step's card did not go up");
+    const close = () =>
+      h.supervisor.closeCard(shown.id, { kind: "firstmate" }, "after the release");
+
+    expect(close).toThrow("no wait is set to bring it back once it goes down");
+    expect(shownCard(h, step)?.id).toBe(shown.id);
+
+    h.tasks.updateFields(
+      step,
+      { sideEffect: true, moment: "tag", momentTag: "^v[0-9]+\\.[0-9]+\\.[0-9]+$" },
+      "firstmate",
+    );
+    expect(close()).toContain("Closed card");
+    expect(shownCard(h, step)).toBeUndefined();
+
+    h.tag("v0.8.17-alpha.3");
+    await lookAndSweep(h);
+    expect(shownCard(h, step)).toBeUndefined();
+
+    h.tag("v0.8.17");
+    await lookAndSweep(h);
+    const back = shownCard(h, step);
+    expect(back?.id).toBe(shown.id);
+    expect(back?.body).toContain(m.cardRequiredActionTagFound({ tag: "v0.8.17" }));
+    // The same step came back: no second step and no automation rule.
+    expect(h.tasks.listOpen().filter((record) => record.delivery?.captainAction)).toHaveLength(1);
+    expect(h.scheduler.rules()).toEqual([]);
   });
 
   it("brings its card back at once, saying why, when the work it waits on never merges", async () => {

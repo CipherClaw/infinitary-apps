@@ -1,6 +1,7 @@
-import type { CaptainAction } from "@shared/requiredActions";
+import type { CaptainAction, StepWayBack } from "@shared/requiredActions";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskGraph } from "./taskGraph";
+import { TaskService } from "./taskService";
 
 export type StepWaits = { ready: boolean; tag?: string; unmerged?: TaskRecord[] };
 
@@ -33,4 +34,23 @@ export function keptStepTag(graph: TaskGraph, row: TaskRecord): Pick<CaptainActi
   if (!tag) return {};
   const inputs = TaskGraph.tagInputs(row.shape?.side_effect_tag, graph.mergedWaits(row));
   return { tag: { name: tag, inputs } };
+}
+
+/**
+ * What brings an open step's card back (docs/required-actions.md, "A step's
+ * way back"), read from the same waits `stepWaits` holds it on, never from a
+ * list of its own: an outside event's gate, work it waits on, or a tag; none
+ * while no wait holds, so a card taken down then has nothing to bring it back.
+ */
+export function stepWayBack(graph: TaskGraph, row: TaskRecord | undefined): StepWayBack {
+  if (!row || row.status !== "open" || !row.delivery?.captainAction) return { kind: "none" };
+  if (stepWaits(graph, row).ready) return { kind: "none" };
+  if (TaskGraph.gateHolds(row)) return { kind: "event", event: row.gate?.reason?.trim() ?? "" };
+  const work = graph.waitingOn(row.id);
+  const keys = work.map((task) => task.key || task.id);
+  if (TaskGraph.startsAtTag(row) && graph.blockers(row.id).every(TaskService.blockerCleared)) {
+    const expression = row.shape?.side_effect_tag?.trim();
+    return { kind: "tag", ...(expression ? { tag: expression } : {}) };
+  }
+  return { kind: "work", work: keys };
 }

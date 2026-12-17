@@ -1,6 +1,7 @@
 import { answerWaitWords } from "./cardLeave.ts";
 import { formatDate, formatTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { type RequiredActionStatus, stepWayBackWords } from "./requiredActions.ts";
 import type { TaskView } from "./tasks";
 import { workPostureLabel } from "./workPosture";
 
@@ -181,11 +182,7 @@ export function taskStatusOf(task: TaskStatusInput, now = Date.now()): TaskStatu
       task.requiredAction?.result ?? (task.closedReason === "failed" ? "Failed" : ""),
     );
   }
-  if (task.requiredAction)
-    return reading(
-      "waiting",
-      task.requiredAction.state === "blocked" ? "Waiting for prerequisites" : "",
-    );
+  if (task.requiredAction) return reading("waiting", stepStatusWords(task.requiredAction));
   if (task.answerNoteId)
     return {
       ...reading(
@@ -340,4 +337,16 @@ export function waitRecordedTime(at: number, now: number): string {
 
 export function taskStatusLabel(reading: TaskStatusReading): string {
   return reading.reason ? `${reading.word} · ${reading.reason}` : reading.word;
+}
+
+/**
+ * A step's reason beside Waiting on you: what brings its card up, or, once put
+ * off with Not now, that nothing is set to (docs/required-actions.md, "A
+ * step's way back"). An older home sends no way back and keeps its old words.
+ */
+function stepStatusWords({ state, wayBack }: RequiredActionStatus): string {
+  const back = wayBack ? stepWayBackWords(wayBack) : undefined;
+  if (state === "deferred") return back ?? (wayBack ? m.taskStatusStepPutOff() : "");
+  if (state === "blocked") return back ?? "Waiting for prerequisites";
+  return "";
 }

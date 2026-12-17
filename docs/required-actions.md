@@ -211,7 +211,7 @@ Chat still sends a reply without choosing an action.
 While the thread awaits the first mate's answer, manual confirmation is paused; the action stays outstanding and Not now remains available.
 The first mate uses `emit_card` with the same id, `task_id` and `reply` for help or status; the host writes only the thread line, keeping the app-owned instructions and confirmation controls intact.
 An answer does not complete the action or run the captain's instructions.
-When the thread shows the step must wait for something first, the served step-reply guidance (`requiredActionGuide`, `src/core/orchestrator/firstmateContext.ts`) tells the first mate to record that wait in the same turn, as a `link_tasks` blocks link from the task that does or watches the work or an `update_task` `hold` with `on_event` naming an event that tells only the outcome the step needs, such as GitHub's "A workflow run succeeds" (`docs/integrations.md`, "GitHub's events"), for a run not yet started, since a run event never hears a run already going or a re-run, which takes the link from a crew task watching it instead, and to name the wait in the step's words with `update_task` `revise_required_action` when the captain should read it on the card.
+When the thread shows the step must wait for something first, or the captain puts it off until something happens, the served step-reply guidance (`requiredActionGuide`, `src/core/orchestrator/firstmateContext.ts`) tells the first mate to record that wait in the same turn, naming the tag wait first: for a release, a `link_tasks` blocks link from the task whose change it needs and `update_task` `side_effect` with `moment` tag and a `moment_tag` read from the person's words or the project's own tag names, since the guidance prefers no kind of release; for other work, a `link_tasks` blocks link from the task that does or watches it; for an outside event, an `update_task` `hold` with `on_event` naming an event that tells only the outcome the step needs, such as GitHub's "A workflow run succeeds" (`docs/integrations.md`, "GitHub's events"), for a run not yet started, since a run event never hears a run already going or a re-run, which takes the link from a crew task watching it instead, and to name the wait in the step's words with `update_task` `revise_required_action` when the captain should read it on the card.
 A first mate's `emit_card` that would rewrite the step's card is refused with the same two ways.
 When the captain asks to take a step card down, or another task does its work, the first mate uses `update_task` with `drop` and a reason.
 With `replaced_by`, the step closes as dropped and superseded, its action is cancelled, its card comes down, and live waits move to the replacement.
@@ -220,6 +220,22 @@ Without a replacement, a drop cancels the step without completing it or releasin
 `settle_task` done cannot confirm a required action, even on the captain’s words.
 `update_task correct_required_action` reopens a mistaken confirmation while preserving its history; it does not reverse work already continued.
 Ordinary crewmate continuation tasks remain separate.
+
+## A step's way back
+
+A step the captain puts off always has a recorded way back, or the app says it has none (INF-14081, part step-way-back).
+What brings an open step's card back is read from the same waits that hold it (`stepWayBack`, `src/core/tasks/stepWaits.ts`): an outside event's gate, work it waits on, or a tag; the app keeps no list of promises beside them.
+A tag wait with no link to merged work is no wait, since no tag can hold nothing (`TaskGraph.untaggedWaits`), so it reads as none.
+
+The first mate's `close_card` on an open step's card while no wait holds it is refused (`CardRequiredActions.firstmateCloseRefusal`), since nothing would ever show the card again.
+The refusal names what passes: record one of the three waits, after which the card comes down by itself while the wait holds, or `update_task` drop with a reason, naming `replaced_by` when another task does the step.
+A close while a wait holds goes through and leaves the step waiting as blocked, so the sweep shows the same card once the wait clears.
+The captain's Not now and Decline are never refused.
+
+A wait recorded after Not now ends the deferral, a link as a tag or an event already does (`holdRequiredAction`), so the line below never names a wait that would not bring the card back; a Run in Terminal still out keeps its deferral until its result.
+After Not now, the step's timeline gets the app's own line saying what brings its card back, or that nothing is set to and Show the card puts it up again (`TaskDeliveries.deferCaptainAction`).
+The task's row says the same beside Waiting on you (`requiredAction.wayBack`, `taskStatusOf`), on the desktop and both phone apps: "Its card comes up once a tag matching … holds its work", "… after …" an event, "… once this work is done: …", or "Put off · nothing is set to bring its card back"; an older home sends no way back and keeps "Waiting for prerequisites".
+The wait clears to the same card: no second step and no automation rule.
 
 ## Correcting the words
 

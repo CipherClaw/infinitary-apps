@@ -244,9 +244,40 @@ export function captainActionResult(action: CaptainAction): string {
         : "Waiting on you";
 }
 
+/**
+ * What brings an open step's card back (docs/required-actions.md, "A step's
+ * way back"): an outside event, work it waits on by key, a tag matching an
+ * optional expression, or none, when nothing is set to.
+ */
+export const stepWayBackSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("event"), event: z.string() }),
+  z.object({ kind: z.literal("work"), work: z.array(z.string()) }),
+  z.object({ kind: z.literal("tag"), tag: z.string().optional() }),
+  z.object({ kind: z.literal("none") }),
+]);
+export type StepWayBack = z.infer<typeof stepWayBackSchema>;
+
+/** What brings a step's card up, in the reader's language; undefined when nothing is set to. */
+export function stepWayBackWords(wayBack: StepWayBack): string | undefined {
+  switch (wayBack.kind) {
+    case "event":
+      return m.taskStatusStepBackOnEvent({ event: wayBack.event });
+    case "work":
+      return m.taskStatusStepBackOnWork({ tasks: wayBack.work.join(", ") });
+    case "tag":
+      return wayBack.tag
+        ? m.taskStatusStepBackOnTag({ tag: wayBack.tag })
+        : m.taskStatusStepBackOnAnyTag();
+    case "none":
+      return undefined;
+  }
+}
+
 export const requiredActionStatusSchema = z.object({
   cardId: z.string(),
   state: z.enum(["blocked", "ready", "deferred", "confirmed", "checked", "cancelled"]),
   result: z.string(),
+  /** Absent from an older home and on a closed step. */
+  wayBack: stepWayBackSchema.optional(),
 });
 export type RequiredActionStatus = z.infer<typeof requiredActionStatusSchema>;

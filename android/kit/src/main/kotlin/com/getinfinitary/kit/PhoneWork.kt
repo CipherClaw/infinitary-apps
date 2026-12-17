@@ -372,7 +372,16 @@ data class PhoneTask(
         val since: Double?,
     )
 
-    data class RequiredAction(val state: String?, val result: String?)
+    /** What brings a step's card up (`stepWayBackSchema`, src/shared/requiredActions.ts); absent from an older home. */
+    data class WayBack(val kind: String, val event: String?, val work: List<String>?, val tag: String?) {
+        companion object {
+            fun read(value: JsonElement): WayBack {
+                val f = PhoneFields.of(value)
+                return WayBack(f.string("kind"), f.stringOr("event"), f.listOr("work", PhoneFields::readString), f.stringOr("tag"))
+            }
+        }
+    }
+    data class RequiredAction(val state: String?, val result: String?, val wayBack: WayBack? = null)
 
     data class Place(
         val where: String,
@@ -549,7 +558,10 @@ data class PhoneTask(
                 startPolicy = f.stringOr("startPolicy"),
                 queueWait = f.objOr("queueWait", QueueWait::read),
                 startAttempt = f.objOr("startAttempt") { val s = PhoneFields.of(it); StartAttempt(s.string("phase"), s.doubleOr("since")) },
-                requiredAction = f.objOr("requiredAction") { val r = PhoneFields.of(it); RequiredAction(r.stringOr("state"), r.stringOr("result")) },
+                requiredAction = f.objOr("requiredAction") {
+                    val r = PhoneFields.of(it)
+                    RequiredAction(r.stringOr("state"), r.stringOr("result"), r.objOr("wayBack", WayBack::read))
+                },
                 activity = f.stringOr("activity"),
                 tier = f.stringOr("tier"),
                 executionDeviceId = f.stringOr("executionDeviceId"),

@@ -7060,6 +7060,8 @@
 "taskNextMoveReviewStopped" = "レビュー %2$@ が %1$@ 前に停止し、バックログに移動しました: %4$@。待っているもの: %3$@。開始されるまで、何もレビューに戻りません。";
 "taskNoteReworkHeld" = "新しいバージョンのチェックが終わるまで、マージカード「%1$@」をあなたに戻さずにおきました。";
 "taskNoteSameFiles" = "%1$@ は %2$@ と同じファイルなので、そこでのレビューと証明がこのバージョンにも適用されます。";
+"taskNoteStepPutOff" = "「今はしない」でこのステップを後回しにしました。%1$@。";
+"taskNoteStepPutOffNothing" = "「今はしない」でこのステップを後回しにしました。カードを戻す設定はありません。このタスクの「カードを表示」で再表示できます。";
 "taskOverrideDirectionGone" = "あなたの方針 d:%1$@ は有効でなくなったため、このタスクで%2$@の保留を越えられなくなりました。";
 "taskOverrideDirectionRevised" = "あなたの方針 d:%1$@ が改訂されたため、このタスクで%2$@の保留を越えられなくなりました。";
 "taskOverrideDirectionTask" = "あなたの方針 d:%1$@ により、このタスクは残りの期間、%2$@の保留を越えて進めます。改訂または廃止されるまで有効です：「%3$@」";
@@ -7097,6 +7099,11 @@
 "taskStatusComputerRestarting" = "再起動中：%1$@";
 "taskStatusComputerUpdating" = "更新中：%1$@";
 "taskStatusFirstmateOnStart" = "開始を押すと一等航海士が担当します";
+"taskStatusStepBackOnAnyTag" = "タグに作業が含まれるとカードが表示されます";
+"taskStatusStepBackOnEvent" = "%1$@ の後にカードが表示されます";
+"taskStatusStepBackOnTag" = "%1$@ に一致するタグに作業が含まれるとカードが表示されます";
+"taskStatusStepBackOnWork" = "この作業が終わるとカードが表示されます: %1$@";
+"taskStatusStepPutOff" = "後回し · カードを戻す設定はありません";
 "taskStatusStoppedByCrewmate" = "担当の乗組員が停止 · %1$@";
 "taskStatusStoppedByReview" = "レビュー %1$@ が停止 · %2$@";
 "taskStatusSwitchingModel" = "モデルを切り替え中";
