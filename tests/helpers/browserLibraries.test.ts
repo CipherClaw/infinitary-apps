@@ -57,7 +57,8 @@ function windowProject(): { root: string; entry: string; alias: Record<string, s
       'import { page } from "vitest/browser";',
       'import { openWindow } from "./window";',
     ].join("\n"),
-    "tests/browser/window.ts": 'export const openWindow = () => import("../../src/renderer/src/main");',
+    "tests/browser/window.ts":
+      'export const openWindow = () => import("../../src/renderer/src/main");',
     "src/renderer/src/main.tsx": [
       'import { createRoot } from "react-dom/client";',
       'import tokens from "./design/tokens.css?raw";',
@@ -115,7 +116,11 @@ describe("the browser project's saved bundle", () => {
       root: project.root,
       cacheDir,
       resolve: { alias: project.alias },
-      optimizeDeps: { entries: [project.entry], exclude: VITEST_EXCLUDES, include: PLUGIN_INCLUDES },
+      optimizeDeps: {
+        entries: [project.entry],
+        exclude: VITEST_EXCLUDES,
+        include: PLUGIN_INCLUDES,
+      },
     };
   }
 

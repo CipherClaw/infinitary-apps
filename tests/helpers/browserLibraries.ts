@@ -142,7 +142,8 @@ function aliased(specifier: string, aliases: readonly Alias[]): string | undefin
 
 /** A bare name Vite would bundle: an installed library's script, not a Node builtin or an excluded one. */
 function library(specifier: string, graph: WindowGraph): boolean {
-  if (specifier.startsWith("node:") || BUILTINS.has(specifier.split("/")[0] as string)) return false;
+  if (specifier.startsWith("node:") || BUILTINS.has(specifier.split("/")[0] as string))
+    return false;
   if (graph.exclude.some((id) => specifier === id || specifier.startsWith(`${id}/`))) return false;
   const parts = specifier.split("/");
   const nameParts = specifier.startsWith("@") ? 2 : 1;
