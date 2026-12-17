@@ -685,6 +685,7 @@
         "!src/core/knowledge/knowledgeSources.integration.test.ts",
         "!src/core/workspace/changeLines.test.ts",
         "!src/core/workspace/workspaceService.test.ts",
+        "!src/core/workspace/managedCheckoutRefresh.test.ts",
         "!src/core/workspace/workingBranchDispatch.test.ts",
         "!src/core/workspace/workingBranchSetting.test.ts",
         "!src/core/orchestrator/workingBranchRange.test.ts",

@@ -25,6 +25,7 @@ import {
   resolveCommit,
   reviewDiffBase,
 } from "./changeReading";
+import { fetchFailure } from "./fetchFailure";
 import { forgeAuthRequired } from "./forgeAuth";
 import {
   APP_GIT_EMAIL,
@@ -948,12 +949,16 @@ export class WorkspaceService {
    * Best-effort refresh for a registered managed checkout after host merge.
    * Only a clean folder on the branch work goes into may fast-forward from
    * origin; every other state is refused with its typed cause (INF-549).
+   * Such a folder that already holds `reach`, the merged commit, is up to
+   * date without a fetch: a batch settles each of its changes in turn, and
+   * the first one's fetch brings the folder past every other's (INF-14571).
    */
   async refreshManagedCheckout(
     repoDir: string,
+    reach?: string,
   ): Promise<{ refreshed: true } | FolderRefreshRefusal> {
     const prior = this.refreshQueues.get(repoDir) ?? Promise.resolve();
-    const run = prior.catch(() => {}).then(() => this.refreshManagedCheckoutOnce(repoDir));
+    const run = prior.catch(() => {}).then(() => this.refreshManagedCheckoutOnce(repoDir, reach));
     this.refreshQueues.set(repoDir, run);
     try {
       return await run;
@@ -964,6 +969,7 @@ export class WorkspaceService {
 
   private async refreshManagedCheckoutOnce(
     repoDir: string,
+    reach: string | undefined,
   ): Promise<{ refreshed: true } | FolderRefreshRefusal> {
     // A folder that is gone is missing, and one git cannot read is
     // unreadable: neither says where the project lives (INF-572).
@@ -994,11 +1000,16 @@ export class WorkspaceService {
     const tracked = () => resolveCommit(repoDir, `refs/remotes/origin/${branch}`);
     const before = await check();
     if ("cause" in before) return fail(before.cause, await tracked());
+    if (reach && /^[0-9a-f]{40,64}$/.test(reach) && (await isAncestor(repoDir, reach, before.head)))
+      return { refreshed: true };
     try {
       await this.fetchDefaultBranch(repoDir, branch);
     } catch (caught) {
-      console.warn(`[workspace] refreshing ${repoDir}: ${gitFailure(caught)}`);
-      return fail("fetch-failed", await tracked());
+      const fetch = fetchFailure(caught);
+      console.warn(
+        `[workspace] refreshing ${repoDir}: ${fetch.kind}, ${fetch.said ?? "git said nothing"}`,
+      );
+      return { ...fail("fetch-failed", await tracked()), fetch };
     }
     const remote = await tracked();
     if (!remote) return fail("no-remote-branch");
