@@ -21,6 +21,7 @@ import type { ConnectionGuardHandle, GuardRefusal } from "./connectionGuard";
 import type { CrewmateCommands } from "./crewmateCommands";
 import { opensAnotherApp, originKey, type pageBlock } from "./destinations";
 import type { PageDiagnostics } from "./diagnostics";
+import { hidePageKeys } from "./keyShapes";
 import type { OutlineOptions, RefBook } from "./outline";
 import type { PageNotices } from "./pageNotices";
 import type { ProjectServer } from "./projectServer";
@@ -425,9 +426,9 @@ export function shown(browser: Browser, url: string, held = false): string {
   return held || signedIn(browser) ? hideKeys(bareAddress(url)) : url;
 }
 
-/** Words the page shows, as the crewmate reads them: with a key in a known format hidden once signed in (`held`: see `shown`). */
+/** Words the page shows, as the crewmate reads them: with a key, in a known format or shaped like one, hidden once signed in (`held`: see `shown`). */
 export function pageWords(browser: Browser, text: string, held = false): string {
-  return held || signedIn(browser) ? hideKeys(text) : text;
+  return held || signedIn(browser) ? hidePageKeys(text) : text;
 }
 
 /**

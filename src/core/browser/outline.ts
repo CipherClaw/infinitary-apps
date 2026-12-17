@@ -12,7 +12,8 @@
  * writes the words. A password field's value never appears, and once the
  * captain has held the page neither does any text typed into it that the
  * crewmate did not type itself (`OutlineOptions.typedOnly`), nor a key in
- * a format a service issues (`OutlineOptions.hideKeys`). A line shows
+ * a format a service issues or words shaped like one
+ * (`OutlineOptions.hideKeys`). A line shows
  * a time element's machine-readable time and a title tooltip, and a passage
  * longer than the line can be read in full (`passageOf`). Which of the
  * lines one answer shows is `window.ts`'s.
@@ -26,6 +27,7 @@
 import { cutText } from "@shared/textCut";
 import { hideKeys } from "../keyFormats";
 import { browserCommand } from "./commandWords";
+import { hidePageKeys, labelledNodes } from "./keyShapes";
 
 /** One accessibility node, as the host reads it off the page. */
 export type BrowserNode = {
@@ -350,15 +352,19 @@ function annotation(node: BrowserNode, marks: ReadonlyMap<string, Mark>): string
  * One node's passage in full, for a crewmate that was shown a cut line.
  * The same protection as the outline: a password, and once the captain has
  * held the page any text the crewmate did not type itself, is never read out.
+ * `labelled` when the node comes just after a key's label (`labelledNodes`).
  */
 export function passageOf(
   page: BrowserNode,
   refs: RefBook,
   options: OutlineOptions = {},
+  labelled = false,
 ): { hidden: true } | { hidden: false; text: string; omitted: number } {
-  const node = options.hideKeys ? (keysHidden([page]).nodes[0] as BrowserNode) : page;
+  // What the crewmate typed is matched before a key in it is hidden: hidden, it never matches.
+  const typed = page.value === undefined ? "" : String(page.value);
+  const own = page.target !== undefined && refs.holdsTyped(page.target, typed || page.name);
+  const node = options.hideKeys ? nodeKeysHidden(page, labelled).node : page;
   const value = node.value === undefined ? "" : String(node.value);
-  const own = node.target !== undefined && refs.holdsTyped(node.target, value || node.name);
   if (HIDDEN_VALUE.test(value) || (options.typedOnly && typedInto(node) && !own)) {
     return { hidden: true };
   }
@@ -442,42 +448,54 @@ export type OutlineOptions = {
   /**
    * A key in a format a service issues (`keyFormats.ts`) reads as
    * `[key hidden]` wherever the page's words reach the crewmate - a name,
-   * a value, an address, a tooltip - and a search or wait never finds it:
-   * once the captain has held the page, it may show a key he just made.
+   * a value, an address, a tooltip - and so do words shaped like a key
+   * (`keyShapes.ts`), though not in an address; a search or wait never
+   * finds either: once the captain has held the page, it may show a key
+   * he just made.
    */
   hideKeys?: boolean;
 };
 
 /**
- * The page's nodes with every key in a known format hidden in their words
- * (`OutlineOptions.hideKeys`), and whether any was: then a picture would
- * show it.
+ * The page's nodes with every key in a known format, and every run shaped
+ * like a key, hidden in their words (`OutlineOptions.hideKeys`), and
+ * whether any was: then a picture would show it. A run just after a key's
+ * label is judged as one more readily (`labelledNodes`).
  */
 export function keysHidden(nodes: readonly BrowserNode[]): {
   nodes: BrowserNode[];
   hidden: boolean;
 } {
+  const labelled = labelledNodes(nodes);
+  const read = nodes.map((node) => nodeKeysHidden(node, labelled.has(node.id)));
+  return { nodes: read.map((each) => each.node), hidden: read.some((each) => each.hidden) };
+}
+
+function nodeKeysHidden(
+  node: BrowserNode,
+  labelled: boolean,
+): { node: BrowserNode; hidden: boolean } {
   let hidden = false;
   const hide = <T>(value: T): T => {
     if (typeof value !== "string") return value;
-    const out = hideKeys(value);
-    if (out !== value) hidden = true;
-    return out as T;
+    const read = hidePageKeys(value, labelled);
+    if (read !== value) hidden = true;
+    return read as T;
   };
-  const out = nodes.map((node) => {
-    const properties: Record<string, string | number | boolean> = {};
-    // A link's address is hidden once shortened (`leafLine`): hidden first, it may not parse.
-    for (const [key, value] of Object.entries(node.properties)) {
-      properties[key] = key === "url" ? value : hide(value);
-    }
-    return {
+  const properties: Record<string, string | number | boolean> = {};
+  // A link's address is hidden once shortened (`leafLine`): hidden first, it may not parse.
+  for (const [key, value] of Object.entries(node.properties)) {
+    properties[key] = key === "url" ? value : hide(value);
+  }
+  return {
+    node: {
       ...node,
       name: hide(node.name),
       ...(node.value !== undefined ? { value: hide(node.value) } : {}),
       properties,
-    };
-  });
-  return { nodes: out, hidden };
+    },
+    hidden,
+  };
 }
 
 /**
@@ -550,7 +568,7 @@ export type Outline = {
    * a picture would show it.
    */
   withheld: string[];
-  /** Whether a key in a known format reads as `[key hidden]` somewhere on the page. */
+  /** Whether a key, in a known format or shaped like one, reads as `[key hidden]` somewhere on the page. */
   keys: boolean;
 };
 
@@ -565,6 +583,7 @@ export function outlinePage(
 ): Outline {
   const hiding = options.hideKeys ? keysHidden(page) : { nodes: page, hidden: false };
   const nodes = hiding.nodes;
+  const onPage = new Map(page.map((node) => [node.id, node]));
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const children = new Set(nodes.flatMap((node) => node.childIds));
   const roots = nodes.filter((node) => !children.has(node.id));
@@ -619,7 +638,11 @@ export function outlinePage(
     const value = node.value === undefined ? "" : String(node.value);
     let line = parts.join(" ");
     if (FIELDS.has(node.role) && value) {
-      const own = node.target !== undefined && refs.holdsTyped(node.target, value);
+      // What the crewmate typed is matched before a key in it is hidden: hidden, it never matches.
+      const typed = onPage.get(node.id)?.value;
+      const own =
+        node.target !== undefined &&
+        refs.holdsTyped(node.target, typed === undefined ? "" : String(typed));
       if (options.typedOnly && typedInto(node) && !own) {
         withheld.push(line);
         line += ` ${HIDDEN_VALUE_WORDS}`;

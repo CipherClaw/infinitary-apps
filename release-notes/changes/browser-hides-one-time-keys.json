@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "browser-hides-one-time-keys",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate no longer reads a new key a site shows you in a task's browser",
+      "body": "After you sign in to a site in a task's browser, a key the site shows as plain text, such as the keys a developer console makes for a new app, now reads as hidden to the crewmate, and it takes no picture of that page. When the task needs that key, the crewmate asks you on a card to put it where it goes. A long code or id that looks like a key reads as hidden too.",
+      "noPicture": "No screen changes: only what a crewmate reads from a page you signed in to changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
