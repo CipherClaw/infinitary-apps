@@ -28,6 +28,8 @@ A crewmate session is served `generate_image`, and one line saying it may make p
 - on a computer that runs work, that computer's hello lists the `image-generation` change (`src/shared/contract-changes/image-generation.md`), and its Grok subscriptions count only when its hello also lists `grok-pictures`, so an older computer is never served Grok pictures.
 
 The home reads each computer's accounts and allowance the same way, through the computer port's `signIns` side (`ComputerPort.atMachine`, `src/core/computers/computers.ts`): its own as they stand, another computer's as it last said them.
+After the home restarts, a computer says them again as it connects, and a resume there asks for them first, so a crewmate opened there again is served as before.
+A conversation the home opens there again after either side restarts keeps `generate_image` as it opened with it (`docs/helper.md`, "That computer restarts"), so the tool never drops and comes back with the instructions unchanged.
 OpenAI's Free plans make no pictures; the Codex usage reading names them `free` or `free_workspace` (`isFreePlan`).
 A plan not yet read is not called Free, and the provider's own refusal then stops the call.
 A request refused for the account's plan marks that account (`PlanRefusals`, `src/core/image/imageService.ts`) until its plan reading changes, for as long as the app runs; the computer whose account it is keeps the mark and tries that account no more meanwhile.

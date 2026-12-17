@@ -6,6 +6,7 @@ import { placesAs } from "@shared/deviceNames";
 import { englishOf } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { STARTER_SLOTS } from "@shared/modelSlots";
+import { CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { ComputerForges } from "@shared/signIns";
 import { type PlacedSpec, placedTaskFolders } from "@shared/work";
@@ -24,6 +25,7 @@ import { type HelperRun, startHelper } from "../../src/core/helper/run";
 import { SessionHost } from "../../src/core/helper/sessionHost";
 import { startSignIns } from "../../src/core/helper/signIns";
 import { WorkingCopies } from "../../src/core/helper/workingCopies";
+import { PlanRefusals } from "../../src/core/image/imageService";
 import { JobManager } from "../../src/core/jobs/jobManager";
 import type { AccountVault } from "../../src/core/pi/accountVault";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
@@ -263,6 +265,7 @@ export function startHome(
     | "crewApproval"
     | "personal"
     | "build"
+    | "pictures"
   > & {
     /** A task that moves home runs its conversation here on real Pi. */
     runsHere?: boolean;
@@ -304,6 +307,7 @@ export function startHome(
     ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
+    ...(extra.pictures ? { pictures: true } : {}),
     ...(extra.runsHere
       ? {
           here:
@@ -472,6 +476,12 @@ export async function world(
      * folder, which the computer keeps as the work mode does (`PersonalCopy`).
      */
     personal?: Parameters<typeof startPlacedHome>[0]["personal"];
+    /**
+     * The crew's pictures, served by the home over the computer's own Codex and
+     * Grok accounts and made there beside the crewmate, as the work mode
+     * composes them (`startConversations`, docs/image-generation.md).
+     */
+    pictures?: boolean;
     /**
      * It runs Infinitary from its Ubuntu package, on this version, joined from
      * another computer: its run takes the package install order with this
@@ -681,6 +691,20 @@ export async function world(
             ? { accounts: { of: (binding) => binding.accountId, noteCutOff: () => {} } }
             : {}),
           ...(tools ? { tools } : {}),
+          ...(options.pictures
+            ? {
+                images: {
+                  accounts: async () =>
+                    (options.signedInTo ?? []).filter(
+                      (account) =>
+                        account.providerId === CODEX_PROVIDER_ID ||
+                        account.providerId === GROK_PROVIDER_ID,
+                    ),
+                  allowance: async () => options.allowance?.() ?? null,
+                  refusals: new PlanRefusals(),
+                },
+              }
+            : {}),
           ...(options.leftovers ? { leftovers: placedLeftovers(tasks) } : {}),
           ...(channel
             ? {
