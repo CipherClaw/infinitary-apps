@@ -407,7 +407,7 @@ The computer's page holds your computers with Leave and Forget and Add another c
 About ends with **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy (`PhoneContract.privacyPolicyPage`) in the phone's browser, as the iPhone's About does; Google Play's Privacy policy declaration asks for that link inside the app as well as on the listing.
 A panel's link to the desktop's General opens About, and one to Devices opens the computer's page (`PhoneSettingsPlace`).
 Appearance offers Device, Dark, Light, the built-in color themes and the computer's own themes, set on this phone only.
-Above them it shows the computer's own Group crew animation by project switch, as the computer's Appearance does, once the computer reads that switch (`crew-grouping`) and two projects of the person's own are on its board, or once it is on; turning it changes the computer's setting with `inf:settings:crew-grouping:set`, so the computer's scene and every phone's follow, and a computer that cannot group the crew leaves it out and groups by computer.
+Above them it shows Group crew animation, this phone's own choice ("Grouping the crew").
 On a device that has reported a fold, Appearance ends with Split at the fold, this device's own switch, saved on the phone and never sent to the computer: it starts on, and off the layout heeds no fold, so an open foldable lays out as a tablet of its shape does ("Tablets and foldables").
 Text size follows the system font scale into cards through `text-scale`, and the language is Android's per-app language on Android 13 and later and the phone's language before that.
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
@@ -656,6 +656,15 @@ It steps up after 20 seconds with no late frame and headroom under 0.5, and each
 A level that held 20 seconds is settled before that moment's step up can move it, so a phone that drops back from each try at the level above still settles at its own.
 A frame is late against the level's interval or the display's own current one, whichever is longer, so a fast display held at 60 Hz does not step Full down.
 The levels a phone is meant to hold are in "The emulator tiers"; the thresholds above are the app's own, and the tiers measure them without tuning them.
+
+### Grouping the crew
+
+Settings → Appearance holds Group crew animation, this phone's own choice of By computer, By project or No grouping (`docs/crew-orbits.md`, "Grouping the crew"; INF-14053's plan), kept in the app's preferences beside its Theme (`PhoneCrewGrouping`, owned by `PhoneAppearance`) and never sent to the computer, as on the iPhone (`docs/ios.md`, "Grouping the crew").
+Three pills sit under its name with the line "Set on this {device} only.
+Your computer and your other devices keep their own choice.", one Tab stop whose left and right arrows move the choice.
+The row shows while the computer lists `crew-grouping` and has two projects of the person's own, a second computer runs work, or the choice is other than By computer.
+A phone with no saved choice takes the computer's current choice once, read on reach and from the preferences push; it lists `crew-grouping-none`, so it hears No grouping as it is.
+The crew stage seats each crewmate as the desktop's rule does (`PhoneCrewGroups`, replayed in `PhoneCrewGroupsTest`): with No grouping, every crewmate in reach on the first mate's unnamed ring and an away computer's crew in that computer's group.
 
 ### Floating surfaces
 

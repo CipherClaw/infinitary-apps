@@ -207,6 +207,9 @@ public struct PhoneChoice: Decodable, Sendable, Equatable, Identifiable {
     public let value: String
     public let label: String
     public var id: String { value }
+
+    /// A choice the app words itself, such as one saved on this device only.
+    public init(value: String, label: String) { self.value = value; self.label = label }
 }
 
 /// Settings → Usage as the script answers it.

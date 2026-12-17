@@ -79,11 +79,13 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
           tasks.close(id, { status: "done", reason: "answered", actor: "host" });
         return { closed: closing };
       }
-      // The phone names a project group by the board's project id, which is not the repository's id.
+      // The phone names a project group by the board's project id, which is not the repository's id,
+      // and the paired, absent computer's group by its id.
       const board = await core.dispatch("inf:tasks:board", []);
       return {
         ...(await core.dispatch("inf:settings:crew-grouping:get", [])),
         projects: Object.fromEntries(board.projects.map((project) => [project.name, project.id])),
+        away: computer,
       };
     },
     async finishParts() {

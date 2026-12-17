@@ -1,16 +1,17 @@
 import type { CrewGrouping } from "@shared/preferences";
 
 /**
- * Grouping the crew animation by project (docs/crew-orbits.md, "Grouping by
- * project"; the captain's answers on INF-6955): which group each crewmate
- * sits in while Settings → Appearance groups the crew by project. Pure, so
- * the desktop's stage and the phone's scene, which replays this rule's own
- * readings (scripts/generate-phone-scene.ts), read one rule.
+ * Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"; the
+ * captain's answers on INF-6955 and INF-14053): which group each crewmate
+ * sits in while Appearance groups the crew by project or not at all. Pure,
+ * so the desktop's stage and the phone's scene, which replays this rule's
+ * own readings (scripts/generate-phone-scene.ts), read one rule.
  *
  * - A crewmate whose computer is away (out of reach, updating, connecting
- *   or removed) stays in that computer's frozen group.
- * - The built-in projects, Scratch and the app's own workspace, always sit
- *   with the first mate.
+ *   or removed) stays in that computer's frozen group, whatever the grouping.
+ * - With no grouping, every other crewmate sits on the first mate's ring.
+ * - By project, the built-in projects, Scratch and the app's own workspace,
+ *   always sit with the first mate.
  * - So does the middle project: the only project of the person's own with
  *   crew, else the focused one, else none.
  * - Every other crewmate sits in its project's group.
@@ -43,8 +44,10 @@ export type CrewGroupingInput = {
 /** A crewmate on the stage: the computer it runs on, and whether that computer is away. */
 export type GroupCrew = { id: string; computer: string; away: boolean };
 
-/** What grouping by project settled for one roster. */
+/** What grouping by project, or not at all, settled for one roster. */
 export type GroupPlan = {
+  /** Every crewmate in reach on the first mate's ring (`none`), or each by its project. */
+  none: boolean;
   /** The project that orbits the first mate at full size, or none. */
   middle: string | null;
   /** The project groups that hold crew, in the board's order. */
@@ -57,14 +60,15 @@ export function builtInProject(project: { repo: { kind?: string } | null }): boo
 }
 
 /**
- * The plan for this roster, or null for grouping by computer: the switch is
- * off, or the board names no projects yet (an older home, or before the first
- * board arrives).
+ * The plan for this roster, or null for grouping by computer: the choice is
+ * by computer, or by project while the board names no projects yet (an older
+ * home, or before the first board arrives). No grouping needs no board.
  */
 export function groupPlanOf(
   input: CrewGroupingInput | null,
   crew: readonly GroupCrew[],
 ): GroupPlan | null {
+  if (input?.grouping === "none") return { none: true, middle: null, groups: [] };
   if (input?.grouping !== "project" || input.projects.length === 0) return null;
   const byId = new Map(input.projects.map((project) => [project.id, project]));
   const placed = crew.filter((cm) => !cm.away);
@@ -77,6 +81,7 @@ export function groupPlanOf(
   const middle =
     own.size === 1 ? ([...own][0] ?? null) : focused && !focused.builtIn ? focused.id : null;
   return {
+    none: false,
     middle,
     groups: input.projects
       .filter((project) => own.has(project.id) && project.id !== middle)
@@ -84,9 +89,10 @@ export function groupPlanOf(
   };
 }
 
-/** The group a crewmate sits in under `plan`; a project the board does not name keeps its computer. */
+/** The group a crewmate sits in under `plan`; by project, a project the board does not name keeps its computer. */
 export function groupOf(plan: GroupPlan, input: CrewGroupingInput, cm: GroupCrew): string {
   if (cm.away) return cm.computer;
+  if (plan.none) return HOME_GROUP;
   const projectId = input.projectOf(cm.id);
   const project = input.projects.find((p) => p.id === projectId);
   if (!project) return cm.computer;

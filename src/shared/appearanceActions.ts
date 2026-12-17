@@ -126,17 +126,19 @@ export const appearanceLines = {
     tier: "asked",
     change: "inf:settings:appearance:set",
     current: "inf:settings:appearance:get",
-    // The phone's switch saves through this action's own write.
+    // An older phone's switch saves through this action's own write.
     channels: ["inf:settings:crew-grouping:set"],
     value: z.strictObject({ grouping: crewGroupingSchema }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them. It changes only where crew sit in the animation, never tasks, focus or where work runs.",
+    line: "How the crew animation groups the crew, when asked: computer (the default) seats each computer's crew together; project seats each project's crew together, whichever computer runs them; none seats every crewmate on the first mate's ring. It changes only where crew sit in this computer's animation, never the choice another computer or a phone keeps for itself, tasks, focus or where work runs.",
     toRequest: (v, current) => [{ ...(current as Appearance), crewGrouping: v.grouping }],
     readValue: crewGroupingValue,
     done: (v) =>
       v.grouping === "project"
         ? m.settingsAppearanceCrewGroupedByProject()
-        : m.settingsAppearanceCrewGroupedByComputer(),
+        : v.grouping === "none"
+          ? m.settingsAppearanceCrewNotGrouped()
+          : m.settingsAppearanceCrewGroupedByComputer(),
   },
   "ambient-away": {
     fields: ["ambientPlaysWhenAway"],

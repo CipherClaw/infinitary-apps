@@ -77,7 +77,9 @@ import androidx.compose.ui.semantics.scrollBy
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneChoice
 import com.getinfinitary.kit.PhoneContract
+import com.getinfinitary.kit.PhoneCrewGrouping
 import com.getinfinitary.kit.PhoneLook as LookChoice
 import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneGoogle
@@ -95,7 +97,6 @@ import com.getinfinitary.kit.PhoneRunbooksPage
 import com.getinfinitary.kit.PhoneSettings
 import com.getinfinitary.kit.PhoneSettingsPlace
 import com.getinfinitary.kit.PhoneUsagePage
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -417,7 +418,7 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
     val ownThemes by appearance.ownThemes.collectAsState()
     val device = deviceName(context)
 
-    CrewGrouping(session, computer)
+    CrewGrouping(session, appearance, device)
     Text(PhoneMessages.`phoneSettingsTheme`(), style = PhoneFonts.headline, color = palette.text)
     ThemeTiles(look, ownThemes, appearance::choose, appearance::step)
     Text(PhoneMessages.`phoneSettingsThemeScope`(`computer` = computer, `device` = device), style = PhoneFonts.caption, color = palette.secondary)
@@ -544,48 +545,30 @@ private fun FoldSplit(prefs: PhoneFoldPrefs) {
 }
 
 /**
- * Group crew animation by project is the computer's own switch (docs/android.md, "Grouping the crew by project"), shown
- * as the computer shows it and where it shows it, ahead of Theme: once the computer reads the switch and two projects of
- * the person's own are on its board, or once it is on. Turning it changes the computer's setting, so its scene and every
- * phone's follow.
+ * Group crew animation is this phone's own choice (docs/android.md, "Grouping the crew"), shown where the computer shows
+ * its own, ahead of Theme: once the computer answers its grouping and two projects of the person's own are on its
+ * board, or a second computer runs work, or the choice is other than By computer. A pick is kept on this phone alone.
  */
 @Composable
-private fun CrewGrouping(session: PhoneSession, computer: String) {
+private fun CrewGrouping(session: PhoneSession, appearance: PhoneAppearance, device: String) {
     val palette = LocalPalette.current
-    val scope = rememberCoroutineScope()
     val groups by session.homeGroupsCrew.collectAsState()
-    val grouping by session.crewGrouping.collectAsState()
+    val heard by session.crewGrouping.collectAsState()
+    val saved by appearance.crewGrouping.collectAsState()
     val board by session.taskBoard.collectAsState()
-    val reach by session.reach.collectAsState()
-    val access by session.access.collectAsState()
-    var problem by remember { mutableStateOf<String?>(null) }
+    val computers by session.computers.collectAsState()
+    val grouping = PhoneCrewGrouping.drawn(saved, heard, groups)
     val own = board?.projects.orEmpty().count { project -> project.archived != true && project.repo?.let { it.kind != "personal" } == true }
-    if (!groups || (grouping != "project" && own < 2)) return
-    val words = PhoneMessages.`phoneSettingsCrewGrouping`()
-    fun turn(on: Boolean) {
-        if (!session.canChange) return
-        problem = null
-        scope.launch {
-            try { session.setCrewGrouping(if (on) "project" else "computer") }
-            catch (error: CancellationException) { throw error } catch (error: Exception) { problem = error.message }
-        }
-    }
+    if (!groups || (grouping == "computer" && computers.isEmpty() && own < 2)) return
+    val choices = listOf(
+        PhoneChoice("computer", PhoneMessages.`settingsAppearanceCrewGroupingComputer`()),
+        PhoneChoice("project", PhoneMessages.`settingsAppearanceCrewGroupingProject`()),
+        PhoneChoice("none", PhoneMessages.`settingsAppearanceCrewGroupingNone`()),
+    )
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(words, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.weight(1f))
-            Switch(
-                checked = grouping == "project",
-                onCheckedChange = ::turn,
-                enabled = reach == PhoneReach.InReach && access == "full",
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = palette.onAccent, checkedTrackColor = palette.accent,
-                    uncheckedThumbColor = palette.secondary, uncheckedTrackColor = palette.panel, uncheckedBorderColor = palette.lineStrong,
-                ),
-                modifier = Modifier.testTag("phone-crew-grouping").semantics { contentDescription = words },
-            )
-        }
-        Text(PhoneMessages.`phoneSettingsCrewGroupingScope`(`computer` = computer), style = PhoneFonts.callout, color = palette.secondary)
-        problem?.let { Text(it, style = PhoneFonts.callout, color = palette.danger, modifier = Modifier.testTag("phone-crew-grouping-problem")) }
+        Text(PhoneMessages.`phoneSettingsCrewGrouping`(), style = PhoneFonts.headline, color = palette.text)
+        Pills(choices, grouping, tag = "phone-crew-grouping", choose = appearance::crewGrouping)
+        Text(PhoneMessages.`phoneSettingsCrewGroupingScope`(`device` = device), style = PhoneFonts.callout, color = palette.secondary)
     }
     Spacer(Modifier.height(PhoneTheme.space2))
 }

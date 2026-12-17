@@ -60,7 +60,7 @@ export type AppearanceSlice = {
   washStrength: number;
   /** What each crewmate's label shows (docs/crew-orbits.md, "Crew labels"). */
   crewLabels: CrewLabels;
-  /** How the crew animation groups the crew (docs/crew-orbits.md, "Grouping by project"). */
+  /** How the crew animation groups the crew (docs/crew-orbits.md, "Grouping the crew"). */
   crewGrouping: CrewGrouping;
   /** Whether the main stage shows the stack or the list of its cards (docs/renderer.md, "The list view"). */
   cardView: CardView;

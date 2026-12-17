@@ -1463,11 +1463,11 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandAmbientStyleWords());
     },
   },
-  // Settings → Appearance's Group crew animation by project switch
-  // (docs/crew-orbits.md, "Grouping by project"), flipped. No default key.
-  "crew-grouping.toggle": {
+  // Settings → Appearance's Group crew animation, one command for each of its
+  // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
+  "crew-grouping.computer": {
     get label() {
-      return m.commandCrewGroupingToggle();
+      return m.commandCrewGroupingComputer();
     },
     scope: "window",
     runs: "shell",
@@ -1475,7 +1475,33 @@ export const KEYBOARD_COMMANDS = {
     risk: "view",
     keys: [],
     get searchWords() {
-      return searchWords(m.commandCrewGroupingToggleWords());
+      return searchWords(m.commandCrewGroupingComputerWords());
+    },
+  },
+  "crew-grouping.project": {
+    get label() {
+      return m.commandCrewGroupingProject();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCrewGroupingProjectWords());
+    },
+  },
+  "crew-grouping.none": {
+    get label() {
+      return m.commandCrewGroupingNone();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCrewGroupingNoneWords());
     },
   },
   // Tokens or estimated dollars, everywhere in Usage at once; it opens

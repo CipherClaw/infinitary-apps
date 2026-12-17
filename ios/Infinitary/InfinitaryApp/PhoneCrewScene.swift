@@ -12,6 +12,8 @@ struct PhoneCrewScene: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var phase
     @Environment(\.phoneRecordInPlace) private var recordInPlace
+    /// This device's own Group crew animation (`PhoneCrewGrouping`).
+    @Environment(PhoneAppearance.self) private var appearance: PhoneAppearance?
     /// INF-2566: the scene's motion and drawing live on their own render thread; this view only hands it inputs.
     @State private var renderer = PhoneSceneRenderer()
     @State private var rosters = PhoneSceneRoster.Cache()
@@ -30,7 +32,9 @@ struct PhoneCrewScene: View {
     var body: some View {
         let roster = rosters.read(board: session.board, presence: session.computers, homeName: session.mac.name,
                                   inReach: session.contact == "in-reach", generation: session.sceneGeneration, revision: session.workRevision,
-                                  grouping: session.crewGrouping, focus: session.projectFocus)
+                                  grouping: PhoneCrewGrouping.drawn(saved: appearance?.crewGrouping, heard: session.crewGrouping,
+                                                                    homeGroupsCrew: session.homeGroupsCrew),
+                                  focus: session.projectFocus)
         let still = reduceMotion || phase != .active || !messageContext.cardsVisible || !visible || record != nil
         GeometryReader { geometry in
             let viewport = PhoneSceneViewport(scene: CGSize(width: roster.width, height: roster.height),

@@ -263,6 +263,10 @@ fun PhoneWorkspace(
         attempt { session.read(PhoneRequest.`ownThemes`.raw) }
             .onSuccess { appearance.heard(PhoneOwnThemes.answer(it), mac.pin) }
     }
+    // INF-14053: a phone that has not chosen its own crew grouping starts from the computer's, once.
+    val heardGrouping by session.crewGrouping.collectAsState()
+    LaunchedEffect(heardGrouping) { appearance?.heardCrewGrouping(heardGrouping) }
+    val phoneGrouping = appearance?.crewGrouping?.collectAsState()?.value
     val context = LocalContext.current
     val panels = remember(session) { PanelsModel(session, context) }
     DisposableEffect(panels) { onDispose { panels.release() } }
@@ -540,7 +544,7 @@ fun PhoneWorkspace(
             val cardTyping = imeUp && typing.card != null
             val homeWaits = pages is PhonePages.Pages.PanelTyping
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
-            CompositionLocalProvider(LocalStylus provides stylus) {
+            CompositionLocalProvider(LocalStylus provides stylus, LocalCrewGrouping provides phoneGrouping) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth()) {
                 if (panelShown) {
                     DisposableEffect(Unit) { onDispose { panelFocused = false } }

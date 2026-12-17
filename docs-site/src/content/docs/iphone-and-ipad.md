@@ -115,6 +115,13 @@ Your computer and your other devices keep their own theme.
 Themes you made with your first mate on your computer show under **Yours**, and change there when you change them on your computer.
 With several computers, **Yours** lists the themes from each of them, and the one you picked stays picked when you switch computers.
 
+## Group the crew animation
+
+Settings → Appearance → **Group crew animation** on your iPhone or iPad is its own.
+Choose **By computer**, **By project** or **No grouping**, which seats every crewmate around your first mate.
+Your computer and your other devices keep their own choice, and a crewmate on a computer out of reach stays with that computer.
+It starts with your computer's choice.
+
 ## Read a card on an open foldable iPhone
 
 With **Split at the fold** on under Settings → Appearance, Infinitary folds the side panel while you read a card, leaving more room for the card.

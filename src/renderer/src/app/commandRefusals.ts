@@ -578,7 +578,9 @@ const REFUSALS: Readonly<
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
   "ambient.style": () => null,
-  "crew-grouping.toggle": () => null,
+  "crew-grouping.computer": () => null,
+  "crew-grouping.project": () => null,
+  "crew-grouping.none": () => null,
   "usage.unit": refusedUntilUpdate,
   // Wrapped reads the first mate's record, which an older first mate cannot answer.
   "usage.wrapped": refusedUntilUpdate,

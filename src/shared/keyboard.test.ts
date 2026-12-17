@@ -129,7 +129,10 @@ describe("the command catalog", () => {
       "projects.move-from-firstmate", // INF-9424 part 3: migrates a kunchenguid/firstmate setup, chosen by name.
       "automation.pause-all",
       "ambient.style", // INF-5610's plan: Choose ambient music is chosen by name.
-      "crew-grouping.toggle", // INF-6955's plan: a command search entry with no default key.
+      // INF-14053's plan: one command search entry for each choice, with no default key.
+      "crew-grouping.computer",
+      "crew-grouping.project",
+      "crew-grouping.none",
       "usage.unit",
       "usage.wrapped",
       "allowance.recheck",
@@ -268,7 +271,9 @@ describe("the command catalog", () => {
       "automation.pause-all",
       "ambient.toggle",
       "ambient.style",
-      "crew-grouping.toggle",
+      "crew-grouping.computer",
+      "crew-grouping.project",
+      "crew-grouping.none",
       "usage.unit",
       "usage.wrapped",
       "allowance.recheck",

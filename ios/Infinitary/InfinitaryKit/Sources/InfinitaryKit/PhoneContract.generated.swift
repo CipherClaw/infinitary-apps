@@ -38,6 +38,7 @@ public enum PhoneContract {
     public static let takeBackMessage = "take-back-message"
     public static let ownThemesWorked = "own-themes-worked"
     public static let crewGrouping = "crew-grouping"
+    public static let crewGroupingNone = "crew-grouping-none"
     public static let automationSeveralTimes = "automation-several-times"
     public static let automationPreviewRule = "automation-preview-rule"
     public static let projectFileRules = "project-file-rules"
@@ -166,14 +167,13 @@ public enum PhoneRequest: String, Sendable {
     case devicesPhoneTailscale = "inf:devices:phone-tailscale"
     case takeBack = "inf:conversation:take-back"
     case crewGrouping = "inf:settings:crew-grouping:get"
-    case crewGroupingSet = "inf:settings:crew-grouping:set"
     case ownThemes = "inf:settings:own-themes:get"
     case sentPicture = "inf:pictures:sent"
     case firstRun = "inf:app:first-run"
     case viewAnswer = "inf:view:answer"
     case devicesAddedAddressAdd = "inf:devices:added-address:add"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .crewGroupingSet, .viewAnswer, .devicesAddedAddressAdd: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .viewAnswer, .devicesAddedAddressAdd: true; default: false }
     }
 }
 

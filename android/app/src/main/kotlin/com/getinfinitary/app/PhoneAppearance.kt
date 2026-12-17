@@ -1,8 +1,10 @@
 package com.getinfinitary.app
 
 import android.content.Context
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.getinfinitary.kit.PhoneLook as LookChoice
+import com.getinfinitary.kit.PhoneCrewGrouping
 import com.getinfinitary.kit.PhoneOwnTheme
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneSaved
@@ -14,6 +16,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+
+/** This phone's own Group crew animation (`PhoneAppearance.crewGrouping`) for the crew stage; null while it has none. */
+val LocalCrewGrouping = staticCompositionLocalOf<String?> { null }
 
 /** The app's own preferences file, where the phone keeps what it never sends to the computer. */
 class PreferencesSaved(context: Context) : PhoneSaved {
@@ -42,6 +47,24 @@ class PhoneAppearance(private val saved: PhoneSaved) {
     fun swipeToDecide(on: Boolean) {
         _swipeToDecide.value = on
         PhoneSwipeToDecide.save(on, saved)
+    }
+
+    private val _crewGrouping = MutableStateFlow(PhoneCrewGrouping.saved(saved))
+    /**
+     * Group crew animation (docs/android.md, "Grouping the crew"), kept on this phone alone; null until this phone
+     * chooses or first hears the computer's own choice.
+     */
+    val crewGrouping: StateFlow<String?> = _crewGrouping.asStateFlow()
+
+    fun crewGrouping(grouping: String) {
+        if (grouping !in PhoneCrewGrouping.choices) return
+        _crewGrouping.value = grouping
+        PhoneCrewGrouping.save(grouping, saved)
+    }
+
+    /** A computer's own crew grouping was heard: a phone that has not chosen starts from it, once, and keeps it. */
+    fun heardCrewGrouping(grouping: String?) {
+        if (_crewGrouping.value == null && grouping != null) crewGrouping(grouping)
     }
 
     fun choose(look: LookChoice) {

@@ -309,9 +309,10 @@ try {
     }) };
   }
   /**
-   * Grouping the crew animation by project (docs/crew-orbits.md, "Grouping by project"): the desktop's own groups for
-   * rosters across the captain's answers - one project of the person's own with crew sits with the first mate, the
-   * built-in projects always do, an away computer's crew stay in its frozen group - for the phone's port to replay.
+   * Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"): the desktop's own groups for rosters across
+   * the captain's answers - one project of the person's own with crew sits with the first mate, the built-in projects
+   * always do, no grouping seats every crewmate in reach with the first mate, an away computer's crew stay in its frozen
+   * group - for the phone's port to replay.
    */
   function crewGroupReadings() {
     const projects = [
@@ -326,7 +327,7 @@ try {
     };
     type Crew = { id: string; computer: string; away: boolean };
     const at = (id: string): Crew => ({ id, computer: id.endsWith("-home") ? "home" : id.endsWith("-studio") ? "studio" : "away-mac", away: id.endsWith("-away") });
-    const rosters: Array<{ name: string; grouping: "computer" | "project"; focus: string | null; crew: string[]; unknown?: string }> = [
+    const rosters: Array<{ name: string; grouping: "computer" | "project" | "none"; focus: string | null; crew: string[]; unknown?: string }> = [
       { name: "by computer", grouping: "computer", focus: null, crew: ["web-home", "shop-studio"] },
       { name: "one project of the person's own", grouping: "project", focus: null, crew: ["web-home", "web-studio", "scratch-studio", "workspace-home"] },
       { name: "two projects, nothing focused", grouping: "project", focus: null, crew: ["web-home", "web-studio", "shop-home", "shop-studio", "scratch-studio"] },
@@ -334,6 +335,8 @@ try {
       { name: "a built-in project focused", grouping: "project", focus: "scratch", crew: ["web-home", "shop-studio", "scratch-studio"] },
       { name: "an away computer's crew", grouping: "project", focus: null, crew: ["web-home", "shop-studio", "web-away", "shop-away"] },
       { name: "a project the board does not name yet", grouping: "project", focus: null, crew: ["web-home", "shop-home", "shop-studio"], unknown: "shop-studio" },
+      { name: "no grouping", grouping: "none", focus: "shop", crew: ["web-home", "web-studio", "shop-studio", "scratch-studio", "workspace-home"], unknown: "web-studio" },
+      { name: "no grouping with an away computer's crew", grouping: "none", focus: null, crew: ["web-home", "shop-studio", "web-away", "shop-away"] },
     ];
     return { projects, rosters: rosters.map((roster) => {
       const projectOf = (id: string) => (id === roster.unknown ? "gone" : ofTask[id]);

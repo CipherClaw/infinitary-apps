@@ -1266,8 +1266,12 @@ commandCommandsSearch
 commandComputersNext		
 commandComputersPrevious		
 commandCrewBrowse		
-commandCrewGroupingToggle		
-commandCrewGroupingToggleWords		
+commandCrewGroupingComputer		
+commandCrewGroupingComputerWords		
+commandCrewGroupingNone		
+commandCrewGroupingNoneWords		
+commandCrewGroupingProject		
+commandCrewGroupingProjectWords		
 commandDevicesTryAgain		
 commandDevicesTryAgainWords		
 commandFeedbackStart		
@@ -3702,7 +3706,7 @@ phoneSettingsCapabilityRead	update
 phoneSettingsComputerSummary	computer,reach	
 phoneSettingsConversationStays		
 phoneSettingsCrewGrouping		
-phoneSettingsCrewGroupingScope	computer	
+phoneSettingsCrewGroupingScope	device	
 phoneSettingsFoldSplit		
 phoneSettingsFoldSplitScope		
 phoneSettingsFoldSplitScopeAndroid		
@@ -4611,13 +4615,17 @@ settingsAppearanceCardWide
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
+settingsAppearanceCrewGroupingComputer		
 settingsAppearanceCrewGroupingDescription		
+settingsAppearanceCrewGroupingNone		
+settingsAppearanceCrewGroupingProject		
 settingsAppearanceCrewLabels		
 settingsAppearanceCrewLabelsDescription	count	
 settingsAppearanceCrewLabelsKey		
 settingsAppearanceCrewLabelsModel		
 settingsAppearanceCrewLabelsOff		
 settingsAppearanceCrewLabelsShort		
+settingsAppearanceCrewNotGrouped		
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		

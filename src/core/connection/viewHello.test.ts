@@ -80,6 +80,48 @@ describe("a look sent to a view that may not know sizes below 100", () => {
   });
 });
 
+// INF-14053's plan: a computer or phone whose hello does not list
+// `crew-grouping-none` is never sent none and reads By computer, on every way
+// the first mate's computer hands it the grouping; one that lists it reads
+// each choice as saved. Bounded check over every choice, both kinds of hello
+// and all four answers and pushes.
+describe("a crew grouping sent to a view or phone that may not know No grouping", () => {
+  const older = { protocolVersion: "16.0.0", system: "ios", changes: ["crew-grouping"] };
+  const olderMac = { protocolVersion: "16.0.0", system: "macos", changes: ["crew-grouping"] };
+  const newer = { ...older, changes: ["crew-grouping", "crew-grouping-none"] };
+  // How each saved choice reads in the look (by computer is no field) and in the pair.
+  const SAVED = [
+    { look: undefined, pair: "computer" },
+    { look: "project", pair: "project" },
+    { look: "none", pair: "none" },
+  ] as const;
+
+  it("sends a reader without the change By computer for No grouping, and every choice to one with it", () => {
+    for (const hello of [older, olderMac, newer]) {
+      const knows = hello === newer;
+      for (const saved of SAVED) {
+        const heardLook = saved.look === "none" && !knows ? undefined : saved.look;
+        const heardPair = saved.pair === "none" && !knows ? "computer" : saved.pair;
+        const look = { theme: "dark", ...(saved.look ? { crewGrouping: saved.look } : {}) };
+        const heard = { theme: "dark", ...(heardLook ? { crewGrouping: heardLook } : {}) };
+        const unread = unreadLook(hello);
+        const label = `${hello.system} ${knows ? "with" : "without"} the change, ${saved.pair}`;
+        expect(lookFor("inf:settings:appearance:get", look, unread), label).toEqual(heard);
+        expect(
+          lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unread),
+          `${label} pushed`,
+        ).toEqual({ appearance: heard, layout: {} });
+        for (const channel of ["inf:settings:crew-grouping:get", "inf:settings:crew-grouping:set"])
+          expect(lookFor(channel, { grouping: saved.pair }, unread), `${label} ${channel}`).toEqual(
+            {
+              grouping: heardPair,
+            },
+          );
+      }
+    }
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

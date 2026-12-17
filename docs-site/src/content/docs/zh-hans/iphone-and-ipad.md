@@ -22,6 +22,8 @@ source:
     "f7785ecd38503d70"
   "#your-phones-own-theme":
     "30937530742d2a87"
+  "#group-the-crew-animation":
+    "7716df78f3cf8f4c"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
@@ -153,6 +155,13 @@ iPhone 或 iPad 上的设置 → 外观 → “**主题**”只属于这台设�
 你的电脑和其他设备各自保留自己的主题。
 你在电脑上和大副一起做的主题会显示在“**你的**”下，在电脑上改动后这里也会跟着变。
 如果你有多台电脑，“**你的**”会列出每台电脑上的主题，切换电脑后你选的主题依然选中。
+
+## 分组船员动画 {#group-the-crew-animation}
+
+iPhone 或 iPad 上的设置 → 外观 → “**分组船员动画**”只属于这台设备。
+可选“**按电脑**”、“**按项目**”或“**不分组**”，后者让所有船员都在大副周围。
+你的电脑和其他设备各自保留自己的选择，无法连接的电脑上的船员留在那台电脑旁边。
+它一开始沿用你电脑的选择。
 
 ## 在展开的可折叠 iPhone 上阅读卡片 {#read-a-card-on-an-open-foldable-iphone}
 

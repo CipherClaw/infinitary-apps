@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "crew-grouping-per-device",
+      "kind": "improvement",
+      "title": "Group the crew animation your way on each device",
+      "body": "Settings → Appearance → Group crew animation now offers By computer, By project and No grouping. No grouping seats every crewmate around your first mate, while a computer out of reach keeps its own group. Each computer, iPhone, iPad and Android phone keeps its own choice, so your phone can group by project while your computer groups by computer. A phone starts from your computer's choice. Command search and your first mate can set it on the computer too.",
+      "area": "crewmates",
+      "picture": {
+        "dark": "crew-grouping-per-device-dark.webp",
+        "light": "crew-grouping-per-device-light.webp",
+        "alt": "Settings, Appearance with Group crew animation set to No grouping beside By computer and By project, and the line Set on this computer only"
+      },
+      "docsSite": [
+        "settings",
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -24,8 +24,8 @@ export type SettingSearchFacts = {
   material: boolean;
   /** The installed keys are the tmux preset's. */
   tmux: boolean;
-  /** The project pill shows, or crew grouping by project is on. */
-  projects: boolean;
+  /** Settings draws Group crew animation (`useCrewGroupingShown`). */
+  grouping: boolean;
   /** This computer watches whether you are away (`usePresence().watched`). */
   presence: boolean;
   /**
@@ -54,8 +54,8 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
       return facts.material;
     case "tmux":
       return facts.tmux;
-    case "projects":
-      return facts.projects;
+    case "grouping":
+      return facts.grouping;
     case "presence":
       return facts.presence;
     case "state":

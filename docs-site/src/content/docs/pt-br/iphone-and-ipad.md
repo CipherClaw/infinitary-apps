@@ -22,6 +22,8 @@ source:
     "f7785ecd38503d70"
   "#your-phones-own-theme":
     "30937530742d2a87"
+  "#group-the-crew-animation":
+    "7716df78f3cf8f4c"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
@@ -153,6 +155,13 @@ A escolha muda as cores do app inteiro na hora, cartões incluídos, e continua 
 Seu computador e seus outros dispositivos mantêm o próprio tema.
 Os temas que você fez com seu imediato no computador aparecem em **Seus**, e mudam ali quando você os muda no computador.
 Com vários computadores, **Seus** mostra os temas de cada um, e o que você escolheu continua escolhido quando você troca de computador.
+
+## Agrupar a animação da tripulação {#group-the-crew-animation}
+
+Ajustes → Aparência → **Agrupar a animação da tripulação** no seu iPhone ou iPad é só dele.
+Escolha **Por computador**, **Por projeto** ou **Sem agrupar**, que posiciona todos os tripulantes ao redor do seu imediato.
+Seu computador e seus outros dispositivos mantêm a própria escolha, e um tripulante em um computador fora de alcance fica com esse computador.
+Começa com a escolha do seu computador.
 
 ## Ler um cartão em um iPhone dobrável aberto {#read-a-card-on-an-open-foldable-iphone}
 

@@ -121,6 +121,17 @@ const crewLabelsFileSchema = z.strictObject({
   version: z.literal(1),
   labels: z.enum(["key", "short"]),
 });
+/**
+ * No grouping in the crew animation, beside the look for the same reason:
+ * `appearance.json` keeps by computer meanwhile, which an older version
+ * reads. It holds only while the look reads by computer, so an older
+ * version's pick of by project since wins.
+ */
+const CREW_GROUPING_FILE = "crew-grouping.json";
+const crewGroupingFileSchema = z.strictObject({
+  version: z.literal(1),
+  grouping: z.literal("none"),
+});
 /** The person's own color themes, beside the look for the same reason (docs/themes.md, "Your own themes"). */
 const OWN_THEMES_FILE = "own-color-themes.json";
 const ownThemesFileSchema = z.strictObject({
@@ -506,6 +517,7 @@ export class JoinedHome {
       rmSync(join(this.dir, SMALLER_SIZE_FILE), { force: true });
       rmSync(join(this.dir, PANEL_PROJECTS_FILE), { force: true });
       rmSync(join(this.dir, CREW_LABELS_FILE), { force: true });
+      rmSync(join(this.dir, CREW_GROUPING_FILE), { force: true });
     }
     this.noteLeft(note, unfinished, deviceId);
   }
@@ -629,10 +641,12 @@ export class JoinedHome {
       const ownColorThemes = this.ownThemes();
       const size = joinSize(saved.size, this.smallerSize());
       const crewLabels = this.crewLabels();
+      const notGrouped = (saved.crewGrouping ?? "computer") === "computer" && this.notGrouped();
       const appearance = {
         ...saved,
         ...(size === undefined ? {} : { size }),
         ...(crewLabels === null ? {} : { crewLabels }),
+        ...(notGrouped ? { crewGrouping: "none" as const } : {}),
         ...(colorTheme === null ? {} : { colorTheme }),
         ...(ownColorThemes.length === 0 ? {} : { ownColorThemes }),
       };
@@ -647,6 +661,7 @@ export class JoinedHome {
       colorTheme,
       ownColorThemes,
       crewLabels: _crewLabels,
+      crewGrouping,
       size: chosenSize,
       ...rest
     } = look.appearance;
@@ -656,7 +671,10 @@ export class JoinedHome {
       ...rest,
       showCrewModelNames: labels !== "off",
       ...(size.look === undefined ? {} : { size: size.look }),
+      ...(crewGrouping === "project" ? { crewGrouping } : {}),
     };
+    if (crewGrouping === "none") this.write(CREW_GROUPING_FILE, { version: 1, grouping: "none" });
+    else rmSync(join(this.dir, CREW_GROUPING_FILE), { force: true });
     if (labels === "key" || labels === "short")
       this.write(CREW_LABELS_FILE, { version: 1, labels });
     else rmSync(join(this.dir, CREW_LABELS_FILE), { force: true });
@@ -751,6 +769,17 @@ export class JoinedHome {
       return crewLabelsFileSchema.parse(JSON.parse(readFileSync(path, "utf8"))).labels;
     } catch {
       return null;
+    }
+  }
+
+  /** Whether no grouping is saved beside the look; a file that cannot be read is not. */
+  private notGrouped(): boolean {
+    const path = join(this.dir, CREW_GROUPING_FILE);
+    if (!existsSync(path)) return false;
+    try {
+      return crewGroupingFileSchema.safeParse(JSON.parse(readFileSync(path, "utf8"))).success;
+    } catch {
+      return false;
     }
   }
 

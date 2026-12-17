@@ -7,6 +7,7 @@ import {
   layoutSchema,
 } from "@shared/preferences";
 import { expect, it, vi } from "vitest";
+import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { JoinedHome } from "./joinedHome";
 
@@ -110,6 +111,41 @@ it("keeps a window's color theme beside its look, where an older version still r
   // Picking Dark or Light here is a look with no color theme.
   joined.setLook({ appearance: { ...DEFAULT_APPEARANCE, theme: "dark" }, layout: DEFAULT_LAYOUT });
   expect(joined.look()?.appearance).not.toHaveProperty("colorTheme");
+});
+
+// INF-14053's plan: a computer controlling from elsewhere keeps its own crew
+// grouping. An older version reads appearance.json strictly with no none, so
+// No grouping lives in a file beside it while the look keeps By computer.
+const olderGroupingLook = appearanceSchema.extend({
+  crewGrouping: z.enum(["computer", "project"]).optional(),
+});
+
+it("keeps a window's No grouping beside its look, where an older version still reads the look", () => {
+  const dir = scratchDir("joined-crew-grouping-");
+  const joined = new JoinedHome(dir);
+  joined.setLook({
+    appearance: { ...DEFAULT_APPEARANCE, crewGrouping: "none" },
+    layout: DEFAULT_LAYOUT,
+  });
+  expect(joined.look()?.appearance.crewGrouping).toBe("none");
+  const saved = JSON.parse(readFileSync(join(dir, "appearance.json"), "utf8"));
+  expect(olderGroupingLook.safeParse(saved.appearance).success).toBe(true);
+  expect(saved.appearance).not.toHaveProperty("crewGrouping");
+
+  // An older version picks By project since: its pick wins.
+  writeFileSync(
+    join(dir, "appearance.json"),
+    JSON.stringify({ ...saved, appearance: { ...saved.appearance, crewGrouping: "project" } }),
+  );
+  expect(joined.look()?.appearance.crewGrouping).toBe("project");
+
+  // Picking By computer here leaves nothing beside the look.
+  joined.setLook({
+    appearance: { ...DEFAULT_APPEARANCE, crewGrouping: "computer" },
+    layout: DEFAULT_LAYOUT,
+  });
+  expect(joined.look()?.appearance).not.toHaveProperty("crewGrouping");
+  expect(existsSync(join(dir, "crew-grouping.json"))).toBe(false);
 });
 
 // INF-12223: a window that controls another computer keeps each panel's

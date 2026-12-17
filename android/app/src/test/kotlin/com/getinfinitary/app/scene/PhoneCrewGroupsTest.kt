@@ -12,9 +12,9 @@ import org.junit.Test
 
 /**
  * Port the crew scene's painters and replay the desktop traces from generate-phone-scene.ts. The iPhone's own intent
- * (PhoneCrewGroupsTests): grouping the crew animation by project (docs/crew-orbits.md, "Grouping by project") seats each
- * crewmate in the group the desktop's own rule picks (src/renderer/src/character/crew/crewGroups.ts), read for rosters
- * across the captain's answers on the middle ring and an away computer.
+ * (PhoneCrewGroupsTests): grouping the crew animation (docs/crew-orbits.md, "Grouping the crew") seats each crewmate in
+ * the group the desktop's own rule picks (src/renderer/src/character/crew/crewGroups.ts), read for rosters across the
+ * captain's answers on the middle ring, no grouping (INF-14053) and an away computer.
  */
 class PhoneCrewGroupsTest {
     init { SceneFixtures.install() }
@@ -31,6 +31,7 @@ class PhoneCrewGroupsTest {
             val crew = roster["crew"].list.map { PhoneCrewGroups.Crew(it["id"].text!!, it["computer"].text!!, it["away"].bool!!) }
             val plan = PhoneCrewGroups.plan(roster["grouping"].text!!, projects, { projectOf[it] }, roster["focus"].text, crew)
             val desktop = roster["plan"].takeUnless { it.isNull }
+            assertEquals(name, desktop?.get("none")?.bool, plan?.none)
             assertEquals(name, desktop?.get("middle")?.text, plan?.middle)
             assertEquals(name, desktop?.get("groups")?.list?.map { it["id"].text }, plan?.groups?.map { it.id })
             assertEquals(name, desktop?.get("groups")?.list?.map { it["name"].text }, plan?.groups?.map { it.name })
@@ -56,7 +57,7 @@ class PhoneCrewGroupsTest {
     )
 
     /**
-     * docs/crew-orbits.md, "Grouping by project": a program draws once, where its live parts run, as the desktop's
+     * docs/crew-orbits.md, "Grouping the crew": a program draws once, where its live parts run, as the desktop's
      * routePrograms. The phone's focus moves north-pier's live part from its project's group to the first mate's ring, and
      * its program moves with it instead of keeping a copy in the group it left.
      */
@@ -74,7 +75,7 @@ class PhoneCrewGroupsTest {
     }
 
     /**
-     * docs/crew-orbits.md, "Grouping by project", as the desktop lists only the plan's groups: a program between stages
+     * docs/crew-orbits.md, "Grouping the crew", as the desktop lists only the plan's groups: a program between stages
      * keeps the group its parts last ran in, draws nothing while the focus makes that project the middle, and comes back to
      * the group at All projects, never drawn alone in a group the plan does not have.
      */

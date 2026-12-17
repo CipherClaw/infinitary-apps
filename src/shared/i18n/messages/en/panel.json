@@ -17,7 +17,7 @@
   "panelChangeCardSize": "Card size",
   "panelChangeCopyStop": "Stop keeping a copy on another computer",
   "panelChangeCostLimit": "When a task asks before it spends more",
-  "panelChangeCrewGrouping": "Group the crew animation by project",
+  "panelChangeCrewGrouping": "How the crew animation groups the crew",
   "panelChangeCrewLabels": "What the crew labels show",
   "panelChangeCrewModelNames": "Show the crew labels",
   "panelChangeCrewReasoning": "How hard the crew thinks",

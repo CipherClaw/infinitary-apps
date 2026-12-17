@@ -175,11 +175,16 @@ class PhoneSceneRoster(
     val order: Map<String, Int> = tasks.withIndex().associate { it.value.id to it.index }
 
     /**
-     * Each crewmate's group while the crew animation is grouped by project (`PhoneCrewGroups`), by task id; empty while it
-     * is grouped by computer.
+     * Each crewmate's group while the crew animation is grouped by project or not at all (`PhoneCrewGroups`), by task id;
+     * empty while it is grouped by computer.
      */
     val groups: Map<String, String>
-    val byProject get() = groups.isNotEmpty()
+
+    /** Whether the crew animation is not grouped, so every crewmate in reach sits with the first mate. */
+    val notGrouped: Boolean
+
+    /** Whether the crew sit by project, so resting on one lights its computer's crew across the groups. */
+    val byProject get() = groups.isNotEmpty() && !notGrouped
     val computers: List<Computer>
     var width: Double
     var height: Double
@@ -194,6 +199,7 @@ class PhoneSceneRoster(
         val plan = PhoneCrewGroups.read(board, tasks, presence, grouping, focus)
         val planGroups = plan?.second.orEmpty()
         groups = planGroups
+        notGrouped = plan?.first?.none == true
         val groupOf = { task: SceneTask -> planGroups[task.id] ?: computerID(task) }
         val grouped = LinkedHashMap<String, MutableList<SceneTask>>()
         for (task in tasks) grouped.getOrPut(groupOf(task)) { ArrayList() } += task

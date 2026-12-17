@@ -120,7 +120,7 @@ export class ComputerOrbits extends CrewOrbit {
   /** The board's programs, and the computers each is drawn on. */
   private programList: readonly Program[] = [];
   private programAt = new Map<string, readonly string[]>();
-  /** Grouping by project, when Settings asks for it (./crewGroups.ts); null groups by computer. */
+  /** Grouping by project or not at all, when Appearance asks for it (./crewGroups.ts); null groups by computer. */
   private grouping: CrewGroupingInput | null = null;
   /** The board's own reading, which alone says a closing crewmate's row has gone (`groupOf`). */
   private boardProjectOf: CrewGroupingInput["projectOf"] = () => undefined;
@@ -135,11 +135,12 @@ export class ComputerOrbits extends CrewOrbit {
   }
   /** Whether the crew sit by project now: chosen, and the board names its projects. */
   get byProject(): boolean {
-    return this.plan !== null;
+    return this.plan !== null && !this.plan.none;
   }
   /**
-   * Group the crew by project, or by computer with null. Each crewmate whose
-   * group changes moves at once, as a late placement does (`relocate`).
+   * Group the crew by project or not at all, or by computer with null. Each
+   * crewmate whose group changes moves at once, as a late placement does
+   * (`relocate`).
    */
   setGrouping(grouping: CrewGroupingInput | null): void {
     this.boardProjectOf = grouping?.projectOf ?? (() => undefined);
@@ -246,13 +247,15 @@ export class ComputerOrbits extends CrewOrbit {
     return placed;
   }
   /**
-   * The group a crewmate sits in: its computer's, or while grouping by
-   * project its project's, unless its computer is away (./crewGroups.ts).
+   * The group a crewmate sits in: its computer's, while grouping by project
+   * its project's, or with no grouping the first mate's ring, unless its
+   * computer is away (./crewGroups.ts).
    * Every seat, route and name reads this; reach reads `computerOf`.
    */
   groupOf(id: string): string {
     if (!this.plan || !this.grouping) return this.computerOf(id);
     const crew = this.groupCrew(id);
+    if (this.plan.none) return groupOf(this.plan, this.grouping, crew);
     // A closing task's board row goes before its fall home starts, so a
     // crewmate the board named once and stops naming keeps the group it sits
     // in, the first mate's ring included, and falls home from there instead of
@@ -318,7 +321,8 @@ export class ComputerOrbits extends CrewOrbit {
         .map((project) => ({ id: PROJECT_GROUP + project.id, name: project.name }));
       // The first mate's ring holds crew from every computer now, so it takes
       // the name of the middle project sitting there, or none (the captain's
-      // answer on the review of INF-6955's build).
+      // answer on the review of INF-6955's build); with no grouping it has no
+      // middle project, so no name.
       const projectOf = this.grouping?.projectOf;
       const seated = this.present().some(
         (id) => this.groupOf(id) === HOME_COMPUTER && projectOf?.(id) === this.plan?.middle,

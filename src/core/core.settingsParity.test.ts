@@ -167,6 +167,18 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     ).toEqual(["Crew animation grouped by computer"]);
   });
 
+  // INF-14053's plan, the captain's "an option for this setting to do no
+  // grouping": the first mate sets it on its own computer's look, with its
+  // own Activity line, and the pair answers it to a view that reads none.
+  it("sets No grouping from the first mate and reads it back", async () => {
+    const was = await appearance();
+    const none = await asked("crew-grouping", { grouping: "none" });
+    expect(await appearance()).toEqual({ ...was, crewGrouping: "none" });
+    expect(none.lines).toEqual(["Crew animation not grouped"]);
+    expect(await core.dispatch("inf:settings:crew-grouping:get", [])).toEqual({ grouping: "none" });
+    await asked("crew-grouping", { grouping: "computer" });
+  });
+
   // INF-10333, from the captain's rename of the default style to Infinitary
   // (INF-8184): the music's Activity line names a style as Settings names it,
   // a shipped one by its name in the reader's language and an own one by its

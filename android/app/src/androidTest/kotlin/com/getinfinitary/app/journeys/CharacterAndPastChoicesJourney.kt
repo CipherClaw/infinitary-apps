@@ -468,13 +468,17 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
     }
 
     /**
-     * The phone's Appearance turns the computer's Group crew animation by project, and the scene then names each project's
-     * group as the computer's does; turned off again, the computer's own ring comes back.
+     * INF-6955's plan, made per device by INF-14053's: the phone's own Appearance picks Group crew animation, kept on this
+     * phone and never sent to the computer (the captain's "make this setting per-device, so different devices can render
+     * different grouping"). By project, the scene names each project's group as the computer's does. No grouping is
+     * their "everything grouped under the default first mate cluster", where the paired, absent computer's crewmate
+     * stays in that computer's group (their answer A on INF-14053). Back at By computer the computer's own ring returns.
      */
     private fun crewGrouping() {
         val start = home("scene-grouping", method = "GET")
-        requireThat(start.optString("grouping") == "computer", "The switch starts off: $start")
+        requireThat(start.optString("grouping") == "computer", "The computer's own choice is By computer: $start")
         val projects = start.getJSONObject("projects")
+        val awayGroup = By.res("crew-computer-${start.getString("away")}")
         val groups = listOf("harbour-charts", "offshore-survey").associateWith { By.res("crew-computer-project:${projects.getString(it)}") }
         val harbour = groups.getValue("harbour-charts")
         val offshore = groups.getValue("offshore-survey")
@@ -483,7 +487,7 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
             wholeScene()
             homeName = wordsIn(requireVisible(HOME_RING, "the first mate's ring's name"))
         }
-        pressGrouping("project", "native-scene-appearance", "native-scene-grouping-switch-on")
+        pressGrouping("project", "native-scene-appearance", "native-scene-grouping-switch-on", before = "computer")
         fact("The phone's Appearance groups the scene by project, each group named as the computer's is") {
             for ((project, group) in groups) {
                 openingView()
@@ -528,26 +532,43 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
             requireAbsent(harbour, "The only project with crew keeps a group of its own")
             picture("native-scene-grouped-one-project")
         }
-        pressGrouping("computer")
-        fact("Turned off again, the ring takes this computer's name back") {
+        pressGrouping("none", after = "native-scene-grouping-none")
+        fact("Not grouped, every crewmate in reach sits on the first mate's unnamed ring, and the absent computer's keep its group") {
+            wholeScene()
+            requireThat(waitForGone(HOME_RING), "The first mate's ring kept a name with no grouping")
+            requireAbsent(harbour, "harbour-charts kept a group with no grouping")
+            requireVisible(awayGroup, "the absent computer's own group", 20_000)
+            picture("native-scene-not-grouped")
+        }
+        relaunch()
+        pressGrouping("computer", before = "none")
+        fact("Back at By computer, the ring takes this computer's name back") {
             wholeScene()
             requireWords(HOME_RING, homeName, "The first mate's ring grouped by computer again", 20_000)
         }
         runCatching { openingView() }
     }
 
-    /** Presses the phone's Group crew animation by project switch and reads what the computer's own setting became. */
-    private fun pressGrouping(want: String, page: String? = null, after: String? = null) {
+    /**
+     * Picks `want` in the phone's Group crew animation, after checking the pick shown is `before` (a relaunch keeps it),
+     * and checks the computer's own choice stays By computer.
+     */
+    private fun pressGrouping(want: String, page: String? = null, after: String? = null, before: String? = null) {
         tap(By.res("settings-button"))
         showThisPhoneSide()
         tapSettingsRow("settings-appearance")
         requireVisible(By.res("phone-theme"), "the Appearance page")
         page?.let(::picture)
-        tap(By.res("phone-crew-grouping"))
-        fact("The phone's switch turns the computer's grouping to $want") {
-            requireSoon("The computer groups by ${home("scene-grouping", method = "GET").optString("grouping")}, not $want") {
-                home("scene-grouping", method = "GET").optString("grouping") == want
+        before?.let { was ->
+            fact("The phone's own choice reads $was") {
+                requireThat(requireVisible(By.res("phone-crew-grouping-$was"), "the $was pill").isSelected, "The $was pill is not the one picked")
             }
+        }
+        tap(By.res("phone-crew-grouping-$want"))
+        fact("The phone picks $want and the computer's own choice stays By computer") {
+            requireSoon("The $want pill is not picked") { device.findObject(By.res("phone-crew-grouping-$want"))?.isSelected == true }
+            val computer = home("scene-grouping", method = "GET").optString("grouping")
+            requireThat(computer == "computer", "The phone's pick reached the computer, which groups by $computer")
         }
         after?.let(::picture)
         back(); back()

@@ -22,6 +22,8 @@ source:
     "f7785ecd38503d70"
   "#your-phones-own-theme":
     "30937530742d2a87"
+  "#group-the-crew-animation":
+    "7716df78f3cf8f4c"
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
@@ -153,6 +155,13 @@ Un choix recolore toute l’app aussitôt, cartes comprises, et reste après la 
 Votre ordinateur et vos autres appareils gardent leur propre thème.
 Les thèmes que vous avez faits avec votre second sur votre ordinateur apparaissent sous **Les vôtres**, et changent là quand vous les changez sur votre ordinateur.
 Avec plusieurs ordinateurs, **Les vôtres** montre les thèmes de chacun, et celui que vous avez choisi reste choisi quand vous changez d'ordinateur.
+
+## Grouper l’animation de l’équipage {#group-the-crew-animation}
+
+Réglages → Apparence → **Grouper l’animation de l’équipage** sur votre iPhone ou iPad lui est propre.
+Choisissez **Par ordinateur**, **Par projet** ou **Sans groupes**, qui place tous les équipiers autour de votre second.
+Votre ordinateur et vos autres appareils gardent leur propre choix, et un équipier sur un ordinateur hors de portée reste avec cet ordinateur.
+Il part du choix de votre ordinateur.
 
 ## Lire une carte sur un iPhone pliable ouvert {#read-a-card-on-an-open-foldable-iphone}
 

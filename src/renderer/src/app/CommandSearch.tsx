@@ -29,6 +29,7 @@ import {
 } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { useProjectFocus } from "./projectFocus";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
@@ -113,7 +114,8 @@ function SearchPanel({
   const typed = query.trim() !== "";
   const includeCards = only === "cards" || (only === null && typed);
   const includeSettings = only === "settings" || (only === null && typed);
-  const { projectNames, shown: projectsShown } = useProjectFocus();
+  const { projectNames } = useProjectFocus();
+  const groupingShown = useCrewGroupingShown();
   useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
 
@@ -153,7 +155,7 @@ function SearchPanel({
         dock: thisDesktop().dock,
         material: thisDesktop().material,
         tmux: saved.preset === "tmux",
-        projects: projectsShown || shell.crewGrouping === "project",
+        grouping: groupingShown,
         presence: presenceWatched,
         sectionLabel: (id) => {
           const section = pluginHost.settingsSections.get(id);

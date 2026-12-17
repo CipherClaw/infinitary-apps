@@ -1,6 +1,7 @@
 import type { DeviceView } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { describe, expect, it } from "vitest";
+import { pickFrom, seededRandom } from "../../../../../tests/helpers/seededRandom";
 import { ComputerOrbits, HOME_COMPUTER } from "./computers";
 import {
   builtInProject,
@@ -11,12 +12,15 @@ import {
 } from "./crewGroups";
 import { applyCrewEvent } from "./crewSignal";
 import { lightFrame, OUT_OF_FOCUS_LIGHT, restedLight } from "./focusLight";
+import type { OrbitFrame } from "./orbit";
 
-// Grouping the crew animation by project (docs/crew-orbits.md, "Grouping by
-// project"), as the captain approved it on INF-6955: the middle ring holds the
-// only project of their own with crew, else the focused one; "the default
-// built-in projects should always stay with first mate"; an away computer's
-// crew keep its frozen group.
+// Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"), as
+// the captain approved it on INF-6955: the middle ring holds the only project
+// of their own with crew, else the focused one; "the default built-in
+// projects should always stay with first mate"; an away computer's crew keep
+// its frozen group. INF-14053 adds "no grouping (everything grouped under the
+// default first mate cluster)", where an away computer's crew keep their own
+// dimmed group (the captain's answer A on its plan).
 
 const PROJECTS: GroupProject[] = [
   { id: "scratch", name: "Scratch", builtIn: true },
@@ -73,13 +77,14 @@ describe("the group rule", () => {
       "scratch-studio",
       "workspace-home",
     ]);
-    expect(plan).toEqual({ middle: "website", groups: [] });
+    expect(plan).toEqual({ none: false, middle: "website", groups: [] });
     expect(new Set(Object.values(groups))).toEqual(new Set([HOME_COMPUTER]));
   });
 
   it("gives each of two projects a group in the board's order, with nothing focused", () => {
     const { plan, groups } = groupsOf(null, ["shop-home", "web-studio", "scratch-studio"]);
     expect(plan).toEqual({
+      none: false,
       middle: null,
       groups: [
         { id: "project:website", name: "website" },
@@ -126,6 +131,36 @@ describe("the group rule", () => {
   it("groups by computer while the board names no projects", () => {
     expect(groupPlanOf({ ...input(), projects: [] }, [crewAt("web-home")])).toBeNull();
   });
+
+  it("seats every crewmate in reach with the first mate under No grouping, whatever its project or computer", () => {
+    const none = { ...input("shop"), grouping: "none" as const };
+    const crew = ["web-home", "web-studio", "shop-studio", "scratch-studio", "unnamed-studio"].map(
+      crewAt,
+    );
+    const plan = groupPlanOf(none, crew);
+    expect(plan).toEqual({ none: true, middle: null, groups: [] });
+    if (!plan) throw new Error("Expected a plan");
+    expect(crew.map((cm) => groupOf(plan, none, cm))).toEqual([
+      "home",
+      "home",
+      "home",
+      "home",
+      "home",
+    ]);
+  });
+
+  it("settles No grouping before the board names any project", () => {
+    expect(
+      groupPlanOf({ ...input(), grouping: "none", projects: [] }, [crewAt("web-studio")]),
+    ).toEqual({ none: true, middle: null, groups: [] });
+  });
+
+  it("keeps an away computer's crew in that computer's group under No grouping", () => {
+    const none = { ...input(), grouping: "none" as const };
+    const plan = groupPlanOf(none, [crewAt("web-home"), crewAt("web-away")]);
+    if (!plan) throw new Error("Expected a plan");
+    expect(groupOf(plan, none, crewAt("web-away"))).toBe("away-mac");
+  });
 });
 
 const device = (id: string, patch: Partial<DeviceView> = {}): DeviceView => ({
@@ -148,8 +183,14 @@ function stage(ids: string[], focus: string | null = null, grouping = input(focu
   model.setGrouping(grouping);
   return model;
 }
-const clusterOf = (model: ComputerOrbits, id: string) =>
-  model.update(0, true).crew.find((c) => c.id === id)?.computerId;
+// A stage on one ring draws its frame unclustered, naming no computer for
+// anyone, which is the first mate's ring; a crewmate missing from the frame
+// reads "not drawn", never that ring.
+const drawnIn = (frame: OrbitFrame, id: string) => {
+  const crewmate = frame.crew.find((c) => c.id === id);
+  return crewmate ? (crewmate.computerId ?? HOME_COMPUTER) : "not drawn";
+};
+const clusterOf = (model: ComputerOrbits, id: string) => drawnIn(model.update(0, true), id);
 
 describe("the stage grouped by project", () => {
   it("draws one project's crew from two computers in one group named for the project", () => {
@@ -402,5 +443,101 @@ describe("the stage grouped by project", () => {
     expect(alpha(lit, "web-studio")).toBe(alpha(frame, "web-studio"));
     expect(alpha(lit, "web-home")).toBeCloseTo(alpha(frame, "web-home") * OUT_OF_FOCUS_LIGHT);
     expect(alpha(lit, "shop-home")).toBeCloseTo(alpha(frame, "shop-home") * OUT_OF_FOCUS_LIGHT);
+  });
+});
+
+describe("the stage with No grouping", () => {
+  const none = (focus: string | null = null) => ({ ...input(focus), grouping: "none" as const });
+
+  it("draws every in-reach crewmate on the first mate's one unnamed ring", () => {
+    const model = stage(
+      ["web-home", "web-studio", "shop-studio", "scratch-studio"],
+      "shop",
+      none("shop"),
+    );
+    for (const id of ["web-home", "web-studio", "shop-studio", "scratch-studio"])
+      expect(clusterOf(model, id)).toBe(HOME_COMPUTER);
+    expect(model.byProject).toBe(false);
+    expect(model.multiple).toBe(false);
+    expect(model.clusters()).toEqual([]);
+  });
+
+  it("keeps an away computer's crew in its own dimmed group beside the first mate's ring", () => {
+    const model = stage(["web-home", "shop-studio", "web-away"], null, none());
+    expect(clusterOf(model, "shop-studio")).toBe(HOME_COMPUTER);
+    expect(clusterOf(model, "web-away")).toBe("away-mac");
+    expect(model.clusters().map((c) => [c.id, c.name, c.reachable])).toEqual([
+      [HOME_COMPUTER, "", true],
+      ["away-mac", "Computer away-mac", false],
+    ]);
+  });
+
+  it("goes back to each computer's group when By computer is picked again", () => {
+    const model = stage(["web-home", "web-studio"], null, none());
+    expect(clusterOf(model, "web-studio")).toBe(HOME_COMPUTER);
+    model.setGrouping(null);
+    expect(clusterOf(model, "web-studio")).toBe("studio");
+  });
+});
+
+// Formal verification of the captain's rule on INF-14053, "no grouping
+// (everything grouped under the default first mate cluster)", with their
+// answer A for away computers: under No grouping, every crewmate whose
+// computer is in reach sits on the first mate's ring and every crewmate of an
+// away computer sits in that computer's group, whatever the roster, projects,
+// focus or computers. Each case runs on the real stage; the expected group is
+// read from the case's own devices, never from the rule under test.
+describe("No grouping's rule over generated rosters", () => {
+  const SEED = 14053;
+  const CASES = 400;
+  const COMPUTERS = [HOME_COMPUTER, "studio", "lab", "attic", "gone"];
+
+  it(`seats each crewmate as the rule says in ${CASES} generated cases (seed ${SEED})`, () => {
+    const next = seededRandom(SEED);
+    for (let n = 0; n < CASES; n += 1) {
+      // Each case varies which computers are paired and in reach, whether one
+      // was removed, how many crew there are and where each runs, the board's
+      // projects (built in, the person's own, or unnamed) and the focus.
+      const paired = ["studio", "lab", "attic"].filter(() => next() < 0.8);
+      const devices = paired.map((id) => device(id, { inReach: next() < 0.6 }));
+      const reach = new Map(devices.map((d) => [d.id, d.inReach === true]));
+      const projects = PROJECTS.filter(() => next() < 0.7);
+      const size = Math.floor(next() * 9);
+      const roster = Array.from({ length: size }, (_, i) => ({
+        id: `crew-${n}-${i}`,
+        computer: pickFrom(next, COMPUTERS),
+        project: pickFrom(next, [...PROJECTS.map((p) => p.id), "unnamed"]),
+      }));
+      const focus = next() < 0.5 ? null : pickFrom(next, PROJECTS).id;
+      const grouping: CrewGroupingInput = {
+        grouping: "none",
+        projects,
+        projectOf: (id) => roster.find((cm) => cm.id === id)?.project,
+        focus,
+      };
+      const model = new ComputerOrbits(0);
+      model.configure(devices);
+      for (const cm of roster) {
+        model.setPlacement(cm.id, cm.computer === HOME_COMPUTER ? null : cm.computer);
+        model.spawn(cm.id, "working", 0, true, "high");
+      }
+      model.settleBootRoster(0);
+      model.setGrouping(grouping);
+      const frame = model.update(0, true);
+      for (const cm of roster) {
+        const inReach = cm.computer === HOME_COMPUTER || reach.get(cm.computer) === true;
+        const expected = inReach ? HOME_COMPUTER : cm.computer;
+        const context = { case: n, crewmate: cm, devices, projects, focus };
+        expect({ ...context, group: model.groupOf(cm.id) }).toEqual({
+          ...context,
+          group: expected,
+        });
+        expect({ ...context, drawn: drawnIn(frame, cm.id) }).toEqual({
+          ...context,
+          drawn: expected,
+        });
+      }
+      expect(model.byProject).toBe(false);
+    }
   });
 });

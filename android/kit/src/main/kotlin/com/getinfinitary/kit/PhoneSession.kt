@@ -216,14 +216,15 @@ class PhoneSession(
     private var homeHearsWhileReading = false
     private var homeHoldsTranscripts = false
     private var sceneObservations = false
-    private val _crewGrouping = MutableStateFlow("computer")
+    private val _crewGrouping = MutableStateFlow<String?>(null)
     /**
-     * How the computer's crew animation groups the crew (`crew-grouping`, docs/android.md, "The crew scene"): `project`
-     * seats each project's crew together, as the computer's own Appearance chose.
+     * How the computer's own crew animation groups the crew (`crew-grouping`, docs/android.md, "Grouping the crew"), as
+     * heard at each reach or in a look push; null until heard. A phone that has not chosen its own starts from it, once
+     * (`PhoneCrewGrouping`); this phone's choice is never sent to the computer.
      */
-    val crewGrouping: StateFlow<String> = _crewGrouping.asStateFlow()
+    val crewGrouping: StateFlow<String?> = _crewGrouping.asStateFlow()
     private val _homeGroupsCrew = MutableStateFlow(false)
-    /** The computer reads and sets the grouping, so the phone's Appearance offers its switch. */
+    /** The computer answers its grouping, so the phone's Appearance offers its own choice. */
     val homeGroupsCrew: StateFlow<Boolean> = _homeGroupsCrew.asStateFlow()
     /** The computer takes the scene's settled level: it lists the Android device kinds and the event's change. */
     private var homeTakesSceneLevel = false
@@ -886,7 +887,7 @@ class PhoneSession(
         homeHearsShown = PhoneContract.catchUpShown in changes
         homeTakesSceneLevel = PhoneContract.androidSystem in changes && PhoneContract.phoneSceneLevel in changes
         _homeGroupsCrew.value = PhoneContract.crewGrouping in changes
-        if (!_homeGroupsCrew.value) _crewGrouping.value = "computer"
+        if (!_homeGroupsCrew.value) _crewGrouping.value = null
         _homeTakesTailscale.value = PhoneContract.phoneTailscale in changes
         homeKeepsGivenAddresses = PhoneContract.homeAddedAddresses in changes
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
@@ -1594,12 +1595,6 @@ class PhoneSession(
         }
     }
 
-    /** The phone's Appearance switch: the computer's own look changes, and every screen of it follows. */
-    suspend fun setCrewGrouping(grouping: String) {
-        val value = change(PhoneRequest.`crewGroupingSet`, listOf(PhoneJson.obj("grouping" to JsonPrimitive(grouping))))
-        _crewGrouping.value = value["grouping"].text ?: grouping
-    }
-
     private fun readDrafts() {
         if (!homeKeepsDrafts || contact != PhoneReach.InReach) return
         scope.launch {
@@ -1703,8 +1698,10 @@ class PhoneSession(
             // A panel that reads the computer's settings is sent to a phone that says it reads them.
             PhoneContract.settingsCurrent,
             PhoneGoogleWords.signInReturn,
-            // The look's crew grouping, which a computer leaves out of the look for a phone that does not list it.
+            // The look's crew grouping, which a computer leaves out of the look for a phone that does not list it, and
+            // No grouping in it, which a computer sends a phone that does not list it as by computer.
             PhoneContract.crewGrouping,
+            PhoneContract.crewGroupingNone,
             // A phone that lists it is asked to dial a move's addresses before the move.
             PhoneContract.homeMoveReachPhone,
         )

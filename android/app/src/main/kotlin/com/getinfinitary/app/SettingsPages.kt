@@ -821,7 +821,7 @@ private fun SettingsSwitch(on: Boolean, enabled: Boolean, name: String, tag: Str
  * page with them never changes a choice on the computer.
  */
 @Composable
-private fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = true, tag: String, choose: (String) -> Unit) {
+internal fun Pills(choices: List<PhoneChoice>, value: String, enabled: Boolean = true, tag: String, choose: (String) -> Unit) {
     val palette = LocalPalette.current
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(PhoneTheme.controlRadius)

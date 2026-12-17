@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -117,25 +118,29 @@ class PhoneSceneFactsTest {
         assertTrue(again.firstmateObserved.value)
     }
 
-    @Test fun theCrewGroupingFollowsTheComputersLookAndTheSwitchSetsIt() = runTest {
+    /**
+     * INF-14053's plan: the phone hears the computer's own crew grouping, No grouping included, only so a phone that has
+     * not chosen its own starts from it; the phone's own choice is never sent to the computer.
+     */
+    @Test fun theComputersCrewGroupingIsHeardFromItsLookAndNeverSet() = runTest {
         val computer = StandInComputer(mapOf(
             PhoneRequest.`crewGrouping`.raw to PhoneJson.obj("grouping" to JsonPrimitive("project")),
-            PhoneRequest.`crewGroupingSet`.raw to PhoneJson.obj("grouping" to JsonPrimitive("computer")),
         ))
         val session = session(computer)
         session.start(); runCurrent()
         val hello = computer.sent.first { it["t"].text == "hello" }
         assertTrue("The hello lists the grouping, or the computer leaves it out of the look", hello["changes"].list.any { it.text == PhoneContract.crewGrouping })
-        computer.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.crewGrouping)); runCurrent()
+        assertTrue("The hello lists No grouping, or the computer sends none as by computer", hello["changes"].list.any { it.text == PhoneContract.crewGroupingNone })
+        computer.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.crewGrouping, PhoneContract.crewGroupingNone)); runCurrent()
         computer.answer(); runCurrent()
         // The grouping is read once the phone is in reach.
         computer.answer(); runCurrent()
         assertTrue(session.homeGroupsCrew.value)
         assertEquals("project", session.crewGrouping.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "computer")))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "none")))
         runCurrent()
-        assertEquals("computer", session.crewGrouping.value)
+        assertEquals("none", session.crewGrouping.value)
         computer.frame("t" to "push", "seq" to 2, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
         runCurrent()
         assertEquals("project", session.crewGrouping.value)
@@ -143,14 +148,7 @@ class PhoneSceneFactsTest {
         computer.frame("t" to "push", "seq" to 3, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("theme" to "dark")))
         runCurrent()
         assertEquals("computer", session.crewGrouping.value)
-
-        backgroundScope.launch { session.setCrewGrouping("project") }
-        runCurrent()
-        val set = computer.invokes.last()
-        assertEquals("inf:settings:crew-grouping:set", set["channel"].text)
-        assertEquals("project", set["args"].list.single()["grouping"].text)
-        computer.answer(); runCurrent()
-        assertEquals("The computer's answer is the grouping it saved", "computer", session.crewGrouping.value)
+        assertTrue(computer.invokes.none { it["channel"].text == "inf:settings:crew-grouping:set" })
     }
 
     @Test fun aComputerThatDoesNotGroupTheCrewIsNeverAsked() = runTest {
@@ -162,7 +160,7 @@ class PhoneSceneFactsTest {
         computer.frame("t" to "push", "seq" to 1, "channel" to "inf:shell:preferences", "payload" to mapOf("appearance" to mapOf("crewGrouping" to "project")))
         runCurrent()
         assertFalse(session.homeGroupsCrew.value)
-        assertEquals("computer", session.crewGrouping.value)
+        assertNull(session.crewGrouping.value)
         assertTrue(computer.invokes.none { it["channel"].text == PhoneRequest.`crewGrouping`.raw })
     }
 }

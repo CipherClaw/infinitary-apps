@@ -32,6 +32,14 @@ export const AMBIENT_PAUSE = contractChange("ambient-pause");
 export const AMBIENT_STYLE = contractChange("ambient-style");
 export const AMBIENT_AWAY = contractChange("ambient-away");
 export const CREW_GROUPING = contractChange("crew-grouping");
+/** No grouping in the look's crew grouping (`crew-grouping-none.md`). */
+export const CREW_GROUPING_NONE = contractChange("crew-grouping-none");
+/**
+ * What `unreadLook` names for a view without `crew-grouping-none`: a value of
+ * a field rather than a field, so `lookFor` sends it by computer for none,
+ * which its strict look and the crew grouping pair cannot read.
+ */
+export const CREW_GROUPING_NONE_UNREAD = "crewGroupingNone";
 /** What crew labels show in the look, and a panel's read of it (`crew-labels.md`). */
 export const CREW_LABELS = contractChange("crew-labels");
 /** The list view of the main stage in the look (`card-view.md`). */
@@ -366,6 +374,11 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       signIns: value.signIns.map((row) => without(row, ["commitIdentity", "identityRevision"])),
     };
   if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
+  if (
+    unread.includes(CREW_GROUPING_NONE_UNREAD) &&
+    (channel === "inf:settings:crew-grouping:get" || channel === "inf:settings:crew-grouping:set")
+  )
+    return (value as { grouping?: unknown }).grouping === "none" ? { grouping: "computer" } : value;
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
@@ -497,12 +510,22 @@ function without(appearance: unknown, unread: readonly string[]): unknown {
   );
 }
 
-/** The look a view reads: without the choices it cannot read, and 100 for a size below 100 it does not know. */
+/**
+ * The look a view reads: without the choices it cannot read, 100 for a size
+ * below 100 it does not know, and no crew grouping, by computer, for a none it
+ * does not know.
+ */
 function appearanceFor(appearance: unknown, unread: readonly string[]): unknown {
   const kept = without(appearance, unread);
-  if (!unread.includes(SIZES_BELOW_100) || !kept || typeof kept !== "object") return kept;
-  const { size } = kept as { size?: unknown };
-  return typeof size === "number" && size < 100 ? { ...kept, size: 100 } : kept;
+  if (!kept || typeof kept !== "object") return kept;
+  const { size, crewGrouping } = kept as { size?: unknown; crewGrouping?: unknown };
+  const sized =
+    unread.includes(SIZES_BELOW_100) && typeof size === "number" && size < 100
+      ? { ...kept, size: 100 }
+      : kept;
+  if (!unread.includes(CREW_GROUPING_NONE_UNREAD) || crewGrouping !== "none") return sized;
+  const { crewGrouping: _none, ...grouped } = sized as Record<string, unknown>;
+  return grouped;
 }
 
 export const FSEVENTSD_RESOURCE_READING = contractChange("fseventsd-resource-reading");

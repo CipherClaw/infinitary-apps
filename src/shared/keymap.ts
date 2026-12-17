@@ -102,19 +102,22 @@ export const DEFAULT_SAVED_KEYMAP: SavedKeymap = presetKeymap("legacy");
 export type SavedKeymapRead = { saved: SavedKeymap; unreadable: boolean };
 
 /**
- * Catalog commands that became a panel's own (docs/keyboard.md, "A panel's
- * commands"): the Tasks panel's search and its board, once the catalog's
- * `tasks.*`, are the commands of its ordinary folder now. A key a person
- * saved under the old id is read as the new command's, so it carries over;
- * one saved under the new id already wins. Saved-data compatibility only:
- * nothing else in the app knows the panel by its id.
+ * Retired commands and the command a key saved under each now runs, so it
+ * carries over; one saved under the new id already wins. Saved-data
+ * compatibility only. Catalog commands that became a panel's own
+ * (docs/keyboard.md, "A panel's commands"): the Tasks panel's search and its
+ * board, once the catalog's `tasks.*`, are the commands of its ordinary folder
+ * now, and nothing else in the app knows the panel by its id. Group crew
+ * animation's switch became three choices (docs/keyboard.md), and its toggle
+ * mostly turned grouping by project on, so its key runs that choice.
  */
-export const RETIRED_COMMANDS: Readonly<Record<string, PanelCommandId>> = {
+export const RETIRED_COMMANDS: Readonly<Record<string, PanelCommandId | CommandId>> = {
   "tasks.find": "panel:now/find",
   "tasks.board": "panel:now/board",
   "tasks.board-find": "panel:now/board-find",
   "tasks.board-dropped": "panel:now/board-dropped",
   "tasks.board-move": "panel:now/board-move",
+  "crew-grouping.toggle": "crew-grouping.project",
 };
 
 function carriedOver(changed: SavedKeymap["keys"]): SavedKeymap["keys"] {

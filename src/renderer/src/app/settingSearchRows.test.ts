@@ -26,7 +26,7 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     dock: true,
     material: true,
     tmux: true,
-    projects: true,
+    grouping: true,
     presence: true,
     sectionLabel: (id) => SECTIONS[id],
     ...over,
@@ -68,8 +68,8 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("wash", facts({ material: false }))).toEqual([]);
   expect(items("prefix")).toEqual(["keyboard-prefix"]);
   expect(items("prefix", facts({ tmux: false }))).toEqual([]);
-  expect(items("crew animation by project")).toEqual(["crew-grouping"]);
-  expect(items("crew animation by project", facts({ projects: false }))).toEqual([]);
+  expect(items("group crew animation")).toEqual(["crew-grouping"]);
+  expect(items("group crew animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.

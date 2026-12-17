@@ -24,8 +24,6 @@ struct PhoneSettingsSheet: View {
     @Environment(PhoneGoogle.self) private var google: PhoneGoogle?
     @Environment(PhoneSettings.self) private var settings: PhoneSettings?
     @Environment(PhonePushes.self) private var pushes: PhonePushes?
-    /// Why the computer refused the last turn of Group crew animation by project, shown under its switch.
-    @State private var groupingProblem: String?
     @FocusState private var themeFocused: Bool
     @FocusState private var languageFocused: Bool
     @FocusState private var swipeFocused: Bool
@@ -570,49 +568,47 @@ struct PhoneSettingsSheet: View {
             swipeToDecide(appearance)
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
-            if groupingShown { crewGrouping }
+            if groupingShown { crewGrouping(appearance) }
         }
     }
 
-    /// Group crew animation by project is the computer's own switch (docs/ios.md, "Grouping the crew by project"),
-    /// shown as the computer shows it: once it reads the switch and two projects of the person's own are on its board,
-    /// or once it is on. Tab reaches it; Return or Space turns it.
+    /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer
+    /// shows its own: once the computer answers its grouping and two projects of the person's own are on its board, or
+    /// a second computer runs work, or the choice is other than By computer. Tab reaches it; the arrows move the choice.
     private var groupingShown: Bool {
-        session.homeGroupsCrew && (session.crewGrouping == "project"
-            || (session.board?.projects.filter { $0.archived != true && !PhoneCrewGroups.builtIn($0) }.count ?? 0) >= 2)
+        guard session.homeGroupsCrew, let appearance else { return false }
+        let drawn = PhoneCrewGrouping.drawn(saved: appearance.crewGrouping, heard: session.crewGrouping, homeGroupsCrew: true)
+        return drawn != "computer" || !session.computers.isEmpty
+            || (session.board?.projects.filter { $0.archived != true && !PhoneCrewGroups.builtIn($0) }.count ?? 0) >= 2
     }
 
-    private var crewGrouping: some View {
-        let on = Binding(get: { session.crewGrouping == "project" }, set: { turnGrouping($0) })
+    private static var groupingChoices: [PhoneChoice] {
+        [PhoneChoice(value: "computer", label: PhoneMessages.settingsAppearanceCrewGroupingComputer()),
+         PhoneChoice(value: "project", label: PhoneMessages.settingsAppearanceCrewGroupingProject()),
+         PhoneChoice(value: "none", label: PhoneMessages.settingsAppearanceCrewGroupingNone())]
+    }
+
+    private func crewGrouping(_ appearance: PhoneAppearance) -> some View {
+        let value = PhoneCrewGrouping.drawn(saved: appearance.crewGrouping, heard: session.crewGrouping, homeGroupsCrew: true)
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            HStack(spacing: PhoneTheme.space3) {
-                Text(PhoneMessages.phoneSettingsCrewGrouping()).font(PhoneFont.headline)
-                Spacer(minLength: 0)
-                Toggle(PhoneMessages.phoneSettingsCrewGrouping(), isOn: on)
-                    .labelsHidden().tint(PhoneTheme.accent).disabled(!session.canChange)
-                    .focusable().focused($groupingFocused)
-                    .onKeyPress(.return) { turnGrouping(session.crewGrouping != "project"); return .handled }
-                    .onKeyPress(.space) { turnGrouping(session.crewGrouping != "project"); return .handled }
-                    .overlay { if groupingFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
-                    .accessibilityIdentifier("phone-crew-grouping")
+            Text(PhoneMessages.phoneSettingsCrewGrouping()).font(PhoneFont.headline)
+                .padding(.top, PhoneTheme.space3)
+            PhonePills(name: PhoneMessages.phoneSettingsCrewGrouping(), choices: Self.groupingChoices, value: value) {
+                appearance.crewGrouping = $0
             }
-            .padding(.top, PhoneTheme.space3)
-            Text(PhoneMessages.phoneSettingsCrewGroupingScope(computer: session.mac.name))
+            .focusable().focused($groupingFocused)
+            .onKeyPress(.leftArrow) { stepGrouping(appearance, from: value, by: -1); return .handled }
+            .onKeyPress(.rightArrow) { stepGrouping(appearance, from: value, by: 1); return .handled }
+            .overlay { if groupingFocused { RoundedRectangle(cornerRadius: 10).strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+            .accessibilityIdentifier("phone-crew-grouping")
+            Text(PhoneMessages.phoneSettingsCrewGroupingScope(device: label))
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
-            if let groupingProblem {
-                Text(groupingProblem).font(PhoneFont.callout).foregroundStyle(PhoneTheme.danger)
-                    .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("phone-crew-grouping-problem")
-            }
+                .accessibilityIdentifier("phone-crew-grouping-scope")
         }
     }
 
-    private func turnGrouping(_ on: Bool) {
-        guard session.canChange else { return }
-        groupingProblem = nil
-        Task {
-            do { try await session.setCrewGrouping(on ? "project" : "computer") }
-            catch { groupingProblem = error.localizedDescription }
-        }
+    private func stepGrouping(_ appearance: PhoneAppearance, from value: String, by offset: Int) {
+        if let next = PhonePills.step(Self.groupingChoices, from: value, by: offset) { appearance.crewGrouping = next }
     }
 
     /// The captain's Approve and build (INF-4713): Infinitary, cards and panels included, follows the device's own Text

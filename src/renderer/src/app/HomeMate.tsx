@@ -152,13 +152,14 @@ export const HomeMate = memo(function HomeMate() {
     }),
     [litProject, facts],
   );
-  // Grouping the crew animation by project (docs/crew-orbits.md, "Grouping
-  // by project"): the focused project, not a rest, picks the middle.
+  // Grouping the crew animation by project or not at all (docs/crew-orbits.md,
+  // "Grouping the crew"): by project, the focused project, not a rest, picks
+  // the middle.
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const projects = useBoardProjects();
   const grouping = useMemo(
     () =>
-      crewGrouping === "project"
+      crewGrouping !== "computer"
         ? {
             grouping: crewGrouping,
             projects: projects.map((project) => ({

@@ -145,6 +145,20 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().crewGrouping).toBeUndefined();
   });
 
+  // INF-14053's plan: No grouping is kept in the same row, never in the look
+  // an older build reads strictly, and By computer removes the row again.
+  it("keeps No grouping in the crew grouping row, and drops the row for By computer", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    settings.setAppearance({ theme: "dark", crewGrouping: "none" });
+    expect(new SettingsStore(db).getAppearance().crewGrouping).toBe("none");
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("none");
+    settings.setAppearance({ theme: "dark", crewGrouping: "computer" });
+    expect(readRow("crew-grouping")).toBeUndefined();
+  });
+
   // INF-10197's approved plan: "Show views side by side on wide windows" is
   // on by default and its off is kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.

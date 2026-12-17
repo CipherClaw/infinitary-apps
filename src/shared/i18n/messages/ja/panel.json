@@ -17,7 +17,7 @@
   "panelChangeCardSize": "カードのサイズ",
   "panelChangeCopyStop": "別のコンピュータでのコピー保持をやめる",
   "panelChangeCostLimit": "タスクが追加の支出前に確認するタイミング",
-  "panelChangeCrewGrouping": "クルーのアニメーションをプロジェクトごとにまとめる",
+  "panelChangeCrewGrouping": "乗組員のアニメーションのまとめ方",
   "panelChangeCrewLabels": "乗組員のラベルの表示内容",
   "panelChangeCrewModelNames": "乗組員のラベルを表示",
   "panelChangeCrewReasoning": "クルーの思考の深さ",

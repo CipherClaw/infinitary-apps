@@ -51,6 +51,8 @@ import SwiftUI
                     if let themes, let pin = model.connection?.mac.pin { appearance.heard(themes, from: pin) }
                 }
                 .onChange(of: model.keptPins) { _, pins in if let pins { appearance.kept(pins) } }
+                // INF-14053: a device that has not chosen its own crew grouping starts from the computer's, once.
+                .onChange(of: model.connection?.crewGrouping, initial: true) { _, grouping in appearance.heardCrewGrouping(grouping) }
         }
         .commands {
             CommandGroup(after: .textEditing) {

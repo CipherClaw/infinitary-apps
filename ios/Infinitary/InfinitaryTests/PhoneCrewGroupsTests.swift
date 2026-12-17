@@ -2,15 +2,15 @@ import XCTest
 @testable import Infinitary
 import InfinitaryKit
 
-/// Grouping the crew animation by project (docs/crew-orbits.md, "Grouping by project"): the phone seats each crewmate
-/// in the group the desktop's own rule picks (src/renderer/src/character/crew/crewGroups.ts), read for rosters across
-/// the captain's answers on the middle ring and an away computer (scripts/generate-phone-scene.ts).
+/// Grouping the crew animation (docs/crew-orbits.md, "Grouping the crew"): the phone seats each crewmate in the group
+/// the desktop's own rule picks (src/renderer/src/character/crew/crewGroups.ts), read for rosters across the captain's
+/// answers on the middle ring, no grouping (INF-14053) and an away computer (scripts/generate-phone-scene.ts).
 final class PhoneCrewGroupsTests: XCTestCase {
     func testThePhonesGroupsMatchTheDesktopsForEachRoster() throws {
         struct Project: Decodable { let id: String; let name: String; let builtIn: Bool }
         struct Member: Decodable { let id: String; let computer: String; let away: Bool; let project: String? }
         struct Group: Decodable { let id: String; let name: String }
-        struct Plan: Decodable { let middle: String?; let groups: [Group] }
+        struct Plan: Decodable { let none: Bool; let middle: String?; let groups: [Group] }
         struct Roster: Decodable {
             let name: String; let grouping: String; let focus: String?
             let crew: [Member]; let plan: Plan?; let groups: [String: String]?
@@ -24,6 +24,7 @@ final class PhoneCrewGroupsTests: XCTestCase {
             let crew = roster.crew.map { PhoneCrewGroups.Crew(id: $0.id, computer: $0.computer, away: $0.away) }
             let plan = PhoneCrewGroups.plan(grouping: roster.grouping, projects: projects, projectOf: { projectOf[$0] },
                                             focus: roster.focus, crew: crew)
+            XCTAssertEqual(plan?.none, roster.plan?.none, roster.name)
             XCTAssertEqual(plan?.middle, roster.plan?.middle, roster.name)
             XCTAssertEqual(plan?.groups.map(\.id), roster.plan?.groups.map(\.id), roster.name)
             XCTAssertEqual(plan?.groups.map(\.name), roster.plan?.groups.map(\.name), roster.name)
@@ -37,7 +38,7 @@ final class PhoneCrewGroupsTests: XCTestCase {
         }
     }
 
-    /// docs/crew-orbits.md, "Grouping by project": a program draws once, where its live parts run, as the desktop's
+    /// docs/crew-orbits.md, "Grouping the crew": a program draws once, where its live parts run, as the desktop's
     /// routePrograms. The phone's focus moves north-pier's live part from its project's group to the first mate's ring,
     /// and its program moves with it instead of keeping a copy in the group it left.
     @MainActor func testAProgramDrawsOnceWhereItsLivePartsRunWhenTheFocusMovesThem() throws {
@@ -65,7 +66,7 @@ final class PhoneCrewGroupsTests: XCTestCase {
         XCTAssertEqual(drawnAt(focus: nil), ["project:north"], "At All projects it goes back to north-pier's group alone")
     }
 
-    /// docs/crew-orbits.md, "Grouping by project", as the desktop lists only the plan's groups: a program between stages
+    /// docs/crew-orbits.md, "Grouping the crew", as the desktop lists only the plan's groups: a program between stages
     /// keeps the group its parts last ran in, draws nothing while the focus makes that project the middle, and comes
     /// back to the group at All projects, never drawn alone in a group the plan does not have.
     @MainActor func testAProgramBetweenStagesDrawsNothingWhileItsGroupLeavesThePlan() throws {

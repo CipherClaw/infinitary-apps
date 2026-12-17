@@ -105,6 +105,17 @@ describe("reading what is saved", () => {
     expect(keysOf(bindings, board.id)).toEqual([{ key: "k", ctrl: true, alt: true }]);
   });
 
+  it("INF-14053: carries a key saved under the retired crew grouping toggle to Group crew animation by project", () => {
+    const before = saved({ "crew-grouping.toggle": [{ key: "g", ctrl: true, alt: true }] });
+    const bindings = resolveBindings(readSavedKeymap(before).saved);
+    expect(keysOf(bindings, "crew-grouping.project")).toEqual([
+      { key: "g", ctrl: true, alt: true },
+    ]);
+    expect(commandFor(press("g", { ctrl: true, alt: true }), {}, bindings)).toBe(
+      "crew-grouping.project",
+    );
+  });
+
   it("keeps a command this version does not know, and runs nothing for it", () => {
     const later = saved({ "panes.split": [{ key: "u", meta: true }] });
     expect(unknownCommands(later)).toEqual(["panes.split"]);

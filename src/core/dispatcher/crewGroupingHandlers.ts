@@ -11,10 +11,11 @@ type CrewGroupingHandlers = {
 };
 
 /**
- * The look's crew grouping alone (docs/crew-orbits.md, "Grouping by
- * project"), which the phone's Appearance reads and sets. A set goes through
- * `setLook`, the look's own dispatched write, so every window hears the new
- * look and the trail says the change once, as a window's own switch does.
+ * The look's crew grouping alone (docs/crew-orbits.md, "Grouping the crew"):
+ * a phone reads it once to start its own choice from, and an older phone's
+ * Appearance reads and sets it. A set goes through `setLook`, the look's own
+ * dispatched write, so every window hears the new look and the trail says the
+ * change once, as a window's own switch does.
  */
 export function crewGroupingHandlers(
   services: CoreServices,

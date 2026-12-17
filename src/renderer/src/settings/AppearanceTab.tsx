@@ -10,9 +10,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../ambient/presence";
 import { describeOwnStyle, STYLE_GROUPS, STYLE_WORDS, styleWords } from "../ambient/styleList";
 import type { AppearanceChoice } from "../app/appearance";
+import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
 import { notePickerChange, takePickerFocus, windowDefaultLanguage } from "../app/language";
-import { useProjectFocus } from "../app/projectFocus";
 import { useShellStore } from "../app/store";
 import { CREW_NAMES_UP_TO } from "../character/crew/orbitalPlanes";
 import { Button, GroupedPills, Switch } from "../design";
@@ -142,6 +142,7 @@ export function LanguageRow({ computer, view }: { computer: string; view: boolea
  * keyboard's words, or nothing when neither has one (docs/keyboard.md,
  * "Key hints").
  */
+/** Whether a computer other than this one runs work, as the stage groups the crew by (`deviceRunsWork`). */
 function sizeDescription(larger: string | undefined, smaller: string | undefined): string {
   if (larger && smaller) return m.settingsAppearanceSizeDescriptionKeys({ larger, smaller });
   const one = larger ?? smaller;
@@ -168,9 +169,7 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
-  // Grouping by project matters to someone with two projects or more, so the
-  // switch shows where the project pill does, or once it is on.
-  const projectsShown = useProjectFocus().shown;
+  const groupingShown = useCrewGroupingShown();
   // On a Mac controlling another, its look is its own (docs/view.md).
   const thisMac = useShellStore((s) => s.thisMac);
   // A refused choice is told beside its own control, over the saved look.
@@ -279,17 +278,23 @@ export function AppearanceTab() {
             />
           }
         />
-        {(projectsShown || crewGrouping === "project") && (
+        {groupingShown && (
           <SettingRow
             id="crew-grouping"
             error={errorFor("crewGrouping")}
             title={m.settingsAppearanceCrewGrouping()}
             description={m.settingsAppearanceCrewGroupingDescription()}
             control={
-              <Switch
-                checked={crewGrouping === "project"}
-                aria-label={m.settingsAppearanceCrewGrouping()}
-                onChange={(on) => setCrewGrouping(on ? "project" : "computer")}
+              <GroupedPills
+                name={m.settingsAppearanceCrewGrouping()}
+                htmlName="crew-grouping"
+                value={crewGrouping}
+                options={[
+                  { value: "computer", label: m.settingsAppearanceCrewGroupingComputer() },
+                  { value: "project", label: m.settingsAppearanceCrewGroupingProject() },
+                  { value: "none", label: m.settingsAppearanceCrewGroupingNone() },
+                ]}
+                onChange={setCrewGrouping}
               />
             }
           />
