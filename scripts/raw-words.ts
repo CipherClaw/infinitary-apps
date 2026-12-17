@@ -384,6 +384,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/computers/copyClose.ts": 3,
   "src/core/connection/connection.ts": 38,
   // Split out of connection.ts with the words each held.
+  "src/core/connection/deviceRequest.ts": 5,
   "src/core/connection/homeApp.ts": 9,
   "src/core/connection/pairRequest.ts": 3,
   "src/core/decisions/cardReader.ts": 18,

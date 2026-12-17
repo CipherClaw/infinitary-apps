@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connection-request-split",
+      "reason": "Internal: the answer to a device's request moves out of src/core/connection/connection.ts into its own file, so that file leaves the size check's warning line; every test is kept and nothing a person sees changes."
+    }
+  ]
+}
