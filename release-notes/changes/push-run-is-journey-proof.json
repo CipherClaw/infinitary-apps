@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "push-run-is-journey-proof",
+      "reason": "Updates repository testing guidance and the local check's instructions without changing the app or its checks."
+    }
+  ]
+}

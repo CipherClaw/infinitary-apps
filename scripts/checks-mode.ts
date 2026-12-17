@@ -27,9 +27,9 @@ const ROUTES: Record<HeavyCheck, { name: string; route: string }> = {
   journeys: {
     name: "A committed journey",
     route:
-      `start journeys.yml on your branch: ${DISPATCHES}/journeys.yml/dispatches with ` +
-      `{"ref":"<branch>","inputs":{"files":"<journey> <journey>"}}. ` +
-      "A pull request runs only the critical path (INF-2507), never the others (INF-2139); name only the journeys your change edits, since the journeys it only reaches wait for the swept batch (INF-2576).",
+      "push your branch: its check runs the journeys your change lists (\"Journeys the change requests\"), three rounds for an edited one, and that run is their proof. " +
+      `Start journeys.yml by hand only for a version the push did not run: ${DISPATCHES}/journeys.yml/dispatches with ` +
+      `{"ref":"<branch>","inputs":{"files":"<journey> <journey>"}}.`,
   },
   phone: {
     name: "The phone check",
