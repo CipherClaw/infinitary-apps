@@ -1611,8 +1611,8 @@ A failure there is retried the same way, and the whole affected selection then r
 
 ## Journeys on the pull request
 
-A pull request no longer starts `journeys.yml` (INF-2139, captain: "let's pull journeys and phone checks off PRs now"), and runs only the critical path ("The critical path").
-A crewmate requests the journeys its change edits and those that directly import a file it changes, and the other journeys its change reaches wait for the swept batch ("What a task branch requests").
+A pushed branch's check calls `journeys.yml` with the journeys its change lists, beside its other jobs ("What a task branch requests"); that run is an edited journey's three rounds and its Mac round.
+A crewmate requests journeys by hand only to prove a version the push did not run, and the other journeys its change reaches wait for the swept batch.
 `node scripts/affected-journeys.ts --base origin/main` lists the journeys a change reaches, which tells its author what the swept batch will check.
 A whole selection is the swept batch's and main's, never pruned by hand (INF-2394 measure 2): `--plan` reads its route, a sweep above 40 files, and `--ran "<files>"` compares it with the files that ran, exiting nonzero on missing coverage.
 Neither is a task branch's duty, and no listed-versus-run record is kept for one.
