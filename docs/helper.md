@@ -783,9 +783,12 @@ The system's own launcher starts it, so it sits outside every task's tree and wo
 The memory reading lists this user's machine programs by name, and only their open files: `lsof -c` on a Mac, and on Linux each one's `/proc/<pid>/fd` links, named from the process table's own pass.
 One open task ties a machine when one of three facts holds (`src/core/placed/machineTies.ts`):
 
-- **Its task folder.** One of the machine's open files, such as its disk or a shared folder, lies in the task's working copy or temporary folder.
-- **Its registered stop.** The machine's name, the folder its runtime keeps it in (`MACHINE_FOLDERS`), stands as a whole word in one of the task's registered stops, which shuts it down at the close.
-- **Its name.** That name holds the task's key, where the computer knows it, or its code, as a whole word.
+- **Its task folder.**
+  One of the machine's open files, such as its disk or a shared folder, lies in the task's working copy or temporary folder.
+- **Its registered stop.**
+  The machine's name, the folder its runtime keeps it in (`MACHINE_FOLDERS`), stands as a whole word in one of the task's registered stops, which shuts it down at the close.
+- **Its name.**
+  That name holds the task's key, where the computer knows it, or its code, as a whole word.
 
 A machine exactly one open task ties counts as that task's.
 One that two or more tasks tie is shared and counts as no task's, as a program several tasks use does; one that none ties, such as Docker Desktop's single machine or the container tool's image builder, stays in everything else.
