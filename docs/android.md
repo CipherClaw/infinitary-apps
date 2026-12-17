@@ -717,6 +717,7 @@ The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator a
 ### What a pass proves
 
 `SceneTierJourney` joins, opens the 24-crewmate drift scene and watches the crew scene for 60 seconds, reading the `CrewScene` log: a window of frame counts and frame work every 5 seconds and each level the governor keeps.
+The scene draws on Home's empty stage from the join until the drift card takes the stage, for as long as the test home and the runner take to raise it, and stops while the card holds the stage, so the journey judges only the windows logged after it presses the card's Got it and leaves out the first two of those, the scene's start back on the stage.
 An emulator draws in software (SwiftShader) with two cores: a frame's work takes 140 to 550 ms where a phone's GPU takes a few, the scene starts at Light and steps down to Lean within four seconds on every shape, and the display reads 45 Hz where the shape asks for 90 and 60 Hz where it asks for 120.
 So a pass proves that:
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-scene-tier-frame-budget-after-card",
+      "reason": "The Android scene tier journey judges the crew scene's frame budget only from windows logged after it presses the drift card, so a scene that drew on Home's empty stage before the card no longer has its first frames back on the stage judged as steady; it changes only how the Android app is checked."
+    }
+  ]
+}
