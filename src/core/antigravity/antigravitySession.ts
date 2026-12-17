@@ -907,10 +907,13 @@ export class AntigravitySession implements ModelSession {
           update.sessionUpdate === "config_option_update" &&
           Array.isArray(update.configOptions)
         ) {
-          this.startup.levels.set(
-            params.sessionId,
-            thinkingChoiceOf({ configOptions: update.configOptions }),
-          );
+          const list = { configOptions: update.configOptions };
+          const choice = thinkingChoiceOf(list);
+          this.startup.levels.set(params.sessionId, choice);
+          // A switch whose full option list arrives as an update instead of
+          // its answer: the levels belong to the model that list names.
+          const named = modelChoiceOf(list).current;
+          if (named) this.heardLevels(named, choice);
         }
       }
       return;

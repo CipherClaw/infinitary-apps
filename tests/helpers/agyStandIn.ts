@@ -116,6 +116,8 @@ export type AgyScenario = {
   bareConfigReplies?: true;
   /** Before it answers a model change, it says the conversation moved to this model. */
   modelUpdateOnSet?: string;
+  /** Before it answers a model change, it sends its full option list as an update. */
+  optionUpdateOnSet?: true;
   /**
    * It confirms a model change, then says in the same write that the
    * conversation moved to this model, so both lines are read together.
@@ -633,6 +635,12 @@ async function handle(message: Message): Promise<void> {
       if (params.configId === "model" && scenario.modelUpdateOnSet) {
         currentModel = scenario.modelUpdateOnSet;
         update(sessionId, { sessionUpdate: "current_model_update", currentModelId: currentModel });
+      }
+      if (params.configId === "model" && scenario.optionUpdateOnSet) {
+        update(sessionId, {
+          sessionUpdate: "config_option_update",
+          configOptions: configOptions(),
+        });
       }
       send({
         id: message.id,

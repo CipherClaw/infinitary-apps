@@ -149,6 +149,19 @@ describe("an Antigravity conversation's thinking menus", () => {
     ]);
   });
 
+  it("hands over the chosen model's levels when the switch's option list comes as an update", async () => {
+    const heard: [string, unknown][] = [];
+    const scenario = {
+      ...onNeon(),
+      bareConfigReplies: true as const,
+      optionUpdateOnSet: true as const,
+    };
+    await openCoding(scenario, CARBON.id, "xhigh", (_account, model, capabilities) => {
+      heard.push([model, capabilities]);
+    });
+    expect(heard).toContainEqual([CARBON.id, { levels: ["low", "medium", "high"] }]);
+  });
+
   it("hands over the model's own fixed entry for a model that offers no level", async () => {
     const heard: [string, unknown][] = [];
     await openCoding(onNeon(), FLASH.id, "xhigh", (_account, model, capabilities) => {
