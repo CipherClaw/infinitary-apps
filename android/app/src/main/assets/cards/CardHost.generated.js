@@ -75402,6 +75402,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `方針どおり、ここで重い実行の順番待ちを続けます：${direction}`;
       case "ko":
         return `지침에 따라 여기 무거운 실행 대기열에 남습니다: ${direction}`;
+      case "pl":
+        return `Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: ${direction}`;
       case "pt-BR":
         return `Continua aqui na fila de execuções pesadas, como diz sua diretriz: ${direction}`;
       case "ru":
@@ -75433,6 +75435,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ここで重い実行の順番待ちを続けます。残すと選ばれたので、移動はもう提案しません`;
       case "ko":
         return `여기 무거운 실행 대기열에 남습니다. 선장님이 남겨 두셨으니 옮기기를 다시 제안하지 않습니다`;
+      case "pl":
+        return `Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane`;
       case "pt-BR":
         return `Continua aqui na fila de execuções pesadas: você o manteve, então mover não é mais oferecido`;
       case "ru":

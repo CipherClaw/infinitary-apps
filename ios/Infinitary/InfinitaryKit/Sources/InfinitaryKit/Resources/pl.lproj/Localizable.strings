@@ -1969,6 +1969,8 @@
 "feedFirstmateStepFiledWhy" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia: %2$@";
 "feedGuidanceKeepsPlace" = "Twoje scalenie zadania „%1$@” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.";
 "feedHandedToFirstmate" = "Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami";
+"feedLineKeptByDirection" = "Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$@";
+"feedLineKeptOnCard" = "Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane";
 "feedMerged" = "Scalone";
 "feedMergesOnItsOwn" = "scala samodzielnie";
 "feedModelCreditsRanOut" = "ten model wymaga dodatkowego użycia, a ono jest wyczerpane – praca ruszy dalej, gdy dodatkowe użycie znów będzie dostępne albo plan się zresetuje";
