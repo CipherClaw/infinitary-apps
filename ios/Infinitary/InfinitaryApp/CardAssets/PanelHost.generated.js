@@ -168418,6 +168418,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.`;
   }
+  function settingsLiveVoiceCostBedrock() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحاسب Amazon حسابك في AWS على كل مكالمة طوال مدة استمرارها.`;
+      case "de":
+        return `Amazon berechnet jeden Anruf deinem AWS-Konto, solange er läuft.`;
+      case "es":
+        return `Amazon cobra cada llamada a tu cuenta de AWS mientras dure.`;
+      case "fr":
+        return `Amazon facture chaque appel à votre compte AWS tant qu’il dure.`;
+      case "ja":
+        return `通話中はずっと、Amazon が AWS アカウントに各通話の料金を請求します。`;
+      case "ko":
+        return `통화가 이어지는 동안 Amazon이 각 통화 요금을 AWS 계정에 청구해요.`;
+      case "pl":
+        return `Amazon obciąża każdym połączeniem twoje konto AWS przez cały czas jego trwania.`;
+      case "pt-BR":
+        return `A Amazon cobra cada ligação na sua conta da AWS enquanto ela durar.`;
+      case "ru":
+        return `Amazon выставляет счёт за каждый звонок вашему аккаунту AWS, пока звонок идёт.`;
+      case "vi":
+        return `Amazon tính phí từng cuộc gọi vào tài khoản AWS của bạn trong suốt thời gian gọi.`;
+      case "zh-Hans":
+        return `通话期间，Amazon 会将每次通话的费用计入你的 AWS 账户。`;
+      case "zh-Hant":
+        return `通話期間，Amazon 會將每次通話的費用計入你的 AWS 帳號。`;
+      case "en-XA":
+        return `[Åɱážöñ ƀîļļš éáçĥ çáļļ ţö ýöûŕ ÅŴŠ áççöûñţ ƒöŕ áš ļöñĝ áš îţ îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Amazon bills each call to your AWS account for as long as it is on.‬`;
+    }
+    return `Amazon bills each call to your AWS account for as long as it is on.`;
+  }
   function settingsLiveVoiceCostGemini() {
     switch (currentLanguage()) {
       case "ar":
@@ -168483,6 +168516,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Each call uses your Grok subscription's allowance for as long as it is on.‬`;
     }
     return `Each call uses your Grok subscription's allowance for as long as it is on.`;
+  }
+  function settingsLiveVoiceCostOpenai() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحاسب OpenAI حساب مفتاحك على كل مكالمة طوال مدة استمرارها.`;
+      case "de":
+        return `OpenAI berechnet jeden Anruf dem Konto deines Schlüssels, solange er läuft.`;
+      case "es":
+        return `OpenAI cobra cada llamada a la cuenta de tu clave mientras dure.`;
+      case "fr":
+        return `OpenAI facture chaque appel au compte de votre clé tant qu’il dure.`;
+      case "ja":
+        return `通話中はずっと、OpenAI がキーのアカウントに各通話の料金を請求します。`;
+      case "ko":
+        return `통화가 이어지는 동안 OpenAI가 각 통화 요금을 키의 계정에 청구해요.`;
+      case "pl":
+        return `OpenAI obciąża każdym połączeniem konto twojego klucza przez cały czas jego trwania.`;
+      case "pt-BR":
+        return `A OpenAI cobra cada ligação na conta da sua chave enquanto ela durar.`;
+      case "ru":
+        return `OpenAI выставляет счёт за каждый звонок аккаунту вашего ключа, пока звонок идёт.`;
+      case "vi":
+        return `OpenAI tính phí từng cuộc gọi vào tài khoản của khóa của bạn trong suốt thời gian gọi.`;
+      case "zh-Hans":
+        return `通话期间，OpenAI 会将每次通话的费用计入你的密钥所属的账户。`;
+      case "zh-Hant":
+        return `通話期間，OpenAI 會將每次通話的費用計入你的金鑰所屬帳號。`;
+      case "en-XA":
+        return `[ÖþéñÅÎ ƀîļļš éáçĥ çáļļ ţö ýöûŕ ķéý'š áççöûñţ ƒöŕ áš ļöñĝ áš îţ îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenAI bills each call to your key's account for as long as it is on.‬`;
+    }
+    return `OpenAI bills each call to your key's account for as long as it is on.`;
+  }
+  function settingsLiveVoiceCostOpenrouter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستهلك كل مكالمة رصيدك في OpenRouter طوال مدة استمرارها.`;
+      case "de":
+        return `Jeder Anruf verbraucht dein OpenRouter-Guthaben, solange er läuft.`;
+      case "es":
+        return `Cada llamada usa tu saldo de OpenRouter mientras dure.`;
+      case "fr":
+        return `Chaque appel est débité de votre solde OpenRouter tant qu’il dure.`;
+      case "ja":
+        return `通話中はずっと、各通話が OpenRouter の残高を使います。`;
+      case "ko":
+        return `통화가 이어지는 동안 각 통화가 OpenRouter 잔액을 써요.`;
+      case "pl":
+        return `Każde połączenie zużywa twoje saldo OpenRouter przez cały czas jego trwania.`;
+      case "pt-BR":
+        return `Cada ligação usa seu saldo do OpenRouter enquanto durar.`;
+      case "ru":
+        return `Каждый звонок расходует ваш баланс OpenRouter, пока он идёт.`;
+      case "vi":
+        return `Mỗi cuộc gọi dùng số dư OpenRouter của bạn trong suốt thời gian gọi.`;
+      case "zh-Hans":
+        return `通话期间，每次通话都会使用你的 OpenRouter 余额。`;
+      case "zh-Hant":
+        return `通話期間，每次通話都會使用你的 OpenRouter 餘額。`;
+      case "en-XA":
+        return `[Éáçĥ çáļļ ûšéš ýöûŕ ÖþéñŔöûţéŕ ƀáļáñçé ƒöŕ áš ļöñĝ áš îţ îš öñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each call uses your OpenRouter balance for as long as it is on.‬`;
+    }
+    return `Each call uses your OpenRouter balance for as long as it is on.`;
   }
   function settingsLiveVoiceHeading() {
     switch (currentLanguage()) {
@@ -168853,35 +168952,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLiveVoiceNoModels() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini`;
+        return `لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter`;
       case "de":
-        return `Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an oder füge einen Gemini-Schlüssel hinzu`;
+        return `Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an, füge einen Gemini-Schlüssel hinzu oder verbinde OpenAI, Amazon Bedrock oder OpenRouter`;
       case "es":
-        return `Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok o agrega una clave de Gemini`;
+        return `Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok, agrega una clave de Gemini o conecta OpenAI, Amazon Bedrock u OpenRouter`;
       case "fr":
-        return `Aucun modèle de voix en direct pour l’instant · connectez un abonnement Grok ou ajoutez une clé Gemini`;
+        return `Aucun modèle de voix en direct pour l’instant · connectez un abonnement Grok, ajoutez une clé Gemini, ou connectez OpenAI, Amazon Bedrock ou OpenRouter`;
       case "ja":
-        return `ライブ音声モデルはまだありません · Grok サブスクリプションにサインインするか、Gemini キーを追加してください`;
+        return `ライブ音声モデルはまだありません · Grok サブスクリプションにサインインするか、Gemini キーを追加するか、OpenAI、Amazon Bedrock、OpenRouter のいずれかを接続してください`;
       case "ko":
-        return `아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나 Gemini 키를 추가하세요`;
+        return `아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나, Gemini 키를 추가하거나, OpenAI, Amazon Bedrock, OpenRouter 중 하나를 연결하세요`;
       case "pl":
-        return `Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok albo dodaj klucz Gemini`;
+        return `Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok, dodaj klucz Gemini albo połącz OpenAI, Amazon Bedrock lub OpenRouter`;
       case "pt-BR":
-        return `Nenhum modelo de voz ao vivo ainda · faça login em uma assinatura do Grok ou adicione uma chave do Gemini`;
+        return `Nenhum modelo de voz ao vivo ainda · faça login em uma assinatura do Grok, adicione uma chave do Gemini ou conecte OpenAI, Amazon Bedrock ou OpenRouter`;
       case "ru":
-        return `Модели живого голоса пока нет · войдите в подписку Grok или добавьте ключ Gemini`;
+        return `Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter`;
       case "vi":
-        return `Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok hoặc thêm khóa Gemini`;
+        return `Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok, thêm khóa Gemini, hoặc kết nối OpenAI, Amazon Bedrock hay OpenRouter`;
       case "zh-Hans":
-        return `还没有实时语音模型 · 登录 Grok 订阅或添加 Gemini 密钥`;
+        return `还没有实时语音模型 · 登录 Grok 订阅、添加 Gemini 密钥，或连接 OpenAI、Amazon Bedrock 或 OpenRouter`;
       case "zh-Hant":
-        return `還沒有即時語音模型 · 登入 Grok 訂閱方案或新增 Gemini 金鑰`;
+        return `還沒有即時語音模型 · 登入 Grok 訂閱方案、新增 Gemini 金鑰，或連接 OpenAI、Amazon Bedrock 或 OpenRouter`;
       case "en-XA":
-        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö á Ĝŕöķ šûƀšçŕîþţîöñ öŕ áðð á Ĝéɱîñî ķéý ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö á Ĝŕöķ šûƀšçŕîþţîöñ, áðð á Ĝéɱîñî ķéý, öŕ çöññéçţ ÖþéñÅÎ, Åɱážöñ Ɓéðŕöçķ öŕ ÖþéñŔöûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮No live voice model yet · sign in to a Grok subscription or add a Gemini key‬`;
+        return `‮No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter‬`;
     }
-    return `No live voice model yet · sign in to a Grok subscription or add a Gemini key`;
+    return `No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter`;
   }
   function settingsLiveVoiceOff() {
     switch (currentLanguage()) {
@@ -169016,6 +169115,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ‬${provider}‮'s ‬${model}‮. Audio is never kept on this computer.‬`;
     }
     return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
+  }
+  function settingsLiveVoiceSharedOpenrouter(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أثناء المكالمة، يذهب ما تقوله، وعنوان البطاقة التي أمامك ونصها وخياراتها، وردود نائب القبطان المنطوقة إلى OpenRouter، الذي يمررها إلى ${model} من xAI. لا يُحفظ الصوت أبدًا على هذا الحاسوب.`;
+      case "de":
+        return `Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an ${model} von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.`;
+      case "es":
+        return `Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a ${model} de xAI. El audio nunca se guarda en esta computadora.`;
+      case "fr":
+        return `Pendant un appel, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont à OpenRouter, qui les transmet à ${model} de xAI. L’audio n’est jamais gardé sur cet ordinateur.`;
+      case "ja":
+        return `通話中は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が OpenRouter に送られ、OpenRouter から xAI の ${model} に渡されます。音声がこのコンピューターに保存されることはありません。`;
+      case "ko":
+        return `통화 중에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 OpenRouter에 전달되고, OpenRouter가 xAI의 ${model}에 넘겨요. 음성은 이 컴퓨터에 절대 보관하지 않아요.`;
+      case "pl":
+        return `Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu ${model} od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.`;
+      case "pt-BR":
+        return `Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o OpenRouter, que os repassa ao ${model} da xAI. O áudio nunca fica guardado neste computador.`;
+      case "ru":
+        return `Во время звонка то, что вы говорите, заголовок, текст и варианты карточки перед вами, а также устные ответы вашего старпома уходят в OpenRouter, который передаёт их модели ${model} от xAI. Звук никогда не хранится на этом компьютере.`;
+      case "vi":
+        return `Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến OpenRouter, rồi OpenRouter chuyển tiếp đến ${model} của xAI. Âm thanh không bao giờ được giữ trên máy tính này.`;
+      case "zh-Hans":
+        return `通话期间，你说的话、你面前卡片的标题、文字和选项，以及你的大副的语音回复，都会发送给 OpenRouter，再由它转交给 xAI 的 ${model}。音频绝不会保存在这台电脑上。`;
+      case "zh-Hant":
+        return `通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，都會傳送給 OpenRouter，再由它轉交給 xAI 的 ${model}。音訊絕不會保存在這台電腦上。`;
+      case "en-XA":
+        return `[Ŵĥîļé á çáļļ îš öñ, ŵĥáţ ýöû šáý, ţĥé ţîţļé, ŵöŕðš áñð çĥöîçéš öƒ ţĥé çáŕð îñ ƒŕöñţ öƒ ýöû, áñð ýöûŕ ƒîŕšţ ɱáţé'š šþöķéñ ŕéþļîéš ĝö ţö ÖþéñŔöûţéŕ, ŵĥîçĥ þáššéš ţĥéɱ öñ ţö ẋÅÎ'š ${model}. Åûðîö îš ñéṽéŕ ķéþţ öñ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ‬${model}‮. Audio is never kept on this computer.‬`;
+    }
+    return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ${model}. Audio is never kept on this computer.`;
   }
   function settingsLiveVoiceSubtitle() {
     switch (currentLanguage()) {
@@ -242702,8 +242835,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceCheckTimeout,
     settingsLiveVoiceChecking,
     settingsLiveVoiceChoice,
+    settingsLiveVoiceCostBedrock,
     settingsLiveVoiceCostGemini,
     settingsLiveVoiceCostGrok,
+    settingsLiveVoiceCostOpenai,
+    settingsLiveVoiceCostOpenrouter,
     settingsLiveVoiceHeading,
     settingsLiveVoiceKeyLabel,
     settingsLiveVoiceKeyNotKept,
@@ -242720,6 +242856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceRemoveKey,
     settingsLiveVoiceReplaceKey,
     settingsLiveVoiceShared,
+    settingsLiveVoiceSharedOpenrouter,
     settingsLiveVoiceSubtitle,
     settingsLiveVoiceTalkThrough,
     settingsLiveVoiceTurnOff,
@@ -249137,8 +249274,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceCheckTimeout": ["model"],
     "settingsLiveVoiceChecking": ["model"],
     "settingsLiveVoiceChoice": [],
+    "settingsLiveVoiceCostBedrock": [],
     "settingsLiveVoiceCostGemini": [],
     "settingsLiveVoiceCostGrok": [],
+    "settingsLiveVoiceCostOpenai": [],
+    "settingsLiveVoiceCostOpenrouter": [],
     "settingsLiveVoiceHeading": [],
     "settingsLiveVoiceKeyLabel": [],
     "settingsLiveVoiceKeyNotKept": [],
@@ -249155,6 +249295,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceRemoveKey": [],
     "settingsLiveVoiceReplaceKey": [],
     "settingsLiveVoiceShared": ["model", "provider"],
+    "settingsLiveVoiceSharedOpenrouter": ["model"],
     "settingsLiveVoiceSubtitle": [],
     "settingsLiveVoiceTalkThrough": ["model"],
     "settingsLiveVoiceTurnOff": [],

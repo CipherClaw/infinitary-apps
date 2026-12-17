@@ -6874,8 +6874,11 @@
     <string name="settingsLiveVoiceCheckTimeout">Model %1$s nie odpowiedział na połączenie testowe na czas · nic się nie zmieniło</string>
     <string name="settingsLiveVoiceChecking">Trwa krótkie połączenie testowe z modelem %1$s</string>
     <string name="settingsLiveVoiceChoice">W każdej chwili możesz wybrać inny model albo wyłączyć połączenia. Nic nie jest wysyłane, dopóki nie rozpoczniesz połączenia, poza jednym krótkim połączeniem testowym teraz.</string>
+    <string name="settingsLiveVoiceCostBedrock">Amazon obciąża każdym połączeniem twoje konto AWS przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceCostGemini">Google obciąża każdym połączeniem konto twojego klucza Gemini przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceCostGrok">Każde połączenie zużywa limit twojej subskrypcji Grok przez cały czas jego trwania.</string>
+    <string name="settingsLiveVoiceCostOpenai">OpenAI obciąża każdym połączeniem konto twojego klucza przez cały czas jego trwania.</string>
+    <string name="settingsLiveVoiceCostOpenrouter">Każde połączenie zużywa twoje saldo OpenRouter przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceHeading">Głos na żywo</string>
     <string name="settingsLiveVoiceKeyLabel">Klucz Gemini do głosu na żywo</string>
     <string name="settingsLiveVoiceKeyNotKept">Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Sekrety, a potem dodaj klucz ponownie.</string>
@@ -6887,11 +6890,12 @@
     <string name="settingsLiveVoiceKeysFrom">Klucze pochodzą z %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
     <string name="settingsLiveVoiceModels">Modele głosu na żywo</string>
-    <string name="settingsLiveVoiceNoModels">Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok albo dodaj klucz Gemini</string>
+    <string name="settingsLiveVoiceNoModels">Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok, dodaj klucz Gemini albo połącz OpenAI, Amazon Bedrock lub OpenRouter</string>
     <string name="settingsLiveVoiceOff">Połączenia wyłączone · wybierz model głosu na żywo</string>
     <string name="settingsLiveVoiceRemoveKey">Usuń klucz Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Zastąp klucz Gemini</string>
     <string name="settingsLiveVoiceShared">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu %1$s od %2$s. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
+    <string name="settingsLiveVoiceSharedOpenrouter">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu %1$s od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
     <string name="settingsLiveVoiceSubtitle">Głos, którym twój pierwszy oficer mówi podczas połączenia</string>
     <string name="settingsLiveVoiceTalkThrough">Mów przez model %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Wyłącz połączenia</string>

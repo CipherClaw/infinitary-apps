@@ -5575,8 +5575,11 @@
 "settingsLiveVoiceCheckTimeout" = "Model %1$@ nie odpowiedział na połączenie testowe na czas · nic się nie zmieniło";
 "settingsLiveVoiceChecking" = "Trwa krótkie połączenie testowe z modelem %1$@";
 "settingsLiveVoiceChoice" = "W każdej chwili możesz wybrać inny model albo wyłączyć połączenia. Nic nie jest wysyłane, dopóki nie rozpoczniesz połączenia, poza jednym krótkim połączeniem testowym teraz.";
+"settingsLiveVoiceCostBedrock" = "Amazon obciąża każdym połączeniem twoje konto AWS przez cały czas jego trwania.";
 "settingsLiveVoiceCostGemini" = "Google obciąża każdym połączeniem konto twojego klucza Gemini przez cały czas jego trwania.";
 "settingsLiveVoiceCostGrok" = "Każde połączenie zużywa limit twojej subskrypcji Grok przez cały czas jego trwania.";
+"settingsLiveVoiceCostOpenai" = "OpenAI obciąża każdym połączeniem konto twojego klucza przez cały czas jego trwania.";
+"settingsLiveVoiceCostOpenrouter" = "Każde połączenie zużywa twoje saldo OpenRouter przez cały czas jego trwania.";
 "settingsLiveVoiceHeading" = "Głos na żywo";
 "settingsLiveVoiceKeyLabel" = "Klucz Gemini do głosu na żywo";
 "settingsLiveVoiceKeyNotKept" = "Sekrety nie mogły teraz zachować klucza. Otwórz Ustawienia → Sekrety, a potem dodaj klucz ponownie.";
@@ -5588,11 +5591,12 @@
 "settingsLiveVoiceKeysFrom" = "Klucze pochodzą z %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
 "settingsLiveVoiceModels" = "Modele głosu na żywo";
-"settingsLiveVoiceNoModels" = "Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok albo dodaj klucz Gemini";
+"settingsLiveVoiceNoModels" = "Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok, dodaj klucz Gemini albo połącz OpenAI, Amazon Bedrock lub OpenRouter";
 "settingsLiveVoiceOff" = "Połączenia wyłączone · wybierz model głosu na żywo";
 "settingsLiveVoiceRemoveKey" = "Usuń klucz Gemini";
 "settingsLiveVoiceReplaceKey" = "Zastąp klucz Gemini";
 "settingsLiveVoiceShared" = "Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu %1$@ od %2$@. Dźwięk nigdy nie jest przechowywany na tym komputerze.";
+"settingsLiveVoiceSharedOpenrouter" = "Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu %1$@ od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.";
 "settingsLiveVoiceSubtitle" = "Głos, którym twój pierwszy oficer mówi podczas połączenia";
 "settingsLiveVoiceTalkThrough" = "Mów przez model %1$@";
 "settingsLiveVoiceTurnOff" = "Wyłącz połączenia";
