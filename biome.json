@@ -551,6 +551,7 @@
         "!src/core/placed/placedReach.approval.test.ts",
         "!src/core/placed/placedRestartRecovery.test.ts",
         "!src/core/placed/placedJobs.test.ts",
+        "!src/core/placed/placedPictures.test.ts",
         "!src/core/placed/placedWorkingCopies.test.ts",
         "!src/core/placed/placedRebuild.test.ts",
         "!src/core/placed/placedCopyShape.test.ts",
