@@ -19,12 +19,12 @@ import org.junit.runner.RunWith
  *
  * Fixture: the emulator the runner made for the shape (scripts/android-devices.ts), whose memory, refresh rate and width
  * class the journey first checks against what the runner was told, then the app joined to a test home with twenty-four
- * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute, in a process that
- * read the animator scale while animations were still off.
- * Completion: the level the scene keeps at the end is the shape's floor or better, and the last windows of frames the
- * renderer logs (`CrewScene`, `FrameTally`) show the shape's frame budget held. A pass says the scene's pacing and level logic
- * holds on that memory, screen and rate with the emulator's software graphics driver and no heat; it says nothing of a real
- * phone's graphics chip (docs/android.md, "What a pass proves").
+ * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute after the drift
+ * card leaves it, in a process that read the animator scale while animations were still off.
+ * Completion: the level the scene keeps at the end is the shape's floor or better, and the windows of frames the renderer
+ * logs (`CrewScene`, `FrameTally`) after its start back on the stage show the shape's frame budget held. A pass says the
+ * scene's pacing and level logic holds on that memory, screen and rate with the emulator's software graphics driver and no
+ * heat; it says nothing of a real phone's graphics chip (docs/android.md, "What a pass proves").
  */
 @RunWith(AndroidJUnit4::class)
 class SceneTierJourney : Journey() {
@@ -47,22 +47,29 @@ class SceneTierJourney : Journey() {
         device.executeShellCommand("logcat -c")
         launchFresh()
         join()
-        pressDriftCard(home("scene-drift-card"))
+        val pressedAt = pressDriftCard(home("scene-drift-card"))
         requireVisible(By.res("crew-scene"), "the crew scene")
         val until = SystemClock.uptimeMillis() + WATCH_MS
         while (SystemClock.uptimeMillis() < until) SystemClock.sleep(1_000)
 
-        val log = device.executeShellCommand("logcat -d -s CrewScene:I")
+        // Epoch times, which System.currentTimeMillis shares, place each window before or after the card's press.
+        val log = device.executeShellCommand("logcat -d -v epoch -s CrewScene:I")
         val windows = log.lines().mapNotNull { Window.of(it) }
         val kept = log.lines().mapNotNull { Regex("kept (\\w+)").find(it)?.groupValues?.get(1) }
-        println("SCENE TIER $shape floor $floor, kept changes $kept")
+        // The scene draws on Home's empty stage from the join until the card takes it, for however long the test home
+        // and the runner take to raise the card, and draws nothing while the card holds the stage, since it leaves
+        // composition then. So a window logged after the press holds only frames from the scene's return.
+        val back = windows.filter { it.atMs > pressedAt }
+        println("SCENE TIER $shape floor $floor, kept changes $kept, ${windows.size - back.size} windows before the card's press")
         for (window in windows) println("SCENE TIER $shape $window")
-        if (windows.size < 6) fail("The scene logged only ${windows.size} windows of frames in a minute\n$problems\n$log")
+        if (back.size < 6) fail("The scene logged only ${back.size} windows of frames in the minute after the card's press\n$problems\n$log")
 
         val final = windows.last().level
         if (levels.indexOf(final) !in 0..levels.indexOf(floor)) problems += "$shape kept $final; its floor is $floor (changes $kept)"
-        // The first two windows hold the pen's warm-up and the step down to Lean: measured runs reach 1.6 s there.
-        val steady = windows.drop(2)
+        // The first two windows after the press hold the scene's start back on the stage, the first frames on its new
+        // surface among them, where measured runs reach 1.7 s; when the scene drew before the card, the first of them
+        // is the window the card's time on the stage split.
+        val steady = back.drop(2)
         val slowest = steady.maxOf { it.workP95Us }
         val budget = argument("workP95BudgetUs")?.toLongOrNull()
         if (budget != null && slowest > budget) problems += "$shape's frame work p95 reached $slowest us, over its budget of $budget us"
@@ -87,21 +94,27 @@ class SceneTierJourney : Journey() {
         return problems
     }
 
-    /** Presses the raised card's one choice, which leaves the stage to the scene. */
-    private fun pressDriftCard(fixture: JSONObject) {
+    /** Presses the raised card's one choice, which leaves the stage to the scene, and answers the press's epoch time in ms. */
+    private fun pressDriftCard(fixture: JSONObject): Long {
         val title = fixture.getString("title")
         requireVisible(By.res("card-title").text(title), "The card $title", 20_000)
-        requireVisible(By.res("card-action-${fixture.getString("action")}").enabled(true), "The card's Got it can be pressed").click()
+        val choice = requireVisible(By.res("card-action-${fixture.getString("action")}").enabled(true), "The card's Got it can be pressed")
+        val pressedAt = System.currentTimeMillis()
+        choice.click()
         if (!waitForGone(By.res("card-title").text(title), 20_000)) fail("The card $title never left\n${dump()}")
+        return pressedAt
     }
 
-    /** One logged window: the level the scene kept and how its frames went. */
-    private data class Window(val level: String, val drawn: Int, val late: Int, val workP50Us: Long, val workP95Us: Long, val workMaxUs: Long) {
+    /** One logged window: when it was logged, the level the scene kept and how its frames went. */
+    private data class Window(val atMs: Long, val level: String, val drawn: Int, val late: Int, val workP50Us: Long, val workP95Us: Long, val workMaxUs: Long) {
         companion object {
+            /** Reads a `logcat -v epoch` line, which leads with the seconds since 1970 and their milliseconds. */
             fun of(line: String): Window? {
+                val at = Regex("^\\s*(\\d+)\\.(\\d{3})").find(line) ?: return null
                 val match = Regex("frames level=(\\w+) hz=\\S+ drawn=(\\d+) late=(\\d+) workP50Us=(\\d+) workP95Us=(\\d+) workMaxUs=(\\d+)").find(line) ?: return null
                 val (level, drawn, late, p50, p95, max) = match.destructured
-                return Window(level, drawn.toInt(), late.toInt(), p50.toLong(), p95.toLong(), max.toLong())
+                val atMs = at.groupValues[1].toLong() * 1000 + at.groupValues[2].toLong()
+                return Window(atMs, level, drawn.toInt(), late.toInt(), p50.toLong(), p95.toLong(), max.toLong())
             }
         }
     }
