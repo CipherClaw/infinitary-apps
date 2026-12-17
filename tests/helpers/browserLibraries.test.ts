@@ -87,10 +87,10 @@ function windowProject(): { root: string; entry: string; alias: Record<string, s
 }
 
 describe("the libraries the browser project's page imports", () => {
-  test("are each library a window module imports at run time, and none it imports only for types", () => {
+  test("are each library a window module imports at run time, and none it imports only for types", async () => {
     const project = windowProject();
     expect(
-      windowLibraries({
+      await windowLibraries({
         entries: [project.entry],
         alias: project.alias,
         exclude: VITEST_EXCLUDES,
@@ -121,22 +121,25 @@ describe("the browser project's saved bundle", () => {
     };
   }
 
-  function configured(config: UserConfig): UserConfig | undefined {
+  function configured(config: UserConfig): Promise<UserConfig | undefined> {
     const plugin = browserLibraries();
-    const hook = plugin.config as (config: UserConfig, env: ConfigEnv) => UserConfig | undefined;
+    const hook = plugin.config as (
+      config: UserConfig,
+      env: ConfigEnv,
+    ) => Promise<UserConfig | undefined>;
     const env: ConfigEnv = { command: "serve", mode: "test" };
     return hook(config, env);
   }
 
-  test("is bundled again before the first test when it lacks a library the window imports", () => {
+  test("is bundled again before the first test when it lacks a library the window imports", async () => {
     const lacking = SAVED_BUNDLE.filter((id) => id !== "zustand/react/shallow");
-    const result = configured(browserServerConfig(lacking));
+    const result = await configured(browserServerConfig(lacking));
     expect(result?.optimizeDeps?.include).toContain("zustand/react/shallow");
     expect(result?.optimizeDeps?.force).toBe(true);
   });
 
-  test("is kept when it holds every library the window imports", () => {
-    const result = configured(browserServerConfig(SAVED_BUNDLE));
+  test("is kept when it holds every library the window imports", async () => {
+    const result = await configured(browserServerConfig(SAVED_BUNDLE));
     expect(result?.optimizeDeps?.force).toBeUndefined();
   });
 });

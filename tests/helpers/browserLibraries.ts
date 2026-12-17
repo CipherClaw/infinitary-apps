@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { builtinModules } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import ts from "typescript";
+import type ts from "typescript";
 import type { Alias, AliasOptions, Plugin } from "vite";
 
 /**
@@ -47,7 +47,9 @@ export type WindowGraph = {
  * a compiler drops, one marked `type`, names no library; a worker's imports
  * are left to the worker, which Vite's scan does not follow either.
  */
-export function windowLibraries(graph: WindowGraph): string[] {
+export async function windowLibraries(graph: WindowGraph): Promise<string[]> {
+  // Loaded here rather than with the config, which every Vitest run reads.
+  const { default: compiler } = await import("typescript");
   const aliases = aliasList(graph.alias);
   const libraries = new Set<string>();
   const seen = new Set<string>();
@@ -58,7 +60,7 @@ export function windowLibraries(graph: WindowGraph): string[] {
     const file = queue.pop() as string;
     if (seen.has(file)) continue;
     seen.add(file);
-    for (const specifier of imports(file)) {
+    for (const specifier of imports(compiler, file)) {
       // A query asks Vite for the file as text or a link, never as a module.
       if (specifier.includes("?")) continue;
       const target = aliased(specifier, aliases);
@@ -100,11 +102,11 @@ export function browserLibraries(): Plugin {
   return {
     name: "infinitary:browser-libraries",
     enforce: "post",
-    config(config) {
+    async config(config) {
       const entries = config.optimizeDeps?.entries;
       if (!Array.isArray(entries) || entries.length === 0 || !config.cacheDir) return;
       const root = resolve(config.root ?? process.cwd());
-      const libraries = windowLibraries({
+      const libraries = await windowLibraries({
         entries,
         alias: config.resolve?.alias,
         exclude: config.optimizeDeps?.exclude ?? [],
@@ -171,33 +173,34 @@ function moduleFile(path: string): string | undefined {
 }
 
 /** The names a file imports at run time, read without type-checking it. */
-function imports(file: string): string[] {
+function imports(compiler: typeof ts, file: string): string[] {
   const text = readFileSync(file, "utf8");
   if (!/\b(?:import|from)\b/.test(text)) return [];
-  const kind = file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, false, kind);
+  const kind = file.endsWith("x") ? compiler.ScriptKind.TSX : compiler.ScriptKind.TS;
+  const source = compiler.createSourceFile(file, text, compiler.ScriptTarget.Latest, false, kind);
   const found: string[] = [];
   for (const statement of source.statements) {
-    if (ts.isImportDeclaration(statement) && !typeOnlyImport(statement)) {
-      if (ts.isStringLiteral(statement.moduleSpecifier)) found.push(statement.moduleSpecifier.text);
+    if (compiler.isImportDeclaration(statement) && !typeOnlyImport(compiler, statement)) {
+      if (compiler.isStringLiteral(statement.moduleSpecifier))
+        found.push(statement.moduleSpecifier.text);
     } else if (
-      ts.isExportDeclaration(statement) &&
+      compiler.isExportDeclaration(statement) &&
       statement.moduleSpecifier &&
-      ts.isStringLiteral(statement.moduleSpecifier) &&
-      !typeOnlyExport(statement)
+      compiler.isStringLiteral(statement.moduleSpecifier) &&
+      !typeOnlyExport(compiler, statement)
     )
       found.push(statement.moduleSpecifier.text);
   }
   if (text.includes("import(")) {
     const visit = (node: ts.Node): void => {
       if (
-        ts.isCallExpression(node) &&
-        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        compiler.isCallExpression(node) &&
+        node.expression.kind === compiler.SyntaxKind.ImportKeyword &&
         node.arguments[0] &&
-        ts.isStringLiteralLike(node.arguments[0])
+        compiler.isStringLiteralLike(node.arguments[0])
       )
         found.push(node.arguments[0].text);
-      ts.forEachChild(node, visit);
+      compiler.forEachChild(node, visit);
     };
     visit(source);
   }
@@ -205,7 +208,7 @@ function imports(file: string): string[] {
 }
 
 /** An import the compiler drops: `import type`, or one naming only types. */
-function typeOnlyImport(statement: ts.ImportDeclaration): boolean {
+function typeOnlyImport(compiler: typeof ts, statement: ts.ImportDeclaration): boolean {
   const clause = statement.importClause;
   if (!clause) return false;
   if (clause.isTypeOnly) return true;
@@ -213,18 +216,18 @@ function typeOnlyImport(statement: ts.ImportDeclaration): boolean {
   return (
     clause.name === undefined &&
     bindings !== undefined &&
-    ts.isNamedImports(bindings) &&
+    compiler.isNamedImports(bindings) &&
     bindings.elements.length > 0 &&
     bindings.elements.every((element) => element.isTypeOnly)
   );
 }
 
-function typeOnlyExport(statement: ts.ExportDeclaration): boolean {
+function typeOnlyExport(compiler: typeof ts, statement: ts.ExportDeclaration): boolean {
   if (statement.isTypeOnly) return true;
   const clause = statement.exportClause;
   return (
     clause !== undefined &&
-    ts.isNamedExports(clause) &&
+    compiler.isNamedExports(clause) &&
     clause.elements.length > 0 &&
     clause.elements.every((element) => element.isTypeOnly)
   );
