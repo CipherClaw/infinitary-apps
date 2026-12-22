@@ -227,7 +227,7 @@ export function rebindTextPointers(text: string, handovers: readonly TextHandove
       reconnect(line, label, path),
     )
     .replace(
-      /^(\[attached file: [^\]\r\n]+\][^\r\n]*? full text: )([^\r\n]+?)( \([^()/\\\r\n]*\))?$/gm,
+      /^(\[attached file: [^\]\r\n]+\](?:[^\r\n]*? |\r?\n)full text: )([^\r\n]+?)( \([^()/\\\r\n]*\))?$/gm,
       reconnect,
     );
 }

@@ -42,11 +42,17 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
     `full text: ${secondPath} supplements/index.txt`,
     `full text: ${firstPath} (backup)`,
   ];
-  const legacy = `[attached file: ${fileName}] — read entry 42 first. full text: ${firstPath} (item 42)`;
+  const legacyPointers = [
+    [
+      firstPath,
+      `[attached file: ${fileName}] — read entry 42 first. full text: ${firstPath} (item 42)`,
+    ],
+    [secondPath, `[attached file: ${basename(secondPath)}]\nfull text: ${secondPath} (item 42)`],
+  ] as const;
   const userWords = `${messageFiles.reduce(
     (words, file, index) => words.replace(file.path, oldPaths[index] ?? file.path),
     submitted,
-  )}\n${unrelatedPaths.join("\n")}\n${legacy}`;
+  )}\n${unrelatedPaths.join("\n")}\n${legacyPointers.map(([, words]) => words).join("\n\n")}`;
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const old = seedTask(tasks, {
@@ -122,7 +128,8 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
       for (const obsoletePath of oldPaths)
         expect(brief).not.toContain(`full text: ${obsoletePath}]`);
       expect(brief.split(`full text: ${handedPath}]`)).toHaveLength(5);
-      expect(brief).toContain(legacy.replace(firstPath, handedPath));
+      for (const [oldPath, words] of legacyPointers)
+        expect(brief.split(words.replace(oldPath, handedPath))).toHaveLength(3);
       return { handedPath, deliveredContent };
     };
     await expect.poll(async () => (await readTask(freshId)).status).toBe("active");
