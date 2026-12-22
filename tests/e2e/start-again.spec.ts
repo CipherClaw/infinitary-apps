@@ -38,12 +38,15 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
   );
   const [firstPath, secondPath] = oldPaths;
   if (!firstPath || !secondPath) throw new Error("Missing retained survey attachments");
-  const unrelated = `full text: ${secondPath} supplements/index.txt`;
+  const unrelatedPaths = [
+    `full text: ${secondPath} supplements/index.txt`,
+    `full text: ${firstPath} (backup)`,
+  ];
   const legacy = `[attached file: ${fileName}] — read entry 42 first. full text: ${firstPath} (item 42)`;
   const userWords = `${messageFiles.reduce(
     (words, file, index) => words.replace(file.path, oldPaths[index] ?? file.path),
     submitted,
-  )}\n${unrelated}\n${legacy}`;
+  )}\n${unrelatedPaths.join("\n")}\n${legacy}`;
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const old = seedTask(tasks, {
@@ -115,7 +118,7 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
       const deliveredContent = readFileSync(handedPath, "utf8");
       expect(deliveredContent).toBe(content);
       expect(brief).toContain(instruction);
-      expect(brief).toContain(unrelated);
+      for (const unrelated of unrelatedPaths) expect(brief.split(unrelated)).toHaveLength(3);
       for (const obsoletePath of oldPaths)
         expect(brief).not.toContain(`full text: ${obsoletePath}]`);
       expect(brief.split(`full text: ${handedPath}]`)).toHaveLength(5);
