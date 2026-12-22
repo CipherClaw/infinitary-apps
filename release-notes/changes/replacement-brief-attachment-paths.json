@@ -6,7 +6,11 @@
       "area": "tasks",
       "title": "Replacement tasks use the attached text file",
       "body": "When you start dropped work again, the replacement reads the attached copy instead of pointing to its old location.",
-      "noPicture": "The window is unchanged; the fix directs the crewmate to the delivered copy at start.",
+      "picture": {
+        "dark": "replacement-brief-attachment-paths-dark.webp",
+        "light": "replacement-brief-attachment-paths-light.webp",
+        "alt": "The expanded replacement brief points both survey notes entries to the same hand-over copy and leaves the unrelated index path unchanged."
+      },
       "provenance": { "origin": "change" }
     }
   ]

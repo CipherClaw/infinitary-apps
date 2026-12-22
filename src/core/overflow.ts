@@ -209,14 +209,24 @@ export function rebindTextPointers(text: string, handovers: readonly TextHandove
       );
     }
   }
-  const pointer = new RegExp(
-    String.raw`(\bfull text: )((?:/|[a-zA-Z]:[/\\]|\\\\)[^\r\n]*?[/\\](${PASTED_TEXT_TAG}-[0-9a-f]{8}\.txt))(?=\]?$|\]?[ \t])`,
-    "gm",
+  const oldSpill = new RegExp(
+    String.raw`^(?:/|[a-zA-Z]:[/\\]|\\\\)(?:[^\r\n]*[/\\])?overflow[/\\](${PASTED_TEXT_TAG}-[0-9a-f]{8}\.txt)$`,
   );
-  return text.replace(pointer, (original, label: string, path: string, name: string) => {
-    const delivered = byPath.get(path) ?? byName.get(name);
-    return delivered ? `${label}${delivered}` : original;
-  });
+  const reconnect = (line: string, label: string, path: string, suffix = "") => {
+    const spill = oldSpill.exec(path)?.[1];
+    const delivered = byPath.get(path) ?? (spill ? byName.get(spill) : undefined);
+    return delivered ? `${label}${delivered}${suffix}` : line;
+  };
+  // A pointer occupies the whole value; a spill name can also be a directory component.
+  return text
+    .replace(
+      /^(\[truncated \d+ (?:more|earlier) characters; full text: )([^\r\n]+)(\])$/gm,
+      reconnect,
+    )
+    .replace(
+      /^((?:\[attached file: [^\]\r\n]+\][^\r\n]*? )?full text: )([^\r\n]+?)( \([^()/\\\r\n]*\))?$/gm,
+      reconnect,
+    );
 }
 
 export function withPastedFiles(

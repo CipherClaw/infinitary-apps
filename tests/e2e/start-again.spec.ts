@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { basename } from "node:path";
+import { basename, join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { initOverflowDir, type MessageFile, withPastedFiles } from "../../src/core/overflow";
 import { openDatabase } from "../../src/core/storage/db";
@@ -9,7 +9,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { crewLines, crewmateView } from "./crewmateTab";
 import { launchApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
-import { windowShot } from "./pictures";
+import { heroShot, windowShot } from "./pictures";
 import {
   expandDock,
   nowFrame,
@@ -31,11 +31,19 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
     "Read the attached survey notes first. Use /Volumes/Survey archive/charts for the chart sources.";
   const fileName = "survey-notes.txt";
   const messageFiles: MessageFile[] = [];
-  const submitted = withPastedFiles(instruction, [{ name: fileName, text: content }], messageFiles);
-  const attachment = messageFiles[0];
-  if (!attachment) throw new Error("No retained survey attachment");
-  const obsoletePath = `/Volumes/Retired data/Infinitary/overflow/${basename(attachment.path)}`;
-  const userWords = submitted.replace(attachment.path, obsoletePath);
+  const survey = { name: fileName, text: content };
+  const submitted = withPastedFiles(instruction, [survey, survey], messageFiles);
+  const oldPaths = messageFiles.map(
+    (file) => `/Volumes/Retired data/Infinitary/overflow/${basename(file.path)}`,
+  );
+  const [firstPath, secondPath] = oldPaths;
+  if (!firstPath || !secondPath) throw new Error("Missing retained survey attachments");
+  const unrelated = `full text: ${secondPath} supplements/index.txt`;
+  const legacy = `[attached file: ${fileName}] — read entry 42 first. full text: ${firstPath} (item 42)`;
+  const userWords = `${messageFiles.reduce(
+    (words, file, index) => words.replace(file.path, oldPaths[index] ?? file.path),
+    submitted,
+  )}\n${unrelated}\n${legacy}`;
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const old = seedTask(tasks, {
@@ -88,39 +96,57 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
       (link) => link.fromId === old.id && link.type === "replaced-by",
     )?.toId;
     if (!freshId) throw new Error("No replacement task");
-    const readFresh = () => page.evaluate((id) => window.infinitary.tasks.detail(id), freshId);
-    await expect.poll(async () => (await readFresh()).status).toBe("active");
-    const readBrief = async () =>
-      (await readFresh()).events.find((event) => event.kind === "briefed")?.text ?? "";
-    await expect.poll(readBrief).toContain(`Attached file ${fileName}:`);
-    const brief = await readBrief();
-    const fresh = await readFresh();
-    await test
-      .info()
-      .attach("served-replacement-brief", { body: brief, contentType: "text/plain" });
-    await resizeWindow(app.app, page, { width: 1200, height: 850 });
-    await nowFrame(page).locator("[data-now-query]").fill(fresh.key);
-    await openRecord(page, fresh.key, fresh.id);
-    await recordTab(page, "crewmate").click();
-    const briefRow = crewLines(crewmateView(page, fresh.id), "brief");
-    const openBrief = briefRow.locator("[data-crew-fold]");
-    await openBrief.click();
-    await expect(openBrief).toHaveAttribute("aria-expanded", "true");
-    await atRest(briefRow);
-    await briefRow.evaluate((row) => row.scrollIntoView({ block: "start" }));
-    await windowShot(page, test.info().outputPath("replacement-brief.png"));
-    const delivery = brief
-      .split("\n")
-      .find((line) => line.startsWith(`Attached file ${fileName}: `));
-    const handedPath = delivery
-      ?.slice(`Attached file ${fileName}: `.length)
-      .split(" (the full copy")[0];
-    if (!handedPath) throw new Error("Replacement brief did not name the delivered survey notes");
-    expect(handedPath).not.toBe(attachment.path);
-    expect(readFileSync(handedPath, "utf8")).toBe(content);
-    expect(brief).toContain(instruction);
-    expect(brief).not.toContain(obsoletePath);
-    expect(brief).toContain(`full text: ${handedPath}`);
+    const readTask = (id: string) =>
+      page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
+    const verifyAttachment = async (id: string) => {
+      const readBrief = async () =>
+        (await readTask(id)).events.find((event) => event.kind === "briefed")?.text ?? "";
+      await expect.poll(readBrief).toContain(`Attached file ${fileName}:`);
+      const brief = await readBrief();
+      await test
+        .info()
+        .attach(`replacement-brief-${id}`, { body: brief, contentType: "text/plain" });
+      const prefix = `Attached file ${fileName}: `;
+      const lines = brief.split("\n").filter((line) => line.startsWith(prefix));
+      expect(lines).toHaveLength(1);
+      const handedPath = lines[0]?.slice(prefix.length).split(" (the full copy")[0];
+      if (!handedPath) throw new Error("Replacement brief did not name the delivered survey notes");
+      expect(messageFiles.map((file) => file.path)).not.toContain(handedPath);
+      const deliveredContent = readFileSync(handedPath, "utf8");
+      expect(deliveredContent).toBe(content);
+      expect(brief).toContain(instruction);
+      expect(brief).toContain(unrelated);
+      for (const obsoletePath of oldPaths)
+        expect(brief).not.toContain(`full text: ${obsoletePath}]`);
+      expect(brief.split(`full text: ${handedPath}]`)).toHaveLength(5);
+      expect(brief).toContain(legacy.replace(firstPath, handedPath));
+      return { handedPath, deliveredContent };
+    };
+    await expect.poll(async () => (await readTask(freshId)).status).toBe("active");
+    const fresh = await readTask(freshId);
+    const evidenceDir = process.env.INFINITARY_START_AGAIN_EVIDENCE_DIR;
+    const heroDir = process.env.INFINITARY_START_AGAIN_HERO_DIR;
+    if (evidenceDir || heroDir) {
+      await resizeWindow(app.app, page, { width: 1200, height: 850 });
+      await nowFrame(page).locator("[data-now-query]").fill(fresh.key);
+      await openRecord(page, fresh.key, fresh.id);
+      await recordTab(page, "crewmate").click();
+      const view = crewmateView(page, fresh.id);
+      const briefRow = crewLines(view, "brief");
+      await briefRow.locator("[data-crew-fold]").click();
+      await atRest(briefRow);
+      await briefRow.evaluate((row) => row.scrollIntoView({ block: "start" }));
+      if (evidenceDir) await windowShot(page, join(evidenceDir, "replacement-brief.png"));
+      if (heroDir) {
+        await heroShot(app.app, page, {
+          region: view.locator("[data-crew-log]"),
+          anchors: [view.locator('[data-task-tab="crewmate"]')],
+          name: "replacement-brief-attachment-paths",
+          dir: heroDir,
+        });
+      }
+    }
+    const first = await verifyAttachment(freshId);
     expect(fresh.id).not.toBe(old.id);
     expect(fresh.goal).toBe(old.goal);
     const waiting = await page.evaluate((id) => window.infinitary.tasks.detail(id), waiter.id);
@@ -141,24 +167,45 @@ test("keyboard Start again carries the usable attachment, moves waits and leaves
     );
     expect(refused.ok).toBe(false);
     expect((await readOld()).events).toEqual(before);
+
+    const stop = await page.evaluate((id) => window.infinitary.task.run(id, "stop-task"), freshId);
+    expect(stop.ok).toBe(true);
+    await expect.poll(async () => (await readTask(freshId)).status).toBe("dropped");
+    const again = await page.evaluate(
+      (id) => window.infinitary.task.run(id, "start-again"),
+      freshId,
+    );
+    expect(again.ok).toBe(true);
+    const secondId = async () => {
+      const current = await page.evaluate(() => window.infinitary.tasks.board());
+      return current.links.find((link) => link.fromId === freshId && link.type === "replaced-by")
+        ?.toId;
+    };
+    await expect.poll(secondId).toBeTruthy();
+    const latestId = await secondId();
+    if (!latestId) throw new Error("No second replacement task");
+    const second = await verifyAttachment(latestId);
+    const latest = await readTask(latestId);
+    expect(second.handedPath).not.toBe(first.handedPath);
+    expect((await readTask(waiter.id)).blockedBy).toContain(latest.key);
+    expect((await readTask(freshId)).status).toBe("dropped");
     console.info(
       "Start again persisted result",
       JSON.stringify({
         predecessor: { key: dropped.key, status: dropped.status, replacedBy: dropped.replacedBy },
         replacement: { key: fresh.key, status: fresh.status, goal: fresh.goal },
         waiter: { key: waiting.key, blockedBy: waiting.blockedBy },
-        attachment: {
+        attachments: [first, second].map(({ handedPath, deliveredContent }) => ({
           deliveredName: basename(handedPath),
-          deliveredContent: readFileSync(handedPath, "utf8"),
-          obsoletePathRemoved: !brief.includes(obsoletePath),
-          instructionPreserved: brief.includes(instruction),
-        },
+          deliveredContent,
+        })),
+        repeatedReplacement: { key: latest.key, status: latest.status, goal: latest.goal },
         duplicateRefusal: refused,
         historyUnchangedAfterRefusal: true,
       }),
     );
     await test.info().attach("replacement-and-wait", {
-      body: JSON.stringify({ dropped, fresh, waiting, refused }, null, 2),
+      body: JSON.stringify({ dropped, fresh, waiting, refused, latest }, null, 2),
       contentType: "application/json",
     });
   } finally {

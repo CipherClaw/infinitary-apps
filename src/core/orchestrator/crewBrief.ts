@@ -121,6 +121,25 @@ function briefSources(tasks: TaskService, taskId: string, basis: string | undefi
   ];
 }
 
+function earlierRestartTextFiles(tasks: TaskService, taskId: string, sources: readonly string[]) {
+  const seen = new Set([taskId]);
+  const covered = new Set(sources);
+  const files: MessageFile[] = [];
+  let current = tasks.get(taskId);
+  while (current) {
+    const predecessor = tasks.graph.startedAgainFrom(current);
+    if (!predecessor || seen.has(predecessor.id)) break;
+    seen.add(predecessor.id);
+    if (!covered.has(predecessor.id)) {
+      files.push(
+        ...tasks.capture.messageFiles(predecessor.id).filter((file) => file.kind === "text"),
+      );
+    }
+    current = predecessor;
+  }
+  return files;
+}
+
 function briefPictureRefs(
   tasks: TaskService,
   sources: readonly string[],
@@ -211,7 +230,11 @@ export class CrewBrief {
     const basis = tasks.get(taskId)?.shape?.basis;
     const sources = briefSources(tasks, taskId, basis);
     const refs = briefPictureRefs(tasks, sources, extra);
-    const files = [...sources.flatMap((id) => tasks.capture.messageFiles(id)), ...extraFiles];
+    const files = [
+      ...earlierRestartTextFiles(tasks, taskId, sources),
+      ...sources.flatMap((id) => tasks.capture.messageFiles(id)),
+      ...extraFiles,
+    ];
     const dedupedFiles = [...new Map(files.map((file) => [file.sha256, file])).values()];
     const binaryFiles = dedupedFiles.filter((file) => file.kind === "file");
     const referencedFiles = dedupedFiles.filter(
@@ -252,24 +275,29 @@ export class CrewBrief {
     }
     const binaryHanded =
       binaryFiles.length > 0 ? await handOverFiles(host, binaryFiles) : undefined;
-    const textHandovers = await Promise.all(
-      textFiles.map(async (file): Promise<TextHandover> => {
+    const copiedText = await Promise.all(
+      textFiles.map(async (file) => {
         if ((await sha256OfFile(file.path)) !== file.sha256)
           throw new Error(`The attached file ${file.name} changed.`);
         return {
           name: file.name,
-          savedPath: file.path,
+          sha256: file.sha256,
           deliveredPath: await deliver(file.path, file.name, file.sha256),
         };
       }),
     );
+    const textByDigest = new Map(copiedText.map((file) => [file.sha256, file.deliveredPath]));
+    const textHandovers = files.flatMap((file): TextHandover[] => {
+      const deliveredPath = file.kind === "text" ? textByDigest.get(file.sha256) : undefined;
+      return deliveredPath ? [{ name: file.name, savedPath: file.path, deliveredPath }] : [];
+    });
     const refLines = referencedFilesLines(referencedFiles, taskMachine);
     return {
       section: [
         renderPicturesSection(facts),
         binaryHanded ? handedFilesLines(binaryHanded.handed, binaryHanded.missing) : "",
         refLines,
-        ...textHandovers.map(
+        ...copiedText.map(
           (file) =>
             `Attached file ${file.name}: ${file.deliveredPath} (the full copy in your hand-over folder).`,
         ),
