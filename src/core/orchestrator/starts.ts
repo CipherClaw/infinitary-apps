@@ -811,7 +811,7 @@ export class CrewStarts {
         taskId,
         brief,
         spec.repoId,
-        pictures.section,
+        pictures,
         fromSource,
         restart,
       );

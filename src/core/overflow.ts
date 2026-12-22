@@ -191,6 +191,34 @@ export function withKeptFiles(
   return [text, block].filter(Boolean).join("\n\n");
 }
 
+const PASTED_TEXT_TAG = "pasted-text";
+
+export type TextHandover = { name: string; savedPath: string; deliveredPath: string };
+
+/** A generated spill name survives a move to a different computer's overflow directory. */
+export function rebindTextPointers(text: string, handovers: readonly TextHandover[]): string {
+  if (!handovers.length) return text;
+  const byPath = new Map(handovers.map((file) => [file.savedPath, file.deliveredPath]));
+  const byName = new Map<string, string | null>();
+  for (const file of handovers) {
+    for (const name of [file.name, file.savedPath.split(/[/\\]/).at(-1) ?? ""]) {
+      const previous = byName.get(name);
+      byName.set(
+        name,
+        previous === undefined || previous === file.deliveredPath ? file.deliveredPath : null,
+      );
+    }
+  }
+  const pointer = new RegExp(
+    String.raw`(\bfull text: )((?:/|[a-zA-Z]:[/\\]|\\\\)[^\r\n]*?[/\\](${PASTED_TEXT_TAG}-[0-9a-f]{8}\.txt))(?=\]?$|\]?[ \t])`,
+    "gm",
+  );
+  return text.replace(pointer, (original, label: string, path: string, name: string) => {
+    const delivered = byPath.get(path) ?? byName.get(name);
+    return delivered ? `${label}${delivered}` : original;
+  });
+}
+
 export function withPastedFiles(
   text: string,
   files: readonly { text: string; name?: string }[] = [],
@@ -202,7 +230,7 @@ export function withPastedFiles(
     text,
     ...files.map((file) => {
       const name = file.name ? safeDisplayName(file.name) : "";
-      const capped = capWithOverflow(file.text, "pasted-text", {
+      const capped = capWithOverflow(file.text, PASTED_TEXT_TAG, {
         limit: preview,
         force: true,
         onFile: (path) =>
