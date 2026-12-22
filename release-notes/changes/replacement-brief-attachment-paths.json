@@ -6,7 +6,8 @@
       "area": "tasks",
       "title": "Replacement tasks use the attached text file",
       "body": "When you start dropped work again, the replacement reads the attached copy instead of pointing to its old location.",
-      "noPicture": "The changed lines are inside the brief transcript, and the old location and new copy are best understood from their text."
+      "noPicture": "The window is unchanged; the fix directs the crewmate to the delivered copy at start.",
+      "provenance": { "origin": "change" }
     }
   ]
 }

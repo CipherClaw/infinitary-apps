@@ -688,7 +688,8 @@ export class CrewBrief {
       const rebound = rebindTextPointers(base, attachments.textHandovers);
       if (rebound !== base) {
         base = rebound.startsWith(USER_WORDS_PRECEDENCE)
-          ? `The user's words, with attachment locations updated. They outrank every elaboration below:${rebound.slice(USER_WORDS_PRECEDENCE.length)}`
+          ? // i18n-exempt: this is the model's brief, with its saved transcript using the same words.
+            `The user's words, with attachment locations updated. They outrank every elaboration below:${rebound.slice(USER_WORDS_PRECEDENCE.length)}`
           : rebound;
       }
     }

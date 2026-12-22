@@ -1141,7 +1141,8 @@ export function basisSectionParts(
     lines.push(
       "",
       facts.updatedAttachmentLocations
-        ? "What the captain asked of it, with attachment locations updated:"
+        ? // i18n-exempt: this is the model's brief, with its saved transcript using the same words.
+          "What the captain asked of it, with attachment locations updated:"
         : "What the captain asked of it, verbatim:",
       facts.userWords,
     );
